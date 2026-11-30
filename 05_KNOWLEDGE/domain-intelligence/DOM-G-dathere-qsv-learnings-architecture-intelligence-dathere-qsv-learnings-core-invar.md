@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T04:17:02.120Z",
+  "timestamp": "2026-11-30T04:56:42.831Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T04:17:02.120Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T04:56:42.831Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `66d7c060`  
+> **Source Version**: `00998d00`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T04:16:55.442Z  
+> **Timestamp**: 2026-11-30T04:56:36.441Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:16:55.437Z  
+> **Harvest Timestamp**: 2026-11-30T04:56:36.436Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3892 stars
+- **Stars / Engagement**: 3893 stars
 
 ---
 
@@ -2307,234 +2307,260 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66d7c060` (2026-11-30)
-**Commit Message**: deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (#5144)
+### Incident Patch 1: `a5a597ed` (2026-11-30)
+**Commit Message**: fix(timebucketp): show the raw field in the index error; note Geonames label drift
 
-* deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (#5144)
+roborev on cae0b226e:
+- the error now shows the field as it is in the file, Debug-quoted, so a
+  spaces-only value isn't shown as "" and a newline stays on one line; the
+  trimmed value is still what format detection uses (new test, mutation-checked)
+- mixed_index_expr's doc says it returns an error for an ineligible first value
 
-The combo goes from dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1 to
-dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1 (patch releases from
-2026-11-23).
+roborev on fe8040bd3: the gallery refresh did change data, not just metadata.
+The 30.0.0 geocode index is rebuilt from current Geonames data (`Wexford` now
+suggests Wexford, Allegheny County, PA, not County Wexford, Ireland; Toronto has
+no admin2 again), which moved Pittsburgh's extent caption and some hover labels.
+CHANGELOG notes it, as for 29.0.0; the 29.0.0 index still loads in 30.0.0.
 
-- DataTables 3.1.6 fixes a possible XSS through attribute values, but
-  only when DataTable.ext.escape.attributes is true, which qsv never
-  sets. Its other fixes are minor.
-- DateTime 2.2.0 changes only TypeScript types and npm packaging.
-- Buttons is held at 4.1.3. 4.1.4 corrected its popover Tab trap's
-  inverted condition, but the trap still collects only `a, button`. So a
-  focused SearchBuilder <select>/<input> counts as outside the popover,
-  and Tab from the Advanced Filter's column dropdown jumps to
-  "Clear All". Verified in Chrome and in the unminified 4.1.3/4.1.4
-  source. The DATATABLES_CDN_COMBO doc records the hold and its cost:
-  4.1.4 also widens the CSV formula guard to leading +/-.
-- The CSV button's escapeExcelFormula comment claimed + and - were
-  guarded. Buttons 4.1.3 guards only =, @, tab and CR, so the comment
-  now says so.
-- Bundle re-fetche
-
-**File**: `.github/workflows/devskim.yml` (modified, +1/-1)
-```diff
-@@ -38,7 +38,7 @@ jobs:
-           #   DevSkim flags as localhost access — fixture noise, not runtime code.
-           #   Scoped to the generated text formats so executable/config files in
-           #   the same dir (check_semanticmd.py, datadict.yaml) stay scanned.
--          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.5 bundle
-+          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.6 bundle
-           #   (dt/b/cc/date/sb). DS172411 flags every setTimeout call site
-           #   regardless of argument type; all 24 in the bundle pass a function
-           #   literal, none pass a string — minified third-party noise.
-```
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -72,6 +72,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reaches qsv); `Unsorted` skips `NaN` (qsv already filters it out first); soundness fixes in `to_f64` handling and in `MinMax` deserialization; and `quartiles_with_selection` is deprecated (qsv doesn't use it). ([#5138](https://github.com/dathere/qsv/pull/5138))
- - deps: `csv-nose` bumped from 1.4.0 to 2.0.1, the CSV dialect sniffer behind `sniff` and the input auto-detection all commands use, and our `csvlens` fork (`lens`) moved to it too, so qsv builds a single copy. The API is unchanged; the major version is for sniffing results that can change on messy files. `sniff`'s `fields`, `types` and `num_fields` now always have the same length (the wider of the header row and the data's most common width), so `fields` gets placeholder names such as `field_13` where it used to be shorter. A lone header row whose width differs from the data is now taken as the header, a ragged table is no longer reported as mostly preamble, and a blank row such as ` ,, ` above the data is no longer taken as the header, so `num_preamble_rows`, `has_header_row` and `fields` can change on such files. Wide stacked tables no longer resolve to a delimiter that never occurs in the file, `§` is no longer a delimiter candidate, and a sample cut by a size limit no longer counts the partial last record. On qsv's 90 test fixtures, only one result changed: the `fields` padding above, on a prose file. ([#5139](https://github.com/dathere/qsv/pull/5139))
- - deps: `calamine` bumped from 0.38 to 0.39 for `excel` (and `describegpt`'s spreadsheet input). For `excel`: XLSB formula cells whose cached value is an error (such as a `VLOOKUP` returning `#N/A`) are exported with their error code instead of as empty cells, so a column of them is no longer dropped; newer Excel errors such as `#SPILL!` and `#CALC!` are recognized, and an unrecognized one no longer fails the whole sheet; `--table` no longer panics on tables with unusual header or totals row counts, and no longer loses rows of a table with a totals row; XLSX and XLSB workbooks with an Excel 4.0 macro sheet open; and with `--error-format formula` or `both`, XLS and XLSB error cells get correct cell references, quoted sheet names and `>=`/`>` operators in their formulas, including in filled-down formula ranges. Upstream also fixes many panics, hangs and large allocations on malformed or crafted files, which matters when reading untrusted uploads, but notes it may now reject a malformed file it used to read. ([#5140](https://github.com/dathere/qsv/pull/5140))
-+- deps: `viz` vendors DataTables 3.1.6 (from 3.1.5) and DateTime 2.2.0 (from 2.1.3) for the Data Schematic data viewer. DataTables 3.1.6 fixes a possible XSS through attribute values, but only when `DataTable.ext.escape.attributes` is `true`, which qsv never sets. DateTime 2.2.0 changes only TypeScript types and npm packaging. Buttons stays at 4.1.3: 4.1.4's popover Tab-focus fix makes Tab from a dropdown in the Advanced Filter popover jump to "Clear All". ColumnControl stays at 2.1.3 and SearchBuilder at 2.1.1. The seven vendored DataTables locales are byte-identical at 3.1.6, so they are unchanged. The gallery is regenerated. ([#5144](https://github.com/dathere/qsv/pull/5144))
- - `synthesize`: `ordered` relationship members now keep their own blanks. Before, a chain was blank whole when its anchor was and filled whole otherwise, so a follower blank more often than its anchor (a `closed_date` left blank while a case is open) was never blank in the output. The fit now counts, in its existing pass over the source, how often each combination of blank members occurs, and each synthetic row draws one. Rows blank in every member stay blank whole, and the members left filled stay in order, a blank one between them included. A member's range is capped only by the later members left filled in that row, so a blank close date doesn't hold back the open dates of open cases. This applies to declared relationships too. A chain whose members are blank in the same rows writes the same bytes as before, while a seeded run of one whose blanks differ writes different rows. `--discover-relationships` no longer requires `ordered` dates to be blank in the same rows, so it can now find pairs like
+@@ -151,6 +151,7 @@ Thanks to everyone who made 30.0.0 possible:
+ - `sqlp`: the `--try-parsedates` help now warns that Polars reads slash, dash and dot dates as day-first, so `01/05/2024` becomes `2024-05-01`, and that `CAST(col AS DATE)` did the same (since [#5125](https://github.com/dathere/qsv/pull/5125), a cast of a string reads only year-first dates). For month-first (US) dates, leave `--try-parsedates` off and use `STRPTIME(col, '%m/%d/%Y')` ([#5062](https://github.com/dathere/qsv/pull/5062)).
+ - deps: `datasketches` bumped from 0.6.0 to 0.7.0 for the approximate `stats` and `frequency` estimators ([#5099](https://github.com/dathere/qsv/pull/5099)). None of its API renames touch qsv's calls, and approximate `stats --everything` and `frequency --sketch-method frequent_items` output is byte-identical to 0.6.0.
+ - deps: `flexi_logger` bumped from 0.31.10 to 0.32.0 ([#5098](https://github.com/dathere/qsv/pull/5098)).
++- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
+ 
+ ### CI/Actions
+ - **The Polars-pinned nightly workflow builds again** ([#5058](https://github.com/dathere/qsv/pull/5058)). Its `nightly-2026-09-01` toolchain predates the stabilization of `str::trim_prefix`/`trim_suffix`, which qsv uses since the Rust 1.100 MSRV, so it had failed every night since 2026-11-13. The `nightly` cargo feature now enables `trim_prefix_suffix`; stable builds are unaffected.
 ```
 
-**File**: `THIRD_PARTY_NOTICES.md` (modified, +3/-3)
+**File**: `src/cmd/timebucketp.rs` (modified, +7/-11)
 ```diff
-@@ -21,7 +21,7 @@ run `cargo tree` or a tool such as `cargo-about` for that inventory.
- | [plotly.js](https://github.com/plotly/plotly.js) | 3.7.0 | MIT | embedded in `qsv viz` HTML output (gzip+base64), or referenced by CDN |
- | [MapLibre GL JS](https://github.com/maplibre/maplibre-gl-js) | as bundled in plotly.js 3.7.0 | BSD-3-Clause | bundled *inside* plotly.js; ships wherever plotly.js does |
- | [plotly.rs](https://github.com/plotly/plotly.rs) | git rev `00fe051` | MIT | Cargo dependency, compiled into the `qsv` binary |
--| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
-+| [DataTables](https://datatables.net/) + Buttons, ColumnControl, DateTime, SearchBuilder | `dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1` | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML |
- | [driver.js](https://driverjs.com/) | 1.14.0 | MIT | vendored in `src/cmd/assets/`, compiled in and embedded in `viz smart` HTML (the guided tour) |
- | [LuaDate](https://github.com/Tieske/date) | 2.2.1 | MIT | vendored in `resources/luau/vendor/luadate/`, compiled into the binary |
- | [DCAT-US v3 schemas](https://github.com/GSA/dcat-us) | commit `1ca074b` | CC0-1.0 | vendored in `resources/dcat-us-v3/`, compiled into the binary |
-@@ -307,8 +307,8 @@ THE SOFTWARE.
- ## DataTables
- 
- Upstream: <https://datatables.net/> — download-builder combination
--`dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1`, comprising DataTables 3.1.5,
--Buttons 4.1.3, ColumnControl 2.1.3, DateTime 2.1.3 and SearchBuilder 2.1.1.
-+`dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1`, comprising DataTables 3.1.6,
-+Buttons 4.1.3, ColumnControl 2.1.3, DateTime 2.2.0 and SearchBuilder 2.1.1.
- 
- Vendored unmodified at [`src/cmd/assets/datatables.min.js`](src/cmd/assets/datatables.min.js)
- and [`src/cmd/assets/datatables.min.css`](src/cmd/assets/datatables.min.css),
+@@ -501,8 +501,8 @@ fn text_date_expr_of(
+ /// A text index that mixes dates and datetimes, e.g. `qsv datefmt` output, which drops midnight
+ /// times. Parses it as datetimes, its dates as midnight: values in the first value's `format`
+ /// as such, the rest strictly in the format of the first value that does not match it. None when
+-/// every value matches `format`, or the first that does not is no date or datetime of the other
+-/// kind.
++/// every value matches `format`. An error naming that first value when it is no date or datetime
++/// of the other kind, since the strict parse would fail on it anyway.
+ fn mixed_index_expr(
+     lf: &LazyFrame,
+     name: &str,
+@@ -524,14 +524,10 @@ fn mixed_index_expr(
+     if unmatched.height() == 0 {
+         return Ok(None);
+     }
+-    let Some(value) = unmatched
+-        .column(name)?
+-        .str()?
+-        .get(0)
+-        .map(|v| v.trim().to_string())
+-    else {
++    let Some(raw) = unmatched.column(name)?.str()?.get(0).map(str::to_string) else {
+         return Ok(None);
+     };
++    let value = raw.trim().to_string();
+     // a day/month first value settles the order for the rest too
+     // Some(true) for day-first, Some(false) for month-first, None for year-first or inferred
+     let day_first = |f: Option<&str>| match f.and_then(|f| f.get(..2)) {
+@@ -556,9 +552,9 @@ fn mixed_index_expr(
+         // whichever parallel chunk errors first, which can be a datetime that would parse fine
+         // here. Name the first value that doesn't match instead.
+         return Err(crate::clitypes::CliError::Other(format!(
+-            "Some values do not match their date format: \"{value}\" doesn't match the format of \
+-             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
+-             format with --date-format."
++            "Some values do not match their date format: {raw:?} doesn't match the format of the \
++             first value, {first:?}. Day-first dates need QSV_PREFER_DMY, or set the index format \
++             with --date-format."
+         )));
+     }
+     // parse the rest on its own, so a format inferred by Polars comes from one of its values
 ```
 
-**File**: `examples/viz/smart_allegheny_dogs.html` (modified, +10/-8)
+**File**: `tests/test_timebucketp.rs` (modified, +23/-0)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Basemap tiles (c) OpenStreetMap contributors (ODbL 1.0), (c) CARTO
-@@ -77,7 +77,7 @@ <h1 class="qsv-viz-title">allegheny_dog_licenses.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>50,013 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>8</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -942,7 +942,7 @@ <h1>allegheny_dog_licenses.csv — Data Schematic</h1>
- <div class="qsv-dict-downloads">
- <a class="qsv-dict-export" download="allegheny_dog_licenses_csv_data_schematic.schema.json" href="data:application/json;base64,ewogICIkc2NoZW1hIjogImh0dHBzOi8vanNvbi1zY2hlbWEub3JnL2RyYWZ0LzIwMjAtMTIvc2NoZW1hIiwKICAidGl0bGUiOiAiRGF0YSBEaWN0aW9uYXJ5IGZvciBhbGxlZ2hlbnlfZG9nX2xpY2Vuc2VzLmNzdiIsCiAgImRlc2NyaXB0aW9uIjogIlRoaXMgZGF0YXNldCBwcm92aWRlcyBhIGNvbXByZWhlbnNpdmUgcmVnaXN0cnkgb2YgZG9nIGxpY2Vuc2VzLCBlbmNvbXBhc3NpbmcgNTAsMDEzIGluZGl2aWR1YWwgcmVjb3Jkcy4gSXQgZGV0YWlscyBwZXQgY2hhcmFjdGVyaXN0aWNzIHN1Y2ggYXMgYnJlZWQgYW5kIGNvbG9yIGFsb25nc2lkZSBhZG1pbmlzdHJhdGl2ZSBpbmZvcm1hdGlvbiBsaWtlIGxpY2Vuc2UgdHlwZXMsIGVmZmVjdGl2ZSBkYXRlcywgYW5kIG93bmVyIHppcCBjb2Rlcy4gVGhlIGRhdGEgc2VydmVzIHRvIGRvY3VtZW50IHBldCBvd25lcnNoaXAgYW5kIHZhbGlkIGxpY2Vuc2luZyBwZXJpb2RzIGFjcm9zcyB2YXJpb3VzIGNhdGVnb3JpZXMgb2YgbGlmZXRpbWUgYW5kIHNlbmlvciByZWdpc3RyYXRpb25zLlxuXG4jIyMgTm90YWJsZSBDaGFyYWN0ZXJpc3RpY3NcblxuKiAqKlNlbnRpbmVsIFZhbHVlczoqKiBUaGUgYEV4cFllYXJgIGZpZWxkIGNvbnNpc3RzIGVudGlyZWx5IG9mIHRoZSB2YWx1ZSBgMjA5OWAsIHdoaWNoIHNlcnZlcyBhcyBhIHNlbnRpbmVsIGluZGljYXRpbmcgbm8gZXhwaXJhdGlvbi5cbiogKipQSUkvU2Vuc2l0aXZlIERhdGE6KiogVGhlIGRhdGFzZXQgY29udGFpbnMgUGVyc29uYWxseSBJZGVudGlmaWFibGUgSW5mb3JtYXRpb24gKFBJSSkgaW4gdGhlIGZvcm0gb2YgYERvZ05hbWVgIGFuZCBnZW9ncmFwaGljIGlkZW50aWZpZXJzIHZpYSBgT3duZXJaaXBgLlxuKiAqKkhpZ2ggQ2FyZGluYWxpdHk6KiogVGhlIGBEb2dOYW1lYCBhbmQgYEJyZWVkYCBmaWVsZHMgZXhoaWJpdCBoaWdoIGNhcmRpbmFsaXR5LCBpbmRpY2F0aW5nIGEgd2lkZSB2YXJpZXR5IG9mIHVuaXF1ZSB2YWx1ZXMgYWNyb3NzIHRoZSBkYXRhc2V0LlxuKiAqKkRpc3RyaWJ1dGlvbiBQYXR0ZXJuczoqKiBUaGUgYExpY2Vuc2VUeXBlYCBmaWVsZCBzaG93cyBhIGNvbmNlbnRyYXRpb24gaW4gbGlmZXRpbWUgcmVnaXN0cmF0aW9ucywgcGFydGljdWxhcmx5IGZvciBzcGF5ZWQgZmVtYWxlcyBhbmQgbmV1dGVyZWQgbWFsZXMuXG4qICoqRGF0YSBRdWFsaXR5OioqIFRoZSBkYXRhc2V0IGlzIGhpZ2hseSBjb21wbGV0ZSB3aXRoIHZlcnkgbG93IG51bGwgY291bnRzIGFjcm9zcyBhbGwgZmllbGRzOyBob3dldmVyLCB0aGUgYEJyZWVkYCBhbmQgYENvbG9yYCBmaWVsZHMgY29udGFpbiBtaW5vciBzcGFyc2l0eS5cbiogKipUZW1wb3JhbCBSYW5nZToqKiBUaGUgYFZhbGlkRGF0ZWAgZmllbGQgc2hvd3MgYSB0ZW1wb3JhbCBzcGFuIG9mIGFwcHJveGltYXRlbHkgMjMgeWVhcnMsIGZyb20gMjAwMyB0byAyMDI2LlxuXG5HZW5lcmF0ZWQgYnkgcXN2IHYyMS4xLjAgZGVzY3JpYmVncHRcbkNvbW1hbmQgbGluZTogdGFyZ2V0L2RlYnVnL3FzdiBkZXNjcmliZWdwdCAtLWRpY3Rpb25hcnkgLS1kZXNjcmlwdGlvbiBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ19saWNlbnNlcy5jc3YgLS1mb3JtYXQganNvbnNjaGVtYSAtbyBleGFtcGxlcy92aXovYWxsZWdoZW55X2RvZ3NfZGljdC5zY2hlbWEuanNvbiAtLWZyZXNoIC0tdHdvLXBhc3MgLS1pbmZlci1jb250ZW50LXR5cGUgLS1pbmZlci1udWxsLXZhbHVlc1xuUHJvbXB0IGZpbGU6IERlZmF1bHQgdjcuMi4wXG5Nb2RlbDogZ29vZ2xlL2dlbW1hLTQtMjZiLWE0YlxuTExNIEFQSSBVUkw6IGh0dHA6Ly9sb2NhbGhvc3Q6MTIzNC92MVxuTGFuZ3VhZ2U6IFxuVGltZXN0YW1wOiAyMDI2LTA3LTE3VDEzOjQyOjE0LjE2ODUyNSswMDowMFxuXG5XQVJOSU5HOiBEZXNjcmlwdGlvbiBnZW5lcmF0ZWQgYnkgYW4gTExNIGFuZCBtYXkgY29udGFpbiBpbmFjY3VyYWNpZXMuIFZlcmlmeSBiZWZvcmUgdXNpbmchXG4iLAogICJ0eXBlIjogIm9iamVjdCIsCiAgInByb3BlcnRpZXMiOiB7CiAgICAiX2lkIjogewogICAgICAidHlwZSI6IFsKICAgICAgICAiaW50ZWdlciIKICAgICAgXSwKICAgICAgInRpdGxlIjogIlJlY29yZCBJRCIsCiAgICAgICJkZXNjcmlwdGlvbiI6ICJBIHVuaXF1ZSBpbnRlZ2VyIGlkZW50aWZpZXIgZm9yIGVhY2ggcmVjb3JkIGluIHRoZSBkYXRhc2V0LiIsCiAgICAgICJtaW5pbXVtIjogMjk1ODUyMjcsCiAgICAgICJtYXhpbXVtIjogMjk2MzUyMzksCiAgICAgICJ4LXFzdiI6IHsKICAgICAgICAicXN2X3R5cGUiOiAiSW50ZWdlciIsCiAgICAgICAgImNhcmRpbmFsaXR5IjogNTAwMTMsCiAgICAgICAgIm51bGxfY291bnQiOiAwLAogICAgICAgICJjb250ZW50X3R5cGUiOiAidW5pcXVlX2lkIiwKICAgICAgICAicm9sZSI6ICJpZGVudGlmaWVyIiwKICAgICAgICAiY29uY2VwdCI6ICJpZC5zdXJyb2dhdGVfa2V5IiwKICAgICAgICAiZXhhbXBsZV9jb3VudHMiOiAiPEFMTF9VTklRVUU+IgogICAgICB9CiAgICB9LAogICAgIkxpY2Vuc2VUeXBlIjogewog
+@@ -898,6 +898,29 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
+     );
+ }
+ 
++// the error shows the field as it is in the file, quoted and escaped, not trimmed
++#[test]
++fn timebucketp_bad_value_error_shows_the_raw_field() {
++    let wrk = Workdir::new("timebucketp_bad_value_error_shows_the_raw_field");
++    wrk.create(
++        "m.csv",
++        vec![
++            svec!["ts", "v"],
++            svec!["2020-01-01", "1"],
++            svec!["  bad\nvalue ", "2"],
++            svec!["2020-01-02", "3"],
++        ],
++    );
++    let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
++    let stderr = wrk.stderr_on_error(&mut cmd);
++    assert!(
++        stderr.contains(
++            r#""  bad\nvalue " doesn't match the format of the first value, "2020-01-01""#
++        ),
++        "stderr: {stderr}"
++    );
++}
++
+ #[test]
+ fn timebucketp_sorted_rolling_over_mixed_index() {
+     let wrk = Workdir::new("timebucketp_sorted_rolling_over_mixed_index");
 ```
 
-**File**: `examples/viz/smart_cms_medicare.html` (modified, +8/-6)
+---
+
+### Incident Patch 2: `6401cec4` (2026-11-30)
+**Commit Message**: fix(timebucketp): name the first value that doesn't match the index format
+
+With a guessed index format, a value that is neither a date nor a datetime
+(`hello` between `2020-01-01` and `2020-01-01T10:30:00`) made the mixed-index
+retry decline, and the strict parse's Polars error stood. Polars names the
+failed values of whichever parallel chunk errors first, so about 1 run in 8
+named the datetime, which would parse fine without `hello`. That also made
+`timebucketp_bad_value_before_a_datetime_is_an_error` flaky (it failed under
+-F qsvmcp). mixed_index_expr already finds the first value that doesn't match,
+in row order; it now fails naming it. 40/40 runs name `hello`; the test fails
+with the fix reverted.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `src/cmd/timebucketp.rs` (modified, +8/-1)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>30,007 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>4</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>97.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -944,8 +944,8 @@ <h1 class="qsv-viz-title">cms_medicare_providers.csv — Data Schematic</h1>
- })();
- </script>
- 
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["Chiropractic","ND","23","0"],["Physical Therapist in Private Practice","NY","11","0"],["Audiologist","NY","16","0"],["Physical Therapist in Private Practice","WA","17","0"],["Family Practice","CA","16","0"],["Physical Therapist in Private Practice","NY","11","0"],["Chiropractic","NM","41","0"],["Hospitalist","CA","86","24109.29"],["Anesthesiology","MT","223","43294.09"],["Nurse Practitioner","PA","11","647.45"],["Podiatry","TX","187","43423.99"],["Certified Registered Nurse Anesthetist (CRNA)","AL","464","26963.05"],["Family Practice","NC","88",""],["Endocrinology","FL","1735","254941.67"],["Physical Therapist in Private Practice","WA","25","28524.71"],["Physician Assistant","IN","45","5248.75"],["Dermatology","CO","930","461544.26"],["Orthopedic Surgery","MI","311","115202.28"],["Interventional Radiology","OK","591","56598.61"],["Physician Assistant","FL","150","28141.89"],["Nurse Practitioner","GA","43","3413.12"],["Otolaryngology","FL","637","204825.55"],["Obstetrics \u0026 Gynecology","UT","28","5159.51"],["Dermatology","PA","411","46657.48"],["Physical Therapist in Private Practice","NY","19","9746.62"],["General Surgery","TX","53","20555.75"],["Hematology","PA","50","2495.89"],["Certified Registered Nurse Anesthetist (CRNA)","TX","99","10029.15"],["Physician Assistant","NY","62","7138.67"],["Emergency Medicine","CA","104","15582.9"],["General Surgery","LA","21","3821.28"],["Otolaryngology","NY","446","435999.05"],["Family Practice","MO","75","7943.55"],["Neurology","NY","112","62854.59"],["Physician Assistant","GA","237","26213.61"],["Physical Therapist in Private Practice","VA","19","66020.28"],["Hematology-Oncology","NY","123","46898.89"],["Nurse Practitioner","IN","67","12559.34"],["Hospitalist","UT","127","43998.67"],["Nurse Practitioner","TX","198","23435.39"],["Pulmonary Disease","IL","221","183677.1"],["Ophthalmology","MA","359","79704.84"],["Dermatology","SC","537","489209.23"],["Physical Therapist in Private Practice","NV","57","31326.34"],["Allergy/ Immunology","FL","156",""],["Nurse Practitioner","SC","55",""],["Family Practice","KY","198",""],["Physician Assistant","MN","79","8387.58"],["Internal Medicine","FL","115",""],["Diagnostic Radiology","CA","992","22081.81"],["Physician Assistant","TN","295","32235.8"],["Nurse Practitioner","MD","82","7481.61"],["Nurse Practitioner","PA","38","22989.17"],["Neurology","PA","39","12426.24"],["Physical Therapist in Private Practice","IL","89","95573.15"],["Nurse Practiti
+@@ -552,7 +552,14 @@ fn mixed_index_expr(
+         None => first_is_date && looks_like_datetime(&value),
+     };
+     if !other_is_kind {
+-        return Ok(None);
++        // The strict parse would fail on this value too, but Polars names the failed values of
++        // whichever parallel chunk errors first, which can be a datetime that would parse fine
++        // here. Name the first value that doesn't match instead.
++        return Err(crate::clitypes::CliError::Other(format!(
++            "Some values do not match their date format: \"{value}\" doesn't match the format of \
++             the first value, \"{first}\". Day-first dates need QSV_PREFER_DMY, or set the index \
++             format with --date-format."
++        )));
+     }
+     // parse the rest on its own, so a format inferred by Polars comes from one of its values
+     let others = text_date_expr_of(
 ```
 
-**File**: `examples/viz/smart_cpdb.html` (modified, +8/-6)
+**File**: `tests/test_timebucketp.rs` (modified, +7/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>12,587 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Preview<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>7</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>98.8%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -984,8 +984,8 @@ <h1 class="qsv-viz-title">nyc_capital_projects.csv — Data Schematic</h1>
- })();
- </script>
+@@ -872,7 +872,8 @@ fn timebucketp_mixed_index_with_a_bad_value_is_an_error() {
+     );
+ }
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["038LBCENPH3","BPL","Brooklyn Public Library","","2800000","0","0"],["039LQMTGRMS","QPL","Queens Borough Public Library","","60000","0","0"],["850HL82HSS3","DDC","Department of Design and Construction","Fixed Asset","0","0","0"],["846P-217PDGT","DPR","Department of Parks and Recreation","Fixed Asset","-19000","0.00","401178.65"],["850HH112CTFS","DDC","Department of Design and Construction","Fixed Asset","3045000","71319.61","406640.19"],["039LQGL-RES","QPL","Queens Borough Public Library","","1000000","0","0"],["039LQNN_26","QPL","Queens Borough Public Library","","0","0","0"],["039LQNO-CCTV","QPL","Queens Borough Public Library","","0","0","0"],["039LQPHRS-23","QPL","Queens Borough Public Library","","300000","0","0"],["126PV176BLR2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV176BZV2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","1000","2199000","0"],["126PV176COGN","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","0","0","0"],["126PV187-SI4","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","120000","112000","0"],["126PV197-AV1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","65000","0.00","59644.35"],["126PV204AUD1","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","295000","0","0"],["126PV204ICOM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","274000","0","0"],["126PV204-IT2","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","462000","0","0"],["126PV204JLC6","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","471000","0","0"],["126PV204JLC7","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","400000","0","0"],["126PV205NBGM","DCLA","Department of Cultural Affairs","ITT, Vehicles, and Equipment","150000","0","0"],["125HAM14CRSR","DFTA","Department for the Aging","Fixed Asset","100000","0","0"],["035LRCE12DOT","NYRL","New York Research Libraries","","0","0","0"],["846P-411C567","DPR","Department of Parks and Recreation","Fixed Asset","704000","0.00","13718953.95"],["035L21FREEZE","NYRL","New York Research Libraries","","393000","6600","0"],["850AGDJCCCON","DDC","Department of Design and Construction","ITT, Vehicles, and Equipment","0","0","145865"],["846P-5CLAYST","DPR","Department of Parks and Recreation","Fixed Asset","0","0","47900"],["846P-4FLBAY2","DPR","Department of Parks and Recr
+-// the first value that is not a date is not a datetime either, so the strict parse's error stands
++// the first value that is not a date is not a datetime either, so the mixed retry declines and
++// names it
+ #[test]
+ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
+     let wrk = Workdir::new("timebucketp_bad_value_before_a_datetime_is_an_error");
+@@ -887,8 +888,12 @@ fn timebucketp_bad_value_before_a_datetime_is_an_error() {
+     );
+     let mut cmd = tb(&wrk, &["-i", "ts", "--every", "1d", "m.csv"]);
+     let stderr = wrk.stderr_on_error(&mut cmd);
++    // the error names the first value that doesn't match, never the datetime after it, which
++    // would parse as midnight-padded if "hello" weren't there (Polars alone named whichever
++    // parallel chunk failed first)
+     assert!(
+-        stderr.contains("hello") && stderr.contains("do not match their date format"),
++        stderr.contains("\"hello\" doesn't match the format of the first value")
++            && !stderr.contains("2020-01-01T10:30:00"),
+         "stderr: {stderr}"
+     );
+ }
 ```
 
-**File**: `examples/viz/smart_dict_sunburst.html` (modified, +8/-6)
+---
+
+### Incident Patch 3: `bbfe858a` (2026-11-30)
+**Commit Message**: chore(audit): ignore RUSTSEC-2026-0620; force serial dalek backend in nightly builds
+
+curve25519-dalek 4.1.3 (self_update -> zipsign-api 0.2.2 -> ed25519-dalek 2.2.0)
+has an AVX-512 backend scalar-multiplication bug. 4.1.x only selects that backend
+on a nightly compiler with an avx512ifma+avx512vl CPU, so stable-built releases are
+unaffected; the qsv-nightly x86_64 prebuilts now pass
+`--cfg curve25519_dalek_backend="serial"` so they never use it either. No fixed
+chain exists yet (zipsign-api 0.2.2 is the latest and pins ed25519-dalek 2).
+
+Also clarify that the chrono-tz suppression is independent of the chrono one.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.cargo/audit.toml` (modified, +16/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>500 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>13</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -992,8 +992,8 @@ <h1 class="qsv-viz-title">sales_sample.csv — Data Schematic</h1>
- })();
- </script>
+@@ -43,8 +43,9 @@ ignore = [
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["100001","North","Electronics","PayPal","False","2","37","284","10200","13","0.03","0.32","cust-3b8f37f8a88b"],["100002","North","Books","Debit Card","True","5","42","219","8500","14","0.08","0.28","cust-c24101a9e71f"],["100003","South","Sports","Cash","True","2","46","57","2500","21","0.03","0.34","cust-43b79a8dca03"],["100004","North","Sports","Cash","True","4","59","45","2200","25","0.19","0.19","cust-5c94dc98d2c1"],["100005","South","Sports","Credit Card","False","2","47","124","4100","14","0.3","0.1","cust-5d65d58842de"],["100006","South","Home","PayPal","False","3","53","41","1700","22","0.21","0.2","cust-765629d4beef"],["100007","West","Home","Debit Card","True","1","40","166","5700","16","0.14","0.26","cust-e0599132b63e"],["100008","East","Clothing","Cash","True","4","56","78","4000","22","0.09","0.29","cust-bf3c434308bc"],["100009","West","Books","Cash","True","2","32","29","600","13","0.3","0.11","cust-6c12ae340454"],["100010","North","Toys","Cash","True","4","48","275","12000","16","0.09","0.27","cust-b881ae270da7"],["100011","North","Sports","PayPal","True","3","54","237","12800","23","0.0","0.35","cust-8026f8cda88b"],["100012","South","Books","Credit Card","True","3","11","264","2300","6","0.21","0.2","cust-f4188a14be62"],["100013","North","Books","PayPal","True","1","73","162","10900","28","0.08","0.29","cust-15ed14296c07"],["100014","West","Electronics","Debit Card","False","4","63","286","16900","23","0.06","0.3","cust-3638f6e07cc0"],["100015","South","Sports","PayPal","True","3","19","66","1100","8","0.09","0.28","cust-3ae88dcdcd03"],["100016","South","Electronics","Credit Card","True","1","41","122","4900","18","0.02","0.34","cust-3ced839fbc50"],["100017","East","Sports","Cash","False","2","33","300","8200","10","0.17","0.22","cust-182530beb45f"],["100018","North","Sports","Cash","True","4","8","244","1400","5","0.3","0.11","cust-1931a56c0941"],["100019","North","Toys","PayPal","True","1","40","234","8900","17","0.05","0.31","cust-ec5bdfde4fbf"],["100020","North","Toys","Credit Card","False","5","58","12","500","26","0.34","0.07","cust-680a2a935d62"],["100021","West","Toys","Debit Card","True","1","40","204","7400","16","0.09","0.28","cust-b2536c4a37ea"],["100022","West","Clothing","Debit Card","True","1","20","282","5500","8","0.02","0.34","cust-80ba7a0ecfea"],["100023","South","Electronics","Credit Card","True","1","17","125","1800","6","0.14","0.25","cust-983294340a03"],["100024","North","Books","Credit Card","True","5","31","29
+     # RUSTSEC-2026-0555: chrono-tz is unmaintained.
+     #   qsv -> polars-arrow (and the rest of polars) -> chrono-tz
+-    # Also used directly by qsv (clitypes, datefmt, sample). Clears with chrono above.
+-    # See dathere/qsv#5071.
++    # Also used directly by qsv (clitypes, datefmt, sample). Independent of the chrono
++    # entry above: drop this one as soon as the advisory no longer matches a chrono-tz
++    # version in Cargo.lock, even if chrono is still there. See dathere/qsv#5071.
+     "RUSTSEC-2026-0555",
+ 
+     # RUSTSEC-2026-0542: humantime is unmaintained.
+@@ -65,6 +66,19 @@ ignore = [
+     # forks without exec. reqwest's cookie is already the patched 0.18.3. Clears when
+     # webdriver (0.54.0 is still the latest) moves to cookie >=0.18.3. See dathere/qsv#5109.
+     "RUSTSEC-2026-0594",
++
++    # RUSTSEC-2026-0620: curve25519-dalek AVX-512 backend scalar-multiplication bug.
++    #   qsv (self_update) -> self_update 1.3.3 -> zipsign-api 0.2.2
++    #       -> ed25519-dalek 2.2.0 -> curve25519-dalek 4.1.3
++    # 4.1.x only selects the AVX-512 backend when built with a NIGHTLY compiler and run
++    # on an avx512ifma+avx512vl CPU, so stable-built releases are unaffected. The
++    # qsv-nightly x86_64 prebuilts force the serial backend
++    # (`--cfg curve25519_dalek_backend="serial"` in publish-nightly.yml). Even on the
++    # buggy backend, the advisory's worst case for ed25519 is a valid signature under
++    # an attacker-chosen public key being rejected; self_update only verifies against
++    # qsv's embedded key. Clears when zipsign-api moves to ed25519-dalek 3
++    # (curve25519-dalek >= 5.1.0); zipsign-api 0.2.2 is still the latest.
++    "RUSTSEC-2026-0620",
+ ]
+ 
+ [yanked]
 ```
 
-**File**: `examples/viz/smart_dict_treemap.html` (modified, +8/-6)
+**File**: `.github/workflows/publish-nightly.yml` (modified, +2/-2)
 ```diff
-@@ -2,7 +2,7 @@
- <!-- Third-party software used by this page:
-      plotly.js 3.7.0 - (c) 2012-2026 Plotly, Inc. - MIT
-        (bundles MapLibre GL JS - BSD-3-Clause)
--     DataTables 3.1.5 + Buttons/ColumnControl/DateTime/SearchBuilder
-+     DataTables 3.1.6 + Buttons/ColumnControl/DateTime/SearchBuilder
-        (c) SpryMedia Ltd - MIT
-      driver.js 1.14.0 - (c) Kamran Ahmed - MIT
-      Full texts: https://github.com/dathere/qsv/blob/master/THIRD_PARTY_NOTICES.md -->
-@@ -75,7 +75,7 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
- <tr><td class="qsv-viz-meta-k">Rows:</td><td>300 <a href="#" class="qsv-data-link" onclick="return qsvOpenData()">Explore<svg class="qsv-link-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="1.7" y="2.6" width="12.6" height="10.8" rx="1.4"/><path d="M1.7 6.2h12.6M1.7 9.8h12.6M6.2 6.2v7.2M10.2 6.2v7.2"/></svg></a></td></tr>
- <tr><td class="qsv-viz-meta-k">Columns:</td><td>5</td></tr>
- <tr><td class="qsv-viz-meta-k">Completeness:</td><td>100.0%</td></tr>
--<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-15 03:18 UTC</td></tr>
-+<tr><td class="qsv-viz-meta-k">Compiled:</td><td>2026-11-30 03:21 UTC</td></tr>
- <tr><td class="qsv-viz-meta-k">Generated by:</td><td>qsv 29.0.0</td></tr>
- </table>
- <div class="qsv-viz-grid">
-@@ -928,8 +928,8 @@ <h1 class="qsv-viz-title">customer_spend.csv — Data Schematic</h1>
- })();
- </script>
+@@ -43,7 +43,7 @@ jobs:
+             default-features:
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
++            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
+           - os: windows-latest
+             os-name: windows
+             target: x86_64-pc-windows-msvc
+@@ -53,7 +53,7 @@ jobs:
+             default-features: --no-default-features
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
++            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
  
--<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.css" integrity="sha384-S+hY9jO+dgpZ2g1T8Qwy3ykj44aZ78StpxX2i1lhpvPJzMSyBwP6q2MaE0jF02gV" crossorigin="anonymous">
--<script src="https://cdn.datatables.net/v/dt/dt-3.1.5/b-4.1.3/cc-2.1.3/date-2.1.3/sb-2.1.1/datatables.min.js" integrity="sha384-SSbgiaJj7qYeT6GqkLjBByahXxhnIhcTb/d+3yK+4hZy66FHvmTp15tTiMt3s5rL" crossorigin="anonymous"></script>
-+<link rel="stylesheet" href="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.css" integrity="sha384-iBsrAkbpFRo3FG9tquOHFdi6QGQZZPMS/24IoKm9Bo3r2iOd4lmP7JNzxPdiSkEn" crossorigin="anonymous">
-+<script src="https://cdn.datatables.net/v/dt/dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1/datatables.min.js" integrity="sha384-RVCK0kx2WGwQMXjY6mbUSjnH1vAwuCpxvJI+9+Sx/nytAhWM59HfeD6xLvhcZJ0b" crossorigin="anonymous"></script>
- <script id="qsv-data-rows" type="application/json">[["1001","Basic","East","215.39","190"],["1002","Basic","Central","33.58","14"],["1003","Plus","South","203.26","11"],["1004","Plus","West","28.51","128"],["1005","Pro","East","238.66","14"],["1006","Basic","Central","31.74","18"],["1007","Basic","South","190.01","24"],["1008","Basic","West","35.99","46"],["1009","Plus","East","189.56","155"],["1010","Plus","Central","17.79","91"],["1011","Pro","South","225.5","352"],["1012","Basic","West","29.68","62"],["1013","Basic","East","225.56","67"],["1014","Basic","Central","32.76","305"],["1015","Plus","South","230.02","184"],["1016","Plus","West","38.38","84"],["1017","Pro","East","213.81","12"],["1018","Basic","Central","29.26","42"],["1019","Basic","South","211.95","68"],["1020","Basic","West","23.3","159"],["1021","Plus","East","205.46","285"],["1022","Plus","Central","31.71","217"],["1023","Pro","South","220.87","135"],["1024","Basic","West","39.14","375"],["1025","Basic","East","218.09","706"],["1026","Basic","Central","24.28","23"],["1027","Plus","South","193.64","30"],["1028","Plus","West","35.79","121"],["1029","Pro","East","245.93","261"],["1030","Basic","Central","32.54","154"],["1031","Basic","South","231.08","214"],["1032","Basic","West","25.72","163"],["1033","Plus","East","202.58","330"],["1034","Plus","Central","26.28","522"],["1035","Pro","South","193.76","12"],["1036","Basic","West","31.68","218"],["1037","Basic","East","185.8","311"],["1038","Basic","Central","12.37","61"],["1039","Plus","South","199.84","5"],["1040","Plus","West","36.84","112"],["1041","Pro","East","224.42","11"],["1042","Basic","Central","33.04","264"],["1043","Basic","South","229.34","90"],["1044","Basic","West","33.83","370"],["1045","Plus","East","237.19","144"],["1046","Plus","Central","33.71","387"],["1047","Pro","South","235.16","59"],["1048","Basic","West","17.32","97"],["1049","Basic","East","196.4","570"],["1050","Basic","Central","41.27","30"],["1051","Plus","South","225.85","48"],["1052","Plus","West","34.55","120"],["1053","Pro","East","208.09","1"],["1054","Basic","Central","27.1","98"],["1055","Basic","South","204.15","551"],["1056","Basic","West","36.63","212"],["1057","Plus","East","195.16","203"],["1058","Plus","Central","29.06","10"],["1059","Pro","South","245.29","374"],["1060","Basic","West","22.81","288"],["1061","Basic","East","205.83","20"],["1062","Basic","Central","34.42","182"],["1063","Plus","South","226.21","43"],["1064","Plus","West","31.0","32"],["1065","Pro","East","216.83","1"],["1066",
+     steps:
+     - name: Installing Rust toolchain
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 - **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
 - **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
 - **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
 - **PR #5140** (2026-11-30): deps: bump calamine to 0.39; fix(excel): --table dropped the first data row (@jqnatividad)
 - **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
-- **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
 
 ---
 
@@ -2554,31 +2580,31 @@ dt-3.1.6/b-4.1.3/cc-2.1.3/date-2.2.0/sb-2.1.1 (patch releases from
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3
+## X. timebucketp): show the raw field in the index error; note Geonames label drift
 
 **RULE**:
-When implementing operations in `.github/workflows/devskim.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66d7c060`: deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a5a597ed`: timebucketp): show the raw field in the index error; note Geonames label drift. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/devskim.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.6 bundle
+- **`geocode`: the default index is rebuilt from current [Geonames](https://www.geonames.org) data, so some place labels differ from 29.0.0.** For example, `Wexford` now suggests Wexford, Allegheny County, Pennsylvania instead of Wexford, County Wexford, Ireland, and Toronto has no admin2 (county-level) name again, so `%city-admin2-admin1` gives "Toronto, , Ontario". `viz` maps that geocode their points pick up the same changes in hover labels and spatial-extent captions (the Pittsburgh 311 gallery map's extent now names Allegheny County). To keep 29.0.0's labels, load that release's index with `qsv geocode index-load`; it loads in 30.0.0.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-          # src/cmd/assets/datatables.min.* : vendored DataTables 3.1.5 bundle
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66d7c060` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a5a597ed` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

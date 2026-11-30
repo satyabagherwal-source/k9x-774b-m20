@@ -14560,3 +14560,5 @@ Every entry in this ledger must capture:
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `674d59a4` | Multi-dimensional audit evidence | 2026-11-30T04:36:21.500Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `9a791076` | Multi-dimensional audit evidence | 2026-11-30T04:36:24.661Z |
 | `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-11-30T04:47:20.443Z |
+| `learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-11-30T04:56:21.429Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `00998d00` | Multi-dimensional audit evidence | 2026-11-30T04:56:37.754Z |

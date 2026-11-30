@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T04:47:20.456Z",
+  "last_updated": "2026-11-30T04:56:37.763Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -530,14 +530,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-ista-daslab-qwen3-8-27b-gsq-rco-gguf",
-      "content_hash": "2da64f18f7ba7626d8a4a26c22f477fedc691b068969b523be60b88a08759d04",
-      "verified_at": "2026-11-26T13:35:51.612Z",
+      "content_hash": "acaa2da7db8a9ab431b58d63501f8f3a746e131b6806111ae5d6a028ec262c14",
+      "verified_at": "2026-11-30T04:56:21.437Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T13:35:51.612Z"
+      "last_updated": "2026-11-30T04:56:21.437Z"
     },
     "orcarouter/OrcaSAQ-2-27B": {
       "repository": "orcarouter/OrcaSAQ-2-27B",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
-      "verified_at": "2026-11-30T04:16:56.653Z",
+      "content_hash": "1e2450e5cc054d9aee3b417a64e9c092ad80258373e900c6de1ee0199005d47f",
+      "verified_at": "2026-11-30T04:56:37.762Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:16:56.653Z"
+      "last_updated": "2026-11-30T04:56:37.762Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",

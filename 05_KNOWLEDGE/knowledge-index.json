@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T04:47:36.526Z",
+  "last_updated": "2026-11-30T04:56:44.850Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27779,
+  "total_items": 27782,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "66d7c060",
-      "content_hash": "035498346be9759b952a2be922ecd6f4aaeb0808665563576929975e1ef86c3d",
+      "source_version": "00998d00",
+      "content_hash": "9de05d0dfb5332b455e7a37c78a5df591d5dd281a661a78324c04d7b7feed811",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:16:57.296Z"
+      "persisted_at": "2026-11-30T04:56:38.435Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a46f6c4461d96812a402de083963a2d2bb676620ff877067764c550a6c9b8a",
+      "content_hash": "454f4d5814cea6d343fc5eeed1907d7aa4c723a994c5650a631320ab95ad85ee",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:17:02.655Z"
+      "persisted_at": "2026-11-30T04:56:43.420Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -113110,9 +113110,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "50cb585c9da624daf86d9a0457e56b487c70ba0dc62d4129c614690a5a03be06",
+      "content_hash": "00cdbfcb9170cde5bcc30f54e20ebe9b16ba6a138351168c554ec16f55101856",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:35:51.825Z"
+      "persisted_at": "2026-11-30T04:56:21.675Z"
     },
     "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099": {
       "item_id": "candidate_directive-swift-core-drop-theme-from-a-v1-0-createsurface-in-relaxed-mode-4099",
@@ -113194,9 +113194,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "8611da0ee69c522ffcf76248079ce9c6980daa0dee551ec2e488e29318958df8",
+      "content_hash": "55e573a3f61a432c9aaa180f151589e78d7796cdba4597255e156d25cf3600fd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T13:36:12.348Z"
+      "persisted_at": "2026-11-30T04:56:41.595Z"
     },
     "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-a2ui-project-a2ui-learnings-core-invariants",
@@ -221029,8 +221029,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "66d7c060",
-      "content_hash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
+      "source_version": "00998d00",
+      "content_hash": "1e2450e5cc054d9aee3b417a64e9c092ad80258373e900c6de1ee0199005d47f",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221348,6 +221348,11 @@
           "number": 11326,
           "title": "deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11329,
+          "title": "show the raw field in the index error; note Geonames label drift",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221355,7 +221360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:16:56.401Z",
+      "verified_at": "2026-11-30T04:56:37.461Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222572,10 +222577,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "66d7c060",
-      "content_hash": "55789f7a10c6008c3a03929d359fee56b6a53785ea2cab8067f62bdec27db5c9",
+      "source_version": "00998d00",
+      "content_hash": "5986204f0ad2de2bc62fa86ed6f8f50072706fd9156406559b7c398694d6246c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T04:16:57.103Z"
+      "persisted_at": "2026-11-30T04:56:38.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -222645,9 +222650,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7b68946310f5ece24314a0bc703601085cae9252b77be61f6beb7115480ab66",
+      "content_hash": "10e713c727f4cfd1d9c52d86d85197af6f06e4e18814d707dbb32862ffe5a7ac",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T04:17:02.453Z"
+      "persisted_at": "2026-11-30T04:56:43.198Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -240846,9 +240851,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "85fccaad7e9efb969f45621564ba4e35a9d21bbc4be57234f6598202d78c0ac6",
+      "content_hash": "20e9b9a1966b83ae8aaf7c136598d373ff4790a0d6fc4b602576c524f0e7f167",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T04:47:36.526Z"
+      "persisted_at": "2026-11-30T04:56:44.850Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -290462,7 +290467,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "2da64f18f7ba7626d8a4a26c22f477fedc691b068969b523be60b88a08759d04",
+      "content_hash": "acaa2da7db8a9ab431b58d63501f8f3a746e131b6806111ae5d6a028ec262c14",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -290471,7 +290476,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:35:51.338Z",
+      "verified_at": "2026-11-30T04:56:21.128Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -382502,6 +382507,44 @@
       "content_hash": "707c8c2ef8f6781c952dd2d217c4b339b99032325d3cbaabfe51337b190fc297",
       "domain_letter": "F",
       "persisted_at": "2026-11-30T04:36:31.322Z"
+    },
+    "rule-11329": {
+      "learning_id": "rule-11329",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11329,
+      "title": "show the raw field in the index error; note Geonames label drift",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "00998d00",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T04:56:37.461Z"
+    },
+    "candidate_directive-show-the-raw-field-in-the-index-error-note-geonames-label-drift": {
+      "item_id": "candidate_directive-show-the-raw-field-in-the-index-error-note-geonames-label-drift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-PX1A-show-the-raw-field-in-the-index-error-note-geonames-label-drift.md",
+      "title": "show the raw field in the index error; note Geonames label drift",
+      "repository": "dathere/qsv",
+      "source_version": "00998d00",
+      "content_hash": "acbd0cd4fed0b3f7e76abd15fd5c51977fdeb6780f30cacb5a63a3fd4fbcea40",
+      "domain_letter": "M",
+      "persisted_at": "2026-11-30T04:56:38.018Z"
+    },
+    "candidate_directive-timebucketp-show-the-raw-field-in-the-index-error-note-geonames-label-drift": {
+      "item_id": "candidate_directive-timebucketp-show-the-raw-field-in-the-index-error-note-geonames-label-drift",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0V6-timebucketp-show-the-raw-field-in-the-index-error-note-geonames-label-drift.md",
+      "title": "timebucketp): show the raw field in the index error; note Geonames label drift",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2a74ab901a5414b9e0942a6109116cca2223b3e80b97101a6dfdc7963f513e4d",
+      "domain_letter": "M",
+      "persisted_at": "2026-11-30T04:56:42.981Z"
     }
   },
   "ai-builder-brain": {
