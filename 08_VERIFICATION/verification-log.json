@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-T4NW",
-    "timestamp": "2026-11-29T04:43:27.836Z",
-    "repository": "LiquidAI/d1-2B",
-    "learningId": "learn-huggingface-liquidai-d1-2b",
-    "contentHash": "27d569f9693427835331386af3f34ab881a4f86d7f497e13fd0249d4a1ee730b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-T9ZC",
-    "timestamp": "2026-11-29T04:43:34.728Z",
-    "repository": "aws-amplify/amplify-js",
-    "learningId": "learn-github-aws-amplify-amplify-js",
-    "contentHash": "c59fe693700c9fa9abc06946e0d2b705a16bfbf379fd186d19ba0db00d7a3c16",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-TCT8",
-    "timestamp": "2026-11-29T04:43:38.396Z",
-    "repository": "meshery/meshery",
-    "learningId": "learn-github-meshery-meshery",
-    "contentHash": "86f3f3bb3e135ffa6529d038109425129d5137177b25cf62e9209f674a2867bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-THDJ",
-    "timestamp": "2026-11-29T04:43:44.311Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "0233c38eba796a07a39ed5d038d118c6af3d9fcb91ecbf2ae753ca4d0345ff78",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-4WWW",
     "timestamp": "2026-11-29T04:52:37.664Z",
     "repository": "SulphurAI/Sulphur-3",
@@ -7490,6 +7430,66 @@
     "repository": "VectifyAI/PageIndex",
     "learningId": "learn-github-vectifyai-pageindex",
     "contentHash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-J57P",
+    "timestamp": "2026-11-30T22:35:07.429Z",
+    "repository": "facebook/sam3",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-JBUG",
+    "timestamp": "2026-11-30T22:35:16.024Z",
+    "repository": "msasikanth/twine",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "01e4bed05b95611bbe78343d8dbc49c7911930476e3e2314203ff75ff5924f6f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-JBYK",
+    "timestamp": "2026-11-30T22:35:16.172Z",
+    "repository": "biomejs/biome",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-JGOZ",
+    "timestamp": "2026-11-30T22:35:22.307Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

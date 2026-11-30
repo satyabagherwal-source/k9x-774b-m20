@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T22:25:41.779Z",
-    "lastVerified": "2026-11-30T22:25:41.779Z",
+    "lastChecked": "2026-11-30T22:35:25.652Z",
+    "lastVerified": "2026-11-30T22:35:25.652Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,8 +103,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T21:54:52.548Z",
-    "lastVerified": "2026-11-30T21:54:52.548Z",
+    "lastChecked": "2026-11-30T22:35:19.374Z",
+    "lastVerified": "2026-11-30T22:35:19.374Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -569,9 +569,9 @@
   "qdrant-qdrant": {
     "name": "qdrant",
     "officialUrl": "https://github.com/qdrant/qdrant",
-    "lastChecked": "2026-11-30T01:48:42.132Z",
+    "lastChecked": "2026-11-30T22:35:17.114Z",
     "revisionIdentifier": "23065a0b",
-    "lastVerified": "2026-11-30T01:48:42.132Z"
+    "lastVerified": "2026-11-30T22:35:17.114Z"
   },
   "automattic-harper": {
     "name": "harper",
@@ -946,14 +946,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T17:56:14.462Z",
-    "lastVerified": "2026-11-30T17:56:14.462Z",
+    "lastChecked": "2026-11-30T22:35:21.204Z",
+    "lastVerified": "2026-11-30T22:35:21.204Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
+    "contentHash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -1091,9 +1091,9 @@
   "zeromicro-go-zero": {
     "name": "go-zero",
     "officialUrl": "https://github.com/zeromicro/go-zero",
-    "lastChecked": "2026-11-30T03:09:58.741Z",
+    "lastChecked": "2026-11-30T22:35:11.732Z",
     "revisionIdentifier": "d239f15d",
-    "lastVerified": "2026-11-30T03:09:58.741Z"
+    "lastVerified": "2026-11-30T22:35:11.732Z"
   },
   "cryfs-cryfs": {
     "name": "cryfs",
@@ -6885,5 +6885,56 @@
     "lastChecked": "2026-11-30T22:25:24.668Z",
     "revisionIdentifier": "4af02006",
     "lastVerified": "2026-11-30T22:25:24.668Z"
+  },
+  "biomejs-biome": {
+    "name": "biomejs/biome",
+    "officialUrl": "https://github.com/biomejs/biome",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T22:35:14.943Z",
+    "lastVerified": "2026-11-30T22:35:14.943Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-biomejs-biome",
+    "contentHash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-facebook-sam3": {
+    "name": "facebook/sam3",
+    "officialUrl": "https://huggingface.co/facebook/sam3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:35:06.678Z",
+    "lastVerified": "2026-11-30T22:35:06.678Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebook-sam3",
+    "contentHash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "msasikanth-twine": {
+    "name": "msasikanth/twine",
+    "officialUrl": "https://github.com/msasikanth/twine",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-11-30T22:35:14.844Z",
+    "lastVerified": "2026-11-30T22:35:14.844Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-msasikanth-twine",
+    "contentHash": "01e4bed05b95611bbe78343d8dbc49c7911930476e3e2314203ff75ff5924f6f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

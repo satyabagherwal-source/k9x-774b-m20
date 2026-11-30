@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T22:25:38.152Z",
+  "last_updated": "2026-11-30T22:35:22.318Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1909,14 +1909,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-facebook-sam3",
-      "content_hash": "1d7d1c266379c89a95754fcfcd58e8f9aa4868a9d8335f8eac5fd1e478aa02ea",
-      "verified_at": "2026-11-27T06:06:00.721Z",
+      "content_hash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
+      "verified_at": "2026-11-30T22:35:07.440Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T06:06:00.721Z"
+      "last_updated": "2026-11-30T22:35:07.440Z"
     },
     "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF": {
       "repository": "AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
-      "verified_at": "2026-11-30T17:56:15.624Z",
+      "content_hash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
+      "verified_at": "2026-11-30T22:35:22.317Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T17:56:15.624Z"
+      "last_updated": "2026-11-30T22:35:22.317Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -11511,14 +11511,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-biomejs-biome",
-      "content_hash": "a16413fb1ded401616b8092ad7b3755ad3f744e43c93813ccb06c0b1b615a022",
-      "verified_at": "2026-11-29T17:09:32.676Z",
+      "content_hash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
+      "verified_at": "2026-11-30T22:35:16.183Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T17:09:32.676Z"
+      "last_updated": "2026-11-30T22:35:16.183Z"
     },
     "msasikanth/twine": {
       "repository": "msasikanth/twine",
@@ -11526,14 +11526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-msasikanth-twine",
-      "content_hash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
-      "verified_at": "2026-11-29T23:00:48.620Z",
+      "content_hash": "01e4bed05b95611bbe78343d8dbc49c7911930476e3e2314203ff75ff5924f6f",
+      "verified_at": "2026-11-30T22:35:16.076Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:00:48.620Z"
+      "last_updated": "2026-11-30T22:35:16.076Z"
     },
     "facebook/folly": {
       "repository": "facebook/folly",

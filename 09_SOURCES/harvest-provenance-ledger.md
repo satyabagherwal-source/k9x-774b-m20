@@ -14814,3 +14814,7 @@ Every entry in this ledger must capture:
 | `learn-github-codewhale-hq-codewhale` | `https://github.com/codewhale-hq/Codewhale` | `616b6f54` | Multi-dimensional audit evidence | 2026-11-30T22:25:25.574Z |
 | `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `8024cc88` | Multi-dimensional audit evidence | 2026-11-30T22:25:36.485Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `40aaee01` | Multi-dimensional audit evidence | 2026-11-30T22:25:38.143Z |
+| `learn-huggingface-facebook-sam3` | `https://huggingface.co/facebook/sam3` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-30T22:35:07.433Z |
+| `learn-github-msasikanth-twine` | `https://github.com/msasikanth/twine` | `80b597aa` | Multi-dimensional audit evidence | 2026-11-30T22:35:16.065Z |
+| `learn-github-biomejs-biome` | `https://github.com/biomejs/biome` | `32ada578` | Multi-dimensional audit evidence | 2026-11-30T22:35:16.176Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `83304ade` | Multi-dimensional audit evidence | 2026-11-30T22:35:22.310Z |

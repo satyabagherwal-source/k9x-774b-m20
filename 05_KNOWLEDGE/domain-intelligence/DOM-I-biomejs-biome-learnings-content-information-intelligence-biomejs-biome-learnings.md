@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-23T22:56:25.039Z",
+  "timestamp": "2026-11-30T22:35:26.440Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-biomejs-biome-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [biomejs-biome-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-23T22:56:25.039Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T22:35:26.440Z`  
 > **Learning ID**: `LEARN-EVO-biomejs-biome-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 67%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from biomejs-biome-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source**: github ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
-> **Source Version**: `d965df8d`  
+> **Source Version**: `32ada578`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T22:56:17.745Z  
+> **Timestamp**: 2026-11-30T22:35:14.947Z  
 > **Learning ID**: `learn-github-biomejs-biome`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T22:56:17.740Z  
+> **Harvest Timestamp**: 2026-11-30T22:35:14.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26183 stars
+- **Stars / Engagement**: 26275 stars
 
 ---
 
@@ -969,14 +969,14 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13388** (2026-11-23): **chore: update rule metadata**
-  *Symptoms*: ## Summary decisions made by me, applied by clanker  implemented by GPT-6.2-Sol  ## Test Plan green ci  ## Docs
+- **Issue #13571** (2026-11-30): **fix(core): index projects inside scanner-ignored directories**
+  *Symptoms*: ## Summary This makes it so ancestors of the project root don't make the scanner ignore the entire project.  fixes #13511  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
   **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13388?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  The chang
-  > <!-- __CODSPEED_PERFORMANCE_REPORT_COMMENT__ --> ## Merging this PR will regress 1 benchmark  <details> <summary><b>1 warning</b></summary>  > :warning: **1 benchmark is dominated by system calls** > > System calls cannot be simulated consistently and are left out of the measure. The reported value understates the real cost. Switch to the Walltime instrument to measure them. > > [Learn more about system calls](https://codspeed.io/docs/instruments/cpu?utm_source=github&utm_medium=comment-v2&utm_content=significant_sys_time#system-calls) > > [See affected benchmarks](https://app.codspeed.io/biomejs/biome/branches/dyc3%2Fupdate-unsupported-rules-2-rules-thr_uzdpz27rqg?q=has%3Asignificant_sys_time&utm_source=github&utm_medium=comment-v2&utm_content=affected_benchmarks)  </details>   `⚡ 4` improved benchmarks   `❌ 1` regressed benchmark   `✅ 293` untouched benchmarks   `⏩ 164` skipped benchmarks[^skipped]     > [!WARNING] > Please fix the performance issues or [acknowledge them on CodSpeed]
+  > ### 🦋 Changeset detected  Latest commit: ea8e96fecac9347a88cf7cd71280decbe30f1f17  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13571?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  The scann
 
-- **Issue #13385** (2026-11-23): **fix(useNumberNamespace): skip safe fix when Number is shadowed**
-  *Symptoms*: Closes #13380  ## Why The safe fix rewrites bare `NaN`/`Infinity`/`parseInt`/`parseFloat` to `Number.*`. When `Number` resolves to a local binding (for example a function parameter), the new reference binds to the local and working code throws `TypeError` at runtime.  ## What changed - `run()` in `use_number_namespace.rs` now walks the scope ancestors of a bare-identifier match and bails out when any scope binds `Number`. - Member accesses on known globals (`globalThis.NaN` -> `globalThis.Number.NaN`) insert `Number` as a member name, so shadowing cannot affect them and they stay reported. - Specs: `valid.js` gains parameter, outer-scope, and block-scope shadowing cases; `invalid.js` gains a shadowed-`Number` `globalThis.NaN` case that must still fix.  ## Scope Single rule, bare-identifier path only. No config or option changes.  ## Blast Radius Low. Previously reported diagnostics under a shadowed `Number` go silent; all other inputs behave as before (803 style specs pass).  ## Verification - New spec cases failed before the fix (diagnostics on shadowed `Number`) and pass after. - `cargo test -p biome_js_analyze --test spec_tests specs::style::`: 803 passed, 0 failed. - `cargo clippy -p biome_js_analyze --all-targets`: clean. `cargo fmt`: clean.
+- **Issue #13565** (2026-11-30): **fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup**
+  *Symptoms*: ## Summary  The `useNamedCaptureGroup` rule was incorrectly reporting escaped parentheses in RegExp strings as unnamed capture groups.  This PR fixes the issue by decoding escape sequences before checking for capture groups.  Closes #13546.  Added a patch changeset for this fix.  ## Test Plan  - Added regression tests for escaped parentheses, template literals and legacy octal escapes. - Verified that escaped parentheses no longer trigger false positives. - Ran the analyzer specification tests, with 5,467 tests passing. - Ran formatting checks.  ## Docs  No documentation changes are needed since this fixes an existing rule without introducing any new options.  ## AI Assistance  AI assistance was used testing
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -993,913 +993,510 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `70d61546` (2026-11-22)
-**Commit Message**: fix(format/html/svelte): keep `{#if}`, `{#each}` and other Svelte blocks touching their siblings (#13375)
+### Incident Patch 1: `e2fff808` (2026-11-30)
+**Commit Message**: fix(markdown): keep whitespace-only lines in list code blocks (#13499)
 
-**File**: `.changeset/fix-svelte-blocks-touching-siblings.md` (added, +17/-0)
-```diff
-@@ -0,0 +1,17 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed the HTML formatter adding a line break between a Svelte block (`{#if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`) or tag (`{@const}`, `{let}`, `{@debug}`) and a sibling that touches it in the source. Svelte keeps that line break as a text node, so the page rendered a space that wasn't in the source.
-+
-+```diff
-+ <p>
-+-	Total:
-+-	{#each items as item}
-++	Total:{#each items as item}
-+ 		<b>{item}</b>
-+-	{/each}
-+-	.
-++	{/each}.
-+ </p>
-+```
-```
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/biome_html_formatter/src/utils/metadata.rs` (modified, +19/-11)
-```diff
-@@ -960,21 +960,29 @@ pub(crate) fn get_element_css_display(element: &AnyHtmlElement) -> CssDisplay {
-     // Check for Svelte blocks and classify them appropriately
-     if let Some(svelte_block) = element.clone().as_svelte_block() {
-         return match svelte_block {
--            // {@html ...} and {@render ...} are "tag" expressions that inject content inline
--            // They should be treated as inline elements for whitespace sensitivity purposes
--            AnySvelteBlock::SvelteHtmlBlock(_) | AnySvelteBlock::SvelteRenderBlock(_) => {
--                CssDisplay::Inline
--            }
--            // Control flow blocks ({#if}, {#each}, etc.) and other constructs are block-level
-+            // Svelte keeps the whitespace between a tag or a block and its siblings as a text
-+            // node, so line breaks around them render as a space, like around an inline element:
-+            //
-+            // ```svelte
-+            // <p>Total:{#each items as item}<b>{item}</b>{/each}.</p>
-+            // ```
-+            //
-+            // `{@html ...}`, `{@render ...}`, `{@const ...}`, `{let ...}` and `{@debug ...}` are
-+            // tags without children.
-+            AnySvelteBlock::SvelteHtmlBlock(_)
-+            | AnySvelteBlock::SvelteRenderBlock(_)
-+            | AnySvelteBlock::SvelteConstBlock(_)
-+            | AnySvelteBlock::SvelteDeclarationBlock(_)
-+            | AnySvelteBlock::SvelteDebugBlock(_) => CssDisplay::Inline,
-+            // Svelte trims the whitespace at the start and end of a block's children, so a
-+            // block is whitespace-sensitive on the outside but not on the inside, like an
-+            // inline-block element.
-             AnySvelteBlock::SvelteIfBlock(_)
-             | AnySvelteBlock::SvelteEachBlock(_)
-             | AnySvelteBlock::SvelteAwaitBlock(_)
-             | AnySvelteBlock::SvelteKeyBlock(_)
--            | AnySvelteBlock::SvelteSnippetBlock(_)
--            | AnySvelteBlock::SvelteConstBlock(_)
--            | AnySvelteBlock::SvelteDeclarationBlock(_)
--            | AnySvelteBlock::SvelteDebugBlock(_)
--            | AnySvelteBlock::SvelteBogusBlock(_) => CssDisplay::Block,
-+            | AnySvelteBlock::SvelteSnippetBlock(_) => CssDisplay::InlineBlock,
-+            AnySvelteBlock::SvelteBogusBlock(_) => CssDisplay::Block,
-         };
-     }
- 
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/html/svelte/comments/comment-after-block-delimiter.svelte.snap` (modified, +1/-2)
-```diff
-@@ -55,8 +55,7 @@ info: svelte/comments/comment-after-block-delimiter.svelte
- 	<!-- before expression -->{g}
- {/if}
- {#if h}
--	<!-- before block -->
--	{#if i}
-+	<!-- before block -->{#if i}
- 		<i>x</i>
- 	{/if}
- {/if}
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/html/svelte/comments/comment-before-closing-block.svelte.snap` (modified, +1/-2)
-```diff
-@@ -135,8 +135,7 @@ info: svelte/comments/comment-before-closing-block.svelte
- 	{#if a}
- 		{#if b}
- 			<span>b</span>
--		{/if}
--		<!-- after nested block -->
-+		{/if}<!-- after nested block -->
- 	{/if}
- </div>
- 
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/html/svelte/debug.svelte.snap` (modified, +1/-2)
-```diff
-@@ -23,7 +23,6 @@ info: svelte/debug.svelte
- 
- {@debug foo}
- 
--{@debug foo, bar}
--{@debug foo, bar, baz}
-+{@debug foo, bar}{@debug foo, bar, baz}
- 
- ```
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/html/svelte/whitespace/touching-blocks.svelte` (added, +26/-0)
-```diff
-@@ -0,0 +1,26 @@
-+<p>{#if a}<span>one</span>{/if}{#if b}<span>two</span>{/if}</p>
-+
-+<div><strong>{name}</strong>{#if best}<span class="tag">best</span>{/if}<p>{title}</p></div>
-+
-+<div><Chart {labels} />{#if empty}<p>Nothing to show.</p>{/if}</div>
-+
-+<p>Total:{#each items as item}<b>{item}</b>{/each}.</p>
-+
-+<p><i>a</i>{#key k}<b>b</b>{/key}<i>c</i>{#await p}<b>wait</b>{:then v}<b>{v}</b>{/await}<i>d</i></p>
-+
-+<p><i>a</i>{#snippet s()}<b>b</b>{/snippet}<i>c</i></p>
-+
-+<p><i>a</i>{@debug a}<i>b</i></p>
-+
-+{#if x}<i>a</i>{@const q = 1}<i>b</i>{/if}
-+
-+<p>
-+	{#if a}
-+		<span>one</span>
-+	{/if}
-+	{#if b}
-+		<span>two</span>
-+	{/if}
-+</p>
-+
-+<div><div>block</div>{#if x}<div>block</div>{/if}</div>
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/html/svelte/whitespace/touching-blocks.svelte.snap` (added, +107/-0)
-```diff
-@@ -0,0 +1,107 @@
-+---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: svelte/whitespace/touching-blocks.svelte
-+---
-+
-+# Input
-+
-+```svelte
-+<p>{#if a}<span>one</span>{/if}{#if b}<span>two</span>{/if}</p>
-+
-+<div><strong>{name}</strong>{#if best}<span class="tag">best</span>{/if}<p>{title}</p></div>
-+
-+<div><Chart {labels} />{#if empty}<p>Nothing to show.</p>{/if}</div>
-+
-+<p>Total:{#each items as item}<b>{item}</b>{/each}.</p>
-+
-+<p><i>a</i>{#key k}<b>b</b>{/key}<i>c</i>{#await p}<b>wait</b>{:then v}<b>{v}</b>{/await}<i>d</i></p>
-+
-+<p><i>a</i>{#snippet s()}<b>b</b>{/snippet}<i>c</i></p>
-+
-+<p><i>a</i>{@debug a}<i>b</i></p>
-+
-+{#if x}<i>a</i>{@const q = 1}<i>b</i>{/if}
-+
-+<p>
-+	{#if a}
-+		<span>one</span>
-+	{/if}
-+	{#if b}
-+		<span>two</span>
-+	{/if}
-+</p>
-+
-+<div><div>block</div>{#if x}<div>block</div>{/if}</div>
-+
-+```
-+
-+
-+# Formatted
-+
-+```svelte
-+<p>
-+	{#if a}
-+		<span>one</span>
-+	{/if}{#if b}
-+		<span>two</span>
-+	{/if}
-+</p>
-+
-+<div>
-+	<strong>{name}</strong>{#if best}
-+		<span class="tag">best</span>
-+	{/if}
-+	<p>{title}</p>
-+</div>
-+
-+<div>
-+	<Chart {labels} />{#if empty}
-+		<p>Nothing to show.</p>
-+	{/if}
-+</div>
-+
-+<p>
-+	Total:{#each items as item}
-+		<b>{item}</b>
-+	{/each}.
-+</p>
-+
-+<p>
-+	<i>a</i>{#key k}
-+		<b>b</b>
-+	{/key}<i>c</i>{#await p}
-+		<b>wait</b>
-+	{:then v}
-+		<b>{v}</b>
-+	{/await}<i>d</i>
-+</p>
-+
-+<p>
-+	<i>a</i>{#snippet s()}
-+		<b>b</b>
-+	{/snippet}<i>c</i>
-+</p>
-+
-+<p><i>a</i>{@debug a}<i>b</i></p>
-+
-+{#if x}
-+	<i>a</i>{@const q = 1}<i>b</i>
-+{/if}
-+
-+<p>
-+	{#if a}
-+		<span>one</span>
-+	{/if}
-+	{#if b}
-+		<span>two</span>
-+	{/if}
-+</p>
-+
-+<div>
-+	<div>block</div>
-+	{#if x}
-+		<div>block</div>
-+	{/if}
-+</div>
-+
-+```
-```
-
-**File**: `crates/biome_html_formatter/tests/specs/svelte-plugin/printer/if-block-without-whitespace.svelte.snap` (modified, +5/-9)
-```diff
-@@ -18,14 +18,12 @@ info: printer/if-block-without-whitespace.svelte
- ```diff
- --- Prettier
- +++ Biome
--@@ -1,3 +1,9 @@
-+@@ -1,3 +1,7 @@
-  {#each items as item}
- -    <b>{item.name}</b>{#if item.isNew}*{/if}{#if item.isUpdated}!{/if}
--+    <b>{item.name}</b>
--+    {#if item.isNew}
-++    <b>{item.name}</b>{#if item.isNew}
- +        *
--+    {/if}
--+    {#if item.isUpdated}
-++    {/if}{#if item.isUpdated}
- +        !
- +    {/if}
-  {/each}
-@@ -35,11 +33,9 @@ info: printer/if-block-without-whitespace.svelte
- 
- ```svelte
- {#each items as item}
--    <b>{item.name}</b>
--    {#if item.isNew}
-+    <b>{item.name}</b>{#if item.isNew}
-         *
--    {/if}
--    {#if item.isUpdated}
-+    {/if}{#if item.isUpdated}
-         !
-     {/if}
- {/each}
-```
-
----
-
-### Incident Patch 2: `4dc698a1` (2026-11-23)
-**Commit Message**: fix(glob): support negative numbers in editorconfig numeric ranges (#12937)
-
-**File**: `.changeset/quiet-ranges-count.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed `.editorconfig` section globs that have a negative number in a numeric range. `[{-3..3}]` now matches the files named `-3` to `3`, instead of only a file named `{-3..3}`.
-```
-
-**File**: `crates/biome_cli/tests/cases/editorconfig.rs` (modified, +60/-0)
-```diff
-@@ -901,3 +901,63 @@ indent_size = 2
-         result,
-     ));
- }
-+
-+#[test]
-+fn should_apply_section_with_negative_numeric_range() {
-+    let fs = MemoryFileSystem::default();
-+    let mut console = BufferConsole::default();
-+
-+    let editorconfig = Utf8Path::new(".editorconfig");
-+    fs.insert(
-+        editorconfig.into(),
-+        r#"
-+root = true
-+
-+[*]
-+indent_style = space
-+indent_size = 4
-+
-+[file{-1..1}.js]
-+indent_size = 2
-+"#,
-+    );
-+
-+    let contents = r#"function setName(name) {
-+ currentName = name;
-+}
-+"#;
-+    // Inside the range: formatted with `indent_size = 2`
-+    let negative_file = Utf8Path::new("file-1.js");
-+    fs.insert(negative_file.into(), contents);
-+    let zero_file = Utf8Path::new("file0.js");
-+    fs.insert(zero_file.into(), contents);
-+    // Outside the range: formatted with `indent_size = 4`
-+    let outside_file = Utf8Path::new("file2.js");
-+    fs.insert(outside_file.into(), contents);
-+
-+    let (fs, result) = run_cli(
-+        fs,
-+        &mut console,
-+        Args::from(
-+            [
-+                "format",
-+                "--write",
-+                "--use-editorconfig=true",
-+                negative_file.as_str(),
-+                zero_file.as_str(),
-+                outside_file.as_str(),
-+            ]
-+            .as_slice(),
-+        ),
-+    );
-+
-+    assert!(result.is_ok(), "run_cli returned {result:?}");
-+
-+    assert_cli_snapshot(SnapshotPayload::new(
-+        module_path!(),
-+        "should_apply_section_with_negative_numeric_range",
-+        fs,
-+        console,
-+        result,
-+    ));
-+}
-```
-
-**File**: `crates/biome_cli/tests/snapshots/main_cases_editorconfig/should_apply_section_with_negative_numeric_range.snap` (added, +57/-0)
-```diff
-@@ -0,0 +1,57 @@
-+---
-+source: crates/biome_cli/tests/snap_test.rs
-+expression: redactor(content)
-+---
-+## Command
-+
-+```shell
-+biome format --write --use-editorconfig=true file-1.js file0.js file2.js
-+```
-+
-+## `.editorconfig`
-+
-+```editorconfig
-+
-+root = true
-+
-+[*]
-+indent_style = space
-+indent_size = 4
-+
-+[file{-1..1}.js]
-+indent_size = 2
-+
-+```
-+
-+## `file-1.js`
-+
-+```js
-+function setName(name) {
-+  currentName = name;
-+}
-+
-+```
-+
-+## `file0.js`
-+
-+```js
-+function setName(name) {
-+  currentName = name;
-+}
-+
-+```
-+
-+## `file2.js`
-+
-+```js
-+function setName(name) {
-+    currentName = name;
-+}
-+
-+```
-+
-+# Emitted Messages
-+
-+```block
-+Formatted 3 files in <TIME>. Fixed 3 files.
-+```
-```
-
-**File**: `crates/biome_glob/src/editorconfig.rs` (modified, +17/-1)
-```diff
-@@ -223,7 +223,7 @@ fn convert_glob(mut pattern: String) -> Result<String, EditorconfigGlobError> {
-         },
-         ConvertNumericRange {
-             indexes: std::ops::Range<usize>,
--            range: std::ops::Range<usize>,
-+            range: std::ops::Range<isize>,
-         },
-     }
-     // As in the reference implementation, a single unmatched brace makes every brace literal.
-@@ -468,6 +468,13 @@ mod tests {
-         assert_eq!(convert_valid_glob("{10..12}"), "**/{10,11,12}");
-         assert_eq!(convert_valid_glob("{10..10}"), "**/{10}");
- 
-+        assert_eq!(convert_valid_glob("{-3..3}"), "**/{-3,-2,-1,0,1,2,3}");
-+        assert_eq!(convert_valid_glob("{-3..-1}"), "**/{-3,-2,-1}");
-+        assert_eq!(convert_valid_glob("{-1..+1}"), "**/{-1,0,1}");
-+        assert_eq!(convert_valid_glob("{-1..-1}"), "**/{-1}");
-+        assert!(super::convert_glob("{1..-1}".into()).is_err());
-+        assert!(super::convert_glob("{-1..-3}".into()).is_err());
-+
-         assert_eq!(convert_valid_glob(r"\{0..0}"), r"**/\{0..0\}");
-         assert_eq!(convert_valid_glob("{a..b}"), r"**/\{a..b\}");
- 
-@@ -672,6 +679,15 @@ mod tests {
-         assert!(!is_matching(&glob, "121"));
-         assert!(!is_matching(&glob, "060"));
- 
-+        // numeric brace range with a negative start
-+        glob = "{-3..3}".parse().unwrap();
-+        assert!(!is_matching(&glob, "-4"));
-+        assert!(is_matching(&glob, "-3"));
-+        assert!(is_matching(&glob, "0"));
-+        assert!(is_matching(&glob, "3"));
-+        assert!(!is_matching(&glob, "4"));
-+        assert!(!is_matching(&glob, "{-3..3}"));
-+
-         // alphabetical brace range: letters should not be considered for ranges
-         glob = "{aardvark..antelope}".parse().unwrap();
-         assert!(is_matching(&glob, "{aardvark..antelope}"));
-```
-
----
-
-### Incident Patch 3: `399f3a1e` (2026-11-23)
-**Commit Message**: fix(markdown_formatter): use indentWidth for list item content (#13372)
-
-**File**: `.changeset/fix-markdown-list-indent-width.md` (added, +16/-0)
+**File**: `.changeset/fix-markdown-list-code-whitespace-line.md` (added, +16/-0)
 ```diff
 @@ -0,0 +1,16 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13334](https://github.com/biomejs/biome/issues/13334): the Markdown formatter now uses `indentWidth` to indent the content of list items, as Prettier does with `tabWidth`. Some content keeps its current alignment, such as blockquotes, HTML blocks, and lists inside blockquotes.
++Fixed [#13466](https://github.com/biomejs/biome/issues/13466): the Markdown formatter no longer merges a whitespace-only line in a fenced code block inside a list item with the next line. The line is now printed as an empty line, and the next line keeps its indentation.
 +
-+With `indentWidth` set to `4`:
++````diff
++  1. Item:
 +
-+```diff
-+ - parent
-+
-+-  second paragraph
-+-  - child
-++    second paragraph
-++    - child
-+```
++     ```shell
++      echo a
++-        echo b
+++
+++     echo b
++     ```
++````
 ```
 
-**File**: `crates/biome_markdown_formatter/src/bullet_list.rs` (modified, +261/-18)
+**File**: `crates/biome_markdown_formatter/src/markdown/lists/inline_item_list.rs` (modified, +54/-9)
 ```diff
-@@ -1,25 +1,27 @@
--use crate::context::MarkdownFormatContext;
-+use crate::context::{MarkdownFormatContext, ProseWrap};
- use crate::markdown::auxiliary::continuation_indent::FormatMdContinuationIndentOptions;
- use crate::markdown::auxiliary::fenced_code_block::FormatMdFencedCodeBlockOptions;
- use crate::markdown::auxiliary::indent_code_block::FormatMdIndentCodeBlockOptions;
- use crate::markdown::auxiliary::list_marker_prefix::{
-     FormatMdListMarkerPrefixOptions, OrderedMarker, TargetMarker,
- };
- use crate::markdown::auxiliary::newline::FormatMdNewlineOptions;
--use crate::markdown::auxiliary::paragraph::FormatMdParagraphOptions;
-+use crate::markdown::auxiliary::paragraph::{FormatMdParagraph, FormatMdParagraphOptions};
- use crate::markdown::auxiliary::quote_prefix::FormatMdQuotePrefixOptions;
-+use crate::markdown::auxiliary::setext_header::setext_header_keeps_underline;
- use crate::markdown::lists::block_list::list_ends_with_line_break;
- use crate::quote::quote_line_prefix;
- use crate::shared::{TextContext, TextPrintMode};
--use crate::{AsFormat, MarkdownFormatter, prelude::format_suppressed_node};
-+use crate::words::is_block_marker_word;
-+use crate::{AsFormat, FormatNodeRule, MarkdownFormatter, prelude::format_suppressed_node};
- use biome_formatter::rowan::prelude::*;
--use biome_formatter::{Format, FormatResult, format_args, write};
-+use biome_formatter::{Format, FormatOptions, FormatResult, format_args, write};
- use biome_markdown_syntax::list_ext::{AnyListItem, ListMarker, OrderedListDelimiter};
- use biome_markdown_syntax::thematic_break_ext::MdThematicBreakMarker;
- use biome_markdown_syntax::{
--    AnyMdBlock, AnyMdCodeBlock, AnyMdInline, AnyMdLeafBlock, MarkdownLanguage, MdBlockList,
--    MdBullet, MdBulletFields, MdBulletList, MdBulletListItem, MdContinuationIndent,
--    MdIndentTokenList, MdOrderedListItem, MdQuote, MdQuotePrefix,
-+    AnyMdBlock, AnyMdCodeBlock, AnyMdContainerBlock, AnyMdInline, AnyMdLeafBlock, MarkdownLanguage,
-+    MdBlockList, MdBullet, MdBulletFields, MdBulletList, MdBulletListItem, MdContinuationIndent,
-+    MdIndentTokenList, MdOrderedListItem, MdParagraph, MdQuote, MdQuotePrefix,
- };
- use biome_rowan::{AstNode, AstNodeList, AstNodeListIterator, Direction, SyntaxError};
- use std::collections::VecDeque;
-@@ -290,7 +292,7 @@ fn should_keep_pre_marker(list: &MdBulletList) -> bool {
- }
+@@ -793,10 +793,33 @@ impl FormatMdInlineItemList {
+             match item {
+                 FencedCodeContentItem::NewlineRun {
+                     newlines,
++                    blank_line_items,
+                     is_leading,
+                 } => {
+                     let newline_count = newlines.len();
  
- impl ListBullet {
--    fn prefix_layout(&self) -> FormatResult<(FormatMdListMarkerPrefixOptions, usize)> {
-+    fn prefix_layout(&self) -> FormatResult<(FormatMdListMarkerPrefixOptions, ListPrefixWidth)> {
-         let MdBulletFields { content, prefix } = self.node.as_fields();
- 
-         let prefix = prefix?;
-@@ -353,22 +355,195 @@ impl ListBullet {
-                 keep_pre_marker,
-                 min_post_marker_len,
-             },
--            alignment,
-+            ListPrefixWidth {
-+                printed: alignment,
-+                single_space: pre_marker_width + marker_width + 1,
-+            },
-         ))
-     }
++                    for item in &blank_line_items {
++                        match item {
++                            AnyMdInline::MdIndentToken(indent) => {
++                                f.context()
++                                    .comments()
++                                    .mark_suppression_checked(indent.syntax());
++                                let char_token = indent.md_indent_char_token()?;
++                                write!(f, [format_removed(&char_token)])?;
++                            }
++                            AnyMdInline::MdTextual(text) => {
++                                write!(
++                                    f,
++                                    [text.format().with_options(FormatMdTextualOptions {
++                                        print_mode: TextPrintMode::Remove,
++                                        ..FormatMdTextualOptions::default()
++                                    })]
++                                )?;
++                            }
++                            _ => {}
++                        }
++                    }
 +
-+    /// Returns the spaces that indent the blocks after the bullet's first one
-+    /// past the list marker prefix, so that they start at the indent width.
-+    /// Prettier applies `tabWidth` the same way.
+                     for newline in &newlines {
+                         write!(
+                             f,
+@@ -1188,8 +1211,13 @@ enum FencedCodeContentItem {
+     /// A leading run is the newline sequence immediately after the opening
+     /// fence. Non-leading runs represent literal line breaks inside the code
+     /// content and must preserve their exact blank-line count.
 +    ///
-+    /// Returns an empty string when the bullet can't indent its blocks.
-+    fn block_indent(&self, prefix_width: ListPrefixWidth, f: &MarkdownFormatter) -> &'static str {
-+        // A fourth space would turn a block into an indented code block.
-+        const MAX_BLOCK_INDENT: &str = "   ";
-+
-+        // Without a space after the marker, the bullet's content starts on
-+        // the line after the marker and keeps its alignment.
-+        if prefix_width.printed < prefix_width.single_space {
-+            return "";
-+        }
-+        let width = usize::from(f.options().indent_width().value())
-+            .min(prefix_width.single_space + MAX_BLOCK_INDENT.len())
-+            .saturating_sub(prefix_width.printed);
-+        if width == 0 {
-+            return "";
-+        }
-+
-+        let is_quoted = self
-+            .node
-+            .syntax()
-+            .ancestors()
-+            .skip(1)
-+            .any(|ancestor| MdQuote::can_cast(ancestor.kind()));
-+        let content = self.node.content();
-+        // The blocks after an unmoved nested list would line up with the
-+        // content of its last item and become part of that item.
-+        let has_unmoved_list = content.iter().any(|block| {
-+            block.is_list()
-+                && (is_first_block(&content, &block)
-+                    || follows_quote(&block)
-+                    || !list_follows_indent_width(&block, f))
-+        });
-+        if is_quoted || has_unmoved_list {
-+            return "";
-+        }
-+
-+        &MAX_BLOCK_INDENT[..width]
-+    }
-+}
-+
-+/// The width of the list marker prefix of a bullet.
-+#[derive(Clone, Copy)]
-+struct ListPrefixWidth {
-+    /// The width of the prefix as it is printed. The bullet's first block
-+    /// starts at this column, relative to the start
-```
-
-**File**: `crates/biome_markdown_formatter/src/markdown/auxiliary/setext_header.rs` (modified, +9/-4)
-```diff
-@@ -17,10 +17,7 @@ impl FormatNodeRule<MdSetextHeader> for FormatMdSetextHeader {
++    /// Lines between the newlines that hold only list continuation indentation
++    /// and whitespace are blank lines of the run. `blank_line_items` holds
++    /// their nodes, which are removed from the printed code content.
+     NewlineRun {
+         newlines: Vec<MdTextual>,
++        blank_line_items: Vec<AnyMdInline>,
+         is_leading: bool,
+     },
+     /// A non-newline textual node from the fenced code content.
+@@ -1227,24 +1255,25 @@ impl FencedCodeContentIterator {
+             let is_leading = self.is_leading;
+             self.is_leading = false;
+             let mut newlines = vec![text];
++            let mut blank_line_items = Vec::new();
  
-         let underline_token = underline_token?;
+             loop {
+-                let next_is_newline = match self.items.peek() {
+-                    Some(AnyMdInline::MdTextual(next)) => next.is_newline().ok()?,
+-                    _ => false,
++                let whitespace_len = self.whitespace_prefix_len();
++                let Some(AnyMdInline::MdTextual(next)) = self.items.clone().nth(whitespace_len)
++                else {
++                    break;
+                 };
+-
+-                if !next_is_newline {
++                if !next.is_newline().ok()? {
+                     break;
+                 }
+-
+-                if let Some(AnyMdInline::MdTextual(next)) = self.items.next() {
+-                    newlines.push(next);
+-                }
++                blank_line_items.extend(self.items.by_ref().take(whitespace_len));
++                self.items.next();
++                newlines.push(next);
+             }
  
--        let prose_wrap = f.options().prose_wrap();
--        if prose_wrap == ProseWrap::Always
--            || prose_wrap == ProseWrap::Preserve && content.will_break()
--        {
-+        if setext_header_keeps_underline(node, f) {
-             write!(
-                 f,
-                 [
-@@ -61,3 +58,11 @@ impl FormatNodeRule<MdSetextHeader> for FormatMdSetextHeader {
+             Some(FencedCodeContentItem::NewlineRun {
+                 newlines,
++                blank_line_items,
+                 is_leading,
+             })
+         } else {
+@@ -1261,6 +1290,22 @@ impl FencedCodeContentIterator {
+             })
          }
      }
- }
 +
-+/// Whether `node` is printed with its underline. Otherwise, it is printed as
-+/// an ATX heading, such as `## Heading`.
-+pub(crate) fn setext_header_keeps_underline(node: &MdSetextHeader, f: &MarkdownFormatter) -> bool {
-+    let prose_wrap = f.options().prose_wrap();
-+    prose_wrap == ProseWrap::Always
-+        || prose_wrap == ProseWrap::Preserve && node.content().will_break()
-+}
-```
-
-**File**: `crates/biome_markdown_formatter/src/words.rs` (modified, +16/-11)
-```diff
-@@ -432,18 +432,8 @@ impl WordGroup {
-         let Some(ProseAtom::Word(word)) = self.atoms.first() else {
-             return false;
-         };
--        let text = word.text.text();
- 
--        if text.starts_with('>')
--            || matches!(text, "*" | "+" | "-")
--            || matches!(text, "#" | "##" | "###" | "####" | "#####" | "######")
--        {
--            return true;
--        }
--
--        text.strip_suffix(['.', ')']).is_some_and(|number| {
--            !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit())
--        })
-+        is_block_marker_word(word.text.text())
-     }
- 
-     fn first_significant_character(&self) -> Option<char> {
-@@ -502,6 +492,21 @@ impl WordGroup {
-     }
- }
- 
-+/// Whether `word` would start a blockquote, a list item, or a heading at the
-+/// start of a line.
-+pub(crate) fn is_block_marker_word(word: &str) -> bool {
-+    if word.starts_with('>')
-+        || matches!(word, "*" | "+" | "-")
-+        || matches!(word, "#" | "##" | "###" | "####" | "#####" | "######")
-+    {
-+        return true;
++    /// Returns the number of nodes at the start of the remaining content that
++    /// hold only list continuation indentation or whitespace, without a line
++    /// break.
++    fn whitespace_prefix_len(&self) -> usize {
++        self.items
++            .clone()
++            .take_while(|item| match item {
++                AnyMdInline::MdIndentToken(_) => true,
++                AnyMdInline::MdTextual(text) => {
++                    text.is_empty().unwrap_or(false) && !text.is_newline().unwrap_or(true)
++                }
++                _ => false,
++            })
++            .count()
 +    }
-+
-+    word.strip_suffix(['.', ')']).is_some_and(|number| {
-+        !number.is_empty() && number.bytes().all(|byte| byte.is_ascii_digit())
-+    })
-+}
-+
- /// An item in a flattened prose list.
- #[derive(Debug, Clone)]
- pub(crate) enum ProseItem {
+ }
+ 
+ impl Iterator for FencedCodeContentIterator {
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/indentWidth/eight/list_content.md` (added, +102/-0)
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/fenced_code_in_list_whitespace_only_line.md` (added, +23/-0)
 ```diff
-@@ -0,0 +1,102 @@
-+- parent
+@@ -0,0 +1,23 @@
++1. Item:
 +
-+  second paragraph
-+  - child
++   ```shell
++    echo a
++  
++    echo b
++   ```
 +
-+1. ordered
-+   - child
++- shorter than the list indent
 +
-+# Indented with the indent width already
-+
-+- parent
-+
-+     second paragraph
-+     - child
-+
-+          grandchild paragraph
-+
-+1. ordered
-+      - child
-+
-+# Indented with an indent width of 4
-+
-+- parent
-+
-+    second paragraph
-+    - child
-+
-+        grandchild paragraph
-+
-+1. ordered
-+    - child
-+
-+# Blocks after the first one
-+
-+- item
-+
-+  paragraph line one
-+  paragraph line two
-+
-+  ```js
-+  const a = 1;
-+
-+  function f() {}
++  ```
++  a
++ 
++  b
 +  ```
 +
-+  ## heading
++- wider than the list indent
 +
-+  | a | b |
-+  |---|---|
-+  | 1 | 2 |
-+
-+- [ ] task
-+  - [x] nested task
-+
-+    nested task paragraph
-+
-+# Markers of different widths
-+
-+9. nine
-+
-+   paragraph
-+
-+10. ten
-+
-+    paragraph
-+
-+Paragraph between lists.
-+
-+100. hundred
-+
-+     paragraph
-+
-+Paragraph between lists.
-+
-+10000. ten thousand
-+
-+       paragraph
-+
-+Paragraph between lists.
-+
-+1000000. one million
-+
-+         paragraph
-+
-+# Deep nesting
-+
-+1. one
-+   - two
-+     1. three
-+
-+        three paragraph
-+
-+     two paragraph
-+
-+   one paragraph
-+
-+# Tabs
-+
-+- item
-+
-+	paragraph
-+	- nested
++  ```
++  a
++     
++  b
++  ```
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/indentWidth/eight/list_content.md.snap` (added, +236/-0)
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/fenced_code_in_list_whitespace_only_line.md.snap` (added, +63/-0)
 ```diff
-@@ -0,0 +1,236 @@
+@@ -0,0 +1,63 @@
 +---
 +source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/indentWidth/eight/list_content.md
++info: markdown/fenced_code_in_list_whitespace_only_line.md
 +---
 +
 +# Input
 +
 +```md
-+- parent
++1. Item:
 +
-+  second paragraph
-+  - child
++   ```shell
++    echo a
++  
++    echo b
++   ```
 +
-+1. ordered
-+   - child
++- shorter than the list indent
 +
-+# Indented with the indent width already
-+
-+- parent
-+
-+     second paragraph
-+     - child
-+
-+          grandchild paragraph
-+
-+1. ordered
-+      - child
-+
-+# Indented with an indent width of 4
-+
-+- parent
-+
-+    second paragraph
-+    - child
-+
-+        grandchild paragraph
-+
-+1. ordered
-+    - child
-+
-+# Blocks after the first one
-+
-+- item
-+
-+  paragraph line one
-+  paragraph line two
-+
-+  ```js
-+  const a = 1;
-+
-+  function f() {}
++  ```
++  a
++ 
++  b
 +  ```
 +
-+  ## heading
++- wider than the list indent
 +
-+  | a | b |
-+  |---|---|
-+  | 1 | 2 |
++  ```
++  a
++     
++  b
++  ```
 +
-+- [ ] task
-+  - [x] nested task
++```
 +
-+    nested task paragraph
 +
-+# Markers of different widths
++# Formatted
 +
-+9. nine
++```md
++1. Item:
 +
-+   paragraph
++   ```shell
++    echo a
 +
-+10. ten
++    echo b
++   ```
 +
-+    paragraph
++- shorter than the list indent
 +
-+Paragraph between lists.
++  ```
++  a
 +
-+100. hundred
++  b
++  ```
 +
-+     paragraph
++- wider than the list indent
 +
-+Paragraph between lists.
++  ```
++  a
 +
-+10000. ten thousand
++  b
++  ```
 +
-+       paragraph
++```
+```
+
+**File**: `crates/biome_markdown_parser/src/syntax/fenced_code_block.rs` (modified, +5/-0)
+```diff
+@@ -461,6 +461,11 @@ fn prepare_next_code_content_token(
+         if at_closing_fence(p, is_tilde_fence, fence_len) {
+             return CodeContentTokenAction::Break;
+         }
++        // On a whitespace-only line the indentation runs into the newline,
++        // and the line after it starts with its own indentation.
++        if consume_code_newline(p) {
++            return CodeContentTokenAction::Skip;
++        }
+     }
+ 
+     // Prefix/indent consumption above can advance directly to EOF.
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.html` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++<ol>
++<li>
++<p>Item:</p>
++<pre><code class="language-shell"> echo a
 +
-+Paragraph between lists.
++ echo b
++</code></pre>
++</li>
++</ol>
++<ul>
++<li>
++<p>shorter than the list indent</p>
++<pre><code>a
 +
-+1000000. one million
++b
++</code></pre>
++</li>
++<li>
++<p>wider than the list indent</p>
++<pre><code>a
++   
++b
++</code></pre>
++</li>
++</ul>
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++1. Item:
 +
-+         paragraph
++   ```shell
++    echo a
++  
++    echo b
++   ```
 +
-+# Deep nesting
++- shorter than the list indent
 +
-+1. one
-+   - two
-+     1. three
++  ```
++  a
++ 
++  b
++  ```
 +
-+        three paragraph
++- wider than the list indent
 +
-+     two paragraph
++  ```
++  a
++     
++  b
++  ```
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.md.snap` (added, +453/-0)
+```diff
+@@ -0,0 +1,453 @@
++---
++source: crates/biome_markdown_parser/tests/spec_test.rs
++expression: snapshot
++---
 +
-+   one paragraph
++## Input
 +
-+# Tabs
++```
++1. Item:
 +
-+- item
++   ```shell
++    echo a
++  
++    echo b
++   ```
 +
-+	paragraph
-+	- nested
++- shorter than the list indent
++
++  ```
++  a
++ 
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++     
++  b
++  ```
++
++```
++
++
++## AST
++
++```
++MdRoot {
++    bom_token: missing (optional),
++    frontmatter: missing (optional),
++    value: MdBlockList [
++        MdOrderedListItem {
++            md_bullet_list: MdBulletList [
++                MdBullet {
++                    prefix: MdListMarkerPrefix {
++                        pre_marker_indent: MdIndentTokenList [],
++                        marker: MD_ORDERED_LIST_MARKER@0..2 "1." [] [],
++                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@2..3 " " [] [],
++                        content_indent: MdIndentTokenList [],
++                    },
++                    content: MdBlockList [
++                        MdParagraph {
++                            list: MdInlineItemList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@3..8 "Item:" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@8..9 "\n" [] [],
++                                },
++                            ],
++                        },
++                        MdNewline {
++                            value_token: NEWLINE@9..10 "\n" [] [],
++                        },
++                        MdContinuationIndent {
++                            indent: MdIndentTokenList [
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@10..13 "   " [] [],
++                                },
++                            ],
++                        },
++                        MdFencedCodeBlock {
++                            indent: MdIndentTokenList [],
++                            l_fence: TRIPLE_BACKTICK@13..16 "```" [] [],
++                            code_list: MdCodeNameList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@16..21 "shell" [] [],
++                                },
++                            ],
++                            content: MdInlineItemList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@21..22 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@22..25 "   " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@25..32 " echo a" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@32..33 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@33..35 "  " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@35..36 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@36..39 "   " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@39..46 " echo b" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@46..47 "\n" [] [],
++                                },
++                            ],
++                            r_fence_indent: MdIndentTokenList [
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@47..50 "   " [] [],
++                                },
++                            ],
++                            r_fence: TRIPLE_BACKTICK@50..53 "```" [] [],
++                        },
++                    ],
++                },
++            ],
++        },
++        MdNewline {
++            value_token: NEWLINE@53..54 "\n" [] [],
++        },
++        MdNewline {
++            value_token: NEWLINE@54..55 "\n" [] [],
++        },
++        MdBulletListItem {
++            md_bullet_list: MdBulletList [
++                MdBullet {
++                    prefix: MdListMarkerPrefix {
++                        pre_marker_indent: MdIndentTokenList [],
++                        marker: MINUS@55..56 "-" [] [],
++                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@56..57 " "
+```
+
+---
+
+### Incident Patch 2: `4755be12` (2026-11-30)
+**Commit Message**: fix(markdown): keep leading comments out of embedded HTML blocks (#13498)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-markdown-html-comment-duplication.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13396](https://github.com/biomejs/biome/issues/13396): the Markdown formatter no longer duplicates an HTML comment at the start of an HTML block on every format when the HTML formatter is enabled.
++
++```diff
++- <!-- foo --><!-- foo -->*bar*
+++ <!-- foo -->*bar*
++```
+```
+
+**File**: `crates/biome_markdown_formatter/src/markdown/auxiliary/html_content.rs` (modified, +2/-1)
+```diff
+@@ -10,7 +10,8 @@ impl FormatNodeRule<MdHtmlContent> for FormatMdHtmlContent {
+         let MdHtmlContentFields { value_token } = node.as_fields();
+         let value_token = value_token?;
+ 
+-        let range = value_token.text_range();
++        // Leading comments are trivia, which the comment formatting prints.
++        let range = value_token.text_trimmed_range();
+         if f.context().is_embedded_node_range(range) && is_unindented_document_block(node) {
+             let embedded = FormatEmbedded::new(range, &value_token.format(), f)?;
+             write!(f, [embedded])
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/embeds/html/html_block_leading_comment.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++<!-- foo -->*bar*
++
++<!-- a -->
++<!-- b --><div   class="x"  >text</div>
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/embeds/html/html_block_leading_comment.md.snap` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++---
++source: crates/biome_formatter_test/src/snapshot_builder.rs
++info: markdown/embeds/html/html_block_leading_comment.md
++---
++
++# Input
++
++```md
++<!-- foo -->*bar*
++
++<!-- a -->
++<!-- b --><div   class="x"  >text</div>
 +
 +```
 +
@@ -1908,12 +1505,9 @@ Observed empirical fixes and code patches:
 +
 +```json
 +{
-+  "markdown": {
++  "html": {
 +    "formatter": {
-+      "indentWidth": 8
-+    },
-+    "parser": {
-+      "gfm": true
++      "enabled": true
 +    }
 +  }
 +}
@@ -1922,332 +1516,326 @@ Observed empirical fixes and code patches:
 +# Formatted
 +
 +```md
-+- parent
++<!-- foo -->*bar*
 +
-+     second paragraph
-+     - child
-+
-+1. ordered
-+      - child
-+
-+# Indented with the indent width already
-+
-+- parent
-+
-+     second paragraph
-+     - child
-+
-+          grandchild paragraph
-+
-+1. ordered
-+      - child
-+
-+# Indented with an indent width of 4
-+
-+- parent
-+
-+     second paragraph
-+     - child
-+
-+          grandchild paragraph
-+
-+1. ordered
-+      - child
-+
-+# Blocks after the first one
-+
-+- item
-+
-+     paragraph line one
-+     paragraph line two
-+
-+     ```js
-+     const a = 1;
-+
-+     function f() {}
-+     ```
-+
-+     ## heading
-+
-+     | a   | b   |
-+     | --- | --- |
-+     | 1   | 2   |
-+
-+- [ ] task
-+     - [x] nested task
-+
-+          nested task paragraph
-+
-+# Markers of different widths
-+
-+9. nine
-+
-+      paragraph
-+
-+10. ten
-+
-+       paragraph
-+
-+Paragraph between lists.
-+
-+100. hundred
-+
-+        paragraph
-+
-+Paragraph between lists.
-+
-+10000. ten thousand
-+
-+        paragraph
-+
-+Paragraph between lists.
-+
-+1000000. one million
-+
-+         paragraph
-+
-+# Deep nesting
-+
-+1. one
-+      - two
-+           1. three
-+
-+                 three paragraph
-+
-+           two paragraph
-+
-+      one paragraph
-+
-+# Tabs
-+
-+- item
-+
-+     paragraph
-+     - nested
++<!-- a -->
++<!-- b --><div class="x">text</div>
 +
 +```
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/indentWidth/eight/list_content_kept.md` (added, +57/-0)
+**File**: `crates/biome_service/src/file_handlers/md/parse_embedded_nodes.rs` (modified, +10/-1)
 ```diff
-@@ -0,0 +1,57 @@
-+# Spacing kept after the marker
-+
-+-   wide
-+
-+    paragraph
-+
-+-    wider
-+
-+     paragraph
-+
-+# Blocks that keep their source indentation
-+
-+- item
-+
-+  <div>
-+    html
-+  </div>
-+
-+      indented code
-+
-+  > quote
-+  > more
-+
-+  [ref]: /url
-+
-+  paragraph
-+
-+# Nested list that cannot move
-+
-+- item
-+  - nested
-+    > quote
-+
-+  paragraph
-+
-+# List in a blockquote
-+
-+> - item
-+>
-+>   paragraph
-+>   - nested
-+
-+# First block
-+
-+- - nested
-+  - sibling
-+
-+  paragraph
-+
-+# Paragraph line that starts with a block marker
-+
-+- item
-+
-+  The count is
-+  14. More text.
-+
-+  paragraph
+@@ -210,8 +210,17 @@ fn build_html_block_candidate(html_block: &MdHtmlBlock) -> Option<EmbedCandidate
+         // such as its suppression comments.
+         return None;
+     }
++    // Comments before the HTML are trivia of the literal. The Markdown
++    // formatter prints them as Markdown comments, so they aren't part of the
++    // embedded HTML.
++    let content_range = token.text_trimmed_range();
+     Some(EmbedCandidate::HtmlBlock {
+-        content: embed_content(html_block.range(), token),
++        content: EmbedContent {
++            element_range: html_block.range(),
++            content_range,
++            content_offset: content_range.start(),
++            text: token.token_text_trimmed(),
++        },
+     })
+ }
+ 
 ```
 
-**File**: `crates/biome_markdown_formatter/tests/specs/markdown/indentWidth/eight/list_content_kept.md.snap` (added, +146/-0)
+---
+
+### Incident Patch 3: `32ada578` (2026-11-30)
+**Commit Message**: fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup (#13565)
+
+Co-authored-by: diluuuu10 <[REDACTED_EMAIL]>
+Co-authored-by: Carson McManus <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/funky-rats-sing.md` (added, +5/-0)
 ```diff
-@@ -0,0 +1,146 @@
+@@ -0,0 +1,5 @@
 +---
-+source: crates/biome_formatter_test/src/snapshot_builder.rs
-+info: markdown/indentWidth/eight/list_content_kept.md
++"@biomejs/biome": patch
 +---
 +
++Fixed [#13546](https://github.com/biomejs/biome/issues/13546): Fixed a false positive in `useNamedCaptureGroup` by correctly handling escaped parentheses in RegExp strings.
+```
+
+**File**: `crates/biome_js_analyze/src/lint/style/use_named_capture_group.rs` (modified, +24/-11)
+```diff
+@@ -3,12 +3,14 @@ use biome_console::markup;
+ use biome_js_semantic::SemanticModel;
+ use biome_js_syntax::{
+     AnyJsCallArgument, AnyJsExpression, JsCallArguments, JsCallExpression, JsNewExpression,
+-    JsNewOrCallExpression, JsRegexLiteralExpression, global_identifier,
++    JsNewOrCallExpression, JsRegexLiteralExpression, global_identifier, inner_string_text,
++    static_value::StaticValue,
+ };
+ use biome_rowan::{AstNode, AstSeparatedList, TextRange, TextSize, declare_node_union};
+ use biome_rule_options::use_named_capture_group::UseNamedCaptureGroupOptions;
+ 
+ use crate::services::semantic::Semantic;
++use crate::utils::same_reference::string_value;
+ 
+ declare_lint_rule! {
+     /// Enforce using named capture groups in regular expression.
+@@ -186,8 +188,8 @@ fn get_first_arg_expr(arguments: &JsCallArguments) -> Option<AnyJsExpression> {
+ }
+ 
+ /// Try to compute precise TextRange for each unnamed group in a string literal.
+-/// Returns `Some` if the argument is a simple string literal without escape sequences
+-/// (so byte offsets map 1:1 to source positions). Returns `None` otherwise.
++/// Returns `Some` if the argument is a string literal without `\`, so that byte offsets
++/// in the pattern map 1:1 to source positions. Returns `None` otherwise.
+ fn try_precise_string_ranges(arg_expr: &AnyJsExpression) -> Option<Box<[TextRange]>> {
+     let AnyJsExpression::AnyJsLiteralExpression(
+         biome_js_syntax::AnyJsLiteralExpression::JsStringLiteralExpression(string_lit),
+@@ -198,9 +200,9 @@ fn try_precise_string_ranges(arg_expr: &AnyJsExpression) -> Option<Box<[TextRang
+     let token = string_lit.value_token().ok()?;
+     let token_text = token.text_trimmed();
+     let raw_inner = &token_text[1..token_text.len() - 1];
+-    let inner_text = string_lit.inner_string_text().ok()?;
+-    // If raw source and interpreted text differ, escapes are present
+-    if raw_inner != inner_text.text() {
++    // A `\` starts a string escape sequence, so the source text isn't the pattern
++    // that `RegExp` receives: `"\\("` is the pattern `\(`, and `"\("` is `(`.
++    if raw_inner.contains('\\') {
+         return None;
+     }
+     let offsets = find_unnamed_capture_groups(raw_inner);
+@@ -255,14 +257,25 @@ fn run_regexp_constructor(
+     if let Some(ranges) = try_precise_string_ranges(&arg_expr) {
+         return ranges;
+     }
+-    // Fallback: use interpreted value, single diagnostic on the whole expression
+-    let Some(static_val) = arg_expr.omit_parentheses().as_static_value() else {
++    // Fallback: scan the decoded value and report a single diagnostic on the whole expression.
++    let arg_expr = arg_expr.omit_parentheses();
++    let Some(StaticValue::String(token)) = arg_expr.as_static_value() else {
+         return Default::default();
+     };
+-    let Some(pattern) = static_val.as_string_constant() else {
+-        return Default::default();
++    let text = inner_string_text(&token);
++    // A tag such as `String.raw` receives the template's source text, not its decoded value.
++    let is_tagged_template = arg_expr
++        .as_js_template_expression()
++        .is_some_and(|template| template.tag().is_some());
++    let pattern = if is_tagged_template {
++        text.into()
++    } else {
++        let Some(pattern) = string_value(text) else {
++            return Default::default();
++        };
++        pattern
+     };
+-    if find_unnamed_capture_groups(pattern).is_empty() {
++    if find_unnamed_capture_groups(&pattern).is_empty() {
+         return Default::default();
+     }
+     Box::new([node.range()])
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/invalid.js` (modified, +4/-0)
+```diff
+@@ -7,3 +7,7 @@ new RegExp("(foo)");
+ RegExp("(foo)");
+ new RegExp("(foo)(bar)");
+ new RegExp("\\d+(foo)");
++new RegExp("\(x\)");
++new RegExp("\\\\(x)");
++new RegExp(`\\\\(x)`);
++new RegExp(String.raw`\\(x)`);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/invalid.js.snap` (modified, +77/-5)
+```diff
+@@ -13,6 +13,10 @@ new RegExp("(foo)");
+ RegExp("(foo)");
+ new RegExp("(foo)(bar)");
+ new RegExp("\\d+(foo)");
++new RegExp("\(x\)");
++new RegExp("\\\\(x)");
++new RegExp(`\\\\(x)`);
++new RegExp(String.raw`\\(x)`);
+ 
+ ```
+ 
+@@ -160,7 +164,7 @@ invalid.js:8:13 lint/style/useNamedCaptureGroup ━━━━━━━━━━
+    > 8 │ new RegExp("(foo)(bar)");
+        │             ^
+      9 │ new RegExp("\\d+(foo)");
+-    10 │ 
++    10 │ new RegExp("\(x\)");
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
+   
+@@ -177,23 +181,91 @@ invalid.js:8:18 lint/style/useNamedCaptureGroup ━━━━━━━━━━
+    > 8 │ new RegExp("(foo)(bar)");
+        │                  ^
+      9 │ new RegExp("\\d+(foo)");
+-    10 │ 
++    10 │ new RegExp("\(x\)");
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
+   
+ 
+ ```
+ 
+ ```
+-invalid.js:9:17 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++invalid.js:9:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 
+   i Capture group is not named.
+   
+      7 │ RegExp("(foo)");
+      8 │ new RegExp("(foo)(bar)");
+    > 9 │ new RegExp("\\d+(foo)");
+-       │                 ^
+-    10 │ 
++       │ ^^^^^^^^^^^^^^^^^^^^^^^
++    10 │ new RegExp("\(x\)");
++    11 │ new RegExp("\\\\(x)");
++  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:10:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++     8 │ new RegExp("(foo)(bar)");
++     9 │ new RegExp("\\d+(foo)");
++  > 10 │ new RegExp("\(x\)");
++       │ ^^^^^^^^^^^^^^^^^^^
++    11 │ new RegExp("\\\\(x)");
++    12 │ new RegExp(`\\\\(x)`);
++  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:11:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++     9 │ new RegExp("\\d+(foo)");
++    10 │ new RegExp("\(x\)");
++  > 11 │ new RegExp("\\\\(x)");
++       │ ^^^^^^^^^^^^^^^^^^^^^
++    12 │ new RegExp(`\\\\(x)`);
++    13 │ new RegExp(String.raw`\\(x)`);
++  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:12:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++    10 │ new RegExp("\(x\)");
++    11 │ new RegExp("\\\\(x)");
++  > 12 │ new RegExp(`\\\\(x)`);
++       │ ^^^^^^^^^^^^^^^^^^^^^
++    13 │ new RegExp(String.raw`\\(x)`);
++    14 │ 
++  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:13:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++    11 │ new RegExp("\\\\(x)");
++    12 │ new RegExp(`\\\\(x)`);
++  > 13 │ new RegExp(String.raw`\\(x)`);
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    14 │ 
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
+   
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validEscapes.js` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++/* should not generate diagnostics */
++
++// Escaped parentheses in a string: the pattern is \(x\), which has no capture group.
++new RegExp("\\(x\\)");
++new RegExp(`\\(x\\)`);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validEscapes.js.snap` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validEscapes.js
++---
 +# Input
++```js
++/* should not generate diagnostics */
 +
-+```md
-+# Spacing kept after the marker
-+
-+-   wide
-+
-+    paragraph
-+
-+-    wider
-+
-+     paragraph
-+
-+# Blocks that keep their source indentation
-+
-+- item
-+
-+  <div>
-+    html
-+  </div>
-+
-+      indented code
-+
-+  > quote
-+  > more
-+
-+  [ref]: /url
-+
-+  paragraph
-+
-+# Nested list that cannot move
-+
-+- item
-+  - nested
-+    > quote
-+
-+  paragraph
-+
-+# List in a blockquote
-+
-+> - item
-+>
-+>   paragraph
-+>   - nested
-+
-+# First block
-+
-+- - nested
-+  - sibling
-+
-+  paragraph
-+
-+# Paragraph line that starts with a block marker
-+
-+- item
-+
-+  The count is
-+  14. More text.
-+
-+  paragraph
++// Escaped parentheses in a string: the pattern is \(x\), which has no capture group.
++new RegExp("\\(x\\)");
++new RegExp(`\\(x\\)`);
 +
 +```
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validLegacyOctal.cjs` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++/* should not generate diagnostics */
 +
++// Known false negative: the pattern \x01(x) has a capture group, but strings with
++// legacy octal escapes aren't decoded, so the rule skips them.
++new RegExp("\01(x)");
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validLegacyOctal.cjs.snap` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validLegacyOctal.cjs
++---
++# Input
++```cjs
++/* should not generate diagnostics */
 +
-+# Options
-+
-+```json
-+{
-+  "markdown": {
-+    "formatter": {
-+      "indentWidth": 8
-+    },
-+    "parser": {
-+      "gfm": true
-+    }
-+  }
-+}
-+```
-+
-+# Formatted
-+
-+```md
-+# Spacing kept after the marker
-+
-+-   wide
-+
-+     paragraph
-+
-+-    wider
-+
-+     paragraph
-+
-+# Blocks that keep their source indentation
-+
-+- item
-+
-+  <div>
-+    html
-+  </div>
-+
-+      indented code
-+
-+  > quote
-+  > more
-+
-+  [ref]: /url
-+
-+     paragraph
-+
-+# Nested list that cannot move
-+
-+- item
-+  - nested
-+    > quote
-+
-+  paragraph
-+
-+# List in a blockquote
-+
-+> - item
-+>
-+>   paragraph
-+>   - nested
-+
-+# First block
-+
-+- - nested
-+  - sibling
-+
-+  paragraph
-+
-+# Paragraph line that starts with a block marker
-+
-+- item
-+
-+  The count is
-+  14. More text.
-+
-+     paragraph
++// Known false negative: the pattern \x01(x) has a capture group, but strings with
++// legacy octal escapes aren't decoded, so the rule skips them.
++new RegExp("\01(x)");
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13388** (2026-11-23): chore: update rule metadata (@dyc3)
-- **PR #13385** (closed): fix(useNumberNamespace): skip safe fix when Number is shadowed (@sandy-sachin7)
-- **PR #13383** (2026-11-23): refactor(rowan): batch mutations (@ematipico)
-- **PR #13379** (2026-11-23): chore(deps): update dependency tombi to v1.11.3 (@renovate[bot])
-- **PR #13375** (2026-11-22): fix(format/html/svelte): keep `{#if}`, `{#each}` and other Svelte blocks touching their siblings (@garysassano)
-- **PR #13373** (closed): fix(module_graph): merge namespace function overloads into one symbol (@Inf1mum)
+- **PR #13571** (2026-11-30): fix(core): index projects inside scanner-ignored directories (@dyc3)
+- **PR #13565** (2026-11-30): fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup (@diluuuu10)
+- **PR #13564** (closed): fix(lint/noMisleadingCharacterClass): don't fix unicode-invalid regexes 🤖🤖🤖 (@sanketpatel32)
+- **PR #13560** (2026-11-30): fix(lint): parenthesize function types in useUnifiedTypeSignatures fix (@diluuuu10)
+- **PR #13559** (2026-11-30): fix(lint/useLiteralKeys): escape quotes in the unsafe fix (@MaxWang007)
+- **PR #13557** (2026-11-30): chore(deps): update github-actions to v26 (@renovate[bot])
 
 ---
 
@@ -2267,16 +1855,16 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. format/html/svelte): keep `{#if}`, `{#each}` and other Svelte blocks touching th
+## X. markdown): keep whitespace-only lines in list code blocks
 
 **RULE**:
-When implementing operations in `.changeset/fix-svelte-blocks-touching-siblings.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/fix-markdown-list-code-whitespace-line.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `70d61546`: format/html/svelte): keep `{#if}`, `{#each}` and other Svelte blocks touching their siblings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2fff808`: markdown): keep whitespace-only lines in list code blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-svelte-blocks-touching-siblings.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-markdown-list-code-whitespace-line.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
@@ -2285,19 +1873,18 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 "@biomejs/biome": patch
 ---
 
-Fixed the HTML formatter adding a line break between a Svelte block (`{#if}`, `{#each}`, `{#await}`, `{#key}`, `{#snippet}`) or tag (`{@const}`, `{let}`, `{@debug}`) and a sibling that touches it in the source. Svelte keeps that line break as a text node, so the page rendered a space that wasn't in the source.
+Fixed [#13466](https://github.com/biomejs/biome/issues/13466): the Markdown formatter no longer merges a whitespace-only line in a fenced code block inside a list item with the next line. The line is now printed as an empty line, and the next line keeps its indentation.
 
-```diff
- <p>
--	Total:
--	{#each items as item}
-+	Total:{#each items as item}
- 		<b>{item}</b>
--	{/each}
--	.
-+	{/each}.
- </p>
-```
+````diff
+  1. Item:
+
+     ```shell
+      echo a
+-        echo b
++
++     echo b
+     ```
+````
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2307,7 +1894,7 @@ Fixed the HTML formatter adding a line break between a Svelte block (`{#if}`, `{
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `70d61546` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2fff808` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

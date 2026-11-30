@@ -625,8 +625,8 @@
     "sourceUrl": "https://huggingface.co/facebook/sam3",
     "sourceVersion": "hf-facebook-sam3",
     "license": "Open-Source",
-    "contentHash": "1d7d1c266379c89a95754fcfcd58e8f9aa4868a9d8335f8eac5fd1e478aa02ea",
-    "lastHarvestedAt": "2026-11-27T06:06:00.708Z",
+    "contentHash": "e8b01527a0b4452f3eeb2c11b9b4772bcb64bcb951c6bfd3438d9b20ae6350b6",
+    "lastHarvestedAt": "2026-11-30T22:35:07.433Z",
     "learningId": "learn-huggingface-facebook-sam3"
   },
   "hf-unsloth-qwen3.8-27b-gguf": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "a01f35f3",
+    "sourceVersion": "83304ade",
     "license": "Apache-2.0",
-    "contentHash": "057bf33003c93d84e2c1a8473151890bb04bdff336e58d4f8ca277860f2c9ae9",
-    "lastHarvestedAt": "2026-11-30T17:56:15.614Z",
+    "contentHash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
+    "lastHarvestedAt": "2026-11-30T22:35:22.310Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -7643,20 +7643,20 @@
     "repository": "biomejs/biome",
     "platform": "github",
     "sourceUrl": "https://github.com/biomejs/biome",
-    "sourceVersion": "5e40dbb2",
+    "sourceVersion": "32ada578",
     "license": "Apache-2.0",
-    "contentHash": "a16413fb1ded401616b8092ad7b3755ad3f744e43c93813ccb06c0b1b615a022",
-    "lastHarvestedAt": "2026-11-29T17:09:32.667Z",
+    "contentHash": "77365f27849637ff4569922a49a326e91adfb3c679e8ec5281645aab28ea9c2a",
+    "lastHarvestedAt": "2026-11-30T22:35:16.176Z",
     "learningId": "learn-github-biomejs-biome"
   },
   "msasikanth-twine": {
     "repository": "msasikanth/twine",
     "platform": "github",
     "sourceUrl": "https://github.com/msasikanth/twine",
-    "sourceVersion": "58f61d0f",
+    "sourceVersion": "80b597aa",
     "license": "GPL-3.0",
-    "contentHash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
-    "lastHarvestedAt": "2026-11-29T23:00:48.610Z",
+    "contentHash": "01e4bed05b95611bbe78343d8dbc49c7911930476e3e2314203ff75ff5924f6f",
+    "lastHarvestedAt": "2026-11-30T22:35:16.065Z",
     "learningId": "learn-github-msasikanth-twine"
   },
   "facebook-folly": {

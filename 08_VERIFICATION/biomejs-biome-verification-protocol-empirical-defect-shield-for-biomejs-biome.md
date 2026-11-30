@@ -4,22 +4,22 @@
 {
   "source_repository": "biomejs/biome",
   "source_url": "https://github.com/biomejs/biome",
-  "source_version": "5e40dbb2",
+  "source_version": "32ada578",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T17:09:32.961Z",
+  "timestamp": "2026-11-30T22:35:16.521Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-biomejs-biome",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `5e40dbb2`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T17:09:32.961Z`  
+> **Provenance**: Harvested from [biomejs/biome](https://github.com/biomejs/biome) (Revision: `32ada578`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T22:35:16.521Z`  
 > **Learning ID**: `learn-github-biomejs-biome`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `biomejs/biome` (Commit: `5e40dbb2`)
+- **Target Repository**: `biomejs/biome` (Commit: `32ada578`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/biomejs-biome-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/biomejs/biome](https://github.com/biomejs/biome))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T17:09:31.262Z  
+> **Harvest Timestamp**: 2026-11-30T22:35:14.943Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 26258 stars
+- **Stars / Engagement**: 26275 stars
 
 ---
 
@@ -952,11 +952,14 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #13526** (2026-11-29): **💅 `noProcessGlobal`: the fix moves a `biome-ignore` comment away from its statement**
-  *Symptoms*: ### Environment information  <details>  ```bash CLI:   Version:                      2.6.8   Color support:                false  Platform:   CPU Architecture:             x86_64   OS:                           linux  Environment:   BIOME_DISTRIBUTION:                npm   BIOME_LOG_FILE:                    unset   BIOME_LOG_PATH:                    unset   BIOME_LOG_PREFIX_NAME:             unset   BIOME_LOG_LEVEL:                   unset   BIOME_LOG_KIND:                    unset   BIOME_CONFIG_PATH:                 unset   BIOME_THREADS:                     unset   BIOME_WATCHER_KIND:                unset   BIOME_WATCHER_POLLING_INTERVAL:    unset   BIOME_BINARY:                      unset   RUST_BACKTRACE:                    unset   NO_COLOR:                     unset   TERM:                         dumb   JS_RUNTIME_VERSION:           v26.3.0   JS_RUNTIME_NAME:              node   NODE_PACKAGE_MANAGER:         bun/1.4.5  Biome Configuration:   Status:                       Loaded successfully.   Path:                         biome.json   Formatter enabled:            true   Linter enabled:               true   Assist enabled:               true   VCS enabled:                  false   HTML full support enabled:    unset  Linter:   JavaScript enabled:           unset   JSON enabled:                 unset   CSS enabled:                  unset   GraphQL enabled:              unset   Recommended:                  unset   Enabled rules:     a11y/noAccessKey     a11y/noAmbiguou
+- **Issue #13571** (2026-11-30): **fix(core): index projects inside scanner-ignored directories**
+  *Symptoms*: ## Summary This makes it so ancestors of the project root don't make the scanner ignore the entire project.  fixes #13511  implemented by Opus 5.5  ## Test Plan snapshots  ## Docs
+  **Post-Mortem & Fix Analysis**:
+  > ### 🦋 Changeset detected  Latest commit: ea8e96fecac9347a88cf7cd71280decbe30f1f17  **The changes in this PR will be included in the next version bump.**  <details><summary>This PR includes changesets to release 16 packages</summary>    | Name                          | Type  | | ----------------------------- | ----- | | @biomejs/biome                | Patch | | @biomejs/cli-android-arm64    | Patch | | @biomejs/cli-android-x64      | Patch | | @biomejs/cli-darwin-arm64     | Patch | | @biomejs/cli-darwin-x64       | Patch | | @biomejs/cli-linux-arm64-musl | Patch | | @biomejs/cli-linux-arm64      | Patch | | @biomejs/cli-linux-x64-musl   | Patch | | @biomejs/cli-linux-x64        | Patch | | @biomejs/cli-win32-arm64      | Patch | | @biomejs/cli-win32-x64        | Patch | | @biomejs/runtime              | Patch | | @biomejs/wasm-bundler         | Patch | | @biomejs/wasm-nodejs          | Patch | | @biomejs/wasm-web             | Patch | | @biomejs/backend-jsonrpc      | Patch |  </deta
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/biomejs/biome/pull/13571?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  ### Walkthrough  The scann
 
-- **Issue #13524** (2026-11-29): **fix(cli): anchor project at working dir for disjoint external configs**
-  *Symptoms*: ## Summary  When a configuration is loaded from outside the working directory (such as a user-level config directory, Nix store path, or an absolute `--config-path`), `root_configuration_dir.starts_with(&working_dir)` is false even when `root_configuration_dir` is completely disjoint from `working_dir`, not an ancestor of it.  As a result, `configure_workspace` opened the project root at `root_configuration_dir` instead of `working_dir`. Files processed inside `working_dir` then failed `WorkspaceDb::find_project_for_path` checks (`path.starts_with(project.path)`), fell back to `DefaultProject`, and lost all parser options (such as `css.parser.tailwindDirectives` and `markdown.parser.frontmatter`) as well as overrides.  This updates `configure_workspace` to widen `project_dir` to `&root_configuration_dir` only when `working_dir.starts_with(&root_configuration_dir)` (and they differ), keeping `&working_dir` otherwise.  Closes #13368  > AI assistance disclosure: This fix and its integration test were written with AI coding assistance and verified locally against Biome's CLI test suite.  ## Test Plan  - `cargo fmt -p biome_cli -- --check` - `cargo test -p biome_cli --test main config_path` (11 passed, including new `applies_parser_options_from_absolute_external_config_path` covering top-level parser options and `overrides` from a sibling temp directory) - `cargo test -p biome_cli --test main configuration` (41 passed) - `cargo test -p biome_cli --test main cases::config_extends` 
+- **Issue #13565** (2026-11-30): **fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup**
+  *Symptoms*: ## Summary  The `useNamedCaptureGroup` rule was incorrectly reporting escaped parentheses in RegExp strings as unnamed capture groups.  This PR fixes the issue by decoding escape sequences before checking for capture groups.  Closes #13546.  Added a patch changeset for this fix.  ## Test Plan  - Added regression tests for escaped parentheses, template literals and legacy octal escapes. - Verified that escaped parentheses no longer trigger false positives. - Ran the analyzer specification tests, with 5,467 tests passing. - Ran formatting checks.  ## Docs  No documentation changes are needed since this fixes an existing rule without introducing any new options.  ## AI Assistance  AI assistance was used testing
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -973,493 +976,849 @@ impl FormatNodeRule<CssContainerScrollStateInParens> for FormatCssContainerScrol
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e40dbb2` (2026-11-29)
-**Commit Message**: fix(biome_json_analyze): handle escaped member names in noDuplicateObjectKeys (#13512)
+### Incident Patch 1: `e2fff808` (2026-11-30)
+**Commit Message**: fix(markdown): keep whitespace-only lines in list code blocks (#13499)
 
-Signed-off-by: Yshuro <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `crates/biome_json_analyze/src/lint/suspicious/no_duplicate_object_keys.rs` (modified, +7/-3)
-```diff
-@@ -1,5 +1,8 @@
--use biome_analyze::{Ast, Rule, RuleDiagnostic, context::RuleContext, declare_lint_rule, RuleSource};
-+use biome_analyze::{
-+    Ast, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
-+};
- use biome_console::markup;
-+use biome_deserialize::json::unescape_json_string;
- use biome_diagnostics::Severity;
- use biome_json_syntax::{JsonMemberName, JsonObjectValue, TextRange};
- use biome_rowan::{AstNode, AstSeparatedList};
-@@ -61,14 +64,15 @@ impl Rule for NoDuplicateObjectKeys {
-             let Ok(text) = name.inner_string_text() else {
-                 continue;
-             };
--            if let Some(original_member) = keys_found.get(text.text()) {
-+            let unescaped = unescape_json_string(text);
-+            if let Some(original_member) = keys_found.get(unescaped.text()) {
-                 if let Some(ranges) = names.get_mut(original_member) {
-                     ranges.push(name.range());
-                 } else {
-                     names.insert(original_member.clone(), vec![name.range()]);
-                 }
-             } else {
--                keys_found.insert(text.to_string(), name);
-+                keys_found.insert(unescaped.to_string(), name);
-             }
-         }
-         let duplicated_keys: Vec<_> = names.into_iter().collect();
-```
-
-**File**: `crates/biome_json_analyze/tests/specs/suspicious/noDuplicateObjectKeys/invalid.json` (modified, +8/-0)
-```diff
-@@ -7,5 +7,13 @@
- 		"lorem": "",
- 		"ipsum": "",
- 		"lorem": ""
-+	},
-+	"escaped": {
-+		"a": 1,
-+		"\u0061": 2
-+	},
-+	"slash": {
-+		"/": 1,
-+		"\/": 2
- 	}
- }
-```
-
-**File**: `crates/biome_json_analyze/tests/specs/suspicious/noDuplicateObjectKeys/invalid.json.snap` (modified, +62/-2)
-```diff
-@@ -13,6 +13,14 @@ expression: invalid.json
- 		"lorem": "",
- 		"ipsum": "",
- 		"lorem": ""
-+	},
-+	"escaped": {
-+		"a": 1,
-+		"\u0061": 2
-+	},
-+	"slash": {
-+		"/": 1,
-+		"\/": 2
- 	}
- }
- 
-@@ -80,8 +88,60 @@ invalid.json:7:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━
-      8 │ 		"ipsum": "",
-    > 9 │ 		"lorem": ""
-        │ 		^^^^^^^
--    10 │ 	}
--    11 │ }
-+    10 │ 	},
-+    11 │ 	"escaped": {
-+  
-+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
-+  
-+
-+```
-+
-+```
-+invalid.json:12:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  × The key a was already declared.
-+  
-+    10 │ 	},
-+    11 │ 	"escaped": {
-+  > 12 │ 		"a": 1,
-+       │ 		^^^
-+    13 │ 		"\u0061": 2
-+    14 │ 	},
-+  
-+  i This is where a duplicated key was declared again.
-+  
-+    11 │ 	"escaped": {
-+    12 │ 		"a": 1,
-+  > 13 │ 		"\u0061": 2
-+       │ 		^^^^^^^^
-+    14 │ 	},
-+    15 │ 	"slash": {
-+  
-+  i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
-+  
-+
-+```
-+
-+```
-+invalid.json:16:3 lint/suspicious/noDuplicateObjectKeys ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  × The key / was already declared.
-+  
-+    14 │ 	},
-+    15 │ 	"slash": {
-+  > 16 │ 		"/": 1,
-+       │ 		^^^
-+    17 │ 		"\/": 2
-+    18 │ 	}
-+  
-+  i This is where a duplicated key was declared again.
-+  
-+    15 │ 	"slash": {
-+    16 │ 		"/": 1,
-+  > 17 │ 		"\/": 2
-+       │ 		^^^^
-+    18 │ 	}
-+    19 │ }
-   
-   i If a key is defined multiple times, only the last definition takes effect. Previous definitions are ignored.
-   
-```
-
----
-
-### Incident Patch 2: `2936d85d` (2026-11-29)
-**Commit Message**: fix(lint): skip a locally declared describe in usePlaywrightValidDescribeCallback (#12635)
-
-**File**: `.changeset/playwright-describe-local-function.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+"@biomejs/biome": patch
-+---
-+
-+Fixed [#12626](https://github.com/biomejs/biome/issues/12626): [`usePlaywrightValidDescribeCallback`](https://biomejs.dev/linter/rules/use-playwright-valid-describe-callback/) no longer reports calls to a `describe` function declared in the same file.
-```
-
-**File**: `crates/biome_js_analyze/src/lint/correctness/use_playwright_valid_describe_callback.rs` (modified, +11/-2)
-```diff
-@@ -1,13 +1,14 @@
- use biome_diagnostics::Severity;
- use biome_analyze::{
--    Ast, Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
-+    Rule, RuleDiagnostic, RuleDomain, RuleSource, context::RuleContext, declare_lint_rule,
- };
- use biome_console::markup;
- use biome_js_syntax::{AnyJsCallArgument, AnyJsExpression, JsCallExpression};
- use biome_rowan::{AstNode, AstSeparatedList};
- use biome_rule_options::use_playwright_valid_describe_callback::UsePlaywrightValidDescribeCallbackOptions;
- 
- use crate::frameworks::playwright::{collect_member_names, is_describe_mode, is_describe_modifier};
-+use crate::services::semantic::Semantic;
- 
- declare_lint_rule! {
-     /// Enforce valid `describe()` callback.
-@@ -67,7 +68,7 @@ declare_lint_rule! {
- }
- 
- impl Rule for UsePlaywrightValidDescribeCallback {
--    type Query = Ast<JsCallExpression>;
-+    type Query = Semantic<JsCallExpression>;
-     type State = InvalidReason;
-     type Signals = Option<Self::State>;
-     type Options = UsePlaywrightValidDescribeCallbackOptions;
-@@ -81,6 +82,14 @@ impl Rule for UsePlaywrightValidDescribeCallback {
-             return None;
-         }
- 
-+        // A `describe` declared in this file is the user's own function, not Playwright's.
-+        if let AnyJsExpression::JsIdentifierExpression(id) = &callee
-+            && let Some(binding) = ctx.model().binding(&id.name().ok()?)
-+            && !binding.is_imported()
-+        {
-+            return None;
-+        }
-+
-         // The callback is the last argument: `describe(title, callback)`,
-         // `describe(title, details, callback)`, or an anonymous `describe(callback)`.
-         let args = call_expr.arguments().ok()?.args();
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/correctness/usePlaywrightValidDescribeCallback/invalid/importedDescribe.js` (added, +4/-0)
-```diff
-@@ -0,0 +1,4 @@
-+/* should generate diagnostics */
-+import { describe } from "./fixtures";
-+
-+describe("suite", async () => {});
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/correctness/usePlaywrightValidDescribeCallback/invalid/importedDescribe.js.snap` (added, +31/-0)
-```diff
-@@ -0,0 +1,31 @@
-+---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: importedDescribe.js
-+---
-+# Input
-+```js
-+/* should generate diagnostics */
-+import { describe } from "./fixtures";
-+
-+describe("suite", async () => {});
-+
-+```
-+
-+# Diagnostics
-+```
-+importedDescribe.js:4:1 lint/correctness/usePlaywrightValidDescribeCallback ━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  × Describe callback should not be async.
-+  
-+    2 │ import { describe } from "./fixtures";
-+    3 │ 
-+  > 4 │ describe("suite", async () => {});
-+      │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    5 │ 
-+  
-+  i Describe blocks are meant to organize tests, not contain asynchronous logic. Async operations should be placed within individual test callbacks.
-+  
-+  i Remove the async keyword from the describe callback.
-+  
-+
-+```
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/correctness/usePlaywrightValidDescribeCallback/valid/localDescribe.ts` (added, +8/-0)
-```diff
-@@ -0,0 +1,8 @@
-+/* should not generate diagnostics */
-+async function describe(cwd: string, shas: string[], wanted: number): Promise<string[]> {
-+    return wanted < 1 ? [] : shas.map((sha) => `${cwd}:${sha}`);
-+}
-+
-+export async function sample(cwd: string, shas: string[]): Promise<string[]> {
-+    return await describe(cwd, shas, 3);
-+}
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/correctness/usePlaywrightValidDescribeCallback/valid/localDescribe.ts.snap` (added, +16/-0)
+**File**: `.changeset/fix-markdown-list-code-whitespace-line.md` (added, +16/-0)
 ```diff
 @@ -0,0 +1,16 @@
 +---
-+source: crates/biome_js_analyze/tests/spec_tests.rs
-+expression: localDescribe.ts
++"@biomejs/biome": patch
 +---
-+# Input
-+```ts
-+/* should not generate diagnostics */
-+async function describe(cwd: string, shas: string[], wanted: number): Promise<string[]> {
-+    return wanted < 1 ? [] : shas.map((sha) => `${cwd}:${sha}`);
-+}
 +
-+export async function sample(cwd: string, shas: string[]): Promise<string[]> {
-+    return await describe(cwd, shas, 3);
-+}
++Fixed [#13466](https://github.com/biomejs/biome/issues/13466): the Markdown formatter no longer merges a whitespace-only line in a fenced code block inside a list item with the next line. The line is now printed as an empty line, and the next line keeps its indentation.
++
++````diff
++  1. Item:
++
++     ```shell
++      echo a
++-        echo b
+++
+++     echo b
++     ```
++````
+```
+
+**File**: `crates/biome_markdown_formatter/src/markdown/lists/inline_item_list.rs` (modified, +54/-9)
+```diff
+@@ -793,10 +793,33 @@ impl FormatMdInlineItemList {
+             match item {
+                 FencedCodeContentItem::NewlineRun {
+                     newlines,
++                    blank_line_items,
+                     is_leading,
+                 } => {
+                     let newline_count = newlines.len();
+ 
++                    for item in &blank_line_items {
++                        match item {
++                            AnyMdInline::MdIndentToken(indent) => {
++                                f.context()
++                                    .comments()
++                                    .mark_suppression_checked(indent.syntax());
++                                let char_token = indent.md_indent_char_token()?;
++                                write!(f, [format_removed(&char_token)])?;
++                            }
++                            AnyMdInline::MdTextual(text) => {
++                                write!(
++                                    f,
++                                    [text.format().with_options(FormatMdTextualOptions {
++                                        print_mode: TextPrintMode::Remove,
++                                        ..FormatMdTextualOptions::default()
++                                    })]
++                                )?;
++                            }
++                            _ => {}
++                        }
++                    }
++
+                     for newline in &newlines {
+                         write!(
+                             f,
+@@ -1188,8 +1211,13 @@ enum FencedCodeContentItem {
+     /// A leading run is the newline sequence immediately after the opening
+     /// fence. Non-leading runs represent literal line breaks inside the code
+     /// content and must preserve their exact blank-line count.
++    ///
++    /// Lines between the newlines that hold only list continuation indentation
++    /// and whitespace are blank lines of the run. `blank_line_items` holds
++    /// their nodes, which are removed from the printed code content.
+     NewlineRun {
+         newlines: Vec<MdTextual>,
++        blank_line_items: Vec<AnyMdInline>,
+         is_leading: bool,
+     },
+     /// A non-newline textual node from the fenced code content.
+@@ -1227,24 +1255,25 @@ impl FencedCodeContentIterator {
+             let is_leading = self.is_leading;
+             self.is_leading = false;
+             let mut newlines = vec![text];
++            let mut blank_line_items = Vec::new();
+ 
+             loop {
+-                let next_is_newline = match self.items.peek() {
+-                    Some(AnyMdInline::MdTextual(next)) => next.is_newline().ok()?,
+-                    _ => false,
++                let whitespace_len = self.whitespace_prefix_len();
++                let Some(AnyMdInline::MdTextual(next)) = self.items.clone().nth(whitespace_len)
++                else {
++                    break;
+                 };
+-
+-                if !next_is_newline {
++                if !next.is_newline().ok()? {
+                     break;
+                 }
+-
+-                if let Some(AnyMdInline::MdTextual(next)) = self.items.next() {
+-                    newlines.push(next);
+-                }
++                blank_line_items.extend(self.items.by_ref().take(whitespace_len));
++                self.items.next();
++                newlines.push(next);
+             }
+ 
+             Some(FencedCodeContentItem::NewlineRun {
+                 newlines,
++                blank_line_items,
+                 is_leading,
+             })
+         } else {
+@@ -1261,6 +1290,22 @@ impl FencedCodeContentIterator {
+             })
+         }
+     }
++
++    /// Returns the number of nodes at the start of the remaining content that
++    /// hold only list continuation indentation or whitespace, without a line
++    /// break.
++    fn whitespace_prefix_len(&self) -> usize {
++        self.items
++            .clone()
++            .take_while(|item| match item {
++                AnyMdInline::MdIndentToken(_) => true,
++                AnyMdInline::MdTextual(text) => {
++                    text.is_empty().unwrap_or(false) && !text.is_newline().unwrap_or(true)
++                }
++                _ => false,
++            })
++            .count()
++    }
+ }
+ 
+ impl Iterator for FencedCodeContentIterator {
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/fenced_code_in_list_whitespace_only_line.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++1. Item:
++
++   ```shell
++    echo a
++  
++    echo b
++   ```
++
++- shorter than the list indent
++
++  ```
++  a
++ 
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++     
++  b
++  ```
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/fenced_code_in_list_whitespace_only_line.md.snap` (added, +63/-0)
+```diff
+@@ -0,0 +1,63 @@
++---
++source: crates/biome_formatter_test/src/snapshot_builder.rs
++info: markdown/fenced_code_in_list_whitespace_only_line.md
++---
++
++# Input
++
++```md
++1. Item:
++
++   ```shell
++    echo a
++  
++    echo b
++   ```
++
++- shorter than the list indent
++
++  ```
++  a
++ 
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++     
++  b
++  ```
++
++```
++
++
++# Formatted
++
++```md
++1. Item:
++
++   ```shell
++    echo a
++
++    echo b
++   ```
++
++- shorter than the list indent
++
++  ```
++  a
++
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++
++  b
++  ```
 +
 +```
 ```
 
+**File**: `crates/biome_markdown_parser/src/syntax/fenced_code_block.rs` (modified, +5/-0)
+```diff
+@@ -461,6 +461,11 @@ fn prepare_next_code_content_token(
+         if at_closing_fence(p, is_tilde_fence, fence_len) {
+             return CodeContentTokenAction::Break;
+         }
++        // On a whitespace-only line the indentation runs into the newline,
++        // and the line after it starts with its own indentation.
++        if consume_code_newline(p) {
++            return CodeContentTokenAction::Skip;
++        }
+     }
+ 
+     // Prefix/indent consumption above can advance directly to EOF.
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.html` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++<ol>
++<li>
++<p>Item:</p>
++<pre><code class="language-shell"> echo a
++
++ echo b
++</code></pre>
++</li>
++</ol>
++<ul>
++<li>
++<p>shorter than the list indent</p>
++<pre><code>a
++
++b
++</code></pre>
++</li>
++<li>
++<p>wider than the list indent</p>
++<pre><code>a
++   
++b
++</code></pre>
++</li>
++</ul>
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.md` (added, +23/-0)
+```diff
+@@ -0,0 +1,23 @@
++1. Item:
++
++   ```shell
++    echo a
++  
++    echo b
++   ```
++
++- shorter than the list indent
++
++  ```
++  a
++ 
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++     
++  b
++  ```
+```
+
+**File**: `crates/biome_markdown_parser/tests/md_test_suite/ok/fenced_code_in_list_whitespace_only_line.md.snap` (added, +453/-0)
+```diff
+@@ -0,0 +1,453 @@
++---
++source: crates/biome_markdown_parser/tests/spec_test.rs
++expression: snapshot
++---
++
++## Input
++
++```
++1. Item:
++
++   ```shell
++    echo a
++  
++    echo b
++   ```
++
++- shorter than the list indent
++
++  ```
++  a
++ 
++  b
++  ```
++
++- wider than the list indent
++
++  ```
++  a
++     
++  b
++  ```
++
++```
++
++
++## AST
++
++```
++MdRoot {
++    bom_token: missing (optional),
++    frontmatter: missing (optional),
++    value: MdBlockList [
++        MdOrderedListItem {
++            md_bullet_list: MdBulletList [
++                MdBullet {
++                    prefix: MdListMarkerPrefix {
++                        pre_marker_indent: MdIndentTokenList [],
++                        marker: MD_ORDERED_LIST_MARKER@0..2 "1." [] [],
++                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@2..3 " " [] [],
++                        content_indent: MdIndentTokenList [],
++                    },
++                    content: MdBlockList [
++                        MdParagraph {
++                            list: MdInlineItemList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@3..8 "Item:" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@8..9 "\n" [] [],
++                                },
++                            ],
++                        },
++                        MdNewline {
++                            value_token: NEWLINE@9..10 "\n" [] [],
++                        },
++                        MdContinuationIndent {
++                            indent: MdIndentTokenList [
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@10..13 "   " [] [],
++                                },
++                            ],
++                        },
++                        MdFencedCodeBlock {
++                            indent: MdIndentTokenList [],
++                            l_fence: TRIPLE_BACKTICK@13..16 "```" [] [],
++                            code_list: MdCodeNameList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@16..21 "shell" [] [],
++                                },
++                            ],
++                            content: MdInlineItemList [
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@21..22 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@22..25 "   " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@25..32 " echo a" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@32..33 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@33..35 "  " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@35..36 "\n" [] [],
++                                },
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@36..39 "   " [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@39..46 " echo b" [] [],
++                                },
++                                MdTextual {
++                                    value_token: MD_TEXTUAL_LITERAL@46..47 "\n" [] [],
++                                },
++                            ],
++                            r_fence_indent: MdIndentTokenList [
++                                MdIndentToken {
++                                    md_indent_char_token: MD_INDENT_CHAR@47..50 "   " [] [],
++                                },
++                            ],
++                            r_fence: TRIPLE_BACKTICK@50..53 "```" [] [],
++                        },
++                    ],
++                },
++            ],
++        },
++        MdNewline {
++            value_token: NEWLINE@53..54 "\n" [] [],
++        },
++        MdNewline {
++            value_token: NEWLINE@54..55 "\n" [] [],
++        },
++        MdBulletListItem {
++            md_bullet_list: MdBulletList [
++                MdBullet {
++                    prefix: MdListMarkerPrefix {
++                        pre_marker_indent: MdIndentTokenList [],
++                        marker: MINUS@55..56 "-" [] [],
++                        post_marker_space_token: MD_LIST_POST_MARKER_SPACE@56..57 " "
+```
+
 ---
 
-### Incident Patch 3: `41a4f065` (2026-11-29)
-**Commit Message**: fix(lint): keep value default imports in useImportType separatedType fix (#13522)
+### Incident Patch 2: `4755be12` (2026-11-30)
+**Commit Message**: fix(markdown): keep leading comments out of embedded HTML blocks (#13498)
 
-**File**: `.changeset/fix-use-import-type-separated-default.md` (added, +5/-0)
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/fix-markdown-html-comment-duplication.md` (added, +10/-0)
+```diff
+@@ -0,0 +1,10 @@
++---
++"@biomejs/biome": patch
++---
++
++Fixed [#13396](https://github.com/biomejs/biome/issues/13396): the Markdown formatter no longer duplicates an HTML comment at the start of an HTML block on every format when the HTML formatter is enabled.
++
++```diff
++- <!-- foo --><!-- foo -->*bar*
+++ <!-- foo -->*bar*
++```
+```
+
+**File**: `crates/biome_markdown_formatter/src/markdown/auxiliary/html_content.rs` (modified, +2/-1)
+```diff
+@@ -10,7 +10,8 @@ impl FormatNodeRule<MdHtmlContent> for FormatMdHtmlContent {
+         let MdHtmlContentFields { value_token } = node.as_fields();
+         let value_token = value_token?;
+ 
+-        let range = value_token.text_range();
++        // Leading comments are trivia, which the comment formatting prints.
++        let range = value_token.text_trimmed_range();
+         if f.context().is_embedded_node_range(range) && is_unindented_document_block(node) {
+             let embedded = FormatEmbedded::new(range, &value_token.format(), f)?;
+             write!(f, [embedded])
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/embeds/html/html_block_leading_comment.md` (added, +4/-0)
+```diff
+@@ -0,0 +1,4 @@
++<!-- foo -->*bar*
++
++<!-- a -->
++<!-- b --><div   class="x"  >text</div>
+```
+
+**File**: `crates/biome_markdown_formatter/tests/specs/markdown/embeds/html/html_block_leading_comment.md.snap` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++---
++source: crates/biome_formatter_test/src/snapshot_builder.rs
++info: markdown/embeds/html/html_block_leading_comment.md
++---
++
++# Input
++
++```md
++<!-- foo -->*bar*
++
++<!-- a -->
++<!-- b --><div   class="x"  >text</div>
++
++```
++
++
++# Options
++
++```json
++{
++  "html": {
++    "formatter": {
++      "enabled": true
++    }
++  }
++}
++```
++
++# Formatted
++
++```md
++<!-- foo -->*bar*
++
++<!-- a -->
++<!-- b --><div class="x">text</div>
++
++```
+```
+
+**File**: `crates/biome_service/src/file_handlers/md/parse_embedded_nodes.rs` (modified, +10/-1)
+```diff
+@@ -210,8 +210,17 @@ fn build_html_block_candidate(html_block: &MdHtmlBlock) -> Option<EmbedCandidate
+         // such as its suppression comments.
+         return None;
+     }
++    // Comments before the HTML are trivia of the literal. The Markdown
++    // formatter prints them as Markdown comments, so they aren't part of the
++    // embedded HTML.
++    let content_range = token.text_trimmed_range();
+     Some(EmbedCandidate::HtmlBlock {
+-        content: embed_content(html_block.range(), token),
++        content: EmbedContent {
++            element_range: html_block.range(),
++            content_range,
++            content_offset: content_range.start(),
++            text: token.token_text_trimmed(),
++        },
+     })
+ }
+ 
+```
+
+---
+
+### Incident Patch 3: `32ada578` (2026-11-30)
+**Commit Message**: fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup (#13565)
+
+Co-authored-by: diluuuu10 <[REDACTED_EMAIL]>
+Co-authored-by: Carson McManus <[REDACTED_EMAIL]>
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.changeset/funky-rats-sing.md` (added, +5/-0)
 ```diff
 @@ -0,0 +1,5 @@
 +---
 +"@biomejs/biome": patch
 +---
 +
-+Fixed [#13331](https://github.com/biomejs/biome/issues/13331): the safe fix of [`useImportType`](https://biomejs.dev/linter/rules/use-import-type/) with the `separatedType` style no longer turns a default import used as a value into `import type`. For example, `import spec, { type A, B } from "./mod"` now keeps `spec` as a value import.
++Fixed [#13546](https://github.com/biomejs/biome/issues/13546): Fixed a false positive in `useNamedCaptureGroup` by correctly handling escaped parentheses in RegExp strings.
 ```
 
-**File**: `crates/biome_js_analyze/src/lint/style/use_import_type.rs` (modified, +31/-9)
+**File**: `crates/biome_js_analyze/src/lint/style/use_named_capture_group.rs` (modified, +24/-11)
 ```diff
-@@ -224,7 +224,10 @@ impl Rule for UseImportType {
-                             Some(NamedImportTypeFix::AddInlineTypeQualifiers(specifiers)) => {
-                                 if is_default_used_as_type {
-                                     if style == Style::SeparatedType {
--                                        Some(ImportTypeFix::UseSplitImportType(specifiers))
-+                                        Some(ImportTypeFix::UseSplitImportType {
-+                                            specifiers_requiring_type_marker: specifiers,
-+                                            is_default_used_as_type,
-+                                        })
-                                     } else {
-                                         Some(ImportTypeFix::ExtractDefaultImportType(specifiers))
-                                     }
-@@ -242,7 +245,10 @@ impl Rule for UseImportType {
-                             }
-                             Some(NamedImportTypeFix::CanSeparateType) => {
-                                 if style == Style::SeparatedType {
--                                    Some(ImportTypeFix::UseSplitImportType(Box::default()))
-+                                    Some(ImportTypeFix::UseSplitImportType {
-+                                        specifiers_requiring_type_marker: Box::default(),
-+                                        is_default_used_as_type,
-+                                    })
-                                 } else {
-                                     None
-                                 }
-@@ -325,7 +331,10 @@ impl Rule for UseImportType {
-                     }
-                     NamedImportTypeFix::AddInlineTypeQualifiers(specifiers) => {
-                         if style == Style::SeparatedType {
--                            Some(ImportTypeFix::UseSplitImportType(specifiers))
-+                            Some(ImportTypeFix::UseSplitImportType {
-+                                specifiers_requiring_type_marker: specifiers,
-+                                is_default_used_as_type: false,
-+                            })
-                         } else {
-                             Some(ImportTypeFix::AddTypeQualifiers(specifiers))
-                         }
-@@ -335,7 +344,10 @@ impl Rule for UseImportType {
-                     }
-                     NamedImportTypeFix::CanSeparateType => {
-                         if style == Style::SeparatedType {
--                            Some(ImportTypeFix::UseSplitImportType(Box::default()))
-+                            Some(ImportTypeFix::UseSplitImportType {
-+                                specifiers_requiring_type_marker: Box::default(),
-+                                is_default_used_as_type: false,
-+                            })
-                         } else {
-                             None
-                         }
-@@ -367,7 +379,7 @@ impl Rule for UseImportType {
-                 import_clause.range(),
-                 "All these imports are only used as types.",
-             ),
--            ImportTypeFix::UseSplitImportType(_) => RuleDiagnostic::new(
-+            ImportTypeFix::UseSplitImportType { .. } => RuleDiagnostic::new(
-                 rule_category!(),
-                 import_clause.range(),
-                 "Separate type imports from other imports.",
-@@ -541,18 +553,22 @@ impl Rule for UseImportType {
-                     mutation.replace_node(import_clause, new_import_clause);
-                 }
-             },
--            ImportTypeFix::UseSplitImportType(specifiers_requiring_type_marker) => {
-+            ImportTypeFix::UseSplitImportType {
-+                specifiers_requiring_type_marker,
-+                is_default_used_as_type,
-+            } => {
-                 match import_clause {
-                     AnyJsImportClause::JsImportCombinedClause(import_combined_clause) => {
--                        let type_token = Some(make::token(T![type]).with_trailing_space());
-+                        let type_token = is_default_used_as_type
-+                            .then(|| make::token(T![type]).with_trailing_space());
-                         let Ok(AnyJsCombinedSpecifier::JsNamedImportSpecifiers(named)) =
-                             import_combined_clause.specifier()
-                         else {
-                             return None;
-                         };
-                         let default_clause = extract_into_default_import_clause(
-                             &import_combined_clause,
--                            type_token.clone(),
-+                            type_token,
-                         )
-                         .ok()?;
-                         let default_import =
-@@ -789,7 +805,13 @@ pub struct ImportTypeOptions {}
- #[derive(Debug)]
- pub enum ImportTypeFix {
-     UseImportType,
--    UseSplitImportType(Box<[AnyJsNamedImportSpecifier]>),
-+    UseSplitImportType {
-+        specifiers_requiring_type_marker: Box<[AnyJsNamedImportSpecifier]>,
-+        /// Whether 
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useImportType/invalid-separated-type.ts` (modified, +8/-0)
-```diff
-@@ -30,3 +30,11 @@ export { V6 };
- import V7, { type T14, type T15 } from "mod";
- export type { T14, T15 };
- export { V7 };
-+
-+import V8, { type T16, V9 } from "mod";
-+export type { T16 };
-+export { V8, V9 };
-+
-+import T17, { type T18, V10 } from "mod";
-+export type { T17, T18 };
-+export { V10 };
-```
-
-**File**: `crates/biome_js_analyze/tests/specs/style/useImportType/invalid-separated-type.ts.snap` (modified, +64/-0)
-```diff
-@@ -37,6 +37,14 @@ import V7, { type T14, type T15 } from "mod";
- export type { T14, T15 };
- export { V7 };
+@@ -3,12 +3,14 @@ use biome_console::markup;
+ use biome_js_semantic::SemanticModel;
+ use biome_js_syntax::{
+     AnyJsCallArgument, AnyJsExpression, JsCallArguments, JsCallExpression, JsNewExpression,
+-    JsNewOrCallExpression, JsRegexLiteralExpression, global_identifier,
++    JsNewOrCallExpression, JsRegexLiteralExpression, global_identifier, inner_string_text,
++    static_value::StaticValue,
+ };
+ use biome_rowan::{AstNode, AstSeparatedList, TextRange, TextSize, declare_node_union};
+ use biome_rule_options::use_named_capture_group::UseNamedCaptureGroupOptions;
  
-+import V8, { type T16, V9 } from "mod";
-+export type { T16 };
-+export { V8, V9 };
-+
-+import T17, { type T18, V10 } from "mod";
-+export type { T17, T18 };
-+export { V10 };
-+
+ use crate::services::semantic::Semantic;
++use crate::utils::same_reference::string_value;
+ 
+ declare_lint_rule! {
+     /// Enforce using named capture groups in regular expression.
+@@ -186,8 +188,8 @@ fn get_first_arg_expr(arguments: &JsCallArguments) -> Option<AnyJsExpression> {
+ }
+ 
+ /// Try to compute precise TextRange for each unnamed group in a string literal.
+-/// Returns `Some` if the argument is a simple string literal without escape sequences
+-/// (so byte offsets map 1:1 to source positions). Returns `None` otherwise.
++/// Returns `Some` if the argument is a string literal without `\`, so that byte offsets
++/// in the pattern map 1:1 to source positions. Returns `None` otherwise.
+ fn try_precise_string_ranges(arg_expr: &AnyJsExpression) -> Option<Box<[TextRange]>> {
+     let AnyJsExpression::AnyJsLiteralExpression(
+         biome_js_syntax::AnyJsLiteralExpression::JsStringLiteralExpression(string_lit),
+@@ -198,9 +200,9 @@ fn try_precise_string_ranges(arg_expr: &AnyJsExpression) -> Option<Box<[TextRang
+     let token = string_lit.value_token().ok()?;
+     let token_text = token.text_trimmed();
+     let raw_inner = &token_text[1..token_text.len() - 1];
+-    let inner_text = string_lit.inner_string_text().ok()?;
+-    // If raw source and interpreted text differ, escapes are present
+-    if raw_inner != inner_text.text() {
++    // A `\` starts a string escape sequence, so the source text isn't the pattern
++    // that `RegExp` receives: `"\\("` is the pattern `\(`, and `"\("` is `(`.
++    if raw_inner.contains('\\') {
+         return None;
+     }
+     let offsets = find_unnamed_capture_groups(raw_inner);
+@@ -255,14 +257,25 @@ fn run_regexp_constructor(
+     if let Some(ranges) = try_precise_string_ranges(&arg_expr) {
+         return ranges;
+     }
+-    // Fallback: use interpreted value, single diagnostic on the whole expression
+-    let Some(static_val) = arg_expr.omit_parentheses().as_static_value() else {
++    // Fallback: scan the decoded value and report a single diagnostic on the whole expression.
++    let arg_expr = arg_expr.omit_parentheses();
++    let Some(StaticValue::String(token)) = arg_expr.as_static_value() else {
+         return Default::default();
+     };
+-    let Some(pattern) = static_val.as_string_constant() else {
+-        return Default::default();
++    let text = inner_string_text(&token);
++    // A tag such as `String.raw` receives the template's source text, not its decoded value.
++    let is_tagged_template = arg_expr
++        .as_js_template_expression()
++        .is_some_and(|template| template.tag().is_some());
++    let pattern = if is_tagged_template {
++        text.into()
++    } else {
++        let Some(pattern) = string_value(text) else {
++            return Default::default();
++        };
++        pattern
+     };
+-    if find_unnamed_capture_groups(pattern).is_empty() {
++    if find_unnamed_capture_groups(&pattern).is_empty() {
+         return Default::default();
+     }
+     Box::new([node.range()])
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/invalid.js` (modified, +4/-0)
+```diff
+@@ -7,3 +7,7 @@ new RegExp("(foo)");
+ RegExp("(foo)");
+ new RegExp("(foo)(bar)");
+ new RegExp("\\d+(foo)");
++new RegExp("\(x\)");
++new RegExp("\\\\(x)");
++new RegExp(`\\\\(x)`);
++new RegExp(String.raw`\\(x)`);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/invalid.js.snap` (modified, +77/-5)
+```diff
+@@ -13,6 +13,10 @@ new RegExp("(foo)");
+ RegExp("(foo)");
+ new RegExp("(foo)(bar)");
+ new RegExp("\\d+(foo)");
++new RegExp("\(x\)");
++new RegExp("\\\\(x)");
++new RegExp(`\\\\(x)`);
++new RegExp(String.raw`\\(x)`);
+ 
  ```
  
- # Diagnostics
-@@ -279,3 +287,59 @@ invalid-separated-type.ts:30:12 lint/style/useImportType  FIXABLE  ━━━━
+@@ -160,7 +164,7 @@ invalid.js:8:13 lint/style/useNamedCaptureGroup ━━━━━━━━━━
+    > 8 │ new RegExp("(foo)(bar)");
+        │             ^
+      9 │ new RegExp("\\d+(foo)");
+-    10 │ 
++    10 │ new RegExp("\(x\)");
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
+   
+@@ -177,23 +181,91 @@ invalid.js:8:18 lint/style/useNamedCaptureGroup ━━━━━━━━━━
+    > 8 │ new RegExp("(foo)(bar)");
+        │                  ^
+      9 │ new RegExp("\\d+(foo)");
+-    10 │ 
++    10 │ new RegExp("\(x\)");
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
    
  
  ```
-+
-+```
-+invalid-separated-type.ts:34:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-+
-+  ! Separate type imports from other imports.
+ 
+ ```
+-invalid.js:9:17 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++invalid.js:9:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 
+   i Capture group is not named.
+   
+      7 │ RegExp("(foo)");
+      8 │ new RegExp("(foo)(bar)");
+    > 9 │ new RegExp("\\d+(foo)");
+-       │                 ^
+-    10 │ 
++       │ ^^^^^^^^^^^^^^^^^^^^^^^
++    10 │ new RegExp("\(x\)");
++    11 │ new RegExp("\\\\(x)");
 +  
-+    32 │ export { V7 };
-+    33 │ 
-+  > 34 │ import V8, { type T16, V9 } from "mod";
-+       │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    35 │ export type { T16 };
-+    36 │ export { V8, V9 };
-+  
-+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
-+  
-+  i Safe fix: Use import type.
-+  
-+    32 32 │   export { V7 };
-+    33 33 │   
-+    34    │ - import·V8,·{·type·T16,·V9·}·from·"mod";
-+       34 │ + import·V8·from·"mod";
-+       35 │ + import·type·{·T16,·}·from·"mod";
-+       36 │ + import·{·V9·}·from·"mod";
-+    35 37 │   export type { T16 };
-+    36 38 │   export { V8, V9 };
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
 +  
 +
 +```
 +
 +```
-+invalid-separated-type.ts:38:8 lint/style/useImportType  FIXABLE  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++invalid.js:10:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 +
-+  ! Separate type imports from other imports.
++  i Capture group is not named.
 +  
-+    36 │ export { V8, V9 };
-+    37 │ 
-+  > 38 │ import T17, { type T18, V10 } from "mod";
-+       │        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+    39 │ export type { T17, T18 };
-+    40 │ export { V10 };
++     8 │ new RegExp("(foo)(bar)");
++     9 │ new RegExp("\\d+(foo)");
++  > 10 │ new RegExp("\(x\)");
++       │ ^^^^^^^^^^^^^^^^^^^
++    11 │ new RegExp("\\\\(x)");
++    12 │ new RegExp(`\\\\(x)`);
 +  
-+  i Importing the types with import type ensures that they are removed by the compilers and avoids loading unnecessary modules.
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
 +  
-+  i Safe fix: Use import type.
++
++```
++
++```
++invalid.js:11:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
 +  
-+    36 36 │   export { V8, V9 };
-+    37 37 │   
-+    38    │ - import·T17,·{·type·T18,·V10·}·from·"mod";
-+       38 │ + import·type·T17·from·"mod";
-+       39 │ + import·type·{·T18,·}·from·"mod";
-+       40 │ + import·{·V10·}·from·"mod";
-+    39 41 │   export type { T17, T18 };
-+    40 42 │   export { V10 };
++     9 │ new RegExp("\\d+(foo)");
++    10 │ new RegExp("\(x\)");
++  > 11 │ new RegExp("\\\\(x)");
++       │ ^^^^^^^^^^^^^^^^^^^^^
++    12 │ new RegExp(`\\\\(x)`);
++    13 │ new RegExp(String.raw`\\(x)`);
 +  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:12:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++    10 │ new RegExp("\(x\)");
++    11 │ new RegExp("\\\\(x)");
++  > 12 │ new RegExp(`\\\\(x)`);
++       │ ^^^^^^^^^^^^^^^^^^^^^
++    13 │ new RegExp(String.raw`\\(x)`);
++    14 │ 
++  
++  i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
++  
++
++```
++
++```
++invalid.js:13:1 lint/style/useNamedCaptureGroup ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
++
++  i Capture group is not named.
++  
++    11 │ new RegExp("\\\\(x)");
++    12 │ new RegExp(`\\\\(x)`);
++  > 13 │ new RegExp(String.raw`\\(x)`);
++       │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++    14 │ 
+   
+   i Named capture groups improve readability by associating a descriptive name with each match. Use (?<name>...) instead of (...).
+   
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validEscapes.js` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++/* should not generate diagnostics */
++
++// Escaped parentheses in a string: the pattern is \(x\), which has no capture group.
++new RegExp("\\(x\\)");
++new RegExp(`\\(x\\)`);
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validEscapes.js.snap` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validEscapes.js
++---
++# Input
++```js
++/* should not generate diagnostics */
++
++// Escaped parentheses in a string: the pattern is \(x\), which has no capture group.
++new RegExp("\\(x\\)");
++new RegExp(`\\(x\\)`);
++
++```
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validLegacyOctal.cjs` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++/* should not generate diagnostics */
++
++// Known false negative: the pattern \x01(x) has a capture group, but strings with
++// legacy octal escapes aren't decoded, so the rule skips them.
++new RegExp("\01(x)");
+```
+
+**File**: `crates/biome_js_analyze/tests/specs/style/useNamedCaptureGroup/validLegacyOctal.cjs.snap` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++---
++source: crates/biome_js_analyze/tests/spec_tests.rs
++expression: validLegacyOctal.cjs
++---
++# Input
++```cjs
++/* should not generate diagnostics */
++
++// Known false negative: the pattern \x01(x) has a capture group, but strings with
++// legacy octal escapes aren't decoded, so the rule skips them.
++new RegExp("\01(x)");
 +
 +```
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #13524** (closed): fix(cli): anchor project at working dir for disjoint external configs (@aloneangel45)
-- **PR #13522** (2026-11-29): fix(lint): keep value default imports in useImportType separatedType fix (@dyc3)
-- **PR #13521** (2026-11-29): chore: update useBaseline data (@github-actions[bot])
-- **PR #13519** (closed): fix(analyze): skip template tags in class deduplication (@EnesKartal)
-- **PR #13517** (closed): fix(lint/useImportType): preserve value default import in separatedType split (@aloneangel45)
-- **PR #13516** (closed): fix(lint): make noUselessUndefined fix unsafe for parameter defaults (@Sukhendu2002)
+- **PR #13571** (2026-11-30): fix(core): index projects inside scanner-ignored directories (@dyc3)
+- **PR #13565** (2026-11-30): fix(lint): handle escaped parentheses in RegExp strings in useNamedCaptureGroup (@diluuuu10)
+- **PR #13564** (closed): fix(lint/noMisleadingCharacterClass): don't fix unicode-invalid regexes 🤖🤖🤖 (@sanketpatel32)
+- **PR #13560** (2026-11-30): fix(lint): parenthesize function types in useUnifiedTypeSignatures fix (@diluuuu10)
+- **PR #13559** (2026-11-30): fix(lint/useLiteralKeys): escape quotes in the unsafe fix (@MaxWang007)
+- **PR #13557** (2026-11-30): chore(deps): update github-actions to v26 (@renovate[bot])
 
 ---
 
@@ -1479,39 +1838,46 @@ Signed-off-by: Yshuro <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. biome_json_analyze): handle escaped member names in noDuplicateObjectKeys
+## X. markdown): keep whitespace-only lines in list code blocks
 
 **RULE**:
-When implementing operations in `crates/biome_json_analyze/src/lint/suspicious/no_duplicate_object_keys.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.changeset/fix-markdown-list-code-whitespace-line.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in biomejs/biome. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e40dbb2`: biome_json_analyze): handle escaped member names in noDuplicateObjectKeys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e2fff808`: markdown): keep whitespace-only lines in list code blocks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/biome_json_analyze/src/lint/suspicious/no_duplicate_object_keys.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/fix-markdown-list-code-whitespace-line.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use biome_analyze::{
-    Ast, Rule, RuleDiagnostic, RuleSource, context::RuleContext, declare_lint_rule,
-};
-use biome_deserialize::json::unescape_json_string;
-            let unescaped = unescape_json_string(text);
-            if let Some(original_member) = keys_found.get(unescaped.text()) {
-                keys_found.insert(unescaped.to_string(), name);
+---
+"@biomejs/biome": patch
+---
+
+Fixed [#13466](https://github.com/biomejs/biome/issues/13466): the Markdown formatter no longer merges a whitespace-only line in a fenced code block inside a list item with the next line. The line is now printed as an empty line, and the next line keeps its indentation.
+
+````diff
+  1. Item:
+
+     ```shell
+      echo a
+-        echo b
++
++     echo b
+     ```
+````
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use biome_analyze::{Ast, Rule, RuleDiagnostic, context::RuleContext, declare_lint_rule, RuleSource};
-            if let Some(original_member) = keys_found.get(text.text()) {
-                keys_found.insert(text.to_string(), name);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e40dbb2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e2fff808` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -14781,3 +14781,7 @@
 | `CYCLE-20261130-6O8X` | `2026-11-30T22:25:25.569Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11448` | Yes (`a7bffa47...`) |
 | `CYCLE-20261130-6WO0` | `2026-11-30T22:25:36.480Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11449` | Yes (`ac98a5cd...`) |
 | `CYCLE-20261130-6XY2` | `2026-11-30T22:25:38.138Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11450` | Yes (`7b3409d8...`) |
+| `CYCLE-20261130-J57P` | `2026-11-30T22:35:07.429Z` | `facebook/sam3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-facebook-sam3-learnings.md` | Yes (`e8b01527...`) |
+| `CYCLE-20261130-JBUG` | `2026-11-30T22:35:16.024Z` | `msasikanth/twine` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11451` | Yes (`01e4bed0...`) |
+| `CYCLE-20261130-JBYK` | `2026-11-30T22:35:16.172Z` | `biomejs/biome` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11451` | Yes (`77365f27...`) |
+| `CYCLE-20261130-JGOZ` | `2026-11-30T22:35:22.307Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11452` | Yes (`a0332f60...`) |
