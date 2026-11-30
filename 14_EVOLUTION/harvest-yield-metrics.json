@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T18:16:12.401Z",
-  "total_cycles_completed": 13937,
-  "total_learnings_persisted": 13937,
-  "total_rules_promoted": 12358,
+  "last_updated": "2026-11-30T18:26:29.485Z",
+  "total_cycles_completed": 13940,
+  "total_learnings_persisted": 13940,
+  "total_rules_promoted": 12360,
   "history": [
-    {
-      "timestamp": "2026-11-30T02:07:44.451Z",
-      "repository": "max-sixty/worktrunk",
-      "learningId": "learn-github-max-sixty-worktrunk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T02:07:58.975Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T02:16:05.316Z",
-      "repository": "moonshotai/Kimi-K3",
-      "learningId": "learn-huggingface-moonshotai-kimi-k3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T02:25:59.692Z",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T18:16:12.401Z",
       "repository": "open-policy-agent/opa",
       "learningId": "learn-github-open-policy-agent-opa",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T18:26:13.954Z",
+      "repository": "Bingsu/adetailer",
+      "learningId": "learn-huggingface-bingsu-adetailer",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T18:26:26.278Z",
+      "repository": "RustCrypto/hashes",
+      "learningId": "learn-github-rustcrypto-hashes",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T18:26:29.485Z",
+      "repository": "vespa-engine/vespa",
+      "learningId": "learn-github-vespa-engine-vespa",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T18:16:12.404Z",
+  "last_updated": "2026-11-30T18:26:29.489Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1685,14 +1685,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-bingsu-adetailer",
-      "content_hash": "008168fd63f18d6584b4c68d6d89837080dddb5d5e0ca1c4d320e9e21554b885",
-      "verified_at": "2026-11-27T01:54:56.034Z",
+      "content_hash": "6662769bb49a6c791e03069c2bd0e75a846c59d7a26d35f579294675470221d9",
+      "verified_at": "2026-11-30T18:26:13.958Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:54:56.034Z"
+      "last_updated": "2026-11-30T18:26:13.958Z"
     },
     "lilylilith/QI_2.1_AnyAngle": {
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -4701,14 +4701,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rustcrypto-hashes",
-      "content_hash": "c3dbfb517c2bb9f61f222185b38c8cb79a80ec668487d87a6a2cff0cc5d93e7d",
-      "verified_at": "2026-11-30T13:43:10.493Z",
+      "content_hash": "df417ad7eb37df011d0867870845bd43b24cfed0c003fc9aa6bdd7a18726140f",
+      "verified_at": "2026-11-30T18:26:26.282Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:43:10.493Z"
+      "last_updated": "2026-11-30T18:26:26.282Z"
     },
     "onlook-dev/onlook": {
       "repository": "onlook-dev/onlook",
@@ -8931,14 +8931,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vespa-engine-vespa",
-      "content_hash": "b433e4a61a8a0ca56eea35fc950de054047f3c7dd4420eed9819e612a3909ee4",
-      "verified_at": "2026-11-29T01:44:21.255Z",
+      "content_hash": "e220fe9f63b64dd1af0f086dad905fc14b7225725f6ff14e24f4aa84bbec60b8",
+      "verified_at": "2026-11-30T18:26:29.489Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T01:44:21.255Z"
+      "last_updated": "2026-11-30T18:26:29.489Z"
     },
     "radix-ui/themes": {
       "repository": "radix-ui/themes",

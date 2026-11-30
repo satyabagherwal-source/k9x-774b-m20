@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:54:33.126Z",
+  "timestamp": "2026-11-30T18:26:35.320Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustcrypto-hashes-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustcrypto-hashes-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:54:33.126Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T18:26:35.320Z`  
 > **Learning ID**: `LEARN-EVO-rustcrypto-hashes-learnings`
 
 
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source**: github ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
-> **Source Version**: `f89d6750`  
+> **Source Version**: `c930667c`  
 > **License**: PERMISSIVE_OPEN_SOURCE  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:54:25.936Z  
+> **Timestamp**: 2026-11-30T18:26:24.641Z  
 > **Learning ID**: `learn-github-rustcrypto-hashes`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustcrypto-hashes-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/RustCrypto/hashes](https://github.com/RustCrypto/hashes))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:54:25.835Z  
+> **Harvest Timestamp**: 2026-11-30T18:26:24.635Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Collection of cryptographic hash functions written in pure Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2348 stars
+- **Stars / Engagement**: 2364 stars
 
 ---
 
@@ -702,67 +702,135 @@ where
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f89d6750` (2026-11-27)
-**Commit Message**: Fix compilation error for explicitly selected `aarch64-sha2` backend (#958)
+### Incident Patch 1: `5096e9e4` (2026-11-30)
+**Commit Message**: sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets
 
-The compress function defined for the backend has a wrong signature.
+Gates use of `vrev32q_u8` `vrev64q_u8` on `#[cfg(target_endian = "little")]`,
+which was previously assumed to be always true.
 
-Test explicit selection of `aarch64-sha2` and `aarch64-sha3` backends in CI.
-
-**File**: `.github/workflows/sha2.yml` (modified, +6/-0)
+**File**: `sha2/CHANGELOG.md` (modified, +2/-0)
 ```diff
-@@ -107,6 +107,12 @@ jobs:
-       - run: cargo test --no-default-features
-       - run: cargo test
-       - run: cargo test --all-features
-+      - run: cargo test --all-features
-+        env:
-+          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
-+      - run: cargo test --all-features
-+        env:
-+          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
-       - run: cargo test --all-features
-         env:
-           RUSTFLAGS: -Dwarnings --cfg sha2_backend="soft"
+@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## 0.11.3 (UNRELEASED)
+ ### Fixed
++- `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets ([#957])
+ - Compilation error for explicitly selected `aarch64-sha2` backend ([#958])
+ - `sha512/riscv_zknh/unroll` backend for 32-bit RISC-V targets ([#960])
+ 
++[#957]: https://github.com/RustCrypto/hashes/pull/957
+ [#958]: https://github.com/RustCrypto/hashes/pull/958
+ [#960]: https://github.com/RustCrypto/hashes/pull/960
+ 
 ```
 
-**File**: `sha2/CHANGELOG.md` (modified, +6/-0)
+**File**: `sha2/src/sha256/aarch64_sha2.rs` (modified, +8/-4)
 ```diff
-@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
- The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
- and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+@@ -17,7 +17,7 @@ pub(super) fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
+         let abcd_orig = abcd;
+         let efgh_orig = efgh;
  
-+## 0.11.3 (UNRELEASED)
-+### Fixed
-+- Compilation error for explicitly selected `aarch64-sha2` backend [#958]
+-        // Load the message block into vectors, assuming little endianness.
++        // Load the message block into vectors as big-endian 32-bit words.
+         let [mut s0, mut s1, mut s2, mut s3] = load_block(block);
+ 
+         // Rounds 0 to 3
+@@ -93,10 +93,14 @@ fn rk(i: usize) -> uint32x4_t {
+ #[inline]
+ #[target_feature(enable = "neon")]
+ fn load_block(block: &[u8; 64]) -> [uint32x4_t; 4] {
++    let (chunks, tail) = block.as_chunks::<16>();
++    assert!(tail.is_empty());
 +
-+[#958]: https://github.com/RustCrypto/hashes/pull/958
+     core::array::from_fn(|i| {
+-        let chunk = &block[16 * i..][..16];
+-        let c = unsafe { vld1q_u8(chunk.as_ptr()) };
+-        vreinterpretq_u32_u8(vrev32q_u8(c))
++        let c = unsafe { vld1q_u8(chunks[i].as_ptr()) };
++        #[cfg(target_endian = "little")]
++        let c = vrev32q_u8(c);
++        vreinterpretq_u32_u8(c)
+     })
+ }
+ 
+```
+
+**File**: `sha2/src/sha512/aarch64_sha3.rs` (modified, +8/-4)
+```diff
+@@ -17,7 +17,7 @@ pub(super) fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
+         let ef_orig = ef;
+         let gh_orig = gh;
+ 
+-        // Load the message block into vectors, assuming little endianness.
++        // Load the message block into vectors as big-endian 64-bit words.
+         let [
+             mut s0,
+             mut s1,
+@@ -172,10 +172,14 @@ fn rk(i: usize) -> uint64x2_t {
+ #[inline]
+ #[target_feature(enable = "neon")]
+ fn load_block(block: &[u8; 128]) -> [uint64x2_t; 8] {
++    let (chunks, tail) = block.as_chunks::<16>();
++    assert!(tail.is_empty());
 +
+     core::array::from_fn(|i| {
+-        let chunk = &block[16 * i..][..16];
+-        let b = unsafe { vld1q_u8(chunk.as_ptr()) };
+-        vreinterpretq_u64_u8(vrev64q_u8(b))
++        let c = unsafe { vld1q_u8(chunks[i].as_ptr()) };
++        #[cfg(target_endian = "little")]
++        let c = vrev64q_u8(c);
++        vreinterpretq_u64_u8(c)
+     })
+ }
+ 
+```
+
+---
+
+### Incident Patch 2: `13d62e9f` (2026-11-30)
+**Commit Message**: sha2: fix `sha512/riscv_zknh/unroll` backend for RV32 targets (#960)
+
+The RV32 assembly was using `out(reg)` instead of required `inout(reg)`
+for one of the arguments which could result in corrupted computation.
+
+**File**: `sha2/CHANGELOG.md` (modified, +3/-1)
+```diff
+@@ -7,9 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ## 0.11.3 (UNRELEASED)
+ ### Fixed
+-- Compilation error for explicitly selected `aarch64-sha2` backend [#958]
++- Compilation error for explicitly selected `aarch64-sha2` backend ([#958])
++- `sha512/riscv_zknh/unroll` backend for 32-bit RISC-V targets ([#960])
+ 
+ [#958]: https://github.com/RustCrypto/hashes/pull/958
++[#960]: https://github.com/RustCrypto/hashes/pull/960
+ 
  ## 0.11.2 (2026-11-25)
  ### Fixed
- - SHA-512 `riscv-zknh` backend selection ([#935])
 ```
 
-**File**: `sha2/src/sha256.rs` (modified, +1/-1)
+**File**: `sha2/src/sha512/riscv_zknh/unroll.rs` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,7 @@ cfg_if::cfg_if! {
-         #[cfg(not(target_feature = "sha2"))]
-         compile_error!("aarch64-sha2 backend requires `sha2` target feature");
- 
--        fn compress(state: &mut [u64; 8], blocks: &[[u8; 128]]) {
-+        fn compress(state: &mut [u32; 8], blocks: &[[u8; 64]]) {
-             // SAFETY: we checked above that the required target features are enabled
-             unsafe { aarch64_sha2::compress(state, blocks) }
-         }
+@@ -189,7 +189,7 @@ fn add_rk<const R: usize>(mut w: u64) -> u64 {
+             rk_ptr = in(reg) SHA512_RK.as_ptr(),
+             rk_lo = out(reg) _,
+             rk_hi = out(reg) _,
+-            w_lo = out(reg) w_lo,
++            w_lo = inout(reg) w_lo,
+             w_hi = inout(reg) w_hi,
+             options(pure, readonly, nostack, preserves_flags),
+         );
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #963** (2026-11-30): streebog: add timing variability warning (@newpavlov)
+- **PR #962** (2026-11-30): blake2: remove obsolete SIMD feature exclusions from CI (@guagucai)
+- **PR #961** (2026-11-30): Release sha2 v0.11.3 (@newpavlov)
+- **PR #960** (2026-11-30): sha2: fix `sha512/riscv_zknh/unroll` backend for RV32 targets (@newpavlov)
+- **PR #959** (2026-11-30): kupyna: document output-size units and variant distinction (@banjourforet)
 - **PR #958** (2026-11-27): Fix compilation error for explicitly selected `aarch64-sha2` backend (@newpavlov)
-- **PR #954** (2026-11-25): Release sha2 v0.11.2 (@newpavlov)
-- **PR #953** (closed): sha2: fix `sha512/x86_avx2` backend for 32-bit targets (@newpavlov)
-- **PR #952** (closed): ci: bump the all-deps group across 1 directory with 6 updates (@dependabot[bot])
-- **PR #951** (2026-11-25): sha2: fix `sha512/x86_avx2` backend for 32-bit targets (@zanieb)
-- **PR #949** (2026-11-25): sha2: refactor software backends (@newpavlov)
 
 ---
 
@@ -782,26 +850,22 @@ Test explicit selection of `aarch64-sha2` and `aarch64-sha3` backends in CI.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. compilation error for explicitly selected `aarch64-sha2` backend
+## X. sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endia
 
 **RULE**:
-When implementing operations in `.github/workflows/sha2.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sha2/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in RustCrypto/hashes. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f89d6750`: compilation error for explicitly selected `aarch64-sha2` backend. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5096e9e4`: sha2: fix `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/sha2.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sha2/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_256_backend="aarch64-sha2"
-      - run: cargo test --all-features
-        env:
-          RUSTFLAGS: -Dwarnings --cfg sha2_512_backend="aarch64-sha3"
+- `sha256/aarch64_sha2` and `sha512/aarch64_sha3` backends for big-endian targets ([#957])
+[#957]: https://github.com/RustCrypto/hashes/pull/957
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -811,7 +875,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f89d6750` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5096e9e4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

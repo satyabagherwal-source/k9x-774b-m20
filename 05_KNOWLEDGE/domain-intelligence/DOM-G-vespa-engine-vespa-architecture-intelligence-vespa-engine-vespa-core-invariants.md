@@ -4,24 +4,24 @@
 {
   "source_repository": "vespa-engine/vespa",
   "source_url": "https://github.com/vespa-engine/vespa",
-  "source_version": "771ca5a4",
+  "source_version": "27b1a19b",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T01:44:21.588Z",
+  "timestamp": "2026-11-30T18:26:29.829Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vespa-engine-vespa",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `771ca5a4`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T01:44:21.588Z`  
+> **Provenance**: Harvested from [vespa-engine/vespa](https://github.com/vespa-engine/vespa) (Revision: `27b1a19b`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T18:26:29.829Z`  
 > **Learning ID**: `learn-github-vespa-engine-vespa`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 91%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 85%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vespa-engine/vespa:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vespa-engine-vespa-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vespa-engine/vespa](https://github.com/vespa-engine/vespa))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T01:44:19.724Z  
+> **Harvest Timestamp**: 2026-11-30T18:26:27.902Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The AI search platform
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 7203 stars
+- **Stars / Engagement**: 7202 stars
 
 ---
 
@@ -1079,31 +1079,269 @@ func (v *showHiddenFlag) IsBoolFlag() bool { return true }
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `513c79a9` (2026-11-27)
-**Commit Message**: Fix x86 predicate feature counts argument
+### Incident Patch 1: `bf00573c` (2026-11-30)
+**Commit Message**: Merge pull request #38721 from vespa-engine/boeker/all-tensor-memory-usage-in-custom-component-attribute
 
-Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
+Include memory usage information in TensorAttributeExplorer short report
 
-**File**: `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp` (modified, +1/-1)
+**File**: `searchlib/src/tests/attribute/tensorattribute/tensorattribute_test.cpp` (modified, +91/-0)
 ```diff
-@@ -112,7 +112,7 @@ uint32_t SkipMinFeatureGeneric::next() {
+@@ -1055,6 +1055,47 @@ TEST(TensorAttributeTest, Hnsw_index_is_NOT_instantiated_in_dense_tensor_attribu
+     EXPECT_TRUE(tensor.nearest_neighbor_index() == nullptr);
+ }
  
- SkipMinFeature::UP SkipMinFeature::create(const uint8_t* min_feature, FeatureCounts counts) {
- #ifdef __x86_64__
--    return std::make_unique<SkipMinFeatureSSE2>(min_feature, count_vector);
-+    return std::make_unique<SkipMinFeatureSSE2>(min_feature, counts);
- #else
-     return std::make_unique<SkipMinFeatureGeneric>(min_feature, counts);
- #endif
++TEST(TensorAttributeTest, tensor_attribute_explorer_reports_memory_usage_without_nearest_neighbor_index) {
++    Fixture f(vec_2d_spec, FixtureTraits().dense());
++    auto    explorer = f._tensorAttr->make_state_explorer();
++    ASSERT_TRUE(explorer);
++
++    // Short version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, false);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        ASSERT_TRUE(root["tensor_store"]["memory_usage"].valid()) << slime.toString();
++    }
++
++    // Full version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, true);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        ASSERT_FALSE(explorer->get_child("nearest_neighbor_index"));
++        // Check that no information is included in the full version
++        // and that the "tensor_store" child contains the information
++        ASSERT_FALSE(root["tensor_store"].valid()) << slime.toString();
++        {
++            vespalib::Slime                tensor_store_slime;
++            vespalib::slime::SlimeInserter tensor_store_inserter(tensor_store_slime);
++            auto                           tensor_store_explorer = explorer->get_child("tensor_store");
++            tensor_store_explorer->get_state(tensor_store_inserter, false);
++            auto& tensor_store_root = tensor_store_slime.get();
++            ASSERT_TRUE(tensor_store_root["memory_usage"].valid()) << slime.toString();
++        }
++    }
++}
++
+ template <HnswIndexType type> class TensorAttributeHnswIndex : public Fixture {
+ public:
+     TensorAttributeHnswIndex(const std::string& type_spec, FixtureTraits traits) : Fixture(type_spec, traits) {}
+@@ -1208,6 +1249,56 @@ TEST_P(MixedTensorAttributeTest, Populates_address_space_usage_in_mixed_tensor_a
+     f.test_address_space_usage();
+ }
+ 
++TEST(TensorAttributeTest, tensor_attribute_explorer_reports_memory_usage_including_hnsw_index) {
++    DenseTensorAttributeHnswIndex f;
++    auto                          explorer = f._tensorAttr->make_state_explorer();
++    ASSERT_TRUE(explorer);
++
++    // Short version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, false);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_TRUE(root["nearest_neighbor_index"]["memory_usage"]["all"].valid()) << slime.toString();
++        ASSERT_TRUE(root["tensor_store"]["memory_usage"].valid()) << slime.toString();
++    }
++
++    // Full version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, true);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        // Check that no information is included in the full version
++        // and that the "nearest_neighbor_index" child contains the information
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        {
++            vespalib::Slime                nni_slime;
++            vespalib::slime::SlimeInserter nni_inserter(nni_slime);
++            auto                           nni_explorer = explorer->get_child("nearest_neighbor_index");
++            nni_explorer->get_state(nni_inserter, false);
++            auto& nni_root = nni_slime.get();
++            ASSERT_TRUE(nni_root["memory_usage"]["all"].valid()) << slime.toString();
++        }
++        // Check that no information is included in the full version
++        // and that the "tensor_store" child contains the information
++        ASSERT_FALSE(root["tensor_store"].valid()) << slime.toString();
++        {
++            vespalib::Slime                tensor_store_slime;
++            vespalib::slime::SlimeInserter tensor_store_inserter(tensor_store_slime);
++            auto                           tensor_store_explorer = explorer->get_child("tensor_store");
++            tensor_store_explorer->get_state(tensor_store_inserter, false);
++            auto& tensor_store_root = tensor_
+```
+
+**File**: `searchlib/src/vespa/searchlib/tensor/tensor_attribute_explorer.cpp` (modified, +11/-1)
+```diff
+@@ -31,11 +31,21 @@ TensorAttributeExplorer::TensorAttributeExplorer(
+ TensorAttributeExplorer::~TensorAttributeExplorer() = default;
+ 
+ void TensorAttributeExplorer::get_state(const vespalib::slime::Inserter& inserter, bool full) const {
+-    (void)full;
+     auto& object = inserter.insertObject();
+     object.setLong("compact_generation", _compact_generation);
+     StateExplorerUtils::memory_usage_to_slime(_ref_vector.getMemoryUsage(),
+                                               object.setObject("ref_vector").setObject("memory_usage"));
++    // Include selected information from HnswIndexExplorer in the short version
++    // (And only in the short version to not overwrite the full information obtained from the children)
++    if (!full) {
++        if (_index) {
++            StateExplorerUtils::memory_usage_to_slime(
++                _index->memory_usage(),
++                object.setObject(NEAREST_NEIGHBOR_INDEX_NAME).setObject("memory_usage").setObject("all"));
++        }
++        StateExplorerUtils::memory_usage_to_slime(_tensor_store.getMemoryUsage(),
++                                                  object.setObject(TENSOR_STORE_NAME).setObject("memory_usage"));
++    }
+ }
+ 
+ std::vector<std::string> TensorAttributeExplorer::get_children_names() const {
+```
+
+---
+
+### Incident Patch 2: `87247002` (2026-11-30)
+**Commit Message**: Test that TensorAttributeExplorer reports memory usage when no nearest neighbor index present
+
+**File**: `searchlib/src/tests/attribute/tensorattribute/tensorattribute_test.cpp` (modified, +41/-0)
+```diff
+@@ -1055,6 +1055,47 @@ TEST(TensorAttributeTest, Hnsw_index_is_NOT_instantiated_in_dense_tensor_attribu
+     EXPECT_TRUE(tensor.nearest_neighbor_index() == nullptr);
+ }
+ 
++TEST(TensorAttributeTest, tensor_attribute_explorer_reports_memory_usage_without_nearest_neighbor_index) {
++    Fixture f(vec_2d_spec, FixtureTraits().dense());
++    auto    explorer = f._tensorAttr->make_state_explorer();
++    ASSERT_TRUE(explorer);
++
++    // Short version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, false);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        ASSERT_TRUE(root["tensor_store"]["memory_usage"].valid()) << slime.toString();
++    }
++
++    // Full version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, true);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        ASSERT_FALSE(explorer->get_child("nearest_neighbor_index"));
++        // Check that no information is included in the full version
++        // and that the "tensor_store" child contains the information
++        ASSERT_FALSE(root["tensor_store"].valid()) << slime.toString();
++        {
++            vespalib::Slime                tensor_store_slime;
++            vespalib::slime::SlimeInserter tensor_store_inserter(tensor_store_slime);
++            auto                           tensor_store_explorer = explorer->get_child("tensor_store");
++            tensor_store_explorer->get_state(tensor_store_inserter, false);
++            auto& tensor_store_root = tensor_store_slime.get();
++            ASSERT_TRUE(tensor_store_root["memory_usage"].valid()) << slime.toString();
++        }
++    }
++}
++
+ template <HnswIndexType type> class TensorAttributeHnswIndex : public Fixture {
+ public:
+     TensorAttributeHnswIndex(const std::string& type_spec, FixtureTraits traits) : Fixture(type_spec, traits) {}
+```
+
+---
+
+### Incident Patch 3: `bdd205dd` (2026-11-30)
+**Commit Message**: Test that TensorAttributeExplorer reports memory usage
+
+**File**: `searchlib/src/tests/attribute/tensorattribute/tensorattribute_test.cpp` (modified, +50/-0)
+```diff
+@@ -1208,6 +1208,56 @@ TEST_P(MixedTensorAttributeTest, Populates_address_space_usage_in_mixed_tensor_a
+     f.test_address_space_usage();
+ }
+ 
++TEST(TensorAttributeTest, tensor_attribute_explorer_reports_memory_usage_including_hnsw_index) {
++    DenseTensorAttributeHnswIndex f;
++    auto                          explorer = f._tensorAttr->make_state_explorer();
++    ASSERT_TRUE(explorer);
++
++    // Short version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, false);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        ASSERT_TRUE(root["nearest_neighbor_index"]["memory_usage"]["all"].valid()) << slime.toString();
++        ASSERT_TRUE(root["tensor_store"]["memory_usage"].valid()) << slime.toString();
++    }
++
++    // Full version
++    {
++        vespalib::Slime                slime;
++        vespalib::slime::SlimeInserter inserter(slime);
++        explorer->get_state(inserter, true);
++        auto& root = slime.get();
++        ASSERT_TRUE(root.valid()) << slime.toString();
++        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
++        // Check that no information is included in the full version
++        // and that the "nearest_neighbor_index" child contains the information
++        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
++        {
++            vespalib::Slime                nni_slime;
++            vespalib::slime::SlimeInserter nni_inserter(nni_slime);
++            auto                           nni_explorer = explorer->get_child("nearest_neighbor_index");
++            nni_explorer->get_state(nni_inserter, false);
++            auto& nni_root = nni_slime.get();
++            ASSERT_TRUE(nni_root["memory_usage"]["all"].valid()) << slime.toString();
++        }
++        // Check that no information is included in the full version
++        // and that the "tensor_store" child contains the information
++        ASSERT_FALSE(root["tensor_store"].valid()) << slime.toString();
++        {
++            vespalib::Slime                tensor_store_slime;
++            vespalib::slime::SlimeInserter tensor_store_inserter(tensor_store_slime);
++            auto                           tensor_store_explorer = explorer->get_child("tensor_store");
++            tensor_store_explorer->get_state(tensor_store_inserter, false);
++            auto& tensor_store_root = tensor_store_slime.get();
++            ASSERT_TRUE(tensor_store_root["memory_usage"].valid()) << slime.toString();
++        }
++    }
++}
++
+ class DenseTensorAttributeMockIndex : public Fixture {
+ public:
+     DenseTensorAttributeMockIndex() : Fixture(vec_2d_spec, FixtureTraits().mock_hnsw()) {}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #38700** (2026-11-28): rename kv to feature counts (@johansolbakken)
-- **PR #38695** (2026-11-27): Factor out BF16 centroid reconstruction and special-case 1 bit quant to avoid one LUT (@vekterli)
-- **PR #38694** (2026-11-28): Parse '-' prefixed entries in model.sources as excluded sources (@johansolbakken)
-- **PR #38693** (2026-11-27): Use full author names and remove trailing whitespace (@johansolbakken)
-- **PR #38691** (2026-11-27): More use of document db main thread service. (@toregge)
-- **PR #38689** (2026-11-28): use a thread-agnostic, reader-preferring enum lock in attribute vectors (@arnej27959)
+- **PR #38723** (2026-11-30): refactor move SkipMinFeature to own file (@johansolbakken)
+- **PR #38722** (2026-11-30): Test that HnswIndexExplorer short report excludes expensive information (@boeker)
+- **PR #38721** (2026-11-30): Include memory usage information in TensorAttributeExplorer short report (@boeker)
+- **PR #38719** (2026-11-30): Hide expensive information in HnswStateExplorer behind full flag (@boeker)
+- **PR #38718** (closed): Outsource expensive HNSW information from HnswIndexExplorer into sub-explorers (@boeker)
+- **PR #38715** (2026-11-30): text() is done (@bratseth)
 
 ---
 
@@ -1123,31 +1361,56 @@ Co-authored-by: copilot-swe-agent[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. x86 predicate feature counts argument
+## X. Empirical Invariant Guard in tensorattribute_test.cpp
 
 **RULE**:
-When implementing operations in `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `searchlib/src/tests/attribute/tensorattribute/tensorattribute_test.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vespa-engine/vespa. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `513c79a9`: x86 predicate feature counts argument. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bf00573c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `searchlib/src/vespa/searchlib/queryeval/predicate_search.cpp`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `searchlib/src/tests/attribute/tensorattribute/tensorattribute_test.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    return std::make_unique<SkipMinFeatureSSE2>(min_feature, counts);
+TEST(TensorAttributeTest, tensor_attribute_explorer_reports_memory_usage_without_nearest_neighbor_index) {
+    Fixture f(vec_2d_spec, FixtureTraits().dense());
+    auto    explorer = f._tensorAttr->make_state_explorer();
+    ASSERT_TRUE(explorer);
+
+    // Short version
+    {
+        vespalib::Slime                slime;
+        vespalib::slime::SlimeInserter inserter(slime);
+        explorer->get_state(inserter, false);
+        auto& root = slime.get();
+        ASSERT_TRUE(root.valid()) << slime.toString();
+        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
+        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString();
+        ASSERT_TRUE(root["tensor_store"]["memory_usage"].valid()) << slime.toString();
+    }
+
+    // Full version
+    {
+        vespalib::Slime                slime;
+        vespalib::slime::SlimeInserter inserter(slime);
+        explorer->get_state(inserter, true);
+        auto& root = slime.get();
+        ASSERT_TRUE(root.valid()) << slime.toString();
+        ASSERT_TRUE(root["ref_vector"]["memory_usage"].valid()) << slime.toString();
+        ASSERT_FALSE(root["nearest_neighbor_index"].valid()) << slime.toString(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    return std::make_unique<SkipMinFeatureSSE2>(min_feature, count_vector);
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `513c79a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bf00573c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

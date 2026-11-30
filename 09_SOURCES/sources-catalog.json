@@ -35,8 +35,8 @@
     "sourceUrl": "https://huggingface.co/Bingsu/adetailer",
     "sourceVersion": "hf-bingsu-adetailer",
     "license": "Open-Source",
-    "contentHash": "008168fd63f18d6584b4c68d6d89837080dddb5d5e0ca1c4d320e9e21554b885",
-    "lastHarvestedAt": "2026-11-27T01:54:56.019Z",
+    "contentHash": "6662769bb49a6c791e03069c2bd0e75a846c59d7a26d35f579294675470221d9",
+    "lastHarvestedAt": "2026-11-30T18:26:13.947Z",
     "learningId": "learn-huggingface-bingsu-adetailer"
   },
   "hf-lilylilith-qi_2.1_anyangle": {
@@ -3053,10 +3053,10 @@
     "repository": "RustCrypto/hashes",
     "platform": "github",
     "sourceUrl": "https://github.com/RustCrypto/hashes",
-    "sourceVersion": "9a565f1d",
+    "sourceVersion": "c930667c",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "c3dbfb517c2bb9f61f222185b38c8cb79a80ec668487d87a6a2cff0cc5d93e7d",
-    "lastHarvestedAt": "2026-11-30T13:43:10.484Z",
+    "contentHash": "df417ad7eb37df011d0867870845bd43b24cfed0c003fc9aa6bdd7a18726140f",
+    "lastHarvestedAt": "2026-11-30T18:26:26.271Z",
     "learningId": "learn-github-rustcrypto-hashes"
   },
   "onlook-dev-onlook": {
@@ -5873,10 +5873,10 @@
     "repository": "vespa-engine/vespa",
     "platform": "github",
     "sourceUrl": "https://github.com/vespa-engine/vespa",
-    "sourceVersion": "771ca5a4",
+    "sourceVersion": "27b1a19b",
     "license": "Apache-2.0",
-    "contentHash": "b433e4a61a8a0ca56eea35fc950de054047f3c7dd4420eed9819e612a3909ee4",
-    "lastHarvestedAt": "2026-11-29T01:44:21.245Z",
+    "contentHash": "e220fe9f63b64dd1af0f086dad905fc14b7225725f6ff14e24f4aa84bbec60b8",
+    "lastHarvestedAt": "2026-11-30T18:26:29.478Z",
     "learningId": "learn-github-vespa-engine-vespa"
   },
   "radix-ui-themes": {

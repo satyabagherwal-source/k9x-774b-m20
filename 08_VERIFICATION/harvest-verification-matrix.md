@@ -14699,3 +14699,6 @@
 | `CYCLE-20261130-Y7X3` | `2026-11-30T18:06:54.615Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11407` | Yes (`9355f785...`) |
 | `CYCLE-20261130-9YYO` | `2026-11-30T18:16:02.880Z` | `sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-mpnet-base-v2-learnings.md` | Yes (`acf6afd3...`) |
 | `CYCLE-20261130-A6AU` | `2026-11-30T18:16:12.390Z` | `open-policy-agent/opa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11408` | Yes (`909032bb...`) |
+| `CYCLE-20261130-N2GM` | `2026-11-30T18:26:13.942Z` | `Bingsu/adetailer` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-bingsu-adetailer-learnings.md` | Yes (`6662769b...`) |
+| `CYCLE-20261130-NBYY` | `2026-11-30T18:26:26.266Z` | `RustCrypto/hashes` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11409` | Yes (`df417ad7...`) |
+| `CYCLE-20261130-NEG1` | `2026-11-30T18:26:29.473Z` | `vespa-engine/vespa` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11410` | Yes (`e220fe9f...`) |

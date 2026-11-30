@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-KZT1",
-    "timestamp": "2026-11-28T23:01:12.901Z",
-    "repository": "inclusionAI/LingSante-3.1-air-VL",
-    "learningId": "learn-huggingface-inclusionai-lingsante-3-1-air-vl",
-    "contentHash": "44b5919dca293962d61db1efbb9cc62d7383db54879f1fd484ecc2f221a630a6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-L1WR",
-    "timestamp": "2026-11-28T23:01:15.627Z",
-    "repository": "GitoxideLabs/gitoxide",
-    "learningId": "learn-github-gitoxidelabs-gitoxide",
-    "contentHash": "bb525a4151acc5c143e4f169a9ea7fa3b354f98d46f2ae4a4f24829ce785b1c0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-WG6L",
-    "timestamp": "2026-11-28T23:10:07.341Z",
-    "repository": "HuggingFaceBio/Carbon-X",
-    "learningId": "learn-huggingface-huggingfacebio-carbon-x",
-    "contentHash": "2e101c5801a38426d2437bc991d3ba9ed32d3d26e0e48714009bd85224b1a08c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-WLZX",
     "timestamp": "2026-11-28T23:10:14.877Z",
     "repository": "mattermost/mattermost",
@@ -7490,6 +7445,51 @@
     "repository": "open-policy-agent/opa",
     "learningId": "learn-github-open-policy-agent-opa",
     "contentHash": "909032bb054091ea60c363f1d3a4c7f938782fe1a8134c66966aa645dd6bf3f4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-N2GM",
+    "timestamp": "2026-11-30T18:26:13.942Z",
+    "repository": "Bingsu/adetailer",
+    "learningId": "learn-huggingface-bingsu-adetailer",
+    "contentHash": "6662769bb49a6c791e03069c2bd0e75a846c59d7a26d35f579294675470221d9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-NBYY",
+    "timestamp": "2026-11-30T18:26:26.266Z",
+    "repository": "RustCrypto/hashes",
+    "learningId": "learn-github-rustcrypto-hashes",
+    "contentHash": "df417ad7eb37df011d0867870845bd43b24cfed0c003fc9aa6bdd7a18726140f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-NEG1",
+    "timestamp": "2026-11-30T18:26:29.473Z",
+    "repository": "vespa-engine/vespa",
+    "learningId": "learn-github-vespa-engine-vespa",
+    "contentHash": "e220fe9f63b64dd1af0f086dad905fc14b7225725f6ff14e24f4aa84bbec60b8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -14732,3 +14732,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `ec4703bd` | Multi-dimensional audit evidence | 2026-11-30T18:06:54.620Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T18:16:02.886Z |
 | `learn-github-open-policy-agent-opa` | `https://github.com/open-policy-agent/opa` | `60a51746` | Multi-dimensional audit evidence | 2026-11-30T18:16:12.395Z |
+| `learn-huggingface-bingsu-adetailer` | `https://huggingface.co/Bingsu/adetailer` | `hf-bingsu-` | Multi-dimensional audit evidence | 2026-11-30T18:26:13.947Z |
+| `learn-github-rustcrypto-hashes` | `https://github.com/RustCrypto/hashes` | `c930667c` | Multi-dimensional audit evidence | 2026-11-30T18:26:26.271Z |
+| `learn-github-vespa-engine-vespa` | `https://github.com/vespa-engine/vespa` | `27b1a19b` | Multi-dimensional audit evidence | 2026-11-30T18:26:29.478Z |
