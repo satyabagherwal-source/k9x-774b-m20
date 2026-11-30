@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T22:44:48.471Z",
+  "last_updated": "2026-11-30T22:54:03.799Z",
   "total_records": 3036,
   "domains": {
     "A": {
@@ -17381,8 +17381,8 @@
       "title": "Content & Information Intelligence: zed-industries/zed Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-content-information-intelligence-zed-industries-zed-core-inva.md",
       "repository": "zed-industries/zed",
-      "content_hash": "eb37aa0ca3f57d0b9b988b4281e4328da899d2245af40457d5ebaebbeff8ea4c",
-      "created_at": "2026-11-29T17:33:38.832Z"
+      "content_hash": "04bc6c43bea0022cd5df8a70a7477479ff126e6dbe8c9f52c300c26fa6b45218",
+      "created_at": "2026-11-30T22:53:51.410Z"
     },
     "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-zed-industries-zed-learnings-core-invariants",
@@ -17390,8 +17390,8 @@
       "title": "Content & Information Intelligence: zed-industries-zed-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-zed-industries-zed-learnings-content-information-intelligence-zed-industries-zed.md",
       "repository": "zed-industries-zed-learnings",
-      "content_hash": "b5546b876a814f04eaade7b041e75c5c954444d51ecbd0bec0a6222f998e39e2",
-      "created_at": "2026-11-29T17:33:49.272Z"
+      "content_hash": "e38490b628b55af8982f05c6aab3eabffcb72117e7e13fb48c27bb0d7ff7a007",
+      "created_at": "2026-11-30T22:54:01.638Z"
     },
     "DOM-D-C9202D2F": {
       "record_id": "DOM-D-C9202D2F",
@@ -18686,8 +18686,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e09f2723fe10b6febf46de301816e7b28f004f65fd31d1157bb3f762d55c17f2",
-      "created_at": "2026-11-30T20:24:46.605Z"
+      "content_hash": "00485ee40ec6c7fee882ee7750f5a9d2566017ba08d7cecc4badc5d586ad8396",
+      "created_at": "2026-11-30T22:54:03.799Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -19350,8 +19350,8 @@
       "title": "Research & Knowledge Intelligence: speridlabs/iris-3b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-research-knowledge-intelligence-speridlabs-iris-3b-core-in.md",
       "repository": "speridlabs/iris-3b",
-      "content_hash": "cff2858b5fd1b0b72b94e2f6f046df316c2f9482b379ca09a6cb957fc9b38eb3",
-      "created_at": "2026-11-27T06:29:07.108Z"
+      "content_hash": "9a68a3547323145c1413825939674b3983b83e0d3264a10fdd31104ca1f65420",
+      "created_at": "2026-11-30T22:53:48.965Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-core-invariants",
@@ -19419,8 +19419,8 @@
       "title": "Research & Knowledge Intelligence: hf-speridlabs-iris-3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-speridlabs-iris-3b-learnings-research-knowledge-intelligence-hf-speridlabs-ir.md",
       "repository": "hf-speridlabs-iris-3b-learnings",
-      "content_hash": "8f232d830a6608167f3221a093f886d60d41d71dd1e9cea8cb584be3272fcd66",
-      "created_at": "2026-11-27T06:29:22.065Z"
+      "content_hash": "4a166b6a493e365f2bfd1822f2fdd8cdcbfabef678229251e150c0668e308c54",
+      "created_at": "2026-11-30T22:54:02.338Z"
     },
     "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apollographql-apollo-kotlin-learnings-core-i",

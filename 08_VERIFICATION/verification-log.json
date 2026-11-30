@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-584I",
-    "timestamp": "2026-11-29T04:52:52.194Z",
-    "repository": "milvus-io/milvus",
-    "learningId": "learn-github-milvus-io-milvus",
-    "contentHash": "56d39ac12c599e1f3b85ca52b782b26642b37e505bb3dd1082f61a0e88d573af",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-HLLO",
-    "timestamp": "2026-11-29T05:02:29.532Z",
-    "repository": "xiaomi-research/Xiaomi-OCR-0",
-    "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-    "contentHash": "647a3e093427d69a679d88378900b63779359ac2da1e0a1ecd3878a87beb92a2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-HRIC",
     "timestamp": "2026-11-29T05:02:37.188Z",
     "repository": "NihilDigit/piko",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "97e24eea26cd11b62e67bbf5e41a13fdd948d4b0f6eff81c2c4e981fa4001fbe",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-76EF",
+    "timestamp": "2026-11-30T22:53:48.711Z",
+    "repository": "speridlabs/iris-3b",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-783L",
+    "timestamp": "2026-11-30T22:53:50.913Z",
+    "repository": "zed-industries/zed",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

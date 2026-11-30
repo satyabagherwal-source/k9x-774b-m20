@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T17:33:48.821Z",
+  "timestamp": "2026-11-30T22:54:01.268Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zed-industries-zed-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zed-industries-zed-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T17:33:48.821Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T22:54:01.268Z`  
 > **Learning ID**: `LEARN-EVO-zed-industries-zed-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source**: github ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
-> **Source Version**: `fff0e178`  
+> **Source Version**: `6a55b1cc`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T17:33:36.539Z  
+> **Timestamp**: 2026-11-30T22:53:49.578Z  
 > **Learning ID**: `learn-github-zed-industries-zed`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zed-industries-zed-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zed-industries/zed](https://github.com/zed-industries/zed))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T17:33:36.531Z  
+> **Harvest Timestamp**: 2026-11-30T22:53:49.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 95965 stars
+- **Stars / Engagement**: 96070 stars
 
 ---
 
@@ -2359,151 +2359,635 @@ fn score_against_expected_patch(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1ee5d079` (2026-11-28)
-**Commit Message**: settings_json: Fix panic removing first array element (#67581)
+### Incident Patch 1: `7ac54b35` (2026-11-30)
+**Commit Message**: git_ui: Show staged or unstaged diff in solo diff view (#61507)
+
+# Objective
+
+- Closes https://github.com/zed-industries/zed/discussions/61505
+- The solo file diff view always showed the uncommitted diff (worktree
+vs. HEAD), regardless of which section the entry was selected in. With
+group-by-staging, a file can appear in both Staged and Unstaged
+sections, but both opened the same combined diff.
+
+## Solution
+
+- Thread a `DiffBase` (`Head` / `Index` / `Staged`) through
+`SoloDiffView::open_or_focus`, chosen from the selected entry's section
+in the git panel. This applies to clicking an entry,
+`menu::SecondaryConfirm` and the "Open File Diff" context menu entry.
+- The base selects the backing diff, the hunk renderer and the display
+buffer (the index buffer for staged, opened read-only). The view stores
+the buffers and diff as a `LoadedDiffBuffer`.
+- `SoloDiffView` identity includes the base, so staged and unstaged
+views of the same file open as separate tabs.
+- The toolbar now follows the base, meaning the diff stat, "Stage
+All"/"Unstage All" and "Restore" buttons depend on the view's diff base.
+- A diff base picker in the toolbar focuses or opens the tab for the
+picked base.
+- `git::
+
+**File**: `crates/git_ui/src/git_panel.rs` (modified, +199/-0)
+```diff
+@@ -2994,10 +2994,15 @@ impl GitPanel {
+         let Some(repository) = self.active_repository.clone() else {
+             return;
+         };
++        let diff_base = Self::diff_base_for_section(
++            self.selected_entry
++                .and_then(|index| self.section_for_entry_index(index)),
++        );
+         for entry in self.effective_status_entries() {
+             SoloDiffView::open_or_focus(
+                 entry,
+                 repository.clone(),
++                diff_base.clone(),
+                 self.workspace.clone(),
+                 window,
+                 cx,
+@@ -6545,6 +6550,14 @@ impl GitPanel {
+         }
+     }
+ 
++    fn diff_base_for_section(section: Option<Section>) -> DiffBase {
++        match section {
++            Some(Section::Staged) => DiffBase::Staged,
++            Some(Section::Unstaged) => DiffBase::Index,
++            _ => DiffBase::Head,
++        }
++    }
++
+     fn update_counts(&mut self, repo: &Repository) {
+         self.show_placeholders = false;
+         self.conflicted_count = 0;
+@@ -13081,6 +13094,192 @@ mod tests {
+         });
+     }
+ 
++    #[gpui::test]
++    async fn test_open_file_diff_reuses_staged_and_unstaged_tabs(cx: &mut TestAppContext) {
++        use workspace::Item as _;
++
++        init_test(cx);
++        cx.update(|cx| {
++            SettingsStore::update_global(cx, |store, cx| {
++                store.update_user_settings(cx, |settings| {
++                    settings.git_panel.get_or_insert_default().group_by =
++                        Some(GitPanelGroupBy::Staging);
++                })
++            });
++        });
++
++        let (fs, project, workspace, panel, mut cx) = setup_git_panel_with_changes(
++            cx,
++            json!({
++                ".git": {},
++                "partial.rs": "worktree content\n",
++            }),
++            &[],
++        )
++        .await;
++        fs.set_status_for_repo(
++            path!("/project/.git").as_ref(),
++            &[(
++                "partial.rs",
++                TrackedStatus {
++                    index_status: StatusCode::Modified,
++                    worktree_status: StatusCode::Modified,
++                }
++                .into(),
++            )],
++        );
++        fs.with_git_state(path!("/project/.git").as_ref(), true, |state| {
++            state
++                .head_contents
++                .insert(repo_path("partial.rs"), "head content\n".into());
++            state
++                .index_contents
++                .insert(repo_path("partial.rs"), "index content\n".into());
++        })
++        .expect("fake repository should exist");
++        settle_git_panel(&project, &panel, &mut cx).await;
++        workspace.update_in(&mut cx, |workspace, window, cx| {
++            workspace.add_panel(panel.clone(), window, cx);
++        });
++
++        let mut opened_views = HashMap::default();
++        for (section, title) in [
++            (Section::Staged, "partial.rs (Staged)"),
++            (Section::Unstaged, "partial.rs (Unstaged)"),
++            (Section::Staged, "partial.rs (Staged)"),
++            (Section::Unstaged, "partial.rs (Unstaged)"),
++        ] {
++            panel.update_in(&mut cx, |panel, window, cx| {
++                panel.selected_entry =
++                    panel.entry_by_path_in_section(&repo_path("partial.rs"), section);
++                panel.open_diff(&menu::Confirm, window, cx);
++            });
++            cx.run_until_parked();
++            cx.dispatch_action(git::OpenFileDiff);
++            cx.run_until_parked();
++
++            let view = workspace.read_with(&cx, |workspace, cx| {
++                workspace
++                    .active_item_as::<SoloDiffView>(cx)
++                    .expect("OpenFileDiff should activate a solo diff")
++            });
++            view.read_with(&cx, |view, cx| {
++                assert_eq!(view.tab_content_text(0, cx), title);
++            });
++            if let Some(existing) = opened_views.get(title) {
++                assert_eq!(&view, existing);
++            } else {
++                opened_views.insert(title, view);
++            }
++            workspace.read_with(&cx, |workspace, cx| {
++                assert_eq!(
++                    workspace.items_of_type::<SoloDiffView>(cx).count(),
++                    opened_views.len()
++                );
++            });
++        }
++        assert_eq!(opened_views.len(), 2);
++
++        for (title, view) in &opened_views {
++            workspace.update_in(&mut cx, |workspace, window, cx| {
++                workspace.activate_item(view, true, true, window, cx);
++            });
++            cx.run_until_parked();
++            workspace.read_with(&cx, |workspace, cx| {
++                assert_eq!(
++                    workspace.active_item_as::<SoloDiffView>(cx).as_ref(),
++                    Some(view)
++                );
++                assert_eq!(view.read(cx).tab_content_text(0, cx), *title);
++                assert_eq!(workspace.items_of_type::<SoloDiffVie
+```
+
+**File**: `crates/git_ui/src/git_ui.rs` (modified, +31/-4)
+```diff
+@@ -18,7 +18,10 @@ use gpui::{
+ };
+ use menu::{Cancel, Confirm};
+ use notifications::status_toast::StatusToast;
+-use project::git_store::Repository;
++use project::git_store::{
++    Repository,
++    diff_buffer_list::{DiffBase, DiffBufferList},
++};
+ use project_diff::ProjectDiff;
+ use time::OffsetDateTime;
+ use ui::{ButtonLike, ContextMenu, ElevationIndex, PopoverMenuHandle, TintColor, prelude::*};
+@@ -316,12 +319,13 @@ pub fn init(cx: &mut App) {
+         workspace.register_action_renderer(|div, workspace, _window, cx| {
+             div.when_some(
+                 file_diff_entry(workspace, cx),
+-                |div, (entry, repository)| {
++                |div, (entry, repository, diff_base)| {
+                     let workspace = workspace.weak_handle();
+                     div.on_action(move |_: &git::OpenFileDiff, window, cx| {
+                         open_file_diff(
+                             entry.clone(),
+                             repository.clone(),
++                            diff_base.clone(),
+                             workspace.clone(),
+                             window,
+                             cx,
+@@ -354,20 +358,21 @@ pub fn init(cx: &mut App) {
+ fn open_file_diff(
+     entry: GitStatusEntry,
+     repository: Entity<Repository>,
++    diff_base: DiffBase,
+     workspace: WeakEntity<Workspace>,
+     window: &mut Window,
+     cx: &mut App,
+ ) {
+     window.defer(cx, move |window, cx| {
+-        SoloDiffView::open_or_focus(entry, repository, workspace.clone(), window, cx)
++        SoloDiffView::open_or_focus(entry, repository, diff_base, workspace.clone(), window, cx)
+             .detach_and_notify_err(workspace, window, cx);
+     });
+ }
+ 
+ fn file_diff_entry(
+     workspace: &Workspace,
+     cx: &App,
+-) -> Option<(GitStatusEntry, Entity<Repository>)> {
++) -> Option<(GitStatusEntry, Entity<Repository>, DiffBase)> {
+     let project_path = workspace.active_item(cx)?.project_path(cx)?;
+ 
+     workspace
+@@ -380,6 +385,27 @@ fn file_diff_entry(
+                 .read(cx)
+                 .project_path_to_repo_path(&project_path, cx)?;
+             let status_entry = repository.read(cx).status_for_path(&repo_path)?;
++            // Panel selection can point at a different section after switching
++            // diff tabs, so prefer the active view's base.
++            let diff_base = workspace
++                .active_item_as::<SoloDiffView>(cx)
++                .and_then(|solo_diff| {
++                    solo_diff
++                        .read(cx)
++                        .diff_base_for_repo_path(repository, &repo_path, cx)
++                })
++                .or_else(|| {
++                    let diff_list = workspace.active_item_as::<DiffBufferList>(cx)?;
++                    let diff_list = diff_list.read(cx);
++                    match diff_list.diff_base() {
++                        diff_base @ (DiffBase::Head | DiffBase::Index | DiffBase::Staged) => {
++                            Some(diff_base.clone())
++                        }
++                        // SoloDiffView does not load merge-base diffs.
++                        DiffBase::Merge { .. } => None,
++                    }
++                })
++                .unwrap_or(DiffBase::Head);
+             Some((
+                 GitStatusEntry {
+                     repo_path,
+@@ -388,6 +414,7 @@ fn file_diff_entry(
+                     diff_stat: status_entry.diff_stat,
+                 },
+                 repository.clone(),
++                diff_base,
+             ))
+         })
+ }
+```
+
+**File**: `crates/git_ui/src/solo_diff_view.rs` (modified, +502/-53)
+```diff
+@@ -1,9 +1,12 @@
+-use crate::{git_panel::GitStatusEntry, git_panel_settings::GitPanelSettings, git_status_icon};
++use crate::{
++    git_panel::GitStatusEntry, git_panel_settings::GitPanelSettings, git_status_icon,
++    staged_diff::StagedDiffHunkRenderer, unstaged_diff::UnstagedDiffHunkRenderer,
++};
+ use anyhow::{Context as _, Result};
+ use buffer_diff::DiffHunkSecondaryStatus;
+ use editor::{
+-    DiffStyleControls, Direction, Editor, EditorEvent, EditorSettings, SplittableEditor,
+-    ToggleSplitDiff,
++    DefaultDiffHunkRenderer, DiffHunkRenderer, DiffStyleControls, Direction, Editor, EditorEvent,
++    EditorSettings, SplittableEditor, ToggleSplitDiff,
+     actions::{GoToHunk, GoToPreviousHunk},
+     file_status_label_color,
+ };
+@@ -12,22 +15,25 @@ use git::{
+     repository::RepoPath, status::StageStatus,
+ };
+ use gpui::{
+-    Action, App, AppContext as _, Context, Empty, Entity, EventEmitter, FocusHandle, Focusable,
+-    HighlightStyle, IntoElement, Render, Subscription, Task, WeakEntity, Window,
++    Action, App, AppContext as _, AsyncApp, Context, Empty, Entity, EventEmitter, FocusHandle,
++    Focusable, HighlightStyle, IntoElement, Render, Subscription, Task, WeakEntity, Window,
+ };
+ use language::{Anchor, Buffer, HighlightedText, OffsetRangeExt as _, Point};
+ use multi_buffer::{MultiBuffer, PathKey, excerpt_context_lines};
+ use project::{
+     Project, ProjectPath,
+-    git_store::{Repository, RepositoryId},
++    git_store::{
++        Repository, RepositoryId,
++        diff_buffer_list::{DiffBase, LoadedDiffBuffer},
++    },
+ };
+ use settings::{Settings, SettingsStore, StatusStyle};
+ use std::{
+     any::{Any, TypeId},
+     ops::Range,
+     sync::Arc,
+ };
+-use ui::{DiffStat, Divider, Tooltip, prelude::*};
++use ui::{ContextMenu, DiffStat, Divider, PopoverMenu, Tooltip, prelude::*};
+ use util::paths::{PathExt as _, PathStyle};
+ use workspace::{
+     Item, ItemHandle, ItemNavHistory, ToolbarItemEvent, ToolbarItemLocation, ToolbarItemView,
+@@ -41,8 +47,8 @@ pub struct SoloDiffView {
+     repository: Entity<Repository>,
+     repository_id: RepositoryId,
+     repo_path: RepoPath,
+-    buffer: Entity<Buffer>,
+-    diff: Entity<buffer_diff::BufferDiff>,
++    diff_base: DiffBase,
++    loaded_diff_buffer: LoadedDiffBuffer,
+     editor: Entity<SplittableEditor>,
+     workspace: WeakEntity<Workspace>,
+     showing_full_file: bool,
+@@ -53,6 +59,7 @@ impl SoloDiffView {
+     pub fn open_or_focus(
+         entry: GitStatusEntry,
+         repository: Entity<Repository>,
++        diff_base: DiffBase,
+         workspace: WeakEntity<Workspace>,
+         window: &mut Window,
+         cx: &mut App,
+@@ -64,7 +71,10 @@ impl SoloDiffView {
+         let existing = workspace_entity
+             .read(cx)
+             .items_of_type::<SoloDiffView>(cx)
+-            .find(|item| item.read(cx).matches(&repository, &entry.repo_path, cx));
++            .find(|item| {
++                item.read(cx)
++                    .matches(&repository, &entry.repo_path, &diff_base, cx)
++            });
+         if let Some(existing) = existing {
+             workspace_entity.update(cx, |workspace, cx| {
+                 workspace.activate_item(&existing, true, true, window, cx);
+@@ -91,11 +101,8 @@ impl SoloDiffView {
+                     project.open_buffer(project_path.clone(), cx)
+                 })
+                 .await?;
+-            let diff = project
+-                .update(cx, |project, cx| {
+-                    project.open_uncommitted_diff(buffer.clone(), cx)
+-                })
+-                .await?;
++            let loaded_diff_buffer =
++                Self::buffer_diff_for_diff_base(&project, buffer, &diff_base, cx).await?;
+ 
+             workspace_entity.update_in(cx, |workspace, window, cx| {
+                 let workspace_handle = cx.entity();
+@@ -104,8 +111,8 @@ impl SoloDiffView {
+                         project,
+                         repository,
+                         repo_path,
+-                        buffer,
+-                        diff,
++                        diff_base,
++                        loaded_diff_buffer,
+                         workspace_handle,
+                         window,
+                         cx,
+@@ -118,20 +125,76 @@ impl SoloDiffView {
+         })
+     }
+ 
++    async fn buffer_diff_for_diff_base(
++        project: &Entity<Project>,
++        worktree_buffer: Entity<Buffer>,
++        diff_base: &DiffBase,
++        cx: &mut AsyncApp,
++    ) -> Result<LoadedDiffBuffer> {
++        let (display_buffer, diff) = match diff_base {
++            DiffBase::Head | DiffBase::Merge { .. } => {
++                let diff = project
++                    .update(cx, |project, cx| {
++                        project.open_uncommitted_diff(worktree_buffer.clone(), cx)
++                    })
++                    .await?;
++                (worktree_buffer.clone(), diff)
++            }
++            DiffBase::Index => {
++                let diff = project
++                    .update(cx, |project, cx| {
++  
+```
+
+**File**: `crates/project/src/git_store/diff_buffer_list.rs` (modified, +4/-0)
+```diff
+@@ -568,6 +568,10 @@ fn diff_status_to_file_status(branch_diff: &git::status::TreeDiffStatus) -> File
+ #[derive(Debug)]
+ pub struct LoadedDiffBuffer {
+     pub display_buffer: Entity<Buffer>,
++    /// The worktree buffer. Differs from `display_buffer` for staged diffs,
++    /// where the index buffer is displayed.
++    /// Must be kept, as `GitStore` drops the buffer's diff state once the
++    /// worktree buffer is released.
+     pub main_buffer: Entity<Buffer>,
+     pub diff: Entity<BufferDiff>,
+     pub conflict_set: Option<Entity<ConflictSet>>,
+```
+
+---
+
+### Incident Patch 2: `b1139a1f` (2026-11-30)
+**Commit Message**: git_hosting_providers: Fix GitLab merge request link for commits with a body (#67626)
 
 ## Summary
 
-Removing index `0` in `replace_top_level_array_value_in_json_text`
-sliced `text[remove_range.end + 1..remove_range.end + next_newline]`,
-which panics when `\n` immediately follows `remove_range.end` (e.g. CRLF
-line endings on Windows, reliably crashing when deleting the only
-keybinding in the first section via the Keymap Editor, or a
-single-element trailing comma parsed as an `ERROR` node). It could also
-slice mid-codepoint on non-ASCII characters or drop a byte on compact
-arrays.
+The GitLab provider only found a `(!N)` merge request reference when it
+was the very last thing in the commit message, because `$` in the regex
+means end of text. So a squash commit with a body lost its merge request
+link in the blame popover.
 
-This change reuses `is_error_of_kind` to handle trailing commas and
-safely scans ASCII whitespace from `remove_range.end` instead.
+This matches `(!N)` at the end of the subject line instead, the same way
+the GitHub provider handles `(#N)`. The `See merge request
+group/project!N` trailer is still searched in the whole message and
+still wins when both are present, so merge commits behave as before.
+
+Closes #58841
 
 ## Testing
 
-- `cargo test -p settings_json --all-features`
-- `cargo check -p settings_json --no-default-features`
+- Three new unit tests: a squash commit with a body, a `(!N)` in the
+body that must be ignored, and a message with both forms. The first two
+fail on main. `cargo test -p git_hosting_providers` passes.
+- Manual, macOS, dev build of this branch: local repo with remote
+`[REDACTED_EMAIL]:group/project.git` and one commit with subject `Tidy
+docs (!11)` and a body line. Hovering the inline blame shows the merge
+request link (`#11`) in the popover.
 
 ## Self-review
 
 - [x] I've reviewed my diff for quality, security, reliability, and
 performance.
-- [x] UI changes follow the
-[checklist](https://zed.dev/docs/development/ui-checklist). (N/A)
-- [x] Tests cover the new or changed behavior.
+- [ ] UI change
+
+**File**: `crates/git_hosting_providers/src/providers/gitlab.rs` (modified, +66/-17)
+```diff
+@@ -16,14 +16,16 @@ use git::{
+     PullRequest, RemoteUrl,
+ };
+ 
+-fn merge_request_number_regex() -> &'static Regex {
+-    static MERGE_REQUEST_NUMBER_REGEX: LazyLock<Regex> = LazyLock::new(|| {
+-        // Matches GitLab MR references:
+-        // - "(!123)" at the end of line (squash merge pattern)
+-        // - "See merge request group/project!123" (standard merge commit)
+-        Regex::new(r"(?:\(!(\d+)\)$|See merge request [^\s]+!(\d+))").unwrap()
+-    });
+-    &MERGE_REQUEST_NUMBER_REGEX
++fn merge_commit_reference_regex() -> &'static Regex {
++    static MERGE_COMMIT_REFERENCE_REGEX: LazyLock<Regex> =
++        LazyLock::new(|| Regex::new(r"See merge request [^\s]+!(\d+)").unwrap());
++    &MERGE_COMMIT_REFERENCE_REGEX
++}
++
++fn squash_commit_reference_regex() -> &'static Regex {
++    static SQUASH_COMMIT_REFERENCE_REGEX: LazyLock<Regex> =
++        LazyLock::new(|| Regex::new(r"\(!(\d+)\)$").unwrap());
++    &SQUASH_COMMIT_REFERENCE_REGEX
+ }
+ 
+ use crate::get_host_from_git_remote_url;
+@@ -242,15 +244,13 @@ impl GitHostingProvider for Gitlab {
+     }
+ 
+     fn extract_pull_request(&self, remote: &ParsedGitRemote, message: &str) -> Option<PullRequest> {
+-        // Check commit message for GitLab MR references
+-        let capture = merge_request_number_regex().captures(message)?;
+-        // The regex has two capture groups - one for "(!123)" pattern, one for "See merge request" pattern
+-        let number = capture
+-            .get(1)
+-            .or_else(|| capture.get(2))?
+-            .as_str()
+-            .parse::<u32>()
+-            .ok()?;
++        // A merge commit's "See merge request" trailer can appear anywhere in the
++        // message, but the "(!123)" squash suffix only counts on the subject line:
++        // a commit body may mention other merge requests.
++        let capture = merge_commit_reference_regex()
++            .captures(message)
++            .or_else(|| squash_commit_reference_regex().captures(message.lines().next()?))?;
++        let number = capture.get(1)?.as_str().parse::<u32>().ok()?;
+ 
+         let mut url = self.base_url();
+         let path = format!(
+@@ -540,6 +540,55 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_extract_merge_request_from_squash_commit_with_body() {
++        let remote = ParsedGitRemote {
++            owner: "zed-industries".into(),
++            repo: "zed".into(),
++        };
++
++        let provider = Gitlab::public_instance();
++
++        let message = "Add new feature (!456)\n\nLonger description of the change.";
++        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
++
++        assert_eq!(pull_request.number, 456);
++        assert_eq!(
++            pull_request.url.as_str(),
++            "https://gitlab.com/zed-industries/zed/-/merge_requests/456"
++        );
++    }
++
++    #[test]
++    fn test_extract_merge_request_ignores_reference_in_body() {
++        let remote = ParsedGitRemote {
++            owner: "zed-industries".into(),
++            repo: "zed".into(),
++        };
++
++        let provider = Gitlab::public_instance();
++
++        let message = "Add new feature (!50)\n\nFollow-up to the earlier attempt (!7)";
++        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
++
++        assert_eq!(pull_request.number, 50);
++    }
++
++    #[test]
++    fn test_extract_merge_request_prefers_merge_commit_reference() {
++        let remote = ParsedGitRemote {
++            owner: "zed-industries".into(),
++            repo: "zed".into(),
++        };
++
++        let provider = Gitlab::public_instance();
++
++        let message = "Follow up on review (!7)\n\nSee merge request zed-industries/zed!789";
++        let pull_request = provider.extract_pull_request(&remote, message).unwrap();
++
++        assert_eq!(pull_request.number, 789);
++    }
++
+     #[test]
+     fn test_extract_merge_request_from_merge_commit() {
+         let remote = ParsedGitRemote {
+```
+
+---
+
+### Incident Patch 3: `356a43ef` (2026-11-30)
+**Commit Message**: gpui: Add App::set_restart_arguments (#67671)
+
+## Summary
+
+`App::set_restart_path` lets an app choose the restart path at runtime,
+but restart arguments could only be configured when building the
+`Application` (`with_restart_arguments`). This adds
+`App::set_restart_arguments`, which replaces the launch-time arguments
+for the next `restart()`.
+
+Delta uses this to restart onto a different server and reopen the link
+that required the switch, by passing it as a launch argument. Every
+platform's `restart` already forwards the arguments.
+
+## Testing
+
+- Added `test_restart_arguments_can_be_set_after_launch`, which
+configures launch arguments, overrides them at runtime and checks that
+`restart()` receives the override.
+- `cargo test -p gpui --lib test_restart_` and `cargo clippy -p gpui`
+pass on macOS.
+
+## Self-review
+
+- [ ] I've reviewed my diff for quality, security, reliability, and
+performance.
+- [ ] UI changes follow the
+[checklist](https://zed.dev/docs/development/ui-checklist).
+- [ ] Tests cover the new or changed behavior.
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 Release Notes:
 
-- Fixed a crash when deleting the first keybinding in keymap files with
-CRLF line endings or trailing commas.
+- [GPUI] Added `App::set_restart_arguments` so apps can choose restart
+argument
 
-**File**: `crates/settings_json/src/settings_json.rs` (modified, +59/-16)
+**File**: `crates/gpui/src/app.rs` (modified, +21/-0)
 ```diff
-@@ -479,16 +479,27 @@ pub fn replace_top_level_array_value_in_json_text(
-         if index == 0 {
-             while cursor.goto_next_sibling()
-                 && (cursor.node().is_extra() || cursor.node().is_missing())
-+                && !cursor.node().is_error()
-             {}
--            if cursor.node().kind() == "," {
-+            if cursor.node().kind() == "," || is_error_of_kind(&mut cursor, ",") {
-                 remove_range.end = cursor.node().range().end_byte;
-             }
--            if let Some(next_newline) = &text[remove_range.end + 1..].find('\n')
--                && text[remove_range.end + 1..remove_range.end + next_newline]
--                    .chars()
--                    .all(|c| c.is_ascii_whitespace())
--            {
--                remove_range.end = remove_range.end + next_newline;
-+            if let Some(rest) = text.get(remove_range.end..) {
-+                let ws_len = rest.bytes().take_while(|b| b.is_ascii_whitespace()).count();
-+                if rest[ws_len..].starts_with(']') {
-+                    if rest[..ws_len].contains('\n') {
-+                        let trimmed = text[..remove_range.start].trim_end_matches([' ', '\t']);
-+                        if let Some(before_newline) = trimmed.strip_suffix('\n') {
-+                            remove_range.start = before_newline.trim_suffix('\r').len();
-+                            remove_range.end += rest
-+                                .bytes()
-+                                .take_while(|&b| b == b' ' || b == b'\t')
-+                                .count();
-+                        }
-+                    }
-+                } else {
-+                    remove_range.end += ws_len;
-+                }
-             }
-         } else {
-             while cursor.goto_previous_sibling()
-@@ -643,17 +654,18 @@ pub fn append_top_level_array_value_in_json_text(
-         replace_value.push('\n');
+@@ -2242,6 +2242,11 @@ impl App {
+         self.restart_path = Some(path);
      }
-     return (replace_range, replace_value);
-+}
  
--    fn is_error_of_kind(cursor: &mut tree_sitter::TreeCursor<'_>, kind: &str) -> bool {
--        if cursor.node().kind() != "ERROR" {
--            return false;
--        }
--
--        let descendant_index = cursor.descendant_index();
--        let res = cursor.goto_first_child() && cursor.node().kind() == kind;
--        cursor.goto_descendant(descendant_index);
--        res
-+#[cfg(feature = "editing")]
-+fn is_error_of_kind(cursor: &mut tree_sitter::TreeCursor<'_>, kind: &str) -> bool {
-+    if cursor.node().kind() != "ERROR" {
-+        return false;
-     }
-+
-+    let descendant_index = cursor.descendant_index();
-+    let res = cursor.goto_first_child() && cursor.node().kind() == kind;
-+    cursor.goto_descendant(descendant_index);
-+    res
- }
- 
- /// Infers the indentation size used in JSON text by analyzing the tree structure.
-@@ -2763,4 +2775,35 @@ mod tests {
-             None
-         );
-     }
-+
-+    #[test]
-+    fn array_remove_first_element() {
-+        #[track_caller]
-+        fn check_remove_first(input: &str, expected: &str) {
-+            let (range, replacement) =
-+                replace_top_level_array_value_in_json_text(input, &[] as &[&str], None, None, 0, 2);
-+            let mut result = input.to_string();
-+            result.replace_range(range, &replacement);
-+            pretty_assertions::assert_eq!(expected, result);
-+        }
-+
-+        check_remove_first(
-+            "[\r\n  {\"a\": 1},\r\n  {\"b\": 2}\r\n]",
-+            "[\r\n  {\"b\": 2}\r\n]",
-+        );
-+        check_remove_first("[\r\n  {\"a\": 1}\r\n]", "[\r\n]");
-+        check_remove_first("[\r\n  {\"a\": 1},\r\n]", "[\r\n]");
-+        check_remove_first("[\n  {\"a\": 1}\n]", "[\n]");
-+        check_remove_first("[\n  {\"a\": 1},\n]", "[\n]");
-+        check_remove_first("[1,23\n]", "[23\n]");
-+        check_remove_first("[1,\u{00A0}\n2]", "[\u{00A0}\n2]");
-+        check_remove_first(
-+            "[\r\n  {\"a\": 1}, // comment\r\n  {\"b\": 2}\r\n]",
-+            "[\r\n  // comment\r\n  {\"b\": 2}\r\n]",
-+        );
-+        check_remove_first(
-+            "[\r\n  {\"a\": 1}, // comment\r\n]",
-+            "[\r\n  // comment\r\n]",
-+        );
++    /// Sets the arguments to pass when restarting the application, replacing those configured at launch.
++    pub fn set_restart_arguments(&mut self, arguments: Vec<OsString>) {
++        self.restart_arguments = arguments;
 +    }
- }
++
+     /// Returns the HTTP client for the application.
+     pub fn http_client(&self) -> Arc<dyn HttpClient> {
+         self.http_client.clone()
+@@ -4044,6 +4049,22 @@ mod test {
+         assert_eq!(restart_arguments, arguments);
+     }
+ 
++    #[gpui::test]
++    async fn test_restart_arguments_can_be_set_after_launch(cx: &mut TestAppContext) {
++        let _application = super::Application(cx.app.clone())
++            .with_restart_arguments(vec![OsString::from("--launch-argument")]);
++        let arguments = vec![OsString::from("zed://open-after-restart")];
++        let restart = cx.expect_restart();
++
++        cx.update(|cx| {
++            cx.set_restart_arguments(arguments.clone());
++            cx.restart();
++        });
++
++        let (_, restart_arguments) = restart.await.expect("restart was not requested");
++        assert_eq!(restart_arguments, arguments);
++    }
++
+     fn missing_glyph(grapheme: &'static str) -> MissingGlyph {
+         MissingGlyph::new(grapheme.into(), FallbackFontClass::Proportional)
+     }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #67612** (2026-11-29): editor: Improved performance by sharing display snapshots (@RemcoSmitsDev)
-- **PR #67609** (closed): Add a manually triggered Windows build workflow for FreeBSD remotes (@kona3266)
-- **PR #67606** (closed): openai_subscribed: Retry ChatGPT subscription model catalog after transient failures (@fanyzp)
-- **PR #67599** (closed): Start cursor animation when movement interrupts blink (@fanyzp)
-- **PR #67596** (closed): dev_container: Preserve Dockerfile USER in features image (compose) (@Chukwuebuka-2003)
-- **PR #67593** (2026-11-29): editor: Avoid unnecessary traversal in zero-column mapping and range summaries (@RemcoSmitsDev)
+- **PR #67673** (2026-11-30): editor: Improve performance by sharing display snapshots with breakpoint indicators (@RemcoSmitsDev)
+- **PR #67672** (closed): Prevent shell environment capture from hanging on Unix (@justsmth)
+- **PR #67671** (2026-11-30): gpui: Add App::set_restart_arguments (@maxbrunsfeld)
+- **PR #67669** (closed): v1 (@GokselKUCUKSAHIN)
+- **PR #67664** (2026-11-30): Remove dead code, orphaned files, and unused config entries (@ptweezy)
+- **PR #67660** (2026-11-30): Update Gemini 4 Argon hosted pricing (@tomhoule)
 
 ---
 
@@ -2523,70 +3007,66 @@ CRLF line endings or trailing commas.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. settings_json: Fix panic removing first array element
+## X. git_ui: Show staged or unstaged diff in solo diff view
 
 **RULE**:
-When implementing operations in `crates/settings_json/src/settings_json.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/git_ui/src/git_panel.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zed-industries/zed. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1ee5d079`: settings_json: Fix panic removing first array element. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7ac54b35`: git_ui: Show staged or unstaged diff in solo diff view. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/settings_json/src/settings_json.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/git_ui/src/git_panel.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                && !cursor.node().is_error()
-            if cursor.node().kind() == "," || is_error_of_kind(&mut cursor, ",") {
-            if let Some(rest) = text.get(remove_range.end..) {
-                let ws_len = rest.bytes().take_while(|b| b.is_ascii_whitespace()).count();
-                if rest[ws_len..].starts_with(']') {
-                    if rest[..ws_len].contains('\n') {
-                        let trimmed = text[..remove_range.start].trim_end_matches([' ', '\t']);
-                        if let Some(before_newline) = trimmed.strip_suffix('\n') {
-                            remove_range.start = before_newline.trim_suffix('\r').len();
-                            remove_range.end += rest
-                                .bytes()
-                                .take_while(|&b| b == b' ' || b == b'\t')
-                                .count();
-                        }
-                    }
-                } else {
-                    remove_range.end += ws_len;
-                }
-}
-#[cfg(feature = "editing")]
-fn is_error_of_kind(cursor: &mut tree_sitter::TreeCursor<'_>, kind: &str) -> bool {
-    if cursor.node().kind() != "ERROR" {
-        return false;
+        let diff_base = Self::diff_base_for_section(
+            self.selected_entry
+                .and_then(|index| self.section_for_entry_index(index)),
+        );
+                diff_base.clone(),
+    fn diff_base_for_section(section: Option<Section>) -> DiffBase {
+        match section {
+            Some(Section::Staged) => DiffBase::Staged,
+            Some(Section::Unstaged) => DiffBase::Index,
+            _ => DiffBase::Head,
+        }
+    }
 
-    let descend
+    #[gpui::test]
+    async fn test_open_file_diff_reuses_staged_and_unstaged_tabs(cx: &mut TestAppContext) {
+        use workspace::Item as _;
+
+        init_test(cx);
+        cx.update(|cx| {
+            SettingsStore::update_global(cx, |store, cx| {
+                store.update_user_settings(cx, |settings| {
+                    settings.git_panel.get_or_insert_default().group_by =
+                        Some(GitPanelGroupBy::Staging);
+                })
+            });
+        });
+
+        let (fs, project, workspace, panel, mut cx) = setup_git_panel_with_changes(
+            cx,
+            json!({
+                ".git": {},
+                "partial.rs": "worktree content\n",
+            }),
+            &[],
+        )
+        .a
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if cursor.node().kind() == "," {
-            if let Some(next_newline) = &text[remove_range.end + 1..].find('\n')
-                && text[remove_range.end + 1..remove_range.end + next_newline]
-                    .chars()
-                    .all(|c| c.is_ascii_whitespace())
-            {
-                remove_range.end = remove_range.end + next_newline;
-    fn is_error_of_kind(cursor: &mut tree_sitter::TreeCursor<'_>, kind: &str) -> bool {
-        if cursor.node().kind() != "ERROR" {
-            return false;
-        }
-
-        let descendant_index = cursor.descendant_index();
-        let res = cursor.goto_first_child() && cursor.node().kind() == kind;
-        cursor.goto_descendant(descendant_index);
-        res
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1ee5d079` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7ac54b35` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

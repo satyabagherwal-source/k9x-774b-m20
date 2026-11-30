@@ -1025,8 +1025,8 @@
     "sourceUrl": "https://huggingface.co/speridlabs/iris-3b",
     "sourceVersion": "hf-speridlabs-iris-3b",
     "license": "Open-Source",
-    "contentHash": "27f7f943b252b4b34bb9f08bc09905077832f68f98e774c1b64983cf0d1c242a",
-    "lastHarvestedAt": "2026-11-27T06:29:06.777Z",
+    "contentHash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
+    "lastHarvestedAt": "2026-11-30T22:53:48.716Z",
     "learningId": "learn-huggingface-speridlabs-iris-3b"
   },
   "hf-qwen-qwen3-4b": {
@@ -7783,10 +7783,10 @@
     "repository": "zed-industries/zed",
     "platform": "github",
     "sourceUrl": "https://github.com/zed-industries/zed",
-    "sourceVersion": "fff0e178",
+    "sourceVersion": "6a55b1cc",
     "license": "NOASSERTION",
-    "contentHash": "edf066636565f8d2dfae36a15e36fbd7e6cba6de28fbf649cb54f7ad723ae0f9",
-    "lastHarvestedAt": "2026-11-29T17:33:38.185Z",
+    "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
+    "lastHarvestedAt": "2026-11-30T22:53:50.918Z",
     "learningId": "learn-github-zed-industries-zed"
   },
   "mohamedrejeb-compose-rich-editor": {

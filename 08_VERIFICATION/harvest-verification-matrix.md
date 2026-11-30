@@ -14788,3 +14788,5 @@
 | `CYCLE-20261130-V6WY` | `2026-11-30T22:44:29.506Z` | `AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf-learnings.md` | Yes (`d669eda4...`) |
 | `CYCLE-20261130-V9TA` | `2026-11-30T22:44:33.262Z` | `oxc-project/oxc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11453` | Yes (`2ee2b891...`) |
 | `CYCLE-20261130-VGSD` | `2026-11-30T22:44:42.301Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11454` | Yes (`97e24eea...`) |
+| `CYCLE-20261130-76EF` | `2026-11-30T22:53:48.711Z` | `speridlabs/iris-3b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-speridlabs-iris-3b-learnings.md` | Yes (`d39abcec...`) |
+| `CYCLE-20261130-783L` | `2026-11-30T22:53:50.913Z` | `zed-industries/zed` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11455` | Yes (`928438aa...`) |

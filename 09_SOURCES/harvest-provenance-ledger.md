@@ -14821,3 +14821,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-atomicchat-qwen-image-2-1-turbo-uncensored-gguf` | `https://huggingface.co/AtomicChat/Qwen-Image-2.1-Turbo-Uncensored-GGUF` | `hf-atomicc` | Multi-dimensional audit evidence | 2026-11-30T22:44:29.512Z |
 | `learn-github-oxc-project-oxc` | `https://github.com/oxc-project/oxc` | `3ee7b52a` | Multi-dimensional audit evidence | 2026-11-30T22:44:33.267Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `9eedc64c` | Multi-dimensional audit evidence | 2026-11-30T22:44:42.307Z |
+| `learn-huggingface-speridlabs-iris-3b` | `https://huggingface.co/speridlabs/iris-3b` | `hf-speridl` | Multi-dimensional audit evidence | 2026-11-30T22:53:48.716Z |
+| `learn-github-zed-industries-zed` | `https://github.com/zed-industries/zed` | `6a55b1cc` | Multi-dimensional audit evidence | 2026-11-30T22:53:50.918Z |

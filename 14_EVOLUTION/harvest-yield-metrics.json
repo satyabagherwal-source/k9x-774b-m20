@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T22:44:42.312Z",
-  "total_cycles_completed": 14019,
-  "total_learnings_persisted": 14019,
-  "total_rules_promoted": 12407,
+  "last_updated": "2026-11-30T22:53:50.924Z",
+  "total_cycles_completed": 14021,
+  "total_learnings_persisted": 14021,
+  "total_rules_promoted": 12408,
   "history": [
-    {
-      "timestamp": "2026-11-30T09:20:39.474Z",
-      "repository": "dosco/deeporg",
-      "learningId": "learn-github-dosco-deeporg",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T09:32:51.343Z",
-      "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-      "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T09:33:28.167Z",
       "repository": "BAAI/bge-m3",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T22:44:42.312Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T22:53:48.722Z",
+      "repository": "speridlabs/iris-3b",
+      "learningId": "learn-huggingface-speridlabs-iris-3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T22:53:50.924Z",
+      "repository": "zed-industries/zed",
+      "learningId": "learn-github-zed-industries-zed",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

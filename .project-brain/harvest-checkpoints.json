@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T22:44:42.315Z",
+  "last_updated": "2026-11-30T22:53:50.927Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1967,14 +1967,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-speridlabs-iris-3b",
-      "content_hash": "27f7f943b252b4b34bb9f08bc09905077832f68f98e774c1b64983cf0d1c242a",
-      "verified_at": "2026-11-27T06:29:06.796Z",
+      "content_hash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
+      "verified_at": "2026-11-30T22:53:48.724Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T06:29:06.796Z"
+      "last_updated": "2026-11-30T22:53:48.724Z"
     },
     "Infisical/infisical": {
       "repository": "Infisical/infisical",
@@ -11721,14 +11721,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zed-industries-zed",
-      "content_hash": "edf066636565f8d2dfae36a15e36fbd7e6cba6de28fbf649cb54f7ad723ae0f9",
-      "verified_at": "2026-11-29T17:33:38.195Z",
+      "content_hash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
+      "verified_at": "2026-11-30T22:53:50.927Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T17:33:38.195Z"
+      "last_updated": "2026-11-30T22:53:50.927Z"
     },
     "MohamedRejeb/compose-rich-editor": {
       "repository": "MohamedRejeb/compose-rich-editor",

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T22:44:45.751Z",
-    "lastVerified": "2026-11-30T22:44:45.751Z",
+    "lastChecked": "2026-11-30T22:54:00.540Z",
+    "lastVerified": "2026-11-30T22:54:00.540Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,8 +262,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T22:16:11.567Z",
-    "lastVerified": "2026-11-30T22:16:11.567Z",
+    "lastChecked": "2026-11-30T22:54:00.533Z",
+    "lastVerified": "2026-11-30T22:54:00.533Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -713,9 +713,9 @@
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
     "officialUrl": "https://github.com/NirDiamant/RAG_Techniques",
-    "lastChecked": "2026-11-30T02:07:52.257Z",
+    "lastChecked": "2026-11-30T22:53:57.943Z",
     "revisionIdentifier": "2fd7bd0f",
-    "lastVerified": "2026-11-30T02:07:52.257Z"
+    "lastVerified": "2026-11-30T22:53:57.943Z"
   },
   "ducaale-xh": {
     "name": "xh",
@@ -1098,9 +1098,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-11-30T18:16:09.595Z",
+    "lastChecked": "2026-11-30T22:53:55.461Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-11-30T18:16:09.595Z"
+    "lastVerified": "2026-11-30T22:53:55.461Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -1225,9 +1225,9 @@
   "go-kratos-kratos": {
     "name": "kratos",
     "officialUrl": "https://github.com/go-kratos/kratos",
-    "lastChecked": "2026-11-30T03:34:12.808Z",
+    "lastChecked": "2026-11-30T22:53:53.075Z",
     "revisionIdentifier": "56cfd65d",
-    "lastVerified": "2026-11-30T03:34:12.808Z"
+    "lastVerified": "2026-11-30T22:53:53.075Z"
   },
   "build-trust-ockam": {
     "name": "ockam",
@@ -6977,5 +6977,46 @@
     "lastChecked": "2026-11-30T22:44:30.986Z",
     "revisionIdentifier": "b0bed628",
     "lastVerified": "2026-11-30T22:44:30.986Z"
+  },
+  "zed-industries-zed": {
+    "name": "zed-industries/zed",
+    "officialUrl": "https://github.com/zed-industries/zed",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T22:53:49.572Z",
+    "lastVerified": "2026-11-30T22:53:49.572Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zed-industries-zed",
+    "contentHash": "928438aad76f8695d5b17cb0cdb5539231f65a08f7712ca974405b0271bc34e4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 17,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-speridlabs-iris-3b": {
+    "name": "speridlabs/iris-3b",
+    "officialUrl": "https://huggingface.co/speridlabs/iris-3b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:53:47.971Z",
+    "lastVerified": "2026-11-30T22:53:47.971Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-speridlabs-iris-3b",
+    "contentHash": "d39abcec99f71d7967f98b39043ec169d7f10f914529b85f6e0d2926ed164574",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "russhwolf-multiplatform-settings": {
+    "name": "multiplatform-settings",
+    "officialUrl": "https://github.com/russhwolf/multiplatform-settings",
+    "lastChecked": "2026-11-30T22:53:50.618Z",
+    "revisionIdentifier": "f95cdff4",
+    "lastVerified": "2026-11-30T22:53:50.618Z"
   }
 }

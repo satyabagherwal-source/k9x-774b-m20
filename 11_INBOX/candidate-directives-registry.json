@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T22:44:48.236Z",
+  "last_updated": "2026-11-30T22:54:02.566Z",
   "directives": [
     {
       "id": "CD-001",
@@ -86134,6 +86134,37 @@
       "source_repo": "freenet-freenet-core",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3CA6DC-bump-msrv-to-1-95-add-cargo-deny-ci-fix-.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-78B7",
+      "directive_title": "Show staged or unstaged diff in solo diff view",
+      "source_repo": "zed-industries/zed",
+      "source_commit": "6a55b1cc",
+      "staged_file": "11_INBOX/candidate-directives/CD-78B7-show-staged-or-unstaged-diff-in-solo-diff-view.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-7G7B",
+      "directive_title": "git_ui: Show staged or unstaged diff in solo diff view",
+      "source_repo": "zed-industries-zed-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-7G7B-git_ui-show-staged-or-unstaged-diff-in-solo-diff-view.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-65AC42",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-65AC42-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-11-30"
     }
   ]
