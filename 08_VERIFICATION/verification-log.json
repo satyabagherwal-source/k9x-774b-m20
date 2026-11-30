@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-NAZH",
-    "timestamp": "2026-11-28T02:59:17.213Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ec5dafaaef312c4c408b2e3f42526d9d89a2479b3f513baceba94965ced7ec4b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-YO8Q",
-    "timestamp": "2026-11-28T03:08:07.610Z",
-    "repository": "duckdb/duckdb",
-    "learningId": "learn-github-duckdb-duckdb",
-    "contentHash": "8f79c2b3311c441102b2a69e8e82f7d5106576a4de2ef917b03bc92d05c792ff",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-AVHS",
-    "timestamp": "2026-11-28T03:17:36.880Z",
-    "repository": "AtomicChat/Inkling-2-Mini-GGUF",
-    "learningId": "learn-huggingface-atomicchat-inkling-2-mini-gguf",
-    "contentHash": "ad8a5595a1dbb7019228b15e0209b5a66eb426c9dfc6451368790ffa519cd1e7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-B8FC",
     "timestamp": "2026-11-28T03:17:53.640Z",
     "repository": "ClickHouse/ClickHouse",
@@ -7492,6 +7447,51 @@
     "contentHash": "6851861b63d565685dd94e4004ff8bbabf43fe72e1a14aacdd0358d99cef6ae7",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-C70H",
+    "timestamp": "2026-11-30T02:25:59.681Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "14c9aa608b3fa72383829563433126988a394bfbeb66c2b4ed3dc3d01556a5a8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CDJI",
+    "timestamp": "2026-11-30T02:26:08.142Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "ac04b9b41f5ecc3141ea669c23588d3fe35351806c3d868eb04d7755a91a681e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-CKVE",
+    "timestamp": "2026-11-30T02:26:17.642Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "ebc3e0109c6b924f5df6ec6a6bb7eadbe7631cf78561e07ae766bbf7def23f81",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -14496,3 +14496,6 @@
 | `CYCLE-20261130-OPX5` | `2026-11-30T02:07:44.441Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11313` | Yes (`59bae78d...`) |
 | `CYCLE-20261130-P14L` | `2026-11-30T02:07:58.965Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11314` | Yes (`fd4797fd...`) |
 | `CYCLE-20261130-ZGE1` | `2026-11-30T02:16:05.305Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`6851861b...`) |
+| `CYCLE-20261130-C70H` | `2026-11-30T02:25:59.681Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`14c9aa60...`) |
+| `CYCLE-20261130-CDJI` | `2026-11-30T02:26:08.142Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11315` | Yes (`ac04b9b4...`) |
+| `CYCLE-20261130-CKVE` | `2026-11-30T02:26:17.642Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11316` | Yes (`ebc3e010...`) |

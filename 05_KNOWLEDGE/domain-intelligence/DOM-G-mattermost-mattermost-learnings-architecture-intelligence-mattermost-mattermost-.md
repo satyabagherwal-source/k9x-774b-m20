@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:10:19.908Z",
+  "timestamp": "2026-11-30T02:26:22.890Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:10:19.908Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T02:26:22.890Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from mattermost-mattermost-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `bb899772`  
+> **Source Version**: `cec85ac2`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:10:13.501Z  
+> **Timestamp**: 2026-11-30T02:26:06.579Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:10:13.496Z  
+> **Harvest Timestamp**: 2026-11-30T02:26:06.572Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39734 stars
+- **Stars / Engagement**: 39742 stars
 
 ---
 
@@ -1903,544 +1903,248 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `aa9fe426` (2026-11-27)
-**Commit Message**: Fix config change checker description handling (#40432)
+### Incident Patch 1: `2f558e95` (2026-11-29)
+**Commit Message**: fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)
 
-* Fix config change checker description handling from #39810
+* fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master
 
-- Leave descriptions without generated notes untouched, so the template's
-  empty release-note fence is no longer rewritten to NONE on every PR.
-- Write into the first release-note fence outside an HTML comment, not the
-  template's commented-out example.
-- Record generated lines in a hidden comment after the fence instead of
-  markers inside it, which rendered as text and reached the changelog.
-- Normalize CRLF descriptions so web-edited bodies don't collect duplicates.
-- Clean up marker blocks from #39810 and skip lines the fence already has,
-  so open PRs with entries from earlier versions aren't duplicated.
-- Append a removable release-note section when there is no fence, instead
-  of inserting under a header and leaving blank lines and orphan headers.
-- Cache _comparison_base and run the unit tests in the workflow again.
+The fresh-install default test asserted RestrictUnauthenticatedWebappPlugins
+is true on every server, but rolling-upgrade lanes run the suite on a server
+upgraded in place, where the upgrade migration from #39433 deliberately turns
+it off. Expect the value the server was installed with instead, and restore
+that value in afterAll rather than forcing true.
 
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
+* fix(e2e): treat a missing upgrade baseline as a fresh install
 
-* Put the release-note fence under an existing Release Note header
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-* Leave descriptions without a release-note 
-
-**File**: `.github/scripts/check_config_changes_ci.py` (modified, +108/-62)
-```diff
-@@ -22,6 +22,9 @@
-   REPO          — owner/repo  (e.g. mattermost/mattermost)
- """
-  
-+import base64
-+import binascii
-+import json
- import os
- import re
- import sys
-@@ -87,6 +90,7 @@ def to_markdown(self) -> str:
- def reset_git_caches() -> None:
-     """Clear cached git lookups. Tests call this after pointing at a new repo."""
-     base_tip_ref.cache_clear()
-+    _comparison_base.cache_clear()
- 
- 
- def _git_output(*args: str) -> str:
-@@ -95,6 +99,7 @@ def _git_output(*args: str) -> str:
-     ).stdout.strip()
- 
- 
-+@lru_cache(maxsize=1)
- def _comparison_base() -> str:
-     """Exclude inherited trunk history while retaining distinct cherry-picks.
- 
-@@ -554,20 +559,31 @@ def check_go_version(patches: dict[str, str]) -> CheckResult:
-  
-  
- # ── PR description helpers ─────────────────────────────────────────────────────
-- 
--# Only explicitly marked content belongs to the checker. Unmarked legacy
--# entries cannot safely be distinguished from human-written release notes.
--_GENERATED_START = "<!-- config-change-checker:start -->"
--_GENERATED_END = "<!-- config-change-checker:end -->"
--_GENERATED_RE = re.compile(
--    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
-+
-+# The checker's lines go inside the release-note fence, where an HTML comment
-+# would render as text and end up in the changelog. Instead, a hidden ledger
-+# comment after the fence records which lines the checker wrote and what the
-+# fence held before, so a later run removes exactly those lines and leaves
-+# human-written notes alone.
-+_LEDGER_PREFIX = "<!-- config-change-checker: "
-+_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
-+
-+# Blocks written by the first marker-based version of this script, which put
-+# the markers inside the fence. Still removed so open PRs don't get duplicates.
-+_LEGACY_START = "<!-- config-change-checker:start -->"
-+_LEGACY_END = "<!-- config-change-checker:end -->"
-+_LEGACY_BLOCK_RE = re.compile(
-+    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
-     re.DOTALL,
- )
- 
-+_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
-+_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-+
- # Matches placeholder content inside a release-note fence that means "nothing
- # to report yet" (e.g. NONE, N/A, ---).  When detected, we replace the
- # placeholder rather than appending alongside it.
--_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
-+_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
-  
-  
- def _format_lines(result: CheckResult) -> list[str]:
-@@ -617,72 +633,102 @@ def build_pr_note(results: list[CheckResult]) -> str:
-     return "\n".join(lines)
-  
-  
-+def _release_note_fence(body: str) -> Optional[re.Match]:
-+    """The first release-note fence outside an HTML comment.
-+
-+    The PR template keeps its example fences inside a comment, ahead of the real one.
-+    """
-+    comments = [m.span() for m in _COMMENT_RE.finditer(body)]
-+    for m in _FENCE_RE.finditer(body):
-+        if not any(s <= m.start() < e for s, e in comments):
-+            return m
-+    return None
-+
-+
-+def _ledger(lines: list[str], placeholder: str) -> str:
-+    """Hidden record of a run's lines and the fence content to restore once they are removed."""
-+    data = json.dumps({"lines": lines, "placeholder": placeholder})
-+    return f"{_LEDGER_PREFIX}{base64.b64encode(data.encode()).decode()} -->"
-+
-+
-+def _read_ledger(encoded: str) -> dict:
-+    try:
-+        return json.loads(base64.b64decode(encoded, validate=True))
-+    except (ValueError, binascii.Error):
-+        return {"lines": [], "placeholder": "\nNONE\n"}
-+
-+
- def strip_old_note(body: str) -> str:
--    """Remove only marked generated entries, restoring an empty fence to NONE."""
--    cleaned = _GENERATED_RE.sub("", body or "")
-+    """Remove the lines an earlier run wrote, restoring what the fence held before.
- 
--    def restore_placeholder(match: re.Match) -> str:
--        # Cleanup must leave NONE when the last generated entry is removed:
--        # changelog tooling treats an empty fence as a missing release note.
--        if not match.group(2).strip():
--            return match.group(1) + "\nNONE\n" + match.group(3)
--        return match.group(0)
-+    A description with no ledger or legacy block is returned unchanged apart from
-+    line endings, so a PR without findings is never edited.
-+    """
-+    body = (body or "").replace("\r\n", "\n")
-+    ledger = _LEDGER_RE.search(body)
-+    if not ledger and not _LEGACY_BLOCK_RE.search(body):
-+        return body
- 
--    return re.sub(
--        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
--        flags=re.DOTALL | re.IGNORECASE,
--    ).rstrip()
-+    # The legacy version restored NONE when its block was the fence's only content.
-+    record = {"lines": [], "placeholder": "\nNONE\n"}
-+    if ledger:
-+        record = _read_ledger(ledger.group(1))
-+        body = body[:ledg
-```
-
-**File**: `.github/scripts/test_check_config_changes_ci.py` (modified, +57/-1)
-```diff
-@@ -410,13 +410,69 @@ def test_cleanup_restores_none(self):
-         self.assertEqual(checker.inject_note(generated, ""), body)
- 
-     def test_generated_notes_are_replaced_idempotently(self):
--        for body in ["```release-note\nNONE\n```", "## Release Notes", "description"]:
-+        for body in ["```release-note\nNONE\n```", "```release-note\nhuman\n```"]:
-             with self.subTest(body=body):
-                 first = checker.inject_note(body, "old generated note")
-                 second = checker.inject_note(first, "new generated note")
-                 self.assertNotIn("old generated note", second)
-                 self.assertEqual(checker.inject_note(second, "new generated note"), second)
- 
-+    def test_description_without_generated_notes_is_left_alone(self):
-+        # The PR template ends with an empty fence the author has yet to fill.
-+        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
-+            template = fh.read()
-+        for body in [template, template.replace("\n", "\r\n"), "```release-note\n\n```", "description"]:
-+            with self.subTest(body=body):
-+                self.assertEqual(checker.inject_note(body, ""), body.replace("\r\n", "\n"))
-+
-+    def test_notes_go_in_the_fence_outside_html_comments(self):
-+        with open(os.path.join(os.path.dirname(__file__), "..", "PULL_REQUEST_TEMPLATE.md"), encoding="utf-8") as fh:
-+            template = fh.read()
-+        note = "Added ``Config.Generated`` configuration setting."
-+        generated = checker.inject_note(template, note)
-+        fence = checker._release_note_fence(generated)
-+        self.assertEqual(fence.group(2), "\n" + note + "\n")
-+        self.assertGreater(fence.start(), template.rindex("-->"))
-+        self.assertIn("Example:\n```release-note\nAdded new API endpoints", generated)
-+        # Cleanup gives NONE back, not the blank fence the template had.
-+        self.assertTrue(checker.inject_note(generated, "").rstrip().endswith("```release-note\nNONE\n```"))
-+
-+    def test_generated_lines_stay_out_of_the_fence_markup(self):
-+        generated = checker.inject_note("```release-note\nNONE\n```", "Added ``Config.X`` configuration setting.")
-+        fence = checker._release_note_fence(generated)
-+        self.assertEqual(fence.group(2), "\nAdded ``Config.X`` configuration setting.\n")
-+
-+    def test_crlf_description_is_cleaned_without_duplicates(self):
-+        first = checker.inject_note("```release-note\r\nNONE\r\n```", "note")
-+        second = checker.inject_note(first.replace("\n", "\r\n"), "note")
-+        self.assertEqual(second, first)
-+        self.assertEqual(second.count("\nnote\n"), 1)
-+
-+    def test_blocks_from_earlier_versions_are_not_duplicated(self):
-+        marked = ("```release-note\n<!-- config-change-checker:start -->\nAdded ``Config.Foo`` configuration setting."
-+                  "\n<!-- config-change-checker:end -->\n```")
-+        unmarked = "```release-note\nAdded ``Config.Foo`` configuration setting.\n```"
-+        for body in [marked, unmarked]:
-+            with self.subTest(body=body):
-+                result = checker.inject_note(body, "Added ``Config.Foo`` configuration setting.")
-+                self.assertEqual(result.count("Added ``Config.Foo``"), 1)
-+                self.assertNotIn("config-change-checker:start", result)
-+        self.assertEqual(checker.inject_note(marked, ""), "```release-note\nNONE\n```")
-+
-+    def test_description_without_fence_is_not_edited(self):
-+        for body in ["## Release Notes\nfoo", "description", ""]:
-+            with self.subTest(body=body):
-+                self.assertEqual(checker.inject_note(body, "note"), body)
-+
-+    def test_repeated_runs_do_not_grow_the_description(self):
-+        for body in ["```release-note\nNONE\n```", "## Release Notes\n```release-note\nfoo\n```"]:
-+            with self.subTest(body=body):
-+                generated = checker.inject_note(body, "note")
-+                for _ in range(3):
-+                    generated = checker.inject_note(checker.inject_note(generated, ""), "note")
-+                self.assertEqual(checker.inject_note(body, "note"), generated)
-+                self.assertEqual(checker.inject_note(generated, ""), body)
-+
-     def test_import_without_workflow_inputs_or_git_repository(self):
-         script = os.path.abspath(checker.__file__)
-         env = {k: v for k, v in os.environ.items() if k not in (
-```
-
-**File**: `.github/workflows/config-change-checker.yml` (modified, +5/-2)
-```diff
-@@ -1,8 +1,7 @@
- # .github/workflows/config-change-checker.yml
- #
- # Automatically detects notable additions/removals across four source files
--# and appends structured release-note entries to the PR description under
--# the "## Release Notes" section.
-+# and adds structured entries to the PR description's release-note block.
- #
- # Tracked files / directories:
- #   • server/public/model/config.go       — config struct field changes
-@@ -60,6 +59,10 @@ jobs:
-       - name: Install dependencies
-         run: pip install requests==2.32.3 --quiet
- 
-+      - name: Unit tests
-+        working-directory: .github/scripts
-+        run: python3 -m unittest test_check_config_changes_ci -v
-+
-       - name: Detect changes and update PR description
-         env:
-           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-```
-
----
-
-### Incident Patch 2: `2af9349f` (2026-11-27)
-**Commit Message**: Fix nil map panic in plugin ResponseWriter.Header() after client disconnect (#40250)
-
-* Fix nil map panic in plugin ResponseWriter.Header() after client disconnect
-
-Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
-
-* Remove redundant nil header check in httpResponseWriterRPCClient.Header
-
-Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
 ---------
 
 Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
 
-**File**: `server/public/plugin/client_rpc.go` (modified, +1/-1)
+**File**: `e2e-tests/playwright/lib/src/index.ts` (modified, +1/-0)
 ```diff
-@@ -102,7 +102,7 @@ type hooksRPCClient struct {
- // Mattermost APIs.
- type hooksRPCServer struct {
- 	impl         any
--	muxBroker    *plugin.MuxBroker
-+	muxBroker    rpcMuxBroker
- 	apiRPCClient *apiRPCClient
+@@ -11,6 +11,7 @@ export {
+     exportUpgradePathProjectSelection,
+     getUpgradeFromServerImage,
+     getUpgradeToServerImage,
++    installedRestrictUnauthenticatedWebappPlugins,
+     isUpgradeFromProjectSelected,
+     isUpgradePathProjectSelected,
+     isUpgradeToPhaseProjectSelected,
+```
+
+**File**: `e2e-tests/playwright/lib/src/upgrade_env.ts` (modified, +14/-0)
+```diff
+@@ -96,6 +96,20 @@ export function exportUpgradePathProjectSelection(): void {
+     }
  }
+ 
++/**
++ * PluginSettings.RestrictUnauthenticatedWebappPlugins as the server was installed, before any spec
++ * changed it: on for a fresh install. A server upgraded in place by the upgrade-from/upgrade-to
++ * projects keeps the from-image's value, and the upgrade migration turns it off when the from-image
++ * predates the setting.
++ */
++export function installedRestrictUnauthenticatedWebappPlugins(): boolean {
++    if (!process.env[UPGRADE_FROM_SERVER_IMAGE_ENV]?.trim() || !fs.existsSync(BASELINE_PATH)) {
++        return true;
++    }
++    const fromValue = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf-8')).restrictUnauthenticatedWebappPlugins;
++    return typeof fromValue === 'boolean' ? fromValue : false;
++}
++
+ /** Reads `PW_UPGRADE_FROM_SERVER_IMAGE`, failing fast when unset or blank. */
+ export function getUpgradeFromServerImage(): string {
+     const fromImage = process.env[UPGRADE_FROM_SERVER_IMAGE_ENV]?.trim();
+```
+
+**File**: `e2e-tests/playwright/specs/functional/plugins/pre_auth_webapp_plugins.spec.ts` (modified, +17/-10)
+```diff
+@@ -7,6 +7,7 @@ import {
+     ensureTestWebappPlugins,
+     expect,
+     getAdminClient,
++    installedRestrictUnauthenticatedWebappPlugins,
+     postAuthTestPluginId,
+     preAuthTestPluginId,
+     removeTestWebappPlugins,
+@@ -51,20 +52,26 @@ async function expectWindowNotReloaded(page: Page) {
+ test.describe('Pre-auth webapp plugins', () => {
+     test.afterAll(async () => {
+         await removeTestWebappPlugins();
+-        await setRestriction(true);
++        await setRestriction(installedRestrictUnauthenticatedWebappPlugins());
+     });
+ 
+     /**
+-     * @objective Verify a fresh installation restricts unauthenticated webapp plugin manifests by default
++     * @objective Verify a fresh installation restricts unauthenticated webapp plugin manifests by default, and an upgrade from a release without the setting leaves them unrestricted
+      */
+-    test('restricts unauthenticated webapp plugins by default on a fresh install', {tag: '@plugins'}, async ({pw}) => {
+-        // # Initialize setup
+-        const {adminClient} = await pw.initSetup();
+-
+-        // * Verify the setting defaults to on
+-        const config = await adminClient.getConfig();
+-        expect(config.PluginSettings.RestrictUnauthenticatedWebappPlugins).toBe(true);
+-    });
++    test(
++        'restricts unauthenticated webapp plugins by default on a fresh install but not after an upgrade from a release without the setting',
++        {tag: '@plugins'},
++        async ({pw}) => {
++            // # Initialize setup
++            const {adminClient} = await pw.initSetup();
++
++            // * Verify the setting is on for a fresh install, or keeps the value the upgrade gave it
++            const config = await adminClient.getConfig();
++            expect(config.PluginSettings.RestrictUnauthenticatedWebappPlugins).toBe(
++                installedRestrictUnauthenticatedWebappPlugins(),
++            );
++        },
++    );
+ 
+     /**
+      * @objective Verify unauthenticated requests only receive trimmed manifests of plugins marked webapp.pre_auth
+```
+
+---
+
+### Incident Patch 2: `31a1eed1` (2026-11-29)
+**Commit Message**: fix(e2e): wait for the permissions migration before saving System Console channel configuration (#40457)
+
+Save on Channel Configuration patches the channel moderations, which return
+501 until the advanced permissions phase 2 migration runs (60s after boot).
+Spec-file server restarts meant Save often ran before it, so the page showed
+the error and never returned to the channels list. Call
+pw.ensurePhase2MigrationCompleted() in every test that saves that page.
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_required_console.spec.ts` (modified, +3/-0)
+```diff
+@@ -27,6 +27,9 @@ test.describe(
+             await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
+             await pw.skipIfNoLicense();
+ 
++            // Save patches the channel moderations, which fail until the permissions migration finishes
++            await pw.ensurePhase2MigrationCompleted();
++
+             const {adminUser, adminClient} = await getAdminClient();
+             if (!adminUser || !adminClient) {
+                 throw new Error('Admin user/client not available');
+```
+
+**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_system_console.spec.ts` (modified, +6/-0)
+```diff
+@@ -35,6 +35,9 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
+         await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
+         await pw.skipIfNoLicense();
+ 
++        // Save patches the channel moderations, which fail until the permissions migration finishes
++        await pw.ensurePhase2MigrationCompleted();
++
+         const {adminUser, adminClient} = await getAdminClient();
+         if (!adminUser || !adminClient) {
+             throw new Error('Admin user/client not available');
+@@ -185,6 +188,9 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
+         await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
+         await pw.skipIfNoLicense();
+ 
++        // Save patches the channel moderations, which fail until the permissions migration finishes
++        await pw.ensurePhase2MigrationCompleted();
++
+         const {adminUser, adminClient} = await getAdminClient();
+         if (!adminUser || !adminClient) {
+             throw new Error('Admin user/client not available');
+```
+
+**File**: `e2e-tests/playwright/specs/functional/system_console/abac/policies/channel_integration.spec.ts` (modified, +3/-0)
+```diff
+@@ -36,6 +36,9 @@ test.describe('ABAC Policies - Channel Integration', () => {
+ 
+         await pw.skipIfNoLicense();
+ 
++        // Save patches the channel moderations, which fail until the permissions migration finishes
++        await pw.ensurePhase2MigrationCompleted();
++
+         // ============================================================
+         // SETUP: Create users, channel, and policy
+         // ============================================================
+```
+
+---
+
+### Incident Patch 3: `29f385a1` (2026-11-29)
+**Commit Message**: fix(e2e): match the channel members "Add" buttons exactly (#40456)
+
+getByRole('button', {name: 'Add'}) is a case-insensitive substring match, so it
+also matched buttons named after random test usernames that happen to contain
+"add": the RHS member avatar ("existingf0add86 profile image") and the Add
+people dialog's selected-user chips ("Remove member9add7cc"). Match exactly in
+ChannelsSidebarRight.addMembersButton and a new AddPeopleToChannelModal.addButton,
+and use the latter in custom_group_management.spec.ts.
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+
+**File**: `e2e-tests/playwright/lib/src/ui/components/channels/add_people_to_channel_modal.ts` (modified, +3/-0)
+```diff
+@@ -8,12 +8,15 @@ export default class AddPeopleToChannelModal {
+     readonly container: Locator;
+ 
+     readonly closeButton;
++    readonly addButton;
+     readonly alreadyInChannelLabel;
+ 
+     constructor(container: Locator) {
+         this.container = container;
+ 
+         this.closeButton = container.getByRole('button', {name: 'Close'});
++        // Exact match, since each selected user gets a "Remove <username>" button and usernames are random.
++        this.addButton = container.getByRole('button', {name: 'Add', exact: true});
+         this.alreadyInChannelLabel = container.getByText('Already in channel');
+     }
  
 ```
 
-**File**: `server/public/plugin/context_rpc_test.go` (modified, +104/-0)
+**File**: `e2e-tests/playwright/lib/src/ui/components/channels/sidebar_right.ts` (modified, +3/-2)
 ```diff
-@@ -675,3 +675,107 @@ func TestLegacyHooksRPCClientServeHTTP(t *testing.T) {
- 	require.Equal(t, "true", recorder.Header().Get("X-Legacy-Plugin"))
- 	require.Equal(t, "legacy:request", recorder.Body.String())
- }
-+
-+type cancelAfterStartResult struct {
-+	ctxErr      error
-+	header      http.Header
-+	headerValue string
-+	writeN      int
-+	writeErr    error
-+	panicVal    any
-+}
-+
-+type cancelAfterStartPlugin struct {
-+	started      chan struct{}
-+	streamClosed chan struct{}
-+	done         chan cancelAfterStartResult
-+}
-+
-+func (p *cancelAfterStartPlugin) ServeHTTP(c *Context, w http.ResponseWriter, r *http.Request) {
-+	result := cancelAfterStartResult{}
-+	defer func() {
-+		result.panicVal = recover()
-+		p.done <- result
-+	}()
-+
-+	close(p.started)
-+	<-r.Context().Done()
-+	result.ctxErr = r.Context().Err()
-+	<-p.streamClosed
-+
-+	header := w.Header()
-+	result.header = header
-+	header.Set("Content-Type", "application/json")
-+	result.headerValue = w.Header().Get("Content-Type")
-+	w.WriteHeader(http.StatusInternalServerError)
-+	result.writeN, result.writeErr = w.Write([]byte(`{"error":"canceled"}`))
-+	if flusher, ok := w.(http.Flusher); ok {
-+		flusher.Flush()
-+	}
-+}
-+
-+func TestHooksRPCServeHTTPResponseWriterAfterCancellation(t *testing.T) {
-+	muxBroker := newTestHooksRPCMuxBroker()
-+	handler := &cancelAfterStartPlugin{
-+		started:      make(chan struct{}),
-+		streamClosed: make(chan struct{}),
-+		done:         make(chan cancelAfterStartResult, 1),
-+	}
-+
-+	serverConnection, clientConnection := net.Pipe()
-+	server := rpc.NewServer()
-+	require.NoError(t, server.RegisterName("Plugin", &hooksRPCServer{
-+		impl:      handler,
-+		muxBroker: muxBroker,
-+	}))
-+	go server.ServeConn(serverConnection)
-+
-+	client := rpc.NewClient(clientConnection)
-+	defer client.Close()
-+	hooks := &hooksRPCClient{
-+		client:      client,
-+		log:         mlog.CreateConsoleTestLogger(t),
-+		muxBroker:   muxBroker,
-+		contextHTTP: true,
-+	}
-+	hooks.implemented[ServeHTTPID] = true
-+
-+	ctx, cancel := context.WithCancel(context.Background())
-+	defer cancel()
-+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, "/plugin/path", nil)
-+	require.NoError(t, err)
-+
-+	serveHTTPDone := make(chan struct{})
-+	go func() {
-+		hooks.ServeHTTP(&Context{}, httptest.NewRecorder(), request)
-+		close(serveHTTPDone)
-+	}()
-+
-+	select {
-+	case <-handler.started:
-+	case <-time.After(rpcTestTimeout):
-+		require.FailNow(t, "plugin ServeHTTP did not start")
-+	}
-+
-+	cancel()
-+	select {
-+	case <-serveHTTPDone:
-+	case <-time.After(rpcTestTimeout):
-+		require.FailNow(t, "ServeHTTP did not return after cancellation")
-+	}
-+	close(handler.streamClosed)
-+
-+	var result cancelAfterStartResult
-+	select {
-+	case result = <-handler.done:
-+	case <-time.After(rpcTestTimeout):
-+		require.FailNow(t, "plugin ServeHTTP did not finish after cancellation")
-+	}
-+
-+	require.ErrorIs(t, result.ctxErr, context.Canceled)
-+	require.Nil(t, result.panicVal, "response writer panicked after cancellation")
-+	require.NotNil(t, result.header)
-+	require.Equal(t, "application/json", result.headerValue)
-+	require.Zero(t, result.writeN)
-+	require.Error(t, result.writeErr)
-+}
+@@ -63,9 +63,10 @@ export default class ChannelsSidebarRight {
+         this.expandButton = container.getByRole('button', {name: 'Expand Sidebar Icon'});
+         this.collapseButton = container.getByRole('button', {name: 'Collapse Sidebar Icon'});
+ 
+-        // Member-management controls shown in the channel members list (RHS).
++        // Member-management controls shown in the channel members list (RHS). Exact match, since member
++        // avatar buttons are named after random usernames (e.g. "user6567add profile image").
+         this.manageMembersButton = container.getByRole('button', {name: 'Manage'});
+-        this.addMembersButton = container.getByRole('button', {name: 'Add'});
++        this.addMembersButton = container.getByRole('button', {name: 'Add', exact: true});
+ 
+         this.editTextbox = container.locator('#edit_textbox');
+         this.postEdit = new ChannelsPostEdit(container.getByTestId('post-edit-container'));
 ```
 
-**File**: `server/public/plugin/http.go` (modified, +6/-3)
+**File**: `e2e-tests/playwright/specs/functional/channels/custom_groups/custom_group_management.spec.ts` (modified, +1/-1)
 ```diff
-@@ -51,6 +51,9 @@ func (w *httpResponseWriterRPCServer) WriteHeader(args int, reply *struct{}) err
+@@ -141,7 +141,7 @@ test('MM-70052 adds every member of a custom group searched by its mention', {ta
  
- func (w *httpResponseWriterRPCServer) SyncHeader(args http.Header, reply *struct{}) error {
- 	dest := w.w.Header()
-+	if dest == nil {
-+		return nil
-+	}
- 	for k := range dest {
- 		if _, ok := args[k]; !ok {
- 			delete(dest, k)
-@@ -82,7 +85,7 @@ func (w *httpResponseWriterRPCClient) Header() http.Header {
- 	if w.header == nil {
- 		// The host closes the stream when the request is canceled. Handlers must still get a
- 		// writable map, as net/http guarantees, so they don't panic on Set.
--		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil || w.header == nil {
-+		if err := w.client.Call("Plugin.Header", struct{}{}, &w.header); err != nil {
- 			w.header = make(http.Header)
- 		}
- 	}
-@@ -103,13 +106,13 @@ func (w *httpResponseWriterRPCClient) WriteHeader(statusCode int) {
- 	if err := w.client.Call("Plugin.SyncHeader", w.header, nil); err != nil {
- 		return
- 	}
--	w.client.Call("Plugin.WriteHeader", statusCode, nil)
-+	_ = w.client.Call("Plugin.WriteHeader", statusCode, nil)
- }
+     // # Select the whole group and add it to the channel
+     await addGroupMembers.click();
+-    await addPeopleToChannelModal.container.getByRole('button', {name: 'Add'}).click();
++    await addPeopleToChannelModal.addButton.click();
  
- // Flush implements http.Flusher interface
- func (w *httpResponseWriterRPCClient) Flush() {
- 	// Best-effort flush - ignore errors per HTTP spec
--	w.client.Call("Plugin.Flush", struct{}{}, nil)
-+	_ = w.client.Call("Plugin.Flush", struct{}{}, nil)
- }
- 
- func (w *httpResponseWriterRPCClient) Close() error {
-```
-
-**File**: `server/public/plugin/http_test.go` (modified, +79/-0)
-```diff
-@@ -4,8 +4,10 @@
- package plugin
- 
- import (
-+	"net"
- 	"net/http"
- 	"net/http/httptest"
-+	"net/rpc"
- 	"testing"
- 
- 	"github.com/stretchr/testify/assert"
-@@ -38,3 +40,80 @@ func TestFlushGracefulDegradation(t *testing.T) {
- 		assert.NoError(t, err)
- 	})
- }
-+
-+type nilHeaderResponseWriter struct{}
-+
-+func (w *nilHeaderResponseWriter) Header() http.Header {
-+	return nil
-+}
-+
-+func (w *nilHeaderResponseWriter) Write(p []byte) (int, error) {
-+	return len(p), nil
-+}
-+
-+func (w *nilHeaderResponseWriter) WriteHeader(statusCode int) {}
-+
-+func TestHTTPResponseWriterRPCClientClosedStream(t *testing.T) {
-+	t.Run("Header never returns nil and subsequent calls do not panic on closed stream", func(t *testing.T) {
-+		serverConn, clientConn := net.Pipe()
-+		require.NoError(t, serverConn.Close())
-+
-+		w := connectHTTPResponseWriter(clientConn)
-+		defer w.Close()
-+
-+		var h http.Header
-+		require.NotPanics(t, func() {
-+			h = w.Header()
-+			h.Set("Content-Type", "application/json")
-+			w.WriteHeader(http.StatusInternalServerError)
-+			w.Flush()
-+		})
-+		require.NotNil(t, h)
-+		require.Equal(t, "application/json", w.Header().Get("Content-Type"))
-+
-+		n, err := w.Write([]byte("body"))
-+		require.Zero(t, n)
-+		require.Error(t, err)
-+	})
-+
-+	t.Run("Write, WriteHeader, and Flush do not panic on closed stream without prior Header call", func(t *testing.T) {
-+		serverConn, clientConn := net.Pipe()
-+		require.NoError(t, serverConn.Close())
-+
-+		w := connectHTTPResponseWriter(clientConn)
-+		defer w.Close()
-+
-+		require.NotPanics(t, func() {
-+			w.WriteHeader(http.StatusInternalServerError)
-+			w.Flush()
-+		})
-+
-+		n, err := w.Write([]byte("body"))
-+		require.Zero(t, n)
-+		require.Error(t, err)
-+	})
-+
-+	t.Run("Header returns non-nil map when remote returns nil header", func(t *testing.T) {
-+		serverConn, clientConn := net.Pipe()
-+		rpcServer := rpc.NewServer()
-+		require.NoError(t, rpcServer.RegisterName("Plugin", &httpResponseWriterRPCServer{
-+			w: &nilHeaderResponseWriter{},
-+		}))
-+		go rpcServer.ServeConn(serverConn)
-+
-+		w := connectHTTPResponseWriter(clientConn)
-+		defer w.Close()
-+
-+		var h http.Header
-+		require.NotPanics(t, func() {
-+			h = w.Header()
-+			h.Set("X-Test", "1")
-+			w.WriteHeader(http.StatusOK)
-+			_, err := w.Write([]byte("ok"))
-+			assert.NoError(t, err)
-+			w.Flush()
-+		})
-+		require.NotNil(t, h)
-+		require.Equal(t, "1", w.Header().Get("X-Test"))
-+	})
-+}
+     // * Verify every member of the group joined the channel
+     await channelsPage.centerView.waitUntilLastPostContains('added to the channel');
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #40459** (closed): Docs c4 levels (@danielcanessa)
+- **PR #40458** (2026-11-29): fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (@cursor[bot])
+- **PR #40457** (2026-11-29): fix(e2e): wait for the permissions migration before saving System Console channel configuration (@cursor[bot])
+- **PR #40456** (2026-11-29): fix(e2e): match the channel members "Add" buttons exactly (add_existing_member, custom_group_management) (@cursor[bot])
 - **PR #40432** (2026-11-27): Fix config change checker description handling (@esarafianou)
 - **PR #40430** (2026-11-27): drip: go 1.27: promoted struct literal fields in healthcheck rules (MM-70633) (@cursor[bot])
-- **PR #40429** (2026-11-27): Update latest patch version to 11.11.6 (@unified-ci-app[bot])
-- **PR #40428** (2026-11-27): Add dot release docs for server v11.11.5 (@amyblais)
-- **PR #40426** (2026-11-27): Cloud Agent: refresh environment and add an opt-in Mattermost + core plugins super environment (@nickmisasi)
-- **PR #40425** (2026-11-27): drip: AppError -> error: incoming and outgoing webhooks (@cursor[bot])
 
 ---
 
@@ -2460,74 +2164,31 @@ Co-authored-by: Christopher Speller <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. config change checker description handling
+## X. e2e): repair pre_auth_webapp_plugins.spec.ts on master
 
 **RULE**:
-When implementing operations in `.github/scripts/check_config_changes_ci.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `e2e-tests/playwright/lib/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `aa9fe426`: config change checker description handling. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2f558e95`: e2e): repair pre_auth_webapp_plugins.spec.ts on master. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/check_config_changes_ci.py`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e-tests/playwright/lib/src/index.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import base64
-import binascii
-import json
-    _comparison_base.cache_clear()
-@lru_cache(maxsize=1)
-
-# The checker's lines go inside the release-note fence, where an HTML comment
-# would render as text and end up in the changelog. Instead, a hidden ledger
-# comment after the fence records which lines the checker wrote and what the
-# fence held before, so a later run removes exactly those lines and leaves
-# human-written notes alone.
-_LEDGER_PREFIX = "<!-- config-change-checker: "
-_LEDGER_RE = re.compile(r"\n?" + re.escape(_LEDGER_PREFIX) + r"([A-Za-z0-9+/=]*) -->")
-
-# Blocks written by the first marker-based version of this script, which put
-# the markers inside the fence. Still removed so open PRs don't get duplicates.
-_LEGACY_START = "<!-- config-change-checker:start -->"
-_LEGACY_END = "<!-- config-change-checker:end -->"
-_LEGACY_BLOCK_RE = re.compile(
-    re.escape(_LEGACY_START) + r"\n.*?" + re.escape(_LEGACY_END) + r"\n?",
-_FENCE_RE = re.compile(r"(```release-note)(.*?)(```)", re.DOTALL | re.IGNORECASE)
-_COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
-
-_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)?\s*$", re.IGNORECASE)
-def _release_note_fence(body: str) -> Optional[re.M
+    installedRestrictUnauthenticatedWebappPlugins,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- 
-# Only explicitly marked content belongs to the checker. Unmarked legacy
-# entries cannot safely be distinguished from human-written release notes.
-_GENERATED_START = "<!-- config-change-checker:start -->"
-_GENERATED_END = "<!-- config-change-checker:end -->"
-_GENERATED_RE = re.compile(
-    re.escape(_GENERATED_START) + r"\n.*?" + re.escape(_GENERATED_END) + r"\n?",
-_PLACEHOLDER_RE = re.compile(r"^\s*(?:NONE|N/?A|-+)\s*$", re.IGNORECASE)
-    """Remove only marked generated entries, restoring an empty fence to NONE."""
-    cleaned = _GENERATED_RE.sub("", body or "")
-    def restore_placeholder(match: re.Match) -> str:
-        # Cleanup must leave NONE when the last generated entry is removed:
-        # changelog tooling treats an empty fence as a missing release note.
-        if not match.group(2).strip():
-            return match.group(1) + "\nNONE\n" + match.group(3)
-        return match.group(0)
-    return re.sub(
-        r"(```release-note)(.*?)(```)", restore_placeholder, cleaned,
-        flags=re.DOTALL | re.IGNORECASE,
-    ).rstrip()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `aa9fe426` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2f558e95` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

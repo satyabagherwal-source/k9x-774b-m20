@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T02:16:05.319Z",
+  "last_updated": "2026-11-30T02:26:17.657Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -320,14 +320,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-      "content_hash": "7ea800920f269c81d08dde1b7b2723adfcf4e08176e819bbbc83ec02c043a95f",
-      "verified_at": "2026-11-29T23:30:44.013Z",
+      "content_hash": "14c9aa608b3fa72383829563433126988a394bfbeb66c2b4ed3dc3d01556a5a8",
+      "verified_at": "2026-11-30T02:25:59.696Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:30:44.013Z"
+      "last_updated": "2026-11-30T02:25:59.696Z"
     },
     "meta-llama/Llama-3.1-8B-Instruct": {
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "12c1dd4e30613dfd0b2d0f0e205c0d1572b0bccbbdf3d28f30cfb347f668f2e4",
-      "verified_at": "2026-11-29T19:38:00.490Z",
+      "content_hash": "ebc3e0109c6b924f5df6ec6a6bb7eadbe7631cf78561e07ae766bbf7def23f81",
+      "verified_at": "2026-11-30T02:26:17.657Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T19:38:00.490Z"
+      "last_updated": "2026-11-30T02:26:17.657Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3636,14 +3636,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-mattermost-mattermost",
-      "content_hash": "a85c72ed0498e522998285b6a1aa6ed6858b44539c1bfa3de3d6a5498d169f2d",
-      "verified_at": "2026-11-28T23:10:14.891Z",
+      "content_hash": "ac04b9b41f5ecc3141ea669c23588d3fe35351806c3d868eb04d7755a91a681e",
+      "verified_at": "2026-11-30T02:26:08.158Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T23:10:14.891Z"
+      "last_updated": "2026-11-30T02:26:08.159Z"
     },
     "chaos-mesh/chaos-mesh": {
       "repository": "chaos-mesh/chaos-mesh",

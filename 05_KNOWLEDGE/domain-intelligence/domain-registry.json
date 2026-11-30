@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T02:16:19.057Z",
+  "last_updated": "2026-11-30T02:26:25.146Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -16069,8 +16069,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "85e1fe0212f26f3c149ac60faf14dea1514301b147d6fb97f6d2390d7dce60ed",
-      "created_at": "2026-11-29T14:06:56.444Z"
+      "content_hash": "b690ab5655bf60a0b08d2196cb4e9acafc78ec3c28e9eafcc448063b6c0b0c5d",
+      "created_at": "2026-11-30T02:26:18.287Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16519,8 +16519,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "8142ad31057662744ebbbfe6b33ab113c3dbf0ba08748dbfcf1c241793621d26",
-      "created_at": "2026-11-29T14:07:01.040Z"
+      "content_hash": "47d2c81b171016d2b28cede3a55dc0b0c75b8b477b4687d83b60feee87f6a208",
+      "created_at": "2026-11-30T02:26:25.146Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -31900,8 +31900,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "038f93343b0e788cb346cba5002243094a70272ae7a5e51b0f16f7562ccfd2fa",
-      "created_at": "2026-11-29T23:30:44.296Z"
+      "content_hash": "428e4a39b9c9bb7d50cfb296a77f41593bf095780ae57411cf987c9eb7bcbfa7",
+      "created_at": "2026-11-30T02:26:00.026Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -31909,8 +31909,8 @@
       "title": "Architecture Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-architecture-intelligence-mattermost-mattermost-core-invar.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "264b298cce74c3df7aae0679ba654bdf0e071ed3a8d1ba859a21036c3f111630",
-      "created_at": "2026-11-28T23:10:15.443Z"
+      "content_hash": "26e457faf52aca164b9b667d3059aa65df11a4a491c459b3ac994551f0049ef4",
+      "created_at": "2026-11-30T02:26:08.812Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-learnings-core-invariant",
@@ -31927,8 +31927,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "a0fe438bc9fde56b6a2375f6b5981d8db4f35d8a2cc1fff1a497771f1d5e313e",
-      "created_at": "2026-11-29T23:31:02.863Z"
+      "content_hash": "4105671eac93c42aeea38d2d72668bad383ffcd4de49f924630b3776c40256ba",
+      "created_at": "2026-11-30T02:26:21.966Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -31936,8 +31936,8 @@
       "title": "Architecture Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-mattermost-mattermost-learnings-architecture-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "63d17a547cabf202a132ce6165689a6692c826f73da4cd6a5c7a0294256bfcbd",
-      "created_at": "2026-11-28T23:10:20.333Z"
+      "content_hash": "8a8faaec998bed67611d698961211ad35797e5187caea08857461399dc4ec3d4",
+      "created_at": "2026-11-30T02:26:23.349Z"
     },
     "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nervjs-taro-core-invariants",

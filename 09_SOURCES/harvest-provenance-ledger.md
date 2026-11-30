@@ -14529,3 +14529,6 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `6b33b2c8` | Multi-dimensional audit evidence | 2026-11-30T02:07:44.446Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `8ba5d95d` | Multi-dimensional audit evidence | 2026-11-30T02:07:58.970Z |
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-11-30T02:16:05.311Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-11-30T02:25:59.686Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `cec85ac2` | Multi-dimensional audit evidence | 2026-11-30T02:26:08.147Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4bae172e` | Multi-dimensional audit evidence | 2026-11-30T02:26:17.647Z |
