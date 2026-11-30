@@ -835,8 +835,8 @@
     "sourceUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
     "sourceVersion": "hf-hexgrad-kokoro-82m",
     "license": "Open-Source",
-    "contentHash": "d00a3334da73e18d8504e53fa0b502db7a68879e6d367a04e24e817d567abf6e",
-    "lastHarvestedAt": "2026-11-26T18:41:35.490Z",
+    "contentHash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
+    "lastHarvestedAt": "2026-11-30T11:06:28.532Z",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m"
   },
   "hf-openai-whisper-large-v3": {
@@ -4953,10 +4953,10 @@
     "repository": "nativewind/nativewind",
     "platform": "github",
     "sourceUrl": "https://github.com/nativewind/nativewind",
-    "sourceVersion": "fbe86240",
+    "sourceVersion": "3a3765fb",
     "license": "MIT",
-    "contentHash": "fe2a1e4523d2c4c8b1da19b6b9c2a68764416671c15753ea1cb7142ea760a145",
-    "lastHarvestedAt": "2026-11-24T15:53:38.048Z",
+    "contentHash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
+    "lastHarvestedAt": "2026-11-30T11:06:35.364Z",
     "learningId": "learn-github-nativewind-nativewind"
   },
   "crossplane-crossplane": {

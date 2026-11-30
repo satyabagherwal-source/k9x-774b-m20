@@ -14627,3 +14627,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-11-30T10:56:16.168Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `056dde65` | Multi-dimensional audit evidence | 2026-11-30T10:56:31.075Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `df6c4d34` | Multi-dimensional audit evidence | 2026-11-30T10:56:33.475Z |
+| `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-11-30T11:06:28.532Z |
+| `learn-github-nativewind-nativewind` | `https://github.com/nativewind/nativewind` | `3a3765fb` | Multi-dimensional audit evidence | 2026-11-30T11:06:35.364Z |

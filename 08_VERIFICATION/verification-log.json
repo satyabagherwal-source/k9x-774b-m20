@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-B2AK",
-    "timestamp": "2026-11-28T14:29:36.476Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "605727ce53f4f6a599cefdedcc0de4bf1533895756f8235a26b89edc9024a028",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-WZM8",
-    "timestamp": "2026-11-28T14:46:39.440Z",
-    "repository": "vercel-labs/agent-desktop",
-    "learningId": "learn-github-vercel-labs-agent-desktop",
-    "contentHash": "d70139f2fc186189634da0df6f36bdf1639c3596db6c8a41cf4234c7cfe43e4e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-X201",
     "timestamp": "2026-11-28T14:46:42.529Z",
     "repository": "faker-js/faker",
@@ -7490,6 +7460,36 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "a988cfde7077a1c7abd91a68a180ceb8a346cd35dca047fef4f46498ff6f6d02",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-XJCF",
+    "timestamp": "2026-11-30T11:06:28.527Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-XOM7",
+    "timestamp": "2026-11-30T11:06:35.359Z",
+    "repository": "nativewind/nativewind",
+    "learningId": "learn-github-nativewind-nativewind",
+    "contentHash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

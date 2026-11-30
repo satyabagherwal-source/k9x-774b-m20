@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T10:56:41.765Z",
+  "last_updated": "2026-11-30T11:06:42.744Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27866,
+  "total_items": 27870,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220017,7 +220017,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "d00a3334da73e18d8504e53fa0b502db7a68879e6d367a04e24e817d567abf6e",
+      "content_hash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
       "dossier_path": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md",
       "promoted_rules": [],
@@ -220026,7 +220026,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T18:41:35.178Z",
+      "verified_at": "2026-11-30T11:06:28.229Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220043,9 +220043,9 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "repository": "hexgrad/Kokoro-82M",
       "source_version": "hf-hexgrad-kokoro-82m",
-      "content_hash": "8e2b689ccb9bffd81ee539574b5c8b0e08a6c6c4e5e30783cdc46b03cb864be3",
+      "content_hash": "6b118e97d6a552c0c5b6bfe5294dafb395111ace59f83e4a40263dfd37828c01",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T18:41:35.767Z"
+      "persisted_at": "2026-11-30T11:06:28.783Z"
     },
     "learn-github-u-root-u-root": {
       "learning_id": "learn-github-u-root-u-root",
@@ -220425,9 +220425,9 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
       "source_version": "HEAD",
-      "content_hash": "abb1e633191ea3e2c5c87d7e3722999e93e00dc36db5ff62aa24137bc4b99169",
+      "content_hash": "28ffddfbd4aade21ca01930c9cc3a2719649bb6acad76096e10d9026b53b711b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T18:41:57.630Z"
+      "persisted_at": "2026-11-30T11:06:40.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -230981,9 +230981,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "07a542e0aeff733c7ff3f215c64cfc93c494a51690ef76cf9aebc5402d8056ad",
+      "content_hash": "1b0ceb799953faa2e84c4b62ade95b8e9a71ace0272004fd9d48320c6cc4ef6d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T10:35:04.533Z"
+      "persisted_at": "2026-11-30T11:06:42.524Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230993,9 +230993,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f4439b891aa92262d157e2c049530a1ba80f24f4b7006ce4bfc0cf35e3720ec1",
+      "content_hash": "479c9dac5c50fe99c3fbb88140cc8e8c93e4dae2affb881bafe5b5825d674dd3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:35:04.841Z"
+      "persisted_at": "2026-11-30T11:06:42.744Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -324731,8 +324731,8 @@
       "slug": "nativewind-nativewind",
       "platform": "github",
       "source_url": "https://github.com/nativewind/nativewind",
-      "source_version": "fbe86240",
-      "content_hash": "fe2a1e4523d2c4c8b1da19b6b9c2a68764416671c15753ea1cb7142ea760a145",
+      "source_version": "3a3765fb",
+      "content_hash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
       "dossier_path": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nativewind-nativewind-learnings.md",
       "promoted_rules": [
@@ -324745,6 +324745,11 @@
           "number": 10298,
           "title": "map tint utilities to native props",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11358,
+          "title": "skill+scan fixes/tweaks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -324752,7 +324757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T15:53:37.773Z",
+      "verified_at": "2026-11-30T11:06:35.085Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -324806,10 +324811,10 @@
       "relative_path": "08_VERIFICATION/nativewind-nativewind-verification-protocol-empirical-defect-shield-for-nativewi.md",
       "title": "Verification Protocol: Empirical Defect Shield for nativewind/nativewind",
       "repository": "nativewind/nativewind",
-      "source_version": "fbe86240",
-      "content_hash": "74acf6f6760e781fbb251d727a301c5fb5913e6bce7f7e42ef8aeb666b8ecd8e",
+      "source_version": "3a3765fb",
+      "content_hash": "fcf257f0d968e14e57c1ed2b962e600e81d20888050d6d210429f50fb2bf9077",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T15:53:38.827Z"
+      "persisted_at": "2026-11-30T11:06:36.077Z"
     },
     "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nativewind-nativewind-learnings-core-invariants",
@@ -324831,9 +324836,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nativewind-nativewind-learnings",
       "repository": "nativewind-nativewind-learnings",
       "source_version": "HEAD",
-      "content_hash": "c08887df6712d0ad379e5b3c5a0cb275c6f2b33de3bc3f91d0848e767e8d2368",
+      "content_hash": "af84f56cd96309483dea2408989fd1a45c4dcefc449e7428e8587fe0e386b352",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T15:53:52.778Z"
+      "persisted_at": "2026-11-30T11:06:41.566Z"
     },
     "rule-9872": {
       "learning_id": "rule-9872",
@@ -352479,13 +352484,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-T5EO-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-XTYE-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5fad31acd534fc9bb67fee5872aee8fb05e5607aa991f8d8c73c503ffcb2de3e",
+      "content_hash": "f4d6cf1b997ed6831549801fc5a6efec13819bbfbbef294246d934591f1989ef",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T10:35:04.225Z"
+      "persisted_at": "2026-11-30T11:06:42.278Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -383790,6 +383795,56 @@
       "content_hash": "0892db94036ceecb1b3d6d008e612b5827fb11aeccf994a2931299aee9ffd800",
       "domain_letter": "I",
       "persisted_at": "2026-11-30T10:56:38.977Z"
+    },
+    "rule-11358": {
+      "learning_id": "rule-11358",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11358,
+      "title": "skill+scan fixes/tweaks",
+      "source_url": "https://github.com/nativewind/nativewind",
+      "source_version": "3a3765fb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T11:06:35.085Z"
+    },
+    "candidate_directive-skill-scan-fixes-tweaks": {
+      "item_id": "candidate_directive-skill-scan-fixes-tweaks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-XT21-skill-scan-fixes-tweaks.md",
+      "title": "skill+scan fixes/tweaks",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1d022116e44c71ceb4c7e4b67289c6202059ed6f1ba038f80461e461c796e686",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T11:06:41.113Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativewind-nativewind-technical-construction-intelligence-nativewind-nativewind-.md",
+      "title": "Technical Construction Intelligence: nativewind/nativewind Core Invariants",
+      "repository": "nativewind/nativewind",
+      "source_version": "3a3765fb",
+      "content_hash": "4b065c7ab81d0a8f3ccd7a70a886bcb06ce63392bb92e26e33a915c8d3ad4af9",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T11:06:35.854Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativewind-nativewind-learnings-technical-construction-intelligence-nativewind-n.md",
+      "title": "Technical Construction Intelligence: nativewind-nativewind-learnings Core Invariants",
+      "repository": "nativewind-nativewind-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19dc24de1ae524ce4fba44a96e9f8905fa6f023d5324a952c1ea2018c0335e59",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T11:06:41.336Z"
     }
   },
   "ai-builder-brain": {

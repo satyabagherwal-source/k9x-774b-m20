@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T10:56:33.482Z",
-  "total_cycles_completed": 13836,
-  "total_learnings_persisted": 13836,
-  "total_rules_promoted": 12303,
+  "last_updated": "2026-11-30T11:06:35.370Z",
+  "total_cycles_completed": 13838,
+  "total_learnings_persisted": 13838,
+  "total_rules_promoted": 12304,
   "history": [
-    {
-      "timestamp": "2026-11-29T18:55:36.228Z",
-      "repository": "onejs/one",
-      "learningId": "learn-github-onejs-one",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T19:06:44.700Z",
-      "repository": "HauhauCS/Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-MTP-GGUF",
-      "learningId": "learn-huggingface-hauhaucs-qwen3-8-27b-uncensored-hauhaucs-aggressive-mtp-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T19:20:46.636Z",
       "repository": "n4ze3m/tiny-voca",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T10:56:33.482Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:06:28.538Z",
+      "repository": "hexgrad/Kokoro-82M",
+      "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:06:35.370Z",
+      "repository": "nativewind/nativewind",
+      "learningId": "learn-github-nativewind-nativewind",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-11-30T10:21:06.319Z",
+    "lastChecked": "2026-11-30T11:06:39.997Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-11-30T10:21:06.319Z"
+    "lastVerified": "2026-11-30T11:06:39.997Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T10:56:37.304Z",
-    "lastVerified": "2026-11-30T10:56:37.304Z",
+    "lastChecked": "2026-11-30T11:06:40.004Z",
+    "lastVerified": "2026-11-30T11:06:40.004Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -156,9 +156,9 @@
   "microsoft-security-101": {
     "name": "Security-101",
     "officialUrl": "https://github.com/microsoft/Security-101",
-    "lastChecked": "2026-11-30T05:35:16.512Z",
+    "lastChecked": "2026-11-30T11:06:34.987Z",
     "revisionIdentifier": "b0a31ff7",
-    "lastVerified": "2026-11-30T05:35:16.512Z"
+    "lastVerified": "2026-11-30T11:06:34.987Z"
   },
   "meilisearch-meilisearch": {
     "name": "meilisearch",
@@ -3270,5 +3270,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "wasm-bindgen-wasm-pack": {
+    "name": "wasm-pack",
+    "officialUrl": "https://github.com/wasm-bindgen/wasm-pack",
+    "lastChecked": "2026-11-30T11:06:25.041Z",
+    "revisionIdentifier": "c262c330",
+    "lastVerified": "2026-11-30T11:06:25.041Z"
+  },
+  "hf-hexgrad-kokoro-82m": {
+    "name": "hexgrad/Kokoro-82M",
+    "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T11:06:27.782Z",
+    "lastVerified": "2026-11-30T11:06:27.782Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nativewind-nativewind": {
+    "name": "nativewind/nativewind",
+    "officialUrl": "https://github.com/nativewind/nativewind",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-11-30T11:06:33.981Z",
+    "lastVerified": "2026-11-30T11:06:33.981Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nativewind-nativewind",
+    "contentHash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "agent-field-agentfield": {
+    "name": "agentfield",
+    "officialUrl": "https://github.com/Agent-Field/agentfield",
+    "lastChecked": "2026-11-30T11:06:32.539Z",
+    "revisionIdentifier": "1d83dbb9",
+    "lastVerified": "2026-11-30T11:06:32.539Z"
+  },
+  "spacejam-sled": {
+    "name": "sled",
+    "officialUrl": "https://github.com/spacejam/sled",
+    "lastChecked": "2026-11-30T11:06:37.632Z",
+    "revisionIdentifier": "e449d171",
+    "lastVerified": "2026-11-30T11:06:37.632Z"
   }
 }

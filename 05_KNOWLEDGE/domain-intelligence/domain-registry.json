@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T10:56:41.455Z",
-  "total_records": 3001,
+  "last_updated": "2026-11-30T11:06:42.524Z",
+  "total_records": 3003,
   "domains": {
     "A": {
       "total": 29,
@@ -1830,7 +1830,7 @@
       ]
     },
     "H": {
-      "total": 737,
+      "total": 739,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2568,7 +2568,9 @@
         "DOM-H-49FAA372",
         "DOM-H-984C151F",
         "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-atuinsh-atuin-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria"
       ]
     },
     "I": {
@@ -12401,8 +12403,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "8e2b689ccb9bffd81ee539574b5c8b0e08a6c6c4e5e30783cdc46b03cb864be3",
-      "created_at": "2026-11-26T18:41:35.767Z"
+      "content_hash": "6b118e97d6a552c0c5b6bfe5294dafb395111ace59f83e4a40263dfd37828c01",
+      "created_at": "2026-11-30T11:06:28.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -12488,8 +12490,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "abb1e633191ea3e2c5c87d7e3722999e93e00dc36db5ff62aa24137bc4b99169",
-      "created_at": "2026-11-26T18:41:57.630Z"
+      "content_hash": "28ffddfbd4aade21ca01930c9cc3a2719649bb6acad76096e10d9026b53b711b",
+      "created_at": "2026-11-30T11:06:40.452Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
@@ -15792,8 +15794,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "07a542e0aeff733c7ff3f215c64cfc93c494a51690ef76cf9aebc5402d8056ad",
-      "created_at": "2026-11-30T10:35:04.533Z"
+      "content_hash": "1b0ceb799953faa2e84c4b62ade95b8e9a71ace0272004fd9d48320c6cc4ef6d",
+      "created_at": "2026-11-30T11:06:42.524Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -51269,6 +51271,24 @@
       "repository": "hf-xingchen-agi-xing4.1-preview-nvfp4-learnings",
       "content_hash": "1db423b5817ff309f4f67a05d8152c9cf80e567bc51444e3446cd16caacf519f",
       "created_at": "2026-11-30T09:37:44.298Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: nativewind/nativewind Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativewind-nativewind-technical-construction-intelligence-nativewind-nativewind-.md",
+      "repository": "nativewind/nativewind",
+      "content_hash": "4b065c7ab81d0a8f3ccd7a70a886bcb06ce63392bb92e26e33a915c8d3ad4af9",
+      "created_at": "2026-11-30T11:06:35.854Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-nativewind-nativewind-learnings-core-invaria",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: nativewind-nativewind-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nativewind-nativewind-learnings-technical-construction-intelligence-nativewind-n.md",
+      "repository": "nativewind-nativewind-learnings",
+      "content_hash": "19dc24de1ae524ce4fba44a96e9f8905fa6f023d5324a952c1ea2018c0335e59",
+      "created_at": "2026-11-30T11:06:41.336Z"
     }
   }
 }
