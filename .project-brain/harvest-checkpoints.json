@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T13:24:51.860Z",
+  "last_updated": "2026-11-30T13:33:51.484Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1220,14 +1220,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
-      "content_hash": "8b864472b4b53fbb5843a5c2aced0cff86a82926f5f88dc703385abb1a2da226",
-      "verified_at": "2026-11-26T20:40:20.827Z",
+      "content_hash": "844eb3f49da3546c5e1f6f867cad5818216f763060d3ca766036469748bb3c8e",
+      "verified_at": "2026-11-30T13:33:51.484Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T20:40:20.827Z"
+      "last_updated": "2026-11-30T13:33:51.484Z"
     },
     "bigscience/bloom": {
       "repository": "bigscience/bloom",

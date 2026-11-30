@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-T0Y1",
-    "timestamp": "2026-11-28T18:27:31.465Z",
-    "repository": "sharkdp/fd",
-    "learningId": "learn-github-sharkdp-fd",
-    "contentHash": "cbcf0a16e0e80b8db348d211ef1a49f2a82566b9d34aeb08be672a1284ea6710",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-T3BA",
     "timestamp": "2026-11-28T18:27:34.534Z",
     "repository": "meta/docusaurus",
@@ -7492,6 +7477,21 @@
     "contentHash": "faaff62a898b12a7ad53f7e051841b6085e1cb28d4234a612f74c3ff2e5f26a6",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-72LS",
+    "timestamp": "2026-11-30T13:33:51.472Z",
+    "repository": "stabilityai/stable-diffusion-3-medium",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "844eb3f49da3546c5e1f6f867cad5818216f763060d3ca766036469748bb3c8e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

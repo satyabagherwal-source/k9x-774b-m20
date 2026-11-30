@@ -14656,3 +14656,4 @@ Every entry in this ledger must capture:
 | `learn-github-webrtc-rs-webrtc` | `https://github.com/webrtc-rs/webrtc` | `fe614f00` | Multi-dimensional audit evidence | 2026-11-30T13:24:44.067Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `dcb47821` | Multi-dimensional audit evidence | 2026-11-30T13:24:49.597Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `6c2d033c` | Multi-dimensional audit evidence | 2026-11-30T13:24:51.852Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-11-30T13:33:51.476Z |
