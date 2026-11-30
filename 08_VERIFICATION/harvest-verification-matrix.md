@@ -14552,3 +14552,4 @@
 | `CYCLE-20261130-OYP7` | `2026-11-30T06:47:51.979Z` | `ClementTsang/bottom` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11337` | Yes (`64586709...`) |
 | `CYCLE-20261130-P5FK` | `2026-11-30T06:48:00.704Z` | `openkruise/kruise` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11338` | Yes (`0f1d6af5...`) |
 | `CYCLE-20261130-P92Z` | `2026-11-30T06:48:05.435Z` | `pingcap/autoflow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11339` | Yes (`f0ad9a56...`) |
+| `CYCLE-20261130-2AEI` | `2026-11-30T06:58:13.674Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`2c87aba9...`) |

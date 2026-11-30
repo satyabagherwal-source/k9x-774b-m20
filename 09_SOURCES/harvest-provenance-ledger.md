@@ -14585,3 +14585,4 @@ Every entry in this ledger must capture:
 | `learn-github-clementtsang-bottom` | `https://github.com/ClementTsang/bottom` | `7f0faeb3` | Multi-dimensional audit evidence | 2026-11-30T06:47:51.984Z |
 | `learn-github-openkruise-kruise` | `https://github.com/openkruise/kruise` | `4a40f56a` | Multi-dimensional audit evidence | 2026-11-30T06:48:00.710Z |
 | `learn-github-pingcap-autoflow` | `https://github.com/pingcap/autoflow` | `15382be4` | Multi-dimensional audit evidence | 2026-11-30T06:48:05.440Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-11-30T06:58:13.679Z |

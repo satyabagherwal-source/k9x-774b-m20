@@ -565,8 +565,8 @@
     "sourceUrl": "https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap",
     "sourceVersion": "hf-alissonerdx-bfs-best-face-swap",
     "license": "Open-Source",
-    "contentHash": "a8d5565381b0d36e2586bb7300359febd3d9eecd3d0214dc21ad7bd451937ca9",
-    "lastHarvestedAt": "2026-11-26T15:37:59.993Z",
+    "contentHash": "2c87aba9a4a7824935e54e60815bfa60154a7968cf91627d2336efe3320a6512",
+    "lastHarvestedAt": "2026-11-30T06:58:13.679Z",
     "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap"
   },
   "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {

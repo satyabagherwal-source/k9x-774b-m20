@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T06:48:14.427Z",
+  "last_updated": "2026-11-30T06:58:27.778Z",
   "total_records": 2994,
   "domains": {
     "A": {
@@ -9727,8 +9727,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "1536cad038101b4332f154ebdc3f5ae67e945195aff92d97f56173fb238f9f85",
-      "created_at": "2026-11-30T06:38:04.791Z"
+      "content_hash": "34e3c560dee7a6ca0483eae7beb7816d34d4ca8c980aaff34f303ca9f0287eef",
+      "created_at": "2026-11-30T06:58:27.778Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -10501,8 +10501,8 @@
       "title": "Research & Knowledge Intelligence: Alissonerdx/BFS-Best-Face-Swap Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-research-knowledge-intelligence-alissonerdx-bf.md",
       "repository": "Alissonerdx/BFS-Best-Face-Swap",
-      "content_hash": "1f6fc1a697abfda7c03ded71ccb4abfd92d0ee1e8a6b764d14d222ddcaf08a50",
-      "created_at": "2026-11-26T15:38:00.264Z"
+      "content_hash": "a57b5f0683708324f23ee09578e3a80965a0c602aa3d1f92cf091e06072f377e",
+      "created_at": "2026-11-30T06:58:13.963Z"
     },
     "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-actix-actix-web-core-invariants",
@@ -12385,8 +12385,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "69f4b965b307b7f221a04938833df19d01b68bd14c0240f070f747f28030224d",
-      "created_at": "2026-11-30T06:09:28.969Z"
+      "content_hash": "cedd1c1362c7e768b101d3426c0954dd055fde6f1118bbf395407c9cc2df4d6e",
+      "created_at": "2026-11-30T06:58:26.566Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -30872,8 +30872,8 @@
       "title": "Research & Knowledge Intelligence: hf-alissonerdx-bfs-best-face-swap-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-alissonerdx-bfs-best-face-swap-learnings-research-knowledge-intelligence-hf-a.md",
       "repository": "hf-alissonerdx-bfs-best-face-swap-learnings",
-      "content_hash": "589de123e77e440e3dd054724082b1a3713bce6c80304f6f6e953d4fe0f54ec8",
-      "created_at": "2026-11-26T15:38:43.048Z"
+      "content_hash": "217ce8fd78275083306e039bb636a93999d5e9de6c41d51b9f4f03504a5b04e6",
+      "created_at": "2026-11-30T06:58:25.562Z"
     },
     "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-tencent-tds-kuiklyui-core-invariants",
