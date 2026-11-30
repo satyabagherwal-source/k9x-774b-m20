@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T20:45:04.715Z",
+  "last_updated": "2026-11-30T20:56:16.938Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -245,14 +245,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
-      "content_hash": "7a0933f5880484c96cf8e685e42dd94c0de163847d93474fbf17c20070cb8cd7",
-      "verified_at": "2026-11-27T04:27:10.227Z",
+      "content_hash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
+      "verified_at": "2026-11-30T20:56:05.253Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T04:27:10.227Z"
+      "last_updated": "2026-11-30T20:56:05.253Z"
     },
     "autotrust/GEV-26B-Decide-NVFP4": {
       "repository": "autotrust/GEV-26B-Decide-NVFP4",
@@ -3321,14 +3321,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
-      "content_hash": "9ec60e6babc8dbd7cb919282a34c4ec22ac1824277decb36abf3a790d5e498cd",
-      "verified_at": "2026-11-24T11:44:33.567Z",
+      "content_hash": "9b16b372128cc9268d3e1dd42943c64c810dc852a42c274950c42e14bf69735f",
+      "verified_at": "2026-11-30T20:56:16.938Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-24T11:44:33.567Z"
+      "last_updated": "2026-11-30T20:56:16.938Z"
     },
     "SynaLinks/synalinks-skills": {
       "repository": "SynaLinks/synalinks-skills",
@@ -10116,14 +10116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
-      "content_hash": "513d2cfd4a46e6828458232089eadcaceb1478e2b932bab723e91915e78f69bf",
-      "verified_at": "2026-11-25T07:13:06.116Z",
+      "content_hash": "87592b6ecacbc575683ebdaaf556539100e3d820c5600163530b1a158fff72a3",
+      "verified_at": "2026-11-30T20:56:15.769Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-25T07:13:06.116Z"
+      "last_updated": "2026-11-30T20:56:15.769Z"
     },
     "qdrant/qdrant": {
       "repository": "qdrant/qdrant",
@@ -11001,14 +11001,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
-      "content_hash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
-      "verified_at": "2026-11-29T14:51:56.548Z",
+      "content_hash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
+      "verified_at": "2026-11-30T20:56:07.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T14:51:56.548Z"
+      "last_updated": "2026-11-30T20:56:07.560Z"
     },
     "kosi-libs/Kodein": {
       "repository": "kosi-libs/Kodein",

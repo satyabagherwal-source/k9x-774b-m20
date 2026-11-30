@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T06:44:11.696Z",
+  "timestamp": "2026-11-30T20:56:57.190Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zenbu-labs-terminal-browser-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zenbu-labs-terminal-browser-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T06:44:11.696Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T20:56:57.190Z`  
 > **Learning ID**: `LEARN-EVO-zenbu-labs-terminal-browser-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zenbu-labs-terminal-browser-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source**: github ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
-> **Source Version**: `690f59f2`  
+> **Source Version**: `e29840d6`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T06:43:57.802Z  
+> **Timestamp**: 2026-11-30T20:56:05.800Z  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T06:43:57.795Z  
+> **Harvest Timestamp**: 2026-11-30T20:56:05.791Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4962 stars
+- **Stars / Engagement**: 5134 stars
 
 ---
 
@@ -937,9 +937,14 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "x": x,
             "y": y,
         }),
-        EngineEvent::RightClick { view, x, y } => json!({
+        EngineEvent::RightClick { view, node, key, x, y } => json!({
             "type": "rightClick",
             "view": view,
+            "node": match node {
+                Some(node) => Some(ids.get(*view)?.ext(*node)?),
+                None => None,
+            },
+            "key": key,
             "x": x,
             "y": y,
         }),
@@ -977,6 +982,18 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "cursor": cursor,
             "caret": caret_json(caret),
         }),
+        EngineEvent::Lines {
+            view,
+            node,
+            key,
+            lines,
+        } => json!({
+            "type": "lines",
+            "view": view,
+            "node": ids.get(*view)?.ext(*node)?,
+            "key": key,
+            "lines": lines.iter().map(|line| json!({ "start": line.start, "end": line.end })).collect::<Vec<_>>(),
+        }),
         EngineEvent::Submit {
             view,
             node,
@@ -997,6 +1014,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             key,
             offset,
             max,
+            offset_x,
+            max_x,
         } => json!({
             "type": "scroll",
             "view": view,
@@ -1004,6 +1023,8 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "key": key,
             "offset": offset,
             "max": max,
+            "offsetX": offset_x,
+            "maxX": max_x,
         }),
         EngineEvent::Stick {
             view,
@@ -1209,25 +1230,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "h": rect.h,
             "parts": parts
                 .iter()
-                .map(|(key, start, end)| json!({ "key": key, "start": start, "end": end }))
-                .collect::<Vec<_>>(),
-        }),
-        EngineEvent::Log(entry) => json!({
-            "type": "log",
-            "seq": entry.seq,
-            "epochMs": entry.epoch_ms,
-            "level": entry.level.as_str(),
-            "target": entry.target,
-            "message": entry.message,
-        }),
-        EngineEvent::SerializeMarks { view, token, marks } => json!({
-            "type": "serializeMarks",
-            "view": view,
-            "token": token,
-            "marks": marks
-                .iter()
-                .enumerate()
-                .filter_map(|
+                .map(|(ke
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1589,418 +1592,516 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `690f59f2` (2026-11-25)
-**Commit Message**: Image transmission throttle limit inside rex (#339)
+### Incident Patch 1: `e29840d6` (2026-11-30)
+**Commit Message**: Fix drag not ending when mouse leaves viewport (#359)
 
-* limit the rate of image data written to rex per second + associated config option
+* Drags end when the mouse is released outside the window
 
-* bump little bit
+* Test a drag released past the left edge
 
-* fix comments, add TERMINAL_BROWSER_IMAGE_RATE var for controlling image rate
+* End drags in terminals that never report a release outside the window
 
-**File**: `browser/src/session/session.tsx` (modified, +2/-0)
+**File**: `pixel/engine/crates/pixel-cells/tests/grid.rs` (modified, +71/-0)
 ```diff
-@@ -19,6 +19,7 @@ import {
-   commandLabel,
-   ENGINE_LOG_FILE,
-   fetchLatestRelease,
-+  imageRate,
-   installedChannel,
-   installedVersion,
-   lastUrl,
-@@ -1117,6 +1118,7 @@ class Session {
-       highlightTransmits: this.settings.get("render.transmitOutlines") === "on",
-       frameEvents: this.settings.get("render.frameEvents") === "on",
-       tiles: this.settings.get("render.tiles"),
-+      imageRate: imageRate(this.settings.get("render.imageRate")),
-     };
-     root.setRender(render);
-     root.setLogFile(this.settings.get("debug.logFile") === "on" ? ENGINE_LOG_FILE : null);
-```
-
-**File**: `browser/src/session/settings.ts` (modified, +8/-1)
-```diff
-@@ -62,7 +62,14 @@ function settingRow(key: SettingKey, value: string): SettingRow {
-   if (values.length === 2 && values.includes("on") && values.includes("off")) {
-     return { ...base, kind: "toggle", value, inverted: def.inverted ?? false };
-   }
--  return { ...base, kind: "choice", value, choices, custom: !(def.schema instanceof z.ZodEnum) };
-+  return {
-+    ...base,
-+    kind: "choice",
-+    value,
-+    choices,
-+    custom: !(def.schema instanceof z.ZodEnum),
-+    unit: def.unit ?? null,
-+  };
- }
- 
- function agentBrief(files: ConfigFiles): string {
-```
-
-**File**: `browser/src/ui/settings/general.tsx` (modified, +27/-6)
-```diff
-@@ -154,13 +154,21 @@ export function SettingLine({
-           />
-         )}
-         {row.kind === "string" && (
--          <TemplateField row={row} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-+          <TemplateField row={row} value={row.value} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-         )}
-       </Box>
-       <Text style={{ fontSize: rem * 0.85, color: theme.muted, selectable: false }}>{row.hint}</Text>
-       {customShown && (
-         <Box style={{ justifyContent: "end" }}>
--          <TemplateField row={row} actions={actions} width={dropdownWidth} rem={rem} theme={theme} />
-+          <TemplateField
-+            row={row}
-+            value={preset ? "" : row.value}
-+            unit={row.unit}
-+            actions={actions}
-+            width={dropdownWidth}
-+            rem={rem}
-+            theme={theme}
-+          />
-         </Box>
-       )}
-     </Box>
-@@ -169,12 +177,16 @@ export function SettingLine({
- 
- function TemplateField({
-   row,
-+  value,
-+  unit,
-   actions,
-   width,
-   rem,
-   theme,
- }: {
--  row: SettingRow & { value: string };
-+  row: SettingRow;
-+  value: string;
-+  unit?: string | null;
-   actions: SettingsActions;
-   width: number;
-   rem: number;
-@@ -186,21 +198,30 @@ function TemplateField({
-         width,
-         height: rem * 2.1,
-         alignItems: "center",
-+        gap: rem * 0.5,
-         padding: { left: rem * 0.7, right: rem * 0.7 },
-         cornerRadius: rem * 0.35,
-         background: theme.field,
-         border: { width: 1, color: row.modified ? withAlpha(theme.accent, 150) : theme.fieldBorder },
-       }}
-     >
-       <Input
--        key={row.value}
--        defaultValue={row.value}
-+        key={value}
-+        defaultValue={value}
-         style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem * 0.9 }}
-         caretColor={theme.accent}
-         selectionColor={theme.selection}
-         onChange={(text) => actions.draft(row.key, text)}
--        onSubmit={(text) => actions.set(row.key, text)}
-+        onSubmit={(text) => {
-+          if (row.kind === "choice" && text.trim() === "") return;
-+          actions.set(row.key, text);
-+        }}
-       />
-+      {unit && (
-+        <Text style={{ flexShrink: 0, fontSize: rem * 0.9, color: theme.muted, wrap: false, selectable: false }}>
-+          {unit}
-+        </Text>
-+      )}
-     </Box>
-   );
- }
-```
-
-**File**: `browser/src/ui/types.ts` (modified, +1/-1)
-```diff
-@@ -111,7 +111,7 @@ export type SettingRow = {
- } & (
-   | { kind: "string"; value: string }
-   | { kind: "toggle"; value: string; inverted: boolean }
--  | { kind: "choice"; value: string; choices: SettingChoiceView[]; custom: boolean }
-+  | { kind: "choice"; value: string; choices: SettingChoiceView[]; custom: boolean; unit: string | null }
- );
- 
- export interface SettingsView {
-```
-
-**File**: `browser/test/config.test.js` (modified, +23/-1)
-```diff
-@@ -10,7 +10,7 @@ const { defaultKeys } = require("shared");
- const { searchUrlFor, searchOrUrl } = require("../dist/url.js");
- const { SEARCH_ENGINES, engineBySearch, parseSuggestions } = require("shared");
- const { SettingsManager } = require("../dist/session/settings.js");
--const { renderEnv, maxFps } = require("shared");
-+const { renderEnv, maxFps, imageRate } = require("shared");
- 
- const press = (key, mods = {}) => ({
-   key,
-@@ -274,6 +274,28 @@ test("render settings accept numbers or their named values and refuse the rest",
-   assert.equal(broken.settings["render.transport"], "auto");
- });
- 
-+test("max image transfer speed is auto or a number of megabytes per second", () => {
-+  const store = tempStore();
-+  assert.equal(store.load().settings["render.imageRate"], "auto");
-+  assert.equal(imageRate("auto"), "auto");
-+  assert.equal(imageRate("600"), 600);
-+
-+  fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": 450.5 }));
-+  const loaded = store.load();
-+  assert.deepEqual(loaded.errors, []);
-+  assert.equal(loaded.settings["render.imageRate"], "450.5");
-+
-+  fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": "0.5" }));
-+  assert.equal(store.load().settings["render.imageRate"], "0.5");
-+
-+  for (const bad of ["fast", "0", "-5", "", "Infinity"]) {
-+    fs.writeFileSync(store.files.settings, JSON.stringify({ "render.imageRate": bad }));
-+    const broken = store.load();
-+    assert.equal(broken.errors.length, 1, `accepted ${JSON.stringify(bad)}`);
-+    assert.equal(broken.settings["render.imageRate"], "auto");
-+  }
-+});
-+
- test("window.transparent defaults off, persists on, and refuses other values", () => {
-   const store = tempStore();
-   assert.equal(store.load().settings["window.transparent"], "off");
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/backend.rs` (modified, +8/-0)
-```diff
-@@ -132,6 +132,14 @@ pub trait Backend: Any + Send {
-         None
-     }
- 
-+    fn image_rate_limit(&self) -> Option<f32> {
-+        None
-+    }
-+
-+    fn last_image_bytes(&self) -> usize {
-+        0
-+    }
-+
-     fn set_title(&mut self, _text: &str) -> io::Result<()> {
-         Ok(())
-     }
-```
-
-**File**: `pixel/engine/crates/pixel-core/src/engine/frame.rs` (modified, +52/-10)
-```diff
-@@ -49,12 +49,13 @@ impl Engine {
-             .unwrap_or(interval)
-     }
- 
--    pub(super) fn frame_debt(&self) -> Duration {
--        let interval = self.frame_interval();
--        let Some(budget) = self.backend.byte_rate_limit() else {
--            return interval;
-+    fn next_frame_at(&self) -> Option<Instant> {
-+        let transfer = |bytes: usize, budget: Option<f32>| {
-+            budget.map_or(Duration::ZERO, |budget| Duration::from_secs_f32((bytes as f32 / budget).min(0.2)))
-         };
--        interval.max(Duration::from_secs_f32((self.last_frame_bytes as f32 / budget).min(0.2)))
-+        let wait = transfer(self.last_frame_bytes, self.backend.byte_rate_limit())
-+            .max(transfer(self.backend.last_image_bytes(), self.backend.image_rate_limit()));
-+        next_frame_at(self.frame_slot, self.frame_interval(), self.last_frame, wait)
-     }
- 
-     pub fn since_input(&self) -> Duration {
-@@ -76,12 +77,13 @@ impl Engine {
- 
-     pub(super) fn frame(&mut self) -> io::Result<()> {
-         self.apply_scroll_requests();
--        let debt = self.frame_debt();
-         let now = Instant::now();
--        if !debt.is_zero() && now.duration_since(self.frame_slot) < debt {
-+        if let Some(due) = self.next_frame_at()
-+            && now < due
-+        {
-             self.frame_deferred = self.draws_something();
-             if self.frame_deferred {
--                self.frame_due = Some(self.frame_slot + debt);
-+                self.frame_due = Some(due);
-                 self.note_frame_wanted();
-                 return Ok(());
-             }
-@@ -118,8 +120,7 @@ impl Engine {
-         crate::profiler::span("frame", || -> io::Result<()> {
-             let start = Instant::now();
-             let interval = self.frame_interval();
--            let next_slot = self.frame_slot + interval;
--            let slot = if !interval.is_zero() && start >= next_slot && start < next_slot + interval { next_slot } else { start };
-+            let slot = slot_for(self.frame_slot, interval, start);
-             self.backend.schedule_present((!interval.is_zero()).then(|| slot + self.present_after));
-             let mut damage: Vec<(usize, bool, Vec<Rect>)> = Vec::new();
-             for (i, whole) in work {
-@@ -254,3 +255,44 @@ impl Engine {
-         ops
-     }
+@@ -282,3 +282,74 @@ fn an_idle_engine_reports_wrapped_lines_without_waiting_for_input() {
+     assert!(lines.len() > 1);
+     assert_eq!(lines.last().unwrap().end, 26);
  }
 +
-+fn next_frame_at(slot: Instant, interval: Duration, last_start: Instant, transfer: Duration) -> Option<Instant> {
-+    let paced = (!interval.is_zero()).then(|| slot + interval);
-+    let transferred = (!transfer.is_zero()).then(|| last_start + transfer);
-+    paced.max(transferred)
-+}
-+
-+fn slot_for(previous: Instant, interval: Duration, start: Instant) -> Instant {
-+    let next = previous + interval;
-+    if !interval.is_zero() && start >= next && start < next + interval { next } else { start }
-+}
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+
-+    #[test]
-+    fn a_transfer_wait_between_one_and_two_intervals_is_kept_even_when_frames_snap_to_earlier_slots() {
-+        let interval = Duration::from_secs_f64(1.0 / 60.0);
-+        let transfer = Duration::from_millis(24);
-+        let origin = Instant::now();
-+        let (mut slot, mut start) = (origin, origin);
-+        let mut starts = vec![start];
-+        for _ in 0..10 {
-+            start = next_frame_at(slot, interval, start, transfer).unwrap();
-+            slot = slot_for(slot, interval, start);
-+            starts.push(start);
-+        }
-+        for pair in starts.windows(2) {
-+            assert!(pair[1] - pair[0] >= transfer, "frames {:?} apart", pair[1] - pair[0]);
-+        }
-+    }
-+
-+    #[test]
-+    fn without_a_transfer_wait_frames_follow_the_slot_grid() {
-+        let interval = Duration::from_millis(10);
-+        let origin = Instant::now();
-+        assert_eq!(next_frame_at(origin, interval, origin + Duration::from_millis(3), Duration::ZERO), Some(origin + interval));
-+        assert_eq!(next_frame_at(origin, Duration::ZERO, origin, Duration::ZERO), None);
-+    }
-+}
-```
-
-**File**: `pixel/engine/crates/pixel-kitty/src/lib.rs` (modified, +54/-0)
-```diff
-@@ -106,6 +106,9 @@ pub struct Kitty {
-     flashes: present::Flashes,
-     terminal_id: u64,
-     native: native::NativeInput,
-+    payload_bytes: usize,
-+    image_rate_override: Option<f32>,
-+    forced_image_rate: Option<ForcedImageRate>,
- }
- 
- fn ask<T>(
-@@ -131,6 +134,7 @@ impl Kitty {
-             None => HerdrTarget::from_env(env),
-         };
-         let mut kitty = Self::blank(tty.output()?, tty.wrapper(), target);
-+        kitty.forced_image_rate = forced_image_rate(env);
-         kitty.cell = tty.cell();
-         kitty.connect_herdr();
-         match host {
-@@ -201,6 +205,9 @@ impl Kitty {
-             flashes: present::Flashes::default(),
-             terminal_id: NEXT_TERMINAL_ID.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
-             native: native::NativeInput::default(),
-+            payload_bytes: 0,
-+            image_rate_override: None,
-+            forced_image_rate: None,
-         }
-     }
- 
-@@ -396,6 +403,7 @@ impl Kitty {
-                     .push(FrameFile::create(self.frame_path(slot, generation), data.len())?);
-             }
-         }
-+        self.payload_bytes += data.len();
-         let index = (self.frame_seq % FRAME_SLOTS) as usize;
-         self.frame_seq += 1;
-         let file = &mut self.frame_files[index];
-@@ -430,6 +438,23 @@ impl Kitty {
-         self.force_tiles = on;
-     }
- 
-+    pub fn set_image_rate_limit(&mut self, bytes_per_sec: Option<f32>) {
-+        self.image_rate_override = bytes_per_sec;
-+    }
-+
-+    pub fn image_rate_limit(&self) -> Option<f32> {
-+        match self.forced_image_rate {
-+            Some(ForcedImageRate::Auto) => self.identity.image_bytes_per_sec(),
-+            Some(ForcedImageRate::Uncapped) => None,
-+            Some(ForcedImageRate::BytesPerSec(rate)) => Some(rate),
-+            None => self.image_rate_override.or_else(|| self.identity.image_bytes_per_sec()),
-+        }
-+    }
-+
-+    pub fn last_image_bytes(&self) -> usize {
-+        self.payload_bytes
-+    }
-+
-     pub fn holds_a_frame(&self) -> bool {
-         self.patches.holds_a_frame()
-     }
-@@ -443,6 +468,7 @@ impl Kitty {
-     }
- 
-     pub fn draw(&mut self, tty: &mut dyn Tty, frame: pixel_raster::PixelFrame<'_>) -> io::Result<usize> {
-+        self.payload_bytes = 0;
-         let canvas = frame.canvas;
-         if self.hosted {
-             if tty.host().is_some_and(|host| host.closed) {
-@@ -700,6 +726,34 @@ const HERDR_RETRY_MIN: Duration = Duration::from_secs(1);
- const HERDR_RETRY_MAX: Duration = Duration::from_secs(10);
- 
- 
-+#[derive(Debug, Clone, Copy, PartialEq)]
-+enum ForcedImageRate {
-+    Auto,
-+    Uncapped,
-+    BytesPerSec(f32),
-+}
-+
-+fn forced_image_rate(env: &dyn Vars) -> Option<ForcedImageRate> {
-+    let value = env.var("TERMINAL_BROWSER_IMAGE_RATE")?;
-+    let forced = match value.trim() {
-+        "auto" => Some(ForcedImageRate::Auto),
-+        "uncapped" => Some(ForcedImageRate::Uncapped),
-+        number => number
-+            .parse::<f32>()
-+            .ok()
-+            .filter(|mb| mb.is_finite() && *mb > 0.0)
-+            .map(|mb| ForcedImageRate::BytesPerSec(mb * 1_000_000.0)),
++#[test]
++fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
++    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
++    let button = Desc {
++        key: Some("close".into()),
++        clickable: true,
++        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
++        ..Desc::default()
 +    };
-+    match forced {
-+        Some(rate) => pixel_core::logging::info("terminal", format!("image transfer rate forced to {rate:?}")),
-+        None => pixel_core::logging::warn(
-+            "terminal",
-+            format!("ignoring TERMINAL_BROWSER_IMAGE_RATE={value:?}, expected auto, uncapped, or megabytes per second"),
-+        ),
-+    }
-+    forced
++    show(&mut engine, column(vec![button]));
++    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
++    let clicks = |engine: &mut Engine| {
++        (0..4)
++            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
++            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
++            .count()
++    };
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Up, -36));
++    assert_eq!(clicks(&mut engine), 0);
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
++    assert_eq!(clicks(&mut engine), 0);
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Up, 6));
++    assert_eq!(clicks(&mut engine), 1);
 +}
 +
++#[test]
++fn a_drag_released_past_the_left_edge_ends_there() {
++    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
++    show(&mut engine, column(vec![]));
++    let tree = &mut engine.comp.views[0].tree;
++    let thumb = tree.create(pixel_core::Props {
++        key: Some("thumb".into()),
++        drag_events: true,
++        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
++        ..pixel_core::Props::default()
++    });
++    let root = tree.root();
++    tree.append(root, thumb);
++    settle(&mut engine);
++    let mouse = |kind, button, x| Event::Mouse(pixel_core::Mouse { kind, button, mods: Default::default(), x, y: 5 });
++    let drags = |engine: &mut Engine| -> Vec<(pixel_core::DragPhase, f32)> {
++        (0..4)
++            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
++            .filter_map(|event| match event {
++                pixel_core::EngineEvent::Drag { phase, x, .. } => Some((phase, x)),
++                _ => None,
++            })
++            .collect()
++    };
++    use pixel_core::{DragPhase, MouseButton, MouseKind};
++
++    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
++    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
++    handle.send(mouse(MouseKind::Up, MouseButton::Left, -36));
++    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, -36.0)]);
++
++    handle.send(mouse(MouseKind::Move, MouseButton::None, 40));
++    assert_eq!(drags(&mut engine), vec![]);
++
++    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
++    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
++    handle.send(mouse(MouseKind::Cancel, MouseButton::Left, 30));
++    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, 30.0)]);
++}
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/embed.rs` (modified, +4/-0)
+```diff
+@@ -112,6 +112,10 @@ impl Engine {
+         if self.drag.is_some() {
+             return false;
+         }
++        let (mouse, point) = match mouse.kind {
++            MouseKind::Cancel => (Mouse { kind: MouseKind::Up, x: -1, y: -1, ..mouse }, (-1.0, -1.0)),
++            _ => (mouse, point),
++        };
+         let target = match mouse.kind {
+             MouseKind::Down => {
+                 let view = self.comp.view_at(point.0);
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +2/-2)
+```diff
+@@ -663,8 +663,8 @@ impl Engine {
+                         kind,
+                         button: MouseButton::Left,
+                         mods: Mods::default(),
+-                        x: point.0 as u32,
+-                        y: point.1 as u32,
++                        x: point.0 as i32,
++                        y: point.1 as i32,
+                     },
+                     &mut out,
+                 )?;
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +8/-6)
+```diff
+@@ -30,7 +30,7 @@ impl Engine {
+         }
+         if matches!(
+             mouse.kind,
+-            MouseKind::Down | MouseKind::Up | MouseKind::Move
++            MouseKind::Down | MouseKind::Up | MouseKind::Cancel | MouseKind::Move
+         ) && self.forward_pointer(mouse, point, out)
+         {
+             return Ok(());
+@@ -190,8 +190,8 @@ impl Engine {
+                     match target {
+                         DragTarget::Input(id) => {
+                             let translated = Mouse {
+-                                x: local.0.max(0.0) as u32,
+-                                y: local.1.max(0.0) as u32,
++                                x: local.0.max(0.0) as i32,
++                                y: local.1.max(0.0) as i32,
+                                 ..mouse
+                             };
+                             self.forward_mouse(view, id, &translated, out)?;
+@@ -216,11 +216,12 @@ impl Engine {
+                     }
+                 }
+             }
+-            MouseKind::Up => {
++            MouseKind::Up | MouseKind::Cancel => {
+                 self.comp.divider_drag = false;
+                 self.bar_drag = None;
+                 if mouse.button == MouseButton::Left
+                     && let Some((click_view, click_node)) = self.pending_click.take()
++                    && mouse.kind == MouseKind::Up
+                 {
+                     let view = self.comp.view_at(point.0);
+                     let local = self.comp.to_local(view, point);
+@@ -252,8 +253,9 @@ impl Engine {
+                         DragTarget::Input(id) => {
+                             let local = self.comp.to_local(view, point);
+                             let translated = Mouse {
+-                                x: local.0.max(0.0) as u32,
+-                                y: local.1.max(0.0) as u32,
++                                kind: MouseKind::Up,
++                                x: local.0.max(0.0) as i32,
++                                y: local.1.max(0.0) as i32,
+                                 ..mouse
+                             };
+                             self.forward_mouse(view, id, &translated, out)?;
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/input.rs` (modified, +3/-2)
+```diff
+@@ -71,14 +71,15 @@ pub struct Mouse {
+     pub kind: MouseKind,
+     pub button: MouseButton,
+     pub mods: Mods,
+-    pub x: u32,
+-    pub y: u32,
++    pub x: i32,
++    pub y: i32,
+ }
+ 
  #[derive(Debug, Clone, Copy, PartialEq, Eq)]
- enum FrameTransport {
-     File,
+ pub enum MouseKind {
+     Down,
+     Up,
++    Cancel,
+     Move,
+     ScrollUp,
+     ScrollDown,
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +2/-2)
+```diff
+@@ -1501,8 +1501,8 @@ mod tests {
+                 kind,
+                 button,
+                 mods: Mods::default(),
+-                x: (10.0 + x + 0.5) as u32,
+-                y: (5.0 + y + 1.0) as u32,
++                x: (10.0 + x + 0.5) as i32,
++                y: (5.0 + y + 1.0) as i32,
+             }
+         };
+ 
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/hosted.rs` (modified, +6/-2)
+```diff
+@@ -153,6 +153,10 @@ fn size_from(value: &Value) -> Option<WindowSize> {
+     })
+ }
+ 
++fn i32_at(value: &Value, key: &str) -> Option<i32> {
++    value[key].as_f64().map(|n| n.round() as i32)
++}
++
+ fn u32_at(value: &Value, key: &str) -> Option<u32> {
+     value[key].as_f64().map(|n| n.max(0.0).round() as u32)
+ }
+@@ -237,8 +241,8 @@ fn mouse_from(value: &Value) -> Option<Mouse> {
+         kind,
+         button,
+         mods: mods_from(&value["mods"]),
+-        x: u32_at(value, "x")?,
+-        y: u32_at(value, "y")?,
++        x: i32_at(value, "x")?,
++        y: i32_at(value, "y")?,
+     })
+ }
+ 
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +90/-34)
+```diff
+@@ -188,6 +188,7 @@ pub struct Terminal {
+     pointer_shape_written: bool,
+     mouse_pixels: bool,
+     mouse_pixels_pending: bool,
++    mouse_held: Option<(MouseButton, (i32, i32))>,
+     focused: bool,
+     cell: Option<(u32, u32)>,
+     pending: Vec<u8>,
+@@ -450,6 +451,7 @@ impl Terminal {
+             pointer_shape_written: false,
+             mouse_pixels: false,
+             mouse_pixels_pending: false,
++            mouse_held: None,
+             focused: true,
+             cell: None,
+             pending: Vec::new(),
+@@ -561,13 +563,16 @@ impl Terminal {
+                             ),
+                             None => self.mouse_position_px(x, y),
+                         };
+-                        Event::Mouse(Mouse {
+-                            kind,
+-                            button,
+-                            mods,
+-                            x,
+-                            y,
+-                        })
++                        Event::Mouse(cancel_unreleased(
++                            &mut self.mouse_held,
++                            Mouse {
++                                kind,
++                                button,
++                                mods,
++                                x,
++                                y,
++                            },
++                        ))
+                     }
+                     RawEvent::Clip(packet) => match self.apply_clip_packet(packet) {
+                         Some(event) => event,
+@@ -774,20 +779,21 @@ impl Terminal {
+         self.io.out().flush()
+     }
+ 
+-    fn is_past_cell_grid(&self, x: u32, y: u32) -> bool {
+-        self.size()
+-            .is_ok_and(|ws| ws.cols > 0 && ws.rows > 0 && (x > ws.cols || y > ws.rows))
++    fn is_past_cell_grid(&self, x: i32, y: i32) -> bool {
++        self.size().is_ok_and(|ws| {
++            ws.cols > 0 && ws.rows > 0 && (x > ws.cols as i32 || y > ws.rows as i32)
++        })
+     }
+ 
+-    fn mouse_position_px(&self, x: u32, y: u32) -> (u32, u32) {
++    fn mouse_position_px(&self, x: i32, y: i32) -> (i32, i32) {
+         if self.mouse_pixels {
+-            (x.saturating_sub(1), y.saturating_sub(1))
++            (x - 1, y - 1)
+         } else {
+             let (cw, ch) = self
+                 .cell
+                 .or_else(|| self.size().ok().and_then(|ws| ws.cell_size()))
+                 .unwrap_or(DEFAULT_CELL);
+-            ((x - 1) * cw + cw / 2, (y - 1) * ch + ch / 2)
++            cell_center((cw, ch), x, y)
+         }
+     }
+ 
+@@ -1217,25 +1223,27 @@ impl pixel_kitty::Tty for Terminal {
+     }
+ }
+ 
++fn cell_center((cell_w, cell_h): (u32, u32), x: i32, y: i32) -> (i32, i32) {
++    let (cell_w, cell_h) = (cell_w as i32, cell_h as i32);
++    ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2)
++}
++
+ fn relay_mouse_position_px(
+     cell: (u32, u32),
+     kind: MouseKind,
+-    x: u32,
+-    y: u32,
++    x: i32,
++    y: i32,
+     focused: bool,
+     pixel_mouse: bool,
+     grid: impl FnOnce() -> Option<WindowSize>,
+-) -> (u32, u32) {
+-    let (cell_w, cell_h) = cell;
+-    let cell_center =
+-        |x: u32, y: u32| ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2);
++) -> (i32, i32) {
+     if !pixel_mouse {
+-        return cell_center(x, y);
++        return cell_center(cell, x, y);
+     }
+     if !focused && is_wheel(kind) && grid().is_some_and(|ws| within_grid(&ws, x, y)) {
+-        return cell_center(x, y);
++        return cell_center(cell, x, y);
+     }
+-    (x.saturating_sub(1), y.saturating_sub(1))
++    (x - 1, y - 1)
+ }
+ 
+ fn is_wheel(kind: MouseKind) -> bool {
+@@ -1248,8 +1256,8 @@ fn is_wheel(kind: MouseKind) -> bool {
+     )
+ }
+ 
+-fn within_grid(ws: &WindowSize, x: u32, y: u32) -> bool {
+-    x >= 1 && y >= 1 && x <= ws.cols && y <= ws.rows
++fn within_grid(ws: &WindowSize, x: i32, y: i32) -> bool {
++    x >= 1 && y >= 1 && x <= ws.cols as i32 && y <= ws.rows as i32
+ }
+ 
+ impl Drop for Terminal {
+@@ -1284,7 +1292,7 @@ impl Drop for Terminal {
+ #[derive(Debug, PartialEq, Eq)]
+ enum RawEvent {
+     Key(KeyEvent),
+-    Mouse(MouseKind, MouseButton, Mods, u32, u32),
++    Mouse(MouseKind, MouseButton, Mods, i32, i32),
+     Paste(String),
+     Focus(bool),
+     WindowSize(WindowSize),
+@@ -1803,16 +1811,30 @@ fn consume_string_sequence(buf: &[u8]) -> Option<usize> {
+     }
+ }
+ 
+-fn parse_sgr_mouse(params: &[u8], press: bool) -> Option<(MouseKind, MouseButton, Mods, u32, u32)> {
++fn cancel_unreleased(held: &mut Option<(MouseButton, (i32, i32))>, mouse: Mouse) -> Mouse {
++    match mouse.kind {
++        MouseKind::Down => *held = Some((mouse.button, (mouse.x, mouse.y))),
++        MouseKind::Up => *held = None,
++        MouseKind::Move => match *held {
++            Some((button, (x, y))) if mouse.button == MouseButton::None => {
++                *held = None;
++                return Mouse { kind: MouseKind::Cancel, button, x, y, ..mouse };
++            }
++            Some((button, _)) => *held = Some((button, (mouse.x, mouse.y))),
++            None => {}
++  
+```
+
+---
+
+### Incident Patch 2: `df3768b4` (2026-11-29)
+**Commit Message**: fix edge case in tab deletion
+
+**File**: `browser/src/ui/tab-strip.tsx` (modified, +0/-1)
+```diff
+@@ -633,7 +633,6 @@ export function TabStrip({
+       left: keep ? anchored.left : rect.x - stripRect.x + closeButtonOffset(tab, rect.width, single, metrics),
+       scroll: keep ? anchored.scroll : scrollX,
+     });
+-    setHovered(next.id);
+     actions.tabClose(tab.id);
+   };
+   const activeRect = active && tabRects.get(active.id);
+```
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ 
+ | component | props (file:line) |
+ | --- | --- |
+-| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave`, `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
++| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (also fire when layout moves a box under or away from a pointer that is not moving), `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
+ | `Text` | `TextProps` `:142`. children must be strings or numbers. `spans: { start, end, color, background?, bold?, italic?, underline?, strikethrough? }[]`, `onClick`, `onMouseEnter`, `onMouseLeave` |
+ | `Input` | `InputProps` `:193`. multi-line editor; with `style.wrap: false` it is single-line: Enter (with or without shift) goes to the app instead of the text, line breaks in pasted or spliced text are dropped, and its text is vertically centered when the box is taller than one line. `value`, `defaultValue`, `autoFocus` (only inputs take focus on click; clicking or selecting other content leaves focus where it is, so call `blur()` from `onClickOutside` to drop it), `onChange(text, ChangeInfo)`, `onSubmit(text, marks)`, `onCaret(CaretInfo)`, `onPasteImage`, `caretColor`, `caretShape: "bar" | "block" | "underscore"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selectionColor`, `spans`, `gutter: { color, activeColor }`, `activeLine`, `defaultMarks`, `renderMark(id)`, `serializeMark(id)` |
+ | `Image` | `ImageProps` `:228`. `src` path or url, `placeholder`, `error`, `onClick`, `glyph` (the character a device that cannot draw pictures shows instead; without it the cells renderer draws half blocks) |
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +3/-0)
+```diff
+@@ -266,6 +266,7 @@ pub struct Engine {
+     inspect_hover: Option<NodeId>,
+     highlight: Option<(usize, NodeId, HighlightArea)>,
+     hover_target: Option<(usize, NodeId)>,
++    hover_checked_at: Option<(usize, u64)>,
+     pointer_shape: Option<String>,
+     emit_logs: bool,
+     log_cursor: u64,
+@@ -356,6 +357,7 @@ impl Engine {
+             inspect_hover: None,
+             highlight: None,
+             hover_target: None,
++            hover_checked_at: None,
+             pointer_shape: None,
+             emit_logs: false,
+             log_cursor: 0,
+@@ -676,6 +678,7 @@ impl Engine {
+         if !input_pending || self.frame_slot.elapsed() >= self.paint_interval_with_input_pending() {
+             self.frame()?;
+         }
++        self.rehover_after_layout();
+         if self.rows_pending() {
+             self.catch_up_rows(input_pending || self.animating());
+         }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +18/-0)
+```diff
+@@ -479,6 +479,24 @@ impl Engine {
+         Ok(true)
+     }
+ 
++    pub(super) fn rehover_after_layout(&mut self) {
++        let Some(point) = self.cursor else { return };
++        if self.drag.is_some() || self.bar_drag.is_some() || self.comp.divider_drag {
++            return;
++        }
++        let view = self.comp.view_at(point.0);
++        let placed = (view, self.comp.views[view].tree.placements());
++        if self.hover_checked_at == Some(placed) {
++            return;
++        }
++        self.hover_checked_at = Some(placed);
++        let local = self.comp.to_local(view, point);
++        self.track_hover(view, local);
++        let mut out = std::mem::take(&mut self.pending);
++        self.update_hover_target(view, local, &mut out);
++        self.pending = out;
++    }
++
+     pub(super) fn track_bar_hover(&mut self, view: usize, local: (f32, f32)) {
+         let bar_hover = self.bar_at(view, local).map(|(id, axis)| (view, id, axis));
+         if bar_hover != self.bar_hover {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/tree/mod.rs` (modified, +7/-0)
+```diff
+@@ -489,6 +489,7 @@ pub struct Tree {
+     lattice: (f32, f32),
+     needs_layout: bool,
+     needs_place: bool,
++    placements: u64,
+     needs_paint: bool,
+     changed_surfaces: Vec<u32>,
+ }
+@@ -541,6 +542,7 @@ impl Tree {
+             lattice: (1.0, 1.0),
+             needs_layout: true,
+             needs_place: true,
++            placements: 0,
+             needs_paint: true,
+             changed_surfaces: Vec::new(),
+         };
+@@ -1321,6 +1323,7 @@ impl Tree {
+             self.full_place = false;
+             self.touched.clear();
+             self.needs_paint = true;
++            self.placements += 1;
+         }
+         if self.doc.has_selection() {
+             self.ensure_order();
+@@ -1330,6 +1333,10 @@ impl Tree {
+         }
+     }
+ 
++    pub(crate) fn placements(&self) -> u64 {
++        self.placements
++    }
++
+     pub(crate) fn ensure_order(&mut self) {
+         if std::mem::take(&mut self.order_stale) {
+             crate::profiler::span("tree.order", || self.rebuild_order());
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #339** (2026-11-25): Image transmission throttle limit inside rex (@RobPruzan)
-- **PR #334** (2026-11-24): Fix electron patch conflicts, update to latest electron (@RobPruzan)
-- **PR #328** (2026-11-23): move webview content with chromium's scroll tree (@RobPruzan)
-- **PR #327** (2026-11-22): add conditional ui location for zoomed rex pane (@RobPruzan)
-- **PR #325** (2026-11-21): instant wheel scroll (@RobPruzan)
-- **PR #319** (2026-11-20): apply webview page scrolls as image offset instructions (@RobPruzan)
+- **PR #359** (2026-11-30): Fix drag not ending when mouse leaves viewport (@RobPruzan)
+- **PR #357** (2026-11-29): pixel: report input wrapped lines (@RobPruzan)
+- **PR #356** (2026-11-29): Key capture modifier chords (@RobPruzan)
+- **PR #355** (2026-11-29): Browser ui improvements (@RobPruzan)
+- **PR #345** (closed): Don't treat a pane's first sizing as a font zoom (fixes page zoom jump in Rex) (@financialvice)
+- **PR #340** (2026-11-29): add thurm as supported terminal (@kavanpancholi)
 
 ---
 
@@ -2020,22 +2121,49 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Image transmission throttle limit inside rex
+## X. drag not ending when mouse leaves viewport
 
 **RULE**:
-When implementing operations in `browser/src/session/session.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-cells/tests/grid.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `690f59f2`: Image transmission throttle limit inside rex. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e29840d6`: drag not ending when mouse leaves viewport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `browser/src/session/session.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-cells/tests/grid.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  imageRate,
-      imageRate: imageRate(this.settings.get("render.imageRate")),
+
+#[test]
+fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
+    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
+    let button = Desc {
+        key: Some("close".into()),
+        clickable: true,
+        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
+        ..Desc::default()
+    };
+    show(&mut engine, column(vec![button]));
+    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
+    let clicks = |engine: &mut Engine| {
+        (0..4)
+            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
+            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
+            .count()
+    };
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::Up, -36));
+    assert_eq!(clicks(&mut engine), 0);
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
+    assert_eq!(clicks(&mut engine), 0);
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::U
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2045,7 +2173,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `690f59f2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e29840d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

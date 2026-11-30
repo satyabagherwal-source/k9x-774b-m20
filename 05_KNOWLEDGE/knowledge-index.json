@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T20:45:11.747Z",
+  "last_updated": "2026-11-30T20:57:00.413Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28084,
+  "total_items": 28091,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113421,22 +113421,22 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "3233be23",
-      "content_hash": "d8fb2f2fbd2d1ebd59fcce825231880f644b3b6e836018d16a45a8bc1e60dff1",
-      "domain_letter": "G",
-      "persisted_at": "2026-11-24T11:44:34.070Z"
+      "source_version": "f32b7b9e",
+      "content_hash": "6840bc8f3f6780d918c0c58cd005e56e03a4dfc3f74c63236c9374aaa7052eb3",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:56:17.857Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-learnings-verification-protocol-empirical-def.md",
-      "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
-      "repository": "microsoft-agent-governance-toolkit-learnings",
-      "source_version": "HEAD",
-      "content_hash": "e31384714122734f43c81cf27fb752d8b365dcace4e45899f557350f08adbe25",
+      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft/agent-governance-toolkit",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "f32b7b9e",
+      "content_hash": "156b9083280404bad7abec65f23b51ed9595267c6ccca08a25fd1edc1b1f102d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T11:44:38.531Z"
+      "persisted_at": "2026-11-30T20:56:18.100Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -231822,8 +231822,8 @@
       "slug": "zenbu-labs-terminal-browser",
       "platform": "github",
       "source_url": "https://github.com/zenbu-labs/terminal-browser",
-      "source_version": "1820091e",
-      "content_hash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
+      "source_version": "e29840d6",
+      "content_hash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
       "dossier_path": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md",
       "promoted_rules": [
@@ -231876,6 +231876,11 @@
           "number": 11242,
           "title": "Browser ui improvements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11436,
+          "title": "drag not ending when mouse leaves viewport",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231883,7 +231888,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T14:51:56.282Z",
+      "verified_at": "2026-11-30T20:56:07.202Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231925,10 +231930,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "690f59f2",
-      "content_hash": "79475466c5a7d029e581f4262301f9dce300509648d357ede21d0fe1133d0fa9",
+      "source_version": "e29840d6",
+      "content_hash": "def70c6b71452ac73af2ced812764ce816916bcc565ef814415e758aa4209174",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T06:43:59.775Z"
+      "persisted_at": "2026-11-30T20:56:08.204Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser",
@@ -231937,10 +231942,10 @@
       "relative_path": "08_VERIFICATION/zenbu-labs-terminal-browser-verification-protocol-empirical-defect-shield-for-ze.md",
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs/terminal-browser",
       "repository": "zenbu-labs/terminal-browser",
-      "source_version": "1820091e",
-      "content_hash": "d1718846ddd17297bad173afeb62af003e732ae740ea4447a1613fbee989a7c1",
+      "source_version": "e29840d6",
+      "content_hash": "8c5d078497accdf1f368851c203d949854049dbbfabe94283f1e4e507eda6b97",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:51:57.198Z"
+      "persisted_at": "2026-11-30T20:56:08.487Z"
     },
     "learn-github-okteto-okteto": {
       "learning_id": "learn-github-okteto-okteto",
@@ -232734,9 +232739,9 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "6a7b2b4b14d359141f34c6f011af6f01eb81bf4ac269783ae23337f3c3d3190a",
+      "content_hash": "c4cde4beb7a2718a66dacbea27367844d5939681e343b8754f803ca14aab8516",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T06:44:12.119Z"
+      "persisted_at": "2026-11-30T20:56:57.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zenbu-labs-terminal-browser-le",
@@ -232746,9 +232751,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zenbu-labs-terminal-browser-learnings",
       "repository": "zenbu-labs-terminal-browser-learnings",
       "source_version": "HEAD",
-      "content_hash": "9f44550681e2e0686e99109fd39a7aa0b2341b5fdb234e2f041d0111d39bf4d2",
+      "content_hash": "984a2b5e49d7e33098737bc7ed35c05abcf975d755c030b0352323a384c42fd5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T14:52:16.272Z"
+      "persisted_at": "2026-11-30T20:56:58.014Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen3-vl-8b-instruct-learnings-core-inva",
@@ -240040,7 +240045,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "7a0933f5880484c96cf8e685e42dd94c0de163847d93474fbf17c20070cb8cd7",
+      "content_hash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
       "dossier_path": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings.md",
       "promoted_rules": [],
@@ -240049,7 +240054,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T04:27:09.906Z",
+      "verified_at": "2026-11-30T20:56:04.871Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240066,9 +240071,9 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
       "source_version": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
-      "content_hash": "a41cbe9669ed52090df647451be430ea13636caabd6af9f5fed16d2b86edbbf2",
+      "content_hash": "113c60728c272f00da653383adf10aea5f60a5b594fd9b7cf53789a572a6ac2a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:27:10.488Z"
+      "persisted_at": "2026-11-30T20:56:05.599Z"
     },
     "learn-github-tw93-pake": {
       "learning_id": "learn-github-tw93-pake",
@@ -240401,9 +240406,9 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5f4cdd104cb997aefa751ee96b5143a28a9e6a021802d8f2596f0ebb2632e8a",
+      "content_hash": "30c585d1d954299603c84722902ae1488056c8dcf89befe3b373e524038c69d6",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T04:27:31.771Z"
+      "persisted_at": "2026-11-30T20:56:58.736Z"
     },
     "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name": {
       "item_id": "candidate_directive-misconf-use-tls_1_2-as-the-default-security-policy-for-api-gateway-domain-name",
@@ -295117,8 +295122,8 @@
       "slug": "kubernetes-sigs-aws-load-balancer-controller",
       "platform": "github",
       "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "faa99854",
-      "content_hash": "513d2cfd4a46e6828458232089eadcaceb1478e2b932bab723e91915e78f69bf",
+      "source_version": "239a2ee5",
+      "content_hash": "87592b6ecacbc575683ebdaaf556539100e3d820c5600163530b1a158fff72a3",
       "dossier_path": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
       "promoted_rules": [
@@ -295146,6 +295151,11 @@
           "number": 10479,
           "title": "test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11437,
+          "title": "Empirical Invariant Guard in listener_manager.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -295153,7 +295163,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-25T07:13:05.883Z",
+      "verified_at": "2026-11-30T20:56:15.375Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -295195,10 +295205,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "source_version": "1c602959",
-      "content_hash": "37539351104cb52ab0cdedf0ffd5f12341ef47ea3048b3a264b8d4294cadb50f",
+      "source_version": "239a2ee5",
+      "content_hash": "00fa8645bc3fd9cbbd1d4c5fb1dffe124b56e4d434bd819c0deff4d7bedce5aa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T14:24:13.130Z"
+      "persisted_at": "2026-11-30T20:56:16.535Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kubernetes-sigs-aws-load-balan",
@@ -295208,9 +295218,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kubernetes-sigs-aws-load-balancer-controller-learnings",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "b4311f4b0e122db3b739637c6087cb8410c68ad0634eef6a96f7a0a904bc4116",
+      "content_hash": "969e8619fa5cb5bf982318fb46e3644cc06a4d7a896acae2959f189c9dd97349",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T07:13:42.522Z"
+      "persisted_at": "2026-11-30T20:57:00.413Z"
     },
     "rule-9194": {
       "learning_id": "rule-9194",
@@ -295384,9 +295394,9 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
       "source_version": "HEAD",
-      "content_hash": "4fde6040a9e2ea693a4f4c9f04eb18dddafe6cfd962ba66de0e27a50a75eb206",
+      "content_hash": "730ba4ea6aae759e9c6b22a252d2cbea9945db305e1f31ab9a8c5b8c72e8eb2d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T14:24:24.386Z"
+      "persisted_at": "2026-11-30T20:56:59.837Z"
     },
     "rule-9198": {
       "learning_id": "rule-9198",
@@ -387018,6 +387028,94 @@
       "content_hash": "ef5ab6488ed64870756ab7cb59406d7604d25dac685ad332d171dcc2fd34f523",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T20:45:11.300Z"
+    },
+    "rule-11436": {
+      "learning_id": "rule-11436",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11436,
+      "title": "drag not ending when mouse leaves viewport",
+      "source_url": "https://github.com/zenbu-labs/terminal-browser",
+      "source_version": "e29840d6",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:56:07.202Z"
+    },
+    "candidate_directive-drag-not-ending-when-mouse-leaves-viewport": {
+      "item_id": "candidate_directive-drag-not-ending-when-mouse-leaves-viewport",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0WFU-drag-not-ending-when-mouse-leaves-viewport.md",
+      "title": "drag not ending when mouse leaves viewport",
+      "repository": "zenbu-labs-terminal-browser-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1e8e7bada0a8a3d04c2f4238aff744c6e64a198eab692e47dc16184a14db541c",
+      "domain_letter": "F",
+      "persisted_at": "2026-11-30T20:56:57.413Z"
+    },
+    "rule-11437": {
+      "learning_id": "rule-11437",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11437,
+      "title": "Empirical Invariant Guard in listener_manager.go",
+      "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
+      "source_version": "239a2ee5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:56:15.375Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-listener_manager-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-listener_manager-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0Y1R-empirical-invariant-guard-in-listener_manager-go.md",
+      "title": "Empirical Invariant Guard in listener_manager.go",
+      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "87f6111ebacb8dc13560486b632e963387d23fe8f6513d518b97a7feada11def",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T20:56:59.497Z"
+    },
+    "skill_playbook-skill-operational-integration-playbook-for-kubernetes-sigs-aws-load-balancer-con": {
+      "item_id": "skill_playbook-skill-operational-integration-playbook-for-kubernetes-sigs-aws-load-balancer-con",
+      "artifact_type": "skill_playbook",
+      "target_folder": "03_SKILLS",
+      "relative_path": "03_SKILLS/kubernetes-sigs-aws-load-balancer-controller-learnings-skill-operational-integra.md",
+      "title": "Skill: Operational & Integration Playbook for kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_version": "HEAD",
+      "content_hash": "71d07f8030bbec6cef8c3c707d27bad69e004477b5c22f03bd06e5840632a03e",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T20:57:00.140Z"
+    },
+    "candidate_directive-remove-agentcontrol-new-and-make-the-host-always-carry-its-run": {
+      "item_id": "candidate_directive-remove-agentcontrol-new-and-make-the-host-always-carry-its-run",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-01I0-remove-agentcontrol-new-and-make-the-host-always-carry-its-run.md",
+      "title": "!: remove AgentControl::new and make the host always carry its run",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "f32b7b9e",
+      "content_hash": "3a5e80b6c926b0b39847be73c6479c56697f545acff050851f0c41b0b3b6fadb",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:56:17.305Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
+      "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "f32b7b9e",
+      "content_hash": "63ee1b2f4f244d79eb7fc28c385c7f02dd75f107e01d62303791a32dfa174990",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T20:56:17.586Z"
     }
   },
   "ai-builder-brain": {

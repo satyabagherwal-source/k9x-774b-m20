@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T20:45:11.530Z",
-  "total_records": 3025,
+  "last_updated": "2026-11-30T20:56:59.837Z",
+  "total_records": 3027,
   "domains": {
     "A": {
       "total": 29,
@@ -1191,7 +1191,7 @@
       ]
     },
     "F": {
-      "total": 131,
+      "total": 132,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1323,7 +1323,8 @@
         "domain_intelligence-design-intelligence-kucherenko-jscpd-learnings-core-invariants",
         "DOM-F-FB431A41",
         "domain_intelligence-design-intelligence-nativescript-nativescript-core-invariants",
-        "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants",
+        "DOM-F-FF6C8BD3"
       ]
     },
     "G": {
@@ -1844,7 +1845,7 @@
       ]
     },
     "H": {
-      "total": 744,
+      "total": 745,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2589,7 +2590,8 @@
         "domain_intelligence-technical-construction-intelligence-webrtc-rs-webrtc-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-core-invariants",
         "DOM-H-CB00EAB7",
-        "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian"
+        "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian",
+        "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva"
       ]
     },
     "I": {
@@ -16077,8 +16079,8 @@
       "title": "Architecture Intelligence: zenbu-labs/terminal-browser Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-architecture-intelligence-zenbu-labs-terminal-browse.md",
       "repository": "zenbu-labs/terminal-browser",
-      "content_hash": "79475466c5a7d029e581f4262301f9dce300509648d357ede21d0fe1133d0fa9",
-      "created_at": "2026-11-26T06:43:59.775Z"
+      "content_hash": "def70c6b71452ac73af2ced812764ce816916bcc565ef814415e758aa4209174",
+      "created_at": "2026-11-30T20:56:08.204Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-core-invariants",
@@ -16113,8 +16115,8 @@
       "title": "Architecture Intelligence: zenbu-labs-terminal-browser-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zenbu-labs-terminal-browser-learnings-architecture-intelligence-zenbu-labs-termi.md",
       "repository": "zenbu-labs-terminal-browser-learnings",
-      "content_hash": "6a7b2b4b14d359141f34c6f011af6f01eb81bf4ac269783ae23337f3c3d3190a",
-      "created_at": "2026-11-26T06:44:12.119Z"
+      "content_hash": "c4cde4beb7a2718a66dacbea27367844d5939681e343b8754f803ca14aab8516",
+      "created_at": "2026-11-30T20:56:57.712Z"
     },
     "DOM-D-2F30EB65": {
       "record_id": "DOM-D-2F30EB65",
@@ -18369,8 +18371,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-research-knowledge-intelligence.md",
       "repository": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
-      "content_hash": "a41cbe9669ed52090df647451be430ea13636caabd6af9f5fed16d2b86edbbf2",
-      "created_at": "2026-11-27T04:27:10.488Z"
+      "content_hash": "113c60728c272f00da653383adf10aea5f60a5b594fd9b7cf53789a572a6ac2a",
+      "created_at": "2026-11-30T20:56:05.599Z"
     },
     "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tw93-pake-core-invariants",
@@ -18405,8 +18407,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf-learnings-research-knowledge-in.md",
       "repository": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf-learnings",
-      "content_hash": "d5f4cdd104cb997aefa751ee96b5143a28a9e6a021802d8f2596f0ebb2632e8a",
-      "created_at": "2026-11-27T04:27:31.771Z"
+      "content_hash": "30c585d1d954299603c84722902ae1488056c8dcf89befe3b373e524038c69d6",
+      "created_at": "2026-11-30T20:56:58.736Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-learnings-core-invariants",
@@ -31759,8 +31761,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs/aws-load-balancer-controller Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-architecture-intelligence-kubernete.md",
       "repository": "kubernetes-sigs/aws-load-balancer-controller",
-      "content_hash": "37539351104cb52ab0cdedf0ffd5f12341ef47ea3048b3a264b8d4294cadb50f",
-      "created_at": "2026-11-24T14:24:13.130Z"
+      "content_hash": "00fa8645bc3fd9cbbd1d4c5fb1dffe124b56e4d434bd819c0deff4d7bedce5aa",
+      "created_at": "2026-11-30T20:56:16.535Z"
     },
     "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar": {
       "record_id": "domain_intelligence-quality-verification-intelligence-cross-encoder-ms-marco-minilm-l6-v2-core-invar",
@@ -31863,8 +31865,8 @@
       "title": "Architecture Intelligence: kubernetes-sigs-aws-load-balancer-controller-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kubernetes-sigs-aws-load-balancer-controller-learnings-architecture-intelligence.md",
       "repository": "kubernetes-sigs-aws-load-balancer-controller-learnings",
-      "content_hash": "4fde6040a9e2ea693a4f4c9f04eb18dddafe6cfd962ba66de0e27a50a75eb206",
-      "created_at": "2026-11-24T14:24:24.386Z"
+      "content_hash": "730ba4ea6aae759e9c6b22a252d2cbea9945db305e1f31ab9a8c5b8c72e8eb2d",
+      "created_at": "2026-11-30T20:56:59.837Z"
     },
     "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-projectcontour-contour-core-invariants",
@@ -51746,6 +51748,49 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T20:35:39.495Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: microsoft/agent-governance-toolkit Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-microsoft-agent-governance-toolkit-technical-construction-intelligence-microsoft.md",
+      "repository": "microsoft/agent-governance-toolkit",
+      "content_hash": "63ee1b2f4f244d79eb7fc28c385c7f02dd75f107e01d62303791a32dfa174990",
+      "created_at": "2026-11-30T20:56:17.586Z"
+    },
+    "DOM-F-FF6C8BD3": {
+      "record_id": "DOM-F-FF6C8BD3",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [],
+      "title": "\"block\": underscore block and underscore are one character wide block redraws the ch",
+      "content": "\"underscore\"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selectionColor`, `spans`, `gutter: { color, activeColor }`, `activeLine`, `defaultMarks`, `renderMark(id)`, `serializeMark(id)`",
+      "content_hash": "f5469709f9a66039b99f5a2b29def14a19e83abad645413ebd9199ff46ba8407",
+      "summary": "\"underscore\"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selection -> \"underscore\"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selection",
+      "provenance": {
+        "source_uri": "project://zenbu-labs-terminal-browser/zenbu-labs-terminal-browser-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "`Input`",
+        "author_or_entity": "AI-Builder-Brain Project Learning (zenbu-labs-terminal-browser)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of zenbu-labs-terminal-browser"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T20:56:56.629Z"
     }
   }
 }

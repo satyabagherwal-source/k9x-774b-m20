@@ -14781,3 +14781,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-cactus-compute-whistle` | `https://huggingface.co/Cactus-Compute/whistle` | `hf-cactus-` | Multi-dimensional audit evidence | 2026-11-30T20:44:49.841Z |
 | `learn-github-nginx-kubernetes-ingress` | `https://github.com/nginx/kubernetes-ingress` | `c3d6774a` | Multi-dimensional audit evidence | 2026-11-30T20:44:59.400Z |
 | `learn-github-apache-pinot` | `https://github.com/apache/pinot` | `ae59fc21` | Multi-dimensional audit evidence | 2026-11-30T20:45:04.706Z |
+| `learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf` | `https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-11-30T20:56:05.243Z |
+| `learn-github-zenbu-labs-terminal-browser` | `https://github.com/zenbu-labs/terminal-browser` | `e29840d6` | Multi-dimensional audit evidence | 2026-11-30T20:56:07.550Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `239a2ee5` | Multi-dimensional audit evidence | 2026-11-30T20:56:15.759Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `f32b7b9e` | Multi-dimensional audit evidence | 2026-11-30T20:56:16.849Z |
+| `learn-dom-f-ff6c8bd3` | `project://zenbu-labs-terminal-browser` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md` | 2026-11-30T20:56:56.676Z |

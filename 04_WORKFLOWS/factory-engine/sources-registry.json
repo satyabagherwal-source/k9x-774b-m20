@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T20:45:08.156Z",
-    "lastVerified": "2026-11-30T20:45:08.156Z",
+    "lastChecked": "2026-11-30T20:56:20.876Z",
+    "lastVerified": "2026-11-30T20:56:20.876Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -222,11 +222,21 @@
     "lastVerified": "2026-11-30T20:34:45.338Z"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "agent-governance-toolkit",
+    "name": "microsoft/agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "lastChecked": "2026-11-30T16:16:17.586Z",
-    "revisionIdentifier": "3233be23",
-    "lastVerified": "2026-11-30T16:16:17.586Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-11-30T20:56:15.815Z",
+    "lastVerified": "2026-11-30T20:56:15.815Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "9b16b372128cc9268d3e1dd42943c64c810dc852a42c274950c42e14bf69735f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -240,8 +250,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T20:14:27.131Z",
-    "lastVerified": "2026-11-30T20:14:27.131Z",
+    "lastChecked": "2026-11-30T20:56:16.721Z",
+    "lastVerified": "2026-11-30T20:56:16.721Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -357,11 +367,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kubernetes-sigs-aws-load-balancer-controller": {
-    "name": "aws-load-balancer-controller",
+    "name": "kubernetes-sigs/aws-load-balancer-controller",
     "officialUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "lastChecked": "2026-11-30T01:30:18.494Z",
-    "revisionIdentifier": "faa99854",
-    "lastVerified": "2026-11-30T01:30:18.494Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T20:56:14.017Z",
+    "lastVerified": "2026-11-30T20:56:14.017Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
+    "contentHash": "87592b6ecacbc575683ebdaaf556539100e3d820c5600163530b1a158fff72a3",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "smallstep-cli": {
     "name": "cli",
@@ -6420,5 +6440,53 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zenbu-labs-terminal-browser": {
+    "name": "zenbu-labs/terminal-browser",
+    "officialUrl": "https://github.com/zenbu-labs/terminal-browser",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T20:56:05.791Z",
+    "lastVerified": "2026-11-30T20:56:05.791Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-zenbu-labs-terminal-browser",
+    "contentHash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 1,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf": {
+    "name": "orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "officialUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T20:56:04.275Z",
+    "lastVerified": "2026-11-30T20:56:04.275Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf",
+    "contentHash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "arkivanov-decompose": {
+    "name": "Decompose",
+    "officialUrl": "https://github.com/arkivanov/Decompose",
+    "lastChecked": "2026-11-30T20:56:06.540Z",
+    "revisionIdentifier": "a39ecc8b",
+    "lastVerified": "2026-11-30T20:56:06.540Z"
+  },
+  "vcaesar-riot": {
+    "name": "riot",
+    "officialUrl": "https://github.com/vcaesar/riot",
+    "lastChecked": "2026-11-30T20:56:14.090Z",
+    "revisionIdentifier": "6493e166",
+    "lastVerified": "2026-11-30T20:56:14.090Z"
   }
 }

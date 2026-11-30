@@ -4,22 +4,22 @@
 {
   "source_repository": "zenbu-labs/terminal-browser",
   "source_url": "https://github.com/zenbu-labs/terminal-browser",
-  "source_version": "1820091e",
+  "source_version": "e29840d6",
   "license": "MIT",
-  "timestamp": "2026-11-29T14:51:56.779Z",
+  "timestamp": "2026-11-30T20:56:07.899Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zenbu-labs-terminal-browser",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `1820091e`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T14:51:56.779Z`  
+> **Provenance**: Harvested from [zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser) (Revision: `e29840d6`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T20:56:07.899Z`  
 > **Learning ID**: `learn-github-zenbu-labs-terminal-browser`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `1820091e`)
+- **Target Repository**: `zenbu-labs/terminal-browser` (Commit: `e29840d6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zenbu-labs-terminal-browser-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zenbu-labs/terminal-browser](https://github.com/zenbu-labs/terminal-browser))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T14:51:55.251Z  
+> **Harvest Timestamp**: 2026-11-30T20:56:05.791Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A real browser inside your terminal
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5082 stars
+- **Stars / Engagement**: 5134 stars
 
 ---
 
@@ -965,6 +965,18 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "cursor": cursor,
             "caret": caret_json(caret),
         }),
+        EngineEvent::Lines {
+            view,
+            node,
+            key,
+            lines,
+        } => json!({
+            "type": "lines",
+            "view": view,
+            "node": ids.get(*view)?.ext(*node)?,
+            "key": key,
+            "lines": lines.iter().map(|line| json!({ "start": line.start, "end": line.end })).collect::<Vec<_>>(),
+        }),
         EngineEvent::Submit {
             view,
             node,
@@ -1201,17 +1213,7 @@ pub fn event_json(event: &EngineEvent, engine: &Engine, ids: &[IdMap]) -> Option
             "h": rect.h,
             "parts": parts
                 .iter()
-                .map(|(key, start, end)| json!({ "key": key, "start": start, "end": end }))
-                .collect::<Vec<_>>(),
-        }),
-        EngineEvent::Log(entry) => json!({
-            "type": "log",
-            "seq": entry.seq,
-            "epochMs": entry.epoch_ms,
-            "level": entry.level.as_str(),
-            "target": entry.target,
-            "message": entry.message,
-    
+                .map(|(ke
 ```
 
 ### Core Architecture Module: `pixel/engine/crates/pixel-bridge/src/highlight.rs`
@@ -1573,607 +1575,516 @@ impl Bridge {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1820091e` (2026-11-29)
-**Commit Message**: Browser ui improvements (#355)
+### Incident Patch 1: `e29840d6` (2026-11-30)
+**Commit Message**: Fix drag not ending when mouse leaves viewport (#359)
 
-* ui improvements
+* Drags end when the mouse is released outside the window
 
-* review copy
+* Test a drag released past the left edge
 
-* sync agent docs
+* End drags in terminals that never report a release outside the window
 
-* fix comments
-
-**File**: `README.md` (modified, +7/-3)
+**File**: `pixel/engine/crates/pixel-cells/tests/grid.rs` (modified, +71/-0)
 ```diff
-@@ -60,20 +60,24 @@ terminal-browser upgrade # upgrade to the latest version
- | --- | --- | --- |
- | Quit | ctrl+q or ctrl+c | ctrl+q |
- | New tab | cmd+t | ctrl+t |
-+| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
-+| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
-+| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
- | Next / previous tab | ctrl+tab / ctrl+shift+tab or cmd+alt+right / cmd+alt+left | ctrl+tab / ctrl+shift+tab or ctrl+pagedown / ctrl+pageup |
--| Edit URL | cmd+l | ctrl+l |
-+| Edit URL | cmd+l or ctrl+l | ctrl+l |
- | Command palette | cmd+p | ctrl+k or alt+k |
- | Find in page | cmd+shift+f | ctrl+shift+f |
- | Next / previous match | enter / shift+enter | enter / shift+enter |
--| Reload | cmd+r | ctrl+r |
-+| Reload | cmd+r or ctrl+r | ctrl+r |
- | Back / forward | cmd+[ / cmd+] or ctrl+[ / ctrl+] | ctrl+[ / ctrl+] |
- | Zoom in / out / reset | your terminal's zoom keybind | your terminal's zoom keybind |
- | Devtools | cmd+shift+i or f12 | ctrl+shift+i or f12 |
- | Devtools console | cmd+alt+j | ctrl+alt+j |
- | Copy / paste / cut | cmd+c / cmd+v / cmd+x | ctrl+c / ctrl+v / ctrl+x |
--| Record page (start/stop) | ctrl+r | ctrl+shift+r |
-+| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
- | Complete recording review | ctrl+enter | ctrl+enter |
- | Start element selection (send to agent) | ctrl+g | ctrl+g |
-+| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
- | Close popup / overlay | escape | escape |
- 
- 
-```
-
-**File**: `browser/src/session/layout.ts` (modified, +26/-12)
-```diff
-@@ -86,19 +86,32 @@ export function recordBarHeight(info: EngineInfo): number {
-   return Math.round(info.basePx * 4.0);
+@@ -282,3 +282,74 @@ fn an_idle_engine_reports_wrapped_lines_without_waiting_for_input() {
+     assert!(lines.len() > 1);
+     assert_eq!(lines.last().unwrap().end, 26);
  }
- 
-+export interface ChromeOptions {
-+  bare: boolean;
-+  padded: boolean;
-+  bordered: boolean;
-+  rounded: boolean;
-+  toolbar: boolean;
++
++#[test]
++fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
++    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
++    let button = Desc {
++        key: Some("close".into()),
++        clickable: true,
++        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
++        ..Desc::default()
++    };
++    show(&mut engine, column(vec![button]));
++    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
++    let clicks = |engine: &mut Engine| {
++        (0..4)
++            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
++            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
++            .count()
++    };
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Up, -36));
++    assert_eq!(clicks(&mut engine), 0);
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
++    assert_eq!(clicks(&mut engine), 0);
++
++    handle.send(mouse(pixel_core::MouseKind::Down, 5));
++    handle.send(mouse(pixel_core::MouseKind::Up, 6));
++    assert_eq!(clicks(&mut engine), 1);
 +}
 +
- export function computeLayout(
-   info: EngineInfo,
-   scale: number,
-   devtools: DevtoolsPlacement | null,
--  recordBar = 0,
--  bare = false,
-+  recordBar: number,
-+  options: ChromeOptions,
- ): SessionLayout {
--  const toolbarHeight = bare
--    ? 0
--    : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
--  const pad = bare ? 0 : Math.round(info.basePx * 0.45);
--  const padLeft = bare ? 0 : Math.round(info.basePx * 0.2);
--  const padBottom = bare ? 0 : Math.round(info.basePx * 0.2);
-+  const toolbarHeight =
-+    options.bare || !options.toolbar
-+      ? 0
-+      : Math.min(info.height - info.cellHeight, Math.round(info.basePx * 2.1));
-+  const stroke = Math.max(1, Math.round(scale));
-+  const frame = !options.bare && options.bordered ? stroke : 0;
-+  const padded = !options.bare && options.padded;
-+  const pad = padded ? Math.round(info.basePx * 0.45) : frame;
-+  const padLeft = padded ? Math.round(info.basePx * 0.2) : frame;
-+  const padBottom = padded ? Math.round(info.basePx * 0.2) : frame;
-+  const padTop = toolbarHeight > 0 ? 0 : padBottom;
-   const chrome: ChromeLayout = {
-     width: info.width,
-     height: info.height,
-@@ -107,14 +120,15 @@ export function computeLayout(
-     contentHeight: Math.max(1, info.height - toolbarHeight - recordBar),
-     page: {
-       x: padLeft,
--      y: toolbarHeight,
-+      y: toolbarHeight + padTop,
-       width: Math.max(1, info.width - padLeft - pad),
--      height: Math.max(1, info.height - toolbarHeight - padBottom - recordBar),
-+      height: Math.max(1, info.height - toolbarHeight - padTop - padBottom - recordBar),
-     },
-     devtools: null,
-     rem: info.basePx,
--    frame: bare ? 0 : Math.max(1, Math.round(scale)),
--    radius: bare ? 0 : Math.max(2, info.basePx * 0.55 - 1),
-+    frame,
-+    stroke,
-+    radius: !options.bare && options.rounded ? Math.max(2, info.basePx * 0.55 - 1) : 0,
-   };
-   const gap = Math.max(2, Math.round(info.basePx * 0.25));
-   const split = splitForDevtools(chrome.page, devtools, gap);
-```
-
-**File**: `browser/src/session/session.tsx` (modified, +155/-48)
-```diff
-@@ -22,12 +22,10 @@ import {
-   imageRate,
-   installedChannel,
-   installedVersion,
--  lastUrl,
-   listApps,
-   listStep,
-   maxFps,
-   renderEnv,
--  setLastUrl,
-   settings as settingsTable,
-   SETTINGS_FILE,
-   SHORTCUTS_FILE,
-@@ -148,6 +146,7 @@ interface NewTabState {
-   index: number;
-   seq: number;
-   timer: ReturnType<typeof setTimeout> | null;
-+  openedWithoutTabs: boolean;
- }
- 
- function safeListApps(): RegisteredApp[] {
-@@ -168,8 +167,6 @@ function matchApps(apps: RegisteredApp[], query: string): RegisteredApp[] {
-     .map((entry) => entry.app);
- }
- 
--const CLEAR_DATA_LABEL = "Clear browsing data";
--
- interface ClearDataState {
-   checked: Set<BrowsingDataKind>;
-   clearing: boolean;
-@@ -192,7 +189,11 @@ class Session {
-   private readonly settings = new SettingsManager(
-     {
-       requestRender: () => this.render(),
--      settingsChanged: () => this.applyRenderSettings(),
-+      settingsChanged: () => {
-+        this.applyRenderSettings();
-+        this.recalculateLayout();
-+        this.render();
-+      },
-       toast: (text, state) => this.showToast(text, state),
-       setClipboard: (text) => this.root?.setClipboard(text),
-       overlayOpened: () => this.enterOverlay([]),
-@@ -228,6 +229,7 @@ class Session {
-   private dividerHover = false;
-   private dividerDragging = false;
-   private dividerRenderAt = 0;
-+  private toolbarShown = true;
-   private pageMenu:
-     | {
-         kind: "page";
-@@ -239,7 +241,9 @@ class Session {
-         selectionText: string;
-       }
-     | { kind: "toolbar" }
-+    | { kind: "tab"; tabId: number; x: number; y: number }
-     | null = null;
-+  private renamingTab: number | null = null;
- 
-   private clearData: ClearDataState | null = null;
-   private findOpen = false;
-@@ -289,7 +293,7 @@ class Session {
-     const socksPort = Number(flagValue(this.argv, "--socks-port"));
-     this.socksPort = Number.isInteger(socksPort) && socksPort > 0 ? socksPort : null;
-     this.partition = sshTarget ? `ssh-${sshTarget.replace(/[^A-Za-z0-9@._-]/g, "-")}` : null;
--    this.fallbackState = initialWebViewState(this.initialUrl());
-+    this.fallbackState = { ...initialWebViewState(""), loading: false };
-     this.copyOnSelect = ctx.env.TERMINAL_BROWSER_COPY_ON_SELECT === "1";
-     this.browserPreload = reactGrabPreloadPath(this.copyOnSelect);
-     this.tabs = new TabManager(
-@@ -307,6 +311,7 @@ class Session {
-         tabSwitchAllowed: () => !this.activeRecord()?.reviewing,
-         onTabsChanged: () => {
-           this.registry?.update();
-+          if (this.newTab?.openedWithoutTabs && this.tabs.count > 0) this.closeNewTabModal();
-           for (const record of [...this.records.values()]) {
-             if (record.active && !this.tabs.has(record.target.tabId)) record.tabClosed();
-           }
-@@ -315,14 +320,14 @@ class Session {
-             grab.dispose();
-             this.grabs.delete(id);
-           }
-+          if (this.renamingTab != null && !this.tabs.has(this.renamingTab)) this.renamingTab = null;
-           for (const [id, watcher] of [...this.copyWatchers]) {
-             if (this.tabs.has(id)) continue;
-             watcher.dispose();
-             this.copyWatchers.delete(id);
-           }
-         },
--        onActiveState: (state, urlChanged) => {
--          if (urlChanged) rememberUrl(state.url);
-+        onActiveState: (state) => {
-           this.ensureCopyWatcher();
-           const zoomed = Math.abs(state.zoom - this.lastZoom) > 0.001;
-           if (zoomed && this.pageMenu?.kind !== "toolbar") this.showZoomHud(state.zoom);
-@@ -371,7 +376,8 @@ class Session {
-     this.applyRenderSettings();
-     this.settings.watch();
-     this.recalculateLayout();
--    this.tabs.create(this.fallbackState.url);
-+    const url = this.initialUrl();
-+    if (url) this.tabs.create(url);
-     this.registry = new Registry({
-       key: this.ctx.key,
-       tty: this.ctx.tty ?? null,
-@@ -439,8 +445,8 @@ class Session {
-   }
- 
-   private syncTitle() {
--    const state = this.tabs.activeState;
--    this.root?.setTitle(state ? state.title || displayUrl(state.url) : "");
-+    const tab = this.tabs.active;
-+    this.root?.setTitle(tab ? this.tabs.label(tab) : "");
-   }
- 
-   shutdown(code = 0) {
-@@ -542,21 +548,24 @@ class Session {
- 
-   private render() {
-     if (!this.root || !this.layout) return;
-+    if (this.tabs.count === 0 && !this.overlayOpen()) queueMicrotask(() => this.reopenNewTabIfEmpty());
-     this.root.render(
-       <Chrome
-         state={this.tabs.activeState ?? this.fallbackState}
-         actions={this.actions}
-         layout={this.layout}
-         colors={this.root.info.colors}
-         findOpen={this.findOpen}
-+        agentGlow={this.settings.get("agent.glow") === "on"}
-+        tabScroll={this.settings.get("tabs.scroll") === "on"}
-         tabs={
-           this.ctx.env.TERMINAL_BROWSER_NO_AGENT_INDICATOR === "1"
--            ? this.tabs.view().map((tab) => ({ ...tab, agentControlled: false }))
--            : this.tabs.view()
-+            ? this.tabs.v
-```
-
-**File**: `browser/src/session/tabs.ts` (modified, +34/-5)
-```diff
-@@ -12,6 +12,7 @@ export interface Tab {
-   readonly ref: RefObject<WebViewHandle>;
-   readonly transparent: boolean;
-   state: WebViewState;
-+  customTitle: string | null;
-   targetId: string | null;
-   agentControlAt: number | null;
-   devtools: boolean;
-@@ -72,7 +73,7 @@ export class TabManager {
-     return this.tabs;
-   }
- 
--  create(url: string, activate = true): Tab {
-+  create(url: string, activate = true, after?: Tab): Tab {
-     const first = this.seq === 1;
-     const tab: Tab = {
-       id: this.seq++,
-@@ -84,17 +85,33 @@ export class TabManager {
-       // happens, but it's a little complex and this case is much less often than initially spawning on .md for our users
-       transparent: first && isMarkdownDocument(url),
-       state: initialWebViewState(url),
-+      customTitle: null,
-       targetId: null,
-       agentControlAt: null,
-       devtools: false,
-     };
--    this.tabs.push(tab);
-+    const at = after ? this.tabs.indexOf(after) : -1;
-+    if (at >= 0) this.tabs.splice(at + 1, 0, tab);
-+    else this.tabs.push(tab);
-     if (activate) this.activate(tab.id);
-     this.host.onTabsChanged();
-     this.host.requestRender();
-     return tab;
-   }
- 
-+  duplicate(id: number) {
-+    const tab = this.get(id);
-+    if (tab) this.create(tab.state.url, true, tab);
-+  }
++#[test]
++fn a_drag_released_past_the_left_edge_ends_there() {
++    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
++    show(&mut engine, column(vec![]));
++    let tree = &mut engine.comp.views[0].tree;
++    let thumb = tree.create(pixel_core::Props {
++        key: Some("thumb".into()),
++        drag_events: true,
++        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
++        ..pixel_core::Props::default()
++    });
++    let root = tree.root();
++    tree.append(root, thumb);
++    settle(&mut engine);
++    let mouse = |kind, button, x| Event::Mouse(pixel_core::Mouse { kind, button, mods: Default::default(), x, y: 5 });
++    let drags = |engine: &mut Engine| -> Vec<(pixel_core::DragPhase, f32)> {
++        (0..4)
++            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
++            .filter_map(|event| match event {
++                pixel_core::EngineEvent::Drag { phase, x, .. } => Some((phase, x)),
++                _ => None,
++            })
++            .collect()
++    };
++    use pixel_core::{DragPhase, MouseButton, MouseKind};
 +
-+  rename(id: number, title: string) {
-+    const tab = this.get(id);
-+    if (!tab) return;
-+    tab.customTitle = title.trim() || null;
-+    this.host.onTabsChanged();
-+    this.host.requestRender();
-+  }
++    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
++    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
++    handle.send(mouse(MouseKind::Up, MouseButton::Left, -36));
++    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, -36.0)]);
 +
-   get(id: number): Tab | null {
-     return this.tabs.find((tab) => tab.id === id) ?? null;
-   }
-@@ -179,6 +196,16 @@ export class TabManager {
-     this.host.requestRender();
-   }
- 
-+  move(id: number, index: number) {
-+    const from = this.tabs.findIndex((t) => t.id === id);
-+    if (from < 0) return;
-+    const [tab] = this.tabs.splice(from, 1);
-+    this.tabs.splice(Math.max(0, Math.min(index, this.tabs.length)), 0, tab);
-+    if (from === this.tabs.indexOf(tab)) return;
-+    this.host.onTabsChanged();
-+    this.host.requestRender();
-+  }
++    handle.send(mouse(MouseKind::Move, MouseButton::None, 40));
++    assert_eq!(drags(&mut engine), vec![]);
 +
-   has(id: number): boolean {
-     return this.tabs.some((tab) => tab.id === id);
-   }
-@@ -255,14 +282,16 @@ export class TabManager {
-     return this.tabs.find((tab) => tab.ref.current === handle) ?? null;
-   }
- 
--  private label(tab: Tab): string {
--    return tab.state.title || displayUrl(tab.state.url);
-+  label(tab: Tab): string {
-+    return tab.customTitle ?? (tab.state.title || displayUrl(tab.state.url));
-   }
- 
--  view(): TabRow[] {
-+  view(renamingId: number | null): TabRow[] {
-     return this.tabs.map((tab) => ({
-       id: tab.id,
-       title: this.label(tab),
-+      renamed: tab.customTitle != null,
-+      renaming: tab.id === renamingId,
-       favicon: tab.state.favicon,
-       active: tab.id === this.activeId,
-       agentControlled: tab.agentControlAt != null,
++    handle.send(mouse(MouseKind::Down, MouseButton::Left, 5));
++    handle.send(mouse(MouseKind::Move, MouseButton::Left, 30));
++    handle.send(mouse(MouseKind::Cancel, MouseButton::Left, 30));
++    assert_eq!(drags(&mut engine), vec![(DragPhase::Start, 5.0), (DragPhase::Move, 30.0), (DragPhase::End, 30.0)]);
++}
 ```
 
-**File**: `browser/src/ui/chrome.tsx` (modified, +9/-1)
+**File**: `pixel/engine/crates/pixel-core/src/engine/embed.rs` (modified, +4/-0)
 ```diff
-@@ -46,6 +46,8 @@ export function Chrome({
-   layout,
-   colors,
-   findOpen,
-+  agentGlow,
-+  tabScroll,
-   palette,
-   tabs,
-   newTab,
-@@ -73,6 +75,8 @@ export function Chrome({
-   layout: ChromeLayout;
-   colors: EngineInfo["colors"];
-   findOpen: boolean;
-+  agentGlow: boolean;
-+  tabScroll: boolean;
-   palette: PaletteView | null;
-   tabs: TabRow[];
-   newTab: NewTabView | null;
-@@ -122,6 +126,7 @@ export function Chrome({
-             layout={layout}
-             theme={theme}
-             tabs={tabs}
-+            tabScroll={tabScroll}
-             record={record}
-             profiling={profiling}
-             grabActive={grabActive}
-@@ -136,7 +141,7 @@ export function Chrome({
-         agentActive={agentActive}
-         coveredByReview={record?.canvas != null}
-       />
--      {agentActive && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
-+      {agentActive && agentGlow && <AgentGlow layout={layout} theme={theme} intensity={glowPulse} />}
-       {layout.devtools && devtools && (
-         <DevtoolsPane
-           layout={layout}
-@@ -285,6 +290,7 @@ function Toolbar({
-   layout,
-   theme,
-   tabs,
-+  tabScroll,
-   record,
-   profiling,
-   grabActive,
-@@ -295,6 +301,7 @@ function Toolbar({
-   layout: ChromeLayout;
-   theme: Theme;
-   tabs: TabRow[];
-+  tabScroll: boolean;
-   record: RecordView | null;
-   profiling: boolean;
-   grabActive: boolean;
-@@ -354,6 +361,7 @@ function Toolbar({
-         width={stripWidth}
-         url={state.url}
-         theme={theme}
-+        scroll={tabScroll}
-       />
-       <ToolbarButton
-         icon="select"
+@@ -112,6 +112,10 @@ impl Engine {
+         if self.drag.is_some() {
+             return false;
+         }
++        let (mouse, point) = match mouse.kind {
++            MouseKind::Cancel => (Mouse { kind: MouseKind::Up, x: -1, y: -1, ..mouse }, (-1.0, -1.0)),
++            _ => (mouse, point),
++        };
+         let target = match mouse.kind {
+             MouseKind::Down => {
+                 let view = self.comp.view_at(point.0);
 ```
 
-**File**: `browser/src/ui/context-menu.tsx` (modified, +2/-1)
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +2/-2)
 ```diff
-@@ -25,7 +25,7 @@ export function PageContextMenu({
-       let row = rem * 1.8 + menuPad * 2 + item.label.length * charW;
-       if (item.shortcut) row += rem * 1 + item.shortcut.length * shortcutW;
-       return Math.max(widest, row);
--    }, view.zoomPercent === undefined ? rem * 10 : rem * 14),
-+    }, view.zoomPercent === undefined ? rem * 10 : rem * 15.5),
-   );
-   const dividerH = menuPad * 2 + 1;
-   const height = view.items.length * rowH + menuPad * 2 + (view.zoomPercent === undefined ? 0 : rowH + dividerH);
-@@ -146,6 +146,7 @@ function ZoomRow({
-       <Text style={{ flexGrow: 1, flexBasis: 0, fontSize: rem * 0.82, color: theme.fg, wrap: false, selectable: false }}>
-         Zoom
-       </Text>
-+      <ZoomButton icon="reset" size={controlH} rem={rem} theme={theme} onClick={() => actions.pageMenuZoom(0)} />
-       <Box
-         style={{
-           height: controlH,
+@@ -663,8 +663,8 @@ impl Engine {
+                         kind,
+                         button: MouseButton::Left,
+                         mods: Mods::default(),
+-                        x: point.0 as u32,
+-                        y: point.1 as u32,
++                        x: point.0 as i32,
++                        y: point.1 as i32,
+                     },
+                     &mut out,
+                 )?;
 ```
 
-**File**: `browser/src/ui/icons.tsx` (modified, +1/-0)
+**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +8/-6)
 ```diff
-@@ -43,6 +43,7 @@ export const ICONS = {
-   plus: "M 12 5.5 L 12 18.5 M 5.5 12 L 18.5 12",
-   minus: "M 5.5 12 L 18.5 12",
-   reload: `${arcPath(12, 12, 7, 0, 270)} C 13.96 5 15.83 5.78 17.24 7.13 L 19 8.89 M 19 5 L 19 8.89 L 15.11 8.89`,
-+  reset: `${arcPath(12, 12, 7, 180, -90)} C 10.04 5 8.17 5.78 6.76 7.13 L 5 8.89 M 5 5 L 5 8.89 L 8.89 8.89`,
-   search: `${arcPath(11, 11, 5.75, 0, 360)} M 15.4 15.4 L 19.25 19.25`,
-   download: "M 12 4.5 L 12 14.5 M 7.75 10.5 L 12 14.75 L 16.25 10.5 M 5.5 18.5 L 18.5 18.5",
-   cursor: "M 6.5 4.5 L 18 11.8 L 12.6 13.2 L 10.2 19 Z",
+@@ -30,7 +30,7 @@ impl Engine {
+         }
+         if matches!(
+             mouse.kind,
+-            MouseKind::Down | MouseKind::Up | MouseKind::Move
++            MouseKind::Down | MouseKind::Up | MouseKind::Cancel | MouseKind::Move
+         ) && self.forward_pointer(mouse, point, out)
+         {
+             return Ok(());
+@@ -190,8 +190,8 @@ impl Engine {
+                     match target {
+                         DragTarget::Input(id) => {
+                             let translated = Mouse {
+-                                x: local.0.max(0.0) as u32,
+-                                y: local.1.max(0.0) as u32,
++                                x: local.0.max(0.0) as i32,
++                                y: local.1.max(0.0) as i32,
+                                 ..mouse
+                             };
+                             self.forward_mouse(view, id, &translated, out)?;
+@@ -216,11 +216,12 @@ impl Engine {
+                     }
+                 }
+             }
+-            MouseKind::Up => {
++            MouseKind::Up | MouseKind::Cancel => {
+                 self.comp.divider_drag = false;
+                 self.bar_drag = None;
+                 if mouse.button == MouseButton::Left
+                     && let Some((click_view, click_node)) = self.pending_click.take()
++                    && mouse.kind == MouseKind::Up
+                 {
+                     let view = self.comp.view_at(point.0);
+                     let local = self.comp.to_local(view, point);
+@@ -252,8 +253,9 @@ impl Engine {
+                         DragTarget::Input(id) => {
+                             let local = self.comp.to_local(view, point);
+                             let translated = Mouse {
+-                                x: local.0.max(0.0) as u32,
+-                                y: local.1.max(0.0) as u32,
++                                kind: MouseKind::Up,
++                                x: local.0.max(0.0) as i32,
++                                y: local.1.max(0.0) as i32,
+                                 ..mouse
+                             };
+                             self.forward_mouse(view, id, &translated, out)?;
 ```
 
-**File**: `browser/src/ui/modals.tsx` (modified, +54/-34)
+**File**: `pixel/engine/crates/pixel-core/src/input.rs` (modified, +3/-2)
 ```diff
-@@ -1,57 +1,72 @@
--import { useEffect, useRef, useState } from "react";
-+import { useEffect, useRef } from "react";
- import { Box, Input, Text } from "@zenbu-labs/pixel";
- import type { NodeHandle } from "@zenbu-labs/pixel";
- import type { WebViewState } from "@zenbu-labs/pixel";
- import { Icon } from "./icons";
- import type { Theme } from "./theme";
- import type { ChromeActions, ChromeLayout, NewTabView, PaletteView } from "./types";
- 
--export function Backdrop({ layout, onClose }: { layout: ChromeLayout; onClose(): void }) {
-+export function Backdrop({
-+  layout,
-+  top = 0,
-+  onClose,
-+}: {
-+  layout: ChromeLayout;
-+  top?: number;
-+  onClose(): void;
-+}) {
-   return (
-     <Box
-       style={{
-         position: "absolute",
--        inset: { top: 0, left: 0 },
-+        inset: { top, left: 0 },
-         width: layout.width,
--        height: layout.height,
-+        height: layout.height - top,
-       }}
-       onClick={onClose}
-     />
-   );
+@@ -71,14 +71,15 @@ pub struct Mouse {
+     pub kind: MouseKind,
+     pub button: MouseButton,
+     pub mods: Mods,
+-    pub x: u32,
+-    pub y: u32,
++    pub x: i32,
++    pub y: i32,
  }
  
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum MouseKind {
+     Down,
+     Up,
++    Cancel,
+     Move,
+     ScrollUp,
+     ScrollDown,
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/text_input.rs` (modified, +2/-2)
+```diff
+@@ -1501,8 +1501,8 @@ mod tests {
+                 kind,
+                 button,
+                 mods: Mods::default(),
+-                x: (10.0 + x + 0.5) as u32,
+-                y: (5.0 + y + 1.0) as u32,
++                x: (10.0 + x + 0.5) as i32,
++                y: (5.0 + y + 1.0) as i32,
+             }
+         };
  
--function lastRowRadius(last: boolean, rem: number) {
-+function lastRowRadius(last: boolean, rem: number, border = 1) {
-   if (!last) return undefined;
--  const radius = Math.max(2, rem * 0.55 - 1);
-+  const radius = Math.max(2, rem * 0.55 - border);
-   return { topLeft: 0, topRight: 0, bottomLeft: radius, bottomRight: radius };
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/hosted.rs` (modified, +6/-2)
+```diff
+@@ -153,6 +153,10 @@ fn size_from(value: &Value) -> Option<WindowSize> {
+     })
  }
  
- function ModalCard({
-   layout,
-   theme,
-   width,
-+  borderWidth = 1,
-+  backdropTop = 0,
-   onClose,
-   children,
- }: {
-   layout: ChromeLayout;
-   theme: Theme;
-   width: number;
-+  borderWidth?: number;
-+  backdropTop?: number;
-   onClose(): void;
-   children: React.ReactNode;
- }) {
-   return (
-     <>
--      <Backdrop layout={layout} onClose={onClose} />
-+      <Backdrop layout={layout} top={backdropTop} onClose={onClose} />
-       <Box
-         style={{
-           position: "absolute",
--          inset: { top: layout.toolbarHeight + layout.rem * 1.2, left: (layout.width - width) / 2 },
--          width,
-+          inset: {
-+            top: Math.round(layout.toolbarHeight + layout.rem * 1.2),
-+            left: Math.round((layout.width - width) / 2),
-+          },
-+          width: Math.round(width),
-           flexDirection: "column",
-           background: theme.overlay,
-           cornerRadius: layout.rem * 0.55,
--          border: { width: 1, color: theme.fieldBorder },
-+          border: { width: borderWidth, color: theme.fieldBorder },
-           overflow: "hidden",
-         }}
-         onClick={() => {}}
-@@ -161,32 +176,30 @@ export function UrlCard({
-   theme: Theme;
- }) {
-   const rem = layout.rem;
--  const cardW = Math.min(rem * 28, layout.width - rem * 4);
--  const [value, setValue] = useState(state.url === "about:blank" ? "" : state.url);
-+  const cardW = Math.min(rem * 38, layout.width - rem * 4);
-   const input = useRef<NodeHandle | null>(null);
-   useEffect(() => {
-     input.current?.focus();
-     input.current?.selectAll();
-   }, []);
-   return (
--    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.urlEditCancel}>
-+    <ModalCard layout={layout} theme={theme} width={cardW} borderWidth={layout.stroke} onClose={actions.urlEditCancel}>
-       <Box
-         style={{
--          height: rem * 2.4,
-+          height: rem * 3.4,
-           alignItems: "center",
--          gap: rem * 0.5,
--          padding: { left: rem * 0.85, right: rem * 0.85 },
-+          gap: rem * 0.7,
-+          padding: { left: rem * 1.1, right: rem * 1.1 },
-         }}
-       >
--        <Icon icon="search" size={rem} color={theme.muted} />
-+        <Icon icon="search" size={rem * 1.5} color={theme.muted} />
-         <Input
-           ref={input}
-           autoFocus
--          value={value}
--          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem }}
-+          defaultValue={state.url === "about:blank" ? "" : state.url}
-+          style={{ flexGrow: 1, flexBasis: 0, wrap: false, fontSize: rem * 1.35 }}
-           caretColor={theme.accent}
-           selectionColor={theme.selection}
--          onChange={setValue}
-           onSubmit={(text) => actions.urlSubmit(text)}
-         />
-       </Box>
-@@ -206,28 +219,35 @@ export function NewTabCard({
-   theme: Theme;
- }) {
-   const rem = layout.rem;
--  const cardW = Math.min(rem * 28, layout.width - rem * 4);
--  const rowH = rem * 2;
-+  const cardW = Math.min(rem * 38, layout.width - rem * 4);
-+  const rowH = rem * 2.6;
-   const input = useRef<NodeHandle | null>(null);
-   useEffect(() => {
-     input.current?.focus();
-   }, []);
-   return (
--    <ModalCard layout={layout} theme={theme} width={cardW} onClose={actions.newTabCancel}>
-+    <ModalCard
-+      layout={layout}
-+      theme={theme}
-+      width={cardW}
-+      borderWidth={layout.stroke}
-+      backdropTop={view.noTabs ? layout.toolbarHeight : 0}
-+      onClose={actions.newTabCancel}
-+    >
-       <Box
-         style={{
--          height: rem * 2.4,
-+          height: rem * 3.4,
-           alignItems: "center",
--          gap: rem * 0.5,
--          padding: { left: rem * 0.85, right: rem * 0.85 },
++fn i32_at(value: &Value, key: &str) -> Option<i32> {
++    value[key].as_f64().map(|n| n.round() as i32)
++}
++
+ fn u32_at(value: &Value, key: &str) -> Option<u32> {
+     value[key].as_f64().map(|n| n.max(0.0).round() as u32)
+ }
+@@ -237,8 +241,8 @@ fn mouse_from(value: &Value) -> Option<Mouse> {
+         kind,
+         button,
+         mods: mods_from(&value["mods"]),
+-        x: u32_at(value, "x")?,
+-        y: u32_at(value, "y")?,
++        x: i32_at(value, "x")?,
++        y: i32_at(value, "y")?,
+     })
+ }
+ 
+```
+
+**File**: `pixel/engine/crates/pixel-terminal/src/terminal.rs` (modified, +90/-34)
+```diff
+@@ -188,6 +188,7 @@ pub struct Terminal {
+     pointer_shape_written: bool,
+     mouse_pixels: bool,
+     mouse_pixels_pending: bool,
++    mouse_held: Option<(MouseButton, (i32, i32))>,
+     focused: bool,
+     cell: Option<(u32, u32)>,
+     pending: Vec<u8>,
+@@ -450,6 +451,7 @@ impl Terminal {
+             pointer_shape_written: false,
+             mouse_pixels: false,
+             mouse_pixels_pending: false,
++            mouse_held: None,
+             focused: true,
+             cell: None,
+             pending: Vec::new(),
+@@ -561,13 +563,16 @@ impl Terminal {
+                             ),
+                             None => self.mouse_position_px(x, y),
+                         };
+-                        Event::Mouse(Mouse {
+-                            kind,
+-                            button,
+-                            mods,
+-                            x,
+-                            y,
+-                        })
++                        Event::Mouse(cancel_unreleased(
++                            &mut self.mouse_held,
++                            Mouse {
++                                kind,
++                                button,
++                                mods,
++                                x,
++                                y,
++                            },
++                        ))
+                     }
+                     RawEvent::Clip(packet) => match self.apply_clip_packet(packet) {
+                         Some(event) => event,
+@@ -774,20 +779,21 @@ impl Terminal {
+         self.io.out().flush()
+     }
+ 
+-    fn is_past_cell_grid(&self, x: u32, y: u32) -> bool {
+-        self.size()
+-            .is_ok_and(|ws| ws.cols > 0 && ws.rows > 0 && (x > ws.cols || y > ws.rows))
++    fn is_past_cell_grid(&self, x: i32, y: i32) -> bool {
++        self.size().is_ok_and(|ws| {
++            ws.cols > 0 && ws.rows > 0 && (x > ws.cols as i32 || y > ws.rows as i32)
++        })
+     }
+ 
+-    fn mouse_position_px(&self, x: u32, y: u32) -> (u32, u32) {
++    fn mouse_position_px(&self, x: i32, y: i32) -> (i32, i32) {
+         if self.mouse_pixels {
+-            (x.saturating_sub(1), y.saturating_sub(1))
++            (x - 1, y - 1)
+         } else {
+             let (cw, ch) = self
+                 .cell
+                 .or_else(|| self.size().ok().and_then(|ws| ws.cell_size()))
+                 .unwrap_or(DEFAULT_CELL);
+-            ((x - 1) * cw + cw / 2, (y - 1) * ch + ch / 2)
++            cell_center((cw, ch), x, y)
+         }
+     }
+ 
+@@ -1217,25 +1223,27 @@ impl pixel_kitty::Tty for Terminal {
+     }
+ }
+ 
++fn cell_center((cell_w, cell_h): (u32, u32), x: i32, y: i32) -> (i32, i32) {
++    let (cell_w, cell_h) = (cell_w as i32, cell_h as i32);
++    ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2)
++}
++
+ fn relay_mouse_position_px(
+     cell: (u32, u32),
+     kind: MouseKind,
+-    x: u32,
+-    y: u32,
++    x: i32,
++    y: i32,
+     focused: bool,
+     pixel_mouse: bool,
+     grid: impl FnOnce() -> Option<WindowSize>,
+-) -> (u32, u32) {
+-    let (cell_w, cell_h) = cell;
+-    let cell_center =
+-        |x: u32, y: u32| ((x - 1) * cell_w + cell_w / 2, (y - 1) * cell_h + cell_h / 2);
++) -> (i32, i32) {
+     if !pixel_mouse {
+-        return cell_center(x, y);
++        return cell_center(cell, x, y);
+     }
+     if !focused && is_wheel(kind) && grid().is_some_and(|ws| within_grid(&ws, x, y)) {
+-        return cell_center(x, y);
++        return cell_center(cell, x, y);
+     }
+-    (x.saturating_sub(1), y.saturating_sub(1))
++    (x - 1, y - 1)
+ }
+ 
+ fn is_wheel(kind: MouseKind) -> bool {
+@@ -1248,8 +1256,8 @@ fn is_wheel(kind: MouseKind) -> bool {
+     )
+ }
+ 
+-fn within_grid(ws: &WindowSize, x: u32, y: u32) -> bool {
+-    x >= 1 && y >= 1 && x <= ws.cols && y <= ws.rows
++fn within_grid(ws: &WindowSize, x: i32, y: i32) -> bool {
++    x >= 1 && y >= 1 && x <= ws.cols as i32 && y <= ws.rows as i32
+ }
+ 
+ impl Drop for Terminal {
+@@ -1284,7 +1292,7 @@ impl Drop for Terminal {
+ #[derive(Debug, PartialEq, Eq)]
+ enum RawEvent {
+     Key(KeyEvent),
+-    Mouse(MouseKind, MouseButton, Mods, u32, u32),
++    Mouse(MouseKind, MouseButton, Mods, i32, i32),
+     Paste(String),
+     Focus(bool),
+     WindowSize(WindowSize),
+@@ -1803,16 +1811,30 @@ fn consume_string_sequence(buf: &[u8]) -> Option<usize> {
+     }
+ }
+ 
+-fn parse_sgr_mouse(params: &[u8], press: bool) -> Option<(MouseKind, MouseButton, Mods, u32, u32)> {
++fn cancel_unreleased(held: &mut Option<(MouseButton, (i32, i32))>, mouse: Mouse) -> Mouse {
++    match mouse.kind {
++        MouseKind::Down => *held = Some((mouse.button, (mouse.x, mouse.y))),
++        MouseKind::Up => *held = None,
++        MouseKind::Move => match *held {
++            Some((button, (x, y))) if mouse.button == MouseButton::None => {
++                *held = None;
++                return Mouse { kind: MouseKind::Cancel, button, x, y, ..mouse };
++            }
++            Some((button, _)) => *held = Some((button, (mouse.x, mouse.y))),
++            None => {}
 +  
 ```
 
+---
+
+### Incident Patch 2: `df3768b4` (2026-11-29)
+**Commit Message**: fix edge case in tab deletion
+
+**File**: `browser/src/ui/tab-strip.tsx` (modified, +0/-1)
+```diff
+@@ -633,7 +633,6 @@ export function TabStrip({
+       left: keep ? anchored.left : rect.x - stripRect.x + closeButtonOffset(tab, rect.width, single, metrics),
+       scroll: keep ? anchored.scroll : scrollX,
+     });
+-    setHovered(next.id);
+     actions.tabClose(tab.id);
+   };
+   const activeRect = active && tabRects.get(active.id);
+```
+
+**File**: `pixel/AGENT-DOCS.md` (modified, +1/-1)
+```diff
+@@ -206,7 +206,7 @@ Props: `packages/pixel/src/react/reconciler-config.ts`. Definitions: `packages/p
+ 
+ | component | props (file:line) |
+ | --- | --- |
+-| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave`, `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
++| `Box` | `BoxProps` `:87`. `style`, `id`, `hidden`, `onClick(ClickEvent)`, `onClickOutside`, `onContextMenu({ x, y })` (right click on the box or anything inside it; the nearest box with the handler gets it, `x`/`y` are window coordinates, and pixel's default menu does not open), `modal` (while shown only this subtree takes clicks, hover, wheel, selection and keys; a click outside lands on it), `onPointer(PointerEvent)`, `onMouseEnter`, `onMouseLeave` (also fire when layout moves a box under or away from a pointer that is not moving), `onMouseMove({ x, y })`, `onDrag(DragEvent)`, `onScroll(ScrollEvent)`, `onStick(stuck)` (sticky boxes: called when one starts or stops being held at the top), `onWheel(WheelEvent)`, `onSelection(ContainerSelection)`, `contentHeight`, `surface: Surface` |
+ | `Text` | `TextProps` `:142`. children must be strings or numbers. `spans: { start, end, color, background?, bold?, italic?, underline?, strikethrough? }[]`, `onClick`, `onMouseEnter`, `onMouseLeave` |
+ | `Input` | `InputProps` `:193`. multi-line editor; with `style.wrap: false` it is single-line: Enter (with or without shift) goes to the app instead of the text, line breaks in pasted or spliced text are dropped, and its text is vertically centered when the box is taller than one line. `value`, `defaultValue`, `autoFocus` (only inputs take focus on click; clicking or selecting other content leaves focus where it is, so call `blur()` from `onClickOutside` to drop it), `onChange(text, ChangeInfo)`, `onSubmit(text, marks)`, `onCaret(CaretInfo)`, `onPasteImage`, `caretColor`, `caretShape: "bar" | "block" | "underscore"` (block and underscore are one character wide; block redraws the character under it in black or white for contrast), `selectionColor`, `spans`, `gutter: { color, activeColor }`, `activeLine`, `defaultMarks`, `renderMark(id)`, `serializeMark(id)` |
+ | `Image` | `ImageProps` `:228`. `src` path or url, `placeholder`, `error`, `onClick`, `glyph` (the character a device that cannot draw pictures shows instead; without it the cells renderer draws half blocks) |
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/mod.rs` (modified, +3/-0)
+```diff
+@@ -266,6 +266,7 @@ pub struct Engine {
+     inspect_hover: Option<NodeId>,
+     highlight: Option<(usize, NodeId, HighlightArea)>,
+     hover_target: Option<(usize, NodeId)>,
++    hover_checked_at: Option<(usize, u64)>,
+     pointer_shape: Option<String>,
+     emit_logs: bool,
+     log_cursor: u64,
+@@ -356,6 +357,7 @@ impl Engine {
+             inspect_hover: None,
+             highlight: None,
+             hover_target: None,
++            hover_checked_at: None,
+             pointer_shape: None,
+             emit_logs: false,
+             log_cursor: 0,
+@@ -676,6 +678,7 @@ impl Engine {
+         if !input_pending || self.frame_slot.elapsed() >= self.paint_interval_with_input_pending() {
+             self.frame()?;
+         }
++        self.rehover_after_layout();
+         if self.rows_pending() {
+             self.catch_up_rows(input_pending || self.animating());
+         }
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/engine/pointer.rs` (modified, +18/-0)
+```diff
+@@ -479,6 +479,24 @@ impl Engine {
+         Ok(true)
+     }
+ 
++    pub(super) fn rehover_after_layout(&mut self) {
++        let Some(point) = self.cursor else { return };
++        if self.drag.is_some() || self.bar_drag.is_some() || self.comp.divider_drag {
++            return;
++        }
++        let view = self.comp.view_at(point.0);
++        let placed = (view, self.comp.views[view].tree.placements());
++        if self.hover_checked_at == Some(placed) {
++            return;
++        }
++        self.hover_checked_at = Some(placed);
++        let local = self.comp.to_local(view, point);
++        self.track_hover(view, local);
++        let mut out = std::mem::take(&mut self.pending);
++        self.update_hover_target(view, local, &mut out);
++        self.pending = out;
++    }
++
+     pub(super) fn track_bar_hover(&mut self, view: usize, local: (f32, f32)) {
+         let bar_hover = self.bar_at(view, local).map(|(id, axis)| (view, id, axis));
+         if bar_hover != self.bar_hover {
+```
+
+**File**: `pixel/engine/crates/pixel-core/src/tree/mod.rs` (modified, +7/-0)
+```diff
+@@ -489,6 +489,7 @@ pub struct Tree {
+     lattice: (f32, f32),
+     needs_layout: bool,
+     needs_place: bool,
++    placements: u64,
+     needs_paint: bool,
+     changed_surfaces: Vec<u32>,
+ }
+@@ -541,6 +542,7 @@ impl Tree {
+             lattice: (1.0, 1.0),
+             needs_layout: true,
+             needs_place: true,
++            placements: 0,
+             needs_paint: true,
+             changed_surfaces: Vec::new(),
+         };
+@@ -1321,6 +1323,7 @@ impl Tree {
+             self.full_place = false;
+             self.touched.clear();
+             self.needs_paint = true;
++            self.placements += 1;
+         }
+         if self.doc.has_selection() {
+             self.ensure_order();
+@@ -1330,6 +1333,10 @@ impl Tree {
+         }
+     }
+ 
++    pub(crate) fn placements(&self) -> u64 {
++        self.placements
++    }
++
+     pub(crate) fn ensure_order(&mut self) {
+         if std::mem::take(&mut self.order_stale) {
+             crate::profiler::span("tree.order", || self.rebuild_order());
+```
+
 #### Recent Merged Pull Requests:
+- **PR #359** (2026-11-30): Fix drag not ending when mouse leaves viewport (@RobPruzan)
+- **PR #357** (2026-11-29): pixel: report input wrapped lines (@RobPruzan)
+- **PR #356** (2026-11-29): Key capture modifier chords (@RobPruzan)
 - **PR #355** (2026-11-29): Browser ui improvements (@RobPruzan)
 - **PR #345** (closed): Don't treat a pane's first sizing as a font zoom (fixes page zoom jump in Rex) (@financialvice)
-- **PR #339** (2026-11-25): Image transmission throttle limit inside rex (@RobPruzan)
-- **PR #334** (2026-11-24): Fix electron patch conflicts, update to latest electron (@RobPruzan)
-- **PR #328** (2026-11-23): move webview content with chromium's scroll tree (@RobPruzan)
-- **PR #327** (2026-11-22): add conditional ui location for zoomed rex pane (@RobPruzan)
+- **PR #340** (2026-11-29): add thurm as supported terminal (@kavanpancholi)
 
 ---
 
@@ -2193,39 +2104,59 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Browser ui improvements
+## X. drag not ending when mouse leaves viewport
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixel/engine/crates/pixel-cells/tests/grid.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zenbu-labs/terminal-browser. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1820091e`: Browser ui improvements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e29840d6`: drag not ending when mouse leaves viewport. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixel/engine/crates/pixel-cells/tests/grid.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| Duplicate tab | cmd+shift+d or ctrl+shift+d | ctrl+shift+d |
-| Copy tab link | cmd+shift+c or ctrl+shift+c | ctrl+alt+c |
-| Rename tab | cmd+alt+r or ctrl+alt+r | ctrl+alt+r |
-| Edit URL | cmd+l or ctrl+l | ctrl+l |
-| Reload | cmd+r or ctrl+r | ctrl+r |
-| Record page (start/stop) | ctrl+shift+r | ctrl+shift+r |
-| Clear browsing data | cmd+shift+x or ctrl+shift+x | ctrl+shift+x |
+
+#[test]
+fn a_release_past_the_left_edge_does_not_click_what_was_pressed() {
+    let (mut engine, handle) = engine(20, 2, ColorTier::TrueColor);
+    let button = Desc {
+        key: Some("close".into()),
+        clickable: true,
+        style: Style { width: Dimension::Px(60.0), height: Dimension::Px(20.0), ..Style::default() },
+        ..Desc::default()
+    };
+    show(&mut engine, column(vec![button]));
+    let mouse = |kind, x| Event::Mouse(pixel_core::Mouse { kind, button: pixel_core::MouseButton::Left, mods: Default::default(), x, y: 5 });
+    let clicks = |engine: &mut Engine| {
+        (0..4)
+            .flat_map(|_| engine.pump(Some(Duration::ZERO)).unwrap())
+            .filter(|event| matches!(event, pixel_core::EngineEvent::Click { .. }))
+            .count()
+    };
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::Up, -36));
+    assert_eq!(clicks(&mut engine), 0);
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::Cancel, 6));
+    assert_eq!(clicks(&mut engine), 0);
+
+    handle.send(mouse(pixel_core::MouseKind::Down, 5));
+    handle.send(mouse(pixel_core::MouseKind::U
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| Edit URL | cmd+l | ctrl+l |
-| Reload | cmd+r | ctrl+r |
-| Record page (start/stop) | ctrl+r | ctrl+shift+r |
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1820091e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e29840d6` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -235,8 +235,8 @@
     "sourceUrl": "https://huggingface.co/orcarouter/Qwen3.8-Flash-Next-Uncensored-GGUF",
     "sourceVersion": "hf-orcarouter-qwen3.8-flash-next-uncensored-gguf",
     "license": "Open-Source",
-    "contentHash": "7a0933f5880484c96cf8e685e42dd94c0de163847d93474fbf17c20070cb8cd7",
-    "lastHarvestedAt": "2026-11-27T04:27:10.210Z",
+    "contentHash": "a6c11d443b2f8efdf71d582e0eee1bcf8b7b91f52ccfd1d867afd3a582707b24",
+    "lastHarvestedAt": "2026-11-30T20:56:05.243Z",
     "learningId": "learn-huggingface-orcarouter-qwen3-8-flash-next-uncensored-gguf"
   },
   "hf-autotrust-gev-26b-decide-nvfp4": {
@@ -2123,10 +2123,10 @@
     "repository": "microsoft/agent-governance-toolkit",
     "platform": "github",
     "sourceUrl": "https://github.com/microsoft/agent-governance-toolkit",
-    "sourceVersion": "3233be23",
+    "sourceVersion": "f32b7b9e",
     "license": "MIT",
-    "contentHash": "9ec60e6babc8dbd7cb919282a34c4ec22ac1824277decb36abf3a790d5e498cd",
-    "lastHarvestedAt": "2026-11-24T11:44:33.553Z",
+    "contentHash": "9b16b372128cc9268d3e1dd42943c64c810dc852a42c274950c42e14bf69735f",
+    "lastHarvestedAt": "2026-11-30T20:56:16.849Z",
     "learningId": "learn-github-microsoft-agent-governance-toolkit"
   },
   "synalinks-synalinks-skills": {
@@ -6703,10 +6703,10 @@
     "repository": "kubernetes-sigs/aws-load-balancer-controller",
     "platform": "github",
     "sourceUrl": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-    "sourceVersion": "faa99854",
+    "sourceVersion": "239a2ee5",
     "license": "Apache-2.0",
-    "contentHash": "513d2cfd4a46e6828458232089eadcaceb1478e2b932bab723e91915e78f69bf",
-    "lastHarvestedAt": "2026-11-25T07:13:06.100Z",
+    "contentHash": "87592b6ecacbc575683ebdaaf556539100e3d820c5600163530b1a158fff72a3",
+    "lastHarvestedAt": "2026-11-30T20:56:15.759Z",
     "learningId": "learn-github-kubernetes-sigs-aws-load-balancer-controller"
   },
   "qdrant-qdrant": {
@@ -7303,10 +7303,10 @@
     "repository": "zenbu-labs/terminal-browser",
     "platform": "github",
     "sourceUrl": "https://github.com/zenbu-labs/terminal-browser",
-    "sourceVersion": "1820091e",
+    "sourceVersion": "e29840d6",
     "license": "MIT",
-    "contentHash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
-    "lastHarvestedAt": "2026-11-29T14:51:56.540Z",
+    "contentHash": "60781f5901acb5b0079d249507b2cf6fc61e84f7b7cc1dfdf654b7bc379403ea",
+    "lastHarvestedAt": "2026-11-30T20:56:07.550Z",
     "learningId": "learn-github-zenbu-labs-terminal-browser"
   },
   "kosi-libs-kodein": {

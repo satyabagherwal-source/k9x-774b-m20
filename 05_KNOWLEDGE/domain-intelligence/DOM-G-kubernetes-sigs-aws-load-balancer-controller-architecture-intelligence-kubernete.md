@@ -4,24 +4,24 @@
 {
   "source_repository": "kubernetes-sigs/aws-load-balancer-controller",
   "source_url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller",
-  "source_version": "1c602959",
+  "source_version": "239a2ee5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T14:24:12.946Z",
+  "timestamp": "2026-11-30T20:56:16.193Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kubernetes-sigs-aws-load-balancer-controller",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `1c602959`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T14:24:12.946Z`  
+> **Provenance**: Harvested from [kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) (Revision: `239a2ee5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T20:56:16.193Z`  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 72%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from kubernetes-sigs/aws-load-balancer-controller:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:24:11.404Z  
+> **Harvest Timestamp**: 2026-11-30T20:56:14.017Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Kubernetes controller for Elastic Load Balancers
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4347 stars
+- **Stars / Engagement**: 4349 stars
 
 ---
 
@@ -1601,11 +1601,11 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4974** (2026-11-24): **fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes**
-  *Symptoms*: /kind bug  ### Issue  No existing issue.  ### Description  **Problem.** For an IP-target TargetGroupBinding with pod readiness gates, a pod whose node is `Unknown` or `NotReady` is left out of the resolved endpoints. If that reconcile also resets the pod's target-health gate to `False` (for example while it was still `RegistrationInProgress`), the pod is now held unready by our gate. When the node later turns `Ready`, nothing re-reconciles the TGB: the IP TGB is not requeued by node events, the EndpointSlice may not change because the pod itself is not ready, and the reconcile checkpoint is unchanged. The pod stays unregistered until it is deleted.  **Fix.** - `ResolvePodEndpoints` now also returns, as a second value, the containers-ready, non-terminating pods it excluded because their node is not Ready. Pods on an `Unknown` node that fail-open already includes are not reported as excluded. - In `reconcileWithIPTargetType`, if any of those pods has this TGB's readiness gate not `True`, the resource manager returns `RequeueNeeded`, so the TGB controller's exponential rate limiter drives the retries. This check runs before the checkpoint early-exit. - The full reconcile that starts the loop saves the checkpoint first, so the retries take the early-exit path and make no ELB or networking calls. Once the node is Ready, the endpoint set and hash change and a normal reconcile registers the pod. - Registered endpoints and fail-open behavior are unchanged. Terminating pods do not cau
+- **Issue #4981** (2026-11-30): **fix: do not send client certificate identity filters on ALB listeners**
+  *Symptoms*: ### Issue  Fixes #4980  ### Description  Since #4969, when enhanced defaulting is on (always the case for the Gateway controller), `updateSDKListenerWithSettings` sends `ClientCertificateIdentityFilters: []` on any listener whose mutual authentication is in `verify` mode without filters. The goal is to clear filters left on the listener.  Client certificate identity filters only exist on NLB (TLS) listeners. On an ALB (HTTPS) listener, the ELBv2 API rejects the field even when the list is empty:  ```text ValidationError: Mutual Authentication client certificate identity filters are not supported for load balancers of type 'application' ```  As a result, every `ModifyListener` fails on an ALB Gateway that uses mTLS `verify`, and the Gateway stays `Accepted=False`.  This change passes the listener protocol to `isRemoveClientCertificateIdentityFilters` and only clears the filters on `TLS` listeners. ALB listeners go back to the v3.6.3 behavior: the field is omitted. NLB behavior is unchanged.  ### Checklist - [x] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [x] Made sure the title of the PR is a good description that can go into the release notes  Tests: `go test ./pkg/deploy/elbv2/...` passes, `go build ./...` and `gofmt` are clean. Not tested against a live ALB: on our side, v3.7.0 was rolled back to v3.6.3 to restore the Gateway.  ### BONUS POINTS chec
 
-- **Issue #4969** (2026-11-24): **feat: Support NLB mutual authentication and client certificate identity filters**
-  *Symptoms*: ### Description  AWS Network Load Balancer (NLB) now supports mutual TLS (mTLS) authentication for clients that present X.509 certificates. See the [launch blog](https://aws.amazon.com/blogs/networking-and-content-delivery/introducing-mtls-for-network-load-balancer/) and [what's new post](https://aws.amazon.com/about-aws/whats-new/2026/11/network-load-balancer-mtls/) for details.  Now you can use mutual TLS (mTLS) to offload the authentication of clients directly to your Network Load Balancer. Use client certificate identity filtering for fine-grained control.  This PR adds support for mTLS to the service and gateway L4 controllers.  - Support new ClientCertificateIdentityFilter property with basic validation > To admit only specific clients, add client certificate filters that match the Common Name, Organizational Unit, or the DNS name or URI in the Subject Alternative Name, such as a SPIFFE ID. You can set up mTLS with the AWS Management Console, AWS Command Line Interface (AWS CLI), or APIs. - Update ingress2gateway to support new ClientCertificateIdentityFilters property - Add E2E tests for NLB mTLS in verify mode with and without ClientCertificateIdentityFilters  ### Checklist - [x] Added tests that cover your change (if possible) - [x] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [x] Manually tested - service and gateway manual tests work - [x] Made sure the title of the PR is a good description that can go into the relea
+- **Issue #4980** (2026-11-30): **v3.7.0: ALB Gateway with mTLS verify fails to reconcile: ModifyListener rejects client certificate identity filters**
+  *Symptoms*: **Bug Description**  Since v3.7.0, the Gateway controller can no longer reconcile an ALB Gateway whose HTTPS listener uses mutual authentication in `verify` mode without client certificate identity filters. Every `ModifyListener` call is rejected by the ELBv2 API, because the controller now sends an empty `ClientCertificateIdentityFilters` list on an ALB listener. That field is only supported on NLB.  **Steps to Reproduce**  - Step-by-step guide to reproduce the bug:   1. Run v3.6.3 with an ALB Gateway (`GatewayClass` controller `gateway.k8s.aws/alb`) whose      `LoadBalancerConfiguration` enables mTLS in `verify` mode on HTTPS:443, without      `clientCertificateIdentityFilters`.   2. Upgrade the controller (Helm chart and image) to v3.7.0.   3. On the next reconcile that needs a `ModifyListener` call, the call fails, and the Gateway      goes to `Accepted=False`. - Manifests applied while reproducing the issue:    ```yaml   apiVersion: gateway.k8s.aws/v1   kind: LoadBalancerConfiguration   spec:     scheme: internet-facing     listenerConfigurations:       - protocolPort: HTTPS:443         defaultCertificate: <acm certificate arn>         certificates:           - <acm certificate arn>         sslPolicy: ELBSecurityPolicy-TLS13-1-3-PQ-2025-09         alpnPolicy: None         mutualAuthentication:           mode: verify           trustStore: <trust store arn>   ```  - Controller logs/error messages while reproducing the issue (Gateway events):    ```text   Warning  FailedDep
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1622,891 +1622,241 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e9e646aa` (2026-11-24)
-**Commit Message**: Merge pull request #4974 from shraddhabang/fix/node-not-ready-requeue
+### Incident Patch 1: `239a2ee5` (2026-11-30)
+**Commit Message**: Merge pull request #4981 from RoyLDD/fix/alb-mtls-identity-filters
 
-fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes
+fix: do not send client certificate identity filters on ALB listeners
 
-**File**: `pkg/backend/endpoint_resolver.go` (modified, +23/-8)
+**File**: `pkg/deploy/elbv2/listener_manager.go` (modified, +5/-3)
 ```diff
-@@ -23,9 +23,10 @@ var ErrNotFound = errors.New("backend not found")
- type EndpointResolver interface {
- 	// ResolvePodEndpoints will resolve endpoints backed by pods directly,
- 	// returns resolved podEndpoints.
-+	// The second value is the containers-ready, non-terminating pods excluded because their node is not Ready.
- 	// addressType filters EndpointSlices by AddressType. Pass empty to disable filtering.
- 	ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString,
--		addressType discovery.AddressType) ([]PodEndpoint, error)
-+		addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error)
- 
- 	// ResolveNodePortEndpoints will resolve endpoints backed by nodePort.
- 	ResolveNodePortEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString,
-@@ -57,14 +58,14 @@ type defaultEndpointResolver struct {
- 	logger               logr.Logger
- }
- 
--func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, error) {
-+func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error) {
- 	_, svcPort, err := r.findServiceAndServicePort(ctx, svcKey, port)
- 	if err != nil {
--		return nil, err
-+		return nil, nil, err
- 	}
- 	endpointsDataList, err := r.computeServiceEndpointsData(ctx, svcKey, addressType)
- 	if err != nil {
--		return nil, err
-+		return nil, nil, err
- 	}
- 	return r.resolvePodEndpointsWithEndpointsData(ctx, svcKey, svcPort, endpointsDataList)
- }
-@@ -134,9 +135,12 @@ func (r *defaultEndpointResolver) computeServiceEndpointsData(ctx context.Contex
- 	return endpointsDataList, nil
- }
- 
--func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, error) {
-+func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, []PodEndpoint, error) {
- 	var readyPodEndpoints []PodEndpoint
- 	var unknownPodEndpoints []PodEndpoint
-+	// unknownNonTerminating are the unknownPodEndpoints to report as excluded if fail-open does not include them.
-+	var unknownNonTerminating []PodEndpoint
-+	var notReadyNodePodEndpoints []PodEndpoint
- 
- 	for _, epsData := range endpointsDataList {
- 		for _, port := range epsData.Ports {
-@@ -160,7 +164,7 @@ func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx conte
- 				podKey := types.NamespacedName{Namespace: podNamespace, Name: ep.TargetRef.Name}
- 				pod, exists, err := r.podInfoRepo.Get(ctx, podKey)
- 				if err != nil {
--					return nil, err
-+					return nil, nil, err
- 				}
- 				if !exists {
- 					r.logger.Info("the pod in endpoint is not found in pod cache yet", "podKey", podKey.String())
-@@ -194,25 +198,36 @@ func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx conte
- 				if readyCond := k8s.GetNodeCondition(node, corev1.NodeReady); readyCond != nil {
- 					nodeReadyCondStatus = readyCond.Status
- 				}
-+				isTerminating := ep.Conditions.Terminating != nil && *ep.Conditions.Terminating
- 				switch nodeReadyCondStatus {
- 				case corev1.ConditionTrue:
- 					// start from 1.22+, terminating pods are included in endpointSlices,
- 					// and we don't want to include these pods if the node is known to be healthy.
--					if ep.Conditions.Terminating == nil || !*ep.Conditions.Terminating {
-+					if !isTerminating {
- 						podEndpoint.NodeReadyTime = nodeReadyTimeIfReady(node)
- 						readyPodEndpoints = append(readyPodEndpoints, podEndpoint)
- 					}
- 				case corev1.ConditionUnknown:
- 					unknownPodEndpoints = append(unknownPodEndpoints, podEndpoint)
-+					if !isTerminating {
-+						unknownNonTerminating = append(unknownNonTerminating, podEndpoint)
-+					}
-+				default:
-+					if !isTerminating {
-+						notReadyNodePodEndpoints = append(notReadyNodePodEndpoints, podEndpoint)
-+					}
- 				}
- 			}
+@@ -162,7 +162,7 @@ func (m *defaultListenerManager) updateSDKListenerWithSettings(ctx context.Conte
+ 	desiredDefaultMutualAuthentication := buildSDKMutualAuthenticationConfig(resLS.Spec.MutualAuthentication)
+ 	var removeClientCertificateIdentityFilters bool
+ 	if m.enhancedDefaultingPolicyEnabled {
+-		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
++		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
+ 		if removeClientCertificateIdentityFilters {
+ 			desiredDefaultMutualAuthentication.ClientCertificateIdentityFilters = []elbv2types.ClientCertificateIdentityFilter{}
  		}
- 	}
- 	podEndpoints := readyPodEndpoints
-+	excluded := notReadyNodePodEndpoints
- 	if r.failOpenEnabled && len(podEndpoints) == 0 {
- 		podEndpoints = unknownPodEndpoints
-+	} else {
-+		excluded = append(excluded, unknownNonTerminating...)
- 	}
--	return podEndpoints, nil
-+	return podEndpoints, excluded, nil
- }
+@@ -510,8 +510,10 @@ func isRemoveMTLS(sdkLS ListenerWithTags, desiredDefaultMutualAuthentication *el
  
- func (r *defaultEndpointResolver) getNode(ctx context.Context, nodeName string) (*corev1.Node, error) {
+ // isRemoveClientCertificateIdentityFilters -- should we send an empty filter list to clear existing filters?
+ // Only used when EnhancedDefaultBehavior is on.
+-func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
+-	if desiredDefaultMutualAuthentication == nil {
++// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
++// field on an ALB listener, even when the list is empty.
++func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
++	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
+ 		return false
+ 	}
+ 	return *desiredDefaultMutualAuthentication.Mode == string(elbv2model.MutualAuthenticationVerifyMode) &&
 ```
 
-**File**: `pkg/backend/endpoint_resolver_test.go` (modified, +163/-2)
+**File**: `pkg/deploy/elbv2/listener_manager_test.go` (modified, +33/-15)
 ```diff
-@@ -1307,7 +1307,7 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints(t *testing.T) {
- 				endpointSliceEnabled: tt.fields.endpointSliceEnabled,
- 				logger:               logr.New(&log.NullLogSink{}),
- 			}
--			got, err := r.ResolvePodEndpoints(ctx, tt.args.svcKey, tt.args.port, "")
-+			got, _, err := r.ResolvePodEndpoints(ctx, tt.args.svcKey, tt.args.port, "")
- 			if tt.wantErr != nil {
- 				assert.EqualError(t, err, tt.wantErr.Error())
- 			} else {
-@@ -3120,7 +3120,7 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeReadyTime(t *testing.T
- 				failOpenEnabled: tt.failOpenEnabled,
- 				logger:          logr.New(&log.NullLogSink{}),
- 			}
--			got, err := r.ResolvePodEndpoints(ctx, k8s.NamespacedName(svc), intstr.FromString("http"), "")
-+			got, _, err := r.ResolvePodEndpoints(ctx, k8s.NamespacedName(svc), intstr.FromString("http"), "")
- 			assert.NoError(t, err)
- 			// NodeReadyTime only annotates endpoints; it never changes which ones are returned.
- 			assert.Len(t, got, 1)
-@@ -3130,3 +3130,164 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeReadyTime(t *testing.T
+@@ -1460,45 +1460,63 @@ func Test_translateClientCertificateIdentityFiltersToSdk(t *testing.T) {
+ 
+ func Test_isRemoveClientCertificateIdentityFilters(t *testing.T) {
+ 	tests := []struct {
+-		name    string
+-		desired *elbv2types.MutualAuthenticationAttributes
+-		want    bool
++		name     string
++		protocol elbv2model.Protocol
++		desired  *elbv2types.MutualAuthenticationAttributes
++		want     bool
+ 	}{
+ 		{
+-			name:    "no mutual authentication",
+-			desired: nil,
+-			want:    false,
++			name:     "no mutual authentication",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  nil,
++			want:     false,
+ 		},
+ 		{
+-			name:    "off mode",
+-			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
+-			want:    false,
++			name:     "off mode",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
++			want:     false,
+ 		},
+ 		{
+-			name:    "verify mode with no desired filters",
+-			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
+-			want:    true,
++			name:     "verify mode with no desired filters",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
++			want:     true,
+ 		},
+ 		{
+-			name: "verify mode with empty list of filters",
++			name:     "verify mode with empty list of filters",
++			protocol: elbv2model.ProtocolTLS,
+ 			desired: &elbv2types.MutualAuthenticationAttributes{
+ 				Mode:                             awssdk.String("verify"),
+ 				ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{},
+ 			},
+ 			want: false,
+ 		},
+ 		{
+-			name: "verify mode with filters",
++			name:     "verify mode with filters",
++			protocol: elbv2model.ProtocolTLS,
+ 			desired: &elbv2types.MutualAuthenticationAttributes{
+ 				Mode:                             awssdk.String("verify"),
+ 				ClientCertificateIdentityFilters: getMockClientCertIdentityFilter("www.example.com"),
+ 			},
+ 			want: false,
+ 		},
++		{
++			name:     "HTTPS listener (ALB), verify mode with no desired filters",
++			protocol: elbv2model.ProtocolHTTPS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
++			want:     false,
++		},
++		{
++			name:     "HTTPS listener (ALB), passthrough mode",
++			protocol: elbv2model.ProtocolHTTPS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("passthrough")},
++			want:     false,
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.desired))
++			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.protocol, tt.desired))
  		})
  	}
  }
-+
-+func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeNotReadyExcluded(t *testing.T) {
-+	testNS := "test-ns"
-+	nodeWithReady := func(name string, status corev1.ConditionStatus) *corev1.Node {
-+		return &corev1.Node{
-+			ObjectMeta: metav1.ObjectMeta{Name: name},
-+			Status:     corev1.NodeStatus{Conditions: []corev1.NodeCondition{{Type: corev1.NodeReady, Status: status}}},
-+		}
-+	}
-+	nodes := []*corev1.Node{
-+		nodeWithReady("node-ready", corev1.ConditionTrue),
-+		nodeWithReady("node-unknown", corev1.ConditionUnknown),
-+		nodeWithReady("node-false", corev1.ConditionFalse),
-+		{ObjectMeta: metav1.ObjectMeta{Name: "node-no-cond"}},
-+	}
-+	newPod := func(name, nodeName, ip string, containersReady corev1.ConditionStatus) k8s.PodInfo {
-+		return k8s.PodInfo{
-+			Key:        types.NamespacedName{Namespace: testNS, Name: name},
-+			Conditions: []corev1.PodCondition{{Type: corev1.ContainersReady, Status: containersReady}},
-+			NodeName:   nodeName,
-+			PodIP:      ip,
-+		}
-+	}
-+	type podEp struct {
-+		pod         k8s.PodInfo
-+		ready       bool
-+		terminating bool
-+	}
-+	readyPod := podEp{pod: newPod("ready", "node-ready", "10.0.0.1", corev1.ConditionTrue), ready: true}
-+	svc := &corev1.Service{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: testNS, Name: "svc-1"},
-+		Spec:       corev1.ServiceSpec{Ports: []corev1.ServicePort{{Name: "http", Port: 80}}},
-+	}
-+
-+	tests := []struct {
-+		name            string
-+		eps             []podEp
-+		failOpenEnabled bool
-+		wantEndpoints   []string
-+		wantExcluded    []string
-+	}{
-+		{
-+			name:          "node Unknown with another ready pod is reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+			wantExcluded:  []string{"10.0.0.2"},
-+		},
-+		{
-+			name:          "node Unknown without fail-open is reported",
-+			eps:           []podEp{{pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			wantExcluded:  []string{"10.0.0.2"},
-+			wantEndpoints: nil,
-+		},
-+		{
-+			name:            "node Unknown rescued by fail-open is not reported",
-+			eps:             []podEp{{pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			failOpenEnabled: true,
-+			wantEndpoints:   []string{"10.0.0.2"},
-+		},
-+		{
-+			name:            "node Ready=False is reported even with fail-open",
-+			eps:             []podEp{{pod: newPod("p", "node-false", "10.0.0.3", corev1.ConditionTrue)}},
-+			failOpenEnabled: true,
-+			wantExcluded:    []string{"10.0.0.3"},
-+		},
-+		{
-+			name:          "node without Ready condition is reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-no-cond", "10.0.0.4", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+			wantExcluded:  []string{"10.0.0.4"},
-+		},
-+		{
-+			name:          "node Ready=True is included and not reported",
-+			eps:           []podEp{{pod: newPod("p", "node-ready", "10.0.0.5", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.5"},
-+		},
-+		{
-+			name:          "containers not ready on Unknown node is not reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-unknown", "10.0.0.6", corev1.ConditionFalse)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+		},
-+		{
-+			name:          "ready endpoint on Unknown node is included and not reported",
-+			eps:           []podEp{{pod: newPod("p", "node-unknown", "10.0.0.7", corev1.ConditionTrue), ready: true}},
-+			wantEndpoints: []string{"10.0.0.7"},
-+		},
-+		{
-+			name:          "terminating pod on not-Ready node is not reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-false", "10.0.0.8", corev1.ConditionTrue), terminating: true}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+		},
-+		{
-+			name: "terminating pod on Unknown node without fail-open is not reported",
-+			eps:  []podEp{{pod: newP
-```
-
-**File**: `pkg/targetgroupbinding/resource_manager.go` (modified, +46/-1)
-```diff
-@@ -172,11 +172,12 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 	targetHealthCondType := BuildTargetHealthPodConditionType(tgb)
- 
- 	var endpoints []backend.PodEndpoint
-+	var nodeNotReadyExcluded []backend.PodEndpoint
- 	var err error
- 
- 	oldCheckPoint := GetTGBReconcileCheckpoint(tgb)
- 
--	endpoints, err = m.endpointResolver.ResolvePodEndpoints(ctx, svcKey, tgb.Spec.ServiceRef.Port,
-+	endpoints, nodeNotReadyExcluded, err = m.endpointResolver.ResolvePodEndpoints(ctx, svcKey, tgb.Spec.ServiceRef.Port,
- 		endpointSliceAddressType(tgb))
- 
- 	if err != nil {
-@@ -193,10 +194,16 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 		return "", "", false, ctrlerrors.NewErrorWithMetrics(controllerName, "calculate_tgb_reconcile_checkpoint_error", err, m.metricsCollector)
- 	}
- 
-+	// Pods held unready by our gate on a not-Ready node get no event when the node recovers, so keep requeueing.
-+	pendingPod, pendingCount := findPendingGatePods(nodeNotReadyExcluded, targetHealthCondType)
-+
- 	// Block the checkpoint early-exit if any pod has a pending readiness gate condition in cache.
- 	// Only compute when checkpoints match — if they differ the early-exit won't fire anyway.
- 	if oldCheckPoint == newCheckPoint {
- 		if !needReadinessGateFlip(endpoints, targetHealthCondType) {
-+			if pendingCount > 0 {
-+				return "", "", false, m.requeueForNodeNotReadyPods(tgbScopedLogger, pendingPod, pendingCount, false)
-+			}
- 			tgbScopedLogger.Info("Skipping targetgroupbinding reconcile", "calculated hash", newCheckPoint)
- 			return newCheckPoint, oldCheckPoint, true, nil
- 		}
-@@ -295,10 +302,48 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 		return "", "", false, ctrlerrors.NewRequeueNeededAfter("networking reconciliation", m.requeueDuration)
- 	}
- 
-+	if pendingCount > 0 {
-+		// Save the checkpoint so the retries take the early-exit path and make no ELB calls.
-+		if err := m.updateTGBCheckPoint(ctx, tgb, newCheckPoint, oldCheckPoint); err != nil {
-+			return "", "", false, ctrlerrors.NewErrorWithMetrics(controllerName, "update_tgb_checkpoint_error", err, m.metricsCollector)
-+		}
-+		return "", "", false, m.requeueForNodeNotReadyPods(tgbScopedLogger, pendingPod, pendingCount, true)
-+	}
-+
- 	tgbScopedLogger.Info("Successful reconcile", "checkpoint", newCheckPoint)
- 	return newCheckPoint, oldCheckPoint, false, nil
- }
- 
-+// Info when the loop starts (full reconcile), V(1) on early-exit retries.
-+func (m *defaultResourceManager) requeueForNodeNotReadyPods(logger logr.Logger, pod backend.PodEndpoint, count int, loopStart bool) error {
-+	if !loopStart {
-+		logger = logger.V(1)
-+	}
-+	logger.Info("Requeue for pod excluded because node not ready", "pod", pod.Pod.Key, "node", pod.Pod.NodeName, "podCount", count)
-+	// Backoff is the TGB controller's exponential rate limiter.
-+	return ctrlerrors.NewRequeueNeeded("node not ready pod excluded")
-+}
-+
-+// findPendingGatePods returns the first excluded pod whose readiness gate for this TGB is not True, and how many there are.
-+// A multi-TGB pod whose gate here is already True gets no loop in this TGB; its recovery relies on the other TGB's loop.
-+func findPendingGatePods(excluded []backend.PodEndpoint, targetHealthCondType corev1.PodConditionType) (backend.PodEndpoint, int) {
-+	var first backend.PodEndpoint
-+	count := 0
-+	for _, ep := range excluded {
-+		if !ep.Pod.HasAnyOfReadinessGates([]corev1.PodConditionType{targetHealthCondType}) {
-+			continue
-+		}
-+		if cond, exists := ep.Pod.GetPodCondition(targetHealthCondType); exists && cond.Status == corev1.ConditionTrue {
-+			continue
-+		}
-+		if count == 0 {
-+			first = ep
-+		}
-+		count++
-+	}
-+	return first, count
-+}
-+
- func (m *defaultResourceManager) reconcileWithInstanceTargetType(ctx context.Context, tgb *elbv2api.TargetGroupBinding) (string, string, bool, error) {
- 	tgbScopedLogger := m.logger.WithValues("tgb", k8s.NamespacedName(tgb))
- 	svcKey := buildServiceReferenceKey(tgb, tgb.Spec.ServiceRef)
-```
-
-**File**: `pkg/targetgroupbinding/resource_manager_test.go` (modified, +585/-0)
-```diff
-@@ -3,6 +3,7 @@ package targetgroupbinding
- import (
- 	"context"
- 	"errors"
-+	"fmt"
- 	"net/netip"
- 	"sync"
- 	"testing"
-@@ -12,9 +13,14 @@ import (
- 	elbv2types "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
- 	"github.com/aws/smithy-go"
- 	"github.com/golang/mock/gomock"
-+	discovery "k8s.io/api/discovery/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	"k8s.io/apimachinery/pkg/util/cache"
-+	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/client-go/tools/record"
- 	elbv2api "sigs.k8s.io/aws-load-balancer-controller/v3/apis/elbv2/v1beta1"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/backend"
-+	ctrlerrors "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/error"
- 	lbcmetrics "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/metrics/lbc"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/networking"
- 
-@@ -30,6 +36,7 @@ import (
- 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/equality"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/k8s"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
- 	testclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
- 	"sigs.k8s.io/controller-runtime/pkg/log"
- )
-@@ -1523,3 +1530,581 @@ func Test_needReadinessGateFlip(t *testing.T) {
- 		})
- 	}
- }
-+
-+type fakePodEndpointResolver struct {
-+	endpoints []backend.PodEndpoint
-+	excluded  []backend.PodEndpoint
-+}
-+
-+func (f *fakePodEndpointResolver) ResolvePodEndpoints(_ context.Context, _ types.NamespacedName, _ intstr.IntOrString, _ discovery.AddressType) ([]backend.PodEndpoint, []backend.PodEndpoint, error) {
-+	return f.endpoints, f.excluded, nil
-+}
-+
-+func (f *fakePodEndpointResolver) ResolveNodePortEndpoints(_ context.Context, _ types.NamespacedName, _ intstr.IntOrString, _ ...backend.EndpointResolveOption) ([]backend.NodePortEndpoint, error) {
-+	return nil, nil
-+}
-+
-+type countingNetworkingManager struct {
-+	podCalls int
-+}
-+
-+func (n *countingNetworkingManager) ReconcileForPodEndpoints(_ context.Context, _ *elbv2api.TargetGroupBinding, _ []backend.PodEndpoint) error {
-+	n.podCalls++
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) ReconcileForNodePortEndpoints(_ context.Context, _ *elbv2api.TargetGroupBinding, _ []backend.NodePortEndpoint) error {
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) Cleanup(_ context.Context, _ *elbv2api.TargetGroupBinding) error {
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) AttemptGarbageCollection(_ context.Context) error {
-+	return nil
-+}
-+
-+const nodeNotReadyRequeueReason = "node not ready pod excluded"
-+
-+func requeueReason(err error) string {
-+	var requeue *ctrlerrors.RequeueNeeded
-+	if errors.As(err, &requeue) {
-+		return requeue.Reason()
-+	}
-+	return ""
-+}
-+
-+func Test_defaultResourceManager_reconcileWithIPTargetType_nodeNotReadyRequeue(t *testing.T) {
-+	tgbTemplate := &elbv2api.TargetGroupBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "tgb"},
-+		Spec: elbv2api.TargetGroupBindingSpec{
-+			TargetGroupARN: "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/tg/1234567890abcdef",
-+			TargetType:     &[]elbv2api.TargetType{elbv2api.TargetTypeIP}[0],
-+			ServiceRef:     elbv2api.ServiceReference{Name: "svc", Port: intstr.FromInt32(80)},
-+		},
-+	}
-+	condType := BuildTargetHealthPodConditionType(tgbTemplate)
-+
-+	readyEp := backend.PodEndpoint{
-+		IP: "10.0.0.1", Port: 8080,
-+		Pod: k8s.PodInfo{Key: types.NamespacedName{Namespace: "default", Name: "ready"}, NodeName: "node-ok"},
-+	}
-+	podWithGate := func(gateStatus *corev1.ConditionStatus) backend.PodEndpoint {
-+		pod := k8s.PodInfo{
-+			Key:            types.NamespacedName{Namespace: "default", Name: "stuck"},
-+			NodeName:       "node-1",
-+			PodIP:          "10.0.0.2",
-+			ReadinessGates: []corev1.PodReadinessGate{{ConditionType: condType}},
-+			Conditions:     []corev1.PodCondition{{Type: corev1.ContainersReady, Status: corev1.ConditionTrue}},
-+		}
-+		if gateStatus != nil {
-+			pod.Conditions = append(pod.Conditions, corev1.PodCondition{Type: condType, Status: *gateStatus})
-+		}
-+		return backend.PodEndpoint{IP: "10.0.0.2", Port: 8080, Pod: pod}
-+	}
-+	gateFalse, gateTrue := corev1.ConditionFalse, corev1.ConditionTrue
-+	stuckEp := podWithGate(&gateFalse)
-+	readyTarget := TargetInfo{
-+		Target:       elbv2types.TargetDescription{Id: awssdk.String("10.0.0.1"), Port: awssdk.Int32(8080)},
-+		TargetHealth: &elbv2types.TargetHealth{State: elbv2types.TargetHealthStateEnumHealthy},
-+	}
-+
-+	type env struct {
-+		m        *defaultResourceManager
-+		tgb      *elbv2api.TargetGroupBinding
-+		resolver *fakePodEndpointResolver
-+		targets  *MockTargetsManager
-+		netMgr   *countingNetworkingManager
-+	}
-+	setup := func(t *testing.T, endpoints, excluded []backend.PodEndpoint, checkpointMatches bool) env {
-+		ctrl := gomock.NewController(t)
-+		k8sSchema := runtime.NewScheme()
-+		clientgoscheme.AddToScheme(k8sSchema)
-+		elbv2api.AddToScheme(k8sSchema)
-+		tgb := tgbTemplate.DeepCopy()
-+		if checkpointMatches {
-+			checkpoint, err := 
 ```
 
 ---
 
-### Incident Patch 2: `04d6db88` (2026-11-23)
-**Commit Message**: fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes
+### Incident Patch 2: `84b5bee2` (2026-11-30)
+**Commit Message**: fix: do not send client certificate identity filters when using ALB
 
-**File**: `pkg/backend/endpoint_resolver.go` (modified, +23/-8)
+**File**: `pkg/deploy/elbv2/listener_manager.go` (modified, +5/-3)
 ```diff
-@@ -23,9 +23,10 @@ var ErrNotFound = errors.New("backend not found")
- type EndpointResolver interface {
- 	// ResolvePodEndpoints will resolve endpoints backed by pods directly,
- 	// returns resolved podEndpoints.
-+	// The second value is the containers-ready, non-terminating pods excluded because their node is not Ready.
- 	// addressType filters EndpointSlices by AddressType. Pass empty to disable filtering.
- 	ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString,
--		addressType discovery.AddressType) ([]PodEndpoint, error)
-+		addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error)
- 
- 	// ResolveNodePortEndpoints will resolve endpoints backed by nodePort.
- 	ResolveNodePortEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString,
-@@ -57,14 +58,14 @@ type defaultEndpointResolver struct {
- 	logger               logr.Logger
- }
- 
--func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, error) {
-+func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error) {
- 	_, svcPort, err := r.findServiceAndServicePort(ctx, svcKey, port)
- 	if err != nil {
--		return nil, err
-+		return nil, nil, err
- 	}
- 	endpointsDataList, err := r.computeServiceEndpointsData(ctx, svcKey, addressType)
- 	if err != nil {
--		return nil, err
-+		return nil, nil, err
- 	}
- 	return r.resolvePodEndpointsWithEndpointsData(ctx, svcKey, svcPort, endpointsDataList)
- }
-@@ -134,9 +135,12 @@ func (r *defaultEndpointResolver) computeServiceEndpointsData(ctx context.Contex
- 	return endpointsDataList, nil
- }
- 
--func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, error) {
-+func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, []PodEndpoint, error) {
- 	var readyPodEndpoints []PodEndpoint
- 	var unknownPodEndpoints []PodEndpoint
-+	// unknownNonTerminating are the unknownPodEndpoints to report as excluded if fail-open does not include them.
-+	var unknownNonTerminating []PodEndpoint
-+	var notReadyNodePodEndpoints []PodEndpoint
- 
- 	for _, epsData := range endpointsDataList {
- 		for _, port := range epsData.Ports {
-@@ -160,7 +164,7 @@ func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx conte
- 				podKey := types.NamespacedName{Namespace: podNamespace, Name: ep.TargetRef.Name}
- 				pod, exists, err := r.podInfoRepo.Get(ctx, podKey)
- 				if err != nil {
--					return nil, err
-+					return nil, nil, err
- 				}
- 				if !exists {
- 					r.logger.Info("the pod in endpoint is not found in pod cache yet", "podKey", podKey.String())
-@@ -194,25 +198,36 @@ func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx conte
- 				if readyCond := k8s.GetNodeCondition(node, corev1.NodeReady); readyCond != nil {
- 					nodeReadyCondStatus = readyCond.Status
- 				}
-+				isTerminating := ep.Conditions.Terminating != nil && *ep.Conditions.Terminating
- 				switch nodeReadyCondStatus {
- 				case corev1.ConditionTrue:
- 					// start from 1.22+, terminating pods are included in endpointSlices,
- 					// and we don't want to include these pods if the node is known to be healthy.
--					if ep.Conditions.Terminating == nil || !*ep.Conditions.Terminating {
-+					if !isTerminating {
- 						podEndpoint.NodeReadyTime = nodeReadyTimeIfReady(node)
- 						readyPodEndpoints = append(readyPodEndpoints, podEndpoint)
- 					}
- 				case corev1.ConditionUnknown:
- 					unknownPodEndpoints = append(unknownPodEndpoints, podEndpoint)
-+					if !isTerminating {
-+						unknownNonTerminating = append(unknownNonTerminating, podEndpoint)
-+					}
-+				default:
-+					if !isTerminating {
-+						notReadyNodePodEndpoints = append(notReadyNodePodEndpoints, podEndpoint)
-+					}
- 				}
- 			}
+@@ -162,7 +162,7 @@ func (m *defaultListenerManager) updateSDKListenerWithSettings(ctx context.Conte
+ 	desiredDefaultMutualAuthentication := buildSDKMutualAuthenticationConfig(resLS.Spec.MutualAuthentication)
+ 	var removeClientCertificateIdentityFilters bool
+ 	if m.enhancedDefaultingPolicyEnabled {
+-		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
++		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
+ 		if removeClientCertificateIdentityFilters {
+ 			desiredDefaultMutualAuthentication.ClientCertificateIdentityFilters = []elbv2types.ClientCertificateIdentityFilter{}
  		}
- 	}
- 	podEndpoints := readyPodEndpoints
-+	excluded := notReadyNodePodEndpoints
- 	if r.failOpenEnabled && len(podEndpoints) == 0 {
- 		podEndpoints = unknownPodEndpoints
-+	} else {
-+		excluded = append(excluded, unknownNonTerminating...)
- 	}
--	return podEndpoints, nil
-+	return podEndpoints, excluded, nil
- }
+@@ -510,8 +510,10 @@ func isRemoveMTLS(sdkLS ListenerWithTags, desiredDefaultMutualAuthentication *el
  
- func (r *defaultEndpointResolver) getNode(ctx context.Context, nodeName string) (*corev1.Node, error) {
+ // isRemoveClientCertificateIdentityFilters -- should we send an empty filter list to clear existing filters?
+ // Only used when EnhancedDefaultBehavior is on.
+-func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
+-	if desiredDefaultMutualAuthentication == nil {
++// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
++// field on an ALB listener, even when the list is empty.
++func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
++	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
+ 		return false
+ 	}
+ 	return *desiredDefaultMutualAuthentication.Mode == string(elbv2model.MutualAuthenticationVerifyMode) &&
 ```
 
-**File**: `pkg/backend/endpoint_resolver_test.go` (modified, +163/-2)
+**File**: `pkg/deploy/elbv2/listener_manager_test.go` (modified, +33/-15)
 ```diff
-@@ -1307,7 +1307,7 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints(t *testing.T) {
- 				endpointSliceEnabled: tt.fields.endpointSliceEnabled,
- 				logger:               logr.New(&log.NullLogSink{}),
- 			}
--			got, err := r.ResolvePodEndpoints(ctx, tt.args.svcKey, tt.args.port, "")
-+			got, _, err := r.ResolvePodEndpoints(ctx, tt.args.svcKey, tt.args.port, "")
- 			if tt.wantErr != nil {
- 				assert.EqualError(t, err, tt.wantErr.Error())
- 			} else {
-@@ -3120,7 +3120,7 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeReadyTime(t *testing.T
- 				failOpenEnabled: tt.failOpenEnabled,
- 				logger:          logr.New(&log.NullLogSink{}),
- 			}
--			got, err := r.ResolvePodEndpoints(ctx, k8s.NamespacedName(svc), intstr.FromString("http"), "")
-+			got, _, err := r.ResolvePodEndpoints(ctx, k8s.NamespacedName(svc), intstr.FromString("http"), "")
- 			assert.NoError(t, err)
- 			// NodeReadyTime only annotates endpoints; it never changes which ones are returned.
- 			assert.Len(t, got, 1)
-@@ -3130,3 +3130,164 @@ func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeReadyTime(t *testing.T
+@@ -1460,45 +1460,63 @@ func Test_translateClientCertificateIdentityFiltersToSdk(t *testing.T) {
+ 
+ func Test_isRemoveClientCertificateIdentityFilters(t *testing.T) {
+ 	tests := []struct {
+-		name    string
+-		desired *elbv2types.MutualAuthenticationAttributes
+-		want    bool
++		name     string
++		protocol elbv2model.Protocol
++		desired  *elbv2types.MutualAuthenticationAttributes
++		want     bool
+ 	}{
+ 		{
+-			name:    "no mutual authentication",
+-			desired: nil,
+-			want:    false,
++			name:     "no mutual authentication",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  nil,
++			want:     false,
+ 		},
+ 		{
+-			name:    "off mode",
+-			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
+-			want:    false,
++			name:     "off mode",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
++			want:     false,
+ 		},
+ 		{
+-			name:    "verify mode with no desired filters",
+-			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
+-			want:    true,
++			name:     "verify mode with no desired filters",
++			protocol: elbv2model.ProtocolTLS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
++			want:     true,
+ 		},
+ 		{
+-			name: "verify mode with empty list of filters",
++			name:     "verify mode with empty list of filters",
++			protocol: elbv2model.ProtocolTLS,
+ 			desired: &elbv2types.MutualAuthenticationAttributes{
+ 				Mode:                             awssdk.String("verify"),
+ 				ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{},
+ 			},
+ 			want: false,
+ 		},
+ 		{
+-			name: "verify mode with filters",
++			name:     "verify mode with filters",
++			protocol: elbv2model.ProtocolTLS,
+ 			desired: &elbv2types.MutualAuthenticationAttributes{
+ 				Mode:                             awssdk.String("verify"),
+ 				ClientCertificateIdentityFilters: getMockClientCertIdentityFilter("www.example.com"),
+ 			},
+ 			want: false,
+ 		},
++		{
++			name:     "HTTPS listener (ALB), verify mode with no desired filters",
++			protocol: elbv2model.ProtocolHTTPS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
++			want:     false,
++		},
++		{
++			name:     "HTTPS listener (ALB), passthrough mode",
++			protocol: elbv2model.ProtocolHTTPS,
++			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("passthrough")},
++			want:     false,
++		},
+ 	}
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+-			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.desired))
++			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.protocol, tt.desired))
  		})
  	}
  }
-+
-+func Test_defaultEndpointResolver_ResolvePodEndpoints_NodeNotReadyExcluded(t *testing.T) {
-+	testNS := "test-ns"
-+	nodeWithReady := func(name string, status corev1.ConditionStatus) *corev1.Node {
-+		return &corev1.Node{
-+			ObjectMeta: metav1.ObjectMeta{Name: name},
-+			Status:     corev1.NodeStatus{Conditions: []corev1.NodeCondition{{Type: corev1.NodeReady, Status: status}}},
-+		}
-+	}
-+	nodes := []*corev1.Node{
-+		nodeWithReady("node-ready", corev1.ConditionTrue),
-+		nodeWithReady("node-unknown", corev1.ConditionUnknown),
-+		nodeWithReady("node-false", corev1.ConditionFalse),
-+		{ObjectMeta: metav1.ObjectMeta{Name: "node-no-cond"}},
-+	}
-+	newPod := func(name, nodeName, ip string, containersReady corev1.ConditionStatus) k8s.PodInfo {
-+		return k8s.PodInfo{
-+			Key:        types.NamespacedName{Namespace: testNS, Name: name},
-+			Conditions: []corev1.PodCondition{{Type: corev1.ContainersReady, Status: containersReady}},
-+			NodeName:   nodeName,
-+			PodIP:      ip,
-+		}
-+	}
-+	type podEp struct {
-+		pod         k8s.PodInfo
-+		ready       bool
-+		terminating bool
-+	}
-+	readyPod := podEp{pod: newPod("ready", "node-ready", "10.0.0.1", corev1.ConditionTrue), ready: true}
-+	svc := &corev1.Service{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: testNS, Name: "svc-1"},
-+		Spec:       corev1.ServiceSpec{Ports: []corev1.ServicePort{{Name: "http", Port: 80}}},
-+	}
-+
-+	tests := []struct {
-+		name            string
-+		eps             []podEp
-+		failOpenEnabled bool
-+		wantEndpoints   []string
-+		wantExcluded    []string
-+	}{
-+		{
-+			name:          "node Unknown with another ready pod is reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+			wantExcluded:  []string{"10.0.0.2"},
-+		},
-+		{
-+			name:          "node Unknown without fail-open is reported",
-+			eps:           []podEp{{pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			wantExcluded:  []string{"10.0.0.2"},
-+			wantEndpoints: nil,
-+		},
-+		{
-+			name:            "node Unknown rescued by fail-open is not reported",
-+			eps:             []podEp{{pod: newPod("p", "node-unknown", "10.0.0.2", corev1.ConditionTrue)}},
-+			failOpenEnabled: true,
-+			wantEndpoints:   []string{"10.0.0.2"},
-+		},
-+		{
-+			name:            "node Ready=False is reported even with fail-open",
-+			eps:             []podEp{{pod: newPod("p", "node-false", "10.0.0.3", corev1.ConditionTrue)}},
-+			failOpenEnabled: true,
-+			wantExcluded:    []string{"10.0.0.3"},
-+		},
-+		{
-+			name:          "node without Ready condition is reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-no-cond", "10.0.0.4", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+			wantExcluded:  []string{"10.0.0.4"},
-+		},
-+		{
-+			name:          "node Ready=True is included and not reported",
-+			eps:           []podEp{{pod: newPod("p", "node-ready", "10.0.0.5", corev1.ConditionTrue)}},
-+			wantEndpoints: []string{"10.0.0.5"},
-+		},
-+		{
-+			name:          "containers not ready on Unknown node is not reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-unknown", "10.0.0.6", corev1.ConditionFalse)}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+		},
-+		{
-+			name:          "ready endpoint on Unknown node is included and not reported",
-+			eps:           []podEp{{pod: newPod("p", "node-unknown", "10.0.0.7", corev1.ConditionTrue), ready: true}},
-+			wantEndpoints: []string{"10.0.0.7"},
-+		},
-+		{
-+			name:          "terminating pod on not-Ready node is not reported",
-+			eps:           []podEp{readyPod, {pod: newPod("p", "node-false", "10.0.0.8", corev1.ConditionTrue), terminating: true}},
-+			wantEndpoints: []string{"10.0.0.1"},
-+		},
-+		{
-+			name: "terminating pod on Unknown node without fail-open is not reported",
-+			eps:  []podEp{{pod: newP
-```
-
-**File**: `pkg/targetgroupbinding/resource_manager.go` (modified, +46/-1)
-```diff
-@@ -172,11 +172,12 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 	targetHealthCondType := BuildTargetHealthPodConditionType(tgb)
- 
- 	var endpoints []backend.PodEndpoint
-+	var nodeNotReadyExcluded []backend.PodEndpoint
- 	var err error
- 
- 	oldCheckPoint := GetTGBReconcileCheckpoint(tgb)
- 
--	endpoints, err = m.endpointResolver.ResolvePodEndpoints(ctx, svcKey, tgb.Spec.ServiceRef.Port,
-+	endpoints, nodeNotReadyExcluded, err = m.endpointResolver.ResolvePodEndpoints(ctx, svcKey, tgb.Spec.ServiceRef.Port,
- 		endpointSliceAddressType(tgb))
- 
- 	if err != nil {
-@@ -193,10 +194,16 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 		return "", "", false, ctrlerrors.NewErrorWithMetrics(controllerName, "calculate_tgb_reconcile_checkpoint_error", err, m.metricsCollector)
- 	}
- 
-+	// Pods held unready by our gate on a not-Ready node get no event when the node recovers, so keep requeueing.
-+	pendingPod, pendingCount := findPendingGatePods(nodeNotReadyExcluded, targetHealthCondType)
-+
- 	// Block the checkpoint early-exit if any pod has a pending readiness gate condition in cache.
- 	// Only compute when checkpoints match — if they differ the early-exit won't fire anyway.
- 	if oldCheckPoint == newCheckPoint {
- 		if !needReadinessGateFlip(endpoints, targetHealthCondType) {
-+			if pendingCount > 0 {
-+				return "", "", false, m.requeueForNodeNotReadyPods(tgbScopedLogger, pendingPod, pendingCount, false)
-+			}
- 			tgbScopedLogger.Info("Skipping targetgroupbinding reconcile", "calculated hash", newCheckPoint)
- 			return newCheckPoint, oldCheckPoint, true, nil
- 		}
-@@ -295,10 +302,48 @@ func (m *defaultResourceManager) reconcileWithIPTargetType(ctx context.Context,
- 		return "", "", false, ctrlerrors.NewRequeueNeededAfter("networking reconciliation", m.requeueDuration)
- 	}
- 
-+	if pendingCount > 0 {
-+		// Save the checkpoint so the retries take the early-exit path and make no ELB calls.
-+		if err := m.updateTGBCheckPoint(ctx, tgb, newCheckPoint, oldCheckPoint); err != nil {
-+			return "", "", false, ctrlerrors.NewErrorWithMetrics(controllerName, "update_tgb_checkpoint_error", err, m.metricsCollector)
-+		}
-+		return "", "", false, m.requeueForNodeNotReadyPods(tgbScopedLogger, pendingPod, pendingCount, true)
-+	}
-+
- 	tgbScopedLogger.Info("Successful reconcile", "checkpoint", newCheckPoint)
- 	return newCheckPoint, oldCheckPoint, false, nil
- }
- 
-+// Info when the loop starts (full reconcile), V(1) on early-exit retries.
-+func (m *defaultResourceManager) requeueForNodeNotReadyPods(logger logr.Logger, pod backend.PodEndpoint, count int, loopStart bool) error {
-+	if !loopStart {
-+		logger = logger.V(1)
-+	}
-+	logger.Info("Requeue for pod excluded because node not ready", "pod", pod.Pod.Key, "node", pod.Pod.NodeName, "podCount", count)
-+	// Backoff is the TGB controller's exponential rate limiter.
-+	return ctrlerrors.NewRequeueNeeded("node not ready pod excluded")
-+}
-+
-+// findPendingGatePods returns the first excluded pod whose readiness gate for this TGB is not True, and how many there are.
-+// A multi-TGB pod whose gate here is already True gets no loop in this TGB; its recovery relies on the other TGB's loop.
-+func findPendingGatePods(excluded []backend.PodEndpoint, targetHealthCondType corev1.PodConditionType) (backend.PodEndpoint, int) {
-+	var first backend.PodEndpoint
-+	count := 0
-+	for _, ep := range excluded {
-+		if !ep.Pod.HasAnyOfReadinessGates([]corev1.PodConditionType{targetHealthCondType}) {
-+			continue
-+		}
-+		if cond, exists := ep.Pod.GetPodCondition(targetHealthCondType); exists && cond.Status == corev1.ConditionTrue {
-+			continue
-+		}
-+		if count == 0 {
-+			first = ep
-+		}
-+		count++
-+	}
-+	return first, count
-+}
-+
- func (m *defaultResourceManager) reconcileWithInstanceTargetType(ctx context.Context, tgb *elbv2api.TargetGroupBinding) (string, string, bool, error) {
- 	tgbScopedLogger := m.logger.WithValues("tgb", k8s.NamespacedName(tgb))
- 	svcKey := buildServiceReferenceKey(tgb, tgb.Spec.ServiceRef)
-```
-
-**File**: `pkg/targetgroupbinding/resource_manager_test.go` (modified, +585/-0)
-```diff
-@@ -3,6 +3,7 @@ package targetgroupbinding
- import (
- 	"context"
- 	"errors"
-+	"fmt"
- 	"net/netip"
- 	"sync"
- 	"testing"
-@@ -12,9 +13,14 @@ import (
- 	elbv2types "github.com/aws/aws-sdk-go-v2/service/elasticloadbalancingv2/types"
- 	"github.com/aws/smithy-go"
- 	"github.com/golang/mock/gomock"
-+	discovery "k8s.io/api/discovery/v1"
-+	apierrors "k8s.io/apimachinery/pkg/api/errors"
- 	"k8s.io/apimachinery/pkg/util/cache"
-+	"k8s.io/apimachinery/pkg/util/intstr"
-+	"k8s.io/client-go/tools/record"
- 	elbv2api "sigs.k8s.io/aws-load-balancer-controller/v3/apis/elbv2/v1beta1"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/backend"
-+	ctrlerrors "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/error"
- 	lbcmetrics "sigs.k8s.io/aws-load-balancer-controller/v3/pkg/metrics/lbc"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/networking"
- 
-@@ -30,6 +36,7 @@ import (
- 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/equality"
- 	"sigs.k8s.io/aws-load-balancer-controller/v3/pkg/k8s"
-+	"sigs.k8s.io/controller-runtime/pkg/client"
- 	testclient "sigs.k8s.io/controller-runtime/pkg/client/fake"
- 	"sigs.k8s.io/controller-runtime/pkg/log"
- )
-@@ -1523,3 +1530,581 @@ func Test_needReadinessGateFlip(t *testing.T) {
- 		})
- 	}
- }
-+
-+type fakePodEndpointResolver struct {
-+	endpoints []backend.PodEndpoint
-+	excluded  []backend.PodEndpoint
-+}
-+
-+func (f *fakePodEndpointResolver) ResolvePodEndpoints(_ context.Context, _ types.NamespacedName, _ intstr.IntOrString, _ discovery.AddressType) ([]backend.PodEndpoint, []backend.PodEndpoint, error) {
-+	return f.endpoints, f.excluded, nil
-+}
-+
-+func (f *fakePodEndpointResolver) ResolveNodePortEndpoints(_ context.Context, _ types.NamespacedName, _ intstr.IntOrString, _ ...backend.EndpointResolveOption) ([]backend.NodePortEndpoint, error) {
-+	return nil, nil
-+}
-+
-+type countingNetworkingManager struct {
-+	podCalls int
-+}
-+
-+func (n *countingNetworkingManager) ReconcileForPodEndpoints(_ context.Context, _ *elbv2api.TargetGroupBinding, _ []backend.PodEndpoint) error {
-+	n.podCalls++
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) ReconcileForNodePortEndpoints(_ context.Context, _ *elbv2api.TargetGroupBinding, _ []backend.NodePortEndpoint) error {
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) Cleanup(_ context.Context, _ *elbv2api.TargetGroupBinding) error {
-+	return nil
-+}
-+
-+func (n *countingNetworkingManager) AttemptGarbageCollection(_ context.Context) error {
-+	return nil
-+}
-+
-+const nodeNotReadyRequeueReason = "node not ready pod excluded"
-+
-+func requeueReason(err error) string {
-+	var requeue *ctrlerrors.RequeueNeeded
-+	if errors.As(err, &requeue) {
-+		return requeue.Reason()
-+	}
-+	return ""
-+}
-+
-+func Test_defaultResourceManager_reconcileWithIPTargetType_nodeNotReadyRequeue(t *testing.T) {
-+	tgbTemplate := &elbv2api.TargetGroupBinding{
-+		ObjectMeta: metav1.ObjectMeta{Namespace: "default", Name: "tgb"},
-+		Spec: elbv2api.TargetGroupBindingSpec{
-+			TargetGroupARN: "arn:aws:elasticloadbalancing:us-east-1:123456789012:targetgroup/tg/1234567890abcdef",
-+			TargetType:     &[]elbv2api.TargetType{elbv2api.TargetTypeIP}[0],
-+			ServiceRef:     elbv2api.ServiceReference{Name: "svc", Port: intstr.FromInt32(80)},
-+		},
-+	}
-+	condType := BuildTargetHealthPodConditionType(tgbTemplate)
-+
-+	readyEp := backend.PodEndpoint{
-+		IP: "10.0.0.1", Port: 8080,
-+		Pod: k8s.PodInfo{Key: types.NamespacedName{Namespace: "default", Name: "ready"}, NodeName: "node-ok"},
-+	}
-+	podWithGate := func(gateStatus *corev1.ConditionStatus) backend.PodEndpoint {
-+		pod := k8s.PodInfo{
-+			Key:            types.NamespacedName{Namespace: "default", Name: "stuck"},
-+			NodeName:       "node-1",
-+			PodIP:          "10.0.0.2",
-+			ReadinessGates: []corev1.PodReadinessGate{{ConditionType: condType}},
-+			Conditions:     []corev1.PodCondition{{Type: corev1.ContainersReady, Status: corev1.ConditionTrue}},
-+		}
-+		if gateStatus != nil {
-+			pod.Conditions = append(pod.Conditions, corev1.PodCondition{Type: condType, Status: *gateStatus})
-+		}
-+		return backend.PodEndpoint{IP: "10.0.0.2", Port: 8080, Pod: pod}
-+	}
-+	gateFalse, gateTrue := corev1.ConditionFalse, corev1.ConditionTrue
-+	stuckEp := podWithGate(&gateFalse)
-+	readyTarget := TargetInfo{
-+		Target:       elbv2types.TargetDescription{Id: awssdk.String("10.0.0.1"), Port: awssdk.Int32(8080)},
-+		TargetHealth: &elbv2types.TargetHealth{State: elbv2types.TargetHealthStateEnumHealthy},
-+	}
-+
-+	type env struct {
-+		m        *defaultResourceManager
-+		tgb      *elbv2api.TargetGroupBinding
-+		resolver *fakePodEndpointResolver
-+		targets  *MockTargetsManager
-+		netMgr   *countingNetworkingManager
-+	}
-+	setup := func(t *testing.T, endpoints, excluded []backend.PodEndpoint, checkpointMatches bool) env {
-+		ctrl := gomock.NewController(t)
-+		k8sSchema := runtime.NewScheme()
-+		clientgoscheme.AddToScheme(k8sSchema)
-+		elbv2api.AddToScheme(k8sSchema)
-+		tgb := tgbTemplate.DeepCopy()
-+		if checkpointMatches {
-+			checkpoint, err := 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4981** (2026-11-30): fix: do not send client certificate identity filters on ALB listeners (@RoyLDD)
+- **PR #4976** (2026-11-24): test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (@zac-nixon)
+- **PR #4975** (2026-11-24): cut v3.7.0 release (@bobert-2)
 - **PR #4974** (2026-11-24): fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes (@shraddhabang)
 - **PR #4969** (2026-11-24): feat: Support NLB mutual authentication and client certificate identity filters (@bobert-2)
 - **PR #4965** (2026-11-19): fix: add readinessProbe to controller deployment in static manifest (@ManvithaP-hub)
-- **PR #4961** (2026-11-19): feat(helm): add certManager.privateKey and configurable root CA commonName (@eliasericsson)
-- **PR #4957** (2026-11-18): fix(ingress): don't block an IngressGroup while a member's namespace is terminating (@yash97)
-- **PR #4955** (2026-11-12): cut v3.6.3 release (@shraddhabang)
 
 ---
 
@@ -2526,55 +1876,37 @@ fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Re
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in endpoint_resolver.go
+## X. Empirical Invariant Guard in listener_manager.go
 
 **RULE**:
-When implementing operations in `pkg/backend/endpoint_resolver.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/deploy/elbv2/listener_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e9e646aa`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `239a2ee5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/backend/endpoint_resolver.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/deploy/elbv2/listener_manager.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// The second value is the containers-ready, non-terminating pods excluded because their node is not Ready.
-		addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error)
-func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, []PodEndpoint, error) {
-		return nil, nil, err
-		return nil, nil, err
-func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, []PodEndpoint, error) {
-	// unknownNonTerminating are the unknownPodEndpoints to report as excluded if fail-open does not include them.
-	var unknownNonTerminating []PodEndpoint
-	var notReadyNodePodEndpoints []PodEndpoint
-					return nil, nil, err
-				isTerminating := ep.Conditions.Terminating != nil && *ep.Conditions.Terminating
-					if !isTerminating {
-					if !isTerminating {
-						unknownNonTerminating = append(unknownNonTerminating, podEndpoint)
-					}
-				default:
-					if !isTerminating {
-						notReadyNodePodEndpoints = append(notReadyNodePodEndpoints, p
+		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
+// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
+// field on an ALB listener, even when the list is empty.
+func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
+	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		addressType discovery.AddressType) ([]PodEndpoint, error)
-func (r *defaultEndpointResolver) ResolvePodEndpoints(ctx context.Context, svcKey types.NamespacedName, port intstr.IntOrString, addressType discovery.AddressType) ([]PodEndpoint, error) {
-		return nil, err
-		return nil, err
-func (r *defaultEndpointResolver) resolvePodEndpointsWithEndpointsData(ctx context.Context, svcKey types.NamespacedName, svcPort corev1.ServicePort, endpointsDataList []EndpointsData) ([]PodEndpoint, error) {
-					return nil, err
-					if ep.Conditions.Terminating == nil || !*ep.Conditions.Terminating {
-	return podEndpoints, nil
+		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
+func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
+	if desiredDefaultMutualAuthentication == nil {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e9e646aa` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `239a2ee5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
