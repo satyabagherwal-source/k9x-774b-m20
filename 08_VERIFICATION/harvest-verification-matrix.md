@@ -14664,3 +14664,7 @@
 | `CYCLE-20261130-6RO0` | `2026-11-30T15:53:35.376Z` | `sentence-transformers/all-mpnet-base-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-mpnet-base-v2-learnings.md` | Yes (`8e9f84cb...`) |
 | `CYCLE-20261130-6XF0` | `2026-11-30T15:53:42.828Z` | `callstack/agent-device` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11390` | Yes (`435fea2f...`) |
 | `CYCLE-20261130-706V` | `2026-11-30T15:53:46.423Z` | `DNSControl/dnscontrol` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11391` | Yes (`3428ede5...`) |
+| `CYCLE-20261130-IN41` | `2026-11-30T16:02:49.345Z` | `BAAI/bge-reranker-v2-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-reranker-v2-m3-learnings.md` | Yes (`e12c3f97...`) |
+| `CYCLE-20261130-IZN3` | `2026-11-30T16:03:05.583Z` | `citusdata/citus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11392` | Yes (`d1ae528f...`) |
+| `CYCLE-20261130-J0DT` | `2026-11-30T16:03:06.545Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`a36a323a...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T16:03:41.870Z` | `nucleoidai-nucleoid` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-71D913C5` [Domain D] | Yes (`95803d5c...`) |

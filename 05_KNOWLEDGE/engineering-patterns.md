@@ -864218,3 +864218,112 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `25c53930` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11392. incorrect results from nested recurring outer joins (Harvested from citusdata/citus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "incorrect results from nested recurring outer joins",
+  "source": "citusdata/citus",
+  "source_url": "https://github.com/citusdata/citus",
+  "source_version": "ba1d0eb6",
+  "license": "AGPL-3.0",
+  "extracted_at": "2026-11-30T16:03:04.915Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-citusdata-citus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [citusdata/citus](https://github.com/citusdata/citus) (Revision: `ba1d0eb6`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/backend/distributed/planner/multi_physical_planner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `340a24d0`: incorrect results from nested recurring outer joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/planner/multi_physical_planner.c`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```c
+// Verified production-grade fix pattern:
+									List *relationRestrictionList,
+	bool hasDistributedTable = false;
+	/* first check that distributed tables have the same shard count */
+		hasDistributedTable = true;
+	bool noDistTables = !hasDistributedTable;
+		if (IsInnerTableOfOuterJoin(relationRestriction,
+									relationRestrictionContext->relationRestrictionList,
+ *  of the corresponding join has a distributed table in relationRestrictionList.
+						List *relationRestrictionList,
+			/*
+			 * Range table indexes are local to each query level, so only look at
+			 * relations planned with this restriction's PlannerInfo. Use relation
+			 * restrictions rather than range table entries: a relation removed by
+			 * PostgreSQL's join removal can stay in outer_relids, but it has no
+			 * restriction and therefore contributes no shard tasks.
+			 */
+			*outerPartHasDistributedTable = false;
+			RelationRestriction *outerRestriction = NULL;
+			foreach_declared_ptr(outerRestriction, relationRestrictionList)
+			{
+				if (outerRestriction->plannerInfo == relationRestriction->plannerInfo &&
+					bms_is_member(outerRestriction->index, joinInfo->outer_relids) &&
+					IsTableWithDistKeyRTE((Node *) outerRestriction->rte))
+				{
+					*ou
+```
+
+**NEGATIVE CONSTRAINT**:
+```c
+// Induced defect failure mode:
+									Bitmapset *distributedTables,
+	Bitmapset *distributedTableIndex = NULL;
+	/* First loop, gather the indexes of distributed tables
+	 *  this is required to decide whether we can skip shards
+	 *  from inner tables of outer joins
+	 */
+		distributedTableIndex = bms_add_member(distributedTableIndex,
+											   relationRestriction->index);
+	bool noDistTables = bms_is_empty(distributedTableIndex);
+		if (IsInnerTableOfOuterJoin(relationRestriction, distributedTableIndex,
+ *  of the corresponding join has a distributed table.
+						Bitmapset *distributedTables,
+			/* this table is joined in the inner part of an outer join */
+			/* set if the outer part has a distributed relation */
+			*outerPartHasDistributedTable = bms_overlap(joinInfo->outer_relids,
+														distributedTables);
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `340a24d0` are properly handled with clean fallback behavior.

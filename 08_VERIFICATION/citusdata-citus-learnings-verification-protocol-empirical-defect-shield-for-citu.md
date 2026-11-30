@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T14:42:04.903Z",
+  "timestamp": "2026-11-30T16:03:10.445Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-citusdata-citus-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [citusdata-citus-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T14:42:04.903Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T16:03:10.445Z`  
 > **Learning ID**: `LEARN-EVO-citusdata-citus-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source**: github ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
-> **Source Version**: `3a78aa0d`  
+> **Source Version**: `ba1d0eb6`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T14:41:57.683Z  
+> **Timestamp**: 2026-11-30T16:03:04.226Z  
 > **Learning ID**: `learn-github-citusdata-citus`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/citusdata-citus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/citusdata/citus](https://github.com/citusdata/citus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T14:41:57.677Z  
+> **Harvest Timestamp**: 2026-11-30T16:03:04.220Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed PostgreSQL as an extension
 - **Primary Language / Ecosystem**: C
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 12868 stars
+- **Stars / Engagement**: 12876 stars
 
 ---
 
@@ -2567,11 +2567,11 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8987** (2026-11-25): **Coordinator segfault: UPDATE ... SET col = array subscript on distributed/reference table (PG18, 14.3.0)**
+  *Symptoms*: Citus 14.3.0 on PostgreSQL 18.1 (x86_64, Debian packages).  An UPDATE whose SET value is a bare subscript fetch crashes the coordinator backend with SIGSEGV during planning (EXPLAIN alone crashes too); the postmaster then restarts all sessions.  Steps to reproduce (empty table is enough):  ```sql CREATE TABLE t (k int, v int); SELECT create_distributed_table('t', 'k'); UPDATE t SET v = (ARRAY[1])[1]; -- server closed the connection unexpectedly ```  Server log:  ``` LOG:  client backend (PID ...) was terminated by signal 11: Segmentation fault DETAIL:  Failed process was running: UPDATE t SET v = (ARRAY[1])[1]; LOG:  terminating any other active server processes ```  Also crashes: - `UPDATE t SET v = a[1] WHERE k = 1` (int[] column), `SET a = a[1:1]`, jsonb `SET j = j['x']` - router (fast path or not) and multi-shard; reference tables too - prepared statements with a parameter array, in every plan_cache_mode  Does not crash: - the subscript inside an expression: `SET v = a[1] + 0`, `coalesce(a[1], 0)` - inside a scalar subquery: `SET v = (SELECT (ARRAY[1])[1])` - subscript assignment `SET a[1] = 5`; subscripts in WHERE / SELECT / INSERT - citus local tables, plain tables, or a database without the citus extension  Backtrace:  ``` #0  get_rule_expr (...) at deparser/ruleutils_18.c:6114 #1  get_update_query_targetlist_def (...) at deparser/ruleutils_18.c:3948 #2  get_update_query_def (...) at deparser/ruleutils_18.c:3777 #3  get_query_def_extended (...) at deparser/ruleutils_18
+
 - **Issue #8959** (2026-11-16): **Segfault in AddPartitionKeyNotNullFilterToSelect: INSERT ... SELECT ... GROUP BY into a schema-sharded table with a now() default (PG18)**
   *Symptoms*: On PostgreSQL 18, an `INSERT ... SELECT ... GROUP BY` into a single-shard (schema-based sharding) table crashes the coordinator backend with signal 11 when the statement contains a stable function such as `now()`. A column default counts. The postmaster then terminates all other backends and goes through crash recovery.  **Versions** - PostgreSQL 18.4 - Citus 14.1.0, 14.2.0 and nightly (15.0-1, built 2026-10-26). All three crash. Tables created with `create_distributed_table(..., NULL)` crash the same way (checked on 14.2.0 and nightly). - Tested with the official `citusdata/citus` Docker images, both on a single node (coordinator holding shards) and on a coordinator plus one worker. - We first hit this in production on PostgreSQL 18.4 + Citus 14.1.0 (PGDG RHEL 8 packages, `citus_18-14.1.0-1PGDG.rhel8.10`). The kernel log showed:   ```   postgres[...]: segfault at 4 ip ... error 4 in citus.so   ```  **Reproduce (SQL)**  ```sql SET citus.enable_schema_based_sharding TO on; CREATE SCHEMA tenant; CREATE TABLE tenant.src (k text); CREATE TABLE tenant.dst (k text, created_at timestamptz DEFAULT now()); INSERT INTO tenant.src VALUES ('a'), ('a'), ('b');  INSERT INTO tenant.dst (k) SELECT k FROM tenant.src GROUP BY k; ```  ``` server closed the connection unexpectedly LOG:  client backend (PID 133) was terminated by signal 11: Segmentation fault DETAIL:  Failed process was running: INSERT INTO tenant.dst (k) SELECT k FROM tenant.src GROUP BY k; LOG:  terminating any other active ser
-
-- **Issue #8897** (2026-10-14): **getProcNo_compat() returns -1 for auxiliary procs on PG17+, causing out-of-bounds BackendData access**
-  *Symptoms*: ## Summary  On PG17+, `getProcNo_compat()` is defined as `a->vxid.procNumber` (`src/include/pg_version_compat.h:696`). That is **not** the PGPROC slot index for every proc:  - **Auxiliary processes** (checkpointer, bgwriter, walwriter, startup, ... and on PG18 the **io workers**) have `vxid.procNumber = INVALID_PROC_NUMBER` (-1). See `InitAuxiliaryProcess()` in PG17/PG18 `proc.c`. - **Prepared-transaction dummy procs** carry the *preparing backend's* number, or -1 after recovery (`MarkAsPreparingGuts()` in `twophase.c`).  On PG16, the equivalent `proc->pgprocno` was always the slot index, so this changed meaning when the compat macro was introduced.  ## Impact  `BuildLocalWaitGraph()` (`lock_graph.c:563`) iterates over every PGPROC with `pid != 0` and calls `GetBackendDataForProc()`, which indexes `backendManagementShmemData->backends[getProcNo_compat(proc)]`. For an aux proc that is `backends[-1]`. So on every distributed deadlock detection cycle, Citus:  - acquires/releases a "spinlock" on a byte that lies **before** the `backends[]` array (in the `BackendManagementShmemData` header / preceding shmem), and - copies garbage into a `BackendData`.  Today this is silent only because, with `sizeof(BackendData) == 56`, the stray byte happens to be zero, so it becomes a transient out-of-bounds write. Any change to `BackendData`'s size moves it. With an 88-byte struct (while working on #8888) it lands on a non-zero byte and the maintenance daemon PANICs:  ``` PANIC:  stuck spinlock
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2588,520 +2588,888 @@ ColumnarStorageGetReservedRowNumber(Relation rel, bool force)
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3a78aa0d` (2026-11-24)
-**Commit Message**: Add manual AddressSanitizer builds for PostgreSQL and Citus (#8972)
+### Incident Patch 1: `340a24d0` (2026-11-30)
+**Commit Message**: Fix incorrect results from nested recurring outer joins (#8842)
 
-<!-- copilot-assessment:v1 -->
-### Agent assessment
+DESCRIPTION: Fix incorrect empty results from nested recurring outer
+joins
 
-Self-reported assessment, not an independent review.
+Fixes #8838.
 
-Assessed revision: `f17c14006e97bb1cfec8f93153e296e601993f5b`
+## Root cause
 
-| Dimension | Assessment | Rationale |
-|---|---|---|
-| Change confidence | 6/10 | ↑ Final-head Build & Test (136 passed, 2
-skipped), packaging, and CodeQL passed.<br>↑ The larger-runner matrix
-passed 38 of 41 suite jobs, including shard 1 on PG17/18/19.<br>↓ Three
-intermittent output differences are unexplained and tracked in #8997,
-#8998 and #8999. A PG18 locking issue is not ruled out.<br>↓ No ASAN run
-on the final head yet; cold/warm and failure-injection acceptance are
-deferred until the workflow is on `main`. |
-<!-- /copilot-assessment -->
+`QueryPushdownSqlTaskList()` combined distributed range-table indexes
+from different query levels into one bitmap. `IsInnerTableOfOuterJoin()`
+could therefore mistake a nested reference table for an outer-level
+distributed table with the same index, skip every shard task, and
+incorrectly return no rows.
 
-DESCRIPTION: Adds manual AddressSanitizer builds for PostgreSQL and
-Citus
+## Changes
 
-Adds an opt-in GCC ASAN and UBSan bool mode to `setup_cassert_pg`,
-preserving default cassert and assert-off callers. The manual-only ASAN
-workflow retains all 41 cassert coverage jobs on PG17/18/19: regular
-suite groups, six arbitrary-config shards per major, three PostgreSQL
-upgrade pairs with/without columnar, and normal/mixed ol
+- Resolve each outer-side relation in its owning
+`PlannerInfo->simple_rte_array`, using the existing distributed-table
+predicate.
+- Replace the cross-query index bitmap with a boolean where only the
+presence of distributed tables is needed.
+- Cover nested RIGHT JOINs with the same and distinct outer distributed
+tables, plus the equivalent LEFT JOIN, including duplicate and unmatched
+rows.
 
-**File**: `.github/actions/setup_cassert_pg/action.yml` (modified, +101/-4)
+The CTE reuse, `NOT IN`, and `LIMIT 0` in the original generator query
+are incidental; the reduced reproducer only needs a nested recurring
+outer join.
+
+## Validation
+
+- Exact saved CI query 239 and fixture: distributed and local PostgreSQL
+both return `count=4, avg=0` after the fix (PostgreSQL 17.11).
+- Original gene
+
+**File**: `src/backend/distributed/planner/multi_physical_planner.c` (modified, +28/-16)
 ```diff
-@@ -13,17 +13,45 @@ inputs:
-       The arm64 nightly passes false so a green run unambiguously means "arm works".
-     required: false
-     default: "true"
-+  sanitizer:
-+    description: "Optional sanitizer: none (default) or address-bool (GCC ASAN and UBSan bool check)."
-+    required: false
-+    default: "none"
-+  cold_cache:
-+    description: "Build without downloading a cached prefix, for cold-cache measurements."
-+    required: false
-+    default: "false"
- outputs:
-   pgenv_bindir:
-     description: "bindir of the freshly built cassert PG (version-specific pgenv prefix)"
-     value: ${{ steps.build_citus.outputs.bindir }}
- runs:
-   using: composite
-   steps:
-+    - name: Validate sanitizer selection
-+      shell: bash
-+      env:
-+        SANITIZER: ${{ inputs.sanitizer }}
-+      run: |
-+        set -euo pipefail
-+        case "$SANITIZER" in
-+          none) ;;
-+          address-bool)
-+            ASAN_DIR="${ASAN_DIR:-$RUNNER_TEMP/asan}"
-+            [[ "$ASAN_DIR" = /* ]]
-+            mkdir -p "$ASAN_DIR/reports"
-+            echo "ASAN_DIR=$ASAN_DIR" >> "$GITHUB_ENV"
-+            echo "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1:log_path=$ASAN_DIR/reports/asan" >> "$GITHUB_ENV"
-+            echo "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1" >> "$GITHUB_ENV" ;;
-+          *) echo "::error::Unsupported sanitizer: $SANITIZER"; exit 1 ;;
-+        esac
-+
-     - name: Install build dependencies
-+      id: dependencies
-       shell: bash
-       run: |
-         set -euo pipefail
-+        echo "os=$(. /etc/os-release; echo "$ID-$VERSION_ID")" >> "$GITHUB_OUTPUT"
-         sudo apt-get update
-         sudo apt-get install -y --no-install-recommends \
-           bison flex gcc make perl pkg-config \
-@@ -34,6 +62,7 @@ runs:
-           locales
-         # da_DK locale required by columnar collation tests
-         sudo locale-gen da_DK.UTF-8
-+        locale -a | grep -Fx 'da_DK.utf8'
+@@ -178,7 +178,7 @@ static uint32 HashPartitionCount(void);
+ static Job * BuildJobTreeTaskList(Job *jobTree,
+ 								  PlannerRestrictionContext *plannerRestrictionContext);
+ static bool IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
+-									Bitmapset *distributedTables,
++									List *relationRestrictionList,
+ 									bool *outerPartHasDistributedTable);
+ static void ErrorIfUnsupportedShardDistribution(Query *query);
+ static Task * QueryPushdownTaskCreate(Query *originalQuery, int shardIndex,
+@@ -2278,7 +2278,7 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
+ 	int minShardOffset = INT_MAX;
+ 	int prevShardCount = 0;
+ 	Bitmapset *taskRequiredForShardIndex = NULL;
+-	Bitmapset *distributedTableIndex = NULL;
++	bool hasDistributedTable = false;
  
-     - name: Restore pgenv (cassert PG) cache
-       id: cache
-@@ -44,10 +73,11 @@ runs:
-         # runner.arch keeps amd64 and arm64 prefixes from sharing binaries (runner.os is
-         # "Linux" for both); inputs.cassert keeps assert-on/off builds in separate entries
-         # (the assert-off edit is applied to the copied config, so it doesn't move hashFiles).
--        key: pgenv-cassert-${{ runner.os }}-${{ runner.arch }}-cassert${{ inputs.cassert }}-${{ inputs.pg_full }}-${{ hashFiles('.devcontainer/pgenv/config/default.conf') }}
-+        key: pgenv-cassert-${{ steps.dependencies.outputs.os }}-${{ runner.arch }}-cassert${{ inputs.cassert }}-${{ inputs.sanitizer }}-${{ inputs.pg_full }}-${{ hashFiles('.devcontainer/pgenv/config/default.conf', '.github/actions/setup_cassert_pg/action.yml') }}
-+        lookup-only: ${{ inputs.cold_cache == 'true' }}
+ 	/* error if shards are not co-partitioned */
+ 	ErrorIfUnsupportedShardDistribution(query);
+@@ -2295,10 +2295,7 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
+ 	RelationRestriction *relationRestriction = NULL;
+ 	List *prunedShardList = NULL;
  
-     - name: Build cassert PostgreSQL (USE_VALGRIND dropped)
--      if: steps.cache.outputs.cache-hit != 'true'
-+      if: inputs.cold_cache == 'true' || steps.cache.outputs.cache-hit != 'true'
-       shell: bash
-       run: |
-         set -euo pipefail
-@@ -61,6 +91,11 @@ runs:
-         cp .devcontainer/pgenv/config/default.conf "$HOME/.pgenv/config/default.conf"
-         sed -i "s|'CFLAGS=[^']*'|'CFLAGS=-Og -g3 -fno-omit-frame-pointer'|" \
-           "$HOME/.pgenv/config/default.conf"
-+        if [ "${{ inputs.sanitizer }}" = "address-bool" ]; then
-+          export CC=gcc
-+          sed -i "s|'CFLAGS=[^']*'|'CFLAGS=-O1 -g3 -fno-omit-frame-pointer -fsanitize=address,bool -fno-sanitize-recover=bool -fsanitize-address-use-after-scope' 'LDFLAGS=-fsanitize=address,bool' 'CC=gcc'|" \
-+            "$HOME/.pgenv/config/default.conf"
-+        fi
-         # Assert-off build (arm64 nightly): drop --enable-cassert so a green run is a clean
-         # pass/fail signal rather than the "expected red" cassert nightly.
-         if [ "${{ inputs.cassert }}" != "true" ]; then
-@@ -69,7 +104,23 @@ runs:
-         echo "----- effective pgenv default.conf -----"
-         cat "$HOME/.pgenv/config/default.conf"
-         export PATH="$HOME/.pgenv/bin:$PATH"
--        MAKEFLAGS="-j $(nproc)" pgenv build "${{ inputs.pg_full }}"
-+        if [ "${{ inputs.sanitizer }}" = "address-bool" ]; then
-+          # PG19 needs C11, but its typeof_unqual spelling must also work in Citus's GNU99.
-+          export pgac_cv_c_typeof_unqual=no
-+          for keyword in typeof_unqual __typeof_unqual__; do
-+            if printf 'int main(void) { void *p = 0; %s(p) q = p; return q != p; }\n' "$keyword" |
-+                gcc -std=gnu99 -Werror -x c -c -o /dev/null - \
-+                  2>> "$ASAN_DIR/typeof-unqual-probe.txt"; then
-+              export pgac_cv_c_typeof_unqual="$keyword"
-+              break
-+            fi
-+          done
-+          echo "pgac_cv_c_typeof_unqual=$pgac_cv_c_typeof_unqual" >> "$ASAN_DIR/typeof-unqual-probe.txt"
-+          /usr/bin/time -v -o "$ASAN_DIR/pg-${{ inputs.pg_full }}-build.time" \
-+            env MAKEFLAGS="-j $(nproc)" pgenv build "${{ inputs.pg_full }}"
-+        e
+-	/* First loop, gather the indexes of distributed tables
+-	 *  this is required to decide whether we can skip shards
+-	 *  from inner tables of outer joins
+-	 */
++	/* first check that distributed tables have the same shard count */
+ 	foreach_declared_ptr(relationRestriction,
+ 						 relationRestrictionContext->relationRestrictionList)
+ 	{
+@@ -2321,14 +2318,13 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
+ 		}
+ 		prevShardCount = cacheEntry->shardIntervalArrayLength;
+ 
+-		distributedTableIndex = bms_add_member(distributedTableIndex,
+-											   relationRestriction->index);
++		hasDistributedTable = true;
+ 	}
+ 
+ 	/* In the second loop, populate taskRequiredForShardIndex */
+ 	bool updateQualsForOuterJoin = false;
+ 	bool outerPartHasDistributedTable = false;
+-	bool noDistTables = bms_is_empty(distributedTableIndex);
++	bool noDistTables = !hasDistributedTable;
+ 	bool hasRefOrSchemaShardedTable = false;
+ 	forboth_ptr(prunedShardList, prunedRelationShardList,
+ 				relationRestriction, relationRestrictionContext->relationRestrictionList)
+@@ -2383,7 +2379,8 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
+ 		 * the table is part of the non-outer side of the join and the outer side has a
+ 		 * distributed table.
+ 		 */
+-		if (IsInnerTableOfOuterJoin(relationRestriction, distributedTableIndex,
++		if (IsInnerTableOfOuterJoin(relationRestriction,
++									relationRestrictionContext->relationRestrictionList,
+ 									&outerPartHasDistributedTable))
+ 		{
+ 			if (outerPartHasDistributedTable)
+@@ -2487,11 +2484,11 @@ QueryPushdownSqlTaskList(Query *query, uint64 jobId,
+  *   b) on the inner part of said join
+  *
+  *  The function also sets outerPartHasDistributedTable if the outer part
+- *  of the corresponding join has a distributed table.
++ *  of the corresponding join has a distributed table in relationRestrictionList.
+  */
+ static bool
+ IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
+-						Bitmapset *distributedTables,
++						List *relationRestrictionList,
+ 						bool *outerPartHasDistributedTable)
+ {
+ 	RestrictInfo *joinInfo = NULL;
+@@ -2512,10 +2509,25 @@ IsInnerTableOfOuterJoin(RelationRestriction *relationRestriction,
+ 									   joinInfo->outer_relids);
+ 		if (!isInOuter)
+ 		{
+-			/* this table is joined in the inner part of an outer join */
+-			/* set if the outer part has a distributed relation */
+-			*outerPartHasDistributedTable = bms_overlap(joinInfo->outer_relids,
+-														distributedTables);
++			/*
++			 * Range table indexes are local to each query level, so only look at
++			 * relations planned with this restriction's PlannerInfo. Use relation
++			 * restrictions rather than range table entries: a relation removed by
++			 * PostgreSQL's join removal can stay in outer_relids, but it has no
++			 * restriction and therefore contributes no shard tasks.
++			 */
++			*outerPartHasDistributedTable = false;
++			RelationRestriction *outerRestriction = NULL;
++			foreach_declared_ptr(outerRestriction, relationRestrictionList)
++			{
++				if (outerRestriction->plannerInfo == relationRestriction->plannerInfo &&
++					bms_is_member(outerRestriction->index, joinInfo->outer_relids) &&
++					IsTableWithDistKeyRTE((Node *) outerRestriction->rte))
++				{
++					*outerPartHasDistributedTable = true;
++					break;
++				}
++			}
+ 
+ 			/* this is an inner table of an outer join  */
+ 			return true;
 ```
 
-**File**: `.github/workflows/asan.yml` (added, +435/-0)
+**File**: `src/test/regress/expected/recurring_join_pushdown.out` (modified, +50/-0)
 ```diff
-@@ -0,0 +1,435 @@
-+name: ASAN
-+run-name: ASAN (${{ github.ref_name }})
-+
-+on:
-+  workflow_dispatch:
-+    inputs:
-+      cold_cache:
-+        description: "Build every PostgreSQL prefix cold (do not download caches)"
-+        type: boolean
-+        default: false
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: ${{ github.workflow }}-${{ github.ref }}
-+  cancel-in-progress: false
-+
-+env:
-+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
-+
-+jobs:
-+  params:
-+    name: Initialize parameters
-+    runs-on: ubuntu-24.04
-+    outputs:
-+      matrix: ${{ steps.matrix.outputs.matrix }}
-+      citus_old_version: v14.0.1
-+    steps:
-+      - name: Set up parameters
-+        id: matrix
-+        shell: bash
-+        run: |
-+          python3 - <<'PY'
-+          import json
-+          import os
-+
-+          # Keep pins and coverage aligned with nightly_cassert.yml.
-+          versions = {"17": "17.11", "18": "18.6", "19": "19rc1"}
-+          jobs = []
-+          for major, full in versions.items():
-+              for group in ("regress", "isolation", "columnar", "failure", "tap", "generator"):
-+                  jobs.append(dict(name=f"PG{major} - {group}", full=full,
-+                                   group=group, timeout=180))
-+              for shard in range(6):
-+                  jobs.append(dict(name=f"PG{major} - arbitrary-configs-{shard}",
-+                                   full=full, group="arbitrary-configs",
-+                                   shard=shard, timeout=240))
-+          for old, new in (("17", "18"), ("18", "19"), ("17", "19")):
-+              jobs.append(dict(name=f"PG{old}-PG{new} - pg-upgrade",
-+                               old_full=versions[old], full=versions[new],
-+                               group="pg-upgrade", timeout=180))
-+          for major in ("17", "18"):
-+              jobs.append(dict(name=f"PG{major} - citus-upgrade", full=versions[major],
-+                               group="citus-upgrade", timeout=180))
-+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
-+              print("matrix=" + json.dumps(jobs), file=output)
-+          PY
-+
-+  test:
-+    needs: params
-+    name: ASAN ${{ matrix.name }}
-+    runs-on: ${{ fromJSON(matrix.group == 'arbitrary-configs' && matrix.shard == 1 && toJSON(vars.ASAN_SHARD1_RUNNER) || '"ubuntu-24.04"') }}
-+    timeout-minutes: ${{ matrix.timeout }}
-+    strategy:
-+      fail-fast: false
-+      max-parallel: 2
-+      matrix:
-+        include: ${{ fromJson(needs.params.outputs.matrix) }}
-+    env:
-+      citus_old_version: ${{ needs.params.outputs.citus_old_version }}
-+    steps:
-+      - uses: actions/checkout@v5
-+      - name: Initialize ASAN evidence
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          ASAN_DIR="$RUNNER_TEMP/asan"
-+          mkdir -p "$ASAN_DIR/reports" "$ASAN_DIR/canary"
-+          echo "ASAN_DIR=$ASAN_DIR" >> "$GITHUB_ENV"
-+          echo "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1:log_path=$ASAN_DIR/reports/asan" >> "$GITHUB_ENV"
-+          git rev-parse HEAD > "$ASAN_DIR/citus-revision.txt"
-+          date -u +%FT%TZ > "$ASAN_DIR/start.txt"
-+      - uses: ./.github/actions/setup_cassert_pg
-+        if: matrix.group == 'pg-upgrade'
-+        with:
-+          pg_full: ${{ matrix.old_full }}
-+          sanitizer: address-bool
-+          cold_cache: ${{ inputs.cold_cache }}
-+      - uses: ./.github/actions/setup_cassert_pg
-+        with:
-+          pg_full: ${{ matrix.full }}
-+          sanitizer: address-bool
-+          cold_cache: ${{ inputs.cold_cache }}
-+      - name: Verify runtime and symbolized error reporting
-+        shell: bash
-+        run: |
-+          set -euo pipefail
-+          runtime="$("$CC" -print-file-name=libasan.so)"
-+          test -f "$runtime"
-+          echo "ASAN_RUNTIME=$runtime" >> "$GITHUB_ENV"
-+          readlink -f "$runtime" > "$ASAN_DIR/runtime.txt"
-+          # Do not preload JavaScript Actions, pipenv installation, or compiler processes.
-+          cat > "$ASAN_DIR/canary/canary.c" <<'C'
-+          #include <stdlib.h>
-+          int main(int argc, char **argv)
-+          {
-+              volatile char *p = malloc(1);
-+              p[argc] = 1;
-+              free((void *) p);
-+              return 0;
-+          }
-+          C
-+          "$CC" $CFLAGS "$ASAN_DIR/canary/canary.c" $LDFLAGS -o "$ASAN_DIR/canary/canary"
-+          ulimit -c 0
-+          status=0
-+          ASAN_OPTIONS="detect_leaks=0:abort_on_error=1:symbolize=1:log_path=$ASAN_DIR/canary/asan" \
-+            "$ASAN_DIR/canary/canary" > "$ASAN_DIR/canary/output.txt" 2>&1 || status=$?
-+          test "$status" -ne 0
-+          grep -E 'ERROR: AddressSanitizer: heap-buffer-overflow' "$ASAN_DIR"/canary/asan.*
-+          grep -E 'canary.c:[0-9]+' "$ASAN_DIR"/canary/asan.*
-+          cat > "$ASAN_DIR/canary/bool-canary.c" <<'C'
-+          int main(void)
-+          {
-+              unsigned char raw = 2;
-+              volatile _Bool *value = (volatile _Bool *) &raw;
-+       
-```
-
-**File**: `ci/README.md` (modified, +83/-0)
-```diff
-@@ -11,6 +11,89 @@ make reindent
+@@ -980,4 +980,54 @@ DEBUG:  Creating router plan
+ (1 row)
  
- See the sections below for details on what a specific failing script means.
- 
-+## Manual AddressSanitizer builds
-+
-+The `ASAN` workflow (`.github/workflows/asan.yml`) is manual-only. After the
-+workflow is available on GitHub, select **Actions > ASAN > Run workflow** and
-+choose the ref to test, or use `gh workflow run asan.yml --ref <ref>`.
-+Dispatch requires separate authorization; it is not triggered by pushes or PRs.
-+It publishes no packages or images and is not a required PR or release gate.
-+Select `cold_cache=true` for a fully cold run: every job builds PostgreSQL even
-+if another job has already populated the shared cache. Successful cold jobs
-+still save caches. Use the default `false` for the subsequent warm run of the
-+same revision, and confirm every prefix reports a cache hit in its artifacts.
-+
-+Coverage matches `nightly_cassert.yml`: PG17/18/19 each run regress, isolation,
-+columnar, failure, TAP, generator, and all six arbitrary-config shards. Shard 1
-+runs one config at a time on the runner configured by the `ASAN_SHARD1_RUNNER`
-+repository or organization variable; other shards run two configs at a time on
-+Ubuntu 24.04. Set the variable to a larger runner with enough memory, such as
-+`ubuntu-24.04-8core`, before dispatch. PostgreSQL upgrades cover 17->18,
-+18->19, and 17->19, each with and without columnar. PG17/18 also run normal
-+and mixed old-Citus upgrades from v14.0.1. The single matrix contains 41 suite
-+jobs, limits concurrency to two, and does not cancel other shards on failure.
-+`ASAN result` requires every selected job to succeed, including instrumentation
-+and diagnostic checks.
-+
-+Jobs use Ubuntu 24.04. Python suites explicitly provision Python 3.12 to match
-+the regression Pipfile. Setup verifies the Danish UTF-8 OS locale; a fresh-cluster
-+preflight also requires `initdb` to import the native `da_DK` catalog alias used
-+by the collation tests.
-+
-+`setup_cassert_pg` opts into GCC ASAN and the UBSan bool check with
-+`sanitizer: address-bool`; its default `none` preserves ordinary cassert and
-+arm64 assert-off builds. PostgreSQL and both current/old Citus libraries use
-+`-O1 -g3 -fno-omit-frame-pointer -fsanitize=address,bool
-+-fno-sanitize-recover=bool -fsanitize-address-use-after-scope` and link with
-+`-fsanitize=address,bool`. Other UBSan checks are not enabled. Sanitizer caches
-+are separate and include the action/config hash and Ubuntu version. The PG19
-+`typeof_unqual` probe uses Citus's GNU C99 mode and supplies that result to
-+PostgreSQL's configure, so its installed headers do not advertise a C23-only
-+spelling to a C99 consumer. PostgreSQL itself retains its required C11-or-newer
-+build mode. Cold builds and cache hits verify the selected prefix, PostgreSQL
-+flags, and ASAN runtime linkage of PostgreSQL, libpq, and both Citus libraries.
-+They require libubsan linkage only when a binary references its invalid-value
-+handler. Old upgrade tarballs are built locally with the same compiler/flags
-+and verified before the upgrade harness reuses them. UBSan output is captured
-+from each suite's combined test output and fails the job if a diagnostic was
-+printed, even when a test harness otherwise hides a backend failure.
-+
-+For local reproduction, build in an isolated Linux checkout with the same flags
-+and assertions. Set `ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1:log_path=<absolute-report-directory>/asan`
-+before running instrumented programs; keep that directory outside harness cleanup
-+paths. Set `UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1` to halt on
-+invalid-boolean reports and print a symbolized stack trace. UBSan diagnostics
-+are captured from test output rather than a runtime log file. This is
-+address-error and invalid-boolean coverage, not LeakSanitizer or full UBSan
-+coverage.
-+Python/libpq launchers need the matching GCC runtime first: apply
-+`LD_PRELOAD="$(gcc -print-file-name=libasan.so)"` only to the native test command
-+process tree, never globally to JavaScript Actions or tool installation.
-+Do not disable runtime-order checks. A deliberate heap-overflow canary must exit
-+nonzero with a symbolized report; its expected reports are separate from suite
-+reports. No suppressions, suite skips, or expected-red exceptions are used.
-+
-+Each `asan-PG...` artifact contains compiler/runtime and revision identities,
-+configure flags, cache-hit evidence, verification markers, build timings, test
-+timings, and ASAN reports. `logs-PG...` artifacts retain native logs and diffs.
-+Any nonempty suite ASAN report fails the job even if the harness returns zero;
-+native command failures and missing mandatory verification also fail it.
-+Cleanup and uploads run on failure/cancellation when the runner can execute them.
-+Hard termination or job timeout can prevent final evidence upload.
-+
-+Compare complete cold-cache and warm-cache runs of the same revision before
-+choosing nightly cadence or mandatory release policy. `/usr/bi
-```
-
-**File**: `src/test/regress/bin/diff` (modified, +24/-1)
-```diff
-@@ -36,7 +36,10 @@ fi
- 
- if test -z "${VANILLATEST:-}"
- then
--	touch "$file1"  # when adding a new test the expected file does not exist
-+	if [[ ! -e "$file1" ]]
-+	then
-+		touch "$file1"  # when adding a new test the expected file does not exist
-+	fi
- 	normalize_file="$BASEDIR/normalize.sed"
- 	# when running tests on an existing cluster some changes need to be done on
- 	# normalize.sed file. So a new file is used.
-@@ -46,6 +49,26 @@ then
- 	fi
- 	sed -Ef "$normalize_file" < "$file1" > "$file1.modified"
- 	sed -Ef "$normalize_file" < "$file2" > "$file2.modified"
-+	if [[ "$test" == "seclabel" ]]
-+	then
-+		# Node activation emits these independent metadata commands in heap-scan order.
-+		python3 - "$file1.modified" "$file2.modified" <<'PY' || exit $?
-+import pathlib
-+import re
-+import sys
-+
-+header = "SELECT 1 FROM citus_add_node('localhost', :worker_2_port);\n"
-+pair = r"NOTICE:  issuing [^\n]*\nDETAIL:  [^\n]*\n"
-+block = re.compile(f"({re.escape(header)})((?:{pair})+)")
-+for name in sys.argv[1:]:
-+    path = pathlib.Path(name)
-+    text = path.read_text()
-+    text = block.sub(lambda m: m[1] + "".join(sorted(re.findall(pair, m[2]))), text)
-+    path.write_text(text)
-+PY
-+		"$DIFF" -w $args "$file1.modified" "$file2.modified"
-+		exit $?
-+	fi
- 	"$DIFF" -w $args "$file1.modified" "$file2.modified" | LC_CTYPE=C.UTF-8 diff-filter "$BASEDIR/normalize.sed"
- 	exit ${PIPESTATUS[0]}
- else
-```
-
-**File**: `src/test/regress/bin/test_diff` (modified, +51/-0)
-```diff
-@@ -36,3 +36,54 @@ function test_case()
- 
- test_case "same"
- test_case "different"
-+
-+tmpdir=$(mktemp -d)
-+mkdir "$tmpdir/expected" "$tmpdir/results"
-+cleanup()
-+{
-+	rm -f \
-+		"$tmpdir/expected/seclabel.out" \
-+		"$tmpdir/expected/seclabel.out.modified" \
-+		"$tmpdir/results/seclabel.out" \
-+		"$tmpdir/results/seclabel.out.modified" \
-+		"$tmpdir/expected/source.c" \
-+		"$tmpdir/expected/source.c.modified" \
-+		"$tmpdir/results/source.c" \
-+		"$tmpdir/results/source.c.modified"
-+	rmdir "$tmpdir/expected" "$tmpdir/results" "$tmpdir"
-+}
-+trap cleanup EXIT
-+
-+printf '%s\n' \
-+	"SELECT 1 FROM citus_add_node('localhost', :worker_2_port);" \
-+	"NOTICE:  issuing command a" "DETAIL:  on server localhost:57637 connectionId: 1" \
-+	"NOTICE:  issuing command b" "DETAIL:  on server localhost:57638 connectionId: 2" \
-+	"result" > "$tmpdir/expected/seclabel.out"
-+printf '%s\n' \
-+	"SELECT 1 FROM citus_add_node('localhost', :worker_2_port);" \
-+	"NOTICE:  issuing command b" "DETAIL:  on server localhost:57638 connectionId: 2" \
-+	"NOTICE:  issuing command a" "DETAIL:  on server localhost:57637 connectionId: 1" \
-+	"result" > "$tmpdir/results/seclabel.out"
-+if ! diff -u "$tmpdir/expected/seclabel.out" "$tmpdir/results/seclabel.out"; then
-+	exit 1
-+fi
-+
-+sed -i 's/command b/command changed/' "$tmpdir/results/seclabel.out"
-+if diff -u "$tmpdir/expected/seclabel.out" "$tmpdir/results/seclabel.out" > /dev/null; then
-+	echo "seclabel comparison accepted a changed command" >&2
-+	exit 1
-+fi
-+
-+cp "$tmpdir/expected/seclabel.out" "$tmpdir/results/seclabel.out"
-+sed -i '/NOTICE:  issuing command b/{N;d;}' "$tmpdir/results/seclabel.out"
-+if diff -u "$tmpdir/expected/seclabel.out" "$tmpdir/results/seclabel.out" > /dev/null; then
-+	echo "seclabel comparison accepted a missing command" >&2
-+	exit 1
-+fi
-+
-+printf '%s\n' 'int source;' > "$tmpdir/expected/source.c"
-+cp "$tmpdir/expected/source.c" "$tmpdir/results/source.c"
-+touch -t 200001010000 "$tmpdir/expected/source.c"
-+source_mtime=$(stat -c %Y "$tmpdir/expected/source.c")
-+diff "$tmpdir/expected/source.c" "$tmpdir/results/source.c" > /dev/null
-+test "$source_mtime" = "$(stat -c %Y "$tmpdir/expected/source.c")"
-```
-
-**File**: `src/test/regress/expected/background_rebalance_parallel.out` (modified, +11/-10)
-```diff
-@@ -178,16 +178,17 @@ WHERE S.logicalrelid = P.logicalrelid ORDER BY S.shardid ASC;
-  85674023 |        50052
- (24 rows)
- 
--SELECT D.task_id,
--       (SELECT T.command FROM pg_dist_background_task T WHERE T.task_id = D.task_id),
--       D.depends_on,
--       (SELECT T.command FROM pg_dist_background_task T WHERE T.task_id = D.depends_on)
--FROM pg_dist_background_task_depend D  WHERE job_id = 17777 ORDER BY D.task_id, D.depends_on ASC;
-- task_id |                               command                               | depends_on |                               command
-----------------------------------------------------------------------
--    1001 | SELECT pg_catalog.citus_move_shard_placement(85674000,50,53,'auto') |       1000 | SELECT pg_catalog.citus_move_shard_placement(85674001,51,52,'auto')
--    1003 | SELECT pg_catalog.citus_move_shard_placement(85674008,50,53,'auto') |       1002 | SELECT pg_catalog.citus_move_shard_placement(85674009,51,52,'auto')
--    1005 | SELECT pg_catalog.citus_move_shard_placement(85674016,50,53,'auto') |       1004 | SELECT pg_catalog.citus_move_shard_placement(85674017,51,52,'auto')
-+SELECT T.command AS task_command, DT.command AS depends_on_command
-+FROM pg_dist_background_task_depend D
-+LEFT JOIN pg_dist_background_task T ON T.task_id = D.task_id
-+LEFT JOIN pg_dist_background_task DT ON DT.task_id = D.depends_on
-+WHERE D.job_id = 17777
-+ORDER BY T.command, DT.command;
-+                            task_command                             |                         depends_on_command
+ SET client_min_messages TO ERROR;
++-- Query-local range table indexes must not make the reference side of the
++-- nested outer join look distributed, causing every shard task to be skipped.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d1 USING (a);
++ count | count
 +---------------------------------------------------------------------
-+ SELECT pg_catalog.citus_move_shard_placement(85674000,50,53,'auto') | SELECT pg_catalog.citus_move_shard_placement(85674001,51,52,'auto')
-+ SELECT pg_catalog.citus_move_shard_placement(85674008,50,53,'auto') | SELECT pg_catalog.citus_move_shard_placement(85674009,51,52,'auto')
-+ SELECT pg_catalog.citus_move_shard_placement(85674016,50,53,'auto') | SELECT pg_catalog.citus_move_shard_placement(85674017,51,52,'auto')
- (3 rows)
- 
- -- Check that if there is a reference table that needs to be synched to a node,
++    57 |    54
++(1 row)
++
++-- A different distributed table at the outer query level has the same issue.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d2 USING (a);
++ count | count
++---------------------------------------------------------------------
++    57 |    54
++(1 row)
++
++-- The equivalent LEFT JOIN spelling must return the same duplicate and NULL rows.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM r1 LEFT JOIN d1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d2 USING (a);
++ count | count
++---------------------------------------------------------------------
++    57 |    54
++(1 row)
++
++-- PostgreSQL removes the join to d4_unique, but d4_unique stays on the outer
++-- side of the d2 join. A removed relation contributes no shard tasks, so it must
++-- not cause d2's shards to be skipped. Disable router planning so that this
++-- single-shard query uses the pushdown planner.
++CREATE TABLE d4_unique(a int PRIMARY KEY);
++SELECT create_distributed_table('d4_unique', 'a', colocate_with => 'd1');
++ create_distributed_table
++---------------------------------------------------------------------
++
++(1 row)
++
++INSERT INTO d4_unique VALUES (1), (2), (3);
++SET citus.enable_router_execution TO off;
++SELECT count(*), count(d2.a)
++FROM (SELECT r1.a FROM r1 LEFT JOIN d4_unique ON r1.a = d4_unique.a) s
++LEFT JOIN d2 ON s.a = d2.a AND d2.a = 1;
++ count | count
++---------------------------------------------------------------------
++    15 |     9
++(1 row)
++
++RESET citus.enable_router_execution;
+ DROP SCHEMA recurring_join_pushdown CASCADE;
 ```
 
-**File**: `src/test/regress/expected/metadata_sync_batching_edge_cases.out` (modified, +1/-1)
+**File**: `src/test/regress/sql/recurring_join_pushdown.sql` (modified, +30/-0)
 ```diff
-@@ -499,7 +499,7 @@ SELECT logicalrelid::regclass,
-         WHERE s.logicalrelid = p.logicalrelid) AS placements
- FROM pg_dist_partition p
- WHERE logicalrelid::regclass::text LIKE 'msbe\_no\_active\_placements.%'
--ORDER BY 1;
-+ORDER BY logicalrelid::regclass::text;
-               logicalrelid               | shards | placements
- ---------------------------------------------------------------------
-  msbe_no_active_placements.dist_table    |      0 |          0
+@@ -139,4 +139,34 @@ ORDER BY sq.a
+ LIMIT 1;
+ 
+ SET client_min_messages TO ERROR;
++
++-- Query-local range table indexes must not make the reference side of the
++-- nested outer join look distributed, causing every shard task to be skipped.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d1 USING (a);
++
++-- A different distributed table at the outer query level has the same issue.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM d1 RIGHT JOIN r1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d2 USING (a);
++
++-- The equivalent LEFT JOIN spelling must return the same duplicate and NULL rows.
++SELECT count(*), count(s.a)
++FROM (SELECT d1.a FROM r1 LEFT JOIN d1 USING (a) ORDER BY d1.a) s
++LEFT JOIN d2 USING (a);
++
++-- PostgreSQL removes the join to d4_unique, but d4_unique stays on the outer
++-- side of the d2 join. A removed relation contributes no shard tasks, so it must
++-- not cause d2's shards to be skipped. Disable router planning so that this
++-- single-shard query uses the pushdown planner.
++CREATE TABLE d4_unique(a int PRIMARY KEY);
++SELECT create_distributed_table('d4_unique', 'a', colocate_with => 'd1');
++INSERT INTO d4_unique VALUES (1), (2), (3);
++SET citus.enable_router_execution TO off;
++SELECT count(*), count(d2.a)
++FROM (SELECT r1.a FROM r1 LEFT JOIN d4_unique ON r1.a = d4_unique.a) s
++LEFT JOIN d2 ON s.a = d2.a AND d2.a = 1;
++RESET citus.enable_router_execution;
++
+ DROP SCHEMA recurring_join_pushdown CASCADE;
 ```
 
-**File**: `src/test/regress/expected/stat_counters.out` (modified, +2/-1)
+---
+
+### Incident Patch 2: `87d9ce4a` (2026-11-30)
+**Commit Message**: Fix inconsistent metadata connection validation (#8964)
+
+DESCRIPTION: Fixes spurious "cannot have multiple metadata connections"
+errors
+
+## Summary
+
+`REQUIRE_METADATA_CONNECTION` kept a `useForMetadataOperations` flag on
+a cached
+connection for its whole lifetime, and checked uniqueness only when
+promoting a
+cached connection, not when opening a new one. A connection that was
+flagged in
+an earlier transaction and later marked to close (for example after a
+`citus.node_conninfo` reload) was skipped during selection but still
+counted by
+that check. A distributed SELECT followed by CREATE VIEW then failed
+with
+`cannot have multiple metadata connections`, while the same CREATE VIEW
+without
+the SELECT succeeded. The failed promotion also left the flag behind.
+
+This replaces the flag with a per-transaction binding: each connection
+hash
+entry records the connection used for metadata operations in the current
+transaction. The binding is cleared when that connection is closed and
+at
+transaction end.
+
+- The first metadata request binds the connection it gets (the first
+available
+  one, as before). Later metadata requests in the transaction use it.
+- If the bound connection is not available an
+
+**File**: `src/backend/distributed/README.md` (modified, +2/-2)
 ```diff
-@@ -353,7 +353,8 @@ SELECT * FROM stat_counters.dist_table WHERE a = 1;
- (0 rows)
+@@ -2110,11 +2110,11 @@ When a Citus operation needs a connection to a worker node (hostname, port, user
+ - Pick any connection (default), open a new one if none exists
+ - Force a new connection (FORCE_NEW_CONNECTION), even if connections already exist
+ - Pick a connection outside of a transaction (OUTSIDE_TRANSACTION), or open a new one if none exists
+-- Pick the connection used for metadata syncing (REQUIRE_METADATA_CONNECTION), or open a new one if none exists and mark it for metadata syncing
++- Pick the connection used for metadata operations in the current transaction (REQUIRE_METADATA_CONNECTION), or pick or open one and use it for metadata operations until the transaction ends
  
- -- first one establishes a connection, the second one reuses it
--SELECT connection_reused = 1 FROM citus_stat_counters WHERE name = current_database();
-+-- other backends can also reuse connections while this test runs
-+SELECT connection_reused >= 1 FROM citus_stat_counters WHERE name = current_database();
-  ?column?
- ---------------------------------------------------------------------
-  t
+ In addition, the caller can claim a connection exclusively, in which case it will not be returned until it is unclaimed (or transaction end). For instance, the adaptive executor claims connections it uses exclusively. When it calls `StartNodeUserDatabaseConnection` again, it will always get a new connection that it can use to parallelize the query.
+ 
+-It is important that global commands like creating a type, or a function, or changing Citus metadata, all use the same connection. Otherwise, we might end up creating a type over one connection, and a function that depends on it over another. The use of the REQUIRE_METADATA_CONNECTION flag prevents this.
++It is important that global commands like creating a type, or a function, or changing Citus metadata, all use the same connection. Otherwise, we might end up creating a type over one connection, and a function that depends on it over another. The use of the REQUIRE_METADATA_CONNECTION flag prevents this. If the metadata connection of the transaction is not available after a remote transaction was started over it, for instance because it is claimed, the request errors out rather than using another connection. If no remote transaction was started over it, for instance because it failed to connect, another connection is used instead. OUTSIDE_TRANSACTION requests do not return that connection.
+ 
+ The FORCE_NEW_CONNECTION and OUTSIDE_TRANSACTION flags can BOTH be used to execute (and commit) commands outside of the current transaction. Many usages of the older FORCE_NEW_CONNECTION flag could perhaps be replaced by OUTSIDE_TRANSACTION. A benefit of FORCE_NEW_CONNECTION is that it can provide a more intuitive way to parallelize commands than claiming connections exclusively. For instance, the `run_command_on_shards` uses FORCE_NEW_CONNECTION for this purpose.
+ 
+```
+
+**File**: `src/backend/distributed/connection/connection_management.c` (modified, +65/-72)
+```diff
+@@ -59,8 +59,8 @@ static uint32 ConnectionHashHash(const void *key, Size keysize);
+ static int ConnectionHashCompare(const void *a, const void *b, Size keysize);
+ static void StartConnectionEstablishment(MultiConnection *connectionn,
+ 										 ConnectionHashKey *key);
+-static MultiConnection * FindAvailableConnection(dlist_head *connections, uint32 flags);
+-static void ErrorIfMultipleMetadataConnectionExists(dlist_head *connections);
++static MultiConnection * FindAvailableConnection(ConnectionHashEntry *entry,
++												 uint32 flags);
+ static void FreeConnParamsHashEntryFields(ConnParamsHashEntry *entry);
+ static void AfterXactHostConnectionHandling(ConnectionHashEntry *entry, bool isCommit);
+ static bool ShouldShutdownConnection(MultiConnection *connection, const int
+@@ -337,6 +337,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
+ 		 * So initialize entry->connections list here.
+ 		 */
+ 		entry->isValid = false;
++		entry->metadataConnection = NULL;
+ 		entry->connections = MemoryContextAlloc(ConnectionContext,
+ 												sizeof(dlist_head));
+ 		dlist_init(entry->connections);
+@@ -353,7 +354,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
+ 	if (!(flags & FORCE_NEW_CONNECTION))
+ 	{
+ 		/* check connection cache for a connection that's not already in use */
+-		MultiConnection *connection = FindAvailableConnection(entry->connections, flags);
++		MultiConnection *connection = FindAvailableConnection(entry, flags);
+ 		if (connection)
+ 		{
+ 			/*
+@@ -368,6 +369,11 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
+ 				IncrementStatCounterForMyDb(STAT_CONNECTION_REUSED);
+ 			}
+ 
++			if (flags & REQUIRE_METADATA_CONNECTION)
++			{
++				entry->metadataConnection = connection;
++			}
++
+ 			return connection;
+ 		}
+ 	}
+@@ -446,7 +452,7 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
+ 
+ 	if ((flags & REQUIRE_METADATA_CONNECTION))
+ 	{
+-		connection->useForMetadataOperations = true;
++		entry->metadataConnection = connection;
+ 	}
+ 
+ 	/* fully initialized the connection, record it */
+@@ -457,22 +463,34 @@ StartNodeUserDatabaseConnection(uint32 flags, const char *hostname, int32 port,
+ 
+ 
+ /*
+- * FindAvailableConnection searches the given list of connections for one that
+- * is not claimed exclusively.
++ * FindAvailableConnection searches the given hash entry's connections for one
++ * that is not claimed exclusively.
++ *
++ * Metadata requests must use the connection that metadata operations already
++ * used in the current transaction, if any. If it is not available, they use
++ * another one if no remote transaction was started over it, and error out
++ * otherwise.
+  *
+  * If no connection is available, FindAvailableConnection returns NULL.
+  */
+ static MultiConnection *
+-FindAvailableConnection(dlist_head *connections, uint32 flags)
++FindAvailableConnection(ConnectionHashEntry *entry, uint32 flags)
+ {
+-	List *metadataConnectionCandidateList = NIL;
++	MultiConnection *metadataConnection = entry->metadataConnection;
++	bool requireMetadataConnection = (flags & REQUIRE_METADATA_CONNECTION) &&
++									 metadataConnection != NULL;
+ 
+ 	dlist_iter iter;
+-	dlist_foreach(iter, connections)
++	dlist_foreach(iter, entry->connections)
+ 	{
+ 		MultiConnection *connection =
+ 			dlist_container(MultiConnection, connectionNode, iter.cur);
+ 
++		if (requireMetadataConnection && connection != metadataConnection)
++		{
++			continue;
++		}
++
+ 		if (flags & OUTSIDE_TRANSACTION)
+ 		{
+ 			/* don't return connections that are used in transactions */
+@@ -481,6 +499,16 @@ FindAvailableConnection(dlist_head *connections, uint32 flags)
+ 			{
+ 				continue;
+ 			}
++
++			/*
++			 * Nor the metadata connection of this transaction, as the caller
++			 * might claim it or run a separate transaction over it.
++			 */
++			if (connection == metadataConnection &&
++				!(flags & REQUIRE_METADATA_CONNECTION))
++			{
++				continue;
++			}
+ 		}
+ 
+ 		/* don't return claimed connections */
+@@ -515,80 +543,37 @@ FindAvailableConnection(dlist_head *connections, uint32 flags)
+ 			continue;
+ 		}
+ 
+-		if ((flags & REQUIRE_METADATA_CONNECTION) &&
+-			!connection->useForMetadataOperations)
+-		{
+-			/*
+-			 * The caller requested a metadata connection, and this is not the
+-			 * metadata connection. Still, this is a candidate for becoming a
+-			 * metadata connection.
+-			 */
+-			metadataConnectionCandidateList =
+-				lappend(metadataConnectionCandidateList, connection);
+-			continue;
+-		}
+-
+ 		return connection;
+ 	}
+ 
+-	if ((flags & REQUIRE_METADATA_CONNECTION) &&
+-		list_length(metadataConnectionCandidateList) > 0)
++	if (requireMetadataConnection)
+ 	{
+-		/*
+-		 * Caller asked a metadata connection, and we couldn't find a connection
+-		 * that has already been used for metadata operations.
+-		 *
+-		 * So, we pick the first connection as the metadata connection.
+-		 */
+-		MultiConnection *metadataConnection =
+-			linitial(metadataConnectionCand
+```
+
+**File**: `src/backend/distributed/metadata/metadata_sync.c` (modified, +5/-1)
+```diff
+@@ -4830,7 +4830,11 @@ EstablishAndSetMetadataSyncBareConnections(MetadataSyncContext *context)
+ {
+ 	Assert(MetadataSyncTransMode == METADATA_SYNC_NON_TRANSACTIONAL);
+ 
+-	int connectionFlags = REQUIRE_METADATA_CONNECTION;
++	/*
++	 * Bare commands commit immediately, so use connections outside of the
++	 * transaction. Marking them to close also keeps others from using them.
++	 */
++	int connectionFlags = OUTSIDE_TRANSACTION;
+ 
+ 	/* establish bare connections to activated worker nodes */
+ 	List *bareConnectionList = NIL;
+```
+
+**File**: `src/backend/distributed/test/connection_management.c` (added, +145/-0)
+```diff
+@@ -0,0 +1,145 @@
++/*-------------------------------------------------------------------------
++ *
++ * connection_management.c
++ *   Regression tests for the metadata connection of a transaction.
++ *
++ * Copyright (c) Citus Data, Inc.
++ *
++ *-------------------------------------------------------------------------
++ */
++
++#include "postgres.h"
++
++#include "fmgr.h"
++
++#include "utils/builtins.h"
++#include "utils/memutils.h"
++
++#include "distributed/connection_management.h"
++#include "distributed/remote_transaction.h"
++#include "distributed/transaction_management.h"
++
++
++PG_FUNCTION_INFO_V1(test_metadata_connection_selection);
++PG_FUNCTION_INFO_V1(test_metadata_connection_id);
++
++static void ExpectMetadataConnectionError(const char *hostname, int32 port,
++										  uint32 flags);
++
++
++/*
++ * ExpectMetadataConnectionError errors out unless a metadata request with the
++ * given flags errors out because the metadata connection is not available.
++ */
++static void
++ExpectMetadataConnectionError(const char *hostname, int32 port, uint32 flags)
++{
++	MemoryContext savedContext = CurrentMemoryContext;
++	volatile bool failed = false;
++
++	PG_TRY();
++	{
++		GetNodeConnection(flags | REQUIRE_METADATA_CONNECTION, hostname, port);
++	}
++	PG_CATCH();
++	{
++		MemoryContextSwitchTo(savedContext);
++		ErrorData *error = CopyErrorData();
++		if (error->sqlerrcode != ERRCODE_OBJECT_IN_USE)
++		{
++			PG_RE_THROW();
++		}
++
++		FlushErrorState();
++		FreeErrorData(error);
++		failed = true;
++	}
++	PG_END_TRY();
++
++	if (!failed)
++	{
++		elog(ERROR, "an unavailable metadata connection was replaced");
++	}
++}
++
++
++/*
++ * test_metadata_connection_selection checks that metadata requests use a single
++ * connection in a transaction. If it is not available, they use another one if
++ * no remote transaction was started over it, and error out otherwise.
++ */
++Datum
++test_metadata_connection_selection(PG_FUNCTION_ARGS)
++{
++	char *hostname = text_to_cstring(PG_GETARG_TEXT_PP(0));
++	int32 port = PG_GETARG_INT32(1);
++
++	MultiConnection *connection = GetNodeConnection(0, hostname, port);
++	ClaimConnectionExclusively(connection);
++	MultiConnection *metadataConnection =
++		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port);
++	UnclaimConnection(connection);
++
++	/* metadata requests keep using it, other requests keep the list order */
++	if (metadataConnection == connection ||
++		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) !=
++		metadataConnection ||
++		GetNodeConnection(0, hostname, port) != connection)
++	{
++		elog(ERROR, "the metadata connection was not kept for the transaction");
++	}
++
++	CloseConnection(connection);
++	connection = GetNodeConnection(OUTSIDE_TRANSACTION, hostname, port);
++	if (connection == metadataConnection)
++	{
++		elog(ERROR, "an outside transaction request got the metadata connection");
++	}
++	CloseConnection(connection);
++
++	/* a connection lost before its remote transaction started is replaced */
++	ShutdownConnection(metadataConnection);
++	connection = GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port);
++	if (connection == metadataConnection ||
++		GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) != connection)
++	{
++		elog(ERROR, "the lost metadata connection was not replaced");
++	}
++	metadataConnection = connection;
++
++	/* a connection marked for closing is kept during its remote transaction */
++	UseCoordinatedTransaction();
++	RemoteTransactionBeginIfNecessary(metadataConnection);
++	ForceConnectionCloseAtTransactionEnd(metadataConnection);
++	if (GetNodeConnection(REQUIRE_METADATA_CONNECTION, hostname, port) !=
++		metadataConnection)
++	{
++		elog(ERROR, "the metadata connection was replaced during its transaction");
++	}
++
++	/* during its remote transaction, metadata requests error out if unavailable */
++	ClaimConnectionExclusively(metadataConnection);
++	ExpectMetadataConnectionError(hostname, port, 0);
++	UnclaimConnection(metadataConnection);
++	ExpectMetadataConnectionError(hostname, port, OUTSIDE_TRANSACTION);
++
++	PG_RETURN_VOID();
++}
++
++
++/*
++ * test_metadata_connection_id returns the ID of the connection returned for a
++ * metadata request, or for a request outside of the transaction.
++ */
++Datum
++test_metadata_connection_id(PG_FUNCTION_ARGS)
++{
++	char *hostname = text_to_cstring(PG_GETARG_TEXT_PP(0));
++	int32 port = PG_GETARG_INT32(1);
++	uint32 flags = PG_GETARG_BOOL(2) ? OUTSIDE_TRANSACTION :
++				   REQUIRE_METADATA_CONNECTION;
++
++	MultiConnection *connection = GetNodeConnection(flags, hostname, port);
++
++	PG_RETURN_INT64(connection->connectionId);
++}
+```
+
+**File**: `src/include/distributed/connection_management.h` (modified, +9/-8)
+```diff
+@@ -90,7 +90,8 @@ enum MultiConnectionMode
+ 	 * and execute a command over this connection. For this reason, the callers
+ 	 * should also mark the connection exclusive by using
+ 	 * ClaimConnectionExclusively() to keep using the same connection outside of
+-	 * transactions for multiple commands.
++	 * transactions for multiple commands. Such requests do not return the
++	 * metadata connection of the current transaction.
+ 	 */
+ 	OUTSIDE_TRANSACTION = 1 << 4,
+ 
+@@ -100,7 +101,10 @@ enum MultiConnectionMode
+ 	 * metadata includes the distributed table on the workers) can be modified
+ 	 * accross multiple connections.
+ 	 *
+-	 * With this flag, we guarantee that there is a single metadata connection.
++	 * With this flag, we guarantee that metadata operations in a transaction use
++	 * a single connection: the first request binds a connection until the
++	 * transaction ends. If it is not available, later requests error out once a
++	 * remote transaction was started over it, and bind another one before that.
+ 	 * But note that this connection can be used for any other operation.
+ 	 * In other words, this connection is not exclusively reserved for metadata
+ 	 * operations.
+@@ -199,12 +203,6 @@ typedef struct MultiConnection
+ 	/* is the replication origin session has already been setup for this connection. */
+ 	bool isReplicationOriginSessionSetup;
+ 
+-	/*
+-	 * Should be used to access/modify metadata. See REQUIRE_METADATA_CONNECTION for
+-	 * the details.
+-	 */
+-	bool useForMetadataOperations;
+-
+ 	/* time connection establishment was started, for timeout and executor stats */
+ 	instr_time connectionEstablishmentStart;
+ 	instr_time connectionEstablishmentEnd;
+@@ -263,6 +261,9 @@ typedef struct ConnectionHashEntry
+ 	ConnectionHashKey key;
+ 	dlist_head *connections;
+ 
++	/* connection for metadata operations in the current transaction, if any */
++	MultiConnection *metadataConnection;
++
+ 	/* connections list is valid or not */
+ 	bool isValid;
+ } ConnectionHashEntry;
+```
+
+**File**: `src/test/regress/expected/connection_selection.out` (added, +53/-0)
+```diff
+@@ -0,0 +1,53 @@
++CREATE SCHEMA connection_selection;
++SET search_path TO connection_selection;
++CREATE FUNCTION test_metadata_connection_selection(text, integer)
++RETURNS void
++LANGUAGE C STRICT
++AS 'citus', $$test_metadata_connection_selection$$;
++SELECT test_metadata_connection_selection('localhost', :worker_1_port);
++ test_metadata_connection_selection
++---------------------------------------------------------------------
++
++(1 row)
++
++-- run the checks again in a new transaction
++SELECT test_metadata_connection_selection('localhost', :worker_1_port);
++ test_metadata_connection_selection
++---------------------------------------------------------------------
++
++(1 row)
++
++CREATE FUNCTION test_metadata_connection_id(text, integer, outside_transaction boolean)
++RETURNS bigint
++LANGUAGE C STRICT
++AS 'citus', $$test_metadata_connection_id$$;
++SELECT test_metadata_connection_id('localhost', :worker_1_port, false) AS metadata_id \gset
++-- after commit, the same connection can be used outside of a transaction, as
++-- the next transaction does not inherit the metadata connection
++SELECT test_metadata_connection_id('localhost', :worker_1_port, true) = :metadata_id AS reused;
++ reused
++---------------------------------------------------------------------
++ t
++(1 row)
++
++BEGIN;
++SELECT test_metadata_connection_id('localhost', :worker_1_port, false) AS metadata_id \gset
++SAVEPOINT s1;
++SELECT test_metadata_connection_id('localhost', :worker_1_port, true) <> :metadata_id AS not_shared;
++ not_shared
++---------------------------------------------------------------------
++ t
++(1 row)
++
++ROLLBACK TO SAVEPOINT s1;
++-- rolling back to a savepoint keeps the metadata connection
++SELECT test_metadata_connection_id('localhost', :worker_1_port, false) = :metadata_id AS kept;
++ kept
++---------------------------------------------------------------------
++ t
++(1 row)
++
++COMMIT;
++DROP FUNCTION test_metadata_connection_id(text, integer, boolean);
++DROP FUNCTION test_metadata_connection_selection(text, integer);
++DROP SCHEMA connection_selection;
+```
+
+**File**: `src/test/regress/expected/failure_mx_metadata_sync.out` (modified, +74/-0)
+```diff
+@@ -227,6 +227,80 @@ SELECT start_metadata_sync_to_node('localhost', :worker_2_proxy_port);
+ 
+ (1 row)
+ 
++-- background metadata sync still syncs other nodes while connections to a node
++-- time out
++CREATE FUNCTION trigger_metadata_sync()
++    RETURNS void
++    LANGUAGE C STRICT
++    AS 'citus';
++ALTER SYSTEM SET citus.node_connection_timeout TO 1000;
++SELECT pg_reload_conf();
++ pg_reload_conf
++---------------------------------------------------------------------
++ t
++(1 row)
++
++SELECT citus.mitmproxy('conn.connect_delay(2000)');
++ mitmproxy
++---------------------------------------------------------------------
++
++(1 row)
++
++UPDATE pg_dist_node SET metadatasynced = false WHERE hasmetadata AND groupid <> 0;
++SELECT trigger_metadata_sync();
++ trigger_metadata_sync
++---------------------------------------------------------------------
++
++(1 row)
++
++DO $$
++BEGIN
++    FOR i IN 1..60 LOOP
++        EXIT WHEN EXISTS (SELECT 1 FROM pg_dist_node
++                          WHERE hasmetadata AND groupid <> 0 AND metadatasynced);
++        PERFORM pg_sleep(0.5);
++    END LOOP;
++END;
++$$;
++SELECT nodeport = :worker_2_proxy_port AS proxied, metadatasynced
++FROM pg_dist_node WHERE hasmetadata AND groupid <> 0 ORDER BY nodeport;
++ proxied | metadatasynced
++---------------------------------------------------------------------
++ t       | f
++ f       | t
++(2 rows)
++
++SELECT citus.mitmproxy('conn.allow()');
++ mitmproxy
++---------------------------------------------------------------------
++
++(1 row)
++
++ALTER SYSTEM RESET citus.node_connection_timeout;
++SELECT pg_reload_conf();
++ pg_reload_conf
++---------------------------------------------------------------------
++ t
++(1 row)
++
++DO $$
++BEGIN
++    FOR i IN 1..60 LOOP
++        EXIT WHEN NOT EXISTS (SELECT 1 FROM pg_dist_node
++                              WHERE hasmetadata AND NOT metadatasynced);
++        PERFORM pg_sleep(0.5);
++    END LOOP;
++END;
++$$;
++SELECT nodeport = :worker_2_proxy_port AS proxied, metadatasynced
++FROM pg_dist_node WHERE hasmetadata AND groupid <> 0 ORDER BY nodeport;
++ proxied | metadatasynced
++---------------------------------------------------------------------
++ t       | t
++ f       | t
++(2 rows)
++
++DROP FUNCTION trigger_metadata_sync();
+ SET SEARCH_PATH = mx_metadata_sync;
+ DROP TABLE t1;
+ DROP TABLE t2;
+```
+
+**File**: `src/test/regress/expected/node_conninfo_reload.out` (modified, +69/-0)
+```diff
+@@ -613,5 +613,74 @@ select pg_sleep(0.1); -- wait for config reload to apply
+ 
+ (1 row)
+ 
++-- A retired metadata connection must not block promotion of an ordinary connection.
++CREATE VIEW metadata_warm AS SELECT a FROM test;
++ALTER SYSTEM SET citus.node_conninfo = 'sslmode=allow';
++BEGIN;
++SELECT pg_reload_conf();
++ pg_reload_conf
++---------------------------------------------------------------------
++ t
++(1 row)
++
++SELECT pg_sleep(0.1);
++ pg_sleep
++---------------------------------------------------------------------
++
++(1 row)
++
++SHOW citus.node_conninfo;
++ citus.node_conninfo
++---------------------------------------------------------------------
++ sslmode=allow
++(1 row)
++
++SELECT count(*) FROM test WHERE a = 0;
++ count
++---------------------------------------------------------------------
++     0
++(1 row)
++
++SAVEPOINT metadata_retry;
++CREATE VIEW metadata_after_select AS SELECT a FROM test;
++ROLLBACK TO metadata_retry;
++CREATE VIEW metadata_after_select AS SELECT a FROM test;
++COMMIT;
++SELECT count(*) FROM metadata_after_select;
++ count
++---------------------------------------------------------------------
++     0
++(1 row)
++
++-- Without an intervening SELECT, allocating a replacement must work as well.
++ALTER SYSTEM RESET citus.node_conninfo;
++BEGIN;
++SELECT pg_reload_conf();
++ pg_reload_conf
++---------------------------------------------------------------------
++ t
++(1 row)
++
++SELECT pg_sleep(0.1);
++ pg_sleep
++---------------------------------------------------------------------
++
++(1 row)
++
++SHOW citus.node_conninfo;
++ citus.node_conninfo
++---------------------------------------------------------------------
++ sslmode=require
++(1 row)
++
++CREATE VIEW metadata_without_select AS SELECT a FROM test;
++COMMIT;
++SELECT count(*) FROM metadata_without_select;
++ count
++---------------------------------------------------------------------
++     0
++(1 row)
++
++DROP VIEW metadata_warm, metadata_after_select, metadata_without_select;
+ DROP SCHEMA node_conninfo_reload CASCADE;
+ NOTICE:  drop cascades to table test
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8989** (closed): Enforce object ownership for more citus-internal UDFs (Backport #8587 to release-13.2.2) (@ihalatci)
-- **PR #8988** (closed): Enforce object ownership for more citus-internal UDFs (Backport #8587 to release-13.3) (@ihalatci)
-- **PR #8983** (2026-11-23): Restrict citus_use_authinfo subscription option to superusers (@eaydingol)
-- **PR #8979** (2026-11-18): Pin GitHub Actions Ubuntu runners to 24.04 (@ihalatci)
-- **PR #8978** (closed): [14.0] Support PostgreSQL 16.16 / 17.12 / 18.7 by restoring removed outer-join relations (@eaydingol)
-- **PR #8972** (2026-11-24): Add manual AddressSanitizer build workflow (@ihalatci)
+- **PR #9037** (2026-11-29): [14.x] Preserve the 13.6 time_partitions upgrade ladder (@ihalatci)
+- **PR #9035** (2026-11-29): [13.x] Guard time_partitions against adverse join orders (#8843) (@ihalatci)
+- **PR #9031** (2026-11-27): [12.1] Fix non-Var GROUP BY expression decomposition in distributed agg (backport #8527) (@colm-mchugh)
+- **PR #9030** (2026-11-27): [14.0] Only cancel the distributed transaction that was found deadlocked (Backport #8790) (@colm-mchugh)
+- **PR #9029** (2026-11-27): [13.2] Fix non-Var GROUP BY expression decomposition in distributed aggregat… (Backport #8527) (@colm-mchugh)
+- **PR #9028** (2026-11-27): [14.0] Fix non-Var GROUP BY expression decomposition in distributed aggregat… (Backport #8527) (@colm-mchugh)
 
 ---
 
@@ -3121,62 +3489,70 @@ upgrade pairs with/without columnar, and normal/mixed ol
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add manual AddressSanitizer builds for PostgreSQL and Citus
+## X. incorrect results from nested recurring outer joins
 
 **RULE**:
-When implementing operations in `.github/actions/setup_cassert_pg/action.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/backend/distributed/planner/multi_physical_planner.c`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in citusdata/citus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3a78aa0d`: Add manual AddressSanitizer builds for PostgreSQL and Citus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `340a24d0`: incorrect results from nested recurring outer joins. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/setup_cassert_pg/action.yml`.
+Subsystems managing C data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/backend/distributed/planner/multi_physical_planner.c`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c
 // Verified production-grade fix pattern:
-  sanitizer:
-    description: "Optional sanitizer: none (default) or address-bool (GCC ASAN and UBSan bool check)."
-    required: false
-    default: "none"
-  cold_cache:
-    description: "Build without downloading a cached prefix, for cold-cache measurements."
-    required: false
-    default: "false"
-    - name: Validate sanitizer selection
-      shell: bash
-      env:
-        SANITIZER: ${{ inputs.sanitizer }}
-      run: |
-        set -euo pipefail
-        case "$SANITIZER" in
-          none) ;;
-          address-bool)
-            ASAN_DIR="${ASAN_DIR:-$RUNNER_TEMP/asan}"
-            [[ "$ASAN_DIR" = /* ]]
-            mkdir -p "$ASAN_DIR/reports"
-            echo "ASAN_DIR=$ASAN_DIR" >> "$GITHUB_ENV"
-            echo "ASAN_OPTIONS=detect_leaks=0:abort_on_error=1:symbolize=1:log_path=$ASAN_DIR/reports/asan" >> "$GITHUB_ENV"
-            echo "UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1" >> "$GITHUB_ENV" ;;
-          *) echo "::error::Unsupported sanitizer: $SANITIZER"; exit 1 ;;
-        esac
-
-      id: dependencies
-        echo "os=$(. /etc/os-release; echo "$ID-$VERSION_ID")" >> "$GITHUB_OUTPUT"
-        locale -a | grep -Fx 'da_DK.utf8'
-        key: pgenv-cassert-${{ steps.dep
+									List *relationRestrictionList,
+	bool hasDistributedTable = false;
+	/* first check that distributed tables have the same shard count */
+		hasDistributedTable = true;
+	bool noDistTables = !hasDistributedTable;
+		if (IsInnerTableOfOuterJoin(relationRestriction,
+									relationRestrictionContext->relationRestrictionList,
+ *  of the corresponding join has a distributed table in relationRestrictionList.
+						List *relationRestrictionList,
+			/*
+			 * Range table indexes are local to each query level, so only look at
+			 * relations planned with this restriction's PlannerInfo. Use relation
+			 * restrictions rather than range table entries: a relation removed by
+			 * PostgreSQL's join removal can stay in outer_relids, but it has no
+			 * restriction and therefore contributes no shard tasks.
+			 */
+			*outerPartHasDistributedTable = false;
+			RelationRestriction *outerRestriction = NULL;
+			foreach_declared_ptr(outerRestriction, relationRestrictionList)
+			{
+				if (outerRestriction->plannerInfo == relationRestriction->plannerInfo &&
+					bms_is_member(outerRestriction->index, joinInfo->outer_relids) &&
+					IsTableWithDistKeyRTE((Node *) outerRestriction->rte))
+				{
+					*ou
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c
 // Induced defect failure mode:
-        key: pgenv-cassert-${{ runner.os }}-${{ runner.arch }}-cassert${{ inputs.cassert }}-${{ inputs.pg_full }}-${{ hashFiles('.devcontainer/pgenv/config/default.conf') }}
-      if: steps.cache.outputs.cache-hit != 'true'
-        MAKEFLAGS="-j $(nproc)" pgenv build "${{ inputs.pg_full }}"
+									Bitmapset *distributedTables,
+	Bitmapset *distributedTableIndex = NULL;
+	/* First loop, gather the indexes of distributed tables
+	 *  this is required to decide whether we can skip shards
+	 *  from inner tables of outer joins
+	 */
+		distributedTableIndex = bms_add_member(distributedTableIndex,
+											   relationRestriction->index);
+	bool noDistTables = bms_is_empty(distributedTableIndex);
+		if (IsInnerTableOfOuterJoin(relationRestriction, distributedTableIndex,
+ *  of the corresponding join has a distributed table.
+						Bitmapset *distributedTables,
+			/* this table is joined in the inner part of an outer join */
+			/* set if the outer part has a distributed relation */
+			*outerPartHasDistributedTable = bms_overlap(joinInfo->outer_relids,
+														distributedTables);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3a78aa0d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `340a24d0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

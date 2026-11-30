@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T15:53:46.436Z",
+  "last_updated": "2026-11-30T16:03:06.560Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1475,14 +1475,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "content_hash": "81286dbd2a7205c7a9472c1ca28c541ab4ec2791f99a0e1d26cf49bd82192341",
-      "verified_at": "2026-11-26T23:24:01.163Z",
+      "content_hash": "e12c3f97865f2875bc04e7d0bd3bd4355670b33c5acab81085190f85f7c0a383",
+      "verified_at": "2026-11-30T16:02:49.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T23:24:01.163Z"
+      "last_updated": "2026-11-30T16:02:49.359Z"
     },
     "jonatasgrosman/wav2vec2-large-xlsr-53-japanese": {
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a2d50a0c9e1d7b7cd7d2d3b8463f9905b2fb3fba1e4951a9254cae48c8b19ddb",
-      "verified_at": "2026-11-30T15:19:02.956Z",
+      "content_hash": "a36a323a107afc8e08a0a13a223ed4dcf52c7edf28126c38f18858ee9da146f9",
+      "verified_at": "2026-11-30T16:03:06.560Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:19:02.956Z"
+      "last_updated": "2026-11-30T16:03:06.560Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -7881,14 +7881,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-citusdata-citus",
-      "content_hash": "8525134da6b568210328966dbe7188ca085cb7c7da3a334f6b8a27bf5b3d1007",
-      "verified_at": "2026-11-26T10:41:05.687Z",
+      "content_hash": "d1ae528fcaec19192ddd0152ca713e61a21d626110da38987abd8274dad8396a",
+      "verified_at": "2026-11-30T16:03:05.597Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T10:41:05.687Z"
+      "last_updated": "2026-11-30T16:03:05.597Z"
     },
     "reshaped-ui/reshaped": {
       "repository": "reshaped-ui/reshaped",

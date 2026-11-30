@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "972a0bbc",
+  "source_version": "23cac451",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T14:40:48.481Z",
+  "timestamp": "2026-11-30T16:03:06.817Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `972a0bbc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T14:40:48.481Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `23cac451`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T16:03:06.817Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:40:47.588Z  
+> **Harvest Timestamp**: 2026-11-30T16:03:05.815Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,13 +1723,14 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `972a0bbc` (2026-11-30)
+### Incident Patch 1: `23cac451` (2026-11-30)
 **Commit Message**: Resume NUC 173 Atomic Compiled Program Batches
 
-Claim the lowest-numbered stale allocated Draft in continuous mode.
-Allocation: c94fc0d656da049bf36c6d326fcc3cd231f62c52.
-Previous claim: 3d1308b1b510c83d68b65bbc131e576c50b5e6b3; idle for 25.53 hours.
-Preserve Runtime features/new_feature and the atomic compiled-program batch request. Pin this pushed empty claim for fresh isolated preparation and independent evaluation. No outcome or source changes.
+Resume the allocated NUC after its r1 integration was blocked by accepted NUC 178.
+Allocation: c94fc0d656da049bf36c6d326fcc3cd231f62c52. Own prior claim: 972a0bbca7f2119e018b4101816ca4f9be4fe07b.
+Accepted revision now ab1c43f997265f11935f69f70e2f1d2defd1d93d includes ab1c43f9 NUC 178 Interpolated Lists and Objects as JSON, which changed runtime and executable corpus. Keep its changes intact.
+The r1 frozen candidate and evaluation stay isolated with no integration or outcome. Pin this empty claim for a fresh r2 baseline, worktree, proposer, Rust pass and independent evaluator; preserve the same continuous Runtime features/new_feature request.
+This records no source change, NUC outcome or version change.
 
 Co-authored-by: Copilot <[REDACTED_EMAIL]>
 

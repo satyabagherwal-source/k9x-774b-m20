@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T15:53:52.892Z",
-  "total_records": 3014,
+  "last_updated": "2026-11-30T16:03:42.635Z",
+  "total_records": 3016,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1092,
+      "total": 1093,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1174,7 +1174,8 @@
         "DOM-D-3A05DB2D",
         "DOM-D-D07C6E5F",
         "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-dnscontrol-dnscontrol-learnings-core-invariants",
+        "DOM-D-71D913C5"
       ]
     },
     "E": {
@@ -1322,7 +1323,7 @@
       ]
     },
     "G": {
-      "total": 511,
+      "total": 512,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1834,7 +1835,8 @@
         "domain_intelligence-architecture-intelligence-spree-spree-core-invariants",
         "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-goss-org-goss-core-invariants",
-        "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants"
       ]
     },
     "H": {
@@ -16093,8 +16095,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "f88e25068adc41011c940d5b6db909970a16c3fec5f6553f352fda82810bddd4",
-      "created_at": "2026-11-30T14:40:48.482Z"
+      "content_hash": "db909c6c139990a0719ba782f6189877ec7759ee8132fb14621fad10f4e3f5a5",
+      "created_at": "2026-11-30T16:03:06.819Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -16543,8 +16545,8 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-learnings-architecture-intelligence-nucleoidai-nucleoid-lear.md",
       "repository": "nucleoidai-nucleoid-learnings",
-      "content_hash": "840596710e7f57264d8da9bb7f7c4f59656ffb5364839bddad8e576371be69da",
-      "created_at": "2026-11-30T14:41:22.312Z"
+      "content_hash": "ecaf872f6783d238911698b223cba35238c29917a8c96978b10d19ee1163faef",
+      "created_at": "2026-11-30T16:03:42.635Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8b-core-invariants",
@@ -27895,8 +27897,8 @@
       "title": "Architecture Intelligence: citusdata/citus Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-architecture-intelligence-citusdata-citus-core-invariants.md",
       "repository": "citusdata/citus",
-      "content_hash": "376a53dc1d5de2217008b359ed75190c37efcfddad19f904b3b5eb2b152bdf43",
-      "created_at": "2026-11-26T10:41:06.295Z"
+      "content_hash": "55137f7ca759d2b64c56249a7be0b7412c79c81acae5e13c997583a18c5da0df",
+      "created_at": "2026-11-30T16:03:06.117Z"
     },
     "DOM-H-13452896": {
       "record_id": "DOM-H-13452896",
@@ -33352,8 +33354,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-reranker-v2-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-research-knowledge-intelligence-baai-bge-reranker-v2-.md",
       "repository": "BAAI/bge-reranker-v2-m3",
-      "content_hash": "ea6dc25c953bec7e144b2c29f1dd98173d999abaa3fb6fc6b9377815e14a8e2a",
-      "created_at": "2026-11-26T23:24:01.445Z"
+      "content_hash": "143d3f23261bc385db4525d4078681ba31297aad1567f6b0fd91d6dbbe2e8616",
+      "created_at": "2026-11-30T16:02:49.609Z"
     },
     "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-octodns-octodns-core-invariants",
@@ -33412,8 +33414,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-reranker-v2-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-reranker-v2-m3-learnings-research-knowledge-intelligence-hf-baai-bge.md",
       "repository": "hf-baai-bge-reranker-v2-m3-learnings",
-      "content_hash": "b9b8a80a5b09fad568316f598d10c38837626080172fd60e7882e4107bf44f65",
-      "created_at": "2026-11-26T23:24:15.572Z"
+      "content_hash": "04019909a324f2ab107ff5e96a5c7ab43116f94f111847d79f9e261a78789264",
+      "created_at": "2026-11-30T16:03:10.037Z"
     },
     "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nezhahq-nezha-core-invariants",
@@ -51498,6 +51500,57 @@
       "repository": "dnscontrol-dnscontrol-learnings",
       "content_hash": "7a42b0afd49dd1fa195a53b7b68463aa7f872e73c94261af1e7c636f708597f2",
       "created_at": "2026-11-30T15:53:52.892Z"
+    },
+    "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: citusdata-citus-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-citusdata-citus-learnings-architecture-intelligence-citusdata-citus-learnings-co.md",
+      "repository": "citusdata-citus-learnings",
+      "content_hash": "3ea4188f7c3295807106eec1efeac3f0ed2bad2bccfe4096148bab4e61a16c44",
+      "created_at": "2026-11-30T16:03:10.831Z"
+    },
+    "DOM-D-71D913C5": {
+      "record_id": "DOM-D-71D913C5",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): NucleoidAI/Nucleoid",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  \n> **Source Version**: `23cac451`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-struct",
+      "content_hash": "95803d5c8adf5d40fdb2a3225ffbfe30be93f86aae947c7bfafa313475cb618a",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  \n> **Source**: github ([https://github.com/Nucleo",
+      "provenance": {
+        "source_uri": "project://nucleoidai-nucleoid/nucleoidai-nucleoid-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T16:03:11.264Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nucleoidai-nucleoid)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nucleoidai-nucleoid"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T16:03:41.834Z"
     }
   }
 }

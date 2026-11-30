@@ -14697,3 +14697,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-sentence-transformers-all-mpnet-base-v2` | `https://huggingface.co/sentence-transformers/all-mpnet-base-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-11-30T15:53:35.380Z |
 | `learn-github-callstack-agent-device` | `https://github.com/callstack/agent-device` | `34810b99` | Multi-dimensional audit evidence | 2026-11-30T15:53:42.833Z |
 | `learn-github-dnscontrol-dnscontrol` | `https://github.com/DNSControl/dnscontrol` | `cbd0c1d1` | Multi-dimensional audit evidence | 2026-11-30T15:53:46.428Z |
+| `learn-huggingface-baai-bge-reranker-v2-m3` | `https://huggingface.co/BAAI/bge-reranker-v2-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-11-30T16:02:49.350Z |
+| `learn-github-citusdata-citus` | `https://github.com/citusdata/citus` | `ba1d0eb6` | Multi-dimensional audit evidence | 2026-11-30T16:03:05.588Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `23cac451` | Multi-dimensional audit evidence | 2026-11-30T16:03:06.550Z |
+| `learn-dom-d-71d913c5` | `project://nucleoidai-nucleoid` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | 2026-11-30T16:03:41.870Z |
