@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T16:16:29.727Z",
-    "lastVerified": "2026-11-30T16:16:29.727Z",
+    "lastChecked": "2026-11-30T16:30:41.689Z",
+    "lastVerified": "2026-11-30T16:30:41.689Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -98,22 +98,21 @@
     "lastVerified": "2026-11-30T00:47:58.926Z"
   },
   "dathere-qsv": {
-    "name": "qsv",
+    "name": "dathere/qsv",
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T15:44:10.959Z",
-    "lastVerified": "2026-11-30T15:44:10.959Z",
+    "lastChecked": "2026-11-30T16:30:36.846Z",
+    "lastVerified": "2026-11-30T16:30:36.846Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
-    "contentHash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
+    "contentHash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "49155ae3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -294,9 +293,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-11-30T11:30:54.278Z",
+    "lastChecked": "2026-11-30T16:30:27.619Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-11-30T11:30:54.278Z"
+    "lastVerified": "2026-11-30T16:30:27.619Z"
   },
   "run-llama-llama_index": {
     "name": "llama_index",
@@ -4906,5 +4905,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "golutra-golutra": {
+    "name": "golutra",
+    "officialUrl": "https://github.com/golutra/golutra",
+    "lastChecked": "2026-11-30T16:30:17.647Z",
+    "revisionIdentifier": "52dbff2b",
+    "lastVerified": "2026-11-30T16:30:17.647Z"
+  },
+  "hf-facebookai-xlm-roberta-base": {
+    "name": "FacebookAI/xlm-roberta-base",
+    "officialUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T16:30:20.127Z",
+    "lastVerified": "2026-11-30T16:30:20.127Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+    "contentHash": "d78e6f77f1fe74d442379ab6bc9dd4ffb592c2e9203ac1a6a32d340a28988606",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gkd-kit-gkd": {
+    "name": "gkd",
+    "officialUrl": "https://github.com/gkd-kit/gkd",
+    "lastChecked": "2026-11-30T16:30:22.740Z",
+    "revisionIdentifier": "301e7e0a",
+    "lastVerified": "2026-11-30T16:30:22.740Z"
+  },
+  "snyk-driftctl": {
+    "name": "driftctl",
+    "officialUrl": "https://github.com/snyk/driftctl",
+    "lastChecked": "2026-11-30T16:30:25.115Z",
+    "revisionIdentifier": "724f896a",
+    "lastVerified": "2026-11-30T16:30:25.115Z"
+  },
+  "pingcap-talent-plan": {
+    "name": "talent-plan",
+    "officialUrl": "https://github.com/pingcap/talent-plan",
+    "lastChecked": "2026-11-30T16:30:30.132Z",
+    "revisionIdentifier": "8e91311a",
+    "lastVerified": "2026-11-30T16:30:30.132Z"
   }
 }

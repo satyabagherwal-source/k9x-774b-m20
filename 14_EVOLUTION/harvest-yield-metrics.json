@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T16:16:26.344Z",
-  "total_cycles_completed": 13909,
-  "total_learnings_persisted": 13909,
-  "total_rules_promoted": 12343,
+  "last_updated": "2026-11-30T16:30:38.234Z",
+  "total_cycles_completed": 13911,
+  "total_learnings_persisted": 13911,
+  "total_rules_promoted": 12344,
   "history": [
-    {
-      "timestamp": "2026-11-30T00:18:19.162Z",
-      "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T00:18:27.455Z",
-      "repository": "meshtastic/Meshtastic-Android",
-      "learningId": "learn-github-meshtastic-meshtastic-android",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T00:28:09.851Z",
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T16:16:26.344Z",
       "repository": "StarRocks/starrocks",
       "learningId": "learn-github-starrocks-starrocks",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T16:30:20.910Z",
+      "repository": "FacebookAI/xlm-roberta-base",
+      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T16:30:38.234Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

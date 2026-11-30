@@ -14704,3 +14704,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-jonatasgrosman-wav2vec2-large-xlsr-53-japanese` | `https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese` | `hf-jonatas` | Multi-dimensional audit evidence | 2026-11-30T16:16:10.701Z |
 | `learn-github-dicklesworthstone-destructive_command_guard` | `https://github.com/Dicklesworthstone/destructive_command_guard` | `0abe6b1e` | Multi-dimensional audit evidence | 2026-11-30T16:16:15.863Z |
 | `learn-github-starrocks-starrocks` | `https://github.com/StarRocks/starrocks` | `1db6fb2d` | Multi-dimensional audit evidence | 2026-11-30T16:16:26.339Z |
+| `learn-huggingface-facebookai-xlm-roberta-base` | `https://huggingface.co/FacebookAI/xlm-roberta-base` | `hf-faceboo` | Multi-dimensional audit evidence | 2026-11-30T16:30:20.905Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `9b4d6a5e` | Multi-dimensional audit evidence | 2026-11-30T16:30:38.228Z |

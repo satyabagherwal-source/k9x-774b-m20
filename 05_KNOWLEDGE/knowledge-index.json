@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T16:16:32.704Z",
+  "last_updated": "2026-11-30T16:30:44.727Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27978,
+  "total_items": 27980,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112137,10 +112137,10 @@
       "relative_path": "08_VERIFICATION/dathere-qsv-verification-protocol-empirical-defect-shield-for-dathere-qsv.md",
       "title": "Verification Protocol: Empirical Defect Shield for dathere/qsv",
       "repository": "dathere/qsv",
-      "source_version": "49155ae3",
-      "content_hash": "a6e6cfea23d4999b22f0d360df817c1508299b74e7884b4e97bfb17b1c4a0472",
+      "source_version": "9b4d6a5e",
+      "content_hash": "d9948de3e60af1ed426cae659b9f6133b4d01016237f1a852ffab734038bbbcb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:59:21.468Z"
+      "persisted_at": "2026-11-30T16:30:38.954Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-0-29b-a4b-learnings-core-i",
@@ -112174,9 +112174,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dathere-qsv-learnings",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "a77f35e7ed8bde2fba150af4268209e64fd42b279d5f5a23b81020a512d309fa",
+      "content_hash": "5f9285b9069f7252a56fc0651d9f0c791926e2688b49762d399870a698c9bd39",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:22:09.019Z"
+      "persisted_at": "2026-11-30T16:30:43.668Z"
     },
     "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels": {
       "item_id": "candidate_directive-export-fix-consent-of-former-subscribers-covering-private-channels",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "78eb2743acbf7e563a9bc8755c531d7d69099987ead9637030ae8b234426e861",
+      "content_hash": "b7ec3bb5f89f0acb3665a5999ce96d75b18d626ba107b3ba8322438661d7649d",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:50:43.638Z"
+      "persisted_at": "2026-11-30T16:30:44.499Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "db31c2521a531094ef096231b00e3a81028b69e167699751a56666dfcec53f20",
+      "content_hash": "e02e9d073d0fe4e9bcfe192364537993cda9c73545ba39fef34b11b545f863dc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:50:43.850Z"
+      "persisted_at": "2026-11-30T16:30:44.727Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -221079,8 +221079,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "49155ae3",
-      "content_hash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
+      "source_version": "9b4d6a5e",
+      "content_hash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221418,6 +221418,11 @@
           "number": 11383,
           "title": "make the luau --no-globals filter benchmarks filter (bm 10.4.0) [ski",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11395,
+          "title": "viz gallery): size Data Schematic grid cells to each panel's height [skip ci]",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -221425,7 +221430,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:59:20.412Z",
+      "verified_at": "2026-11-30T16:30:37.939Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222652,10 +222657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "014e45d5",
-      "content_hash": "254ae0d79f9161e6d8423dfecf0641dd425950713807bd97a8678607a91a0690",
+      "source_version": "9b4d6a5e",
+      "content_hash": "2be9728507ebfd2ae411da0af77f31e59504cf1abd7dfa1113385f925d85aa1b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:22:01.606Z"
+      "persisted_at": "2026-11-30T16:30:38.725Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -222725,9 +222730,9 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "repository": "dathere-qsv-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d4d5323a8afe8f14577efd670a8ef412b4b44b0868e3ce0c88200348853f4f8",
+      "content_hash": "f067c4cda7653a441b5a32eea3a91184d8e844f44e54cec19e7a1cdb4b931e82",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:22:08.734Z"
+      "persisted_at": "2026-11-30T16:30:43.448Z"
     },
     "learn-huggingface-qwen-qwen3-8-flash-next": {
       "learning_id": "learn-huggingface-qwen-qwen3-8-flash-next",
@@ -230979,7 +230984,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "794d0a522811935798578d58e01465eca90b721bf0057f0805d59f3e871c1ead",
+      "content_hash": "d78e6f77f1fe74d442379ab6bc9dd4ffb592c2e9203ac1a6a32d340a28988606",
       "dossier_path": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-facebookai-xlm-roberta-base-learnings.md",
       "promoted_rules": [],
@@ -230988,7 +230993,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T23:40:53.207Z",
+      "verified_at": "2026-11-30T16:30:20.594Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231005,9 +231010,9 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "repository": "FacebookAI/xlm-roberta-base",
       "source_version": "hf-facebookai-xlm-roberta-base",
-      "content_hash": "9a8a44840a4c811a772bba7fc18b8594ecb3a486db4c60af4e056c1b41d2fb21",
+      "content_hash": "91707da472f06ac8f54ba1290f254c73dd6587e38cd9be94ed9d458aafa863c4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:40:53.895Z"
+      "persisted_at": "2026-11-30T16:30:21.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-facebookai-xlm-roberta-base-learnings-core-in",
@@ -231017,9 +231022,9 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
       "source_version": "HEAD",
-      "content_hash": "4982d0090fa2225984bcb5dec7ce1c57fe6eb16984b4242ea135dc50b77922e2",
+      "content_hash": "e702107f1de6af8ff3a7944f8466d22dac40f651a4087087e6049066f307a303",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T23:41:08.221Z"
+      "persisted_at": "2026-11-30T16:30:42.161Z"
     },
     "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12": {
       "item_id": "candidate_directive-splash-screen-staying-visible-after-warm-start-on-android-12",
@@ -363587,13 +363592,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-XX7P-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-IJHW-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff76ac1cd3c01986be25069bed39f75adf4f5a4e5d82b65fc9094c94db442af9",
+      "content_hash": "1bc550dcd2b9b5e9e055fb28073c3e08b18bb0e4df2706418b750d753cbe10f0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:50:43.432Z"
+      "persisted_at": "2026-11-30T16:30:44.279Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -385451,6 +385456,32 @@
       "content_hash": "2b27902de3ff397e031d01dc6773383a10b604278d5bcdc7791453c1bc816f8c",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T16:16:32.083Z"
+    },
+    "rule-11395": {
+      "learning_id": "rule-11395",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11395,
+      "title": "viz gallery): size Data Schematic grid cells to each panel's height [skip ci]",
+      "source_url": "https://github.com/dathere/qsv",
+      "source_version": "9b4d6a5e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:30:37.939Z"
+    },
+    "candidate_directive-viz-gallery-size-data-schematic-grid-cells-to-each-panel-s-height-skip-ci": {
+      "item_id": "candidate_directive-viz-gallery-size-data-schematic-grid-cells-to-each-panel-s-height-skip-ci",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IINW-viz-gallery-size-data-schematic-grid-cells-to-each-panel-s-height-skip-ci.md",
+      "title": "viz gallery): size Data Schematic grid cells to each panel's height [skip ci]",
+      "repository": "dathere-qsv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "32d14783788bdad26c6bf61c6534c2e7225679d6064769045f16f4d6af01a945",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:30:43.199Z"
     }
   },
   "ai-builder-brain": {

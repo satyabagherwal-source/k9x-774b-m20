@@ -1135,8 +1135,8 @@
     "sourceUrl": "https://huggingface.co/FacebookAI/xlm-roberta-base",
     "sourceVersion": "hf-facebookai-xlm-roberta-base",
     "license": "Open-Source",
-    "contentHash": "794d0a522811935798578d58e01465eca90b721bf0057f0805d59f3e871c1ead",
-    "lastHarvestedAt": "2026-11-26T23:40:53.515Z",
+    "contentHash": "d78e6f77f1fe74d442379ab6bc9dd4ffb592c2e9203ac1a6a32d340a28988606",
+    "lastHarvestedAt": "2026-11-30T16:30:20.905Z",
     "learningId": "learn-huggingface-facebookai-xlm-roberta-base"
   },
   "hf-openai-community-gpt2": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "49155ae3",
+    "sourceVersion": "9b4d6a5e",
     "license": "NOASSERTION",
-    "contentHash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
-    "lastHarvestedAt": "2026-11-30T14:59:20.667Z",
+    "contentHash": "199ff5cd5b51ef562c7e4fccdeecc8c49776553a2474f8f2c613caec25811857",
+    "lastHarvestedAt": "2026-11-30T16:30:38.228Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {

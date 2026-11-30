@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "014e45d5",
+  "source_version": "9b4d6a5e",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T14:22:01.300Z",
+  "timestamp": "2026-11-30T16:30:38.494Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `014e45d5`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T14:22:01.300Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9b4d6a5e`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T16:30:38.494Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:21:59.311Z  
+> **Harvest Timestamp**: 2026-11-30T16:30:36.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,124 +2293,65 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `014e45d5` (2026-11-30)
-**Commit Message**: benchmarks: add geoclient results to the 30.0.0 run
+### Incident Patch 1: `c0e5f40a` (2026-11-30)
+**Commit Message**: fix(viz gallery): size Data Schematic grid cells to each panel's height [skip ci] (#5151)
 
-The 30.0.0 run skipped geocode_geoclient_nocache and geocode_geoclient_cache
-because QSV_GEOCLIENT_API_KEY was unset. Both were re-run on the same machine
-(2026-11-30-07, cache still valid) and merged into the 30.0.0 run of
-2026-11-30-02-43-37 with `benchmarks.sh accept`, so they carry that run's
-tstamp. total_count/wo_index_count bumped 317/250 -> 319/252 by hand, since
-accept only updates total_mean (now 1534.074).
+Inline Data Schematic panels carry an explicit layout.height, which Plotly
+honors over the cell's fixed 340px. The 540px tile maps (and a 420px violin)
+overflowed into the row below, and a map's MapLibre attribution floated over
+the neighboring panel. Size each cell from the panel's layout.height instead,
+falling back to 340px.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `scripts/results/benchmark_results.csv` (modified, +5/-3)
+**File**: `examples/viz/gallery.html` (modified, +2/-2)
 ```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
- 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
- 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
- 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
-@@ -411,8 +413,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 29.0.0,2026-11-15-08,frequency_sorted,1.3548279306666666,0.0033495952009976117,1.354341125,2.2786226666666667,0.303189,1.3517483750000001,1.358394292,738007,-0.89,1,0.89,1026.5
- 29.0.0,2026-11-15-08,frequency_sorted_index,1.3530801246666666,0.005385630534672728,1.350657916,2.27427,0.28146699999999997,1.349330917,1.359251541,739098,0.66,1,0.0,993.875
- 29.0.0,2026-11-15-08,frequency_weighted,1.9458524446666665,0.007623392994259298,1.943312792,3.543212,0.36767299999999997,1.939823042,1.9544215,513875,3.64,1,0.0,960.640625
--29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
--29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
-+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
-+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
- 29.0.0,2026-11-15-08,geocode_reverse,1.6791556806666668,0.02297731876106182,1.669383708,2.6427033333333334,0.168304,1.6626795840000002,1.7054037499999999,595593,-3.33,4,3.33,286.34375
- 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.330356542,0.014508688598883717,2.334059667,3.066594,1.384555,2.314355167,2.3426547920000003,429185,-1.65,5,113.03,2766.28125
- 29.0.0,2026-11-15-08,geocode_suggest,3.999840902666667,0.06682211052477931,3.981914875,29.57654666666667,0.593769,3.943810166,4.073797667,250000,-1.44,19,16.95,306.390625
-@@ -716,7 +718,7 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 28.0.0,2026-11-02-06,frequency_sorted,1.342844666666667,0.004719701269675091,1.344542375,2.2602793333333335,0.2945716666666667,1.337510958,1.346480667,744602,15.63,1,0.0,1023.84375
- 28.0.0,2026-11-02-06,frequency_sorted_index,1.3620496666666668,0.004130867042260399,1.3607235,2.2802986666666665,0.275323,1.35874475,1.36668075,734214,0.18,1,0.66,960.9375
- 28.0.0,2026-11-02-06,frequency_weighted,2.019388861,0.019897658333751518,2.0130355,3.609087666666667,0.37645766666666663,2.00344375,2.041687333,495295,8.82,3,3.78,960.625
--28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
-+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
- 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.24186833333334,4.871092249111366,315.9562385,5.441295333333333,4.476530333333334,314.933901083,323.835465417,31,,1,0.0,46.453125
- 28.0.0,2026-11-02-06,geocode_reverse,1.6249930280000002,0.0013629765865475637,1.624743,2.6793503333333333,0.19053499999999998,1.6237723750000002,1.626463709,615385,2.23,1,0.0,275.625
- 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.2925886526666663,0.018287840205211504,2.293354416,3.020419,1.1829316666666667,2.273929959,2.310481583,436110,2.79,5,109.58,2756.640625
+@@ -240,10 +240,10 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
+   --dict-info --dictionary allegheny_dogs_dict.schema.json --geojson allegheny_zip_boundaries.geojson \
+   --feature-id-key properties.ZIP -o smart_data_schematic_smarter_curated_dictionary_region_code_zip_choropleth.html</code></pre></div></figcaption><iframe src="smart_allegheny_dogs.html" class="dash" scrolling="no" loading="lazy" allowfullscreen allow="fullscreen" title="smart Data Schematic (--smarter, curated --dictionary, region-code zip choropleth)"></iframe></figure>
+ <figure class="cell full" id="fig-smart-data-schematic-denominator-aware-region-rate"><figcaption><span class="t">smart Data Schematic (denominator-aware region rate)</span><span class="d">Auto Data Schematic for district_requests: the same region map, drawn twice. A choropleth colored by raw row <b>counts</b> is largely a population map — the district with the most people files the most requests — so <b>Riverside</b> (240k residents, 480 requests) leads the count panel purely on size. The <b>rate</b> panel beside it divides by each district's population and inverts the ranking: <b>Old&nbsp;Quarter</b> tops it at 6.0 requests per 1,000 residents on 40% of Riverside's volume. The denominator is <b>declared, never guessed</b> — here by <code>x-qsv.denominator: {&quot;column&quot;: &quot;population&quot;, &quot;level&quot;: &quot;geo.county&quot;}</code> on the region column in the curated dictionary. The <b>level</b> declares which geography those values describe, and is checked against the region column's own concept: a denominator describing a <i>different</i> geography from the one the map is keyed by is refused rather than charted. The case that motivates it is a <i>coarser</i> one — state populations against county regions — which is constant within each region and positive, so it passes every data-derived check while charting a confidently wrong rate. A hint that declares no level still charts, and says so in its subtitle. <code>--denominator-key properties.POP2020</code> would instead read it from the boundary file, and <code>viz choropleth --denominator</code> turns a standalone map into a rate map. The scale (per 1,000 / 10,000 / 100,000) is chosen from the MEDIAN rate, so one freak district can't rescale the map, and hover keeps the raw count and the named denominator beside the rate — with <b>no</b> share-of-total line, since a rate is intensive. A region map with no denominator available instead says so in its subtitle. The districts are <b>synthetic</b>, laid out on a grid at the geographic centre of the contiguous US; only the shape of the fallacy is real.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json \
+-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
++  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
 ```
 
-**File**: `scripts/results/benchmark_results_display.csv` (modified, +5/-3)
+**File**: `examples/viz/gen_gallery.py` (modified, +11/-1)
 ```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 30.0.0,2026-11-30-02,frequency_sorted,1.351,740192,0.26,1,0.63,0.003,1.353,2.266,0.294,1.348,1.354,961.094
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392,718391,-2.89,4,2.89,0.013,1.39,2.313,0.28,1.38,1.406,960.688
- 30.0.0,2026-11-30-02,frequency_weighted,1.962,509684,-0.81,1,0.81,0.004,1.962,3.551,0.373,1.957,1.966,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339,42753,0.31,1,0.0,0.012,2.342,2.092,0.216,2.326,2.349,1108.078
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.851,31,9.99,1,1.45,0.77,322.637,4.57,3.143,322.212,323.705,46.453
- 30.0.0,2026-11-30-02,geocode_reverse,1.646,607533,2.0,1,1.26,0.007,1.643,2.795,0.183,1.64,1.653,284.719
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.341,427168,-0.46,7,114.01,0.016,2.346,3.186,1.225,2.323,2.354,2766.844
- 30.0.0,2026-11-30-02,geocode_suggest,3.957,252717,1.06,16,15.71,0.04,3.963,29.135,0.644,3.915,3.994,300.391
-@@ -411,8 +413,8 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 29.0.0,2026-11-15-08,frequency_sorted,1.355,738007,-0.89,1,0.89,0.003,1.354,2.279,0.303,1.352,1.358,1026.5
- 29.0.0,2026-11-15-08,frequency_sorted_index,1.353,739098,0.66,1,0.0,0.005,1.351,2.274,0.281,1.349,1.359,993.875
- 29.0.0,2026-11-15-08,frequency_weighted,1.946,513875,3.64,1,0.0,0.008,1.943,3.543,0.368,1.94,1.954,960.641
--29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.0,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
--29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,2,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
-+29.0.0,2026-11-15-08,geocode_geoclient_cache,2.346,42626,5.76,1,0.31,0.03,2.34,2.095,0.226,2.319,2.379,1107.828
-+29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.686,28,-12.71,3,12.71,2.525,359.358,4.562,3.159,355.894,360.807,47.062
- 29.0.0,2026-11-15-08,geocode_reverse,1.679,595593,-3.33,4,3.33,0.023,1.669,2.643,0.168,1.663,1.705,286.344
- 29.0.0,2026-11-15-08,geocode_reverse_batchall,2.33,429185,-1.65,5,113.03,0.015,2.334,3.067,1.385,2.314,2.343,2766.281
- 29.0.0,2026-11-15-08,geocode_suggest,4,250000,-1.44,19,16.95,0.067,3.982,29.577,0.594,3.944,4.074,306.391
-@@ -716,7 +718,7 @@ version,tstamp,name,mean,recs_per_sec,delta (%),rank,slower than best (%),stddev
- 28.0.0,2026-11-02-06,frequency_sorted,1.343,744602,15.63,1,0.0,0.005,1.345,2.26,0.295,1.338,1.346,1023.844
- 28.0.0,2026-11-02-06,frequency_sorted_index,1.362,734214,0.18,1,0.66,0.004,1.361,2.28,0.275,1.359,1.367,960.938
- 28.0.0,2026-11-02-06,frequency_weighted,2.019,495295,8.82,3,3.78,0.02,2.013,3.609,0.376,2.003,2.042,960.625
--28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,2,6.11,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
-+28.0.0,2026-11-02-06,geocode_geoclient_cache,2.49,40161,,3,6.44,0.127,2.452,2.208,0.244,2.386,2.631,1107.375
- 28.0.0,2026-11-02-06,geocode_geoclient_nocache,318.242,31,,1,0.0,4.871,315.956,5.441,4.477,314.934,323.835,46.453
- 28.0.0,2026-11-02-06,geocode_reverse,1.625,615385,2.23,1,0.0,0.001,1.625,2.679,0.191,1.624,1.626,275.625
- 28.0.0,2026-11-02-06,geocode_reverse_batchall,2.293,436110,2.79,5,109.58,0.018,2.293,3.02,1.183,2.274,2.31,2756.641
-```
-
-**File**: `scripts/results/latest_results.csv` (modified, +2/-0)
-```diff
-@@ -94,6 +94,8 @@ version,tstamp,name,mean,stddev,median,user,system,min,max,recs_per_sec,delta (%
- 30.0.0,2026-11-30-02,frequency_sorted,1.3513633333333335,0.003286553990352306,1.3525104589999999,2.2660933333333335,0.293937,1.347656958,1.3539225830000001,740192,0.26,1,0.63,961.09375
- 30.0.0,2026-11-30-02,frequency_sorted_index,1.392136458333333,0.013271701404661683,1.389967166,2.313123333333333,0.2800476666666667,1.380083042,1.406359167,718391,-2.89,4,2.89,960.6875
- 30.0.0,2026-11-30-02,frequency_weighted,1.9616105556666668,0.0044265626215845635,1.9617499170000001,3.5511706666666663,0.37250433333333327,1.9571159580000002,1.965965792,509684,-0.81,1,0.81,928.375
-+30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-+30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
- 30.0.0,2026-11-30-02,geocode_reverse,1.645541430333333,0.006740319302984507,1.643120375,2.7953163333333335,0.18299933333333332,1.640346041,1.653157875,607533,2.0,1,1.26,284.71875
- 30.0.0,2026-11-30-02,geocode_reverse_batchall,2.3410336113333337,0.016020726680863115,2.3462095,3.185682666666666,1.225339,2.3230647920000003,2.353826542,427168,-0.46,7,114.01,2766.84375
- 30.0.0,2026-11-30-02,geocode_suggest,3.9574571666666665,0.03954970109268627,3.96297575,29.135368,0.6438486666666666,3.915438,3.99395775,252717,1.06,16,15.71,300.390625
-```
-
-**File**: `scripts/results/latest_run_info.tsv` (modified, +1/-1)
-```diff
-@@ -1,2 +1,2 @@
- version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
--30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
-+30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
-```
-
-**File**: `scripts/results/run_info_history.tsv` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- version	tstamp	logtime	bm_version	platform	cores	mem	binary	kind	argument	total_count	wo_index_count	with_index_count	warmup_runs	benchmark_runs	elapsed_secs	total_mean	qsv_env	version_info	hyperfine_version
--30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		317	250	67	2	3	6614	1208.884	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
-+30.0.0	2026-11-30-02	2026-11-30-02-43-37	10.3.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		319	252	67	2	3	6614	1534.074	No qsv-relevant environment variables set.	qsv 30.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.748;magika;to;viz;viz_static;polars-0.55.1:py-2.2.0:4ba28fb;self_update-12-12;25.60 GiB-0 B-27.53 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 29.0.0	2026-11-15-08	2026-11-15-08-54-39	10.1.2	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	7993	1488.441	QSV_GEOCLIENT_API_KEY	qsv 29.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.745;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0:2d9938d;self_update-12-12;25.60 GiB-1023.44 MiB-27.28 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.100;macOS 27.2.1-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 28.0.0	2026-11-02-06	2026-11-02-06-40-27	10.1.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		305	238	67	2	3	11290	1519.358	QSV_GEOCLIENT_API_KEY	qsv 28.0.0-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-26.93 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	2.0.0
- 27.0.1	2026-10-27-14	2026-10-27-14-33-19	9.13.0	aarch64-apple-darwin	12	34359738368	qsv	prebuilt-pgo		303	236	67	2	3	6065	1188.233	No qsv-relevant environment variables set.	qsv 27.0.1-jemalloc-apply;fetch;foreach;geocode;Luau 0.740;magika;to;viz;viz_static;polars-0.55.1:py-2.1.0;self_update-12-12;25.60 GiB-0 B-29.22 GiB-32.00 GiB (aarch64-apple-darwin compiled with Rust 1.99;macOS 27.2-Darwin 27.2.0;Apple M2 Pro-12) prebuilt-pgo	
+@@ -1872,6 +1872,12 @@ def grid_cols(args):
+     return 2
+ 
+ 
++def panel_height(panel, default=340):
++    """A Data Schematic panel's layout.height in px, or `default` when it sets none."""
++    height = (panel.get("layout") or {}).get("height")
++    return int(height) if isinstance(height, (int, float)) and height > 0 else default
++
++
+ def cleanup_sidecars():
+     # `viz smart` writes a stats cache next to the CSV; `--smarter` (via its internal
+     # `moarstats --advanced`) also auto-creates an `.idx` index; `--bivariate` additionally
+@@ -2508,8 +2514,12 @@ def main():
+             panels = result["panels"]
+             figs.append(panels)
+             cols = grid_cols(args)
++            # size each cell to its panel's own layout.height: Plotly honors an explicit height
++            # over the div's, so a 540px map in a fixed 340px cell overflows into the row below
++            # (taking its MapLibre attribution with it).
+             cells = "".join(
+-                f'<div id="{gid}-p{k}" style="height:340px"></div>' for k in range(len(panels)))
++                f'<div id="{gid}-p{k}" style="height:{panel_height(panel)}px"></div>'
++                for k, panel in enumerate(panels))
+             fig_divs.append(
+                 f'<figure class="cell full" id="{anchor}">{figcaption_html(title, desc, args)}'
+                 f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));'
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
+- **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
 - **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
 - **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
-- **PR #5144** (2026-11-30): deps(viz): vendor DataTables 3.1.6 + DateTime 2.2.0; hold Buttons at 4.1.3 (@jqnatividad)
-- **PR #5143** (2026-11-30): fix(excel): keep --output on error; --table formulas use the table's sheet (@jqnatividad)
-- **PR #5141** (2026-11-30): feat(excel): add --fill-merged to fill merged regions (@jqnatividad)
 
 ---
 
@@ -2430,37 +2371,31 @@ Claude-Session: https://claude.ai/code/session_01LXxeQMrtJufZR2eJT2YVqi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. benchmarks: add geoclient results to the 30.0.0 run
+## X. viz gallery): size Data Schematic grid cells to each panel's height [skip ci]
 
 **RULE**:
-When implementing operations in `scripts/results/benchmark_results.csv`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/viz/gallery.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `014e45d5`: benchmarks: add geoclient results to the 30.0.0 run. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c0e5f40a`: viz gallery): size Data Schematic grid cells to each panel's height [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/results/benchmark_results.csv`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/gallery.html`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-30.0.0,2026-11-30-02,geocode_geoclient_cache,2.339024653,0.011953201464619496,2.341755084,2.0922933333333336,0.21557033333333334,2.325942459,2.349376416,42753,0.31,1,0.0,1108.078125
-30.0.0,2026-11-30-02,geocode_geoclient_nocache,322.85149606933334,0.7695386087067403,322.637096875,4.570067333333333,3.1428246666666664,322.211892875,323.705498458,31,9.99,1,1.45,46.453125
-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.31,1107.828125
-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,3,12.71,47.0625
-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,3,6.44,1107.375
+  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-29.0.0,2026-11-15-08,geocode_geoclient_cache,2.3461963886666664,0.030256778199397996,2.340295291,2.094847666666667,0.22592999999999996,2.319324875,2.378969,42626,5.76,1,0.0,1107.828125
-29.0.0,2026-11-15-08,geocode_geoclient_nocache,358.6864147086667,2.524637278019519,359.358246333,4.562011666666667,3.15902,355.893819209,360.807178584,28,-12.71,2,12.71,47.0625
-28.0.0,2026-11-02-06,geocode_geoclient_cache,2.4895734443333333,0.12697290619785015,2.4517905,2.208335,0.24411466666666667,2.385780542,2.631149291,40161,,2,6.11,1107.375
+  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `014e45d5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c0e5f40a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T16:16:32.292Z",
+  "last_updated": "2026-11-30T16:30:44.499Z",
   "total_records": 3016,
   "domains": {
     "A": {
@@ -9749,8 +9749,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "78eb2743acbf7e563a9bc8755c531d7d69099987ead9637030ae8b234426e861",
-      "created_at": "2026-11-30T14:50:43.638Z"
+      "content_hash": "b7ec3bb5f89f0acb3665a5999ce96d75b18d626ba107b3ba8322438661d7649d",
+      "created_at": "2026-11-30T16:30:44.499Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13073,8 +13073,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "254ae0d79f9161e6d8423dfecf0641dd425950713807bd97a8678607a91a0690",
-      "created_at": "2026-11-30T14:22:01.606Z"
+      "content_hash": "2be9728507ebfd2ae411da0af77f31e59504cf1abd7dfa1113385f925d85aa1b",
+      "created_at": "2026-11-30T16:30:38.725Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13142,8 +13142,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "4d4d5323a8afe8f14577efd670a8ef412b4b44b0868e3ce0c88200348853f4f8",
-      "created_at": "2026-11-30T14:22:08.734Z"
+      "content_hash": "f067c4cda7653a441b5a32eea3a91184d8e844f44e54cec19e7a1cdb4b931e82",
+      "created_at": "2026-11-30T16:30:43.448Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -15747,8 +15747,8 @@
       "title": "Research & Knowledge Intelligence: FacebookAI/xlm-roberta-base Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-research-knowledge-intelligence-facebookai-xlm-ro.md",
       "repository": "FacebookAI/xlm-roberta-base",
-      "content_hash": "9a8a44840a4c811a772bba7fc18b8594ecb3a486db4c60af4e056c1b41d2fb21",
-      "created_at": "2026-11-26T23:40:53.895Z"
+      "content_hash": "91707da472f06ac8f54ba1290f254c73dd6587e38cd9be94ed9d458aafa863c4",
+      "created_at": "2026-11-30T16:30:21.157Z"
     },
     "DOM-D-F08B07B4": {
       "record_id": "DOM-D-F08B07B4",
@@ -15798,8 +15798,8 @@
       "title": "Research & Knowledge Intelligence: hf-facebookai-xlm-roberta-base-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-facebookai-xlm-roberta-base-learnings-research-knowledge-intelligence-hf-face.md",
       "repository": "hf-facebookai-xlm-roberta-base-learnings",
-      "content_hash": "4982d0090fa2225984bcb5dec7ce1c57fe6eb16984b4242ea135dc50b77922e2",
-      "created_at": "2026-11-26T23:41:08.221Z"
+      "content_hash": "e702107f1de6af8ff3a7944f8466d22dac40f651a4087087e6049066f307a303",
+      "created_at": "2026-11-30T16:30:42.161Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-bootsplash-learnings-co",
