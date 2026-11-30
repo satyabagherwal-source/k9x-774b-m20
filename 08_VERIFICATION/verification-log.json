@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-J2XN",
-    "timestamp": "2026-11-28T04:47:58.619Z",
-    "repository": "ai-sage/GigaChat4-37B-A4B",
-    "learningId": "learn-huggingface-ai-sage-gigachat4-37b-a4b",
-    "contentHash": "d17e7fb4ffb349d7e59b8f9de15d7786c5d669c1f8d64ea433aba736809873d7",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-J4VV",
     "timestamp": "2026-11-28T04:48:01.147Z",
     "repository": "orcarouter/Inkling-2-Mini-abliterated-GGUF",
@@ -7492,6 +7477,21 @@
     "contentHash": "3149889a80c7fdb8ebdefdb4966016cdb85fdc34ff8f461cfd3fd4254a744a68",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-Z0ZQ",
+    "timestamp": "2026-11-30T04:07:43.814Z",
+    "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+    "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+    "contentHash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

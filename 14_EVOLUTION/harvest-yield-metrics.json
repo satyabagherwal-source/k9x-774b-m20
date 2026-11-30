@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T03:54:28.798Z",
-  "total_cycles_completed": 13760,
-  "total_learnings_persisted": 13760,
+  "last_updated": "2026-11-30T04:07:43.824Z",
+  "total_cycles_completed": 13761,
+  "total_learnings_persisted": 13761,
   "total_rules_promoted": 12268,
   "history": [
-    {
-      "timestamp": "2026-11-29T09:17:57.803Z",
-      "repository": "NousResearch/Arete-27B",
-      "learningId": "learn-huggingface-nousresearch-arete-27b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T09:17:58.187Z",
       "repository": "domcyrus/rustnet",
@@ -1403,6 +1396,13 @@
       "repository": "pubkey/rxdb",
       "learningId": "learn-github-pubkey-rxdb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T04:07:43.824Z",
+      "repository": "XingChen-AGI/Xing4.0-29B-A4B",
+      "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

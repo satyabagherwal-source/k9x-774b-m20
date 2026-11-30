@@ -14517,3 +14517,4 @@
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T03:45:23.711Z` | `react-navigation-react-navigation` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-984C151F` [Domain H] | Yes (`42bc8d0d...`) |
 | `CYCLE-20261130-HUJN` | `2026-11-30T03:54:22.307Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`e543373d...`) |
 | `CYCLE-20261130-HZJN` | `2026-11-30T03:54:28.787Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11325` | Yes (`3149889a...`) |
+| `CYCLE-20261130-Z0ZQ` | `2026-11-30T04:07:43.814Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`de98c2bb...`) |
