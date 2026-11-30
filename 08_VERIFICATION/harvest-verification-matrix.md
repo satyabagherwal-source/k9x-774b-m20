@@ -14728,3 +14728,4 @@
 | `CYCLE-20261130-QQEN` | `2026-11-30T19:25:04.175Z` | `ClickHouse/ClickHouse` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11425` | Yes (`933e3904...`) |
 | `CYCLE-20261130-QR37` | `2026-11-30T19:25:05.059Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11426` | Yes (`7372cbf2...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T19:25:42.034Z` | `hf-ccore-inkling-2-mini-3d-coder` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B65D5B75` [Domain D] | Yes (`d043b6f6...`) |
+| `CYCLE-20261130-4POV` | `2026-11-30T19:35:56.431Z` | `autotrust/GEV-26B-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-autotrust-gev-26b-decide-learnings.md` | Yes (`2a2b1945...`) |

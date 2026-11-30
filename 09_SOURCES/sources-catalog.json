@@ -105,8 +105,8 @@
     "sourceUrl": "https://huggingface.co/autotrust/GEV-26B-Decide",
     "sourceVersion": "hf-autotrust-gev-26b-decide",
     "license": "Open-Source",
-    "contentHash": "363442bb345d9bcb967fdd0a7a0dfe8f8f96ffceac077cf3a86d1798bb7ef20d",
-    "lastHarvestedAt": "2026-11-27T03:16:15.470Z",
+    "contentHash": "2a2b1945fd06098fa17adfd470ead6147aaf22ebeb67dcd1a446f1cac75da340",
+    "lastHarvestedAt": "2026-11-30T19:35:56.438Z",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide"
   },
   "hf-convaiinnovations-laya": {

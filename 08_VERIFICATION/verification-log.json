@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-1M75",
-    "timestamp": "2026-11-29T00:38:07.265Z",
-    "repository": "erkamyaman/rust-anything",
-    "learningId": "learn-github-erkamyaman-rust-anything",
-    "contentHash": "7228861f287cab94141e59b6857e9327a201cc9d344d3f060364fb8154429dd8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-CZ8W",
     "timestamp": "2026-11-29T00:46:57.392Z",
     "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
@@ -7492,6 +7477,21 @@
     "contentHash": "7372cbf2302507dd5b79b9d44390cac03d8dba995c7b3c7fc031f71548080e64",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4POV",
+    "timestamp": "2026-11-30T19:35:56.431Z",
+    "repository": "autotrust/GEV-26B-Decide",
+    "learningId": "learn-huggingface-autotrust-gev-26b-decide",
+    "contentHash": "2a2b1945fd06098fa17adfd470ead6147aaf22ebeb67dcd1a446f1cac75da340",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
