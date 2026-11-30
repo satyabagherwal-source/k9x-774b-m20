@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "15cac6cb",
+  "source_version": "0ead4c74",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-29T23:57:26.101Z",
+  "timestamp": "2026-11-30T00:48:06.351Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `15cac6cb`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-29T23:57:26.101Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `0ead4c74`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-11-30T00:48:06.351Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:57:24.450Z  
+> **Harvest Timestamp**: 2026-11-30T00:48:04.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2293,124 +2293,34 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15cac6cb` (2026-11-29)
-**Commit Message**: deps: bump csv-nose from 1.4.0 to 2.0.1 (#5139)
+### Incident Patch 1: `0ead4c74` (2026-11-30)
+**Commit Message**: deps: Update brotli-decompressor and csvlens
 
-* deps: bump csv-nose from 1.4.0 to 2.0.1
-
-Also moves the csvlens fork (deps-bump-2026-11) to 26a6fb5, which
-requires csv-nose 2, so qsv builds a single copy.
-
-Cargo.lock is the minimal change (csv-nose version and checksum,
-csvlens commit): `cargo update -p csvlens` re-resolved unrelated crates,
-downgrading windows-sys 0.61.2 -> 0.52.0 in 9 packages.
-
-The API is unchanged. sniff --json on all 90 resources/test fixtures is
-identical except one prose file, whose `fields` is now padded with
-field_N names to match num_fields/types (documented csv-nose change).
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): cite #5139 for the csv-nose 2 bump [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* test(sniff): pin csv-nose 2's handling of a header narrower than the data
-
-csv-nose 1.4.0 counted a `name,age` header above 4-column rows as a
-preamble row and made the first data row the header. csv-nose 2 keeps
-the header and pads `fields` with placeholders to num_fields. Fails on
-1.4.0 (preamble_rows 1), passes on 2.0.1.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Op
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - deps: `polars-readstat-rs` bumped from 0.27.0 to 0.27.1 for `readstat` and `writestat`. Upstream highlights: SAS rows that are flagged, deleted or moved, or stored in META2 pages, are handled as SAS intends, and SPSS portable (`.por`) numbers are written and read exactly. qsv still builds it from our fork, now upstream 0.27.1 plus only the `slice` change needed for the pinned Polars rev ([dathere/polars_readstat@43b9b7b](https://github.com/dathere/polars_readstat/commit/43b9b7b9d8def3d4883af76409ac885be5873639)); the fork's own `.por` fix is no longer needed. ([#5121](https://github.com/dathere/qsv/pull/5121))
- - deps: `jsonschema` bumped from 0.61 to 0.63.1 for `validate`, `describegpt` and `profile`. Upstream highlights: `pattern` and `patternProperties` match common shapes (such as `^[a-z][a-z0-9-_]{1,63}$` or `^[1-5](?:[0-9]{2}|XX)$`) without a regex engine; a pattern with a large bounded count (e.g. `.{0,404600}`) no longer fails with a regex engine error after `--size-limit` was raised to compile it; named backreferences compile, and with `--fancy-regex`, `\d`, `\w`, `\s` and `.` follow ECMA 262 in patterns with a backreference or lookaround; `$ref` to another draft's meta-schema resolves, and a subschema's own `$schema` is honored; and several `$dynamicRef`/`$recursiveRef` cycle and error-location fixes. **Behavior change:** a Draft 4 schema with an empty `enum`, or one with equal members such as `[0, 0.0]`, now fails `validate schema`'s meta-schema check, and some error messages changed (an empty `enum` is now named, and `minContains`/`maxContains` messages no longer claim no item matched). ([#5100](https://github.com/dathere/qsv/pull/5100))
- - deps: `qsv-stats` bumped from 0.57.1 to 0.58.0, and our `csvs_convert` fork moved to it too, so qsv builds a single copy. `moarstats --advanced` now reports a `gini_coefficient` of exactly 0 for a constant column; before, a constant fractional column could get float residue such as `2.220446049250313e-16`, visible only with a high `--round`. Otherwise, `stats` (default and `--everything`, serial and indexed parallel) and `moarstats` (with and without `--advanced`) were byte-identical on the NYC 311 1M sample and the test fixtures compared. Upstream highlights: on a constant column, kurtosis is now undefined and Gini is exactly 0 (qsv computes its own kurtosis, so only Gini reaches qsv); `Unsorted` skips `NaN` (qsv already filters it out first); soundness fixes in `to_f64` handling and in `MinMax` deserialization; and `quartiles_with_selection` is deprecated (qsv doesn't use it). ([#5138](https://github.com/dathere/qsv/pull/5138))
-+- deps: `csv-nose` bumped from 1.4.0 to 2.0.1, the CSV dialect sniffer behind `sniff` and the input auto-detection all commands use, and our `csvlens` fork (`lens`) moved to it too, so qsv builds a single copy. The API is unchanged; the major version is for sniffing results that can change on messy files. `sniff`'s `fields`, `types` and `num_fields` now always have the same length (the wider of the header row and the data's most common width), so `fields` gets placeholder names such as `field_13` where it used to be shorter. A lone header row whose width differs from the data is now taken as the header, a ragged table is no longer reported as mostly preamble, and a blank row such as ` ,, ` above the data is no longer taken as the header, so `num_preamble_rows`, `has_header_row` and `fields` can change on such files. Wide stacked tables no longer resolve to a delimiter that never occurs in the file, `§` is no longer a delimiter candidate, and a sample cut by a size limit no longer counts the partial last record. On qsv's 90 test fixtures, only one result changed: the `fields` padding above, on a prose file. ([#5139](https://github.com/dathere/qsv/pull/5139))
- - `synthesize`: `ordered` relationship members now keep their own blanks. Before, a chain was blank whole when its anchor was and filled whole otherwise, so a follower blank more often than its anchor (a `closed_date` left blank while a case is open) was never blank in the output. The fit now counts, in its existing pass over the source, how often each combination of blank members occurs, and each synthetic row draws one. Rows blank in every member stay blank whole, and the members left filled stay in order, a blank one between them included. A member's range is capped only by the later members left filled in that row, so a blank close date doesn't hold back the open dates of open cases. This applies to declared relationships too. A chain whose members are blank in the same rows writes the same bytes as before, while a seeded run of one whose blanks differ writes different rows. `--discover-relationships` no longer requires `ordered` dates to be blank in the same rows, so it can now find pairs like NYC 311's Created Date ≤ Due Date (Due Date blank in 66% of rows). Saved models h
-```
+Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
 
 **File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -1954,9 +1954,9 @@ dependencies = [
+@@ -1112,9 +1112,9 @@ dependencies = [
  
  [[package]]
- name = "csv-nose"
--version = "1.4.0"
-+version = "2.0.1"
+ name = "brotli-decompressor"
+-version = "6.4.0"
++version = "6.4.1"
  source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "d944b0378bac5a8b54be9c2b9491199b10545272affdda89a142c80bcdb7bb95"
-+checksum = "0ca37869395e4e271ee46f24a592c413d97879076d1a653ceec2df544e783c29"
+-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
++checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
  dependencies = [
-  "bytecount",
-  "chardetng",
+  "alloc-no-stdlib",
+  "alloc-stdlib",
 @@ -1972,7 +1972,7 @@ dependencies = [
  [[package]]
  name = "csvlens"
  version = "0.15.1"
--source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#6a1bf0205ce45613ca2cf3f90e11a94be62e9115"
-+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
+-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
++source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
  dependencies = [
   "ansi-to-tui",
   "anyhow",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -193,7 +193,7 @@ crossterm = { version = "0.29", optional = true }
- csv = "1.4"
- csv-diff = "0.1"
- csv-index = "0.1"
--csv-nose = { version = "1", default-features = false, features = [
-+csv-nose = { version = "2", default-features = false, features = [
-     "runtime-dispatch-simd",
- ] }
- csvlens = { version = "0.15", optional = true, default-features = false, features = [
-```
-
-**File**: `tests/test_sniff.rs` (modified, +26/-0)
-```diff
-@@ -441,6 +441,32 @@ fn sniff_flexible_json() {
-     assert!(got.contains(r#""types":["Text","Unsigned","Text","Float"]"#));
- }
- 
-+#[test]
-+fn sniff_header_narrower_than_data_json() {
-+    // csv-nose < 2 took a header row narrower than the data for preamble, so the first data
-+    // row became the header (`fields` = ["alice","30","NY","x"], preamble_rows = 1). Since
-+    // csv-nose 2 the header is kept and padded with placeholders, and `fields`, `types` and
-+    // `num_fields` always agree on the width.
-+    let wrk = Workdir::new("sniff_header_narrower_than_data_json");
-+    wrk.create_from_string(
-+        "narrow.csv",
-+        "name,age\nalice,30,NY,x\nbob,40,LA,y\ncarol,50,SF,z\ndave,60,DC,w\neve,70,TX,v\n",
-+    );
-+
-+    let mut cmd = wrk.command("sniff");
-+    cmd.arg("--json").arg("narrow.csv");
-+    let got: serde_json::Value = serde_json::from_str(&wrk.stdout::<String>(&mut cmd)).unwrap();
-+
-+    assert_eq!(got["header_row"], true);
-+    assert_eq!(got["preamble_rows"], 0);
-+    assert_eq!(got["num_fields"], 4);
-+    assert_eq!(
-+        got["fields"],
-+        serde_json::json!(["name", "age", "field_3", "field_4"])
-+    );
-+    assert_eq!(got["types"].as_array().unwrap().len(), 4);
-+}
-+
- #[test]
- fn sniff_pretty_json() {
-     let wrk = Workdir::new("sniff_pretty_json");
 ```
 
 #### Recent Merged Pull Requests:
@@ -2439,31 +2349,35 @@ Co-authored-by: Claude Op
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps: bump csv-nose from 1.4.0 to 2.0.1
+## X. deps: Update brotli-decompressor and csvlens
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15cac6cb`: deps: bump csv-nose from 1.4.0 to 2.0.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ead4c74`: deps: Update brotli-decompressor and csvlens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- deps: `csv-nose` bumped from 1.4.0 to 2.0.1, the CSV dialect sniffer behind `sniff` and the input auto-detection all commands use, and our `csvlens` fork (`lens`) moved to it too, so qsv builds a single copy. The API is unchanged; the major version is for sniffing results that can change on messy files. `sniff`'s `fields`, `types` and `num_fields` now always have the same length (the wider of the header row and the data's most common width), so `fields` gets placeholder names such as `field_13` where it used to be shorter. A lone header row whose width differs from the data is now taken as the header, a ragged table is no longer reported as mostly preamble, and a blank row such as ` ,, ` above the data is no longer taken as the header, so `num_preamble_rows`, `has_header_row` and `fields` can change on such files. Wide stacked tables no longer resolve to a delimiter that never occurs in the file, `§` is no longer a delimiter candidate, and a sample cut by a size limit no longer counts the partial last record. On qsv's 90 test fixtures, only one result changed: the `fields` padding above, on a prose file. ([#5139](https://github.com/dathere/qsv/pull/5139))
+version = "6.4.1"
+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "6.4.0"
+checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15cac6cb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ead4c74` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

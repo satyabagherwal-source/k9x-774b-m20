@@ -14473,3 +14473,7 @@
 | `CYCLE-20261130-IBPP` | `2026-11-30T00:38:47.245Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`4abcde27...`) |
 | `CYCLE-20261130-II42` | `2026-11-30T00:38:55.538Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11292` | Yes (`d5c1e571...`) |
 | `CYCLE-20261130-IMUQ` | `2026-11-30T00:39:01.682Z` | `oracle-devrel/oracle-ai-developer-hub` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11303` | Yes (`5418bc76...`) |
+| `CYCLE-20261130-TYEP` | `2026-11-30T00:47:49.873Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`a1a3788b...`) |
+| `CYCLE-20261130-U453` | `2026-11-30T00:47:57.303Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11304` | Yes (`d72f3f33...`) |
+| `CYCLE-20261130-UAX6` | `2026-11-30T00:48:06.090Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11305` | Yes (`6e47c1dd...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T00:48:38.164Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-49FAA372` [Domain H] | Yes (`d91c6075...`) |

@@ -14506,3 +14506,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-11-30T00:38:47.249Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `dd775e05` | Multi-dimensional audit evidence | 2026-11-30T00:38:55.542Z |
 | `learn-github-oracle-devrel-oracle-ai-developer-hub` | `https://github.com/oracle-devrel/oracle-ai-developer-hub` | `06eb9674` | Multi-dimensional audit evidence | 2026-11-30T00:39:01.686Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-11-30T00:47:49.878Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `868828f0` | Multi-dimensional audit evidence | 2026-11-30T00:47:57.308Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `0ead4c74` | Multi-dimensional audit evidence | 2026-11-30T00:48:06.095Z |
+| `learn-dom-h-49faa372` | `project://react-react-native` | `868828f0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-11-30T00:48:38.164Z |

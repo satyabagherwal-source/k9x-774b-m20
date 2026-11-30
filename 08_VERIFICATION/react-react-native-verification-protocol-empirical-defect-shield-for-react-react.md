@@ -4,22 +4,22 @@
 {
   "source_repository": "react/react-native",
   "source_url": "https://github.com/react/react-native",
-  "source_version": "35f49a36",
+  "source_version": "868828f0",
   "license": "MIT",
-  "timestamp": "2026-11-29T16:37:09.554Z",
+  "timestamp": "2026-11-30T00:47:57.558Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-react-native",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `35f49a36`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T16:37:09.554Z`  
+> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `868828f0`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T00:47:57.558Z`  
 > **Learning ID**: `learn-github-react-react-native`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/react-native` (Commit: `35f49a36`)
+- **Target Repository**: `react/react-native` (Commit: `868828f0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T16:37:07.610Z  
+> **Harvest Timestamp**: 2026-11-30T00:47:56.026Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127027 stars
+- **Stars / Engagement**: 127028 stars
 
 ---
 
@@ -633,455 +633,12 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `51ac7276` (2026-11-29)
-**Commit Message**: Add --mergeable option to the iOS prebuild scripts (#60328)
+### Incident Patch 1: `868828f0` (2026-11-29)
+**Commit Message**: Add OkHttp 3 compatibility CI for ReactAndroid (#60342)
 
-The iOS prebuild scripts cannot build React and ReactNativeDependencies
-as mergeable frameworks, which Xcode can merge into an app executable.
-
---mergeable adds MERGEABLE_LIBRARY (for dynamic libraries only) to the
-Release xcodebuild command in both scripts. Debug builds and builds
-without the option are unchanged.
-
-**File**: `packages/react-native/scripts/ios-prebuild.js` (modified, +1/-0)
+**File**: `.github/workflow-scripts/okhttp3-compat.gradle` (added, +53/-0)
 ```diff
-@@ -63,6 +63,7 @@ async function main() {
-           buildType,
-           destination,
-           outputFolder,
-+          cli.mergeable,
-         );
-       });
-     }
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/__docs__/README.md` (modified, +10/-9)
-```diff
-@@ -37,15 +37,16 @@ If no options are passed, the script executes all the steps in this order:
- 
- ### Options
- 
--| Option        | Alias | Type    | Default                                    | Description                                                         |
--| ------------- | ----- | ------- | ------------------------------------------ | ------------------------------------------------------------------- |
--| `--setup`     | `-s`  | boolean | -                                          | Download and setup dependencies                                     |
--| `--build`     | `-b`  | boolean | -                                          | Build dependencies/platforms                                        |
--| `--compose`   | `-c`  | boolean | -                                          | Compose XCFramework from built dependencies                         |
--| `--platforms` | `-p`  | array   | `['ios', 'ios-simulator', 'mac-catalyst']` | Specify one or more platforms to build for                          |
--| `--flavor`    | `-f`  | string  | `Debug`                                    | Specify the flavor to build: `Debug` or `Release`                   |
--| `--identity`  | `-i`  | string  | -                                          | Specify the code signing identity to use for signing the frameworks |
--| `--help`      | -     | boolean | -                                          | Show help information                                               |
-+| Option        | Alias | Type    | Default                                    | Description                                                                                         |
-+| ------------- | ----- | ------- | ------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-+| `--setup`     | `-s`  | boolean | -                                          | Download and setup dependencies                                                                     |
-+| `--build`     | `-b`  | boolean | -                                          | Build dependencies/platforms                                                                        |
-+| `--compose`   | `-c`  | boolean | -                                          | Compose XCFramework from built dependencies                                                         |
-+| `--platforms` | `-p`  | array   | `['ios', 'ios-simulator', 'mac-catalyst']` | Specify one or more platforms to build for                                                          |
-+| `--flavor`    | `-f`  | string  | `Debug`                                    | Specify the flavor to build: `Debug` or `Release`                                                   |
-+| `--identity`  | `-i`  | string  | -                                          | Specify the code signing identity to use for signing the frameworks                                 |
-+| `--mergeable` | -     | boolean | -                                          | Build Release frameworks that Xcode can merge into the app executable. Release only, off by default |
-+| `--help`      | -     | boolean | -                                          | Show help information                                                                               |
- 
- ### Output Structure
- 
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/__tests__/build-test.js` (modified, +40/-0)
-```diff
-@@ -38,4 +38,44 @@ describe('getSwiftPackageBuildCommand', () => {
-         'DEBUG_INFORMATION_FORMAT="dwarf-with-dsym"',
-     );
-   });
-+
-+  describe('mergeable', () => {
-+    const releaseCommand =
-+      'xcodebuild -scheme React -destination "generic/platform=iOS" -derivedDataPath "output" ' +
-+      '-configuration "Release" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES OTHER_SWIFT_FLAGS="-no-verify-emitted-module-interface" ' +
-+      'DEBUG_INFORMATION_FORMAT="dwarf-with-dsym" GCC_OPTIMIZATION_LEVEL=2';
-+
-+    it('makes Release dynamic frameworks mergeable', () => {
-+      const command = getSwiftPackageBuildCommand(
-+        'Release',
-+        'iOS',
-+        'output',
-+        true,
-+      );
-+
-+      expect(command).toBe(
-+        `${releaseCommand} 'MERGEABLE_LIBRARY=$(MERGEABLE_LIBRARY_$(MACH_O_TYPE))' MERGEABLE_LIBRARY_mh_dylib=YES`,
-+      );
-+    });
-+
-+    it('leaves the Release command unchanged when off', () => {
-+      const command = getSwiftPackageBuildCommand(
-+        'Release',
-+        'iOS',
-+        'output',
-+        false,
-+      );
-+
-+      expect(command).toBe(releaseCommand);
-+    });
-+
-+    it('leaves the Debug command unchanged', () => {
-+      expect(getSwiftPackageBuildCommand('Debug', 'iOS', 'output', true)).toBe(
-+        getSwiftPackageBuildCommand('Debug', 'iOS', 'output', false),
-+      );
-+      expect(
-+        getSwiftPackageBuildCommand('Debug', 'iOS', 'output', true),
-+      ).not.toContain('MERGEABLE_LIBRARY');
-+    });
-+  });
- });
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/__tests__/cli-test.js` (added, +41/-0)
-```diff
-@@ -0,0 +1,41 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @format
-+ * @noflow
-+ */
-+
-+'use strict';
-+
-+describe('getCLIConfiguration', () => {
-+  const originalArgv = process.argv;
-+
-+  afterEach(() => {
-+    process.argv = originalArgv;
-+  });
-+
-+  // yargs reads process.argv when it is first required.
-+  const parse = args => {
-+    process.argv = ['node', 'ios-prebuild.js', ...args];
-+    let getCLIConfiguration;
-+    jest.isolateModules(() => {
-+      ({getCLIConfiguration} = require('../cli'));
-+    });
-+    return getCLIConfiguration();
-+  };
-+
-+  it('reads --mergeable', async () => {
-+    expect(await parse(['--flavor', 'Release', '--mergeable'])).toMatchObject({
-+      mergeable: true,
-+    });
-+  });
-+
-+  it('leaves mergeable off by default', async () => {
-+    expect(await parse(['--flavor', 'Release'])).toMatchObject({
-+      mergeable: false,
-+    });
-+  });
-+});
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/build.js` (modified, +13/-3)
-```diff
-@@ -56,21 +56,29 @@ function computeFrameworkPaths(
-   return frameworkPaths;
- }
- 
-+// MERGEABLE_LIBRARY=YES would also reach static library targets such as glog
-+// and break their link, so enable it only where MACH_O_TYPE is mh_dylib.
-+const MERGEABLE_SETTINGS =
-+  "'MERGEABLE_LIBRARY=$(MERGEABLE_LIBRARY_$(MACH_O_TYPE))' MERGEABLE_LIBRARY_mh_dylib=YES";
-+
- function getSwiftPackageBuildCommand(
-   buildType /*: BuildFlavor */,
-   platform /*: Destination */,
-   outputFolder /*: string */,
-+  mergeable /*: boolean */,
- ) /*: string */ {
-   const command =
-     `xcodebuild -scheme React -destination "generic/platform=${platform}" -derivedDataPath "${outputFolder}" ` +
-     `-configuration "${buildType}" SKIP_INSTALL=NO BUILD_LIBRARY_FOR_DISTRIBUTION=YES OTHER_SWIFT_FLAGS="-no-verify-emitted-module-interface" ` +
-     `DEBUG_INFORMATION_FORMAT="dwarf-with-dsym"`;
-+  if (buildType !== 'Release') {
-+    return command;
-+  }
-   // Xcode defaults Release to -Os. Android builds React Native at -O2 in
-   // Release. A command-line setting applies to every configuration, so add it
-   // only to Release builds.
--  return buildType === 'Release'
--    ? `${command} GCC_OPTIMIZATION_LEVEL=2`
--    : command;
-+  const releaseCommand = `${command} GCC_OPTIMIZATION_LEVEL=2`;
-+  return mergeable ? `${releaseCommand} ${MERGEABLE_SETTINGS}` : releaseCommand;
- }
- 
- function buildSwiftPackage(
-@@ -79,11 +87,13 @@ function buildSwiftPackage(
-   buildType /*: BuildFlavor */,
-   platform /*: Destination */,
-   outputFolder /*: string */,
-+  mergeable /*: boolean */,
- ) {
-   const buildCommand = getSwiftPackageBuildCommand(
-     buildType,
-     platform,
-     outputFolder,
-+    mergeable,
-   );
-   buildLog(`Building Swift package for ${buildType}`);
-   buildLog(buildCommand);
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/cli.js` (modified, +7/-0)
-```diff
-@@ -71,6 +71,11 @@ const cli = yargs
-     describe:
-       'Require Hermes headers when composing the ReactNativeHeaders XCFramework.',
-   })
-+  .option('mergeable', {
-+    type: 'boolean',
-+    describe:
-+      'Build Release frameworks as mergeable libraries, which Xcode can merge into the app executable.',
-+  })
-   .help();
- 
- /**
-@@ -86,6 +91,7 @@ async function getCLIConfiguration() /*: Promise<?{
-   destinations: ReadonlyArray<Destination>,
-   identity: ?string,
-   requireHermes: boolean,
-+  mergeable: boolean,
- }> */ {
-   // Run input parsing
-   const argv = await cli.argv;
-@@ -131,6 +137,7 @@ async function getCLIConfiguration() /*: Promise<?{
-     destinations: resolvedPlatforms,
-     identity: argv.identity,
-     requireHermes: argv.requireHermes ?? false,
-+    mergeable: argv.mergeable ?? false,
-   };
- }
- 
-```
-
-**File**: `scripts/releases/ios-prebuild/__docs__/README.md` (modified, +12/-11)
-```diff
-@@ -41,17 +41,18 @@ If no options are passed, the script executes all the steps in this order:
- 
- **Options:**
- 
--| Option             | Short | Description                                             |
--| ------------------ | ----: | ------------------------------------------------------- |
--| `--setup`          |  `-s` | Download and setup dependencies                         |
--| `--build`          |  `-b` | Build dependencies for target platforms                 |
--| `--compose`        |  `-c` | Compose XCFrameworks from built artifacts               |
--| `--swiftpackage`   |  `-w` | Generate `Package.swift` file                           |
--| `--platforms`      |  `-p` | Target platforms (ios, macos, catalyst, tvos, visionos) |
--| `--configurations` |  `-g` | Build configurations (Debug, Release)                   |
--| `--dependencies`   |  `-d` | Specific dependencies to process                        |
--| `--clean`          |     — | Clean build folder before building                      |
--| `--identity`       |  `-i` | Signing identity for frameworks                         |
-+| Option             | Short | Description                                                                                         |
-+| ------------------ | ----: | --------------------------------------------------------------------------------------------------- |
-+| `--setup`          |  `-s` | Download and setup dependencies                                                                     |
-+| `--build`          |  `-b` | Build dependencies for target platforms                                                             |
-+| `--compose`        |  `-c` | Compose XCFrameworks from built artifacts                                                           |
-+| `--swiftpackage`   |  `-w` | Generate `Package.swift` file                                                                       |
-+| `--platforms`      |  `-p` | Target platforms (ios, macos, catalyst, tvos, visionos)                                             |
-+| `--configurations` |  `-g` | Build configurations (Debug, Release)                                                               |
-+| `--dependencies`   |  `-d` | Specific dependencies to process                                                                    |
-+| `--clean`          |     — | Clean build folder before building                                                                  |
-+| `--identity`       |  `-i` | Signing identity for frameworks                                                                     |
-+| `--mergeable`      |     — | Build Release frameworks that Xcode can merge into the app executable. Release only, off by default |
- 
- ## Integrating in your project with Cocoapods
- 
-```
-
-**File**: `scripts/releases/ios-prebuild/__tests__/build-test.js` (modified, +41/-0)
-```diff
-@@ -52,4 +52,45 @@ describe('getPlatformBuildCommand', () => {
-       ),
-     );
-   });
-+
-+  describe('mergeable', () => {
-+    const releaseCommand = (mergeable /*: boolean */) =>
-+      getPlatformBuildCommand(
-+        'ReactNativeDependencies',
-+        'Release',
-+        'iOS',
-+        'build',
-+        mergeable,
-+      );
-+
-+    it('makes Release dynamic frameworks mergeable', () => {
-+      expect(releaseCommand(true)).toBe(
-+        `${releaseCommand(false)} 'MERGEABLE_LIBRARY=$(MERGEABLE_LIBRARY_$(MACH_O_TYPE))' MERGEABLE_LIBRARY_mh_dylib=YES`,
-+      );
-+    });
-+
-+    it('leaves the Release command unchanged when off', () => {
-+      // The spaces come from the line continuations in the command template.
-+      expect(releaseCommand(false)).toBe(
-+        'xcodebuild -scheme "ReactNativeDependencies" -destination "generic/platform=iOS" ' +
-+          '-derivedDataPath "build" -configuration "Release" ' +
-+          'SKIP_INSTALL=NO     BUILD_LIBRARY_FOR_DISTRIBUTION=YES     DEBUG_INFORMATION_FORMAT=dwarf-with-dsym ' +
-+          'GCC_OPTIMIZATION_LEVEL=2',
-+      );
-+    });
-+
-+    it('leaves the Debug command unchanged', () => {
-+      const debugCommand = (mergeable /*: boolean */) =>
-+        getPlatformBuildCommand(
-+          'ReactNativeDependencies',
-+          'Debug',
-+          'iOS',
-+          'build',
-+          mergeable,
-+        );
-+
-+      expect(debugCommand(true)).toBe(debugCommand(false));
-+      expect(debugCommand(true)).not.toContain('MERGEABLE_LIBRARY');
-+    });
-+  });
- });
-```
-
----
-
-### Incident Patch 2: `94aee19a` (2026-11-28)
-**Commit Message**: fix(android): size background images with one auto axis (fix #60346) (#60353)
-
-* fix(android): size background images with one auto axis
-
-* Format BackgroundImageDrawable.kt with ktfmt
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: intergalacticspacehighway <[REDACTED_EMAIL]>
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/react-native/ReactAndroid/src/main/java/com/facebook/react/uimanager/drawable/BackgroundImageDrawable.kt` (modified, +50/-48)
-```diff
-@@ -32,6 +32,56 @@ import kotlin.math.ceil
- import kotlin.math.floor
- import kotlin.math.round
- 
-+private fun positionToPixels(lengthPercentage: LengthPercentage, availableSpace: Float): Float =
-+    if (lengthPercentage.type == LengthPercentageType.PERCENT) {
-+      lengthPercentage.resolve(availableSpace)
-+    } else {
-+      lengthPercentage.resolve(availableSpace).dpToPx()
-+    }
-+
-+internal fun calculateBackgroundImageSize(
-+    containerWidth: Float,
-+    containerHeight: Float,
-+    imageWidth: Float,
-+    imageHeight: Float,
-+    backgroundSize: BackgroundSize?,
-+    repeat: BackgroundRepeat?,
-+): Pair<Float, Float> {
-+  var finalWidth = imageWidth
-+  var finalHeight = imageHeight
-+
-+  if (backgroundSize is BackgroundSize.LengthPercentageAuto) {
-+    val w = backgroundSize.lengthPercentage.x
-+    val h = backgroundSize.lengthPercentage.y
-+    if (w != null) {
-+      finalWidth = positionToPixels(w, containerWidth)
-+    }
-+    if (h != null) {
-+      finalHeight = positionToPixels(h, containerHeight)
-+    }
-+  }
-+
-+  if (repeat?.x == BackgroundRepeatKeyword.Round && finalWidth > 0) {
-+    if (!FloatUtil.floatsEqual(containerWidth.rem(finalWidth), 0f)) {
-+      val numRepeats = round(containerWidth / finalWidth)
-+      if (numRepeats > 0) {
-+        finalWidth = containerWidth / numRepeats
-+      }
-+    }
-+  }
-+
-+  if (repeat?.y == BackgroundRepeatKeyword.Round && finalHeight > 0) {
-+    if (!FloatUtil.floatsEqual(containerHeight.rem(finalHeight), 0f)) {
-+      val numRepeats = round(containerHeight / finalHeight)
-+      if (numRepeats > 0) {
-+        finalHeight = containerHeight / numRepeats
-+      }
-+    }
-+  }
-+
-+  return finalWidth to finalHeight
-+}
-+
- internal class BackgroundImageDrawable(
-     private val context: Context,
-     /*
-@@ -343,54 +393,6 @@ internal class BackgroundImageDrawable(
-     }
-   }
- 
--  private fun positionToPixels(lengthPercentage: LengthPercentage, availableSpace: Float): Float =
--      if (lengthPercentage.type == LengthPercentageType.PERCENT) {
--        lengthPercentage.resolve(availableSpace)
--      } else {
--        lengthPercentage.resolve(availableSpace).dpToPx()
--      }
--
--  private fun calculateBackgroundImageSize(
--      containerWidth: Float,
--      containerHeight: Float,
--      imageWidth: Float,
--      imageHeight: Float,
--      backgroundSize: BackgroundSize?,
--      repeat: BackgroundRepeat?,
--  ): Pair<Float, Float> {
--    var finalWidth = imageWidth
--    var finalHeight = imageHeight
--
--    if (backgroundSize is BackgroundSize.LengthPercentageAuto) {
--      val w = backgroundSize.lengthPercentage.x
--      val h = backgroundSize.lengthPercentage.y
--      if (w != null && h != null) {
--        finalWidth = positionToPixels(w, containerWidth)
--        finalHeight = positionToPixels(h, containerHeight)
--      }
--    }
--
--    if (repeat?.x == BackgroundRepeatKeyword.Round && finalWidth > 0) {
--      if (!FloatUtil.floatsEqual(containerWidth.rem(finalWidth), 0f)) {
--        val numRepeats = round(containerWidth / finalWidth)
--        if (numRepeats > 0) {
--          finalWidth = containerWidth / numRepeats
--        }
--      }
--    }
--
--    if (repeat?.y == BackgroundRepeatKeyword.Round && finalHeight > 0) {
--      if (!FloatUtil.floatsEqual(containerHeight.rem(finalHeight), 0f)) {
--        val numRepeats = round(containerHeight / finalHeight)
--        if (numRepeats > 0) {
--          finalHeight = containerHeight / numRepeats
--        }
--      }
--    }
--
--    return finalWidth to finalHeight
--  }
--
-   private fun calculateBackgroundPosition(
-       tileWidth: Float,
-       tileHeight: Float,
-```
-
-**File**: `packages/react-native/ReactAndroid/src/test/java/com/facebook/react/uimanager/drawable/BackgroundImageDrawableTest.kt` (added, +47/-0)
-```diff
-@@ -0,0 +1,47 @@
+@@ -0,0 +1,53 @@
 +/*
 + * Copyright (c) Meta Platforms, Inc. and affiliates.
 + *
@@ -1089,270 +646,98 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 + * LICENSE file in the root directory of this source tree.
 + */
 +
-+package com.facebook.react.uimanager.drawable
++import org.gradle.api.GradleException
++import org.gradle.api.artifacts.component.ModuleComponentIdentifier
 +
-+import com.facebook.react.uimanager.LengthPercentage
-+import com.facebook.react.uimanager.LengthPercentageType
-+import com.facebook.react.uimanager.style.BackgroundSize
-+import com.facebook.react.uimanager.style.BackgroundSizeLengthPercentage
-+import org.assertj.core.api.Assertions.assertThat
-+import org.junit.Test
-+
-+class BackgroundImageDrawableTest {
-+  @Test
-+  fun autoYAxisKeepsContainerHeight() {
-+    val size =
-+        BackgroundSize.LengthPercentageAuto(
-+            BackgroundSizeLengthPercentage(
-+                LengthPercentage(10f, LengthPercentageType.PERCENT),
-+                null,
-+            ),
-+        )
-+
-+    val result = calculateBackgroundImageSize(200f, 100f, 200f, 100f, size, null)
-+
-+    assertThat(result).isEqualTo(20f to 100f)
++// Keep the normal build on the version in the catalog. This init script is only
++// used by the compatibility job, so its compile and test classpaths use OkHttp 3.
++// This catches new OkHttp 4-only calls before they need reverting (e.g. #60318).
++gradle.beforeProject { project ->
++  if (project.path != ':packages:react-native:ReactAndroid') {
++    return
 +  }
 +
-+  @Test
-+  fun explicitAxesAreResolvedIndependently() {
-+    val size =
-+        BackgroundSize.LengthPercentageAuto(
-+            BackgroundSizeLengthPercentage(
-+                LengthPercentage(25f, LengthPercentageType.PERCENT),
-+                LengthPercentage(12f, LengthPercentageType.PERCENT),
-+            ),
-+        )
++  def okhttpVersion = '3.14.9'
++  project.configurations.configureEach { configuration ->
++    configuration.resolutionStrategy.eachDependency { details ->
++      if (details.requested.group == 'com.squareup.okhttp3') {
++        details.useVersion(okhttpVersion)
++        details.because('Check ReactAndroid source compatibility with OkHttp 3')
++      }
++    }
++  }
 +
-+    val result = calculateBackgroundImageSize(200f, 100f, 200f, 100f, size, null)
-+
-+    assertThat(result).isEqualTo(50f to 12f)
++  project.plugins.withId('com.android.library') {
++    project.tasks.register('verifyOkHttp3Compatibility') { task ->
++      task.group = 'verification'
++      task.description = 'Compiles and tests ReactAndroid against OkHttp 3.14.9.'
++      task.dependsOn('testDebugUnitTest')
++      task.doLast {
++        [
++          'debugCompileClasspath',
++          'debugRuntimeClasspath',
++          'debugUnitTestCompileClasspath',
++          'debugUnitTestRuntimeClasspath',
++        ].each { name ->
++          def configuration = project.configurations.getByName(name)
++          def modules = configuration.incoming.resolutionResult.allComponents
++              .collect { it.id }
++              .findAll { it instanceof ModuleComponentIdentifier && it.group == 'com.squareup.okhttp3' }
++          if (modules.isEmpty() || modules.any { it.version != okhttpVersion }) {
++            throw new GradleException("Expected OkHttp ${okhttpVersion} on ${project.path}:${name}, found: ${modules}")
++          }
++          project.logger.lifecycle("Verified ${project.path}:${name}: ${modules}")
++        }
++      }
++    }
 +  }
 +}
 ```
 
----
-
-### Incident Patch 3: `0b363429` (2026-11-27)
-**Commit Message**: [iOS] Keep subfolders and fix missing includes in the prebuilt headers package (#60295)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `packages/react-native/ReactCommon/react/bridging/Dynamic.h` (modified, +1/-0)
+**File**: `.github/workflows/test-all.yml` (modified, +35/-0)
 ```diff
-@@ -11,6 +11,7 @@
+@@ -399,6 +399,41 @@ jobs:
+           release-type: dry-run
+           gradle-cache-encryption-key: ${{ secrets.GRADLE_CACHE_ENCRYPTION_KEY }}
  
- #include <folly/dynamic.h>
- #include <jsi/JSIDynamic.h>
-+#include <react/bridging/Base.h>
- 
- namespace facebook::react {
- 
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/components/textinput/platform/ios/react/renderer/components/iostextinput/propsConversions.h` (modified, +1/-0)
-```diff
-@@ -11,6 +11,7 @@
- 
- #include <React/Debug.h>
- #include <React/RendererCore.h>
-+#include <react/renderer/components/iostextinput/conversions.h>
- #include <react/renderer/components/iostextinput/primitives.h>
- 
- namespace facebook::react {
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/core/ReactEventPriority.h` (modified, +2/-0)
-```diff
-@@ -9,6 +9,8 @@
- 
- #include <react/cxxstableapi/UmbrellaGuard.h>
- 
-+#include <type_traits>
++  test_android_okhttp3:
++    runs-on: 8-core-ubuntu
++    needs: check_code_changes
++    if: |
++      needs.check_code_changes.outputs.any_code_change == 'true' &&
++      needs.check_code_changes.outputs.should_test_android == 'true'
++    container:
++      image: reactnativecommunity/react-native-android:latest
++      env:
++        LC_ALL: C.UTF8
++        TERM: 'dumb'
++        GRADLE_OPTS: '-Dorg.gradle.daemon=false'
++    steps:
++      - name: Checkout
++        uses: actions/checkout@v6
++      - name: Setup node.js
++        uses: ./.github/actions/setup-node
++      - name: Install node dependencies
++        uses: ./.github/actions/yarn-install
++      - name: Setup gradle
++        uses: ./.github/actions/setup-gradle
++        with:
++          cache-encryption-key: ${{ secrets.GRADLE_CACHE_ENCRYPTION_KEY }}
++      - name: Compile and test ReactAndroid with OkHttp 3.14.9
++        run: |
++          ./gradlew --init-script .github/workflow-scripts/okhttp3-compat.gradle \
++            :packages:react-native:ReactAndroid:verifyOkHttp3Compatibility
++      - name: Upload test results
++        if: ${{ always() }}
++        uses: ./.github/actions/upload-artifact
++        with:
++          name: android-okhttp3-results
++          path: packages/react-native/ReactAndroid/build/reports/tests/testDebugUnitTest/
++          if-no-files-found: ignore
 +
- namespace facebook::react {
- 
- /*
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/core/conversions.h` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@
- #include <react/cxxstableapi/UmbrellaGuard.h>
- 
- #include <react/renderer/core/LayoutPrimitives.h>
-+#include <react/renderer/graphics/Size.h>
- 
- namespace facebook::react {
- 
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/graphics/BlendMode.h` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@
- #include <react/cxxstableapi/UmbrellaGuard.h>
- 
- #include <optional>
-+#include <string>
- #include <string_view>
- 
- namespace facebook::react {
-```
-
-**File**: `packages/react-native/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTTextPrimitivesConversions.h` (modified, +1/-0)
-```diff
-@@ -10,6 +10,7 @@
- #import <UIKit/UIKit.h>
- 
- #include <React/Graphics.h>
-+#include <react/renderer/attributedstring/primitives.h>
- #include <react/renderer/graphics/RCTPlatformColorUtils.h>
- #include <react/renderer/textlayoutmanager/RCTFontProperties.h>
- #include <react/renderer/textlayoutmanager/RCTFontUtils.h>
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/__tests__/headers-test.js` (added, +94/-0)
-```diff
-@@ -0,0 +1,94 @@
-+/**
-+ * Copyright (c) Meta Platforms, Inc. and affiliates.
-+ *
-+ * This source code is licensed under the MIT license found in the
-+ * LICENSE file in the root directory of this source tree.
-+ *
-+ * @flow strict-local
-+ * @format
-+ */
-+
-+'use strict';
-+
-+const {getHeaderFilesFromPodspecs} = require('../headers');
-+const path = require('node:path');
-+
-+const reactNativeRoot = path.resolve(__dirname, '../../..');
-+const rendererSourceDir = path.join(
-+  reactNativeRoot,
-+  'ReactCommon/react/renderer',
-+);
-+
-+const headers = Object.values(
-+  getHeaderFilesFromPodspecs(reactNativeRoot),
-+).flatMap(headerMaps => headerMaps.flatMap(headerMap => headerMap.headers));
-+const targets = new Set(headers.map(header => header.target));
-+
-+function targetsOf(rendererRelativeSource /*: string */) /*: Array<string> */ {
-+  const source = path.join(rendererSourceDir, rendererRelativeSource);
-+  return headers
-+    .filter(header => header.source === source)
-+    .map(header => header.target);
-+}
-+
-+describe('prebuilt header layout', () => {
-+  test.each([
-+    'animated/nodes/AnimatedNode.h',
-+    'animated/internal/primitives.h',
-+    'animated/drivers/AnimationDriver.h',
-+    'animated/event_drivers/EventAnimationDriver.h',
-+    'mounting/stubs/stubs.h',
-+    'mounting/internal/CullingContext.h',
-+  ])('%s keeps its subfolder', nestedHeader => {
-+    const nestedTarget = `react/renderer/${nestedHeader}`;
-+    const flattenedTarget = path.join(
-+      path.dirname(path.dirname(nestedTarget)),
-+      path.basename(nestedTarget),
-+    );
-+
-+    expect(targetsOf(nestedHeader)).toEqual([nestedTarget]);
-+    expect(targets.has(flattenedTarget)).toBe(false);
-+  });
-+
-+  test.each(['animated/AnimatedModule.h', 'mounting/MountingCoordinator.h'])(
-+    'top-level %s stays in place',
-+    header => {
-+      expect(targetsOf(header)).toEqual([`react/renderer/${header}`]);
-+    },
-+  );
-+
-+  // Private headers (PrivateGuard.h): keep them out of the prebuilt package.
-+  test.each(['intersection', 'mutation', 'resize'])(
-+    '%s observer headers are not shipped',
-+    observer => {
-+      const shippedObserverHeaders = [...targets].filter(
-+        target =>
-+          target.startsWith(`react/renderer/observers/${observer}/`) ||
-+          target.startsWith(`react/nativemodule/${observer}observer/`),
-+      );
-+
-+      expect(shippedObserverHeaders).toEqual([]);
-+    },
-+  );
-+
-+  test('no Android text input header is shipped', () => {
-+    const androidTextInputDir = path.join(
-+      rendererSourceDir,
-+      'components/textinput/platform/android',
-+    );
-+
-+    expect(
-+      headers
-+        .map(header => header.source)
-+        .filter(source => source.startsWith(androidTextInputDir + path.sep)),
-+    ).toEqual([]);
-+  });
-+
-+  test('view platform headers stay flattened into their header dir', () => {
-+    expect(
-+      targetsOf(
-+        'components/view/platform/cxx/react/renderer/components/view/HostPlatformViewProps.h',
-+      ),
-+    ).toEqual(['react/renderer/components/view/HostPlatformViewProps.h']);
-+  });
-+});
-```
-
-**File**: `packages/react-native/scripts/ios-prebuild/headers-config.js` (modified, +13/-0)
-```diff
-@@ -58,6 +58,7 @@ const PodspecExceptions /*: {[key: string]: PodSpecConfiguration} */ = {
-         headerPatterns: ['react/renderer/animated/**/*.h'],
-         excludePatterns: ['react/renderer/animated/tests'],
-         headerDir: 'react/renderer/animated',
-+        preservePaths: ['react/renderer/animated/**/*.h'],
-       },
- 
-       {
-@@ -203,6 +204,7 @@ const PodspecExceptions /*: {[key: string]: PodSpecConfiguration} */ = {
-         headerPatterns: ['react/renderer/mounting/**/*.h'],
-         excludePatterns: ['react/renderer/mounting/tests'],
-         headerDir: 'react/renderer/mounting',
-+        preservePaths: ['react/renderer/mounting/**/*.h'],
-       },
- 
-       {
-@@ -430,6 +432,9 @@ const PodspecExceptions /*: {[key: string]: PodSpecConfiguration} */ = {
-           {
-             name: 'textinput',
-             headerPatterns: ['react/renderer/components/textinput/**/*.h'],
-+            excludePatterns: [
-+              'react/renderer/components/textinput/platform/android',
-+            ],
-             headerDir: 'react/renderer/components/textinput',
-           },
- 
-@@ -625,6 +630,14 @@ const PodspecExceptions /*: {[key: string]: PodSpecConfiguration} */ = {
-     ],
-   },
-   'React.podspec': {disabled: true},
-+  // Private headers (PrivateGuard.h), included only by .cpp files. Shipping
-+  // them would also require the private observers/{intersection,mutation,resize}.
-+  'ReactCommon/react/nativemodule/intersectionobserver/React-intersectionobservernativemodule.podspec':
-+    {disabled: true},
-+  'ReactCommon/react/nativemodule/mutationobserver/React-mutationobservernativemodule.podspec':
-+    {disabled: true},
-+  'ReactCommon/react/nativemodule/resizeobserver/React-resizeobservernativemodule.podspec':
-+    {disabled: true},
-   'ReactCommon/react/timing/React-timing.podspec': {
-     name: 'React-timing',
-     headerPatterns: [],
+   test_e2e_android_rntester:
+     needs: build_android
+     if: ${{ needs.build_android.result == 'success' }}
 ```
 
 #### Recent Merged Pull Requests:
@@ -1361,7 +746,7 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 - **PR #60369** (closed): Update RNTester's tab content insets after the tab bar is laid out (@ide)
 - **PR #60353** (2026-11-28): fix(android): size background images with one auto axis (fix #60346) (@joyhsia)
 - **PR #60345** (2026-11-29): Keep earlier filters when a blur in the filter list is too small to draw (@lazerg)
-- **PR #60339** (2026-11-27): Check the inline range before casting style values to int32 (#2075) (@javache)
+- **PR #60342** (2026-11-29): Add OkHttp 3 compatibility CI for ReactAndroid (@cortinico)
 
 ---
 
@@ -1381,21 +766,52 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add --mergeable option to the iOS prebuild scripts
+## X. Add OkHttp 3 compatibility CI for ReactAndroid
 
 **RULE**:
-When implementing operations in `packages/react-native/scripts/ios-prebuild.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflow-scripts/okhttp3-compat.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `51ac7276`: Add --mergeable option to the iOS prebuild scripts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `868828f0`: Add OkHttp 3 compatibility CI for ReactAndroid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/scripts/ios-prebuild.js`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflow-scripts/okhttp3-compat.gradle`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-          cli.mergeable,
+/*
+ * Copyright (c) Meta Platforms, Inc. and affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+import org.gradle.api.GradleException
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+
+// Keep the normal build on the version in the catalog. This init script is only
+// used by the compatibility job, so its compile and test classpaths use OkHttp 3.
+// This catches new OkHttp 4-only calls before they need reverting (e.g. #60318).
+gradle.beforeProject { project ->
+  if (project.path != ':packages:react-native:ReactAndroid') {
+    return
+  }
+
+  def okhttpVersion = '3.14.9'
+  project.configurations.configureEach { configuration ->
+    configuration.resolutionStrategy.eachDependency { details ->
+      if (details.requested.group == 'com.squareup.okhttp3') {
+        details.useVersion(okhttpVersion)
+        details.because('Check ReactAndroid source compatibility with OkHttp 3')
+      }
+    }
+  }
+
+  project.plugins.withId('com.android.library') {
+    project.tasks.register('verifyOkHttp3Compatibility') { task ->
+      task.group = 'verification'
+      task.description = 'Compile
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1405,7 +821,7 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `51ac7276` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `868828f0` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

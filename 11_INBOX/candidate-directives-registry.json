@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:39:08.979Z",
+  "last_updated": "2026-11-30T00:48:40.644Z",
   "directives": [
     {
       "id": "CD-001",
@@ -82049,6 +82049,39 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-EAA3EB-add-oci-postgresql-rag-chunking-comparis.md",
       "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-V086",
+      "directive_title": "Add OkHttp 3 compatibility CI for ReactAndroid",
+      "source_repo": "react-react-native-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V086-add-okhttp-3-compatibility-ci-for-reactandroid.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UB4E",
+      "directive_title": "Update brotli-decompressor and csvlens",
+      "source_repo": "dathere/qsv",
+      "source_commit": "0ead4c74",
+      "staged_file": "11_INBOX/candidate-directives/CD-UB4E-update-brotli-decompressor-and-csvlens.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-V1KN",
+      "directive_title": "deps: Update brotli-decompressor and csvlens",
+      "source_repo": "dathere-qsv-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-V1KN-deps-update-brotli-decompressor-and-csvlens.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
     }
   ]
 }

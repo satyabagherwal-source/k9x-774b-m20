@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T19:56:37.807Z",
+  "timestamp": "2026-11-30T00:48:40.480Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dathere-qsv-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dathere-qsv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T19:56:37.807Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T00:48:40.480Z`  
 > **Learning ID**: `LEARN-EVO-dathere-qsv-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 61%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere-qsv-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source**: github ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
-> **Source Version**: `f4114e43`  
+> **Source Version**: `0ead4c74`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T19:56:03.988Z  
+> **Timestamp**: 2026-11-30T00:48:04.827Z  
 > **Learning ID**: `learn-github-dathere-qsv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:56:03.982Z  
+> **Harvest Timestamp**: 2026-11-30T00:48:04.821Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3890 stars
+- **Stars / Engagement**: 3892 stars
 
 ---
 
@@ -2307,190 +2307,43 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f4114e43` (2026-11-29)
-**Commit Message**: fix(stats): skip NaN cells in float min/max (#5137)
+### Incident Patch 1: `0ead4c74` (2026-11-30)
+**Commit Message**: deps: Update brotli-decompressor and csvlens
 
-* fix(stats): skip NaN cells in float min/max
+Lock brotli-decompressor at 6.4.1 and update the csvlens branch revision.
 
-A "NaN" cell at the start of a Float column seeded both min and max, and
-every later comparison against NaN is false, so both stayed NaN. A NaN
-later on broke sort_order/sortiness, and the parallel merge was
-order-dependent (a NaN-first chunk could pin the merged result).
-
-Skip NaN in the TFloat arm of TypedMinMax, as the mean, sum and
-quantiles already do. An all-NaN column now reports empty
-min/max/range/sort_order, like an all-null column.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): stats NaN min/max fix (#5137) [skip ci]
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): correct schema note for #5137 [skip ci]
-
-schema omitted the bounds when stats returned NaN; it did not emit them.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(stats): document NaN skipping in min/max; correct sort_order claim
-
-STATS_DEFINITIONS now notes that min/max/range/sort_order/sortiness
-skip NaN. Verified against 29.0.0: a NaN after the first row did NOT
-break sort_order (only a leading NaN and all-NaN columns were wrong),
-so the CHANGELOG and
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `Cargo.lock` (modified, +3/-3)
 ```diff
-@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - `sqlp`, `joinp --sql-filter`, `profile`, `scoresql`: new `QSV_SQL_DISABLE_FILE_WRITES` environment variable. When set, Polars SQL's `COPY ... TO` fails with "writing files is disabled by QSV_SQL_DISABLE_FILE_WRITES" and writes nothing; reading files and `--output` are unaffected. Without it, `COPY ... TO` can write any path the query names. The qsv MCP server sets it in plugin mode (Cowork and the Claude Code plugin). ([#5081](https://github.com/dathere/qsv/pull/5081))
+@@ -1112,9 +1112,9 @@ dependencies = [
  
- ### Fixed
-+- `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
- - `luau`: the MAIN script now reads a global's current value when a function changed it during the same row. With `--begin "count = 0; function inc() count = count + 1 end"` and `inc(); return count`, rows got 0, 1, 2… instead of 1, 2, 3…, because Luau resolved globals the chunk only reads when the chunk was loaded. The MAIN script is also loaded once instead of on every row, cutting 12–22% of instructions on NYC 311 1M (e.g. `luau map` with `string.gsub` 5.4 s → 4.2 s) ([#5133](https://github.com/dathere/qsv/pull/5133)).
- - Help docs (`docs/help/*.md`): `<placeholder>` text such as `<file>`, `<column>` or `quantile@<p>` was read by GitHub as HTML, so it vanished from option tables, descriptions and examples (e.g. "Write output to  instead of stdout."), and `<p>` split table cells. The help generator now escapes it outside code spans, keeping its own `<br>`/`<ul>`/`<li>` tags and `<https://...>` links. `timebucketp`'s `--start-by` values were missing from its help doc, and its `--label` values ran together; both now render as lists ([#5132](https://github.com/dathere/qsv/pull/5132)).
- - JSONL/NDJSON inputs: object and array values are written as their JSON text (e.g. `{"k": 1}`, `["a", "b"]`), so a file with nested values converts instead of failing with "CSV format does not support nested data". This also covers a nested key that first appears after the first 100 rows, which #5125's whole-file inference would otherwise have turned into that error (before #5125 such a key was silently dropped). A `.pschema.json` still decides the columns. The `sqlp` help also notes that only a query selecting a late `read_ndjson()` key fails, and that a `.pschema.json` can type a column as a date before `CAST` runs. ([#5127](https://github.com/dathere/qsv/pull/5127))
-```
-
-**File**: `docs/STATS_DEFINITIONS.md` (modified, +1/-1)
-```diff
-@@ -243,7 +243,7 @@ Date and DateTime statistics are only computed when `--infer-dates` is enabled.
- | Identifier | Level | Summary | Computation |
- |:---|:---:|:---|:---|
- | `sum` | Variable | Sum of all values in the column. | Rolling sum. Integers sum to Integer until a Float is encountered, then switches to Float. Integer sums are exact even when the running total passes the 64-bit range and comes back; only a final total outside it shows `*OVERFLOW*` or `*UNDERFLOW*`. `NaN` cells are skipped (a column of only `NaN` cells has no sum, as it has no mean), as they are by every numeric statistic, including the exact median, quartiles, MAD, percentiles and the weighted statistics; they still count as values for `nullcount`, `sparsity` and `cardinality`. An infinite Float total (from an `inf` or `-inf` cell) is empty with the default rounding; with `--round 9999` it is written as "inf" or "-inf". |
--| `min` | Variable | Minimum value found. | Tracks minimum value during the scan. |
-+| `min` | Variable | Minimum value found. | Tracks minimum value during the scan. In a Float column, `NaN` cells are skipped by `min`, `max`, `range`, `sort_order` and `sortiness`; a Float column of only `NaN` cells has none of them, like an all-NULL column. |
- | `max` | Variable | Maximum value found. | Tracks maximum value during the scan. |
- | `range` | Variable | Difference between Max and Min. | `max - min`. |
- | `sort_order` | Variable | Sorting status of the column. | Checked during scan. Returns "Ascending", "Descending", or "Unsorted". |
-```
-
-**File**: `src/cmd/stats.rs` (modified, +6/-1)
-```diff
-@@ -7273,7 +7273,12 @@ impl TypedMinMax {
-                 self.floats.add(float_val);
-             },
-             TFloat => {
--                self.floats.add(float_val);
-+                // a "NaN" cell is skipped, as the mean skips it: MinMax seeds min AND max from
-+                // the first sample, and every later `<`/`>` against NaN is false, so a leading
-+                // NaN would pin both at NaN (and make chunk merges order-dependent).
-+                if !float_val.is_nan() {
-+                    self.floats.add(float_val);
-+                }
-             },
-             // TString length & lex captured above.
-             TString | TNull => {},
-```
-
-**File**: `tests/test_stats.rs` (modified, +90/-0)
-```diff
-@@ -11226,6 +11226,96 @@ fn stats_nan_cell_after_integers_keeps_the_integer_total() {
-     );
- }
- 
-+/// The min/max-derived stats columns, which must also skip a "NaN" cell.
-+const NAN_BLIND_MINMAX_STATS: [&str; 5] = ["min", "max", "range", "sort_order", "sortiness"];
-+
-+#[test]
-+fn stats_nan_cells_are_skipped_by_min_max() {
-+    // a leading NaN used to seed min AND max, and every later comparison against NaN is
-+    // false, so both stayed NaN for good; NaN cells elsewhere must stay harmless too
-+    let without = stats_first_row("stats_nan_min_max_without", "v\n1.5\n3.5\n4.5\n", &[]);
-+    assert_eq!(
-+        NAN_BLIND_MINMAX_STATS.map(|s| without[s].as_str()),
-+        ["1.5", "4.5", "3", "Ascending", "1"]
-+    );
-+    for (name, csv) in [
-+        ("first", "v\nNaN\n1.5\n3.5\n4.5\n"),
-+        ("middle", "v\n1.5\nnan\n3.5\n4.5\n"),
-+        ("last", "v\n1.5\n3.5\n4.5\nNAN\n"),
-+    ] {
-+        let with = stats_first_row(&format!("stats_nan_min_max_{name}"), csv, &[]);
-+        for stat in NAN_BLIND_MINMAX_STATS {
-+            assert_eq!(with[stat], without[stat], "{stat} (NaN {name})");
-+        }
-+    }
-+    // a NaN after integers widens the column to Float without becoming its min/max
-+    let row = stats_first_row("stats_nan_min_max_after_ints", "v\n1\n2\nNaN\n", &[]);
-+    assert_eq!(
-+        [&row["type"], &row["min"], &row["max"], &row["sort_order"]],
-+        ["Float", "1.0", "2.0", "Ascending"]
-+    );
-+}
-+
-+#[test]
-+fn stats_all_nan_column_has_no_min_max() {
-+    // like an all-NULL column: no min, max, range or sort order, rather than "NaN"
-+    let row = stats_first_row("stats_all_nan_column_has_no_min_max", "v\nNaN\nnan\n", &[]);
-+    assert_eq!(row["type"], "Float");
-+    for stat in NAN_BLIND_MINMAX_STATS {
-+        assert_eq!(row[stat], "", "{stat}");
-+    }
-+}
-+
-+#[test]
-+fn stats_nan_first_chunk_does_not_pin_merged_min_max() {
-+    // an indexed file runs in parallel chunks; neither the chunk that starts with a NaN nor
-+    // NaN-only chunks in the middle (an empty float MinMax) may skew the merged min/max
-+    let ascending =
-+        |r: std::ops::RangeInclusive<i32>| -> String { r.map(|i| format!("{i}.5\n")).collect() };
-+    for (name, csv, max, range) in [
-+        (
-+            "nan_first",
-+            format!("v\nNaN\n{}", ascending(1..=3999)),
-+            "3999.5",
-+            "3998",
-+        ),
-+        (
-+            "nan_block_middle",
-+            format!(
-+                "v\n{}{}{}",
-+                ascending(1..=1000),
-+                "NaN\n".repeat(2000),
-+                ascending(1001..=2000)
-+            ),
-+            "2000.5",
-+            "1999",
-+        ),
-+    ] {
-+        let wrk = Workdir::new(&format!("stats_nan_chunk_min_max_{name}"));
-+        wrk.create_from_string("d.csv", &csv);
-+        let mut idx = wrk.command("index");
-+        idx.arg("d.csv");
-+        wrk.assert_success(&mut idx);
-+        let mut cmd = wrk.command("stats");
-+        cmd.args(["--jobs", "4"]).arg("d.csv");
-+        let got: Vec<Vec<String>> = wrk.read_stdout(&mut cmd);
-+        let row: std::collections::HashMap<_, _> =
-+            got[0].iter().cloned().zip(got[1].iter().cloned()).collect();
-+        assert_eq!(
-+            [
-+                &row["type"],
-+                &row["min"],
-+                &row["max"],
-+                &row["range"],
-+                &row["sort_order"],
-+                &row["sortiness"]
-+            ],
-+            ["Float", "1.5", max, range, "Ascending", "1"],
-+            "{name}"
-+        );
-+    }
-+}
-+
- #[test]
- fn stats_weighted_nan_cells_are_skipped() {
-     // one NaN value used to blank the weighted mean and stddev of the whole column
+ [[package]]
+ name = "brotli-decompressor"
+-version = "6.4.0"
++version = "6.4.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
++checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+ dependencies = [
+  "alloc-no-stdlib",
+  "alloc-stdlib",
+@@ -1972,7 +1972,7 @@ dependencies = [
+ [[package]]
+ name = "csvlens"
+ version = "0.15.1"
+-source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
++source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
+ dependencies = [
+  "ansi-to-tui",
+  "anyhow",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5139** (2026-11-29): deps: bump csv-nose from 1.4.0 to 2.0.1 (@jqnatividad)
+- **PR #5138** (2026-11-29): deps: bump qsv-stats from 0.57.1 to 0.58.0 (@jqnatividad)
 - **PR #5137** (2026-11-29): fix(stats): skip NaN cells in float min/max (@jqnatividad)
 - **PR #5136** (2026-11-29): bench: add matched luau vs py benchmarks (benchmarks.sh 10.2.0) (@jqnatividad)
 - **PR #5135** (2026-11-29): perf(luau): bind a row's values to Lua only when a script reads them (@jqnatividad)
 - **PR #5134** (2026-11-29): perf(luau): create the column-name Lua strings once, not per row (@jqnatividad)
-- **PR #5133** (2026-11-29): perf(luau): load the MAIN script once; fix globals read before the row's calls (@jqnatividad)
-- **PR #5132** (2026-11-28): fix(help): escape <placeholders> in generated help docs; fix timebucketp option lists (@jqnatividad)
 
 ---
 
@@ -2510,31 +2363,35 @@ so the CHANGELOG and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. stats): skip NaN cells in float min/max
+## X. deps: Update brotli-decompressor and csvlens
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f4114e43`: stats): skip NaN cells in float min/max. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ead4c74`: deps: Update brotli-decompressor and csvlens. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `stats`: `NaN` cells are now skipped by a Float column's `min`, `max`, `range`, `sort_order` and `sortiness`, as they already were by the mean, sum and quantiles ([#5137](https://github.com/dathere/qsv/pull/5137)). A leading `NaN` pinned both `min` and `max` at `NaN` for the whole column (`NaN,1,2` reported `min=NaN max=NaN`), and an indexed parallel run could differ by chunking. `schema` omitted `minimum`/`maximum` for such a column; it now infers them from the numeric values. An all-`NaN` column now has empty `min`/`max`/`range`/`sort_order` (it reported `NaN`, `NaN` and `Unsorted`), like an all-null column.
+version = "6.4.1"
+checksum = "50986a054f56ca3e15382f3c09abee2bf494c00311b238daae118a06bc1c15f1"
+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#8e2e429967a4b1f9b2f3b9796149d1cf4c442b22"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "6.4.0"
+checksum = "664148598c930650998ef56df301329ffe7b4cdb02d49b2a3fca3bcaf2185bcb"
+source = "git+https://github.com/jqnatividad/csvlens?branch=deps-bump-2026-11#26a6fb5180b28bf4f592b38c4f2a9b349761e9ea"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f4114e43` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ead4c74` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

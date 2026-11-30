@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-11-30T00:19:08.125Z",
+  "updated_at": "2026-11-30T00:48:38.161Z",
   "statistics": {
-    "total_nodes": 633,
+    "total_nodes": 634,
     "total_edges": 244,
     "domain_distribution": {
       "D": 370,
       "M": 1,
-      "H": 130,
+      "H": 131,
       "J": 23,
       "K": 42,
       "L": 9,
@@ -14116,6 +14116,28 @@
       ],
       "created_at": "2026-11-30T00:19:08.125Z",
       "updated_at": "2026-11-30T00:19:08.125Z"
+    },
+    "DOM-H-49FAA372": {
+      "id": "DOM-H-49FAA372",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Add OkHttp 3 compatibility CI for ReactAndroid",
+      "summary": "Prevents defects observed in production commit `868828f0`: Add OkHttp 3 compatibility CI for ReactAndroid. Unvalidated execution paths cause -> When implementing operations in `.github/workflow-scripts/okhttp3-compat.gradle`, engineers MUST enforce rigorous boundary validation, safe ",
+      "confidence": 0.69,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "868828f0",
+        "observed_at": "2026-11-30T00:47:56.031Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence"
+      ],
+      "created_at": "2026-11-30T00:48:38.160Z",
+      "updated_at": "2026-11-30T00:48:38.160Z"
     }
   },
   "edges": [

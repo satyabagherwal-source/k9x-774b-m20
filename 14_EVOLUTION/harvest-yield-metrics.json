@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:39:01.692Z",
-  "total_cycles_completed": 13718,
-  "total_learnings_persisted": 13718,
-  "total_rules_promoted": 12245,
+  "last_updated": "2026-11-30T00:48:06.101Z",
+  "total_cycles_completed": 13721,
+  "total_learnings_persisted": 13721,
+  "total_rules_promoted": 12247,
   "history": [
-    {
-      "timestamp": "2026-11-29T04:52:44.202Z",
-      "repository": "berty/berty",
-      "learningId": "learn-github-berty-berty",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T04:52:52.204Z",
-      "repository": "milvus-io/milvus",
-      "learningId": "learn-github-milvus-io-milvus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T05:02:29.544Z",
-      "repository": "xiaomi-research/Xiaomi-OCR-0",
-      "learningId": "learn-huggingface-xiaomi-research-xiaomi-ocr-0",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T05:02:37.200Z",
       "repository": "NihilDigit/piko",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-11-30T00:39:01.692Z",
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:47:49.883Z",
+      "repository": "convaiinnovations/laya",
+      "learningId": "learn-huggingface-convaiinnovations-laya",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:47:57.314Z",
+      "repository": "react/react-native",
+      "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T00:48:06.101Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

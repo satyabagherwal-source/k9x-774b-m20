@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-NL2U",
-    "timestamp": "2026-11-28T01:35:31.446Z",
-    "repository": "okteto/okteto",
-    "learningId": "learn-github-okteto-okteto",
-    "contentHash": "66dc107f7f371658601f13568e8e10163cf50cfb2cf4ea35299a9b6eb4c8a20b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-NRP2",
-    "timestamp": "2026-11-28T01:35:40.022Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "4adbf022ef1a0ddeeb34f00ea5978d3475b95595a1b9b879202bd7cc2548cf85",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-04SK",
-    "timestamp": "2026-11-28T01:45:16.868Z",
-    "repository": "OVHaiLLM/Olala-v1.0-mini-7A1B",
-    "learningId": "learn-huggingface-ovhaillm-olala-v1-0-mini-7a1b",
-    "contentHash": "7abfe4c945de351fd46e1bb1735d87e8155778cdd8b65430fdff3b7be722e20e",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-0ACI",
     "timestamp": "2026-11-28T01:45:24.066Z",
     "repository": "kamgurgul/cpu-info",
@@ -7490,6 +7445,51 @@
     "repository": "oracle-devrel/oracle-ai-developer-hub",
     "learningId": "learn-github-oracle-devrel-oracle-ai-developer-hub",
     "contentHash": "5418bc7617a5958fc0acd3a7572ff84748626bc130892c61a7e4d1da5b00c0f0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-TYEP",
+    "timestamp": "2026-11-30T00:47:49.873Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "a1a3788bf1dae4939fbb9cf5b6896a4066bb81ce427c706b8fb3c58c35421cdb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-U453",
+    "timestamp": "2026-11-30T00:47:57.303Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "d72f3f33a29a631395cedccd2dc517a0b4583f13fffcf626f12c039e36d8b8b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UAX6",
+    "timestamp": "2026-11-30T00:48:06.090Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "6e47c1dd4a8b9aaeb477156f22f97afd7bb812f46bc7abf744fc74dcabc01226",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

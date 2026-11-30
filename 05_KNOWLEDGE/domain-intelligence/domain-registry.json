@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T00:39:06.958Z",
-  "total_records": 2988,
+  "last_updated": "2026-11-30T00:48:40.886Z",
+  "total_records": 2989,
   "domains": {
     "A": {
       "total": 29,
@@ -1822,7 +1822,7 @@
       ]
     },
     "H": {
-      "total": 733,
+      "total": 734,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2556,7 +2556,8 @@
         "domain_intelligence-technical-construction-intelligence-pingcap-autoflow-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-desktop-core-invariants",
         "domain_intelligence-technical-construction-intelligence-geoportapp-geoport-learnings-core-invariants",
-        "DOM-H-88F7ED8E"
+        "DOM-H-88F7ED8E",
+        "DOM-H-49FAA372"
       ]
     },
     "I": {
@@ -9937,8 +9938,8 @@
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "repository": "react/react-native",
-      "content_hash": "9b8bfe911fd5afdc8b2c383f49137af7b76e5d6d90f2b12c7b46f53637eda340",
-      "created_at": "2026-11-29T16:37:09.880Z"
+      "content_hash": "05765cce6ee717dfd37737739cfc3750b151ffc4bc14e6bf409cd42f0014b6f4",
+      "created_at": "2026-11-30T00:47:57.787Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -13045,8 +13046,8 @@
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "repository": "dathere/qsv",
-      "content_hash": "d025379a93064db504885262845f6549e56db3cc83ef40483f8322144b26f813",
-      "created_at": "2026-11-29T23:57:26.330Z"
+      "content_hash": "ee6149c7cb1ec70c1cff3df4f411dc322c0d435b8b0812e77ff79dcd33e1e24c",
+      "created_at": "2026-11-30T00:48:06.559Z"
     },
     "DOM-D-F5645095": {
       "record_id": "DOM-D-F5645095",
@@ -13114,8 +13115,8 @@
       "title": "Architecture Intelligence: dathere-qsv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-learnings-architecture-intelligence-dathere-qsv-learnings-core-invar.md",
       "repository": "dathere-qsv-learnings",
-      "content_hash": "a700652ca6b60fed8d5896f597ec3a875d99ddade13b5505b375ace950a29009",
-      "created_at": "2026-11-29T19:56:38.179Z"
+      "content_hash": "db9a4005aa2f3c1cc970c4cc5cd43e475a4641995aed4cf628be20b4a65f1310",
+      "created_at": "2026-11-30T00:48:40.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-8-flash-next-core-invariants",
@@ -27064,8 +27065,8 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-learnings-technical-construction-intelligence-react-react-nat.md",
       "repository": "react-react-native-learnings",
-      "content_hash": "498f3afbc8717054e236b7ca7c898f756bdef2683f0a671494ecfe2b4162ccee",
-      "created_at": "2026-11-29T16:37:52.393Z"
+      "content_hash": "1cc0719e7ab36ff55efcbf8cd2bd88ead4ba25efac9e70f469701ba126650dfe",
+      "created_at": "2026-11-30T00:48:39.136Z"
     },
     "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-mswjs-msw-core-invariants",
@@ -29665,8 +29666,8 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-research-knowledge-intelligence-convaiinnovations-laya.md",
       "repository": "convaiinnovations/laya",
-      "content_hash": "20d488a062f7867fa5d63a5546327b0a20b0afc0a459122aad39c77c0ed0cca9",
-      "created_at": "2026-11-29T21:39:43.485Z"
+      "content_hash": "7c1fa10ab9ee0f4152a89eb885772d4f2758d9b9bdb37925971fc1b4be78112a",
+      "created_at": "2026-11-30T00:47:50.118Z"
     },
     "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-oxc-project-oxc-core-invariants",
@@ -29692,8 +29693,8 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-convaiinnovations-laya-learnings-research-knowledge-intelligence-hf-convaiinn.md",
       "repository": "hf-convaiinnovations-laya-learnings",
-      "content_hash": "eb31e64076f84ecc69d737c27803c5e8b0efe4816a48cff46fce01adbcc913fe",
-      "created_at": "2026-11-29T21:40:02.870Z"
+      "content_hash": "3d8dc848859077faa3c2ab250daf5427e5bf58b93f872784bf24c93992abb9c5",
+      "created_at": "2026-11-30T00:48:09.934Z"
     },
     "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-edge0-audio8-asr-infinite-core-invariants",
@@ -51040,6 +51041,48 @@
       "repository": "oracle-devrel/oracle-ai-developer-hub",
       "content_hash": "9663374de06e1623afc7222dbd8722c8f032d941ee50a00b29457095d4ca4db3",
       "created_at": "2026-11-30T00:39:02.222Z"
+    },
+    "DOM-H-49FAA372": {
+      "record_id": "DOM-H-49FAA372",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "Add OkHttp 3 compatibility CI for ReactAndroid",
+      "content": "When implementing operations in `.github/workflow-scripts/okhttp3-compat.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "d91c6075c323926010eb08a129f72553cfbb1a6349b561b053ffce455f0e42c1",
+      "summary": "Prevents defects observed in production commit `868828f0`: Add OkHttp 3 compatibility CI for ReactAndroid. Unvalidated execution paths cause -> When implementing operations in `.github/workflow-scripts/okhttp3-compat.gradle`, engineers MUST enforce rigorous boundary validation, safe ",
+      "provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "868828f0",
+        "observed_at": "2026-11-30T00:47:56.031Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of react-react-native"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.69,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T00:48:38.119Z"
     }
   }
 }
