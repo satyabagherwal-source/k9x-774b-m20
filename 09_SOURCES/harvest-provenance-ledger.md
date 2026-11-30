@@ -14762,3 +14762,6 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `057ef9f1` | Multi-dimensional audit evidence | 2026-11-30T19:25:05.065Z |
 | `learn-dom-d-b65d5b75` | `project://hf-ccore-inkling-2-mini-3d-coder` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ccore-inkling-2-mini-3d-coder-learnings.md` | 2026-11-30T19:25:42.034Z |
 | `learn-huggingface-autotrust-gev-26b-decide` | `https://huggingface.co/autotrust/GEV-26B-Decide` | `hf-autotru` | Multi-dimensional audit evidence | 2026-11-30T19:35:56.438Z |
+| `learn-github-arxanas-git-branchless` | `https://github.com/arxanas/git-branchless` | `425e7c52` | Multi-dimensional audit evidence | 2026-11-30T19:52:52.051Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `4398f639` | Multi-dimensional audit evidence | 2026-11-30T19:53:04.914Z |
+| `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T19:53:24.737Z |

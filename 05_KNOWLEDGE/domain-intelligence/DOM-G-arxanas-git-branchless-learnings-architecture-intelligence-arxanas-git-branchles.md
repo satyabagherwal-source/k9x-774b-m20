@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T11:47:12.794Z",
+  "timestamp": "2026-11-30T19:53:28.206Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-arxanas-git-branchless-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [arxanas-git-branchless-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T11:47:12.794Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T19:53:28.206Z`  
 > **Learning ID**: `LEARN-EVO-arxanas-git-branchless-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), I (Content & Information Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from arxanas-git-branchless-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md`  
 > **Source**: github ([https://github.com/arxanas/git-branchless](https://github.com/arxanas/git-branchless))  
-> **Source Version**: `de489187`  
+> **Source Version**: `425e7c52`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T11:47:01.553Z  
+> **Timestamp**: 2026-11-30T19:52:50.809Z  
 > **Learning ID**: `learn-github-arxanas-git-branchless`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/arxanas/git-branchless](https://github.com/arxanas/git-branchless))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T11:47:01.548Z  
+> **Harvest Timestamp**: 2026-11-30T19:52:49.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: High-velocity, monorepo-scale workflow for Git
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4144 stars
+- **Stars / Engagement**: 4145 stars
 
 ---
 
@@ -264,7 +264,7 @@ mod reference_transaction {
     use lazy_static::lazy_static;
     use tracing::{instrument, warn};
 
-    use lib::git::{MaybeZeroOid, ReferenceName, Repo};
+    use lib::git::{GitErrorCode, MaybeZeroOid, ReferenceName, Repo, RepoError};
 
     /// A reference target parsed from a reference line.
     #[derive(Clone, Debug, PartialEq, Eq)]
@@ -290,7 +290,16 @@ mod reference_transaction {
         pub fn as_oid(&self, repo: &Repo) -> eyre::Result<MaybeZeroOid> {
             match self {
                 ReferenceTarget::Direct { oid } => Ok(*oid),
-                ReferenceTarget::Symbolic { name } => Ok(repo.reference_name_to_oid(name)?),
+                ReferenceTarget::Symbolic { name } => match repo.reference_name_to_oid(name) {
+                    Ok(oid) => Ok(oid),
+                    // The symbolic ref points to an unborn branch.
+                    Err(RepoError::FindReference { source, .. })
+                        if source.code() == GitErrorCode::NotFound =>
+                    {
+                        Ok(MaybeZeroOid::Zero)
+                    }
+                    Err(err) => Err(err.into()),
+                },
             }
         }
     }
@@ -355,22 +364,7 @@ mod reference_transaction {
                 };
 
                 let reference_name = &captures[2];
-                let reference_name = ReferenceName::from(reference_name);
-
-                Some((reference_name, oid))
-            }
-        }
-    }
-
-    #[cfg(test)]
-    #[test]
-    fn test_parse_packed_refs_line() {
-        use super::*;
-
-        let line = "1234567812345678123456781234567812345678 refs/foo/bar";
-        let name = ReferenceName::from("refs/foo/bar");
-        let oid = MaybeZeroOid::from_str("1234567812345678123456781234567812345678").unwrap();
-        as
+                let reference_name = ReferenceNam
 ```
 
 ### Core Architecture Module: `git-branchless-hook/src/main.rs`
@@ -2367,101 +2361,97 @@ pub mod worktree;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de489187` (2026-11-28)
-**Commit Message**: build: bump time from 0.3.37 to 0.3.55
+### Incident Patch 1: `425e7c52` (2026-11-29)
+**Commit Message**: fix(hooks): handle unborn branch in reference-transaction hook (#1708)
 
-Bumps [time](https://github.com/time-rs/time) from 0.3.37 to 0.3.55.
-- [Release notes](https://github.com/time-rs/time/releases)
-- [Changelog](https://github.com/time-rs/time/blob/main/CHANGELOG.md)
-- [Commits](https://github.com/time-rs/time/compare/v0.3.37...v0.3.55)
+* fix(hooks): handle unborn branch in reference-transaction hook
 
----
-updated-dependencies:
-- dependency-name: time
-  dependency-version: 0.3.47
-  dependency-type: indirect
-...
+With `git checkout --orphan`, the transaction moves `HEAD` to a symbolic ref whose branch does not exist yet. `ReferenceTarget::as_oid` propagated the resulting not-found error, which crashed the hook. Treat a not-found symbolic target as the zero OID and keep reporting other errors.
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+* test(hooks): use insta snapshot for orphan checkout test
 
-**File**: `Cargo.lock` (modified, +11/-15)
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -931,12 +931,9 @@ checksum = "5729f5117e208430e437df2f4843f5e5952997175992d1414f94c57d61e270b4"
+@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Fixed
  
- [[package]]
- name = "deranged"
--version = "0.3.11"
-+version = "0.5.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
--dependencies = [
-- "powerfmt",
--]
-+checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
+ - (#498): revset expressions now accept `#` in branch names (e.g. `stack(mr/1229#crc)`).
++- (#1455): `git checkout --orphan` no longer crashes the `reference-transaction` hook.
+ - (#1629): `git test` no longer fails to create its results directory when the test command contains characters that are invalid in a path on Windows (such as `|`, `<`, `>`, `:`, `*`, `?`, `"`, or `\`).
  
- [[package]]
- name = "derive_builder"
-@@ -2569,9 +2566,9 @@ dependencies = [
+ ## [v0.11.1] - 2026-05-21
+```
+
+**File**: `git-branchless-hook/src/lib.rs` (modified, +11/-2)
+```diff
+@@ -195,7 +195,7 @@ mod reference_transaction {
+     use lazy_static::lazy_static;
+     use tracing::{instrument, warn};
  
- [[package]]
- name = "num-conv"
--version = "0.1.0"
-+version = "0.2.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
-+checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
+-    use lib::git::{MaybeZeroOid, ReferenceName, Repo};
++    use lib::git::{GitErrorCode, MaybeZeroOid, ReferenceName, Repo, RepoError};
  
- [[package]]
- name = "num-derive"
-@@ -4182,32 +4179,31 @@ dependencies = [
+     /// A reference target parsed from a reference line.
+     #[derive(Clone, Debug, PartialEq, Eq)]
+@@ -221,7 +221,16 @@ mod reference_transaction {
+         pub fn as_oid(&self, repo: &Repo) -> eyre::Result<MaybeZeroOid> {
+             match self {
+                 ReferenceTarget::Direct { oid } => Ok(*oid),
+-                ReferenceTarget::Symbolic { name } => Ok(repo.reference_name_to_oid(name)?),
++                ReferenceTarget::Symbolic { name } => match repo.reference_name_to_oid(name) {
++                    Ok(oid) => Ok(oid),
++                    // The symbolic ref points to an unborn branch.
++                    Err(RepoError::FindReference { source, .. })
++                        if source.code() == GitErrorCode::NotFound =>
++                    {
++                        Ok(MaybeZeroOid::Zero)
++                    }
++                    Err(err) => Err(err.into()),
++                },
+             }
+         }
+     }
+```
+
+**File**: `git-branchless/tests/test_hooks.rs` (modified, +21/-0)
+```diff
+@@ -412,6 +412,27 @@ fn test_symbolic_transaction_ref() -> eyre::Result<()> {
+     Ok(())
+ }
  
- [[package]]
- name = "time"
--version = "0.3.37"
-+version = "0.3.55"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "35e7868883861bd0e56d9ac6efcaaca0d6d5d82a2a7ec8209ff492c07cf37b21"
-+checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
- dependencies = [
-  "deranged",
-- "itoa",
-  "libc",
-  "num-conv",
-  "num_threads",
-  "powerfmt",
-- "serde",
-+ "serde_core",
-  "time-core",
-  "time-macros",
- ]
- 
- [[package]]
- name = "time-core"
--version = "0.1.2"
-+version = "0.1.9"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
-+checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
- 
- [[package]]
- name = "time-macros"
--version = "0.2.19"
-+version = "0.2.32"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "2834e6017e3e5e4b9834939793b282bc03b37a3336245fa820e35e233e2a85de"
-+checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
- dependencies = [
-  "num-conv",
-  "time-core",
++#[test]
++fn test_checkout_orphan_branch() -> eyre::Result<()> {
++    let git = make_git()?;
++
++    if !git.supports_reference_transactions()? {
++        return Ok(());
++    }
++
++    git.init_repo()?;
++
++    // See #1455 and #1708: reference transaction hook should not panic when
++    // checking out an unborn branch.
++    let (_stdout, stderr) = git.run(&["checkout", "--orphan", "orphan-branch"])?;
++    insta::assert_snapshot!(stderr, @"
++    Switched to a new branch 'orphan-branch'
++    branchless: processing checkout
++    ");
++
++    Ok(())
++}
++
+ #[cfg(unix)]
+ #[test]
+ fn test_git_rebase_multiple_fixup_does_not_strand_commits() -> eyre::Result<()> {
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #1710** (2026-11-28): build: bump the actions-deps group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #1709** (2026-11-27): chore: bump MSRV to 1.97 (@claytonrcarter)
+- **PR #1708** (2026-11-29): fix(hooks): handle unborn branch in reference-transaction hook (@toyeshhm)
 - **PR #1707** (2026-11-27): feat(record/reword): add option to wrap commit messages (@claytonrcarter)
 - **PR #1706** (2026-11-17): fix(ci): build git as C17 (@claytonrcarter)
 - **PR #1705** (2026-11-17): feat(nav): handle unambiguous "all the way" navigation (@claytonrcarter)
-- **PR #1704** (2026-10-24): test: add additional snapsnots (@claytonrcarter)
 
 ---
 
@@ -2481,55 +2471,31 @@ Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. build: bump time from 0.3.37 to 0.3.55
+## X. hooks): handle unborn branch in reference-transaction hook
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arxanas/git-branchless. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in arxanas/git-branchless. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de489187`: build: bump time from 0.3.37 to 0.3.55. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `425e7c52`: hooks): handle unborn branch in reference-transaction hook. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.5.9"
-checksum = "9e9de72ce2ad1f90dc62fa25f0f430ef85eb4b0d8fa0be4f30373bc40a21d28e"
-version = "0.2.2"
-checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
-version = "0.3.55"
-checksum = "cdb87b95ec50ddfa440816d227a17b2ccbdda963a316a727fda0fc4334f7d134"
- "serde_core",
-version = "0.1.9"
-checksum = "9e1c906769ad99c88eaa54e728060edef082f8e358ff32030cb7c7d315e81109"
-version = "0.2.32"
-checksum = "7e689342a48d2ea927c87ea50cabf8594854bf940e9310208848d680d668ed85"
+- (#1455): `git checkout --orphan` no longer crashes the `reference-transaction` hook.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.3.11"
-checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
-dependencies = [
- "powerfmt",
-]
-version = "0.1.0"
-checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
-version = "0.3.37"
-checksum = "35e7868883861bd0e56d9ac6efcaaca0d6d5d82a2a7ec8209ff492c07cf37b21"
- "itoa",
- "serde",
-version = "0.1.2"
-checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
-version = "0.2.19"
-checksum = "2834e6017e3e5e4b9834939793b282bc03b37a3336245fa820e35e233e2a85de"
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de489187` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `425e7c52` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

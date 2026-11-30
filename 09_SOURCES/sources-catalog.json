@@ -665,8 +665,8 @@
     "sourceUrl": "https://huggingface.co/google/embeddinggemma-2",
     "sourceVersion": "hf-google-embeddinggemma-2",
     "license": "Open-Source",
-    "contentHash": "3c0bf75f2d827d2a8c8d352ed1b060587beadeeaf41d1ba2d63740b6c48ad1c6",
-    "lastHarvestedAt": "2026-11-27T03:24:48.443Z",
+    "contentHash": "8c044a7147000f3144b0b2d28db80f20ba2e1b427f3be8b4a641bfed41af74a1",
+    "lastHarvestedAt": "2026-11-30T19:53:24.737Z",
     "learningId": "learn-huggingface-google-embeddinggemma-2"
   },
   "hf-unsloth-embeddinggemma-2-gguf": {
@@ -6263,10 +6263,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/limbo",
-    "sourceVersion": "a8da01c8",
+    "sourceVersion": "4398f639",
     "license": "MIT",
-    "contentHash": "c974687cf7ae146a5c141bc41e51a88d36e1f9375feb6c3014518698588fa5ab",
-    "lastHarvestedAt": "2026-11-29T03:05:55.195Z",
+    "contentHash": "b5fd5403edac4d9bd95d581dd8591f87299411416c2adcc8c6f00a8e561a32c3",
+    "lastHarvestedAt": "2026-11-30T19:53:04.914Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "carbon-design-system-carbon": {
@@ -7093,10 +7093,10 @@
     "repository": "arxanas/git-branchless",
     "platform": "github",
     "sourceUrl": "https://github.com/arxanas/git-branchless",
-    "sourceVersion": "de489187",
+    "sourceVersion": "425e7c52",
     "license": "Apache-2.0",
-    "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
-    "lastHarvestedAt": "2026-11-29T11:47:02.677Z",
+    "contentHash": "19006715453c63f9dd373c044433abaf0f0ad94c130f3869b6aedcc9ed345fc1",
+    "lastHarvestedAt": "2026-11-30T19:52:52.051Z",
     "learningId": "learn-github-arxanas-git-branchless"
   },
   "pingcap-tidb": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T19:36:11.772Z",
+  "last_updated": "2026-11-30T19:53:30.347Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28059,
+  "total_items": 28064,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113010,25 +113010,25 @@
       "item_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "repository": "tursodatabase/turso",
-      "source_version": "d7eecf44",
-      "content_hash": "0cd7fa0012e9c98b47fe3c2f5dfd80c86a27f882aeff3244e2c9f2aebff3009c",
+      "source_version": "4398f639",
+      "content_hash": "26fe208129b8112ba2f6bd866ce3eafe4cdf55534987b8ca288e832937542dcb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T02:54:51.938Z"
+      "persisted_at": "2026-11-30T19:53:05.412Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-turso",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/tursodatabase-turso-verification-protocol-empirical-defect-shield-for-tursodatab.md",
+      "relative_path": "08_VERIFICATION/tursodatabase-limbo-verification-protocol-empirical-defect-shield-for-tursodatab.md",
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "source_version": "d7eecf44",
-      "content_hash": "aa27181a2bf16f4422fd0598edbaddc3ef14cae4f8b4e3f2cc74e5244bca03ab",
+      "source_version": "4398f639",
+      "content_hash": "462fd1509b996be12fba72136bd9be4066f4d9bf2e2345f6ee092899367cbefb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:54:52.184Z"
+      "persisted_at": "2026-11-30T19:53:05.615Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-altworld-hemmingway-1-learnings-core-invarian",
@@ -213851,13 +213851,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "tursodatabase/turso",
       "repository": "tursodatabase/turso",
-      "slug": "tursodatabase-turso",
+      "slug": "tursodatabase-limbo",
       "platform": "github",
-      "source_url": "https://github.com/tursodatabase/turso",
-      "source_version": "d7eecf44",
-      "content_hash": "52b515d58092fedbf9dc7f131ec80b6fdd86b20d8eabc403961a0c880f91be68",
-      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-turso-learnings.md",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "4398f639",
+      "content_hash": "b5fd5403edac4d9bd95d581dd8591f87299411416c2adcc8c6f00a8e561a32c3",
+      "dossier_path": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/tursodatabase-limbo-learnings.md",
       "promoted_rules": [
         {
           "number": 8367,
@@ -213958,6 +213958,11 @@
           "number": 11321,
           "title": "Merge 'core/translate: report NULL in foreign_key_list \"to\" for an implicit pare",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11428,
+          "title": "Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213965,7 +213970,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T02:54:51.042Z",
+      "verified_at": "2026-11-30T19:53:04.596Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237675,7 +237680,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "3c0bf75f2d827d2a8c8d352ed1b060587beadeeaf41d1ba2d63740b6c48ad1c6",
+      "content_hash": "8c044a7147000f3144b0b2d28db80f20ba2e1b427f3be8b4a641bfed41af74a1",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md",
       "promoted_rules": [],
@@ -237684,7 +237689,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:24:48.149Z",
+      "verified_at": "2026-11-30T19:53:24.429Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -237701,9 +237706,9 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "repository": "google/embeddinggemma-2",
       "source_version": "hf-google-embeddinggemma-2",
-      "content_hash": "0a5bd0a15a5a4db6e9b7f3d043ab25b089f450045bbdc511d778d6efd7115c9c",
+      "content_hash": "b5bba3f9e4e3f42b4754913ad137ad1a3786e4ce365b1fc17872f1c10372b356",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:24:48.688Z"
+      "persisted_at": "2026-11-30T19:53:24.986Z"
     },
     "learn-github-astral-sh-uv": {
       "learning_id": "learn-github-astral-sh-uv",
@@ -238123,9 +238128,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "repository": "hf-google-embeddinggemma-2-learnings",
       "source_version": "HEAD",
-      "content_hash": "394403eefb29dfff62e68a00d31327feb5a7b14180bb89d7f635dae9cd75e9ad",
+      "content_hash": "b403316e188865f198349aaff3a0f0f35a567260d4a04af1b681c145cc928699",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:25:01.376Z"
+      "persisted_at": "2026-11-30T19:53:29.294Z"
     },
     "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set": {
       "item_id": "candidate_directive-ios-confirm-foldable-rotation-from-the-lit-panel-in-either-simulator-set",
@@ -262651,9 +262656,9 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "b25e3fd4c9d0dd1c2d2d7d52ef9f130dedbb551019bd7e5db9e90c15e211ed7a",
+      "content_hash": "7bccf8eeb5e251e763898782e91246062a3daa55b37d9c3de43709921404b362",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T03:06:00.561Z"
+      "persisted_at": "2026-11-30T19:53:30.139Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tursodatabase-limbo-learnings",
@@ -262663,9 +262668,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tursodatabase-limbo-learnings",
       "repository": "tursodatabase-limbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "d5b3fd4c21ba2a2ebe383cfa54deccd6f89cd37d8365a679c4d6043eb312fbde",
+      "content_hash": "42178de5ae447fa2edebc8a2c89763907f8000806a7f562da818f7fa85001313",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:06:00.839Z"
+      "persisted_at": "2026-11-30T19:53:30.347Z"
     },
     "rule-8724": {
       "learning_id": "rule-8724",
@@ -284353,8 +284358,8 @@
       "slug": "arxanas-git-branchless",
       "platform": "github",
       "source_url": "https://github.com/arxanas/git-branchless",
-      "source_version": "de489187",
-      "content_hash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
+      "source_version": "425e7c52",
+      "content_hash": "19006715453c63f9dd373c044433abaf0f0ad94c130f3869b6aedcc9ed345fc1",
       "dossier_path": "07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/arxanas-git-branchless-learnings.md",
       "promoted_rules": [
@@ -284372,6 +284377,11 @@
           "number": 11235,
           "title": "bump time from 0.3.37 to 0.3.55",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11427,
+          "title": "handle unborn branch in reference-transaction hook",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -284379,7 +284389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T11:47:02.444Z",
+      "verified_at": "2026-11-30T19:52:51.740Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -284421,10 +284431,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arxanas-git-branchless-architecture-intelligence-arxanas-git-branchless-core-inv.md",
       "title": "Architecture Intelligence: arxanas/git-branchless Core Invariants",
       "repository": "arxanas/git-branchless",
-      "source_version": "de489187",
-      "content_hash": "d04c4c40f5ae4b7dbbcd0a5cb592e5c4494fadafa64ada5d8248a97d07fa5b7d",
+      "source_version": "425e7c52",
+      "content_hash": "440af5a9b1be12d9908f238d05dfcfed038c62b1962c519cf9a57b3527b67ac7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T11:47:03.168Z"
+      "persisted_at": "2026-11-30T19:52:52.510Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arxanas-git-branchless": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arxanas-git-branchless",
@@ -284433,10 +284443,10 @@
       "relative_path": "08_VERIFICATION/arxanas-git-branchless-verification-protocol-empirical-defect-shield-for-arxanas.md",
       "title": "Verification Protocol: Empirical Defect Shield for arxanas/git-branchless",
       "repository": "arxanas/git-branchless",
-      "source_version": "de489187",
-      "content_hash": "f71b5b076e9c5032e9c600ba97ee2270dd2c7af6ead36eec43fad5d3300663e0",
+      "source_version": "425e7c52",
+      "content_hash": "0757128f12d8815afcd3fee46212045ced42fbf18e0c27ed6fdf673f97a6d350",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T11:47:03.364Z"
+      "persisted_at": "2026-11-30T19:52:52.708Z"
     },
     "learn-huggingface-unsloth-flint-gguf": {
       "learning_id": "learn-huggingface-unsloth-flint-gguf",
@@ -284523,9 +284533,9 @@
       "title": "Architecture Intelligence: arxanas-git-branchless-learnings Core Invariants",
       "repository": "arxanas-git-branchless-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2393961c3a59893599f9b9f7b1d39d9070d70a7db6385c4a4bfba1253b249ac",
+      "content_hash": "a7df3ca13dbf3d8cb8d774413cb52da7dc7a50be1360133f76433a152a965cc0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T11:47:13.167Z"
+      "persisted_at": "2026-11-30T19:53:28.599Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-arxanas-git-branchless-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-arxanas-git-branchless-learnin",
@@ -284535,9 +284545,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for arxanas-git-branchless-learnings",
       "repository": "arxanas-git-branchless-learnings",
       "source_version": "HEAD",
-      "content_hash": "95eeacc72998362217807392186ed181976e4ff1ce3ca789fc43cfabda4dd01c",
+      "content_hash": "d52e365034b727b186687050669de128c8671463350b3ca586749ca977f685fb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T11:47:13.359Z"
+      "persisted_at": "2026-11-30T19:53:28.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants",
@@ -386655,6 +386665,70 @@
       "content_hash": "1e23bbd9ba8e63eac3f3702ffed04fc748ea2575621ded998ecf31f82af80a53",
       "domain_letter": "A",
       "persisted_at": "2026-11-30T19:25:44.000Z"
+    },
+    "rule-11427": {
+      "learning_id": "rule-11427",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11427,
+      "title": "handle unborn branch in reference-transaction hook",
+      "source_url": "https://github.com/arxanas/git-branchless",
+      "source_version": "425e7c52",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:52:51.740Z"
+    },
+    "candidate_directive-handle-unborn-branch-in-reference-transaction-hook": {
+      "item_id": "candidate_directive-handle-unborn-branch-in-reference-transaction-hook",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QHJK-handle-unborn-branch-in-reference-transaction-hook.md",
+      "title": "handle unborn branch in reference-transaction hook",
+      "repository": "arxanas/git-branchless",
+      "source_version": "425e7c52",
+      "content_hash": "2155b583e9f64cc88f696f578d587106f03dbad6177e8d7c8735fc623559344b",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T19:52:52.311Z"
+    },
+    "rule-11428": {
+      "learning_id": "rule-11428",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11428,
+      "title": "Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg",
+      "source_url": "https://github.com/tursodatabase/limbo",
+      "source_version": "4398f639",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T19:53:04.596Z"
+    },
+    "candidate_directive-merge-core-fix-sqlite-identifier-case-compatibility-issues-from-pekka-enberg": {
+      "item_id": "candidate_directive-merge-core-fix-sqlite-identifier-case-compatibility-issues-from-pekka-enberg",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RAJ3-merge-core-fix-sqlite-identifier-case-compatibility-issues-from-pekka-enberg.md",
+      "title": "Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg",
+      "repository": "tursodatabase-limbo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6bc1c49f6be8f23838b677c416864d88a9fe93e4ef53f7151fae66fb722f97cb",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T19:53:29.877Z"
+    },
+    "candidate_directive-hooks-handle-unborn-branch-in-reference-transaction-hook": {
+      "item_id": "candidate_directive-hooks-handle-unborn-branch-in-reference-transaction-hook",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R9C5-hooks-handle-unborn-branch-in-reference-transaction-hook.md",
+      "title": "hooks): handle unborn branch in reference-transaction hook",
+      "repository": "arxanas-git-branchless-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c927706f3e9d0bf6eb999e96a8f53d01966879155019d592fd780e7617d55a55",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T19:53:28.332Z"
     }
   },
   "ai-builder-brain": {

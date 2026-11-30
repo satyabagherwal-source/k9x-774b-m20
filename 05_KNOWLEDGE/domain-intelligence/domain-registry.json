@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T19:36:11.428Z",
+  "last_updated": "2026-11-30T19:53:30.139Z",
   "total_records": 3021,
   "domains": {
     "A": {
@@ -9230,10 +9230,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "0cd7fa0012e9c98b47fe3c2f5dfd80c86a27f882aeff3244e2c9f2aebff3009c",
-      "created_at": "2026-11-30T02:54:51.938Z"
+      "content_hash": "26fe208129b8112ba2f6bd866ce3eafe4cdf55534987b8ca288e832937542dcb",
+      "created_at": "2026-11-30T19:53:05.412Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -17789,8 +17789,8 @@
       "title": "Research & Knowledge Intelligence: google/embeddinggemma-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-research-knowledge-intelligence-google-embeddinggemma.md",
       "repository": "google/embeddinggemma-2",
-      "content_hash": "0a5bd0a15a5a4db6e9b7f3d043ab25b089f450045bbdc511d778d6efd7115c9c",
-      "created_at": "2026-11-27T03:24:48.688Z"
+      "content_hash": "b5bba3f9e4e3f42b4754913ad137ad1a3786e4ce365b1fc17872f1c10372b356",
+      "created_at": "2026-11-30T19:53:24.986Z"
     },
     "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-astral-sh-uv-core-invariants",
@@ -17876,8 +17876,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-embeddinggemma-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-embeddinggemma-2-learnings-research-knowledge-intelligence-hf-google-e.md",
       "repository": "hf-google-embeddinggemma-2-learnings",
-      "content_hash": "394403eefb29dfff62e68a00d31327feb5a7b14180bb89d7f635dae9cd75e9ad",
-      "created_at": "2026-11-27T03:25:01.376Z"
+      "content_hash": "b403316e188865f198349aaff3a0f0f35a567260d4a04af1b681c145cc928699",
+      "created_at": "2026-11-30T19:53:29.294Z"
     },
     "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-callstack-agent-device-learnings-core-invari",
@@ -24693,8 +24693,8 @@
       "title": "Technical Construction Intelligence: tursodatabase-limbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-limbo-learnings-technical-construction-intelligence-tursodatabase-.md",
       "repository": "tursodatabase-limbo-learnings",
-      "content_hash": "b25e3fd4c9d0dd1c2d2d7d52ef9f130dedbb551019bd7e5db9e90c15e211ed7a",
-      "created_at": "2026-11-29T03:06:00.561Z"
+      "content_hash": "7bccf8eeb5e251e763898782e91246062a3daa55b37d9c3de43709921404b362",
+      "created_at": "2026-11-30T19:53:30.139Z"
     },
     "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-oxc-project-oxc-core-invariants",
@@ -29169,8 +29169,8 @@
       "title": "Architecture Intelligence: arxanas/git-branchless Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arxanas-git-branchless-architecture-intelligence-arxanas-git-branchless-core-inv.md",
       "repository": "arxanas/git-branchless",
-      "content_hash": "d04c4c40f5ae4b7dbbcd0a5cb592e5c4494fadafa64ada5d8248a97d07fa5b7d",
-      "created_at": "2026-11-29T11:47:03.168Z"
+      "content_hash": "440af5a9b1be12d9908f238d05dfcfed038c62b1962c519cf9a57b3527b67ac7",
+      "created_at": "2026-11-30T19:52:52.510Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-flint-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-flint-gguf-core-invariants",
@@ -29187,8 +29187,8 @@
       "title": "Architecture Intelligence: arxanas-git-branchless-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-arxanas-git-branchless-learnings-architecture-intelligence-arxanas-git-branchles.md",
       "repository": "arxanas-git-branchless-learnings",
-      "content_hash": "f2393961c3a59893599f9b9f7b1d39d9070d70a7db6385c4a4bfba1253b249ac",
-      "created_at": "2026-11-29T11:47:13.167Z"
+      "content_hash": "a7df3ca13dbf3d8cb8d774413cb52da7dc7a50be1360133f76433a152a965cc0",
+      "created_at": "2026-11-30T19:53:28.599Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-flint-gguf-learnings-core-invariants",

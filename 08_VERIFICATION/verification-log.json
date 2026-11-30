@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-CZ8W",
-    "timestamp": "2026-11-29T00:46:57.392Z",
-    "repository": "tencent/Hy-SimulMT-30B-A3B-FP8",
-    "learningId": "learn-huggingface-tencent-hy-simulmt-30b-a3b-fp8",
-    "contentHash": "7e2b37b553bb240832b1ea5558ff8240cb2f21c8a2f726b7a60a4a362ff0e81b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-D6X3",
-    "timestamp": "2026-11-29T00:47:07.335Z",
-    "repository": "liftbridge-io/liftbridge",
-    "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "b61255d39140408d25ae6191349a60c4c6d94b4f614b8c717ad79b6bec19d3bc",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-ODQN",
-    "timestamp": "2026-11-29T00:55:49.391Z",
-    "repository": "prithivMLmods/Gender-Classifier-Mini",
-    "learningId": "learn-huggingface-prithivmlmods-gender-classifier-mini",
-    "contentHash": "4316b7fb491a7f534ae535f5f4704938f818b64582176ae2efba2875c49a550a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-OSO1",
     "timestamp": "2026-11-29T00:56:08.737Z",
     "repository": "ytsaurus/ytsaurus",
@@ -7490,6 +7445,51 @@
     "repository": "autotrust/GEV-26B-Decide",
     "learningId": "learn-huggingface-autotrust-gev-26b-decide",
     "contentHash": "2a2b1945fd06098fa17adfd470ead6147aaf22ebeb67dcd1a446f1cac75da340",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-QHCF",
+    "timestamp": "2026-11-30T19:52:52.047Z",
+    "repository": "arxanas/git-branchless",
+    "learningId": "learn-github-arxanas-git-branchless",
+    "contentHash": "19006715453c63f9dd373c044433abaf0f0ad94c130f3869b6aedcc9ed345fc1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-QR9R",
+    "timestamp": "2026-11-30T19:53:04.911Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "b5fd5403edac4d9bd95d581dd8591f87299411416c2adcc8c6f00a8e561a32c3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-R6KD",
+    "timestamp": "2026-11-30T19:53:24.733Z",
+    "repository": "google/embeddinggemma-2",
+    "learningId": "learn-huggingface-google-embeddinggemma-2",
+    "contentHash": "8c044a7147000f3144b0b2d28db80f20ba2e1b427f3be8b4a641bfed41af74a1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {
