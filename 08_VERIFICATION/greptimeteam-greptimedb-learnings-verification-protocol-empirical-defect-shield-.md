@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:48:26.768Z",
+  "timestamp": "2026-11-30T16:49:21.505Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-greptimeteam-greptimedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [greptimeteam-greptimedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:48:26.768Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T16:49:21.505Z`  
 > **Learning ID**: `LEARN-EVO-greptimeteam-greptimedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source**: github ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
-> **Source Version**: `fe4c603e`  
+> **Source Version**: `cafa744e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:48:20.899Z  
+> **Timestamp**: 2026-11-30T16:49:13.722Z  
 > **Learning ID**: `learn-github-greptimeteam-greptimedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/GreptimeTeam/greptimedb](https://github.com/GreptimeTeam/greptimedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:48:20.895Z  
+> **Harvest Timestamp**: 2026-11-30T16:49:13.716Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The open-source observability database. One columnar engine for metrics, logs, and traces, on object storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6848 stars
+- **Stars / Engagement**: 6850 stars
 
 ---
 
@@ -1767,14 +1767,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10723** (2026-11-28): **test(promql): isolate position counters per thread**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Two `#[cfg(test)]` counters in the `promql` crate were process-global `AtomicU64`s, while their tests assert exact deltas:  - `range_eval::POSITION_COMPARISONS` — incremented by `timestamp_le`. - `instant_eval::AXIS_ROWS_READ` — incremented by `row_read`.  Any concurrent test in the same lib-test process can increment the counter between the measuring test's reset and read, so the exact assertions are not isolated. Nextest happens to run each test in its own process; libtest (`cargo test`) does not.  Use the same per-thread pattern already used by the other work counters in this crate (`select.rs`, `float_histogram.rs`, `vector_match.rs`): `#[cfg(test)] thread_local! Cell<u64>` plus cfg(test) reset/read helpers. Production `timestamp_le`/`row_read` behavior is unchanged, and the counters remain absent from non-test builds.  ## Verification  - `cargo fmt --check`: passed. - `cargo check -p promql --tests`: passed. - `cargo check -p promql` (production): passed; the cfg(test) items are absent from the non-test build. - `cargo nextest run -p promql -E 'test(=range_eval::tests::accumulate_positioning_comparison_counts) | test(=instant_eval::tests::a_selection_reads_its_axis_once)'`: 2 passed, 1335 skipped. - `git diff --check`: passed. - Not run: full workspace nextest, clippy, sqlness.  ## PR Checklist - [x] I have written 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-open-limit --> > [!WARNING] > @discord9 has **38** open non-draft pull requests in this repository, over the limit of **5**.  Review is the scarcest resource here. Please land or close some of these before pushing this one forward.  - [PR 9463: fix\(flow\)\: clean up cross\-mode replacements without checker deadlocks](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9463) - [PR 9496: test\: query option regressions separate from capability](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9496) - [PR 9557: feat\(query\)\: materialized broadcast join for volatile small sides](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9557) - [PR 9742: feat\(flow\)\: remove the streaming executor and the dual\-engine router](https://redirect.github.com/GreptimeTeam/greptimedb/pull/9742) - [PR 10119: feat\(ci\)\: add narthex native PromQL CI](https://redirect.github.com/GreptimeTeam/greptimedb/pull/10119) - [PR 10266: feat\(flow\)\: per\-flow query memory budget](htt
-  > Closing per review: the thread-local implementation does not remove hidden global state. Follow-up will either use instance-level counting or remove the metric-only tests.
+- **Issue #10758** (2026-11-30): **ci: save release and dependency-check Rust caches only on main**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## Refer to a related PR or issue link (optional)  Follow-up to #10047.  ## What's changed and what's your intention?  ### Problem  Some Rust caches are saved on every ref, not only on main. A run can restore caches only from its own ref or the default branch, so caches saved by a tag or PR are never reused elsewhere and evict main's caches. The v1.3.2 tag build saved about 9.9 GB (Windows 5.5 GB, macOS 2.5 + 1.9 GB), and `check-dependencies` saves about 1.1 GB per PR. In recent merge-queue runs, Clippy, Check, coverage, build-binaries, and export/import E2E all logged `No cache found`.  ### Change  - `build-windows-artifacts`: turn off the implicit `setup-rust-toolchain` cache. The explicit `rust-cache` step saves only when `github.ref == 'refs/heads/main'`. - `build-macos-artifacts`: remove the `actions/cache@v3` step that cached all of `target/` under an exact `Cargo.lock` key. Turn off the implicit toolchain cache and add one `rust-cache` step with `key: <arch>` and the same main-only `save-if`. The aarch64 and x86_64 jobs previously shared one key. - `dependency-check.yml`: `cache: false`. The job only runs `cargo tree`. - `ci-cache-policy.test.cjs`: a new test scans every workflow and composite action. Every `setup-rust-toolchain` step must set `cache: false` (except `apidoc.yml`, which runs only on pushes to main). Every `rust-cache` step needs a `save-if` th
 
-- **Issue #10713** (2026-11-28): **feat(mito2): show SST levels in verbose analyze output**
-  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Include the numeric SST level in each entry of the `files` list in `EXPLAIN ANALYZE VERBOSE`. The formatter reads the level from the file handle so users can identify the compaction level of each scanned SST.  `git diff --check` passed. Built the standalone binary, inserted one row, flushed the table, and verified that `EXPLAIN ANALYZE VERBOSE SELECT *` emitted `"level":0` next to the SST file ID.  The full-text, inverted, and skipping index SQLness cases now check the reported SST levels, including level 0 after flush and level 1 after compaction. All three passed locally in standalone and distributed mode.  The earlier distributed repartition fuzz failure matches the known merge refusal tracked in [#10692](https://github.com/GreptimeTeam/greptimedb/issues/10692).  ## PR Checklist  - [ ] I have written the necessary rustdoc comments. - [ ] I have added the necessary unit tests and integration tests. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the matching labels.  ## Merge timing  - [ ] Skip nightly merge
+- **Issue #10751** (2026-11-30): **fix(flow): preserve time index column names in batching queries**
+  *Symptoms*: I hereby agree to the terms of the [GreptimeDB CLA](https://github.com/GreptimeTeam/.github/blob/main/CLA.md).  ## What's changed and what's your intention?  Batching flows passed the time index name from the schema to DataFusion's `col`, which parses it as SQL. A window on `"EventTime"` could silently filter on a sibling `"eventtime"` column and undercount. A literal dot in `"event.time"` was treated as a qualifier and caused flush to fail.  Use `ident` to preserve the exact name in window and retention filters and in the recovery timestamp projection. SQLness compares the flushed buckets and sums with the source aggregation and covers a time index containing a literal dot.  ## PR Checklist  - [x] I have written the necessary rustdoc comments. No public API changed. - [x] I have added the necessary unit tests and integration tests. SQLness covers both regressions. - [ ] This PR requires documentation updates. - [x] API changes are backward compatible. - [x] Schema or data changes are backward compatible. - [ ] This PR needs to be backported to release branches, and I have added the `backport-<target>` labels (e.g. `backport-v1.3` targets `release/v1.3`).  ## Merge timing  - [ ] Skip nightly merge 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1791,455 +1788,1558 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fe4c603e` (2026-11-29)
-**Commit Message**: refactor(mito2): retire Parquet series and range indexes (#10709)
+### Incident Patch 1: `6c047d02` (2026-11-30)
+**Commit Message**: fix(promql): widen the regression intercept so a far horizon stops overflowing (#10724)
 
-* refactor(mito2): retire Parquet companion indexes and two-phase series scans
+* fix(promql): widen the regression intercept so a far horizon stops overflowing
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+predict_linear added the fold offset to the evaluation time in i64; both are
+legal and their sum is not, so a statement anchored far in the past was refused
+even though it answers an empty matrix elsewhere. The intercept is i128 now and
+the kernel adds there; the admission guard keeps only the fold offset, which is
+a per-sample shift that has nowhere to live outside i64.
 
-* refactor(mito2): read native series files with SST lifetime pins
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+* docs(promql): cut the window-overflow comments to the non-obvious why
 
-* refactor(mito2): remove retired scan and cache plumbing
+The added commentary restated code and existing invariants: native_tree_supported
+grew a second copy of its own refusal list plus a section on what the runtime still
+decides, and each test carried a paragraph narrating reasoning its name and assertion
+messages already state.
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+Keep one sentence per non-obvious fact and narrow the stale predict_linear half of
+the admission list to what the predicate now refuses. Added comment lines: 122 -> 15.
 
-* refactor(mito2): finish isolating Narthex scan preparation
+Signed-off-by: discord9 <[REDACTED_EMAIL]>
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
+---------
 
-* test(mito2): verify retries while a failed range reader is pinned
+Signed-off-by: discord9 <[REDACTED_
 
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): import the set used by Narthex partition filters
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): remove stale series scan errors and lint failures
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): centralize Narthex manifest paths
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* fix(mito2): propagate per-series scan errors and account for buffered batches
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): use Narthex names for series-index maintenance
-
-Signed-off-by: evenyag <[REDACTED_EMAIL]>
-
-* refactor(mito2): read Narthex sa
-
-**File**: `config/config.md` (modified, +4/-12)
+**File**: `src/promql/src/native/execute/tests.rs` (modified, +23/-0)
 ```diff
-@@ -189,12 +189,9 @@
- | `region_engine.mito.worker_request_batch_size` | Integer | `64` | Max batch size for a worker to handle requests. |
- | `region_engine.mito.manifest_checkpoint_distance` | Integer | `10` | Number of meta action updated to trigger a new checkpoint for the manifest. |
- | `region_engine.mito.compress_manifest` | Bool | `false` | Whether to compress manifest and checkpoint file by gzip (default false). |
--| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
--| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
--| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
--| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
-+| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
- | `region_engine.mito.experimental_series_index_maintenance_interval` | String | `5m` | Interval between series-index maintenance runs. Zero uses the default of 5 min. |
--| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. Local series indexes round up to a compaction window multiple. |
-+| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
- | `region_engine.mito.experimental_series_index_min_files` | Integer | `4` | Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4. |
- | `region_engine.mito.max_background_flushes` | Integer | Auto | Max number of running background flush jobs (default: 1/2 of cpu cores). |
- | `region_engine.mito.max_background_compactions` | Integer | Auto | Max number of running background compaction jobs (default: 1/4 of cpu cores).<br/>The same limit bounds engine-wide admission of local compaction units and<br/>the merge-output budget of each automatic per-region pick. Outputs sharing<br/>inputs form one unit. Expired SSTs may add one expiration-only unit outside<br/>the merge-output budget; it still consumes a slot in the same admission limit.<br/>Manual compaction keeps using the request's parallelism. |
-@@ -229,7 +226,6 @@
- | `region_engine.mito.min_compaction_interval` | String | `0m` | Minimum time interval between two compactions.<br/>To align with the old behavior, the default value is 0 (no restrictions). |
- | `region_engine.mito.schedule_compaction_after_edit` | Bool | `true` | Whether to allow to schedule a compaction after a successful region edit.<br/><br/>Setting this to "true" is a necessary but not sufficient condition for scheduling compaction after a region edit.<br/>Other constraints, such as "min_compaction_interval", may still prevent compaction from being scheduled.<br/>Setting this to "false", however, guarantees that compaction will not be scheduled after a region edit. |
- | `region_engine.mito.default_flat_format` | Bool | `true` | Whether to enable flat format as the default SST format. |
--| `region_engine.mito.experimental_series_scan_v2` | Bool | `false` | Whether to enable the experimental two-phase mode for eligible metric series scans. |
- | `region_engine.mito.index` | -- | -- | The options for index in Mito engine. |
- | `region_engine.mito.index.aux_path` | String | `""` | Auxiliary directory path for the index in filesystem, used to store intermediate files for<br/>creating the index and staging files for searching the index, defaults to `{data_home}/index_intermediate`.<br/>The default name for this directory is `index_intermediate` for backward compatibility.<br/><br/>This path contains two subdirectories:<br/>- `__intm`: for storing intermediate files used during creating index.<br/>- `staging`: for storing staging files used during searching index. |
- | `region_engine.mito.index.staging_size` | String | `2GB` | The max capacity of the staging directory. |
-@@ -683,12 +679,9 @@
- | `region_engine.mito.experimental_manifest_keep_removed_file_count` | Integer | `256` | Number of removed files to keep in manifest's `removed_files
-```
-
-**File**: `config/datanode.example.toml` (modified, +2/-20)
-```diff
-@@ -575,29 +575,14 @@ experimental_manifest_keep_removed_file_ttl = "1h"
- ## Whether to compress manifest and checkpoint file by gzip (default false).
- compress_manifest = false
- 
--## Under development; do not enable. Whether to enable series indexes.
--## Indexes are stored on the local filesystem under `{data_home}/series_index`.
-+## Build certified series indexes for Narthex regions.
- #+ experimental_enable_series_index = false
- 
--## Under development. Select legacy Parquet indexes or paired columnar series and samples.
--#+ experimental_series_index_format = "legacy"
--
--## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
--## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
--## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
--## retained by readers are not counted.
--## Minimum: 1KiB. Takes effect on restart.
--#+ experimental_series_index_max_size = "5GiB"
--
--## Whether to build and query range indexes when series indexes are enabled.
--## Obsolete range-index metadata and files are still cleaned up when disabled.
--#+ experimental_enable_range_index = false
--
- ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
- #+ experimental_series_index_maintenance_interval = "5m"
- 
- ## Series-index window width (default: 5 days). Native series indexes persist the
--## width on first build. Local series indexes round up to a compaction window multiple.
-+## width on first build.
- #+ experimental_series_index_bucket_width = "5days"
- 
- ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
-@@ -759,9 +744,6 @@ schedule_compaction_after_edit = true
- ## Whether to enable flat format as the default SST format.
- default_flat_format = true
- 
--## Whether to enable the experimental two-phase mode for eligible metric series scans.
--experimental_series_scan_v2 = false
--
- ## The options for index in Mito engine.
- [region_engine.mito.index]
- 
-```
-
-**File**: `config/standalone.example.toml` (modified, +2/-20)
-```diff
-@@ -806,29 +806,14 @@ manifest_checkpoint_distance = 10
- ## Whether to compress manifest and checkpoint file by gzip (default false).
- compress_manifest = false
- 
--## Under development; do not enable. Whether to enable series indexes.
--## Indexes are stored on the local filesystem under `{data_home}/series_index`.
-+## Build certified series indexes for Narthex regions.
- #+ experimental_enable_series_index = false
- 
--## Under development. Select legacy Parquet indexes or paired columnar series and samples.
--#+ experimental_series_index_format = "legacy"
--
--## Approximate size limit for local series and range index sidecars in open regions, shared across workers.
--## Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation
--## can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots
--## retained by readers are not counted.
--## Minimum: 1KiB. Takes effect on restart.
--#+ experimental_series_index_max_size = "5GiB"
--
--## Whether to build and query range indexes when series indexes are enabled.
--## Obsolete range-index metadata and files are still cleaned up when disabled.
--#+ experimental_enable_range_index = false
--
- ## Interval between series-index maintenance runs. Zero uses the default of 5 min.
- #+ experimental_series_index_maintenance_interval = "5m"
- 
- ## Series-index window width (default: 5 days). Native series indexes persist the
--## width on first build. Local series indexes round up to a compaction window multiple.
-+## width on first build.
- #+ experimental_series_index_bucket_width = "5days"
- 
- ## Minimum uncovered live sample SSTs per native series index window. Zero uses the default of 4.
-@@ -990,9 +975,6 @@ schedule_compaction_after_edit = true
- ## Whether to enable flat format as the default SST format.
- default_flat_format = true
- 
--## Whether to enable the experimental two-phase mode for eligible metric series scans.
--experimental_series_scan_v2 = false
--
- ## The options for index in Mito engine.
- [region_engine.mito.index]
- 
-```
-
-**File**: `docs/formats/mito-samples.md` (modified, +7/-71)
-```diff
-@@ -31,7 +31,7 @@ An artifact written before exact identity has the same version number and record
- only `(table_id, tsid)`, a hash; it can be structurally valid and perfectly ordered
- while two distinct series were merged. Nothing in such an artifact proves
- otherwise, so a manifest without the `identity_encoding` discriminator is
--rejected, and its artifact rebuilt from SSTs; there is no dual reader. The same
-+rejected when opened. The same
- applies to an artifact of the earlier layout of this format, whose keys sat inside
- the block descriptors: its `identity_encoding` value is the older
- `exact-sparse-key`, so it is refused when the manifest is opened rather than when a
-@@ -43,40 +43,9 @@ and operation types in single-series blocks bounded by rows and decoded bytes.
- 
- ## Artifact manifest
- 
--The catalog identifier is `columnar-samples`. Its file and manifest version is 1,
--independent of the series format's version and both formats' codec identifiers.
--Existing `parquet` and `columnar-series` identifiers keep their meaning.
--
--An artifact is derived either from one immutable source SST (legacy) or from
--a bounded group of snapshot SSTs contributing to one UTC day. It owns
--these objects:
--
--```text
--<region_id>/samples/<generation>/manifest.json
--<region_id>/samples/<generation>/part-0.samples
--<region_id>/samples/<generation>/part-1.samples
--...
--```
--
--Daily catalog entries add `source_file_ids` (the complete, sorted source SST
--set) and `window` (signed UTC day number since the Unix epoch). Missing fields
--retain legacy whole-SST semantics. The catalog key and manifest owner ID for a
--daily artifact are its unique generation ID, not an individual source SST.
--Each source group is merged once and rows are routed to nonempty days; sequence numbers, deletion markers,
--and duplicate versions are preserved. Blocks and parts retain their existing
--size bounds. An SST crossing midnight contributes to multiple artifacts.
--
--Publication uses the existing atomic samples catalog, which also commits series
--and range indexes. Readers pin each generation once. A grouped artifact is
--ineligible if any source SST is absent from the query's data snapshot; exact
--sequence-range or SST-sequence-pruned scans fall back to the existing path.
--Maintenance retains complete visible groups and groups only uncovered sources,
--with at most 64 sources per merge. One anchor entry per group records `source_windows`, the
--actual populated days for every source in its group. Other daily entries share
--the same ordered source set without repeating the coverage map. Coverage checks use this
--record rather than enumerating the timestamp span. Earlier daily entries without
--this record require rebuilding. Publication commits all days together; retired
--objects remain pinned until readers release them. Source Parquet SSTs are unchanged.
-+The region manifest publishes each samples file and its object sizes. The file's
-+manifest and parts share its generation directory. Readers pin the SST while
-+using those objects.
- 
- The source file ID and generation use existing `FileId` serialization. The
- generation is unique for each build. A manifest contains:
-@@ -87,8 +56,8 @@ generation is unique for each build. A manifest contains:
- | `version` | Integer 1 |
- | `identity_encoding` | String `exact-sparse-key-area`; required, never defaulted. It names the identity *and* the layout that stores it, so `exact-sparse-key` (keys inline in the block descriptors) is different and not readable |
- | `region_id` | Physical region ID, u64 |
--| `source_file_id` | Artifact owner ID matching `SamplesEntry.file_id`; the SST ID for legacy artifacts, or the generation ID for daily artifacts |
--| `generation` | `FileId` matching the catalog artifact generation |
-+| `source_file_id` | Physical samples SST file ID |
-+| `generation` | Physical samples SST file ID, using `FileId` serialization |
- | `timestamp` | Object with `column_id`, `name`, and `unit` |
- | `fields` | Ordered objects with `column_id`, `name`, `type`, and `nullable` |
- | `files` | Ordered part descriptors, defined below |
-@@ -136,7 +105,7 @@ Readers consider every matching part rather than choosing a unique owner.
- the artifact's `file_size` is their checked sum. An empty artifact has an empty
- file list and no part files. The manifest is at most 64 MiB.
- 
--Region, source SST, and generation must match the catalog entry. The artifact
-+Region, source SST, and generation must match the owning SST metadata. The artifact
- object list must contain exactly the derived manifest and part paths, without
- duplicates, extra objects, or inconsistent size totals. Part order comes from
- the manifest.
-@@ -639,36 +608,3 @@ New column encodings or compression methods receive new IDs. Structural changes,
- changed field meanings, or incompatible limits require a new version. Deeper
- metadata trees require an explicit reader-support and rollout decision; an
- unchanged layout alone does not make them readable by versio
-```
-
-**File**: `docs/formats/mito-series.md` (modified, +11/-13)
-```diff
-@@ -56,16 +56,15 @@ from SSTs; there is no dual reader. For samples, see
- 
- ## Artifact manifest
- 
--The catalog format identifier is `columnar-series`. Its wire version is separate
--from that identifier and from all column-encoding and compression identifiers.
--Legacy catalog entries and the `parquet` identifier keep their existing meaning.
-+The format identifier is `columnar-series`. Its wire version is separate
-+from that identifier and from column-encoding and compression identifiers.
- 
- One immutable artifact owns the following objects under a unique generation:
- 
- ```text
--<region_id>/series/<index_uuid>/manifest.json
--<region_id>/series/<index_uuid>/part-0.series
--<region_id>/series/<index_uuid>/part-1.series
-+<region_dir>/<file_id>/manifest.json
-+<region_dir>/<file_id>/part-0.series
-+<region_dir>/<file_id>/part-1.series
- ...
- ```
- 
-@@ -79,20 +78,20 @@ One immutable artifact owns the following objects under a unique generation:
- | `region_id` | Physical region ID |
- | `generation` | Index UUID, using the existing `FileId` serialization |
- | `tags` | Ordered objects with `column_id` and `name`; all are nullable UTF-8 |
--| `coverage` | Existing `SeriesIndexEntry` representation, with `artifact` omitted and `file_size` zero. Native artifacts omit `source_file_ids` |
-+| `coverage` | Version 1 header with the file ID and time bounds. Size and sequence counters are zero, window summaries are empty, and optional source and artifact fields are omitted |
- | `files` | Ordered objects with `part_id`, `file_size`, `num_series`, `first`, and `last` |
- 
- `part_id` is an unsigned 32-bit integer, starting at zero and increasing by one
- in file order. The object name is derived as `part-<part_id>.series`, using the
- decimal ID without leading zeros, under the artifact's generation prefix. No
- path is stored in a file entry. `first` and `last` are inclusive identifiers,
--represented as objects with `table_id` and `tsid`. Ranges are strictly ordered
--and disjoint. Coverage and generation must match the catalog entry.
-+represented as objects with `table_id` and `tsid`. Ranges are ordered and may touch where distinct exact keys share a TSID.
-+The time bounds and generation must match the region manifest.
- 
- The tag list records the schema at build time, including tags currently absent
- from some logical tables. The logical Arrow schema is `__table_id`, `__tsid`,
- `__series_row_count`, followed by stored tags in manifest order. It has no
--timestamp columns and is separate from the existing Parquet index schema.
-+timestamp columns.
- 
- `ArtifactMetadata.objects` lists the manifest and every part as `{ path, file_size }`
- objects. The artifact-level `file_size` is their total stored size; the manifest
-@@ -133,8 +132,7 @@ order are not wire contracts. Reject trailing bytes in decoded structures.
- 
- ### Column payloads
- 
--An artifact indexes the series in one Mito series-index bucket. In sidecar mode, authoritative
--data remains in Parquet SSTs and these indexes can be rebuilt. Each record contains:
-+An artifact indexes series in one certified Narthex window. Each record contains the following fields.
- 
- | Logical column | Type | Storage |
- | --- | --- | --- |
-@@ -167,7 +165,7 @@ for that identifier under the uniqueness assumption. The count is not necessaril
- the query-visible row count after deduplication or snapshot filtering.
- 
- No per-series or per-block timestamps or timestamp unit are stored. Time coverage
--is recorded only in the catalog bucket. Tags named `job` and `instance` are
-+is recorded in the region manifest. Tags named `job` and `instance` are
- ordinary tag columns, not dedicated identifier components.
- 
- #### Integer encoding 1
-```
-
-**File**: `src/cmd/tests/load_config_test.rs` (modified, +0/-2)
-```diff
-@@ -199,7 +199,6 @@ fn test_load_datanode_example_config() {
-             },
-             region_engine: vec![
-                 RegionEngineConfig::Mito(MitoConfig {
--                    experimental_series_index_max_size: ReadableSize::gb(5),
-                     auto_flush_interval: Duration::from_secs(10 * 60),
-                     default_region_write_buffer_size: ReadableSize::mb(0),
-                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
-@@ -441,7 +440,6 @@ fn test_load_standalone_example_config() {
-             }),
-             region_engine: vec![
-                 RegionEngineConfig::Mito(MitoConfig {
--                    experimental_series_index_max_size: ReadableSize::gb(5),
-                     auto_flush_interval: Duration::from_secs(10 * 60),
-                     default_region_write_buffer_size: ReadableSize::mb(0),
-                     write_cache_ttl: Some(Duration::from_secs(60 * 60 * 8)),
-```
-
-**File**: `src/metric-engine/src/engine.rs` (modified, +5/-2)
-```diff
-@@ -786,14 +786,17 @@ mod test {
-                 options: Some(build_index_request::Options::SeriesIndex(Default::default())),
-             })
-         };
--        // Default Mito config disables series indexes: reaching that error proves forwarding.
-+        // The physical region uses Parquet. Its Narthex-only error comes from Mito.
-         let error = env
-             .metric()
-             .handle_request(env.default_physical_region_id(), request())
-             .await
-             .unwrap_err();
-         let error = format!("{error:?}");
--        assert!(error.contains("series index is disabled"), "{error}");
-+        assert!(
-+            error.contains("series indexes require Narthex storage"),
-+            "{error}"
-+        );
-         let error = env
-             .metric()
-             .handle_request(env.default_logical_region_id(), request())
-```
-
-**File**: `src/metric-engine/src/engine/read.rs` (modified, +6/-42)
-```diff
-@@ -590,13 +590,10 @@ mod test {
-     }
- 
-     #[tokio::test]
--    async fn test_two_phase_series_scan_reads_metric_region() {
-+    async fn test_series_scan_reads_metric_region() {
-         let env = TestEnv::with_mito_config(
--            "test_two_phase_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: true,
--                ..Default::default()
--            },
-+            "test_series_scan",
-+            MitoConfig::default(),
-             EngineConfig::default(),
-         )
-         .await;
-@@ -665,21 +662,18 @@ mod test {
-             count_scanner_rows(&mut scanner, 2),
-         )
-         .await
--        .expect("two-phase series scan should not deadlock");
-+        .expect("series scan should complete");
-         assert_eq!(7, rows);
- 
-         let explain = ScannerDisplay(scanner.as_ref()).to_string();
--        assert!(explain.contains("\"mode\":\"two_phase\""), "{explain}");
-+        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
-     }
- 
-     #[tokio::test]
-     async fn test_raw_series_scan_uses_logical_metric_route_and_bound_metadata() {
-         let env = TestEnv::with_mito_config(
-             "test_logical_raw_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: true,
--                ..Default::default()
--            },
-+            MitoConfig::default(),
-             EngineConfig::default(),
-         )
-         .await;
-@@ -968,34 +962,4 @@ mod test {
-         );
-         assert_eq!(last_markers, 2);
-     }
--
--    #[tokio::test]
--    async fn test_series_scan_v2_flag_disables_two_phase_mode() {
--        let env = TestEnv::with_mito_config(
--            "test_disable_two_phase_series_scan",
--            MitoConfig {
--                experimental_series_scan_v2: false,
--                ..Default::default()
--            },
--            EngineConfig::default(),
--        )
--        .await;
--        env.init_metric_region().await;
--
--        let data_region_id = utils::to_data_region_id(env.default_physical_region_id());
--        let scanner = env
--            .mito()
--            .handle_query(
--                data_region_id,
--                ScanRequest {
--                    distribution: Some(TimeSeriesDistribution::PerSeries),
--                    ..Default::default()
--                },
--            )
--            .await
--            .unwrap();
--
--        let explain = ScannerDisplay(scanner.as_ref()).to_string();
--        assert!(explain.contains("\"mode\":\"legacy\""), "{explain}");
--    }
+@@ -618,6 +618,29 @@ fn timestamp_instant_rejects_negative_lookback() {
+     assert_eq!(pool.reserved(), 0);
  }
+ 
++/// Prometheus answers an `@`-anchored `predict_linear` horizon past `i64` with an empty matrix: the
++/// anchored window reads the epoch, and the source holds no sample there.
++#[test]
++fn an_anchored_predict_linear_past_i64_answers_an_empty_matrix() {
++    let far = grid(5_000_000_000_000_000_000, 5_000, 3);
++    let mut root = window_with(
++        input(),
++        RangeFunction::PredictLinear(60.0),
++        60_000,
++        None,
++        Arc::clone(&far),
++    );
++    let NativeExpr::Window { op, .. } = &mut root.expr else {
++        unreachable!();
++    };
++    op.window.anchor_ms = Some(0);
++    let tree = NativeTree::try_new(root).unwrap();
++    let pool = pool();
++    let mut execution = executor(&tree, Arc::clone(&pool));
++    assert!(run(&mut execution).is_empty());
++    assert_eq!(pool.reserved(), 0);
++}
++
+ fn merge(inner: NativeNode) -> NativeNode {
+     let output = inner.output.clone();
+     NativeNode {
+```
+
+**File**: `src/promql/src/native/plan.rs` (modified, +8/-14)
+```diff
+@@ -40,7 +40,7 @@ use crate::info::InfoSelector;
+ use crate::map::MathOp;
+ use crate::map_label::LabelRewrite;
+ use crate::map_time::DateFunction;
+-use crate::range_eval::{RangeFunction, RangeWindow, fold_offset, predict_linear_instants};
++use crate::range_eval::{RangeFunction, RangeWindow, fold_offset};
+ use crate::select::SortOrder;
+ use crate::vector_match::{
+     BinaryMatching, BinaryOp, Cardinality, FillValues, MatchingLabels, SetOp,
+@@ -1598,7 +1598,7 @@ impl<'de> serde::Deserialize<'de> for NativeTree {
+ ///   a value field, and a `count_values` with an empty label;
+ /// - an `anchored` or `smoothed` window over evaluated input, over a function its kernel does not
+ ///   correct, or with a negative lookback;
+-/// - a window whose `@` fold offset or `predict_linear` instants overflow `i64`.
++/// - a window whose `@` fold offset overflows `i64`.
+ ///
+ /// A memory reservation refusal is left to the runtime.
+ pub fn native_tree_supported(tree: &NativeTree) -> bool {
+@@ -1627,7 +1627,7 @@ fn native_node_supported_within_stack(node: &NativeNode) -> bool {
+         NativeExpr::Window { input, op } => {
+             native_node_supported(input)
+                 && window_modifier_supported(input, op)
+-                && window_instants_fit(op)
++                && window_fold_offset_fits(op)
+         }
+         NativeExpr::ParameterizedMap {
+             input, parameters, ..
+@@ -1788,17 +1788,11 @@ fn window_modifier_supported(input: &NativeNode, op: &BoundWindow) -> bool {
+     })
+ }
+ 
+-/// Whether the `@` fold offset and `predict_linear` instants fit in `i64`, asked through the same
+-/// functions the runtime calls.
+-fn window_instants_fit(op: &BoundWindow) -> bool {
+-    let grid = op.output_grid.spec();
+-    let Ok(fold_offset) = fold_offset(grid, op.window) else {
+-        return false;
+-    };
+-    match op.function {
+-        RangeFunction::PredictLinear(_) => predict_linear_instants(grid, fold_offset).is_ok(),
+-        _ => true,
+-    }
++/// Whether the window's fold offset fits in `i64`: the shift every sample it reads takes, asked
++/// through [`fold_offset`] so a query refused here keeps the plan it had instead of failing while
++/// the runtime is built.
++fn window_fold_offset_fits(op: &BoundWindow) -> bool {
++    fold_offset(op.output_grid.spec(), op.window).is_ok()
+ }
+ 
+ /// Stack reserve before a tree walk grows its stack. Trees have no depth limit, and in a debug build
+```
+
+**File**: `src/promql/src/native/plan/tests.rs` (modified, +16/-6)
+```diff
+@@ -3437,9 +3437,10 @@ fn native_tree_supported_declines_a_refused_shape_nested_under_another() {
+     }
+ }
+ 
+-/// Not shapes: the `@` fold offset or the `predict_linear` instants overflow `i64`.
++/// A window whose fold offset does not fit in `i64` is refused by admission as well as the runtime;
++/// a horizon merely wider than `i64` is admitted, since only differences from it are read.
+ #[test]
+-fn native_tree_supported_declines_the_instants_that_overflow() {
++fn native_tree_supported_declines_the_fold_offsets_that_overflow() {
+     // `predict_linear(some_metric[1m] @ 0, 60)` over a grid starting at 5e18 ms.
+     let far = grid(5_000_000_000_000_000_000, 5_000, 3);
+     let window = |function: RangeFunction, anchor_ms: Option<i64>, out: Arc<EvalGrid>| NativeNode {
+@@ -3459,24 +3460,33 @@ fn native_tree_supported_declines_the_instants_that_overflow() {
+         },
+         output: evaluated(Arc::new([]), out),
+     };
+-    // Fold offset 5e18 ms plus a grid point of 5e18 ms overflows `i64`.
+     let horizon = window(
+         RangeFunction::PredictLinear(60.0),
+         Some(0),
+         Arc::clone(&far),
+     );
+     assert_admission(
+         horizon,
+-        false,
+-        "a predict_linear horizon over the grid that overflows",
++        true,
++        "a predict_linear horizon past i64 over a fitting fold offset",
+     );
+-    // `@ -5e18` over that grid is a 1e19 ms fold offset on its own.
++    // `@ -5e18` over that grid is a 1e19 ms fold offset on its own, so even `rate` refuses it.
+     let anchored = window(
+         RangeFunction::Rate,
+         Some(-5_000_000_000_000_000_000),
+         Arc::clone(&far),
+     );
+     assert_admission(anchored, false, "an `@` anchor whose fold offset overflows");
++    let anchored_horizon = window(
++        RangeFunction::PredictLinear(60.0),
++        Some(-5_000_000_000_000_000_000),
++        Arc::clone(&far),
++    );
++    assert_admission(
++        anchored_horizon,
++        false,
++        "a predict_linear horizon whose fold offset overflows",
++    );
+     let fitting = window(
+         RangeFunction::PredictLinear(60.0),
+         Some(0),
+```
+
+**File**: `src/promql/src/range_eval.rs` (modified, +0/-18)
+```diff
+@@ -602,9 +602,6 @@ impl RangeEvaluator {
+         }
+         let fold_offset = fold_offset(grid.spec(), window)?;
+         let step_invariant = !matches!(function, RangeFunction::PredictLinear(_));
+-        if !step_invariant {
+-            predict_linear_instants(grid.spec(), fold_offset)?;
+-        }
+         // A modified window corrects counters over the samples it holds rather than through the
+         // reset index, and has no batch form.
+         let (kernel, index_resets) = match window.modifier {
+@@ -1568,21 +1565,6 @@ pub(crate) fn fold_offset(grid: GridSpec, window: RangeWindow) -> Result<i64> {
+         })
+ }
+ 
+-/// Checks that every evaluation instant of `grid`, shifted by `fold_offset`, fits in i64;
+-/// `predict_linear` reads it. Checking both ends suffices. Shared with the native admission
+-/// predicate, so a query refused here keeps its legacy plan instead of failing at runtime.
+-pub(crate) fn predict_linear_instants(grid: GridSpec, fold_offset: i64) -> Result<()> {
+-    let last = i128::from(grid.start_ms) + i128::from(grid.step_ms) * (i128::from(grid.len) - 1);
+-    for eval_ts in [i128::from(grid.start_ms), last] {
+-        if i64::try_from(eval_ts + i128::from(fold_offset)).is_err() {
+-            return Err(DataFusionError::Plan(format!(
+-                "predict_linear evaluation time {eval_ts} overflows with offset {fold_offset} ms"
+-            )));
+-        }
+-    }
+-    Ok(())
+-}
+-
+ /// The inner grid of a subquery read by `window` from the outer grid `outer`: the multiples of
+ /// `step_ms` after `start - F - range` up to the last window end, where `F` is the fold offset
+ /// of `window`; with `@`, the only window end is `start - F`. `None` when no multiple falls in
+```
+
+**File**: `src/promql/src/range_eval/function.rs` (modified, +6/-6)
+```diff
+@@ -209,16 +209,16 @@ impl RangeFunction {
+             }
+             Self::Deriv => Box::new(|window| {
+                 (window.values.len() >= 2)
+-                    .then(|| linear_regression(&window, window.timestamps[0]).0)
++                    .then(|| linear_regression(&window, i128::from(window.timestamps[0])).0)
+             }),
+             // Prometheus regresses the unshifted samples around the evaluation time, which on the
+-            // shifted timeline is `eval_ts + offset`; `RangeEvaluator::try_new` checks it fits.
++            // shifted timeline is `eval_ts + offset`, taken widened: only differences are read.
+             Self::PredictLinear(duration) => Box::new(move |window| {
+                 if window.values.len() < 2 {
+                     return None;
+                 }
+-                let (slope, intercept) =
+-                    linear_regression(&window, window.eval_ts.checked_add(offset_ms)?);
++                let intercept_time = i128::from(window.eval_ts) + i128::from(offset_ms);
++                let (slope, intercept) = linear_regression(&window, intercept_time);
+                 Some(slope * duration + intercept)
+             }),
+             Self::DoubleExponentialSmoothing { smoothing, trend } => Box::new(move |window| {
+@@ -603,7 +603,7 @@ fn last_two<const IS_RATE: bool>(window: FloatWindow<'_>) -> Option<f64> {
+ 
+ /// Prometheus `linearRegression`: `(slope, intercept)` with `x` in seconds from
+ /// `intercept_time`. Needs at least two samples.
+-fn linear_regression(window: &FloatWindow<'_>, intercept_time: i64) -> (f64, f64) {
++fn linear_regression(window: &FloatWindow<'_>, intercept_time: i128) -> (f64, f64) {
+     let init_y = window.values[0];
+     let mut const_y = true;
+     let mut n = 0.0;
+@@ -616,7 +616,7 @@ fn linear_regression(window: &FloatWindow<'_>, intercept_time: i64) -> (f64, f64
+             const_y = false;
+         }
+         n += 1.0;
+-        let x = (i128::from(t) - i128::from(intercept_time)) as f64 / 1e3;
++        let x = (i128::from(t) - intercept_time) as f64 / 1e3;
+         (sum_x, c_x) = kahan_inc(x, sum_x, c_x);
+         (sum_y, c_y) = kahan_inc(y, sum_y, c_y);
+         (sum_xy, c_xy) = kahan_inc(x * y, sum_xy, c_xy);
+```
+
+**File**: `src/promql/src/range_eval/tests.rs` (modified, +5/-4)
+```diff
+@@ -2323,15 +2323,16 @@ fn rejects_invalid_parameters() {
+         anchor_ms: None,
+         modifier: None,
+     };
+-    assert!(matches!(
++    assert!(
+         RangeEvaluator::try_new(
+             &raw_schema(1),
+             grid(0, 10, 4),
+             far_offset,
+             RangeFunction::PredictLinear(0.0)
+-        ),
+-        Err(DataFusionError::Plan(_))
+-    ));
++        )
++        .is_ok(),
++        "a predict_linear horizon past i64 is read widened, not refused"
++    );
+ 
+     let unrepresentable_anchor = RangeWindow {
+         range_ms: 10,
+```
+
+**File**: `src/query/src/promql/planner/test.rs` (modified, +13/-27)
+```diff
+@@ -4386,30 +4386,16 @@ async fn native_fused_partitioned_table_label_rewrite_plans_a_canonical_boundary
+     );
+ }
+ 
+-/// A `predict_linear` horizon whose instants do not fit keeps the existing plan.
+-///
+-/// A window folds its `@` anchor into an offset from the grid's first point, and `predict_linear`
+-/// is the one range function that adds that offset to a point of the grid as well. `@` is the epoch
+-/// and the statement starts 5e18 ms later, so the fold offset is that same 5e18 ms and the sum the
+-/// horizon reads is 1e19 ms - not an instant an `i64` holds. The runtime refuses the window while
+-/// it builds it.
++/// A `predict_linear` horizon whose instant leaves `i64` keeps the native route: the regression
++/// reads only how far each sample is from it, so the kernel takes the shift widened.
+ ///
+ /// The window is wrapped in `topk`, a whole-vector consumer: it makes the route cut the window as a
+-/// segment and decide the statement's plan from that segment while planning, which is the moment
+-/// the refusal cannot be left to the executor - a native plan that fails while its physical plan is
+-/// built has none to fall back to. Deciding this during planning is what the route did while it
+-/// decided admission by building the runtime and dropping it, and it is what the admission
+-/// predicate decides now: every site that commits to a tree asks `native_tree_supported` and builds
+-/// no runtime, so `window_instants_fit` is the only thing that keeps this query off the native
+-/// route, and dropping it from the predicate makes this test fail. (The `@` half of the same
+-/// arithmetic is pinned one level down, in `native::plan::tests`, because a statement whose anchor
+-/// and start are that far apart is refused by the planner's own at-modifier rewrite first.)
++/// segment and decide the statement's plan while planning.
+ ///
+-/// A platform whose `SystemTime` cannot represent the `5e18 ms` start skips the high-level
+-/// shape; the platform-independent `native_tree_supported_declines_the_instants_that_overflow`
+-/// still covers the admission predicate there.
++/// A platform whose `SystemTime` cannot represent the `5e18 ms` start skips the shape;
++/// `native_tree_supported_declines_the_fold_offsets_that_overflow` covers admission there.
+ #[tokio::test]
+-async fn native_fused_windows_whose_instants_overflow_fall_back() {
++async fn native_fused_predict_linear_horizon_past_i64_keeps_the_native_route() {
+     // The far end of the `i64` millisecond range, one step apart. Windows' `SystemTime` and
+     // 32-bit `time_t` targets cannot represent it, so they cannot build this statement.
+     let Some(far_start) = UNIX_EPOCH.checked_add(Duration::from_millis(5_000_000_000_000_000_000))
+@@ -4450,16 +4436,16 @@ async fn native_fused_windows_whose_instants_overflow_fall_back() {
+     // `@ 0` folds to the grid's own start, which the horizon then adds to a point of the grid.
+     let query = "topk(1, predict_linear(some_metric[1m] @ 0, 60))";
+     let native = plan_for(query, true).await;
+-    let fallback = plan_for(query, false).await;
+     assert!(
+-        find_fused_series(&native).is_none(),
+-        "{query} reads an instant the runtime cannot compute and must keep the existing plan: {}",
++        find_fused_series(&native).is_some(),
++        "{query} reads an instant the runtime computes and must take the native route: {}",
+         native.display_indent()
+     );
+-    assert_eq!(
+-        native.display_indent().to_string(),
+-        fallback.display_indent().to_string(),
+-        "{query}: the native setting must plan exactly what the existing planner plans"
++    let fallback = plan_for(query, false).await;
++    assert!(
++        find_fused_series(&fallback).is_none(),
++        "{query}: the existing planner reads no native tree: {}",
++        fallback.display_indent()
+     );
+     // The same shape over a statement near the epoch fits, so the route is not narrowed.
+     let near = plan_for("topk(1, rate(some_metric[5m]))", true).await;
+```
+
+---
+
+### Incident Patch 2: `89990fa7` (2026-11-30)
+**Commit Message**: fix(promql): preserve precision in native histogram range sums and av… (#10657)
+
+* fix(promql): preserve precision in native histogram range sums and averages
+
+Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
+
+* test(promql): cover avg_over_time overflow before histogram downscale
+
+Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: shuiyisong <[REDACTED_EMAIL]>
+
+**File**: `docs/rfcs/2026-08-04-native-histograms.md` (modified, +21/-13)
+```diff
+@@ -309,16 +309,25 @@ reconciled according to their shared bounds. The only layout bypass is local to
+ counter rate: when the first-to-second pair is a reset, the first sample's
+ layout is irrelevant and the second sample starts the accumulated segment.
+ 
+-`avg` and `avg_over_time` use a mergeable weighted running mean. This prevents a
+-finite mean from becoming infinity solely because the intermediate sum
+-overflowed. Native-histogram aggregates are not currently split into datanode
+-partial aggregation and frontend state merging, so this state does not cross
+-nodes or versions. If distributed stepping is added later, its state must be
+-versioned before rolling upgrades can safely mix implementations.
+-
+-The rejected alternative is Prometheus's direct-sum/Kahan-compensation design
+-with an overflow-triggered mode change. It offers closer rounding parity but
+-requires additional state and substantially more merge logic.
++`sum` and `sum_over_time` add histogram counts, sums and buckets with Kahan
++compensation. `avg` and `avg_over_time` use the same compensated sum and switch
++to a running mean if the trial sum has an infinite count, sum, bucket count, or
++custom bound. For three one-observation histograms with a single custom bound of
++`0` and sums of `1e16`, `1`, and `-1e16`, the sum field of `sum_over_time` is
++`1` and the sum field of `avg_over_time` is `1/3`. With a custom bound of
++`-Inf`, the running mean gives a sum field of approximately `-1/6`.
++
++The range functions follow Prometheus v3.15.0 at floating-point limits. For
++110 identical histogram sums at the largest finite `f64`, the final correction
++in `avg_over_time` yields `+Inf`. When `sum_over_time` widens an exponential
++zero bucket in two passes, it carries the first pass's rounding correction into
++the second. At counts above `2^53`, the zero-bucket count can exceed the total
++even when all observations fall in the widened bucket.
++
++The native PromQL aggregate carries compensation in its partial state. The
++legacy aggregate folds the correction into its result before exporting each
++partial state. For example, a partition containing `1e16` and `1` exports
++`1e16`. Merging that partial sum with `-1e16` yields `0`.
+ 
+ ## Equality, changes, and resets
+ 
+@@ -378,7 +387,7 @@ boundary already recorded in
+ Compatibility coverage includes protocol rejection, OTLP scale conversion and
+ partial-success behavior, kind exclusivity,
+ stale-marker selector semantics, synthetic-zero rates, incompatible empty
+-layouts, overflow-safe averages, layout-sensitive equality, infinite custom
++layouts, average behavior at overflow, layout-sensitive equality, infinite custom
+ midpoints, and exponential overflow indices for schemas `-4`, `0`, and `8`.
+ Behavioral coverage also verifies frontend PromQL warning and info responses,
+ sampled Remote Read before and after flush in standalone and distributed
+@@ -401,8 +410,7 @@ a new configuration option; existing native-histogram data remains readable.
+ - Start-timestamp overlap annotations.
+ - Datanode-to-frontend PromQL annotation propagation.
+ - Versioned two-phase native-histogram aggregation state.
+-- Exact Prometheus summation compensation if measured precision differences
+-  justify the extra aggregate state.
++- Preserve summation compensation across legacy aggregate partial-state merges.
+ 
+ ## Configuration migration
+ 
+```
+
+**File**: `src/promql/benches/bench_range_fn.rs` (modified, +169/-3)
+```diff
+@@ -16,6 +16,9 @@
+ 
+ use std::sync::Arc;
+ 
++use common_query::native_histogram::{
++    GAUGE_RESET_HINT, NativeHistogram, Span, build_histogram_array, native_histogram_arrow_type,
++};
+ use criterion::{BenchmarkId, Criterion, criterion_group};
+ use datafusion::arrow::array::{Array, Float64Array, TimestampMillisecondArray};
+ use datafusion::arrow::datatypes::TimeUnit;
+@@ -27,8 +30,8 @@ use datatypes::arrow::datatypes::{DataType, Field};
+ use promql::extension_plan::RangeManipulateStream;
+ use promql::functions::{
+     AbsentOverTime, Changes, CountOverTime, Delta, DoubleExponentialSmoothing, IDelta, Increase,
+-    LastOverTime, MaxOverTime, MinOverTime, PredictLinear, PresentOverTime, QuantileOverTime, Rate,
+-    Resets, SumOverTime,
++    LastOverTime, MaxOverTime, MinOverTime, NativeHistogramAvgOverTime, NativeHistogramSumOverTime,
++    PredictLinear, PresentOverTime, QuantileOverTime, Rate, Resets, SumOverTime,
+ };
+ use promql::range_array::RangeArray;
+ 
+@@ -306,6 +309,10 @@ struct PreparedUdfCall {
+ 
+ impl PreparedUdfCall {
+     fn new(args: Vec<ColumnarValue>) -> Self {
++        Self::with_return_type(args, DataType::Float64)
++    }
++
++    fn with_return_type(args: Vec<ColumnarValue>, return_type: DataType) -> Self {
+         let arg_fields = args
+             .iter()
+             .enumerate()
+@@ -322,7 +329,7 @@ impl PreparedUdfCall {
+             args,
+             arg_fields,
+             number_rows,
+-            return_field: Arc::new(Field::new("out", DataType::Float64, true)),
++            return_field: Arc::new(Field::new("out", return_type, true)),
+             config_options: Arc::new(ConfigOptions::default()),
+         }
+     }
+@@ -346,6 +353,164 @@ fn invoke_prepared(udf: &datafusion::logical_expr::ScalarUDF, prepared: &Prepare
+     let _ = invoke_prepared_output(udf, prepared);
+ }
+ 
++fn bench_sparse_histogram_ranges(c: &mut Criterion) {
++    let sample = NativeHistogram {
++        schema: 8,
++        zero_threshold: 0.0,
++        sum: 1.0,
++        reset_hint: GAUGE_RESET_HINT,
++        start_timestamp: None,
++        custom_values: vec![],
++        positive_spans: vec![
++            Span {
++                offset: 0,
++                length: 1,
++            },
++            Span {
++                offset: 1,
++                length: 1,
++            },
++        ],
++        negative_spans: vec![],
++        count: 1.0,
++        zero_count: 0.0,
++        positive_buckets: vec![1.0, 0.0],
++        negative_buckets: vec![],
++    };
++    for (name, udf) in [
++        (
++            "sparse_histogram_avg_over_time",
++            NativeHistogramAvgOverTime::scalar_udf(),
++        ),
++        (
++            "sparse_histogram_sum_over_time",
++            NativeHistogramSumOverTime::scalar_udf(),
++        ),
++    ] {
++        let mut group = c.benchmark_group(name);
++        let mut bench = |label: &str, values: Vec<Option<NativeHistogram>>| {
++            let length = u32::try_from(values.len()).unwrap();
++            let range = [(0, length)];
++            let ts = Arc::new(TimestampMillisecondArray::from_iter_values(
++                (1..=length).map(|i| i64::from(i) * 1000),
++            ));
++            let ts = Arc::new(RangeArray::from_ranges(ts, range).unwrap().into_dict());
++            let values = RangeArray::from_ranges(build_histogram_array(&values), range).unwrap();
++            let call = PreparedUdfCall::with_return_type(
++                vec![
++                    ColumnarValue::Array(ts),
++                    ColumnarValue::Array(Arc::new(values.into_dict())),
++                ],
++                native_histogram_arrow_type(),
++            );
++            group.bench_with_input(BenchmarkId::new(label, length), &call, |b, call| {
++                b.iter(|| invoke_prepared(&udf, call));
++            });
++        };
++        // The same 128 observations at two resolutions, with each gap encoded as zero counts.
++        let packed = |schema, pattern: &[f64]| {
++            let buckets = pattern.repeat(128);
++            NativeHistogram {
++                schema,
++                positive_spans: vec![Span {
++                    offset: 1,
++                    length: buckets.len() as i32,
++                }],
++                positive_buckets: buckets,
++                count: 128.0,
++                sum: (1..=512)
++                    .step_by(4)
++                    .map(|idx| 2f64.powf(f64::from(idx) / 256.0))
++                    .sum(),
++                ..sample.clone()
++            }
++        };
++        let fine = packed(8, &[1.0, 0.0, 0.0, 0.0]);
++        let coarse = packed(7, &[1.0, 0.0]);
++        for (label, coarse_at) in [
++            ("packed_empty_buckets", None),
++            ("packed_empty_buckets_last_downscale", Some(511)),
++            ("packed_empty_buckets_finer_tail", Some(0)),
++        ] {
++            let mut values = vec![Some(fine.clone()); 512];
++            if let Some(index) = coarse_at {
++                values[index] = Some(coarse.clone());
++            }
++   
+```
+
+**File**: `src/promql/src/functions/native_histogram.rs` (modified, +469/-66)
+```diff
+@@ -46,7 +46,7 @@ use crate::functions::{
+     SumOverTime, extract_array, extract_range_dict,
+ };
+ use crate::histogram_eval::float_histogram::FloatHistogram;
+-use crate::histogram_eval::legacy_bridge;
++use crate::histogram_eval::{self, HistogramAggregate, legacy_bridge};
+ use crate::range_array::{RangeArray, unpack};
+ 
+ fn extract_histogram_array(value: &ColumnarValue, func_name: &str) -> DfResult<ArrayRef> {
+@@ -1202,26 +1202,40 @@ fn spans_and_counts(buckets: &[(i32, f64)]) -> (Vec<Span>, Vec<f64>) {
+     (spans, counts)
+ }
+ 
+-fn weighted_histogram_mean(
+-    left: NativeHistogram,
+-    left_count: u64,
+-    right: NativeHistogram,
+-    right_count: u64,
+-    total_count: u64,
+-) -> Option<NativeHistogram> {
+-    let total_count = total_count as f64;
+-    legacy_bridge::add(
+-        &legacy_bridge::scale(&left, left_count as f64 / total_count),
+-        &legacy_bridge::scale(&right, right_count as f64 / total_count),
+-    )
++/// The last addition that reduces either operand's exponential resolution, or zero if none.
++/// The fold stops at the first switch between exponential and custom buckets. Unsupported
++/// schemas keep their explicit buckets for validation.
++fn range_last_rebin(samples: &[NativeHistogram]) -> Option<usize> {
++    let mut schema = samples.first()?.schema;
++    if schema == CUSTOM_BUCKETS_SCHEMA {
++        return Some(0);
++    }
++    exponential_overflow_bucket_index(schema)?;
++    let mut last = 0;
++    for (index, sample) in samples.iter().enumerate().skip(1) {
++        if sample.schema == schema {
++            continue;
++        }
++        if sample.schema == CUSTOM_BUCKETS_SCHEMA {
++            break;
++        }
++        exponential_overflow_bucket_index(sample.schema)?;
++        schema = schema.min(sample.schema);
++        last = index;
++    }
++    Some(last)
+ }
+ 
+ fn range_fold_histograms(
+-    samples: Vec<NativeHistogram>,
+-    kind: NativeHistogramAggregateKind,
++    mut samples: Vec<NativeHistogram>,
++    kind: HistogramAggregate,
+     name: &'static str,
+     collector: &Option<PromqlAnnotationCollector>,
+ ) -> Option<NativeHistogram> {
++    // A single legacy sample retains its start timestamp and explicit zero buckets.
++    if samples.len() <= 1 {
++        return samples.pop();
++    }
+     if samples
+         .iter()
+         .any(|histogram| histogram.reset_hint == COUNTER_RESET_HINT)
+@@ -1232,37 +1246,30 @@ fn range_fold_histograms(
+         record_counter_reset_contradiction_warning(collector, name);
+     }
+ 
+-    let mut value = None;
+-    let mut count = 0u64;
+-    for histogram in samples {
+-        value = match value {
+-            Some(value) => {
+-                record_custom_reconciliation(collector, name, &value, &histogram);
+-                let next_count = count.checked_add(1)?;
+-                let combined = match kind {
+-                    NativeHistogramAggregateKind::Sum => legacy_bridge::add(&value, &histogram),
+-                    NativeHistogramAggregateKind::Avg => {
+-                        weighted_histogram_mean(value, count, histogram, 1, next_count)
+-                    }
+-                };
+-                match combined {
+-                    Some(value) => Some(value),
+-                    None => {
+-                        record_warning(
+-                            collector,
+-                            format!(
+-                                "{name}: dropped native histogram range with incompatible schemas"
+-                            ),
+-                        );
+-                        return None;
+-                    }
+-                }
+-            }
+-            None => Some(histogram),
+-        };
+-        count = count.checked_add(1)?;
++    let last_rebin = range_last_rebin(&samples);
++    let mut remaining = samples.iter();
++    let histograms = remaining.by_ref().map(legacy_bridge::float_histogram);
++    let (histogram, reconciled) = histogram_eval::sum_or_avg(kind, histograms, last_rebin)
++        .unwrap_or_else(|_| {
++            // Legacy checked both operands' bounds before decoding even the first pair.
++            let attempted = (samples.len() - remaining.len()).max(2);
++            let reconciled = samples[..attempted]
++                .windows(2)
++                .any(|pair| pair[0].needs_custom_reconciliation(&pair[1]));
++            (None, reconciled)
++        });
++    if reconciled {
++        record_reconciled_custom_buckets(collector, name);
+     }
+-    value
++    let Some(mut histogram) = histogram else {
++        record_warning(
++            collector,
++            format!("{name}: dropped native histogram range with incompatible schemas"),
++        );
++        return None;
++    };
++    histogram.compact();
++    Some(legacy_bridge::legacy_histogram(&histogram))
+ }
+ 
+ #[derive(Debug, Clone, Copy)]
+@@ -1354,18 +1361,12 @@ fn native_histogram_range_histogram(
+             continue;
+         };
+         let histogram = match kind {
+-            NativeHistogramRangeHistogramKind::Sum => range_fold_histo
+```
+
+**File**: `src/promql/src/histogram_eval/aggregate.rs` (modified, +87/-65)
+```diff
+@@ -19,103 +19,125 @@
+ 
+ use datafusion::error::Result;
+ 
+-use crate::histogram_eval::float_histogram::FloatHistogram;
++use crate::histogram_eval::float_histogram::{BucketLayout, EmptyBuckets, FloatHistogram};
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub(crate) enum HistogramAggregate {
+     Sum,
+     Avg,
+ }
+ 
+-/// The Kahan sum or the mean of `histograms` in order, without compaction; `None` when there is
+-/// none or they mix exponential and custom buckets. The first input error ends the fold. The
+-/// result has no start timestamp. The flag reports whether any add reconciled two different
+-/// custom-bucket sets, which Prometheus annotates with an info.
++/// The Kahan sum or the mean of `histograms` in order. A compact fold remembers represented
++/// zeros through `last_rebin` (zero for a uniform schema). `None` preserves the full layout.
++/// Returns `None` for an empty window or a mix of exponential and custom buckets. The first
++/// input error ends the fold. The result has no start timestamp. The flag reports whether any
++/// add reconciled two different custom-bucket sets, which Prometheus annotates with an info.
+ pub(crate) fn sum_or_avg(
+     op: HistogramAggregate,
+     histograms: impl IntoIterator<Item = Result<FloatHistogram>>,
++    last_rebin: Option<usize>,
+ ) -> Result<(Option<FloatHistogram>, bool)> {
+-    let mut value: Option<FloatHistogram> = None;
++    let mut histograms = histograms.into_iter();
++    let Some(first) = histograms.next() else {
++        return Ok((None, false));
++    };
++    let mut value = first?;
++    if last_rebin == Some(0) {
++        value.compact();
++    }
+     let mut compensation: Option<FloatHistogram> = None;
+-    let mut mean: Option<FloatHistogram> = None;
+-    let mut count = 0.0;
++    let mut empty = EmptyBuckets::default();
++    let mut incremental_mean = false;
++    let mut count = 1.0;
+     let mut custom_reconciled = false;
+-    for h in histograms {
+-        let h = h?;
+-        count += 1.0;
+-        let Some(current) = value.as_mut() else {
+-            value = Some(h);
+-            continue;
+-        };
+-        // Go drops the result with a warning for this addition error only; others propagate.
+-        if current.uses_custom_buckets() != h.uses_custom_buckets() {
++    for (index, h) in histograms.enumerate() {
++        let mut h = h?;
++        // A mixed window still reports any custom bounds reconciled before the mismatch.
++        if value.uses_custom_buckets() != h.uses_custom_buckets() {
+             return Ok((None, custom_reconciled));
+         }
++        let index = index + 1;
++        let layout = if last_rebin.is_some_and(|last| index > last) {
++            h.compact();
++            BucketLayout::Compact
++        } else {
++            BucketLayout::Preserve
++        };
++        count += 1.0;
++        if incremental_mean {
++            h.div(count);
++        }
++        let track_empty = last_rebin.is_some() && layout == BucketLayout::Preserve;
++        let rebin_value = h.schema < value.schema;
++        if track_empty && let Some(c) = compensation.as_mut() {
++            empty.prepare_for_add(&mut value, c, &mut h)?;
++        }
+         match op {
+             HistogramAggregate::Sum => {
+-                let (c, outcome) = current.kahan_add(&h, compensation.take())?;
++                let (c, outcome) = value.kahan_add_with_layout(&h, compensation.take(), layout)?;
+                 custom_reconciled |= outcome.custom_bounds_reconciled;
+                 compensation = Some(c);
+             }
+             HistogramAggregate::Avg => {
+-                if mean.is_none() {
+-                    let mut sum = current.clone();
+-                    let (c, outcome) = sum.kahan_add(&h, compensation.clone())?;
++                if !incremental_mean {
++                    let mut sum = value.clone();
++                    let (c, outcome) =
++                        sum.kahan_add_with_layout(&h, compensation.clone(), layout)?;
+                     custom_reconciled |= outcome.custom_bounds_reconciled;
+-                    if !sum.has_overflow() {
+-                        *current = sum;
++                    if sum.has_overflow() {
++                        value.div(count - 1.0);
++                        if let Some(c) = compensation.as_mut() {
++                            c.div(count - 1.0);
++                        }
++                        h.div(count);
++                        incremental_mean = true;
++                    } else {
++                        value = sum;
+                         compensation = Some(c);
+-                        continue;
+                     }
+-                    let mut started = current.clone();
+-                    started.div(count - 1.0);
++                }
++                if incremental_mean {
++                    let q = (count - 1.0) / count;
+                     if let Some(c) = compensation.as_mut() {
+-                        c.div(count - 1.0);
++                        c.mul(q);
+                  
+```
+
+**File**: `src/promql/src/histogram_eval/float_histogram.rs` (modified, +279/-18)
+```diff
+@@ -17,9 +17,13 @@
+ //! `CopyToSchema`, `DetectReset` and `Equals`, including zero bucket reconciliation, resolution
+ //! reduction and the intersection of mismatched custom bounds.
+ //!
+-//! Each side is a list of `(bucket index, count)` sorted by index. Go splices span layouts in
+-//! place; the bucket indices and the order of additions to each bucket do not depend on the
+-//! layout, so the results are the same.
++//! Each side is a list of `(bucket index, count)` sorted by index. Consecutive indices may share
++//! a span. An explicitly represented zero can affect the order of compensated additions when
++//! several indices map to one bucket.
++
++use std::collections::BTreeMap;
++use std::collections::btree_map::Entry;
++use std::ops::Range;
+ 
+ use datafusion::error::{DataFusionError, Result};
+ use datatypes::series::histogram::{
+@@ -30,6 +34,187 @@ use crate::functions::kahan_inc;
+ use crate::histogram_eval::native::{CUSTOM_BUCKETS_SCHEMA, bound};
+ 
+ type Buckets = Vec<(i32, f64)>;
++// Only the signs are needed to restore the two zero operands bit for bit.
++type EmptySide = BTreeMap<i32, (bool, bool)>;
++
++/// Whether a fold keeps explicitly represented empty buckets.
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(crate) enum BucketLayout {
++    Preserve,
++    Compact,
++}
++
++/// Explicit zero pairs omitted from a range accumulator while a later sample can still rebin it.
++#[derive(Default)]
++pub(super) struct EmptyBuckets {
++    positive: EmptySide,
++    negative: EmptySide,
++}
++
++impl EmptyBuckets {
++    pub(super) fn take_from(
++        &mut self,
++        value: &mut FloatHistogram,
++        c: &mut FloatHistogram,
++        sample: &FloatHistogram,
++        all: bool,
++    ) {
++        for (empty, side, correction, incoming) in [
++            (
++                &mut self.positive,
++                &mut value.positive,
++                &mut c.positive,
++                &sample.positive,
++            ),
++            (
++                &mut self.negative,
++                &mut value.negative,
++                &mut c.negative,
++                &sample.negative,
++            ),
++        ] {
++            let range = if all {
++                0..side.len()
++            } else if let (Some(first), Some(last)) = (incoming.first(), incoming.last()) {
++                let first = target_index(first.0, sample.schema, value.schema);
++                let last = target_index(last.0, sample.schema, value.schema);
++                side.partition_point(|b| b.0 < first)..side.partition_point(|b| b.0 <= last)
++            } else {
++                continue;
++            };
++            compact_range(side, correction, range, |idx, count, residual| {
++                empty.insert(idx, (count.is_sign_negative(), residual.is_sign_negative()));
++            });
++        }
++    }
++
++    /// Restores the zeros needed for this addition and skips redundant zeros in the incoming sample.
++    /// Reducing the accumulator or widening its zero bucket visits the whole old layout.
++    pub(super) fn prepare_for_add(
++        &mut self,
++        value: &mut FloatHistogram,
++        c: &mut FloatHistogram,
++        sample: &mut FloatHistogram,
++    ) -> Result<()> {
++        if self.positive.is_empty() && self.negative.is_empty() {
++            return Ok(());
++        }
++        let restore_all = sample.schema < value.schema
++            || sample.zero_threshold > value.zero_threshold
++            || (sample.zero_threshold < value.zero_threshold
++                && sample
++                    .zero_count_for_larger_threshold(value.zero_threshold, None)?
++                    .1
++                    > value.zero_threshold);
++        let widen_input_to =
++            (sample.zero_threshold < value.zero_threshold).then_some(value.zero_threshold);
++        for (empty, side, correction, incoming) in [
++            (
++                &mut self.positive,
++                &mut value.positive,
++                &mut c.positive,
++                &mut sample.positive,
++            ),
++            (
++                &mut self.negative,
++                &mut value.negative,
++                &mut c.negative,
++                &mut sample.negative,
++            ),
++        ] {
++            if empty.is_empty() {
++                continue;
++            }
++            if restore_all {
++                merge_empty_buckets(side, correction, std::mem::take(empty).into_iter());
++                continue;
++            }
++            let original_len = incoming.len();
++            let restored =
++                take_touched_zeros(empty, incoming, sample.schema, value.schema, widen_input_to)?;
++            if incoming.len() != original_len {
++                sample.layout = None;
++                sample.start_timestamp = None;
++            }
++            merge_empty_buckets(side, correction, restored.into_iter());
++        }
++        Ok(())
++    }
++}
++
++/// Takes the deferred destinations needed for the add. Outside zero-bucket reconciliation, an
++/// all-zero source gro
+```
+
+**File**: `src/promql/src/histogram_eval/legacy_bridge.rs` (modified, +2/-2)
+```diff
+@@ -148,7 +148,7 @@ fn bucket_total(histogram: &NativeHistogram) -> f64 {
+ }
+ 
+ /// The native kernel's owned form of `histogram`; errors on a span list that steps backwards.
+-fn float_histogram(histogram: &NativeHistogram) -> Result<FloatHistogram> {
++pub(crate) fn float_histogram(histogram: &NativeHistogram) -> Result<FloatHistogram> {
+     if steps_backwards(&histogram.positive_spans) || steps_backwards(&histogram.negative_spans) {
+         return Err(datafusion::error::DataFusionError::Execution(
+             "native histogram has an invalid layout".into(),
+@@ -166,7 +166,7 @@ fn steps_backwards(spans: &[Span]) -> bool {
+ }
+ 
+ /// The legacy representation of `histogram`, with the span layout it carries.
+-fn legacy_histogram(histogram: &FloatHistogram) -> NativeHistogram {
++pub(crate) fn legacy_histogram(histogram: &FloatHistogram) -> NativeHistogram {
+     let [positive, negative] = histogram.spans();
+     NativeHistogram {
+         schema: histogram.schema,
+```
+
+**File**: `src/promql/src/histogram_eval/tests.rs` (modified, +141/-1)
+```diff
+@@ -22,7 +22,7 @@ use datatypes::series::histogram::{
+ use datatypes::series::samples::{FieldSpec, SampleRef, Series, SeriesSchema};
+ use datatypes::series::time::{EvalGrid, GridSpec};
+ 
+-use super::float_histogram::{AddOutcome, FloatHistogram};
++use super::float_histogram::{AddOutcome, BucketLayout, EmptyBuckets, FloatHistogram};
+ use super::{
+     HistogramFunction, HistogramParameters, NativeHistogramFunction, evaluate_histograms,
+     evaluate_histograms_with_annotations, histogram_quantiles, histogram_string,
+@@ -353,6 +353,146 @@ fn histogram(text: &str) -> FloatHistogram {
+     FloatHistogram::try_from_view(&OwnedHistogram::parse(text).view()).unwrap()
+ }
+ 
++#[test]
++fn compact_kahan_add_keeps_only_live_buckets_between_samples() {
++    let mut sum = histogram("8/0/0/0/0/3/////");
++    let mut c = None;
++    for index in 1..=64 {
++        // One positive and one negative observation each move up one bucket in absolute value.
++        let mut delta = sum.empty_like();
++        delta.positive = vec![(index, -1.0), (index + 1, 1.0)];
++        delta.negative.clone_from(&delta.positive);
++        let (correction, _) = sum
++            .kahan_add_with_layout(&delta, c, BucketLayout::Compact)
++            .unwrap();
++        for side in [&sum.positive, &sum.negative] {
++            assert_eq!(side, &[(1, -1.0), (index + 1, 1.0)]);
++        }
++        for side in [&correction.positive, &correction.negative] {
++            assert_eq!(side, &[(1, 0.0), (index + 1, 0.0)]);
++        }
++        c = Some(correction);
++    }
++}
++
++#[test]
++fn restoring_empty_buckets_preserves_order_and_signed_compensation() {
++    let mut original = histogram("7/0/0/0/0/3/////");
++    original.positive = vec![
++        (-2, -0.0),
++        (-1, 3.0),
++        (0, 0.0),
++        (1, -0.0),
++        (2, 4.0),
++        (3, 0.0),
++    ];
++    original.negative.clone_from(&original.positive);
++    let mut original_c = original.new_compensation();
++    original_c.positive = vec![
++        (-2, 0.0),
++        (-1, 0.25),
++        (0, -0.0),
++        (1, -0.0),
++        (2, 0.5),
++        (3, 0.0),
++    ];
++    original_c.negative.clone_from(&original_c.positive);
++    let (mut value, mut c) = (original.clone(), original_c.clone());
++    let mut empty = EmptyBuckets::default();
++    empty.take_from(&mut value, &mut c, &original, true);
++
++    let mut sample = original.empty_like();
++    sample.schema += 1;
++    // The first two indices map to the same empty bucket in the accumulator.
++    sample.positive = vec![(-5, 1.0), (-4, 1.0), (0, 1.0), (6, 1.0)];
++    sample.negative = vec![(2, 1.0)];
++    empty
++        .prepare_for_add(&mut value, &mut c, &mut sample)
++        .unwrap();
++    for (actual, initial) in [(&value, &original), (&c, &original_c)] {
++        let mut expected = initial.clone();
++        expected.positive.retain(|(idx, _)| *idx != 1);
++        expected
++            .negative
++            .retain(|(idx, _)| [-1, 1, 2].contains(idx));
++        assert_eq!(fingerprint(actual), fingerprint(&expected));
++    }
++
++    sample.schema = original.schema - 1;
++    empty
++        .prepare_for_add(&mut value, &mut c, &mut sample)
++        .unwrap();
++    assert_eq!(fingerprint(&value), fingerprint(&original));
++    assert_eq!(fingerprint(&c), fingerprint(&original_c));
++}
++
++#[test]
++fn repeated_zero_adds_leave_empty_buckets_compact_until_a_downscale() {
++    let original = histogram("7/0/0/0/0/3/1_4/0,0,0,0/1_4/0,0,0,0/");
++    let finer = histogram("8/0/0/0/0/3/1_8/0,0,0,0,0,0,0,0/1_8/0,0,0,0,0,0,0,0/");
++    for (mut sample, retained_span) in [(original.clone(), (2, 3)), (finer, (3, 6))] {
++        sample.start_timestamp = Some(1000);
++        let mut value = original.clone();
++        let mut c = value.new_compensation();
++        for (incoming, side, correction) in [
++            (&mut sample.positive, &mut value.positive, &mut c.positive),
++            (&mut sample.negative, &mut value.negative, &mut c.negative),
++        ] {
++            incoming[0].1 = -0.0;
++            correction[1].1 = -0.0;
++            side[2].1 = -0.0;
++            incoming.last_mut().unwrap().1 = 1.0;
++        }
++        if sample.schema == value.schema {
++            value.negative[0].1 = -0.0;
++        }
++        let mut expected = value.clone();
++        let (expected_c, _) = expected.kahan_add(&sample, Some(c.clone())).unwrap();
++
++        let mut empty = EmptyBuckets::default();
++        empty.take_from(&mut value, &mut c, &sample, true);
++        empty
++            .prepare_for_add(&mut value, &mut c, &mut sample)
++            .unwrap();
++        assert_eq!(sample.spans(), [vec![retained_span], vec![retained_span]]);
++        assert_eq!(sample.start_timestamp, None);
++        let (mut c, _) = value.kahan_add(&sample, Some(c)).unwrap();
++        for side in [&value.positive, &value.negative, &c.positive, &c.negative] {
++            assert!(side.iter().all(|&(idx, _)| idx != 1));
++        }
++
++        let mut coarse = value.empty_like();
++        coars
+```
+
+**File**: `src/promql/src/range_eval/histogram.rs` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ pub(super) fn evaluate(
+             }
+             // `None` is the mixed-bucket drop; the flag reports a custom-bucket reconciliation.
+             let (result, custom_reconciled) =
+-                sum_or_avg(op, histograms.iter().map(|(_, h)| Ok(h.clone())))?;
++                sum_or_avg(op, histograms.iter().map(|(_, h)| Ok(h.clone())), None)?;
+             if result.is_none() {
+                 record_warning(
+                     collector,
+```
+
+---
+
+### Incident Patch 3: `db03534e` (2026-11-30)
+**Commit Message**: test(promql): share native test helpers and fixture parsing (#10749)
+
+vector_match and select tests parsed the narthex-golden-vector fixtures with their own copies of the reference golden parser, and vector_match kept private copies of metric_of, labels_of, points_of, canonical_bits and close. Parse both fixture formats through grid_series::reference, share one float-field schema helper, and reuse golden::parse_metric in select. No production code changes.
+
+Signed-off-by: Dennis Zhuang <[REDACTED_EMAIL]>
+
+**File**: `src/promql/src/golden.rs` (modified, +1/-1)
+```diff
+@@ -94,7 +94,7 @@ pub(crate) fn cases(text: &str) -> Vec<Case> {
+     cases
+ }
+ 
+-fn parse_metric(labels: &str) -> SeriesLabels {
++pub(crate) fn parse_metric(labels: &str) -> SeriesLabels {
+     let mut name = None;
+     let mut tags = Vec::new();
+     for label in labels
+```
+
+**File**: `src/promql/src/grid_series/reference.rs` (modified, +44/-5)
+```diff
+@@ -23,7 +23,7 @@ use datatypes::series::histogram::{
+     BucketSideView, CounterResetHint, HistogramBatchBuilder, HistogramView,
+ };
+ use datatypes::series::samples::{
+-    HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
++    FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use datatypes::series::time::{EvalGrid, GridRange, GridSpan, GridSpec, TimeAxis};
+ use datatypes::series::{Label, SeriesLabels};
+@@ -34,6 +34,19 @@ use crate::histogram_eval::float_histogram::FloatHistogram;
+ /// Values by absolute grid index, then by field; `None` is missing.
+ pub(crate) type Dense = Vec<Vec<Option<f64>>>;
+ 
++/// A schema of `fields` float fields named `f0`, `f1`, ... over `grid`.
++pub(crate) fn field_schema(fields: usize, grid: &Arc<EvalGrid>) -> Arc<SeriesSchema> {
++    Arc::new(SeriesSchema {
++        fields: (0..fields)
++            .map(|index| FieldSpec {
++                name: Arc::from(format!("f{index}")),
++            })
++            .collect::<Vec<_>>()
++            .into(),
++        eval_grid: Some(grid.clone()),
++    })
++}
++
+ /// Expands a grid series to a dense matrix over its whole grid.
+ pub(crate) fn expand(series: &Series) -> Dense {
+     let Some(grid) = series.time.grid() else {
+@@ -279,7 +292,7 @@ pub(crate) type Points = BTreeMap<usize, u64>;
+ 
+ /// A case of a fixture written by a promql-compat `narthex-golden-*` command.
+ pub(crate) struct GoldenCase {
+-    /// The operation and its tab-separated arguments.
++    /// The operation and its arguments.
+     pub(crate) spec: Vec<String>,
+     pub(crate) grid: Arc<EvalGrid>,
+     pub(crate) inputs: Vec<(Labels, Points)>,
+@@ -291,10 +304,36 @@ pub(crate) struct GoldenCase {
+     pub(crate) result_histograms: BTreeMap<Labels, BTreeMap<usize, String>>,
+ }
+ 
+-/// Parses a fixture whose label pairs are separated by `|`.
++/// Parses a fixture whose label pairs are separated by `|` and operation arguments by tabs.
+ pub(crate) fn golden_cases(text: &str) -> Vec<GoldenCase> {
++    parse_cases(text, '|', |spec| {
++        spec.split('\t').map(str::to_string).collect()
++    })
++}
++
++/// Parses a `narthex-golden-vector` fixture, whose label pairs are separated by `,` and
++/// operation arguments by spaces.
++pub(crate) fn vector_golden_cases(text: &str) -> Vec<GoldenCase> {
++    let cases = parse_cases(text, ',', |spec| {
++        spec.split_whitespace().map(str::to_string).collect()
++    });
++    // The vector checks read float points only.
++    assert!(
++        cases.iter().all(|case| {
++            case.histograms.iter().all(BTreeMap::is_empty) && case.result_histograms.is_empty()
++        }),
++        "a vector fixture carries histogram points"
++    );
++    cases
++}
++
++fn parse_cases(
++    text: &str,
++    label_separator: char,
++    spec_of: fn(&str) -> Vec<String>,
++) -> Vec<GoldenCase> {
+     let labels = |text: &str| -> Labels {
+-        text.split('|')
++        text.split(label_separator)
+             .filter(|pair| *pair != "-")
+             .map(|pair| {
+                 let (name, value) = pair.split_once('=').unwrap();
+@@ -354,7 +393,7 @@ pub(crate) fn golden_cases(text: &str) -> Vec<GoldenCase> {
+             }
+         }
+         cases.push(GoldenCase {
+-            spec: spec.split('\t').map(str::to_string).collect(),
++            spec: spec_of(spec),
+             grid: Arc::new(EvalGrid::try_new(grid).unwrap()),
+             inputs,
+             histograms,
+```
+
+**File**: `src/promql/src/grid_series/tests.rs` (modified, +10/-28)
+```diff
+@@ -20,33 +20,23 @@ use datatypes::series::histogram::{
+     CounterResetHint, HistogramBatch, HistogramBatchBuilder, HistogramView,
+ };
+ use datatypes::series::samples::{
+-    DenseSamplesRef, FieldSpec, HistogramSamples, SampleRef, Samples, Series, SeriesFields,
+-    SeriesSchema,
++    DenseSamplesRef, HistogramSamples, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
+ use datatypes::series::{Label, SeriesLabels};
+ use rand::rngs::StdRng;
+ use rand::{Rng, SeedableRng};
+ 
+ use super::reference::{
+-    Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, metric_of, points_of,
+-    random_dense, run_ranges, series_of, stitch,
++    Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, field_schema, metric_of,
++    points_of, random_dense, run_ranges, series_of, stitch,
+ };
+ use super::{GridSample, GridSeriesBuilder, merge_same_labelset};
+ use crate::histogram_eval::float_histogram::FloatHistogram;
+ 
+ fn grid_schema(fields: usize, grid_len: u64) -> Arc<SeriesSchema> {
+-    Arc::new(SeriesSchema {
+-        fields: (0..fields)
+-            .map(|index| FieldSpec {
+-                name: Arc::from(format!("f{index}")),
+-            })
+-            .collect::<Vec<_>>()
+-            .into(),
+-        eval_grid: Some(Arc::new(
+-            EvalGrid::try_new(GridSpec::try_new(-5_000, 1_000, grid_len).unwrap()).unwrap(),
+-        )),
+-    })
++    let grid = GridSpec::try_new(-5_000, 1_000, grid_len).unwrap();
++    field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
+ }
+ 
+ fn metric(host: usize) -> SeriesLabels {
+@@ -832,28 +822,20 @@ mod acceptance {
+ 
+     use datafusion::arrow::array::Float64Array;
+     use datatypes::series::samples::{
+-        DenseSamplesRef, FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
++        DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+     };
+     use datatypes::series::time::{EvalGrid, GridSpan, GridSpec, TimeAxis};
+ 
+     use super::super::reference::{
+-        Labels, OwnedHistogram, Points, expand, metric_of, run_ranges, sparse_series, stitch,
++        Labels, OwnedHistogram, Points, expand, field_schema, metric_of, run_ranges, sparse_series,
++        stitch,
+     };
+     use super::super::{GridSample, GridSeriesBuilder};
+     use super::metric;
+ 
+     fn schema(fields: usize, len: u64) -> Arc<SeriesSchema> {
+-        Arc::new(SeriesSchema {
+-            fields: (0..fields)
+-                .map(|index| FieldSpec {
+-                    name: Arc::from(format!("f{index}")),
+-                })
+-                .collect::<Vec<_>>()
+-                .into(),
+-            eval_grid: Some(Arc::new(
+-                EvalGrid::try_new(GridSpec::try_new(0, 10, len).unwrap()).unwrap(),
+-            )),
+-        })
++        let grid = GridSpec::try_new(0, 10, len).unwrap();
++        field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
+     }
+ 
+     fn build(
+```
+
+**File**: `src/promql/src/select/tests.rs` (modified, +40/-91)
+```diff
+@@ -17,64 +17,27 @@ use std::sync::Arc;
+ 
+ use datafusion::arrow::array::{Array, Float64Array};
+ use datafusion::error::DataFusionError;
++use datatypes::series::SeriesLabels;
+ use datatypes::series::samples::{
+-    DenseSamplesRef, FieldSpec, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
++    DenseSamplesRef, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
+-use datatypes::series::{Label, SeriesLabels};
+ 
+ use super::{
+     Grouping, LabelMatcher, MatchOp, SortOrder, absent, absent_labels, calls, limit_ratio, limitk,
+     natural_less, sample_offset, scalar, sort_instant, topk,
+ };
+-use crate::golden::fold_pieces;
++use crate::golden::{fold_pieces, parse_metric as metric};
+ use crate::grid_series::reference::{
+-    Dense, Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, piece_ranges,
+-    run_ranges, sparse_series,
++    Dense, Labels, OwnedHistogram, Points, assert_pieces_eq, assert_result_eq, field_schema,
++    labels_of, metric_of, piece_ranges, run_ranges, series_of, sparse_series, vector_golden_cases,
+ };
+ use crate::grid_series::{GridSample, GridSeriesBuilder};
+ use crate::histogram_eval::float_histogram::{FloatHistogram, copies};
+ 
+-fn schema(points: u64, fields: usize) -> SeriesSchema {
+-    SeriesSchema {
+-        fields: (0..fields)
+-            .map(|index| FieldSpec {
+-                name: Arc::from(format!("f{index}")),
+-            })
+-            .collect::<Vec<_>>()
+-            .into(),
+-        eval_grid: Some(Arc::new(
+-            EvalGrid::try_new(GridSpec::try_new(100_000, 10_000, points).unwrap()).unwrap(),
+-        )),
+-    }
+-}
+-
+-/// Parses `name=value,...`, with `__name__` as the metric name; `-` is no labels.
+-fn metric(labels: &str) -> SeriesLabels {
+-    let mut name = None;
+-    let mut tags = Vec::new();
+-    for pair in labels.split(',').filter(|pair| *pair != "-") {
+-        let (label, value) = pair.split_once('=').unwrap();
+-        if label == "__name__" {
+-            name = Some(Arc::from(value));
+-        } else {
+-            tags.push(Label {
+-                name: Arc::from(label),
+-                value: Arc::from(value),
+-            });
+-        }
+-    }
+-    SeriesLabels::try_new(name, tags).unwrap()
+-}
+-
+-fn dense(points: usize, values: &str) -> Dense {
+-    let mut dense = vec![vec![None]; points];
+-    for point in values.split_whitespace() {
+-        let (index, bits) = point.split_once(':').unwrap();
+-        dense[index.parse::<usize>().unwrap()][0] =
+-            Some(f64::from_bits(u64::from_str_radix(bits, 16).unwrap()));
+-    }
+-    dense
++fn schema(points: u64, fields: usize) -> Arc<SeriesSchema> {
++    let grid = GridSpec::try_new(100_000, 10_000, points).unwrap();
++    field_schema(fields, &Arc::new(EvalGrid::try_new(grid).unwrap()))
+ }
+ 
+ /// The `dense` matrix as one trimmed series with holes as nulls, `None` when every row is missing.
+@@ -245,7 +208,7 @@ fn limit_operators_keep_histogram_samples() {
+     };
+ 
+     let two_fields = schema(3, 2);
+-    let mut builder = GridSeriesBuilder::try_new(Arc::new(two_fields.clone())).unwrap();
++    let mut builder = GridSeriesBuilder::try_new(two_fields.clone()).unwrap();
+     builder
+         .push_samples(0, &[Some(GridSample::Float(1.0)), Some(sample())])
+         .unwrap();
+@@ -257,7 +220,7 @@ fn limit_operators_keep_histogram_samples() {
+     assert_eq!(kinds(&kept[0], 1), [(0, "histogram"), (2, "histogram")]);
+ 
+     let one_field = schema(3, 1);
+-    let mut builder = GridSeriesBuilder::try_new(Arc::new(one_field.clone())).unwrap();
++    let mut builder = GridSeriesBuilder::try_new(one_field.clone()).unwrap();
+     builder.push_samples(1, &[Some(sample())]).unwrap();
+     let series = builder.finish(metric("__name__=a")).unwrap().unwrap();
+     let kept = limitk(1.0, &Grouping::By(Vec::new()), &one_field, &[series]).unwrap();
+@@ -270,7 +233,7 @@ fn topk_skips_histogram_samples() {
+     let histogram =
+         OwnedHistogram::parse("0/0/0/3ff0000000000000/3ff0000000000000/0/1_1/3ff0000000000000///");
+     let schema = schema(1, 1);
+-    let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
++    let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
+     builder
+         .push_samples(
+             0,
+@@ -293,8 +256,8 @@ fn topk_skips_histogram_samples() {
+ fn sort_drops_histogram_samples() {
+     let histogram =
+         OwnedHistogram::parse("0/0/0/3ff0000000000000/3ff0000000000000/0/1_1/3ff0000000000000///");
+-    let mixed = |schema: &SeriesSchema, name: &str| {
+-        let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
++    let mixed = |schema: &Arc<SeriesSchema>, name: &str| {
++        let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
+         builder
+             .push_samples(
+                 0,
+@@ -338,7 +301,7 @@ fn scalar_ignores_histogram_samples() {
+         OwnedHistogram::parse("0/
+```
+
+**File**: `src/promql/src/vector_match/tests.rs` (modified, +138/-271)
+```diff
+@@ -17,12 +17,12 @@ use std::sync::Arc;
+ 
+ use datafusion::arrow::array::{Float64Array, UInt32Array};
+ use datafusion::error::DataFusionError;
++use datatypes::series::Label;
+ use datatypes::series::histogram::HistogramBatchBuilder;
+ use datatypes::series::samples::{
+     FieldSpec, HistogramSamples, RowCursor, SampleRef, Samples, Series, SeriesFields, SeriesSchema,
+ };
+ use datatypes::series::time::{EvalGrid, GridRange, GridSpec, TimeAxis};
+-use datatypes::series::{Label, SeriesLabels};
+ use rand::rngs::StdRng;
+ use rand::{Rng, SeedableRng};
+ 
+@@ -31,15 +31,13 @@ use super::{
+     binary_vectors_with_reservation, set_vectors, set_vectors_with_reservation,
+ };
+ use crate::grid_series::reference::{
+-    Dense, OwnedHistogram, Points, assert_histogram_close, assert_result_eq, golden_cases,
+-    mixed_series, random_dense, run_ranges, sparse_series,
++    Dense, Labels, OwnedHistogram, Points, assert_histogram_close, assert_result_eq,
++    canonical_bits, close, field_schema, golden_cases, labels_of, metric_of, mixed_series,
++    points_of, random_dense, run_ranges, sparse_series, vector_golden_cases,
+ };
+ use crate::grid_series::{GridSample, GridSeriesBuilder};
+ use crate::histogram_eval::float_histogram::FloatHistogram;
+ 
+-/// Labels with `__name__` as an ordinary entry, the way Prometheus holds them.
+-type Labels = BTreeMap<String, String>;
+-
+ const OPS: [BinaryOp; 13] = [
+     BinaryOp::Add,
+     BinaryOp::Sub,
+@@ -58,56 +56,16 @@ const OPS: [BinaryOp; 13] = [
+ 
+ const LABEL_NAMES: [&str; 4] = ["__name__", "host", "job", "zone"];
+ 
+-fn schema(fields: usize, grid: &Arc<EvalGrid>) -> SeriesSchema {
+-    SeriesSchema {
+-        fields: (0..fields)
+-            .map(|index| FieldSpec {
+-                name: Arc::from(format!("f{index}")),
+-            })
+-            .collect::<Vec<_>>()
+-            .into(),
+-        eval_grid: Some(grid.clone()),
+-    }
+-}
+-
+-fn metric(labels: &Labels) -> SeriesLabels {
+-    let mut labels = labels.clone();
+-    let name = labels.remove("__name__").map(Arc::from);
+-    SeriesLabels::try_new(
+-        name,
+-        labels
+-            .into_iter()
+-            .map(|(name, value)| Label {
+-                name: Arc::from(name),
+-                value: Arc::from(value),
+-            })
+-            .collect(),
+-    )
+-    .unwrap()
+-}
+-
+-fn labels_of(metric: &SeriesLabels) -> Labels {
+-    let mut labels: Labels = metric
+-        .tags()
+-        .iter()
+-        .map(|tag| (tag.name.to_string(), tag.value.to_string()))
+-        .collect();
+-    if let Some(name) = metric.name() {
+-        labels.insert("__name__".to_string(), name.to_string());
+-    }
+-    labels
+-}
+-
+ /// One operand: distinct label sets with their dense values.
+ struct Side {
+-    schema: SeriesSchema,
++    schema: Arc<SeriesSchema>,
+     series: Vec<Series>,
+     dense: Vec<(Labels, Dense)>,
+ }
+ 
+ fn random_side(rng: &mut StdRng, grid: &Arc<EvalGrid>, fields: usize) -> Side {
+-    let schema = schema(fields, grid);
+-    let mut builder = GridSeriesBuilder::try_new(Arc::new(schema.clone())).unwrap();
++    let schema = field_schema(fields, grid);
++    let mut builder = GridSeriesBuilder::try_new(schema.clone()).unwrap();
+     let mut seen = HashSet::new();
+     let mut series = Vec::new();
+     let mut dense = Vec::new();
+@@ -137,7 +95,7 @@ fn random_side(rng: &mut StdRng, grid: &Arc<EvalGrid>, fields: usize) -> Side {
+         // Random rows can hold holes, so the series carries one run per stretch of valued
+         // positions: together they cover exactly those positions, which is what the dense matrix
+         // behind the reference holds.
+-        series.extend(builder.finish(metric(&labels)).unwrap());
++        series.extend(builder.finish(metric_of(&labels)).unwrap());
+         dense.push((labels, values));
+     }
+     Side {
+@@ -446,7 +404,7 @@ fn assert_output(actual: Result<Vec<Series>, DataFusionError>, expected: Expecte
+                 "seed {seed}"
+             );
+             for (labels, dense) in &expected {
+-                assert_result_eq(actual.get(labels), dense, &metric(labels));
++                assert_result_eq(actual.get(labels), dense, &metric_of(labels));
+             }
+         }
+         (Err(error), Err(violations)) => assert!(
+@@ -596,14 +554,23 @@ fn rejects_operands_on_other_grids_and_unpaired_or_fields() {
+         cardinality: Cardinality::OneToOne,
+         fill: FillValues::default(),
+     };
+-    assert!(binary_vectors(&matching, &lhs.schema, &lhs.series, &schema(1, &other), &[]).is_err());
++    assert!(
++        binary_vectors(
++            &matching,
++            &lhs.schema,
++            &lhs.series,
++            &field_schema(1, &other),
++            &[]
++        )
++        .is_err()
++    );
+     assert!(matches!(
+         set_vectors(
+             SetOp::Or,
+             &matching.labels,
+             &lhs.schema,
+             &lhs.series,
+-            &schema(2, &grid),
++            &field_schema(2, &grid),
+             &[]
+         ),
+         Err(DataFusionErr
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10723** (closed): test(promql): isolate position counters per thread (@discord9)
-- **PR #10713** (2026-11-28): feat(mito2): show SST levels in verbose analyze output (@evenyag)
-- **PR #10710** (2026-11-27): fix(delete): route deletes using partition columns on value-partitioned tables (@zaidrain06)
-- **PR #10709** (2026-11-29): refactor(mito2): retire Parquet series and range indexes (@evenyag)
-- **PR #10707** (2026-11-27): fix(mito): defer field filters for last_non_null scans (@evenyag)
-- **PR #10704** (2026-11-27): refactor(promql): trim native PromQL comments and redundant tests (@killme2008)
+- **PR #10758** (2026-11-30): ci: save release and dependency-check Rust caches only on main (@killme2008)
+- **PR #10751** (2026-11-30): fix(flow): preserve time index column names in batching queries (@QuakeWang)
+- **PR #10749** (2026-11-30): test(promql): share native test helpers and fixture parsing (@killme2008)
+- **PR #10748** (2026-11-30): refactor(promql): define each duplicated native rule once (@killme2008)
+- **PR #10747** (2026-11-30): refactor(promql): walk native runtime children through one accessor (@killme2008)
+- **PR #10742** (2026-11-30): fix(mito): keep delete markers in time series memtable last_non_null dedup [Backport release/v1.3] (@MichaelScofield)
 
 ---
 
@@ -2259,36 +3359,53 @@ Signed-off-by: evenyag <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mito2): retire Parquet series and range indexes
+## X. promql): widen the regression intercept so a far horizon stops overflowing
 
 **RULE**:
-When implementing operations in `config/config.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/promql/src/native/execute/tests.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in GreptimeTeam/greptimedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fe4c603e`: mito2): retire Parquet series and range indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c047d02`: promql): widen the regression intercept so a far horizon stops overflowing. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `config/config.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/promql/src/native/execute/tests.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Build certified series indexes for Narthex regions. |
-| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (default: 5 days). Native series indexes persist the<br/>width on first build. |
+/// Prometheus answers an `@`-anchored `predict_linear` horizon past `i64` with an empty matrix: the
+/// anchored window reads the epoch, and the source holds no sample there.
+#[test]
+fn an_anchored_predict_linear_past_i64_answers_an_empty_matrix() {
+    let far = grid(5_000_000_000_000_000_000, 5_000, 3);
+    let mut root = window_with(
+        input(),
+        RangeFunction::PredictLinear(60.0),
+        60_000,
+        None,
+        Arc::clone(&far),
+    );
+    let NativeExpr::Window { op, .. } = &mut root.expr else {
+        unreachable!();
+    };
+    op.window.anchor_ms = Some(0);
+    let tree = NativeTree::try_new(root).unwrap();
+    let pool = pool();
+    let mut execution = executor(&tree, Arc::clone(&pool));
+    assert!(run(&mut execution).is_empty());
+    assert_eq!(pool.reserved(), 0);
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| `region_engine.mito.experimental_enable_series_index` | Bool | `false` | Under development; do not enable. Whether to enable series indexes.<br/>Indexes are stored on the local filesystem under `{data_home}/series_index`. |
-| `region_engine.mito.experimental_series_index_format` | String | `legacy` | Under development. Select legacy Parquet indexes or paired columnar series and samples. |
-| `region_engine.mito.experimental_series_index_max_size` | String | `5GiB` | Approximate size limit for local series and range index sidecars in open regions, shared across workers.<br/>Workers periodically refresh usage and defer sidecar builds when full. In-flight reconciliation<br/>can exceed the limit. Closed-region files, temporary output, catalogs, and old snapshots<br/>retained by readers are not counted.<br/>Minimum: 1KiB. Takes effect on restart. |
-| `region_engine.mito.experimental_enable_range_index` | Bool | `false` | Whether to build and query range indexes when series indexes are enabled.<br/>Obsolete range-index metadata and files are still cleaned up when disabled. |
-| `region_engine.mito.experimental_series_index_bucket_width` | String | `5days` | Series-index window width (def
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fe4c603e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c047d02` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

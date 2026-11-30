@@ -14676,3 +14676,7 @@
 | `CYCLE-20261130-TZ81` | `2026-11-30T16:39:37.873Z` | `openai-community/gpt2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-community-gpt2-learnings.md` | Yes (`85c9614f...`) |
 | `CYCLE-20261130-U0GO` | `2026-11-30T16:39:39.480Z` | `yvgude/lean-ctx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11396` | Yes (`7920e4a2...`) |
 | `CYCLE-20261130-UBJN` | `2026-11-30T16:39:53.843Z` | `yugabyte/yugabyte-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11397` | Yes (`87ff258c...`) |
+| `CYCLE-20261130-6079` | `2026-11-30T16:48:59.013Z` | `Qwen/Qwen3-VL-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md` | Yes (`48e4a431...`) |
+| `CYCLE-20261130-69Q9` | `2026-11-30T16:49:11.361Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11398` | Yes (`c1571b83...`) |
+| `CYCLE-20261130-6CK8` | `2026-11-30T16:49:15.032Z` | `GreptimeTeam/greptimedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11399` | Yes (`b228897d...`) |
+| `CYCLE-20261130-6D47` | `2026-11-30T16:49:15.751Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`95c6ed8c...`) |

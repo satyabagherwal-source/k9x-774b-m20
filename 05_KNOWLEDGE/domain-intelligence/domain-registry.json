@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T16:39:59.998Z",
-  "total_records": 3016,
+  "last_updated": "2026-11-30T16:49:21.862Z",
+  "total_records": 3018,
   "domains": {
     "A": {
       "total": 29,
@@ -2586,7 +2586,7 @@
       ]
     },
     "I": {
-      "total": 174,
+      "total": 176,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2761,7 +2761,9 @@
         "domain_intelligence-content-information-intelligence-tauri-apps-tauri-learnings-core-invariants",
         "domain_intelligence-content-information-intelligence-kubeedge-kubeedge-core-invariants",
         "domain_intelligence-content-information-intelligence-oracle-devrel-oracle-ai-developer-hub-core-inva",
-        "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants"
+        "domain_intelligence-content-information-intelligence-pingcap-autoflow-core-invariants",
+        "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants",
+        "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian"
       ]
     },
     "J": {
@@ -9767,8 +9769,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "da0cc07474e5653c823e5a7cedbcc0e1ed2b6278808c5bd3736a5319f2074506",
-      "created_at": "2026-11-30T11:56:46.521Z"
+      "content_hash": "1c89427712e41a0c1f13db7713b15f00c975582f7f7abd42b0340070b9c71381",
+      "created_at": "2026-11-30T16:49:11.847Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -9836,8 +9838,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "e378b53263b06a36d1261a8d7eaf76478f0223b64c93948454951086294af4c4",
-      "created_at": "2026-11-30T11:57:25.835Z"
+      "content_hash": "7c19402ec71e8f5161f112661e0784055a67d2e209bec5dbd2a39a6dc2ad7957",
+      "created_at": "2026-11-30T16:49:20.663Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -16059,8 +16061,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-research-knowledge-intelligence-qwen-qwen3-vl-8b-in.md",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
-      "content_hash": "f92ce6802895c8eadba9215914659be12b748a98cced981647de139eefd4b946",
-      "created_at": "2026-11-27T00:07:15.921Z"
+      "content_hash": "8dbb3913ba53544337511f6081fb67f27ef89fd3c0f6a1ef2812ae9007720b44",
+      "created_at": "2026-11-30T16:48:59.268Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-core-invariants",
@@ -16155,8 +16157,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-vl-8b-instruct-learnings-research-knowledge-intelligence-hf-qwen-q.md",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
-      "content_hash": "aad28f180cfdbf136cf1bc6b335139ad28ea5e5a5929c9ae5f432941377940d5",
-      "created_at": "2026-11-27T00:07:35.854Z"
+      "content_hash": "60a016ef927a9186c2a04c997f01c196bd8308cb4a3377f101eb1696821e0e61",
+      "created_at": "2026-11-30T16:49:19.686Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -16779,8 +16781,8 @@
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "601107cd05becd09b94e4079dcbd892db8163ea11df52736f15ba817a6754923",
-      "created_at": "2026-11-30T15:19:03.432Z"
+      "content_hash": "6bf70e59fea1e92dfb47a2e08d2ac4e9273bd1d1d24f7e2fce1b2f6acb07429f",
+      "created_at": "2026-11-30T16:49:16.295Z"
     },
     "DOM-D-C603EFBB": {
       "record_id": "DOM-D-C603EFBB",
@@ -51551,6 +51553,24 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-30T16:03:41.834Z"
+    },
+    "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants": {
+      "record_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: GreptimeTeam/greptimedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-content-information-intelligence-greptimeteam-greptimedb.md",
+      "repository": "GreptimeTeam/greptimedb",
+      "content_hash": "a89dda84cdb267a8ad075ecf88c705a700e10212ae2b7c7cd3906113ceace203",
+      "created_at": "2026-11-30T16:49:15.583Z"
+    },
+    "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian": {
+      "record_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-learnings-content-information-intelligence-greptimeteam-.md",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "content_hash": "e5a2f7f668a45454bdd9e5d916ed58563b8a14fb9225e202ecc672821a045dae",
+      "created_at": "2026-11-30T16:49:21.862Z"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T16:39:53.856Z",
+  "last_updated": "2026-11-30T16:49:15.812Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1535,14 +1535,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "d027008c1a033d1ae8c7083b59942c25c52eda8b794ce776c86fe2fbd7f0c32e",
-      "verified_at": "2026-11-27T00:07:15.662Z",
+      "content_hash": "48e4a431fb634b1c082dfda9af2e1e5e57d1cf1bf13c8c3a25e59723ea646386",
+      "verified_at": "2026-11-30T16:48:59.027Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T00:07:15.662Z"
+      "last_updated": "2026-11-30T16:48:59.027Z"
     },
     "nomic-ai/nomic-embed-text-v1.5": {
       "repository": "nomic-ai/nomic-embed-text-v1.5",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "a36a323a107afc8e08a0a13a223ed4dcf52c7edf28126c38f18858ee9da146f9",
-      "verified_at": "2026-11-30T16:03:06.560Z",
+      "content_hash": "95c6ed8c38ad4e613ed13a63c476619c946d202612352218b433e8350bc40701",
+      "verified_at": "2026-11-30T16:49:15.812Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T16:03:06.560Z"
+      "last_updated": "2026-11-30T16:49:15.812Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "095d8a1cf01d28c97bdb89347ec7a7af273d65c988d67f8b93f5fdd689d2d8c7",
-      "verified_at": "2026-11-30T11:56:46.222Z",
+      "content_hash": "c1571b836746c0b73b0470b1e39bdd7e4980a0e1d74828cc24ee9d8c4c61a948",
+      "verified_at": "2026-11-30T16:49:11.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:56:46.222Z"
+      "last_updated": "2026-11-30T16:49:11.374Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",
@@ -8181,14 +8181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-greptimeteam-greptimedb",
-      "content_hash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
-      "verified_at": "2026-11-29T23:48:22.083Z",
+      "content_hash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
+      "verified_at": "2026-11-30T16:49:15.045Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:48:22.083Z"
+      "last_updated": "2026-11-30T16:49:15.045Z"
     },
     "heroui-inc/heroui-native": {
       "repository": "heroui-inc/heroui-native",

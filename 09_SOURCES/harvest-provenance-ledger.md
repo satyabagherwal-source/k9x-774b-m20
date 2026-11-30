@@ -14709,3 +14709,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openai-community-gpt2` | `https://huggingface.co/openai-community/gpt2` | `hf-openai-` | Multi-dimensional audit evidence | 2026-11-30T16:39:37.878Z |
 | `learn-github-yvgude-lean-ctx` | `https://github.com/yvgude/lean-ctx` | `a6c8d70d` | Multi-dimensional audit evidence | 2026-11-30T16:39:39.486Z |
 | `learn-github-yugabyte-yugabyte-db` | `https://github.com/yugabyte/yugabyte-db` | `5107fd6b` | Multi-dimensional audit evidence | 2026-11-30T16:39:53.848Z |
+| `learn-huggingface-qwen-qwen3-vl-8b-instruct` | `https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T16:48:59.019Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `c95ddd89` | Multi-dimensional audit evidence | 2026-11-30T16:49:11.366Z |
+| `learn-github-greptimeteam-greptimedb` | `https://github.com/GreptimeTeam/greptimedb` | `cafa744e` | Multi-dimensional audit evidence | 2026-11-30T16:49:15.037Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `b1ae0f19` | Multi-dimensional audit evidence | 2026-11-30T16:49:15.756Z |

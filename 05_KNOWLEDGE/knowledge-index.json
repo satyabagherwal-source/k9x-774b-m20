@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T16:40:00.206Z",
+  "last_updated": "2026-11-30T16:49:22.077Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27985,
+  "total_items": 27994,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "514b9a63",
-      "content_hash": "da0cc07474e5653c823e5a7cedbcc0e1ed2b6278808c5bd3736a5319f2074506",
+      "source_version": "c95ddd89",
+      "content_hash": "1c89427712e41a0c1f13db7713b15f00c975582f7f7abd42b0340070b9c71381",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:56:46.521Z"
+      "persisted_at": "2026-11-30T16:49:11.847Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "514b9a63",
-      "content_hash": "aee46138e51bcfb7365bb3e144dca95d2a6e3d19f65f8255635a632ef5effc79",
+      "source_version": "c95ddd89",
+      "content_hash": "6a7463236d736599870da59d62defa2ec6a5a33237e4fc2ed78fbdfa0071d202",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:56:46.767Z"
+      "persisted_at": "2026-11-30T16:49:12.061Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113793,10 +113793,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "514b9a63",
-      "content_hash": "88044a9ab1ce8800338f5f5b366e22be158aa4cfacc7413ca1946296b67ae36a",
+      "source_version": "c95ddd89",
+      "content_hash": "9afdc4f71a66363d25cb1d2a7d4dfbac5b7e7bbc91c8fa1700755d6a410f0305",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:56:46.987Z"
+      "persisted_at": "2026-11-30T16:49:12.254Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -113854,9 +113854,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "e378b53263b06a36d1261a8d7eaf76478f0223b64c93948454951086294af4c4",
+      "content_hash": "7c19402ec71e8f5161f112661e0784055a67d2e209bec5dbd2a39a6dc2ad7957",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:57:25.835Z"
+      "persisted_at": "2026-11-30T16:49:20.663Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113866,9 +113866,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "d47614576d90f8880c12e021f4415306d424b5f711b9bd028de3525d71e9ff7b",
+      "content_hash": "e5b619d9d5faca82f90b8931208abbf2be344f45357cc06535ba715c3d55f8f4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T11:57:26.165Z"
+      "persisted_at": "2026-11-30T16:49:20.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113878,9 +113878,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e2934821cd0c16d8a4713dd96bc76d188c5efc32f436e705fb06589263afb2d",
+      "content_hash": "7220d5b3c066c467ca4135a93fa7485a2d738fbd999099a3507a4306c23f7b85",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:57:26.454Z"
+      "persisted_at": "2026-11-30T16:49:21.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -231699,7 +231699,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "d027008c1a033d1ae8c7083b59942c25c52eda8b794ce776c86fe2fbd7f0c32e",
+      "content_hash": "48e4a431fb634b1c082dfda9af2e1e5e57d1cf1bf13c8c3a25e59723ea646386",
       "dossier_path": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-qwen-qwen3-vl-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -231708,7 +231708,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:07:15.289Z",
+      "verified_at": "2026-11-30T16:48:58.725Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231725,9 +231725,9 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3-VL-8B-Instruct Core Invariants",
       "repository": "Qwen/Qwen3-VL-8B-Instruct",
       "source_version": "hf-qwen-qwen3-vl-8b-instruct",
-      "content_hash": "f92ce6802895c8eadba9215914659be12b748a98cced981647de139eefd4b946",
+      "content_hash": "8dbb3913ba53544337511f6081fb67f27ef89fd3c0f6a1ef2812ae9007720b44",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:07:15.921Z"
+      "persisted_at": "2026-11-30T16:48:59.268Z"
     },
     "learn-github-zenbu-labs-terminal-browser": {
       "learning_id": "learn-github-zenbu-labs-terminal-browser",
@@ -232636,10 +232636,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ab1c43f9",
-      "content_hash": "b6393a10caa29be2cd53c0caaab2656b876e4508945be47a7baad963fdffac4e",
+      "source_version": "b1ae0f19",
+      "content_hash": "85fb23b5656791731197df57e3cfb887aea99bdeacd064649f134011773a9a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:19:03.648Z"
+      "persisted_at": "2026-11-30T16:49:16.519Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -232673,9 +232673,9 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3-vl-8b-instruct-learnings Core Invariants",
       "repository": "hf-qwen-qwen3-vl-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "aad28f180cfdbf136cf1bc6b335139ad28ea5e5a5929c9ae5f432941377940d5",
+      "content_hash": "60a016ef927a9186c2a04c997f01c196bd8308cb4a3377f101eb1696821e0e61",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T00:07:35.854Z"
+      "persisted_at": "2026-11-30T16:49:19.686Z"
     },
     "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-okteto-okteto-learnings-core-invariants",
@@ -234400,10 +234400,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "ab1c43f9",
-      "content_hash": "601107cd05becd09b94e4079dcbd892db8163ea11df52736f15ba817a6754923",
+      "source_version": "b1ae0f19",
+      "content_hash": "6bf70e59fea1e92dfb47a2e08d2ac4e9273bd1d1d24f7e2fce1b2f6acb07429f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T15:19:03.432Z"
+      "persisted_at": "2026-11-30T16:49:16.295Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -238714,8 +238714,8 @@
       "slug": "greptimeteam-greptimedb",
       "platform": "github",
       "source_url": "https://github.com/GreptimeTeam/greptimedb",
-      "source_version": "fe4c603e",
-      "content_hash": "4727095f5b07f5604bd5d5698a4f5485a27c704b9a424a0a54867252b60ae066",
+      "source_version": "cafa744e",
+      "content_hash": "b228897d092d1e415c26700b6e7d2196e91626b8c6e73b0df3c9cec4ba1b1797",
       "dossier_path": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/greptimeteam-greptimedb-learnings.md",
       "promoted_rules": [
@@ -238778,6 +238778,11 @@
           "number": 11296,
           "title": "retire Parquet series and range indexes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11399,
+          "title": "widen the regression intercept so a far horizon stops overflowing",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -238785,7 +238790,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:48:21.780Z",
+      "verified_at": "2026-11-30T16:49:14.763Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238839,10 +238844,10 @@
       "relative_path": "08_VERIFICATION/greptimeteam-greptimedb-verification-protocol-empirical-defect-shield-for-grepti.md",
       "title": "Verification Protocol: Empirical Defect Shield for GreptimeTeam/greptimedb",
       "repository": "GreptimeTeam/greptimedb",
-      "source_version": "fe4c603e",
-      "content_hash": "3f31b9fba458f2784c71b0880132944ebe7156bfd88b5a70ad116f55dd9bfc08",
+      "source_version": "cafa744e",
+      "content_hash": "630eb447459a8ec055d26f16e8faa8bc5d4e5110cab48000afbb1142b8c39433",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:48:22.754Z"
+      "persisted_at": "2026-11-30T16:49:15.802Z"
     },
     "candidate_directive-gh-51043-python-reject-null-required-arrow-objects": {
       "item_id": "candidate_directive-gh-51043-python-reject-null-required-arrow-objects",
@@ -238912,9 +238917,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for greptimeteam-greptimedb-learnings",
       "repository": "greptimeteam-greptimedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "803c7a21e650b1f3f5b0c9885cc8661cc6d0833f43db304defede1479cf0e521",
+      "content_hash": "08330f431139c7c1131e626afc6817f9ed94546b8195f4bdb7ef9dd2014ed495",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T23:48:27.294Z"
+      "persisted_at": "2026-11-30T16:49:22.077Z"
     },
     "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark": {
       "learning_id": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
@@ -244610,8 +244615,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "514b9a63",
-      "content_hash": "095d8a1cf01d28c97bdb89347ec7a7af273d65c988d67f8b93f5fdd689d2d8c7",
+      "source_version": "c95ddd89",
+      "content_hash": "c1571b836746c0b73b0470b1e39bdd7e4980a0e1d74828cc24ee9d8c4c61a948",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -244684,6 +244689,11 @@
           "number": 11302,
           "title": "preserve explicit empty bodies during TLS interception",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11398,
+          "title": "allow ambiguous paths for catch-all endpoint rules",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -244691,7 +244701,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T11:56:45.807Z",
+      "verified_at": "2026-11-30T16:49:11.086Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -385556,6 +385566,118 @@
       "content_hash": "da79e252e2c92b8ffa0bbb35a4bdfb94e98768beba4b74a3c432a8eae8848939",
       "domain_letter": "H",
       "persisted_at": "2026-11-30T16:39:57.831Z"
+    },
+    "rule-11398": {
+      "learning_id": "rule-11398",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11398,
+      "title": "allow ambiguous paths for catch-all endpoint rules",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "c95ddd89",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:49:11.086Z"
+    },
+    "candidate_directive-allow-ambiguous-paths-for-catch-all-endpoint-rules": {
+      "item_id": "candidate_directive-allow-ambiguous-paths-for-catch-all-endpoint-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-69XK-allow-ambiguous-paths-for-catch-all-endpoint-rules.md",
+      "title": "allow ambiguous paths for catch-all endpoint rules",
+      "repository": "nolabs-ai/nono",
+      "source_version": "c95ddd89",
+      "content_hash": "8190d65dd6d836b408037620da919cdc6ff4ec73591de7c95b324d0dff407458",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:49:11.628Z"
+    },
+    "rule-11399": {
+      "learning_id": "rule-11399",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11399,
+      "title": "widen the regression intercept so a far horizon stops overflowing",
+      "source_url": "https://github.com/GreptimeTeam/greptimedb",
+      "source_version": "cafa744e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T16:49:14.763Z"
+    },
+    "candidate_directive-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing": {
+      "item_id": "candidate_directive-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6CSC-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing.md",
+      "title": "widen the regression intercept so a far horizon stops overflowing",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "cafa744e",
+      "content_hash": "aa29713bceadabe412a76a95fe53f6b13e9243d2a984cfc3f2e6e1bcc498273f",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T16:49:15.329Z"
+    },
+    "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-content-information-intelligence-greptimeteam-greptimedb.md",
+      "title": "Content & Information Intelligence: GreptimeTeam/greptimedb Core Invariants",
+      "repository": "GreptimeTeam/greptimedb",
+      "source_version": "cafa744e",
+      "content_hash": "a89dda84cdb267a8ad075ecf88c705a700e10212ae2b7c7cd3906113ceace203",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T16:49:15.583Z"
+    },
+    "candidate_directive-nuc-173-atomic-compiled-program-batches": {
+      "item_id": "candidate_directive-nuc-173-atomic-compiled-program-batches",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6DD5-nuc-173-atomic-compiled-program-batches.md",
+      "title": "NUC 173 Atomic Compiled Program Batches",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "b1ae0f19",
+      "content_hash": "1c7d5e0e248715122794fedf02fed593a1c7e8cc5cbd3ad847f5ce926c721216",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T16:49:16.078Z"
+    },
+    "candidate_directive-proxy-allow-ambiguous-paths-for-catch-all-endpoint-rules": {
+      "item_id": "candidate_directive-proxy-allow-ambiguous-paths-for-catch-all-endpoint-rules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6GQH-proxy-allow-ambiguous-paths-for-catch-all-endpoint-rules.md",
+      "title": "proxy): allow ambiguous paths for catch-all endpoint rules",
+      "repository": "nolabs-ai-nono-learnings",
+      "source_version": "HEAD",
+      "content_hash": "856d81cc710ec7d587f269f9a65a41ae3e0304f3529d3b1a19e1a693d034a6e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T16:49:20.445Z"
+    },
+    "candidate_directive-promql-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing": {
+      "item_id": "candidate_directive-promql-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-6HO1-promql-widen-the-regression-intercept-so-a-far-horizon-stops-overflowing.md",
+      "title": "promql): widen the regression intercept so a far horizon stops overflowing",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a405879230a39e6f604d3b0211f3111e264034a4a1c91b7aa6eebe557b218dd3",
+      "domain_letter": "K",
+      "persisted_at": "2026-11-30T16:49:21.652Z"
+    },
+    "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian": {
+      "item_id": "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-greptimeteam-greptimedb-learnings-content-information-intelligence-greptimeteam-.md",
+      "title": "Content & Information Intelligence: greptimeteam-greptimedb-learnings Core Invariants",
+      "repository": "greptimeteam-greptimedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e5a2f7f668a45454bdd9e5d916ed58563b8a14fb9225e202ecc672821a045dae",
+      "domain_letter": "I",
+      "persisted_at": "2026-11-30T16:49:21.862Z"
     }
   },
   "ai-builder-brain": {
