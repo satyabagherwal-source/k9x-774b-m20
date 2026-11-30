@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
-    "lastHarvestedAt": "2026-11-30T00:18:19.155Z",
+    "contentHash": "0621049fac3a7054073c748f30246d64f9d72c6c4300956468ba2c6d80d9926b",
+    "lastHarvestedAt": "2026-11-30T03:09:54.890Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {

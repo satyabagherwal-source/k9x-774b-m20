@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T02:54:58.308Z",
+  "last_updated": "2026-11-30T03:10:10.622Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "269e3f20b8270ffd8b7c6347d52d12ddf66dd5227d6ab2c41e8a94096ec4173f",
+      "content_hash": "577dca23e30700f5b5e3555d6f0dced456ca1369ff61d95964c6448ff572943f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T02:45:39.869Z"
+      "persisted_at": "2026-11-30T03:10:08.689Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1ffde6dc781fa5bdf9c23be4e7b904661492ad6d9ab89f7657597d236112140",
+      "content_hash": "cd2f982d56487cc8592fd326de46c728ecdb63e7d283e81bc6f8d52fbff51a97",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:45:40.157Z"
+      "persisted_at": "2026-11-30T03:10:09.009Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -230881,9 +230881,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "736c4664f693bb78db88fda51df1e4921a641ea03679135502b42c57fd5a06fd",
+      "content_hash": "805baa7a6fc57ea4d02416e71b4da8fcf1b2b1a1d4c06addbbea4b47406f0a80",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T00:57:45.694Z"
+      "persisted_at": "2026-11-30T03:10:10.313Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -230893,9 +230893,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "8fc4389b67dba6ded41ab8faefa5436c79058a3e6e25c0c5f62af46bb631c470",
+      "content_hash": "b3a4dce181629b0d74cf69dc6c5178880b485c81e3d8c331a47d71d100b917bb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:57:45.916Z"
+      "persisted_at": "2026-11-30T03:10:10.622Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -288804,7 +288804,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
+      "content_hash": "0621049fac3a7054073c748f30246d64f9d72c6c4300956468ba2c6d80d9926b",
       "dossier_path": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md",
       "promoted_rules": [],
@@ -288813,7 +288813,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:18:18.776Z",
+      "verified_at": "2026-11-30T03:09:54.443Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288830,9 +288830,9 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
       "source_version": "hf-contrastive-lm-clm-v0.1-8b",
-      "content_hash": "4426b7a6c0fd5a10a5ba9ec4761f9e2166dc30243757e9800817d8531ad2c7b5",
+      "content_hash": "4963f22a2612b706d5c354296859faa6b13b3615bbcb50b4692213597fa9827f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:18:19.524Z"
+      "persisted_at": "2026-11-30T03:09:55.201Z"
     },
     "rule-9092": {
       "learning_id": "rule-9092",
@@ -288868,9 +288868,9 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
       "source_version": "HEAD",
-      "content_hash": "98da5bbb0efff42529cb6c69050adddcd6b2aee300fea3d1558f81119b55414a",
+      "content_hash": "f759e4d1906c3c6825ace40cf106d0485f3feb0d47ec63a2ae9364942343de3f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:19:09.350Z"
+      "persisted_at": "2026-11-30T03:10:06.796Z"
     },
     "rule-9093": {
       "learning_id": "rule-9093",
@@ -302898,9 +302898,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6ecf702eae5728c0cbde7de27b41c674b0a3203e243c896956da7b19709c58fd",
+      "content_hash": "a153193eb95cfc9da4930ea7cdbcbff8cd9fdd8596a2c1b8b50108098eaf6753",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T02:45:39.561Z"
+      "persisted_at": "2026-11-30T03:10:08.319Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -352304,13 +352304,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-ZQ1G-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-X002-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "76dec7149681f926f2e844121a4236538e77db0cfbefc71142e7e2d919fb04ab",
+      "content_hash": "d4fc42eb8e4a0e4e95d4c9922b05f4b0b88bbf0cc2dc469b6b215c78658b450f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T02:16:17.812Z"
+      "persisted_at": "2026-11-30T03:10:09.986Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -364816,13 +364816,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-1H5T-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WYG2-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01d7360b4179a1241f981986a841f4a76f0daf0ee1fcaf7b0b183c17616a8a7d",
+      "content_hash": "f81affce9cab33412e57f58290690b5c5383558c84c868652047b386fd3cc5e8",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T02:45:39.234Z"
+      "persisted_at": "2026-11-30T03:10:07.971Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",

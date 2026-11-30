@@ -14507,3 +14507,4 @@
 | `CYCLE-20261130-D730` | `2026-11-30T02:54:46.044Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11319` | Yes (`922d18b9...`) |
 | `CYCLE-20261130-D8UB` | `2026-11-30T02:54:48.323Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11320` | Yes (`d67ca46b...`) |
 | `CYCLE-20261130-DB77` | `2026-11-30T02:54:51.379Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11321` | Yes (`52b515d5...`) |
+| `CYCLE-20261130-WOCK` | `2026-11-30T03:09:54.884Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`0621049f...`) |

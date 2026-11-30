@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T02:54:58.063Z",
+  "last_updated": "2026-11-30T03:10:10.313Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -15781,8 +15781,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "736c4664f693bb78db88fda51df1e4921a641ea03679135502b42c57fd5a06fd",
-      "created_at": "2026-11-30T00:57:45.694Z"
+      "content_hash": "805baa7a6fc57ea4d02416e71b4da8fcf1b2b1a1d4c06addbbea4b47406f0a80",
+      "created_at": "2026-11-30T03:10:10.313Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30231,8 +30231,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "4426b7a6c0fd5a10a5ba9ec4761f9e2166dc30243757e9800817d8531ad2c7b5",
-      "created_at": "2026-11-30T00:18:19.524Z"
+      "content_hash": "4963f22a2612b706d5c354296859faa6b13b3615bbcb50b4692213597fa9827f",
+      "created_at": "2026-11-30T03:09:55.201Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -30240,8 +30240,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "98da5bbb0efff42529cb6c69050adddcd6b2aee300fea3d1558f81119b55414a",
-      "created_at": "2026-11-30T00:19:09.350Z"
+      "content_hash": "f759e4d1906c3c6825ace40cf106d0485f3feb0d47ec63a2ae9364942343de3f",
+      "created_at": "2026-11-30T03:10:06.796Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",
@@ -34120,8 +34120,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "6ecf702eae5728c0cbde7de27b41c674b0a3203e243c896956da7b19709c58fd",
-      "created_at": "2026-11-30T02:45:39.561Z"
+      "content_hash": "a153193eb95cfc9da4930ea7cdbcbff8cd9fdd8596a2c1b8b50108098eaf6753",
+      "created_at": "2026-11-30T03:10:08.319Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
