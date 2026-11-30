@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "4ff32246a3b2ba383bbf01305c3174662c20acfd70a1f90f32c9964f28689760",
-    "lastHarvestedAt": "2026-11-26T14:04:00.599Z",
+    "contentHash": "502323c8b61aab176a8f135551752caf77e08519cb38a3c139d6febcdf451e45",
+    "lastHarvestedAt": "2026-11-30T05:25:07.249Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -3433,10 +3433,10 @@
     "repository": "zeronsh/zeron",
     "platform": "github",
     "sourceUrl": "https://github.com/zeronsh/zeron",
-    "sourceVersion": "59703441",
+    "sourceVersion": "7ac34e0b",
     "license": "MIT",
-    "contentHash": "5bc595509d0f9c3f3acc93b67364450d07c2570ebc4ae0158941d66d980dbb05",
-    "lastHarvestedAt": "2026-11-28T21:08:28.254Z",
+    "contentHash": "82e6b81eec5553ad0797bc97185a53efb7827201b49fb90050fbc3e2164a3a1e",
+    "lastHarvestedAt": "2026-11-30T05:25:10.292Z",
     "learningId": "learn-github-zeronsh-zeron"
   },
   "welldone-software-why-did-you-render": {

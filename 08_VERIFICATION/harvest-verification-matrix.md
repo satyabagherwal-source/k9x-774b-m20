@@ -14532,3 +14532,5 @@
 | `CYCLE-20261130-1CEJ` | `2026-11-30T05:05:31.147Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`1126a659...`) |
 | `CYCLE-20261130-1NOY` | `2026-11-30T05:05:45.778Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11330` | Yes (`be9bb7d3...`) |
 | `CYCLE-20261130-D41I` | `2026-11-30T05:14:40.182Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`708fd80c...`) |
+| `CYCLE-20261130-QJVV` | `2026-11-30T05:25:07.243Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`502323c8...`) |
+| `CYCLE-20261130-QM8E` | `2026-11-30T05:25:10.286Z` | `zeronsh/zeron` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11331` | Yes (`82e6b81e...`) |

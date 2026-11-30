@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T05:14:54.138Z",
+  "last_updated": "2026-11-30T05:25:21.898Z",
   "total_records": 2993,
   "domains": {
     "A": {
@@ -9552,8 +9552,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "adaec81b3032fe38bae69417ac63ec119532b3e225f70666da337aa531803f83",
-      "created_at": "2026-11-26T14:04:00.834Z"
+      "content_hash": "29bdaa6e4ea8abe838efebf6f34fe0412deb90b084808427721402e11fc04f10",
+      "created_at": "2026-11-30T05:25:07.580Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -9621,8 +9621,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "24e69cb7fe4ef26ba2921e65d1c29b3c2d2331ec9b134f4f46c3a9b81efe4010",
-      "created_at": "2026-11-26T14:04:21.848Z"
+      "content_hash": "f5fff2ca9d3c1b9cf8a024711e5c155cb19b08ad9df901eab43a35e77f19e12c",
+      "created_at": "2026-11-30T05:25:20.651Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -9726,8 +9726,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "ac5a44266a560544631e7dec2a185e7014d51e7b0006e816612d51597b73d42b",
-      "created_at": "2026-11-30T04:26:06.717Z"
+      "content_hash": "358ea8cac947afff0963071b5ed7cc9856745b25fdb8cfdbc3bdf29e0c6d800e",
+      "created_at": "2026-11-30T05:25:21.898Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25896,8 +25896,8 @@
       "title": "Technical Construction Intelligence: zeronsh/zeron Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-technical-construction-intelligence-zeronsh-zeron-core-invariants.md",
       "repository": "zeronsh/zeron",
-      "content_hash": "af2b9bf688a82304cdd13ee25143d4b357c7f04298ff2ef4d7cbdf23e23d132e",
-      "created_at": "2026-11-28T21:08:28.706Z"
+      "content_hash": "7e24a20326943b804c9441403e7d2bd5a009a74ff6a24348ff2b32c943fd5a5a",
+      "created_at": "2026-11-30T05:25:11.049Z"
     },
     "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-authzed-spicedb-core-invariants",
@@ -25923,8 +25923,8 @@
       "title": "Technical Construction Intelligence: zeronsh-zeron-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zeronsh-zeron-learnings-technical-construction-intelligence-zeronsh-zeron-learni.md",
       "repository": "zeronsh-zeron-learnings",
-      "content_hash": "7061d2a0e1fed8062b39e6a18571b5ab2eacbd3f782d2adca4a9bdd832d9a6b3",
-      "created_at": "2026-11-28T21:08:38.300Z"
+      "content_hash": "aedacb2a8a39bd472538b5135823fcb278aa1620f1898b914d99f5774fda126f",
+      "created_at": "2026-11-30T05:25:19.620Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensor",

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T05:14:40.192Z",
-  "total_cycles_completed": 13775,
-  "total_learnings_persisted": 13775,
-  "total_rules_promoted": 12273,
+  "last_updated": "2026-11-30T05:25:10.300Z",
+  "total_cycles_completed": 13777,
+  "total_learnings_persisted": 13777,
+  "total_rules_promoted": 12274,
   "history": [
-    {
-      "timestamp": "2026-11-29T11:47:02.682Z",
-      "repository": "arxanas/git-branchless",
-      "learningId": "learn-github-arxanas-git-branchless",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T12:26:52.150Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T12:31:38.071Z",
       "repository": "tencent/Qwen3.8-27B-DSpine-b16",
@@ -1403,6 +1389,20 @@
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T05:25:07.257Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T05:25:10.300Z",
+      "repository": "zeronsh/zeron",
+      "learningId": "learn-github-zeronsh-zeron",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

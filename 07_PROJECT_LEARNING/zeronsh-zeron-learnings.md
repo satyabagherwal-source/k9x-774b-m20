@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source**: github ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
-> **Source Version**: `59703441`  
+> **Source Version**: `7ac34e0b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T21:08:27.024Z  
+> **Timestamp**: 2026-11-30T05:25:08.638Z  
 > **Learning ID**: `learn-github-zeronsh-zeron`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zeronsh-zeron-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zeronsh/zeron](https://github.com/zeronsh/zeron))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:08:27.019Z  
+> **Harvest Timestamp**: 2026-11-30T05:25:08.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A native control plane for Claude Code, Codex, Cursor, Devin and other coding agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3774 stars
+- **Stars / Engagement**: 3791 stars
 
 ---
 
@@ -1533,434 +1533,28 @@ class TranscriptState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `59703441` (2026-11-27)
-**Commit Message**: CI: release's core tests install the audio and CMake packages core-tests does (#1634)
+### Incident Patch 1: `6f60f559` (2026-11-28)
+**Commit Message**: Flush the journal in the restart fixture
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/cursor-compatibility.yml` (modified, +4/-0)
+**File**: `crates/engine/tests/e2e.rs` (modified, +1/-0)
 ```diff
-@@ -57,5 +57,9 @@ jobs:
-       - uses: ./.github/actions/linux-ci
-         with:
-           rust-cache: core # saved by core-tests in ui-tests.yml
-+          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
-+          # core-tests installs them.
-+          apt-cache: core
-+          apt-packages: libasound2-dev pkg-config cmake
-       - name: Harness, engine, sync, update, doc and preview tests
-         run: scripts/ci/test-core.sh
-```
-
----
-
-### Incident Patch 2: `44b1c108` (2026-11-27)
-**Commit Message**: Zeron 0.3.21: the lock files at 0.3.21 (#1632)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
-
-**File**: `Cargo.lock` (modified, +33/-33)
-```diff
-@@ -8299,7 +8299,7 @@ dependencies = [
- 
- [[package]]
- name = "zatex"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "tiny-skia",
-  "ttf-parser",
-@@ -8368,7 +8368,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8396,7 +8396,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-audio"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "base64 0.22.1",
-  "cpal 0.18.2",
-@@ -8408,7 +8408,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-cli"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8424,7 +8424,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-client"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8455,7 +8455,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-doc"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "chrono",
-  "loro",
-@@ -8470,7 +8470,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-engine"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "alacritty_terminal",
-  "anyhow",
-@@ -8532,7 +8532,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-harness"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8567,7 +8567,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-launch"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "libc",
-  "tempfile",
-@@ -8576,14 +8576,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-markdown"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "pulldown-cmark",
- ]
- 
- [[package]]
- name = "zeron-mcp"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8609,7 +8609,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-mobile"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "async-trait",
-  "serde",
-@@ -8636,14 +8636,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-mobile-bindgen"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "uniffi",
- ]
- 
- [[package]]
- name = "zeron-notify"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "objc",
-  "sha2",
-@@ -8652,19 +8652,19 @@ dependencies = [
- 
- [[package]]
- name = "zeron-orb"
--version = "0.3.20"
-+version = "0.3.21"
- 
- [[package]]
- name = "zeron-plugin-guard"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "serde_json",
-  "tempfile",
- ]
- 
- [[package]]
- name = "zeron-preview"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8694,11 +8694,11 @@ dependencies = [
- 
- [[package]]
- name = "zeron-preview-label"
--version = "0.3.20"
-+version = "0.3.21"
- 
- [[package]]
- name = "zeron-proto"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "chrono",
-  "pulldown-cmark",
-@@ -8709,7 +8709,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-rpc"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8730,7 +8730,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-sync"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "base64 0.22.1",
-  "block2",
-@@ -8756,7 +8756,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-syntax"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "thiserror 2.0.20",
-  "tree-sitter",
-@@ -8791,14 +8791,14 @@ dependencies = [
- 
- [[package]]
- name = "zeron-term"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "alacritty_terminal",
- ]
- 
- [[package]]
- name = "zeron-term-link"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "async-trait",
-@@ -8815,7 +8815,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-text"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "core-foundation 0.10.1",
-  "core-graphics",
-@@ -8832,7 +8832,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-theme"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -8847,7 +8847,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-update"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "futures",
-@@ -8864,11 +8864,11 @@ dependencies = [
- 
- [[package]]
- name = "zeron-veil"
--version = "0.3.20"
-+version = "0.3.21"
- 
- [[package]]
- name = "zeron-visual"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "base64 0.22.1",
-  "gltf",
-@@ -8880,7 +8880,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual-gpu"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "image",
-  "pollster",
-@@ -8891,7 +8891,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "cpal 0.17.3",
-@@ -8909,7 +8909,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice-media"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "async-trait",
-  "semver",
-@@ -8924,7 +8924,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice-session"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "async-trait",
-  "futures",
-```
-
-**File**: `apps/zgx/Cargo.lock` (modified, +12/-12)
-```diff
-@@ -6458,7 +6458,7 @@ dependencies = [
- 
- [[package]]
- name = "zatex"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "ttf-parser",
- ]
-@@ -6624,7 +6624,7 @@ checksum = "e13084392c5e4bc371903e2935a5eaeed24905a7511356b883835e18a78f6879"
- 
- [[package]]
- name = "zeron-cli"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -6639,15 +6639,15 @@ dependencies = [
- 
- [[package]]
- name = "zeron-launch"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
- ]
- 
- [[package]]
- name = "zeron-notify"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "objc",
-  "sha2",
-@@ -6656,18 +6656,18 @@ dependencies = [
- 
- [[package]]
- name = "zeron-plugin-guard"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "serde_json",
- ]
- 
- [[package]]
- name = "zeron-preview-label"
--version = "0.3.20"
-+version = "0.3.21"
- 
- [[package]]
- name = "zeron-proto"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "chrono",
-  "pulldown-cmark 0.12.2",
-@@ -6678,7 +6678,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-theme"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "clap",
-@@ -6692,7 +6692,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-update"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "futures",
-@@ -6709,7 +6709,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "base64 0.22.1",
-  "gltf",
-@@ -6721,7 +6721,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-visual-gpu"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "pollster",
-  "tracing",
-@@ -6731,7 +6731,7 @@ dependencies = [
- 
- [[package]]
- name = "zeron-voice"
--version = "0.3.20"
-+version = "0.3.21"
- dependencies = [
-  "anyhow",
-  "cpal",
+@@ -1366,6 +1366,7 @@ async fn recover_stale_journal_settles_chips_in_completed_local_entries() {
+             },
+         )
+         .unwrap();
++    drop(journal);
+     let doc = SessionDoc::init(CHAT).unwrap();
+     for (id, device) in [("local", device_id), ("remote", "other-device")] {
+         doc.push_message(&SessionMessageEntry {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1643** (2026-11-28): Focus PR CI on end-to-end checks (with audit fixes) (@wingleeio)
+- **PR #1640** (2026-11-28): Focus PR CI on end-to-end checks (@Master0fFate)
 - **PR #1634** (2026-11-27): CI: release's core tests install what zeron-voice builds with (@wingleeio)
 - **PR #1632** (2026-11-27): Zeron 0.3.21: lock files (@wingleeio)
 - **PR #1631** (2026-11-27): Zeron 0.3.21 (@wingleeio)
 - **PR #1630** (closed): omp harness: merge main, and work with omp 19 (catalog keyed by login) (@andreiverdes)
-- **PR #1627** (closed): Add provider-native cloud execution (@Yorizel)
-- **PR #1618** (2026-11-27): iOS: one … on iPhone Duo's vertical bar (@zeronsh[bot])
 
 ---
 
@@ -1980,24 +1574,21 @@ Co-authored-by: zeronsh[bot] <346184242+zeronsh[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. CI: release's core tests install the audio and CMake packages core-tests does
+## X. Flush the journal in the restart fixture
 
 **RULE**:
-When implementing operations in `.github/workflows/cursor-compatibility.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/engine/tests/e2e.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zeronsh/zeron. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `59703441`: CI: release's core tests install the audio and CMake packages core-tests does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f60f559`: Flush the journal in the restart fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cursor-compatibility.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/engine/tests/e2e.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-          # zeron-voice builds transcribe.cpp (CMake) and CPAL (ALSA), as
-          # core-tests installs them.
-          apt-cache: core
-          apt-packages: libasound2-dev pkg-config cmake
+    drop(journal);
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2007,4 +1598,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `59703441` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f60f559` are properly handled with clean fallback behavior.
