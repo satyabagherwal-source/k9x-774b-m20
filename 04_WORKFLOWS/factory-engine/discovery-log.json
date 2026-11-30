@@ -22588,5 +22588,17 @@
     "downloads": 46420,
     "qualityScore": 4420,
     "discoveredAt": "2026-11-29T22:48:23.530Z"
+  },
+  {
+    "name": "ai-sage/GigaAM-v4",
+    "fullName": "ai-sage/GigaAM-v4",
+    "url": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: ai-sage/GigaAM-v4 (91 likes, 3352 downloads)",
+    "likes": 91,
+    "downloads": 3352,
+    "qualityScore": 2910,
+    "discoveredAt": "2026-11-30T00:16:01.602Z"
   }
 ]

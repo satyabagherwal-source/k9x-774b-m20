@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-1SGF",
-    "timestamp": "2026-11-28T00:50:34.959Z",
-    "repository": "AngelSlim/Hy4-flash-GGUF",
-    "learningId": "learn-huggingface-angelslim-hy4-flash-gguf",
-    "contentHash": "4262f096ff49276f94360efdb79d39dca10cee57f7610f0ce91dcc01e12ebf57",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-25KJ",
-    "timestamp": "2026-11-28T00:50:51.955Z",
-    "repository": "ydb-platform/ydb",
-    "learningId": "learn-github-ydb-platform-ydb",
-    "contentHash": "113b06f00e749c1d1eb9ef77e927bb2c397a1c01fc5d6ec885be90ca91ffeaf1",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-EKFI",
-    "timestamp": "2026-11-28T01:00:31.086Z",
-    "repository": "indexable-inc/blaze",
-    "learningId": "learn-github-indexable-inc-blaze",
-    "contentHash": "6fa6ec8086da6607c427c4365869c8c456eef72fa4283f9c91482d49a4e63cf7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-QRXL",
     "timestamp": "2026-11-28T01:10:00.681Z",
     "repository": "lxml/lxml",
@@ -7492,6 +7447,51 @@
     "contentHash": "c48e7b6b2c53e96fa91ef71a98050cc60fa988aee57b47ab9c733f474b573e1e",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-RY4P",
+    "timestamp": "2026-11-30T00:18:16.585Z",
+    "repository": "ai-sage/GigaAM-v4",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4",
+    "contentHash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-S03Y",
+    "timestamp": "2026-11-30T00:18:19.150Z",
+    "repository": "Contrastive-LM/CLM-v0.1-8B",
+    "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
+    "contentHash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-S6IA",
+    "timestamp": "2026-11-30T00:18:27.442Z",
+    "repository": "meshtastic/Meshtastic-Android",
+    "learningId": "learn-github-meshtastic-meshtastic-android",
+    "contentHash": "4a337dd5b91366869a8dd0de9c5743b51253ef4e21db000ed0ada4e826ea77dc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

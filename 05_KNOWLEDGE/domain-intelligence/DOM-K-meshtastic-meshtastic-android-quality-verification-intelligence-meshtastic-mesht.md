@@ -4,24 +4,24 @@
 {
   "source_repository": "meshtastic/Meshtastic-Android",
   "source_url": "https://github.com/meshtastic/Meshtastic-Android",
-  "source_version": "d1c4c7db",
+  "source_version": "3909be99",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-25T03:50:53.586Z",
+  "timestamp": "2026-11-30T00:18:27.850Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshtastic-meshtastic-android",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `d1c4c7db`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-25T03:50:53.586Z`  
+> **Provenance**: Harvested from [meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android) (Revision: `3909be99`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-11-30T00:18:27.850Z`  
 > **Learning ID**: `learn-github-meshtastic-meshtastic-android`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 61%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshtastic/Meshtastic-Android:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshtastic-meshtastic-android-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshtastic/Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T03:50:51.860Z  
+> **Harvest Timestamp**: 2026-11-30T00:18:25.812Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Android application for Meshtastic
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1950 stars
+- **Stars / Engagement**: 1956 stars
 
 ---
 
@@ -1206,11 +1206,11 @@ internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBl
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #8069** (2026-11-27): **[Bug]: two chatrooms per Node**
+  *Symptoms*: ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (29322943) fdroid  ### Affected Android version  GrapheneOS Android 17  ### Affected phone model  Pixel 7 Pro  ### Affected node model  B&Q Consulting Station G2  ### Affected node firmware version  2.8.2.d5f1619  ### Steps to reproduce the bug  1. Go to the node list 2. Pick a node that has a green lock 3. Dm that node 4. See how a chat opens up, with a green lock at the top 5. Send a message 6. See how any replies from that node are in a seperate chat 7. The second chat has a yellow lock, indicating no encryption (?)  ### Actual behavior  _No response_  ### Expected behavior  Only a single chat with a green lock that contains all messages.  ### Screenshots/Screen recordings  <img width="1440" height="3120" alt="Screenshot_20261115-230428" src="
+
 - **Issue #7890** (2026-11-04): **[Bug]: Widget needs now too much blank space to display the same data info**
   *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (lateste github)  ### Affected Android version  Android 16  ### Affected phone model  Samsung   ### Affected node model  All  ### Affected node firmware version  2.8.2  ### Steps to reproduce the bug  about the widget, i saw the fix to 2x2, https://github.com/meshtastic/Meshtastic-Android/pull/7862 but for bigger area the widget needs more more space to display all data info.   ### Actual behavior  The widget needs a lot more space to display all data info, and add a lot of blank space at bottom  <img width="959" height="532" alt="Image" src="https://github.com/user-attachments/assets/29b38237-88ba-4874-b9ce-e6f67481da40" />  <img width="959" height="797" alt="Image" src="https://github.com/user-attachments/ass
-
-- **Issue #7883** (2026-11-08): **[Bug]: Connection: Bluetooth and Network "nearby devices access" button do not show if custom Android Font - do not scroll down**
-  *Symptoms*: ### Contact Details  _No response_  ### Checklist  - [x] I am able to reproduce the bug with the latest version.  - [x] I have updated to the latest *Alpha* firmware, and am able to reproduce the bug. Many issues are fixed quickly in alpha before the general beta release.  - [x] I made sure that there are no existing **OPEN or CLOSED issues** which I could contribute my information to.  - [x] I have taken the time to fill in all the required details. I understand that the bug report will be dismissed otherwise.  - [x] This issue contains only one bug.  - [x] I have read and understood the **Contribution Guidelines**.  - [x] I agree to follow this project's Code of Conduct  - [x] I actually read this list, and should be taken seriously.   ### Affected app version  2.8.4 (2932285)  ### Affected Android version  Android 16  ### Affected phone model  All  ### Affected node model  All  ### Affected node firmware version  2.8.1 +  ### Steps to reproduce the bug  I was helping a senior citizen set up the app... On a customized Android device with adjustable font size—to increase the zoom (DPI) or even use a font with a shadow for better contrast—the button to grant “nearby devices access” permissions doesn't appear on the connection tab because you can't scroll down to see the full text and then the button.  ### Actual behavior  The button to grant “nearby devices access” permissions  (bluetooth or Network) doesn't appear on the connection tab because you can't scroll down to see th
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1227,111 +1227,490 @@ internal actual fun createBleScanStartLimiter(): BleScanStartLimiter = processBl
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c86f755b` (2026-11-23)
-**Commit Message**: fix(channels): keep existing channels in Add and report failed imports (#8233)
+### Incident Patch 1: `3909be99` (2026-11-29)
+**Commit Message**: fix(service): blink the send light for every outbound packet (#8314)
 
-**File**: `.skills/compose-ui/strings-index.txt` (modified, +5/-0)
+**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt` (modified, +1/-0)
 ```diff
-@@ -206,15 +206,20 @@ channel_import_confirm_add
- channel_import_confirm_replace
- channel_import_downlink
- channel_import_mode_label
-+channel_import_name_conflict
- channel_import_position_approximate
- channel_import_position_precise
-+channel_import_removes_existing
- channel_import_replace_description
- channel_import_title
- channel_import_uplink
-+channel_import_waiting_for_radio
- channel_invalid
- channel_name
- channel_slots_full
-+channel_slots_uncheck_new
- channel_slots_used
-+channel_update_failed
- channel_url
- channel_utilization
- channels
+@@ -168,6 +168,7 @@ class RadioSessionProjection(
+      * rows.
+      */
+     fun onOutboundPacket(packet: MeshPacket, session: RadioSessionContext) {
++        if (radioInterfaceService.isSessionActive(session)) radioInterfaceService.reportSendActivity()
+         val decoded = packet.decoded ?: return
+         val loggedPacket = packet.redacted()
+         insertMeshLog(
 ```
 
-**File**: `androidApp/src/main/kotlin/org/meshtastic/app/MainActivity.kt` (modified, +15/-1)
+**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/radio/SdkRadioLink.kt` (modified, +7/-13)
 ```diff
-@@ -59,8 +59,10 @@ import org.meshtastic.app.ui.MainScreen
- import org.meshtastic.app.xr.AppSpatialShell
- import org.meshtastic.core.barcode.rememberBarcodeScanner
- import org.meshtastic.core.common.state.LaunchOptions
-+import org.meshtastic.core.common.util.CommonUri
- import org.meshtastic.core.di.CoroutineDispatchers
- import org.meshtastic.core.model.DeviceAddress
-+import org.meshtastic.core.model.util.toChannelSet
- import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
- import org.meshtastic.core.network.repository.UsbRepository
- import org.meshtastic.core.nfc.NfcEmulatorEffect
-@@ -362,7 +364,7 @@ class MainActivity : AppCompatActivity() {
-             stream != null -> importMapFile(stream)
- 
-             // shared .geojson/.kml file (e.g. Site Planner)
--            text != null -> createShareIntent(text).send()
-+            text != null -> sharedChannelUrl(text)?.let(::handleMeshtasticUri) ?: createShareIntent(text).send()
+@@ -38,7 +38,6 @@ import org.meshtastic.core.repository.RadioLink
+ import org.meshtastic.core.repository.RadioSessionContext
+ import org.meshtastic.core.repository.RadioSessionHost
+ import org.meshtastic.core.repository.TransportDisconnectReason
+-import org.meshtastic.proto.LogRecord
+ import org.meshtastic.sdk.AutoReconnectConfig
+ import org.meshtastic.sdk.InMemoryStorageProvider
+ import org.meshtastic.sdk.MeshEvent
+@@ -223,12 +222,9 @@ internal class SdkRadioLink(
          }
      }
  
-@@ -443,5 +445,17 @@ class MainActivity : AppCompatActivity() {
+-    internal fun routeDeviceLog(item: SessionScoped<LogRecord>) {
+-        current.value
+-            ?.takeIf { it.sdkId == item.sessionId }
+-            ?.let {
+-                pipeline.sessionProjection.onDeviceLog(item.value, it.context)
+-            }
++    /** Hands [item] to [deliver] with the open session when the item's SDK session ID matches it; else drops it. */
++    internal fun <T> routeTagged(item: SessionScoped<T>, deliver: (T, RadioSessionContext) -> Unit) {
++        current.value?.takeIf { it.sdkId == item.sessionId }?.let { deliver(item.value, it.context) }
      }
- }
  
-+/**
-+ * Shared text that is a channel link, and nothing else, goes to the channel import like a tapped link; any other text,
-+ * including a channel link inside a sentence, stays a message to send.
-+ */
-+internal fun sharedChannelUrl(text: String): Uri? {
-+    val candidate = text.trim()
-+    // The URI parser accepts leading words before a channel link, so whitespace is checked here.
-+    val isChannelLink =
-+        candidate.none { it.isWhitespace() } && runCatching { CommonUri.parse(candidate).toChannelSet() }.isSuccess
-+    return if (isChannelLink) candidate.toUri() else null
-+}
-+
- internal fun createShareMessageDeepLink(message: String): Uri =
-     "$DEEP_LINK_BASE_URI/share".toUri().buildUpon().appendQueryParameter("message", message).build()
+     /** Hands the open session, if any, to [deliver]: the route for streams that carry no session ID. */
+@@ -242,14 +238,12 @@ internal class SdkRadioLink(
+      */
+     private suspend fun collectSideFlows() = coroutineScope {
+         val projection = pipeline.sessionProjection
+-        launch { client.deviceLogs.collectGuarded("device log") { routeDeviceLog(it) } }
++        launch {
++            client.deviceLogs.collectGuarded("device log") { item -> routeTagged(item, projection::onDeviceLog) }
++        }
+         launch {
+             client.outboundPackets.collectGuarded("outbound packet") { item ->
+-                current.value
+-                    ?.takeIf { it.sdkId == item.sessionId }
+-                    ?.let {
+-                        projection.onOutboundPacket(item.value, it.context)
+-                    }
++                routeTagged(item, projection::onOutboundPacket)
+             }
+         }
+         launch {
 ```
 
-**File**: `androidApp/src/test/kotlin/org/meshtastic/app/ShareMessageDeepLinkTest.kt` (modified, +21/-0)
+**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/manager/RadioSessionProjectionTest.kt` (modified, +15/-0)
 ```diff
-@@ -58,6 +58,27 @@ class ShareMessageDeepLinkTest {
-         }
+@@ -561,6 +561,21 @@ class RadioSessionProjectionTest {
+         assertFalse(row.raw_message.contains(secret.hex()))
      }
  
 +    @Test
-+    fun `shared text that is only a channel link goes to the channel import`() {
-+        val link = "https://meshtastic.org/e/#CgMSAQESBggBQANIAQ"
++    fun `an outbound packet pulses send only while its session is admitted`() = runTest {
++        val harness = Harness(backgroundScope)
++        val packet = MeshPacket.Builder().also { it.id = 7 }.build()
 +
-+        assertEquals(link, sharedChannelUrl(link).toString())
-+        assertEquals(link, sharedChannelUrl("  $link\n").toString())
++        harness.projection.onOutboundPacket(packet, harness.session)
++        assertEquals(1, harness.radio.sendActivityReports, "an admitted session pulses even without a decoded payload")
++        runCurrent()
++        assertTrue(harness.logs.currentLogs.isEmpty(), "a packet without a decoded payload writes no log row")
++
++        harness.radio.disconnect()
++        harness.projection.onOutboundPacket(packet, harness.session)
++        assertEquals(1, harness.radio.sendActivityReports, "a session whose admission closed must not pulse")
++    }
++
+     private fun lora(preset: Config.LoRaConfig.ModemPreset) = Config.Builder()
+         .also { c ->
+             c.lora =
+```
+
+**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/radio/SdkRadioLinkSessionRoutingTest.kt` (modified, +78/-2)
+```diff
+@@ -31,6 +31,7 @@ import kotlinx.coroutines.launch
+ import kotlinx.coroutines.test.TestScope
+ import kotlinx.coroutines.test.runCurrent
+ import kotlinx.coroutines.test.runTest
++import kotlinx.coroutines.yield
+ import okio.ByteString.Companion.toByteString
+ import org.meshtastic.core.common.di.asServiceScope
+ import org.meshtastic.core.data.manager.MeshConfigFlowManagerImpl
+@@ -47,13 +48,17 @@ import org.meshtastic.core.testing.FakeNodeRepository
+ import org.meshtastic.core.testing.FakeNotificationPrefs
+ import org.meshtastic.core.testing.FakeRadioConfigRepository
+ import org.meshtastic.core.testing.FakeRadioInterfaceService
++import org.meshtastic.proto.Data
+ import org.meshtastic.proto.DisplayFrame
+ import org.meshtastic.proto.DisplayPalette
+ import org.meshtastic.proto.LockdownStatus
+ import org.meshtastic.proto.LogRecord
++import org.meshtastic.proto.MeshPacket
+ import org.meshtastic.proto.MyNodeInfo
++import org.meshtastic.proto.PortNum
+ import org.meshtastic.sdk.DisplayImage
+ import org.meshtastic.sdk.InMemoryStorageProvider
++import org.meshtastic.sdk.NodeId
+ import org.meshtastic.sdk.RadioClient
+ import org.meshtastic.sdk.RadioSessionEvent
+ import org.meshtastic.sdk.SessionScoped
+@@ -228,15 +233,86 @@ class SdkRadioLinkSessionRoutingTest {
+         pump(rig, link, events)
+ 
+         send(events, lockdown(1), RadioSessionEvent.Ended(1), lockdown(2))
+-        link.routeDeviceLog(SessionScoped(1L, LogRecord.Builder().build()))
++        val projection = rig.pipeline.sessionProjection
++        link.routeTagged(SessionScoped(1L, LogRecord.Builder().build()), projection::onDeviceLog)
+         runCurrent()
+         assertTrue(rig.logs.currentLogs.isEmpty(), "an item tagged with closed session 1 must not reach session 2")
+ 
+-        link.routeDeviceLog(SessionScoped(2L, LogRecord.Builder().build()))
++        link.routeTagged(SessionScoped(2L, LogRecord.Builder().build()), projection::onDeviceLog)
+         runCurrent()
+         assertEquals(1, rig.logs.currentLogs.size, "an item tagged with the open session is written")
+     }
+ 
++    // Regression: admin and request packets never blinked the send light; a closed session's packet blinked it.
++    @Test
++    fun `an outbound packet pulses send for the open session and a closed session's packet does not`() = runTest {
++        val rig = Rig(this)
++        val events = MutableSharedFlow<RadioSessionEvent>()
++        val link = rig.link()
++        pump(rig, link, events)
++        val admin =
++            MeshPacket.Builder()
++                .also { it.decoded = Data.Builder().also { d -> d.portnum = PortNum.ADMIN_APP }.build() }
++                .build()
++
++        send(events, lockdown(1), RadioSessionEvent.Ended(1), lockdown(2))
++        val projection = rig.pipeline.sessionProjection
++        link.routeTagged(SessionScoped(1L, admin), projection::onOutboundPacket)
++        assertEquals(0, rig.radio.sendActivityReports, "a packet tagged with closed session 1 must not pulse")
++
++        link.routeTagged(SessionScoped(2L, admin), projection::onOutboundPacket)
++        assertEquals(1, rig.radio.sendActivityReports, "an admin packet of the open session pulses once")
++    }
++
++    // Regression: the outbound collector was never wired into the running link, so no request ever blinked send.
++    @Test
++    fun `a request sent through the running link pulses send once and none after the session closes`() = runTest {
++        val rig = Rig(this)
++        val link = rig.link { sessionReceive() }
++        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { link.run(rig.host) }
++        link.client.connect()
++        runCurrent()
++        assertNotNull(rig.host.open, "the SDK session must have opened an app session")
++        val before = rig.radio.sendActivityReports
++
++        backgroundScope.launch { link.client.telemetry.requestDevice(NodeId(2)) }
++        runCurrent()
++        yield()
++        assertEquals(before + 1, rig.radio.sendActivityReports, "one request pulses exactly once")
++
++        rig.radio.disconnect()
++        backgroundScope.launch { link.client.telemetry.requestDevice(NodeId(2)) }
++        runCurrent()
++        yield()
++        assertEquals(before + 1, rig.radio.sendActivityReports, "a request after the session closed does not pulse")
++    }
++
++    // Regression: a paced send pulsed twice, once from the service and once from the outbound tap.
++    @Test
++    fun `a paced text message pulses send once through the real outbound collector`() = runTest {
++        val rig = Rig(this)
++        val link = rig.link { sessionReceive() }
++        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { link.run(rig.host) }
++        link.client.connect()
++        runCurrent()
++        val session = assertNotNull(rig.host.open)
++        rig.radio.client = link.client
++        val before = rig.radio.sendActivityReports
++        val text =
++            MeshPacket.Builder()
++                .also {
++                    it.to = 2
++                    it.dec
+```
+
+**File**: `core/repository/src/commonMain/kotlin/org/meshtastic/core/repository/RadioInterfaceService.kt` (modified, +3/-0)
+```diff
+@@ -144,6 +144,9 @@ interface RadioInterfaceService : RadioSessionAuthority {
+     /** Reports one frame received from the radio on [meshActivity]. */
+     fun reportReceiveActivity() = Unit
+ 
++    /** Reports one packet the app queued for the radio on [meshActivity]. */
++    fun reportSendActivity() = Unit
++
+     /** Hands a broker message to the active session's MQTT client proxy; false when no session can take it. */
+     suspend fun deliverMqttProxy(message: MqttClientProxyMessage): Boolean = false
+ 
+```
+
+**File**: `core/service/src/commonMain/kotlin/org/meshtastic/core/service/SharedRadioInterfaceService.kt` (modified, +6/-8)
+```diff
+@@ -495,14 +495,8 @@ class SharedRadioInterfaceService(
+         return safeCatching { send(link) }.onFailure { Logger.w(it) { "Active session handoff failed" } }.getOrNull()
+     }
+ 
+-    override fun sendPaced(session: RadioSessionContext, packet: MeshPacket): PacedMessageHandle? {
+-        val (handle, linkScope) =
+-            withAdmittedClient(session) { it.link.client.sendPaced(packet) to it.scope } ?: return null
+-        linkScope.launch {
+-            if (handle.awaitDispatch() && isSessionActive(session)) meshActivity.tryEmit(MeshActivity.Send)
+-        }
+-        return handle
+-    }
++    override fun sendPaced(session: RadioSessionContext, packet: MeshPacket): PacedMessageHandle? =
++        withAdmittedClient(session) { it.link.client.sendPaced(packet) }
+ 
+     override fun tryLockdown(session: RadioSessionContext, auth: LockdownAuth): Boolean {
+         val sent = withAdmittedClient(session) { it.link.client.tryLockdown(auth) } == true
+@@ -519,4 +513,8 @@ class SharedRadioInterfaceService(
+     override fun reportReceiveActivity() {
+         meshActivity.tryEmit(MeshActivity.Receive)
+     }
++
++    override fun reportSendActivity() {
++        meshActivity.tryEmit(MeshActivity.Send)
++    }
+ }
+```
+
+**File**: `core/service/src/commonTest/kotlin/org/meshtastic/core/service/FakeRadioLinks.kt` (modified, +16/-4)
+```diff
+@@ -32,12 +32,21 @@ import org.meshtastic.sdk.RadioClient
+ import org.meshtastic.sdk.TransportIdentity
+ import org.meshtastic.sdk.testing.FakeRadioTransport
+ 
+-/** A link whose client state each test sets, with a client that is never connected. */
+-internal class FakeLink(val address: String) : RadioLink {
++/** A link whose client state each test sets; its client is never connected unless [clientScope] runs a handshake. */
++internal class FakeLink(val address: String, clientScope: CoroutineScope? = null) : RadioLink {
+     override val client: RadioClient =
+         RadioClient.Builder()
+-            .transport(FakeRadioTransport(TransportIdentity("fake:$address")))
++            .transport(
++                FakeRadioTransport(
++                    TransportIdentity("fake:$address"),
++                    autoHandshake = clientScope != null,
++                    autoQueueStatus = clientScope != null,
++                    nodeNum = 1,
++                ),
++            )
+             .storage(InMemoryStorageProvider())
++            .autoSyncTimeOnConnect(false)
++            .apply { clientScope?.let { coroutineContext(it.coroutineContext) } }
+             .build()
+ 
+     override val connection = MutableStateFlow<ConnectionState>(ConnectionState.Disconnected)
+@@ -97,8 +106,11 @@ internal class FakeLinks : RadioLinks {
+     /** Addresses that pass [isAddressValid] but whose link cannot be built. */
+     val unopenable = mutableSetOf<String>()
+ 
++    /** When set, opened links carry a client that completes the handshake on this scope. */
++    var handshakeScope: CoroutineScope? = null
++
+     override fun open(address: String, scope: CoroutineScope): RadioLink {
+         check(address !in unopenable) { "No link can be built for this address" }
+-        return FakeLink(address).also(opened::add)
++        return FakeLink(address, handshakeScope).also(opened::add)
+     }
+ }
+```
+
+**File**: `core/service/src/commonTest/kotlin/org/meshtastic/core/service/SharedRadioInterfaceServiceTest.kt` (modified, +52/-0)
+```diff
+@@ -33,15 +33,20 @@ import kotlinx.coroutines.NonCancellable
+ import kotlinx.coroutines.flow.MutableSharedFlow
+ import kotlinx.coroutines.flow.MutableStateFlow
+ import kotlinx.coroutines.flow.StateFlow
++import kotlinx.coroutines.flow.first
+ import kotlinx.coroutines.launch
++import kotlinx.coroutines.test.TestScope
+ import kotlinx.coroutines.test.UnconfinedTestDispatcher
+ import kotlinx.coroutines.test.resetMain
++import kotlinx.coroutines.test.runCurrent
+ import kotlinx.coroutines.test.runTest
+ import kotlinx.coroutines.test.setMain
+ import kotlinx.coroutines.withContext
++import kotlinx.coroutines.yield
+ import org.meshtastic.core.common.state.RadioOperation
+ import org.meshtastic.core.common.state.RadioOperationLock
+ import org.meshtastic.core.di.CoroutineDispatchers
++import org.meshtastic.core.model.MeshActivity
+ import org.meshtastic.core.network.repository.NetworkRepository
+ import org.meshtastic.core.network.repository.SerialDevicePresence
+ import org.meshtastic.core.repository.PlatformAnalytics
+@@ -52,6 +57,10 @@ import org.meshtastic.core.repository.runInSession
+ import org.meshtastic.core.testing.FakeBluetoothRepository
+ import org.meshtastic.core.testing.FakeRadioPrefs
+ import org.meshtastic.core.testing.FakeServiceRepository
++import org.meshtastic.proto.Data
++import org.meshtastic.proto.LockdownAuth
++import org.meshtastic.proto.MeshPacket
++import org.meshtastic.proto.PortNum
+ import org.meshtastic.sdk.ConfigPhase
+ import org.meshtastic.sdk.ConnectionState
+ import org.meshtastic.sdk.MeshtasticException
+@@ -263,6 +272,49 @@ class SharedRadioInterfaceServiceTest {
+         assertEquals(ConnectionState.Connected, serviceRepository.connectionState.value)
+     }
+ 
++    private suspend fun TestScope.handshakenService(): Pair<SharedRadioInterfaceService, RadioSessionContext> {
++        links.handshakeScope = backgroundScope
++        val (service, link) = connectedService()
++        link.client.connect()
++        runCurrent()
++        link.client.connection.first { it is ConnectionState.Connected }
++        return service to assertNotNull(service.activeSession.value)
++    }
++
++    // The outbound-packet tap pulses Send for the queued packets; the service pulses only what the tap never sees.
++    @Test
++    fun `lockdown pulses send exactly once`() = runTest(testDispatcher) {
++        val (service, session) = handshakenService()
++        val seen = mutableListOf<MeshActivity>()
++        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { service.meshActivity.collect { seen += it } }
++
++        assertTrue(service.tryLockdown(session, LockdownAuth.Builder().build()))
++        runCurrent()
++        yield() // the unconfined collector resumes only once this test body suspends
++
++        assertEquals(listOf<MeshActivity>(MeshActivity.Send), seen)
 +    }
 +
 +    @Test
-+    fun `other shared text stays a message`() {
-+        val texts =
-+            listOf(
-+                "camp & ridge #4",
-+                "join us https://meshtastic.org/e/#CgMSAQESBggBQANIAQ",
-+                "https://meshtastic.org/e/#!!!!",
-+                "https://meshtastic.org/v/#CgMSAQESBggBQANIAQ",
-+            )
++    fun `a paced send leaves the pulse to the outbound packet tap`() = runTest(testDispatcher) {
++        val (service, session) = handshakenService()
++        val seen = mutableListOf<MeshActivity>()
++        backgroundScope.launch(start = CoroutineStart.UNDISPATCHED) { service.meshActivity.collect { seen += it } }
++        val text =
++            MeshPacket.Builder()
++                .also {
++                    it.to = 2
++                    it.decoded = Data.Builder().also { d -> d.portnum = PortNum.TEXT_MESSAGE_APP }.build()
++                }
++                .build()
 +
-+        texts.forEach { assertNull(sharedChannelUrl(it), it) }
++        assertNotNull(service.sendPaced(session, text))
++        runCurrent()
++        yield()
++
++        assertEquals(emptyList(), seen)
 +    }
 +
      @Test
-     fun `share callback pending intent carries the encoded message deep link`() {
-         val message = "camp & ridge #4? answer=yes + backup"
+     fun `disconnect drains the session then disconnects and releases the link`() = runTest(testDispatcher) {
+         val (service, link) = connectedService()
 ```
 
-**File**: `androidApp/src/test/kotlin/org/meshtastic/app/SharedTextRoutingTest.kt` (added, +81/-0)
+---
+
+### Incident Patch 2: `9c051e8c` (2026-11-27)
+**Commit Message**: fix(docs): unbreak production Dokka and mark production releases latest (#8293)
+
+**File**: `.github/workflows/docs-release.yml` (modified, +24/-7)
 ```diff
-@@ -0,0 +1,81 @@
+@@ -15,6 +15,9 @@ name: Docs Release
+ # root or /api/: the root belongs to production releases, and /api/ is an
+ # unversioned channel that docs-deploy.yml rebuilds from main every day.
+ #
++# A manual run from a branch with the `tag` input publishes that branch's docs under
++# the tag's version, for republishing after a docs build fix lands on main.
++#
+ # These per-tag prerelease directories accumulate during a version cycle and are
+ # reaped by post-release-cleanup.yml, which a production publish dispatches. That
+ # cleanup also removes every production copy older than the newest one below /vX.Y.Z/.
+@@ -31,6 +34,11 @@ on:
+       - '!v*-internal.*'
+ 
+   workflow_dispatch:
++    inputs:
++      tag:
++        description: 'Release tag to publish (vX.Y.Z, vX.Y.Z-open.N or vX.Y.Z-closed.N). Set it when running from a branch, which builds that branch''s docs under the tag''s version; leave empty when running against the tag ref.'
++        required: false
++        default: ''
+ 
+ permissions:
+   contents: write
+@@ -57,16 +65,25 @@ jobs:
+       # published directory name) and whether this is a production release.
+       - name: Resolve Release Channel
+         id: version
++        env:
++          INPUT_TAG: ${{ inputs.tag }}
+         run: |
+           set -euo pipefail
+-          case "$GITHUB_REF" in
+-            refs/tags/*) TAG="${GITHUB_REF#refs/tags/}" ;;
+-            *)
+-              echo "This workflow must run against a release tag ref (got $GITHUB_REF)." >&2
+-              echo "For workflow_dispatch, select the tag under 'Use workflow from'." >&2
++          if [[ -n "${INPUT_TAG:-}" ]]; then
++            TAG="$INPUT_TAG"
++            if ! git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
++              echo "Tag '$TAG' does not exist." >&2
+               exit 1
+-              ;;
+-          esac
++            fi
++          else
++            case "$GITHUB_REF" in
++              refs/tags/*) TAG="${GITHUB_REF#refs/tags/}" ;;
++              *)
++                echo "Running from a branch ($GITHUB_REF) needs the 'tag' input." >&2
++                exit 1
++                ;;
++            esac
++          fi
+ 
+           if [[ "$TAG" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+             echo "docs_version=${BASH_REMATCH[1]}" >> "$GITHUB_OUTPUT"
+```
+
+**File**: `.github/workflows/promote.yml` (modified, +7/-1)
+```diff
+@@ -231,11 +231,17 @@ jobs:
+           PRERELEASE: ${{ inputs.channel != 'production' }}
+         run: |
+           CURRENT=$(gh release view "$FINAL_TAG" --json tagName --jq .tagName 2>/dev/null || echo "$TAG")
++          # Leaving prerelease does not move Latest, and desktop auto-update reads Latest.
++          LATEST=()
++          if [[ "$PRERELEASE" == "false" ]]; then
++            LATEST=(--latest)
++          fi
+           gh release edit "$CURRENT" \
+             --tag "$FINAL_TAG" \
+             --title "$FINAL_TAG ($VERSION_CODE)" \
+             --draft=false \
+-            --prerelease="$PRERELEASE"
++            --prerelease="$PRERELEASE" \
++            "${LATEST[@]}"
+ 
+       # The draft's notes were generated at the internal cut and cover only the
+       # PRs since the previous published pre-release. A production release is
+```
+
+**File**: `build-logic/convention/src/main/kotlin/org/meshtastic/buildlogic/Dokka.kt` (modified, +14/-2)
+```diff
+@@ -37,9 +37,21 @@ fun Project.configureDokka() {
+                 suppress.set(true)
+             }
+ 
+-            // Dokka 2.x requires each source file to belong to exactly one source set.
++            // Dokka 2.x requires each source file to belong to exactly one source set. A kept source set's
++            // dependsOn parents must be kept too, or analysis fails with "no source module".
+             val baseSourceSets =
+-                listOf("main", "commonMain", "androidMain", "jvmMain", "jvmAndroidMain", "fdroid", "google", "release")
++                listOf(
++                    "main",
++                    "commonMain",
++                    "nonWebMain",
++                    "nonAndroidMain",
++                    "androidMain",
++                    "jvmMain",
++                    "jvmAndroidMain",
++                    "fdroid",
++                    "google",
++                    "release",
++                )
+ 
+             val isCoreSourceSet = name in baseSourceSets
+             suppress.set(!isCoreSourceSet)
+```
+
+**File**: `build-logic/convention/src/test/kotlin/org/meshtastic/buildlogic/DokkaConventionTest.kt` (added, +68/-0)
+```diff
+@@ -0,0 +1,68 @@
 +/*
 + * Copyright (c) 2026 Meshtastic LLC
 + *
@@ -1348,703 +1727,400 @@ Observed empirical fixes and code patches:
 + * You should have received a copy of the GNU General Public License
 + * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 + */
-+package org.meshtastic.app
++package org.meshtastic.buildlogic
 +
-+import android.app.Application
-+import android.content.Intent
-+import android.os.Looper
-+import androidx.test.core.app.ApplicationProvider
-+import androidx.work.testing.WorkManagerTestInitHelper
-+import org.junit.After
-+import org.junit.runner.RunWith
-+import org.koin.androidx.viewmodel.ext.android.getViewModel
-+import org.meshtastic.core.model.util.primaryChannel
-+import org.meshtastic.core.ui.viewmodel.UIViewModel
-+import org.robolectric.Robolectric
-+import org.robolectric.RobolectricTestRunner
-+import org.robolectric.Shadows.shadowOf
-+import org.robolectric.annotation.Config
++import org.junit.jupiter.api.io.TempDir
++import java.io.File
 +import kotlin.test.Test
 +import kotlin.test.assertEquals
-+import kotlin.test.assertNotNull
-+import kotlin.test.assertNull
++import kotlin.test.assertTrue
 +
-+/** Drives text shared into the app through MainActivity's own ACTION_SEND handling. */
-+@RunWith(RobolectricTestRunner::class)
-+@Config(application = InlineIoApplication::class, sdk = [34])
-+class SharedTextRoutingTest {
++/** `meshtastic.dokka` source set suppression on a KMP library, through TestKit. */
++class DokkaConventionTest {
++    @Test
++    fun `every kept source set keeps the source sets it depends on`(@TempDir projectDir: File) {
++        val values = fixture(projectDir).values()
 +
-+    @After
-+    fun tearDown() {
-+        WorkManagerTestInitHelper.closeWorkDatabase()
++        assertTrue("jvmMain" in values.getValue("kept").split(','), "values=$values")
++        assertEquals("", values["orphans"], "values=$values")
 +    }
 +
-+    private fun share(text: String): MainActivity {
-+        val intent =
-+            Intent(Intent.ACTION_SEND).apply {
-+                type = "text/plain"
-+                putExtra(Intent.EXTRA_TEXT, text)
++    private fun fixture(projectDir: File) = ConventionFixture(
++        projectDir,
++        """
++            import org.jetbrains.dokka.gradle.DokkaExtension
++            import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
++
++            plugins {
++                id("meshtastic.kmp.library")
++                id("meshtastic.kmp.web")
++                id("meshtastic.kmp.jvm.android")
 +            }
-+        val activity = Robolectric.buildActivity(MainActivity::class.java, intent).create().get()
-+        shadowOf(Looper.getMainLooper()).idle()
-+        return activity
++
++            tasks.register("printFixture") {
++                doLast {
++                    val kotlinSets = project.extensions.getByType(KotlinMultiplatformExtension::class.java).sourceSets
++                    val kept = project.extensions.getByType(DokkaExtension::class.java).dokkaSourceSets
++                        .filter { !it.suppress.get() }
++                        .map { it.name }
++                        .toSet()
++                    // A kept source set whose dependsOn parent is suppressed fails Dokka with "no source module".
++                    val orphans = kept.flatMap { name ->
++                        kotlinSets.findByName(name)?.dependsOn.orEmpty()
++                            .map { it.name }
++                            .filter { it !in kept }
++                            .map { name + "->" + it }
++                    }
++                    println("fixture:kept=" + kept.sorted().joinToString(","))
++                    println("fixture:orphans=" + orphans.sorted().joinToString(","))
++                }
++            }
++            """
++            .trimIndent(),
++    )
++}
+```
+
+**File**: `docs/README.md` (modified, +3/-1)
+```diff
+@@ -98,4 +98,6 @@ Each deploy overlays only its own channels via `scripts/docs/publish-to-gh-pages
+ so every other channel survives the next deploy. The header
+ version dropdown (`_includes/version_switcher.html`) reads `/versions.json` at runtime;
+ a separate header link points to the upstream docs at meshtastic.org. To backfill a
+-release, run the "Docs Release" workflow manually against the release tag.
++release, run the "Docs Release" workflow manually against the release tag. To
++republish a tag with a docs build fix that landed later, run it from `main` with
++the `tag` input set; that publishes `main`'s docs under the tag's version.
+```
+
+---
+
+### Incident Patch 3: `44828d15` (2026-11-27)
+**Commit Message**: fix(messaging): put channel-encrypted replies in same dm as pki (#8241)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `.skills/compose-ui/strings-index.txt` (modified, +2/-0)
+```diff
+@@ -2020,6 +2020,8 @@ security_ack_proof_no_key
+ security_ack_proof_no_key_info
+ security_ack_proof_verified
+ security_ack_proof_verified_info
++security_channel_key_message
++security_channel_key_message_info
+ security_icon_badge_warning_description
+ security_icon_description
+ security_icon_help_dismiss
+```
+
+**File**: `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/MeshDataHandlerImpl.kt` (modified, +15/-1)
+```diff
+@@ -722,7 +722,21 @@ class MeshDataHandlerImpl(
+ 
+     private fun DataPacket.contactKey(myNodeNum: Int): String {
+         val contactId = if (isFromLocal(myNodeNum) || isBroadcast) to else from
+-        return "$channel$contactId"
++        return "${conversationChannel(myNodeNum)}$contactId"
 +    }
 +
-+    private val app
-+        get() = shadowOf(ApplicationProvider.getApplicationContext<Application>())
++    /**
++     * The channel slot of the conversation this packet belongs to. A direct message from a node that both ends hold a
++     * key for goes in the PKI conversation, the one the node list opens, even when it arrived channel-encrypted, so a
++     * peer's DMs stay in one chat. The packet keeps its own [DataPacket.channel], which marks it in that chat.
++     */
++    private fun DataPacket.conversationChannel(myNodeNum: Int): Int {
++        val inboundDirect = !isFromLocal(myNodeNum) && !isBroadcast
++        val bothKeyed =
++            inboundDirect &&
++                from?.let(nodeManager::getNodeById)?.hasPKC == true &&
++                nodeManager.nodeDBbyNodeNum[myNodeNum]?.hasPKC == true
++        return if (bothKeyed) NodeAddress.PKC_CHANNEL_INDEX else channel
+     }
+ 
+     private fun DataPacket.hasSameSenderAs(other: DataPacket, myNodeNum: Int): Boolean =
+```
+
+**File**: `core/data/src/commonTest/kotlin/org/meshtastic/core/data/manager/MeshDataHandlerTest.kt` (modified, +170/-0)
+```diff
+@@ -1497,6 +1497,176 @@ class MeshDataHandlerTest {
+         assertEquals(0x5A, assertNotNull(persistedReaction).relayNode)
+     }
+ 
++    private fun keyedNode(num: Int, id: String, withKey: Boolean = true) = Node(
++        num = num,
++        user =
++        User.Builder()
++            .also { wb ->
++                wb.id = id
++                wb.long_name = "Node $id"
++                if (withKey) wb.public_key = ByteArray(32) { 1 }.toByteString()
++            }
++            .build(),
++    )
 +
++    /**
++     * Delivers a channel-encrypted text DM from 456 to us (123) and returns the packet and contact key it was stored
++     * as.
++     */
++    private fun TestScope.storeChannelDm(
++        senderHasKey: Boolean,
++        localHasKey: Boolean = true,
++        broadcast: Boolean = false,
++    ): Pair<DataPacket, String>? {
++        val packet =
++            MeshPacket.Builder()
++                .also { wb ->
++                    wb.id = 77
++                    wb.from = 456
++                    wb.to = if (broadcast) NodeAddress.NODENUM_BROADCAST else 123
++                    wb.channel = 0
++                    wb.decoded =
++                        Data.Builder()
++                            .also { wb ->
++                                wb.portnum = PortNum.TEXT_MESSAGE_APP
++                                wb.payload = "reply".encodeToByteArray().toByteString()
++                            }
++                            .build()
++                }
++                .build()
++        val dataPacket =
++            DataPacket(
++                id = 77,
++                from = "!remote",
++                to = if (broadcast) NodeAddress.ID_BROADCAST else NodeAddress.ID_LOCAL,
++                bytes = "reply".encodeToByteArray().toByteString(),
++                dataType = PortNum.TEXT_MESSAGE_APP.value,
++                channel = 0,
++            )
++        var stored: Pair<DataPacket, String>? = null
++        every { dataMapper.toDataPacket(packet) } returns dataPacket
++        every { nodeManager.nodeDBbyNodeNum } returns
++            mapOf(
++                123 to keyedNode(123, NodeAddress.ID_LOCAL, localHasKey),
++                456 to keyedNode(456, "!remote", senderHasKey),
++            )
++        every { nodeManager.getNodeById("!remote") } returns keyedNode(456, "!remote", senderHasKey)
++        everySuspend { packetRepository.findPacketsWithId(77) } returns emptyList()
++        everySuspend { packetRepository.getContactSettings(any()) } returns ContactSettings(contactKey = "test")
++        every { messageFilter.shouldFilter(any(), any()) } returns false
++        everySuspend { packetRepository.insert(any(), any(), any(), any(), any(), any()) } calls
++            {
++                stored = it.args[0] as DataPacket to it.args[2] as String
++            }
++
++        handler.handleReceivedData(packet, 123)
++        advanceUntilIdle()
++        return stored
++    }
++
++    // Meshtastic-Android#8069: filing a channel-encrypted reply by its channel opened a second chat beside the PKI one
++    // the node list opens.
 +    @Test
-+    fun `a shared channel link opens the channel import and sends no message`() {
-+        val activity = share("https://meshtastic.org/e/#CgMSAQESBggBQANIAQ")
-+
-+        val requested = activity.getViewModel<UIViewModel>().requestChannelSet.value
-+        assertNotNull(requested)
-+        assertEquals("LongFast", requested.primaryChannel?.name)
-+        assertNull(app.nextStartedActivity)
++    fun `channel-encrypted DM from a keyed node is filed in the PKI conversation`() = testScope.runTest {
++        assertEquals("${NodeAddress.PKC_CHANNEL_INDEX}!remote", storeChannelDm(senderHasKey = true)?.second)
 +    }
 +
 +    @Test
-+    fun `other shared text opens the message composer and imports nothing`() {
-+        val activity = share("camp & ridge #4")
++    fun `channel-encrypted DM from a keyless node stays in its channel conversation`() = testScope.runTest {
++        assertEquals("0!remote", storeChannelDm(senderHasKey = false)?.second)
++    }
 +
-+        assertNull(activity.getViewModel<UIViewModel>().requestChannelSet.value)
-+        val started = assertNotNull(app.nextStartedActivity)
-+        assertEquals(Intent.ACTION_VIEW, started.action)
-+        assertEquals("camp & ridge #4", started.data?.getQueryParameter("message"))
++    @Test
++    fun `channel-encrypted DM stays in its channel conversation when our node has no key`() = testScope.runTest {
++        assertEquals("0!remote", storeChannelDm(senderHasKey = true, localHasKey = false)?.second)
++    }
++
++    @Test
++    fun `channel-encrypted DM filed in the PKI conversation keeps its own channel`() = testScope.runTest {
++        assertEquals(0, assertNotNull(storeChannelDm(senderHasKey = true)).first.channel)
++    }
++
++    @Test
++    fun `channel-encrypted DM from a keyed node notifies for the PKI conversation`() = testScope.runTest {
++        storeChannelDm(senderHasKey = true)
++
++        verifySuspend {
++            serviceNotifications.updateMessageNotification("8!remote", any(), any(), any(), any(), any())
++        }
++    }
++
++    @Test
++    fun `broadcast from a keyed node stays in its channel`() = testScope.runTest {
++        assertEquals("0${NodeAddress.ID_BROADCAST}", storeChannelDm(senderHasKey = true, broadcast = true)?.second)
++    }
++
++    @Test
++    fun `channel-encrypted reaction to our PKI DM finds its parent in the PKI conversation`() = testScope.runTest {
++        val emoji = "+1"
++        val packet =
++            MeshPacket.Builder()
++                .also { wb ->
++                    wb.id = 98
++                    wb.from = 456
++                    wb.to = 123
++                    wb.channel = 0
++                    wb.decoded =
++                        Data.Builder()
++                            .also { wb -
+```
+
+**File**: `core/database/src/commonMain/kotlin/org/meshtastic/core/database/entity/Packet.kt` (modified, +4/-0)
+```diff
+@@ -74,6 +74,10 @@ data class PacketEntity(
+             filtered = filtered,
+             transportMechanism = data.transportMechanism,
+             xeddsaSigned = data.xeddsaSigned,
++            channelKeyEncrypted =
++            !isFromLocal &&
++                ContactKey(contact_key).channelOrNull == NodeAddress.PKC_CHANNEL_INDEX &&
++                data.channel != NodeAddress.PKC_CHANNEL_INDEX,
+             ackProofStatus = data.ackProofStatus,
+             translatedText = translatedText,
+             showTranslated = showTranslated,
+```
+
+**File**: `core/database/src/commonTest/kotlin/org/meshtastic/core/database/entity/ChannelKeyMarkerTest.kt` (added, +82/-0)
+```diff
+@@ -0,0 +1,82 @@
++/*
++ * Copyright (c) 2026 Meshtastic LLC
++ *
++ * This program is free software: you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License as published by
++ * the Free Software Foundation, either version 3 of the License, or
++ * (at your option) any later version.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ *
++ * You should have received a copy of the GNU General Public License
++ * along with this program.  If not, see <https://www.gnu.org/licenses/>.
++ */
++package org.meshtastic.core.database.entity
++
++import kotlinx.coroutines.test.runTest
++import org.meshtastic.core.model.DataPacket
++import org.meshtastic.core.model.Node
++import org.meshtastic.core.model.NodeAddress
++import org.meshtastic.proto.User
++import kotlin.test.Test
++import kotlin.test.assertFalse
++import kotlin.test.assertTrue
++
++/**
++ * A received DM filed in the public-key conversation keeps the channel it arrived on (Meshtastic-Android#8069). The
++ * conversation's lock claims public-key encryption, so a reply that arrived under a channel key is marked per message.
++ */
++class ChannelKeyMarkerTest {
++
++    @Test
++    fun `channel-encrypted reply in the PKI conversation is marked`() = runTest {
++        assertTrue(received(contactKey = "8!abcd1234", channel = 0).channelKeyEncrypted)
++    }
++
++    @Test
++    fun `PKI reply in the PKI conversation is not marked`() = runTest {
++        assertFalse(received(contactKey = "8!abcd1234", channel = NodeAddress.PKC_CHANNEL_INDEX).channelKeyEncrypted)
++    }
++
++    @Test
++    fun `reply in a channel conversation is not marked`() = runTest {
++        assertFalse(received(contactKey = "0!abcd1234", channel = 0).channelKeyEncrypted)
++    }
++
++    @Test
++    fun `our own message in the PKI conversation is not marked`() = runTest {
++        assertFalse(received(contactKey = "8!abcd1234", channel = 0, from = NodeAddress.ID_LOCAL).channelKeyEncrypted)
++    }
++
++    private suspend fun received(contactKey: String, channel: Int, from: String = "!abcd1234") = PacketEntity(
++        packet =
++        Packet(
++            uuid = 1L,
++            myNodeNum = MY_NODE_NUM,
++            port_num = 1,
++            contact_key = contactKey,
++            received_time = 1_000L,
++            read = true,
++            data =
++            DataPacket(
++                bytes = null,
++                dataType = 1,
++                from = from,
++                to = if (from == NodeAddress.ID_LOCAL) "!abcd1234" else NodeAddress.ID_LOCAL,
++                time = 1_000L,
++                channel = channel,
++            ),
++        ),
++        reactions = emptyList(),
++    )
++        .toMessage { userId ->
++            Node(num = 1, user = User.Builder().also { wb -> wb.id = userId.orEmpty() }.build())
++        }
++
++    private companion object {
++        const val MY_NODE_NUM = 42
 +    }
 +}
 ```
 
-**File**: `core/model/src/androidDeviceTest/kotlin/org/meshtastic/core/model/util/ChannelSetTest.kt` (modified, +0/-49)
+**File**: `core/model/src/commonMain/kotlin/org/meshtastic/core/model/Message.kt` (modified, +2/-0)
 ```diff
-@@ -33,53 +33,4 @@ class ChannelSetTest {
-         Assert.assertEquals("LongFast", cs.primaryChannel!!.name)
-         Assert.assertEquals(url.toString(), cs.getChannelUrl(false).toString())
-     }
--
--    /** validate against the host or path in a case-insensitive way */
--    @Test
--    fun parseCaseInsensitive() {
--        var url = Uri.parse("HTTPS://MESHTASTIC.ORG/E/#CgMSAQESBggBQANIAQ")
--        Assert.assertEquals("LongFast", url.toChannelSet().primaryChannel!!.name)
--
--        url = Uri.parse("HTTPS://mEsHtAsTiC.OrG/e/#CgMSAQESBggBQANIAQ")
--        Assert.assertEquals("LongFast", url.toChannelSet().primaryChannel!!.name)
--    }
--
--    /** properly parse channel config when `?add=true` is in the fragment */
--    @Test
--    fun handleAddInFragment() {
--        val url = Uri.parse("https://meshtastic.org/e/#CgMSAQESBggBQANIAQ?add=true")
--        val cs = url.toChannelSet()
--        Assert.assertEquals("Custom", cs.primaryChannel!!.name)
--        Assert.assertFalse(cs.hasLoraConfig())
--    }
--
--    /** properly parse channel config when `?add=true` is in the query parameters */
--    @Test
--    fun handleAddInQueryParams() {
--        val url = Uri.parse("https://meshtastic.org/e/?add=true#CgMSAQESBggBQANIAQ")
--        val cs = url.toChannelSet()
--        Assert.assertEquals("Custom", cs.primaryChannel!!.name)
--        Assert.assertFalse(cs.hasLoraConfig())
--    }
--
--    /** validate that www.meshtastic.org host is accepted */
--    @Test
--    fun parseWwwHost() {
--        val url = Uri.parse("https://www.meshtastic.org/e/#CgMSAQESBggBQANIAQ")
--        Assert.assertEquals("LongFast", url.toChannelSet().primaryChannel!!.name)
--    }
--
--    /** validate that short /e path is accepted */
--    @Test
--    fun parseShortPath() {
--        val url = Uri.parse("https://meshtastic.org/e#CgMSAQESBggBQANIAQ")
--        Assert.assertEquals("LongFast", url.toChannelSet().primaryChannel!!.name)
--    }
--
--    /** validate that long /channel/e path is accepted */
--    @Test
--    fun parseLongPath() {
--        val url = Uri.parse("https://meshtastic.org/channel/e/#CgMSAQESBggBQANIAQ")
--        Assert.assertEquals("LongFast", url.toChannelSet().primaryChannel!!.name)
--    }
- }
+@@ -311,6 +311,8 @@ data class Message(
+     val transportMechanism: Int = 0,
+     /** True when the radio verified this broadcast's XEdDSA signature ([MeshPacket.xeddsa_signed]). */
+     val xeddsaSigned: Boolean = false,
++    /** A received message in a public-key conversation that arrived encrypted with a channel key instead. */
++    val channelKeyEncrypted: Boolean = false,
+     /** The radio's verdict on the ack that delivered this message (see [MeshPacket.AckProofStatus]). */
+     val ackProofStatus: Int = 0,
+     /** On-device translation of [text], persisted so the user can toggle back to it without re-translating. */
 ```
 
-**File**: `core/model/src/commonTest/kotlin/org/meshtastic/core/model/util/ChannelSetUrlTest.kt` (modified, +70/-1)
+**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +2/-0)
 ```diff
-@@ -27,6 +27,7 @@ import org.meshtastic.proto.Config.LoRaConfig.RegionCode
- import org.meshtastic.proto.ModuleSettings
- import kotlin.test.Test
- import kotlin.test.assertEquals
-+import kotlin.test.assertFailsWith
- import kotlin.test.assertFalse
- import kotlin.test.assertNull
- 
-@@ -40,6 +41,72 @@ class ChannelSetUrlTest {
-         assertFalse(channelSet.hasLoraConfig())
-     }
- 
-+    @Test
-+    fun `host and path match case insensitively`() {
-+        for (url in listOf("HTTPS://MESHTASTIC.ORG/E/#$PAYLOAD", "HTTPS://mEsHtAsTiC.OrG/e/#$PAYLOAD")) {
-+            assertEquals("LongFast", CommonUri.parse(url).toChannelSet().primaryChannel?.name, url)
-+        }
-+    }
-+
-+    @Test
-+    fun `www host is accepted`() {
-+        val channelSet = CommonUri.parse("https://www.meshtastic.org/e/#$PAYLOAD").toChannelSet()
-+
-+        assertEquals("LongFast", channelSet.primaryChannel?.name)
-+    }
-+
-+    @Test
-+    fun `short and legacy channel paths are accepted`() {
-+        for (url in listOf("https://meshtastic.org/e#$PAYLOAD", "https://meshtastic.org/channel/e/#$PAYLOAD")) {
-+            assertEquals("LongFast", CommonUri.parse(url).toChannelSet().primaryChannel?.name, url)
-+        }
-+    }
-+
-+    @Test
-+    fun `add parameter in the fragment drops the LoRa config`() {
-+        val channelSet = CommonUri.parse("$REPLACE_CHANNEL_URL?add=true").toChannelSet()
-+
-+        assertEquals("Custom", channelSet.primaryChannel?.name)
-+        assertFalse(channelSet.hasLoraConfig())
-+    }
-+
-+    @Test
-+    fun `add parameter in the query drops the LoRa config`() {
-+        val channelSet = CommonUri.parse("https://meshtastic.org/e/?add=true#$PAYLOAD").toChannelSet()
-+
-+        assertEquals("Custom", channelSet.primaryChannel?.name)
-+        assertFalse(channelSet.hasLoraConfig())
-+    }
-+
-+    @Test
-+    fun `a fragment that is not base64 is rejected`() {
-+        assertFailsWith<MalformedMeshtasticUrlException> {
-+            CommonUri.parse("https://meshtastic.org/e/#!!!!").toChannelSet()
-+        }
-+    }
-+
-+    @Test
-+    fun `base64 that is not a channel set is rejected`() {
-+        // 0x0A 0xFF: field 1 claims 255 bytes and none follow, so the protobuf is truncated.
-+        assertFailsWith<MalformedMeshtasticUrlException> {
-+            CommonUri.parse("https://meshtastic.org/e/#Cv8=").toChannelSet()
-+        }
-+    }
-+
-+    @Test
-+    fun `a link without a channel set is rejected`() {
-+        for (url in listOf("https://meshtastic.org/e/", "https://meshtastic.org/e/#")) {
-+            assertFailsWith<MalformedMeshtasticUrlException>(url) { CommonUri.parse(url).toChannelSet() }
-+        }
-+    }
-+
-+    @Test
-+    fun `a channel set on another host or path is rejected`() {
-+        for (url in listOf("https://example.com/e/#$PAYLOAD", "https://meshtastic.org/v/#$PAYLOAD")) {
-+            assertFailsWith<MalformedMeshtasticUrlException>(url) { CommonUri.parse(url).toChannelSet() }
-+        }
-+    }
-+
-     @Test
-     fun `all supported channel counts preserve settings for replace and add`() {
-         for (channelCount in 1..8) {
-@@ -100,6 +167,8 @@ class ChannelSetUrlTest {
-         .build()
- 
-     private companion object {
--        const val REPLACE_CHANNEL_URL = "https://meshtastic.org/e/#CgMSAQESBggBQANIAQ"
-+        /** The default LongFast channel with use_preset, hop limit 3 and TX on, as the Python CLI encodes it. */
-+        const val PAYLOAD = "CgMSAQESBggBQANIAQ"
-+        const val REPLACE_CHANNEL_URL = "https://meshtastic.org/e/#$PAYLOAD"
-     }
- }
+@@ -2101,6 +2101,8 @@
+     <string name="security_ack_proof_no_key_info">A delivery proof arrived, but there was no key to check it against.</string>
+     <string name="security_ack_proof_verified">Delivery proven</string>
+     <string name="security_ack_proof_verified_info">The node you addressed proved it received this message.</string>
++    <string name="security_channel_key_message">Channel key encryption</string>
++    <string name="security_channel_key_message_info">This message arrived encrypted with the shared channel key, not public key encryption. Anyone with that channel key can read it.</string>
+     <string name="security_icon_badge_warning_description">Warning Badge</string>
+     <string name="security_icon_description">Security Status</string>
+     <string name="security_icon_help_dismiss">Dismiss</string>
 ```
 
-**File**: `core/resources/src/commonMain/composeResources/values/strings.xml` (modified, +12/-1)
+**File**: `docs/en/user/messages-and-channels.md` (modified, +2/-2)
 ```diff
-@@ -231,23 +231,34 @@
-         <item quantity="other">%1$d channels in this link are already on your radio and were left out.</item>
-     </plurals>
-     <string name="channel_features">Channel Features</string>
--    <string name="channel_import_add_description">Adds the selected channels to your radio. Channels already on your radio stay as they are.</string>
-+    <string name="channel_import_add_description">Adds the selected channels to your radio and keeps its LoRa settings. Channels already on your radio stay, unless the radio is full and you uncheck one.</string>
-     <string name="channel_import_confirm_add">Add channels</string>
-     <string name="channel_import_confirm_replace">Replace channels</string>
-     <string name="channel_import_downlink">Accepts messages from MQTT on this channel</string>
-     <string name="channel_import_mode_label">Import mode</string>
-+    <string name="channel_import_name_conflict">Your radio has a channel with this name and a different key</string>
-     <string name="channel_import_position_approximate">Shares your approximate location</string>
-     <string name="channel_import_position_precise">Shares your precise location</string>
-+    <plurals name="channel_import_removes_existing">
-+        <item quantity="one">%1$d channel already on your radio will be removed.</item>
-+        <item quantity="other">%1$d channels already on your radio will be removed.</item>
-+    </plurals>
-     <string name="channel_import_replace_description">Removes the channels on your radio and applies the channels and LoRa settings below.</string>
-     <string name="channel_import_title">Import channels</string>
-     <string name="channel_import_uplink">Forwards this channel's messages to MQTT</string>
-+    <string name="channel_import_waiting_for_radio">Your radio's channels haven't loaded yet. You can import once they do.</string>
-     <string name="channel_invalid">This Channel URL is invalid and can not be used</string>
-     <string name="channel_name">Channel Name</string>
-     <plurals name="channel_slots_full">
-         <item quantity="one">Your radio holds %2$d channels. Uncheck %1$d channel to make room. Unchecking a channel already on your radio removes it.</item>
-         <item quantity="other">Your radio holds %2$d channels. Uncheck %1$d channels to make room. Unchecking a channel already on your radio removes it.</item>
-     </plurals>
-+    <plurals name="channel_slots_uncheck_new">
-+        <item quantity="one">Your radio holds %2$d channels. Uncheck %1$d new channel to make room.</item>
-+        <item quantity="other">Your radio holds %2$d channels. Uncheck %1$d new channels to make room.</item>
-+    </plurals>
-     <string name="channel_slots_used">%1$d of %2$d channel slots in use</string>
-+    <string name="channel_update_failed">Couldn't update the channels on your radio.</string>
-     <string name="channel_url">Channel URL</string>
-     <string name="channel_utilization">ChUtil</string>
-     <string name="channels">Channels</string>
-```
-
-**File**: `core/ui/build.gradle.kts` (modified, +3/-1)
-```diff
-@@ -95,7 +95,8 @@ kotlin {
+@@ -2,7 +2,7 @@
+ title: Messages & Channels
+ parent: User Guide
+ nav_order: 3
+-last_updated: 2026-11-23
++last_updated: 2026-11-25
+ description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
+ aliases:
+   - channels
+@@ -87,7 +87,7 @@ Direct messages (DMs) go to one specific node. When both nodes hold each other's
  
- // These fail in headless Chrome. Some compute their expected text with the blocking getString(), which has no wasmJs
- // implementation; the others find no displayed node or cannot inject input. ScannedQrCodeDialogUiTest asserts on
--// rendered string resources, which Karma does not serve (404 on composeResources/.../strings.commonMain.cvr).
-+// rendered string resources, which Karma does not serve (404 on composeResources/.../strings.commonMain.cvr), and
-+// ScannedQrCodeViewModelTest asserts on a snackbar built from them.
- meshtasticWeb.browserTestExclusions.addAll(
-     "*DropDownPreferenceUiTest.*",
-     "*ImportFabUiTest.*",
-@@ -105,5 +106,6 @@ meshtasticWeb.browserTestExclusions.addAll(
-     "*NodeItemUnheardMarkerTest.*",
-     "*PositionPrecisionPreferenceUiTest.*",
-     "*ScannedQrCodeDialogUiTest.*",
-+    "*ScannedQrCodeViewModelTest.*",
-     "*SignalInfoUiTest.*",
- )
-```
-
----
-
-### Incident Patch 2: `d1c4c7db` (2026-11-24)
-**Commit Message**: fix(ble): adopt Kable 0.46 GATT cache refresh and desktop MTU (#8239)
-
-**File**: `androidApp/proguard-rules.pro` (modified, +0/-8)
-```diff
-@@ -40,14 +40,6 @@
- # ---- Names read at runtime --------------------------------------------------
- # Each name below is looked up by string, so obfuscation must leave it alone.
+ Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
  
--# KableGattCacheRefresh reads these private Kable fields by reflection.
---keepclassmembernames class com.juul.kable.BluetoothDeviceAndroidPeripheral {
--    kotlinx.coroutines.flow.MutableStateFlow connection;
--}
---keepclassmembernames class com.juul.kable.Connection {
--    android.bluetooth.BluetoothGatt gatt;
--}
--
- # rumViewName() reports a route's class name as its Datadog view name.
- -keepnames class * implements androidx.navigation3.runtime.NavKey
+-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list.
++A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
  
-```
-
-**File**: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/KableGattCacheRefresh.kt` (modified, +10/-54)
-```diff
-@@ -16,38 +16,29 @@
-  */
- package org.meshtastic.core.ble
+ ### Sending a Direct Message
  
--import android.bluetooth.BluetoothGatt
- import android.os.Build
- import co.touchlab.kermit.Logger
-+import com.juul.kable.AndroidPeripheral
-+import com.juul.kable.ExperimentalKableApi
-+import com.juul.kable.NotConnectedException
- import com.juul.kable.Peripheral
--import kotlinx.coroutines.flow.StateFlow
- 
--@Suppress("ReturnCount")
-+@OptIn(ExperimentalKableApi::class)
- internal actual fun Peripheral.refreshGattCache(): Boolean {
--    // Direct 2-hop reflection on Kable 0.45.0 internals.
--    // Path: BluetoothDeviceAndroidPeripheral.connection (MutableStateFlow<Connection?>) → .value → Connection.gatt
--    // Re-verify field names on Kable version bumps.
--    val gatt =
--        try {
--            extractBluetoothGatt()
--        } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
--            logRefreshFailure("gatt-unreachable peripheral=${javaClass.name}", e)
--            return false
--        }
-+    val androidPeripheral =
-+        this as? AndroidPeripheral
-             ?: run {
--                logRefreshFailure("gatt-unreachable peripheral=${javaClass.name}")
-+                logRefreshFailure("not-android peripheral=${javaClass.name}")
-                 return false
-             }
-     return try {
--        val refreshMethod = gatt.javaClass.getDeclaredMethod("refresh").apply { isAccessible = true }
--        val refreshed = refreshMethod.invoke(gatt) as? Boolean ?: false
-+        val refreshed = androidPeripheral.refreshGattCache()
-         Logger.i {
-             "$REFRESH_LOG_LABEL outcome=${if (refreshed) "refreshed" else "refused"} sdk=${Build.VERSION.SDK_INT}"
-         }
-         refreshed
--    } catch (e: NoSuchMethodException) {
--        // The hidden-API blocklist hides the method rather than throwing on access, so this is how a block shows up.
--        logRefreshFailure("hidden-api-blocked", e)
-+    } catch (e: NotConnectedException) {
-+        logRefreshFailure("not-connected", e)
-         false
-     } catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
-         logRefreshFailure("invoke-failed", e)
-@@ -61,38 +52,3 @@ private const val REFRESH_LOG_LABEL = "gatt-cache-refresh"
- private fun logRefreshFailure(outcome: String, cause: Throwable? = null) {
-     Logger.w(cause) { "$REFRESH_LOG_LABEL outcome=$outcome sdk=${Build.VERSION.SDK_INT}" }
- }
--
--/**
-- * Extracts the [BluetoothGatt] from Kable's internal object graph via a 2-hop field lookup.
-- *
-- * Hop 1: `Peripheral` → field `"connection"` (`MutableStateFlow<Connection?>`) → `.value` → `Connection` Hop 2:
-- * `Connection` → field `"gatt"` → `BluetoothGatt`
-- *
-- * Returns `null` if either hop fails (e.g., Kable internals changed between versions).
-- */
--@Suppress("ReturnCount")
--private fun Peripheral.extractBluetoothGatt(): BluetoothGatt? {
--    // Hop 1: Read "connection" field from the concrete Peripheral class (BluetoothDeviceAndroidPeripheral)
--    val connectionField = readDeclaredField("connection") ?: return null
--    val connectionStateFlow = connectionField as? StateFlow<*> ?: return null
--    val connection = connectionStateFlow.value ?: return null
--
--    // Hop 2: Read "gatt" field from the Connection class
--    return connection.readDeclaredFieldAs<BluetoothGatt>("gatt")
--}
--
--private fun Any.readDeclaredField(name: String): Any? {
--    var clazz: Class<*>? = javaClass
--    while (clazz != null && clazz != Any::class.java) {
--        try {
--            val field = clazz.getDeclaredField(name)
--            field.isAccessible = true
--            return field.get(this)
--        } catch (_: NoSuchFieldException) {
--            clazz = clazz.superclass
--        }
--    }
--    return null
--}
--
--private inline fun <reified T> Any.readDeclaredFieldAs(name: String): T? = readDeclaredField(name) as? T
-```
-
-**File**: `core/ble/src/androidMain/kotlin/org/meshtastic/core/ble/KablePlatformSetup.kt` (modified, +3/-2)
-```diff
-@@ -73,9 +73,10 @@ internal actual fun createPeripheral(address: String, builderAction: PeripheralB
- /** ATT protocol header size (opcode + handle) subtracted from MTU to get the usable payload. */
- private const val ATT_HEADER_SIZE = 3
- 
--internal actual fun Peripheral.negotiatedMaxWriteLength(): Int? {
-+// Reads the live MTU rather than [atConnect], since Android can renegotiate it after connect.
-+internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? {
-     val mtu = (this as? AndroidPeripheral)?.mtu?.value ?: return null
--    return (mtu - ATT_HEADER_SIZE).takeIf { it > 0 }
-+    return (mtu - ATT_HEADER_SIZE).coerceAtMost(MAX_ATTRIBUTE_LENGTH).takeIf { it > 0 }
- }
- 
- internal actual fun Peripheral.requestHighConnectionPriority(): Boolean {
-```
-
-**File**: `core/ble/src/commonMain/kotlin/org/meshtastic/core/ble/KableBleConnection.kt` (modified, +22/-2)
-```diff
-@@ -49,6 +49,9 @@ import kotlin.time.Duration
- import kotlin.time.Duration.Companion.seconds
- import kotlin.uuid.Uuid
- 
-+/** No attribute value exceeds 512 bytes, while Android 14+ and BlueZ negotiate an MTU of 517 (a 514-byte payload). */
-+internal const val MAX_ATTRIBUTE_LENGTH = 512
-+
- /** [BleService] implementation backed by a Kable [Peripheral] for a specific GATT service. */
- class KableBleService(private val peripheral: Peripheral, private val serviceUuid: Uuid) : BleService {
-     override fun hasCharacteristic(characteristic: BleCharacteristic): Boolean = peripheral.services.value?.any { svc ->
-@@ -129,6 +132,8 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
- 
-     @Volatile private var observationFailure: Throwable? = null
- 
-+    @Volatile private var writeLengthAtConnect: Int? = null
-+
-     override val lastFailureCause: Throwable?
-         get() = connectFailure ?: observationFailure ?: peripheral?.preinstalledObservationFailure()
- 
-@@ -178,6 +183,7 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-         withContext(NonCancellable) {
-             cleanUpPeripheral()
-             peripheral = p
-+            writeLengthAtConnect = null
-             ActiveBleConnection.active = ActiveConnection(p, device.address)
-         }
- 
-@@ -188,6 +194,7 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-         stateJob =
-             p.state
-                 .onEach { kableState ->
-+                    if (kableState is State.Disconnected) writeLengthAtConnect = null
-                     val mappedState = kableState.toBleConnectionState(hasStartedConnecting) ?: return@onEach
-                     if (kableState is State.Connecting || kableState is State.Connected) {
-                         hasStartedConnecting = true
-@@ -203,7 +210,7 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-         // advertisement was available. Advertisement-less devices start on the autoConnect path.
-         // The outer reconnect loop (BleRadioTransport) owns the macro retry budget — see class kdoc.
-         repeat(2) {
--            if (p.state.value is State.Connected) return
-+            if (p.state.value is State.Connected) return@repeat
-             autoConnect =
-                 try {
-                     connectionScope?.let { oldScope ->
-@@ -242,6 +249,17 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-                 "Failed to establish connection after bounded attempts (state=${p.state.value})",
-             )
-         }
-+        writeLengthAtConnect = p.queryMaxWriteLength()?.coerceAtMost(MAX_ATTRIBUTE_LENGTH)
-+    }
-+
-+    @Suppress("TooGenericExceptionCaught")
-+    private suspend fun Peripheral.queryMaxWriteLength(): Int? = try {
-+        asException { maximumWriteValueLengthForType(WriteType.WithoutResponse) }
-+    } catch (e: CancellationException) {
-+        throw e
-+    } catch (e: Exception) {
-+        Logger.w(e) { "maximumWriteValueLengthForType failed; callers use their own fallback" }
-+        null
-     }
- 
-     @Suppress("TooGenericExceptionCaught", "SwallowedException")
-@@ -277,6 +295,7 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-         val owned = peripheral
-         safeClosePeripheral("disconnect")
-         peripheral = null
-+        writeLengthAtConnect = null
-         connectionScope = null
- 
-         if (owned != null && ActiveBleConnection.active?.peripheral === owned) {
-@@ -327,7 +346,8 @@ class KableBleConnection(private val scope: CoroutineScope, private val loggingC
-         }
-     }
- 
--    override fun maximumWriteValueLength(writeType: BleWriteType): Int? = peripheral?.negotiatedMaxWriteLength()
-+    override fun maximumWriteValueLength(writeType: BleWriteType): Int? =
-+        peripheral?.negotiatedMaxWriteLength(writeLengthAtConnect)
- 
-     override fun requestHighConnectionPriority(): Boolean = peripheral?.requestHighConnectionPriority() == true
- 
-```
-
-**File**: `core/ble/src/commonMain/kotlin/org/meshtastic/core/ble/KablePlatformSetup.kt` (modified, +4/-5)
-```diff
-@@ -33,9 +33,10 @@ internal expect suspend fun Peripheral.connectedRssi(): Int?
- 
- /**
-  * Returns the negotiated maximum write payload length in bytes (i.e. ATT MTU minus the 3-byte ATT header), or `null` if
-- * MTU has not yet been negotiated on this platform.
-+ * MTU has not yet been negotiated on this platform. [atConnect] is Kable's `maximumWriteValueLengthForType`, read once
-+ * after the last connect, for platforms that only report it through that suspend call.
-  */
--internal expect fun Peripheral.negotiatedMaxWriteLength(): Int?
-+internal expect fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int?
- 
- /**
-  * Requests the highest-throughput BLE connection priority (smallest connection interval) supported by the platform.
-@@ -54,9 +55,7 @@ internal expect fun Peripheral.requestBalancedConnectionPriority(): Boolean
- /**
-  * Clears the platform's cached GATT service table for the connected [Peripheral].
-  *
-- * Kable keeps Android's `BluetoothGatt` on an internal connection object owned by the peripheral. This extension
-- * searches the peripheral and its active connection for that field, then invokes the hidden `refresh()` API to clear
-- * the per-device service cache.
-+ * On Android this is Kable's `AndroidPeripheral.refreshGattCache`, which invokes the hidden `BluetoothGatt.refresh()`.
-  *
-  * Necessary when a device reboots into a different GATT profile (e.g., ESP32 OTA loader) using the same BLE MAC.
-  *
-```
-
-**File**: `core/ble/src/iosMain/kotlin/org/meshtastic/core/ble/NoopStubs.kt` (modified, +1/-1)
-```diff
-@@ -33,4 +33,4 @@ internal actual fun ScannerBuilder.platformScanConfig() {
- internal actual fun createPeripheral(address: String, builderAction: PeripheralBuilder.() -> Unit): Peripheral =
-     throw UnsupportedOperationException("iOS Peripheral not yet implemented")
- 
--internal actual fun Peripheral.negotiatedMaxWriteLength(): Int? = null
-+internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? = null
-```
-
-**File**: `core/ble/src/jvmMain/kotlin/org/meshtastic/core/ble/KablePlatformSetup.kt` (modified, +2/-5)
-```diff
-@@ -37,8 +37,5 @@ internal actual val bleAddressIsHardware: Boolean =
- internal actual fun createPeripheral(address: String, builderAction: PeripheralBuilder.() -> Unit): Peripheral =
-     com.juul.kable.Peripheral(address.toIdentifier(), builderAction)
- 
--// JVM/desktop Kable does not expose an MTU StateFlow; return a reasonable default (512)
--// so callers can size their writes without falling back to an overly conservative minimum.
--internal actual fun Peripheral.negotiatedMaxWriteLength(): Int? = DEFAULT_JVM_MTU
--
--private const val DEFAULT_JVM_MTU = 512
-+// btleplug reports the negotiated MTU only through Kable's suspend maximumWriteValueLengthForType.
-+internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? = atConnect
-```
-
-**File**: `core/ble/src/wasmJsMain/kotlin/org/meshtastic/core/ble/KablePlatformSetup.wasmJs.kt` (modified, +2/-1)
-```diff
-@@ -28,7 +28,8 @@ internal actual fun createPeripheral(address: String, builderAction: PeripheralB
-     WebBluetoothGrants.find(address)
-         ?: error("No Web Bluetooth grant for ${address.anonymize()}; pick the device again")
- 
--internal actual fun Peripheral.negotiatedMaxWriteLength(): Int? = null
-+// Web Bluetooth exposes no MTU and Kable answers a constant 20; null keeps callers on their own fallbacks.
-+internal actual fun Peripheral.negotiatedMaxWriteLength(atConnect: Int?): Int? = null
- 
- // close() is terminal and only a new grant can replace the peripheral, so the grant keeps it open; disconnect() has
- // already dropped the GATT link.
-```
-
----
-
-### Incident Patch 3: `77c6058c` (2026-11-24)
-**Commit Message**: fix(takserver): dedupe mesh CoT on the wire payload (#8240)
-
-**File**: `core/takserver/src/commonMain/kotlin/org/meshtastic/core/takserver/CotDeliveryDedup.kt` (modified, +9/-8)
-```diff
-@@ -26,8 +26,9 @@ import kotlin.time.Instant
-  *
-  * The mesh can hand the bridge the same logical CoT more than once — a packet relayed over several LoRa paths, or a
-  * sender that retransmits — which makes ATAK show duplicate chat / TAK-Talk messages. This is a small TTL cache keyed
-- * by the exact, already-normalized CoT XML: an identical event seen within [ttl] is dropped, while genuine updates (a
-- * PLI with a new position, a moved marker, …) differ in content and pass through untouched.
-+ * by the packet's wire payload: an identical payload seen within [ttl] is dropped, while genuine updates (a PLI with a
-+ * new position, a moved marker, …) differ in content and pass through untouched. The key is the wire bytes, not the
-+ * decoded XML, because decoding stamps `stale` (and `time`/`start` when the sender sent none) from the local clock.
-  *
-  * Scope: this only dedupes what the *bridge* injects. It cannot see copies the TAK client also receives over another
-  * transport (e.g. Wi-Fi network SA); for those the client dedupes by `uid`, which is why the SDK preserves the original
-@@ -41,19 +42,19 @@ internal class CotDeliveryDedup(
-     private val maxEntries: Int = DEFAULT_MAX_ENTRIES,
-     private val now: () -> Instant = Clock.System::now,
- ) {
--    // normalized XML -> last-seen time. Insertion-ordered: entries are re-inserted on each
-+    // key -> last-seen time. Insertion-ordered: entries are re-inserted on each
-     // sighting so the iteration order is oldest-first, which makes [evictExpired] cheap.
-     private val seen = LinkedHashMap<String, Instant>()
- 
-     /**
--     * @return true if [normalizedXml] should be delivered (it is new, or its previous copy has aged past [ttl]); false
--     *   if it is a duplicate already delivered within [ttl] (drop it).
-+     * @return true if [key] should be delivered (it is new, or its previous copy has aged past [ttl]); false if it is a
-+     *   duplicate already delivered within [ttl] (drop it).
-      */
--    fun admit(normalizedXml: String): Boolean {
-+    fun admit(key: String): Boolean {
-         val t = now()
-         evictExpired(t)
--        if (seen.containsKey(normalizedXml)) return false // survived eviction => still within ttl
--        seen[normalizedXml] = t
-+        if (seen.containsKey(key)) return false // survived eviction => still within ttl
-+        seen[key] = t
-         while (seen.size > maxEntries) seen.remove(seen.keys.first())
-         return true
-     }
-```
-
-**File**: `core/takserver/src/commonMain/kotlin/org/meshtastic/core/takserver/TAKMeshIntegration.kt` (modified, +6/-7)
-```diff
-@@ -398,6 +398,12 @@ class TAKMeshIntegration(
-     }
- 
-     private fun handleV2Packet(wirePayload: ByteArray) {
-+        // Drop a payload the mesh delivered more than once (multi-path relay or retransmit) so ATAK doesn't surface
-+        // doubled chat / TAK-Talk messages; see CotDeliveryDedup for why the key is the wire bytes.
-+        if (!deliveryDedup.admit(wirePayload.toHexString())) {
-+            Logger.d { "Dropped duplicate CoT from mesh (already delivered within dedup window)" }
-+            return
-+        }
-         try {
-             // Decompress to CoT XML via the SDK's CotXmlBuilder, which handles
-             // ALL typed payloads (DrawnShape, Marker, Route, etc.) and preserves
-@@ -409,13 +415,6 @@ class TAKMeshIntegration(
-             // and collapse inter-tag whitespace so ATAK's streaming parser sees
-             // bare <event>...</event> on a single line. Centralized in the SDK.
-             val xml = CotSanitizer.normalizeCotXml(rawXml)
--            // Drop exact duplicates the mesh delivered more than once (multi-path relay or
--            // retransmit) so ATAK doesn't surface doubled chat / TAK-Talk messages. Genuine
--            // updates (new PLI position, moved marker, …) differ in content and pass through.
--            if (!deliveryDedup.admit(xml)) {
--                Logger.d { "Dropped duplicate CoT from mesh (already delivered within dedup window)" }
--                return
--            }
-             // Logger.d { "RAW CoT IN (mesh): $xml" }
-             // Routes: ATAK ignores b-m-r CoT events over TCP streaming.
-             // Convert to a KML data package and save it to Downloads for import into ATAK.
-```
-
-**File**: `core/takserver/src/commonTest/kotlin/org/meshtastic/core/takserver/TAKMeshIntegrationTest.kt` (modified, +31/-0)
-```diff
-@@ -362,11 +362,42 @@ class TAKMeshIntegrationTest {
-         }
-     }
- 
-+    // ── Inbound mesh → TAK client (V2) ──────────────────────────────────────
-+
-+    @Test
-+    fun `the same V2 payload delivered twice reaches TAK clients once`() = runTest(UnconfinedTestDispatcher()) {
-+        val h = TestHarness()
-+        h.integration.start(backgroundScope)
-+        val payload = v2PliPayload("alpha-uid")
-+
-+        h.serviceRepository.emitMeshPacket(createV2MeshPacket(payload))
-+        h.serviceRepository.emitMeshPacket(createV2MeshPacket(payload))
-+        h.serviceRepository.emitMeshPacket(createV2MeshPacket(v2PliPayload("bravo-uid")))
-+
-+        val uids = h.serverManager.rawBroadcasts.map { Regex("""uid="([^"]+)"""").find(it)?.groupValues?.get(1) }
-+        assertEquals(listOf("alpha-uid", "bravo-uid"), uids)
-+    }
-+
-     // ── Helpers ───────────────────────────────────────────────────────────────
- 
-     private fun createPli(uid: String) =
-         CoTMessage.pli(uid = uid, callsign = "TEST", latitude = 33.0, longitude = -84.0)
- 
-+    private fun v2PliPayload(uid: String): ByteArray =
-+        assertNotNull(TakSdkCompressor.compressCoT(createPli(uid).toXml(), MAX_TAK_WIRE_PAYLOAD_BYTES).wirePayload)
-+
-+    private fun createV2MeshPacket(wirePayload: ByteArray): MeshPacket = MeshPacket.Builder()
-+        .also { wb ->
-+            wb.decoded =
-+                Data.Builder()
-+                    .also { wb ->
-+                        wb.portnum = PortNum.ATAK_PLUGIN_V2
-+                        wb.payload = wirePayload.toByteString()
-+                    }
-+                    .build()
-+        }
-+        .build()
-+
-     private fun createV1PliMeshPacket(isCompressed: Boolean = false): MeshPacket {
-         val takPacket =
-             TAKPacket.Builder()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #8240** (2026-11-24): fix(takserver): dedupe mesh CoT on the wire payload (@jamesarich)
-- **PR #8239** (2026-11-24): fix(ble): adopt Kable 0.46 GATT cache refresh and desktop MTU (@jamesarich)
-- **PR #8238** (2026-11-24): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
-- **PR #8237** (2026-11-24): chore: Scheduled updates (Firmware, Hardware, Translations) (@jamesarich)
-- **PR #8236** (2026-11-24): fix(data): amortize node index eviction with a low-water mark (@jamesarich)
-- **PR #8235** (2026-11-23): fix(connections): show no node for a connected radio until its own node arrives (@jamesarich)
+- **PR #8316** (2026-11-29): test(settings): use in-repo fakes for the config and service repositories (@jamesarich)
+- **PR #8314** (2026-11-29): fix(service): blink the send light for every outbound packet (@jamesarich)
+- **PR #8313** (2026-11-29): refactor: drop the config handler, session status and TXT byte copies (@jamesarich)
+- **PR #8312** (2026-11-29): refactor(display): use the SDK display image in the mirror (@jamesarich)
+- **PR #8311** (2026-11-29): test(settings): split RadioConfigViewModelTest by concern (@jamesarich)
+- **PR #8310** (2026-11-29): chore: Scheduled updates (Graphs, Baseline Profile) (@jamesarich)
 
 ---
 
@@ -2064,25 +2140,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. channels): keep existing channels in Add and report failed imports
+## X. service): blink the send light for every outbound packet
 
 **RULE**:
-When implementing operations in `.skills/compose-ui/strings-index.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshtastic/Meshtastic-Android. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c86f755b`: channels): keep existing channels in Add and report failed imports. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3909be99`: service): blink the send light for every outbound packet. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `.skills/compose-ui/strings-index.txt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/data/src/commonMain/kotlin/org/meshtastic/core/data/manager/RadioSessionProjection.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-channel_import_name_conflict
-channel_import_removes_existing
-channel_import_waiting_for_radio
-channel_slots_uncheck_new
-channel_update_failed
+        if (radioInterfaceService.isSessionActive(session)) radioInterfaceService.reportSendActivity()
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2092,7 +2164,7 @@ channel_update_failed
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c86f755b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3909be99` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14495,3 +14495,7 @@ Every entry in this ledger must capture:
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `15cac6cb` | Multi-dimensional audit evidence | 2026-11-29T23:57:25.831Z |
 | `learn-dom-d-07c185e1` | `project://simonschubert-linuxcommandlibrary` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/simonschubert-linuxcommandlibrary-learnings.md` | 2026-11-29T23:58:04.748Z |
 | `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T00:08:23.073Z |
+| `learn-huggingface-ai-sage-gigaam-v4` | `https://huggingface.co/ai-sage/GigaAM-v4` | `hf-ai-sage` | Multi-dimensional audit evidence | 2026-11-30T00:18:16.590Z |
+| `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-11-30T00:18:19.155Z |
+| `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `3909be99` | Multi-dimensional audit evidence | 2026-11-30T00:18:27.448Z |
+| `learn-dom-d-ce27dbb4` | `project://hf-ai-sage-gigaam-v4` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | 2026-11-30T00:19:08.130Z |

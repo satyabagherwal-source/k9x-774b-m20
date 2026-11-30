@@ -325,8 +325,8 @@
     "sourceUrl": "https://huggingface.co/Contrastive-LM/CLM-v0.1-8B",
     "sourceVersion": "hf-contrastive-lm-clm-v0.1-8b",
     "license": "Open-Source",
-    "contentHash": "e52c0f2cb3a91f41313abf3c4f945937c3d19866056d51164d9c2993a587dad8",
-    "lastHarvestedAt": "2026-11-26T12:01:54.331Z",
+    "contentHash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
+    "lastHarvestedAt": "2026-11-30T00:18:19.155Z",
     "learningId": "learn-huggingface-contrastive-lm-clm-v0-1-8b"
   },
   "hf-nvidia-nemotron-3-diarization": {
@@ -7813,10 +7813,10 @@
     "repository": "meshtastic/Meshtastic-Android",
     "platform": "github",
     "sourceUrl": "https://github.com/meshtastic/Meshtastic-Android",
-    "sourceVersion": "33098634",
+    "sourceVersion": "3909be99",
     "license": "GPL-3.0",
-    "contentHash": "84d38badf78d2edacc64b449db5dcdccfd71a380799d61d82f740d5373bb0e39",
-    "lastHarvestedAt": "2026-11-27T12:41:37.601Z",
+    "contentHash": "4a337dd5b91366869a8dd0de9c5743b51253ef4e21db000ed0ada4e826ea77dc",
+    "lastHarvestedAt": "2026-11-30T00:18:27.448Z",
     "learningId": "learn-github-meshtastic-meshtastic-android"
   },
   "astral-sh-uv": {
@@ -13678,5 +13678,15 @@
     "contentHash": "ee8222cdbadc73d0bac551c538403f585fee5ea6554b87d7b2069af8942a8b22",
     "lastHarvestedAt": "2026-11-29T22:50:38.100Z",
     "learningId": "learn-huggingface-atomicchat-ternary-bonsai-2-5-27b-uncensored-gguf"
+  },
+  "hf-ai-sage-gigaam-v4": {
+    "repository": "ai-sage/GigaAM-v4",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/ai-sage/GigaAM-v4",
+    "sourceVersion": "hf-ai-sage-gigaam-v4",
+    "license": "Open-Source",
+    "contentHash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
+    "lastHarvestedAt": "2026-11-30T00:18:16.590Z",
+    "learningId": "learn-huggingface-ai-sage-gigaam-v4"
   }
 }

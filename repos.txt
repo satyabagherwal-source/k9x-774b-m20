@@ -5498,3 +5498,7 @@ https://github.com/gitroomhq/postiz-app
 # --- Automatically Discovered by AI Scout Engine [2026-11-29T22:50:31.419Z] ---
 # [HUGGINGFACE-AI-MODELS] AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF (4420 score) - Verified Hugging Face Model: AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF (
 https://huggingface.co/AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF
+
+# --- Automatically Discovered by AI Scout Engine [2026-11-30T00:18:09.599Z] ---
+# [HUGGINGFACE-AI-MODELS] ai-sage/GigaAM-v4 (2910 score) - Verified Hugging Face Model: ai-sage/GigaAM-v4 (91 likes, 3352 downloads)
+https://huggingface.co/ai-sage/GigaAM-v4

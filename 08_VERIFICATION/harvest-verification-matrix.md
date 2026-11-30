@@ -14462,3 +14462,7 @@
 | `CYCLE-20261129-151D` | `2026-11-29T23:57:25.825Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11299` | Yes (`bb534371...`) |
 | `CYCLE-2026-11-29-PROJ-EVOLVE` | `2026-11-29T23:58:04.748Z` | `simonschubert-linuxcommandlibrary` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-07C185E1` [Domain D] | Yes (`5cfe0805...`) |
 | `CYCLE-20261130-F862` | `2026-11-30T00:08:23.066Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`c48e7b6b...`) |
+| `CYCLE-20261130-RY4P` | `2026-11-30T00:18:16.585Z` | `ai-sage/GigaAM-v4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md` | Yes (`18fd9bbe...`) |
+| `CYCLE-20261130-S03Y` | `2026-11-30T00:18:19.150Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`928bc9b1...`) |
+| `CYCLE-20261130-S6IA` | `2026-11-30T00:18:27.442Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11300` | Yes (`4a337dd5...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T00:19:08.130Z` | `hf-ai-sage-gigaam-v4` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CE27DBB4` [Domain D] | Yes (`ae1f9d85...`) |

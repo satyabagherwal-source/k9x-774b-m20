@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T00:08:37.923Z",
-  "total_records": 2984,
+  "last_updated": "2026-11-30T00:19:10.680Z",
+  "total_records": 2987,
   "domains": {
     "A": {
       "total": 29,
@@ -79,7 +79,7 @@
       ]
     },
     "D": {
-      "total": 1082,
+      "total": 1085,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1162,7 +1162,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-atomicchat-ternary-bonsai-2-5-27b-uncensored-",
         "DOM-D-E4FA6356",
         "DOM-D-31AEEC28",
-        "DOM-D-07C185E1"
+        "DOM-D-07C185E1",
+        "domain_intelligence-research-knowledge-intelligence-ai-sage-gigaam-v4-core-invariants",
+        "DOM-D-CE27DBB4",
+        "domain_intelligence-research-knowledge-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invariants"
       ]
     },
     "E": {
@@ -30225,8 +30228,8 @@
       "title": "Research & Knowledge Intelligence: Contrastive-LM/CLM-v0.1-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-research-knowledge-intelligence-contrastive-lm-clm.md",
       "repository": "Contrastive-LM/CLM-v0.1-8B",
-      "content_hash": "d4cda33bfd50cd23621516330d1a65a4c0631d43148af0679170c5e15859ce27",
-      "created_at": "2026-11-26T12:01:54.659Z"
+      "content_hash": "4426b7a6c0fd5a10a5ba9ec4761f9e2166dc30243757e9800817d8531ad2c7b5",
+      "created_at": "2026-11-30T00:18:19.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-contrastive-lm-clm-v0-1-8b-learnings-core-inv",
@@ -30234,8 +30237,8 @@
       "title": "Research & Knowledge Intelligence: hf-contrastive-lm-clm-v0.1-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-contrastive-lm-clm-v0-1-8b-learnings-research-knowledge-intelligence-hf-contr.md",
       "repository": "hf-contrastive-lm-clm-v0.1-8b-learnings",
-      "content_hash": "1542cf29e705447133d0d4c6978ebc81be57db2d436bdd9c7a32575f2b3c6ee9",
-      "created_at": "2026-11-26T12:02:06.301Z"
+      "content_hash": "98da5bbb0efff42529cb6c69050adddcd6b2aee300fea3d1558f81119b55414a",
+      "created_at": "2026-11-30T00:19:09.350Z"
     },
     "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matrixorigin-matrixone-core-invariants",
@@ -34318,8 +34321,8 @@
       "title": "Quality & Verification Intelligence: meshtastic/Meshtastic-Android Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-quality-verification-intelligence-meshtastic-mesht.md",
       "repository": "meshtastic/Meshtastic-Android",
-      "content_hash": "34583f029adaadc2ca5092a4d88bfb8e0c3ebe23f4a94bf8cb62a6a3d5352832",
-      "created_at": "2026-11-25T03:50:53.832Z"
+      "content_hash": "4fb0e846cb269b4f55e5656bda84a3ef43bf58a5ad9c0b139a67989a59530943",
+      "created_at": "2026-11-30T00:18:28.184Z"
     },
     "DOM-H-D41DA63C": {
       "record_id": "DOM-H-D41DA63C",
@@ -34369,8 +34372,8 @@
       "title": "Quality & Verification Intelligence: meshtastic-meshtastic-android-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-meshtastic-meshtastic-android-learnings-quality-verification-intelligence-meshta.md",
       "repository": "meshtastic-meshtastic-android-learnings",
-      "content_hash": "08c25df70d8e37819aabeee111d0332b93202ebf6b1a24252d1ef4ac518ce148",
-      "created_at": "2026-11-25T03:50:59.816Z"
+      "content_hash": "f4c7d516230bcc833c508483235e8171c455c4601c25aca8abf5c49a61a9cc88",
+      "created_at": "2026-11-30T00:19:10.680Z"
     },
     "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-dealignai-deepseek-v4-1-flash-uncensored-fp8-cor",
@@ -50967,6 +50970,66 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-11-29T23:58:04.712Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ai-sage-gigaam-v4-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ai-sage-gigaam-v4-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: ai-sage/GigaAM-v4 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-research-knowledge-intelligence-ai-sage-gigaam-v4-core-inva.md",
+      "repository": "ai-sage/GigaAM-v4",
+      "content_hash": "5616ed3847644e738078393672067ca15062806fa8b9e4d37de60d63b3e7ed46",
+      "created_at": "2026-11-30T00:18:16.942Z"
+    },
+    "DOM-D-CE27DBB4": {
+      "record_id": "DOM-D-CE27DBB4",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): ai-sage/GigaAM-v4",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/ai-sage/GigaAM-v4](https://huggingface.co/ai-sage/GigaAM-v4))  \n> **Source Version**: `hf-ai-sage-g`  \n> **License**: Open-Source  \n> **Synthesized By**: ze",
+      "content_hash": "ae1f9d856c6c47122afeec7397ce8123cfaaa18e039b15531b6063890b3026e7",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md`  \n> **Source**: huggingface ([https://huggingface -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ai-sage-gigaam-v4-learnings.md`  \n> **Source**: huggingface ([https://huggingface",
+      "provenance": {
+        "source_uri": "project://hf-ai-sage-gigaam-v4/hf-ai-sage-gigaam-v4-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T00:18:31.444Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ai-sage-gigaam-v4)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ai-sage-gigaam-v4"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T00:19:08.078Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ai-sage-gigaam-v4-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ai-sage-gigaam-v4-learnings-research-knowledge-intelligence-hf-ai-sage-gigaam.md",
+      "repository": "hf-ai-sage-gigaam-v4-learnings",
+      "content_hash": "d929357ba3dfa18d367b080fbb42cda30133d8774b8187f8f7faf046652db185",
+      "created_at": "2026-11-30T00:19:08.615Z"
     }
   }
 }

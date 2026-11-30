@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T00:08:23.085Z",
+  "last_updated": "2026-11-30T00:18:27.459Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -380,14 +380,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-contrastive-lm-clm-v0-1-8b",
-      "content_hash": "e52c0f2cb3a91f41313abf3c4f945937c3d19866056d51164d9c2993a587dad8",
-      "verified_at": "2026-11-26T12:01:54.348Z",
+      "content_hash": "928bc9b13aae7530fa0a8cae57f3305ddc589ade83a837fdd621ef00facd3a5e",
+      "verified_at": "2026-11-30T00:18:19.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T12:01:54.348Z"
+      "last_updated": "2026-11-30T00:18:19.165Z"
     },
     "nvidia/Nemotron-3-Diarization": {
       "repository": "nvidia/Nemotron-3-Diarization",
@@ -11751,14 +11751,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshtastic-meshtastic-android",
-      "content_hash": "84d38badf78d2edacc64b449db5dcdccfd71a380799d61d82f740d5373bb0e39",
-      "verified_at": "2026-11-27T12:41:37.613Z",
+      "content_hash": "4a337dd5b91366869a8dd0de9c5743b51253ef4e21db000ed0ada4e826ea77dc",
+      "verified_at": "2026-11-30T00:18:27.458Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T12:41:37.613Z"
+      "last_updated": "2026-11-30T00:18:27.458Z"
     },
     "astral-sh/uv": {
       "repository": "astral-sh/uv",
@@ -20684,6 +20684,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-29T22:50:38.109Z"
+    },
+    "ai-sage/GigaAM-v4": {
+      "repository": "ai-sage/GigaAM-v4",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-ai-sage-gigaam-v4",
+      "content_hash": "18fd9bbe397fea357d48c8207f24b14cbf466c84a10185953421eff475e8a517",
+      "verified_at": "2026-11-30T00:18:16.601Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-30T00:18:16.601Z"
     }
   },
   "repos": {
