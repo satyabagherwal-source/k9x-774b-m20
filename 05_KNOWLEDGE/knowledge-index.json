@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T02:35:25.158Z",
+  "last_updated": "2026-11-30T02:45:40.157Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cde92707ecf6a23899b58794b004bc874d9f0814854e3bf3b9d77a86fd2d3da",
+      "content_hash": "269e3f20b8270ffd8b7c6347d52d12ddf66dd5227d6ab2c41e8a94096ec4173f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T10:04:31.848Z"
+      "persisted_at": "2026-11-30T02:45:39.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "183687ec49a372e04ab2b0c3042279778eb19e689c164dbfc298199c1122f633",
+      "content_hash": "d1ffde6dc781fa5bdf9c23be4e7b904661492ad6d9ab89f7657597d236112140",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T10:04:32.034Z"
+      "persisted_at": "2026-11-30T02:45:40.157Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ebcb8824306615c09985ef5c61eae3e6c7b83150c502b66ccb5b8db7bdcd4661",
+      "content_hash": "22e05507cb6e499c04322db81adf8a62fa5dc3a071ea0d49d8e3dfe0075d911c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:35:25.158Z"
+      "persisted_at": "2026-11-30T02:45:38.068Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -279441,9 +279441,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "7de692ff9162381e713c1e7c977c38b589f558cfe4428318b41689440d7e4d87",
+      "content_hash": "a54b882c64e52d5969a157c36d6245b7e3736134336f2d8cf0705b03d9ac3d25",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T02:35:24.943Z"
+      "persisted_at": "2026-11-30T02:45:37.757Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -288448,7 +288448,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "489601bcfb90c0d9cc23d0f0f4ad2ea48ae0ad39e99a5e9b91462af3ccd63eda",
+      "content_hash": "67b81d5ef013403c0c604e5898cd24b879dfd75e19107216c210430340086a4a",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md",
       "promoted_rules": [],
@@ -288457,7 +288457,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:57:09.006Z",
+      "verified_at": "2026-11-30T02:45:24.071Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288474,9 +288474,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "repository": "XingChen-AGI/TeleOCR",
       "source_version": "hf-xingchen-agi-teleocr",
-      "content_hash": "186010cb659f5f66e22b18773d18e55c777ef49d8cd282f3262113649653598b",
+      "content_hash": "2f05ef102ebab95ebb8aaa0d6d0f894b554d8ddbada8d67c7d6b349b777c76a7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:57:09.555Z"
+      "persisted_at": "2026-11-30T02:45:24.822Z"
     },
     "rule-9085": {
       "learning_id": "rule-9085",
@@ -288564,9 +288564,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "repository": "hf-xingchen-agi-teleocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "45fe90dfda5e89e1d9a35a0e4fc9deef4e7d2fbd486b6a68442cbf281a7b63a2",
+      "content_hash": "df3b4ac323c8f1112c6cb7ea4e45806c0d9027cb64851df0c17c26e7cf245a02",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:57:31.989Z"
+      "persisted_at": "2026-11-30T02:45:36.347Z"
     },
     "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity": {
       "item_id": "candidate_directive-cli-clean-up-full-uninstall-and-verify-installer-release-identity",
@@ -302878,9 +302878,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "1ff2df7dbd311a75a8d2008aa50169d0fae46e1ee823f64217bcb6b9be9457e8",
+      "content_hash": "6ecf702eae5728c0cbde7de27b41c674b0a3203e243c896956da7b19709c58fd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T10:04:31.642Z"
+      "persisted_at": "2026-11-30T02:45:39.561Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -364796,13 +364796,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-A0JJ-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1H5T-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "acee2968a96c906844893aa36362442c83af89cd66bbc90e9e3b7855025e72ae",
+      "content_hash": "01d7360b4179a1241f981986a841f4a76f0daf0ee1fcaf7b0b183c17616a8a7d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T10:04:31.423Z"
+      "persisted_at": "2026-11-30T02:45:39.234Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -376956,13 +376956,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-OAZT-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-1FRI-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e2b186d057ae7a1ad7ebf4e70ef0cf2250c00c1ac7901e325f6a4c3fb496f0c8",
+      "content_hash": "b9cbb37daf725648ac45a38773aefd3ee50e3d73b2821f229396f6f759031aeb",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T02:35:24.713Z"
+      "persisted_at": "2026-11-30T02:45:37.423Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",

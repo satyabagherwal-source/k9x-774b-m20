@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T02:35:24.943Z",
+  "last_updated": "2026-11-30T02:45:39.561Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -27977,8 +27977,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "7de692ff9162381e713c1e7c977c38b589f558cfe4428318b41689440d7e4d87",
-      "created_at": "2026-11-30T02:35:24.943Z"
+      "content_hash": "a54b882c64e52d5969a157c36d6245b7e3736134336f2d8cf0705b03d9ac3d25",
+      "created_at": "2026-11-30T02:45:37.757Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -30161,8 +30161,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "186010cb659f5f66e22b18773d18e55c777ef49d8cd282f3262113649653598b",
-      "created_at": "2026-11-29T23:57:09.555Z"
+      "content_hash": "2f05ef102ebab95ebb8aaa0d6d0f894b554d8ddbada8d67c7d6b349b777c76a7",
+      "created_at": "2026-11-30T02:45:24.822Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -30170,8 +30170,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "45fe90dfda5e89e1d9a35a0e4fc9deef4e7d2fbd486b6a68442cbf281a7b63a2",
-      "created_at": "2026-11-29T23:57:31.989Z"
+      "content_hash": "df3b4ac323c8f1112c6cb7ea4e45806c0d9027cb64851df0c17c26e7cf245a02",
+      "created_at": "2026-11-30T02:45:36.347Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -34120,8 +34120,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "1ff2df7dbd311a75a8d2008aa50169d0fae46e1ee823f64217bcb6b9be9457e8",
-      "created_at": "2026-11-29T10:04:31.642Z"
+      "content_hash": "6ecf702eae5728c0cbde7de27b41c674b0a3203e243c896956da7b19709c58fd",
+      "created_at": "2026-11-30T02:45:39.561Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

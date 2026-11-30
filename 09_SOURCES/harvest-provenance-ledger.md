@@ -14534,3 +14534,4 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4bae172e` | Multi-dimensional audit evidence | 2026-11-30T02:26:17.647Z |
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T02:35:11.152Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `3532ac94` | Multi-dimensional audit evidence | 2026-11-30T02:35:18.660Z |
+| `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-11-30T02:45:24.462Z |

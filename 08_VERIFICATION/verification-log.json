@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-XZVJ",
-    "timestamp": "2026-11-28T03:35:35.647Z",
-    "repository": "tursodatabase/turso",
-    "learningId": "learn-github-tursodatabase-turso",
-    "contentHash": "d81ddb59b2390cff398374f60b333d5ad36d309625c1083341fb7b562c0312c3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-9VE9",
     "timestamp": "2026-11-28T03:44:49.713Z",
     "repository": "graphprotocol/graph-node",
@@ -7492,6 +7477,21 @@
     "contentHash": "e22f9262530d084a4fc0fab1cfffbc888f131b050c53fbeee27c58525081fa77",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-15RC",
+    "timestamp": "2026-11-30T02:45:24.456Z",
+    "repository": "XingChen-AGI/TeleOCR",
+    "learningId": "learn-huggingface-xingchen-agi-teleocr",
+    "contentHash": "67b81d5ef013403c0c604e5898cd24b879dfd75e19107216c210430340086a4a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

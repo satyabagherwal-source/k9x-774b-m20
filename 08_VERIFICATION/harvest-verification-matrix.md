@@ -14501,3 +14501,4 @@
 | `CYCLE-20261130-CKVE` | `2026-11-30T02:26:17.642Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11316` | Yes (`ebc3e010...`) |
 | `CYCLE-20261130-O0J0` | `2026-11-30T02:35:11.148Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`57f401b8...`) |
 | `CYCLE-20261130-O6BJ` | `2026-11-30T02:35:18.655Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11317` | Yes (`e22f9262...`) |
+| `CYCLE-20261130-15RC` | `2026-11-30T02:45:24.456Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`67b81d5e...`) |
