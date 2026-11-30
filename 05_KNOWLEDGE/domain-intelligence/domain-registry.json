@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T02:45:39.561Z",
+  "last_updated": "2026-11-30T02:54:58.063Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -9201,8 +9201,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "5159b366d04d5e1131cde1071eb40b4f336dd49d6555c0db23021779876df97d",
-      "created_at": "2026-11-29T06:22:42.914Z"
+      "content_hash": "0cd7fa0012e9c98b47fe3c2f5dfd80c86a27f882aeff3244e2c9f2aebff3009c",
+      "created_at": "2026-11-30T02:54:51.938Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -10356,8 +10356,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "338799a718a80b459a66fd0f6ec56b61ee48bd1cdd597a30d8e57ddc6b0e7bc6",
-      "created_at": "2026-11-29T21:16:39.886Z"
+      "content_hash": "84829d3e220ead0fb264a3e04447533a0c713c82e0fe55b7c28c3cf88d1fba4c",
+      "created_at": "2026-11-30T02:54:48.909Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -11109,8 +11109,8 @@
       "title": "Technical Construction Intelligence: karakeep-app/karakeep Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-technical-construction-intelligence-karakeep-app-karakeep-.md",
       "repository": "karakeep-app/karakeep",
-      "content_hash": "a73c31fed2bc060a111d33ac1a0c79aa2bb1492e3e1dc1e3f379ebde7666e825",
-      "created_at": "2026-11-28T23:38:13.409Z"
+      "content_hash": "20b7299238b47acc56ddefabca19022dd67648a812de8fc48e90ec45fe0475b5",
+      "created_at": "2026-11-30T02:54:43.982Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-7",
@@ -11127,8 +11127,8 @@
       "title": "Technical Construction Intelligence: karakeep-app-karakeep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karakeep-app-karakeep-learnings-technical-construction-intelligence-karakeep-app.md",
       "repository": "karakeep-app-karakeep-learnings",
-      "content_hash": "5db877a638e352fbb263dbf9f857228ac713d5b12d3935d05fb2439598dc0c09",
-      "created_at": "2026-11-28T23:38:26.360Z"
+      "content_hash": "e003bb621a05ce701b379a104898aab11cad7b685d9c770736d01c5771d19df0",
+      "created_at": "2026-11-30T02:54:56.647Z"
     },
     "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-cloudflare-clef-core-invariants",
@@ -13038,8 +13038,8 @@
       "title": "Content & Information Intelligence: pingcap/tidb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-content-information-intelligence-pingcap-tidb-core-invariants.md",
       "repository": "pingcap/tidb",
-      "content_hash": "a8efb0da3861216d4cf7876c4339035c58ba19f213ab709ff1056a0ac7bf66bf",
-      "created_at": "2026-11-26T09:22:09.797Z"
+      "content_hash": "83bfbc4a576b0425d71a8f304818762186a8efef76b675a4f56b8cd9e7f70f3a",
+      "created_at": "2026-11-30T02:54:46.656Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-core-invariants",
@@ -13107,8 +13107,8 @@
       "title": "Content & Information Intelligence: pingcap-tidb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pingcap-tidb-learnings-content-information-intelligence-pingcap-tidb-learnings-c.md",
       "repository": "pingcap-tidb-learnings",
-      "content_hash": "fe8039c4b13623503b3ff862f39d9aa2f0738f147aac9e98bdad444cb64d45f0",
-      "created_at": "2026-11-26T09:22:15.345Z"
+      "content_hash": "50d09c3ada638c59d77e37f50b262d0bb39de15b39a119b90db01929ec93f9e9",
+      "created_at": "2026-11-30T02:54:58.063Z"
     },
     "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dathere-qsv-learnings-core-invariants",
@@ -32023,8 +32023,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-research-knowledge-intelligence-qwen-qwen-image-2-1-core-.md",
       "repository": "Qwen/Qwen-Image-2.1",
-      "content_hash": "4082cd1928886550248724af0482bb2606e6f2b67702e0886e6b09ee46dab42b",
-      "created_at": "2026-11-30T00:08:23.398Z"
+      "content_hash": "4c7cfb4552ed70e90ed15b57bf5c043bd02a14b76949e68045fea8470e7a45c8",
+      "created_at": "2026-11-30T02:54:37.212Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants",
@@ -32032,8 +32032,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-qwen-qwen-im.md",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
-      "content_hash": "d566eeb31e3eb202ac0c29207f411ae920f0e2ec935bb91e4b490239cd8d4353",
-      "created_at": "2026-11-30T00:08:34.935Z"
+      "content_hash": "6de684c46e41aa1f0eb80a0ed87c9fcb5eab5a724f7a05ad377bcf01655ec421",
+      "created_at": "2026-11-30T02:54:55.483Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants",

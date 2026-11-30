@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "3274d1e6",
+  "source_version": "d7eecf44",
   "license": "MIT",
-  "timestamp": "2026-11-29T06:22:42.620Z",
+  "timestamp": "2026-11-30T02:54:51.684Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `3274d1e6`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T06:22:42.620Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `d7eecf44`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T02:54:51.684Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `3274d1e6`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `d7eecf44`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:22:41.165Z  
+> **Harvest Timestamp**: 2026-11-30T02:54:49.981Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25393 stars
+- **Stars / Engagement**: 25402 stars
 
 ---
 
@@ -1443,14 +1443,14 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12677** (2026-11-29): **postgres: report a NOT NULL domain in pg_type.typnotnull**
-  *Symptoms*: `pg_type` gave `typnotnull` 0 for every domain. A domain made with `CREATE DOMAIN d AS int NOT NULL` showed as nullable, where PostgreSQL has `typnotnull` true. `pg_dump` reads `typnotnull` to write `NOT NULL` in the `CREATE DOMAIN` statement, and `information_schema.columns` reads it to find that a column of the domain is not nullable.  Now `typnotnull` is true for a domain that is `NOT NULL`. The domain already keeps the flag in its type definition (`not_null`). The row builder for `pg_type` did not read it.  The new catalog test checks `typnotnull` for a plain domain and a `NOT NULL` domain. It fails without the change. It also passes on PostgreSQL 18.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-  **Post-Mortem & Fix Analysis**:
-  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  A maintainer asked Autofixer to review this pull request. The review of `4a0aa018c2b6` is [here](https://github.com/tursodatabase/turso/pull/12677#pullrequestreview-6101333039).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer reviews every new commit pushed to this pull request, up to 3 reviews each time the `autofixer: review-requested` label is added. It then removes the label; adding the label again asks for more.</sub>  <!-- autofixer:ratings:eyJ2ZXJzaW9uIjoxLCJoZWFkU2hhIjoiNGEwYWEwMThjMmI2M2RhODdlNzQ1YTk1M2Q2NTE0OTFmMWE0OTZkMSIsImltcGFjdCI6eyJjYXRlZ29yeSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsInJlYWNoIjoiZWRnZS1jYXNlIn0sInJpc2siOnsibGV2ZWwiOiJsb3ciLCJhcmVhcyI6W3siYXJlYSI6IlBvc3RncmVTUUwgY29tcGF0aWJpbGl0eSIsImRvbmUiOjQsIm9wZW4iOjB9XX0sImNvbmZpZGVuY2UiOnsibGV2ZWwiOiJoaWdoIiwiYmVoYXZpb3VyQ2hhbmdlIjp0cnVlLCJoYXMiOlsiZmxpcC10ZXN0I
-  > ### Autofixer follow-ups  - Root cause: none filed. A skeptical check knocked down "A domain's NOT NULL and CHECK show up as constraints of each table using it": #11649 does not come from copying domain checks into tables. Its message 'value for domain pos violates check constraint "pos_0"' comes from emit_domain_cast_constraints, the CAST check code the fix wants to reuse, which names each inner domain (td.name) and makes the name pos_0. - Filed #12679: pg_dump fails on any database that has a domain - Filed #12680: psql \dD shows no Check for a domain, and pg_constraint lists no domain… - Not filed, over the limit of 2 issues per pull request: A column whose type is a NOT NULL domain shows attnotnull true in pg_attribute - Not filed: CREATE DOMAIN with both NULL and NOT NULL is accepted instead of rejected. Duplicate of #10824: Reproduces on main, but #10824 already reports that CREATE DOMAIN accepts conflicting NULL/NOT NULL.  Autofixer checked this one on `main` but files at most 2
+- **Issue #12698** (2026-11-30): **core/dialect: add catalog_rows module for maintaining indexes**
+  *Symptoms*: ## Summary  Extract catalog table write operations into a new `catalog_rows` module that maintains indexes automatically. This module provides a high-level API for reading and writing catalog table rows while keeping all indexes in sync, eliminating the need for manual index management in each catalog operation.  ## Changes  ### New Module: `core/dialect/catalog_rows.rs`  Introduces a comprehensive bytecode generation system for catalog table operations:  - **`OpenTable`**: Represents an open catalog table with all its indexes. Provides methods to:   - `scan()`: Iterate over all rows   - `by_rowid()`: Look up a specific row   - `insert()`: Insert a new row with automatic index updates    - **`Row`**: Represents a row during iteration, supporting:   - `delete()`: Delete the row and all its index entries   - `update()`: Update columns and maintain indexes   - `column()`: Read column values   - `rowid()`: Get the row's rowid   - `branch()`: Emit conditional bytecode  - **`RowSource` trait**: Iterator-like abstraction for row sequences with adapters:   - `filter()`: Filter rows by a predicate   - `first_or_halt()`: Get first row or halt with error   - `delete()`: Delete all matching rows   - `for_each()`: Execute bytecode for each row  - **`Operand`**: Represents literal values or register references - **`Pred`**: Represents equality predicates on columns - **`OnDuplicate`**: Controls behavior when unique index conflicts occur  ### Refactored Modules  **`postgres/frontend/descrip
 
-- **Issue #12676** (2026-11-29): **postgres/conformance: add gap tests for arrays**
-  *Symptoms*: ## What this adds  Gap tests in `postgres/conformance/pg-sqltests/gaps/arrays.sqltest` for differences between tursopg and PostgreSQL that matter for how arrays are built next. Each test has the PostgreSQL 18 answer, which I checked on a real server (`make run-one-postgres` passes), and the current tursopg answer.  | Test | PostgreSQL | tursopg | | -- | -- | -- | | `ragged-array-is-refused` | `2202E` | accepts inner arrays of different lengths and reads the length of a dimension from the first one | | `two-dimensional-array-text-input` | reads `{{1,2},{3,4}}` | refuses it (`23000`) | | `two-dimensional-array-text-output` | prints `{{1,2},{3,4}}` | prints the inner arrays as bytes | | `array-dims` | `[1:2]`, `[1:2][1:2]` | no such function | | `enum-comparison-uses-the-order-of-the-labels` | `'sad' < 'happy'` is true | compares labels | | `enum-array-sorts-by-the-order-of-the-labels` | sorts by the order of the enum | sorts by label | | `array-of-int2vector` | `{"1 2"}` | refuses it, with the SQLSTATE of a syntax error (`42601`) | | `concatenation-of-arrays-of-different-element-types` | `42883` | `{1,2,a}` | | `containment-of-arrays-of-different-element-types` | `42883` | `f` | | `equality-of-arrays-of-different-element-types` | `42883` | `0A000` |  The texts of the two-dimensional tests are joined from parts, because the test files read two braces in a row as a macro.  These tests change no code. When a gap is fixed, its test fails with "gap fixed", and the fix removes `@comp
+- **Issue #12694** (2026-11-30): **core/optimizer: ignore ORDER BY columns after a unique key**
+  *Symptoms*: Turso sorts the rows for ORDER BY a, c even when a is UNIQUE NOT NULL, like SELECT a FROM t ORDER BY a, c. Every a is unique, so c doesn't change anything and scanning it will be a waste of time. Sqlite doesn't sort in this case.  It also works when the unique index has more columns (ORDER BY p, q, c with UNIQUE(p, q)), and when the first columns are having = (WHERE p = 5 ORDER BY q, c), EXPLAIN proves it.  Local benchmarks, median time main -> this branch in ms:  | query | 10k rows | 100k rows | 1M rows | peak memory at 1M | |---|---|---|---|---| | SELECT a FROM t ORDER BY a, c | 2.43 -> 1.47 (1.7x) | 27.1 -> 14.6 (1.9x) | 351 -> 143 (2.5x) | 112 -> 20 MB | | SELECT a FROM t ORDER BY a DESC, c | 2.52 -> 1.53 (1.6x) | 26.0 -> 15.4 (1.7x) | 342 -> 150 (2.3x) | 112 -> 20 MB | | SELECT p, q FROM m ORDER BY p, q, c | 3.60 -> 2.04 (1.8x) | 45.1 -> 20.4 (2.2x) | 605 -> 215 (2.8x) | 113 -> 20 MB | | SELECT q FROM m WHERE p = 5 ORDER BY q, c | 0.052 -> 0.028 (1.9x) | 0.42 -> 0.16 (2.6x) | 8.3 -> 1.5 (5.4x) | 22 -> 12 MB | | SELECT a FROM t ORDER BY a, c LIMIT 10 | 0.681 -> 0.0093 (73x) | 6.95 -> 0.0096 (723x) | 72.2 -> 0.0095 (7615x) | 21 -> 12 MB |  Tables are t(id INTEGER PRIMARY KEY, a INTEGER NOT NULL UNIQUE, b INT, c TEXT, u INT UNIQUE) with an index on b, and m(id INTEGER PRIMARY KEY, p INTEGER NOT NULL, q INTEGER NOT NULL, c TEXT, UNIQUE(p, q)), and both have the same number of rows.
+  **Post-Mortem & Fix Analysis**:
+  > ### Autofixer review <sub>🔄 Autofixer updates this comment while the review runs.</sub>  Autofixer reviews pull requests from outside contributors on its own. The review of `11a5c8446068` is [here](https://github.com/tursodatabase/turso/pull/12694#pullrequestreview-6103924410).  ✅ **Verdict: looks good to merge.**  <sub>Automated review by Autofixer; maintainers decide what to merge. Autofixer started this review on its own, as it does for pull requests from outside contributors. Push a fix to get a re-review (up to 6 reviews in all); a pull request whose blocking findings stay unaddressed for 7 days is closed. Maintainers: add `autofixer: no-review` to stop these reviews, or `autofixer: review-requested` to review it as requested.</sub>  <!-- autofixer:contributor-review:11a5c84460682998c6edb8eafd3cdb326beaaa68 --> <!-- autofixer:contributor-review-recommends:11a5c84460682998c6edb8eafd3cdb326beaaa68 --> <!-- autofixer:contributor-review-state:eyJ2ZXJzaW9uIjoxLCJyZXZpZXdzIjpbeyJoZWFkU
+  > ### Autofixer follow-ups  - Filed #12701: GROUP BY with a repeated term sorts later ORDER BY terms in the wrong direction  <!-- autofixer:follow-up-filed:0:12701 --> <!-- autofixer:follow-ups-done -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1467,743 +1467,813 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3db392e6` (2026-11-28)
-**Commit Message**: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty
+### Incident Patch 1: `d7eecf44` (2026-11-30)
+**Commit Message**: Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit parent key' from Dhiraj Sah
 
-## Description
+## The bug
 
-turso_pg and turso_pg_server did not compile with `--cfg nightly`. With
-that cfg, `ValueBlob` is a `Vec` that uses `TursoAllocator`, and
-`Value::from_blob` takes a `ValueBlob`. The bytea code passed a
-`std::vec::Vec<u8>` to `Value::from_blob` in four places: the input of
-bytea, `byteacat` and the cast from an integer in turso_pg, and a bytea
-parameter in binary format in turso_pg_server. Stable builds did not see
-this, because `ValueBlob` is a std `Vec` there. The nightly cfg CI job
-did not check these crates.
+`PRAGMA foreign_key_list` and `pragma_foreign_key_list()` reported `''`
+in the `to` column when a foreign key named no parent column. SQLite
+reports NULL there, which means "the primary key of the parent table":
 
-- `byteacat` builds its result in a `ValueBlob`, as `Value::exec_concat`
-does for blobs.
-- The input of bytea and the cast from an integer copy their bytes into
-a `ValueBlob` with `Value::from_slice`.
-- A bytea parameter in binary format copies its bytes with
-`Value::from_slice`. If that allocation fails, the client gets an out-
-of-memory error.
-- These allocations can fail. A failed allocation makes the statement
-fail with `OutOfMemory`. It does not panic.
-- The nightly cfg CI job also checks turso_pg and turso_pg_server.
-
-## Motivation and context
-
-This bug was found in
-
-**File**: `.github/workflows/nightly-cfg.yml` (modified, +4/-3)
-```diff
-@@ -40,6 +40,7 @@ jobs:
-         env:
-           RUSTFLAGS: "--cfg nightly"
-         # The explicit toolchain bypasses the rust-toolchain.toml stable pin.
--        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
--        # allocation-failure test that only builds with --cfg nightly.
--        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
-+        # --all-targets so cfg(test) code is covered too. turso_sqlite and
-+        # turso_pg have allocation-failure tests that only build with --cfg
-+        # nightly.
-+        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
+```sql
+CREATE TABLE ic(id INTEGER PRIMARY KEY);
+CREATE TABLE p(x REFERENCES ic);
+SELECT quote("to") FROM pragma_foreign_key_list('p');
+-- sqlite3: NULL
+-- Turso:   ''
 ```
 
-**File**: `postgres/frontend/Cargo.toml` (modified, +1/-1)
+Schema introspection code checks `to` for NULL to find the parent's
+primary key, so it read `''` as a column named `''`. The issue was found
+with Django's introspection tests.
+
+The cause was in `query_pragma` in `core/translate/pragma.rs`. For such
+a key `fk.parent_columns` is empty, and `.get(idx).unwrap_or_default()`
+changed the missing name into an empty string.
+
+The existing test `pragma-foreign-key-list-mixed` has an implicit parent
+key, but it did not find the bug, because the sqltest runner prints NULL
+and `''` the same way.
+
+## The fix
+
+The pragma now emits NULL in `to` when the foreign key names no parent
+column, and the parent column name otherwise. This applies to a column
+const
+
+**File**: `core/translate/pragma.rs` (modified, +8/-7)
 ```diff
-@@ -32,7 +32,7 @@ turso_pg_parser = { workspace = true }
- turso_sqlite = { workspace = true }
- 
- [dev-dependencies]
--turso_core = { workspace = true, features = ["io_memory_yield", "test_helper"] }
-+turso_core = { workspace = true, features = ["allocation_metric", "io_memory_yield", "test_helper"] }
- 
- [lints]
- workspace = true
+@@ -1358,17 +1358,18 @@ fn query_pragma(
+                                 || fk.parent_columns.len() == fk.child_columns.len()
+                         );
+                         for (idx, child_column) in fk.child_columns.iter().enumerate() {
+-                            let parent_column = fk
+-                                .parent_columns
+-                                .get(idx)
+-                                .map(String::as_str)
+-                                .unwrap_or_default();
+-
+                             program.emit_int(id as i64, base_reg);
+                             program.emit_int(idx as i64, base_reg + 1);
+                             program.emit_string8(fk.parent_table.clone(), base_reg + 2);
+                             program.emit_string8(child_column.clone(), base_reg + 3);
+-                            program.emit_string8(parent_column.to_string(), base_reg + 4);
++                            // A foreign key that names no parent column refers to the
++                            // primary key of the parent. SQLite reports NULL in "to" for it.
++                            match fk.parent_columns.get(idx) {
++                                Some(parent_column) => {
++                                    program.emit_string8(parent_column.clone(), base_reg + 4)
++                                }
++                                None => program.emit_null(base_reg + 4, None),
++                            }
+                             program.emit_string8(
+                                 foreign_key_action_name(fk.on_update).to_string(),
+                                 base_reg + 5,
 ```
 
-**File**: `postgres/frontend/casts.rs` (modified, +1/-1)
+**File**: `docs/sql-reference/pragmas.mdx` (modified, +2/-1)
 ```diff
-@@ -328,7 +328,7 @@ fn from_bytea(value: &Value, target: IntegerType) -> Result<Value> {
+@@ -200,7 +200,8 @@ PRAGMA index_xinfo(index-name);
  
- fn to_bytea(value: &Value, source: IntegerType) -> Result<Value> {
-     match value {
--        Value::Numeric(Numeric::Integer(number)) => Ok(int_to_bytea(*number, source)),
-+        Value::Numeric(Numeric::Integer(number)) => int_to_bytea(*number, source),
-         other => Ok(other.clone()),
-     }
- }
+ Returns one row per parent key column of each foreign key constraint on a table. `id`
+ numbers the constraints, `seq` is the position of the column within that constraint, and
+-`from` and `to` are the child and parent columns. `on_update` and `on_delete` are
++`from` and `to` are the child and parent columns. `to` is NULL when the constraint names
++no parent column and so refers to the primary key of the parent. `on_update` and `on_delete` are
+ `NO ACTION` unless the constraint declares an action, and `match` is always `NONE`.
+ Constraints are reported newest declaration first, so a table-level `FOREIGN KEY` clause
+ written last has `id` 0.
 ```
 
-**File**: `postgres/frontend/pg_type/bytea.rs` (modified, +5/-2)
+**File**: `sqlite/conformance/sqlite-sqltests/pragma/foreign_key_list.sqltest` (modified, +22/-0)
 ```diff
-@@ -60,7 +60,10 @@ fn bytea_input(text: &str) -> Result<Value> {
-         Some(hex) => read_hex(hex)?,
-         None => read_escape_format(text)?,
-     };
--    Ok(Value::from_blob(bytes))
-+    // A Value::Blob holds a ValueBlob, which turso_core allocates with its own
-+    // allocator when it is built with --cfg nightly. Copy the bytes into one,
-+    // and return an error if that allocation fails.
-+    Ok(Value::from_slice(&bytes)?)
+@@ -25,6 +25,28 @@ expect {
+     2|0|parent|implicit_parent||NO ACTION|NO ACTION|NONE
  }
  
- impl RegisteredType for Bytea {
-@@ -151,7 +154,7 @@ mod tests {
- 
-     fn read(text: &str) -> Result<Vec<u8>, String> {
-         match bytea_input(text) {
--            Ok(Value::Blob(bytes)) => Ok(bytes),
-+            Ok(Value::Blob(bytes)) => Ok(bytes.to_vec()),
-             Ok(other) => panic!("{other} is not a blob"),
-             Err(error) => Err(error.to_string()),
-         }
-```
-
-**File**: `postgres/frontend/pg_type/bytea_functions.rs` (modified, +29/-15)
-```diff
-@@ -5,12 +5,13 @@
- use super::IntegerType;
- use crate::error::sqlstate_error;
- use crate::functions::{like_matches, pg_scalar_function, Boolean};
-+use turso_core::alloc::TursoTryWithCapacityExt;
- use turso_core::native_ext::{FunctionArity, ReturnType, ScalarReturn};
--use turso_core::{OpenOptions, Register, Result, Value};
-+use turso_core::{OpenOptions, Register, Result, Value, ValueBlob};
- use turso_pg_parser::sqlstate::{SQLSTATE_DATATYPE_MISMATCH, SQLSTATE_NUMERIC_VALUE_OUT_OF_RANGE};
- 
- /// A bytea value. Returning one gives the function the type `bytea`.
--pub(crate) struct Bytea(pub(crate) Vec<u8>);
-+pub(crate) struct Bytea(pub(crate) ValueBlob);
- 
- impl ScalarReturn for Bytea {
-     const TYPE: Option<ReturnType> = Some(ReturnType::Custom("bytea"));
-@@ -26,7 +27,11 @@ pub(crate) fn register_bytea_functions(options: OpenOptions) -> OpenOptions {
-             "byteacat",
-             FunctionArity::Exact(2),
-             true,
--            |_, args| Ok(byteas(args)?.map(|(left, right)| Bytea(byteacat(left, right)))),
-+            |_, args| {
-+                byteas(args)?
-+                    .map(|(left, right)| Ok(Bytea(byteacat(left, right)?)))
-+                    .transpose()
-+            },
-         ))
-         .extension_function(pg_scalar_function(
-             "bytealike",
-@@ -66,8 +71,12 @@ fn byteas(args: &[Register]) -> Result<Option<(&[u8], &[u8])>> {
- }
- 
- /// PostgreSQL's `byteacat`: the bytes of `left` followed by those of `right`.
--pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Vec<u8> {
--    [left, right].concat()
-+/// A failed allocation returns an error.
-+pub(crate) fn byteacat(left: &[u8], right: &[u8]) -> Result<ValueBlob> {
-+    let mut bytes = ValueBlob::try_with_capacity_ext(left.len() + right.len())?;
-+    bytes.extend_from_slice(left);
-+    bytes.extend_from_slice(right);
-+    Ok(bytes)
- }
- 
- /// PostgreSQL's `bytealike`: whether `text` matches the LIKE `pattern`, byte
-@@ -78,11 +87,12 @@ pub(crate) fn bytealike(text: &[u8], pattern: &[u8]) -> Result<bool> {
- }
- 
- /// PostgreSQL's cast from an integer of type `from` to bytea (`int2_bytea`,
--/// `int4_bytea` and `int8_bytea`): its bytes, most significant first.
--pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Value {
-+/// `int4_bytea` and `int8_bytea`): its bytes, most significant first. A
-+/// failed allocation returns an error.
-+pub(crate) fn int_to_bytea(value: i64, from: IntegerType) -> Result<Value> {
-     let bytes = value.to_be_bytes();
-     let width = usize::from(from.digits());
--    Value::from_blob(bytes[bytes.len() - width..].to_vec())
-+    Ok(Value::from_slice(&bytes[bytes.len() - width..])?)
- }
- 
- /// PostgreSQL's cast from bytea to an integer of type `target` (`bytea_int2`,
-@@ -117,10 +127,14 @@ mod tests {
-         bytealike(text, pattern).unwrap()
-     }
- 
-+    fn blob(bytes: &[u8]) -> Value {
-+        Value::from_slice(bytes).unwrap()
-+    }
-+
-     #[test]
-     fn concatenation_joins_the_bytes() {
--        assert_eq!(byteacat(b"\xff", b"\x00"), vec![0xff, 0x00]);
--        assert_eq!(byteacat(b"", b""), Vec::<u8>::new());
-+        assert_eq!(*byteacat(b"\xff", b"\x00").unwrap(), [0xff, 0x00]);
-+        assert!(byteacat(b"", b"").unwrap().is_empty());
-     }
- 
-     #[test]
-@@ -180,12 +194,12 @@ mod tests {
- 
-     #[test]
-     fn an_integer_casts_to_its_bytes() {
--        assert_eq!(int_to_bytea(1, Int2), Value::from_blob(vec![0, 1]));
--        assert_eq!(int_to_bytea(-1, Int2), Value::from_blob(vec![0xff, 0xff]));
--        assert_eq!(int_to_bytea(258, Int4), Value::from_blob(vec![0, 0, 1, 2]));
-+        assert_eq!(int_to_bytea(1, Int2).unwrap(), blob(&[0, 1]));
-+        assert_eq!(int_to_bytea(-1, Int2).unwrap(), blob(&[0xff, 0xff]));
-+        assert_eq!(int_to_bytea(258, Int4).unwrap(), blob(&[0, 0, 1, 2]));
-         assert_eq!(
--            int_to_bytea(-2, Int8),
--            Value::from_blob(vec![0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
-+            int_to_bytea(-2, Int8).unwrap(),
-+            blob(&[0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe])
-         );
-     }
- 
-```
-
-**File**: `postgres/frontend/tests/bytea_allocation.rs` (added, +113/-0)
-```diff
-@@ -0,0 +1,113 @@
-+//! A bytea result whose allocation fails makes the statement fail with
-+//! `OutOfMemory`, without a panic.
-+#![cfg(nightly)]
-+#![feature(allocator_api)]
-+
-+use std::{cell::Cell, num::NonZero, ptr::NonNull};
-+use turso_core::alloc::{
-+    current_allocation_site, set_allocator, AllocError, AllocationSite, ApiAllocator, Global,
-+    Layout, TursoAllocBackend, ValueBlobAllocationSite,
-+};
-+use turso_core::Value;
-+use turso_pg::{Connection, DatabaseOpts, LimboError, OpenFlags};
-+
-+#[derive(Clone, Copy)]
-+enum Fault {
-+    None,
-+    /// Fail allocations of this many bytes.
-+    Size(usize),
-+    /// Fail the allocations of `Value::from_slice`.
-+    BlobFromSlice,
-+}
-+
-+thread_local! {
-+    static FAULT: Cell<Fault> = const { Cell::new(Fault::None) };
-+}
-+
-+struct FaultBackend;
-+
-+unsafe impl TursoAllocBackend for FaultBackend {
-+    fn allocate(&self, layout: Layout) -> Result<NonNull<[u8]>, AllocError> {
-+        let fail = match FAULT.get() {
-+            Fault::None => false,
-+            Fault::Size(size) => layout.size() == size,
-+            Fault::BlobFromSlice => {
-+                current_allocation_site()
-+                    == Some(AllocationSite::ValueBlob(
-+                        ValueBlobAllocationSite::FromSlice,
-+                    ))
-+            }
-+        };
-+        if fail {
-+            return Err(AllocError);
-+        }
-+        Global.allocate(layout)
-+    }
-+
-+    unsafe fn deallocate(&self, ptr: NonNull<u8>, layout: Layout) {
-+        unsafe { Global.deallocate(ptr, layout) }
-+    }
-+}
-+
-+static BACKEND: FaultBackend = FaultBackend;
-+
-+#[test]
-+fn bytea_allocation_failure_returns_out_of_memory() {
-+    unsafe { set_allocator(&BACKEND).unwrap() };
-+    let (_io, db) =
-+        turso_pg::open_database(":memory:", None, OpenFlags::default(), DatabaseOpts::new())
-+            .unwrap();
-+    let conn = Connection::connect(&db).unwrap();
-+    conn.execute("CREATE TABLE t (b BYTEA, v INT4, s TEXT)")
-+        .unwrap();
-+    let value = vec![7u8; 3001];
-+    let mut insert = conn
-+        .prepare("INSERT INTO t VALUES ($1, 258, '\\xdead')")
-+        .unwrap();
-+    insert
-+        .bind_at(NonZero::new(1).unwrap(), blob(&value))
-+        .unwrap();
-+    insert.run_ignore_rows().unwrap();
-+
-+    // byteacat, for ||. The fault matches only the size of the result.
-+    let concat = "SELECT b || b FROM t";
-+    let fault = Fault::Size(2 * value.len());
-+    assert!(matches!(
-+        query(&conn, concat, fault),
-+        Err(LimboError::OutOfMemory)
-+    ));
-+    assert_eq!(
-+        query(&conn, "SELECT b FROM t", fault).unwrap(),
-+        [[blob(&value)]]
++@cross-check-integrity
++test pragma-foreign-key-list-implicit-parent-key-is-null {
++    CREATE TABLE parent(id INTEGER PRIMARY KEY);
++    CREATE TABLE pair(a, b, PRIMARY KEY(a, b));
++    CREATE TABLE child(
++        x REFERENCES parent,
++        y REFERENCES parent(id),
++        a,
++        b,
++        FOREIGN KEY(a, b) REFERENCES pair
 +    );
-+    assert_eq!(
-+        query(&conn, concat, Fault::None).unwrap(),
-+        [[blob(&[value.as_slice(), value.as_slice()].concat())]]
-+    );
-+
-+    // The cast from an integer and the input of bytea from text.
-+    for (sql, bytes) in [
-+        ("SELECT v::bytea FROM t", &[0, 0, 1, 2][..]),
-+        ("SELECT s::bytea FROM t", &[0xde, 0xad][..]),
-+    ] {
-+        let result = query(&conn, sql, Fault::BlobFromSlice);
-+        assert!(
-+            matches!(result, Err(LimboError::OutOfMemory)),
-+            "{sql}: {result:?}"
-+        );
-+        assert_eq!(query(&conn, sql, Fault::None).unwrap(), [[blob(bytes)]]);
-+    }
-+}
-+
-+/// Runs `sql` with `fault` active and returns its rows or its error.
-+fn query(conn: &Connection, sql: &str, fault: Fault) -> Result<Vec<Vec<Value>>, LimboError> {
-+    let mut stmt = conn.prepare(sql).unwrap();
-+    FAULT.set(fault);
-+    let result = stmt.run_collect_rows();
-+    FAULT.set(Fault::None);
-+    result.map_err(|error| error.core_error().clone())
-+}
-+
-+fn blob(bytes: &[u8]) -> Value {
-+    Value::from_slice(bytes).unwrap()
-+}
-```
-
-**File**: `postgres/frontend/tests/embedded_errors.rs` (modified, +1/-1)
-```diff
-@@ -1064,7 +1064,7 @@ fn copy_text_encoding_returns_one_record_per_row() {
-     update
-         .bind_at(
-             std::num::NonZero::new(1).unwrap(),
--            Value::from_blob(vec![0, 255]),
-+            Value::from_slice(&[0, 255]).unwrap(),
-         )
-         .unwrap();
-     update.run_ignore_rows().unwrap();
-```
-
-**File**: `postgres/server/lib.rs` (modified, +7/-5)
-```diff
-@@ -1019,7 +1019,9 @@ fn binary_parameter_value(
- ) -> PgWireResult<Value> {
-     match BinaryEncoding::of(pg_type) {
-         Some(BinaryEncoding::Text) => pg_bytes_to_value(bytes, pg_type, Some(connection)),
--        Some(BinaryEncoding::Bytea) => Ok(Value::from_blob(bytes.to_vec())),
-+        // A failed allocation of the copy is an out-of-memory error.
-+        Some(BinaryEncoding::Bytea) => Value::from_slice(bytes)
-+            .map_err(|error| pg_error(turso_core::LimboError::from(error).into())),
-         Some(
-             BinaryEncoding::Bool
-             | BinaryEncoding::Int2
-@@ -1367,7 +1369,7 @@ mod tests {
-             let mut stmt = conn
-                 .prepare(r#"UPDATE "A""B;C" SET data = $1 WHERE id = $2"#)
-                 .unwrap();
--            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_blob(bytes))
-+            stmt.bind_at(NonZero::new(1).unwrap(), Value::from_slice(&bytes).unwrap())
-                 .unwrap();
-             stmt.bind_at(NonZero::new(2).unwrap(), Value::from_i64(id))
-                 .unwrap();
-@@ -1764,7 +1766,7 @@ mod tests {
-             (
-                 vec![Some(Type::BYTEA)],
-                 b"\\x41",
--                Some(Value::from_blob(b"\\x41".to_vec())),
-+                Some(Value::from_slice(b"\\x41").unwrap()),
-             ),
-             (vec![Some(Type::INT8)], b"\0\0\0\0\0\0\0\x2a", None),
-             (vec![Some(Type::TIMESTAMPTZ)], b"\0\0\0\0\0\0\0\0", None),
-@@ -2415,13 +2417,13 @@ mod tests {
-     #[test]
-     fn test_pg_bytes_to_value_bytea() {
-         let val = pg_bytes_to_value(b"\\xDEADBEEF", &Type::BYTEA, None).unwrap();
--        assert_eq!(val, Value::from_blob(vec![0xDE, 0xAD, 0xBE, 0xEF]));
-+        assert_eq!(val, Value::from_slice(&[0xDE, 0xAD, 0xBE, 0xEF]).unwrap());
-     }
- 
-     #[test]
-     fn test_pg_bytes_to_value_bytea_reads_the_escape_format() {
-         let val = pg_bytes_to_value(b"a\\101\\\\", &Type::BYTEA, None).unwrap();
--        assert_eq!(val, Value::from_blob(b"aA\\".to_vec()));
-+        assert_eq!(val, Value::from_slice(b"aA\\").unwrap());
-     }
- 
-     #[test]
-```
-
----
-
-### Incident Patch 2: `69469477` (2026-11-29)
-**Commit Message**: Merge 'postgres: report a NOT NULL domain in pg_type.typnotnull' from Glauber Costa
-
-`pg_type` gave `typnotnull` 0 for every domain. A domain made with
-`CREATE DOMAIN d AS int NOT NULL` showed as nullable, where PostgreSQL
-has `typnotnull` true. `pg_dump` reads `typnotnull` to write `NOT NULL`
-in the `CREATE DOMAIN` statement, and `information_schema.columns` reads
-it to find that a column of the domain is not nullable.
-
-Now `typnotnull` is true for a domain that is `NOT NULL`. The domain
-already keeps the flag in its type definition (`not_null`). The row
-builder for `pg_type` did not read it.
-
-The new catalog test checks `typnotnull` for a plain domain and a `NOT
-NULL` domain. It fails without the change. It also passes on PostgreSQL
-18.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Closes #12677
-
-**File**: `postgres/conformance/pg-sqltests/catalog.sqltest` (modified, +10/-0)
-```diff
-@@ -3052,3 +3052,13 @@ expect {
-     t|-1|text
-     d|329730|numeric(5,-2)
- }
-+
-+test pg-type-reports-a-not-null-domain-as-typnotnull {
-+    CREATE DOMAIN dn AS int;
-+    CREATE DOMAIN dnn AS int NOT NULL;
-+    SELECT typname, typnotnull FROM pg_type WHERE typname IN ('dn', 'dnn') ORDER BY typname;
++    SELECT id, seq, "table", "from", quote("to")
++      FROM pragma_foreign_key_list('child')
++     ORDER BY id, seq;
 +}
 +expect {
-+    dn|f
-+    dnn|t
++    0|0|pair|a|NULL
++    0|1|pair|b|NULL
++    1|0|parent|y|'id'
++    2|0|parent|x|NULL
 +}
-```
-
-**File**: `postgres/frontend/catalog.rs` (modified, +2/-1)
-```diff
-@@ -2177,6 +2177,7 @@ impl SnapshotRows for PgTypeTable {
-             };
-             let oid = user_type_oid(&td.name);
-             let storage = type_storage(&schema, &td.name);
-+            let not_null = i64::from(td.is_domain && td.not_null);
-             rows.push(vec![
-                 Value::from_i64(oid),             // oid
-                 Value::Text(name.clone().into()), // typname
-@@ -2202,7 +2203,7 @@ impl SnapshotRows for PgTypeTable {
-                 Value::Null,                      // typanalyze
-                 Value::build_text("i"),           // typalign
-                 Value::build_text(storage),       // typstorage
--                Value::from_i64(0),               // typnotnull
-+                Value::from_i64(not_null),        // typnotnull
-                 Value::from_i64(typbasetype),     // typbasetype
-                 Value::from_i64(-1),              // typtypmod
-                 Value::from_i64(0),               // typndims
++
+ @cross-check-integrity
+ test pragma-foreign-key-list-equals-syntax {
+     CREATE TABLE parent(id INTEGER PRIMARY KEY, code TEXT UNIQUE);
 ```
 
 ---
 
-### Incident Patch 3: `a6e1ff18` (2026-11-28)
-**Commit Message**: core/vdbe: build arrays through the array codec
+### Incident Patch 2: `778ba1b2` (2026-11-27)
+**Commit Message**: core: let a REAL hold NaN and make it NULL at SQL boundaries
 
-Array values were built in five places, each by writing the elements as
-a record. A lower bound would need a change in each of them.
+Today: Double refuses NaN, so every place that makes a float turns NaN
+into NULL by itself: arithmetic, math functions, aggregates and value
+constructors. PostgreSQL has NaN as a value, and these places cannot keep
+it.
 
-encode_array is now the one place that writes an array. ARRAY[...],
-array_agg, array_append, array_prepend, array_cat, array_remove,
-slices, string_to_array, the array casts and the array operators call
-it. The stored bytes do not change.
+Desired state: a REAL can hold NaN while a statement computes. One place
+decides what SQL sees. For SQLite that is NULL, as before.
 
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+The fix: Double::new keeps NaN. Double orders NaN as equal to NaN and
+above every number, as PostgreSQL does. Value::from_f64, arithmetic and
+the math functions pass NaN on. The register guard from the previous
+commit turns it into NULL for a dialect where NaN is not a value, so
+SQLite results stay the same.
 
-**File**: `core/vdbe/array.rs` (modified, +63/-46)
+- Record readers still read all NaN bits as NULL. They now say so
+  themselves, through ValueRef::from_record_real.
+- Sum and avg count a NaN input as +Inf and -Inf together. The result is
+  NaN while the input is in the window frame and leaves with it.
+- MakeRecord asserts in debug builds that SQLite does not write a NaN.
+- printf formats a raw NaN as "NaN". SQL input is NULL before it gets
+  there.
+
+No dialect keeps NaN yet.
+
+Tests: a native extension that returns NaN
+
+**File**: `core/functions/printf.rs` (modified, +8/-16)
 ```diff
-@@ -1,9 +1,10 @@
- use std::collections::BTreeSet;
- use std::fmt::Write;
+@@ -2007,22 +2007,14 @@ mod tests {
  
-+use super::array_value::{encode_array, DEFAULT_LOWER_BOUND};
- use crate::dialect::Dialect;
- use crate::numeric::Numeric;
--use crate::types::{ImmutableRecord, Value, ValueIterator};
-+use crate::types::{Value, ValueIterator};
- use crate::Result;
- 
- /// Extract values from a record-format array blob.
-@@ -164,13 +165,6 @@ fn parse_pg_text_array(text: &str, unquoted: UnquotedElements) -> Option<Vec<Val
-     Some(elements)
- }
- 
--/// Pack values into a record-format array blob.
--pub(crate) fn values_to_record_blob(values: &[Value]) -> Result<Value> {
--    Ok(Value::Blob(
--        ImmutableRecord::from_values(values, values.len())?.into_payload(),
--    ))
--}
--
- /// Serialize a record-format array blob to PostgreSQL text representation.
- /// Uses `{...}` delimiters and PG quoting rules:
- /// - NULL elements → uppercase `NULL` (unquoted)
-@@ -310,7 +304,7 @@ pub(crate) fn exec_array_append(arr: &Value, elem: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     elements.push(elem.clone());
--    values_to_record_blob(&elements)
-+    encode_array(DEFAULT_LOWER_BOUND, &elements)
- }
- 
- pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
-@@ -321,7 +315,7 @@ pub(crate) fn exec_array_prepend(arr: &Value, elem: &Value) -> Result<Value> {
-     let mut result = Vec::with_capacity(elements.len() + 1);
-     result.push(elem.clone());
-     result.extend(elements);
--    values_to_record_blob(&result)
-+    encode_array(DEFAULT_LOWER_BOUND, &result)
- }
- 
- pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
-@@ -335,7 +329,7 @@ pub(crate) fn exec_array_cat(a: &Value, b: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     elems_a.extend(elems_b);
--    values_to_record_blob(&elems_a)
-+    encode_array(DEFAULT_LOWER_BOUND, &elems_a)
- }
- 
- pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
-@@ -346,7 +340,7 @@ pub(crate) fn exec_array_remove(arr: &Value, target: &Value) -> Result<Value> {
-         return Ok(Value::Null);
-     };
-     let result: Vec<Value> = elements.into_iter().filter(|e| e != target).collect();
--    values_to_record_blob(&result)
-+    encode_array(DEFAULT_LOWER_BOUND, &result)
- }
- 
- pub(crate) fn exec_array_contains(arr: &Value, target: &Value) -> Value {
-@@ -420,7 +414,7 @@ pub(crate) fn exec_array_slice(arr: &Value, start: &Value, end: &Value) -> Resul
-     };
-     let end = end_idx.min(elements.len());
-     let start = start_idx.min(end);
--    values_to_record_blob(&elements[start..end])
-+    encode_array(DEFAULT_LOWER_BOUND, &elements[start..end])
- }
- 
- /// Split a string into an array using a delimiter.
-@@ -459,7 +453,7 @@ pub(crate) fn exec_string_to_array(
-                 Value::build_text(s)
-             })
-             .collect();
--        return values_to_record_blob(&values);
-+        return encode_array(DEFAULT_LOWER_BOUND, &values);
+     #[test]
+     fn test_nan_handling() {
+-        // Value::from_f64(NaN) returns Value::Null (Double rejects NaN),
+-        // so NaN is treated as NULL which coerces to 0.0 for float formats.
+-        // The NaN-specific formatting code (NaN/null output) is defense-in-depth
+-        // that can't be triggered through the Value system.
+-        assert_eq!(
+-            exec_printf(&[text("%f"), float(f64::NAN)]).unwrap(),
+-            *text("0.000000").get_value()
+-        );
+-        assert_eq!(
+-            exec_printf(&[text("%e"), float(f64::NAN)]).unwrap(),
+-            *text("0.000000e+00").get_value()
+-        );
+-        assert_eq!(
+-            exec_printf(&[text("%g"), float(f64::NAN)]).unwrap(),
+-            *text("0").get_value()
+-        );
++        // The formatter handles a raw numeric NaN. SQLite normalizes SQL inputs
++        // before this function runs; float-special-values.sqltest checks that.
++        for format in ["%f", "%e", "%g"] {
++            assert_eq!(
++                exec_printf(&[text(format), float(f64::NAN)]).unwrap(),
++                *text("NaN").get_value()
++            );
++        }
      }
  
-     let delim_str = match delimiter {
-@@ -486,7 +480,7 @@ pub(crate) fn exec_string_to_array(
-         })
-         .collect();
- 
--    values_to_record_blob(&values)
-+    encode_array(DEFAULT_LOWER_BOUND, &values)
- }
- 
- /// Join array elements into a string with a delimiter.
-@@ -619,8 +613,12 @@ pub(crate) fn make_array_from_registers(
-     start_reg: usize,
-     count: usize,
- ) -> Result<Value> {
--    let record = ImmutableRecord::from_registers(&registers[start_reg..start_reg + count], count)?;
--    Ok(Value::Blob(record.into_payload()))
-+    encode_array(
-+        DEFAULT_LOWER_BOUND,
-+        registers[start_reg..start_reg + count]
-+            .iter()
-+            .map(|register| register.get_value()),
-+    )
- }
- 
- #[cfg(test)]
-@@ -662,7 +660,11 @@ mod tests {
- 
      #[test]
-     fn test_compute_array_length_valid_array() {
--        let blob = values_to_record_blob(&[Value::from_i64(1), Value::from_i64(2)]).unwrap();
-+        let blob = encode_array(
-+            DEFAULT_LOWER_BOUND,
-+            &[Value::from_i64(1), Value::from_i64(2)],
-+        )
-+        .unwrap();
-         assert_eq!(compute_array_length(&blob), Some(2));
-     }
- 
-@@ -673,13 +675,16 @@ mod tests {
- 
-     #[test]
-     fn test_array_remove_all_occurrences() {
--        let arr = values_to_record_blob(&[
--            Value::from_i64(1),
--            Value::from_i64(2),
--            Value::from_i64(3),
--            Value::from_i64(2),
--            Value::from_i64(1),
--        ])
-+        let arr = encode_array(
-+            DEFAULT_LOWER_BOUND,
-+            &[
-+                Value::from_i64(1),
-+                Value::from_i64(2),
-+                Value::from_i64(3),
-+                Value::from_i64(2),
-+                Value::from_i64(1),
-+            ],
-+        )
-         .unwrap();
-         let result = exec_array_remove(&arr, &Value::from_i64(2)).unwrap();
-         let Value::Blob(blob) = &result else {
-@@ -749,11 +754,14 @@ mod tests {
- 
-     #[test]
-     fn test_exec_array_contains_streaming() {
--       
 ```
 
-**File**: `core/vdbe/array_value.rs` (modified, +23/-12)
+**File**: `core/numeric/double.rs` (modified, +95/-11)
 ```diff
-@@ -1,5 +1,5 @@
- use crate::storage::sqlite3_ondisk::{read_varint, write_varint_to_vec};
--use crate::types::{ImmutableRecord, Value, ValueIterator};
-+use crate::types::{AsValueRef, ImmutableRecord, RecordBuf, Value, ValueIterator};
- use crate::{LimboError, Result};
+@@ -1,16 +1,55 @@
++use std::cmp::Ordering;
++
++/// A REAL value. SQL dialect rules are applied when results are published.
++///
++/// Values are totally ordered, as PostgreSQL orders floats: NaN equals NaN and
++/// is greater than every number, and -0 equals 0.
+ #[repr(transparent)]
+-#[derive(Debug, Clone, Copy, PartialEq)]
++#[derive(Debug, Clone, Copy)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub struct Double(f64);
  
- pub const DEFAULT_LOWER_BOUND: i32 = 1;
-@@ -35,22 +35,33 @@ impl ArrayValue {
+ impl Double {
++    pub const fn new(value: f64) -> Self {
++        Double(value)
++    }
++
+     pub const fn non_nan(value: f64) -> Option<Self> {
+         if value.is_nan() {
+             return None;
+         }
+ 
+         Some(Double(value))
      }
- 
-     pub fn encode(&self) -> Result<Value> {
--        let record = ImmutableRecord::from_values(&self.elements, self.elements.len())?;
--        if self.lower_bound == DEFAULT_LOWER_BOUND || self.elements.is_empty() {
--            return Ok(Value::Blob(record.into_payload()));
--        }
--        if i64::from(self.lower_bound) + self.elements.len() as i64 > i64::from(i32::MAX) {
-+        encode_array(self.lower_bound, &self.elements)
++
++    pub const fn is_nan(self) -> bool {
++        self.0.is_nan()
 +    }
 +}
 +
-+/// Stores `elements` as an array whose first element has subscript `lower_bound`.
-+pub fn encode_array<'a>(
-+    lower_bound: i32,
-+    elements: impl IntoIterator<Item = impl AsValueRef + 'a> + Clone,
-+) -> Result<Value> {
-+    let is_empty = elements.clone().into_iter().next().is_none();
-+    if lower_bound > DEFAULT_LOWER_BOUND && !is_empty {
-+        let length = elements.clone().into_iter().count() as i64;
-+        if i64::from(lower_bound) + length > i64::from(i32::MAX) {
-             return Err(LimboError::ArrayBoundTooLarge {
-                 which: "lower",
--                bound: i64::from(self.lower_bound),
-+                bound: i64::from(lower_bound),
-             });
-         }
--        let payload = record.into_payload();
--        let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
--        write_varint_to_vec(FRAME_MARK | u64::from(self.lower_bound as u32), &mut framed);
--        framed.extend_from_slice(&payload);
--        Ok(Value::from_slice(&framed)?)
-     }
-+    let payload = ImmutableRecord::build(elements, RecordBuf::alloc())?.into_payload();
-+    if lower_bound == DEFAULT_LOWER_BOUND || is_empty {
-+        return Ok(Value::Blob(payload));
++impl PartialEq for Double {
++    fn eq(&self, other: &Self) -> bool {
++        self.cmp(other).is_eq()
 +    }
-+    let mut framed = Vec::with_capacity(FRAME_LEN + payload.len());
-+    write_varint_to_vec(FRAME_MARK | u64::from(lower_bound as u32), &mut framed);
-+    framed.extend_from_slice(&payload);
-+    Ok(Value::from_slice(&framed)?)
++}
++
++impl Eq for Double {}
++
++impl PartialOrd for Double {
++    fn partial_cmp(&self, other: &Self) -> Option<Ordering> {
++        Some(self.cmp(other))
++    }
++}
++
++impl Ord for Double {
++    fn cmp(&self, other: &Self) -> Ordering {
++        match (self.0.is_nan(), other.0.is_nan()) {
++            (true, true) => Ordering::Equal,
++            (true, false) => Ordering::Greater,
++            (false, true) => Ordering::Less,
++            (false, false) => self.0.partial_cmp(&other.0).unwrap_or(Ordering::Equal),
++        }
++    }
  }
  
- /// Fails when a record header size, a 64-bit number in the file, is larger than its record.
+ impl PartialEq<Double> for f64 {
+@@ -58,42 +97,42 @@ impl std::ops::Deref for Double {
+ }
+ 
+ impl std::ops::Add for Double {
+-    type Output = Option<Double>;
++    type Output = Double;
+ 
+     fn add(self, rhs: Self) -> Self::Output {
+-        Self::non_nan(self.0 + rhs.0)
++        Self::new(self.0 + rhs.0)
+     }
+ }
+ 
+ impl std::ops::Sub for Double {
+-    type Output = Option<Double>;
++    type Output = Double;
+ 
+     fn sub(self, rhs: Self) -> Self::Output {
+-        Self::non_nan(self.0 - rhs.0)
++        Self::new(self.0 - rhs.0)
+     }
+ }
+ 
+ impl std::ops::Mul for Double {
+-    type Output = Option<Double>;
++    type Output = Double;
+ 
+     fn mul(self, rhs: Self) -> Self::Output {
+-        Self::non_nan(self.0 * rhs.0)
++        Self::new(self.0 * rhs.0)
+     }
+ }
+ 
+ impl std::ops::Div for Double {
+-    type Output = Option<Double>;
++    type Output = Double;
+ 
+     fn div(self, rhs: Self) -> Self::Output {
+-        Self::non_nan(self.0 / rhs.0)
++        Self::new(self.0 / rhs.0)
+     }
+ }
+ 
+ impl std::ops::Rem for Double {
+-    type Output = Option<Double>;
++    type Output = Double;
+ 
+     fn rem(self, rhs: Self) -> Self::Output {
+-        Self::non_nan(self.0 % rhs.0)
++        Self::new(self.0 % rhs.0)
+     }
+ }
+ 
+@@ -110,3 +149,48 @@ impl std::ops::Neg for Double {
+         Self(-self.0)
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn nan_equals_itself_and_is_greater_than_every_number() {
++        let nan = Double::new(f64::NAN);
++        let numbers = [f64::NEG_INFINITY, -1.5, -0.0, 0.0, 1.5, f64::INFINITY].map(Double::new);
++        assert_eq!(nan, Double::new(-f64::NAN));
++        for number in numbers {
++            assert!(nan > number);
++            assert!(number < nan);
++            assert_ne!(nan, number);
++        }
++    }
++
++    #[test]
++    fn negative_zero_equals_zero() {
++        assert_eq!(Double::new(-0.0), Double::new(0.0));
++        assert_eq!(Double::new(-0.0).cmp(&Double::new(0.0)), Ordering::Equal);
++    }
++
++    #[test]
++    fn non_nan_refuses_nan_and_new_keeps_it() {
++        assert!(Double::non_nan(f64::NAN).is_none());
++        assert!(Double::non_nan(f64::INFINITY).is_some());
++        assert!(Double::new(f64::NAN).is_nan());
++    }
++
++    #[test]
++    fn arithmetic_preserves_nan() {
++        let infinity = Double::new(f64::INFINITY);
++        assert!((infinity - infinity).is_nan());
++        assert!((Double::new(f64::NAN) + Double::new(1.0)).is_nan());
++    }
++
++    #[test]
++    fn a_numeric_constructor_preserves_nan() {
++        assert!(matches!(
++            crate::Value::from_f64(f64::NAN),
++            crate::Value::Numeric(crate::Numeric::Float(f)) if f.is_nan()
++        ));
++    }
++}
 ```
 
-**File**: `core/vdbe/execute.rs` (modified, +9/-9)
+**File**: `core/numeric/mod.rs` (modified, +12/-21)
 ```diff
-@@ -149,8 +149,9 @@ impl OpenedBTree {
- use super::{
-     array::{
-         array_values_from_blob, compute_array_length, exec_array_slice, make_array_from_registers,
--        parse_text_array, serialize_array_from_blob, values_to_record_blob,
-+        parse_text_array, serialize_array_from_blob,
-     },
-+    array_value::{encode_array, DEFAULT_LOWER_BOUND},
-     insn::{
-         AddSequenceData, AggStepData, ArrayEncodeData, ArrayEncodeTarget, ClearBtreeCount, Cookie,
-         IntegrityCkData, IvmSumKind, RegisterOrLiteral, SorterOpenData,
-@@ -2868,8 +2869,7 @@ pub fn op_array_encode(
-     let coerced_elements = convert_array_elements(raw_elements, *dimensions, data)?;
- 
-     // Serialize coerced elements as a native record-format BLOB
--    let record = ImmutableRecord::from_values(&coerced_elements, coerced_elements.len())?;
--    state.registers[*reg].set_blob(record.into_payload())?;
-+    state.registers[*reg].set_value(encode_array(DEFAULT_LOWER_BOUND, &coerced_elements)?);
- 
-     state.pc += 1;
-     Ok(InsnFunctionStepResult::Step)
-@@ -2921,7 +2921,7 @@ fn convert_array_elements(
-                 let sub_elements =
-                     array_values_from_blob(&sub_array).map_err(|_| not_an_array())?;
-                 let sub_elements = convert_array_elements(sub_elements, dimensions - 1, data)?;
--                values_to_record_blob(&sub_elements)?
-+                encode_array(DEFAULT_LOWER_BOUND, &sub_elements)?
+@@ -95,7 +95,7 @@ impl Numeric {
+     pub fn to_bool(&self) -> bool {
+         match self {
+             Numeric::Integer(0) => false,
+-            Numeric::Float(non_nan) if *non_nan == 0.0 => false,
++            Numeric::Float(real) if *real == 0.0 => false,
+             _ => true,
+         }
+     }
+@@ -107,7 +107,7 @@ impl Numeric {
+                 None => Numeric::Float(lhs.into()).checked_add(Numeric::Float(rhs.into())),
+                 Some(i) => Some(Numeric::Integer(i)),
+             },
+-            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs + rhs).map(Numeric::Float),
++            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs + rhs)),
+             (f @ Numeric::Float(_), Numeric::Integer(i))
+             | (Numeric::Integer(i), f @ Numeric::Float(_)) => {
+                 f.checked_add(Numeric::Float(i.into()))
+@@ -118,7 +118,7 @@ impl Numeric {
+     #[inline]
+     pub fn checked_sub(self, rhs: Self) -> Option<Self> {
+         match (self, rhs) {
+-            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs - rhs).map(Numeric::Float),
++            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs - rhs)),
+             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_sub(rhs) {
+                 None => Numeric::Float(lhs.into()).checked_sub(Numeric::Float(rhs.into())),
+                 Some(i) => Some(Numeric::Integer(i)),
+@@ -131,7 +131,7 @@ impl Numeric {
+     #[inline]
+     pub fn checked_mul(self, rhs: Self) -> Option<Self> {
+         match (self, rhs) {
+-            (Numeric::Float(lhs), Numeric::Float(rhs)) => (lhs * rhs).map(Numeric::Float),
++            (Numeric::Float(lhs), Numeric::Float(rhs)) => Some(Numeric::Float(lhs * rhs)),
+             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_mul(rhs) {
+                 None => Numeric::Float(lhs.into()).checked_mul(Numeric::Float(rhs.into())),
+                 Some(i) => Some(Numeric::Integer(i)),
+@@ -146,10 +146,9 @@ impl Numeric {
+     #[inline]
+     pub fn checked_div(self, rhs: Self) -> Option<Self> {
+         match (self, rhs) {
+-            (Numeric::Float(lhs), Numeric::Float(rhs)) => match lhs / rhs {
+-                Some(v) if rhs != 0.0 => Some(Numeric::Float(v)),
+-                _ => None,
+-            },
++            (Numeric::Float(lhs), Numeric::Float(rhs)) => {
++                (rhs != 0.0).then(|| Numeric::Float(lhs / rhs))
++            }
+             (Numeric::Integer(lhs), Numeric::Integer(rhs)) => match lhs.checked_div(rhs) {
+                 None => Numeric::Float(lhs.into()).checked_div(Numeric::Float(rhs.into())),
+                 Some(v) => Some(Numeric::Integer(v)),
+@@ -253,14 +252,7 @@ impl Ord for Numeric {
+     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
+         match (self, other) {
+             (Numeric::Integer(a), Numeric::Integer(b)) => a.cmp(b),
+-            (Numeric::Float(a), Numeric::Float(b)) => {
+-                let fa: f64 = (*a).into();
+-                let fb: f64 = (*b).into();
+-                // Double guarantees no NaN, so partial_cmp always returns Some.
+-                // SQLite's float-vs-float uses raw IEEE 754 < and > operators,
+-                // which both return false for NaN, resulting in "equal".
+-                fa.partial_cmp(&fb).unwrap_or(std::cmp::Ordering::Equal)
+-            }
++            (Numeric::Float(a), Numeric::Float(b)) => a.cmp(b),
+             (Numeric::Integer(int), Numeric::Float(float)) => {
+                 sqlite_int_float_cmp(*int, f64::from(*float))
              }
-             (2.., Value::Numeric(_) | Value::Text(_)) => return Err(not_an_array()),
-             (1, element @ (Value::Numeric(_) | Value::Text(_) | Value::Blob(_))) => {
-@@ -3319,17 +3319,17 @@ pub fn op_array_concat(
-             let mut elems_a = array_values_from_blob(lb)?;
-             let elems_b = array_values_from_blob(rb)?;
-             elems_a.extend(elems_b);
--            values_to_record_blob(&elems_a)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems_a)?
-         }
-         (Value::Blob(lb), _) => {
-             let mut elems = array_values_from_blob(lb)?;
-             elems.push(rhs_ref.clone());
--            values_to_record_blob(&elems)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems)?
-         }
-         (_, Value::Blob(rb)) => {
-             let mut elems = array_values_from_blob(rb)?;
-             elems.insert(0, lhs_ref.clone());
--            values_to_record_blob(&elems)?
-+            encode_array(DEFAULT_LOWER_BOUND, &elems)?
-         }
-         _ => {
-             // Neither is an array blob — fall back to string concat
-@@ -3390,7 +3390,7 @@ pub fn op_array_set_element(
-         state.registers[*dest].set_blob(blob.clone())?;
-     } else {
-         elements[idx] = new_val;
--        state.registers[*dest].set_value(values_to_record_blob(&elements)?);
-+        state.registers[*dest].set_value(encode_array(DEFAULT_LOWER_BOUND, &elements)?);
+@@ -273,14 +265,13 @@ impl Ord for Numeric {
+ 
+ /// Compare an integer and a float following SQLite semantics.
+ ///
+-/// SQLite treats NaN as NULL, so int > NaN. In practice, Double prevents NaN
+-/// from appearing in Numeric::Float, but we check defensively.
++/// NaN is greater than every number, as PostgreSQL orders it. SQLite never
++/// holds a NaN, so its comparisons do not reach this case.
+ ///
+ /// See sqlite3IntFloatCompare in src/vdbeaux.c.
+ fn sqlite_int_float_cmp(int_val: i64, float_val: f64) -> std::cmp::Ordering {
+     if float_val.is_nan() {
+-        // NaN is treated as NULL; all integers are greater than NULL
+-        return std::cmp::Ordering::Greater;
++        return std::cmp::Ordering::Less;
      }
  
-     state.pc += 1;
-@@ -8515,7 +8515,7 @@ fn finalize_agg_payload(func: &AggFunc, payload: &mut [Value], take_first: bool)
-                 )));
-             } else {
-                 let elements = &payload[1..1 + count];
--                Value::Blob(ImmutableRecord::from_values(elements, count)?.into_payload())
-+                encode_array(DEFAULT_LOWER_BOUND, elements)?
-             }
+     if float_val < -9_223_372_036_854_775_808.0 {
+@@ -803,7 +794,7 @@ enum FloatParts {
+ 
+ fn decompose_float(v: f64, precision: usize) -> FloatParts {
+     if v.is_nan() {
+-        return FloatParts::Special("".to_string());
++        return FloatParts::Special("NaN".to_string());
+     }
+ 
+     if v.is_infinite() {
+```
+
+**File**: `core/storage/sqlite3_ondisk.rs` (modified, +3/-3)
+```diff
+@@ -1105,7 +1105,7 @@ pub fn read_value<'a>(buf: &'a [u8], serial_type: SerialType) -> Result<(ValueRe
+                 .get(..8)
+                 .and_then(|s| s.try_into().ok())
+                 .ok_or_else(|| LimboError::Corrupt("Invalid BEFloat64 value".into()))?;
+-            Ok((ValueRef::from_f64(f64::from_be_bytes(*bytes)), 8))
++            Ok((ValueRef::from_record_real(*bytes), 8))
          }
-         AggFunc::Mode => {
+         SerialTypeKind::ConstInt0 => Ok((ValueRef::Numeric(Numeric::Integer(0)), 0)),
+         SerialTypeKind::ConstInt1 => Ok((ValueRef::Numeric(Numeric::Integer(1)), 0)),
+@@ -1225,9 +1225,9 @@ pub fn read_value_serial_type<'a>(
+                 crate::bail_corrupt_error!("Invalid 8-byte float");
+             }
+             Ok((
+-                ValueRef::from_f64(f64::from_be_bytes([
++                ValueRef::from_record_real([
+                     buf[0], buf[1], buf[2], buf[3], buf[4], buf[5], buf[6], buf[7],
+-                ])),
++                ]),
+                 8,
+             ))
+         }
+```
+
+**File**: `core/types.rs` (modified, +17/-15)
+```diff
+@@ -828,11 +828,9 @@ impl NanPolicy {
+ }
+ 
+ impl Value {
++    /// Constructs a REAL without applying SQL dialect rules.
+     pub const fn from_f64(f: f64) -> Self {
+-        match Double::non_nan(f) {
+-            Some(nn) => Self::Numeric(Numeric::Float(nn)),
+-            None => Self::Null,
+-        }
++        Self::Numeric(Numeric::Float(Double::new(f)))
+     }
+ 
+     pub fn is_nan(&self) -> bool {
+@@ -2556,9 +2554,15 @@ impl<'a> Clone for ValueIterator<'a> {
+ }
+ 
+ impl<'a> ValueRef<'a> {
+-    pub fn from_f64(f: f64) -> Self {
+-        match Double::non_nan(f) {
+-            Some(nn) => Self::Numeric(Numeric::Float(nn)),
++    /// Constructs a REAL without applying SQL dialect rules.
++    pub const fn from_f64(f: f64) -> Self {
++        Self::Numeric(Numeric::Float(Double::new(f)))
++    }
++
++    /// Reads the 8 bytes of a REAL in a record.
++    pub const fn from_record_real(bytes: [u8; 8]) -> Self {
++        match Double::non_nan(f64::from_be_bytes(bytes)) {
++            Some(real) => Self::Numeric(Numeric::Float(real)),
+             None => Self::Null,
+         }
+     }
+@@ -5289,19 +5293,17 @@ mod tests {
+     /// via partial_cmp returned None. The .unwrap() in Ord::cmp and
+     /// the single-value compare would then panic.
+     ///
+-    /// Now Numeric::Float wraps Double, which rejects NaN at construction time.
+-    /// This makes it impossible to represent NaN in a ValueRef, so partial_cmp
+-    /// is total and can never return None for any representable value.
++    /// Now Numeric::Float wraps Double, whose order is total even for NaN, so
++    /// partial_cmp can never return None, including for a value made from NaN.
+     #[test]
+     fn test_valueref_partial_cmp_no_panic_on_nan() {
+         use crate::numeric::double::Double;
+ 
+-        // Double::non_nan rejects NaN — this is the type-level guarantee that
+-        // prevents the old panic. No ValueRef::Float(NAN) can be constructed.
+         assert!(Double::non_nan(f64::NAN).is_none());
+ 
+-        // from_f64(NAN) falls back to Null instead of storing a NaN float.
+-        assert_eq!(ValueRef::from_f64(f64::NAN), ValueRef::Null);
++        assert!(
++            matches!(ValueRef::from_f64(f64::NAN), ValueRef::Numeric(Numeric::Float(f)) if f.is_nan())
++        );
+ 
+         // Exercise every representable float edge case through partial_cmp,
+         // Ord::cmp, and CollationSeq::compare — none of these can panic now.
+@@ -5320,7 +5322,7 @@ mod tests {
+             ValueRef::from_f64(f64::MIN_POSITIVE),
+             ValueRef::from_f64(f64::INFINITY),
+             ValueRef::from_f64(f64::NEG_INFINITY),
+-            ValueRef::from_f64(f64::NAN), // becomes Null
++            ValueRef::from_f64(f64::NAN),
+             ValueRef::Text(TextRef::new("hello", TextSubtype::Text)),
+             ValueRef::Text(TextRef::new("", TextSubtype::Text)),
+             ValueRef::Blob(&[1, 2, 3]),
+```
+
+**File**: `core/vdbe/execute.rs` (modified, +54/-10)
+```diff
+@@ -3464,6 +3464,16 @@ pub fn op_make_record<C, P>(
+     // paths become allocation-free once the buffer has grown to the row size.
+     let buf = state.registers.write(dest_reg).take_buf();
+     let regs = &state.registers[start_reg..start_reg + count];
++    // Check before the record is written, because a record written with a NaN
++    // cannot be undone: SQLite has no NaN, and reads the bits of one as NULL,
++    // so a database that held one would give a different answer to SQLite
++    // than to us. In a dialect where a REAL cannot be NaN, register writes
++    // turn NaN into NULL, so none reaches this point.
++    turso_debug_assert!(
++        state.registers.nan_policy() == crate::types::NanPolicy::Preserve
++            || !regs.iter().any(|register| register.get_value().is_nan()),
++        "a NaN is about to be written to a record in a dialect that has no NaN"
++    );
+     let record = ImmutableRecord::build_from_registers(regs, buf)?;
+     state
+         .registers
+@@ -8656,7 +8666,7 @@ fn ordered_set_percentile_cont(values: &[Value], fraction: f64) -> Value {
+     if floats.is_empty() {
+         return Value::Null;
+     }
+-    floats.sort_by(|a, b| a.total_cmp(b));
++    floats.sort_by(|a, b| Double::new(*a).cmp(&Double::new(*b)));
+     let n = floats.len() as f64;
+     let index = fraction * (n - 1.0);
+     let lower = index.floor() as usize;
+@@ -9614,7 +9624,9 @@ fn inverse_agg_payload(
+ }
+ 
+ /// If `arg` is +Inf or -Inf, adds `delta` to the number of such inputs in
+-/// `pos_inf` or `neg_inf` and returns true. Returns false for any other input.
++/// `pos_inf` or `neg_inf` and returns true. A NaN is counted in both, as it
++/// makes the sum NaN as +Inf with -Inf does, and leaves it when the NaN is
++/// removed. Returns false for any other input.
+ fn add_to_infinity_count(
+     arg: &NumericArg,
+     pos_inf: &mut Value,
+@@ -9624,29 +9636,41 @@ fn add_to_infinity_count(
+     let NumericArg::Float(f) = arg else {
+         return Ok(false);
+     };
++    if f.is_nan() {
++        add_to_count(pos_inf, delta)?;
++        add_to_count(neg_inf, delta)?;
++        return Ok(true);
++    }
+     if !f.is_infinite() {
+         return Ok(false);
+     }
+-    let slot = if f.is_sign_positive() {
+-        pos_inf
+-    } else {
+-        neg_inf
+-    };
++    add_to_count(
++        if f.is_sign_positive() {
++            pos_inf
++        } else {
++            neg_inf
++        },
++        delta,
++    )?;
++    Ok(true)
++}
++
++fn add_to_count(slot: &mut Value, delta: i64) -> Result<()> {
+     let Value::Numeric(Numeric::Integer(n)) = slot else {
+         unreachable!("sum/avg infinity counts are Integer per init_agg_payload");
+     };
+     *n = n.checked_add(delta).or_overflow()?;
+     debug_assert!(*n >= 0, "infinite input removed without a matching add");
+-    Ok(true)
++    Ok(())
+ }
+ 
+ /// The sum of the infinite inputs counted by `add_to_infinity_count`: +Inf,
+-/// -Inf, or NULL (NaN) when there are both. `None` when there are none.
++/// -Inf, or NaN when there are both. `None` when there are none.
+ fn sum_of_infinite_inputs(pos_inf: &Value, neg_inf: &Value) -> Option<Value> {
+     let has_pos_inf = pos_inf.as_int().unwrap_or(0) > 0;
+     let has_neg_inf = neg_inf.as_int().unwrap_or(0) > 0;
+     match (has_pos_inf, has_neg_inf) {
+-        (true, true) => Some(Value::Null),
++        (true, true) => Some(Value::from_f64(f64::NAN)),
+         (true, false) => Some(Value::from_f64(f64::INFINITY)),
+         (false, true) => Some(Value::from_f64(f64::NEG_INFINITY)),
+         (false, false) => None,
+@@ -21173,3 +21197,23 @@ mod tests {
+         );
+     }
+ }
++
++#[cfg(test)]
++mod percentile_nan_tests {
++    use super::*;
++
++    #[test]
++    fn nan_percentile_uses_numeric_order_for_both_nan_signs() {
++        for nan in [f64::NAN, -f64::NAN] {
++            let values = [
++                Value::Numeric(Numeric::Float(Double::new(nan))),
++                Value::from_i64(1),
++            ];
++            assert_eq!(
++                ordered_set_percentile_cont(&values, 0.0),
++                Value::from_f64(1.0)
++            );
++            assert!(ordered_set_percentile_cont(&values, 1.0).is_nan());
++        }
++    }
++}
+```
+
+**File**: `core/vdbe/registers.rs` (modified, +47/-0)
+```diff
+@@ -21,6 +21,10 @@ impl Registers {
+         }
+     }
+ 
++    pub(crate) fn nan_policy(&self) -> NanPolicy {
++        self.nan_policy
++    }
++
+     pub(crate) fn resize(&mut self, count: usize) {
+         let mut values = std::mem::take(&mut self.values).into_vec();
+         values.resize_with(count, || Register::Value(Value::Null));
+@@ -290,3 +294,46 @@ impl<const N: usize> Drop for DisjointWrites<'_, N> {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::{Double, Numeric};
++
++    #[test]
++    fn writes_apply_the_policy_even_on_an_early_return() {
++        for policy in [NanPolicy::Null, NanPolicy::Preserve] {
++            let mut registers = Registers::new(3, policy);
++            let result = write_nan_then_fail(&mut registers);
++            assert!(result.is_err());
++            for index in [0, 2] {
++                assert_eq!(
++                    registers[index].get_value().is_nan(),
++                    policy == NanPolicy::Preserve
++                );
++                assert_eq!(registers[index].is_null(), policy == NanPolicy::Null);
++            }
++        }
++    }
++
++    fn write_nan_then_fail(registers: &mut Registers) -> Result<(), ()> {
++        let mut writes = registers.write_disjoint([0, 2]).unwrap();
++        *writes[0] = Register::Value(Value::from_f64(f64::NAN));
++        writes[1].set_numeric(Numeric::Float(Double::new(f64::NAN)));
++        Err(())
++    }
++
++    #[test]
++    fn aggregate_scratch_keeps_nan_until_the_result_is_published() {
++        let mut registers = Registers::new(2, NanPolicy::Null);
++        *registers.write(0) = Register::Aggregate(crate::types::AggContext::Builtin(
++            crate::alloc::try_vec![Value::from_f64(f64::NAN)].unwrap(),
++        ));
++        let Register::Aggregate(crate::types::AggContext::Builtin(payload)) = &registers[0] else {
++            unreachable!()
++        };
++        assert!(payload[0].is_nan());
++        registers.set_value(1, payload[0].clone());
++        assert!(registers[1].is_null());
++    }
++}
+```
+
+**File**: `core/vdbe/value.rs` (modified, +48/-11)
+```diff
+@@ -323,7 +323,7 @@ impl Value {
+             Value::Numeric(Numeric::Integer(v)) => {
+                 Value::from_i64(v.checked_abs().ok_or_else(|| LimboError::IntegerOverflow)?)
+             }
+-            Value::Numeric(Numeric::Float(non_nan)) => Value::from_f64(f64::from(*non_nan).abs()),
++            Value::Numeric(Numeric::Float(float)) => Value::from_f64(f64::from(*float).abs()),
+             _ => {
+                 let s = match self {
+                     Value::Text(text) => std::borrow::Cow::Borrowed(text.as_str()),
+@@ -1159,11 +1159,7 @@ impl Value {
+             _ => unreachable!("Unexpected mathematical unary function {:?}", function),
+         };
+ 
+-        if result.is_nan() {
+-            Value::Null
+-        } else {
+-            Value::from_f64(result)
+-        }
++        Value::from_f64(result)
+     }
+ 
+     pub fn exec_math_binary(
+@@ -1205,11 +1201,7 @@ impl Value {
+             _ => unreachable!("Unexpected mathematical binary function {:?}", function),
+         };
+ 
+-        Ok(if result.is_nan() {
+-            Value::Null
+-        } else {
+-            Value::from_f64(result)
+-        })
++        Ok(Value::from_f64(result))
+     }
+ 
+     /// Mirrors SQLite's logFunc: log(X) calls log10 directly, and log(B,X)
+@@ -4321,4 +4313,49 @@ mod tests {
+             expected_str
+         );
+     }
++
++    fn nan() -> Value {
++        Value::from_f64(f64::NAN)
++    }
++
++    #[test]
++    fn a_function_passes_on_a_nan_it_is_given() {
++        use crate::function::MathFunc;
++        assert!(nan().exec_abs().unwrap().is_nan());
++        assert!(nan().exec_round(None).is_nan());
++        for function in [
++            MathFunc::Sqrt,
++            MathFunc::Exp,
++            MathFunc::Ln,
++            MathFunc::Trunc,
++            MathFunc::Floor,
++            MathFunc::Sin,
++        ] {
++            assert!(nan().exec_math_unary(&function).is_nan(), "{function:?}");
++        }
++        assert!(nan().exec_math_log(None).is_nan());
++        assert!(nan()
++            .exec_math_binary(&Value::from_f64(2.0), &MathFunc::Pow, false)
++            .unwrap()
++            .is_nan());
++        assert!(Value::from_f64(2.0)
++            .exec_math_binary(&nan(), &MathFunc::Pow, false)
++            .unwrap()
++            .is_nan());
++    }
++
++    #[test]
++    fn a_function_that_makes_a_nan_leaves_dialect_rules_to_the_caller() {
++        use crate::function::MathFunc;
++        assert!(Value::from_f64(-1.0)
++            .exec_math_unary(&MathFunc::Sqrt)
++            .is_nan());
++        assert!(Value::from_f64(2.0)
++            .exec_math_unary(&MathFunc::Acos)
++            .is_nan());
++        assert!(Value::from_f64(-1.0)
++            .exec_math_binary(&Value::from_f64(0.5), &MathFunc::Pow, false)
++            .unwrap()
++            .is_nan());
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #12698** (closed): core/dialect: add catalog_rows module for maintaining indexes (@pedrocarlo)
+- **PR #12694** (2026-11-30): core/optimizer: ignore ORDER BY columns after a unique key (@iarymov)
+- **PR #12690** (2026-11-29): core: add cardinality (@glommer)
+- **PR #12687** (2026-11-30): core/attach: fail an ATTACH whose alias was taken while it waited for I/O (@dhirajs0)
 - **PR #12677** (2026-11-29): postgres: report a NOT NULL domain in pg_type.typnotnull (@glommer)
 - **PR #12676** (2026-11-29): postgres/conformance: add gap tests for arrays (@glommer)
-- **PR #12672** (2026-11-29): docs: describe how arrays work inside, and correct the array function examples (@glommer)
-- **PR #12671** (closed): core: read sizes from the file as 64 bits (@glommer)
-- **PR #12666** (2026-11-28): postgres: build bytea values with the turso allocator (@avinassh)
-- **PR #12663** (2026-11-29): postgres: add information_schema.tables and information_schema.columns (@glommer)
 
 ---
 
@@ -2223,36 +2293,44 @@ Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajja
+## X. Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit pare
 
 **RULE**:
-When implementing operations in `.github/workflows/nightly-cfg.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/translate/pragma.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3db392e6`: Merge 'postgres: build bytea values with the turso allocator' from Avinash Sajjanshetty. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d7eecf44`: Merge 'core/translate: report NULL in foreign_key_list "to" for an implicit parent key' from Dhiraj Sah. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly-cfg.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/translate/pragma.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        # --all-targets so cfg(test) code is covered too. turso_sqlite and
-        # turso_pg have allocation-failure tests that only build with --cfg
-        # nightly.
-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite -p turso_pg -p turso_pg_server --all-targets --locked
+                            // A foreign key that names no parent column refers to the
+                            // primary key of the parent. SQLite reports NULL in "to" for it.
+                            match fk.parent_columns.get(idx) {
+                                Some(parent_column) => {
+                                    program.emit_string8(parent_column.clone(), base_reg + 4)
+                                }
+                                None => program.emit_null(base_reg + 4, None),
+                            }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        # --all-targets so cfg(test) code is covered too. turso_sqlite has the
-        # allocation-failure test that only builds with --cfg nightly.
-        run: cargo +nightly-2025-12-17 check -p turso_core -p turso_sqlite --all-targets --locked
+                            let parent_column = fk
+                                .parent_columns
+                                .get(idx)
+                                .map(String::as_str)
+                                .unwrap_or_default();
+
+                            program.emit_string8(parent_column.to_string(), base_reg + 4);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3db392e6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d7eecf44` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

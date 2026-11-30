@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/Qwen/Qwen-Image-2.1",
   "source_version": "hf-qwen-qwen-image-2.1",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T00:08:23.397Z",
+  "timestamp": "2026-11-30T02:54:37.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-qwen-qwen-image-2-1",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1) (Revision: `hf-qwen-qw`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T00:08:23.397Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T02:54:37.211Z`  
 > **Learning ID**: `learn-huggingface-qwen-qwen-image-2-1`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/Qwen/Qwen-Image-2.1](https://huggingface.co/Qwen/Qwen-Image-2.1))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:08:22.054Z  
+> **Harvest Timestamp**: 2026-11-30T02:54:36.090Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: text-to-image
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 291657 downloads | 3783 likes
+- **Stars / Engagement**: 291657 downloads | 3789 likes
 
 ---
 

@@ -4,24 +4,24 @@
 {
   "source_repository": "pingcap/tidb",
   "source_url": "https://github.com/pingcap/tidb",
-  "source_version": "adfdb353",
+  "source_version": "f21129ff",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T09:22:09.595Z",
+  "timestamp": "2026-11-30T02:54:46.374Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pingcap-tidb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `adfdb353`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T09:22:09.595Z`  
+> **Provenance**: Harvested from [pingcap/tidb](https://github.com/pingcap/tidb) (Revision: `f21129ff`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T02:54:46.374Z`  
 > **Learning ID**: `learn-github-pingcap-tidb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pingcap/tidb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T09:22:08.141Z  
+> **Harvest Timestamp**: 2026-11-30T02:54:44.675Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40778 stars
+- **Stars / Engagement**: 40792 stars
 
 ---
 
@@ -1940,11 +1940,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #73829** (2026-11-26): **executor: redact temporal input values in INSERT diagnostics**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #73163  Problem Summary:  Temporal conversion errors on INSERT use a custom errno 1292 message that omits the value’s redaction metadata. INSERT IGNORE exposes the same message as a warning.  ### What changed and how does it work?  Mark the input value (argument 1) as redactable in the INSERT-specific message. This keeps the type, column and row number visible. Cover OFF, ON and MARKER with the formatter used by both error and warning paths.  This fixes part B. The independent JSON path position fix (part A) is in #73171. The earlier #73212 addressing part B was closed without merging.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [ ] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no code files have been changed.   > <!-- Or your custom  "No need to test" reasons -->  Verification: `go test -tags=intest,deadlock ./pkg/util/dbterror/exeerrors ./pkg/util/dbterror ./pkg/errno -count=1`. T
+- **Issue #73887** (2026-11-27): **planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5**
+  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73782  The virtual `LOWER(TEXT)` filter can stay in TiDB when the table has a common handle. A regular TiFlash table scan carries its clustered primary index as handle metadata, so the planner's existing check skips virtual-column expansion. A correlated `EXISTS` can then be evaluated as a root semi-join.  ### What changed and how does it work?  Allow the MPP filter expansion on ordinary TiFlash scans that carry clustered primary-key metadata. Keep the existing expression and MPP protocol checks.  ### Check List  - [x] Unit test - [x] Manual test  The new planner regression fails with the old guard and passes with the fix. It verifies an MPP hash semi-join and the pushed filter on a table with a composite clustered primary key in V3. It also checks that V2 retains the existing behavior.  On a local TiDB and TiFlash pair with seeded tables, `EXPLAIN ANALYZE` placed the filter and hash semi-join in TiFlash MPP V3, and the query returned the same rows as TiKV.  ### Release note  ```release-note Fix virtual LOWER(TEXT) filter pushdown to TiFlash MPP V3 for tables with composite clustered primary keys. ```   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Bug Fixes**   * Improved distributed query planning for filters on virtual text columns in TiFlash scans of tables with composite primary keys. Eligible filters can now be evaluat
 
-- **Issue #73827** (2026-11-26): **planner: expand value-preserving virtual filters in MPP | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5**
-  *Symptoms*: ### What problem does this PR solve?  Issue Number: ref #73782  This follows up on #73789 and adapts the filter expansion from #73823 to the 8.5 FTS MPP scan path. A filter on a virtual column can prevent MPP even when TiFlash can compute the same value from stored columns.  ### What changed and how does it work?  - Use the same scan and column-pruning path for virtual filters that can be expanded into either a value-preserving expression or an explicit generated-column cast. - Allow same-type virtual integer aliases and `ABS` over a stored integer to expand using the existing MPP protocol. Keep the marked `TEXT` assignment cast from #73789 behind MPP v3. Its TiFlash support is in pingcap/tiflash#11380. - Leave projection and index substitution behavior unchanged. The boundary test checks that `txt_lower = 'x'` returns the row and `LOWER(txt) = 'x'` returns no rows, even with the generated-column index present.  ### Check List  - [x] Focused Go planner regressions for MPP v2 and v3 filters, root fallback, and the generated-column index boundary. - [x] Bazel planner build with nogo. - [x] Local TiDB and one TiFlash node using the #11380 implementation. Verified integer filter results on v2 and matching root results and warning 1406 for the original virtual TEXT query on v2, v3, and v3 shuffle. The v3 plans used an MPP Hash Semi Join.  ### Release note  ```release-note Allow eligible filter-only virtual integer columns defined as a stored integer or its absolute value to be eva
+- **Issue #73877** (2026-11-30): **infoschema, executor: fix materialized view comment metadata and memory accounting**
+  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: close #73845  Problem Summary:  `TIDB_MVIEWS.MVIEW_COMMENT` declares `varchar(128)` while returning valid 2048-byte comments. The readers for `TIDB_MVIEWS`, `TIDB_MLOGS`, and `TIDB_TABLE_MVIEW_DEPENDENCIES` also omit retained-row memory accounting, so their `MemTableScan` operators report `0 Bytes`.  ### What changed and how does it work?  - Define `MVIEW_COMMENT` as `varchar(2048)`, matching `TABLES.TABLE_COMMENT`. - Record each retained row with the existing memory accounting helper in all three MV metadata readers. - Extend the existing unit and SQL integration tests to cover long comments, column metadata, and nonzero scan memory.  These are virtual table definitions and reader changes; no bootstrap upgrade is required. Retained rows now participate in the existing query memory quota.  ### Check List  Tests <!-- At least one of them must be included. -->  - [x] Unit test - [x] Integration test - [ ] Manual test (add detailed scripts or steps below) - [ ] No need to test   > - [ ] I checked and no co
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1961,279 +1961,151 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `452929bd` (2026-11-25)
-**Commit Message**: planner: fix ANALYZE panic when a skipped column is needed by a generated column or an index (#72160)
+### Incident Patch 1: `f21129ff` (2026-11-30)
+**Commit Message**: infoschema, executor: fix materialized view comment metadata and memory accounting (#73877)
 
-close pingcap/tidb#72122
+close pingcap/tidb#73845
 
-**File**: `pkg/executor/test/analyzetest/analyze_test.go` (modified, +26/-5)
+**File**: `pkg/executor/infoschema_reader.go` (modified, +3/-0)
 ```diff
-@@ -2103,6 +2103,10 @@ func TestIssue61609(t *testing.T) {
- // | JSON column (not used by the generated columns)  | ❌ No           | Excluded by tidb_analyze_skip_column_types setting |
- // | Index on virtual column                          | ✅ Yes          | Index entries are stored in TiKV                   |
- // | Index on stored column                           | ✅ Yes          | Index entries are stored in TiKV                   |
-+// | JSON column only used by skipped columns         | ❌ No           | Excluded by tidb_analyze_skip_column_types setting |
-+// | Generated column depending on a skipped column   | ❌ No           | Its value needs a skipped column, at any depth     |
-+// | Vector column used by an expression index        | ✅ Yes          | Needed to build the expression index statistics    |
-+// | Expression index on the vector column            | ✅ Yes          | Index entries are stored in TiKV                   |
- func TestGeneratedColumns(t *testing.T) {
- 	store, dom := testkit.CreateMockStoreAndDomain(t)
- 	tk := testkit.NewTestKit(t, store)
-@@ -2115,15 +2119,23 @@ func TestGeneratedColumns(t *testing.T) {
- 		virtual_col VARCHAR(50) AS (JSON_UNQUOTE(JSON_EXTRACT(data, '$.name'))) VIRTUAL,
- 		stored_col VARCHAR(50) AS (JSON_UNQUOTE(JSON_EXTRACT(data, '$.status'))) STORED,
- 		json_but_not_used_by_generated_column JSON,
-+		skipped_data JSON,
-+		virtual_on_skipped INT AS (JSON_EXTRACT(skipped_data, '$.x')) VIRTUAL,
-+		stored_on_skipped INT AS (JSON_EXTRACT(skipped_data, '$.x')) STORED,
-+		virtual_on_virtual INT AS (virtual_on_skipped + 1) VIRTUAL,
-+		virtual_on_stored INT AS (stored_on_skipped + 1) VIRTUAL,
-+		stored_on_generated INT AS (virtual_on_virtual + virtual_on_stored) STORED,
-+		vector_col VECTOR(3),
- 		INDEX idx_virtual (virtual_col),
--		INDEX idx_stored (stored_col)
-+		INDEX idx_stored (stored_col),
-+		INDEX idx_vector_is_null ((vector_col IS NULL))
- 	)`)
- 
- 	// Insert test data with simple JSON
--	tk.MustExec(`INSERT INTO test_gen_cols (id, data, json_but_not_used_by_generated_column) VALUES
--		(1, '{"name": "user1", "status": "active"}', '{"category": "admin", "level": 1}'),
--		(2, '{"name": "user2", "status": "inactive"}', '{"category": "user", "level": 2}'),
--		(3, '{"name": "user3", "status": "active"}', '{"category": "user", "level": 1}')`)
-+	tk.MustExec(`INSERT INTO test_gen_cols (id, data, json_but_not_used_by_generated_column, skipped_data, vector_col) VALUES
-+		(1, '{"name": "user1", "status": "active"}', '{"category": "admin", "level": 1}', '{"x": 1}', '[1,2,3]'),
-+		(2, '{"name": "user2", "status": "inactive"}', '{"category": "user", "level": 2}', '{"x": 2}', NULL),
-+		(3, '{"name": "user3", "status": "active"}', '{"category": "user", "level": 1}', '{"x": 3}', '[4,5,6]')`)
- 
- 	// Analyze the table
- 	tk.MustExec("ANALYZE TABLE test_gen_cols")
-@@ -2152,6 +2164,15 @@ func TestGeneratedColumns(t *testing.T) {
- 	// For indexes on generated columns, we collect statistics because index entries are stored in TiKV regardless of whether the column is virtual or stored
- 	require.True(t, tblStats.GetIdx(tbl.Meta().Indices[0].ID).IsAnalyzed())
- 	require.True(t, tblStats.GetIdx(tbl.Meta().Indices[1].ID).IsAnalyzed())
-+
-+	// A skipped column also skips the generated columns over it, at any depth. See https://github.com/pingcap/tidb/issues/72122.
-+	for _, name := range []string{"skipped_data", "virtual_on_skipped", "stored_on_skipped", "virtual_on_virtual", "virtual_on_stored", "stored_on_generated"} {
-+		require.False(t, tblStats.GetCol(tbl.Meta().FindPublicColumnByName(name).ID).IsAnalyzed(), name)
-+	}
-+
-+	// A vector column that an expression index needs is analyzed, like the base JSON column.
-+	require.True(t, tblStats.GetCol(tbl.Meta().FindPublicColumnByName("vector_col").ID).IsAnalyzed())
-+	require.True(t, tblStats.GetIdx(tbl.Meta().FindIndexByName("idx_vector_is_null").ID).IsAnalyzed())
- }
- 
- // TestSkipStatsForGeneratedColumnsOnSkippedColumns verifies that when we skip JSON columns, the generated columns that depend on them are also skipped.
+@@ -4415,6 +4415,7 @@ func (e *memtableRetriever) setDataFromTiDBMViews(ctx context.Context, sctx sess
+ 			tbl.MaterializedView.RefreshNext,      // REFRESH_NEXT
+ 		)
+ 		rows = append(rows, record)
++		e.recordMemoryConsume(record)
+ 	}
+ 	e.rows = rows
+ 	return nil
+@@ -4617,6 +4618,7 @@ func (e *memtableRetriever) setDataFromTiDBMLogs(ctx context.Context, sctx sessi
+ 			purgeNext,                      // PURGE_NEXT
+ 		)
+ 		rows = append(rows, record)
++		e.recordMemoryConsume(record)
+ 	}
+ 	e.rows = rows
+ 	return nil
+@@ -4811,6 +4813,7 @@ func (e *memtableRetriever) setDataFromTiDBTableMViewDependencies(ctx context.Co
+ 				dep.name,              // MVIEW_NAME
+ 			)
+ 			rows = append(rows, record)
++			e.recordMemoryConsume(record)
+ 		}
+ 	}
+ 	e.rows = rows
 ```
 
-**File**: `pkg/planner/core/planbuilder.go` (modified, +6/-6)
+**File**: `pkg/executor/test/materializedview/materialized_view_infoschema_test.go` (modified, +36/-0)
 ```diff
-@@ -2618,12 +2618,9 @@ func (b *PlanBuilder) filterSkipColumnTypes(origin []*model.ColumnInfo, tbl *res
- 	}
- 	// If one column's type is in the skipTypes list and it doesn't exist in mustAnalyzedCols, we will skip it.
- 	for _, colInfo := range origin {
--		// Vector type is skip by hardcoded. Just because that collecting it is meanless for current TiDB.
--		if colInfo.FieldType.GetType() == mysql.TypeTiDBVectorFloat32 {
--			skipCol = append(skipCol, colInfo)
--			continue
--		}
- 		_, skip := skipTypes[types.TypeToStr(colInfo.FieldType.GetType(), colInfo.FieldType.GetCharset())]
-+		// Vector columns are skipped whatever skipTypes says, since their statistics are useless for current TiDB.
-+		skip = skip || colInfo.FieldType.GetType() == mysql.TypeTiDBVectorFloat32
- 		// Currently, if the column exists in some index(except MV Index), we need to bring the column's sample values
- 		// into TiDB to build the index statistics.
- 		_, keep := mustAnalyze[colInfo.ID]
-@@ -2638,7 +2635,9 @@ func (b *PlanBuilder) filterSkipColumnTypes(origin []*model.ColumnInfo, tbl *res
- 		skipColNameMap[colInfo.Name.L] = struct{}{}
- 	}
+@@ -17,6 +17,7 @@ package materializedview
+ import (
+ 	"context"
+ 	"fmt"
++	"strings"
+ 	"testing"
  
--	// Filter out generated columns that depend on skipped columns
-+	// Filter out generated columns that depend on skipped columns.
-+	// A generated column can only depend on generated columns defined before it, so adding each
-+	// skipped one to skipColNameMap also skips the generated columns that depend on it.
- 	filteredResult := make([]*model.ColumnInfo, 0, len(result))
- 	for _, colInfo := range result {
- 		shouldSkip := false
-@@ -2652,6 +2651,7 @@ func (b *PlanBuilder) filterSkipColumnTypes(origin []*model.ColumnInfo, tbl *res
- 			for depName := range colInfo.Dependences {
- 				if _, exists := skipColNameMap[depName]; exists && !decodableFromStorage {
- 					skipCol = append(skipCol, colInfo)
-+					skipColNameMap[colInfo.Name.L] = struct{}{}
- 					shouldSkip = true
- 					break
- 				}
-```
-
----
-
-### Incident Patch 2: `4180d6d2` (2026-11-26)
-**Commit Message**: dumpling: fix integration CI timeout and duplicate cache saves (#73790)
-
-close pingcap/tidb#73786
-
-**File**: `.github/workflows/integration-test-dumpling.yml` (modified, +9/-1)
-```diff
-@@ -12,6 +12,7 @@ on:
-       - master
-       - release-*
-     paths:
-+      - '.github/workflows/integration-test-dumpling.yml'
-       - "dumpling/**"
-       - "br/pkg/storage/**"
-       - "br/pkg/utils/**"
-@@ -26,6 +27,7 @@ on:
-       - master
-       - release-*
-     paths:
-+      - '.github/workflows/integration-test-dumpling.yml'
-       - 'dumpling/**'
-       - 'br/pkg/storage/**'
-       - 'br/pkg/utils/**'
-@@ -53,7 +55,9 @@ jobs:
-           - 8.0.45
-           - 8.4.8
-     runs-on: ubuntu-latest
--    timeout-minutes: 15
-+    # Cold-cache runs build TiDB, Lightning and failpoint-enabled Dumpling.
-+    # Reserve time for those builds and cache upload outside the integration step.
-+    timeout-minutes: 30
-     services:
-       mysql:
-         image: mysql:${{ matrix.mysql_version }}
-@@ -72,6 +76,8 @@ jobs:
-         uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
-         with:
-           go-version-file: 'go.mod'
-+          # The explicit cache step below owns the Go caches and their upload.
-+          cache: false
-       - name: "try to use build cache"
-         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-         with:
-@@ -90,6 +96,8 @@ jobs:
-       - name: "build lightning"
-         run: make build_lightning
-       - name: "integration test"
-+        # This target builds Dumpling before running the test scripts.
-+        timeout-minutes: 15
-         run: make dumpling_integration_test VERBOSE="true"
-       - name: "dump tidb log on failure"
-         if: ${{ failure() }}
-```
-
----
-
-### Incident Patch 3: `2698c937` (2026-11-25)
-**Commit Message**: planner: fix upper estimates for TopN and compound index ranges (#73727)
-
-ref pingcap/tidb#71999
-
-**File**: `pkg/planner/cardinality/row_count_column.go` (modified, +4/-2)
-```diff
-@@ -251,8 +251,9 @@ func betweenRowCountOnColumn(sctx planctx.PlanContext, c *statistics.Column, l,
- 		return histBetweenCnt
- 	}
- 	topNCnt := float64(c.TopN.BetweenCount(sctx, lowEncoded, highEncoded))
--	// Only add TopN count to the main estimate, keep min/max estimates from histogram
-+	// The histogram excludes TopN values, which also contribute to the upper bound.
- 	histBetweenCnt.Est += topNCnt
-+	histBetweenCnt.MaxEst += topNCnt
- 	return histBetweenCnt
+ 	"github.com/pingcap/tidb/pkg/parser/ast"
+@@ -48,6 +49,41 @@ func testInformationSchemaTiDBMViews(t *testing.T) {
+ 		Check(testkit.Rows("1"))
+ 	tk.MustQuery("select mview_sql_content like 'SELECT%' from information_schema.tidb_mviews where table_schema = 'test' and mview_name = 'mv_meta'").
+ 		Check(testkit.Rows("1"))
++
++	comment := strings.Repeat("c", 2048)
++	tk.MustExec(fmt.Sprintf("create materialized view mv_long_comment (a, cnt) comment='%s' as select a, count(1) from t group by a", comment))
++	t.Run("comment metadata", func(t *testing.T) {
++		tk := newMViewTestKit(t, store)
++		tk.MustQuery("select mview_comment from information_schema.tidb_mviews where table_schema = 'test' and mview_name = 'mv_long_comment'").
++			Check(testkit.Rows(comment))
++		tk.MustQuery(`select column_type, character_maximum_length, character_octet_length
++			from information_schema.columns
++			where table_schema = 'information_schema'
++			  and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
++			    or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
++			order by table_name`).
++			Check(testkit.Rows("varchar(2048) 2048 8192", "varchar(2048) 2048 8192"))
++	})
++
++	t.Run("memory accounting", func(t *testing.T) {
++		for _, table := range []string{"tidb_mviews", "tidb_mlogs", "tidb_table_mview_dependencies"} {
++			t.Run(table, func(t *testing.T) {
++				tk := newMViewTestKit(t, store)
++				// Avoid MustQuery's extractor comparison because EXPLAIN ANALYZE timings vary.
++				rows := tk.MustQueryWithContext(context.Background(), "explain analyze select * from information_schema."+table+" where table_schema = 'test'").Rows()
++				found := false
++				for _, row := range rows {
++					if strings.Contains(row[0].(string), "MemTableScan") {
++						found = true
++						require.NotEqual(t, "0", row[2], "expected metadata rows")
++						require.NotEqual(t, "0 Bytes", row[7], "metadata rows must be tracked")
++						require.NotEqual(t, "N/A", row[7], "memory tracker must be registered")
++					}
++				}
++				require.True(t, found, "expected MemTableScan in %v", rows)
++			})
++		}
++	})
  }
  
-@@ -343,5 +344,6 @@ func getPseudoRowCountWithPartialStats(sctx planctx.PlanContext, coll *statistic
- 		maxCount += corrSelectivity * tableRowCount
- 	}
- 	totalCount = mathutil.Clamp(totalCount, 1, tableRowCount)
--	return totalCount, maxCount, nil
-+	// Disjoint ranges can share a histogram bucket's skew allowance.
-+	return totalCount, min(maxCount, tableRowCount), nil
- }
+ func testInformationSchemaTiDBMLogs(t *testing.T) {
 ```
 
-**File**: `pkg/planner/cardinality/selectivity_test.go` (modified, +66/-0)
+**File**: `pkg/infoschema/tables.go` (modified, +1/-1)
 ```diff
-@@ -1014,6 +1014,72 @@ func TestNewIndexWithLowNDVColumnStats(t *testing.T) {
- 	require.Greater(t, estRows, 10.0)
- }
+@@ -768,7 +768,7 @@ var tableTiDBMViewsCols = []columnInfo{
+ 	{name: "MVIEW_ID", tp: mysql.TypeLonglong, size: 21, flag: mysql.NotNullFlag},
+ 	{name: "MVIEW_NAME", tp: mysql.TypeVarchar, size: 64, flag: mysql.NotNullFlag},
+ 	{name: "MVIEW_SQL_CONTENT", tp: mysql.TypeLongBlob, size: types.UnspecifiedLength, flag: mysql.NotNullFlag},
+-	{name: "MVIEW_COMMENT", tp: mysql.TypeVarchar, size: 128},
++	{name: "MVIEW_COMMENT", tp: mysql.TypeVarchar, size: 2048},
+ 	{name: "MVIEW_MODIFY_TIME", tp: mysql.TypeDatetime, flag: mysql.NotNullFlag},
+ 	{name: "REFRESH_METHOD", tp: mysql.TypeVarchar, size: 32},
+ 	{name: "REFRESH_START", tp: mysql.TypeVarchar, size: 128},
+```
+
+**File**: `tests/integrationtest/r/executor/infoschema_mv.result` (modified, +9/-0)
+```diff
+@@ -21,6 +21,15 @@ AS
+ SELECT kcol, SUM(c0), SUM(c1), SUM(c2), SUM(c3), COUNT(1)
+ FROM t
+ GROUP BY kcol;
++select table_name, column_name, column_type, character_maximum_length, character_octet_length
++from information_schema.columns
++where table_schema = 'information_schema'
++and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
++or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
++order by table_name;
++table_name	column_name	column_type	character_maximum_length	character_octet_length
++TABLES	TABLE_COMMENT	varchar(2048)	2048	8192
++TIDB_MVIEWS	MVIEW_COMMENT	varchar(2048)	2048	8192
+ CREATE MATERIALIZED VIEW mv_t1 (kcol, s0, s1, s2, s3, cnt)
+ REFRESH FAST NEXT DATE_ADD(now(), interval 1 hour)
+ AS
+```
+
+**File**: `tests/integrationtest/t/executor/infoschema_mv.test` (modified, +7/-0)
+```diff
+@@ -25,6 +25,13 @@ SELECT kcol, SUM(c0), SUM(c1), SUM(c2), SUM(c3), COUNT(1)
+ FROM t
+ GROUP BY kcol;
  
-+func TestMissingStatsIndexRangeMaxIncludesTopN(t *testing.T) {
-+	ctx := mock.NewContext()
-+	ctx.GetSessionVars().RiskRangeSkewRatio = 0
-+	field := types.NewFieldType(mysql.TypeLonglong)
-+	coll := statistics.NewHistColl(1, 1000, 0, 2, 0)
-+	coll.CanNotTriggerLoad = true
-+	topNEntry := func(value int64, count uint64) statistics.TopNMeta {
-+		encoded, err := codec.EncodeKey(ctx.GetSessionVars().StmtCtx.TimeZone(), nil, types.NewIntDatum(value))
-+		require.NoError(t, err)
-+		return statistics.TopNMeta{Encoded: encoded, Count: count}
-+	}
-+	setColumnStats := func(id, ndv, lower, upper, bucketCount, repeat int64, topN ...statistics.TopNMeta) {
-+		hist := statistics.NewHistogram(id, ndv, 0, 0, field, 1, 0)
-+		lo, hi := types.NewIntDatum(lower), types.NewIntDatum(upper)
-+		hist.AppendBucket(&lo, &hi, bucketCount, repeat)
-+		coll.SetCol(id, &statistics.Column{
-+			Histogram:         *hist,
-+			Info:              &model.ColumnInfo{ID: id},
-+			TopN:              &statistics.TopN{TopN: topN},
-+			StatsLoadedStatus: statistics.NewStatsFullLoadStatus(),
-+			StatsVer:          statistics.Version2,
-+		})
-+	}
-+	setColumnStats(1, 2, 2, 2, 100, 100, topNEntry(1, 900))
-+	setColumnStats(2, 101, 0, 100, 700, 10, topNEntry(15, 300))
++select table_name, column_name, column_type, character_maximum_length, character_octet_length
++from information_schema.columns
++where table_schema = 'information_schema'
++  and ((table_name = 'TABLES' and column_name = 'TABLE_COMMENT')
++    or (table_name = 'TIDB_MVIEWS' and column_name = 'MVIEW_COMMENT'))
++order by table_name;
 +
-+	// Estimate a = 1 AND 10 <= b AND b < 20 on an unanalyzed index (a, b).
-+	// The range excludes the last histogram value but includes the TopN value 15.
-+	one, ten, twenty := types.NewIntDatum(1), types.NewIntDatum(10), types.NewIntDatum(20)
-+	binary := collate.GetBinaryCollator()
-+	columnRange := &ranger.Range{
-+		LowVal: []types.Datum{ten}, HighVal: []types.Datum{twenty},
-+		HighExclude: true, Collators: []collate.Collator{binary},
-+	}
-+	indexRange := &ranger.Range{
-+		LowVal: []types.Datum{one, ten}, HighVal: []types.Datum{one, twenty},
-+		HighExclude: true, Collators: []collate.Collator{binary, binary},
-+	}
-+
-+	columnEstimate, err := cardinality.GetRowCountByColumnRanges(ctx, coll, 2, []*ranger.Range{columnRange}, false)
-+	require.NoError(t, err)
-+	require.InDelta(t, 369, columnEstimate.Est, 1e-9)
-+	require.InDelta(t, 69, columnEstimate.MinEst, 1e-9)
-+	indexCols := []*expression.Column{{ID: 1, UniqueID: 1, RetType: field}, {ID: 2, UniqueID: 2, RetType: field}}
-+	indexEstimate, err := cardinality.GetRowCountByIndexRanges(ctx, coll, 3, []*ranger.Range{indexRange}, indexCols)
-+	require.NoError(t, err)
-+	require.InDelta(t, 369*math.Sqrt(0.9), indexEstimate.Est, 1e-9)
-+
-+	// b's worst case is 690 histogram rows plus 300 TopN rows, capped by
-+	// the 900 rows matching a when estimating the compound index range.
-+	require.Equal(t, 900.0, indexEstimate.MaxEst)
-+	require.Equal(t, 990.0, columnEstimate.MaxEst)
-+
-+	// Two disjoint ranges in the same histogram bucket can each use the bucket's
-+	// skew bound. Their combined maximum still cannot exceed the table row count.
-+	setColumnStats(2, 103, 0, 100, 400, 10, topNEntry(15, 300), topNEntry(35, 300))
-+	otherRange := &ranger.Range{
-+		LowVal: []types.Datum{one, types.NewIntDatum(30)}, HighVal: []types.Datum{one, types.NewIntDatum(40)},
-+		HighExclude: true, Collators: []collate.Collator{binary, binary},
-+	}
-+	indexEstimate, err = cardinality.GetRowCountByIndexRanges(ctx, coll, 3, []*ranger.Range{indexRange, otherRange}, indexCols)
-+	require.NoError(t, err)
-+	require.InDelta(t, 2*339*math.Sqrt(0.9), indexEstimate.Est, 1e-9)
-+	require.Equal(t, 1000.0, indexEstimate.MaxEst)
-+}
-+
- func TestMissingStatsIndexWithVirtualColumn(t *testing.T) {
- 	// An index without statistics on a virtual column (which has no column statistics) and a column with
- 	// statistics must still account for the virtual column, and report its statistics as missing.
+ CREATE MATERIALIZED VIEW mv_t1 (kcol, s0, s1, s2, s3, cnt)
+ REFRESH FAST NEXT DATE_ADD(now(), interval 1 hour)
+ AS
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #73887** (2026-11-27): planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
+- **PR #73877** (2026-11-30): infoschema, executor: fix materialized view comment metadata and memory accounting (@windtalker)
+- **PR #73857** (2026-11-27): util: preserve accumulated null rejection in hash join keys (backport #71205) (@windtalker)
+- **PR #73847** (2026-11-27): objstore: enable S3 SDK request/response logging only at DEBUG level (@joechenrh)
 - **PR #73829** (2026-11-26): executor: redact temporal input values in INSERT diagnostics (@YangKeao)
 - **PR #73827** (2026-11-26): planner: expand value-preserving virtual filters in MPP | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73826** (2026-11-26): server: route PATCH status requests to HTTP (@D3Hunter)
-- **PR #73790** (2026-11-26): dumpling: fix integration CI timeout and duplicate cache saves (@expxiaoli)
-- **PR #73789** (2026-11-25): planner: push virtual TEXT filters down to TiFlash MPP | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73763** (2026-11-25): *: update client-go to latest release-nextgen-202609 (@lcwangchao)
 
 ---
 
@@ -2253,49 +2125,33 @@ ref pingcap/tidb#71999
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. planner: fix ANALYZE panic when a skipped column is needed by a generated column
+## X. infoschema, executor: fix materialized view comment metadata and memory accounti
 
 **RULE**:
-When implementing operations in `pkg/executor/test/analyzetest/analyze_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/executor/infoschema_reader.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `452929bd`: planner: fix ANALYZE panic when a skipped column is needed by a generated column or an index. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f21129ff`: infoschema, executor: fix materialized view comment metadata and memory accounting. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/test/analyzetest/analyze_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/executor/infoschema_reader.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// | JSON column only used by skipped columns         | ❌ No           | Excluded by tidb_analyze_skip_column_types setting |
-// | Generated column depending on a skipped column   | ❌ No           | Its value needs a skipped column, at any depth     |
-// | Vector column used by an expression index        | ✅ Yes          | Needed to build the expression index statistics    |
-// | Expression index on the vector column            | ✅ Yes          | Index entries are stored in TiKV                   |
-		skipped_data JSON,
-		virtual_on_skipped INT AS (JSON_EXTRACT(skipped_data, '$.x')) VIRTUAL,
-		stored_on_skipped INT AS (JSON_EXTRACT(skipped_data, '$.x')) STORED,
-		virtual_on_virtual INT AS (virtual_on_skipped + 1) VIRTUAL,
-		virtual_on_stored INT AS (stored_on_skipped + 1) VIRTUAL,
-		stored_on_generated INT AS (virtual_on_virtual + virtual_on_stored) STORED,
-		vector_col VECTOR(3),
-		INDEX idx_stored (stored_col),
-		INDEX idx_vector_is_null ((vector_col IS NULL))
-	tk.MustExec(`INSERT INTO test_gen_cols (id, data, json_but_not_used_by_generated_column, skipped_data, vector_col) VALUES
-		(1, '{"name": "user1", "status": "active"}', '{"category": "admin", "level": 1}', '{"x": 1}', '[1,2
+		e.recordMemoryConsume(record)
+		e.recordMemoryConsume(record)
+			e.recordMemoryConsume(record)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		INDEX idx_stored (stored_col)
-	tk.MustExec(`INSERT INTO test_gen_cols (id, data, json_but_not_used_by_generated_column) VALUES
-		(1, '{"name": "user1", "status": "active"}', '{"category": "admin", "level": 1}'),
-		(2, '{"name": "user2", "status": "inactive"}', '{"category": "user", "level": 2}'),
-		(3, '{"name": "user3", "status": "active"}', '{"category": "user", "level": 1}')`)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `452929bd` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f21129ff` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

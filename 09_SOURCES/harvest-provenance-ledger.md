@@ -14535,3 +14535,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T02:35:11.152Z |
 | `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `3532ac94` | Multi-dimensional audit evidence | 2026-11-30T02:35:18.660Z |
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-11-30T02:45:24.462Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T02:54:36.924Z |
+| `learn-github-karakeep-app-karakeep` | `https://github.com/karakeep-app/karakeep` | `c95ec8a7` | Multi-dimensional audit evidence | 2026-11-30T02:54:43.383Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `f21129ff` | Multi-dimensional audit evidence | 2026-11-30T02:54:46.049Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5e3351a8` | Multi-dimensional audit evidence | 2026-11-30T02:54:48.327Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `d7eecf44` | Multi-dimensional audit evidence | 2026-11-30T02:54:51.383Z |

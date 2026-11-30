@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `2b377f36`  
+> **Source Version**: `5e3351a8`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:16:38.073Z  
+> **Timestamp**: 2026-11-30T02:54:46.896Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:16:38.067Z  
+> **Harvest Timestamp**: 2026-11-30T02:54:46.891Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1738,11 +1738,11 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6458** (2026-11-29): **perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts**
-  *Symptoms*: ## Summary  Phase 2 bandwidth reduction PR 2: tightens regular peer connection degree to the small-world regime and coalesces rapid bursts of same-contract state-change broadcasts.  ### 1. Small-world connection cap (`200 -> 64`) for regular peers - Lower `Ring::DEFAULT_MAX_CONNECTIONS` from `200` to `64` while adding `Ring::DEFAULT_GATEWAY_MAX_CONNECTIONS = 200` so gateways retain full bootstrap and routing diversity. - Add a `config.toml` / `config.json` migration in `ConfigArgs::build_with_gateway_sources`:   - Non-gateway peers whose saved config holds the pre-`0.2.169` default (`200`) automatically migrate to `64` (unless overridden via CLI/env or incompatible with a higher `min-number-of-connections`).   - Gateways keep `200` by default (including minimal configs omitting `max-number-of-connections`), while an explicit persisted `max-number-of-connections = 64` on a gateway is preserved across bare restarts.   - Default `max_connections` clamps up to `min_connections` in both `ConfigArgs` and `ConnectionManager::new` so `min_connections > max_connections` never inverts. - Keep `quic_shadow_memory_ceiling()` sized to `DEFAULT_GATEWAY_MAX_CONNECTIONS`, make `ConnectionLimit::log(is_gateway)` role-aware, and update CLI `--help` text and unit tests.  ### 2. Leading-edge per-contract `BroadcastCoalescer` - Add `BroadcastCoalescer` in `crates/core/src/node/network_bridge/p2p_protoc/broadcast_coalescer.rs`, driven synchronously by `P2pConnManager`'s event loop via `zombie_swee
+- **Issue #6463** (2026-11-30): **perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum**
+  *Symptoms*: ## Summary  Adds proactive idle-contract TTL eviction for zero-subscriber contracts so transit and relay peers (especially gateways) stop accumulating stale contracts that generate unbounded `InterestSync`, `NeighborHosting`, and `UPDATE` fan-out traffic, while keeping the closest home replicas durable.  - **Idle-TTL policy (`HostingCache::evict_idle_ttl_confirmed`)**:   - Sheds contracts with `(local, downstream) == (0, 0)` subscribers, expired local-client renewal lease, and idle age `>= 24h` (`IDLE_CONTRACT_TTL`) even when under byte and resident-overhead budgets, running after `refresh_interest_bytes()` and before `evict_over_budget()` so over-budget peers shed confirmed-replicated idle contracts first.   - Enforces a 15-minute post-startup grace (`IDLE_EVICTION_STARTUP_GRACE`, 3x `INTEREST_HEARTBEAT_INTERVAL`) and a 64-contract per-sweep cap (`MAX_IDLE_EVICTIONS_PER_SWEEP`), evicting oldest-idle first with deterministic ascending key-byte tiebreak. - **Replica safety & strict total order (`NeighborHostingManager::contracts_with_closer_co_host_quorum`, `is_strictly_closer_peer`)**:   - Requires at least `MIN_CLOSER_CO_HOSTS_FOR_IDLE_EVICTION = 2` strictly closer connected neighbors advertising the contract, using address-derived `own_location().location()` (matching routing and neighbors' `Location::from_address`) and exact `Distance::cmp` (`f64::total_cmp`) with `pub_key` tiebreak so two peers can never mutually count each other as closer across wrap-around or 1-ULP boun
 
-- **Issue #6457** (2026-11-29): **fix(telemetry): read the node's peer id at emit time**
-  *Symptoms*: ## Problem  A non-gateway node does not know its external address at startup, so its telemetry peer id (`NodeConfig::local_peer_id_string()`) falls back to the listener address (`0.0.0.0:<port>` / `[::]:<port>`). That string was computed once at startup and handed by value to the `TelemetryReporter` and to the long-running standalone emitters (shadow RTT/demand, reference ping, iface tx, payload/outbound mix, join_versions). It was never refreshed after the node joined.  So every one of those events from a leaf node carried the listener address for the life of the process. `Location::from_address` of an unspecified IP hashes only the port, so the location shown next to it is meaningless. In a census of collector logs on 2026-11-27, all 824 non-gateway peers seen in both forms appeared under two different ids and locations, which made cross-referencing a peer's events by peer id unreliable and briefly looked like a location mismatch during a PUT investigation.  ## Approach  - New per-node `TelemetryPeerId` handle (`tracing/telemetry.rs`) that builds the id at emit time from a shared address cell, falling back to the listener address until one is known. `PeerId` Display format is unchanged, so the collector and dashboard parse it as before. - `ConnectionManager` writes the cell at every write of `own_addr` (`try_set_own_addr`, `set_own_addr`, `apply_observed_address`, and the two test helpers), under the existing `own_addr` lock. The cell lock is a leaf: nothing takes `own_addr
+- **Issue #6462** (2026-11-30): **fix(put): resolve related-contract state from the node's own store or its own fetch**
+  *Symptoms*: ## Problem  Contracts can depend on related contracts: `validate_state` asks for them, and the node supplies their states. In network mode, the node now takes those states only from its own store or from a fetch it makes itself, never from related states carried with a PUT or UPDATE request. Queued-operation replay and corrupted-state recovery follow the same rule.  That changes how a relayed PUT behaves at a hop that does not hold the related contract, so this PR also adjusts PUT routing and hosting to keep PUTs succeeding and hosting placement intact.  ## Approach  - **Validation inputs.** Every validation goes through `fetch_related_for_validation`, which resolves related states from the local store or the node's own sub-op GET (followed by a store re-read). A request's related map reaches the executor only as `update_state` merge input, and the merged result is validated against the node's own copies. Local mode (`OperationMode::Local`, no peers) is unchanged and still uses the caller's map; `contracts.md` says so. - **Relayed PUT, middle hop.** A hop without the related contract skips its store, forwards at once and keeps only the key. After the downstream reports success it starts one ordinary GET of the contract (single-flight per key), so it ends up hosting the contract through the existing GET cache, deferred related fetch and host formation (hosting invariant 4: every hop on the route may host). - **Relayed PUT, chain end and storer arms.** The hop where the chain e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,734 +1759,543 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `de3b2013` (2026-11-29)
-**Commit Message**: fix(telemetry): read the node's peer id at emit time (#6457)
+### Incident Patch 1: `61802d7f` (2026-11-30)
+**Commit Message**: fix(put): resolve related-contract state from the node's own store or its own fetch (#6462)
 
-**File**: `crates/core/src/node.rs` (modified, +22/-10)
+**File**: `.claude/rules/contracts.md` (modified, +46/-2)
 ```diff
-@@ -373,6 +373,12 @@ pub struct NodeConfig {
-     pub network_listener_port: u16,
-     /// Our own external socket address, if known (set for gateways, learned for peers).
-     pub(crate) own_addr: Option<SocketAddr>,
-+    /// External address learned after startup, shared with this node's
-+    /// `ConnectionManager` (which writes it) and with every telemetry emitter
-+    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
-+    /// (which read it per emission). Not serialized: it is runtime state.
-+    #[serde(skip)]
-+    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-     pub(crate) config: Arc<Config>,
-     /// At least one gateway is required for joining the network.
-     /// Not necessary if this is an initial node.
-@@ -674,17 +680,22 @@ impl NodeConfig {
-         })
-     }
+@@ -657,6 +657,28 @@ MUST:
+     parked by `deferral_id`), and the resume re-reads CURRENT state, so
+     concurrent same-key deferrals reconcile via the contract's CRDT merge
+     exactly as two concurrent same-key UPDATEs would — no lost update.
++
++  * RELAYED PUT vs RELAYED UPDATE needing related state. Both fetch only
++    what THIS node resolves (its store, or its own sub-op GET) and neither
++    applies a peer-supplied related map to validation. They differ in
++    shape: a relayed UPDATE defers on the node's own fetch and applies the
++    result in place (`refuse_related_deferral == false`), because it has no
++    downstream forward to protect and a contract already hosted here. A
++    relayed PUT refuses the deferral (`PutOrigin::RelayedPutStore`): the
++    hop skips its first store and forwards at once, keeping only the key;
++    after the downstream reports success it starts one ordinary GET of the
++    contract (`RelayPutTerminusStore::get_after_success`). At the chain's
++    end, and wherever such a hop would answer as the storer (a lost
++    forward, an overloaded or wrong-key next hop), it fetches and stores
++    synchronously before answering, and answers a retryable cause if it
++    cannot. Every
++    related-contract fetch for other work, deferral or hop, draws on one
++    node-wide cap (`contract/related_fetch.rs`): a per-source share
++    (IPv4 address / IPv6 /64) for fetches caused by a peer's PUT, a
++    reserve (`LOCAL_RESERVE`) only the node's own client's PUT/UPDATE may
++    use, one GET per related id shared by concurrent callers, and a slot
++    held until its GET ends. A deferral does not know which peer caused it,
++    so it counts as unattributed unless the event ran on the client lane.
+ ```
  
--    /// This node's own peer id as a telemetry attribution string
--    /// (public key + best-effort address). The address portion falls
--    /// back to the listener address for non-gateway nodes until
--    /// external-address discovery — a refresh path is tracked in
--    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
--    /// reference-ping emitters so the two constructions can't drift.
--    pub(crate) fn local_peer_id_string(&self) -> String {
--        let addr = self.own_addr.unwrap_or_else(|| {
-+    /// This node's own peer id as a telemetry attribution handle
-+    /// (public key + address). The address starts as the configured
-+    /// external address, or the listener address for a non-gateway node
-+    /// that has not joined yet, and follows the address `ConnectionManager`
-+    /// learns from then on: emitters call `get()` at emit time instead of
-+    /// caching a string. Shared by the telemetry reporter and the
-+    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
-+    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
-+        let fallback = self.own_addr.unwrap_or_else(|| {
-             std::net::SocketAddr::new(self.network_listener_ip, self.network_listener_port)
-         });
--        PeerId::new(self.key_pair.public().clone(), addr).to_string()
-+        crate::tracing::telemetry::TelemetryPeerId::new(
-+            self.key_pair.public().clone(),
-+            fallback,
-+            self.telemetry_learned_addr.clone(),
-+        )
-     }
+ ### WHEN a contract's validate_state returns RequestRelated
+@@ -665,17 +687,31 @@ MUST:
+ The fetch_related_for_validation helper handles this:
+   1. Reject empty request, self-reference, >10 contracts
+   2. Dedup requested IDs
+-  3. Try local lookup first (lookup_key + state_store.get); on
++  3. Try the local store first (lookup_key + state_store.get); on
+      miss, escalate via fetch_related_via_network → start_sub_op_get
+      when op_manager is wired (production Executor<Runtime>).
+      op_manager == None paths (mock executors, local-only test
+      harnesses) surface MissingRelated synchronously as before.
++     In network mode, caller-supplied related states are never used
++     for validation, whether they came from a peer or from this node's
++     own client: the first validate_state call sees an empty map, and
++     the states for the second call come only from the local store or
++     this node's own fetch (`resolve_related_verified`). A fetched
++     state is a store re-read: the sub-op GET stores the contract
++     before it answers, and an id absent from the store after a
++     successful fetch is MissingRelated. (OperationMode::Local, the
++     `fetch_related_for_validation_network` helper in contract_ops.rs,
++     has no peers and still validates with the map its caller passes.)
+   4. Re-call validate_state with populated RelatedContracts
+   5. If second call returns RequestRelated → error (depth>1)
  
-     pub async fn new(config: Config) -> anyhow::Result<NodeConfig> {
-@@ -953,6 +964,7 @@ impl NodeConfig {
-             key_pair: config.transport_keypair().clone(),
-             gateways,
-             own_addr: config.peer_id.clone().map(|p| p.socket_addr()),
-+            telemetry_learned_addr: Default::default(),
-             network_listener_ip: config.network_api.address,
-             network_listener_port: config.network_api.port,
-             location,
-@@ -1173,7 +1185,7 @@ impl NodeConfig {
-             // empty peer_id and cannot be correlated to a sender in
-             // the collector (#4345 observability gap).
-             if let Some(telemetry) =
--                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
-+                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id())
-             {
-                 registers.push(Box::new(telemetry));
-             }
+-This helper is used in:
++The network-mode helper is used in:
+   - bridged_upsert_contract_state (new PUT validation)
+   - bridged_upsert_contract_state (post-merge validation)
++  - replay_queued_ops (queued UPDATEs replayed after initialization;
++    deferring mode, so related state not held locally drops the
++    operation with a warning)
++and the Local-mode helper (`fetch_related_for_validation_network`) in:
+   - perform_contract_put (existing contract merge validation)
+   - get_updated_state (post-update validation)
+   - verify_and_store_contract (depth=1 simplified)
+@@ -688,6 +724,14 @@ appends RelatedState entries to the update slice, and re-attempts
+ the merge. Depth-1 limit applies to both branches (a second
+ RequestRelated/requires after the retry is rejected). See
+ PR #4006 / #4008 / freenet/mail#80.
++
++Corrupted-state recovery (a failed merge of a full incoming state) replaces
++the stored state only on a definite verdict from `classify_local_for_recovery`:
++`Invalid` (including a guest-side `validate_state` error on the stored bytes).
++Related state for that check is resolved from the local store only and never
++fetched. An unresolved `RequestRelated`, a malformed request, a depth>1 request,
++or a host timeout / scheduler overload is `Unknown`, and the merge error is
++returned without replacing anything.
+ ```
+ 
+ ### Abuse prevention
 ```
 
-**File**: `crates/core/src/node/network_bridge/broadcast_payload_mix.rs` (modified, +2/-2)
+**File**: `.claude/rules/operations.md` (modified, +5/-0)
 ```diff
-@@ -1701,7 +1701,7 @@ fn rollup_window_secs(elapsed: Duration) -> u64 {
- /// a decision, and nothing on the hot path ever reads them at all.
- pub(crate) fn spawn_payload_mix_aggregator(
-     mix: std::sync::Arc<PayloadMix>,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     monitor: &BackgroundTaskMonitor,
- ) {
-     let handle = tokio::spawn(async move {
-@@ -1717,7 +1717,7 @@ pub(crate) fn spawn_payload_mix_aggregator(
-             let now = tokio::time::Instant::now();
-             let elapsed = now.saturating_duration_since(last_rollup);
-             last_rollup = now;
--            emit_payload_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
-+            emit_payload_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
-         }
-     });
-     monitor.register("broadcast_payload_mix_aggregator", handle);
+@@ -307,6 +307,11 @@ streaming PUT ends as `exhausted_attempt_is_local_success` decides, which is
+ never a success when the last attempt was undelivered. A relay further along
+ that stored and then hears the cause from its next hop reports success
+ upstream (it holds a copy), and an overload reply labels no route failure.
++The chain's end answers the same way (`PUT_RELATED_UNAVAILABLE_CAUSE`, handled
++everywhere `PUT_RELAY_OVERLOADED_CAUSE` is, via `is_retryable_put_cause`) when
++the contract needs related state it could not fetch before the driver's
++absolute deadline (taken at driver entry, 40 s): a plain error there would end
++the client's PUT while other hops hold copies.
+ The node's own PUT whose client-lane store is refused fails at once with
+ `ContractQueueFull`. No path reports success without a stored copy.
+ 
 ```
 
-**File**: `crates/core/src/node/network_bridge/outbound_message_mix.rs` (modified, +2/-2)
+**File**: `crates/core/src/contract.rs` (modified, +557/-59)
 ```diff
-@@ -1523,7 +1523,7 @@ fn emit_outbound_mix_rollup(mix: &OutboundMix, local_peer_id: &str, window_secs:
- /// Observation only — nothing reads these counters to make a decision.
- pub(crate) fn spawn_outbound_mix_aggregator(
-     mix: std::sync::Arc<OutboundMix>,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     monitor: &BackgroundTaskMonitor,
- ) {
-     let handle = tokio::spawn(async move {
-@@ -1536,7 +1536,7 @@ pub(crate) fn spawn_outbound_mix_aggregator(
-             let now = tokio::time::Instant::now();
-             let elapsed = now.saturating_duration_since(last_rollup);
-             last_rollup = now;
--            emit_outbound_mix_rollup(&mix, &local_peer_id, rollup_window_secs(elapsed));
-+            emit_outbound_mix_rollup(&mix, &local_peer_id.get(), rollup_window_secs(elapsed));
-         }
-     });
-     monitor.register("outbound_message_mix_aggregator", handle);
-```
-
-**File**: `crates/core/src/node/p2p_impl.rs` (modified, +17/-14)
-```diff
-@@ -966,14 +966,12 @@ impl NodeP2P {
-         // match the *format* used by other OTLP events (set elsewhere
-         // from `KnownPeerKeyLocation::Display`).
-         //
--        // Caveat: for non-gateway nodes the external `own_addr` is
--        // not known at build time, so we fall back to the listener
--        // address (typically `0.0.0.0:<port>`). Other OTLP events
--        // emitted later read the up-to-date `Ring::own_location()`,
--        // so cross-correlation with the rest of the event stream by
--        // peer_id alone works for gateways but is best-effort for
--        // leaf nodes until they learn their external address. Phase
--        // 1.5 accepts this; a refresh path is tracked in #4294.
-+        // A non-gateway node does not know its external `own_addr` at
-+        // build time, so the id starts with the listener address
-+        // (typically `0.0.0.0:<port>`). The emitters hold a
-+        // `TelemetryPeerId` handle and read it per emission, so once
-+        // `ConnectionManager` learns the external address the id
-+        // follows it.
-         //
-         // Gate on telemetry being enabled AND reference-ping being
-         // explicitly opted in: when telemetry is off
-@@ -1003,7 +1001,12 @@ impl NodeP2P {
-         let iface_tx_enabled = config.config.telemetry.enabled
-             && !config.config.telemetry.is_test_environment
-             && config.config.telemetry.iface_tx_enabled;
--        let local_peer_id = config.local_peer_id_string();
-+        // A handle, not a string: a non-gateway node learns its external
-+        // address only after joining, and the long-running emitters below read
-+        // the current id on every emission. The one-shot startup events
-+        // (`auto_update_state`, `quic_breaker_start`) take a snapshot, which is
-+        // the id the node had when they fired.
-+        let local_peer_id = config.local_peer_id();
-         // Cloned up front: `local_peer_id` is moved into the iface-tx spawn
-         // below, but the payload-mix aggregator is spawned later (it needs
-         // `op_manager`, which does not exist yet).
-@@ -1084,7 +1087,7 @@ impl NodeP2P {
-         if let Some(state) = super::network_status::auto_update_state() {
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "auto_update_state",
--                &config.local_peer_id_string(),
-+                &config.local_peer_id().get(),
-                 state,
-             );
-         }
-@@ -1093,7 +1096,7 @@ impl NodeP2P {
-         // neighbours. Only with telemetry on, since it exists to be uploaded.
-         crate::transport::join_versions::spawn_join_versions_reporter_if_enabled(
-             &config.config.telemetry,
--            config.local_peer_id_string(),
-+            config.local_peer_id(),
-             op_manager.ring.connection_manager.clone(),
-             &background_task_monitor,
-         );
-@@ -1117,7 +1120,7 @@ impl NodeP2P {
-         if let Some(report) = crate::transport::quic::breaker::take_start_report() {
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "quic_breaker_start",
--                &config.local_peer_id_string(),
-+                &config.local_peer_id().get(),
-                 report.to_json(),
-             );
-         }
-@@ -1256,7 +1259,7 @@ mod tests {
-         );
-         assert!(
-             squeezed.contains(
--                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id_string(),state,)"
-+                "send_standalone_event_with_peer_id(\"auto_update_state\",&config.local_peer_id().get(),state,)"
-             ),
-             "build must send it as the `auto_update_state` event with that state"
-         );
-@@ -1295,7 +1298,7 @@ mod tests {
-                 .as_str(),
-         );
-         let sent = at(
--            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id_string(),report.to_json(),)",
-+            "send_standalone_event_with_peer_id(\"quic_breaker_start\",&config.local_peer_id().get(),report.to_json(),)",
-         );
-         assert!(breaker_ran < taken && taken < sent);
-     }
-```
-
-**File**: `crates/core/src/ring/connection_manager.rs` (modified, +43/-0)
-```diff
-@@ -518,6 +518,10 @@ pub(crate) struct ConnectionManager {
-     own_location: Arc<AtomicU64>,
-     /// Our own socket address, set once we know it (e.g., from gateway observation).
-     own_addr: Arc<Mutex<Option<SocketAddr>>>,
-+    /// Mirror of `own_addr` that telemetry emitters read at emit time (see
-+    /// `TelemetryPeerId`). Written under the `own_addr` lock at every write of
-+    /// `own_addr`. Per node, shared with that node's `NodeConfig`.
-+    telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-     /// Whether `own_location` was set from an observed address, as opposed to
-     /// configuration (#6378).
-     location_from_observation: Arc<std::sync::atomic::AtomicBool>,
-@@ -794,6 +798,8 @@ impl ConnectionManager {
-         // Set after init (rather than threading through init's many call sites):
-         // None for all the test-helper constructions, Some(floor) only when a
-         // sim opted into the migration cascade.
-+        cm.telemetry_learned_addr = config.telemetry_learned_addr.clone();
-+        *cm.telemetry_learned_addr.write() = config.own_addr;
-         cm.subscribe_hint_floor_override = config.subscribe_hint_floor_override;
-         cm.summary_first_put_floor_override = config.summary_first_put_floor_override;
-         cm.hash_first_summaries_floor_override = config.hash_first_summaries_floor_override;
-@@ -858,6 +864,7 @@ impl ConnectionManager {
-             topology_manager,
-             own_location: own_location.into(),
-             own_addr: Arc::new(Mutex::new(own_addr)),
-+            telemetry_learned_addr: Arc::new(parking_lot::RwLock::new(own_addr)),
-             location_from_observation: Arc::new(std::sync::atomic::AtomicBool::new(false)),
-             is_gateway,
-             // Default off; `new(config)` overrides from config after init.
-@@ -2473,6 +2480,7 @@ impl ConnectionManager {
-         let mut own_addr = self.own_addr.lock();
-         if own_addr.is_none() {
-             *own_addr = Some(addr);
-+            *self.telemetry_learned_addr.write() = Some(addr);
-             crate::node::network_status::set_external_address(addr);
-             tracing::info!(
-                 addr = %addr,
-@@ -2515,6 +2523,7 @@ impl ConnectionManager {
-             let mut own_addr = self.own_addr.lock();
-             let old = *own_addr;
-             *own_addr = Some(addr);
-+            *self.telemetry_learned_addr.write() = Some(addr);
-             crate::node::network_status::set_external_address(addr);
-             old
-         };
-@@ -2606,6 +2615,7 @@ impl ConnectionManager {
-         // Same atomicity discipline as `set_own_addr`: hold the lock across
-         // the mirror write.
-         *own_addr = Some(addr);
-+        *self.telemetry_learned_addr.write() = Some(addr);
-         crate::node::network_status::set_external_address(addr);
-         let before = self.get_stored_location();
-         let new_location = Location::from_address(&addr);
-@@ -2658,12 +2668,14 @@ impl ConnectionManager {
-     #[cfg(test)]
-     pub(crate) fn set_own_addr_local_for_test(&self, addr: SocketAddr) {
-         *self.own_addr.lock() = Some(addr);
-+        *self.telemetry_learned_addr.write() = Some(addr);
-     }
+@@ -26,6 +26,7 @@ pub(crate) use fair_queue::Priority;
+ pub(crate) use fair_queue::{FairQueueStats, global_stats as fair_queue_stats};
+ pub(crate) mod governance;
+ mod handler;
++pub(crate) mod related_fetch;
+ mod state_size_metrics;
+ pub mod storages;
+ pub(crate) mod user_input;
+@@ -43,9 +44,9 @@ pub use executor::mock_runtime::{clear_crdt_contracts, is_crdt_contract, registe
+ pub(crate) use handler::{
+     BundleKeyKind, ClientResponsesReceiver, ClientResponsesSender, ContractHandler,
+     ContractHandlerChannel, ContractHandlerEvent, ImportBundle, ImportTargetScope,
+-    NetworkContractHandler, RedactedToken, SenderHalve, SessionMessage, StashedResponder,
+-    StoreResponse, WaitingResolution, WaitingTransaction, client_responses_channel,
+-    contract_handler_channel,
++    NetworkContractHandler, PutOrigin, RedactedToken, SenderHalve, SessionMessage,
++    StashedResponder, StoreResponse, WaitingResolution, WaitingTransaction,
++    client_responses_channel, contract_handler_channel,
+     in_memory::{
+         MemoryContractHandler, MockWasmContractHandler, MockWasmHandlerBuilder,
+         SimulationContractHandler, SimulationHandlerBuilder,
+@@ -176,13 +177,16 @@ const MAX_DELEGATE_DRAIN_BATCH: usize = 16;
+ /// Upper bound on the OFF-LOOP related-contract fetch. The fetch runs in a
+ /// spawned waiter task (NOT on the serial `contract_handling` loop), so it does
+ /// not block other contract ops — there is therefore no reason to cut it shorter
+-/// than the GET sub-op's own budget. `start_sub_op_get` self-terminates at
+-/// `OPERATION_TTL` (60s); this is that budget plus a small margin so the GET's
+-/// own outcome (including a successful late Found) wins over this backstop. An
++/// than one GET attempt. Each attempt of `start_sub_op_get` is bounded by
++/// `OPERATION_TTL` (60s), but the whole GET can run longer (retries, stream
++/// assembly); this is one attempt plus a small margin, so a GET that answers
++/// within its first attempt (including a late Found) wins over this backstop.
++/// The related-fetch slot is held until the GET itself ends
++/// (`related_fetch::run_get`), not until this deadline. An
+ /// earlier 10s value (inherited from the inline-fetch era, where a shorter cap
+ /// kept the loop from stalling) prematurely failed slow-but-successful related
+ /// GETs on lossy/cross-node paths — the exact #4391 / freenet-mail scenario.
+-const DEFERRED_RELATED_FETCH_TIMEOUT: std::time::Duration =
++pub(crate) const DEFERRED_RELATED_FETCH_TIMEOUT: std::time::Duration =
+     std::time::Duration::from_secs(crate::config::OPERATION_TTL.as_secs() + 2);
  
-     /// Forgets this node's address, as for a fresh joiner (test-only).
-     #[cfg(test)]
-     pub(crate) fn clear_own_addr_for_test(&self) {
-         *self.own_addr.lock() = None;
-+        *self.telemetry_learned_addr.write() = None;
-     }
+ /// Maximum number of PUT/UPDATE operations that may have an in-flight
+@@ -477,6 +481,10 @@ struct DeferralCtx {
+     /// loop here (#4531 / #4381 P5). Separate from `resume_tx` because the export
+     /// resume carries an executor + precomputed bytes, not an upsert to re-run.
+     export_resume_tx: tokio::sync::mpsc::UnboundedSender<ExportResume>,
++    /// The event being handled came from this node's own client (the
++    /// `ClientLocal` lane). Set by the loop before each event, and read to
++    /// decide which related-fetch slots the event's deferral may take.
++    event_is_client_local: bool,
+ }
  
-     pub fn prune_alive_connection(&self, addr: SocketAddr) -> Option<Location> {
-@@ -6755,6 +6767,37 @@ mod tests {
-         }
-     }
- 
-+    /// Every production write of `own_addr` must also update the telemetry
-+    /// address cell, or telemetry from that node keeps the old (listener)
-+    /// address in its peer id. Covers all three writers: `try_set_own_addr`
-+    /// (first learn), `set_own_addr` (explicit change) and
-+    /// `apply_observed_address` (the path a peer normally learns its address
-+    /// on). Dropping the cell write from any one of them fails this test.
-+    #[test]
-+    fn every_own_addr_write_updates_the_telemetry_cell() {
-+        let first: SocketAddr = "203.0.113.7:41000".parse().unwrap();
-+        let changed: SocketAddr = "198.51.100.9:42000".parse().unwrap();
-+        let observed: SocketAddr = "192.0.2.33:43000".parse().unwrap();
-+
-+        let cm = make_connection_manager(None, 1, 10, false);
-+        assert_eq!(*cm.telemetry_learned_addr.read(), None);
-+        {
-+            let _global = crate::node::network_status::TEST_GLOBAL_STATE_LOCK
-+                .lock()
-+                .unwrap_or_else(|p| p.into_inner());
-+            cm.try_set_own_addr(first);
-+            assert_eq!(*cm.telemetry_learned_addr.read(), Some(first));
-+            // GLOBAL-ADDR-WRITE-OK: holds TEST_GLOBAL_STATE_LOCK (#4918).
-+            cm.set_own_addr(changed);
-+            assert_eq!(*cm.telemetry_learned_addr.read(), Some(changed));
-+        }
-+        assert!(matches!(
-+            observe(&cm, observed),
-+  
-```
-
-**File**: `crates/core/src/tracing/telemetry.rs` (modified, +174/-24)
-```diff
-@@ -44,6 +44,77 @@ use crate::transport::TRANSPORT_METRICS;
- 
- use super::{EventKind, NetEventLog, NetEventRegister, NetLogMessage};
- 
-+/// Shared cell holding the external address this node has learned, written by
-+/// `ConnectionManager` whenever its own address is set or changed and read by
-+/// every [`TelemetryPeerId`] derived from the same `NodeConfig`. Per node, never
-+/// a process global: simulations run many nodes in one process.
-+pub(crate) type TelemetryAddrCell = Arc<parking_lot::RwLock<Option<std::net::SocketAddr>>>;
-+
-+/// This node's own peer id as a telemetry attribution string
-+/// (`{public key}@{address}`), read at EMIT time.
-+///
-+/// A non-gateway node does not know its external address at startup, so the
-+/// address falls back to the listener address (`0.0.0.0:<port>`) until the
-+/// node joins and learns it. A string computed once at startup would tag every
-+/// event from such a node with the listener address forever, and
-+/// `Location::from_address` of an unspecified IP hashes only the port, so the
-+/// location derived from it is meaningless. Cloning is cheap and all clones see
-+/// the same updates.
-+///
-+/// One-shot startup events (`auto_update_state`, `quic_breaker_start`) fire
-+/// before the node can have joined, so they carry the listener-address id; that
-+/// is the id the node had when they happened.
-+#[derive(Clone, Debug)]
-+pub struct TelemetryPeerId(PeerIdSource);
-+
-+#[derive(Clone, Debug)]
-+enum PeerIdSource {
-+    Live {
-+        key: crate::transport::TransportPublicKey,
-+        fallback_addr: std::net::SocketAddr,
-+        learned_addr: TelemetryAddrCell,
-+    },
-+    #[cfg(test)]
-+    Fixed(Arc<str>),
-+}
-+
-+impl TelemetryPeerId {
-+    pub(crate) fn new(
-+        key: crate::transport::TransportPublicKey,
-+        fallback_addr: std::net::SocketAddr,
-+        learned_addr: TelemetryAddrCell,
-+    ) -> Self {
-+        Self(PeerIdSource::Live {
-+            key,
-+            fallback_addr,
-+            learned_addr,
-+        })
-+    }
-+
-+    /// A handle that always returns `id`.
-+    #[cfg(test)]
-+    pub(crate) fn fixed(id: &str) -> Self {
-+        Self(PeerIdSource::Fixed(Arc::from(id)))
-+    }
-+
-+    /// The current id. Same `Display` format as `PeerId`, which the collector
-+    /// and dashboard parse.
-+    pub fn get(&self) -> String {
-+        match &self.0 {
-+            PeerIdSource::Live {
-+                key,
-+                fallback_addr,
-+                learned_addr,
-+            } => {
-+                let addr = (*learned_addr.read()).unwrap_or(*fallback_addr);
-+                crate::node::PeerId::new(key.clone(), addr).to_string()
-+            }
-+            #[cfg(test)]
-+            PeerIdSource::Fixed(id) => id.to_string(),
+ impl DeferralCtx {
+@@ -489,6 +497,18 @@ impl DeferralCtx {
+             stashed: std::collections::HashMap::new(),
+             next_deferral_id: 0,
+             export_resume_tx,
++            event_is_client_local: false,
 +        }
 +    }
-+}
 +
- /// Global telemetry sender for standalone event emission from contexts
- /// that don't have access to a `NetEventRegister` (e.g., background tasks
- /// like subscription renewal and interest sweep).
-@@ -814,11 +885,10 @@ pub struct TelemetryReporter {
-     /// without a `NetLogMessage` carrying one (timeouts, transfer
-     /// events, transport snapshots). Without it those events carry an
-     /// empty `peer_id` and cannot be attributed to a sender in the
--    /// collector (#4345 observability gap). The address portion is
--    /// best-effort for non-gateway nodes (listener fallback until
--    /// external-address discovery — same caveat as the shadow-RTT
--    /// events, see `p2p_impl.rs` and #4294).
--    local_peer_id: String,
-+    /// collector (#4345 observability gap). Read at emit time, so the
-+    /// address portion follows the node's external address once it is
-+    /// learned (listener fallback only until then).
-+    local_peer_id: TelemetryPeerId,
- }
- 
- #[allow(dead_code)]
-@@ -1008,7 +1078,7 @@ impl TelemetryReporter {
-     /// or in a test build/harness (`cfg(test)` / running under a cargo
-     /// `deps/` harness — see `running_under_cargo_test` and
-     /// `telemetry_suppression_reason`).
--    pub fn new(config: &TelemetryConfig, local_peer_id: String) -> Option<Self> {
-+    pub fn new(config: &TelemetryConfig, local_peer_id: TelemetryPeerId) -> Option<Self> {
-         // The suppression decision lives in the pure `telemetry_suppression_reason`
-         // so it can be unit-tested for both a production release binary (must NOT
-         // suppress) and every test/sim path (must suppress). See that function for
-@@ -1180,7 +1250,7 @@ impl NetEventRegister for TelemetryReporter {
-         let sender = self.sender.clone();
-         let metrics = self.metrics.clone();
-         let op_type = op_type.to_string();
--        let local_peer_id = self.local_peer_id.clone();
-+        let local_peer_id = self.local_peer_id.get();
-         async move {
-             let event = TelemetryEvent {
-                 timestamp: current_timestamp_ms(),
-@@ -1217,7 +1287,7 @@ struct TelemetryWorker {
-     /// Receiver for per-transfer telemetry events from transport layer
-     transfer_event_receiver: mps
-```
-
-**File**: `crates/core/src/transport/join_versions.rs` (modified, +4/-4)
-```diff
-@@ -396,7 +396,7 @@ fn take_join_versions(
- /// environment: the event exists to be uploaded, and nothing else reads it.
- pub(crate) fn spawn_join_versions_reporter_if_enabled(
-     telemetry: &crate::config::TelemetryConfig,
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     connection_manager: ConnectionManager,
-     monitor: &BackgroundTaskMonitor,
- ) -> bool {
-@@ -408,7 +408,7 @@ pub(crate) fn spawn_join_versions_reporter_if_enabled(
- }
- 
- fn spawn_join_versions_reporter(
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     connection_manager: ConnectionManager,
-     monitor: &BackgroundTaskMonitor,
- ) {
-@@ -427,7 +427,7 @@ fn spawn_join_versions_reporter(
-             );
-             crate::tracing::telemetry::send_standalone_event_with_peer_id(
-                 "join_versions",
--                &local_peer_id,
-+                &local_peer_id.get(),
-                 event,
-             );
-         }
-@@ -459,7 +459,7 @@ mod tests {
-             let monitor = BackgroundTaskMonitor::new();
-             let spawned = spawn_join_versions_reporter_if_enabled(
-                 &telemetry,
--                "peer".to_string(),
-+                crate::tracing::telemetry::TelemetryPeerId::fixed("peer"),
-                 ConnectionManager::test_default(),
-                 &monitor,
-             );
-```
-
-**File**: `crates/core/src/transport/reference_ping.rs` (modified, +12/-4)
-```diff
-@@ -84,7 +84,7 @@ const QUERY_NAME: &str = "freenet.org";
- /// error, response timeout, malformed response) are absorbed: the
- /// sample is skipped and the next tick proceeds.
- pub(crate) fn spawn_reference_ping(
--    local_peer_id: String,
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-     target: SocketAddr,
-     monitor: &crate::node::background_task_monitor::BackgroundTaskMonitor,
- ) {
-@@ -124,7 +124,11 @@ pub(crate) fn spawn_reference_ping(
-     monitor.register("reference_ping", handle);
- }
- 
--async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: DefaultSocket) {
-+async fn run_probe_loop(
-+    local_peer_id: crate::tracing::telemetry::TelemetryPeerId,
-+    target: SocketAddr,
-+    socket: DefaultSocket,
-+) {
-     let stats = RollingRttStats::new(RealTime::new());
-     let mut ticker = tokio::time::interval(PROBE_INTERVAL);
-     ticker.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Delay);
-@@ -154,7 +158,7 @@ async fn run_probe_loop(local_peer_id: String, target: SocketAddr, socket: Defau
-         // SHADOW_ROLLUP_WINDOW_SECS to keep central telemetry volume down.
-         window.record(sample_for_outcome(&outcome, &stats));
-         if window.is_full() {
--            emit_reference_ping_rollup(&local_peer_id, target, &window);
-+            emit_reference_ping_rollup(&local_peer_id.get(), target, &window);
-             window = RefPingWindow::default();
++    /// Which related-fetch slots the event being handled may take: the
++    /// reserve is for the node's own client only. A deferral does not know
++    /// which peer caused it, so every other event is unattributed.
++    fn fetch_class(&self) -> related_fetch::FetchClass {
++        if self.event_is_client_local {
++            related_fetch::FetchClass::Local
++        } else {
++            related_fetch::FetchClass::Unattributed
          }
      }
-@@ -711,7 +715,11 @@ mod tests {
-         let silent_addr = silent.local_addr().unwrap();
  
-         let monitor = BackgroundTaskMonitor::new();
--        spawn_reference_ping("test-peer".to_string(), silent_addr, &monitor);
-+        spawn_reference_ping(
-+            crate::tracing::telemetry::TelemetryPeerId::fixed("test-peer"),
-+            silent_addr,
-+            &monitor,
-+        );
+@@ -529,21 +549,16 @@ pub(crate) fn set_off_loop_fetch_override(stub: Option<OffLoopFetchStub>) {
+     *OFF_LOOP_FETCH_OVERRIDE.lock().unwrap() = stub;
+ }
  
-         // Advance past several probe + timeout cycles. Each probe is
-         // PROBE_INTERVAL(1s) + RESPONSE_TIMEOUT(1s) = 2s; advance 5s
-```
-
----
-
-### Incident Patch 2: `dac55f90` (2026-11-29)
-**Commit Message**: perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (#6455)
-
-**File**: `.claude/rules/transport.md` (modified, +3/-3)
-```diff
-@@ -530,9 +530,9 @@ Mechanism detail: docs/architecture/transport/rules-reference.md § QUIC-native
- The upgrade driver builds a `QuicPath` and sends control frames on it. Data goes on it by "QUIC send route" below.
- 
- **Frame header** (one message per uni stream: 18-byte header, metadata, payload, end)
--- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
--- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream id not caller-named.
--- The sender builds headers through the same checks. A new kind or field needs a new version, sent only to a peer that said it reads it.
-+- `FrameHeader::decode` refuses, never panics: unknown version or kind; `total_len` 0 or > `MAX_STREAM_TOTAL_BYTES` (Short, Stream, StreamZstd; StreamZstd also requires `total_len > 8`); Control 0 or > `MAX_CONTROL_BYTES` (4 KiB); fewer than 18 bytes.
-+- Also refused: `metadata_len` > `MAX_METADATA_BYTES` (1120; larger metadata is left out, as on UDP); metadata or nonzero `stream_id` on Short/Control; a Stream/StreamZstd id not caller-named.
-+- The sender builds headers through the same checks. New header fields need a new version; a new kind (`StreamZstd`, kind 3) is refused as `UnknownKind` by older peers and must be version-gated (`WIRE_ZSTD_MIN_VERSION`).
- 
- **Sending** (`send_short_bounded` / `send_stream_bounded` / `send_stream_chunks_bounded` / `send_control_bounded`)
- - Sent is NOT delivered: a refusal or a drop for a full channel can read as success at the sender.
-```
-
-**File**: `Cargo.lock` (modified, +1/-0)
-```diff
-@@ -2202,6 +2202,7 @@ dependencies = [
-  "xz2",
-  "zeroize",
-  "zip",
-+ "zstd",
- ]
- 
- [[package]]
-```
-
-**File**: `Cargo.toml` (modified, +1/-0)
-```diff
-@@ -72,6 +72,7 @@ notify = "8"
- tar = "0.4"
- tempfile = "3"
- xz2 = "0.1"
-+zstd = "0.13"
- 
- # Serialization
- flatbuffers = "25.9"
-```
-
-**File**: `crates/core/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -115,6 +115,7 @@ rayon = { workspace = true, optional = true }
- # PUT time must run regardless of which WASM execution backend is compiled in.
- wasmparser = { workspace = true }
- xz2 = { workspace = true }
-+zstd = { workspace = true }
- # `blocking` named explicitly (not just inherited via feature unification from
- # opentelemetry-http) because tracing::otel constructs reqwest::blocking::Client.
- reqwest = { workspace = true, features = ["blocking"] }
+-/// Map a sub-op GET outcome to a related-contract fetch result: `Found` yields
+-/// the fetched state; `NotFound`/`Infra` map to `MissingRelated` for `id`.
+-/// Factored out so the mapping is unit-testable without an `OpManager`.
+-fn map_sub_op_outcome(
+-    outcome: crate::operations::get::op_ctx_task::SubOpGetOutcome,
+-    id: ContractInstanceId,
+-) -> Result<WrappedState, ExecutorError> {
+-    use crate::operations::get::op_ctx_task::SubOpGetOutcome;
+-    match outcome {
+-        SubOpGetOutcome::Found(get_result) => {
+-            Ok(WrappedState::from(get_result.state.as_ref().to_vec()))
+-        }
+-        SubOpGetOutcome::NotFound(_) | SubOpGetOutcome::Infra(_) => {
+-            Err(ExecutorError::missing_related(id))
+-        }
++/// Take the per-deferral slot of `class`. `Ok(None)` when there is no
++/// `OpManager` (nothing to count against); `Err(())` when the class's limit
++/// is reached.
++fn take_deferr
 ```
 
 **File**: `crates/core/src/contract/executor.rs` (modified, +27/-0)
 ```diff
-@@ -3490,6 +3490,33 @@ mod tests {
-                 "QUIC loss gate: bytes a round trip must acknowledge or lose before its \
-                  loss share is sampled (quic::recycle::loss_gate), a threshold, not memory",
-             ),
-+            (
-+                "WIRE_ZSTD_MIN_BYTES",
-+                "minimum payload length before attempting zstd wire compression \
-+                 (transport::wire_compression), a threshold, not memory",
-+            ),
-+            (
-+                "WIRE_ZSTD_MIN_SAVINGS_BYTES",
-+                "minimum byte savings required to emit a zstd wire frame \
-+                 (transport::wire_compression), a threshold, not memory",
-+            ),
-+            (
-+                "STREAM_DECOMPRESS_SCRATCH_BYTES",
-+                "64 KiB per-stream scratch buffer inside ZstdStreamDecompressor while an \
-+                 active StreamZstd is reading (transport::wire_compression), bounded by \
-+                 MAX_UNI_STREAMS and accounted under per-stream receive overhead",
-+            ),
-+            (
-+                "STREAM_ZSTD_LEN_PREFIX_BYTES",
-+                "8-byte big-endian uncompressed length prefix on QUIC StreamZstd frames \
-+                 (transport::wire_compression), a wire header size, not memory",
-+            ),
-+            (
-+                "MAX_ZSTD_PENDING_BYTES",
-+                "per-stream cap on out-of-order compressed chunks inside \
-+                 ZstdStreamDecompressor (transport::wire_compression), charged directly to \
-+                 InboundStreamBudget alongside the stream's uncompressed length",
-+            ),
-         ];
+@@ -42,6 +42,7 @@ pub(crate) mod mock_wasm_runtime;
+ #[cfg(test)]
+ mod pool_tests;
+ pub(super) mod runtime;
++pub(crate) use runtime::MAX_RELATED_CONTRACTS_PER_REQUEST;
  
-         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
+ /// Notification sent when a subscribed contract's state changes.
+ ///
+@@ -706,6 +707,32 @@ impl ExecutorError {
+         }
+     }
+ 
++    /// Returns true if this error is the typed `MissingRelated` request error:
++    /// related contract state the operation needs is not available here.
++    pub fn is_missing_related(&self) -> bool {
++        matches!(
++            &self.inner,
++            Either::Left(req)
++                if matches!(
++                    req.as_ref(),
++                    RequestError::ContractError(StdContractError::MissingRelated { .. })
++                )
++        )
++    }
++
++    /// The id named by a typed `MissingRelated` request error, if this is one.
++    pub(crate) fn missing_related_id(&self) -> Option<ContractInstanceId> {
++        let Either::Left(req) = &self.inner else {
++            return None;
++        };
++        if let RequestError::ContractError(StdContractError::MissingRelated { key }) = req.as_ref()
++        {
++            Some(*key)
++        } else {
++            None
++        }
++    }
++
+     /// Returns true if this error is the typed [`ExportTooLarge`] marker (a
+     /// hosted-mode export rejected for exceeding the per-user export bound).
+     /// The hosted-export HTTP handler gates a 413 response on this. See #4381 P5.
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +44/-1)
+**File**: `crates/core/src/contract/executor/mock_wasm_runtime.rs` (modified, +130/-1)
 ```diff
-@@ -3894,6 +3894,31 @@ async fn handle_peer_channel_message(
-                     record_at(conn.remote_addr(), NativeWireEvent::NativeFieldsDropped);
+@@ -28,6 +28,45 @@ pub(crate) enum ValidateOverride {
+     /// the calling thread until then, the way a long contract WASM call holds
+     /// the contract loop.
+     Block(std::sync::Arc<BlockingGate>),
++    /// Return `RequestRelated(ids)` while no related state is populated; once
++    /// populated, `Valid` exactly when `valid` holds for the bytes of the first
++    /// populated related state, else `Invalid`. Models a contract whose
++    /// validity depends on another contract's state.
++    ValidWhenRelated {
++        ids: Vec<ContractInstanceId>,
++        valid: fn(&[u8]) -> bool,
++    },
++    /// Like `RequestRelated(ids)`, additionally recording how many related
++    /// states each `validate_state` call was given.
++    RequestRelatedRecording {
++        ids: Vec<ContractInstanceId>,
++        seen: std::sync::Arc<std::sync::Mutex<Vec<usize>>>,
++    },
++    /// The host's compute deadline fires during `validate_state`
++    /// (`ContractExecError::MaxComputeTimeExceeded`) for states the predicate
++    /// accepts; other states are `Valid`.
++    HostTimeoutWhen(fn(&[u8]) -> bool),
++    /// The guest's `validate_state` returns an error (a deserialization
++    /// failure) for states the predicate accepts; other states are `Valid`.
++    GuestErrorWhen(fn(&[u8]) -> bool),
++    /// Like `ValidWhenRelated`, but `valid` also sees the state being
++    /// validated: `Valid` exactly when `valid(state, first related state)`.
++    ValidWhenStateAndRelated {
++        ids: Vec<ContractInstanceId>,
++        valid: fn(&[u8], &[u8]) -> bool,
++    },
++    /// `validate_state` fails with `error()` for states the predicate accepts;
++    /// other states are `Valid`.
++    ErrorWhen {
++        when: fn(&[u8]) -> bool,
++        error: fn() -> crate::wasm_runtime::ContractError,
++    },
++    /// `RequestRelated(ids)` while no related state is populated; once one is,
++    /// `validate_state` fails with `error()`.
++    RequestRelatedThenError {
++        ids: Vec<ContractInstanceId>,
++        error: fn() -> crate::wasm_runtime::ContractError,
++    },
+ }
+ 
+ /// A synchronous gate for [`ValidateOverride::Block`].
+@@ -174,6 +213,28 @@ pub(crate) mod sim_hooks {
+         std::sync::Mutex::new(None);
+     static NONCE: AtomicU64 = AtomicU64::new(1);
+ 
++    /// Contracts whose `validate_state` asks for one related contract and is
++    /// `Valid` once that contract's (non-empty) state is supplied. Keyed by the
++    /// contract's instance id, so a test arms it with ids no other simulation
++    /// in the process uses.
++    pub(crate) static RELATED_REQUIREMENTS: std::sync::Mutex<
++        Option<HashMap<ContractInstanceId, ContractInstanceId>>,
++    > = std::sync::Mutex::new(None);
++
++    /// The `validate_state` override for `key` if a test armed one.
++    pub(crate) fn related_requirement(key: &ContractInstanceId) -> Option<ValidateOverride> {
++        let related = RELATED_REQUIREMENTS
++            .lock()
++            .unwrap()
++            .as_ref()?
++            .get(key)
++            .copied()?;
++        Some(ValidateOverride::ValidWhenRelated {
++            ids: vec![related],
++            valid: |bytes| !bytes.is_empty(),
++        })
++    }
++
+     /// Count the call and return the non-settling override for `key` if the
+     /// hook selects it. A no-op (one atomic load) while disarmed.
+     pub(crate) fn on_update_state(key: &ContractInstanceId) -> Option<UpdateOverride> {
+@@ -508,7 +569,10 @@ impl ContractRuntimeInterface for MockWasmRuntime {
+         related: &RelatedContracts<'_>,
+     ) -> crate::wasm_runtime::RuntimeResult<ValidateResult> {
+         let instance_id = key.id();
+-        if let Some(override_behavior) = self.validate_overrides.get(instance_id).cloned() {
++        let armed = self.validate_overrides.get(instance_id).cloned();
++        #[cfg(any(test, feature = "testing"))]
++        let armed = armed.or_else(|| sim_hooks::related_requirement(instance_id));
++        if let Some(override_behavior) = armed {
+             return Ok(match override_behavior {
+                 ValidateOverride::RequestRelated(ids) => {
+                     // First call (related empty) → RequestRelated.
+@@ -544,6 +608,71 @@ impl ContractRuntimeInterface for MockWasmRuntime {
+                     gate.wait();
+                     ValidateResult::Valid
                  }
-             }
-+            let serialized = match serialized {
-+                Ok(bytes)
-+                    if crate::transport::wire_compression::version_supports_wire_zstd(
-+                        conn.remote_version(),
-+                    ) =>
-+                {
-+                    match crate::transport::wire_compression::maybe_compress_net_message_async(
-+                        bytes,
-+                    )
-+                    .await
-+                    {
-+                        Ok(wire) => Ok(wire),
-+                        Err(err) => {
-+                            if let Some(contract) = broadcast_contract {
-+                                propagation.record(
-+                                    &contract,
-+                                    crate::operations::update::propagation_stats::PropagationEvent::WireSendFailed,
-+                                );
-+                            }
-+                            return Err(TransportError::Other(anyhow::Error::from(err)));
-+                        }
++                ValidateOverride::ValidWhenRelated { ids, valid } => {
++                    let owned = related.clone().into_owned();
++                    let first = owned.states().find_map(|(_, s)| s.as_ref());
++                    match first {
++                        None => ValidateResult::RequestRelated(ids),
++                        Some(s) if valid(s.as_ref()) => ValidateResult::Valid,
++                        Some(_) => ValidateResult::Invalid,
 +                    }
 +                }
-+                other => other,
-+            };
-             let sent =
-                 send_serialized_message(conn, serialized, broadcast_contract, propagation).await;
-             match sent {
-@@ -4272,7 +4297,24 @@ async fn peer_connection_listener(
-             },
-             msg = conn.recv() => {
-                 match msg {
--                    Ok(msg) => match native_wire.decode(|| decode_msg(&msg)) {
-+                    Ok(msg) => {
-+                        let decoded = match crate::transport::wire_compression::maybe_decompress_net_message_async(
-+                            msg,
-+                            crate::transport::peer_connection::streaming::MAX_STREAM_TOTAL_BYTES as usize,
-+                        )
-+                        .await
-+                        {
-+                            Ok(plain) => native_wire.decode(|| decode_msg(&plain)),
-+                            Err(err) => {
-+                                tracing::warn!(
-+                                    from = %remote_addr,
-+                                    error = %err,
-+                                    "[CONN_LIFECYCLE] Wire zstd NetMessage decompression failed"
-+                                );
-+                                Err(ConnectionError::Serialization(None))
-+                            }
-+                        };
-+                        match decoded {
-                         Ok(net_message) => {
-                             let tx = *net_message.id();
-                             tracing::debug!(
-@@ -4343,6 +4385,7 @@ async fn peer_connection_listener(
-                             .await;
-                             return;
-                         }
-+                    }
-                     },
-                     Err(error) if !error.closes_connection() => {
-                         // Transient send failure from internal sends (ACKs, etc.) that
++                ValidateOverride::RequestRelatedRecording { ids, seen } => {
++                    let owned = related.clone().into_owned();
++                    let n =
 ```
 
-**File**: `crates/core/src/transport.rs` (modified, +1/-0)
+**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +13/-6)
 ```diff
-@@ -257,6 +257,7 @@ pub(crate) type DefaultSocket = UdpSocket;
- mod sent_packet_tracker;
- mod symmetric_message;
- pub(crate) mod token_bucket;
-+pub(crate) mod wire_compression;
+@@ -1107,16 +1107,23 @@ async fn v1_put_defer_related_rolls_back_wasm_and_init_tracker_and_allows_resume
+         "DeferRelated must not leave an orphan params row"
+     );
  
- // Re-export LEDBAT stats for telemetry
- pub use ledbat::LedbatStats;
+-    // Resuming with the fetched related state must now succeed cleanly.
+-    let related = RelatedContracts::from(std::collections::HashMap::from([(
+-        missing_related_id,
+-        Some(State::from(vec![0xAAu8; 4])),
+-    )]));
++    // The deferred fetch stores the related contract in this node's own
++    // store; validation reads related state from there, never from a map
++    // supplied with the request. Resuming after that must succeed cleanly.
++    executor
++        .upsert_contract_state(
++            test_contract(b"missing_related_contract").key(),
++            Either::Left(WrappedState::new(vec![0xAAu8; 4])),
++            RelatedContracts::default(),
++            Some(test_contract(b"missing_related_contract")),
++        )
++        .await
++        .expect("the fetched related contract is stored locally");
+     let resumed = executor
+         .upsert_contract_state_deferrable(
+             key,
+             Either::Left(WrappedState::new(vec![6u8; 16])),
+-            related,
++            RelatedContracts::default(),
+             Some(contract),
+         )
+         .await
 ```
 
-**File**: `crates/core/src/transport/peer_connection.rs` (modified, +11/-1)
+**File**: `crates/core/src/contract/executor/pool_tests/related_contract_tests.rs` (modified, +991/-33)
 ```diff
-@@ -1132,7 +1132,14 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-     fn take_quic_short(&mut self, short: super::quic::path::InboundShort) -> Vec<u8> {
-         let bytes = self.dispatch.take_short(short, &self.inbound_budget);
-         self.note_quic_delivery(|| {
--            let decoded = bincode::deserialize::<crate::message::NetMessage>(&bytes).is_ok();
-+            let decoded = crate::transport::wire_compression::maybe_decompress_net_message(
-+                &bytes,
-+                streaming::MAX_STREAM_TOTAL_BYTES as usize,
-+            )
-+            .ok()
-+            .is_some_and(|plain| {
-+                bincode::deserialize::<crate::message::NetMessage>(&plain).is_ok()
-+            });
-             format!(
-                 "received a short on the path, {} B, {}",
-                 bytes.len(),
-@@ -3773,6 +3780,8 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-         progress: Option<std::sync::Arc<dyn super::StreamProgressObserver>>,
-     ) {
-         let udp = self.udp_stream_sender();
-+        let allow_zstd =
-+            crate::transport::wire_compression::version_supports_wire_zstd(self.remote_version());
-         let task = match self.quic_data_route() {
-             Some(route) => GlobalExecutor::spawn(
-                 quic_send::send_stream_on_path(
-@@ -3783,6 +3792,7 @@ impl<S: super::Socket, T: TimeSource> PeerConnection<S, T> {
-                     completion_tx,
-                     progress,
-                     udp,
-+                    allow_zstd,
-                 )
-                 .instrument(span!(tracing::Level::DEBUG, "outbound_stream")),
-             ),
+@@ -706,6 +706,9 @@ async fn test_update_missing_related_escalates_to_network_when_stubbed() {
+             br#"{"network_fetched":true}"#.to_vec(),
+         ))
+     })));
++    // The sub-op GET stores the contract before it answers; validation reads
++    // the store, so the stub must model that store write.
++    crate::contract::executor::runtime::set_test_fetch_cache(vec![related_contract.clone()]);
+ 
+     let delta = StateDelta::from(br#"{"v":1}"#.to_vec());
+     let result = executor
+@@ -1107,15 +1110,11 @@ async fn test_update_state_requires_related_self_reference_rejected() {
+ }
+ 
+ // =========================================================================
+-// Test (#4391 round-3.1 P2): in DEFERRABLE mode, a contract that re-requests
+-// an already-SUPPLIED related contract MUST NOT trigger an inline network
+-// fetch on the serial loop. The supplied state must resolve locally; a
+-// misbehaving re-request hits the depth>1 cap — never `fetch_related_via_network`.
+-//
+-// Regression for the gap where the deferrable local-only check counted a
+-// caller-supplied (but not state_store-persisted) related as "local" and fell
+-// through to the join_all/network path, which checks ONLY state_store and so
+-// escalated to an inline network GET — bypassing the one-deferral cap.
++// Test (#4391 round-3.1 P2): in DEFERRABLE mode a related contract that is not
++// in the local store is DEFERRED, never inline-fetched, even when the caller
++// supplied bytes for it. Related state given to `validate_state` comes only
++// from this node's store or its own fetch (the deferral resume re-reads the
++// store), so a supplied-but-unstored state is simply "not held".
+ // =========================================================================
+ 
+ #[tokio::test(flavor = "current_thread")]
+@@ -1125,7 +1124,6 @@ async fn deferrable_supplied_related_never_inline_fetches() {
+ 
+     let mut executor = create_executor().await;
+ 
+-    // PUT the main contract A with an initial state.
+     let contract_a = make_contract(b"defer_supplied_a");
+     let key_a = contract_a.key();
+     executor
+@@ -1138,30 +1136,27 @@ async fn deferrable_supplied_related_never_inline_fetches() {
+         .await
+         .expect("initial PUT for A");
+ 
+-    // A ALWAYS re-requests related B, even after B is supplied — this drives the
+-    // re-request-on-resume path. B is NOT in the state_store (never PUT).
++    // A requests related B. B is NOT in the state_store (never PUT).
+     let id_b = *make_contract(b"defer_supplied_b").key().id();
+     executor.runtime.validate_overrides.insert(
+         *key_a.id(),
+         ValidateOverride::AlwaysRequestRelated(vec![id_b]),
+     );
+ 
+-    // Supply B's state via the caller-provided related map (NOT persisted).
++    // Caller-supplied bytes for B (not persisted).
+     let mut supplied: std::collections::HashMap<ContractInstanceId, Option<State<'static>>> =
+         std::collections::HashMap::new();
+     supplied.insert(id_b, Some(State::from(br#"{"b":"supplied"}"#.to_vec())));
+     let related_with_b = RelatedContracts::from(supplied);
+ 
+-    // PANIC if the inline network fetch ever fires for the supplied id — the
+-    // whole point is that deferrable mode resolves B locally and never escalates.
++    // PANIC if the inline network fetch ever fires: deferrable mode never escalates.
+     let calls: Rc<RefCell<usize>> = Rc::new(RefCell::new(0));
+     let calls_inner = calls.clone();
+     crate::contract::executor::runtime::set_test_network_fetch_override(Some(Rc::new(move |id| {
+         *calls_inner.borrow_mut() += 1;
+-        panic!("deferrable mode must NOT inline-fetch a supplied related (id={id})");
++        panic!("deferrable mode must NOT inline-fetch a related (id={id})");
+     })));
+ 
+-    // Drive the DEFERRABLE path (the serial-loop entry point).
+     let result = executor
+         .upsert_contract_state_deferrable(
+             key_a,
+@@ -1173,27 +1168,14 @@ async fn deferrable_supplied_related_never_inline_fetches() {
+ 
+     crate::contract::executor::runtime::set_test_network_fetch_override(None);
+ 
+-    // The network override must NEVER have fired.
+     assert_eq!(
+         *calls.borrow(),
+         0,
+-        "deferrable mode must resolve a supplied related locally, never inline-fetch"
++        "deferrable mode must never inline-fetch a related contract"
+     );
+-
+-    // B was supplied (resolved locally), so the second validate runs and
+-    // AlwaysRequestRelated returns RequestRelated again → depth>1 reject, which
+-    // surfaces as a plain executor `Err` (NOT a DeferRelated — the supplied
+-    // related was resolved, so it must not be deferred again; and NOT a network
+-    // result, since no inline fetch ran). The critical assertion is the calls==0
+-    // above; this just confirms the outcome shape.
+     match result {
+-        Err(_) => {} // depth>1 rejection — expected, no inline fetch
+-        Ok(UpsertOutcome::DeferRelated(missing)) => {
+-            panic!("a SUPPLIED related m
+```
+
+**File**: `crates/core/src/contract/executor/pool_tests/update_validates_tests.rs` (modified, +17/-4)
+```diff
+@@ -291,14 +291,27 @@ async fn an_invalid_incoming_state_is_rejected_when_the_stored_state_changed() {
+ #[tokio::test(flavor = "current_thread")]
+ async fn a_stored_state_needing_related_contracts_is_not_trusted() {
+     let (mut executor, key) = executor_with_stored_state("uv_related_gate", true).await;
+-    let needed = ContractInstanceId::new([5; 32]);
++    // The related contract is held in this node's own store, so the full path
++    // can resolve it from there.
++    let related = container("uv_related_gate_dep");
++    let related_key = related.key();
++    executor
++        .upsert_contract_state(
++            related_key,
++            Either::Left(WrappedState::new(vec![1])),
++            RelatedContracts::default(),
++            Some(related),
++        )
++        .await
++        .expect("the related contract is stored");
++    let needed = *related_key.id();
+     executor
+         .runtime
+         .validate_overrides
+         .insert(*key.id(), ValidateOverride::RequestRelated(vec![needed]));
+ 
+-    // The caller supplies the related state. Were it passed to the check, the
+-    // stored state would validate and be trusted.
++    // The caller supplies related state as well. Were it passed to the check,
++    // the stored state would validate and be trusted.
+     let supplied = RelatedContracts::from(std::collections::HashMap::from([(
+         needed,
+         Some(State::from(vec![1])),
+@@ -547,7 +560,7 @@ fn the_skips_are_wired_to_the_trust_check() {
+         "post-update validate skip and the verdict record"
+     );
+     assert!(
+-        body.contains("let local_valid = trusted_stored || self .runtime .validate_state(&key, &params, &current_state"),
++        body.contains("let verdict = if trusted_stored { LocalVerdict::Valid } else { self.classify_local_for_recovery(&key, &params, &current_state)"),
+         "merge-error path must not validate a trusted stored state"
+     );
+     assert_eq!(
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6463** (2026-11-30): perf(hosting): proactive idle-contract TTL eviction with closer co-host quorum (@sanity)
+- **PR #6462** (2026-11-30): fix(put): resolve related-contract state from the node's own store or its own fetch (@sanity)
+- **PR #6461** (2026-11-30): test: stop wake-up tests failing when the first fire draws early (@sanity)
+- **PR #6459** (2026-11-29): perf(broadcast): lower OfferState IHAVE threshold to 8 KiB with O(1) BLAKE3 cache (@sanity)
 - **PR #6458** (2026-11-29): perf(ring,broadcast): lower non-gateway max_connections to 64 and coalesce rapid broadcasts (@sanity)
 - **PR #6457** (2026-11-29): fix(telemetry): read the node's peer id at emit time (@sanity)
-- **PR #6455** (2026-11-29): perf(transport): add version-gated zstd wire compression for NetMessage and QUIC streams (@sanity)
-- **PR #6454** (2026-11-29): build: sync main to 0.2.168 after release (@sanity)
-- **PR #6447** (2026-11-29): fix(core): thread explicit originator_loopback provenance and validate ObservedAddress (@sanity)
-- **PR #6446** (2026-11-29): chore(release): ship anti-entropy digest and hash-before-stream in 0.2.168 (@sanity)
 
 ---
 
@@ -2506,55 +2315,47 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. telemetry): read the node's peer id at emit time
+## X. put): resolve related-contract state from the node's own store or its own fetch
 
 **RULE**:
-When implementing operations in `crates/core/src/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/contracts.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `de3b2013`: telemetry): read the node's peer id at emit time. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `61802d7f`: put): resolve related-contract state from the node's own store or its own fetch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/core/src/node.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/contracts.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// External address learned after startup, shared with this node's
-    /// `ConnectionManager` (which writes it) and with every telemetry emitter
-    /// holding a [`TelemetryPeerId`](crate::tracing::telemetry::TelemetryPeerId)
-    /// (which read it per emission). Not serialized: it is runtime state.
-    #[serde(skip)]
-    pub(crate) telemetry_learned_addr: crate::tracing::telemetry::TelemetryAddrCell,
-    /// This node's own peer id as a telemetry attribution handle
-    /// (public key + address). The address starts as the configured
-    /// external address, or the listener address for a non-gateway node
-    /// that has not joined yet, and follows the address `ConnectionManager`
-    /// learns from then on: emitters call `get()` at emit time instead of
-    /// caching a string. Shared by the telemetry reporter and the
-    /// shadow-RTT / reference-ping emitters so the constructions can't drift.
-    pub(crate) fn local_peer_id(&self) -> crate::tracing::telemetry::TelemetryPeerId {
-        let fallback = self.own_addr.unwrap_or_else(|| {
-        crate::tracing::telemetry::TelemetryPeerId::new(
-            self.key_pair.public().clone(),
-            fallback,
-            sel
+
+  * RELAYED PUT vs RELAYED UPDATE needing related state. Both fetch only
+    what THIS node resolves (its store, or its own sub-op GET) and neither
+    applies a peer-supplied related map to validation. They differ in
+    shape: a relayed UPDATE defers on the node's own fetch and applies the
+    result in place (`refuse_related_deferral == false`), because it has no
+    downstream forward to protect and a contract already hosted here. A
+    relayed PUT refuses the deferral (`PutOrigin::RelayedPutStore`): the
+    hop skips its first store and forwards at once, keeping only the key;
+    after the downstream reports success it starts one ordinary GET of the
+    contract (`RelayPutTerminusStore::get_after_success`). At the chain's
+    end, and wherever such a hop would answer as the storer (a lost
+    forward, an overloaded or wrong-key next hop), it fetches and stores
+    synchronously before answering, and answers a retryable cause if it
+    cannot. Every
+    related-contract fetch for other work, deferral or hop, draws on one
+    node-wide cap (`contract/related_fetch.rs`): a per-source share
+    (IPv4 address / IPv6 /64) for fetches caused by a peer's PUT, a
+    reserve (`LOCAL_RE
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// This node's own peer id as a telemetry attribution string
-    /// (public key + best-effort address). The address portion falls
-    /// back to the listener address for non-gateway nodes until
-    /// external-address discovery — a refresh path is tracked in
-    /// #4294. Shared by the telemetry reporter and the shadow-RTT /
-    /// reference-ping emitters so the two constructions can't drift.
-    pub(crate) fn local_peer_id_string(&self) -> String {
-        let addr = self.own_addr.unwrap_or_else(|| {
-        PeerId::new(self.key_pair.public().clone(), addr).to_string()
-                TelemetryReporter::new(&self.config.telemetry, self.local_peer_id_string())
+  3. Try local lookup first (lookup_key + state_store.get); on
+This helper is used in:
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `de3b2013` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `61802d7f` are properly handled with clean fallback behavior.
