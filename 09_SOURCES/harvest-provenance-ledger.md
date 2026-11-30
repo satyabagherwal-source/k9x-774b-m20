@@ -14634,3 +14634,7 @@ Every entry in this ledger must capture:
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `bdc127dc` | Multi-dimensional audit evidence | 2026-11-30T11:31:02.389Z |
 | `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-11-30T11:41:59.988Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `39087039` | Multi-dimensional audit evidence | 2026-11-30T11:42:15.800Z |
+| `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-11-30T11:56:34.921Z |
+| `learn-github-kucherenko-jscpd` | `https://github.com/kucherenko/jscpd` | `45390947` | Multi-dimensional audit evidence | 2026-11-30T11:56:36.907Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `514b9a63` | Multi-dimensional audit evidence | 2026-11-30T11:56:46.212Z |
+| `learn-dom-d-3a05db2d` | `project://nolabs-ai-nono` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md` | 2026-11-30T11:57:25.184Z |

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T11:42:23.143Z",
-  "total_records": 3003,
+  "last_updated": "2026-11-30T11:57:25.835Z",
+  "total_records": 3004,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1088,
+      "total": 1089,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1170,7 +1170,8 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ai-sage-gigaam-v4-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-1-preview-nvfp4-core-invarian",
         "DOM-D-5C9992DA",
-        "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-"
+        "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-xing4-1-preview-nvfp4-learnings-",
+        "DOM-D-3A05DB2D"
       ]
     },
     "E": {
@@ -9754,8 +9755,8 @@
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "repository": "nolabs-ai/nono",
-      "content_hash": "78c44bd16e9da3bd98e9802c3e5e78eff142165875a3658ba48127fb4ea0f18a",
-      "created_at": "2026-11-30T00:28:22.318Z"
+      "content_hash": "da0cc07474e5653c823e5a7cedbcc0e1ed2b6278808c5bd3736a5319f2074506",
+      "created_at": "2026-11-30T11:56:46.521Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-core-invariants",
@@ -9823,8 +9824,8 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-learnings-architecture-intelligence-nolabs-ai-nono-learnings-core.md",
       "repository": "nolabs-ai-nono-learnings",
-      "content_hash": "9a01d90c22af2f4fa15bcc7e5631a493ec1a43f559f8bd42e55c684bc734269f",
-      "created_at": "2026-11-27T18:35:11.936Z"
+      "content_hash": "e378b53263b06a36d1261a8d7eaf76478f0223b64c93948454951086294af4c4",
+      "created_at": "2026-11-30T11:57:25.835Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -10465,8 +10466,8 @@
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "repository": "kucherenko/jscpd",
-      "content_hash": "19518623701914ac0412b465fa5ec53fb5cf8ee2ffed626dfc323fae20a73787",
-      "created_at": "2026-11-27T22:45:41.529Z"
+      "content_hash": "523144812140dc8fd266081fbf4601486dff3bef3d18339c67d0097b014b5cd5",
+      "created_at": "2026-11-30T11:56:37.514Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-core-invariants",
@@ -10483,8 +10484,8 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-learnings-technical-construction-intelligence-kucherenko-jscpd-.md",
       "repository": "kucherenko-jscpd-learnings",
-      "content_hash": "585d4ea1cc0c623d0ae5cb1adeaa850523cf2d2d0495fb4413387811c0649cfb",
-      "created_at": "2026-11-27T22:46:01.671Z"
+      "content_hash": "4424dddcc5a0fe224eeca61113cf8217a4d67f0d56eef271ff763ac05fb20bba",
+      "created_at": "2026-11-30T11:56:50.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -13042,8 +13043,8 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-research-knowledge-intelligence-minimaxai-minimax-h3-cor.md",
       "repository": "MiniMaxAI/MiniMax-H3",
-      "content_hash": "ec04042aacaa5f7f3e48b1092700a4717b72c0e120bc2792353f23cf31037f26",
-      "created_at": "2026-11-26T19:16:10.408Z"
+      "content_hash": "806f7d87a96239f5b23a59a0480f44ae326dee921035f2786c169de1526e9539",
+      "created_at": "2026-11-30T11:56:35.212Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-core-invariants",
@@ -13111,8 +13112,8 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-minimaxai-minimax-h3-learnings-research-knowledge-intelligence-hf-minimaxai-m.md",
       "repository": "hf-minimaxai-minimax-h3-learnings",
-      "content_hash": "8340145cb5b586f24911d4d6ded0d3b3f8eba4e74b6efe6c4490b460c6488c02",
-      "created_at": "2026-11-26T19:16:49.089Z"
+      "content_hash": "044a504186b070f273fb3b14dbe816cbb3cc33d218f5c5930e87f69fb2787fbd",
+      "created_at": "2026-11-30T11:56:51.650Z"
     },
     "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pingcap-tidb-learnings-core-invariants",
@@ -51289,6 +51290,48 @@
       "repository": "nativewind-nativewind-learnings",
       "content_hash": "19dc24de1ae524ce4fba44a96e9f8905fa6f023d5324a952c1ea2018c0335e59",
       "created_at": "2026-11-30T11:06:41.336Z"
+    },
+    "DOM-D-3A05DB2D": {
+      "record_id": "DOM-D-3A05DB2D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): nolabs-ai/nono",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  \n> **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  \n> **Source Version**: `514b9a63`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-structural-synthesize",
+      "content_hash": "29bf6901f85a1829cb3fca44f55d9d9c8bd687567360ca6a429967bfbaaef0d0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  \n> **Source**: github ([https://github.com/nolabs-ai/n -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  \n> **Source**: github ([https://github.com/nolabs-ai/n",
+      "provenance": {
+        "source_uri": "project://nolabs-ai-nono/nolabs-ai-nono-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T11:56:51.954Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nolabs-ai-nono)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nolabs-ai-nono"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T11:57:25.124Z"
     }
   }
 }

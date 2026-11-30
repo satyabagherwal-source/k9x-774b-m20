@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-LTP8",
-    "timestamp": "2026-11-28T15:05:58.172Z",
-    "repository": "yyjeqhc/webcodex",
-    "learningId": "learn-github-yyjeqhc-webcodex",
-    "contentHash": "86562dd74c4f458516414587195a6014dea85b389ddec973a1ad949bd2402713",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-31F4",
-    "timestamp": "2026-11-28T15:19:21.328Z",
-    "repository": "tuist/tuist",
-    "learningId": "learn-github-tuist-tuist",
-    "contentHash": "12a832986e77cdcf6ab2ae026549d7f5d348939c86bf27543e5284789e457845",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-33O5",
-    "timestamp": "2026-11-28T15:19:24.245Z",
-    "repository": "TypeWhisper/typewhisper-mac",
-    "learningId": "learn-github-typewhisper-typewhisper-mac",
-    "contentHash": "5a9042499d2a97266f8c83054550f0757ce3fe4e8ade16d265188669450ef502",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-3AW7",
     "timestamp": "2026-11-28T15:19:33.607Z",
     "repository": "dathere/qsv",
@@ -7492,6 +7447,51 @@
     "contentHash": "967277250843d4ca9d1c6d049e03dcb74b7e88a4bdc7c6ea0ca5a71ec52e76cc",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-PZ39",
+    "timestamp": "2026-11-30T11:56:34.917Z",
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "cc7c308817b7017caf39658a49d010927f0971856fd4e8ca3a050498b68905c9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-Q0MF",
+    "timestamp": "2026-11-30T11:56:36.903Z",
+    "repository": "kucherenko/jscpd",
+    "learningId": "learn-github-kucherenko-jscpd",
+    "contentHash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-Q7SW",
+    "timestamp": "2026-11-30T11:56:46.208Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "095d8a1cf01d28c97bdb89347ec7a7af273d65c988d67f8b93f5fdd689d2d8c7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

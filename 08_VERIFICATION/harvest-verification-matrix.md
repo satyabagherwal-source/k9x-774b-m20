@@ -14601,3 +14601,7 @@
 | `CYCLE-20261130-T4KW` | `2026-11-30T11:31:02.384Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11359` | Yes (`453350f7...`) |
 | `CYCLE-20261130-77ZI` | `2026-11-30T11:41:59.982Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`91bf67b9...`) |
 | `CYCLE-20261130-7K6R` | `2026-11-30T11:42:15.795Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11360` | Yes (`96727725...`) |
+| `CYCLE-20261130-PZ39` | `2026-11-30T11:56:34.917Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`cc7c3088...`) |
+| `CYCLE-20261130-Q0MF` | `2026-11-30T11:56:36.903Z` | `kucherenko/jscpd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11361` | Yes (`d7b18033...`) |
+| `CYCLE-20261130-Q7SW` | `2026-11-30T11:56:46.208Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md` | Yes (`095d8a1c...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T11:57:25.184Z` | `nolabs-ai-nono` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3A05DB2D` [Domain D] | Yes (`29bf6901...`) |

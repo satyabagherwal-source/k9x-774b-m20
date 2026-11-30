@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T11:42:23.451Z",
+  "last_updated": "2026-11-30T11:57:26.454Z",
   "total_verified_learnings": 9161,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27875,
+  "total_items": 27878,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "a691745e",
-      "content_hash": "78c44bd16e9da3bd98e9802c3e5e78eff142165875a3658ba48127fb4ea0f18a",
+      "source_version": "514b9a63",
+      "content_hash": "da0cc07474e5653c823e5a7cedbcc0e1ed2b6278808c5bd3736a5319f2074506",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T00:28:22.318Z"
+      "persisted_at": "2026-11-30T11:56:46.521Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "a691745e",
-      "content_hash": "99f4bb433475d689515115a22f66bc05be725482e6361e030defc56848dedd43",
+      "source_version": "514b9a63",
+      "content_hash": "aee46138e51bcfb7365bb3e144dca95d2a6e3d19f65f8255635a632ef5effc79",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T00:28:22.543Z"
+      "persisted_at": "2026-11-30T11:56:46.767Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113793,10 +113793,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "a691745e",
-      "content_hash": "d9e63abfdf17da5aaa8ce785f1db57988cd6a97e861da66b0f04cf3c80b6327c",
+      "source_version": "514b9a63",
+      "content_hash": "88044a9ab1ce8800338f5f5b366e22be158aa4cfacc7413ca1946296b67ae36a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:28:22.740Z"
+      "persisted_at": "2026-11-30T11:56:46.987Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -113854,9 +113854,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a01d90c22af2f4fa15bcc7e5631a493ec1a43f559f8bd42e55c684bc734269f",
+      "content_hash": "e378b53263b06a36d1261a8d7eaf76478f0223b64c93948454951086294af4c4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:35:11.936Z"
+      "persisted_at": "2026-11-30T11:57:25.835Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113866,9 +113866,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd75fc10c81c8ec4417848d9b5a93b3f078c73c1a30b6f491dca7a02bd0f908a",
+      "content_hash": "d47614576d90f8880c12e021f4415306d424b5f711b9bd028de3525d71e9ff7b",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:35:12.163Z"
+      "persisted_at": "2026-11-30T11:57:26.165Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113878,9 +113878,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9d9104ece9e45611cafe4f4f660decbef6707ad6cf5c136f34801e7e152096f",
+      "content_hash": "8e2934821cd0c16d8a4713dd96bc76d188c5efc32f436e705fb06589263afb2d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:35:12.355Z"
+      "persisted_at": "2026-11-30T11:57:26.454Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -114801,10 +114801,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kucherenko-jscpd-technical-construction-intelligence-kucherenko-jscpd-core-invar.md",
       "title": "Technical Construction Intelligence: kucherenko/jscpd Core Invariants",
       "repository": "kucherenko/jscpd",
-      "source_version": "ca751b46",
-      "content_hash": "19518623701914ac0412b465fa5ec53fb5cf8ee2ffed626dfc323fae20a73787",
+      "source_version": "45390947",
+      "content_hash": "523144812140dc8fd266081fbf4601486dff3bef3d18339c67d0097b014b5cd5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T22:45:41.529Z"
+      "persisted_at": "2026-11-30T11:56:37.514Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd",
@@ -114813,10 +114813,10 @@
       "relative_path": "08_VERIFICATION/kucherenko-jscpd-verification-protocol-empirical-defect-shield-for-kucherenko-js.md",
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko/jscpd",
       "repository": "kucherenko/jscpd",
-      "source_version": "d4860507",
-      "content_hash": "666708b50b5ca734182b0a670a746a782481abe7629f0efb53b377a379fcbdd8",
+      "source_version": "45390947",
+      "content_hash": "4520d959fb9bd9270b1a87b5f5dbe284b792ec5b2b3515b2c5f859bd87f4d592",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:12:06.987Z"
+      "persisted_at": "2026-11-30T11:56:37.821Z"
     },
     "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359": {
       "item_id": "candidate_directive-docs-fix-api-links-for-library-types-named-like-global-types-53359",
@@ -114862,9 +114862,9 @@
       "title": "Technical Construction Intelligence: kucherenko-jscpd-learnings Core Invariants",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "585d4ea1cc0c623d0ae5cb1adeaa850523cf2d2d0495fb4413387811c0649cfb",
+      "content_hash": "4424dddcc5a0fe224eeca61113cf8217a4d67f0d56eef271ff763ac05fb20bba",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T22:46:01.671Z"
+      "persisted_at": "2026-11-30T11:56:50.802Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kucherenko-jscpd-learnings",
@@ -114874,9 +114874,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kucherenko-jscpd-learnings",
       "repository": "kucherenko-jscpd-learnings",
       "source_version": "HEAD",
-      "content_hash": "3eb6a1536eb5d9e6f69e230c61f140d9fe46a8660392c64ff366774d33c3cd43",
+      "content_hash": "426aefab1e2eb5a0e6d6052786286d91572fec9e6073862dd640d4772840def7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T02:12:18.151Z"
+      "persisted_at": "2026-11-30T11:56:51.101Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-ggu",
@@ -222386,7 +222386,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "8ddfb6611c45fb3509a8bfef5370e8884269266a743d83eb5c1345e61d7b9549",
+      "content_hash": "cc7c308817b7017caf39658a49d010927f0971856fd4e8ca3a050498b68905c9",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "promoted_rules": [],
@@ -222395,7 +222395,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T19:16:09.946Z",
+      "verified_at": "2026-11-30T11:56:34.532Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222412,9 +222412,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "ec04042aacaa5f7f3e48b1092700a4717b72c0e120bc2792353f23cf31037f26",
+      "content_hash": "806f7d87a96239f5b23a59a0480f44ae326dee921035f2786c169de1526e9539",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T19:16:10.408Z"
+      "persisted_at": "2026-11-30T11:56:35.212Z"
     },
     "learn-github-pingcap-tidb": {
       "learning_id": "learn-github-pingcap-tidb",
@@ -222615,9 +222615,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "8340145cb5b586f24911d4d6ded0d3b3f8eba4e74b6efe6c4490b460c6488c02",
+      "content_hash": "044a504186b070f273fb3b14dbe816cbb3cc33d218f5c5930e87f69fb2787fbd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-26T19:16:49.089Z"
+      "persisted_at": "2026-11-30T11:56:51.650Z"
     },
     "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles": {
       "item_id": "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles",
@@ -244485,8 +244485,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "a691745e",
-      "content_hash": "6c838c2d7457ee26bec51b786afab094b79c92dc498d86cb4ad9b1a88ba6e5db",
+      "source_version": "514b9a63",
+      "content_hash": "095d8a1cf01d28c97bdb89347ec7a7af273d65c988d67f8b93f5fdd689d2d8c7",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -244566,7 +244566,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:28:21.545Z",
+      "verified_at": "2026-11-30T11:56:45.807Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -311004,8 +311004,8 @@
       "slug": "kucherenko-jscpd",
       "platform": "github",
       "source_url": "https://github.com/kucherenko/jscpd",
-      "source_version": "d4860507",
-      "content_hash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
+      "source_version": "45390947",
+      "content_hash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
       "dossier_path": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md",
       "promoted_rules": [
@@ -311038,6 +311038,11 @@
           "number": 11189,
           "title": "review of #1322",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11361,
+          "title": "bump cookie to 0.18.3 for RUSTSEC-2026-0594",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -311045,7 +311050,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T02:12:06.011Z",
+      "verified_at": "2026-11-30T11:56:36.539Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -383919,6 +383924,44 @@
       "content_hash": "11b09004cc24d49c41a6c49914fa8a4ce640bca2212a3e52f367b5ebcc987529",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T11:42:21.463Z"
+    },
+    "rule-11361": {
+      "learning_id": "rule-11361",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11361,
+      "title": "bump cookie to 0.18.3 for RUSTSEC-2026-0594",
+      "source_url": "https://github.com/kucherenko/jscpd",
+      "source_version": "45390947",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T11:56:36.539Z"
+    },
+    "candidate_directive-bump-cookie-to-0-18-3-for-rustsec-2026-0594": {
+      "item_id": "candidate_directive-bump-cookie-to-0-18-3-for-rustsec-2026-0594",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q0V1-bump-cookie-to-0-18-3-for-rustsec-2026-0594.md",
+      "title": "bump cookie to 0.18.3 for RUSTSEC-2026-0594",
+      "repository": "kucherenko/jscpd",
+      "source_version": "45390947",
+      "content_hash": "8aaf03759d2fa9e2bd3d753d8a2f81fac4f9d7f2d15b4e9d0fd2154ffed8568c",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T11:56:37.219Z"
+    },
+    "candidate_directive-deps-bump-cookie-to-0-18-3-for-rustsec-2026-0594": {
+      "item_id": "candidate_directive-deps-bump-cookie-to-0-18-3-for-rustsec-2026-0594",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QB11-deps-bump-cookie-to-0-18-3-for-rustsec-2026-0594.md",
+      "title": "deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594",
+      "repository": "kucherenko-jscpd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "16423291d6589b636b434aafa18bde34373116e932923c219057869ba534a524",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T11:56:50.396Z"
     }
   },
   "ai-builder-brain": {

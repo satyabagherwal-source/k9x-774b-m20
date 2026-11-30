@@ -6,7 +6,7 @@
   "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
   "source_version": "hf-minimaxai-minimax-h3",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T19:16:10.407Z",
+  "timestamp": "2026-11-30T11:56:35.211Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-huggingface-minimaxai-minimax-h3",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) (Revision: `hf-minimax`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T19:16:10.407Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T11:56:35.211Z`  
 > **Learning ID**: `learn-huggingface-minimaxai-minimax-h3`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md`  
 > **Source Platform**: Hugging Face ([https://huggingface.co/MiniMaxAI/MiniMax-H3](https://huggingface.co/MiniMaxAI/MiniMax-H3))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T19:16:09.648Z  
+> **Harvest Timestamp**: 2026-11-30T11:56:34.027Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: image-text-to-video
 - **Primary Language / Ecosystem**: Model
 - **Discovered Manifests / Configurations**: config.json, generation_config.json, tokenizer_config.json, README.md
-- **Stars / Engagement**: 6012871 downloads | 7383 likes
+- **Stars / Engagement**: 5776058 downloads | 7512 likes
 
 ---
 

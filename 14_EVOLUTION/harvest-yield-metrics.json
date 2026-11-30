@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T11:42:15.806Z",
-  "total_cycles_completed": 13843,
-  "total_learnings_persisted": 13843,
-  "total_rules_promoted": 12306,
+  "last_updated": "2026-11-30T11:56:46.219Z",
+  "total_cycles_completed": 13846,
+  "total_learnings_persisted": 13846,
+  "total_rules_promoted": 12307,
   "history": [
-    {
-      "timestamp": "2026-11-29T19:55:48.442Z",
-      "repository": "maxwell-model/Maxwell-V1-Flash",
-      "learningId": "learn-huggingface-maxwell-model-maxwell-v1-flash",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T19:55:49.748Z",
-      "repository": "matthart1983/netwatch",
-      "learningId": "learn-github-matthart1983-netwatch",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T19:56:05.221Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T20:05:30.933Z",
       "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
@@ -1403,6 +1382,27 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:56:34.928Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:56:36.914Z",
+      "repository": "kucherenko/jscpd",
+      "learningId": "learn-github-kucherenko-jscpd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T11:56:46.219Z",
+      "repository": "nolabs-ai/nono",
+      "learningId": "learn-github-nolabs-ai-nono",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

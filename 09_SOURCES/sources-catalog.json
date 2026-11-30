@@ -865,8 +865,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceVersion": "hf-minimaxai-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "8ddfb6611c45fb3509a8bfef5370e8884269266a743d83eb5c1345e61d7b9549",
-    "lastHarvestedAt": "2026-11-26T19:16:10.184Z",
+    "contentHash": "cc7c308817b7017caf39658a49d010927f0971856fd4e8ca3a050498b68905c9",
+    "lastHarvestedAt": "2026-11-30T11:56:34.921Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3"
   },
   "hf-qwen-qwen3.8-flash-next": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "a691745e",
+    "sourceVersion": "514b9a63",
     "license": "Apache-2.0",
-    "contentHash": "6c838c2d7457ee26bec51b786afab094b79c92dc498d86cb4ad9b1a88ba6e5db",
-    "lastHarvestedAt": "2026-11-30T00:28:21.819Z",
+    "contentHash": "095d8a1cf01d28c97bdb89347ec7a7af273d65c988d67f8b93f5fdd689d2d8c7",
+    "lastHarvestedAt": "2026-11-30T11:56:46.212Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {
@@ -4983,10 +4983,10 @@
     "repository": "kucherenko/jscpd",
     "platform": "github",
     "sourceUrl": "https://github.com/kucherenko/jscpd",
-    "sourceVersion": "d4860507",
+    "sourceVersion": "45390947",
     "license": "MIT",
-    "contentHash": "649214bf32c1f5912c711fb56ef3de10983eead6c9575335241f30f8af071fec",
-    "lastHarvestedAt": "2026-11-29T02:12:06.281Z",
+    "contentHash": "d7b180335022cb45b8221ad2dbafc95c6fc23755f7a4deae1fc695d9032ce2bd",
+    "lastHarvestedAt": "2026-11-30T11:56:36.907Z",
     "learningId": "learn-github-kucherenko-jscpd"
   },
   "akveo-kittentricks": {

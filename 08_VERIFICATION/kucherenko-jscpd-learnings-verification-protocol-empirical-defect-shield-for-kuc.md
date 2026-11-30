@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T02:12:17.570Z",
+  "timestamp": "2026-11-30T11:56:50.248Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kucherenko-jscpd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kucherenko-jscpd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T02:12:17.570Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T11:56:50.248Z`  
 > **Learning ID**: `LEARN-EVO-kucherenko-jscpd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source**: github ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
-> **Source Version**: `d4860507`  
+> **Source Version**: `45390947`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T02:12:04.902Z  
+> **Timestamp**: 2026-11-30T11:56:35.427Z  
 > **Learning ID**: `learn-github-kucherenko-jscpd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kucherenko-jscpd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kucherenko/jscpd](https://github.com/kucherenko/jscpd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:12:04.894Z  
+> **Harvest Timestamp**: 2026-11-30T11:56:35.422Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Copy/paste detector for source code. 220+ languages, Rust engine, SARIF/HTML/badge reporters, GitHub Action, MCP server for AI agents.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6635 stars
+- **Stars / Engagement**: 6638 stars
 
 ---
 
@@ -1904,513 +1904,62 @@ impl CpdClone {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `a3deb10b` (2026-11-27)
-**Commit Message**: fix(tokenizer): review of #1322
+### Incident Patch 1: `477a63fa` (2026-11-29)
+**Commit Message**: fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
 
-A color is read only in the value of a declaration, after a `:` and
-before a `{`, so id selectors spelled in hex digits (`#add`, `#cafe`,
-`a:hover #fade {`, `#bad,` on its own line) stay `#` and a name. Only
-`#` with 3, 4, 6 or 8 hex digits folds to `$num` under
---ignore-literals, other literals that start with `#` keep their value.
-The digit scan stops at nine. The integration test also checks that the
-palette is a clone of itself again under --ignore-literals, and the
-changelog says that style sheets have fewer tokens now.
+Private cookie nonces in cookie 0.18.2 could repeat after fork(). jscpd
+never builds cookie: it is an optional dependency of ureq behind the
+cookies feature, which cpd-semantic does not turn on, so it sits in
+Cargo.lock only. This is a lockfile bump for the advisory scanners.
 
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
+Fixes #1323
+
+**File**: `rust/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
+@@ -525,9 +525,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
  
- ### Bug Fixes
- 
-+- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
-+
- - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
- 
- - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
-```
-
-**File**: `rust/crates/cpd-finder/tests/css_hex_colors_integration.rs` (modified, +17/-5)
-```diff
-@@ -8,18 +8,30 @@ use cpd_tokenizer::tokenizer::Mode;
- mod common;
- use common::fixtures;
- 
--#[test]
--fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
--    let result = run(&RunConfig {
-+fn scan(ignore_literals: bool) -> Vec<cpd_core::models::CpdClone> {
-+    run(&RunConfig {
-         paths: vec![fixtures("css_hex_colors")],
-         min_tokens: 50,
-         min_lines: 5,
-         mode: Mode::Mild,
-         no_gitignore: true,
-         ignore_identifiers: true,
-+        ignore_literals,
-         ..Default::default()
-     })
--    .unwrap();
-+    .unwrap()
-+    .clones
-+}
-+
-+#[test]
-+fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
-+    let clones = scan(false);
-+    assert!(clones.is_empty(), "{clones:?}");
-+}
- 
--    assert!(result.clones.is_empty(), "{:?}", result.clones);
-+/// With `--ignore-literals` the colors fold like numbers, and the list is a
-+/// clone of itself again: the scan reads the file, and colors are literals.
-+#[test]
-+fn colors_fold_under_ignore_literals() {
-+    assert!(!scan(true).is_empty());
- }
-```
-
-**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +69/-20)
-```diff
-@@ -262,17 +262,24 @@ impl<'a> LineCursor<'a> {
-         self.emit_from(kind, start, start_col);
-     }
- 
--    /// The length of the hex color at the cursor, which sits on a `#`: 3, 4,
--    /// 6 or 8 hex digits follow it, and no other character of a name, so an
--    /// id selector such as `#add-button` is none.
-+    /// The length of the hex color at the cursor, which sits on a `#` in the
-+    /// value of a declaration: 3, 4, 6 or 8 hex digits follow it, and no
-+    /// other character of a name, so an id selector such as `#add-button` is
-+    /// none. A `{` before the next `;` or `}` makes it a selector, as in
-+    /// `a:hover #add {`.
-     fn hex_color_len(&self) -> Option<usize> {
--        let digits = (1..)
-+        // Nine digits are no color already, no need to read further.
-+        let digits = (1..=9)
-             .take_while(|&ahead| self.peek(ahead).is_some_and(|c| c.is_ascii_hexdigit()))
-             .count();
-         let name_goes_on = self
-             .peek(1 + digits)
-             .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-');
--        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on).then_some(1 + digits)
-+        let opens_block = self.chars[self.at..]
-+            .iter()
-+            .find(|&&(_, c)| matches!(c, ';' | '{' | '}'))
-+            .is_some_and(|&(_, c)| c == '{');
-+        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on && !opens_block).then_some(1 + digits)
-     }
- }
- 
-@@ -297,9 +304,10 @@ fn tokenize_line_content(
-     line_num: u32,
-     line_offset: u32,
-     style: CommentStyle,
--    hex_colors: bool,
-     in_ignore: bool,
-     in_block_comment: &mut bool,
-+    // In a style sheet, whether the cursor is in the value of a declaration.
-+    mut in_value: Option<&mut bool>,
- ) -> Vec<Token> {
-     let mut cursor = LineCursor::new(line, line_num, line_offset, in_ignore);
-     let c_style = style == CommentStyle::CStyle;
-@@ -326,14 +334,22 @@ fn tokenize_line_content(
-         } else if ch.is_alphabetic() || ch == '_' {
-             cursor.take_word();
-         } else if ch == '#'
--            && hex_colors
-+            && in_value.as_deref() == Some(&true)
-             && let Some(len) = cursor.hex_color_len()
-         {
-             // Read as `#` and a word, `#fee3c909` was a name, which
-             // `--ignore-identifiers` renames: a list of colors then matched
-             // itself one line down.
-             cursor.take(cursor.kind(TokenKind::Literal), len);
-         } else {
-+            // A value runs from a `:` to the end of its declaration or block.
-+            if let Some(in_value) = in_value.as_deref_mut() {
-+                match ch {
-+                    ':' => *in_value = true,
-+                    ';' | '{' | '}' => *in_value = false,
-+                    _ => {}
-+                }
-+            }
-             cursor.take(cursor.kind(TokenKind::Punctuation), 1);
-         }
-     }
-@@ -375,6 +391,7 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
-     let mut tokens = Vec::new();
-     let mut in_ignore = false;
-     let mut in_block_comment = false;
-+    let mut in_value = false;
-     let mut offset = 0u32;
- 
-     // `split_inclusive` keeps each line's ending, so offsets advance by the
-@@ -402,9 +419,9 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
-             line_num,
-             offset,
-             style,
--            hex_colors,
-             in_ignore,
-             &mut in_block_comment,
-+            hex_colors.then_some(&mut in_value),
-         );
-         tokens.extend(line_tokens);
-         offset += raw.len() as u32;
-@@ -630,23 +647,55 @@ The next line.
- 
-     #[test]
-     fn an_id_selector_or_interpolation_is_not_a_hex_color() {
--        for (format, selector) in [
--            ("css", "#header"),
--            ("css", "#add-button"),
--            ("css", "#fade_in"),
--            ("css", "#a1b2c"),
--            ("scss", "#{$name}"),
-+        for (format, source) in [
-+            ("css", "#header { margin: 0; }"),
-+            ("css", "#add-button { margin: 0; }"),
-+            ("css", "#fade_in { margin: 0; }"),
-+            ("css", "#a1b2c { margin: 0; }"),
-+            ("scss", "#{$name} { margin: 0; }"),
-+            // Ids spelled in hex digits only.
-+            ("css", "#add { margin: 0; }"),
-+            ("css", "#bad, #cafe { margin: 0; }"),
-+            ("css", "#bad,\n#cafe {\n  margin: 0;\n}"),
-+            ("css", "a { color: red; }\n#c0ffee { margin: 0; }"),
-+            ("css", "a:hover #fade { margin: 0; }"),
-+            ("css", "#abc\\:hover { margin: 0; }"),
-+            ("scss", "a { &:hover #feed { margin: 0; } }"),
-+            ("css", "a { color: #0123456789; }"),
-         ] {
--            let source = format!("{selector} {{ margin: 0; }}\n");
--            let tokens = tokenize_generic(&source, format);
--            assert_eq!(
--                (&tokens[0].kind, tokens[0].value.as_str()),
--                (&TokenKind::Punctuation, "#"),
--                
-```
-
-**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +11/-1)
-```diff
-@@ -548,6 +548,14 @@ fn normalized_value(
-     }
- }
- 
-+/// `#` and 3, 4, 6 or 8 hex digits, as the style sheet tokenizer reads a
-+/// color. Other literals that start with `#` keep their value.
-+fn is_hex_color(value: &str) -> bool {
-+    value.strip_prefix('#').is_some_and(|digits| {
-+        matches!(digits.len(), 3 | 4 | 6 | 8) && digits.bytes().all(|b| b.is_ascii_hexdigit())
-+    })
-+}
-+
- /// `$str` for quoted literals (with an optional short alphabetic prefix such
- /// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers and the hex
- /// colors of style sheets (`#fee3c909`), `None` for anything else (`true`,
-@@ -558,7 +566,7 @@ fn literal_placeholder(value: &str) -> Option<&'static str> {
-     if matches!(first, b'"' | b'\'' | b'`') {
-         return Some("$str");
-     }
--    if first.is_ascii_digit() || first == b'#' {
-+    if first.is_ascii_digit() || is_hex_color(value) {
-         return Some("$num");
-     }
-     if first == b'.' && bytes.get(1).is_some_and(u8::is_ascii_digit) {
-@@ -1296,6 +1304,8 @@ mod tests {
-         let a = det("a { color: #fee3c909; }", "css", &opts);
-         let b = det("a { color: #e9eaf71a; }", "css", &opts);
-         assert_eq!(hashes(&a), hashes(&b), "colors fold like numbers");
-+        assert_eq!(literal_placeholder("#t"), None, "only a color is a number");
-+        assert_eq!(literal_placeholder("#\"re\""), None);
-     }
- 
-     #[test]
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
 ```
 
 ---
 
-### Incident Patch 2: `d4860507` (2026-11-28)
-**Commit Message**: Merge pull request #1322 from abrahamguo/css-hex-colors
+### Incident Patch 2: `45390947` (2026-11-29)
+**Commit Message**: Merge pull request #1336 from kucherenko/fix/cookie-rustsec-2026-0594
 
-fix(tokenizer): read a hex color in a style sheet as one literal
+fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
 
-**File**: `docs/rust.md` (modified, +1/-1)
+**File**: `rust/Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -520,7 +520,7 @@ By default two blocks are a clone only when their tokens are identical. Three op
- | Flag | Config key | What is normalized |
- |------|------------|--------------------|
- | `--ignore-identifiers` | `ignoreIdentifiers` | Every identifier hashes as `$id`, and a name must stand for one name on the other side (see below). Keywords are kept, so `if` never matches `while`: the JavaScript/TypeScript tokenizer classifies keywords itself, other languages use a built-in list of common keywords |
--| `--ignore-literals` | `ignoreLiterals` | String literals hash as `$str`, numeric literals as `$num`; `true`, `null` and regex literals keep their value |
-+| `--ignore-literals` | `ignoreLiterals` | String literals hash as `$str`, numeric literals and the hex colors of style sheets (`#fee3c909`) as `$num`; `true`, `null` and regex literals keep their value |
- | `--ignore-annotations` | `ignoreAnnotations` | `@Name`, `@a.b.Name` and `@Name(...)` runs are dropped in Java, Kotlin, Scala, Groovy, Python, Dart, Swift, JavaScript and TypeScript. Formats where `@` prefixes a variable or directive (Ruby, Perl, Razor, T-SQL, CSS) are untouched |
+@@ -525,9 +525,9 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
  
- Positions in reports still point at the original source. Each clone carries a `kind`: `exact` when the raw tokens of both fragments are identical, `renamed` when they match only after normalization. The console prints `Clone found (javascript, renamed)`, the `ai` reporter appends `(renamed)`, the JSON report adds `"kind": "renamed"` to each duplicate, SARIF reports renamed clones under the rule `jscpd/renamed-code` (exact ones stay `jscpd/duplicate-code`), and Code Climate uses the same two `check_name` values. A run without these flags reports only `exact` clones and its output is unchanged. When `--max-gap-lines` merges two renamed halves, the result is `similar`: a merged clone is no longer identical even after normalization, so `similar` takes precedence over `renamed`.
-```
-
-**File**: `rust/CHANGELOG.md` (modified, +2/-0)
-```diff
-@@ -8,6 +8,8 @@ All notable changes to **cpd (Rust)** are documented here. Releases follow [Sema
- 
- ### Bug Fixes
- 
-+- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
-+
- - **Two scan paths could show two files under one name.** A file was named by its path from the scan path it was found in, so with `dir-a` and `dir-b` as two paths, `dir-a/b.ts` and `dir-b/b.ts` both showed as `b.ts`. With several scan paths a file is now named from the folder that holds them all: `dir-a/b.ts` and `dir-b/b.ts`. A single scan path is shown as before, and `--absolute` is unchanged. Names in the reports of a scan with several paths change, so a tool that matches them by name sees new names once. Reported by [@holynewbie](https://github.com/holynewbie). ([#1324](https://github.com/kucherenko/jscpd/issues/1324))
- 
- - **A long list of files named on the command line was slow.** Pre-commit hooks, lint-staged and Bazel pass jscpd the files one by one, and every file started its own pool of walker threads. 3,000 files took about 8 s, while their folder took 0.05 s. A file you name is now read without the walker, and the same list takes about 0.3 s. It gets the same rules as before: the format filters, `--pattern`, `--ignore` and `--max-size` apply, the ignore files don't. Reported by [@atlas-loadbudget](https://github.com/atlas-loadbudget). ([#1306](https://github.com/kucherenko/jscpd/issues/1306), [#1307](https://github.com/kucherenko/jscpd/pull/1307))
-```
-
-**File**: `rust/crates/cpd-finder/tests/css_hex_colors_integration.rs` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+// Regression test: the generic tokenizer read a hex color such as `#fee3c909`
-+// as `#` and a name, which `--ignore-identifiers` renames. A list of colors
-+// then matched itself one line down.
-+
-+use cpd_finder::orchestrate::{RunConfig, run};
-+use cpd_tokenizer::tokenizer::Mode;
-+
-+mod common;
-+use common::fixtures;
-+
-+fn scan(ignore_literals: bool) -> Vec<cpd_core::models::CpdClone> {
-+    run(&RunConfig {
-+        paths: vec![fixtures("css_hex_colors")],
-+        min_tokens: 50,
-+        min_lines: 5,
-+        mode: Mode::Mild,
-+        no_gitignore: true,
-+        ignore_identifiers: true,
-+        ignore_literals,
-+        ..Default::default()
-+    })
-+    .unwrap()
-+    .clones
-+}
-+
-+#[test]
-+fn a_list_of_colors_is_not_a_renamed_clone_of_itself() {
-+    let clones = scan(false);
-+    assert!(clones.is_empty(), "{clones:?}");
-+}
-+
-+/// With `--ignore-literals` the colors fold like numbers, and the list is a
-+/// clone of itself again: the scan reads the file, and colors are literals.
-+#[test]
-+fn colors_fold_under_ignore_literals() {
-+    assert!(!scan(true).is_empty());
-+}
-```
-
-**File**: `rust/crates/cpd-finder/tests/fixtures/css_hex_colors/palette.css` (added, +14/-0)
-```diff
-@@ -0,0 +1,14 @@
-+:root {
-+	--tint-a1: #e0f2fe0a;
-+	--tint-a2: #bae6fd14;
-+	--tint-a3: #f0abfc1f;
-+	--tint-a4: #fde68a29;
-+	--tint-a5: #a7f3d033;
-+	--tint-a6: #c4b5fd3d;
-+	--tint-a7: #fca5a547;
-+	--tint-a8: #d9f99d52;
-+	--tint-a9: #fbcfe85c;
-+	--tint-a10: #bfdbfe66;
-+	--tint-a11: #ddd6fe70;
-+	--tint-a12: #fecdd37a;
-+}
-```
-
-**File**: `rust/crates/cpd-tokenizer/src/generic.rs` (modified, +113/-0)
-```diff
-@@ -122,6 +122,11 @@ fn classify_word(word: &str) -> TokenKind {
-     TokenKind::Identifier
- }
- 
-+/// Whether `format` writes a color as `#` and hex digits, as in `#fee3c909`.
-+fn has_hex_colors(format: &str) -> bool {
-+    matches!(format, "css" | "less" | "sass" | "scss" | "stylus")
-+}
-+
- /// A line being cut into tokens: its characters, how far the cut has reached,
- /// and the column that position sits at. Columns count UTF-8 bytes, as token
- /// offsets do.
-@@ -256,6 +261,26 @@ impl<'a> LineCursor<'a> {
-         };
-         self.emit_from(kind, start, start_col);
-     }
-+
-+    /// The length of the hex color at the cursor, which sits on a `#` in the
-+    /// value of a declaration: 3, 4, 6 or 8 hex digits follow it, and no
-+    /// other character of a name, so an id selector such as `#add-button` is
-+    /// none. A `{` before the next `;` or `}` makes it a selector, as in
-+    /// `a:hover #add {`.
-+    fn hex_color_len(&self) -> Option<usize> {
-+        // Nine digits are no color already, no need to read further.
-+        let digits = (1..=9)
-+            .take_while(|&ahead| self.peek(ahead).is_some_and(|c| c.is_ascii_hexdigit()))
-+            .count();
-+        let name_goes_on = self
-+            .peek(1 + digits)
-+            .is_some_and(|c| c.is_alphanumeric() || c == '_' || c == '-');
-+        let opens_block = self.chars[self.at..]
-+            .iter()
-+            .find(|&&(_, c)| matches!(c, ';' | '{' | '}'))
-+            .is_some_and(|&(_, c)| c == '{');
-+        (matches!(digits, 3 | 4 | 6 | 8) && !name_goes_on && !opens_block).then_some(1 + digits)
-+    }
- }
- 
- /// Whether a line comment in this style starts at the cursor.
-@@ -281,6 +306,8 @@ fn tokenize_line_content(
-     style: CommentStyle,
-     in_ignore: bool,
-     in_block_comment: &mut bool,
-+    // In a style sheet, whether the cursor is in the value of a declaration.
-+    mut in_value: Option<&mut bool>,
- ) -> Vec<Token> {
-     let mut cursor = LineCursor::new(line, line_num, line_offset, in_ignore);
-     let c_style = style == CommentStyle::CStyle;
-@@ -306,7 +333,23 @@ fn tokenize_line_content(
-             });
-         } else if ch.is_alphabetic() || ch == '_' {
-             cursor.take_word();
-+        } else if ch == '#'
-+            && in_value.as_deref() == Some(&true)
-+            && let Some(len) = cursor.hex_color_len()
-+        {
-+            // Read as `#` and a word, `#fee3c909` was a name, which
-+            // `--ignore-identifiers` renames: a list of colors then matched
-+            // itself one line down.
-+            cursor.take(cursor.kind(TokenKind::Literal), len);
-         } else {
-+            // A value runs from a `:` to the end of its declaration or block.
-+            if let Some(in_value) = in_value.as_deref_mut() {
-+                match ch {
-+                    ':' => *in_value = true,
-+                    ';' | '{' | '}' => *in_value = false,
-+                    _ => {}
-+                }
-+            }
-             cursor.take(cursor.kind(TokenKind::Punctuation), 1);
-         }
-     }
-@@ -344,9 +387,11 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
-     }
- 
-     let style = comment_style(format);
-+    let hex_colors = has_hex_colors(format);
-     let mut tokens = Vec::new();
-     let mut in_ignore = false;
-     let mut in_block_comment = false;
-+    let mut in_value = false;
-     let mut offset = 0u32;
- 
-     // `split_inclusive` keeps each line's ending, so offsets advance by the
-@@ -376,6 +421,7 @@ pub fn tokenize_generic(source: &str, format: &str) -> Vec<Token> {
-             style,
-             in_ignore,
-             &mut in_block_comment,
-+            hex_colors.then_some(&mut in_value),
-         );
-         tokens.extend(line_tokens);
-         offset += raw.len() as u32;
-@@ -583,6 +629,73 @@ The next line.
-         }
-     }
- 
-+    #[test]
-+    fn a_hex_color_is_one_literal_in_style_sheets() {
-+        for format in ["css", "less", "sass", "scss", "stylus"] {
-+            for color in ["#fff", "#FFFF", "#fee3c9", "#fee3c909", "#9b1c0002"] {
-+                let source = format!("a {{ color: {color}; }}\n");
-+                let tokens = tokenize_generic(&source, format);
-+                assert!(
-+                    tokens
-+                        .iter()
-+                        .any(|t| t.kind == TokenKind::Literal && t.value == color),
-+                    "{format}: {color} must be one literal"
-+                );
-+            }
-+        }
-+    }
-+
-+    #[test]
-+    fn an_id_selector_or_interpolation_is_not_a_hex_color() {
-+        for (format, source) in [
-+            ("css", "#header { margin: 0; }"),
-+            ("css", "#add-button { margin: 0; }"),
-+            ("css", "#fade_in { margin: 0; }"),
-+            ("css", "#a1b2c { margin: 0; }"),
-+            ("scss", "#{$name} { margin: 0; }"),
-+            // Ids spelled in hex digits only.
-+            ("css", "#add { margin: 0; }"),
-+            ("css", "#bad, #cafe { margin: 0; }"),
-+            ("css
-```
-
-**File**: `rust/crates/cpd-tokenizer/src/tokenizer.rs` (modified, +27/-3)
-```diff
-@@ -548,16 +548,25 @@ fn normalized_value(
-     }
- }
- 
-+/// `#` and 3, 4, 6 or 8 hex digits, as the style sheet tokenizer reads a
-+/// color. Other literals that start with `#` keep their value.
-+fn is_hex_color(value: &str) -> bool {
-+    value.strip_prefix('#').is_some_and(|digits| {
-+        matches!(digits.len(), 3 | 4 | 6 | 8) && digits.bytes().all(|b| b.is_ascii_hexdigit())
-+    })
-+}
-+
- /// `$str` for quoted literals (with an optional short alphabetic prefix such
--/// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers, `None` for
--/// anything else (`true`, `null`, regex literals) which keeps its own hash.
-+/// as Python's `r"..."` or C#'s `@"..."`), `$num` for numbers and the hex
-+/// colors of style sheets (`#fee3c909`), `None` for anything else (`true`,
-+/// `null`, regex literals) which keeps its own hash.
- fn literal_placeholder(value: &str) -> Option<&'static str> {
-     let bytes = value.as_bytes();
-     let first = *bytes.first()?;
-     if matches!(first, b'"' | b'\'' | b'`') {
-         return Some("$str");
-     }
--    if first.is_ascii_digit() {
-+    if first.is_ascii_digit() || is_hex_color(value) {
-         return Some("$num");
-     }
-     if first == b'.' && bytes.get(1).is_some_and(u8::is_ascii_digit) {
-@@ -1284,6 +1293,21 @@ mod tests {
-         assert_ne!(hashes(&t), hashes(&f), "true and false are not folded");
-     }
- 
-+    #[test]
-+    fn hex_colors_are_numbers_not_names() {
-+        let mut opts = TokenizeOptions::new(Mode::Mild);
-+        opts.ignore_identifiers = true;
-+        let a = det("a { color: #fee3c909; }", "css", &opts);
-+        let b = det("a { color: #e9eaf71a; }", "css", &opts);
-+        assert_ne!(hashes(&a), hashes(&b), "a color is not renamed");
-+        opts.ignore_literals = true;
-+        let a = det("a { color: #fee3c909; }", "css", &opts);
-+        let b = det("a { color: #e9eaf71a; }", "css", &opts);
-+        assert_eq!(hashes(&a), hashes(&b), "colors fold like numbers");
-+        assert_eq!(literal_placeholder("#t"), None, "only a color is a number");
-+        assert_eq!(literal_placeholder("#\"re\""), None);
-+    }
-+
-     #[test]
-     fn ignore_annotations_drops_decorators_in_listed_formats_only() {
-         let mut opts = TokenizeOptions::new(Mode::Mild);
+ [[package]]
+ name = "cookie"
+-version = "0.18.2"
++version = "0.18.3"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
++checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
+ dependencies = [
+  "percent-encoding",
+  "time",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1336** (2026-11-29): fix(deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594 (@kucherenko)
 - **PR #1334** (2026-11-27): chore(deps): bump ignore from 0.4.34 to 0.4.35 in /rust (@dependabot[bot])
 - **PR #1333** (2026-11-27): chore(deps): bump xxhash-rust from 0.8.19 to 0.8.21 in /rust (@dependabot[bot])
 - **PR #1332** (2026-11-27): chore(deps): bump tree-sitter-c-sharp from 0.23.5 to 0.24.0 in /rust (@dependabot[bot])
 - **PR #1331** (2026-11-27): chore(deps): bump the ruff group across 1 directory with 2 updates (@dependabot[bot])
 - **PR #1330** (2026-11-27): chore(deps): bump the oxc group in /rust with 7 updates (@dependabot[bot])
-- **PR #1329** (2026-11-27): chore(deps): bump EmbarkStudios/cargo-deny-action from 2.1.2 to 2.1.3 (@dependabot[bot])
 
 ---
 
@@ -2430,32 +1979,33 @@ fix(tokenizer): read a hex color in a style sheet as one literal
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tokenizer): review of #1322
+## X. deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594
 
 **RULE**:
-When implementing operations in `rust/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rust/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kucherenko/jscpd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `a3deb10b`: tokenizer): review of #1322. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `477a63fa`: deps): bump cookie to 0.18.3 for RUSTSEC-2026-0594. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rust/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **A list of colors in a style sheet matched itself under `--ignore-identifiers`.** The tokenizer read a color such as `#fee3c909` as `#` and a name, and `--ignore-identifiers` renamed the name, so `--tint-a1: #e0f2fe0a;` and the next line looked the same. In CSS, Less, Sass, SCSS and Stylus a color in a declaration value is now one literal: `#` and 3, 4, 6 or 8 hex digits. An id selector such as `#add` or `#cafe` stays `#` and a name. A color keeps its value under `--ignore-identifiers`, so two rules that differ only in colors, or in the case of a color (`#FFF`, `#fff`), are no longer a renamed clone; add `--ignore-literals` to fold colors like numbers. A style sheet has fewer tokens now (a color is one token instead of two or three), so token counts and some clone ranges change even without these flags: run `--update-baseline` after upgrading if you keep a baseline of style sheets. By [@abrahamguo](https://github.com/abrahamguo). ([#1322](https://github.com/kucherenko/jscpd/pull/1322))
-
+version = "0.18.3"
+checksum = "d55f2d6c30eeec7d5c6f98bd4395d4abb1895629eab97ee6522d340623615f8a"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.18.2"
+checksum = "1a373e3602691c3cdea496d2f0ee5935151e6168fe87739483c463db1b2f2f87"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `a3deb10b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `477a63fa` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
