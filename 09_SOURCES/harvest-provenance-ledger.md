@@ -14680,3 +14680,6 @@ Every entry in this ledger must capture:
 | `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `443fabb4` | Multi-dimensional audit evidence | 2026-11-30T14:59:14.424Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `7392cd56` | Multi-dimensional audit evidence | 2026-11-30T14:59:18.693Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `49155ae3` | Multi-dimensional audit evidence | 2026-11-30T14:59:20.667Z |
+| `learn-huggingface-pablodawson-minimax-h3-360-orbit-lora` | `https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA` | `hf-pabloda` | Multi-dimensional audit evidence | 2026-11-30T15:09:19.721Z |
+| `learn-github-ntex-rs-ntex` | `https://github.com/ntex-rs/ntex` | `ed233d9b` | Multi-dimensional audit evidence | 2026-11-30T15:09:21.564Z |
+| `learn-github-rqlite-rqlite` | `https://github.com/rqlite/rqlite` | `7733cc6d` | Multi-dimensional audit evidence | 2026-11-30T15:09:33.566Z |

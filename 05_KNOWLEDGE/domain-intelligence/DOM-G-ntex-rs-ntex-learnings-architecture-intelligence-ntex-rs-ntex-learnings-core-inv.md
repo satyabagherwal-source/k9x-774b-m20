@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T01:37:21.301Z",
+  "timestamp": "2026-11-30T15:09:38.144Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ntex-rs-ntex-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ntex-rs-ntex-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T01:37:21.301Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T15:09:38.144Z`  
 > **Learning ID**: `LEARN-EVO-ntex-rs-ntex-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ntex-rs-ntex-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source**: github ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
-> **Source Version**: `f38ec06c`  
+> **Source Version**: `ed233d9b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T01:37:06.220Z  
+> **Timestamp**: 2026-11-30T15:09:20.417Z  
 > **Learning ID**: `learn-github-ntex-rs-ntex`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ntex-rs-ntex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ntex-rs/ntex](https://github.com/ntex-rs/ntex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T01:37:06.211Z  
+> **Harvest Timestamp**: 2026-11-30T15:09:20.410Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: framework for composable networking services 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 2558 stars
+- **Stars / Engagement**: 2562 stars
 
 ---
 
@@ -456,6 +456,12 @@ impl IoState {
         }
     }
 
+    /// Notifies the dispatcher about the expiry of its registered timer.
+    pub(crate) fn notify_timer_expired(&self) {
+        self.flags.set_timer_expired();
+        self.notify_timeout();
+    }
+
     /// Wakes the disconnect waiters and all public waker slots.
     pub(crate) fn notify_disconnect(&self) {
         self.extensions.wake_all();
@@ -674,15 +680,7 @@ impl IoState {
             self.rd_batch.set(batch);
             if batch as usize > size.capacity() {
                 self.grow_read_size(batch as usize);
-            }
-            return;
-        }
-
-        self.rd_batch.set(0);
-        let batch = batch as usize;
-        if batch == 0 {
-            // nothing was read since the previous batch ended
-     
+   
 ```
 
 ### Core Architecture Module: `ntex-io/src/utils.rs`
@@ -707,6 +705,21 @@ pub struct Decoded<T> {
     /// Bytes left in the application-facing read buffer after the attempt.
     pub remains: usize,
     /// Bytes consumed from the read buffer by the attempt.
+    pub consumed: usize,
+}
+
+/// Result of decoding buffered items into a `Vec`.
+///
+/// Returned by [`IoRef::decode_items`](crate::IoRef::decode_items) and
+/// [`Io::poll_recv_decode_items`](crate::Io::poll_recv_decode_items).
+#[derive(Copy, Clone, Debug, Default, Eq, PartialEq, Hash)]
+pub struct DecodedItems {
+    /// Number of items appended to the destination.
+    pub items: usize,
+    /// Bytes left in the application-facing read buffer after decoding.
+    pub remains: usize,
+    /// Bytes consumed by the last decode attempt when it produced no item,
+    /// for example a partial frame the codec keeps internally, otherwise 0.
     pub consumed: usize,
 }
 
@@ -991,25 +1004,7 @@ mod tests {
         assert_eq!(ext.wakers_len(), 3);
 
         let notifications = Arc::new(AtomicUsize::new(0));
-        let wrapped = Waker::from(Arc::new(Wrapped {
-            inner: sources[0].take().unwrap(),
-            notifications: notifications.clone(),
-        }));
-        ext.register_waker(&slots[0], &wrapped);
-        drop(wrapped);
-        ext.wake(7);
-        assert_eq!(notifications.load(Ordering::Relaxed), 1);
-        assert_eq!(ext.wakers_len(), 1);
-        rt.poll();
-        assert!(tasks[0].is_finished());
-        assert!(tasks[1].is_finished());
-        assert!(!tasks[2].is_finished());
-        assert!(slots[0].id.get().is_none());
-        assert!(slots[1].id.get().is_none());
-
-        ext.remove_waker(&slots[2]);
-        ext.wake_all();
-        rt.p
+        let wrapped = Waker::f
 ```
 
 ### Core Architecture Module: `ntex-rt/src/rt/queue.rs`
@@ -2446,181 +2441,569 @@ pub(crate) mod testing {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f38ec06c` (2026-11-26)
-**Commit Message**: ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x faster
+### Incident Patch 1: `ed233d9b` (2026-11-29)
+**Commit Message**: Spec complience
 
-**File**: `ntex/CHANGES.md` (modified, +3/-1)
+* http: HTTP/1 requests whose `Host` value has bytes that cannot appear in a
+  host and port, such as userinfo (`user@host`), a path, whitespace (a list of
+  hosts) or non-ASCII bytes, are rejected with `400 Bad Request` without
+  `HttpServiceConfig::set_host_validation`, see RFC 9112 §3.2
+
+* web: The built-in application fallback answers `OPTIONS *` with `200 OK` and
+  an empty body, see RFC 9110 §9.3.7. The built-in application and scope
+  fallbacks answer an unmatched `CONNECT` with `501 Not Implemented`, see
+  RFC 9110 §9.1. Custom fallbacks are unchanged
+
+**File**: `Cargo.toml` (modified, +3/-3)
 ```diff
-@@ -1,6 +1,8 @@
- # Changes
+@@ -53,8 +53,8 @@ ntex-util = { path = "ntex-util" }
+ urly = { path = "urly" }
  
--## [4.11.1] - unreleased
-+## [4.11.1] - 2026-11-27
-+
-+* ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x faster
- 
- * client: Connections being opened count against the HTTP/1 connection limit,
-   so concurrent requests to different hosts no longer open more connections
+ [workspace.dependencies]
+-ntex = "4.11.0"
+-ntex-bytes = "1.16.2"
++ntex = "4.12.0"
++ntex-bytes = "1.16.3"
+ ntex-codec = "2.0.0"
+ ntex-dispatcher = "4.6.0"
+ ntex-error = "3.1.0"
+@@ -65,7 +65,7 @@ ntex-macros = "4.8.0"
+ ntex-net = "4.13.2"
+ ntex-router = "2.3.0"
+ ntex-rt = "4.10.2"
+-ntex-server = "4.6.3"
++ntex-server = "4.6.4"
+ ntex-service = "5.10.1"
+ ntex-tls = "4.9.0"
+ ntex-util = "4.11.1"
 ```
 
-**File**: `ntex/src/ws/proto.rs` (modified, +107/-81)
+**File**: `docs/8.1-web-app.md` (modified, +11/-5)
 ```diff
-@@ -218,15 +218,18 @@ impl<T: Into<String>> From<(CloseCode, T)> for CloseReason {
+@@ -308,9 +308,12 @@ framing, mandatory HTTP/2 pseudo-header checks, UTF-8 and representation limits
+ remain enforced. HTTP/1 also rejects raw non-ASCII bytes in the request target
+ with `400 Bad Request`; clients must percent-encode them.
+ 
+-HTTP/1 Host-header validation is separate and also disabled by default. Enable
+-it with `HttpServiceConfig::set_host_validation(true)`. Requests with more than
+-one `Host` header and HTTP/1.1 requests without one are always rejected with
++Full HTTP/1 Host-header validation, which also checks the port and IP address
++syntax, is separate and also disabled by default. Enable it with
++`HttpServiceConfig::set_host_validation(true)`. Requests with more than one
++`Host` header, HTTP/1.1 requests without one and requests whose `Host` value
++has bytes that cannot appear in a host and port, such as userinfo
++(`user@host`), a path or a list of hosts, are always rejected with
+ `400 Bad Request`.
+ 
+ Enable validation and normalization together in the HTTP service configuration
+@@ -382,6 +385,8 @@ Where routing stops determines which fallback runs:
+ 
+ - If no resource path-and-guard combination matches, the application default
+   service runs. The built-in application default returns `404 Not Found`.
++  It answers `OPTIONS *`, a request about the server as a whole, with
++  `200 OK` and an empty body, and `CONNECT` with `501 Not Implemented`.
+ - If a resource path matches but none of its routes match, the resource
+   default service runs. The built-in resource default returns
+   `405 Method Not Allowed`.
+@@ -715,8 +720,9 @@ A scope can have its own guards, middleware, and filters. It can also have its
+ own case-sensitivity setting and fallback service.
+ 
+ Once a scope matches, unmatched paths inside it use the scope fallback.
+-Without a custom scope fallback, ntex returns its built-in `404 Not Found`.
+-It does not use the application fallback.
++Without a custom scope fallback, ntex returns its built-in `404 Not Found`
++(`501 Not Implemented` for `CONNECT`). It does not use the application
++fallback.
+ 
+ ## Named and External Resources
+ 
+```
+
+**File**: `ntex/CHANGES.md` (modified, +11/-1)
+```diff
+@@ -1,6 +1,16 @@
+ # Changes
+ 
+-## [4.11.2] - 2026-11-30
++## [4.12.0] - 2026-11-30
++
++* http: HTTP/1 requests whose `Host` value has bytes that cannot appear in a
++  host and port, such as userinfo (`user@host`), a path, whitespace (a list of
++  hosts) or non-ASCII bytes, are rejected with `400 Bad Request` without
++  `HttpServiceConfig::set_host_validation`, see RFC 9112 §3.2
++
++* web: The built-in application fallback answers `OPTIONS *` with `200 OK` and
++  an empty body, see RFC 9110 §9.3.7. The built-in application and scope
++  fallbacks answer an unmatched `CONNECT` with `501 Not Implemented`, see
++  RFC 9110 §9.1. Custom fallbacks are unchanged
+ 
+ * `h1::Codec` decodes `h1::CodecMessage` instead of `Request`. The
+   codec decodes the request body itself: a request without a body, or whose
+```
+
+**File**: `ntex/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ [package]
+ name = "ntex"
+-version = "4.11.2"
++version = "4.12.0"
+ authors = ["ntex contributors <team@ntex.rs>"]
+ description = "Framework for composable network services"
+ readme = "README.md"
+```
+
+**File**: `ntex/src/http/config.rs` (modified, +11/-8)
+```diff
+@@ -66,8 +66,8 @@ impl From<Option<usize>> for KeepAlive {
+ /// line to 16 KiB and the message-head buffer to 64 KiB, applies a
+ /// one-second initial request-header timeout and closes HTTP/1 connections
+ /// that stay write-backpressured for ten seconds. Request-target validation,
+-/// request-target normalization and HTTP/1 Host-header validation are disabled
+-/// by default.
++/// request-target normalization and full HTTP/1 Host-header validation are
++/// disabled by default.
+ pub struct HttpServiceConfig {
+     pub(super) keep_alive: Seconds,
+     pub(super) ka_enabled: bool,
+@@ -321,14 +321,17 @@ impl HttpServiceConfig {
      }
+ 
+     #[must_use]
+-    /// Enables validation of the HTTP/1 `Host` request header.
++    /// Enables full validation of the HTTP/1 `Host` request header.
+     ///
+     /// When enabled, requests are rejected with `400 Bad Request` if a
+-    /// `Host` value is not a valid host and optional port. Requests with more
+-    /// than one `Host` header, HTTP/1.1 requests without a `Host` header and
+-    /// requests with an empty `Host` value whose target has no authority
+-    /// (origin-form or asterisk-form) are always rejected, regardless of this
+-    /// setting, see
++    /// `Host` value is not a valid host and optional port, for example with a
++    /// non-numeric or out-of-range port or a malformed IP address. Requests
++    /// with more than one `Host` header, HTTP/1.1 requests without a `Host`
++    /// header, requests with an empty `Host` value whose target has no
++    /// authority (origin-form or asterisk-form) and requests whose `Host`
++    /// value has bytes that cannot appear in a host and port, such as userinfo
++    /// (`user@host`), a path, whitespace or non-ASCII bytes, are always
++    /// rejected, regardless of this setting, see
+     /// [RFC 9112 section 3.2](https://www.rfc-editor.org/rfc/rfc9112#section-3.2).
+     /// This setting does not affect HTTP/2. It is disabled by default.
+     pub fn set_host_validation(mut self, enabled: bool) -> Self {
+```
+
+**File**: `ntex/src/http/h1/decoder.rs` (modified, +105/-69)
+```diff
+@@ -490,11 +490,12 @@ pub(crate) trait MessageType: fmt::Debug + Sized {
+                 // against the target once the request is complete
+                 if value.as_bytes().trim_ascii().is_empty() {
+                     st.flags.insert(Flags::EMPTY_HOST);
+-                } else if st.validate_host
+-                    && !matches!(
+-                        value.to_str().map(urly::Authority::new),
+-                        Ok(Ok(host)) if host.userinfo().is_none()
+-                    )
++                } else if !is_host_bytes(value.as_bytes())
++                    || (st.validate_host
++                        && !matches!(
++                            value.to_str().map(urly::Authority::new),
++                            Ok(Ok(host)) if host.userinfo().is_none()
++                        ))
+                 {
+                     log::trace!("illegal Host: {value:?}");
+                     return Err(DecodeError::Header);
+@@ -780,6 +781,33 @@ fn transfer_codings(val: &[u8]) -> Option<(bool, bool)> {
+     Some((chunked, other))
  }
  
--// SHA-1 hashing algorithm initial hash values.
-+// SHA-1 initial hash values and round constants.
- const H0: u32 = 0x6745_2301;
- const H1: u32 = 0xEFCD_AB89;
- const H2: u32 = 0x98BA_DCFE;
- const H3: u32 = 0x1032_5476;
- const H4: u32 = 0xC3D2_E1F0;
-+const K0: u32 = 0x5A82_7999;
-+const K1: u32 = 0x6ED9_EBA1;
-+const K2: u32 = 0x8F1B_BCDC;
-+const K3: u32 = 0xCA62_C1D6;
- const WS_GUID: &str = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
- 
--#[allow(clippy::many_single_char_names)]
- /// Computes the `Sec-WebSocket-Accept` value for a client handshake key.
- ///
- /// # Errors
-@@ -237,90 +240,101 @@ pub fn hash_key(key: &[u8]) -> Result<String, HandshakeError> {
-     if key.len() > 32 {
-         return Err(HandshakeError::BadWebsocketKey);
-     }
--    let mut input = [0; 192];
--    let klen = key.len();
--    let len = klen + 36;
--    input[..klen].copy_from_slice(key);
--    input[klen..len].copy_from_slice(WS_GUID.as_bytes());
--
--    // Initialize variables to the SHA-1's initial hash values.
--    let (mut h0, mut h1, mut h2, mut h3, mut h4) = (H0, H1, H2, H3, H4);
--    let (mut a, mut b, mut c, mut d, mut e);
--
--    // Pad the key
--    let msg = pad_message(len, &mut input);
--
--    // Process each 512-bit chunk of the padded message.
--    for chunk in msg.chunks(64) {
--        // Get the message schedule
--        let mut schedule = [0u32; 80];
--        for (i, block) in chunk.chunks(4).enumerate() {
--            schedule[i] = u32::from_be_bytes(block.try_into().unwrap());
--        }
--        for i in 16..80 {
--            schedule[i] = schedule[i - 3] ^ schedule[i - 8] ^ schedule[i - 14] ^ schedule[i - 16];
--            schedule[i] = schedule[i].rotate_left(1);
--        }
--
--        a = h0;
--        b = h1;
--        c = h2;
--        d = h3;
--        e = h4;
--
--        // Main loop of the SHA-1 algorithm
--        for (i, sch) in schedule.iter().enumerate() {
--            let (f, k) = match i {
--                0..=19 => ((b & c) | ((!b) & d), 0x5A82_7999),
--                20..=39 => (b ^ c ^ d, 0x6ED9_EBA1),
--                40..=59 => ((b & c) | (b & d) | (c & d), 0x8F1B_BCDC),
--                _ => (b ^ c ^ d, 0xCA62_C1D6),
--            };
--
--            let temp = a
--                .rotate_left(5)
--                .wrapping_add(f)
--                .wrapping_add(e)
--                .wrapping_add(k)
--                .wrapping_add(*sch);
--            e = d;
--            d = c;
--            c = b.rotate_left(30);
--            b = a;
--            a = temp;
--        }
-+    // The key and GUID take at most 68 bytes, so the padded message
-+    // is one or two 64-byte blocks.
-+    let mut input = [0u8; 128];
-+    let len = key.len() + WS_GUID.len();
-+    input[..key.len()].copy_from_slice(key);
-+    input[key.len()..len].copy_from_slice(WS_GUID.as_bytes());
-+    input[len] = 0x80;
-+    let total = if len + 9 <= 64 { 64 } else { 128 };
-+    input[total - 8..total].copy_from_slice(&(len as u64 * 8).to_be_bytes());
- 
--        // Add the compressed chunk to the current hash value.
--        h0 = h0.wrapping_add(a);
--        h1 = h1.wrapping_add(b);
--        h2 = h2.wrapping_add(c);
--        h3 = h3.wrapping_add(d);
--        h4 = h4.wrapping_add(e);
-+    let mut h = [H0, H1, H2, H3, H4];
-+    for block in input[..total].as_chunks::<64>().0 {
-+        sha1_compress(&mut h, block);
-     }
- 
-     let mut hash = [0u8; 20];
--    hash[0..4].copy_from_slice(&h0.to_be_bytes());
--    hash[4..8].copy_from_slice(&h1.to_be_bytes());
--    hash[8..12].copy_from_slice(&h2.to_be_bytes());
--    hash[12..16].copy_from_slice(&h3.to_be_bytes());
--    hash[16..20].copy_from_slice(&h4.to_be_bytes());
--
-+    for (dst, v) in hash.as_chunks_mut::<4>().0.iter_mut().zip(h) {
-+        *dst = v.to_be_bytes();
++/// Bytes of `uri-host [":" port]`: unreserved, `%`, sub-delims, `:` and the
++/// IP-literal brackets, see [RFC 3986 section 3.2.2](https://www.rfc-editor.org/rfc/rfc3986#section-3.2.2).
++static HOST_BYTES: [bool; 256] = {
++    let mut table = [false; 256];
++    let mut i = 0;
++    while i < table.len() {
++        table[i] = (i as u8).is_ascii_alphanumeric();
++        i += 1;
 +    }
-     Ok(base64.encode(hash))
- }
- 
--fn pad_message(len: usize, input: &mut [u8]) -> &[u8] {
--    let mut cur = len + 1;
--    let bit_length = len as u64 * 8;
-+fn sha1_ch(b: u32, c: u32, d: u32) -> u32 {
-+    (b & c) | (!b & d)
-+}
- 
--    input[len] = 0x80;
--    while (cur * 8) % 512 != 448 {
--        input[cur] = 0;
--        cur += 1;
-+fn sha1_parity(b: u32, c: u32, d: u32) -> u32 {
-+    b ^ c ^ d
-+}
++    let other = b"-._~%!$&'()*+,;=:[]";
++    let mut i = 0;
++    while i < other.len() {
++        table[other[i] as usize] = true;
++        i += 1;
++    }
++    table
++};
 +
-+fn sha1_maj(b: u32, c: u32, d: u32) -> u32 {
-+    (b & c) | (b & d) | (c & d)
-+}
-+
-+/// Processes one 64-byte SHA-1 block.
++/// Checks that a `Host` value only has bytes of `uri-host [":" port]`.
 +///
-+/// The 80 rounds are unrolled and rotate the roles of `a`..`e` instead of
-+/// moving values between them; the message schedule is a 16-word ring.
-+#[allow(clippy::many_single_char_names)]
-+fn sha1_compress(h: &mut [u32; 5], block: &[u8; 64]) {
-+    let mut w = [0u32; 16];
-+    for (w, b) in w.iter_mut().zip(block.as_chunks::<4>().0) {
-+        *w = u32::from_be_bytes(*b);
-+    }
-+    let [mut a, mut b, mut c, mut d, mut e] = *h;
++/// Rejects userinfo, a path, query or fragment, whitespace (a list of hosts)
++/// and non-ASCII bytes. The port and IP-literal syntax is only checked by
++/// [`HttpServiceConfig::set_host_validation`].
++fn is_host_bytes(val: &[u8]) -> bool {
++    val.iter().all(|&b| HOST_BYTES[usize::from(b)])
++}
 +
-+    // Message word for round `i`; from round 16 on it is computed in place.
-+    macro_rules! word {
-+        ($i:expr) => {{
-+            if $i >= 16 {
-+                w[$i & 15] = (w[($i + 13) &
+ fn connection_flags(val: &[u8]) -> Flags {
+     let mut flags = Flags::empty();
+     for token in val.split(|&b| b == b',') {
+@@ -2740,83 +2768,53 @@ mod tests {
+     }
+ 
+     /// STATEMENT: HTTP/1.1 requests require exactly one `Host` header, any
+-    /// request rejects duplicates and an empty Host unless the target has an
+-    /// authority; other value checks are opt-in and responses are not affected.
++    /// request rejects duplicates, an empty Host unless the target has an
++    /// authority and a Host with bytes outside `uri-host [":" port]`; the port
++    /// and IP-literal syntax checks are opt-in and responses are not affected.
+     ///
+     /// HOW:
+-    /// - Enable validation and check rejection of missing, duplicate, empty and invalid Host headers.
+-    /// - Check accepted Host forms with validation enabled, including an empty Host with
+-    ///   absolute-form and authority-form targets.
+-    /// - With validation disabled by default or explicitly, check a missing HTTP/1.1 Host,
+-    ///   duplicate Host lines in HTTP/1.1 and HTTP/1.0 and an empty Host with origin-form or
+-    ///   asterisk-form targets are still rejected, an HTTP/1.0
+-    ///   request without Host is accepted, and an invalid Host value is preserved.
++    /// - With validation enabled, disabled by default and disabled explicitly, check that a
++    ///   missing HTTP/1.1 Host, duplicate Host lines, an empty Host with origin-form or
++    ///   asterisk-form targets and Host values with userinfo, a path, query, fragment,
++    ///   whitespace (a list of hosts), braces or non-ASCII bytes are rejected.
++    /// - Check that Host values with only host bytes but an invalid port or IP literal are
++    ///   rejected with validation enabled and kept unchanged without it.
++    /// - Check accepted Host forms in all three modes, including an empty Host with
++    ///   absolute-form and authority-form targets, a comma without whitespace, trailing
++    ///   whitespace and an HTTP/1.0 request without Host.
+     /// - Decode duplicate Host headers in a response with validation enabled.
+     #[test]
+     fn test_host_validation() {
+         let cfg: SharedCfg = SharedCfg::new("test")
+             .add(HttpServiceConfig::new().set_host_validation(true))
+             .into();
+-        let reader = MessageDecoder::<Request>::new(cfg.get());
+-        for req in [
+-            "GET / HTTP/1.1\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: a\r\nhost: a\r\n\r\n",
+-            "GET / HTTP/1.0\r\nhost: a\r\nhost: b\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: user@example.com\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: exa mple.com\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: example.com/path\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: example.com:port\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: [::1]:x\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: a:1:2\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: @\r\n\r\n",
+-            "GET / HTTP/1.1\r\nhost: example.com:99999\
+```
+
+**File**: `ntex/src/http/h1/dispatcher.rs` (modified, +12/-5)
+```diff
+@@ -3003,24 +3003,31 @@ mod tests {
+         );
+     }
+ 
+-    /// STATEMENT: Opt-in Host validation rejects invalid requests before calling the service.
++    /// STATEMENT: Invalid Host headers are rejected before calling the service, with and
++    /// without opt-in Host validation.
+     ///
+     /// HOW:
+-    /// - Enable Host validation and send requests with missing, duplicate or invalid Host headers.
++    /// - With Host validation enabled and with the default configuration, send requests with
++    ///   a missing or duplicate Host and with userinfo, a path or a list of hosts in Host.
+     /// - Require `400`, no service calls and a closed connection.
+     #[crate::rt_test]
+     async fn test_invalid_host_rejected() {
+-        for req in [
++        for (req, validate) in [
+             "GET /test HTTP/1.1\r\n\r\n",
+             "GET /test HTTP/1.1\r\nhost: a\r\nhost: b\r\n\r\n",
+             "GET /test HTTP/1.1\r\nhost: user@a\r\n\r\n",
+-        ] {
++            "GET /test HTTP/1.1\r\nhost: a/path\r\n\r\n",
++            "GET /test HTTP/1.1\r\nhost: a, b\r\n\r\n",
++        ]
++        .into_iter()
++        .flat_map(|req| [(req, true), (req, false)])
++        {
+             let (client, server) = IoTest::create();
+             client.remote_buffer_cap(4096);
+             let calls = Rc::new(Cell::new(0));
+             let calls2 = calls.clone();
+             let cfg =
+-                SharedCfg::new("TEST").add(HttpServiceConfig::new().set_host_validation(true));
++                SharedCfg::new("TEST").add(HttpServiceConfig::new().set_host_validation(validate));
+             crate::rt::spawn(Dispatcher::new(
+                 0,
+                 nio::Io::new(server, cfg),
+```
+
+**File**: `ntex/src/web/app.rs` (modified, +55/-3)
+```diff
+@@ -21,7 +21,9 @@ use super::{HttpService, Resource, Route, State, WebRequest, WebResponse};
+ ///
+ /// Middleware and filters run before routing. ntex then chooses the resource
+ /// or scope that matches the request. If nothing matches, the application
+-/// returns `404 Not Found` unless you provide a custom fallback.
++/// returns `404 Not Found` unless you provide a custom fallback. The built-in
++/// fallback answers `OPTIONS *` with `200 OK` and `CONNECT` with
++/// `501 Not Implemented`.
+ ///
+ /// Add application-wide settings, such as middleware, filters,
+ /// [`App::with_config()`], and case-insensitive routing, before adding the
+@@ -244,7 +246,8 @@ where
+     ///
+     /// The fallback is called when no top-level resource or scope matches the
+     /// request path and guards. Without a custom fallback, the application
+-    /// returns `404 Not Found`.
++    /// returns `404 Not Found`, `200 OK` with an empty body for `OPTIONS *` and
++    /// `501 Not Implemented` for `CONNECT`.
+     ///
+     /// A matched resource or scope handles its own routing failures, so its
+     /// requests do not fall through to this service.
+@@ -554,7 +557,8 @@ where
+     ///
+     /// The fallback is called when no top-level resource or scope matches the
+     /// request path and guards. Without a custom fallback, the application
+-    /// returns `404 Not Found`.
++    /// returns `404 Not Found`, `200 OK` with an empty body for `OPTIONS *` and
++    /// `501 Not Implemented` for `CONNECT`.
+     ///
+     /// A matched resource or scope handles its own routing failures, so its
+     /// requests do not fall through to this service.
+@@ -832,6 +836,54 @@ mod tests {
+         assert_eq!(resp.status(), StatusCode::CREATED);
+     }
+ 
++    /// STATEMENT: The built-in application fallback answers `OPTIONS *` with an empty `200`
++    /// and an unmatched `CONNECT` with `501`, the scope fallback answers `CONNECT` with `501`,
++    /// and a custom fallback gets both requests.
++    ///
++    /// HOW:
++    /// - Call an application without a fallback with `OPTIONS *` and `CONNECT`; require `200`
++    ///   with an empty body and `501`, and `404` for `OPTIONS` and `GET` on unknown paths.
++    /// - Add `scope("")` and an application fallback that returns `201`; require `501` for
++    ///   `CONNECT` (empty path, matched by the scope) and `201` for `OPTIONS *` (no scope
++    ///   matches `*`).
++    /// - Install the application fallback without the scope and require `201` for both.
++    #[crate::rt_test]
++    async fn test_default_options_asterisk_and_connect() {
++        let options = || TestRequest::with_uri("*").method(Method::OPTIONS);
++        let connect = || TestRequest::with_uri("example.com:443").method(Method::CONNECT);
++        let created =
++            async |r: WebRequest<()>| Ok::<_, Infallible>(r.into_response(HttpResponse::Created()));
++
++        let srv = init_service(App::new().route("/test", web::get().to(async || "test"))).await;
++        let resp = call_service(&srv, options().to_request()).await;
++        assert_eq!(resp.status(), StatusCode::OK);
++        assert!(read_body(resp).await.is_empty());
++        let resp = call_service(&srv, connect().to_request()).await;
++        assert_eq!(resp.status(), StatusCode::NOT_IMPLEMENTED);
++        for method in [Method::OPTIONS, Method::GET] {
++            let req = TestRequest::with_uri("/blah").method(method).to_request();
++            let resp = call_service(&srv, req).await;
++            assert_eq!(resp.status(), StatusCode::NOT_FOUND);
++        }
++
++        let srv = init_service(
++            App::new()
++                .service(web::scope("").route("/test", web::get().to(async || "test")))
++                .default_service(created),
++        )
++        .await;
++        let resp = call_service(&srv, connect().to_request()).await;
++        assert_eq!(resp.status(), StatusCode::NOT_IMPLEMENTED);
++        let resp = call_service(&srv, options().to_request()).await;
++        assert_eq!(resp.status(), StatusCode::CREATED);
++
++        let srv = init_service(App::new().default_service(created)).await;
++        for req in [options(), connect()] {
++            let resp = call_service(&srv, req.to_request()).await;
++            assert_eq!(resp.status(), StatusCode::CREATED);
++        }
++    }
++
+     /// STATEMENT: Application filters execute before successful route handling.
+     ///
+     /// HOW:
+```
+
+---
+
+### Incident Patch 2: `bfc504ff` (2026-11-29)
+**Commit Message**: Re-design http h1 codec
+
+* `h1::Codec` decodes `h1::CodecMessage` instead of `Request`. The
+  codec decodes the request body itself: a request without a body, or whose
+  complete body arrived with the head, is returned as `CodecMessage::Request`,
+  otherwise as `CodecMessage::RequestStreaming` followed by `PayloadChunk`
+  messages and a `PayloadEof` that carries the last body bytes and trailers
+
+* http: A malformed chunked request body received together with the HTTP/1
+  request head is answered with `400 Bad Request` and the connection is closed,
+  without calling the service
+
+* http: An HTTP/1 request with an empty chunked body received together with its
+  head has no payload
+
+* http: HTTP/1 request body bytes received together with the head count toward
+  the payload read rate
+
+**File**: `ntex-bytes/CHANGELOG.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [1.16.3] - 2026-11-29
++## [1.16.3] - 2026-11-30
+ 
+ * `BytesMut` extends from an iterator without a capacity check per byte, so
+   bytes from a slice iterator are copied in bulk instead of one `put_u8` call
+```
+
+**File**: `ntex-dispatcher/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.6.0] - 2026-11-28
++## [4.6.0] - 2026-11-30
+ 
+ * Use valid pipeline readiness without `Pipeline::poll_ready()`, which
+   registered the dispatcher for readiness changes on every pass; invalidated
+```
+
+**File**: `ntex-io/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.10.0] - 2026-11-28
++## [4.10.0] - 2026-11-30
+ 
+ * Add `IoRef::is_timer_expired()`, the expiry of the dispatcher timer is kept
+   until the timer is restarted or stopped, so a dispatcher that ignored the
+```
+
+**File**: `ntex-net/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.13.2] - 2026-11-28
++## [4.13.2] - 2026-11-30
+ 
+ * io-uring: Handle completions of sends posted during their submission in the
+   same turn when the turn handled few events, saves a runtime turn per request
+```
+
+**File**: `ntex-rt/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.10.2] - 2026-11-28
++## [4.10.2] - 2026-11-30
+ 
+ * Expire timers as of the start of the runtime turn, saves a clock read per
+   turn
+```
+
+**File**: `ntex-rt/tests/rt/tests.rs` (modified, +8/-5)
+```diff
+@@ -14,6 +14,10 @@ const fn iters(n: usize, miri: usize) -> usize {
+ /// Wall clock limit of a wait, Miri runs much slower.
+ const WAIT: Duration = Duration::from_secs(if cfg!(miri) { 600 } else { 30 });
+ 
++/// Deadline, in milliseconds, that must not pass during the poll arming it. A Miri
++/// poll can take over 500 ms on a loaded CI runner.
++const ARM_DELAY: u64 = if cfg!(miri) { 5_000 } else { 20 };
++
+ #[derive(Debug)]
+ struct NoopNotify;
+ 
+@@ -2510,15 +2514,14 @@ fn poll_again_for_due_timer() {
+ /// later in the turn makes the poll ask for another pass, which expires it.
+ ///
+ /// HOW:
+-/// - Spawn a task waiting on a 20 ms timer (500 ms under Miri) and poll it, so the
+-///   timer is armed.
++/// - Spawn a task waiting on an `ARM_DELAY` timer and poll it, so the timer is armed.
+ /// - Mark the runtime awake, then block the thread past the deadline to stand for
+ ///   driver-event processing.
+ /// - Check the poll returns `PollAgain` with the task still waiting, and the next poll
+ ///   expires the timer and completes the task.
+ #[test]
+ fn timers_expire_at_turn_start() {
+-    let delay = if cfg!(miri) { 500 } else { 20 };
++    let delay = ARM_DELAY;
+     let rt = RuntimeBuilder::new()
+         .timer_resolution(1)
+         .build(Box::new(NoopNotify));
+@@ -2636,7 +2639,7 @@ fn spawn_lazy_waiter(rt: &Runtime, delay: Duration) -> (Instant, Rc<Cell<Option<
+ ///   after the deadline.
+ #[test]
+ fn lazy_deadline_expires_at_next_turn() {
+-    let delay = Duration::from_millis(if cfg!(miri) { 500 } else { 20 });
++    let delay = Duration::from_millis(ARM_DELAY);
+     let rt = Runtime::new(Box::new(NoopNotify));
+     CURRENT_RUNTIME.set(&rt, || {
+         let (deadline, expired) = spawn_lazy_waiter(&rt, delay);
+@@ -2664,7 +2667,7 @@ fn lazy_deadline_expires_at_next_turn() {
+ ///   poll expires it with the deadline itself as the effective deadline.
+ #[test]
+ fn lazy_deadline_in_long_turn() {
+-    let delay = Duration::from_millis(if cfg!(miri) { 500 } else { 20 });
++    let delay = Duration::from_millis(ARM_DELAY);
+     let rt = Runtime::new(Box::new(NoopNotify));
+     CURRENT_RUNTIME.set(&rt, || {
+         let (deadline, expired) = spawn_lazy_waiter(&rt, delay);
+```
+
+**File**: `ntex-server/CHANGES.md` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ # Changes
+ 
+-## [4.6.4] - 2026-11-28
++## [4.6.4] - 2026-11-30
+ 
+ * The blocked-worker reschedule check sleeps while no item was dispatched and
+   every worker is idle with deferred or disabled latency sampling, so an idle
+```
+
+**File**: `ntex/CHANGES.md` (modified, +17/-1)
+```diff
+@@ -1,6 +1,22 @@
+ # Changes
+ 
+-## [4.11.2] - unreleased
++## [4.11.2] - 2026-11-30
++
++* `h1::Codec` decodes `h1::CodecMessage` instead of `Request`. The
++  codec decodes the request body itself: a request without a body, or whose
++  complete body arrived with the head, is returned as `CodecMessage::Request`,
++  otherwise as `CodecMessage::RequestStreaming` followed by `PayloadChunk`
++  messages and a `PayloadEof` that carries the last body bytes and trailers
++
++* http: A malformed chunked request body received together with the HTTP/1
++  request head is answered with `400 Bad Request` and the connection is closed,
++  without calling the service
++
++* http: An HTTP/1 request with an empty chunked body received together with its
++  head has no payload
++
++* http: HTTP/1 request body bytes received together with the head count toward
++  the payload read rate
+ 
+ * http: An HTTP/1 keep-alive timer left armed during a request is kept when
+   the next keep-alive wait starts within the timer second in which a restarted
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1251** (2026-11-29): Spec complience (@fafhrd91)
+- **PR #1250** (2026-11-29): Various improvements (@fafhrd91)
 - **PR #1249** (2026-11-26): ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x f… (@fafhrd91)
 - **PR #1248** (2026-11-25): Fix read back-pressure handling (@fafhrd91)
 - **PR #1247** (2026-11-25): Various fixes (@fafhrd91)
 - **PR #1246** (2026-11-24): Various fixes (@fafhrd91)
-- **PR #1245** (2026-11-23): Add fixes files support (@fafhrd91)
-- **PR #1244** (2026-11-23): Document that the native runtime cancels a detached pending task once… (@fafhrd91)
 
 ---
 
@@ -2640,33 +3023,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x faster
+## X. Spec complience
 
 **RULE**:
-When implementing operations in `ntex/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ntex-rs/ntex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f38ec06c`: ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x faster. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ed233d9b`: Spec complience. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `ntex/CHANGES.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-## [4.11.1] - 2026-11-27
-
-* ws: `hash_key()` computes the `Sec-WebSocket-Accept` value about 3x faster
+ntex = "4.12.0"
+ntex-bytes = "1.16.3"
+ntex-server = "4.6.4"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-## [4.11.1] - unreleased
+ntex = "4.11.0"
+ntex-bytes = "1.16.2"
+ntex-server = "4.6.3"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f38ec06c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ed233d9b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

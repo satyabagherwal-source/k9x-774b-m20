@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-MK4H",
-    "timestamp": "2026-11-28T20:14:28.193Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "579aef716e72529a2536cb7925de40b0cf594aac324c18f0b61c307a489fa0bf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-MN8R",
-    "timestamp": "2026-11-28T20:14:32.235Z",
-    "repository": "ShiftHackZ/SDAI-KMP",
-    "learningId": "learn-github-shifthackz-sdai-kmp",
-    "contentHash": "4a5e82a3a057f85c32ab6309e6869fd359eeaebfd53be48cb2ab0ddad0d6278b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-3Z50",
-    "timestamp": "2026-11-28T20:28:00.804Z",
-    "repository": "lodestones/Kromoss",
-    "learningId": "learn-huggingface-lodestones-kromoss",
-    "contentHash": "0468be8ca27d748f92a129e568517ca36d1fc7303b0d3224e6abf3d1b367aacc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-44RO",
     "timestamp": "2026-11-28T20:28:08.100Z",
     "repository": "wquguru/cicada",
@@ -7490,6 +7445,51 @@
     "repository": "dathere/qsv",
     "learningId": "learn-github-dathere-qsv",
     "contentHash": "adef920c35fb715bab096f4c4bc0889f5fe7998a54c51c925f481b1a3a92c429",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-LUJO",
+    "timestamp": "2026-11-30T15:09:19.716Z",
+    "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+    "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
+    "contentHash": "4216a30f3426a3cbac7ac6cef41d17362108f4cefe91c31c9350e45793d438c1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-LVYV",
+    "timestamp": "2026-11-30T15:09:21.559Z",
+    "repository": "ntex-rs/ntex",
+    "learningId": "learn-github-ntex-rs-ntex",
+    "contentHash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-M589",
+    "timestamp": "2026-11-30T15:09:33.561Z",
+    "repository": "rqlite/rqlite",
+    "learningId": "learn-github-rqlite-rqlite",
+    "contentHash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

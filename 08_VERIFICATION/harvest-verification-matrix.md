@@ -14647,3 +14647,6 @@
 | `CYCLE-20261130-8VHW` | `2026-11-30T14:59:14.420Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11381` | Yes (`85e4b5ab...`) |
 | `CYCLE-20261130-8YSH` | `2026-11-30T14:59:18.689Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11382` | Yes (`4e36d0e7...`) |
 | `CYCLE-20261130-90BB` | `2026-11-30T14:59:20.663Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11383` | Yes (`adef920c...`) |
+| `CYCLE-20261130-LUJO` | `2026-11-30T15:09:19.716Z` | `pablodawson/MiniMax-H3-360-Orbit-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pablodawson-minimax-h3-360-orbit-lora-learnings.md` | Yes (`4216a30f...`) |
+| `CYCLE-20261130-LVYV` | `2026-11-30T15:09:21.559Z` | `ntex-rs/ntex` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`18808fae...`) |
+| `CYCLE-20261130-M589` | `2026-11-30T15:09:33.561Z` | `rqlite/rqlite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 2926` | Yes (`23aadeac...`) |

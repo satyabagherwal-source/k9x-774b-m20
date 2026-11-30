@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T14:59:26.745Z",
+  "last_updated": "2026-11-30T15:09:46.080Z",
   "total_records": 3009,
   "domains": {
     "A": {
@@ -11980,8 +11980,8 @@
       "title": "Architecture Intelligence: ntex-rs/ntex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-architecture-intelligence-ntex-rs-ntex-core-invariants.md",
       "repository": "ntex-rs/ntex",
-      "content_hash": "48dc7a1e2ac19ec5ee0a9ce7e2722acc26fe5a42ba68f215205fdb73000d11a7",
-      "created_at": "2026-11-27T01:37:07.734Z"
+      "content_hash": "9967ac2fbd17c6875470047bf348064ef46e95f8a1634f0c4701c44f421c52f7",
+      "created_at": "2026-11-30T15:09:22.237Z"
     },
     "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-callstack-react-native-paper-core-invariants",
@@ -12016,8 +12016,8 @@
       "title": "Architecture Intelligence: ntex-rs-ntex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ntex-rs-ntex-learnings-architecture-intelligence-ntex-rs-ntex-learnings-core-inv.md",
       "repository": "ntex-rs-ntex-learnings",
-      "content_hash": "5f7a2e82574dc767ec7034e93470c9eaac6db3a4fe0628640db604c855a6d603",
-      "created_at": "2026-11-27T01:37:21.775Z"
+      "content_hash": "cc3f152297cdcc569293160282a739deabbd4b1d87c3e1501b3f4700d416ad28",
+      "created_at": "2026-11-30T15:09:38.624Z"
     },
     "DOM-D-B528111D": {
       "record_id": "DOM-D-B528111D",
@@ -15047,8 +15047,8 @@
       "title": "Research & Knowledge Intelligence: pablodawson/MiniMax-H3-360-Orbit-LoRA Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-research-knowledge-intelligence-pabloda.md",
       "repository": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
-      "content_hash": "91f211baf49f8ceddcc04cbe13344d856b0931cc10cd062172d57bd9945ee67a",
-      "created_at": "2026-11-26T22:21:39.114Z"
+      "content_hash": "472f8f639d66d61887008725ea448d30dbed1c25df8209d5013f53f82bccc20d",
+      "created_at": "2026-11-30T15:09:20.055Z"
     },
     "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-matthart1983-netwatch-core-invariants",
@@ -15176,8 +15176,8 @@
       "title": "Research & Knowledge Intelligence: hf-pablodawson-minimax-h3-360-orbit-lora-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pablodawson-minimax-h3-360-orbit-lora-learnings-research-knowledge-intelligen.md",
       "repository": "hf-pablodawson-minimax-h3-360-orbit-lora-learnings",
-      "content_hash": "5d04058e552a7d3b7e5fbd7a78dda1110776749add283b2662dacc215759af56",
-      "created_at": "2026-11-26T22:21:53.128Z"
+      "content_hash": "768e2b1505a6bbce75601e0a9cdda0921920600dc22b0767a74cb3c439ede97e",
+      "created_at": "2026-11-30T15:09:39.549Z"
     },
     "DOM-K-2852CE47": {
       "record_id": "DOM-K-2852CE47",
@@ -16886,8 +16886,8 @@
       "title": "Architecture Intelligence: rqlite/rqlite Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-architecture-intelligence-rqlite-rqlite-core-invariants.md",
       "repository": "rqlite/rqlite",
-      "content_hash": "e087ef4c9499be4f7d342876d0b0ed4bc737ff812f489047a3783db6f906d718",
-      "created_at": "2026-11-29T22:08:53.962Z"
+      "content_hash": "c054807a3a92b96d1f923d849d0c31865ef06e6793f9b616b62e71d025262f7d",
+      "created_at": "2026-11-30T15:09:34.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-higurashi-ai-haru-4b-core-invariants",
@@ -23886,8 +23886,8 @@
       "title": "Architecture Intelligence: rqlite-rqlite-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-rqlite-rqlite-learnings-architecture-intelligence-rqlite-rqlite-learnings-core-i.md",
       "repository": "rqlite-rqlite-learnings",
-      "content_hash": "fc82eb8bdba52cc6029156c2074d5a4f1ea1bc8b10b64744b4adda6b1faa1a96",
-      "created_at": "2026-11-29T22:08:58.377Z"
+      "content_hash": "59baf85eeb46688a7a9dd3cf0b4dd2c0226cf5eabda15046dc0ed1e43735ebc6",
+      "created_at": "2026-11-30T15:09:46.080Z"
     },
     "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-unsloth-qwen3-8-flash-next-gguf-core-invariants",

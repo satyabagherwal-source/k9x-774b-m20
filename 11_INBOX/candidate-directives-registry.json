@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T14:59:26.479Z",
+  "last_updated": "2026-11-30T15:09:45.791Z",
   "directives": [
     {
       "id": "CD-001",
@@ -3821,14 +3821,14 @@
       "learning_id": "learn-github-astral-sh-ruff"
     },
     {
-      "id": "CD-7Y8Y",
+      "id": "CD-MENY",
       "directive_title": "Update README.md",
-      "source_repo": "seekstorm-seekstorm-learnings",
+      "source_repo": "rqlite-rqlite-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-7Y8Y-update-readme-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-MENY-update-readme-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-25",
+      "date_staged": "2026-11-30",
       "domain_letter": "I"
     },
     {
@@ -84416,6 +84416,35 @@
       "source_repo": "apache-shardingsphere",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D19BCC-mysql-datetime-timestamp-fractional-prec.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-M8WD",
+      "directive_title": "Spec complience",
+      "source_repo": "ntex-rs-ntex-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-M8WD-spec-complience.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-58D140",
+      "directive_title": "Spec complience",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ntex-rs-ntex",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-58D140-spec-complience.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-DE2F0E",
+      "directive_title": "Update README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rqlite-rqlite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-DE2F0E-update-readme-md.md",
       "staged_date": "2026-11-30"
     }
   ]

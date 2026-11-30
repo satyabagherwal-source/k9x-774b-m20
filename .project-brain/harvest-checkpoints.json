@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T14:59:20.709Z",
+  "last_updated": "2026-11-30T15:09:33.577Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1400,14 +1400,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora",
-      "content_hash": "716a360c92f1a78bd6987f47550870b5202c35c2da83fe743c38c86aa9c12f7e",
-      "verified_at": "2026-11-26T22:21:38.900Z",
+      "content_hash": "4216a30f3426a3cbac7ac6cef41d17362108f4cefe91c31c9350e45793d438c1",
+      "verified_at": "2026-11-30T15:09:19.731Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:21:38.900Z"
+      "last_updated": "2026-11-30T15:09:19.731Z"
     },
     "Venastine-Research/Xing4.0-29B-A4B-GGUF": {
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -7491,14 +7491,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-rqlite-rqlite",
-      "content_hash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
-      "verified_at": "2026-11-29T22:08:53.478Z",
+      "content_hash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
+      "verified_at": "2026-11-30T15:09:33.576Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:08:53.478Z"
+      "last_updated": "2026-11-30T15:09:33.576Z"
     },
     "arco-design/arco-design": {
       "repository": "arco-design/arco-design",
@@ -8811,14 +8811,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ntex-rs-ntex",
-      "content_hash": "23265c91f708cb503296c435b8cb0021cab0a0e01a5f4aca85f9499c2faa9256",
-      "verified_at": "2026-11-27T01:37:07.103Z",
+      "content_hash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
+      "verified_at": "2026-11-30T15:09:21.576Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:37:07.103Z"
+      "last_updated": "2026-11-30T15:09:21.576Z"
     },
     "learnapollo/learnapollo": {
       "repository": "learnapollo/learnapollo",

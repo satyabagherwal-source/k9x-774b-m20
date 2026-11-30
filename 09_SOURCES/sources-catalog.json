@@ -1065,8 +1065,8 @@
     "sourceUrl": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
     "sourceVersion": "hf-pablodawson-minimax-h3-360-orbit-lora",
     "license": "Open-Source",
-    "contentHash": "716a360c92f1a78bd6987f47550870b5202c35c2da83fe743c38c86aa9c12f7e",
-    "lastHarvestedAt": "2026-11-26T22:21:38.886Z",
+    "contentHash": "4216a30f3426a3cbac7ac6cef41d17362108f4cefe91c31c9350e45793d438c1",
+    "lastHarvestedAt": "2026-11-30T15:09:19.721Z",
     "learningId": "learn-huggingface-pablodawson-minimax-h3-360-orbit-lora"
   },
   "hf-venastine-research-xing4.0-29b-a4b-gguf": {
@@ -4913,10 +4913,10 @@
     "repository": "rqlite/rqlite",
     "platform": "github",
     "sourceUrl": "https://github.com/rqlite/rqlite",
-    "sourceVersion": "6cbc863c",
+    "sourceVersion": "7733cc6d",
     "license": "MIT",
-    "contentHash": "59e70cd7a61fd688d1cf9b19093f8600928e813572dfad89e2f2633a8f2cc96c",
-    "lastHarvestedAt": "2026-11-29T22:08:53.470Z",
+    "contentHash": "23aadeacdd180a94eaf37acfeb87cf1ae6d9a923a8ce25560d2179a0e89d7cc8",
+    "lastHarvestedAt": "2026-11-30T15:09:33.566Z",
     "learningId": "learn-github-rqlite-rqlite"
   },
   "arco-design-arco-design": {
@@ -5793,10 +5793,10 @@
     "repository": "ntex-rs/ntex",
     "platform": "github",
     "sourceUrl": "https://github.com/ntex-rs/ntex",
-    "sourceVersion": "f38ec06c",
+    "sourceVersion": "ed233d9b",
     "license": "Apache-2.0",
-    "contentHash": "23265c91f708cb503296c435b8cb0021cab0a0e01a5f4aca85f9499c2faa9256",
-    "lastHarvestedAt": "2026-11-27T01:37:07.026Z",
+    "contentHash": "18808faeb75b7c8714752ad3e70c51810e0e416a98ddfceb89b8b05f0f4849e7",
+    "lastHarvestedAt": "2026-11-30T15:09:21.564Z",
     "learningId": "learn-github-ntex-rs-ntex"
   },
   "learnapollo-learnapollo": {

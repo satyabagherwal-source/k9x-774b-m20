@@ -4,24 +4,24 @@
 {
   "source_repository": "rqlite/rqlite",
   "source_url": "https://github.com/rqlite/rqlite",
-  "source_version": "6cbc863c",
+  "source_version": "7733cc6d",
   "license": "MIT",
-  "timestamp": "2026-11-29T22:08:53.733Z",
+  "timestamp": "2026-11-30T15:09:33.931Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rqlite-rqlite",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `6cbc863c`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T22:08:53.733Z`  
+> **Provenance**: Harvested from [rqlite/rqlite](https://github.com/rqlite/rqlite) (Revision: `7733cc6d`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T15:09:33.931Z`  
 > **Learning ID**: `learn-github-rqlite-rqlite`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rqlite/rqlite:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rqlite-rqlite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rqlite/rqlite](https://github.com/rqlite/rqlite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:08:52.131Z  
+> **Harvest Timestamp**: 2026-11-30T15:09:32.458Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The lightweight, fault-tolerant database built on SQLite. Designed to keep your data highly available with minimal effort.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 17982 stars
+- **Stars / Engagement**: 17980 stars
 
 ---
 
@@ -2083,11 +2083,11 @@ func forbiddenUses(file *ast.File, path string) []violation {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3097** (2026-11-29): **Test**
-  *Symptoms*: _If you used an AI Agent to either analyze the code, or generate the PR itself, please state the Agent and Model used as part of the PR description._ 
+- **Issue #3099** (2026-11-30): **Correct CHANGELOG references and snapshot compression notes**
+  *Symptoms*: 
 
-- **Issue #3096** (2026-11-29): **Tighten file removal in snapshot tests**
-  *Symptoms*: The snapshot tests already create nearly all their files under t.TempDir. This deals with the three places which did not, or which discarded the error from a removal.  TestFilePersistence wrote its plan file to the system temp directory and removed it with a deferred fsutil.Remove whose error was discarded. It now writes under t.TempDir.  The CopyFile test removed its source and destination files to set up later steps without checking that the removals worked. It now does.  A restore test removed leftover files from a directory which is already a t.TempDir, so that loop is gone.  
+- **Issue #3098** (2026-11-30): **Upgrade rqlite SQLite driver to v1.57.0**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2104,44 +2104,86 @@ func forbiddenUses(file *ast.File, path string) []violation {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4c3bec61` (2026-11-28)
-**Commit Message**: Revert to rqlite gosqlite3 fork 1.54
+### Incident Patch 1: `7733cc6d` (2026-11-30)
+**Commit Message**: Update README.md
 
-**File**: `go.mod` (modified, +1/-1)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -14,7 +14,7 @@ require (
- 	github.com/mkideal/cli v0.2.7
- 	github.com/mkideal/pkg v0.1.3
- 	github.com/peterh/liner v1.2.3
--	github.com/rqlite/go-sqlite3 v1.55.0
-+	github.com/rqlite/go-sqlite3 v1.54.0
- 	github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48
- 	github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099
- 	github.com/rqlite/sql v0.0.0-20261016220845-5c0832fea6e1
+@@ -48,7 +48,7 @@ curl -G 'localhost:4001/db/query?pretty' --data-urlencode 'q=SELECT * FROM foo'
+ **Core functionality**
+ - **Relational**: Full SQL support via SQLite, including [Full-text search](https://www.sqlite.org/fts5.html), [JSON support](https://www.sqlite.org/json1.html), and more.
+ - **Extensible**: [Load SQLite extensions](https://rqlite.io/docs/guides/extensions/) to add capabilities like [Vector Search](https://github.com/asg017/sqlite-vec) and [Crypto](https://github.com/nalgeon/sqlean).
+-- **Atomic Requests**: Execute multiple SQL statements atomically within a single API request.
++- **Atomic Requests**: Execute [multiple SQL statements atomically](https://rqlite.io/docs/api/multi-statement/) within a single API request.
+ - **Change Data Capture**: [Stream database changes](https://rqlite.io/docs/guides/cdc/) to an external system.
+ 
+ **Easy operations**
 ```
 
-**File**: `go.sum` (modified, +2/-2)
+---
+
+### Incident Patch 2: `4e99d915` (2026-11-30)
+**Commit Message**: Merge pull request #3099 from rqlite/codex/changelog-corrections
+
+Correct CHANGELOG references and snapshot compression notes
+
+**File**: `CHANGELOG.md` (modified, +22/-22)
 ```diff
-@@ -205,8 +205,8 @@ github.com/prometheus/common v0.9.1/go.mod h1:yhUN8i9wzaXS3w1O07YhxHEBxD+W35wd8b
- github.com/prometheus/procfs v0.0.0-20181005140218-185b4288413d/go.mod h1:c3At6R/oaqEKCNdg8wHV1ftS6bRYblBhIjjI8uT2IGk=
- github.com/prometheus/procfs v0.0.2/go.mod h1:TjEm7ze935MbeOT/UhFTIMYKhuLP4wbCsTZCD3I8kEA=
- github.com/prometheus/procfs v0.0.8/go.mod h1:7Qr8sr6344vo1JqZ6HhLceV9o3AJ1Ff+GxbHq6oeK9A=
--github.com/rqlite/go-sqlite3 v1.55.0 h1:btYBNP8+ZxBv0c7eRs/ibGDPJvCKXkkihxI98DVtmh8=
--github.com/rqlite/go-sqlite3 v1.55.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
-+github.com/rqlite/go-sqlite3 v1.54.0 h1:FFVv7RjocVXBZjVrok2KmxJYg95kVYtLkZeLjvtAC34=
-+github.com/rqlite/go-sqlite3 v1.54.0/go.mod h1:XIq9SQymduohsJwPy++jWepF9QJ5gT/S3SkUivYSVZ0=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48 h1:NZ62M+kT0JqhyFUMc8I4SMmfmD4NGJxhb2ePJQXjryc=
- github.com/rqlite/raft-boltdb/v2 v2.0.0-20230523104317-c08e70f4de48/go.mod h1:CRnsxgy5G8fAf5J+AM0yrsSdxXHKkIYOaq2sm+Q4DYc=
- github.com/rqlite/rqlite-disco-clients v0.0.0-20250205044118-8ada2b350099 h1:5cqkVLdl6sGJSY3kiF2dqaA3bD+8OS5FUdZqO0BxXLU=
+@@ -159,10 +159,10 @@ This release also addresses a security issue related to Authentication files. A
+ ### Implementation changes and bug fixes
+ - [PR #2956](https://github.com/rqlite/rqlite/pull/2956): Misconfigured auth file could transfer permissions to a second username.
+ - [PR #2862](https://github.com/rqlite/rqlite/pull/2862), [PR #2863](https://github.com/rqlite/rqlite/pull/2863), [PR #2866](https://github.com/rqlite/rqlite/pull/2866): Upgrade dependencies via `go get`.
+-- [PR #2887](https://github.com/rqlite/rqlite/pull/2886): Read-lock _cluster_ attributes before returning via `Stats`.
++- [PR #2887](https://github.com/rqlite/rqlite/pull/2887): Read-lock _cluster_ attributes before returning via `Stats`.
+ - [PR #2954](https://github.com/rqlite/rqlite/pull/2954): Remove unused code from `proxy` object.
+ - [PR #2941](https://github.com/rqlite/rqlite/pull/2941): Copy buffer when passing back (deprecated) load-chunk.
+-- [PR #2984](https://github.com/rqlite/rqlite/pull/2984): Simplify `ZipHasSubdirectories` condition.
++- [PR #2894](https://github.com/rqlite/rqlite/pull/2894): Simplify `ZipHasSubdirectories` condition.
+ - [PR #2908](https://github.com/rqlite/rqlite/pull/2908): rqlite shell requires node ID for _promote_ and _demote_.
+ - [PR #2904](https://github.com/rqlite/rqlite/pull/2904): rqlite shell closes redirect responses and check for Location header.
+ - [PR #2881](https://github.com/rqlite/rqlite/pull/2881): Remove no-op reslicing in DB query row loop.
+@@ -251,7 +251,7 @@ If you run a cluster where the Raft port is accessible by other systems you shou
+ - [PR #2808](https://github.com/rqlite/rqlite/pull/2808): Bump generation ID if snapshot IDs collide. Fixes issue [#2746](https://github.com/rqlite/rqlite/issues/2746). Thanks @rohanpadhye
+ - [PR #2810](https://github.com/rqlite/rqlite/pull/2810): Snapshots can be filtered by term and index.
+ - [PR #2811](https://github.com/rqlite/rqlite/pull/2811): Upgrade dependencies.
+-- [PR #2811](https://github.com/rqlite/rqlite/pull/2811): Add support for _File_ Renaming and Removing with retries.
++- [PR #2814](https://github.com/rqlite/rqlite/pull/2814): Add support for _File_ Renaming and Removing with retries.
+ - [PR #2816](https://github.com/rqlite/rqlite/pull/2816): Replace standard library with fsutil.
+ - [PR #2817](https://github.com/rqlite/rqlite/pull/2817): File _Rename_ and _Remove_ are retried, addressing possible errors on Windows. Fixes issue [#2813](https://github.com/rqlite/rqlite/issues/2813). Thanks @orrery-dev
+ - [PR #2812](https://github.com/rqlite/rqlite/pull/2812): Keep snapshot ordering correct regardless of clock. Fixes issue [#2809](https://github.com/rqlite/rqlite/issues/2809). Thanks @goingforstudying-ctrl, @rohanpadhye
+@@ -290,7 +290,7 @@ This release moves the build process for binaries to Go 1.27.
+ - [PR #2788](https://github.com/rqlite/rqlite/pull/2788): Reject incomplete snapshot headers.
+ - [PR #2789](https://github.com/rqlite/rqlite/pull/2789): Validate restore database header.
+ - [PR #2790](https://github.com/rqlite/rqlite/pull/2790): Only reap a sole full snapshot if it has zero WALs.
+-- [PR #2790](https://github.com/rqlite/rqlite/pull/2793): Keep database dumps consistent during writes to the database.
++- [PR #2793](https://github.com/rqlite/rqlite/pull/2793): Keep database dumps consistent during writes to the database.
+ - [PR #2792](https://github.com/rqlite/rqlite/pull/2792): Roll back DB Requests on statement-prepare errors.
+ 
+ ## v10.3.2 (September 7th 2026)
+@@ -322,7 +322,7 @@ This release moves the build process for binaries to Go 1.27.
+ - [PR #2732](https://github.com/rqlite/rqlite/pull/2732): Bump google.golang.org/grpc from 1.81.1 to 1.82.1.
+ - [PR #2735](https://github.com/rqlite/rqlite/pull/2735): Enable "Section" in command-line flags configuration.
+ - [PR #2742](https://github.com/rqlite/rqlite/pull/2742): `go mod` dependency updates, including updating SQLite to 3.53.4.
+-- [PR #2743](https://github.com/rqlite/rqlite/pull/2735): ABL for end-to-end tests.
++- [PR #2743](https://github.com/rqlite/rqlite/pull/2743): ABL for end-to-end tests.
+ - [PR #2715](https://github.com/rqlite/rqlite/pull/2715), [PR #2716](https://github.com/rqlite/rqlite/pull/2716), [PR #2733](https://github.com/rqlite/rqlite/pull/2733),  [PR #2748](https://github.com/rqlite/rqlite/pull/2748): Add infra for pushing OTLP metrics to an OpenTelemetry Collector.
+ - [PR #2741](https://github.com/rqlite/rqlite/pull/2741), [PR #2745](https://github.com/rqlite/rqlite/pull/2745): Add query logging at database level. Thanks @karangupta982
+ - [PR #2751](https://github.com/rqlite/rqlite/pull/2751): Add _CopyDir_ functionality to file utils.
+@@ -432,7 +432,7 @@ This release moves the build process for binaries to Go 1.27.
+ ## v10.0.0 (April 27th 2026)
+ 
+ ### What's new in this release?
+-v10 introduces significantly improves **clustering, data integrity guarantees, and makes managing rqlite easier**.
++v10 significantly improves **clustering and data integ
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3099** (2026-11-30): Correct CHANGELOG references and snapshot compression notes (@otoolep)
+- **PR #3098** (2026-11-30): Upgrade rqlite SQLite driver to v1.57.0 (@otoolep)
 - **PR #3097** (closed): Test (@otoolep)
 - **PR #3096** (2026-11-29): Tighten file removal in snapshot tests (@otoolep)
 - **PR #3095** (2026-11-29): Create store test files under t.TempDir (@otoolep)
 - **PR #3094** (2026-11-29): Create db test files under t.TempDir (@otoolep)
-- **PR #3093** (2026-11-29): Close databases before removing their files in db tests (@otoolep)
-- **PR #3091** (2026-11-28): Block ATTACH DATABASE and VACUUM INTO on every connection (@otoolep)
 
 ---
 
@@ -2161,31 +2203,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Revert to rqlite gosqlite3 fork 1.54
+## X. Update README.md
 
 **RULE**:
-When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rqlite/rqlite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4c3bec61`: Revert to rqlite gosqlite3 fork 1.54. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7733cc6d`: Update README.md. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/rqlite/go-sqlite3 v1.54.0
+- **Atomic Requests**: Execute [multiple SQL statements atomically](https://rqlite.io/docs/api/multi-statement/) within a single API request.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/rqlite/go-sqlite3 v1.55.0
+- **Atomic Requests**: Execute multiple SQL statements atomically within a single API request.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4c3bec61` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7733cc6d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
