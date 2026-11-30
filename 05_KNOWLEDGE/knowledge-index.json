@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T19:53:30.347Z",
+  "last_updated": "2026-11-30T20:04:04.204Z",
   "total_verified_learnings": 9165,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28064,
+  "total_items": 28069,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112413,10 +112413,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "repository": "tailscale/tailscale",
-      "source_version": "2bebbebc",
-      "content_hash": "39c8d8ac618ad8fbc31bac525e9a51f13ab80661c8e877eda6d382774b7db0cc",
+      "source_version": "d4f3bdd0",
+      "content_hash": "043ef8ec98fb6b9dd80a1c042f4f4a4a0470e9bbca6f8e1ab38c01bf87cd7b9c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:18:59.307Z"
+      "persisted_at": "2026-11-30T20:03:54.059Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale",
@@ -112425,10 +112425,10 @@
       "relative_path": "08_VERIFICATION/tailscale-tailscale-verification-protocol-empirical-defect-shield-for-tailscale-.md",
       "title": "Verification Protocol: Empirical Defect Shield for tailscale/tailscale",
       "repository": "tailscale/tailscale",
-      "source_version": "2bebbebc",
-      "content_hash": "14070f9b0ef50719c78bb15f9bb962cafe36a855363db77a41ddc2727e576268",
+      "source_version": "d4f3bdd0",
+      "content_hash": "3735ba41eb39eaa9d17d5c046667835b8c5379c88a7803e0ef49c6f0fd596d4b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:18:59.522Z"
+      "persisted_at": "2026-11-30T20:03:54.395Z"
     },
     "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768": {
       "item_id": "candidate_directive-order-small-runtime-filter-builds-before-filtered-and-nested-scans-28768",
@@ -113181,10 +113181,10 @@
       "relative_path": "08_VERIFICATION/open-source-legal-opencontracts-verification-protocol-empirical-defect-shield-fo.md",
       "title": "Verification Protocol: Empirical Defect Shield for Open-Source-Legal/OpenContracts",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "69b2c17c",
-      "content_hash": "9567c20b1ed27e35a9d5d0b0181a9c6c82f812289900f37d0ca1746404028b84",
+      "source_version": "529dad69",
+      "content_hash": "cd431c43ed98b279a5843bfad616dcdb7b97c04ee3718dead752ba2be365b6c8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T03:15:03.098Z"
+      "persisted_at": "2026-11-30T20:03:57.243Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-27b-gsq-rco-gguf-learning",
@@ -225250,8 +225250,8 @@
       "slug": "tailscale-tailscale",
       "platform": "github",
       "source_url": "https://github.com/tailscale/tailscale",
-      "source_version": "2bebbebc",
-      "content_hash": "b89e00bf06a218e647f3aef4c611e391e41f8329cdd5164b9a62c901e36cf782",
+      "source_version": "d4f3bdd0",
+      "content_hash": "fc945fcbe02f4af52f1d41827cd42b22f92f8c07c6efeacb97dfdc9fa033d7b9",
       "dossier_path": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
       "promoted_rules": [
@@ -225449,6 +225449,11 @@
           "number": 11385,
           "title": "k8s-operator/sessionrecording/spdy: remove dead error check in test helper",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11429,
+          "title": "util/winutil, cmd/tailscaled: log and report app sideloading state",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -225456,7 +225461,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T15:18:58.560Z",
+      "verified_at": "2026-11-30T20:03:52.999Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225547,9 +225552,9 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "76e5c656160ae15aca519fbefd40f2e016d799367f99462eaa3f9ee8237875f8",
+      "content_hash": "eb47c7693e5238879a8613a00f82b045bf26ac65929c912209fc79b8fdc0648f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T15:19:09.433Z"
+      "persisted_at": "2026-11-30T20:04:03.877Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-tailscale-tailscale-learnings",
@@ -225559,9 +225564,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for tailscale-tailscale-learnings",
       "repository": "tailscale-tailscale-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a23b0fee9a68b22ae6ffe43f03e4f64596fd01905b57d8d07f070ed7a7c99d4",
+      "content_hash": "4a1d8fb33ab733d856e6c8be30b21522d815618df0d73d17fc8179bc8a6ced0a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T15:19:09.664Z"
+      "persisted_at": "2026-11-30T20:04:04.204Z"
     },
     "learn-huggingface-stabilityai-stable-diffusion-3-medium": {
       "learning_id": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
@@ -238189,7 +238194,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "26a0968c1518a4affb5a026184771e10ad79d4528f228f92eee8ad45702e81b3",
+      "content_hash": "12ceb217585f0911492977d4788fe5e1621de6f9b891175ef4215c325980ae61",
       "dossier_path": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md",
       "promoted_rules": [],
@@ -238198,7 +238203,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T03:35:07.380Z",
+      "verified_at": "2026-11-30T20:03:40.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -238215,9 +238220,9 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "repository": "canberkkkkkk/ema-lightning",
       "source_version": "hf-canberkkkkkk-ema-lightning",
-      "content_hash": "2884d857aec2b77d31d160ad78016d541175e52bb6405f74298611fe979ca47b",
+      "content_hash": "22efeeb4c68298436a33bc897361045d886f483e6c687c431aae7c8cc79a1e4f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:35:08.068Z"
+      "persisted_at": "2026-11-30T20:03:40.798Z"
     },
     "learn-github-pola-rs-polars": {
       "learning_id": "learn-github-pola-rs-polars",
@@ -238559,9 +238564,9 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
       "source_version": "HEAD",
-      "content_hash": "9a8288e20e643919df9d5ae8c98471388a05fb30bb426fa473fc37e90d4f7441",
+      "content_hash": "a6dc627f40ff84f67fbf3f6a9142068b4d6d1ef955e4a02e0c099a606e46e041",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T03:35:25.629Z"
+      "persisted_at": "2026-11-30T20:04:00.686Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -312744,8 +312749,8 @@
       "slug": "open-source-legal-opencontracts",
       "platform": "github",
       "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
-      "source_version": "69b2c17c",
-      "content_hash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
+      "source_version": "529dad69",
+      "content_hash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
       "dossier_path": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/open-source-legal-opencontracts-learnings.md",
       "promoted_rules": [
@@ -312763,6 +312768,11 @@
           "number": 11197,
           "title": "bump traefik in /compose/production/traefik",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11430,
+          "title": "update openai requirement from <4,>=3.52.0 to >=3.57.0,<4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -312770,7 +312780,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T03:15:01.941Z",
+      "verified_at": "2026-11-30T20:03:55.582Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -312812,10 +312822,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "repository": "Open-Source-Legal/OpenContracts",
-      "source_version": "69b2c17c",
-      "content_hash": "8ee3cbaf29b59741954b5005c47623561ed920a155d84dcf33606aa62937b3a7",
+      "source_version": "529dad69",
+      "content_hash": "4a39361c8d6a9f5d9e3b231b6349667b6b89f38e66d9d93d575dae6007228d86",
       "domain_letter": "J",
-      "persisted_at": "2026-11-29T03:15:02.862Z"
+      "persisted_at": "2026-11-30T20:03:56.644Z"
     },
     "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1": {
       "item_id": "candidate_directive-deps-update-setuptools-requirement-from-84-0-0-to-84-2-1",
@@ -317751,13 +317761,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "dosco/deeporg",
       "repository": "dosco/deeporg",
-      "slug": "dosco-graphjin",
+      "slug": "dosco-deeporg",
       "platform": "github",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "66574bbc",
-      "content_hash": "dea6527a3908134681bc5f878818509489a10941fdf1ac3e9f38d8de10427d4e",
-      "dossier_path": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+      "content_hash": "ed7abe023d5139a0621d10cefcf26bc04525e683457bb4e2d679c2c5212b653a",
+      "dossier_path": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/dosco-deeporg-learnings.md",
       "promoted_rules": [
         {
           "number": 8489,
@@ -317822,7 +317832,7 @@
         {
           "number": 11350,
           "title": "bump version to v3.28.2 [skip-release] [skip ci]",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -317830,7 +317840,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T09:20:39.175Z",
+      "verified_at": "2026-11-30T20:03:49.246Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -317855,13 +317865,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-dosco-deeporg",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/dosco-graphjin-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
+      "relative_path": "08_VERIFICATION/dosco-deeporg-verification-protocol-empirical-defect-shield-for-dosco-deeporg.md",
       "title": "Verification Protocol: Empirical Defect Shield for dosco/deeporg",
       "repository": "dosco/deeporg",
       "source_version": "66574bbc",
-      "content_hash": "b37a397af88e80d79248cc7dd36993ecd7611caf2d3d6c49c63b22bbfc396436",
+      "content_hash": "99ac2e609755918d5764a9c0363b5cc6c65e255225c792236c9f4165c079df55",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T09:20:40.171Z"
+      "persisted_at": "2026-11-30T20:03:50.678Z"
     },
     "rule-9688": {
       "learning_id": "rule-9688",
@@ -317935,9 +317945,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dosco-deeporg-learnings",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "a17d8fd82e46982ffd3ed09521343fd17056cb70943c108d4bede55d4f1dfa14",
+      "content_hash": "a8dcec2b42be25fe88b040efe055ac48239d1eec380a6bda92f4c4c74de7ee11",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:39:07.258Z"
+      "persisted_at": "2026-11-30T20:04:02.123Z"
     },
     "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo": {
       "item_id": "candidate_directive-docs-devtools-describe-how-the-test-tree-shows-retries-and-failed-cucumber-hoo",
@@ -325721,13 +325731,13 @@
       "item_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
       "repository": "dosco/deeporg",
       "source_version": "66574bbc",
-      "content_hash": "741cff30b04055ce02363418fef24274bfcb716554f0b2b003bf3e4449477ba9",
+      "content_hash": "d2b73dd76d4bebdc9eb1b6410575c4e90f45ee9243b6934771b59d09d62ff5dc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:20:39.972Z"
+      "persisted_at": "2026-11-30T20:03:50.320Z"
     },
     "rule-9885": {
       "learning_id": "rule-9885",
@@ -326476,9 +326486,9 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "75708a9422edd9b2590857da7350dc28db74cef606ee82c86a31c1f45bb41197",
+      "content_hash": "7858826c106a7fb7c2bac455c7117f5dedcd4f81fe1e98cf8da1fcd502aff083",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:39:06.958Z"
+      "persisted_at": "2026-11-30T20:04:01.800Z"
     },
     "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci": {
       "item_id": "candidate_directive-resolve-670-regressions-and-clippy-lints-plus-652-665-669-skip-ci",
@@ -383822,26 +383832,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 11350,
       "title": "bump version to v3.28.2 [skip-release] [skip ci]",
-      "source_url": "https://github.com/dosco/graphjin",
+      "source_url": "https://github.com/dosco/deeporg",
       "source_version": "66574bbc",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-30T09:20:39.175Z"
+      "verified_at": "2026-11-30T20:03:49.246Z"
     },
     "candidate_directive-bump-version-to-v3-28-2-skip-release-skip-ci": {
       "item_id": "candidate_directive-bump-version-to-v3-28-2-skip-release-skip-ci",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5JSC-bump-version-to-v3-28-2-skip-release-skip-ci.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-4TVS-bump-version-to-v3-28-2-skip-release-skip-ci.md",
       "title": "bump version to v3.28.2 [skip-release] [skip ci]",
-      "repository": "dosco-graphjin-learnings",
+      "repository": "dosco-deeporg-learnings",
       "source_version": "HEAD",
-      "content_hash": "54867e84dabd00947431131f284df2fad654d1b4340dffdd69da9e16d22f5c6c",
+      "content_hash": "75f9e9b878f0c97a5f276ee3b55e58df402f7ea98305353c006f5550f6f6d598",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:20:43.890Z"
+      "persisted_at": "2026-11-30T20:04:01.485Z"
     },
     "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4": {
       "learning_id": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
@@ -386729,6 +386739,70 @@
       "content_hash": "c927706f3e9d0bf6eb999e96a8f53d01966879155019d592fd780e7617d55a55",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T19:53:28.332Z"
+    },
+    "rule-11429": {
+      "learning_id": "rule-11429",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11429,
+      "title": "util/winutil, cmd/tailscaled: log and report app sideloading state",
+      "source_url": "https://github.com/tailscale/tailscale",
+      "source_version": "d4f3bdd0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:03:52.999Z"
+    },
+    "candidate_directive-util-winutil-cmd-tailscaled-log-and-report-app-sideloading-state": {
+      "item_id": "candidate_directive-util-winutil-cmd-tailscaled-log-and-report-app-sideloading-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4VHD-util-winutil-cmd-tailscaled-log-and-report-app-sideloading-state.md",
+      "title": "util/winutil, cmd/tailscaled: log and report app sideloading state",
+      "repository": "tailscale-tailscale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fb21eef059749e2f92c1a693c84beb47f846b36488b127118566b3b1fbd42b8d",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T20:04:03.553Z"
+    },
+    "rule-11430": {
+      "learning_id": "rule-11430",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11430,
+      "title": "update openai requirement from <4,>=3.52.0 to >=3.57.0,<4",
+      "source_url": "https://github.com/Open-Source-Legal/OpenContracts",
+      "source_version": "529dad69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T20:03:55.582Z"
+    },
+    "candidate_directive-update-openai-requirement-from-4-3-52-0-to-3-57-0-4": {
+      "item_id": "candidate_directive-update-openai-requirement-from-4-3-52-0-to-3-57-0-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4PWF-update-openai-requirement-from-4-3-52-0-to-3-57-0-4.md",
+      "title": "update openai requirement from <4,>=3.52.0 to >=3.57.0,<4",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "529dad69",
+      "content_hash": "a190819f729d03516ea213997e06801af976976bf2061074d60c650218561dd8",
+      "domain_letter": "J",
+      "persisted_at": "2026-11-30T20:03:56.321Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-open-source-legal-opencontracts": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-open-source-legal-opencontracts",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-open-source-legal-opencontracts-adr-subsystem-boundary-modular-decoupling-in-ope.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in Open-Source-Legal/OpenContracts",
+      "repository": "Open-Source-Legal/OpenContracts",
+      "source_version": "529dad69",
+      "content_hash": "e1fca06f6e8a2092996d9d0259fc6ce928a66a51d63c8650ec86072afb9ebe3d",
+      "domain_letter": "J",
+      "persisted_at": "2026-11-30T20:03:56.966Z"
     }
   },
   "ai-builder-brain": {

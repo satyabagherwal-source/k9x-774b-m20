@@ -14765,3 +14765,7 @@ Every entry in this ledger must capture:
 | `learn-github-arxanas-git-branchless` | `https://github.com/arxanas/git-branchless` | `425e7c52` | Multi-dimensional audit evidence | 2026-11-30T19:52:52.051Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/limbo` | `4398f639` | Multi-dimensional audit evidence | 2026-11-30T19:53:04.914Z |
 | `learn-huggingface-google-embeddinggemma-2` | `https://huggingface.co/google/embeddinggemma-2` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T19:53:24.737Z |
+| `learn-huggingface-canberkkkkkk-ema-lightning` | `https://huggingface.co/canberkkkkkk/ema-lightning` | `hf-canberk` | Multi-dimensional audit evidence | 2026-11-30T20:03:40.482Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/deeporg` | `66574bbc` | Multi-dimensional audit evidence | 2026-11-30T20:03:49.635Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `d4f3bdd0` | Multi-dimensional audit evidence | 2026-11-30T20:03:53.388Z |
+| `learn-github-open-source-legal-opencontracts` | `https://github.com/Open-Source-Legal/OpenContracts` | `529dad69` | Multi-dimensional audit evidence | 2026-11-30T20:03:55.980Z |

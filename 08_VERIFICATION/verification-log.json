@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-OSO1",
-    "timestamp": "2026-11-29T00:56:08.737Z",
-    "repository": "ytsaurus/ytsaurus",
-    "learningId": "learn-github-ytsaurus-ytsaurus",
-    "contentHash": "7f086e8f2a5a489a275636768e167514dbdc82e04ef6d69372fc72ff536cf646",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-00YH",
-    "timestamp": "2026-11-29T01:04:52.697Z",
-    "repository": "openbmb/MiniCPM-OCR-1.0",
-    "learningId": "learn-huggingface-openbmb-minicpm-ocr-1-0",
-    "contentHash": "3312f9217bbb74a7f57d480630961a6bb5d596ae53f48eb1d684e8923ef16e26",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-05V5",
-    "timestamp": "2026-11-29T01:04:59.057Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "f7977f8f8b2deed453f1cf96513c8716862896595d11117204b0572ab2f7066b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-DMYV",
-    "timestamp": "2026-11-29T01:15:27.751Z",
-    "repository": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-    "learningId": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
-    "contentHash": "ea1252e546dc4798f4385f86d6579dcc7cfe40b9f11e7c34de4c68c297d47681",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-DXIL",
     "timestamp": "2026-11-29T01:15:41.421Z",
     "repository": "StarTrail-org/LEANN",
@@ -7492,6 +7432,66 @@
     "contentHash": "8c044a7147000f3144b0b2d28db80f20ba2e1b427f3be8b4a641bfed41af74a1",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4DOC",
+    "timestamp": "2026-11-30T20:03:40.476Z",
+    "repository": "canberkkkkkk/ema-lightning",
+    "learningId": "learn-huggingface-canberkkkkkk-ema-lightning",
+    "contentHash": "12ceb217585f0911492977d4788fe5e1621de6f9b891175ef4215c325980ae61",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4KQL",
+    "timestamp": "2026-11-30T20:03:49.629Z",
+    "repository": "dosco/deeporg",
+    "learningId": "learn-github-dosco-deeporg",
+    "contentHash": "ed7abe023d5139a0621d10cefcf26bc04525e683457bb4e2d679c2c5212b653a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4NMU",
+    "timestamp": "2026-11-30T20:03:53.382Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "fc945fcbe02f4af52f1d41827cd42b22f92f8c07c6efeacb97dfdc9fa033d7b9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-4PMU",
+    "timestamp": "2026-11-30T20:03:55.974Z",
+    "repository": "Open-Source-Legal/OpenContracts",
+    "learningId": "learn-github-open-source-legal-opencontracts",
+    "contentHash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

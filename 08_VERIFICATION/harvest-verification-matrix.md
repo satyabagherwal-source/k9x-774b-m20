@@ -14732,3 +14732,7 @@
 | `CYCLE-20261130-QHCF` | `2026-11-30T19:52:52.047Z` | `arxanas/git-branchless` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11427` | Yes (`19006715...`) |
 | `CYCLE-20261130-QR9R` | `2026-11-30T19:53:04.911Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11428` | Yes (`b5fd5403...`) |
 | `CYCLE-20261130-R6KD` | `2026-11-30T19:53:24.733Z` | `google/embeddinggemma-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-embeddinggemma-2-learnings.md` | Yes (`8c044a71...`) |
+| `CYCLE-20261130-4DOC` | `2026-11-30T20:03:40.476Z` | `canberkkkkkk/ema-lightning` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-canberkkkkkk-ema-lightning-learnings.md` | Yes (`12ceb217...`) |
+| `CYCLE-20261130-4KQL` | `2026-11-30T20:03:49.629Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11350` | Yes (`ed7abe02...`) |
+| `CYCLE-20261130-4NMU` | `2026-11-30T20:03:53.382Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11429` | Yes (`fc945fcb...`) |
+| `CYCLE-20261130-4PMU` | `2026-11-30T20:03:55.974Z` | `Open-Source-Legal/OpenContracts` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11430` | Yes (`6a3a165c...`) |

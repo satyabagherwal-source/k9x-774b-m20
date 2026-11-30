@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T19:53:24.745Z",
+  "last_updated": "2026-11-30T20:03:55.991Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -200,14 +200,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-open-source-legal-opencontracts",
-      "content_hash": "1f3a8eff60125701054d45ab19e2de4f060c03ba936bc4a85c371d47292396e5",
-      "verified_at": "2026-11-29T03:15:02.294Z",
+      "content_hash": "6a3a165c72d6f52cbcb9d87c4a1575e1a4680312051a7fc53a83dece5cb249ae",
+      "verified_at": "2026-11-30T20:03:55.990Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T03:15:02.294Z"
+      "last_updated": "2026-11-30T20:03:55.990Z"
     },
     "Qwen/Qwen3.8-27B": {
       "repository": "Qwen/Qwen3.8-27B",
@@ -815,14 +815,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-canberkkkkkk-ema-lightning",
-      "content_hash": "26a0968c1518a4affb5a026184771e10ad79d4528f228f92eee8ad45702e81b3",
-      "verified_at": "2026-11-27T03:35:07.756Z",
+      "content_hash": "12ceb217585f0911492977d4788fe5e1621de6f9b891175ef4215c325980ae61",
+      "verified_at": "2026-11-30T20:03:40.492Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T03:35:07.756Z"
+      "last_updated": "2026-11-30T20:03:40.492Z"
     },
     "google/embeddinggemma-2": {
       "repository": "google/embeddinggemma-2",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "b89e00bf06a218e647f3aef4c611e391e41f8329cdd5164b9a62c901e36cf782",
-      "verified_at": "2026-11-30T15:18:58.837Z",
+      "content_hash": "fc945fcbe02f4af52f1d41827cd42b22f92f8c07c6efeacb97dfdc9fa033d7b9",
+      "verified_at": "2026-11-30T20:03:53.399Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T15:18:58.837Z"
+      "last_updated": "2026-11-30T20:03:53.399Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -19776,14 +19776,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dosco-deeporg",
-      "content_hash": "dea6527a3908134681bc5f878818509489a10941fdf1ac3e9f38d8de10427d4e",
-      "verified_at": "2026-11-30T09:20:39.477Z",
+      "content_hash": "ed7abe023d5139a0621d10cefcf26bc04525e683457bb4e2d679c2c5212b653a",
+      "verified_at": "2026-11-30T20:03:49.646Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:20:39.477Z"
+      "last_updated": "2026-11-30T20:03:49.646Z"
     },
     "openai/clip-vit-large-patch14": {
       "repository": "openai/clip-vit-large-patch14",

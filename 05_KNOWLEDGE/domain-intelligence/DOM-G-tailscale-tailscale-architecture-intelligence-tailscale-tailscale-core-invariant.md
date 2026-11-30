@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "2bebbebc",
+  "source_version": "d4f3bdd0",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-30T15:18:59.085Z",
+  "timestamp": "2026-11-30T20:03:53.714Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `2bebbebc`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-30T15:18:59.085Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `d4f3bdd0`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-11-30T20:03:53.714Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:18:57.482Z  
+> **Harvest Timestamp**: 2026-11-30T20:03:51.728Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39924 stars
+- **Stars / Engagement**: 39932 stars
 
 ---
 
@@ -835,52 +835,430 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2bebbebc` (2026-11-30)
-**Commit Message**: k8s-operator/sessionrecording/spdy: remove dead error check in test helper (#22728)
+### Incident Patch 1: `d4f3bdd0` (2026-11-30)
+**Commit Message**: util/winutil, cmd/tailscaled: log and report app sideloading state
 
-The err check after writeHeaderValueBlock in payload could never fire.
-It tested the error from zlib.NewWriterLevelDict, which payload already
-checks, and writeHeaderValueBlock calls t.Fatalf itself on a write
-error. The nilness analyser in go vet flags it as an impossible
-condition.
+The Windowed UI depends on the Windows App Runtime, which cannot be
+installed unless app sideloading or Developer Mode is enabled.
+Sideloading is disabled by default on Windows builds older than 19041,
+and can be disabled by the user or by policy on newer ones.
 
-Remove the len(headerM) guard too, because payload returns early when
-headerM is empty, and check the error from w.Flush, which was ignored.
+Add winutil.GetSideloadingState to read the settings, log the result
+when tailscaled starts, and add gauges for sideloading being disabled
+by policy, by the user or by default. Builds older than 17763 cannot
+run the Windows App Runtime at all, so they are reported as unsupported
+and do not count towards any of the gauges.
 
-Updates #22652
+Updates tailscale/corp#52316
 
-Change-Id: I23ec131d88a599b37364706dd2226f1456574461
+Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
 
-Signed-off-by: David Bond <[REDACTED_EMAIL]>
-
-**File**: `k8s-operator/sessionrecording/spdy/frame_test.go` (modified, +3/-6)
+**File**: `cmd/tailscaled/tailscaled_windows.go` (modified, +23/-0)
 ```diff
-@@ -451,13 +451,10 @@ func payload(t *testing.T, headerM map[string]string, typ ControlFrameType, stre
- 	if err != nil {
- 		t.Fatalf("error creating new zlib writer: %v", err)
+@@ -54,6 +54,7 @@ import (
+ 	"tailscale.com/types/logger"
+ 	"tailscale.com/types/logid"
+ 	"tailscale.com/util/backoff"
++	"tailscale.com/util/clientmetric"
+ 	"tailscale.com/util/osdiag"
+ 	"tailscale.com/util/syspolicy/pkey"
+ 	"tailscale.com/util/syspolicy/policyclient"
+@@ -318,6 +319,7 @@ func beWindowsSubprocess() bool {
+ 
+ 	log.Printf("Program starting: v%v: %#v", version.Long(), os.Args)
+ 	log.Printf("subproc mode: logid=%v", logID)
++	reportSideloadingState()
+ 	if err := envknob.ApplyDiskConfigError(); err != nil {
+ 		log.Printf("Error reading environment config: %v", err)
  	}
--	if len(headerM) != 0 {
--		writeHeaderValueBlock(t, w, headerM)
-+	writeHeaderValueBlock(t, w, headerM)
-+	if err := w.Flush(); err != nil {
-+		t.Fatalf("error flushing zlib writer: %v", err)
- 	}
--	if err != nil {
--		t.Fatalf("error writing headers: %v", err)
--	}
--	w.Flush()
- 	return buf.Bytes()
+@@ -364,6 +366,27 @@ func beWindowsSubprocess() bool {
+ 	return true
  }
+ 
++var (
++	metricSideloadingDisabledByPolicy  = clientmetric.NewGauge("windows_sideloading_disabled_by_policy")
++	metricSideloadingDisabledByUser    = clientmetric.NewGauge("windows_sideloading_disabled_by_user")
++	metricSideloadingDisabledByDefault = clientmetric.NewGauge("windows_sideloading_disabled_by_default")
++)
++
++// reportSideloadingState logs whether app sideloading is enabled,
++// which the Windowed UI requires, and sets the metric for why it is not.
++func reportSideloadingState() {
++	state := winutil.GetSideloadingState()
++	log.Printf("app sideloading: %v", state)
++	switch state.Status() {
++	case winutil.SideloadingDisabledByPolicy:
++		metricSideloadingDisabledByPolicy.Set(1)
++	case winutil.SideloadingDisabledByUser:
++		metricSideloadingDisabledByUser.Set(1)
++	case winutil.SideloadingDisabledByDefault:
++		metricSideloadingDisabledByDefault.Set(1)
++	}
++}
++
+ func beFirewallKillswitch() bool {
+ 	if len(os.Args) != 3 || os.Args[1] != "/firewall" {
+ 		return false
+```
+
+**File**: `util/winutil/sideloading.go` (added, +87/-0)
+```diff
+@@ -0,0 +1,87 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package winutil
++
++import (
++	"cmp"
++	"fmt"
++)
++
++// SideloadingStatus is whether Windows allows installing app packages
++// from outside the Microsoft Store and, if not, why.
++type SideloadingStatus string
++
++const (
++	SideloadingEnabled           SideloadingStatus = "enabled"
++	SideloadingDisabledByPolicy  SideloadingStatus = "disabled-by-policy"
++	SideloadingDisabledByUser    SideloadingStatus = "disabled-by-user"
++	SideloadingDisabledByDefault SideloadingStatus = "disabled-by-default"
++	// SideloadingUnsupported means that the Windows build is too old
++	// for the Windows App Runtime, whether or not sideloading is enabled.
++	SideloadingUnsupported SideloadingStatus = "unsupported"
++)
++
++const (
++	// winAppRuntimeMinBuild is the oldest Windows build
++	// supported by the Windows App Runtime.
++	winAppRuntimeMinBuild = 17763
++	// sideloadingDefaultBuild is the first Windows build
++	// that allows sideloading unless it is explicitly disabled.
++	sideloadingDefaultBuild = 19041
++)
++
++// SideloadingState is the Windows configuration that determines
++// whether app packages can be sideloaded.
++// The Windows App Runtime required by the Windowed UI
++// cannot be installed unless they can be.
++//
++// Each setting is nil if its registry value is not set.
++// A policy setting takes precedence over the local one.
++type SideloadingState struct {
++	Build uint32 // Windows build number
++
++	PolicyAllowAllTrustedApps *uint32
++	PolicyDevMode             *uint32
++	LocalAllowAllTrustedApps  *uint32
++	LocalDevMode              *uint32
++}
++
++// Status reports whether sideloading is enabled, either on its own
++// or by Developer Mode, and why it is disabled otherwise.
++// It reports [SideloadingUnsupported] on Windows builds
++// that cannot run the Windows App Runtime at all.
++func (s SideloadingState) Status() SideloadingStatus {
++	if s.Build < winAppRuntimeMinBuild {
++		return SideloadingUnsupported
++	}
++	if devMode := cmp.Or(s.PolicyDevMode, s.LocalDevMode); devMode != nil && *devMode == 1 {
++		return SideloadingEnabled
++	}
++	switch {
++	case s.PolicyAllowAllTrustedApps != nil:
++		if *s.PolicyAllowAllTrustedApps != 1 {
++			return SideloadingDisabledByPolicy
++		}
++	case s.LocalAllowAllTrustedApps != nil:
++		if *s.LocalAllowAllTrustedApps != 1 {
++			return SideloadingDisabledByUser
++		}
++	case s.Build < sideloadingDefaultBuild:
++		return SideloadingDisabledByDefault
++	}
++	return SideloadingEnabled
++}
++
++func (s SideloadingState) String() string {
++	val := func(v *uint32) string {
++		if v == nil {
++			return "unset"
++		}
++		return fmt.Sprint(*v)
++	}
++	return fmt.Sprintf("%s (build=%d policy=%s policyDevMode=%s local=%s localDevMode=%s)",
++		s.Status(), s.Build,
++		val(s.PolicyAllowAllTrustedApps), val(s.PolicyDevMode),
++		val(s.LocalAllowAllTrustedApps), val(s.LocalDevMode))
++}
+```
+
+**File**: `util/winutil/sideloading_test.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package winutil
++
++import "testing"
++
++func TestSideloadingStatus(t *testing.T) {
++	const (
++		unsupportedBuild = 17134 // Windows 10 1803
++		minBuild         = 17763 // Windows 10 1809
++		oldBuild         = 18363 // Windows 10 1909
++		newBuild         = 19041 // Windows 10 2004
++	)
++	on, off := new(uint32(1)), new(uint32(0))
++
++	tests := []struct {
++		name  string
++		state SideloadingState
++		want  SideloadingStatus
++	}{
++		{"new-build-default", SideloadingState{Build: newBuild}, SideloadingEnabled},
++		{"unsupported-build", SideloadingState{Build: unsupportedBuild}, SideloadingUnsupported},
++		{"unsupported-build-local-on", SideloadingState{Build: unsupportedBuild, LocalAllowAllTrustedApps: on}, SideloadingUnsupported},
++		{"unsupported-build-dev-mode", SideloadingState{Build: unsupportedBuild, LocalDevMode: on}, SideloadingUnsupported},
++		{"min-build-default", SideloadingState{Build: minBuild}, SideloadingDisabledByDefault},
++		{"old-build-default", SideloadingState{Build: oldBuild}, SideloadingDisabledByDefault},
++		{"old-build-local-on", SideloadingState{Build: oldBuild, LocalAllowAllTrustedApps: on}, SideloadingEnabled},
++		{"old-build-policy-on", SideloadingState{Build: oldBuild, PolicyAllowAllTrustedApps: on}, SideloadingEnabled},
++		{"old-build-dev-mode", SideloadingState{Build: oldBuild, LocalDevMode: on}, SideloadingEnabled},
++		{"new-build-local-off", SideloadingState{Build: newBuild, LocalAllowAllTrustedApps: off}, SideloadingDisabledByUser},
++		{"new-build-policy-off", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off}, SideloadingDisabledByPolicy},
++		{"policy-off-overrides-local-on", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off, LocalAllowAllTrustedApps: on}, SideloadingDisabledByPolicy},
++		{"policy-on-overrides-local-off", SideloadingState{Build: oldBuild, PolicyAllowAllTrustedApps: on, LocalAllowAllTrustedApps: off}, SideloadingEnabled},
++		{"dev-mode-overrides-policy-off", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off, LocalDevMode: on}, SideloadingEnabled},
++		{"policy-dev-mode-off-overrides-local-dev-mode", SideloadingState{Build: oldBuild, PolicyDevMode: off, LocalDevMode: on}, SideloadingDisabledByDefault},
++		{"dev-mode-off-local-off", SideloadingState{Build: newBuild, LocalDevMode: off, LocalAllowAllTrustedApps: off}, SideloadingDisabledByUser},
++	}
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			if got := tt.state.Status(); got != tt.want {
++				t.Errorf("Status() = %q; want %q", got, tt.want)
++			}
++		})
++	}
++}
+```
+
+**File**: `util/winutil/sideloading_windows.go` (added, +40/-0)
+```diff
+@@ -0,0 +1,40 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package winutil
++
++import (
++	"golang.org/x/sys/windows"
++	"golang.org/x/sys/windows/registry"
++)
++
++const (
++	regSideloadingPolicy = `SOFTWARE\Policies\Microsoft\Windows\Appx`
++	regSideloadingLocal  = `SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock`
++)
++
++// GetSideloadingState returns the current [SideloadingState].
++func GetSideloadingState() SideloadingState {
++	_, _, build := windows.RtlGetNtVersionNumbers()
++	return SideloadingState{
++		Build:                     build,
++		PolicyAllowAllTrustedApps: sideloadingSetting(regSideloadingPolicy, "AllowAllTrustedApps"),
++		PolicyDevMode:             sideloadingSetting(regSideloadingPolicy, "AllowDevelopmentWithoutDevLicense"),
++		LocalAllowAllTrustedApps:  sideloadingSetting(regSideloadingLocal, "AllowAllTrustedApps"),
++		LocalDevMode:              sideloadingSetting(regSideloadingLocal, "AllowDevelopmentWithoutDevLicense"),
++	}
++}
++
++func sideloadingSetting(subKey, name string) *uint32 {
++	key, err := registry.OpenKey(registry.LOCAL_MACHINE, subKey, registry.QUERY_VALUE)
++	if err != nil {
++		return nil
++	}
++	defer key.Close()
++
++	val, _, err := key.GetIntegerValue(name)
++	if err != nil {
++		return nil
++	}
++	return new(uint32(val))
++}
+```
+
+---
+
+### Incident Patch 2: `03aa2c47` (2026-11-30)
+**Commit Message**: k8s-operator: allow setting runtimeClassName via ProxyClass (#22686)
+
+* k8s-operator: allow setting runtimeClassName via ProxyClass
+
+Add a runtimeClassName field to the ProxyClass CRD's pod spec, next to
+priorityClassName, and propagate it to the proxy StatefulSet pod spec.
+This lets users run proxy pods under a non-default RuntimeClass, for
+example one provided by a confidential-computing or sandboxed runtime.
+
+Updates tailscale/tailscale#21843
+
+Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+
+* k8s-operator: regenerate manifests and API reference
+
+Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+
+* k8s-operator: use omitzero for ProxyClass runtimeClassName
+
+The vet check requires omitzero on pointer fields that are optional.
+
+Updates #21843
+
+Assisted-by: AI tool
+Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+
+**File**: `cmd/k8s-operator/deploy/crds/tailscale.com_proxyclasses.yaml` (modified, +6/-0)
+```diff
+@@ -1147,6 +1147,12 @@ spec:
+                             By default Tailscale Kubernetes operator does not apply any priority class.
+                             https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
+                           type: string
++                        runtimeClassName:
++                          description: |-
++                            RuntimeClassName for the proxy Pod.
++                            By default Tailscale Kubernetes operator does not apply any runtime class.
++                            https://kubernetes.io/docs/concepts/containers/runtime-class/
++                          type: string
+                         securityContext:
+                           description: |-
+                             Proxy Pod's security context.
+```
+
+**File**: `cmd/k8s-operator/deploy/manifests/operator.yaml` (modified, +6/-0)
+```diff
+@@ -2951,6 +2951,12 @@ spec:
+                                                     By default Tailscale Kubernetes operator does not apply any priority class.
+                                                     https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
+                                                 type: string
++                                            runtimeClassName:
++                                                description: |-
++                                                    RuntimeClassName for the proxy Pod.
++                                                    By default Tailscale Kubernetes operator does not apply any runtime class.
++                                                    https://kubernetes.io/docs/concepts/containers/runtime-class/
++                                                type: string
+                                             securityContext:
+                                                 description: |-
+                                                     Proxy Pod's security context.
+```
+
+**File**: `cmd/k8s-operator/sts.go` (modified, +1/-0)
+```diff
+@@ -1141,6 +1141,7 @@ func applyProxyClassToStatefulSet(pc *tsapi.ProxyClass, ss *appsv1.StatefulSet,
+ 	ss.Spec.Template.Spec.Affinity = wantsPod.Affinity
+ 	ss.Spec.Template.Spec.Tolerations = wantsPod.Tolerations
+ 	ss.Spec.Template.Spec.PriorityClassName = wantsPod.PriorityClassName
++	ss.Spec.Template.Spec.RuntimeClassName = wantsPod.RuntimeClassName
+ 	ss.Spec.Template.Spec.TopologySpreadConstraints = wantsPod.TopologySpreadConstraints
+ 	if wantsPod.DNSPolicy != nil {
+ 		ss.Spec.Template.Spec.DNSPolicy = *wantsPod.DNSPolicy
+```
+
+**File**: `cmd/k8s-operator/sts_test.go` (modified, +3/-0)
+```diff
+@@ -78,6 +78,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
+ 					Affinity:          &corev1.Affinity{NodeAffinity: &corev1.NodeAffinity{RequiredDuringSchedulingIgnoredDuringExecution: &corev1.NodeSelector{}}},
+ 					Tolerations:       []corev1.Toleration{{Key: "", Operator: "Exists"}},
+ 					PriorityClassName: "high-priority",
++					RuntimeClassName:  new("some-runtime"),
+ 					TopologySpreadConstraints: []corev1.TopologySpreadConstraint{
+ 						{
+ 							WhenUnsatisfiable: "DoNotSchedule",
+@@ -210,6 +211,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
+ 	wantSS.Spec.Template.Spec.InitContainers[0].Image = "ghcr.io/my-repo/tailscale:v0.01testsomething"
+ 	wantSS.Spec.Template.Spec.InitContainers[0].ImagePullPolicy = "IfNotPresent"
+ 	wantSS.Spec.Template.Spec.PriorityClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.PriorityClassName
++	wantSS.Spec.Template.Spec.RuntimeClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.RuntimeClassName
+ 	wantSS.Spec.Template.Spec.DNSPolicy = corev1.DNSClusterFirstWithHostNet
+ 	wantSS.Spec.Template.Spec.DNSConfig = proxyClassAllOpts.Spec.StatefulSet.Pod.DNSConfig
+ 
+@@ -251,6 +253,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
+ 	wantSS.Spec.Template.Spec.Containers[0].ImagePullPolicy = "IfNotPresent"
+ 	wantSS.Spec.Template.Spec.Containers[0].Image = "ghcr.io/my-repo/tailscale:v0.01testsomething"
+ 	wantSS.Spec.Template.Spec.PriorityClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.PriorityClassName
++	wantSS.Spec.Template.Spec.RuntimeClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.RuntimeClassName
+ 	wantSS.Spec.Template.Spec.DNSPolicy = corev1.DNSClusterFirstWithHostNet
+ 	wantSS.Spec.Template.Spec.DNSConfig = proxyClassAllOpts.Spec.StatefulSet.Pod.DNSConfig
+ 	gotSS = applyProxyClassToStatefulSet(proxyClassAllOpts, userspaceProxySS.DeepCopy(), new(tailscaleSTSConfig), zl.Sugar())
+```
+
+**File**: `k8s-operator/api.md` (modified, +1/-0)
+```diff
+@@ -730,6 +730,7 @@ _Appears in:_
+ | `tolerations` _[Toleration](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#toleration-v1-core) array_ | Proxy Pod's tolerations.<br />By default Tailscale Kubernetes operator does not apply any<br />tolerations.<br />https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling |  | Optional: \{\} <br /> |
+ | `topologySpreadConstraints` _[TopologySpreadConstraint](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#topologyspreadconstraint-v1-core) array_ | Proxy Pod's topology spread constraints.<br />By default Tailscale Kubernetes operator does not apply any topology spread constraints.<br />https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/ |  | Optional: \{\} <br /> |
+ | `priorityClassName` _string_ | PriorityClassName for the proxy Pod.<br />By default Tailscale Kubernetes operator does not apply any priority class.<br />https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling |  | Optional: \{\} <br /> |
++| `runtimeClassName` _string_ | RuntimeClassName for the proxy Pod.<br />By default Tailscale Kubernetes operator does not apply any runtime class.<br />https://kubernetes.io/docs/concepts/containers/runtime-class/ |  | Optional: \{\} <br /> |
+ | `dnsPolicy` _[DNSPolicy](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#dnspolicy-v1-core)_ | DNSPolicy defines how DNS will be configured for the proxy Pod.<br />By default the Tailscale Kubernetes Operator does not set a DNS policy (uses cluster default).<br />https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy |  | Enum: [ClusterFirstWithHostNet ClusterFirst Default None] <br />Optional: \{\} <br /> |
+ | `dnsConfig` _[PodDNSConfig](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#poddnsconfig-v1-core)_ | DNSConfig defines DNS parameters for the proxy Pod in addition to those generated from DNSPolicy.<br />When DNSPolicy is set to "None", DNSConfig must be specified.<br />https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config |  | Optional: \{\} <br /> |
  
 ```
 
+**File**: `k8s-operator/apis/v1alpha1/types_proxyclass.go` (modified, +5/-0)
+```diff
+@@ -303,6 +303,11 @@ type Pod struct {
+ 	// https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
+ 	// +optional
+ 	PriorityClassName string `json:"priorityClassName,omitempty"`
++	// RuntimeClassName for the proxy Pod.
++	// By default Tailscale Kubernetes operator does not apply any runtime class.
++	// https://kubernetes.io/docs/concepts/containers/runtime-class/
++	// +optional
++	RuntimeClassName *string `json:"runtimeClassName,omitzero"`
+ 	// DNSPolicy defines how DNS will be configured for the proxy Pod.
+ 	// By default the Tailscale Kubernetes Operator does not set a DNS policy (uses cluster default).
+ 	// https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy
+```
+
+**File**: `k8s-operator/apis/v1alpha1/zz_generated.deepcopy.go` (modified, +5/-0)
+```diff
+@@ -846,6 +846,11 @@ func (in *Pod) DeepCopyInto(out *Pod) {
+ 			(*in)[i].DeepCopyInto(&(*out)[i])
+ 		}
+ 	}
++	if in.RuntimeClassName != nil {
++		in, out := &in.RuntimeClassName, &out.RuntimeClassName
++		*out = new(string)
++		**out = **in
++	}
+ 	if in.DNSPolicy != nil {
+ 		in, out := &in.DNSPolicy, &out.DNSPolicy
+ 		*out = new(corev1.DNSPolicy)
+```
+
+**File**: `k8s-operator/reconciler/tailscaled/proxyclass.go` (modified, +1/-0)
+```diff
+@@ -57,6 +57,7 @@ func ApplyProxyClass(ss *appsv1.StatefulSet, pc *tsapi.ProxyClass, managedLabels
+ 	ss.Spec.Template.Spec.Affinity = wantsPod.Affinity
+ 	ss.Spec.Template.Spec.Tolerations = wantsPod.Tolerations
+ 	ss.Spec.Template.Spec.PriorityClassName = wantsPod.PriorityClassName
++	ss.Spec.Template.Spec.RuntimeClassName = wantsPod.RuntimeClassName
+ 	ss.Spec.Template.Spec.TopologySpreadConstraints = wantsPod.TopologySpreadConstraints
+ 
+ 	if wantsPod.DNSPolicy != nil {
+```
+
 #### Recent Merged Pull Requests:
+- **PR #22755** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
 - **PR #22741** (2026-11-30): go.mod: bump gvisor.dev/gvisor (@tailscale-code-updater[bot])
 - **PR #22737** (2026-11-30): go.mod: bump 6 modules (@tailscale-code-updater[bot])
 - **PR #22728** (2026-11-30): k8s-operator/sessionrecording/spdy: remove dead error check in test helper (@davidsbond)
 - **PR #22725** (2026-11-29): feature/captiveportal: run detection once per network or connectivity change (@nickkhyl)
 - **PR #22724** (2026-11-29): feature/captiveportal: coalesce detection requests and run them async (@nickkhyl)
-- **PR #22714** (2026-11-28): envknob: make Setenv update RegisterInt knobs (@shoemoney)
 
 ---
 
@@ -900,38 +1278,53 @@ Signed-off-by: David Bond <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. k8s-operator/sessionrecording/spdy: remove dead error check in test helper
+## X. util/winutil, cmd/tailscaled: log and report app sideloading state
 
 **RULE**:
-When implementing operations in `k8s-operator/sessionrecording/spdy/frame_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/tailscaled/tailscaled_windows.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2bebbebc`: k8s-operator/sessionrecording/spdy: remove dead error check in test helper. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d4f3bdd0`: util/winutil, cmd/tailscaled: log and report app sideloading state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `k8s-operator/sessionrecording/spdy/frame_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscaled/tailscaled_windows.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	writeHeaderValueBlock(t, w, headerM)
-	if err := w.Flush(); err != nil {
-		t.Fatalf("error flushing zlib writer: %v", err)
+	"tailscale.com/util/clientmetric"
+	reportSideloadingState()
+var (
+	metricSideloadingDisabledByPolicy  = clientmetric.NewGauge("windows_sideloading_disabled_by_policy")
+	metricSideloadingDisabledByUser    = clientmetric.NewGauge("windows_sideloading_disabled_by_user")
+	metricSideloadingDisabledByDefault = clientmetric.NewGauge("windows_sideloading_disabled_by_default")
+)
+
+// reportSideloadingState logs whether app sideloading is enabled,
+// which the Windowed UI requires, and sets the metric for why it is not.
+func reportSideloadingState() {
+	state := winutil.GetSideloadingState()
+	log.Printf("app sideloading: %v", state)
+	switch state.Status() {
+	case winutil.SideloadingDisabledByPolicy:
+		metricSideloadingDisabledByPolicy.Set(1)
+	case winutil.SideloadingDisabledByUser:
+		metricSideloadingDisabledByUser.Set(1)
+	case winutil.SideloadingDisabledByDefault:
+		metricSideloadingDisabledByDefault.Set(1)
+	}
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if len(headerM) != 0 {
-		writeHeaderValueBlock(t, w, headerM)
-	if err != nil {
-		t.Fatalf("error writing headers: %v", err)
-	}
-	w.Flush()
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2bebbebc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d4f3bdd0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

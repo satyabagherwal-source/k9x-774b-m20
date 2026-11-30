@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T19:53:30.139Z",
+  "last_updated": "2026-11-30T20:04:03.877Z",
   "total_records": 3021,
   "domains": {
     "A": {
@@ -8908,8 +8908,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "39c8d8ac618ad8fbc31bac525e9a51f13ab80661c8e877eda6d382774b7db0cc",
-      "created_at": "2026-11-30T15:18:59.307Z"
+      "content_hash": "043ef8ec98fb6b9dd80a1c042f4f4a4a0470e9bbca6f8e1ab38c01bf87cd7b9c",
+      "created_at": "2026-11-30T20:03:54.059Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13935,8 +13935,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "76e5c656160ae15aca519fbefd40f2e016d799367f99462eaa3f9ee8237875f8",
-      "created_at": "2026-11-30T15:19:09.433Z"
+      "content_hash": "eb47c7693e5238879a8613a00f82b045bf26ac65929c912209fc79b8fdc0648f",
+      "created_at": "2026-11-30T20:04:03.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -17894,8 +17894,8 @@
       "title": "Research & Knowledge Intelligence: canberkkkkkk/ema-lightning Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-research-knowledge-intelligence-canberkkkkkk-ema-l.md",
       "repository": "canberkkkkkk/ema-lightning",
-      "content_hash": "2884d857aec2b77d31d160ad78016d541175e52bb6405f74298611fe979ca47b",
-      "created_at": "2026-11-27T03:35:08.068Z"
+      "content_hash": "22efeeb4c68298436a33bc897361045d886f483e6c687c431aae7c8cc79a1e4f",
+      "created_at": "2026-11-30T20:03:40.798Z"
     },
     "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-pola-rs-polars-core-invariants",
@@ -17972,8 +17972,8 @@
       "title": "Research & Knowledge Intelligence: hf-canberkkkkkk-ema-lightning-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-canberkkkkkk-ema-lightning-learnings-research-knowledge-intelligence-hf-canbe.md",
       "repository": "hf-canberkkkkkk-ema-lightning-learnings",
-      "content_hash": "9a8288e20e643919df9d5ae8c98471388a05fb30bb426fa473fc37e90d4f7441",
-      "created_at": "2026-11-27T03:35:25.629Z"
+      "content_hash": "a6dc627f40ff84f67fbf3f6a9142068b4d6d1ef955e4a02e0c099a606e46e041",
+      "created_at": "2026-11-30T20:04:00.686Z"
     },
     "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-yugabyte-yugabyte-db-learnings-core-invariants",
@@ -36862,8 +36862,8 @@
       "title": "Search & Distribution Intelligence: Open-Source-Legal/OpenContracts Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-open-source-legal-opencontracts-search-distribution-intelligence-open-source-leg.md",
       "repository": "Open-Source-Legal/OpenContracts",
-      "content_hash": "8ee3cbaf29b59741954b5005c47623561ed920a155d84dcf33606aa62937b3a7",
-      "created_at": "2026-11-29T03:15:02.862Z"
+      "content_hash": "4a39361c8d6a9f5d9e3b231b6349667b6b89f38e66d9d93d575dae6007228d86",
+      "created_at": "2026-11-30T20:03:56.644Z"
     },
     "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-": {
       "record_id": "domain_intelligence-search-distribution-intelligence-open-source-legal-opencontracts-learnings-core-",
@@ -39723,10 +39723,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "741cff30b04055ce02363418fef24274bfcb716554f0b2b003bf3e4449477ba9",
-      "created_at": "2026-11-30T09:20:39.972Z"
+      "content_hash": "d2b73dd76d4bebdc9eb1b6410575c4e90f45ee9243b6934771b59d09d62ff5dc",
+      "created_at": "2026-11-30T20:03:50.320Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",
@@ -39951,8 +39951,8 @@
       "title": "Research & Knowledge Intelligence: dosco-deeporg-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-learnings-research-knowledge-intelligence-dosco-deeporg-learnings-.md",
       "repository": "dosco-deeporg-learnings",
-      "content_hash": "75708a9422edd9b2590857da7350dc28db74cef606ee82c86a31c1f45bb41197",
-      "created_at": "2026-11-30T00:39:06.958Z"
+      "content_hash": "7858826c106a7fb7c2bac455c7117f5dedcd4f81fe1e98cf8da1fcd502aff083",
+      "created_at": "2026-11-30T20:04:01.800Z"
     },
     "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-mradermacher-deepseek-v4-pro-qwen3-5-9b-uncensor",
