@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261128-QARO",
-    "timestamp": "2026-11-28T09:33:31.524Z",
-    "repository": "TanStack/router",
-    "learningId": "learn-github-tanstack-router",
-    "contentHash": "11ecc7dfe8eff21d4a8d3e201d70b925496545b66b6a4ac17bf0338e2bb14a3c",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261128-QL6P",
-    "timestamp": "2026-11-28T09:33:45.025Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "85fd40064fcd7382490e039601169fa6f5914a28298d305dbe64f220550a2061",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261128-H3V2",
     "timestamp": "2026-11-28T09:54:22.286Z",
     "repository": "oxc-project/oxc",
@@ -7490,6 +7460,36 @@
     "repository": "freenet/freenet-core",
     "learningId": "learn-github-freenet-freenet-core",
     "contentHash": "a5c58d4219c1780006d40d896c6d03345bb0e175ff4f298576f596f09b190a43",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-QUZ6",
+    "timestamp": "2026-11-30T07:45:19.698Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "ed50871d50626fbe26dfd82eafc82f26cca21b13dfb7a08f0fb7ec2e8d36f86a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-R043",
+    "timestamp": "2026-11-30T07:45:26.355Z",
+    "repository": "i18next/react-i18next",
+    "learningId": "learn-github-i18next-react-i18next",
+    "contentHash": "9b17dd25a377215cc6721c6731d6dd05c9e3eca511f20f22e36cbef7bc4bbd58",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

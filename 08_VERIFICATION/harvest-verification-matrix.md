@@ -14562,3 +14562,5 @@
 | `CYCLE-20261130-2UXO` | `2026-11-30T07:26:39.900Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9125` | Yes (`7f262d9f...`) |
 | `CYCLE-20261130-DFFB` | `2026-11-30T07:34:53.015Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`66d72613...`) |
 | `CYCLE-20261130-DPKF` | `2026-11-30T07:35:06.159Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11342` | Yes (`a5c58d42...`) |
+| `CYCLE-20261130-QUZ6` | `2026-11-30T07:45:19.698Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`ed50871d...`) |
+| `CYCLE-20261130-R043` | `2026-11-30T07:45:26.355Z` | `i18next/react-i18next` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11343` | Yes (`9b17dd25...`) |

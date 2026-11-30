@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T07:35:06.168Z",
-  "total_cycles_completed": 13805,
-  "total_learnings_persisted": 13805,
-  "total_rules_promoted": 12288,
+  "last_updated": "2026-11-30T07:45:26.367Z",
+  "total_cycles_completed": 13807,
+  "total_learnings_persisted": 13807,
+  "total_rules_promoted": 12289,
   "history": [
-    {
-      "timestamp": "2026-11-29T16:26:50.806Z",
-      "repository": "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF",
-      "learningId": "learn-huggingface-huihui-ai-huihui-qwen3-8-27b-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T16:27:06.285Z",
-      "repository": "doobidoo/mcp-memory-service",
-      "learningId": "learn-github-doobidoo-mcp-memory-service",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T16:27:08.813Z",
       "repository": "NucleoidAI/Nucleoid",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T07:35:06.168Z",
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:45:19.710Z",
+      "repository": "unsloth/Qwen3.8-27B-GGUF",
+      "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T07:45:26.367Z",
+      "repository": "i18next/react-i18next",
+      "learningId": "learn-github-i18next-react-i18next",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

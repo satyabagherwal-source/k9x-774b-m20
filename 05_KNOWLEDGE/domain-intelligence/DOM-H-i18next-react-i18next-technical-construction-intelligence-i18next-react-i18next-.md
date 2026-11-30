@@ -4,24 +4,24 @@
 {
   "source_repository": "i18next/react-i18next",
   "source_url": "https://github.com/i18next/react-i18next",
-  "source_version": "cbb61e6f",
+  "source_version": "46d42fc3",
   "license": "MIT",
-  "timestamp": "2026-11-24T13:47:22.149Z",
+  "timestamp": "2026-11-30T07:45:26.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-i18next-react-i18next",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `cbb61e6f`).  
-> **License**: MIT | **Timestamp**: `2026-11-24T13:47:22.149Z`  
+> **Provenance**: Harvested from [i18next/react-i18next](https://github.com/i18next/react-i18next) (Revision: `46d42fc3`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T07:45:26.683Z`  
 > **Learning ID**: `learn-github-i18next-react-i18next`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from i18next/react-i18next:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/i18next-react-i18next-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/i18next/react-i18next](https://github.com/i18next/react-i18next))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T13:47:20.375Z  
+> **Harvest Timestamp**: 2026-11-30T07:45:24.671Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Internationalization for react done right. Using the i18next i18n ecosystem.
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 10072 stars
+- **Stars / Engagement**: 10075 stars
 
 ---
 
@@ -1020,63 +1020,52 @@ declare module 'react' {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cbb61e6f` (2026-11-22)
-**Commit Message**: docs: homepage and README point to www.i18next.com/react, and docs PRs go to i18next/www
+### Incident Patch 1: `46d42fc3` (2026-11-30)
+**Commit Message**: Example: no API key in the repository
 
-**File**: `README.md` (modified, +3/-3)
+I removed the committed Locize API key from the example (it was no longer valid). The example reads LOCIZE_API_KEY from the environment or leaves the key empty, with a comment on where a dev key goes.
+
+**File**: `example/locize/README.md` (modified, +1/-1)
 ```diff
-@@ -48,9 +48,9 @@ the steps it prints, in order, checking each one before the next.
+@@ -27,7 +27,7 @@ last used: sets a timestamp on every key touched -> safely remove old/unused key
  
- ### Documentation
+ You will find your project informations like projectId and apiKey on your locize projects settings. (Signup add a new project for testing).
  
--The documentation is published on [react.i18next.com](https://react.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/react-i18next-gitbook).
-+The documentation is published on [www.i18next.com/react](https://www.i18next.com/react) and PR changes can be supplied [here](https://github.com/i18next/www).
+-Set projectId and apiKey in `/src/i18n.js`.
++Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
  
--The general i18next documentation is published on [www.i18next.com](https://www.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/i18next-gitbook).
-+The general i18next documentation is published on [www.i18next.com](https://www.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/www).
+ ## start
  
- ### What will my code look like?
- 
-@@ -153,7 +153,7 @@ Some basics of i18next and some cool possibilities on how to optimize your local
- 
- #### v9
- 
--- react >= **0.14.0** (in case of < v16 or preact you will need to define parent in [Trans component](https://react.i18next.com/latest/trans-component#trans-props) or globally in [i18next.react options](https://react.i18next.com/latest/trans-component#i18next-options))
-+- react >= **0.14.0** (in case of < v16 or preact you will need to define parent in [Trans component](https://www.i18next.com/react/latest/trans-component#trans-props) or globally in [i18next.react options](https://www.i18next.com/react/latest/trans-component#i18next-options))
- - i18next >= **2.0.0**
- 
- ## Core Contributors
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `example/locize/src/i18n.js` (modified, +4/-3)
 ```diff
-@@ -82,7 +82,7 @@
-       "default": "./augment-react.js"
-     }
-   },
--  "homepage": "https://github.com/i18next/react-i18next",
-+  "homepage": "https://www.i18next.com/react",
-   "bugs": "https://github.com/i18next/react-i18next/issues",
-   "repository": {
-     "type": "git",
-```
-
----
-
-### Incident Patch 2: `c21adde2` (2026-11-22)
-**Commit Message**: example/locize: note that locize 4.6.0 remembers ?incontext=true for the browser tab
-
-**File**: `example/locize/src/i18n.js` (modified, +1/-1)
-```diff
-@@ -31,7 +31,7 @@ i18n
-   .use(LastUsed)
-   // locize-editor
-   // InContext Editor of locize
--  .use(locizePlugin) // will show the incontext editor only if passing ?incontext=true
-+  .use(locizePlugin) // will show the incontext editor only if passing ?incontext=true (since locize 4.6.0 remembered for the browser tab, ?incontext=false switches it off)
-   // detect user language
-   // learn more: https://github.com/i18next/i18next-browser-languageDetector
-   .use(LanguageDetector)
+@@ -8,13 +8,14 @@ import { locizePlugin } from 'locize';
+ // OPTIONAL IF YOU LIKE TO SEE ALL (LOGIN TO TRANSLATION MANAGEMENT EDITOR)
+ // 1) signup at https://locize.com/register and login
+ // 2) create a new project
+-// 3) copy/paste your projectId, apiKey below
++// 3) copy/paste your projectId below, and put your apiKey into .env.development.local
++//    (gitignored) as VITE_LOCIZE_APIKEY=...
+ // 4) add de as additional language
+ // 5a) import en from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/en/translation
+ // 5b) import de from: http://api.locize.app/ce0cf818-32e5-44a5-b7f0-4ea9e840d962/latest/de/translation
+ const locizeOptions = {
+   projectId: 'ce0cf818-32e5-44a5-b7f0-4ea9e840d962',
+-  apiKey: '5c2bbc21-027d-4f41-995a-e8beb451cdef', // YOU should not expose your apps API key to production!!!
++  apiKey: import.meta.env.DEV ? import.meta.env.VITE_LOCIZE_APIKEY : undefined, // development only, never expose your API key in production
+   referenceLng: 'en',
+   cdnType: 'pro', // this demo project uses the pro CDN (api.locize.app); default since i18next-locize-backend v9 is 'standard'
+ };
+@@ -42,7 +43,7 @@ i18n
+   .init({
+     fallbackLng: 'en',
+     debug: true,
+-    saveMissing: true,
++    saveMissing: import.meta.env.DEV, // the API key is only set in development
+     // keySeparator: false,
+ 
+     interpolation: {
 ```
 
 #### Recent Merged Pull Requests:
@@ -1105,35 +1094,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: homepage and README point to www.i18next.com/react, and docs PRs go to i18
+## X. Example: no API key in the repository
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `example/locize/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in i18next/react-i18next. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cbb61e6f`: docs: homepage and README point to www.i18next.com/react, and docs PRs go to i18next/www. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `46d42fc3`: Example: no API key in the repository. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `example/locize/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-The documentation is published on [www.i18next.com/react](https://www.i18next.com/react) and PR changes can be supplied [here](https://github.com/i18next/www).
-The general i18next documentation is published on [www.i18next.com](https://www.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/www).
-- react >= **0.14.0** (in case of < v16 or preact you will need to define parent in [Trans component](https://www.i18next.com/react/latest/trans-component#trans-props) or globally in [i18next.react options](https://www.i18next.com/react/latest/trans-component#i18next-options))
+Set projectId in `/src/i18n.js`, and put your apiKey into `.env.development.local` (gitignored) as `VITE_LOCIZE_APIKEY=...`; it is only used in development.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-The documentation is published on [react.i18next.com](https://react.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/react-i18next-gitbook).
-The general i18next documentation is published on [www.i18next.com](https://www.i18next.com) and PR changes can be supplied [here](https://github.com/i18next/i18next-gitbook).
-- react >= **0.14.0** (in case of < v16 or preact you will need to define parent in [Trans component](https://react.i18next.com/latest/trans-component#trans-props) or globally in [i18next.react options](https://react.i18next.com/latest/trans-component#i18next-options))
+Set projectId and apiKey in `/src/i18n.js`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cbb61e6f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `46d42fc3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

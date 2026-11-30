@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T07:35:11.776Z",
+  "last_updated": "2026-11-30T07:45:34.666Z",
   "total_records": 2998,
   "domains": {
     "A": {
@@ -8813,8 +8813,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "139ebfcafeb1526b62dadbfa9211bf791430a02304faa0b3567b1e4c5067dd2b",
-      "created_at": "2026-11-30T07:35:11.776Z"
+      "content_hash": "ade750b4be46c7761dcf9533a09f97f5671de7a8917aee6123227d2592b06559",
+      "created_at": "2026-11-30T07:45:34.666Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11021,8 +11021,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "f0b808a03af299e7dae96b1645474c1dd63ae4aee5c88d5a18a6ae7af4f19159",
-      "created_at": "2026-11-26T16:40:31.106Z"
+      "content_hash": "c2c28725f210991375dc90e791a57a4e5d5bfe44165404cc198f08ba5cac0f83",
+      "created_at": "2026-11-30T07:45:20.032Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -11090,8 +11090,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "2719c1a218f98456579cb98bd002e5a179ff774fe253f42ec55eab1b778befb2",
-      "created_at": "2026-11-26T16:40:49.916Z"
+      "content_hash": "c333d32ae313fad2fa8cb206952663aff9d303a10244b84ae0f72a09d3506e08",
+      "created_at": "2026-11-30T07:45:31.331Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -13694,8 +13694,8 @@
       "title": "Technical Construction Intelligence: i18next/react-i18next Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-technical-construction-intelligence-i18next-react-i18next-.md",
       "repository": "i18next/react-i18next",
-      "content_hash": "77bdac0905dc0c7b25768c2f78934f9881fa1ae59e2c53bb4e737e23bb2b5a68",
-      "created_at": "2026-11-24T13:47:22.421Z"
+      "content_hash": "5bae0e20bb3be6cf5178880a3c014f4681b6c11ab8b034e6be88cf30800bd634",
+      "created_at": "2026-11-30T07:45:27.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-core-invariants",
@@ -13816,8 +13816,8 @@
       "title": "Technical Construction Intelligence: i18next-react-i18next-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-i18next-react-i18next-learnings-technical-construction-intelligence-i18next-reac.md",
       "repository": "i18next-react-i18next-learnings",
-      "content_hash": "f1fd939782d1487b203a09360d5271242f96908c00c562a2491c0b51e8b2459f",
-      "created_at": "2026-11-24T13:48:11.269Z"
+      "content_hash": "579406f87660cb1981c15028adb0084c1e8553f56ea78574cb5f19d8ad9aa21c",
+      "created_at": "2026-11-30T07:45:33.070Z"
     },
     "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-siderolabs-talos-learnings-core-invariants",
