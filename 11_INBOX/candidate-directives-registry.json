@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T02:26:24.840Z",
+  "last_updated": "2026-11-30T02:35:24.713Z",
   "directives": [
     {
       "id": "CD-001",
@@ -33608,11 +33608,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-0C2S",
+      "id": "CD-OAZT",
       "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-0C2S-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OAZT-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -82392,6 +82392,37 @@
       "source_repo": "nucleoidai-nucleoid",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-96E170-draft-nuc-176-counting-quantifiers.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-O6IT",
+      "directive_title": "report actual Audio playback position",
+      "source_repo": "NervJS/taro",
+      "source_commit": "3532ac94",
+      "staged_file": "11_INBOX/candidate-directives/CD-O6IT-report-actual-audio-playback-position.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-OA38",
+      "directive_title": "h5): report actual Audio playback position",
+      "source_repo": "nervjs-taro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OA38-h5-report-actual-audio-playback-position.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-FF88F0",
+      "directive_title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-FF88F0-soft-deactivation-fix-interrupted-catch-.md",
       "staged_date": "2026-11-30"
     }
   ]

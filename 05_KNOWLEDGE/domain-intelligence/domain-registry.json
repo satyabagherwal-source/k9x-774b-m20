@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T02:26:25.146Z",
+  "last_updated": "2026-11-30T02:35:24.943Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -10821,8 +10821,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "20efe6b28bc51d1200c769dea58bf7326c33e1d16349abd2f6fe87e7ffe02b12",
-      "created_at": "2026-11-28T23:18:59.178Z"
+      "content_hash": "dc3799315863b82915474d72183ce4144334a35b55618e9dc541450aa7fd7c27",
+      "created_at": "2026-11-30T02:35:19.159Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -10908,8 +10908,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "8b6ca43ecfd481ac04cfd6c60cc06ad8a50a495d95d13d1e99c73cf3ce890945",
-      "created_at": "2026-11-28T23:19:11.088Z"
+      "content_hash": "09f0a6a0e2c4b0f9b4bf7272560c28f2a4bea950e637f0503c4be551cfb47242",
+      "created_at": "2026-11-30T02:35:23.773Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -27977,8 +27977,8 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-A-zulip-zulip-learnings-human-need-intelligence-zulip-zulip-learnings-core-invaria.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f5052a2cc0d686839b793ed7dec73d6fecf3cc13d2e8e1693e558b461009f96c",
-      "created_at": "2026-11-30T01:48:46.977Z"
+      "content_hash": "7de692ff9162381e713c1e7c977c38b589f558cfe4428318b41689440d7e4d87",
+      "created_at": "2026-11-30T02:35:24.943Z"
     },
     "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zama-ai-tfhe-rs-learnings-core-invariants",
@@ -30143,8 +30143,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "058889e9be96db69d2a5442637e88c3b6069996b1bf406c9555c60b51c0102c3",
-      "created_at": "2026-11-29T23:39:46.884Z"
+      "content_hash": "6a43dae329abbc2fbe0d0b98dc56603b3cc889cfca96c005193fd8d2a3ab3ac2",
+      "created_at": "2026-11-30T02:35:11.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -30152,8 +30152,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "84fcaa73c8104e0065d950f213b7f809d04cd7e06b19fe509494a33d6bc7d78e",
-      "created_at": "2026-11-29T23:40:06.389Z"
+      "content_hash": "1511d99add3660e20dde29341ad17306db3672c09b06fff706c25c3d43fb82e5",
+      "created_at": "2026-11-30T02:35:22.968Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",

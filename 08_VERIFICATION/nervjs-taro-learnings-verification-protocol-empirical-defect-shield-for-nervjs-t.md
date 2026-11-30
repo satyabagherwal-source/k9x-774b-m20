@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T23:19:10.764Z",
+  "timestamp": "2026-11-30T02:35:23.396Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nervjs-taro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nervjs-taro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T23:19:10.764Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T02:35:23.396Z`  
 > **Learning ID**: `LEARN-EVO-nervjs-taro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source**: github ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
-> **Source Version**: `af39ab07`  
+> **Source Version**: `3532ac94`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T23:18:57.547Z  
+> **Timestamp**: 2026-11-30T02:35:17.337Z  
 > **Learning ID**: `learn-github-nervjs-taro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T23:18:57.541Z  
+> **Harvest Timestamp**: 2026-11-30T02:35:17.333Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1245,99 +1245,59 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `033c823f` (2026-11-27)
-**Commit Message**: fix(alipay): 修复 Slider 属性别名错位导致 min/max/step 失效 (#19483) (#19484)
+### Incident Patch 1: `0519d036` (2026-11-29)
+**Commit Message**: fix(h5): report actual Audio playback position (#19708)
 
-* fix(alipay): 修复 Slider 属性别名错位导致 min/max/step 失效 (#19483)
+* fix(components): report elapsed audio playback time
 
-支付宝原生 slider 不支持 block-size / block-color，编译期 modifySlider
-已从模板属性表中删除这两个属性，但运行期未同步删除，导致运行期与编译期
-Slider 属性集不一致。getComponentsAlias 据此计算属性别名（p0/p1/...）时
-发生错位，min/max/step/value 等属性无法正确传递到原生组件。
+* test(components): provide audio event source in Stencil mock
 
-运行期同步删除 block-size / block-color，保证两端属性集一致。
-
-* test(alipay): update snapshots for Slider runtime property removal
-
-runtime.ts 运行期删除 Slider 的 block-size / block-color 后，编译产物
-随之变化，同步更新 mini-platform 与 tabbar 两个 spec 的 alipay 快照。
-
----------
-
-Co-authored-by: huangbo <[REDACTED_EMAIL]>
-
-**File**: `packages/taro-platform-alipay/src/runtime.ts` (modified, +14/-3)
+**File**: `packages/taro-components/__tests__/audio-progress.spec.tsx` (added, +21/-0)
 ```diff
-@@ -7,10 +7,21 @@ const { userAgent } = navigator
- Object.defineProperty(navigator, 'userAgent', {
-   configurable: true,
-   enumerable: true,
--  get () {
-+  get() {
-     return userAgent || (navigator as any).swuserAgent || ''
--  }
-+  },
- })
- 
- mergeReconciler(hostConfig)
--mergeInternalComponents(components)
-+const internalComponents = mergeInternalComponents(components)
+@@ -0,0 +1,21 @@
++import { h } from '@stencil/core'
++import { newSpecPage } from '@stencil/core/testing'
 +
-+// 支付宝原生 slider 不支持 block-size / block-color（改用 handle-size / handle-color）。
-+// 编译期 program.ts 的 modifySlider 已经从模板属性表里删除了这两个属性，
-+// 运行期这里必须同步删除，否则运行时与编译期的 Slider 属性集不一致，
-+// 会导致 getComponentsAlias 计算出的属性别名（p0/p1/...）错位，
-+// 进而导致 min/max/step/value 等属性无法正确传递到原生组件。
-+const slider = internalComponents.Slider
-+if (slider) {
-+  delete slider['block-size']
-+  delete slider['block-color']
-+}
++import { Audio } from '../src/components/audio/audio'
++
++it('reports elapsed playback time separately from duration', async () => {
++  const page = await newSpecPage({
++    components: [Audio],
++    template: () => <taro-audio-core />,
++  })
++  const audio = page.root!.querySelector('audio')!
++  Object.defineProperty(audio, 'duration', { configurable: true, value: 120 })
++  audio.currentTime = 12
++  const listener = jest.fn()
++  page.root!.addEventListener('timeupdate', listener)
++  const event = new Event('timeupdate')
++  Object.defineProperty(event, 'srcElement', { value: audio })
++  audio.dispatchEvent(event)
++
++  expect(listener.mock.calls[0][0].detail).toEqual({ currentTime: 12, duration: 120 })
++})
 ```
 
-**File**: `tests/__tests__/__snapshots__/mini-platform.spec.ts.snap` (modified, +6/-1)
+**File**: `packages/taro-components/src/components/audio/audio.tsx` (modified, +1/-1)
 ```diff
-@@ -785,7 +785,12 @@ require("./runtime");
-             }
-         });
-         mergeReconciler(hostConfig);
--        mergeInternalComponents(components);
-+        const runtime_internalComponents = mergeInternalComponents(components);
-+        const slider = runtime_internalComponents.Slider;
-+        if (slider) {
-+            delete slider["block-size"];
-+            delete slider["block-color"];
-+        }
-         var taro_runtime = __webpack_require__("../../mocks/taro-runtime.ts");
-         function setReconciler() {}
-         function connectReactPage() {}
-```
-
-**File**: `tests/__tests__/__snapshots__/tabbar.spec.ts.snap` (modified, +6/-1)
-```diff
-@@ -2724,7 +2724,12 @@ require("./runtime");
-             }
-         });
-         mergeReconciler(hostConfig);
--        mergeInternalComponents(components);
-+        const runtime_internalComponents = mergeInternalComponents(components);
-+        const slider = runtime_internalComponents.Slider;
-+        if (slider) {
-+            delete slider["block-size"];
-+            delete slider["block-color"];
-+        }
-         var taro_runtime = __webpack_require__("../../mocks/taro-runtime.ts");
-         function setReconciler() {}
-         function connectReactPage() {}
+@@ -39,7 +39,7 @@ export class Audio implements ComponentInterface {
+     this.audio.addEventListener('timeupdate', (e: TaroEvent<HTMLAudioElement>) => {
+       this.onTimeUpdate.emit({
+         duration: e.srcElement!.duration,
+-        currentTime: e.srcElement!.duration
++        currentTime: e.srcElement!.currentTime
+       })
+     })
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #19708** (2026-11-29): fix(h5): report actual Audio playback position (@Jarvis636431)
 - **PR #19696** (2026-11-28): refactor(runner): extract shared bundler layer into @tarojs/runner-utils (@Amour1688)
 - **PR #19695** (2026-11-26): refactor(runner-utils): extract shared bundler utilities from webpack5-runner (@Amour1688)
+- **PR #19691** (2026-11-29): feat(h5): support hideHomeButton on H5 (@officialasishkumar)
 - **PR #19687** (2026-11-23): fix(react): skip the splice in AppWrapper.unmount when the page is not found (@farisbasha)
 - **PR #19685** (2026-11-24): feat(types): TabBarItem 支持 name_locale 多语言配置 (@dhananjay6561)
-- **PR #19684** (2026-11-23): fix(deps): 升级 webpack 至 5.104.1 修复安全漏洞 (@dhananjay6561)
-- **PR #19683** (2026-11-23): fix(cli): 修复 Vue3 + Vite 模板 npm install 依赖冲突 (@dhananjay6561)
 
 ---
 
@@ -1357,46 +1317,51 @@ Co-authored-by: huangbo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. alipay): 修复 Slider 属性别名错位导致 min/max/step 失效
+## X. h5): report actual Audio playback position
 
 **RULE**:
-When implementing operations in `packages/taro-platform-alipay/src/runtime.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-components/__tests__/audio-progress.spec.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `033c823f`: alipay): 修复 Slider 属性别名错位导致 min/max/step 失效. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0519d036`: h5): report actual Audio playback position. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-platform-alipay/src/runtime.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-components/__tests__/audio-progress.spec.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-  get() {
-  },
-const internalComponents = mergeInternalComponents(components)
+import { h } from '@stencil/core'
+import { newSpecPage } from '@stencil/core/testing'
 
-// 支付宝原生 slider 不支持 block-size / block-color（改用 handle-size / handle-color）。
-// 编译期 program.ts 的 modifySlider 已经从模板属性表里删除了这两个属性，
-// 运行期这里必须同步删除，否则运行时与编译期的 Slider 属性集不一致，
-// 会导致 getComponentsAlias 计算出的属性别名（p0/p1/...）错位，
-// 进而导致 min/max/step/value 等属性无法正确传递到原生组件。
-const slider = internalComponents.Slider
-if (slider) {
-  delete slider['block-size']
-  delete slider['block-color']
-}
+import { Audio } from '../src/components/audio/audio'
+
+it('reports elapsed playback time separately from duration', async () => {
+  const page = await newSpecPage({
+    components: [Audio],
+    template: () => <taro-audio-core />,
+  })
+  const audio = page.root!.querySelector('audio')!
+  Object.defineProperty(audio, 'duration', { configurable: true, value: 120 })
+  audio.currentTime = 12
+  const listener = jest.fn()
+  page.root!.addEventListener('timeupdate', listener)
+  const event = new Event('timeupdate')
+  Object.defineProperty(event, 'srcElement', { value: audio })
+  audio.dispatchEvent(event)
+
+  expect(listener.mock.calls[0][0].detail).toEqual({ currentTime: 12, duration: 120 })
+})
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-  get () {
-  }
-mergeInternalComponents(components)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `033c823f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0519d036` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

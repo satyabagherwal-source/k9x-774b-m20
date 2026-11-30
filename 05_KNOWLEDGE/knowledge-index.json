@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T02:26:25.430Z",
+  "last_updated": "2026-11-30T02:35:25.158Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27745,
+  "total_items": 27748,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "434534df00037e212303c723c3d917145aba5d87499a6c3b10a438a05986a3e3",
+      "content_hash": "ebcb8824306615c09985ef5c61eae3e6c7b83150c502b66ccb5b8db7bdcd4661",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:48:47.188Z"
+      "persisted_at": "2026-11-30T02:35:25.158Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -213388,8 +213388,8 @@
       "slug": "nervjs-taro",
       "platform": "github",
       "source_url": "https://github.com/NervJS/taro",
-      "source_version": "af39ab07",
-      "content_hash": "4d74b71cc87fecffadb090801be37be7cde428d0215c58efc6214895f467df21",
+      "source_version": "3532ac94",
+      "content_hash": "e22f9262530d084a4fc0fab1cfffbc888f131b050c53fbeee27c58525081fa77",
       "dossier_path": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nervjs-taro-learnings.md",
       "promoted_rules": [
@@ -213422,6 +213422,11 @@
           "number": 11170,
           "title": "修复 Slider 属性别名错位导致 min/max/step 失效",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11317,
+          "title": "report actual Audio playback position",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213429,7 +213434,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T23:18:58.496Z",
+      "verified_at": "2026-11-30T02:35:18.379Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213471,10 +213476,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "repository": "NervJS/taro",
-      "source_version": "af39ab07",
-      "content_hash": "20efe6b28bc51d1200c769dea58bf7326c33e1d16349abd2f6fe87e7ffe02b12",
+      "source_version": "3532ac94",
+      "content_hash": "dc3799315863b82915474d72183ce4144334a35b55618e9dc541450aa7fd7c27",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:18:59.178Z"
+      "persisted_at": "2026-11-30T02:35:19.159Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro",
@@ -213483,10 +213488,10 @@
       "relative_path": "08_VERIFICATION/nervjs-taro-verification-protocol-empirical-defect-shield-for-nervjs-taro.md",
       "title": "Verification Protocol: Empirical Defect Shield for NervJS/taro",
       "repository": "NervJS/taro",
-      "source_version": "af39ab07",
-      "content_hash": "fca335f7f79319deda49838c4ded339c8925dc47a231661388cbcb86069d0f11",
+      "source_version": "3532ac94",
+      "content_hash": "2e2f207333aa293ab4be90547863964847e2be8a8466f70f912007a3cc4b39ab",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:18:59.363Z"
+      "persisted_at": "2026-11-30T02:35:19.377Z"
     },
     "learn-github-rook-rook": {
       "learning_id": "learn-github-rook-rook",
@@ -214011,9 +214016,9 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "8b6ca43ecfd481ac04cfd6c60cc06ad8a50a495d95d13d1e99c73cf3ce890945",
+      "content_hash": "09f0a6a0e2c4b0f9b4bf7272560c28f2a4bea950e637f0503c4be551cfb47242",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T23:19:11.088Z"
+      "persisted_at": "2026-11-30T02:35:23.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nervjs-taro-learnings",
@@ -214023,9 +214028,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nervjs-taro-learnings",
       "repository": "nervjs-taro-learnings",
       "source_version": "HEAD",
-      "content_hash": "6882e57247316181c1661dde1eda2ca4577aa04e768ceecffa7d793193a2e8c5",
+      "content_hash": "25ccbd501971b34ad92d326ae370ec82b7948da3776bc59f511bf8cdebcc27a7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T23:19:11.297Z"
+      "persisted_at": "2026-11-30T02:35:23.990Z"
     },
     "learn-github-krishhgg-insomnia": {
       "learning_id": "learn-github-krishhgg-insomnia",
@@ -279436,9 +279441,9 @@
       "title": "Human & Need Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5052a2cc0d686839b793ed7dec73d6fecf3cc13d2e8e1693e558b461009f96c",
+      "content_hash": "7de692ff9162381e713c1e7c977c38b589f558cfe4428318b41689440d7e4d87",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T01:48:46.977Z"
+      "persisted_at": "2026-11-30T02:35:24.943Z"
     },
     "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it": {
       "item_id": "candidate_directive-mito2-wait-for-a-stopped-region-s-checkpoint-before-reopening-it",
@@ -288392,7 +288397,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "3abe1746f0e0cfe5f77bde83260e417beeed0f903aa80f5570fc3502137f7afc",
+      "content_hash": "57f401b8dbca0a864b617180d53e597545704103df4a81ae67023bdb39e681d5",
       "dossier_path": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md",
       "promoted_rules": [],
@@ -288401,7 +288406,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T23:39:46.345Z",
+      "verified_at": "2026-11-30T02:35:10.849Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288418,9 +288423,9 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
       "source_version": "hf-meta-llama-llama-3.1-8b-instruct",
-      "content_hash": "058889e9be96db69d2a5442637e88c3b6069996b1bf406c9555c60b51c0102c3",
+      "content_hash": "6a43dae329abbc2fbe0d0b98dc56603b3cc889cfca96c005193fd8d2a3ab3ac2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:39:46.884Z"
+      "persisted_at": "2026-11-30T02:35:11.409Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -288430,9 +288435,9 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
       "source_version": "HEAD",
-      "content_hash": "84fcaa73c8104e0065d950f213b7f809d04cd7e06b19fe509494a33d6bc7d78e",
+      "content_hash": "1511d99add3660e20dde29341ad17306db3672c09b06fff706c25c3d43fb82e5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-29T23:40:06.389Z"
+      "persisted_at": "2026-11-30T02:35:22.968Z"
     },
     "learn-huggingface-xingchen-agi-teleocr": {
       "learning_id": "learn-huggingface-xingchen-agi-teleocr",
@@ -376951,13 +376956,13 @@
       "item_id": "candidate_directive-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-0C2S-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-OAZT-soft_deactivation-fix-interrupted-catch-ups-losing-their-progress.md",
       "title": "soft_deactivation: Fix interrupted catch-ups losing their progress.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "87fe86aaef2fba58056db81f6948c3b1626233328701a2715908a54e8149db0d",
+      "content_hash": "e2b186d057ae7a1ad7ebf4e70ef0cf2250c00c1ac7901e325f6a4c3fb496f0c8",
       "domain_letter": "A",
-      "persisted_at": "2026-11-30T01:48:46.757Z"
+      "persisted_at": "2026-11-30T02:35:24.713Z"
     },
     "rule-11178": {
       "learning_id": "rule-11178",
@@ -382010,6 +382015,44 @@
       "content_hash": "643d268d5259fd0bc1e4ccc5f517ce6524734d55d742362b09dae91f68e66c03",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T02:26:23.062Z"
+    },
+    "rule-11317": {
+      "learning_id": "rule-11317",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11317,
+      "title": "report actual Audio playback position",
+      "source_url": "https://github.com/NervJS/taro",
+      "source_version": "3532ac94",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T02:35:18.379Z"
+    },
+    "candidate_directive-report-actual-audio-playback-position": {
+      "item_id": "candidate_directive-report-actual-audio-playback-position",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O6IT-report-actual-audio-playback-position.md",
+      "title": "report actual Audio playback position",
+      "repository": "NervJS/taro",
+      "source_version": "3532ac94",
+      "content_hash": "9961550c53066f7b48c5e27c56c180964445740ff81ae482a073e3112e7a69b0",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T02:35:18.918Z"
+    },
+    "candidate_directive-h5-report-actual-audio-playback-position": {
+      "item_id": "candidate_directive-h5-report-actual-audio-playback-position",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OA38-h5-report-actual-audio-playback-position.md",
+      "title": "h5): report actual Audio playback position",
+      "repository": "nervjs-taro-learnings",
+      "source_version": "HEAD",
+      "content_hash": "03a62af006712e377aa2a5813cd83855d56278c76a5592b0feea7188b2b9184c",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T02:35:23.541Z"
     }
   },
   "ai-builder-brain": {

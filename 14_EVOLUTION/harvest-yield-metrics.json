@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T02:26:17.653Z",
-  "total_cycles_completed": 13743,
-  "total_learnings_persisted": 13743,
-  "total_rules_promoted": 12259,
+  "last_updated": "2026-11-30T02:35:18.665Z",
+  "total_cycles_completed": 13745,
+  "total_learnings_persisted": 13745,
+  "total_rules_promoted": 12260,
   "history": [
-    {
-      "timestamp": "2026-11-29T06:50:21.061Z",
-      "repository": "Ataraxy-Labs/sem",
-      "learningId": "learn-github-ataraxy-labs-sem",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-29T06:59:10.001Z",
-      "repository": "ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-Coder-GGUF",
-      "learningId": "learn-huggingface-ista-daslab-deepseek-v4-1-flash-1017-gsq-rco-coder-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-29T07:08:55.435Z",
       "repository": "PrunaAI/P-Image-OSS-Comfy",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-11-30T02:26:17.653Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T02:35:11.158Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T02:35:18.665Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

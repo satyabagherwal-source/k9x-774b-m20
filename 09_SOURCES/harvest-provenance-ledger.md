@@ -14532,3 +14532,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-11-30T02:25:59.686Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `cec85ac2` | Multi-dimensional audit evidence | 2026-11-30T02:26:08.147Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `4bae172e` | Multi-dimensional audit evidence | 2026-11-30T02:26:17.647Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T02:35:11.152Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `3532ac94` | Multi-dimensional audit evidence | 2026-11-30T02:35:18.660Z |
