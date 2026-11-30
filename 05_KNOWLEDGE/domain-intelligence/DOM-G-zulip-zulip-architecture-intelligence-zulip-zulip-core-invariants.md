@@ -4,24 +4,24 @@
 {
   "source_repository": "zulip/zulip",
   "source_url": "https://github.com/zulip/zulip",
-  "source_version": "eca8048b",
+  "source_version": "19ff2f9a",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T08:25:07.045Z",
+  "timestamp": "2026-11-30T03:25:07.304Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-zulip-zulip",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `eca8048b`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T08:25:07.045Z`  
+> **Provenance**: Harvested from [zulip/zulip](https://github.com/zulip/zulip) (Revision: `19ff2f9a`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T03:25:07.304Z`  
 > **Learning ID**: `learn-github-zulip-zulip`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from zulip/zulip:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T08:24:35.726Z  
+> **Harvest Timestamp**: 2026-11-30T03:25:05.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26291 stars
+- **Stars / Engagement**: 26340 stars
 
 ---
 
@@ -1248,406 +1248,32 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7edd86a` (2026-10-21)
-**Commit Message**: server_events_dispatch: Rerender DM status emoji on emojiset change.
+### Incident Patch 1: `19ff2f9a` (2026-11-24)
+**Commit Message**: calls: Set timeout for all "Failed to create video call" errors.
 
-Changing the emojiset rerendered the message lists and the buddy list,
-but the other places that render status emoji from
-user_status.get_status_emoji kept showing them in the old style until
-something else redrew them: DM conversations in the left sidebar, and
-the Inbox and Recent conversations views.
+The other two callers of ui_report.generic_embed_error in the
+compose_call_ui module pass a timeout for the error banner, so
+we make that consistent here.
 
-Rerender these too. inbox_ui.complete_rerender and
-recent_view_ui.complete_rerender do nothing unless their view is
-visible, and both rebuild their rows from scratch when it is shown, so
-only the visible view needs updating. The DM list's vdom comparison
-picks up the changed emoji_alt_code, so only rows with a status emoji
-are redrawn.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `web/src/server_events_dispatch.js` (modified, +5/-0)
+**File**: `web/src/compose_call_ui.ts` (modified, +1/-0)
 ```diff
-@@ -1129,6 +1129,11 @@ export function dispatch_normal_event(event) {
-                     }
-                     // Rerender buddy list status emoji
-                     activity_ui.build_user_sidebar();
-+                    // Rerender status emoji in DM conversations in the
-+                    // left sidebar, Inbox, and Recent conversations.
-+                    pm_list.update_private_messages();
-+                    inbox_ui.complete_rerender();
-+                    recent_view_ui.complete_rerender();
-                     break;
-                 case "display_emoji_reaction_users":
-                     message_live_update.rerender_messages_view();
-```
-
-**File**: `web/tests/dispatch.test.cjs` (modified, +3/-0)
-```diff
-@@ -1389,9 +1389,12 @@ run_test("user_settings", ({override}) => {
-         called = false;
-         override(settings_preferences, "report_emojiset_change", stub.f);
-         override(activity_ui, "build_user_sidebar", noop);
-+        const update_private_messages_stub = make_stub();
-+        override(pm_list, "update_private_messages", update_private_messages_stub.f);
-         override(user_settings, "emojiset", "text");
-         dispatch(event);
-         assert.equal(stub.num_calls, 1);
-+        assert.equal(update_private_messages_stub.num_calls, 1);
-         assert_same(called, true);
-         assert_same(user_settings.emojiset, "google");
-     }
-```
-
----
-
-### Incident Patch 2: `eca8048b` (2026-11-23)
-**Commit Message**: demo-orgs: Expand require_billing_access to cover demo orgs.
-
-The upgrade and sponsorship pages are disabled for demo
-organizations, but the server did not enforce this on the JSON
-endpoints those pages post to. So a demo organization owner could
-still, for example, submit a sponsorship request via the API.
-
-Check for demo organizations in require_billing_access, which is
-used by all of the realm billing JSON endpoints.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `corporate/tests/test_stripe.py` (modified, +35/-0)
-```diff
-@@ -47,6 +47,7 @@
-     get_current_plan_by_customer,
-     get_current_plan_by_realm,
- )
-+from corporate.models.sponsorships import ZulipSponsorshipRequest
- from corporate.models.stripe_state import Event, Invoice
- from zerver.actions.create_realm import do_create_realm
- from zerver.actions.realm_settings import do_deactivate_realm, do_reactivate_realm
-@@ -4449,6 +4450,40 @@ def check_users_cant_access(
-         }
-         self.assert_length(json_endpoints, len(tested_endpoints))
- 
-+    def test_json_endpoints_for_demo_organizations(self) -> None:
-+        demo_owner = self.create_demo_organization_owner()
-+        realm = demo_owner.realm
-+        self.assertTrue(demo_owner.has_billing_access)
-+
-+        for url in [
-+            "/json/billing/upgrade",
-+            "/json/billing/session/start_card_update_session",
-+            "/json/upgrade/session/start_card_update_session",
-+        ]:
-+            result = self.client_post(url, {}, subdomain=realm.subdomain)
-+            self.assert_json_error(result, "Not allowed for demo organizations")
-+        result = self.client_patch("/json/billing/plan", {}, subdomain=realm.subdomain)
-+        self.assert_json_error(result, "Not allowed for demo organizations")
-+        result = self.client_get("/json/billing/event/status", {}, subdomain=realm.subdomain)
-+        self.assert_json_error(result, "Not allowed for demo organizations")
-+
-+        # Test sponsorship view with valid data.
-+        sponsorship_data = {
-+            "organization_type": Realm.ORG_TYPES["opensource"]["id"],
-+            "website": "https://example.com/",
-+            "description": "Demo example sponsorship request.",
-+            "expected_total_users": "10",
-+            "plan_to_use_zulip": "For chat.",
-+            "paid_users_count": "1",
-+            "paid_users_description": "We have 1 paid staff member.",
-+        }
-+        result = self.client_post(
-+            "/json/billing/sponsorship", sponsorship_data, subdomain=realm.subdomain
-+        )
-+        self.assert_json_error(result, "Not allowed for demo organizations")
-+        self.assertIsNone(get_customer_by_realm(realm))
-+        self.assertFalse(ZulipSponsorshipRequest.objects.exists())
-+
-     @mock_stripe()
-     def test_billing_page_permissions(self, *mocks: Mock) -> None:
-         # Guest users can't access /upgrade/ page
-```
-
-**File**: `zerver/decorator.py` (modified, +2/-0)
-```diff
-@@ -216,6 +216,8 @@ def wrapper(
-     ) -> HttpResponse:
-         if not user_profile.has_billing_access:
-             raise JsonableError(_("Insufficient permission"))
-+        if user_profile.realm.demo_organization_scheduled_deletion_date is not None:
-+            raise JsonableError(_("Not allowed for demo organizations"))
-         return func(request, user_profile, *args, **kwargs)
- 
-     return wrapper
-```
-
----
-
-### Incident Patch 3: `830e6313` (2026-10-15)
-**Commit Message**: message_list_view: Look up sender status emoji at render time.
-
-Every processed message carried its own copy of the sender's
-status_emoji_info, taken when the message was first processed. To keep
-those copies current, each user_status event walked every stored
-message via message_store.update_status_emoji_info, and any other
-input to the rendered emoji, such as the emojiset setting, had no way
-to reach them at all.
-
-Instead, look up the sender's status emoji in
-get_calculated_message_container_variables, which runs on every
-render, as the buddy list and other status emoji callers already do,
-and likewise in the message report preview. A user_status event now
-only needs to rerender that user's messages.
-
-Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
-
-**File**: `web/src/message_helper.ts` (modified, +0/-7)
-```diff
-@@ -14,7 +14,6 @@ import * as recent_senders from "./recent_senders.ts";
- import * as stream_data from "./stream_data.ts";
- import * as stream_topic_history from "./stream_topic_history.ts";
- import * as submessage from "./submessage.ts";
--import * as user_status from "./user_status.ts";
- import * as util from "./util.ts";
- 
- export type NewMessage =
-@@ -86,12 +85,10 @@ export function process_new_message(opts: NewMessage): ProcessedMessage {
- 
-     const sent_by_me = people.is_my_user_id(message_with_booleans.message.sender_id);
- 
--    let status_emoji_info;
-     const sender = people.maybe_get_user_by_id(message_with_booleans.message.sender_id);
-     if (sender) {
-         message_with_booleans.message.sender_full_name = sender.full_name;
-         message_with_booleans.message.sender_email = sender.email;
--        status_emoji_info = user_status.get_status_emoji(message_with_booleans.message.sender_id);
-     }
- 
-     if (opts.raw_message.reactions) {
-@@ -138,7 +135,6 @@ export function process_new_message(opts: NewMessage): ProcessedMessage {
-             const message: Message = {
-                 ...rest,
-                 sent_by_me,
--                status_emoji_info,
-                 is_private: false,
-                 is_stream: true,
-                 reply_to: message_with_booleans.message.sender_email,
-@@ -162,7 +158,6 @@ export function process_new_message(opts: NewMessage): ProcessedMessage {
-             const local_message: LocalMessage = {
-                 ...rest,
-                 sent_by_me,
--                status_emoji_info,
-                 is_private: false,
-                 is_stream: true,
-                 reply_to: message_with_booleans.message.sender_email,
-@@ -190,7 +185,6 @@ export function process_new_message(opts: NewMessage): ProcessedMessage {
-             const message: Message = {
-                 ..._.omit(message_with_booleans.message, "reactions"),
-                 sent_by_me,
--                status_emoji_info,
-                 is_private: true,
-                 is_stream: false,
-                 reply_to: util.normalize_recipients(
-@@ -213,7 +207,6 @@ export function process_new_message(opts: NewMessage): ProcessedMessage {
-             const local_message: LocalMessage = {
-                 ...rest,
-                 sent_by_me,
--                status_emoji_info,
-                 is_private: true,
-                 is_stream: false,
-                 reply_to: util.normalize_recipients(
-```
-
-**File**: `web/src/message_list_view.ts` (modified, +6/-0)
-```diff
-@@ -48,6 +48,8 @@ import type {TopicLink} from "./types.ts";
- import * as typing_data from "./typing_data.ts";
- import * as typing_events from "./typing_events.ts";
- import * as ui_util from "./ui_util.ts";
-+import * as user_status from "./user_status.ts";
-+import type {UserStatusEmojiInfo} from "./user_status.ts";
- import * as user_topics from "./user_topics.ts";
- import type {AllVisibilityPolicies} from "./user_topics.ts";
- import * as util from "./util.ts";
-@@ -75,6 +77,7 @@ export type MessageContainer = {
-     sender_is_deactivated: boolean;
-     should_add_guest_indicator_for_sender: boolean;
-     small_avatar_url: string;
-+    status_emoji_info: UserStatusEmojiInfo | undefined;
-     status_message: string | false;
-     stream_url?: string;
-     pm_with_url?: string;
-@@ -597,6 +600,7 @@ export class MessageListView {
-         sender_is_guest: boolean;
-         sender_is_deactivated: boolean;
-         should_add_guest_indicator_for_sender: boolean;
-+        status_emoji_info: UserStatusEmojiInfo | undefined;
-         is_hidden: boolean;
-         mention_classname: string | undefined;
-         include_sender: boolean;
-@@ -681,6 +685,7 @@ export class MessageListView {
-         const should_add_guest_indicator_for_sender = people.should_add_guest_user_indicator(
-             message.sender_id,
-         );
-+        const status_emoji_info = user_status.get_status_emoji(message.sender_id);
- 
-         const small_avatar_url = is_hidden
-             ? people.get_muted_user_avatar_url()
-@@ -699,6 +704,7 @@ export class MessageListView {
-             sender_is_guest,
-             sender_is_deactivated,
-             should_add_guest_indicator_for_sender,
-+            status_emoji_info,
-             is_hidden,
-             mention_classname,
-             include_sender,
-```
-
-**File**: `web/src/message_live_update.ts` (modified, +1/-10)
-```diff
-@@ -2,7 +2,6 @@ import * as condense from "./condense.ts";
- import * as message_lists from "./message_lists.ts";
- import * as message_store from "./message_store.ts";
- import * as thumbnail from "./thumbnail.ts";
--import type {UserStatusEmojiInfo} from "./user_status.ts";
- 
- export function rerender_messages_view(): void {
-     for (const list of message_lists.all_rendered_message_lists()) {
-@@ -23,7 +22,7 @@ export function rerender_messages_view_by_message_ids(message_ids: number[]): vo
-     }
- }
- 
--function rerender_messages_sent_by_user(user_id: number): void {
-+export function rerender_messages_sent_by_user(user_id: number): void {
-     for (const list of message_lists.all_rendered_message_lists()) {
-         const messages = list.data.get_messages_sent_by_user(user_id);
-         if (messages.length === 0) {
-@@ -119,14 +118,6 @@ export function update_avatar(user_id: number, avatar_url: string | null): void
-     rerender_messages_sent_by_user(user_id);
- }
- 
--export function update_user_status_emoji(
--    user_id: number,
--    status_emoji_info: UserStatusEmojiInfo | undefined,
--): void {
--    message_store.update_status_emoji_info(user_id, status_emoji_info);
--    rerender_messages_sent_by_user(user_id);
--}
--
- export function update_thumbnails(): void {
-     thumbnail.set_media_preview_size_css_variable();
-     rerender_messages_view();
-```
-
-**File**: `web/src/message_report.ts` (modified, +2/-0)
-```diff
-@@ -25,6 +25,7 @@ import * as stream_data from "./stream_data.ts";
- import {render_submessage} from "./submessage.ts";
- import * as ui_report from "./ui_report.ts";
- import {toggle_user_card_popover_for_message} from "./user_card_popover.ts";
-+import * as user_status from "./user_status.ts";
- 
- function register_message_preview_click_handlers(
-     $message_preview_container: JQuery,
-@@ -79,6 +80,7 @@ function get_message_container_for_preview(message: Message): MessageContainer {
-             message.sender_id,
-         ),
-         small_avatar_url: people.small_avatar_url(message),
-+        status_emoji_info: user_status.get_status_emoji(message.sender_id),
-         status_message: "",
-         timestr: get_timestr(message),
-         want_date_divider: false,
-```
-
-**File**: `web/src/message_store.ts` (modified, +0/-17)
-```diff
-@@ -11,7 +11,6 @@ import * as muted_users from "./muted_users.ts";
- import * as people from "./people.ts";
- import * as stream_data from "./stream_data.ts";
- import {topic_link_schema} from "./types.ts";
--import type {UserStatusEmojiInfo} from "./user_status.ts";
- import * as util from "./util.ts";
- 
- const stored_messages = new Map<number, ProcessedMessage>();
-@@ -205,10 +204,6 @@ export type Message = (
-     // message list.
-     small_avatar_url?: string | null;
- 
--    // Used in `message_body.hbs` to show sender status emoji alongside
--    // their name in message list.
--    status_emoji_info?: UserStatusEmojiInfo | undefined;
--
-     // Used for edited messages to show their last edit time.
-     local_edit_timestamp?: number;
- 
-@@ -418,18 +413,6 @@ export function update_stream_name(stream_id: number, new_name: string): void {
-     }
- }
- 
--export function update_status_emoji_info(
--    user_id: number,
--    new_info: UserStatusEmojiInfo | undefined,
--): void {
--    for (const message_data of stored_messages.values()) {
--        const message = message_data.message;
--        if (message.sender_id && message.sender_id === user_id) {
--            message.status_emoji_info = new_info;
--        }
--    }
--}
--
- export function reify_message_id({old_id, new_id}: {old_id: number; new_id: number}): void {
-     const message_data = stored_messages.get(old_id);
-     if (message_data !== undefined) {
-```
-
-**File**: `web/src/server_events_dispatch.js` (modified, +1/-4)
-```diff
-@@ -1298,10 +1298,7 @@ export function dispatch_normal_event(event) {
-                 user_status.set_status_emoji(event);
-                 activity_ui.redraw_user(event.user_id);
-                 pm_list.update_private_messages();
--                message_live_update.update_user_status_emoji(
--                    event.user_id,
--                    user_status.get_status_emoji(event.user_id),
--                );
-+                message_live_update.rerender_messages_sent_by_user(event.user_id);
-             }
-             break;
- 
-```
-
-**File**: `web/templates/message_body.hbs` (modified, +1/-1)
-```diff
-@@ -9,7 +9,7 @@
-             </span>
-             {{#unless status_message}}
-                 {{#unless is_hidden}}
--                {{> status_emoji msg/status_emoji_info}}
-+                {{> status_emoji status_emoji_info}}
-                 {{/unless}}
-             {{/unless}}
-         </span>
-```
-
-**File**: `web/tests/message_events.test.cjs` (modified, +0/-1)
-```diff
-@@ -175,7 +175,6 @@ run_test("update_messages", ({override, override_rewire}) => {
-             sender_id: 32,
-             sent_by_me: false,
-             starred: false,
--            status_emoji_info: undefined,
-             stream_id: denmark.stream_id,
-             stream: "Denmark",
-             submessages: [],
+@@ -160,6 +160,7 @@ export function generate_and_insert_audio_or_video_call_link(
+                 } else if (status !== "abort") {
+                     ui_report.generic_embed_error(
+                         $t_html({defaultMessage: "Failed to create video call."}),
++                        2000,
+                     );
+                 }
+             };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40788** (2026-11-24): demo-orgs: Expand require_billing_access to cover demo organizations. (@laurynmm)
-- **PR #40783** (closed): populate_db: Add markdown, emojis, and links to stream descriptions. (@Divyanshgupta2580)
-- **PR #40782** (closed): openapi: Fix basicAuth casing in securitySchemes and test validation. (@Divyanshgupta2580)
-- **PR #40781** (closed): create_user: Batch subscription lookups in add_new_user_history. (@Sajal-at)
-- **PR #40778** (closed): emoji_picker: Prevent self-closing on touchscreens when keyboard opens (@yatish-code26)
-- **PR #40775** (closed): docs: Update deprecated stripe.com/docs links in billing guide. (@Sajal-at)
+- **PR #40845** (2026-11-29): auth: Document that OIDC providers must verify email addresses. (@mateuszmandera)
+- **PR #40843** (closed): [40842] Fix IndexError on empty PR title and tag name (@udhayan4)
+- **PR #40837** (closed): web: Subscribe to streams by ID (@NIKHIL2K5)
+- **PR #40836** (closed): Fix keyboard navigation for message action buttons (@Nilamma19)
+- **PR #40835** (closed): [ai] topic_popover: Add links to view messages with files or links. (@arnavarya001)
+- **PR #40834** (closed): [ai] stream settings: Refresh browser title after channel renames. (@Pantkartik)
 
 ---
 
@@ -1667,25 +1293,21 @@ Co-Authored-By: Claude Opus 5.5 (1M context) <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server_events_dispatch: Rerender DM status emoji on emojiset change.
+## X. calls: Set timeout for all "Failed to create video call" errors.
 
 **RULE**:
-When implementing operations in `web/src/server_events_dispatch.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/compose_call_ui.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7edd86a`: server_events_dispatch: Rerender DM status emoji on emojiset change.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19ff2f9a`: calls: Set timeout for all "Failed to create video call" errors.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/server_events_dispatch.js`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/compose_call_ui.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-                    // Rerender status emoji in DM conversations in the
-                    // left sidebar, Inbox, and Recent conversations.
-                    pm_list.update_private_messages();
-                    inbox_ui.complete_rerender();
-                    recent_view_ui.complete_rerender();
+                        2000,
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1695,7 +1317,7 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7edd86a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19ff2f9a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

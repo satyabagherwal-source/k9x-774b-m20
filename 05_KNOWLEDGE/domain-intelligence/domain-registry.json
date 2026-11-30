@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T03:10:10.313Z",
+  "last_updated": "2026-11-30T03:25:21.544Z",
   "total_records": 2990,
   "domains": {
     "A": {
@@ -8805,8 +8805,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "f1db195527326cb392b2dd42dd17f83f5641ff3c94cecaf714a45febe4eaae5d",
-      "created_at": "2026-11-26T16:49:27.343Z"
+      "content_hash": "50c531af0e47c8e01cac24fdba3cf53dea2502ff0e3391debcb994f45a21a0fb",
+      "created_at": "2026-11-30T03:25:19.867Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11031,8 +11031,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "0acde11750941dc3c1a4426e3c81f6b86b4fbdc36fb247306ef1b30eb98663e3",
-      "created_at": "2026-11-29T06:41:40.637Z"
+      "content_hash": "9629e23d9f2d420165a67e47daa96d71b8185b8434c555e523b37126318d292a",
+      "created_at": "2026-11-30T03:25:14.854Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -11292,8 +11292,8 @@
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "repository": "zulip/zulip",
-      "content_hash": "691fbd5bb74b2f93772ebfe53e5307018c17a4f0c404091f2624557c2d2d1bb4",
-      "created_at": "2026-11-24T08:25:07.196Z"
+      "content_hash": "621bb489ae7e5ed2b814b153ffb9a1a9a42a77f5e1822554d1763ba04ef82814",
+      "created_at": "2026-11-30T03:25:07.638Z"
     },
     "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-opentofu-opentofu-core-invariants",
@@ -21077,8 +21077,8 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-learnings-technical-construction-intelligence-t8y2-dbx-learnings-core-i.md",
       "repository": "t8y2-dbx-learnings",
-      "content_hash": "21c997f1463c15056d9622773812e816ac248aebb812da9c4e07230007bc3da6",
-      "created_at": "2026-11-29T06:41:45.797Z"
+      "content_hash": "8681ef3e783f8cde9b43f7216f7c2496d1786b560d9c143bec8e153b37958172",
+      "created_at": "2026-11-30T03:25:21.544Z"
     },
     "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-tencent-hy-memory-30b-a3b-core-invariants",
@@ -30396,8 +30396,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-research-knowledge-intelligence-nvidia-nemotron.md",
       "repository": "nvidia/Nemotron-3-Diarization",
-      "content_hash": "299ee5c84942e7201654cb5a7b9f22f8bb90c88a12367a3158fdff4807fa4535",
-      "created_at": "2026-11-30T00:28:10.098Z"
+      "content_hash": "49ee979f5b732c600e6adddbf2b34f2291ffc54f536e8fa960192377d9452d38",
+      "created_at": "2026-11-30T03:25:00.363Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-nvidia-nemotron-3-diarization-learnings-core-",
@@ -30405,8 +30405,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-nemotron-3-diarization-learnings-research-knowledge-intelligence-hf-nv.md",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
-      "content_hash": "c18074d2adb2b198adc7ce8c0106367571f430e68f0cb777fce0fd4c1279e350",
-      "created_at": "2026-11-30T00:28:27.273Z"
+      "content_hash": "972b2d519cf9033f44f9e3a0d1c70eb7433a2273b38ce9f9cec744f434ca1e77",
+      "created_at": "2026-11-30T03:25:18.571Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lightricks-ltx-2-5-core-invariants",

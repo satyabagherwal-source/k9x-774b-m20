@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T06:41:45.364Z",
+  "timestamp": "2026-11-30T03:25:21.053Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-t8y2-dbx-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [t8y2-dbx-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T06:41:45.364Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T03:25:21.053Z`  
 > **Learning ID**: `LEARN-EVO-t8y2-dbx-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from t8y2-dbx-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source**: github ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
-> **Source Version**: `d53ddd4a`  
+> **Source Version**: `a9c49736`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T06:41:38.670Z  
+> **Timestamp**: 2026-11-30T03:25:12.551Z  
 > **Learning ID**: `learn-github-t8y2-dbx`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T06:41:38.664Z  
+> **Harvest Timestamp**: 2026-11-30T03:25:12.544Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 31790 stars
+- **Stars / Engagement**: 31866 stars
 
 ---
 
@@ -2053,11 +2053,11 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #15900** (2026-11-29): **[Bug] 同步有问题**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  无  ### 问题描述 / Problem description  另一台机器 删除连接后 上传同步文件到webdv 另一台机器 同步后，连接还存在，路径也变了  <img width="390" height="198" alt="image" src="https://github.com/user-attachments/assets/df647ca1-a409-4912-9c54-bd47d806db2a" />  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: macOS 26.3 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: dameng/dm, highgo, mysql, nacos, plugin, postgres, redis, vastbase AI 供应商: Custom, OpenAI  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+
 - **Issue #15893** (2026-11-28): **[Bug] 执行相同查询DBX超时无法查出数据，ssms只需要10秒**
   *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server2012  ### 问题描述 / Problem description  1.复现步骤：ssms中创建查询，复制联表查询sql执行，10秒后完成查询，5万条数据。使用DBX连接数据，新建查询，复制联表查询sql执行，查询超时设置的3分钟，直到查询提示超时都未完成查询。在DBX中在查询sql前加上SET ARITHABORT ON;一起执行查询，5秒后完成查询，5万条数据。数据库连接参数添加SET ARITHABORT ON后查询超时都无法完成。 2.期望结果：在数据库参数调加SET ARITHABORT ON，不用每次在查询前输入。  <img width="1080" height="999" alt="添加SET ARITHABORT ON查询" src="https://github.com/user-attachments/assets/5ec67dbc-45bf-4bb0-af8d-fbbe6f2a7442" /> <img width="1361" height="845" alt="SSMS查询" src="https://github.com/user-attachments/assets/7fb75d39-92c5-4d72-993a-e8cb3fcfe8d6" /> <img width="1092" height="928" alt="查询超时" src="https://github.com/user-attachments/assets/9536cfe3-16cd-4a57-b967-f180ced38681" />  <img width="920" height="709" alt="image" src="https://github.com/user-attachments/assets/bbb71f63-ebbc-4625-bef2-520d9514410c" />  ### 支持信息 / Support information  DBX版本：v0.6.75 运行环境：Desktop 操作系统：windows 10专业版 系统架构：X64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
-
-- **Issue #15881** (2026-11-27): **[Bug] 在SQL查询编辑器中，Ctrl+X会剪切掉两行**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL编辑器  ### 问题描述 / Problem description  什么都不选的情况下，在编辑框中按Ctrl+X后会消失两行，感觉和隔壁项目的问题相似可以参考，也是我提出的  https://github.com/l0ng-ai/openidea/issues/962  ### 支持信息 / Support information  DBX：0.6.72-beta.20261119.2 系统：CachyOS x86_64 Kernel: Linux 7.3.5-2-cachyos WebKitGTK： webkit2gtk-4.1 2.54.3-1 x86-64  ### 优先级（是否紧急） / Priority (urgency)  🟠 P1 重要 · 尽快处理 / Important · Fix soon  ### 补充信息 / Additional information  <img width="1492" height="371" alt="image" src="https://github.com/user-attachments/assets/8a018de7-bf61-4f1c-b6f7-4d653937ac5a" /> 可能是这个问题
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2074,835 +2074,265 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4df532b2` (2026-11-28)
-**Commit Message**: fix(ui): align update download progress controls (#15162)
+### Incident Patch 1: `41bbba93` (2026-11-29)
+**Commit Message**: fix(deps): sync DuckDB driver lockfile with dbx-core hmac dependency
 
-* fix(ui): align update download progress controls
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(updater): synchronize download state across windows
-
-* fix(updater): keep slot for ready cache cleanup after cancel
-
-* test(updater): bound shared download retries
-
-* fix(updater): stop retries after shared cancellation
-
-**File**: `apps/desktop/src/App.vue` (modified, +2/-0)
+**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +2/-1)
 ```diff
-@@ -369,6 +369,7 @@ const {
-   showUpdateDialog,
-   isDownloadingUpdate,
-   downloadProgress,
-+  downloadVersion,
-   updateDownloaded,
-   updateDownloadedVersion,
-   isInstallingUpdate,
-@@ -6316,6 +6317,7 @@ onUnmounted(() => {
-           :update-download-source="settingsStore.editorSettings.updateDownloadSource"
-           :is-downloading-update="isDownloadingUpdate"
-           :download-progress="downloadProgress"
-+          :download-version="downloadVersion"
-           :update-downloaded="updateDownloaded"
-           :update-downloaded-version="updateDownloadedVersion"
-           :is-preparing-update="isPreparingUpdate"
-```
-
-**File**: `apps/desktop/src/components/layout/UpdateDialog.spec.ts` (modified, +48/-12)
-```diff
-@@ -140,7 +140,7 @@ function downloadButton(): HTMLButtonElement | undefined {
- }
- 
- function cancelDownloadButton(): HTMLButtonElement | undefined {
--  return buttonWithText("Cancel Download");
-+  return document.body.querySelector<HTMLButtonElement>("[data-download-cancel]") ?? undefined;
- }
- 
- function installDownloadedButton(): HTMLButtonElement | undefined {
-@@ -364,26 +364,59 @@ describe("UpdateDialog prepared package without a remote update (#13562)", () =>
- });
- 
- describe("UpdateDialog download progress", () => {
--  it("shows a progress bar at a fixed width as progress changes", async () => {
-+  it("shows just the version and percentage while the download progresses", async () => {
-     const { state } = await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: 9 });
- 
--    const filler = document.body.querySelector<HTMLElement>("[data-download-progress-fill]");
--    expect(filler?.style.width).toBe("9%");
--    expect(filler?.closest(".w-52")).not.toBeNull();
-+    const group = document.body.querySelector("[data-download-progress-group]");
-+    const progress = group?.querySelector('[role="progressbar"]');
-+    const fill = progress?.querySelector<HTMLElement>("[data-download-progress-fill]");
-+    expect(fill?.style.width).toBe("9%");
-+    expect(progress?.getAttribute("aria-valuenow")).toBe("9");
-+    expect(group?.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.61");
-+    expect(group?.querySelector("[data-download-progress-value]")?.textContent).toBe("9%");
-+    expect(cancelDownloadButton()?.getAttribute("aria-label")).toBe("Cancel Download");
- 
-     state.downloadProgress = 100;
-     await flushDialog();
- 
--    expect(document.body.querySelector<HTMLElement>("[data-download-progress-fill]")?.style.width).toBe("100%");
-+    expect(fill?.style.width).toBe("100%");
-+    expect(progress?.getAttribute("aria-valuenow")).toBe("100");
-+  });
-+
-+  it("shows the actual shared download version when the offered version differs", async () => {
-+    await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: 42 }, undefined, { downloadVersion: "0.5.62" });
-+
-+    expect(document.body.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.62");
-+  });
-+
-+  it("shows shared progress and cancel on the client tab without release information", async () => {
-+    const { state, cancelDownload } = await mountDialog(0, {}, undefined, {
-+      updateInfo: null,
-+      downloadVersion: "0.5.62",
-+      driverUpdates: [{ db_type: "mysql", label: "MySQL", version: "9.0.0", installed_version: "8.0.0", update_available: true }],
-+    });
-+    expect(document.body.querySelector('[data-update-tab="drivers"]')?.getAttribute("aria-selected")).toBe("true");
-+
-+    state.isDownloadingUpdate = true;
-+    state.downloadProgress = 42;
-+    await flushDialog();
-+
-+    expect(document.body.querySelector('[data-update-tab="app"]')?.getAttribute("aria-selected")).toBe("true");
-+    expect(document.body.querySelector("[data-download-progress-label]")?.textContent).toBe("0.5.62");
-+    expect(document.body.querySelector('[role="progressbar"]')?.getAttribute("aria-valuenow")).toBe("42");
-+    expect(document.body.textContent).not.toContain("DBX is up to date");
-+    cancelDownloadButton()?.click();
-+    expect(cancelDownload).toHaveBeenCalledOnce();
-   });
- 
-   it("falls back to an indeterminate bar while the download size is unknown", async () => {
-     await mountDialog(0, { isDownloadingUpdate: true, downloadProgress: null });
- 
--    // A 0% bar looks stuck; the unknown-total case gets motion instead.
--    expect(document.body.querySelector("[data-download-progress-fill]")).toBeNull();
--    expect(document.body.querySelector("[data-download-progress-indeterminate]")).not.toBeNull();
--    expect(document.body.textContent).not.toContain("Downloading 0%");
-+    const progress = document.body.querySelector('[data-download-progress-group] [role="progressbar"]');
-+    expect(progress?.querySelector("[data-download-progress-fill]")).toBeNull();
-+    expect(progress?.querySelector("[data-download-progress-indeterminate]")).not.toBeNull();
-+    expect(progress?.hasAttribute("aria-valuenow")).toBe(false);
-+    expect(document.body.querySelector("[data-download-progress-value]")?.textContent).toBe("—");
-   });
- });
- 
-@@ -578,15 +611,18 @@ describe("UpdateDialog changelog", () => {
-     expect(checkUpdates).toHaveBeenCalledOnce();
-   });
- 
--  it("keeps client update actions available after returning from the changelog", async () => {
--    const { downloadInBackground } = await mountDialog(0);
-+  it("keeps the update center open when starting a download after returning from the changelog", async () => {
-+    const { state, downloadInBackground } = await mountDialog(0);
-     document.body.querySelector<HTMLButtonElement>('[data-update-tab="changelog"]')?.click();
-     await flushDialog();
-     expect(downloadButton()).toBeUndefined();
-     document.body.querySelector<HTMLButtonElement>('[
-```
-
-**File**: `apps/desktop/src/components/layout/UpdateDialog.vue` (modified, +34/-24)
-```diff
-@@ -1,7 +1,7 @@
- <script setup lang="ts">
- import { computed, ref, watch } from "vue";
- import { useI18n } from "vue-i18n";
--import { AlertTriangle, CheckCircle2, ChevronDown, Loader2, RefreshCw } from "@lucide/vue";
-+import { AlertTriangle, CheckCircle2, ChevronDown, Download, Loader2, RefreshCw, X } from "@lucide/vue";
- import { Button } from "@/components/ui/button";
- import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
- import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-@@ -31,6 +31,7 @@ const props = withDefaults(
-     updateCheckMessage: string;
-     isDownloadingUpdate: boolean;
-     downloadProgress: number | null;
-+    downloadVersion?: string;
-     updateDownloaded: boolean;
-     updateDownloadedVersion?: string;
-     /** Version the user ignored that is currently suppressing an available release. */
-@@ -93,14 +94,8 @@ const isDesktop = isTauriRuntime() || isUpdatePreviewMockEnabled();
- const selectedTab = ref<UpdateTab>("app");
- const renderedNotes = ref("");
- 
--const hasAppUpdate = computed(() => props.updateDownloaded || props.updateReady || props.updateInfo?.update_available === true);
--/**
-- * A prepared package must stay actionable even when the remote no longer
-- * reports that release as newest (yanked/rolled-back latest, mirror lag): the
-- * download already happened, so hiding the install button would strand the
-- * user with a permanent "downloaded" badge and no way to install it (#13562).
-- */
--const appUpdateActionsVisible = computed(() => props.updateInfo?.update_available === true || props.updateDownloaded || props.updateReady);
-+// Native download and install actions stay available without a remote offer (#13562).
-+const hasAppUpdate = computed(() => props.isDownloadingUpdate || props.updateDownloaded || props.updateReady || props.updateInfo?.update_available === true);
- const mcpAvailable = computed(() => (props.mcpUpdate ? mcpUpdateAvailability(props.mcpUpdate) === true : false));
- 
- /** 历史版本每页条数（与更新日志一致，避免一次性铺开所有版本） */
-@@ -219,8 +214,12 @@ function pickDefaultTab(nextTabs: Array<{ id: UpdateTab; count: number }>): Upda
- }
- 
- watch(
--  tabs,
--  (nextTabs) => {
-+  [tabs, () => props.isDownloadingUpdate],
-+  ([nextTabs, isDownloading]) => {
-+    if (!userSelectedTab.value && isDownloading) {
-+      selectedTab.value = "app";
-+      return;
-+    }
-     if (!nextTabs.some((tab) => tab.id === selectedTab.value)) {
-       selectedTab.value = pickDefaultTab(nextTabs);
-       return;
-@@ -435,7 +434,7 @@ watch(
-                   })
-                 }}
-               </p>
--              <p v-else-if="!checkingUpdates && !updateDownloaded && !updateReady" class="text-muted-foreground">
-+              <p v-else-if="!checkingUpdates && !isDownloadingUpdate && !updateDownloaded && !updateReady" class="text-muted-foreground">
-                 <template v-if="ignoredReleaseVersion">
-                   {{ t("updates.versionIgnored", { version: ignoredReleaseVersion }) }}
-                   <button type="button" data-update-restore-ignored class="text-primary underline underline-offset-2 hover:text-primary/80" :disabled="isIgnoringUpdate" @click="emit('restore-ignored-version')">
-@@ -575,7 +574,7 @@ watch(
-           </template>
-         </div>
- 
--        <DialogFooter v-if="selectedTab === 'app'" data-update-footer class="mx-0 mb-0 min-w-0 shrink-0 rounded-none border-t px-[22px] pb-2.5 pt-2.5 sm:items-center sm:justify-end sm:gap-1">
-+        <DialogFooter v-if="selectedTab === 'app'" data-update-footer class="mx-0 mb-0 flex-row flex-wrap items-center gap-x-2 gap-y-1.5 min-w-0 shrink-0 rounded-none border-t px-[22px] pb-2.5 pt-2.5 justify-end sm:gap-1">
-           <div v-if="!updateReady && !isInstallingUpdate && !updateDownloaded && (updateInfo?.update_available || updateCheckFailed)" class="flex flex-none items-center gap-1.5 whitespace-nowrap self-start sm:mr-auto sm:self-center">
-             <span class="text-xs text-muted-foreground">{{ t("updates.source") }}</span>
-             <Select :model-value="updateDownloadSource" :disabled="checkingUpdates || isIgnoringUpdate" @update:model-value="(value) => value && emit('change-download-source', value as UpdateDownloadSource)">
-@@ -588,30 +587,41 @@ watch(
-               </SelectContent>
-             </Select>
-           </div>
--          <template v-if="appUpdateActionsVisible">
-+          <template v-if="hasAppUpdate">
-             <div v-if="updateInfo?.update_available" class="flex min-w-0 flex-wrap items-center gap-1 sm:justify-end">
-               <Button v-if="canIgnoreVersion" variant="ghost" class="shrink-0 px-2" :disabled="isIgnoringUpdate" @click="emit('ignore-version')">
-                 <Loader2 v-if="isIgnoringUpdate" class="h-4 w-4 animate-spin" />
-                 {{ t("updates.ignoreVersion") }}
-               </Button>
-               <Button variant="outline" class="shrink-0 px-2" @click="emit('open-latest-release')">{{ t("
-```
-
-**File**: `apps/desktop/src/composables/__tests__/useAppUpdater.spec.ts` (modified, +352/-2)
-```diff
-@@ -10,8 +10,10 @@ const mocks = vi.hoisted(() => ({
-   cancelUpdateDownload: vi.fn(),
-   installDownloadedUpdate: vi.fn(),
-   getDownloadedUpdate: vi.fn(),
-+  getUpdateDownloadState: vi.fn(),
-   discardDownloadedUpdate: vi.fn(),
-   getAppVersion: vi.fn(),
-+  initEditorSettings: vi.fn(),
-   listen: vi.fn(),
-   relaunchApp: vi.fn(),
-   persist: vi.fn(),
-@@ -22,7 +24,17 @@ vi.mock("@/lib/backend/tauriRuntime", () => ({ isTauriRuntime: () => true }));
- vi.mock("@tauri-apps/api/event", () => ({ listen: mocks.listen }));
- vi.mock("@/composables/useToast", () => ({ useToast: () => ({ toast: mocks.toast }) }));
- const settings = reactive({ updateDownloadSource: "official", updateChannel: "stable", ignoredUpdateVersion: "", updateNotificationsEnabled: true, autoDownloadUpdates: true, autoUpdateApp: true, toolbarItems: { checkUpdates: true } });
--vi.mock("@/stores/settingsStore", () => ({ useSettingsStore: () => ({ editorSettings: settings, updateEditorSettingsAndPersist: mocks.persist }) }));
-+const settingsLoad = reactive({ loaded: true });
-+vi.mock("@/stores/settingsStore", () => ({
-+  useSettingsStore: () => ({
-+    editorSettings: settings,
-+    get isEditorSettingsLoaded() {
-+      return settingsLoad.loaded;
-+    },
-+    initEditorSettings: mocks.initEditorSettings,
-+    updateEditorSettingsAndPersist: mocks.persist,
-+  }),
-+}));
- const info = { current_version: "1.0.0", latest_version: "1.1.0", update_available: true, portable_mode: false, manual_update_only: false, release_name: "v1.1.0", release_url: "https://example.com", release_notes: "Changes" };
- const cache = { cache_id: "cached", version: "1.1.0", portable_mode: false, release_url: "https://example.com", release_notes: "Changes", downloaded_at: 1 };
- let app: App;
-@@ -56,6 +68,8 @@ async function flush() {
- beforeEach(() => {
-   vi.resetAllMocks();
-   vi.stubEnv("VITE_DBX_DISABLE_UPDATER", "");
-+  settingsLoad.loaded = true;
-+  mocks.initEditorSettings.mockResolvedValue(undefined);
-   settings.updateDownloadSource = "official";
-   settings.updateChannel = "stable";
-   settings.ignoredUpdateVersion = "";
-@@ -66,6 +80,7 @@ beforeEach(() => {
-   mocks.checkForUpdates.mockResolvedValue(info);
-   mocks.downloadUpdate.mockResolvedValue(cache);
-   mocks.getDownloadedUpdate.mockResolvedValue(null);
-+  mocks.getUpdateDownloadState.mockResolvedValue({ state: "idle" });
-   mocks.getAppVersion.mockResolvedValue("1.0.0");
-   mocks.listen.mockResolvedValue(vi.fn());
-   mocks.persist.mockImplementation(async (values) => Object.assign(settings, values));
-@@ -155,6 +170,331 @@ describe("silent update lifecycle", () => {
-     expect(updater.showUpdateDialog.value).toBe(true);
-   });
- 
-+  it("keeps an early manual download and its progress through initialization and reopening", async () => {
-+    settings.autoUpdateApp = false;
-+    const pending = deferred<typeof cache>();
-+    mocks.downloadUpdate.mockReturnValueOnce(pending.promise).mockRejectedValue("UPDATE_BUSY");
-+    const updater = mount();
-+    await updater.checkUpdates();
-+    const downloading = updater.downloadUpdateInBackground();
-+    await vi.waitFor(() => expect(mocks.downloadUpdate).toHaveBeenCalledOnce());
-+    const progress = mocks.listen.mock.calls[0][1];
-+    const attemptId = mocks.downloadUpdate.mock.calls[0][2];
-+    progress({ payload: { downloaded: 30, total: 100, attempt_id: attemptId, version: cache.version } });
-+
-+    await updater.initialize();
-+    updater.showUpdateDialog.value = false;
-+    await updater.checkUpdates();
-+    progress({ payload: { downloaded: 65, total: 100, attempt_id: attemptId, version: cache.version } });
-+
-+    expect(updater.showUpdateDialog.value).toBe(true);
-+    expect(updater.isDownloadingUpdate.value).toBe(true);
-+    expect(updater.downloadProgress.value).toBe(65);
-+    await updater.downloadUpdateInBackground();
-+    expect(mocks.downloadUpdate).toHaveBeenCalledOnce();
-+
-+    pending.resolve(cache);
-+    await downloading;
-+    expect(updater.updateDownloadedVersion.value).toBe(cache.version);
-+    expect(updater.downloadProgress.value).toBe(100);
-+    expect(updater.updateCheckFailed.value).toBe(false);
-+  });
-+
-+  it("recovers the startup cache before an early check even when the network is offline", async () => {
-+    settings.autoUpdateApp = false;
-+    const stored = deferred<typeof cache>();
-+    const remote = deferred<typeof info>();
-+    mocks.getDownloadedUpdate.mockReturnValue(stored.promise);
-+    mocks.checkForUpdates.mockReturnValue(remote.promise);
-+    const updater = mount();
-+
-+    const checking = updater.checkUpdates();
-+    await updater.initialize();
-+    expect(mocks.checkForUpdates).not.toHaveBeenCalled();
-+    stored.resolve(cache);
-+    await vi.waitFor(() => expect(mocks.checkForUpdates).toHaveBeenCalledOnce());
-+    remote.reject(new Error("offline"));
-+    await checking;
-+
-+    expect(mocks.getDownloadedUpdate).toHaveBeenCalledOnce();
-+    expect(mocks.downloadUpdate).not.toHaveBeenCalled();
-+    expect(updater.phase.value).
-```
-
-**File**: `apps/desktop/src/composables/useAppUpdater.ts` (modified, +201/-63)
-```diff
-@@ -4,14 +4,26 @@ import { isTauriRuntime } from "@/lib/backend/tauriRuntime";
- import * as api from "@/lib/backend/api";
- import { useSettingsStore } from "@/stores/settingsStore";
- import type { UpdateChannel as SettingsUpdateChannel, UpdateDownloadSource as SettingsUpdateDownloadSource } from "@/stores/settingsStore";
--import type { UpdateDownloadProgress } from "@/lib/backend/tauri";
-+import type { UpdateDownloadProgress, UpdateDownloadState } from "@/lib/backend/tauri";
- import { currentLocale } from "@/i18n";
- import { shouldBlockAppUpdate } from "@/lib/app/appUpdateTaskGuard";
- import { isUpdatePreparationError, UpdatePreparationError } from "@/lib/app/updatePreparation";
- import { displayAppVersion, isPrereleaseBuild, isPromotedBuild, recordPromotedBuild } from "@/lib/app/promotedBuild";
- import { uuid } from "@/lib/common/utils";
- import { isUpdatePreviewMockEnabled, previewAppUpdateInfo } from "@/lib/updates/updatePreviewMock";
- 
-+type RunningUpdateDownload = Extract<UpdateDownloadState, { state: "downloading" }>;
-+const UPDATE_DOWNLOAD_POLL_MS = 500;
-+
-+function updateProgressPercent(progress: UpdateDownloadProgress | null): number | null {
-+  return progress?.total && progress.total > 0 ? Math.min(100, Math.round((progress.downloaded / progress.total) * 100)) : null;
-+}
-+
-+function isDownloadCancellationError(message: string): boolean {
-+  const lower = message.toLowerCase();
-+  return lower === "canceled" || lower === "cancelled" || lower.includes("download canceled") || lower.includes("download cancelled");
-+}
-+
- interface UseAppUpdaterOptions {
-   getActiveTaskCount?: () => number;
-   prepareForUpdate?: () => Promise<() => void>;
-@@ -178,6 +190,8 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
-   const updateCheckFailed = ref(false);
-   const showUpdateDialog = ref(false);
-   const downloadProgress = ref<number | null>(null);
-+  const observedDownload = ref<RunningUpdateDownload | null>(null);
-+  const downloadVersion = computed(() => observedDownload.value?.version ?? updateInfo.value?.latest_version);
-   const isIgnoringUpdate = ref(false);
-   const checkingUpdates = computed(() => phase.value === "checking");
-   const isDownloadingUpdate = computed(() => phase.value === "downloading");
-@@ -193,7 +207,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
-   // nagging (#11041): silent startup/hourly/retry checks stop, while the
-   // explicit "Check for updates" action in settings keeps working.
-   const updateEntryVisible = computed(() => settingsStore.editorSettings.toolbarItems?.checkUpdates !== false);
--  const hasUpdateAvailable = computed(() => (updateDownloaded.value || updateReady.value || updateInfo.value?.update_available === true) && !isUpdateIgnored(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion));
-+  const hasUpdateAvailable = computed(() => isDownloadingUpdate.value || ((updateDownloaded.value || updateReady.value || updateInfo.value?.update_available === true) && !isUpdateIgnored(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion)));
-   /** What the update dialog renders: an ignored release stops offering itself. */
-   const visibleUpdateInfo = computed(() => effectiveUpdateInfo(updateInfo.value, settingsStore.editorSettings.ignoredUpdateVersion, updateDownloaded.value || updateReady.value));
-   /**
-@@ -207,6 +221,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
-   const latestReleaseUrl = "https://github.com/t8y2/dbx/releases/latest";
-   let generation = 0;
-   let activeDownload: Promise<void> | undefined;
-+  let ownedDownloadAttemptId: string | undefined;
-   let automaticDownload = false;
-   let silentCheck = false;
-   let cancellation: Promise<void> | undefined;
-@@ -215,6 +230,7 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
-   let hourlyTimer: ReturnType<typeof setInterval> | undefined;
-   let retries = 0;
-   let initialized = false;
-+  let startupCacheRestored = false;
-   let disposed = false;
-   let versionRecheckPending = false;
-   let updatePreparationRelease: (() => void) | undefined;
-@@ -231,19 +247,19 @@ export function useAppUpdater(options: UseAppUpdaterOptions = {}) {
-     updateCheckFailed.value = false;
-     updateCheckMessage.value = "";
-   }
--  function scheduleRetry() {
-+  function scheduleRetry(options: { downloadAutomatically?: boolean } = {}) {
-     clearRetry();
-     if (!initialized || disposed || retries >= 3) return;
-     const delay = [60_000, 300_000, 900_000][retries++];
-     retryTimer = setTimeout(() => {
-       retryTimer = undefined;
--      void checkUpdates({ silent: true });
-+      void checkUpdates({ silent: true, downloadAutomatically: options.downloadAutomatically });
-     }, delay);
-   }
--  function setDownloaded(cache: api.DownloadedUpdate) {
-+  function setDownloaded(cache: api.DownloadedUpdate, currentVersion = updateInfo.value?.current_version ?? "", nextPhase: "checking" | "ready" = "ready") {
-     download
-```
-
-**File**: `apps/desktop/src/lib/app/updatePreparation.ts` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ const PREPARATION_ALLOWED_COMMANDS = new Set([
-   "sync_saved_sql_directory",
-   "load_saved_sql_files_for_sync",
-   "get_downloaded_update",
-+  "get_update_download_state",
-   "install_downloaded_update",
-   "discard_downloaded_update",
-   // The macOS/Linux restart is a frontend command invoked after preparation
-```
-
-**File**: `apps/desktop/src/lib/backend/__tests__/updatePreparationBarrier.spec.ts` (modified, +13/-0)
-```diff
-@@ -32,6 +32,19 @@ describe("update preparation command barrier", () => {
-     }
-   });
- 
-+  it("lets another window read the native update state while the barrier is held", async () => {
-+    const { getUpdateDownloadState } = await import("@/lib/backend/tauri");
-+    const { acquireUpdateBarrier } = await import("@/lib/app/updatePreparation");
-+    mocks.invoke.mockResolvedValue({ state: "installing" });
-+    const release = acquireUpdateBarrier();
-+    try {
-+      await expect(getUpdateDownloadState()).resolves.toEqual({ state: "installing" });
-+      expect(mocks.invoke).toHaveBeenCalledWith("get_update_download_state", undefined);
-+    } finally {
-+      release();
-+    }
-+  });
-+
-   it("still rejects non-durable commands while the barrier is held", async () => {
-     const { loadOpenTabsState } = await import("@/lib/backend/tauri");
-     const { acquireUpdateBarrier } = await import("@/lib/app/updatePreparation");
-```
-
-**File**: `apps/desktop/src/lib/backend/api.ts` (modified, +1/-0)
-```diff
-@@ -1060,6 +1060,7 @@ export const fetchChangelogRelease = forward("fetchChangelogRelease");
- export const getSystemProxyUrl = forward("getSystemProxyUrl");
- export const downloadUpdate = forward("downloadUpdate");
- export const cancelUpdateDownload = forward("cancelUpdateDownload");
-+export const getUpdateDownloadState = forward("getUpdateDownloadState");
- export const getDownloadedUpdate = forward("getDownloadedUpdate");
- export const discardDownloadedUpdate = forward("discardDownloadedUpdate");
- export const installDownloadedUpdate = forward("installDownloadedUpdate");
+@@ -1296,6 +1296,7 @@ dependencies = [
+  "flate2",
+  "fs2",
+  "futures",
++ "hmac 0.12.1",
+  "jsonwebtoken",
+  "log",
+  "minijinja",
+@@ -1596,8 +1597,8 @@ dependencies = [
+  "httpdate",
+  "nix",
+  "reqwest",
+- "serde",
+  "semver",
++ "serde",
+  "tokio",
+  "uuid",
+  "windows-sys 0.61.2",
 ```
 
 ---
 
-### Incident Patch 2: `d53ddd4a` (2026-11-29)
-**Commit Message**: fix(influxdb): stop hiding older rows behind a rolling time window
+### Incident Patch 2: `a9c49736` (2026-11-30)
+**Commit Message**: fix(sidebar): match connection names containing dots
 
-Closes #15673
+Allow dotted connection names to remain visible during qualified sidebar searches.
 
-**File**: `apps/desktop/src/components/grid/DataGrid.vue` (modified, +3/-3)
+**File**: `apps/desktop/src/components/sidebar/ConnectionTree.vue` (modified, +17/-14)
 ```diff
-@@ -8778,7 +8778,7 @@ async function applyOrderBySearch(_value?: string, structuredOrderByOverride?: s
-       primaryKeys: tableMeta.primaryKeys,
-       ...tableDataLargeValuePreviewOptions(resolvedDatabaseType.value, tableMeta.columns, tableMeta.primaryKeys, pageSize.value, !!props.connectionId && connectionStore.getConfig(props.connectionId)?.db_type === "jdbc"),
-       orderBy: orderByClause,
--      injectDefaultTimeSeriesWhere: true,
-+      guardUnboundedScan: true,
-       limit: pageSize.value,
-       whereInput: currentWhereInput(),
-       includeRowId:
-@@ -8825,7 +8825,7 @@ async function applyWhereFilter() {
-       ...tableDataLargeValuePreviewOptions(resolvedDatabaseType.value, tableMeta.columns, tableMeta.primaryKeys, pageSize.value, !!props.connectionId && connectionStore.getConfig(props.connectionId)?.db_type === "jdbc"),
-       orderBy: effectiveOrderBy(),
-       limit: pageSize.value,
--      injectDefaultTimeSeriesWhere: true,
-+      guardUnboundedScan: true,
-       whereInput,
-       includeRowId:
-         shouldIncludeSyntheticRowId(resolvedDatabaseType.value, tableMeta.primaryKeys, tableMeta.tableType) &&
-@@ -10252,7 +10252,7 @@ async function syncUserFacingSql() {
-       tableType: props.tableMeta.tableType,
-       includeDatabaseName,
-       ...(projectedColumns ? { columns: projectedColumns, projectColumns: true } : {}),
--      injectDefaultTimeSeriesWhere: true,
-+      guardUnboundedScan: true,
-       whereInput: conditions.whereInput,
-       orderBy: conditions.orderBy,
-       limit: footerPage.limit,
-```
-
-**File**: `apps/desktop/src/composables/useDataGridActions.ts` (modified, +1/-1)
-```diff
-@@ -148,7 +148,7 @@ export function useDataGridActions(activeTab: ComputedRef<QueryTab | undefined>)
-       includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
-       includeRowId: useRowId,
-       limit,
--      injectDefaultTimeSeriesWhere: true,
-+      guardUnboundedScan: true,
-       ...sqlOptions,
-     });
-   }
-```
-
-**File**: `apps/desktop/src/composables/useNavigationTargets.ts` (modified, +4/-4)
-```diff
-@@ -175,7 +175,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-         database: target.database,
-         tableName: target.tableName,
-         includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
--        injectDefaultTimeSeriesWhere: true,
-+        guardUnboundedScan: true,
-         tableType: targetTableType,
-         columns: columns.map((column) => column.name),
-         primaryKeys,
-@@ -214,7 +214,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-           database: target.database,
-           tableName: target.tableName,
-           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
--          injectDefaultTimeSeriesWhere: true,
-+          guardUnboundedScan: true,
-           tableType: targetTableType,
-           columns: columns.map((column) => column.name),
-           primaryKeys,
-@@ -350,7 +350,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-         database: target.database,
-         tableName: target.tableName,
-         includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
--        injectDefaultTimeSeriesWhere: true,
-+        guardUnboundedScan: true,
-         tableType: targetTableType,
-         whereInput,
-         limit: 0,
-@@ -398,7 +398,7 @@ async function openTableTarget(target: NavigationTarget, options: NavigationOpen
-           database: target.database,
-           tableName: target.tableName,
-           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
--          injectDefaultTimeSeriesWhere: true,
-+          guardUnboundedScan: true,
-           tableType: targetTableType,
-           whereInput,
-           primaryKeys,
-```
-
-**File**: `apps/desktop/src/composables/useSidebarDataOpenRuntime.ts` (modified, +1/-1)
-```diff
-@@ -449,7 +449,7 @@ export function useSidebarDataOpenRuntime() {
-           includeDatabaseName: settingsStore.editorSettings.generateSqlIncludeDatabaseName,
-           limit,
-           includeRowId: withRowId,
--          injectDefaultTimeSeriesWhere: true,
-+          guardUnboundedScan: true,
-           whereInput: withSavedDefaults ? savedQuery?.whereInput : undefined,
-           orderBy: withSavedDefaults ? initialOrderBy : defaultSort.orderBy,
-         });
-```
-
-**File**: `apps/desktop/src/lib/__tests__/sql/newQueryContext.spec.ts` (modified, +8/-14)
-```diff
-@@ -298,26 +298,20 @@ describe("buildSelectAllSql", () => {
-     expect(buildSelectAllSql("jdbc", { schema: "APP", tableName: "USERS" }, '"', "phoenix")).toBe('SELECT * FROM "USERS"');
-   });
+@@ -751,7 +751,7 @@ async function loadGlobalTableSearchIndexes(shouldCancel: () => boolean, onProgr
+   return results.flat();
+ }
  
--  it("scopes InfluxDB 1.x / 2.x prefill to a rolling InfluxQL window", () => {
--    // Without a time predicate the InfluxQL query would scan every shard
--    // for the measurement before LIMIT clips the tail; the 5-minute
--    // window matches the sidebar quick-open default so users can run
--    // the prefill safely.
--    expect(buildSelectAllSql("influxdb", { tableName: "cpu" })).toBe('SELECT * FROM "cpu" WHERE time > now() - 5m ORDER BY time DESC LIMIT 100');
--  });
+-function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
++function filterGloballyIndexedTables(nodes: TreeNode[], literalConnectionMatches: TreeNode[] = []): TreeNode[] {
+   if (!deferredSearchQuery.value) return nodes;
+   const qualified = qualifiedGlobalSearch.value;
+   const matcher = createSidebarLabelMatcher(qualified?.name ?? deferredSearchQuery.value, { regexMode: regexMode.value, matchMode: searchMatchMode.value });
+@@ -762,9 +762,8 @@ function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
+       entries: scope.entries.filter((entry) => (!qualified || qualifiedTableQueryMatchesScope(qualified, { database: scope.database, schema: entry.schema ?? scope.schema, catalog: scope.catalog })) && (!!matcher(entry.name) || (includeComment && !!matcher(entry.comment || "")))),
+     }))
+     .filter((scope) => scope.entries.length > 0);
+-  // A qualified query must surface only the matched schema, so do not merge the
+-  // rest of the live tree back in the way an unqualified label search would.
+-  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified });
++  // Keep the matched namespace and connections that match the literal query.
++  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified, literalConnectionMatches });
+ }
+ 
+ watch([deferredSearchQuery, regexMode, searchMatchMode, () => store.sidebarTableSearchIndexInvalidation.revision, () => [...store.connectedIds].join("\0")], store.clearSidebarSearchDetailTables, { flush: "sync" });
+@@ -858,6 +857,7 @@ watch(
+   },
+ );
+ 
++const connectionSearchNodeTypes = new Set<TreeNodeType>(["connection"]);
+ const filteredNodes = computed(() => {
+   let nodes = displayedTreeNodes.value;
+   if (showConnectedConnectionsOnly.value) {
+@@ -866,19 +866,22 @@ const filteredNodes = computed(() => {
+ 
+   if (!isTreeSearchFiltering.value) nodes = filterConnectionIndexes(nodes, indexSearchConnectionIds.value, connectionIndexSearchQueries.value);
+   nodes = filterLocallySearchedTables(nodes, { enabled: settingsStore.editorSettings.sidebarTableSearchLocal, queries: store.sidebarTableSearchQueries, indexedResults: localTableSearchResults.value });
+-  nodes = filterGloballyIndexedTables(nodes);
+-  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
+-  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
 -
--  it("scopes InfluxDB 3.x prefill to a rolling DataFusion INTERVAL window", () => {
--    // v3 goes through DataFusion SQL and needs an ANSI INTERVAL literal
--    // rather than the InfluxQL Go-duration form used by v1 / v2.
--    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" })).toBe(`SELECT * FROM "cpu" WHERE time > now() - INTERVAL '5 minutes' ORDER BY time DESC LIMIT 100`);
-+  it("prefills InfluxDB without a hidden time window", () => {
-+    // A prefill that claims `SELECT *` must not silently filter out rows
-+    // older than five minutes; users add their own `time` predicate when
-+    // they want a narrower scan.
-+    expect(buildSelectAllSql("influxdb", { tableName: "cpu" })).toBe('SELECT * FROM "cpu"');
-+    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" })).toBe('SELECT * FROM "cpu"');
-   });
- 
-   it("honors lower keywordCase for new-query SQL prefill (#12933)", () => {
-     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "lower")).toBe('select * from "users"');
-     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "upper")).toBe('SELECT * FROM "users"');
-     expect(buildSelectAllSql("postgres", { schema: "public", tableName: "users" }, undefined, undefined, false, true, "preserve")).toBe('SELECT * FROM "users"');
--    expect(buildSelectAllSql("influxdb", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu" where time > now() - 5m order by time desc limit 100');
--    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe(`select * from "cpu" where time > now() - interval '5 minutes' order by time desc limit 100`);
-+    expect(buildSelectAllSql("influxdb", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu"');
-+    expect(buildSelectAllSql("influxdb3", { tableName: "cpu" }, undefined, undefined, false, true, "lower")).toBe('select * from "cpu"');
-   });
- 
-   it("bracket-quotes a SQL Server table", () => {
+-  // A qualified `schema.table` query is resolved entirely by the index scopes
+-  // above; feeding the dotted text to the label filter would prune those results.
+-  const q = qualifiedGlobalSearch.value ? "" : deferredSearchQuery.value;
+-  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, {
++  const qualified = qualifiedGlobalSearch.value;
++  const treeSearchOptions = {
+     regexMode: regexMode.value,
+     matchMode: searchMatchMode.value,
+     searchExpandedIds: searchExpandedIds.value,
+-    resolveLabel: (node) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
+-  });
++    resolveLabel: (node: TreeNode) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
++  };
++  // Dotted text can also be a literal part of a connection name, such as an IP address.
++  const literalConnectionMatches = qualified && (!searchableNodeTypes.value || searchableNodeTypes.value.has("connection")) ? filterSidebarTree(nodes, deferredSearchQuery.value, searchCollapsedIds.value, connectionSearchNodeTypes, treeSearchOptions) : [];
++  nodes = filterGloballyIndexedTables(nodes, literalConnectionMatches);
++  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
++  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
++
++  // Qualified matches have already been filtered by name and namespace.
++  const q = qualified ? "" : deferredSearchQuery.value;
++  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, treeSearchOptions);
+   if (q && !regexMode.value) {
+     nodes = filterSidebarSearchRootsByConnectionState(nodes, store.connectedIds);
+   }
 ```
 
-**File**: `apps/desktop/src/lib/sql/newQueryContext.ts` (modified, +4/-13)
+**File**: `apps/desktop/src/lib/sidebar/sidebarSearchTree.ts` (modified, +4/-5)
 ```diff
-@@ -179,13 +179,10 @@ export function resolveNewQueryTable(input: ResolveNewQueryTableInput): NewQuery
-  * the same per-dialect identifier quoting and schema/catalog qualification used
-  * by the table-data view.
-  *
-- * Time-series engines get the same rolling-window scoping the sidebar
-- * quick-open uses (see `default_time_series_predicate` in
-- * `crates/dbx-sql-dialect/src/sql_dialect/table_select.rs`). Without a `time`
-- * predicate InfluxDB scans every shard (v1/v2) or every Parquet file
-- * (v3), which turns "let me draft a query against this table" into a
-- * full-history scan the moment the user hits Run. VictoriaMetrics
-- * already has its own metric range template above.
-+ * The prefill mirrors the table-data view: it does not add a hidden time
-+ * window for time-series engines, because a query tab must not silently hide
-+ * rows the user asked to see. VictoriaMetrics keeps its metric range template
-+ * above.
+@@ -334,7 +334,7 @@ function mergeRegexTreeNodes(liveNodes: readonly TreeNode[], indexedNodes: reado
+  * database, schema, and table-group ancestors are synthesized from manifest
+  * scope metadata. Duplicate table identities prefer the narrowest scope.
   */
- export function buildSelectAllSql(
-   databaseType: DatabaseType | undefined,
-@@ -199,12 +196,6 @@ export function buildSelectAllSql(
-   if (databaseType === "victoriametrics") return metricRangeQuery(table.tableName);
-   const ref = qualifiedTableName({ databaseType, driverProfile, identifierQuote, database: table.database, schema: table.schema, catalog: table.catalog, tableName: table.tableName, includeDatabaseName, quoteIdentifiers });
-   const keywords = (sql: string) => (keywordCase === "lower" ? sql.toLowerCase() : sql);
--  if (databaseType === "influxdb") {
--    return `${keywords("SELECT * FROM")} ${ref} ${keywords("WHERE time > now() - 5m ORDER BY time DESC LIMIT 100")}`;
--  }
--  if (databaseType === "influxdb3") {
--    return `${keywords("SELECT * FROM")} ${ref} ${keywords("WHERE time > now() - INTERVAL '5 minutes' ORDER BY time DESC LIMIT 100")}`;
--  }
-   return `${keywords("SELECT * FROM")} ${ref}`;
- }
+-export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean }): TreeNode[] {
++export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean; literalConnectionMatches?: readonly TreeNode[] }): TreeNode[] {
+   const selected = new Map<string, { rank: number; scope: SidebarRegexIndexScope; entry: TableInfo }>();
+   const rankFor = (scope: SidebarRegexIndexScope) => (scope.nodeType.startsWith("group-") ? 3 : scope.nodeType === "schema" ? 2 : 1);
+   for (const scope of scopes) {
+@@ -399,7 +399,7 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
+     }
+   }
  
-```
-
-**File**: `apps/desktop/src/lib/table/tableSelectSql.ts` (modified, +2/-2)
-```diff
-@@ -33,8 +33,8 @@ export interface BuildTableSelectSqlOptions {
-   offset?: number;
-   useDriverRowOffset?: boolean;
-   whereInput?: string;
--  /** Time-series quick-open: inject a rolling `time` window when no WHERE is supplied. */
--  injectDefaultTimeSeriesWhere?: boolean;
-+  /** Table-data view: let engines refuse an unbounded scan when no WHERE is supplied. */
-+  guardUnboundedScan?: boolean;
-   includeRowId?: boolean;
-   catalog?: string;
-   database?: string;
-```
-
-**File**: `apps/desktop/src/stores/__tests__/queryStore.tableDataRefresh.spec.ts` (modified, +1/-1)
-```diff
-@@ -342,7 +342,7 @@ describe("queryStore table data refresh", () => {
-       largeValuePreviewSize: 8192,
-       includeRowId: false,
-       whereInput: "status = 'ACTIVE'",
--      injectDefaultTimeSeriesWhere: true,
-+      guardUnboundedScan: true,
-       orderBy: "created_at DESC",
-       limit: 25,
-       offset: 50,
+-  let merged = options?.scopesOnly ? [] : [...liveNodes];
++  let merged = options?.scopesOnly ? [...(options.literalConnectionMatches ?? [])] : [...liveNodes];
+   // Same-id nodes can live in different branches (database "a:b" vs schema
+   // "b" under database "a"), so every merge target is matched by id plus its
+   // composite database context, never by the bare id.
+@@ -420,9 +420,8 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
+   for (const { node, identity } of anchoredParents) {
+     const result = mergeRoot(merged, node, identity);
+     if (result.found) merged = result.nodes;
+-    // A qualified query starts from an empty tree, so a scope whose parent is
+-    // not in the live tree (legacy/local-mode indexes record no path) would
+-    // otherwise disappear entirely; surface it at the root instead.
++    // The scoped projection can omit a parent, including for indexes without
++    // a recorded path. Keep its matched scope visible at the root.
+     else if (options?.scopesOnly) merged = mergeRegexTreeNodes(merged, [node]);
+   }
+   return merged;
 ```
 
 ---
 
-### Incident Patch 3: `00dd4419` (2026-11-29)
-**Commit Message**: fix(kingbase): retry reads after a gokb protocol desync
+### Incident Patch 3: `c4850fa2` (2026-11-29)
+**Commit Message**: fix(mcp): align tool schemas with runtime behavior
 
-Refs: #15574
-
-**File**: `agents/drivers/kingbase-go/main.go` (modified, +54/-24)
+**File**: `crates/dbx-mcp/src/server.rs` (modified, +183/-28)
 ```diff
-@@ -808,30 +808,17 @@ func (s *server) executeQuery(opts queryOptions) (result queryResult, resultErr
- 	start := time.Now()
- 	sqlText := trimStatementSQL(opts.SQL)
- 	if isQuerySQL(sqlText) {
--		rows, conn, cancel, messages, restore, err := s.queryRowsWithMessages(sqlText, opts.Schema, opts.TimeoutSecs)
--		if err != nil {
--			return queryResult{}, err
--		}
--		defer func() {
--			// gokb surfaces errors raised after the first result set (e.g. a
--			// stored procedure that selects, then fails) only while draining
--			// the remaining protocol messages during Close, so the close error
--			// must replace an otherwise successful read.
--			if closeErr := rows.Close(); resultErr == nil && closeErr != nil {
--				resultErr = closeErr
--			}
--			result.Messages = messages.drain()
--			restore()
--			s.releaseConn(conn)
--			s.endOperation(cancel)
--		}()
--		maxRows := opts.MaxRows
--		if maxRows <= 0 {
--			maxRows = defaultMaxRows
--		}
--		result, err = readRows(rows, maxRows)
--		result.ExecutionTimeMS = time.Since(start).Milliseconds()
--		return result, err
-+		result, resultErr = s.executeReadQuery(opts, sqlText, start)
-+		if resultErr != nil && s.manualConn == nil && isGokbProtocolDesync(resultErr) {
-+			// gokb flags the physical connection as bad when Kingbase sends a
-+			// response sequence it does not expect (`unexpected message 'C' in
-+			// simple query execution`). database/sql will not hand that
-+			// connection out again, and replaying an ordinary read on the
-+			// replacement session is safe. This turns a one-off protocol
-+			// desync into a harmless retry instead of a failed statement.
-+			return s.executeReadQuery(opts, sqlText, start)
-+		}
-+		return result, resultErr
- 	}
- 	conn, ctx, cancel, err := s.operationConn(opts.Schema, opts.TimeoutSecs)
- 	if err != nil {
-@@ -857,6 +844,49 @@ func (s *server) executeQuery(opts queryOptions) (result queryResult, resultErr
- 	return queryResult{Columns: []string{}, ColumnTypes: []string{}, Rows: [][]any{}, AffectedRows: affected, ExecutionTimeMS: time.Since(start).Milliseconds()}, nil
+@@ -146,10 +146,13 @@ pub struct NacosListConfigsRequest {
+ pub struct NacosConfigKeyRequest {
+     #[serde(flatten)]
+     pub selector: ConnectionSelector,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
+     pub namespace: Option<String>,
+-    #[schemars(description = "Configuration dataId")]
++    #[schemars(description = "Configuration dataId that identifies the Nacos configuration.")]
+     pub data_id: String,
+-    #[schemars(description = "Configuration group, e.g. DEFAULT_GROUP")]
++    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
+     pub group: String,
  }
  
-+// executeReadQuery runs one read-only statement and fully drains its result.
-+func (s *server) executeReadQuery(opts queryOptions, sqlText string, start time.Time) (result queryResult, resultErr error) {
-+	rows, conn, cancel, messages, restore, err := s.queryRowsWithMessages(sqlText, opts.Schema, opts.TimeoutSecs)
-+	if err != nil {
-+		return queryResult{}, err
-+	}
-+	defer func() {
-+		// gokb surfaces errors raised after the first result set (e.g. a
-+		// stored procedure that selects, then fails) only while draining
-+		// the remaining protocol messages during Close, so the close error
-+		// must replace an otherwise successful read.
-+		if closeErr := rows.Close(); resultErr == nil && closeErr != nil {
-+			resultErr = closeErr
-+		}
-+		result.Messages = messages.drain()
-+		restore()
-+		s.releaseConn(conn)
-+		s.endOperation(cancel)
-+	}()
-+	maxRows := opts.MaxRows
-+	if maxRows <= 0 {
-+		maxRows = defaultMaxRows
-+	}
-+	result, err = readRows(rows, maxRows)
-+	result.ExecutionTimeMS = time.Since(start).Milliseconds()
-+	return result, err
-+}
-+
-+// isGokbProtocolDesync reports whether gokb aborted the connection because
-+// Kingbase sent a response sequence it does not expect. The driver marks the
-+// physical connection bad, so a read-only statement can be replayed safely on
-+// a replacement session.
-+func isGokbProtocolDesync(err error) bool {
-+	if err == nil {
-+		return false
-+	}
-+	if errors.Is(err, driver.ErrBadConn) {
-+		return true
-+	}
-+	message := strings.ToLower(err.Error())
-+	return strings.Contains(message, "unexpected message") && strings.Contains(message, "simple query execution")
-+}
-+
- func (s *server) queryRows(sqlText string, schema string, timeoutSecs int) (*sql.Rows, *sql.Conn, context.CancelFunc, error) {
- 	conn, ctx, cancel, err := s.operationConn(schema, timeoutSecs)
- 	if err != nil {
-```
-
-**File**: `agents/drivers/kingbase-go/main_test.go` (modified, +45/-0)
-```diff
-@@ -38,6 +38,8 @@ type fakeDriverState struct {
- 	execStatements []string
- 	execConnIDs    []int
- 	execErrors     map[string]error
-+	queryErrors    []error
-+	queryCount     int
+@@ -167,8 +170,13 @@ pub struct NacosConfigHistoryRequest {
+ pub struct NacosPublishConfigRequest {
+     #[serde(flatten)]
+     pub selector: ConnectionSelector,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
+     pub namespace: Option<String>,
++    #[schemars(description = "Configuration dataId to publish.")]
+     pub data_id: String,
++    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
+     pub group: String,
+     #[schemars(description = "Full configuration content")]
+     pub content: String,
+@@ -182,59 +190,116 @@ pub struct NacosPublishConfigRequest {
+ pub struct NacosSearchConfigsRequest {
+     #[serde(flatten)]
+     pub selector: ConnectionSelector,
+-    pub operation_id: String,
++    #[schemars(
++        description = "Optional client-chosen ID for progress and cancellation; DBX generates one when omitted. Example: probe-1."
++    )]
++    pub operation_id: Option<String>,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
+     pub namespace: Option<String>,
+     #[serde(default)]
++    #[schemars(
++        description = "Search scope: currentNamespace (default) searches one namespace; allNamespaces searches every namespace allowed by MCP policy."
++    )]
+     pub scope: Option<String>,
++    #[schemars(description = "Required text to find in Nacos configuration content.")]
+     pub query: String,
++    #[schemars(description = "Optional exact Nacos configuration group filter.")]
+     pub group: Option<String>,
++    #[schemars(
++        description = "Optional dataId substring filter; matches configurations whose dataId contains this text."
++    )]
+     pub data_id: Option<String>,
++    #[schemars(description = "Maximum number of matching configurations to return; omit to use the server limit.")]
+     pub max_results: Option<usize>,
  }
  
- type fakeDriver struct{}
-@@ -139,6 +141,12 @@ func (connection fakeConn) QueryContext(ctx context.Context, _ string, args []dr
- 	state.queryArgs = len(args)
- 	state.queryCtx = ctx
- 	state.queryConnID = connection.id
-+	state.queryCount++
-+	if len(state.queryErrors) > 0 {
-+		err := state.queryErrors[0]
-+		state.queryErrors = state.queryErrors[1:]
-+		return nil, err
-+	}
- 	return &fakeRows{count: state.rowCount}, nil
+ #[derive(Debug, Deserialize, schemars::JsonSchema)]
+ pub struct NacosRollbackConfigRequest {
+     #[serde(flatten)]
+     pub selector: ConnectionSelector,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
+     pub namespace: Option<String>,
++    #[schemars(description = "Configuration dataId whose selected history entry should be restored.")]
+     pub data_id: String,
++    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
+     pub group: String,
++    #[schemars(description = "History entry ID returned by the Nacos configuration history listing.")]
+     pub history_id: String,
++    #[schemars(
++        description = "Optional numeric Nacos history identifier (nid); use the value returned by the history listing when available."
++    )]
+     pub nid: Option<i64>,
  }
  
-@@ -5981,3 +5989,40 @@ func TestExecuteProcedureSurfacesErrorAfterFirstResultSet(t *testing.T) {
- 		t.Fatalf("expected close error to propagate, got: %v", err)
- 	}
+ #[derive(Debug, Deserialize, schemars::JsonSchema)]
+-pub struct NacosServicesRequest {
++pub struct NacosListServicesRequest {
+     #[serde(flatten)]
+     pub selector: ConnectionSelector,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
+     pub namespace: Option<String>,
++    #[schemars(description = "Optional exact service group filter.")]
+     pub group_name: Option<String>,
+-    #[schemars(description = "Service name filter")]
++    #[schemars(description = "Optional service name filter.")]
+     pub service_name: Option<String>,
++    #[schemars(description = "Page number, starting at 1.")]
+     pub page_no: Option<u32>,
++    #[schemars(description = "Page size, clamped to the supported range.")]
+     pub page_size: Option<u32>,
  }
-+
-+func TestIsGokbProtocolDesync(t *testing.T) {
-+	if !isGokbProtocolDesync(errors.New("kb: unexpected message 'C' in simple query execution")) {
-+		t.Fatal("expected a gokb protocol desync error")
-+	}
-+	if !isGokbProtocolDesync(driver.ErrBadConn) {
-+		t.Fatal("expected driver.ErrBadConn to count as a desync")
-+	}
-+	if isGokbProtocolDesync(errors.New(`kb: relation "x" does not exist`)) {
-+		t.Fatal("a SQL error must not be treated as a protocol desync")
-+	}
-+	if isGokbProtocolDesync(nil) {
-+		t.Fatal("nil must not be treated as a protocol desync")
-+	}
-+}
-+
-+func TestExecuteQueryRetriesOnceAfterGokbProtocolDesync(t *testing.T) {
-+	db, state := openFakeDB(t, 1)
-+	state.mu.Lock()
-+	state.queryErrors = []error{errors.New("kb: unexpected message 'C' in simple query execution")}
-+	state.mu.Unlock()
-+	srv := newServer()
-+	srv.db = db
-+	result, err := srv.executeQuery(queryOptions{SQL: "SELECT 1", MaxRows: 10})
-+	if err != nil {
-+		t.Fatal(err)
-+	}
-+	if len(result.Rows) != 1 {
-+		t.Fatalf("expected one row, got %d", len(result.Rows))
-+	}
-+	state.mu.Lock()
-+	count := state.queryCount
-+	state.mu.Unlock()
-+	if count != 2 {
-+		t.Fatalf("expected one retry (2 queries), got %d", count)
-+	}
-+}
+ 
++#[derive(Debug, Deserialize, schemars::JsonSchema)]
++pub struct NacosGetServiceRequest {
++    #[serde(flatten)]
++    pub selector: ConnectionSelector,
++    #[schemars(
++        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
++    )]
++    pub namespace: Option<String>,
++    #[schemars(description = "Optional 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #15949** (2026-11-29): perf(mongodb): reuse timezone validation across result-grid cells (@thailoc-dev)
+- **PR #15947** (2026-11-29): fix(schema-diff): keep a NULL column default unquoted on MySQL-family sources (#15829) (@xiaou61)
+- **PR #15946** (2026-11-29): fix(sync): propagate deletions on full-category sync and preserve sid… (@Acd-kk)
+- **PR #15910** (2026-11-29): fix(mcp): align tool schemas with runtime behavior (@eryajf)
 - **PR #15904** (2026-11-29): Avoid ambient system proxies for Nacos connections (@ThugKd)
-- **PR #15892** (2026-11-28): feat(structure): 支持隐藏表结构公共字段 (@ArchitectAllenGitHub)
-- **PR #15888** (2026-11-28): fix(export): keep backup snapshot alive during database export (@sx4im)
-- **PR #15887** (2026-11-28): fix(editor): show full SQL parameter names on hover when truncated (@parade0393)
-- **PR #15885** (2026-11-28): fix(oracle): share dictionary-cased column cache with qualified references (@sx4im)
-- **PR #15884** (2026-11-27): fix(editor): stop WebKitGTK from cutting two lines per Ctrl+X (@sx4im)
+- **PR #15903** (2026-11-30): Plot selected columns as points in a line chart (@ThugKd)
 
 ---
 
@@ -2922,32 +2352,32 @@ Refs: #15574
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui): align update download progress controls
+## X. deps): sync DuckDB driver lockfile with dbx-core hmac dependency
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.vue`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agents/drivers/duckdb/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4df532b2`: ui): align update download progress controls. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `41bbba93`: deps): sync DuckDB driver lockfile with dbx-core hmac dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.vue`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb/Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  downloadVersion,
-          :download-version="downloadVersion"
+ "hmac 0.12.1",
+ "serde",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+ "serde",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4df532b2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `41bbba93` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

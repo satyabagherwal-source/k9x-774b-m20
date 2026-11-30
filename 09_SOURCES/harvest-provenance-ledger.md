@@ -14541,3 +14541,6 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5e3351a8` | Multi-dimensional audit evidence | 2026-11-30T02:54:48.327Z |
 | `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `d7eecf44` | Multi-dimensional audit evidence | 2026-11-30T02:54:51.383Z |
 | `learn-huggingface-contrastive-lm-clm-v0-1-8b` | `https://huggingface.co/Contrastive-LM/CLM-v0.1-8B` | `hf-contras` | Multi-dimensional audit evidence | 2026-11-30T03:09:54.890Z |
+| `learn-huggingface-nvidia-nemotron-3-diarization` | `https://huggingface.co/nvidia/Nemotron-3-Diarization` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-11-30T03:25:00.021Z |
+| `learn-github-zulip-zulip` | `https://github.com/zulip/zulip` | `19ff2f9a` | Multi-dimensional audit evidence | 2026-11-30T03:25:06.945Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `a9c49736` | Multi-dimensional audit evidence | 2026-11-30T03:25:14.154Z |

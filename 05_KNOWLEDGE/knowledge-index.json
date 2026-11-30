@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T03:10:10.622Z",
+  "last_updated": "2026-11-30T03:25:21.840Z",
   "total_verified_learnings": 9159,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 27757,
+  "total_items": 27763,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "f1db195527326cb392b2dd42dd17f83f5641ff3c94cecaf714a45febe4eaae5d",
+      "content_hash": "50c531af0e47c8e01cac24fdba3cf53dea2502ff0e3391debcb994f45a21a0fb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T16:49:27.343Z"
+      "persisted_at": "2026-11-30T03:25:19.867Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "22e05507cb6e499c04322db81adf8a62fa5dc3a071ea0d49d8e3dfe0075d911c",
+      "content_hash": "8ef429d4740f97dac73884635164c661cd3a21f1dbaf9201e9e19352cc79a02d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:45:38.068Z"
+      "persisted_at": "2026-11-30T03:25:20.156Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -214731,8 +214731,8 @@
       "slug": "t8y2-dbx",
       "platform": "github",
       "source_url": "https://github.com/t8y2/dbx",
-      "source_version": "d53ddd4a",
-      "content_hash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
+      "source_version": "a9c49736",
+      "content_hash": "2a1daabe69fd4548c21cad1460cd43908962c3e8ccc20a57348efdc828676814",
       "dossier_path": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/t8y2-dbx-learnings.md",
       "promoted_rules": [
@@ -214825,6 +214825,11 @@
           "number": 11212,
           "title": "align update download progress controls",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11323,
+          "title": "sync DuckDB driver lockfile with dbx-core hmac dependency",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214832,7 +214837,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T06:41:39.708Z",
+      "verified_at": "2026-11-30T03:25:13.807Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -214874,10 +214879,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "repository": "t8y2/dbx",
-      "source_version": "d53ddd4a",
-      "content_hash": "0acde11750941dc3c1a4426e3c81f6b86b4fbdc36fb247306ef1b30eb98663e3",
+      "source_version": "a9c49736",
+      "content_hash": "9629e23d9f2d420165a67e47daa96d71b8185b8434c555e523b37126318d292a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T06:41:40.637Z"
+      "persisted_at": "2026-11-30T03:25:14.854Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx",
@@ -214886,10 +214891,10 @@
       "relative_path": "08_VERIFICATION/t8y2-dbx-verification-protocol-empirical-defect-shield-for-t8y2-dbx.md",
       "title": "Verification Protocol: Empirical Defect Shield for t8y2/dbx",
       "repository": "t8y2/dbx",
-      "source_version": "d53ddd4a",
-      "content_hash": "c1e19c88bcc7975a5824103c157d2ce38e3bdc94112af6b49f3583a9158ca60a",
+      "source_version": "a9c49736",
+      "content_hash": "e7887bb30963b3ca9fbd756f3f22e25107ea16bb6b1cde6360941f688fbd37e9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:41:40.870Z"
+      "persisted_at": "2026-11-30T03:25:15.145Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-unsloth-qwen3-8-27b-gguf-learnings-core-invar",
@@ -215518,8 +215523,8 @@
       "slug": "zulip-zulip",
       "platform": "github",
       "source_url": "https://github.com/zulip/zulip",
-      "source_version": "2d436719",
-      "content_hash": "d99bc79bd1498e06c5b6338d8ddf4c1f6e89b2cafc853a48ffd18caceaf6b19b",
+      "source_version": "19ff2f9a",
+      "content_hash": "455bd2a6fd123911045b5e061aae43919189a372f60c5fdcd61af5bce0b0f7ab",
       "dossier_path": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zulip-zulip-learnings.md",
       "promoted_rules": [
@@ -215547,6 +215552,11 @@
           "number": 11176,
           "title": "Fix interrupted catch-ups losing their progress.",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11322,
+          "title": "Set timeout for all \"Failed to create video call\" errors.",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -215554,7 +215564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T00:00:47.221Z",
+      "verified_at": "2026-11-30T03:25:06.597Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215596,10 +215606,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-architecture-intelligence-zulip-zulip-core-invariants.md",
       "title": "Architecture Intelligence: zulip/zulip Core Invariants",
       "repository": "zulip/zulip",
-      "source_version": "eca8048b",
-      "content_hash": "691fbd5bb74b2f93772ebfe53e5307018c17a4f0c404091f2624557c2d2d1bb4",
+      "source_version": "19ff2f9a",
+      "content_hash": "621bb489ae7e5ed2b814b153ffb9a1a9a42a77f5e1822554d1763ba04ef82814",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T08:25:07.196Z"
+      "persisted_at": "2026-11-30T03:25:07.638Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip",
@@ -215608,10 +215618,10 @@
       "relative_path": "08_VERIFICATION/zulip-zulip-verification-protocol-empirical-defect-shield-for-zulip-zulip.md",
       "title": "Verification Protocol: Empirical Defect Shield for zulip/zulip",
       "repository": "zulip/zulip",
-      "source_version": "55eba7b1",
-      "content_hash": "20f81585c8d7474e8a848a5eebb56ee93de2d209cbe8ee9d9ae93850bb5015f6",
+      "source_version": "19ff2f9a",
+      "content_hash": "8f5f7034cce09e7fd3d30e93a188213cc69691397415a36e257a54683206d7ad",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T17:39:22.754Z"
+      "persisted_at": "2026-11-30T03:25:07.928Z"
     },
     "learn-github-opentofu-opentofu": {
       "learning_id": "learn-github-opentofu-opentofu",
@@ -249132,9 +249142,9 @@
       "title": "Technical Construction Intelligence: t8y2-dbx-learnings Core Invariants",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "21c997f1463c15056d9622773812e816ac248aebb812da9c4e07230007bc3da6",
+      "content_hash": "8681ef3e783f8cde9b43f7216f7c2496d1786b560d9c143bec8e153b37958172",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T06:41:45.797Z"
+      "persisted_at": "2026-11-30T03:25:21.544Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-t8y2-dbx-learnings",
@@ -249144,9 +249154,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for t8y2-dbx-learnings",
       "repository": "t8y2-dbx-learnings",
       "source_version": "HEAD",
-      "content_hash": "8c3342f21bde9fffd4273b99f0a68622813482af8943ac1b96454835b3652376",
+      "content_hash": "a16d8daa1bec8d4e364c59dadd9d09091c45f33f02f915e7da4de53acb7fedef",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T06:41:46.040Z"
+      "persisted_at": "2026-11-30T03:25:21.840Z"
     },
     "learn-huggingface-tencent-hy-memory-30b-a3b": {
       "learning_id": "learn-huggingface-tencent-hy-memory-30b-a3b",
@@ -289264,7 +289274,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "c895efe76f34b69f1771f66048e3e4b850b3a4fea9e10f1392395dceeb6634bc",
+      "content_hash": "ad426b0ed3ae4ab828204d415615cf194d9448f2795e80992da01c174ea5f75e",
       "dossier_path": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md",
       "promoted_rules": [],
@@ -289273,7 +289283,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:28:09.545Z",
+      "verified_at": "2026-11-30T03:24:59.625Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -289290,9 +289300,9 @@
       "title": "Research & Knowledge Intelligence: nvidia/Nemotron-3-Diarization Core Invariants",
       "repository": "nvidia/Nemotron-3-Diarization",
       "source_version": "hf-nvidia-nemotron-3-diarization",
-      "content_hash": "299ee5c84942e7201654cb5a7b9f22f8bb90c88a12367a3158fdff4807fa4535",
+      "content_hash": "49ee979f5b732c600e6adddbf2b34f2291ffc54f536e8fa960192377d9452d38",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:28:10.098Z"
+      "persisted_at": "2026-11-30T03:25:00.363Z"
     },
     "rule-9100": {
       "learning_id": "rule-9100",
@@ -289328,9 +289338,9 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-nemotron-3-diarization-learnings Core Invariants",
       "repository": "hf-nvidia-nemotron-3-diarization-learnings",
       "source_version": "HEAD",
-      "content_hash": "c18074d2adb2b198adc7ce8c0106367571f430e68f0cb777fce0fd4c1279e350",
+      "content_hash": "972b2d519cf9033f44f9e3a0d1c70eb7433a2273b38ce9f9cec744f434ca1e77",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:28:27.273Z"
+      "persisted_at": "2026-11-30T03:25:18.571Z"
     },
     "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait": {
       "item_id": "candidate_directive-android-dispatch-helper-taps-and-keys-without-the-global-animation-wait",
@@ -382189,6 +382199,82 @@
       "content_hash": "25de3853ee4ae42559b47f40e288db27a35508e9ca8a99bfe2076befab3a242d",
       "domain_letter": "K",
       "persisted_at": "2026-11-30T02:54:56.381Z"
+    },
+    "rule-11322": {
+      "learning_id": "rule-11322",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11322,
+      "title": "Set timeout for all \"Failed to create video call\" errors.",
+      "source_url": "https://github.com/zulip/zulip",
+      "source_version": "19ff2f9a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T03:25:06.597Z"
+    },
+    "candidate_directive-set-timeout-for-all-failed-to-create-video-call-errors": {
+      "item_id": "candidate_directive-set-timeout-for-all-failed-to-create-video-call-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G8DJ-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "title": "Set timeout for all \"Failed to create video call\" errors.",
+      "repository": "zulip/zulip",
+      "source_version": "19ff2f9a",
+      "content_hash": "4db60c5d31b368c4a56ebfaf3ba3303cfabb2b6d9d0c86faf25d634f8de8dd6c",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T03:25:07.305Z"
+    },
+    "rule-11323": {
+      "learning_id": "rule-11323",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11323,
+      "title": "sync DuckDB driver lockfile with dbx-core hmac dependency",
+      "source_url": "https://github.com/t8y2/dbx",
+      "source_version": "a9c49736",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T03:25:13.807Z"
+    },
+    "candidate_directive-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
+      "item_id": "candidate_directive-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GDXU-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency.md",
+      "title": "sync DuckDB driver lockfile with dbx-core hmac dependency",
+      "repository": "t8y2/dbx",
+      "source_version": "a9c49736",
+      "content_hash": "017ee445deed4818c6e6b0234ad373554c1c07928770865ca1296a4ed718318a",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T03:25:14.521Z"
+    },
+    "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors": {
+      "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GHTD-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
+      "repository": "zulip-zulip-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e8536d27dd58fd421223ca07f44f44b431c466c0a15dc8e0201981cf1f8e68a2",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T03:25:19.537Z"
+    },
+    "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
+      "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GJ3Z-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency.md",
+      "title": "deps): sync DuckDB driver lockfile with dbx-core hmac dependency",
+      "repository": "t8y2-dbx-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d72aea464f005b83819c17a2ce2496857be5a9746b7e6a8486b92347a6bfbc72",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T03:25:21.221Z"
     }
   },
   "ai-builder-brain": {

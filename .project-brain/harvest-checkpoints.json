@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T03:09:54.901Z",
+  "last_updated": "2026-11-30T03:25:14.166Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -395,14 +395,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-nemotron-3-diarization",
-      "content_hash": "c895efe76f34b69f1771f66048e3e4b850b3a4fea9e10f1392395dceeb6634bc",
-      "verified_at": "2026-11-30T00:28:09.853Z",
+      "content_hash": "ad426b0ed3ae4ab828204d415615cf194d9448f2795e80992da01c174ea5f75e",
+      "verified_at": "2026-11-30T03:25:00.033Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:28:09.854Z"
+      "last_updated": "2026-11-30T03:25:00.033Z"
     },
     "Lightricks/LTX-2.5": {
       "repository": "Lightricks/LTX-2.5",
@@ -4056,14 +4056,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zulip-zulip",
-      "content_hash": "d99bc79bd1498e06c5b6338d8ddf4c1f6e89b2cafc853a48ffd18caceaf6b19b",
-      "verified_at": "2026-11-29T00:00:47.626Z",
+      "content_hash": "455bd2a6fd123911045b5e061aae43919189a372f60c5fdcd61af5bce0b0f7ab",
+      "verified_at": "2026-11-30T03:25:06.956Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T00:00:47.626Z"
+      "last_updated": "2026-11-30T03:25:06.956Z"
     },
     "goodrain/rainbond": {
       "repository": "goodrain/rainbond",
@@ -10791,14 +10791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-t8y2-dbx",
-      "content_hash": "d3eba0950886933877600dda53534340505e3162860f7af3256d3e968eaf978e",
-      "verified_at": "2026-11-29T06:41:40.057Z",
+      "content_hash": "2a1daabe69fd4548c21cad1460cd43908962c3e8ccc20a57348efdc828676814",
+      "verified_at": "2026-11-30T03:25:14.165Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T06:41:40.057Z"
+      "last_updated": "2026-11-30T03:25:14.165Z"
     },
     "ouch-org/ouch": {
       "repository": "ouch-org/ouch",

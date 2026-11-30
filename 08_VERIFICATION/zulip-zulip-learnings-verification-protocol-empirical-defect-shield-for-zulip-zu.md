@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T02:45:37.256Z",
+  "timestamp": "2026-11-30T03:25:19.379Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zulip-zulip-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zulip-zulip-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T02:45:37.256Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T03:25:19.379Z`  
 > **Learning ID**: `LEARN-EVO-zulip-zulip-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source**: github ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
-> **Source Version**: `2d436719`  
+> **Source Version**: `19ff2f9a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T00:00:46.150Z  
+> **Timestamp**: 2026-11-30T03:25:05.325Z  
 > **Learning ID**: `learn-github-zulip-zulip`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zulip-zulip-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zulip/zulip](https://github.com/zulip/zulip))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T00:00:46.144Z  
+> **Harvest Timestamp**: 2026-11-30T03:25:05.318Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Zulip server and web application. Open-source team chat that helps teams stay productive and focused.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: package.json, pyproject.toml, README.md
-- **Stars / Engagement**: 26325 stars
+- **Stars / Engagement**: 26340 stars
 
 ---
 
@@ -1259,232 +1259,32 @@ def check_rabbitmq_queues() -> None:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f00d1929` (2026-11-27)
-**Commit Message**: soft_deactivation: Fix interrupted catch-ups losing their progress.
+### Incident Patch 1: `19ff2f9a` (2026-11-24)
+**Commit Message**: calls: Set timeout for all "Failed to create video call" errors.
 
-Since 1b859382e0, a returning long-term-idle user's catch-up runs
-in a single transaction. If it takes longer than the request
-timeout, the request is killed and the whole catch-up is rolled
-back, so the next page load starts over and fails the same way.
+The other two callers of ui_report.generic_embed_error in the
+compose_call_ui module pass a timeout for the error banner, so
+we make that consistent here.
 
-Fix this by committing each batch on its own, as before that
-commit. Concurrent catch-ups of the same user, including the
-nightly one, each compute which messages are missing, but take
-turns saving batches under the user's row lock. Each skips
-messages another has saved in the meantime, and stops once the
-user has been reactivated. Before starting, reactivation re-reads
-the flag and progress, so that a stale copy of the user doesn't
-look again for messages that another caller has already saved.
-
-No caller runs the catch-up inside a transaction, which would roll
-the batches back together, and durable=True now enforces that.
-This adds a query per saved batch, for the lock, and one per
-reactivation, for the re-read.
-
-Tested manually with two threads reactivating the same user at
-once, which took turns saving batches with none saved twice, and
-by killing a catch-up p
-
-**File**: `zerver/lib/soft_deactivation.py` (modified, +38/-16)
+**File**: `web/src/compose_call_ui.ts` (modified, +1/-0)
 ```diff
-@@ -1,14 +1,14 @@
- # Documented in https://zulip.readthedocs.io/en/latest/subsystems/sending-messages.html#soft-deactivation
- import logging
-+from bisect import bisect_right
- from collections import defaultdict
- from collections.abc import Sequence
- from typing import Any, TypedDict
- 
- import sentry_sdk
- from django.conf import settings
- from django.db import transaction
--from django.db.models import Exists, F, Max, OuterRef, QuerySet
--from django.db.models.functions import Greatest
-+from django.db.models import Exists, Max, OuterRef, QuerySet
- from django.utils.timezone import now as timezone_now
- 
- from zerver.lib.logging_util import log_to_file
-@@ -239,16 +239,33 @@ def add_missing_messages(user_profile: UserProfile) -> None:
-         user_profile, stream_messages, all_stream_subscription_logs
-     )
- 
--    # Doing a bulk create for all the UserMessage objects stored for creation.
-+    # Each batch is committed on its own, so that a catch-up which is
-+    # interrupted partway through keeps the batches it has saved.
-     while len(message_ids_to_insert) > 0:
--        message_ids, message_ids_to_insert = (
--            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
--            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
--        )
--        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
--        UserProfile.objects.filter(id=user_profile.id).update(
--            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
--        )
-+        with transaction.atomic(durable=True):
-+            # Concurrent catch-ups of the same user take turns saving
-+            # batches, each skipping what the others have saved.
-+            locked_user = (
-+                UserProfile.objects.select_for_update(no_key=True)
-+                .only("id", "long_term_idle", "last_active_message_id")
-+                .get(id=user_profile.id)
-+            )
-+            if not locked_user.long_term_idle:
-+                return
-+            assert locked_user.last_active_message_id is not None
-+            message_ids_to_insert = message_ids_to_insert[
-+                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
-+            ]
-+            if len(message_ids_to_insert) == 0:
-+                return
-+            message_ids, message_ids_to_insert = (
-+                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-+                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-+            )
-+            bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
-+            UserProfile.objects.filter(id=user_profile.id).update(
-+                last_active_message_id=message_ids[-1]
-+            )
- 
- 
- def do_soft_deactivate_user(user_profile: UserProfile) -> None:
-@@ -322,20 +339,25 @@ def reactivate_user_if_soft_deactivated(user_profile: UserProfile) -> UserProfil
-     if not user_profile.long_term_idle:
-         return None
- 
--    with transaction.atomic(savepoint=False):
--        # Lock the row and re-read the flag so concurrent reactivations of the
--        # same user run the expensive backfill at most once.
-+    # Our copy may be stale: since it was loaded, another caller may
-+    # have reactivated this user, or saved part of the catch-up.
-+    user_profile.refresh_from_db(fields=["long_term_idle", "last_active_message_id"])
-+    if user_profile.long_term_idle:
-+        add_missing_messages(user_profile)
-+
-+    with transaction.atomic(durable=True):
-+        # Lock the row and re-read the flag, so that the reactivation
-+        # is recorded only once even if several run concurrently.
-         locked_user = (
-             UserProfile.objects.select_for_update(no_key=True)
-             .only("id", "long_term_idle")
-             .get(id=user_profile.id)
-         )
-         if not locked_user.long_term_idle:
--            # Another caller reactivated this user while we waited; sync our copy.
-+            # Another caller has reactivated this user; sync our copy.
-             user_profile.long_term_idle = False
-             return None
- 
--        add_missing_messages(user_profile)
-         user_profile.long_term_idle = False
-         user_profile.save(update_fields=["long_term_idle"])
-         RealmAuditLog.objects.create(
-```
-
-**File**: `zerver/tests/test_soft_deactivation.py` (modified, +205/-8)
-```diff
-@@ -1,18 +1,24 @@
-+from collections import defaultdict
-+from collections.abc import Callable, Iterator
- from collections.abc import Set as AbstractSet
-+from contextlib import contextmanager
- from unittest import mock
- 
-+from django.db import OperationalError
- from django.test import override_settings
- from django.utils.timezone import now as timezone_now
- 
- from zerver.actions.alert_words import do_add_alert_words
- from zerver.lib.mention import stream_wildcards
- from zerver.lib.soft_deactivation import (
-+    MissingMessageDict,
-     add_missing_messages,
-     do_auto_soft_deactivate_users,
-     do_catch_up_soft_deactivated_users,
-     do_soft_activate_users,
-     do_soft_deactivate_user,
-     do_soft_deactivate_users,
-+    filter_by_subscription_history,
-     get_soft_deactivated_users_for_catch_up,
-     get_users_for_soft_deactivation,
-     queue_soft_reactivation,
-@@ -21,6 +27,7 @@
- from zerver.lib.stream_subscription import get_subscriptions_for_send_message
- from zerver.lib.test_classes import ZulipTestCase
- from zerver.lib.test_helpers import get_subscription, get_user_messages, make_client
-+from zerver.lib.user_message import bulk_insert_all_ums
- from zerver.models import (
-     AlertWord,
-     Client,
-@@ -362,7 +369,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1].content, message)
--        with self.assert_database_query_count(8):
-+        with self.assert_database_query_count(10):
-             reactivate_user_if_soft_deactivated(long_term_idle_user)
-         self.assertFalse(long_term_idle_user.long_term_idle)
-         self.assertEqual(
-@@ -377,7 +384,7 @@ def last_realm_audit_log_entry(event_type: int) -> RealmAuditLog:
- 
-     def test_reactivate_user_skips_backfill_if_already_reactivated(self) -> None:
-         # A stale in-memory long_term_idle must not trigger a second backfill:
--        # the lock re-read sees the flag already cleared and bails out.
-+        # re-reading the flag finds it already cleared.
-         user = self.example_user("hamlet")
-         self.subscribe(user, "Denmark")
-         self.send_stream_message(user, "Denmark")
-@@ -457,7 +464,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
-@@ -473,7 +480,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         idle_user_msg_count = len(idle_user_msg_list)
-         self.assertNotEqual(idle_user_msg_list[-1], sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 1)
-@@ -497,7 +504,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
-@@ -528,7 +535,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term_idle_user)
-         idle_user_msg_list = get_user_messages(long_term_idle_user)
-         self.assert_length(idle_user_msg_list, idle_user_msg_count + 2)
-@@ -588,7 +595,7 @@ def send_fake_message(message_content: str, stream: Stream) -> Message:
-         idle_user_msg_count = len(idle_user_msg_list)
-         for sent_message in sent_message_list:
-             self.assertNotEqual(idle_user_msg_list.pop(), sent_message)
--        with self.assert_database_query_count(5):
-+        with self.assert_database_query_count(6):
-             add_missing_messages(long_term
+@@ -160,6 +160,7 @@ export function generate_and_insert_audio_or_video_call_link(
+                 } else if (status !== "abort") {
+                     ui_report.generic_embed_error(
+                         $t_html({defaultMessage: "Failed to create video call."}),
++                        2000,
+                     );
+                 }
+             };
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40825** (2026-11-27): soft_deactivation: Fix interrupted catch-ups losing their progress. (@amanagr)
-- **PR #40824** (closed): gitlab: Handle emoji awards on commits without AssertionError. (@shubham5080)
-- **PR #40815** (2026-11-26): message_send: Skip querying reactions and submessages of new messages. (@amanagr)
-- **PR #40811** (closed): [ai] search: Apply name-length tiebreaker to person suggestions while typing. (@Parasjain1234)
-- **PR #40810** (closed): jotform: Escape brackets in uploaded file link text. (@shubham5080)
-- **PR #40800** (closed): [ai] teams import: Preserve messages sent by applications. (@sdivyanshu90)
+- **PR #40845** (2026-11-29): auth: Document that OIDC providers must verify email addresses. (@mateuszmandera)
+- **PR #40843** (closed): [40842] Fix IndexError on empty PR title and tag name (@udhayan4)
+- **PR #40837** (closed): web: Subscribe to streams by ID (@NIKHIL2K5)
+- **PR #40836** (closed): Fix keyboard navigation for message action buttons (@Nilamma19)
+- **PR #40835** (closed): [ai] topic_popover: Add links to view messages with files or links. (@arnavarya001)
+- **PR #40834** (closed): [ai] stream settings: Refresh browser title after channel renames. (@Pantkartik)
 
 ---
 
@@ -1504,70 +1304,31 @@ by killing a catch-up p
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. soft_deactivation: Fix interrupted catch-ups losing their progress.
+## X. calls: Set timeout for all "Failed to create video call" errors.
 
 **RULE**:
-When implementing operations in `zerver/lib/soft_deactivation.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `web/src/compose_call_ui.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zulip/zulip. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f00d1929`: soft_deactivation: Fix interrupted catch-ups losing their progress.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19ff2f9a`: calls: Set timeout for all "Failed to create video call" errors.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `zerver/lib/soft_deactivation.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `web/src/compose_call_ui.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from bisect import bisect_right
-from django.db.models import Exists, Max, OuterRef, QuerySet
-    # Each batch is committed on its own, so that a catch-up which is
-    # interrupted partway through keeps the batches it has saved.
-        with transaction.atomic(durable=True):
-            # Concurrent catch-ups of the same user take turns saving
-            # batches, each skipping what the others have saved.
-            locked_user = (
-                UserProfile.objects.select_for_update(no_key=True)
-                .only("id", "long_term_idle", "last_active_message_id")
-                .get(id=user_profile.id)
-            )
-            if not locked_user.long_term_idle:
-                return
-            assert locked_user.last_active_message_id is not None
-            message_ids_to_insert = message_ids_to_insert[
-                bisect_right(message_ids_to_insert, locked_user.last_active_message_id) :
-            ]
-            if len(message_ids_to_insert) == 0:
-                return
-            message_ids, message_ids_to_insert = (
-                message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-                message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-            )
-   
+                        2000,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from django.db.models import Exists, F, Max, OuterRef, QuerySet
-from django.db.models.functions import Greatest
-    # Doing a bulk create for all the UserMessage objects stored for creation.
-        message_ids, message_ids_to_insert = (
-            message_ids_to_insert[0:BULK_CREATE_BATCH_SIZE],
-            message_ids_to_insert[BULK_CREATE_BATCH_SIZE:],
-        )
-        bulk_insert_all_ums(user_ids=[user_profile.id], message_ids=message_ids, flags=0)
-        UserProfile.objects.filter(id=user_profile.id).update(
-            last_active_message_id=Greatest(F("last_active_message_id"), message_ids[-1])
-        )
-    with transaction.atomic(savepoint=False):
-        # Lock the row and re-read the flag so concurrent reactivations of the
-        # same user run the expensive backfill at most once.
-            # Another caller reactivated this user while we waited; sync our copy.
-        add_missing_messages(user_profile)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f00d1929` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19ff2f9a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

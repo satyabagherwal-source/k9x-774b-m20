@@ -14508,3 +14508,6 @@
 | `CYCLE-20261130-D8UB` | `2026-11-30T02:54:48.323Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11320` | Yes (`d67ca46b...`) |
 | `CYCLE-20261130-DB77` | `2026-11-30T02:54:51.379Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11321` | Yes (`52b515d5...`) |
 | `CYCLE-20261130-WOCK` | `2026-11-30T03:09:54.884Z` | `Contrastive-LM/CLM-v0.1-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-contrastive-lm-clm-v0.1-8b-learnings.md` | Yes (`0621049f...`) |
+| `CYCLE-20261130-G2R3` | `2026-11-30T03:25:00.015Z` | `nvidia/Nemotron-3-Diarization` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-nemotron-3-diarization-learnings.md` | Yes (`ad426b0e...`) |
+| `CYCLE-20261130-G83F` | `2026-11-30T03:25:06.939Z` | `zulip/zulip` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11322` | Yes (`455bd2a6...`) |
+| `CYCLE-20261130-GDNO` | `2026-11-30T03:25:14.149Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11323` | Yes (`2a1daabe...`) |
