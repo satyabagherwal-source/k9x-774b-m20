@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T23:25:29.498Z",
-  "total_records": 3039,
+  "last_updated": "2026-11-30T23:35:30.603Z",
+  "total_records": 3042,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1104,
+      "total": 1107,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1186,7 +1186,10 @@
         "DOM-D-CF919B8A",
         "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-2b-core-invariant",
         "DOM-D-E5BDF5B1",
-        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c"
+        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c",
+        "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",
+        "DOM-D-83164F17",
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin"
       ]
     },
     "E": {
@@ -13744,8 +13747,8 @@
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "repository": "siderolabs/talos",
-      "content_hash": "9b5e9ecf6a5a64df9645210480d75e734b79f82798034ce8b900095556d32711",
-      "created_at": "2026-11-27T03:55:07.027Z"
+      "content_hash": "ae8c266241f9db57acf70c5b9dd897c90939a3145be98fa62082517465972bd3",
+      "created_at": "2026-11-30T23:34:46.921Z"
     },
     "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-trufflesecurity-trufflehog-core-invariants",
@@ -13866,8 +13869,8 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-learnings-technical-construction-intelligence-siderolabs-talos-.md",
       "repository": "siderolabs-talos-learnings",
-      "content_hash": "9174f4fc780585f89da461cd458cd9181edcf4cebbb431d45ca0b895ad158e5b",
-      "created_at": "2026-11-27T03:55:15.895Z"
+      "content_hash": "7650bcf1cb3c9b425f144625e1b18256a7135b6f870fbe506a55c3120ebc0a89",
+      "created_at": "2026-11-30T23:35:30.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-bigscience-bloom-core-invariants",
@@ -19680,8 +19683,8 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-research-knowledge-intelligence-openbmb-minicpm-v-4-.md",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "content_hash": "f34a55bc9536e8fba4ff9db2b364c6ccea573bcaf4f589617fbbe2dd00f794fe",
-      "created_at": "2026-11-27T07:13:35.155Z"
+      "content_hash": "530224771ed200a0d880adacdd14f634c3e7cd279722e4f9b7a3c24033b44413",
+      "created_at": "2026-11-30T23:34:36.825Z"
     },
     "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-cachix-devenv-core-invariants",
@@ -19758,8 +19761,8 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openbmb-minicpm-v-4-7-1b-learnings-research-knowledge-intelligence-hf-openbmb.md",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
-      "content_hash": "2446d53e321f8d5edb71311e3a7f2c38070ddf916a65fb9ddb8475660a9f104d",
-      "created_at": "2026-11-27T07:13:38.302Z"
+      "content_hash": "d7205362e9e181ea68f0f738c692d47409f8d6b4a349a61ad688bc0df24ad4d0",
+      "created_at": "2026-11-30T23:35:28.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -29313,8 +29316,8 @@
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "1b22869832a9b7970691e7d40d9c7115921a2f91250911abab28361119b49cab",
-      "created_at": "2026-11-26T17:39:29.140Z"
+      "content_hash": "f66b397e82d9dc17bfcf410da133f6b3a0f3a10538e28c072195158120b90896",
+      "created_at": "2026-11-30T23:34:51.274Z"
     },
     "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-clockworklabs-spacetimedb-learnings-core-inv",
@@ -52043,6 +52046,66 @@
       "repository": "hf-ibm-granite-granite-docling-v2-2b-learnings",
       "content_hash": "2b0642291723d774d0f6c3a478c6ce2b779414bb08a0f558f4350234dc861dee",
       "created_at": "2026-11-30T23:05:22.419Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "content_hash": "e9eab3c4f0c04793cf55da3430f2ceb4e0bd2ca7f6fc43b1ee8909d681a5c032",
+      "created_at": "2026-11-30T23:34:34.377Z"
+    },
+    "DOM-D-83164F17": {
+      "record_id": "DOM-D-83164F17",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): mistralai/Mistral-Multimodal-Embed-1B",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B](https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B))  \n> **Source Version**: `hf-mistra",
+      "content_hash": "12089eed566a6c2c9d14427de8eec609ea7d34ffddb0e0857bd405da40e8e490",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md`  \n> **Source**: huggingface ( -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md`  \n> **Source**: huggingface (",
+      "provenance": {
+        "source_uri": "project://hf-mistralai-mistral-multimodal-embed-1b/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-11-30T23:34:54.519Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-mistralai-mistral-multimodal-embed-1b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-mistralai-mistral-multimodal-embed-1b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-11-30T23:35:27.524Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
+      "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
+      "content_hash": "75868810ee6f1768cf90a4a34954ae219236dc50a7be0bb4aa1a2e2854bc16c5",
+      "created_at": "2026-11-30T23:35:28.043Z"
     }
   }
 }

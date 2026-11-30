@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T23:25:20.795Z",
-  "total_cycles_completed": 14030,
-  "total_learnings_persisted": 14030,
-  "total_rules_promoted": 12412,
+  "last_updated": "2026-11-30T23:34:50.685Z",
+  "total_cycles_completed": 14034,
+  "total_learnings_persisted": 14034,
+  "total_rules_promoted": 12414,
   "history": [
-    {
-      "timestamp": "2026-11-30T10:24:59.818Z",
-      "repository": "amazon/chronos-2",
-      "learningId": "learn-huggingface-amazon-chronos-2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T10:34:49.647Z",
-      "repository": "Comfy-Org/MiniMax-H3",
-      "learningId": "learn-huggingface-comfy-org-minimax-h3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T10:44:32.796Z",
-      "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T10:56:16.176Z",
-      "repository": "CompVis/stable-diffusion-v1-4",
-      "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T10:56:31.083Z",
       "repository": "risingwavelabs/risingwave",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-11-30T23:25:20.795Z",
       "repository": "loft-sh/vcluster",
       "learningId": "learn-github-loft-sh-vcluster",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:34:34.091Z",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:34:36.541Z",
+      "repository": "openbmb/MiniCPM-V-4.7-1B",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:34:46.370Z",
+      "repository": "siderolabs/talos",
+      "learningId": "learn-github-siderolabs-talos",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-11-30T23:34:50.685Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

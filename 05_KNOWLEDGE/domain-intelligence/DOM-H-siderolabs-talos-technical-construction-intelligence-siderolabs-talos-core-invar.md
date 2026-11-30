@@ -4,24 +4,24 @@
 {
   "source_repository": "siderolabs/talos",
   "source_url": "https://github.com/siderolabs/talos",
-  "source_version": "e97111d2",
+  "source_version": "07fbc3e1",
   "license": "MPL-2.0",
-  "timestamp": "2026-11-27T03:55:06.742Z",
+  "timestamp": "2026-11-30T23:34:46.674Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-siderolabs-talos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `e97111d2`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-11-27T03:55:06.742Z`  
+> **Provenance**: Harvested from [siderolabs/talos](https://github.com/siderolabs/talos) (Revision: `07fbc3e1`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-11-30T23:34:46.674Z`  
 > **Learning ID**: `learn-github-siderolabs-talos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 60%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from siderolabs/talos:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/siderolabs-talos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/siderolabs/talos](https://github.com/siderolabs/talos))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T03:55:04.757Z  
+> **Harvest Timestamp**: 2026-11-30T23:34:44.902Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Talos Linux is a modern Linux distribution built for Kubernetes.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 11600 stars
+- **Stars / Engagement**: 11617 stars
 
 ---
 
@@ -1052,19 +1052,19 @@ func CoreDNSService(spec *k8s.BootstrapManifestsConfigSpec) runtime.Object {
 					Name:       "dns",
 					Port:       53,
 					Protocol:   corev1.ProtocolUDP,
-					TargetPort: intstr.FromInt(53),
+					TargetPort: intstr.FromInt32(53),
 				},
 				{
 					Name:       "dns-tcp",
 					Port:       53,
 					Protocol:   corev1.ProtocolTCP,
-					TargetPort: intstr.FromInt(53),
+					TargetPort: intstr.FromInt32(53),
 				},
 				{
 					Name:       "metrics",
 					Port:       9153,
 					Protocol:   corev1.ProtocolTCP,
-					TargetPort: intstr.FromInt(9153),
+					TargetPort: intstr.FromInt32(9153),
 				},
 			},
 		},
@@ -1216,7 +1216,7 @@ func CoreDNSDeployment(spec *k8s.BootstrapManifestsConfigSpec) runtime.Object {
 			Strategy: appsv1.DeploymentStrategy{
 				Type: appsv1.RollingUpdateDeploymentStrategyType,
 				RollingUpdate: &appsv1.RollingUpdateDeployment{
-					MaxUnavailable: new(intstr.FromInt(1)),
+					MaxUnavailable: new(intstr.FromInt32(1)),
 				},
 			},
 			Selector: &metav1.LabelSelector{
@@ -1318,7 +1318,7 @@ func CoreDNSDeployment(spec *k8s.BootstrapManifestsConfigSpec) runtime.Object {
 							LivenessProbe: &corev1.Probe{
 								HTTPGet: &corev1.HTTPGetAction{
 									Path:   "/health",
-									Port:   intstr.FromInt(8080),
+									Port:   intstr.FromInt32(8080),
 									Scheme: corev1.URISchemeHTTP,
 								},
 								InitialDelaySeconds: 60,
@@ -1329,7 +1329,7 @@ func CoreDNSDeployment(spec *k8s.BootstrapManifestsConfigSpec) runtime.Object {
 							ReadinessProbe: &corev1.Probe{
 								HTTPGet: &corev1.HTTPGetAction{
 									Path:   "/ready",
-									Port:   intstr.FromInt(8181),
+									Port:   intstr.FromInt32(8181),
 									Scheme: corev1.URISchemeHTTP,
 								},
 							},
@@ -2151,11 +2151,13 @@ func a
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15105** (2026-11-26): **chore: refactor bgp tests**
-  *Symptoms*: Refactor BGP test to drop export_test.go semantics Also use proto.Equal to compare bgp messages
+- **Issue #15131** (2026-11-30): **chore: sync pkgs**
+  *Symptoms*: Goal: test erofs extension. 
 
-- **Issue #15103** (2026-11-26): **release(v1.15.0-beta.1): prepare release**
-  *Symptoms*: This is the official v1.15.0-beta.1 release. 
+- **Issue #15130** (2026-11-30): **feat: add help popup to talosctl dashboard**
+  *Symptoms*: This idea was originally discussed in https://github.com/siderolabs/talos/pull/14371#discussion_r4103978126  Pressing `?` now opens a popup listing the keyboard shortcuts associated to the currently open view. Clears out shortcut description for the views (moved to help popup).  <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/68993780-6db2-4350-81b7-99c4139aa074" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/73fc63fe-ed7d-4c3f-a21f-617f2221af18" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/47c4ef23-7d49-4d8f-adee-a9a9f2241262" /> <img width="3384" height="2144" alt="image" src="https://github.com/user-attachments/assets/d67a5bf9-ee68-4a06-b9bb-dc7e5f36bd62" />   `PAUSED` status is now placed in the header, top right corner: <img width="885" height="420" alt="image" src="https://github.com/user-attachments/assets/4917a650-b822-4661-8af6-3d1938c9a602" /> 
+  **Post-Mortem & Fix Analysis**:
+  > `integration/talosctl` passed on [`44f6c72` (this PR)](https://github.com/siderolabs/talos/pull/15130/changes/44f6c72c73736b07f2bfab96413c9f088b5e6184)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2172,402 +2174,1179 @@ func a
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b788950c` (2026-11-26)
-**Commit Message**: fix: type runAsMaxID as uint32 to fix 32-bit builds
+### Incident Patch 1: `07fbc3e1` (2026-11-30)
+**Commit Message**: fix: only wait for TPM-encrypted volumes before locking the PCR
 
-runAsMaxID was an untyped constant (4294967294). Passing it to
-fmt.Errorf made it an int, and that overflows on 32-bit targets. As a
-result, talosctl failed to build for linux/armv7.
+The PCR 11 'start-the-world' extension was waiting for every disk or
+partition volume to become ready, so any unrelated volume which never
+became ready (e.g. a failed unencrypted user volume, or a volume with
+a KMS key and the KMS being unreachable) kept the TPM unlocked for the
+whole uptime of the node.
 
-Fixes regression introduced in 3ad7cc32e ("refactor: align ctr.runas with OCI - use uint32")
+Only wait for STATE, EPHEMERAL and volumes which have a TPM-sealed key,
+and log a warning every 5 minutes while the PCR is not locked, listing
+the volumes it is waiting for.
 
-Signed-off-by: Maja Bojarska <[REDACTED_EMAIL]>
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
 
-**File**: `pkg/machinery/config/types/container/runas.go` (modified, +1/-1)
+**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status.go` (modified, +167/-79)
 ```diff
-@@ -53,7 +53,7 @@ type ContainerRunAs struct {
- // runAsMaxID is the highest user or group ID a container can run as.
- //
- // 4294967295 ((uid_t)-1) is not a valid ID: the kernel reads it as "leave unchanged".
--const runAsMaxID = 4294967294
-+const runAsMaxID uint32 = 4294967294
+@@ -7,11 +7,13 @@ package hardware
+ import (
+ 	"context"
+ 	"fmt"
+-	"maps"
+ 	"slices"
++	"strconv"
++	"time"
  
- // Check interfaces.
- var _ config.ContainerRunAsConfig = &ContainerRunAs{}
-```
-
----
-
-### Incident Patch 2: `b8163762` (2026-11-26)
-**Commit Message**: fix: stop a DNS upstream health check in flight on close
-
-Closing a proxy stopped the health check loop only after the check
-in progress returned. A check against an upstream that doesn't
-answer blocks in the read for up to a second, because miekg/dns
-takes only the deadline from the context. The goroutine outlived
-Close, and TestHealthcheck failed goleak in CI when Close landed
-during a query.
-
-Close now cancels a context which closes the health check
-connection, so the read returns right away.
-
-The test now waits for a query to reach the silent upstream before
-closing, so a check is always in flight.
-
-Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
-
-**File**: `internal/pkg/dns/dns_test.go` (modified, +2/-2)
-```diff
-@@ -34,8 +34,8 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/controller"
+ 	"github.com/cosi-project/runtime/pkg/safe"
++	"github.com/cosi-project/runtime/pkg/state"
+ 	"go.uber.org/zap"
  
- func TestDNS(t *testing.T) {
- 	t.Cleanup(func() {
--		// Failed upstreams kick off health checks: stopping the proxy doesn't abort
--		// the health check in flight, so wait for it to terminate on its own.
-+		// Failed upstreams kick off health checks: the probe loop notices the stopped
-+		// proxy only after its sleep between checks, so wait for it to terminate.
- 		for range 50 {
- 			if goleak.Find() == nil {
- 				break
-```
-
-**File**: `internal/pkg/dns/proxy/proxy.go` (modified, +24/-8)
-```diff
-@@ -56,7 +56,9 @@ var ErrClosed = errors.New("proxy is closed")
- type Proxy struct {
- 	tlsConfig *tls.Config
+ 	runtimetalos "github.com/siderolabs/talos/internal/app/machined/pkg/runtime"
+@@ -22,12 +24,21 @@ import (
+ 	"github.com/siderolabs/talos/pkg/machinery/resources/hardware"
+ )
  
--	stop chan struct{}
-+	// stop is canceled by Close, also interrupting a health check in progress.
-+	stop       context.Context //nolint:containedctx
-+	cancelStop context.CancelFunc
- 
- 	idle   map[string][]*idleConn
- 	addr   string
-@@ -78,11 +80,14 @@ type idleConn struct {
- // If tlsConfig is not nil, the queries are sent over DNS-over-TLS, otherwise over plain DNS
- // using the protocol the query was received over (UDP or TCP).
- func New(addr string, tlsConfig *tls.Config) *Proxy {
-+	stop, cancelStop := context.WithCancel(context.Background())
++// DefaultPCRLockWarningInterval is the default interval between warnings about the PCR not being locked yet.
++const DefaultPCRLockWarningInterval = 5 * time.Minute
 +
- 	return &Proxy{
--		addr:      addr,
--		tlsConfig: tlsConfig,
--		idle:      map[string][]*idleConn{},
--		stop:      make(chan struct{}),
-+		addr:       addr,
-+		tlsConfig:  tlsConfig,
-+		idle:       map[string][]*idleConn{},
-+		stop:       stop,
-+		cancelStop: cancelStop,
- 	}
+ // PCRStatusController manages TPM PCR extension.
+ type PCRStatusController struct {
+ 	V1Alpha1Mode runtimetalos.Mode
+ 	TPMExtender  func(pcr int, data []byte) error
+ 
++	// LockWarningInterval is the interval between warnings logged while the PCR is not locked yet.
++	//
++	// If not set, DefaultPCRLockWarningInterval is used.
++	LockWarningInterval time.Duration
++
+ 	numberOfExtensions int
++	unlockedSince      time.Time
  }
  
-@@ -121,7 +126,7 @@ func (p *Proxy) Close() {
+ // Name implements controller.Controller interface.
+@@ -79,17 +90,35 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
+ 		ctrl.TPMExtender = tpm2.PCRExtend
  	}
  
- 	p.closed = true
--	close(p.stop)
-+	p.cancelStop()
- 
- 	idle := p.idle
- 	p.idle = nil
-@@ -370,7 +375,7 @@ func (p *Proxy) cleanupLoop() {
- 
++	if ctrl.LockWarningInterval == 0 {
++		ctrl.LockWarningInterval = DefaultPCRLockWarningInterval
++	}
++
++	// warn periodically while the PCR is not locked yet, as the TPM-sealed keys can be unsealed until then
++	var warnCh <-chan time.Time
++
++	if ctrl.numberOfExtensions < 2 {
++		warnTicker := time.NewTicker(ctrl.LockWarningInterval)
++		defer warnTicker.Stop()
++
++		warnCh = warnTicker.C
++	}
++
  	for {
++		warn := false
++
  		select {
--		case <-p.stop:
-+		case <-p.stop.Done():
- 			return
- 		case <-ticker.C:
- 			p.cleanup()
-@@ -444,7 +449,18 @@ func (p *Proxy) healthcheck() error {
- 	ping := new(dns.Msg)
- 	ping.SetQuestion(".", dns.TypeNS)
- 
--	resp, _, err := client.Exchange(ping, p.addr)
-+	conn, err := client.DialContext(p.stop, p.addr)
-+	if err != nil {
-+		return err
-+	}
-+
-+	defer conn.Close() //nolint:errcheck
-+
-+	// the read deadline ignores cancellation, so close the connection to end a check stuck on a dead upstream
-+	stopClose := context.AfterFunc(p.stop, func() { conn.Close() }) //nolint:errcheck
-+	defer stopClose()
-+
-+	resp, _, err := client.ExchangeWithConnContext(p.stop, ping, conn)
- 	if err != nil && resp != nil && (resp.Response || resp.Opcode == dns.OpcodeQuery) {
- 		// any response from the upstream means it's alive
- 		err = nil
-```
-
-**File**: `internal/pkg/dns/proxy/proxy_test.go` (modified, +25/-4)
-```diff
-@@ -24,7 +24,6 @@ import (
- 	"go.uber.org/goleak"
- 
- 	"github.com/siderolabs/talos/internal/pkg/dns/proxy"
--	"github.com/siderolabs/talos/internal/pkg/testport"
- )
- 
- // testServer is a DNS server answering with A records, counting the queries and connections.
-@@ -347,16 +346,38 @@ func TestHealthcheck(t *testing.T) {
- 	assert.Zero(t, healthy.Fails())
- 
- 	// nothing answers on the port: the health check times out and fails
--	dead := proxy.New(testport.UnansweredUDPAddress(t), nil)
-+	silent, err := (&net.ListenConfig{}).ListenPacket(t.Context(), "udp4", "127.0.0.1:0")
-+	require.NoError(t, err)
-+
-+	t.Cleanup(func() { silent.Close() }) //nolint:errcheck
-+
-+	var queries atomic.Int32
-+
-+	go func() {
-+		buf := make([]byte, dns.MinMsgSize)
-+
-+		for {
-+			if _, _, err := silent.ReadFrom(buf); err != nil {
-+				return
-+			}
-+
-+			queries.Add(1)
-+		}
-+	}()
-+
-+	dead := proxy.New(silent.LocalAddr().String(), nil)
- 	dead.Start(10 * time.Millisecond)
- 
- 	dead.Healthcheck()
- 
-+	// the third query waits for the read timeout
- 	require.EventuallyWithT(t, func(collect *assert.CollectT) {
--		assert.GreaterOrEqual(collect, dead.Fails(), uint32(2))
-+		assert.GreaterOrEqual(collect, queries.Load(), int32(3))
- 	}, 10*time.Second, 10*time.Millisecond)
- 
--	// the health check is retried until it succeeds, stopped by Close
-+	assert.GreaterOrEqual(t, dead.Fails(), uint32(2))
-+
-+	// the health check is retried until it succeeds, stopped by Close even in the middle of a query
- 	dead.Close()
- }
- 
-```
-
-**File**: `internal/pkg/testport/testport_linux.go` (modified, +0/-13)
-```diff
-@@ -46,19 +46,6 @@ func ClosedAddress(t *testing.T) string {
- 	return net.JoinHostPort("127.0.0.1", strconv.FormatUint(uint64(Closed(t)), 10))
- }
- 
--// UnansweredUDPAddress returns a loopback UDP address, as host:port, which nothing answers on until
--// the test ends.
--func UnansweredUDPAddress(t *testing.T) string {
--	t.Helper()
--
--	conn, err := (&net.ListenConfig{}).ListenPacket(t.Context(), "udp4", "127.0.0.1:0")
--	require.NoError(t, err)
--
--	t.Cleanup(func() { conn.Close() }) //nolint:errcheck
--
--	return conn.LocalAddr().String()
--}
--
- // Listenable returns a port which the code under test can listen on for TCP, on any address, and
- // which stays reserved until the test ends.
- //
-```
-
----
-
-### Incident Patch 3: `b4f81860` (2026-11-26)
-**Commit Message**: fix: stop the DNS health check loop without waiting out the interval
-
-After a failed check, the probe loop slept the full interval (500ms
-by default) before it noticed Stop, so the goroutine outlived the
-proxy's Close. TestExchangeTLS failed goleak in CI when its health
-check failed as the test tore down: goleak gives up after about
-450ms.
-
-Stop now closes a channel which ends the wait between checks.
-
-TestDNS no longer needs to poll for the health check goroutines to
-exit before checking for leaks.
-
-Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
-
-**File**: `internal/pkg/dns/dns_test.go` (modified, +1/-13)
-```diff
-@@ -33,19 +33,7 @@ import (
- )
- 
- func TestDNS(t *testing.T) {
--	t.Cleanup(func() {
--		// Failed upstreams kick off health checks: the probe loop notices the stopped
--		// proxy only after its sleep between checks, so wait for it to terminate.
--		for range 50 {
--			if goleak.Find() == nil {
--				break
--			}
--
--			time.Sleep(100 * time.Millisecond)
--		}
--
--		goleak.VerifyNone(t)
--	})
-+	t.Cleanup(func() { goleak.VerifyNone(t) })
- 
- 	tests := []struct {
- 		name         string
-```
-
-**File**: `internal/pkg/dns/internal/probe/probe.go` (modified, +24/-10)
-```diff
-@@ -25,11 +25,22 @@ const (
- //
- // At most one health check loop runs at a time.
- type Probe struct {
-+	// stop is closed by Stop, created on first use so that the zero value is ready to use.
-+	stop     chan struct{}
- 	mu       sync.Mutex
- 	state    state
- 	interval time.Duration
- }
- 
-+// stopCh returns the channel closed by Stop; p.mu must be held.
-+func (p *Probe) stopCh() chan struct{} {
-+	if p.stop == nil {
-+		p.stop = make(chan struct{})
-+	}
-+
-+	return p.stop
-+}
-+
- // Do starts running the check in the background every interval until it returns nil.
- //
- // If the check is already running, or the probe is stopped, Do is a no-op.
-@@ -43,6 +54,7 @@ func (p *Probe) Do(check func() error) {
- 	}
- 
- 	p.state = active
-+	stop := p.stopCh()
- 
- 	interval := p.interval
- 	if interval <= 0 {
-@@ -53,14 +65,10 @@ func (p *Probe) Do(check func() error) {
- 
- 	go func() {
- 		for check() != nil {
--			time.Sleep(interval)
--
--			p.mu.Lock()
--			stop := p.state == stopped
--			p.mu.Unlock()
--
--			if stop {
-+			select {
-+			case <-stop:
- 				return
-+			case <-time.After(interval):
- 			}
+ 		case <-ctx.Done():
+ 			return nil
+ 		case <-r.EventCh():
++		case <-warnCh:
++			warn = true
  		}
  
-@@ -81,9 +89,15 @@ func (p *Probe) Start(interval time.Duration) {
- 	p.mu.Unlock()
- }
+ 		switch ctrl.numberOfExtensions {
+ 		case 0:
+ 			// extend the PCR for the first time
+-			// this unlock initial PCR extension
++			// this unlocks initial PCR extension
+ 			if err := ctrl.TPMExtender(constants.UKIPCR, []byte(secureboot.EnterMachined)); err != nil {
+ 				return fmt.Errorf("error performing initial PCR extension: %w", err)
+ 			}
+@@ -101,109 +130,168 @@ func (ctrl *PCRStatusController) Run(ctx context.Context, r controller.Runtime,
+ 			logger.Info("TPM is ready for disk encryption operations (if available)")
  
--// Stop stops the running check loop (after the check in progress finishes), and prevents new ones.
-+// Stop stops the running check loop without waiting for the next interval, and prevents new ones.
-+//
-+// A check in progress runs to completion.
- func (p *Probe) Stop() {
- 	p.mu.Lock()
--	p.state = stopped
--	p.mu.Unlock()
-+	defer p.mu.Unlock()
-+
-+	if p.state != stopped {
-+		p.state = stopped
-+		close(p.stopCh())
-+	}
- }
+ 			ctrl.numberOfExtensions++
++			ctrl.unlockedSince = time.Now()
+ 		case 1:
+ 			// as long as Volumes were provisioned, we extend the PCR once again locking further access to the TPM
+-			volumeStatuses, err := safe.ReaderListAll[*block.VolumeStatus](ctx, r)
++			waitingFor, err := ctrl.lockPCR(ctx, r)
+ 			if err != nil {
+-				return fmt.Errorf("error listing volume statuses: %w", err)
++				return err
+ 			}
+ 
+-			volumesReady := map[string]struct{}{}
+-			volumesPending := map[string]struct{}{}
+-			volumeStatusObserved := map[string]struct{}{}
+-
+-			for volumeStatus := range volumeStatuses.All() {
+-				switch volumeStatus.TypedSpec().Type {
+-				case block.VolumeTypeDisk, block.VolumeTypePartition:
+-					// can be encrypted
+-				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
+-					// skip it, not encryptable
+-					continue
++			if len(waitingFor) > 0 {
++				if warn {
++					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
++						zap.Duration("unlocked_for", time.Since(ctrl.unlockedSince).Round(time.Second)),
++						zap.Strings("waiting_for", waitingFor),
++					)
++				} else {
++					logger.Debug("skipping PCR extension", zap.Strings("waiting_for", waitingFor))
+ 				}
+ 
+-				volumeStatusObserved[volumeStatus.Metadata().ID()] = struct{}{}
+-
+-				switch volumeStatus.TypedSpec().Phase {
+-				case block.VolumePhaseMissing:
+-					// skip it, missing
+-				case block.VolumePhaseReady:
+-					volumesReady[volumeStatus.Metadata().ID()] = struct{}{}
+-				case block.VolumePhaseClosed:
+-					// skip it, closed
+-				case block.VolumePhaseLocated, block.VolumePhaseWaiting, block.VolumePhaseFailed,
+-					block.VolumePhaseProvisioned, block.VolumePhasePrepared:
+-					volumesPending[volumeStatus.Metadata().ID()] = struct{}{}
+-				}
++				continue
+ 			}
+ 
+-			volumeConfigs, err := safe.ReaderListAll[*block.VolumeConfig](ctx, r)
+-			if err != nil {
+-				return fmt.Errorf("error listing volume statuses: %w", err)
+-			}
++			logger.Info("TPM is locked to block any disk encryption operation (if available)")
+ 
+-			for volumeConfig := range volumeConfigs.All() {
+-				switch volumeConfig.TypedSpec().Type {
+-				case block.VolumeTypeDisk, block.VolumeTypePartition:
+-					// can be encrypted
+-				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
+-					// skip it, not encryptable
+-					continue
+-				}
++			ctrl.numberOfExtensions++
++			warnCh = nil
++		case 2: // nothing to do, we are done
++		}
+ 
+-				// if we have a volume config, but no status, it means the volume is 
 ```
 
-**File**: `internal/pkg/dns/internal/probe/probe_test.go` (added, +60/-0)
+**File**: `internal/app/machined/pkg/controllers/hardware/pcr_status_test.go` (modified, +125/-15)
 ```diff
-@@ -0,0 +1,60 @@
+@@ -14,6 +14,10 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/resource"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/suite"
++	"go.uber.org/zap"
++	"go.uber.org/zap/zapcore"
++	"go.uber.org/zap/zaptest"
++	"go.uber.org/zap/zaptest/observer"
+ 
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/ctest"
+ 	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/hardware"
+@@ -61,6 +65,7 @@ type PCRStatusSuite struct {
+ 	ctest.DefaultSuite
+ 
+ 	extender *mockPCRExtender
++	warnings *observer.ObservedLogs
+ }
+ 
+ func TestPCRStatusSuite(t *testing.T) {
+@@ -69,13 +74,28 @@ func TestPCRStatusSuite(t *testing.T) {
+ 	})
+ }
+ 
++// SetupTest captures warnings logged by the controller.
++func (suite *PCRStatusSuite) SetupTest() {
++	core, warnings := observer.New(zapcore.WarnLevel)
++
++	suite.warnings = warnings
++	suite.Logger = zap.New(zapcore.NewTee(zaptest.NewLogger(suite.T()).Core(), core))
++
++	suite.DefaultSuite.SetupTest()
++}
++
+ // startController registers the controller with a fresh mock extender.
+ func (suite *PCRStatusSuite) startController(mode runtimetalos.Mode) {
++	suite.startControllerWithWarningInterval(mode, 0)
++}
++
++func (suite *PCRStatusSuite) startControllerWithWarningInterval(mode runtimetalos.Mode, warningInterval time.Duration) {
+ 	suite.extender = &mockPCRExtender{}
+ 
+ 	suite.Require().NoError(suite.Runtime().RegisterController(&hardware.PCRStatusController{
+-		V1Alpha1Mode: mode,
+-		TPMExtender:  suite.extender.Extend,
++		V1Alpha1Mode:        mode,
++		TPMExtender:         suite.extender.Extend,
++		LockWarningInterval: warningInterval,
+ 	}))
+ }
+ 
+@@ -87,22 +107,39 @@ func (suite *PCRStatusSuite) createVolumeStatus(id string, volumeType block.Volu
+ 	suite.Create(volumeStatus)
+ }
+ 
+-func (suite *PCRStatusSuite) updateVolumeStatusPhase(id string, phase block.VolumePhase) {
++func (suite *PCRStatusSuite) markVolumeReady(id string) {
++	suite.updateVolumeStatus(id, block.VolumePhaseReady, "")
++}
++
++func (suite *PCRStatusSuite) updateVolumeStatus(id string, phase block.VolumePhase, errorMessage string) {
+ 	volumeStatus, err := ctest.Get[*block.VolumeStatus](
+ 		suite,
+ 		block.NewVolumeStatus(block.NamespaceName, id).Metadata(),
+ 	)
+ 	suite.Require().NoError(err)
+ 
+ 	volumeStatus.TypedSpec().Phase = phase
++	volumeStatus.TypedSpec().ErrorMessage = errorMessage
+ 
+ 	suite.Update(volumeStatus)
+ }
+ 
+-func (suite *PCRStatusSuite) createVolumeConfig(id string, volumeType block.VolumeType) {
++// createVolumeConfig creates a volume config, encrypted with the keys of the given types (if any).
++func (suite *PCRStatusSuite) createVolumeConfig(id string, volumeType block.VolumeType, keyTypes ...block.EncryptionKeyType) {
+ 	volumeConfig := block.NewVolumeConfig(block.NamespaceName, id)
+ 	volumeConfig.TypedSpec().Type = volumeType
+ 
++	if len(keyTypes) > 0 {
++		volumeConfig.TypedSpec().Encryption.Provider = block.EncryptionProviderLUKS2
++
++		for slot, keyType := range keyTypes {
++			volumeConfig.TypedSpec().Encryption.Keys = append(volumeConfig.TypedSpec().Encryption.Keys, block.EncryptionKey{
++				Slot: slot,
++				Type: keyType,
++			})
++		}
++	}
++
+ 	suite.Create(volumeConfig)
+ }
+ 
+@@ -187,38 +224,41 @@ func (suite *PCRStatusSuite) TestWaitForRequiredVolumes() {
+ 	suite.assertNotExtended(enterMachined)
+ 	suite.assertPCRStatusExists()
+ 
+-	suite.updateVolumeStatusPhase(constants.EphemeralPartitionLabel, block.VolumePhaseReady)
++	suite.markVolumeReady(constants.EphemeralPartitionLabel)
+ 
+ 	suite.assertExtended(enterMachined, startTheWorld)
+ 	suite.assertPCRStatusDestroyed()
+ }
+ 
+-// TestWaitForPendingVolumeStatus verifies that any pending encryptable volume blocks the PCR extension.
++// TestWaitForPendingVolumeStatus verifies that any pending TPM-encrypted volume blocks the PCR extension.
+ func (suite *PCRStatusSuite) TestWaitForPendingVolumeStatus() {
+ 	suite.startController(runtimetalos.ModeMetal)
+ 
+ 	suite.assertExtended(enterMachined)
+ 
+-	suite.bringUpRequiredVolumes()
++	// create the pending volume first, so that the PCR doesn't get locked before it shows up
++	suite.createVolumeConfig("USERDATA", block.VolumeTypePartition, block.EncryptionKeyStatic, block.EncryptionKeyTPM)
+ 	suite.createVolumeStatus("USERDATA", block.VolumeTypePartition, block.VolumePhaseWaiting)
++	suite.bringUpRequiredVolumes()
+ 
+ 	suite.assertNotExtended(enterMachined)
+ 	suite.assertPCRStatusExists()
+ 
+-	suite.updateVolumeStatusPhase("USERDATA", block.VolumePhaseReady)
++	suite.markVolumeReady("USERDATA")
+ 
+ 	suite.assertExtended(enterMachined, startTheWorld)
+ 	suite.assertPCRStatusDestroyed()
+ }
+ 
+-// TestWaitForPendingVolumeConfig verifies that a volume config without a matching status blocks the PCR extension.
++// TestWaitForPendingVolumeConfig verifies that a TPM-encrypted volume config without a matching status blocks the PCR extension.
+ func (suite *PCRStatusSuite) TestWaitForPendingVolumeConfig() {
+ 	suite.startController(runtimetalos.ModeMetal)
+ 
+ 	suite.assertExtended(enterMachined)
+ 
++	// create th
+```
+
+**File**: `internal/integration/api/hardware.go` (modified, +10/-4)
+```diff
+@@ -89,12 +89,18 @@ func (suite *HardwareSuite) TestHardwareInfo() {
+ 	}
+ }
+ 
+-// TestPCRStatus tests that the PCR was correctly extended.
++// TestPCRStatus tests that the PCR was correctly extended on every node.
++//
++// The PCRStatus resource is destroyed right before the PCR is locked, so it should be gone on a booted node,
++// both when the TPM is not available, and when the TPM was locked.
+ func (suite *HardwareSuite) TestPCRStatus() {
+-	node := suite.RandomDiscoveredNodeInternalIP()
+-	ctx := client.WithNode(suite.ctx, node)
++	for _, node := range suite.DiscoverNodeInternalIPs(suite.ctx) {
++		suite.Run(node, func() {
++			ctx := client.WithNode(suite.ctx, node)
+ 
+-	rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
++			rtestutils.AssertNoResource[*hardware.PCRStatus](ctx, suite.T(), suite.Client.State(), hardware.NewPCCRStatus(constants.UKIPCR).Metadata().ID())
++		})
++	}
+ }
+ 
+ // TestBIOSVersion tests that SystemInformation.BIOSVersion is populated.
+```
+
+**File**: `pkg/machinery/resources/block/volume_config.go` (modified, +7/-0)
+```diff
+@@ -70,6 +70,13 @@ type VolumeConfigSpec struct {
+ 	ScrubInterval time.Duration `yaml:"scrubInterval,omitempty" protobuf:"11"`
+ }
+ 
++// UsesTPMKey returns true if the volume is encrypted with at least one TPM-sealed key.
++func (s *VolumeConfigSpec) UsesTPMKey() bool {
++	return slices.ContainsFunc(s.Encryption.Keys, func(key EncryptionKey) bool {
++		return key.Type == EncryptionKeyTPM
++	})
++}
++
+ // Wave constants.
+ const (
+ 	WaveSystemDisk      = -1
+```
+
+**File**: `pkg/machinery/resources/block/volume_config_test.go` (modified, +40/-0)
+```diff
+@@ -476,3 +476,43 @@ func TestValidateTmpfsParameters(t *testing.T) {
+ 		})
+ 	}
+ }
++
++func TestVolumeConfigSpecUsesTPMKey(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name string
++		keys []block.EncryptionKeyType
++		want bool
++	}{
++		{
++			name: "not encrypted",
++		},
++		{
++			name: "static and KMS keys",
++			keys: []block.EncryptionKeyType{block.EncryptionKeyStatic, block.EncryptionKeyKMS, block.EncryptionKeyNodeID},
++		},
++		{
++			name: "TPM key only",
++			keys: []block.EncryptionKeyType{block.EncryptionKeyTPM},
++			want: true,
++		},
++		{
++			name: "TPM key with a fallback",
++			keys: []block.EncryptionKeyType{block.EncryptionKeyStatic, block.EncryptionKeyTPM},
++			want: true,
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			var spec block.VolumeConfigSpec
++
++			for slot, keyType := range test.keys {
++				spec.Encryption.Keys = append(spec.Encryption.Keys, block.EncryptionKey{Slot: slot, Type: keyType})
++			}
++
++			assert.Equal(t, test.want, spec.UsesTPMKey())
++		})
++	}
++}
+```
+
+**File**: `pkg/machinery/resources/block/volume_status.go` (modified, +20/-0)
+```diff
+@@ -104,6 +104,26 @@ func (s *VolumeStatusSpec) SetSize(size uint64) {
+ 	s.PrettySize = humanize.Bytes(size)
+ }
+ 
++// IsReady returns true if the volume is ready.
++func (s *VolumeStatusSpec) IsReady() bool {
++	return s.Phase == VolumePhaseReady
++}
++
++// IsPending returns true if the volume is still going to be provisioned.
++//
++// Volumes which are ready, missing or closed are not pending.
++func (s *VolumeStatusSpec) IsPending() bool {
++	switch s.Phase {
++	case VolumePhaseReady, VolumePhaseMissing, VolumePhaseClosed:
++		return false
++	case VolumePhaseWaiting, VolumePhaseFailed, VolumePhaseLocated, VolumePhaseProvisioned, VolumePhasePrepared:
++		return true
++	}
++
++	// unknown phase, so stay on the safe side
++	return true
++}
++
+ // NewVolumeStatus initializes a BlockVolumeStatus resource.
+ func NewVolumeStatus(namespace resource.Namespace, id resource.ID) *VolumeStatus {
+ 	return typed.NewResource[VolumeStatusSpec, VolumeStatusExtension](
+```
+
+**File**: `pkg/machinery/resources/block/volume_status_test.go` (added, +42/-0)
+```diff
+@@ -0,0 +1,42 @@
 +// This Source Code Form is subject to the terms of the Mozilla Public
 +// License, v. 2.0. If a copy of the MPL was not distributed with this
 +// file, You can obtain one at http://mozilla.org/MPL/2.0/.
 +
-+package probe_test
++package block_test
 +
 +import (
-+	"errors"
-+	"sync/atomic"
 +	"testing"
-+	"testing/synctest"
-+	"time"
 +
 +	"github.com/stretchr/testify/assert"
-+	"github.com/stretchr/testify/require"
-+	"go.uber.org/goleak"
 +
-+	"github.com/siderolabs/talos/internal/pkg/dns/internal/probe"
++	"github.com/siderolabs/talos/pkg/machinery/resources/block"
 +)
 +
-+func TestStopInterruptsInterval(t *testing.T) {
-+	synctest.Test(t, func(t *testing.T) {
-+		ignore := goleak.IgnoreCurrent()
++func TestVolumeStatusSpecPhase(t *testing.T) {
++	t.Parallel()
 +
-+		var (
-+			p      probe.Probe
-+			checks atomic.Int32
-+		)
++	for _, test := range []struct {
++		phase       block.VolumePhase
++		wantReady   bool
++		wantPending bool
++	}{
++		{phase: block.VolumePhaseWaiting, wantPending: true},
++		{phase: block.VolumePhaseFailed, wantPending: true},
++		{phase: block.VolumePhaseMissing},
++		{phase: block.VolumePhaseLocated, wantPending: true},
++		{phase: block.VolumePhaseProvisioned, wantPending: true},
++		{phase: block.VolumePhasePrepared, wantPending: true},
++		{phase: block.VolumePhaseReady, wantReady: true},
++		{phase: block.VolumePhaseClosed},
++		{phase: block.VolumePhase(255), wantPending: true},
++	} {
++		t.Run(test.phase.String(), func(t *testing.T) {
++			t.Parallel()
 +
-+		p.Start(time.Hour)
++			spec := block.VolumeStatusSpec{Phase: test.phase}
 +
-+		p.Do(func() error {
-+			checks.Add(1)
-+
-+			return errors.New("upstream down")
++			assert.Equal(t, test.wantReady, spec.IsReady())
++			assert.Equal(t, test.wantPending, spec.IsPending())
 +		})
-+
-+		synctest.Wait()
-+
-+		p.Stop()
-+		p.Stop()
-+
-+		synctest.Wait()
-+
-+		// goleak waits well below the interval, so a loop sleeping out the interval is reported
-+		require.NoError(t, goleak.Find(ignore), "Stop must not leave the loop waiting for the next check")
-+		assert.EqualValues(t, 1, checks.Load())
-+
-+		// a stopped probe starts no new checks
-+		p.Do(func() error {
-+			checks.Add(1)
-+
-+			return nil
-+		})
-+
-+		synctest.Wait()
-+
-+		assert.EqualValues(t, 1, checks.Load())
-+	})
++	}
 +}
 ```
 
+---
+
+### Incident Patch 2: `c7176cda` (2026-11-27)
+**Commit Message**: fix: don't skip PCR extension on transient TPM errors
+
+go-tpm opens the TPM device in non-blocking mode, so the kernel runs
+the first command asynchronously and go-tpm waits for the response
+with poll(2), which fails with EINTR when the Go runtime sends a
+preemption signal. PCRExtend treated any error from its TPM 2.0 check
+as "not a TPM 2.0" and skipped the extension, leaving PCR 11 out of
+sync with the signed policy, so STATE could not be unsealed.
+
+Open the TPM device in blocking mode and hide the os.File from go-tpm,
+so it doesn't poll. Decide whether a TPM 2.0 is present by the
+existence of /dev/tpmrm0, and return any TPM error from PCRExtend.
+
+Fixes #15039
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/pkg/rng/tpm.go` (modified, +4/-9)
+```diff
+@@ -20,11 +20,11 @@ import (
+ //
+ //nolint:gocyclo
+ func TPMSeed() error {
+-	t, err := tpm.Open()
++	t, err := tpm.OpenTPM2()
+ 	if err != nil {
+-		// if the TPM is not available we can skip seeding random pool
++		// if the TPM 2.0 is not available we can skip seeding random pool
+ 		if errors.Is(err, fs.ErrNotExist) {
+-			log.Printf("TPM device is not available")
++			log.Printf("TPM 2.0 device is not available")
+ 
+ 			return nil
+ 		}
+@@ -34,18 +34,13 @@ func TPMSeed() error {
+ 
+ 	defer t.Close() //nolint:errcheck
+ 
+-	// now we need to check if the TPM is a 2.0 device
+-	// we can do this by checking the manufacturer,
+-	// if it fails, we can skip trying to seed the pool
+ 	caps, err := tpm2.GetCapability{
+ 		Capability:    tpm2.TPMCapTPMProperties,
+ 		Property:      uint32(tpm2.TPMPTManufacturer),
+ 		PropertyCount: 1,
+ 	}.Execute(t)
+ 	if err != nil {
+-		log.Printf("TPM device is not a TPM 2.0, skipping seeding entropy pool from TPM")
+-
+-		return nil
++		return fmt.Errorf("error getting TPM manufacturer: %w", err)
+ 	}
+ 
+ 	props, err := caps.CapabilityData.Data.TPMProperties()
+```
+
+**File**: `internal/pkg/secureboot/tpm2/pcr.go` (modified, +9/-19)
+```diff
+@@ -68,35 +68,25 @@ func ReadPCR(t transport.TPM, pcr int) ([]byte, error) {
+ }
+ 
+ // PCRExtend hashes the input and extends the PCR with the hash.
++//
++// If there is no TPM 2.0 device, the extension is skipped.
++// Any failure of a TPM 2.0 device is returned: skipping the extension
++// would leave the PCR in a state which doesn't match the signed PCR policy.
+ func PCRExtend(pcr int, data []byte) error {
+-	t, err := tpm.Open()
++	t, err := tpm.OpenTPM2()
+ 	if err != nil {
+-		// if the TPM is not available we can skip the PCR extension
++		// if the TPM 2.0 is not available we can skip the PCR extension
+ 		if errors.Is(err, fs.ErrNotExist) {
+-			log.Printf("TPM device is not available, skipping PCR extension")
++			log.Printf("TPM 2.0 device is not available, skipping PCR extension")
+ 
+ 			return nil
+ 		}
+ 
+-		return err
++		return fmt.Errorf("error opening TPM device: %w", err)
+ 	}
+ 
+ 	defer t.Close() //nolint:errcheck
+ 
+-	// now we need to check if the TPM is a 2.0 device
+-	// we can do this by checking the manufacturer,
+-	// if it fails, we can skip the PCR extension
+-	_, err = tpm2.GetCapability{
+-		Capability:    tpm2.TPMCapTPMProperties,
+-		Property:      uint32(tpm2.TPMPTManufacturer),
+-		PropertyCount: 1,
+-	}.Execute(t)
+-	if err != nil {
+-		log.Printf("TPM device is not a TPM 2.0, skipping PCR extension")
+-
+-		return nil
+-	}
+-
+ 	// since we are using SHA256, we can assume that the PCR bank is SHA256
+ 	digest := sha256.Sum256(data)
+ 
+@@ -116,7 +106,7 @@ func PCRExtend(pcr int, data []byte) error {
+ 	}
+ 
+ 	if _, err = pcrHandle.Execute(t); err != nil {
+-		return err
++		return fmt.Errorf("error extending PCR %d: %w", pcr, err)
+ 	}
+ 
+ 	return nil
+```
+
+**File**: `internal/pkg/tpm/tpm_linux.go` (modified, +71/-3)
+```diff
+@@ -9,20 +9,88 @@ package tpm
+ 
+ import (
+ 	"errors"
++	"fmt"
++	"io"
+ 	"os"
+ 
+ 	"github.com/google/go-tpm/tpm2/transport"
+-	"github.com/google/go-tpm/tpm2/transport/linuxtpm"
++	"golang.org/x/sys/unix"
+ )
+ 
++// Device paths of the TPM.
++const (
++	// RMDevicePath is the TPM 2.0 device behind the kernel resource manager.
++	//
++	// The kernel creates it only for TPM 2.0 chips.
++	RMDevicePath = "/dev/tpmrm0"
++	// DevicePath is the raw TPM device, it exists both for TPM 1.2 and TPM 2.0 chips.
++	DevicePath = "/dev/tpm0"
++)
++
++// ErrNotDevice is returned when the TPM path is not a character device.
++var ErrNotDevice = errors.New("TPM path is not a device")
++
+ // Open a TPM device.
+ //
+ // Tries first /dev/tpmrm0 and then /dev/tpm0.
+ func Open() (transport.TPMCloser, error) {
+-	tpm, err := linuxtpm.Open("/dev/tpmrm0")
++	tpm, err := OpenDevice(RMDevicePath)
+ 	if errors.Is(err, os.ErrNotExist) {
+-		tpm, err = linuxtpm.Open("/dev/tpm0")
++		tpm, err = OpenDevice(DevicePath)
+ 	}
+ 
+ 	return tpm, err
+ }
++
++// OpenTPM2 opens the TPM 2.0 device.
++//
++// The kernel creates /dev/tpmrm0 only for TPM 2.0 chips, so an error which wraps
++// [os.ErrNotExist] means there is no TPM 2.0 available: either no TPM at all, or a TPM 1.2.
++// Any other error, and any error from the commands sent afterwards, is a real failure of a TPM 2.0 device.
++func OpenTPM2() (transport.TPMCloser, error) {
++	return OpenDevice(RMDevicePath)
++}
++
++// OpenDevice opens the TPM character device at path.
++//
++// The device is opened in blocking mode, so that each command is executed by the kernel
++// synchronously in write(2), and the response is available to read(2) immediately.
++//
++// The go-tpm linuxtpm transport opens the device with os.OpenFile, which puts it into
++// non-blocking mode, so that the first command is executed asynchronously by the kernel,
++// and go-tpm waits for the response with poll(2). poll(2) is never restarted after a signal,
++// and the Go runtime sends signals (SIGURG) to preempt goroutines, so the command
++// fails randomly with EINTR. Go retries EINTR for read(2) and write(2) on the blocking
++// [os.File], and go-tpm skips the poll(2) as the transport is not an [os.File].
++func OpenDevice(path string) (transport.TPMCloser, error) {
++	fi, err := os.Stat(path)
++	if err != nil {
++		return nil, err
++	}
++
++	if fi.Mode()&os.ModeDevice == 0 {
++		return nil, fmt.Errorf("%w: %s (%s)", ErrNotDevice, fi.Mode(), path)
++	}
++
++	var fd int
++
++	for {
++		fd, err = unix.Open(path, unix.O_RDWR|unix.O_CLOEXEC, 0)
++		if !errors.Is(err, unix.EINTR) {
++			break
++		}
++	}
++
++	if err != nil {
++		return nil, &os.PathError{Op: "open", Path: path, Err: err}
++	}
++
++	// os.NewFile keeps the blocking mode of the descriptor,
++	// and doesn't register it with the Go runtime poller.
++	return transport.FromReadWriteCloser(device{os.NewFile(uintptr(fd), path)}), nil
++}
++
++// device hides the [os.File] from go-tpm, so that it doesn't poll(2) before reading the response.
++type device struct {
++	io.ReadWriteCloser
++}
+```
+
+**File**: `internal/pkg/tpm/tpm_linux_test.go` (added, +120/-0)
+```diff
+@@ -0,0 +1,120 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++//go:build linux
++
++package tpm_test
++
++import (
++	"os"
++	"path/filepath"
++	"strconv"
++	"testing"
++
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"golang.org/x/sys/unix"
++
++	"github.com/siderolabs/talos/internal/pkg/tpm"
++)
++
++func TestOpenDeviceMissing(t *testing.T) {
++	t.Parallel()
++
++	_, err := tpm.OpenDevice(filepath.Join(t.TempDir(), "tpmrm0"))
++	require.ErrorIs(t, err, os.ErrNotExist)
++}
++
++func TestOpenDeviceNotDevice(t *testing.T) {
++	t.Parallel()
++
++	path := filepath.Join(t.TempDir(), "tpmrm0")
++
++	require.NoError(t, os.WriteFile(path, nil, 0o600))
++
++	_, err := tpm.OpenDevice(path)
++	require.ErrorIs(t, err, tpm.ErrNotDevice)
++	assert.NotErrorIs(t, err, os.ErrNotExist)
++}
++
++func TestOpenDeviceBlocking(t *testing.T) {
++	t.Parallel()
++
++	// like the TPM, the pty master supports poll(2), so os.OpenFile would put it into non-blocking mode
++	const path = "/dev/ptmx"
++
++	before := openFDs(t, path)
++
++	dev, err := tpm.OpenDevice(path)
++	require.NoError(t, err)
++
++	t.Cleanup(func() { require.NoError(t, dev.Close()) })
++
++	var opened []int
++
++	for fd := range openFDs(t, path) {
++		if _, ok := before[fd]; !ok {
++			opened = append(opened, fd)
++		}
++	}
++
++	require.Len(t, opened, 1)
++
++	// the kernel executes TPM commands asynchronously for non-blocking descriptors,
++	// which requires waiting for the response with poll(2), which fails with EINTR
++	flags, err := unix.FcntlInt(uintptr(opened[0]), unix.F_GETFL, 0)
++	require.NoError(t, err)
++
++	assert.Zero(t, flags&unix.O_NONBLOCK, "TPM device should be opened in blocking mode")
++}
++
++func TestOpenDeviceSend(t *testing.T) {
++	t.Parallel()
++
++	dev, err := tpm.OpenDevice("/dev/zero")
++	require.NoError(t, err)
++
++	t.Cleanup(func() { require.NoError(t, dev.Close()) })
++
++	// the response is all zeroes, but the command goes through the transport
++	resp, err := dev.Send([]byte{0x80, 0x01, 0x00, 0x00, 0x00, 0x0a, 0x00, 0x00, 0x01, 0x7b})
++	require.NoError(t, err)
++	assert.NotEmpty(t, resp)
++}
++
++// openFDs returns the open descriptors of the character device at path.
++//
++// The descriptors are matched by the device number, as the path in /proc/self/fd
++// might differ from the path opened (e.g. /dev/ptmx is a symlink to /dev/pts/ptmx in containers).
++func openFDs(t *testing.T, path string) map[int]struct{} {
++	t.Helper()
++
++	var st unix.Stat_t
++
++	require.NoError(t, unix.Stat(path, &st))
++	require.Equal(t, uint32(unix.S_IFCHR), st.Mode&unix.S_IFMT)
++
++	entries, err := os.ReadDir("/proc/self/fd")
++	require.NoError(t, err)
++
++	fds := map[int]struct{}{}
++
++	for _, entry := range entries {
++		fd, err := strconv.Atoi(entry.Name())
++		require.NoError(t, err)
++
++		var fdSt unix.Stat_t
++
++		// the descriptor of the directory listing is already closed
++		if unix.Fstat(fd, &fdSt) != nil {
++			continue
++		}
++
++		if fdSt.Mode&unix.S_IFMT == unix.S_IFCHR && fdSt.Rdev == st.Rdev {
++			fds[fd] = struct{}{}
++		}
++	}
++
++	return fds
++}
+```
+
+**File**: `internal/pkg/tpm/tpm_other.go` (modified, +9/-0)
+```diff
+@@ -9,11 +9,20 @@ package tpm
+ 
+ import (
+ 	"errors"
++	"fmt"
++	"os"
+ 
+ 	"github.com/google/go-tpm/tpm2/transport"
+ )
+ 
++var errNotAvailable = fmt.Errorf("TPM device is not available: %w", os.ErrNotExist)
++
+ // Open a TPM device.
+ func Open() (transport.TPMCloser, error) {
+ 	return nil, errors.New("TPM device is not available")
+ }
++
++// OpenTPM2 opens the TPM 2.0 device.
++func OpenTPM2() (transport.TPMCloser, error) {
++	return nil, errNotAvailable
++}
+```
+
+---
+
+### Incident Patch 3: `8f8a1934` (2026-11-30)
+**Commit Message**: fix: prevent panics in the Talos ServiceAccount controller
+
+Treat broken Secrets as outdated and regenerate them, and recover panics
+both per work item and in the goroutine running the controller, so a
+bug triggered by user input can't crash the node.
+
+Signed-off-by: Andrey Smirnov <[REDACTED_EMAIL]>
+
+**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount.go` (modified, +10/-7)
+```diff
+@@ -15,6 +15,7 @@ import (
+ 	"github.com/cosi-project/runtime/pkg/state"
+ 	"github.com/siderolabs/crypto/x509"
+ 	"github.com/siderolabs/gen/optional"
++	"github.com/siderolabs/gen/panicsafe"
+ 	"go.uber.org/zap"
+ 	"k8s.io/client-go/rest"
+ 	"k8s.io/client-go/tools/clientcmd"
+@@ -169,13 +170,15 @@ func (ctrl *CRDController) Run(ctx context.Context, r controller.Runtime, logger
+ 		crdControllerCtx, crdControllerCtxCancel = context.WithCancel(ctx) //nolint:govet
+ 
+ 		go func() {
+-			crdControllerErrCh <- ctrl.runCRDController(
+-				crdControllerCtx,
+-				osSecretsSpec.IssuingCA,
+-				kubeconfig,
+-				kubeaccessConfigSpec,
+-				logger,
+-			)
++			crdControllerErrCh <- panicsafe.RunErr(func() error {
++				return ctrl.runCRDController(
++					crdControllerCtx,
++					osSecretsSpec.IssuingCA,
++					kubeconfig,
++					kubeaccessConfigSpec,
++					logger,
++				)
++			})
+ 		}()
+ 
+ 		r.ResetRestartBackoff()
+```
+
+**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount/crd_controller.go` (modified, +36/-5)
+```diff
+@@ -18,6 +18,7 @@ import (
+ 	"time"
+ 
+ 	"github.com/siderolabs/crypto/x509"
++	"github.com/siderolabs/gen/panicsafe"
+ 	"github.com/siderolabs/gen/xslices"
+ 	"go.uber.org/zap"
+ 	corev1 "k8s.io/api/core/v1"
+@@ -132,6 +133,25 @@ func NewCRDController(
+ 		return nil, err
+ 	}
+ 
++	controller, err := NewCRDControllerWithClients(talosCA, kubeCli, dynCli, allowedNamespaces, allowedRoles, logger)
++	if err != nil {
++		return nil, err
++	}
++
++	controller.httpClient = httpClient
++
++	return controller, nil
++}
++
++// NewCRDControllerWithClients creates a new CRD controller which uses the provided Kubernetes clients.
++func NewCRDControllerWithClients(
++	talosCA *x509.PEMEncodedCertificateAndKey,
++	kubeCli kubernetes.Interface,
++	dynCli dynamic.Interface,
++	allowedNamespaces []string,
++	allowedRoles []string,
++	logger *zap.Logger,
++) (*CRDController, error) {
+ 	dynamicInformerFactory := dynamicinformer.NewDynamicSharedInformerFactory(dynCli, informerResyncPeriod)
+ 	resourceInformer := dynamicInformerFactory.ForResource(talosSAGVR)
+ 	informer := resourceInformer.Informer()
+@@ -158,7 +178,6 @@ func NewCRDController(
+ 		kubeInformerFactory:    kubeInformerFactory,
+ 		kubeClient:             kubeCli,
+ 		dynamicClient:          dynCli,
+-		httpClient:             httpClient,
+ 		dynamicLister:          lister,
+ 		queue: workqueue.NewTypedRateLimitingQueue(
+ 			workqueue.DefaultTypedControllerRateLimiter[string](),
+@@ -169,7 +188,7 @@ func NewCRDController(
+ 		eventRecorder:  recorder,
+ 	}
+ 
+-	if _, err = informer.AddEventHandler(cache.ResourceEventHandlerFuncs{
++	if _, err := informer.AddEventHandler(cache.ResourceEventHandlerFuncs{
+ 		AddFunc: controller.enqueueTalosSA,
+ 		UpdateFunc: func(oldTalosSA, newTalosSA any) {
+ 			controller.enqueueTalosSA(newTalosSA)
+@@ -178,7 +197,7 @@ func NewCRDController(
+ 		return nil, err
+ 	}
+ 
+-	if _, err = secrets.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
++	if _, err := secrets.Informer().AddEventHandler(cache.ResourceEventHandlerFuncs{
+ 		AddFunc: controller.handleSecret,
+ 		UpdateFunc: func(oldSec, newSec any) {
+ 			newSecret := newSec.(*corev1.Secret)
+@@ -204,7 +223,10 @@ func (t *CRDController) Run(ctx context.Context, workers int) error {
+ 
+ 	defer func() {
+ 		t.queue.ShutDown()
+-		t.httpClient.CloseIdleConnections()
++
++		if t.httpClient != nil {
++			t.httpClient.CloseIdleConnections()
++		}
+ 
+ 		wg.Wait()
+ 		t.logger.Debug("all workers have shut down")
+@@ -258,7 +280,7 @@ func (t *CRDController) processNextWorkItem(ctx context.Context) bool {
+ 	err := func(obj string) error {
+ 		defer t.queue.Done(obj)
+ 
+-		if err := t.syncHandler(ctx, obj); err != nil {
++		if err := panicsafe.RunErr(func() error { return t.syncHandler(ctx, obj) }); err != nil {
+ 			t.queue.AddRateLimited(obj)
+ 
+ 			return fmt.Errorf("error syncing '%s': %s, requeuing", obj, err.Error())
+@@ -405,6 +427,10 @@ func (t *CRDController) syncHandler(ctx context.Context, key string) error {
+ 			return err
+ 		}
+ 
++		if secret.Data == nil {
++			secret.Data = map[string][]byte{}
++		}
++
+ 		secret.Data[constants.TalosconfigFilename] = newTalosconfigBytes
+ 
+ 		_, err = t.kubeClient.CoreV1().Secrets(namespace).Update(ctx, secret, metav1.UpdateOptions{})
+@@ -520,6 +546,11 @@ func (t *CRDController) needsUpdate(secret *corev1.Secret, desiredRoles []string
+ 	}
+ 
+ 	talosconfigCtx := parsedTalosconfigInSecret.Contexts[parsedTalosconfigInSecret.Context]
++	if talosconfigCtx == nil {
++		t.logger.Debug("talosconfig context not found in secret", zap.String("context", parsedTalosconfigInSecret.Context))
++
++		return true
++	}
+ 
+ 	talosconfigCA, err := base64.StdEncoding.DecodeString(talosconfigCtx.CA)
+ 	if err != nil {
+```
+
+**File**: `internal/app/machined/pkg/controllers/kubeaccess/serviceaccount/crd_controller_test.go` (added, +194/-0)
+```diff
+@@ -0,0 +1,194 @@
++// This Source Code Form is subject to the terms of the Mozilla Public
++// License, v. 2.0. If a copy of the MPL was not distributed with this
++// file, You can obtain one at http://mozilla.org/MPL/2.0/.
++
++package serviceaccount_test
++
++import (
++	"bytes"
++	"context"
++	"sync/atomic"
++	"testing"
++	"time"
++
++	"github.com/siderolabs/crypto/x509"
++	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
++	"go.uber.org/zap/zaptest"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
++	"k8s.io/apimachinery/pkg/runtime"
++	"k8s.io/apimachinery/pkg/runtime/schema"
++	"k8s.io/apimachinery/pkg/types"
++	dynamicfake "k8s.io/client-go/dynamic/fake"
++	kubefake "k8s.io/client-go/kubernetes/fake"
++	k8stesting "k8s.io/client-go/testing"
++
++	"github.com/siderolabs/talos/internal/app/machined/pkg/controllers/kubeaccess/serviceaccount"
++	clientconfig "github.com/siderolabs/talos/pkg/machinery/client/config"
++	"github.com/siderolabs/talos/pkg/machinery/constants"
++)
++
++const (
++	testNamespace = "tenant"
++	testName      = "tenant-talos"
++)
++
++var talosSAGVR = schema.GroupVersionResource{
++	Group:    constants.ServiceAccountResourceGroup,
++	Version:  constants.ServiceAccountResourceVersion,
++	Resource: constants.ServiceAccountResourcePlural,
++}
++
++type testEnv struct {
++	kubeClient *kubefake.Clientset
++}
++
++func setup(t *testing.T, kubeReactors ...k8stesting.ReactionFunc) *testEnv {
++	t.Helper()
++
++	ca, err := x509.NewSelfSignedCertificateAuthority(x509.ECDSA(true), x509.NotAfter(time.Now().Add(time.Hour*24)))
++	require.NoError(t, err)
++
++	talosCA := x509.NewCertificateAndKeyFromCertificateAuthority(ca)
++
++	talosSA := &unstructured.Unstructured{}
++	talosSA.SetAPIVersion(talosSAGVR.GroupVersion().String())
++	talosSA.SetKind(constants.ServiceAccountResourceKind)
++	talosSA.SetNamespace(testNamespace)
++	talosSA.SetName(testName)
++	talosSA.SetUID(types.UID("4e5b6c1a-1d0e-4d3c-9b8a-2f6e7d8c9b0a"))
++	require.NoError(t, unstructured.SetNestedStringSlice(talosSA.Object, []string{"os:reader"}, "spec", "roles"))
++
++	dynClient := dynamicfake.NewSimpleDynamicClientWithCustomListKinds(
++		runtime.NewScheme(),
++		map[schema.GroupVersionResource]string{talosSAGVR: constants.ServiceAccountResourceKind + "List"},
++		talosSA,
++	)
++
++	kubeClient := kubefake.NewClientset()
++
++	for _, reactor := range kubeReactors {
++		kubeClient.PrependReactor("*", "*", reactor)
++	}
++
++	ctrl, err := serviceaccount.NewCRDControllerWithClients(
++		talosCA,
++		kubeClient,
++		dynClient,
++		[]string{testNamespace},
++		[]string{"os:reader"},
++		zaptest.NewLogger(t),
++	)
++	require.NoError(t, err)
++
++	ctx, cancel := context.WithCancel(t.Context())
++	errCh := make(chan error, 1)
++
++	go func() {
++		errCh <- ctrl.Run(ctx, 1)
++	}()
++
++	t.Cleanup(func() {
++		cancel()
++
++		require.NoError(t, <-errCh)
++	})
++
++	return &testEnv{
++		kubeClient: kubeClient,
++	}
++}
++
++// assertValidSecret waits for the controller to (re)generate the secret with a valid talosconfig.
++func (env *testEnv) assertValidSecret(t *testing.T) {
++	t.Helper()
++
++	assert.EventuallyWithT(t, func(collect *assert.CollectT) {
++		secret, err := env.kubeClient.CoreV1().Secrets(testNamespace).Get(t.Context(), testName, metav1.GetOptions{})
++		if !assert.NoError(collect, err) {
++			return
++		}
++
++		cfg, err := clientconfig.ReadFrom(bytes.NewReader(secret.Data[constants.TalosconfigFilename]))
++		if !assert.NoError(collect, err) {
++			return
++		}
++
++		talosconfigCtx := cfg.Contexts[cfg.Context]
++		if !assert.NotNil(collect, talosconfigCtx) {
++			return
++		}
++
++		assert.NotEmpty(collect, talosconfigCtx.Crt)
++		assert.NotEmpty(collect, talosconfigCtx.Key)
++	}, 10*time.Second, 10*time.Millisecond)
++}
++
++// TestTamperedSecret verifies that the controller regenerates a secret tampered with by a Kubernetes user (and doesn't panic).
++func TestTamperedSecret(t *testing.T) {
++	t.Parallel()
++
++	for _, test := range []struct {
++		name   string
++		tamper func(*corev1.Secret)
++	}{
++		{
++			name: "missing context",
++			tamper: func(secret *corev1.Secret) {
++				secret.Data = map[string][]byte{constants.TalosconfigFilename: []byte("context: x\n")}
++			},
++		},
++		{
++			name: "invalid talosconfig",
++			tamper: func(secret *corev1.Secret) {
++				secret.Data = map[string][]byte{constants.TalosconfigFilename: []byte("{")}
++			},
++		},
++		{
++			name: "no data",
++			tamper: func(secret *corev1.Secret) {
++				secret.Data = nil
++			},
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			t.Parallel()
++
++			env := setup(t)
++
++			env.assertValidSecret(t)
++
++			secret, err := env.kubeClient.CoreV1().Secrets(testNamespace).Get(t.Context(), testName, metav1.GetOptions{})
++			require.NoError(t, err)
++
++			test.tamper(secret)
++			secret.ResourceVersion = "tampered"
++
++			_, err = env.kubeClient.CoreV1().Secrets(testNamespace).Update(t.Context(), secret, metav1.UpdateOptions{})
++			require.NoError(t, err)
++
++			env.assertValidSecret(t)
+```
+
 #### Recent Merged Pull Requests:
-- **PR #15105** (2026-11-26): chore: refactor bgp tests (@frezbo)
-- **PR #15103** (2026-11-26): release(v1.15.0-beta.1): prepare release (@smira)
-- **PR #15101** (2026-11-26): fix: flaky dns tests (@frezbo)
-- **PR #15100** (2026-11-26): fix: make the user volume ID limit fit 32-bit builds (@majabojarska)
-- **PR #15099** (2026-11-26): feat: update Linux to 7.3.6 (@smira)
-- **PR #15097** (2026-11-26): fix: type `runAsMaxID` as uint32 to fix 32-bit builds (@majabojarska)
+- **PR #15131** (2026-11-30): chore: sync pkgs (@smira)
+- **PR #15130** (2026-11-30): feat: add help popup to talosctl dashboard (@majabojarska)
+- **PR #15129** (2026-11-30): fix: redact registry TLS client key and kubelet cred provider files (@smira)
+- **PR #15128** (2026-11-30): fix: only wait for TPM-encrypted volumes before locking the PCR (@smira)
+- **PR #15127** (2026-11-30): fix: confine Kubernetes container log opens to /var/log/pods (@smira)
+- **PR #15126** (closed): fix: don't publish a partition whose device doesn't match the GPT (@florissmit10)
 
 ---
 
@@ -2587,31 +3366,94 @@ Signed-off-by: Noel Georgi <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. type runAsMaxID as uint32 to fix 32-bit builds
+## X. only wait for TPM-encrypted volumes before locking the PCR
 
 **RULE**:
-When implementing operations in `pkg/machinery/config/types/container/runas.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `internal/app/machined/pkg/controllers/hardware/pcr_status.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in siderolabs/talos. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b788950c`: type runAsMaxID as uint32 to fix 32-bit builds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `07fbc3e1`: only wait for TPM-encrypted volumes before locking the PCR. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/machinery/config/types/container/runas.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/app/machined/pkg/controllers/hardware/pcr_status.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-const runAsMaxID uint32 = 4294967294
+	"strconv"
+	"time"
+	"github.com/cosi-project/runtime/pkg/state"
+// DefaultPCRLockWarningInterval is the default interval between warnings about the PCR not being locked yet.
+const DefaultPCRLockWarningInterval = 5 * time.Minute
+
+	// LockWarningInterval is the interval between warnings logged while the PCR is not locked yet.
+	//
+	// If not set, DefaultPCRLockWarningInterval is used.
+	LockWarningInterval time.Duration
+
+	unlockedSince      time.Time
+	if ctrl.LockWarningInterval == 0 {
+		ctrl.LockWarningInterval = DefaultPCRLockWarningInterval
+	}
+
+	// warn periodically while the PCR is not locked yet, as the TPM-sealed keys can be unsealed until then
+	var warnCh <-chan time.Time
+
+	if ctrl.numberOfExtensions < 2 {
+		warnTicker := time.NewTicker(ctrl.LockWarningInterval)
+		defer warnTicker.Stop()
+
+		warnCh = warnTicker.C
+	}
+
+		warn := false
+
+		case <-warnCh:
+			warn = true
+			// this unlocks initial PCR extension
+			ctrl.unlockedSince = time.Now()
+			waitingFor, err := ctrl.lockPCR(ctx, r)
+				return err
+			if len(waitingFor) > 0 {
+				if warn {
+					logger.Warn("TPM is not locked yet, privileged processes can unseal TPM-sealed disk encryption keys",
+						zap.Duration("unlocked_for", ti
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-const runAsMaxID = 4294967294
+	"maps"
+			// this unlock initial PCR extension
+			volumeStatuses, err := safe.ReaderListAll[*block.VolumeStatus](ctx, r)
+				return fmt.Errorf("error listing volume statuses: %w", err)
+			volumesReady := map[string]struct{}{}
+			volumesPending := map[string]struct{}{}
+			volumeStatusObserved := map[string]struct{}{}
+
+			for volumeStatus := range volumeStatuses.All() {
+				switch volumeStatus.TypedSpec().Type {
+				case block.VolumeTypeDisk, block.VolumeTypePartition:
+					// can be encrypted
+				case block.VolumeTypeDirectory, block.VolumeTypeOverlay, block.VolumeTypeSymlink, block.VolumeTypeTmpfs, block.VolumeTypeExternal:
+					// skip it, not encryptable
+					continue
+				volumeStatusObserved[volumeStatus.Metadata().ID()] = struct{}{}
+
+				switch volumeStatus.TypedSpec().Phase {
+				case block.VolumePhaseMissing:
+					// skip it, missing
+				case block.VolumePhaseReady:
+					volumesReady[volumeStatus.Metadata().ID()] = struct{}{}
+				case block.VolumePhaseClosed:
+					// skip it, closed
+				case block.VolumePhaseLocated, block.VolumePhaseWaiting, block.VolumePhaseFailed,
+					block.VolumePhaseProvisioned, block.VolumePhasePrepared:
+					volumesPending[volumeStatus.Metadata().ID(
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b788950c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `07fbc3e1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

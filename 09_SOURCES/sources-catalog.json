@@ -1375,8 +1375,8 @@
     "sourceUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
     "sourceVersion": "hf-openbmb-minicpm-v-4.7-1b",
     "license": "Open-Source",
-    "contentHash": "faa68d6a6c557ea6aaa455ffe9c07aa71575e351cb33a4586e182e01c05f6563",
-    "lastHarvestedAt": "2026-11-27T07:13:34.913Z",
+    "contentHash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
+    "lastHarvestedAt": "2026-11-30T23:34:36.536Z",
     "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b"
   },
   "ccfos-nightingale": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "cc291d42",
+    "sourceVersion": "9a0c0f02",
     "license": "NOASSERTION",
-    "contentHash": "381a8ff208cfe71e4c26140d83b4ebb3ded484f89fd3a10635afb7f22672012f",
-    "lastHarvestedAt": "2026-11-26T17:39:28.682Z",
+    "contentHash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
+    "lastHarvestedAt": "2026-11-30T23:34:50.678Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {
@@ -7383,10 +7383,10 @@
     "repository": "siderolabs/talos",
     "platform": "github",
     "sourceUrl": "https://github.com/siderolabs/talos",
-    "sourceVersion": "06f8d78a",
+    "sourceVersion": "07fbc3e1",
     "license": "MPL-2.0",
-    "contentHash": "dd1525c22313869a16d2bd995174cdd34695348dc130dc5d86e63b97134f9518",
-    "lastHarvestedAt": "2026-11-27T21:56:41.190Z",
+    "contentHash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
+    "lastHarvestedAt": "2026-11-30T23:34:46.365Z",
     "learningId": "learn-github-siderolabs-talos"
   },
   "zilliztech-claude-context": {
@@ -13748,5 +13748,15 @@
     "contentHash": "a6241398dc2f3c07074db5703771432ab5d2ff8fc8b2fac4b3a38f5fa81d8e46",
     "lastHarvestedAt": "2026-11-30T23:04:23.762Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-2b"
+  },
+  "hf-mistralai-mistral-multimodal-embed-1b": {
+    "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "sourceVersion": "hf-mistralai-mistral-multimodal-embed-1b",
+    "license": "Open-Source",
+    "contentHash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
+    "lastHarvestedAt": "2026-11-30T23:34:34.086Z",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b"
   }
 }

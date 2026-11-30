@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T23:25:30.067Z",
-  "total_verified_learnings": 9167,
+  "last_updated": "2026-11-30T23:35:30.880Z",
+  "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28157,
+  "total_items": 28164,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -212998,8 +212998,8 @@
       "slug": "clockworklabs-spacetimedb",
       "platform": "github",
       "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-      "source_version": "cc291d42",
-      "content_hash": "381a8ff208cfe71e4c26140d83b4ebb3ded484f89fd3a10635afb7f22672012f",
+      "source_version": "9a0c0f02",
+      "content_hash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
       "dossier_path": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md",
       "promoted_rules": [
@@ -213047,6 +213047,11 @@
           "number": 10739,
           "title": "fix `ctx.from` in a submodule view for explicitly named tables",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11461,
+          "title": "Local tier pinning",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213054,7 +213059,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T17:39:28.425Z",
+      "verified_at": "2026-11-30T23:34:50.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213108,10 +213113,10 @@
       "relative_path": "08_VERIFICATION/clockworklabs-spacetimedb-verification-protocol-empirical-defect-shield-for-cloc.md",
       "title": "Verification Protocol: Empirical Defect Shield for clockworklabs/SpacetimeDB",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "cc291d42",
-      "content_hash": "2b829b0a936536d308d1a39b01fe46231eea2fa63500f7e9dc70b974a65523ad",
+      "source_version": "9a0c0f02",
+      "content_hash": "8fe9c61152407d0b296e6e745baa955bcce5f781f9af7e37040020f7f6c2d539",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T17:39:29.368Z"
+      "persisted_at": "2026-11-30T23:34:51.569Z"
     },
     "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness": {
       "item_id": "candidate_directive-interop-update-server-rs-to-run-in-the-vanilla-interop-harness",
@@ -224478,8 +224483,8 @@
       "slug": "siderolabs-talos",
       "platform": "github",
       "source_url": "https://github.com/siderolabs/talos",
-      "source_version": "06f8d78a",
-      "content_hash": "dd1525c22313869a16d2bd995174cdd34695348dc130dc5d86e63b97134f9518",
+      "source_version": "07fbc3e1",
+      "content_hash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
       "dossier_path": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/siderolabs-talos-learnings.md",
       "promoted_rules": [
@@ -224547,6 +224552,11 @@
           "number": 10974,
           "title": "harden the image verification matching rules",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11460,
+          "title": "only wait for TPM-encrypted volumes before locking the PCR",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224554,7 +224564,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T21:56:40.923Z",
+      "verified_at": "2026-11-30T23:34:46.034Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224596,10 +224606,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-siderolabs-talos-technical-construction-intelligence-siderolabs-talos-core-invar.md",
       "title": "Technical Construction Intelligence: siderolabs/talos Core Invariants",
       "repository": "siderolabs/talos",
-      "source_version": "e97111d2",
-      "content_hash": "9b5e9ecf6a5a64df9645210480d75e734b79f82798034ce8b900095556d32711",
+      "source_version": "07fbc3e1",
+      "content_hash": "ae8c266241f9db57acf70c5b9dd897c90939a3145be98fa62082517465972bd3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T03:55:07.027Z"
+      "persisted_at": "2026-11-30T23:34:46.921Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos",
@@ -224608,10 +224618,10 @@
       "relative_path": "08_VERIFICATION/siderolabs-talos-verification-protocol-empirical-defect-shield-for-siderolabs-ta.md",
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs/talos",
       "repository": "siderolabs/talos",
-      "source_version": "06f8d78a",
-      "content_hash": "48758e754d37f8f7262b2e8cdffa72bbea151210e622dafc5eebc82e647ef115",
+      "source_version": "07fbc3e1",
+      "content_hash": "269e199fc4fb8c46ee7e22bb859cdae365f4be516a9fc319f9747a0abe73a728",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:56:41.825Z"
+      "persisted_at": "2026-11-30T23:34:47.166Z"
     },
     "learn-github-trufflesecurity-trufflehog": {
       "learning_id": "learn-github-trufflesecurity-trufflehog",
@@ -225104,9 +225114,9 @@
       "title": "Technical Construction Intelligence: siderolabs-talos-learnings Core Invariants",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "9174f4fc780585f89da461cd458cd9181edcf4cebbb431d45ca0b895ad158e5b",
+      "content_hash": "7650bcf1cb3c9b425f144625e1b18256a7135b6f870fbe506a55c3120ebc0a89",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T03:55:15.895Z"
+      "persisted_at": "2026-11-30T23:35:30.603Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-siderolabs-talos-learnings",
@@ -225116,9 +225126,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for siderolabs-talos-learnings",
       "repository": "siderolabs-talos-learnings",
       "source_version": "HEAD",
-      "content_hash": "efbecf40927e9d4510512ded7c23687e4bf6d0070b85acbff5a77d3f63c2af4d",
+      "content_hash": "616db70d642ed7b5b72af75b0af7bb843a2f91ff5f7a5d87e86163efc3dbd647",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:56:46.424Z"
+      "persisted_at": "2026-11-30T23:35:30.880Z"
     },
     "learn-huggingface-bigscience-bloom": {
       "learning_id": "learn-huggingface-bigscience-bloom",
@@ -245032,7 +245042,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "faa68d6a6c557ea6aaa455ffe9c07aa71575e351cb33a4586e182e01c05f6563",
+      "content_hash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
       "dossier_path": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md",
       "promoted_rules": [],
@@ -245041,7 +245051,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T07:13:34.622Z",
+      "verified_at": "2026-11-30T23:34:36.224Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245058,9 +245068,9 @@
       "title": "Research & Knowledge Intelligence: openbmb/MiniCPM-V-4.7-1B Core Invariants",
       "repository": "openbmb/MiniCPM-V-4.7-1B",
       "source_version": "hf-openbmb-minicpm-v-4.7-1b",
-      "content_hash": "f34a55bc9536e8fba4ff9db2b364c6ccea573bcaf4f589617fbbe2dd00f794fe",
+      "content_hash": "530224771ed200a0d880adacdd14f634c3e7cd279722e4f9b7a3c24033b44413",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:13:35.155Z"
+      "persisted_at": "2026-11-30T23:34:36.825Z"
     },
     "learn-github-cachix-devenv": {
       "learning_id": "learn-github-cachix-devenv",
@@ -245453,9 +245463,9 @@
       "title": "Research & Knowledge Intelligence: hf-openbmb-minicpm-v-4.7-1b-learnings Core Invariants",
       "repository": "hf-openbmb-minicpm-v-4.7-1b-learnings",
       "source_version": "HEAD",
-      "content_hash": "2446d53e321f8d5edb71311e3a7f2c38070ddf916a65fb9ddb8475660a9f104d",
+      "content_hash": "d7205362e9e181ea68f0f738c692d47409f8d6b4a349a61ad688bc0df24ad4d0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:13:38.302Z"
+      "persisted_at": "2026-11-30T23:35:28.783Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva": {
       "item_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-learnings-core-inva",
@@ -285214,10 +285224,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-clockworklabs-spacetimedb-technical-construction-intelligence-clockworklabs-spac.md",
       "title": "Technical Construction Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "repository": "clockworklabs/SpacetimeDB",
-      "source_version": "cc291d42",
-      "content_hash": "1b22869832a9b7970691e7d40d9c7115921a2f91250911abab28361119b49cab",
+      "source_version": "9a0c0f02",
+      "content_hash": "f66b397e82d9dc17bfcf410da133f6b3a0f3a10538e28c072195158120b90896",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T17:39:29.140Z"
+      "persisted_at": "2026-11-30T23:34:51.274Z"
     },
     "candidate_directive-docs-fix-daily-docs-audit-drift": {
       "item_id": "candidate_directive-docs-fix-daily-docs-audit-drift",
@@ -388092,6 +388102,109 @@
       "content_hash": "ad6605f82ac4570db2f3474a88a81538e8bd2165eb97148c01f609ade7db8f1f",
       "domain_letter": "L",
       "persisted_at": "2026-11-30T23:25:29.212Z"
+    },
+    "learn-huggingface-mistralai-mistral-multimodal-embed-1b": {
+      "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "mistralai/Mistral-Multimodal-Embed-1B",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "slug": "hf-mistralai-mistral-multimodal-embed-1b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+      "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
+      "content_hash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
+      "dossier_path": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-11-30T23:34:33.738Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-research-knowledge-intelligence-mistral.md",
+      "title": "Research & Knowledge Intelligence: mistralai/Mistral-Multimodal-Embed-1B Core Invariants",
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "source_version": "hf-mistralai-mistral-multimodal-embed-1b",
+      "content_hash": "e9eab3c4f0c04793cf55da3430f2ceb4e0bd2ca7f6fc43b1ee8909d681a5c032",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T23:34:34.377Z"
+    },
+    "rule-11460": {
+      "learning_id": "rule-11460",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11460,
+      "title": "only wait for TPM-encrypted volumes before locking the PCR",
+      "source_url": "https://github.com/siderolabs/talos",
+      "source_version": "07fbc3e1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:34:46.034Z"
+    },
+    "candidate_directive-only-wait-for-tpm-encrypted-volumes-before-locking-the-pcr": {
+      "item_id": "candidate_directive-only-wait-for-tpm-encrypted-volumes-before-locking-the-pcr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OSN0-only-wait-for-tpm-encrypted-volumes-before-locking-the-pcr.md",
+      "title": "only wait for TPM-encrypted volumes before locking the PCR",
+      "repository": "siderolabs-talos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e4644ef3a7b7e0ac08a6c49c7eaa6c07ac45510a75c4879b30c8fb9991270f39",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T23:35:30.312Z"
+    },
+    "rule-11461": {
+      "learning_id": "rule-11461",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11461,
+      "title": "Local tier pinning",
+      "source_url": "https://github.com/clockworklabs/SpacetimeDB",
+      "source_version": "9a0c0f02",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T23:34:50.387Z"
+    },
+    "candidate_directive-local-tier-pinning": {
+      "item_id": "candidate_directive-local-tier-pinning",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-NYAQ-local-tier-pinning.md",
+      "title": "Local tier pinning",
+      "repository": "clockworklabs/SpacetimeDB",
+      "source_version": "9a0c0f02",
+      "content_hash": "f00abe399e456ce7a484aa3f14480ad8a83c044c2629c1038519d134b56b7cb2",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T23:34:50.979Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-mistralai-mistral-multimodal-embed-1b-learnings-research-knowledge-intelligen.md",
+      "title": "Research & Knowledge Intelligence: hf-mistralai-mistral-multimodal-embed-1b-learnings Core Invariants",
+      "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "75868810ee6f1768cf90a4a34954ae219236dc50a7be0bb4aa1a2e2854bc16c5",
+      "domain_letter": "D",
+      "persisted_at": "2026-11-30T23:35:28.043Z"
     }
   },
   "ai-builder-brain": {

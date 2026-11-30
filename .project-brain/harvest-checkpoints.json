@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T23:25:20.800Z",
+  "last_updated": "2026-11-30T23:34:50.689Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2141,14 +2141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "content_hash": "faa68d6a6c557ea6aaa455ffe9c07aa71575e351cb33a4586e182e01c05f6563",
-      "verified_at": "2026-11-27T07:13:34.921Z",
+      "content_hash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
+      "verified_at": "2026-11-30T23:34:36.545Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T07:13:34.921Z"
+      "last_updated": "2026-11-30T23:34:36.545Z"
     },
     "ccfos/nightingale": {
       "repository": "ccfos/nightingale",
@@ -10626,14 +10626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-clockworklabs-spacetimedb",
-      "content_hash": "381a8ff208cfe71e4c26140d83b4ebb3ded484f89fd3a10635afb7f22672012f",
-      "verified_at": "2026-11-26T17:39:28.703Z",
+      "content_hash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
+      "verified_at": "2026-11-30T23:34:50.688Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T17:39:28.703Z"
+      "last_updated": "2026-11-30T23:34:50.688Z"
     },
     "apollographql/apollo-kotlin": {
       "repository": "apollographql/apollo-kotlin",
@@ -11121,14 +11121,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-siderolabs-talos",
-      "content_hash": "dd1525c22313869a16d2bd995174cdd34695348dc130dc5d86e63b97134f9518",
-      "verified_at": "2026-11-27T21:56:41.198Z",
+      "content_hash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
+      "verified_at": "2026-11-30T23:34:46.374Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T21:56:41.198Z"
+      "last_updated": "2026-11-30T23:34:46.374Z"
     },
     "zilliztech/claude-context": {
       "repository": "zilliztech/claude-context",
@@ -20789,6 +20789,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-11-30T23:04:23.773Z"
+    },
+    "mistralai/Mistral-Multimodal-Embed-1B": {
+      "repository": "mistralai/Mistral-Multimodal-Embed-1B",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+      "content_hash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
+      "verified_at": "2026-11-30T23:34:34.095Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-11-30T23:34:34.095Z"
     }
   },
   "repos": {

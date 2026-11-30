@@ -14833,3 +14833,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-11-30T23:25:09.399Z |
 | `learn-github-tokio-rs-tokio` | `https://github.com/tokio-rs/tokio` | `bc38d827` | Multi-dimensional audit evidence | 2026-11-30T23:25:12.127Z |
 | `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `b3dffdaa` | Multi-dimensional audit evidence | 2026-11-30T23:25:20.789Z |
+| `learn-huggingface-mistralai-mistral-multimodal-embed-1b` | `https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B` | `hf-mistral` | Multi-dimensional audit evidence | 2026-11-30T23:34:34.086Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-1b` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-1B` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-11-30T23:34:36.536Z |
+| `learn-github-siderolabs-talos` | `https://github.com/siderolabs/talos` | `07fbc3e1` | Multi-dimensional audit evidence | 2026-11-30T23:34:46.365Z |
+| `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `9a0c0f02` | Multi-dimensional audit evidence | 2026-11-30T23:34:50.678Z |
+| `learn-dom-d-83164f17` | `project://hf-mistralai-mistral-multimodal-embed-1b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | 2026-11-30T23:35:27.568Z |

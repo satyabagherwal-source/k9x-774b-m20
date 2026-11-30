@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T23:25:24.812Z",
-    "lastVerified": "2026-11-30T23:25:24.812Z",
+    "lastChecked": "2026-11-30T23:34:54.354Z",
+    "lastVerified": "2026-11-30T23:34:54.354Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,8 +262,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T22:54:00.533Z",
-    "lastVerified": "2026-11-30T22:54:00.533Z",
+    "lastChecked": "2026-11-30T23:34:48.242Z",
+    "lastVerified": "2026-11-30T23:34:48.242Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -969,11 +969,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "clockworklabs-spacetimedb": {
-    "name": "SpacetimeDB",
+    "name": "clockworklabs/SpacetimeDB",
     "officialUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "lastChecked": "2026-11-30T02:45:33.249Z",
-    "revisionIdentifier": "cc291d42",
-    "lastVerified": "2026-11-30T02:45:33.249Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-11-30T23:34:49.302Z",
+    "lastVerified": "2026-11-30T23:34:49.302Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-clockworklabs-spacetimedb",
+    "contentHash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hmbown-codewhale": {
     "name": "Codewhale",
@@ -1377,9 +1387,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-11-30T18:55:41.826Z",
+    "lastChecked": "2026-11-30T23:34:43.104Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-11-30T18:55:41.826Z"
+    "lastVerified": "2026-11-30T23:34:43.104Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -1492,11 +1502,21 @@
     "lastVerified": "2026-11-30T04:16:40.248Z"
   },
   "siderolabs-talos": {
-    "name": "talos",
+    "name": "siderolabs/talos",
     "officialUrl": "https://github.com/siderolabs/talos",
-    "lastChecked": "2026-11-30T04:16:42.669Z",
-    "revisionIdentifier": "06f8d78a",
-    "lastVerified": "2026-11-30T04:16:42.669Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T23:34:44.902Z",
+    "lastVerified": "2026-11-30T23:34:44.902Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-siderolabs-talos",
+    "contentHash": "99eb9b208cce5b392a7441bc7ceae1c5d3b901b34dd765a824f6528f37c80b22",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 7,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "sigstore-cosign": {
     "name": "cosign",
@@ -7172,5 +7192,46 @@
     "lastChecked": "2026-11-30T23:25:10.955Z",
     "revisionIdentifier": "5d72ca42",
     "lastVerified": "2026-11-30T23:25:10.955Z"
+  },
+  "hf-mistralai-mistral-multimodal-embed-1b": {
+    "name": "mistralai/Mistral-Multimodal-Embed-1B",
+    "officialUrl": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T23:34:33.202Z",
+    "lastVerified": "2026-11-30T23:34:33.202Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-mistralai-mistral-multimodal-embed-1b",
+    "contentHash": "12b08eb2f1eb7c3ce9c68f10e210f41b04c417e75c69fc38a106b0eefabb9359",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openbmb-minicpm-v-4.7-1b": {
+    "name": "openbmb/MiniCPM-V-4.7-1B",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-1B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T23:34:35.844Z",
+    "lastVerified": "2026-11-30T23:34:35.844Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
+    "contentHash": "3c522bafbdc854b0aa7193463342c7a73da2fb346739e91d2a1a81a84a1dbd32",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "simonschubert-linuxcommandlibrary": {
+    "name": "LinuxCommandLibrary",
+    "officialUrl": "https://github.com/SimonSchubert/LinuxCommandLibrary",
+    "lastChecked": "2026-11-30T23:34:38.215Z",
+    "revisionIdentifier": "53f8709f",
+    "lastVerified": "2026-11-30T23:34:38.215Z"
   }
 }

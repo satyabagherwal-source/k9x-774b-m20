@@ -14800,3 +14800,8 @@
 | `CYCLE-20261130-BHJM` | `2026-11-30T23:25:09.394Z` | `openbmb/MiniCPM-V-4.7-35B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-learnings.md` | Yes (`f3952ec1...`) |
 | `CYCLE-20261130-BJNE` | `2026-11-30T23:25:12.122Z` | `tokio-rs/tokio` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11458` | Yes (`22d5fb42...`) |
 | `CYCLE-20261130-BQBZ` | `2026-11-30T23:25:20.783Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11459` | Yes (`0409c0d9...`) |
+| `CYCLE-20261130-NL9D` | `2026-11-30T23:34:34.081Z` | `mistralai/Mistral-Multimodal-Embed-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mistral-multimodal-embed-1b-learnings.md` | Yes (`12b08eb2...`) |
+| `CYCLE-20261130-NN5F` | `2026-11-30T23:34:36.531Z` | `openbmb/MiniCPM-V-4.7-1B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-1b-learnings.md` | Yes (`3c522baf...`) |
+| `CYCLE-20261130-NUQG` | `2026-11-30T23:34:46.360Z` | `siderolabs/talos` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11460` | Yes (`99eb9b20...`) |
+| `CYCLE-20261130-NY2A` | `2026-11-30T23:34:50.674Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11461` | Yes (`de4f6bfa...`) |
+| `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T23:35:27.568Z` | `hf-mistralai-mistral-multimodal-embed-1b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-83164F17` [Domain D] | Yes (`12089eed...`) |

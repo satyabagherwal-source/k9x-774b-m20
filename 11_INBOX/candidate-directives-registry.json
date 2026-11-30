@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T23:25:29.212Z",
+  "last_updated": "2026-11-30T23:35:30.312Z",
   "directives": [
     {
       "id": "CD-001",
@@ -86279,6 +86279,37 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
       "domain_letter": "L"
+    },
+    {
+      "id": "CD-OSN0",
+      "directive_title": "only wait for TPM-encrypted volumes before locking the PCR",
+      "source_repo": "siderolabs-talos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OSN0-only-wait-for-tpm-encrypted-volumes-before-locking-the-pcr.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-NYAQ",
+      "directive_title": "Local tier pinning",
+      "source_repo": "clockworklabs/SpacetimeDB",
+      "source_commit": "9a0c0f02",
+      "staged_file": "11_INBOX/candidate-directives/CD-NYAQ-local-tier-pinning.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-11-30",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-B88F07",
+      "directive_title": "only wait for TPM-encrypted volumes before locking the PCR",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "siderolabs-talos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B88F07-only-wait-for-tpm-encrypted-volumes-befo.md",
+      "staged_date": "2026-11-30"
     }
   ]
 }

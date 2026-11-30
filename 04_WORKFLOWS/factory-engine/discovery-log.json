@@ -22678,5 +22678,17 @@
     "downloads": 4,
     "qualityScore": 1034,
     "discoveredAt": "2026-11-30T23:02:08.573Z"
+  },
+  {
+    "name": "mistralai/Mistral-Multimodal-Embed-1B",
+    "fullName": "mistralai/Mistral-Multimodal-Embed-1B",
+    "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: mistralai/Mistral-Multimodal-Embed-1B (93 likes, 28 downloads)",
+    "likes": 93,
+    "downloads": 28,
+    "qualityScore": 958,
+    "discoveredAt": "2026-11-30T23:32:19.313Z"
   }
 ]
