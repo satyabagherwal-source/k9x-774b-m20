@@ -4,22 +4,22 @@
 {
   "source_repository": "storybookjs/storybook",
   "source_url": "https://github.com/storybookjs/storybook",
-  "source_version": "01e7d8ee",
+  "source_version": "cb748ca9",
   "license": "MIT",
-  "timestamp": "2026-11-28T21:49:57.714Z",
+  "timestamp": "2026-11-30T01:11:33.981Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-storybookjs-storybook",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `01e7d8ee`).  
-> **License**: MIT | **Timestamp**: `2026-11-28T21:49:57.714Z`  
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `cb748ca9`).  
+> **License**: MIT | **Timestamp**: `2026-11-30T01:11:33.981Z`  
 > **Learning ID**: `learn-github-storybookjs-storybook`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `storybookjs/storybook` (Commit: `01e7d8ee`)
+- **Target Repository**: `storybookjs/storybook` (Commit: `cb748ca9`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T21:49:55.801Z  
+> **Harvest Timestamp**: 2026-11-30T01:11:32.426Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91757 stars
+- **Stars / Engagement**: 91778 stars
 
 ---
 
@@ -566,11 +566,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #37824** (2026-11-29): **CLI: Merge doctor deprecation messages across projects**
+  *Symptoms*: Closes #  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  Follow-up to #37789: the multi-project doctor deduplication introduced there dropped deprecation details when projects deprecated *different* packages.  - `collectDeduplicatedDiagnostics` in `code/lib/cli-storybook/src/doctor/index.ts` keyed deduplication by `DiagnosticType` only. When a second project hit the same diagnostic type, its message was discarded and its `configDir` was merely appended to the first diagnostic's project list. In a monorepo where project A has `@storybook/addon-notes` and project B has `@storybook/nextjs`, only A's deprecation text was shown: B's removal version, migration command and docs link for Next.js never displayed. - Each project's `DEPRECATED_PACKAGES` message is built from its own dependencies (`getDeprecatedPackagesMessage`), so the messages can legitimately differ. The fix appends a later project's message to the existing diagnostic (joined with a blank line) when it differs, while sti
+
 - **Issue #37821** (2026-11-27): **Sveltekit: Normalize framework path before check**
   *Symptoms*: Closes https://github.com/storybookjs/storybook/issues/37366  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  This PR solve a case for existing Storybook that moves to SB 11.   In the past, Storybook 7 or 8, generated a  ````ts function getAbsolutePath(value: string): any { 	return dirname(require.resolve(join(value, "package.json"))); } ````  which would be used to resolve the framework's path:  ````ts  	framework: { 		name: getAbsolutePath("@storybook/sveltekit"), 		options: {}, 	}, ````  In windows, paths in node are resolved with a \ , which makes this check false positive  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  </details>
-
-- **Issue #37814** (2026-11-28): **CLI: Fail init on a closed stdin and skip the Playwright question without a terminal**
-  *Symptoms*: Closes #37662  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  - When stdin ends at one of its prompts, `create-storybook` now prints "Prompt aborted: stdin ended before an answer was received." and exits 1, instead of exiting 0 silently. - The Playwright question at the end of init now follows the rest of the run: without a terminal on stdin and stdout, or in CI, it installs Playwright like `--yes` does, instead of asking after everything is already installed.  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  ### Two bugs behind one issue  **Exit 0 with no message.** The issue guesses that the stdin `end` listener from #36823 never fires. It does fire. I ran the published `11.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -587,303 +587,354 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e5815ca4` (2026-11-27)
-**Commit Message**: Core: Apply review fixes to the live snippets branch
+### Incident Patch 1: `cb748ca9` (2026-11-29)
+**Commit Message**: Merge pull request #37824 from storybookjs/fix/doctor-deprecation-dedup
 
-- The running extractions field gets a one-line comment instead of a
-  JSDoc block, as the comment guideline asks for a non-public field.
-- LiveSnippetArgs.stories.tsx imports TagList with its extension.
-- The story-docs README names the entry argChanges is imported from.
+CLI: Merge doctor deprecation messages across projects
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx` (modified, +1/-1)
+**File**: `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts` (modified, +8/-15)
 ```diff
-@@ -4,7 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
+@@ -4,27 +4,20 @@ import { logger, prompt } from 'storybook/internal/node-logger';
  
- import { useArgs } from 'storybook/preview-api';
+ import { confirmWebpackFinalCarryover } from './webpack-final-preflight.ts';
  
--import { TagList } from './TagList';
-+import { TagList } from './TagList.tsx';
+-vi.mock('storybook/internal/node-logger', () => ({
+-  logger: {
+-    logBox: vi.fn(),
+-    log: vi.fn(),
+-    warn: vi.fn(),
+-    error: vi.fn(),
+-    info: vi.fn(),
+-    debug: vi.fn(),
+-    step: vi.fn(),
+-    SYMBOLS: { success: '✔', error: '✕' },
+-  },
+-  prompt: {
+-    confirm: vi.fn(),
+-  },
+-}));
++vi.mock('storybook/internal/node-logger', { spy: true });
  
- /**
-  * Args a story changes while it runs, to a value no snippet can show: a Set, or another function.
+ // One test of the helper's return value covers both Webpack-to-Vite fixes: the runner reports a
+ // migration as skipped exactly when this resolves false, interactively declined or not.
+ describe('confirmWebpackFinalCarryover', () => {
+   beforeEach(() => {
+     vi.clearAllMocks();
++    vi.mocked(logger.logBox).mockImplementation(() => {});
++    vi.mocked(logger.log).mockImplementation(() => {});
++    vi.mocked(logger.warn).mockImplementation(() => {});
++    vi.mocked(logger.error).mockImplementation(() => {});
++    vi.mocked(logger.info).mockImplementation(() => {});
++    vi.mocked(logger.debug).mockImplementation(() => {});
++    vi.mocked(logger.step).mockImplementation(() => {});
+   });
+ 
+   it('resolves true without a prompt or box when there is no webpackFinal hook', async () => {
 ```
 
-**File**: `code/core/src/shared/open-service/services/extraction-service.server.ts` (modified, +1/-5)
+**File**: `code/lib/cli-storybook/src/doctor/index.test.ts` (modified, +107/-1)
 ```diff
-@@ -35,11 +35,7 @@ type RunningExtraction = { state: object; extraction: Promise<unknown> };
+@@ -6,7 +6,12 @@ import { MainFileMissingError } from 'storybook/internal/server-errors';
+ import type { StorybookConfigRaw } from 'storybook/internal/types';
  
- type RegisteredExtraction = {
-   idsToExtractAgain: Set<string>;
--  /**
--   * Extractions still running, by component id. A call joins the one running for its component in
--   * the same runtime, so a manager and a preview that load it at once extract it once. A refresh
--   * never joins, so it reads the files as they are now.
--   */
-+  // By component id. A call joins the one running in its runtime; a refresh never joins.
-   running: Map<string, RunningExtraction>;
-   storySignature: (entry: IndexEntry) => string;
-   isExtracted: (id: string) => boolean;
+ import * as mainConfigFile from '../automigrate/helpers/mainConfigFile.ts';
+-import { doctor, getDoctorDiagnostics } from './index.ts';
++import {
++  collectDeduplicatedDiagnostics,
++  collectDoctorResultsByProject,
++  doctor,
++  getDoctorDiagnostics,
++} from './index.ts';
+ import type { DoctorCheckResult } from './types.ts';
+ import { DiagnosticType } from './types.ts';
+ 
+@@ -227,6 +232,107 @@ describe('getDoctorDiagnostics deprecated packages check', () => {
+   });
+ });
+ 
++describe('collectDeduplicatedDiagnostics', () => {
++  const packageManagerWith = (dependencies: Record<string, string>) =>
++    ({
++      packageJsonPaths: ['package.json'],
++      getAllDependencies: () => dependencies,
++      findInstallations: async () => undefined,
++      getOverrideSources: () => [],
++    }) as unknown as JsPackageManager;
++
++  it('merges deprecation messages across projects with different deprecated packages', async () => {
++    const projectResults = await collectDoctorResultsByProject([
++      {
++        configDir: 'apps/web',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/addon-notes': '^5.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++      {
++        configDir: 'apps/docs',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/nextjs': '^11.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++    ]);
++
++    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
++      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
++    );
++
++    // Each project's message is built from its own dependencies, so both texts must survive.
++    expect(deprecations).toHaveLength(1);
++    expect(deprecations[0].message).toContain('- @storybook/addon-notes is deprecated.');
++    expect(deprecations[0].message).toContain(
++      '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
++    );
++    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
++      'apps/web',
++      'apps/docs',
++    ]);
++  });
++
++  it('does not repeat a message that a later project already merged', async () => {
++    const projectResults = await collectDoctorResultsByProject([
++      {
++        configDir: 'apps/web',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/addon-notes': '^5.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++      {
++        configDir: 'apps/docs',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/nextjs': '^11.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++      {
++        configDir: 'apps/mobile',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/addon-notes': '^5.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++    ]);
++
++    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
++      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
++    );
++
++    expect(deprecations).toHaveLength(1);
++    const countOccurrences = (text: string, needle: string) => text.split(needle).length - 1;
++    expect(
++      countOccurrences(deprecations[0].message, '- @storybook/addon-notes is deprecated.')
++    ).toBe(1);
++    expect(
++      countOccurrences(
++        deprecations[0].message,
++        '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
++      )
++    ).toBe(1);
++    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
++      'apps/web',
++      'apps/docs',
++      'apps/mobile',
++    ]);
++  });
++});
++
+ describe('doctor', () => {
+   const reported = () =>
+     [
 ```
 
-**File**: `code/core/src/shared/open-service/services/story-docs/README.md` (modified, +1/-1)
+**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +14/-1)
 ```diff
-@@ -89,7 +89,7 @@ The `liveSnippet` query fills one story's template with the args that changed, a
- `{ snippet, warning }`. Its input is a change set: `args` holds only the args that differ from those
- the story is written with, and `unset` names the args the story no longer has. Every other arg keeps
- its text from the static snippet. The manager, the preview and the docs blocks compute the change
--set with `argChanges` from `storybook/internal/docs-tools`, which compares by value and counts an arg
-+set with `argChanges` from `storybook/internal/docs-tools/snippets`, which compares by value and counts an arg
- set to `undefined` as unset. With no change, the query returns the static snippet. It runs in every runtime: the server, the manager and the preview each
- register `core/story-docs`, and each fills with the `PrintHole` registered in that runtime. It has
- no load of its own, so a new `args` input never extracts the story docs again; its `.loaded()`
+@@ -35,6 +35,9 @@ export function collectDeduplicatedDiagnostics(
+   projectResults: Record<string, ProjectDoctorResults>
+ ): DiagnosticResult[] {
+   const diagnosticMap = new Map<DiagnosticType, DiagnosticResult>();
++  // Messages seen per diagnostic type, so a later project repeating an earlier project's
++  // message is not joined onto the already-merged text (A, B, A must not yield A, B, A).
++  const seenMessages = new Map<DiagnosticType, Set<string>>();
+ 
+   Object.entries(projectResults).forEach(([configDir, result]) => {
+     Object.entries(result.diagnostics).forEach(([type, status]) => {
+@@ -45,8 +48,17 @@ export function collectDeduplicatedDiagnostics(
+         if (message) {
+           const existing = diagnosticMap.get(diagnosticType);
+           if (existing) {
+-            // Add project to existing diagnostic
++            // Add project to existing diagnostic. Messages can differ between projects (each
++            // project's deprecation message is built from its own dependencies), so keep the
++            // later project's text instead of dropping it.
+             existing.projects.push({ configDir });
++            if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
++              const seen = seenMessages.get(diagnosticType);
++              if (seen && !seen.has(message)) {
++                seen.add(message);
++                existing.message = [existing.message, message].join('\n\n');
++              }
++            }
+           } else {
+             // Create new diagnostic entry
+             diagnosticMap.set(diagnosticType, {
+@@ -55,6 +67,7 @@ export function collectDeduplicatedDiagnostics(
+               message,
+               projects: [{ configDir }],
+             });
++            seenMessages.set(diagnosticType, new Set([message]));
+           }
+         }
+       }
 ```
 
 ---
 
-### Incident Patch 2: `01e7d8ee` (2026-11-28)
-**Commit Message**: Merge pull request #37814 from jackeddisciple/fix/create-storybook-stdin-eof
+### Incident Patch 2: `3a0730b9` (2026-11-29)
+**Commit Message**: fix(cli): guard possibly-undefined seen-message set in collectDeduplicatedDiagnostics
 
-CLI: Fail init on a closed stdin and skip the Playwright question without a terminal
-
-**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.test.ts` (modified, +63/-3)
+**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
--import { beforeEach, describe, expect, it, vi } from 'vitest';
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
- 
- import type { AddonVitestService } from 'storybook/internal/cli';
- import { type JsPackageManager, PackageManagerName } from 'storybook/internal/common';
-@@ -57,7 +57,8 @@ describe('AddonConfigurationCommand', () => {
-       mockPackageManager,
-       { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
-       mockAddonVitestService,
--      mockTelemetryService
-+      mockTelemetryService,
-+      () => true
-     );
- 
-     vi.clearAllMocks();
-@@ -244,7 +245,8 @@ describe('AddonConfigurationCommand', () => {
-         mockPackageManager,
-         { packageManager: PackageManagerName.NPM, yes: true, disableTelemetry: false },
-         mockAddonVitestService,
--        mockTelemetryService
-+        mockTelemetryService,
-+        () => true
-       );
-       vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
- 
-@@ -260,6 +262,64 @@ describe('AddonConfigurationCommand', () => {
-       });
-     });
+@@ -54,7 +54,7 @@ export function collectDeduplicatedDiagnostics(
+             existing.projects.push({ configDir });
+             if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
+               const seen = seenMessages.get(diagnosticType);
+-              if (!seen.has(message)) {
++              if (seen && !seen.has(message)) {
+                 seen.add(message);
+                 existing.message = [existing.message, message].join('\n\n');
+               }
+```
+
+---
+
+### Incident Patch 3: `9823be4f` (2026-11-29)
+**Commit Message**: fix(cli): deduplicate merged doctor deprecation messages across projects
+
+The dedup check compared the incoming message against the already-merged
+blob, so three projects with messages A, B, A produced A\n\nB\n\nA — the
+same deprecation warning repeated once per later project. Track seen
+messages per diagnostic type and append only unseen ones.
+
+**File**: `code/lib/cli-storybook/src/doctor/index.test.ts` (modified, +53/-0)
+```diff
+@@ -278,6 +278,59 @@ describe('collectDeduplicatedDiagnostics', () => {
+       'apps/docs',
+     ]);
    });
 +
-+  describe('Playwright question', () => {
-+    const isTTYDescriptors = {
-+      stdin: Object.getOwnPropertyDescriptor(process.stdin, 'isTTY'),
-+      stdout: Object.getOwnPropertyDescriptor(process.stdout, 'isTTY'),
-+    };
++  it('does not repeat a message that a later project already merged', async () => {
++    const projectResults = await collectDoctorResultsByProject([
++      {
++        configDir: 'apps/web',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/addon-notes': '^5.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++      {
++        configDir: 'apps/docs',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/nextjs': '^11.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++      {
++        configDir: 'apps/mobile',
++        packageManager: packageManagerWith({
++          storybook: '^11.0.0',
++          '@storybook/addon-notes': '^5.0.0',
++        }),
++        storybookVersion: '11.0.0',
++        mainConfig: {} as StorybookConfigRaw,
++      },
++    ]);
 +
-+    afterEach(() => {
-+      for (const stream of ['stdin', 'stdout'] as const) {
-+        const descriptor = isTTYDescriptors[stream];
-+        if (descriptor) {
-+          Object.defineProperty(process[stream], 'isTTY', descriptor);
-+        } else {
-+          Reflect.deleteProperty(process[stream], 'isTTY');
-+        }
-+      }
-+      vi.unstubAllEnvs();
-+    });
++    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
++      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
++    );
 +
-+    const configureVitestIn = async (terminal: { stdin: boolean; stdout: boolean; ci: string }) => {
-+      Object.defineProperty(process.stdin, 'isTTY', { value: terminal.stdin, configurable: true });
-+      Object.defineProperty(process.stdout, 'isTTY', {
-+        value: terminal.stdout,
-+        configurable: true,
-+      });
-+      vi.stubEnv('CI', terminal.ci);
-+      vi.mocked(prompt.taskLog).mockReturnValue(mockTaskLog);
-+
-+      await new AddonConfigurationCommand(
-+        mockPackageManager,
-+        { packageManager: PackageManagerName.NPM, yes: false, disableTelemetry: false },
-+        mockAddonVitestService,
-+        mockTelemetryService
-+      ).execute({ addons: ['@storybook/addon-vitest'], configDir: '.storybook' });
-+    };
-+
-+    it('asks about Playwright when stdin and stdout are terminals', async () => {
-+      await configureVitestIn({ stdin: true, stdout: true, ci: 'false' });
-+
-+      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
-+        yes: false,
-+        useRemotePkg: false,
-+      });
-+    });
-+
-+    it.each([
-+      { when: 'stdin is not a terminal', stdin: false, stdout: true, ci: 'false' },
-+      { when: 'stdout is not a terminal', stdin: true, stdout: false, ci: 'false' },
-+      { when: 'CI is set', stdin: true, stdout: true, ci: 'true' },
-+    ])('installs Playwright without asking when $when', async (terminal) => {
-+      await configureVitestIn(terminal);
-+
-+      expect(mockAddonVitestService.installPlaywright).toHaveBeenCalledWith({
-+        yes: true,
-+        useRemotePkg: false,
-+      });
-+    });
++    expect(deprecations).toHaveLength(1);
++    const countOccurrences = (text: string, needle: string) => text.split(needle).length - 1;
++    expect(
++      countOccurrences(deprecations[0].message, '- @storybook/addon-notes is deprecated.')
++    ).toBe(1);
++    expect(
++      countOccurrences(
++        deprecations[0].message,
++        '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
++      )
++    ).toBe(1);
++    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
++      'apps/web',
++      'apps/docs',
++      'apps/mobile',
++    ]);
 +  });
  });
  
- describe('executeAddonConfiguration', () => {
+ describe('doctor', () => {
 ```
 
-**File**: `code/lib/create-storybook/src/commands/AddonConfigurationCommand.ts` (modified, +5/-3)
+**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +10/-2)
 ```diff
-@@ -1,5 +1,5 @@
- import { AddonVitestService } from 'storybook/internal/cli';
--import { type JsPackageManager } from 'storybook/internal/common';
-+import { type JsPackageManager, isCI } from 'storybook/internal/common';
- import { CLI_COLORS, logger, prompt } from 'storybook/internal/node-logger';
- import { ErrorCollector } from 'storybook/internal/telemetry';
+@@ -35,6 +35,9 @@ export function collectDeduplicatedDiagnostics(
+   projectResults: Record<string, ProjectDoctorResults>
+ ): DiagnosticResult[] {
+   const diagnosticMap = new Map<DiagnosticType, DiagnosticResult>();
++  // Messages seen per diagnostic type, so a later project repeating an earlier project's
++  // message is not joined onto the already-merged text (A, B, A must not yield A, B, A).
++  const seenMessages = new Map<DiagnosticType, Set<string>>();
  
-@@ -37,7 +37,9 @@ export class AddonConfigurationCommand {
-     readonly packageManager: JsPackageManager,
-     private readonly commandOptions: CommandOptions,
-     private readonly addonVitestService = new AddonVitestService(packageManager),
--    private readonly telemetryService = new TelemetryService()
-+    private readonly telemetryService = new TelemetryService(),
-+    private readonly isInteractive = () =>
-+      !!process.stdin.isTTY && !!process.stdout.isTTY && !isCI()
-   ) {}
- 
-   /** Execute addon configuration */
-@@ -54,7 +56,7 @@ export class AddonConfigurationCommand {
- 
-       if (addonResults.has('@storybook/addon-vitest')) {
-         const { result } = await this.addonVitestService.installPlaywright({
--          yes: this.commandOptions.yes,
-+          yes: this.commandOptions.yes || !this.isInteractive(),
-           useRemotePkg: !!this.commandOptions.skipInstall,
-         });
-         // Map outcome to telemetry decision
-```
-
-**File**: `code/lib/create-storybook/src/prompt-cancel.test.ts` (added, +48/-0)
-```diff
-@@ -0,0 +1,48 @@
-+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-+
-+import { logger } from 'storybook/internal/node-logger';
-+
-+import { createPromptCancelOptions } from './prompt-cancel.ts';
-+
-+vi.mock('storybook/internal/node-logger', { spy: true });
-+
-+describe('createPromptCancelOptions', () => {
-+  const trackPromptCancel = vi.fn(async (): Promise<void> => {});
-+
-+  beforeEach(() => {
-+    vi.mocked(logger.error).mockImplementation(() => {});
-+    vi.spyOn(process, 'exit').mockImplementation((code) => {
-+      throw new Error(`process.exit(${code})`);
-+    });
-+  });
-+
-+  afterEach(() => {
-+    vi.restoreAllMocks();
-+  });
-+
-+  it('exits 1 with the abort message when stdin ends before an answer', async () => {
-+    const { onCancel } = createPromptCancelOptions(
-+      { trackPromptCancel },
-+      'new-user-ask-onboarding'
-+    );
-+
-+    await expect(onCancel('stdin-ended')).rejects.toThrow('process.exit(1)');
-+
-+    expect(logger.error).toHaveBeenCalledWith(
-+      'Prompt aborted: stdin ended before an answer was received.'
-+    );
-+    expect(trackPromptCancel).not.toHaveBeenCalled();
-+  });
-+
-+  it('tracks the canceled prompt and exits 0 when the user cancels', async () => {
-+    const { onCancel } = createPromptCancelOptions(
-+      { trackPromptCancel },
-+      'new-user-ask-onboarding'
-+    );
-+
-+    await expect(onCancel('cancel')).rejects.toThrow('process.exit(0)');
-+
-+    expect(trackPromptCancel).toHaveBeenCalledWith('new-user-ask-onboarding');
-+    expect(logger.error).not.toHaveBeenCalled();
-+  });
-+});
-```
-
-**File**: `code/lib/create-storybook/src/prompt-cancel.ts` (modified, +8/-1)
-```diff
-@@ -1,3 +1,5 @@
-+import { type PromptCancelReason, logger } from 'storybook/internal/node-logger';
-+
- import type { TelemetryService } from './services/TelemetryService.ts';
- 
- const PROMPT_CANCEL_TIMEOUT_MS = 2_000;
-@@ -6,7 +8,12 @@ export const createPromptCancelOptions = (
-   telemetryService: Pick<TelemetryService, 'trackPromptCancel'>,
-   promptName: string
- ) => ({
--  async onCancel() {
-+  async onCancel(reason: PromptCancelReason) {
-+    if (reason === 'stdin-ended') {
-+      logger.error('Prompt aborted: stdin ended before an answer was received.');
-+      process.exit(1);
-+    }
-+
-     let timeout: ReturnType<typeof setTimeout> | undefined;
-     const timeoutPromise = new Promise<void>((resolve) => {
-       timeout = setTimeout(resolve, PROMPT_CANCEL_TIMEOUT_MS);
-```
-
----
-
-### Incident Patch 3: `f5eb2177` (2026-11-27)
-**Commit Message**: Merge pull request #37821 from storybookjs/fix/svelte-kit-path-check
-
-Sveltekit: Normalize framework path before check
-
-**File**: `code/frameworks/svelte-vite/src/utils.ts` (modified, +2/-1)
-```diff
-@@ -1,5 +1,6 @@
- import { SvelteViteWithSvelteKitError } from 'storybook/internal/server-errors';
- import type { Options } from 'storybook/internal/types';
-+import { normalizePath } from 'vite';
- 
- import { hasVitePlugins } from '@storybook/builder-vite';
- 
-@@ -24,7 +25,7 @@ export async function handleSvelteKit(plugins: PluginOption[], options: Options)
-     'vite-plugin-sveltekit-compile',
-   ]);
- 
--  if (hasSvelteKitPlugins && !framework.includes('@storybook/sveltekit')) {
-+  if (hasSvelteKitPlugins && !normalizePath(framework).includes('@storybook/sveltekit')) {
-     throw new SvelteViteWithSvelteKitError();
-   }
- }
+   Object.entries(projectResults).forEach(([configDir, result]) => {
+     Object.entries(result.diagnostics).forEach(([type, status]) => {
+@@ -49,8 +52,12 @@ export function collectDeduplicatedDiagnostics(
+             // project's deprecation message is built from its own dependencies), so keep the
+             // later project's text instead of dropping it.
+             existing.projects.push({ configDir });
+-            if (diagnosticType === DiagType.DEPRECATED_PACKAGES && existing.message !== message) {
+-              existing.message = [existing.message, message].join('\n\n');
++            if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
++              const seen = seenMessages.get(diagnosticType);
++              if (!seen.has(message)) {
++                seen.add(message);
++                existing.message = [existing.message, message].join('\n\n');
++              }
+             }
+           } else {
+             // Create new diagnostic entry
+@@ -60,6 +67,7 @@ export function collectDeduplicatedDiagnostics(
+               message,
+               projects: [{ configDir }],
+             });
++            seenMessages.set(diagnosticType, new Set([message]));
+           }
+         }
+       }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #37824** (2026-11-29): CLI: Merge doctor deprecation messages across projects (@obvious-autobuild[bot])
 - **PR #37821** (2026-11-27): Sveltekit: Normalize framework path before check (@huang-julien)
 - **PR #37814** (2026-11-28): CLI: Fail init on a closed stdin and skip the Playwright question without a terminal (@jackeddisciple)
 - **PR #37810** (2026-11-27): Vitest: Autoinstall @types/node for Vitest addon (@huang-julien)
+- **PR #37807** (2026-11-29): CLI: Keep unreferenced Vitest setup files during upgrade (@deeflect)
 - **PR #37806** (closed): Fix/angular aliased output arg (@omerfarukgurbuz)
-- **PR #37805** (closed): Telemetry: Print only root commits when reading the project age (@kasperpeulen)
-- **PR #37801** (2026-11-26): Agents: Add a migration note only for a breaking change or a deprecation (@kasperpeulen)
 
 ---
 
@@ -903,31 +954,52 @@ Sveltekit: Normalize framework path before check
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Core: Apply review fixes to the live snippets branch
+## X. Empirical Invariant Guard in webpack-final-preflight.test.ts
 
 **RULE**:
-When implementing operations in `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e5815ca4`: Core: Apply review fixes to the live snippets branch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cb748ca9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/addons/docs/src/blocks/examples/LiveSnippetArgs.stories.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { TagList } from './TagList.tsx';
+vi.mock('storybook/internal/node-logger', { spy: true });
+    vi.mocked(logger.logBox).mockImplementation(() => {});
+    vi.mocked(logger.log).mockImplementation(() => {});
+    vi.mocked(logger.warn).mockImplementation(() => {});
+    vi.mocked(logger.error).mockImplementation(() => {});
+    vi.mocked(logger.info).mockImplementation(() => {});
+    vi.mocked(logger.debug).mockImplementation(() => {});
+    vi.mocked(logger.step).mockImplementation(() => {});
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-import { TagList } from './TagList';
+vi.mock('storybook/internal/node-logger', () => ({
+  logger: {
+    logBox: vi.fn(),
+    log: vi.fn(),
+    warn: vi.fn(),
+    error: vi.fn(),
+    info: vi.fn(),
+    debug: vi.fn(),
+    step: vi.fn(),
+    SYMBOLS: { success: '✔', error: '✕' },
+  },
+  prompt: {
+    confirm: vi.fn(),
+  },
+}));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e5815ca4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cb748ca9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

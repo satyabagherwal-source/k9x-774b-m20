@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T00:57:46.535Z",
+  "last_updated": "2026-11-30T01:11:41.239Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-FI0J",
+      "id": "CD-OMUS",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-FI0J-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-OMUS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
@@ -82099,6 +82099,35 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-99945B-bump-version-number.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-OLX3",
+      "directive_title": "Empirical Invariant Guard in webpack-final-preflight.test.ts",
+      "source_repo": "storybookjs-storybook-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-OLX3-empirical-invariant-guard-in-webpack-final-preflight-test-ts.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-11-30",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-9B2E3E",
+      "directive_title": "Empirical Invariant Guard in webpack-final-preflight.test.ts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "storybookjs-storybook",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-9B2E3E-empirical-invariant-guard-in-webpack-fin.md",
+      "staged_date": "2026-11-30"
+    },
+    {
+      "id": "CD-REV-B3F407",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B3F407-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-11-30"
     }
   ]
