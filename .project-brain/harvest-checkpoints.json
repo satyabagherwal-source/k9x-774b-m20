@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-11-30T17:36:43.874Z",
+  "last_updated": "2026-11-30T17:46:04.058Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1625,14 +1625,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-vit-base-patch16-224",
-      "content_hash": "9fba4f1fa3aea0488f23f84a76c2f5a63af62ec11479c3e5be2bf05cf2237be2",
-      "verified_at": "2026-11-27T01:06:44.359Z",
+      "content_hash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
+      "verified_at": "2026-11-30T17:45:52.386Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T01:06:44.359Z"
+      "last_updated": "2026-11-30T17:45:52.386Z"
     },
     "google/gemma-4-31B-it": {
       "repository": "google/gemma-4-31B-it",
@@ -9141,14 +9141,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-juicedata-juicefs",
-      "content_hash": "01cb142dc3d18354ac90a6735ec1aaa63647d19a62ea9c6f992e11f5e83ddbc9",
-      "verified_at": "2026-11-27T16:30:24.135Z",
+      "content_hash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
+      "verified_at": "2026-11-30T17:46:04.057Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T16:30:24.135Z"
+      "last_updated": "2026-11-30T17:46:04.057Z"
     },
     "RediSearch/RediSearch": {
       "repository": "RediSearch/RediSearch",

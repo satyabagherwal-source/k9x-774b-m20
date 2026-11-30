@@ -14690,3 +14690,5 @@
 | `CYCLE-20261130-V252` | `2026-11-30T17:36:27.542Z` | `Qwen/Qwen3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-8b-learnings.md` | Yes (`7566d876...`) |
 | `CYCLE-20261130-VA91` | `2026-11-30T17:36:38.053Z` | `argoproj/argo-workflows` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11403` | Yes (`6590e845...`) |
 | `CYCLE-20261130-VEQC` | `2026-11-30T17:36:43.860Z` | `ytsaurus/ytsaurus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11404` | Yes (`27f1d61d...`) |
+| `CYCLE-20261130-75YS` | `2026-11-30T17:45:52.372Z` | `google/vit-base-patch16-224` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md` | Yes (`18957612...`) |
+| `CYCLE-20261130-7EYY` | `2026-11-30T17:46:04.042Z` | `juicedata/juicefs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11405` | Yes (`7bfc20b3...`) |

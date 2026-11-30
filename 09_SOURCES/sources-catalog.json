@@ -1235,8 +1235,8 @@
     "sourceUrl": "https://huggingface.co/google/vit-base-patch16-224",
     "sourceVersion": "hf-google-vit-base-patch16-224",
     "license": "Open-Source",
-    "contentHash": "9fba4f1fa3aea0488f23f84a76c2f5a63af62ec11479c3e5be2bf05cf2237be2",
-    "lastHarvestedAt": "2026-11-27T01:06:44.344Z",
+    "contentHash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
+    "lastHarvestedAt": "2026-11-30T17:45:52.377Z",
     "learningId": "learn-huggingface-google-vit-base-patch16-224"
   },
   "hf-google-gemma-4-31b-it": {
@@ -6013,10 +6013,10 @@
     "repository": "juicedata/juicefs",
     "platform": "github",
     "sourceUrl": "https://github.com/juicedata/juicefs",
-    "sourceVersion": "e375c609",
+    "sourceVersion": "be838fce",
     "license": "Apache-2.0",
-    "contentHash": "01cb142dc3d18354ac90a6735ec1aaa63647d19a62ea9c6f992e11f5e83ddbc9",
-    "lastHarvestedAt": "2026-11-27T16:30:24.126Z",
+    "contentHash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
+    "lastHarvestedAt": "2026-11-30T17:46:04.048Z",
     "learningId": "learn-github-juicedata-juicefs"
   },
   "redisearch-redisearch": {

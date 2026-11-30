@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T17:36:52.358Z",
+  "last_updated": "2026-11-30T17:46:10.939Z",
   "total_verified_learnings": 9164,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28006,
+  "total_items": 28009,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "194d47259e5381e571d432fcd1f5e85fdb2b37e63bdbfb91c29eaf22c16451fa",
+      "content_hash": "bd05ca56335b451cb7e710b7db0619cf1dc4a6642401f3f82eff2578cc44fc26",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T17:09:00.770Z"
+      "persisted_at": "2026-11-30T17:46:10.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "9418ca9d62ed26669a457f5d27db2d9b725e5f0472c68d0448e26e0831abce3c",
+      "content_hash": "8fe35cc8c024ad86cb3d307444a940df5c16264ce4098a85940671ec124a4156",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T17:09:01.091Z"
+      "persisted_at": "2026-11-30T17:46:10.939Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -212857,8 +212857,8 @@
       "slug": "juicedata-juicefs",
       "platform": "github",
       "source_url": "https://github.com/juicedata/juicefs",
-      "source_version": "e375c609",
-      "content_hash": "01cb142dc3d18354ac90a6735ec1aaa63647d19a62ea9c6f992e11f5e83ddbc9",
+      "source_version": "be838fce",
+      "content_hash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
       "dossier_path": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/juicedata-juicefs-learnings.md",
       "promoted_rules": [
@@ -212921,6 +212921,11 @@
           "number": 10928,
           "title": "omit DSNs from SQL initialization errors",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11405,
+          "title": "enforce file size bounds and avoid overflow in Truncate and Fallocate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212928,7 +212933,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T16:30:23.840Z",
+      "verified_at": "2026-11-30T17:46:03.680Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212956,10 +212961,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "repository": "juicedata/juicefs",
-      "source_version": "e375c609",
-      "content_hash": "7f729321c7e66b77b570aec5a42a8641d93539010b3b631804d2cad9377fbd33",
+      "source_version": "be838fce",
+      "content_hash": "30d7e2c0ed80f5847c26e183a68eaa0e09fd9a1c19913f0c9e664fcc8b412829",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T16:30:24.585Z"
+      "persisted_at": "2026-11-30T17:46:04.651Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs",
@@ -212980,10 +212985,10 @@
       "relative_path": "08_VERIFICATION/juicedata-juicefs-verification-protocol-empirical-defect-shield-for-juicedata-ju.md",
       "title": "Verification Protocol: Empirical Defect Shield for juicedata/juicefs",
       "repository": "juicedata/juicefs",
-      "source_version": "e375c609",
-      "content_hash": "90beb612ddb5ca82eeb5109a40458d0c5de19930c6d7010eb8a2b39c0ff59cd0",
+      "source_version": "be838fce",
+      "content_hash": "ba4ced39bd81be007b2129cf60ce9caf98e32cc56d2a71945687e52e3843f804",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:30:24.798Z"
+      "persisted_at": "2026-11-30T17:46:04.959Z"
     },
     "learn-github-clockworklabs-spacetimedb": {
       "learning_id": "learn-github-clockworklabs-spacetimedb",
@@ -234185,7 +234190,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/vit-base-patch16-224",
       "source_version": "hf-google-vit-base-patch16-224",
-      "content_hash": "9fba4f1fa3aea0488f23f84a76c2f5a63af62ec11479c3e5be2bf05cf2237be2",
+      "content_hash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-vit-base-patch16-224-learnings.md",
       "promoted_rules": [],
@@ -234194,7 +234199,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T01:06:44.075Z",
+      "verified_at": "2026-11-30T17:45:52.036Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234211,9 +234216,9 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "repository": "google/vit-base-patch16-224",
       "source_version": "hf-google-vit-base-patch16-224",
-      "content_hash": "c2cbd4c31644a6ad364e7cdfcea351f8c87728559d642abd79a44cafe10e22a5",
+      "content_hash": "92b85d6231787dd67799b110583754c7a6862df4e14eba4fa197dbeaaddc0946",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T01:06:44.569Z"
+      "persisted_at": "2026-11-30T17:45:52.677Z"
     },
     "rule-8491": {
       "learning_id": "rule-8491",
@@ -234249,9 +234254,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "repository": "hf-google-vit-base-patch16-224-learnings",
       "source_version": "HEAD",
-      "content_hash": "ddefe90ee0e7d2f998df30aff3e4ec74880695979dbf5db16cb1c2aee57df473",
+      "content_hash": "25b75b8bc2322d9a52fffdfb18a7abc3601ada4b3757f3796e956834f52d4d95",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T01:06:58.083Z"
+      "persisted_at": "2026-11-30T17:46:08.273Z"
     },
     "candidate_directive-metro-file-map-fix-crash-on-a-package-subpath-ending-in-such-as-pkg": {
       "item_id": "candidate_directive-metro-file-map-fix-crash-on-a-package-subpath-ending-in-such-as-pkg",
@@ -263000,9 +263005,9 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "db405a3652d9ffb5f1c09a968f1fd908954fd87837a7fb3a4882f872c7e9eb6e",
+      "content_hash": "1bd4dd5cd517b296e1e5dd970d3e4b0463773344c719ccabd1a7b03c745694c4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T16:30:31.547Z"
+      "persisted_at": "2026-11-30T17:46:09.311Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-juicedata-juicefs-learnings",
@@ -263024,9 +263029,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for juicedata-juicefs-learnings",
       "repository": "juicedata-juicefs-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e8bf1de9d7bf1b5d4ae7f0b5692f30527c9729145d8098aab76cdb3de7fd43c",
+      "content_hash": "17b983cc90d22b93c1b843260f647eb744a6e2494b092337fe38bf9c4c4b9d61",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:30:31.759Z"
+      "persisted_at": "2026-11-30T17:46:09.567Z"
     },
     "learn-huggingface-pika-labs-pika-h3-flex": {
       "learning_id": "learn-huggingface-pika-labs-pika-h3-flex",
@@ -382661,13 +382666,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-VR91-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-7JV1-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "542b92cfd00b45db4d974e6d905b1f9937398cab391c5f38e427f7e2bb2da187",
+      "content_hash": "476ebcdf26f7b2935345d849f9e77ee659b918a82e85cfbbcca5058476fed440",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T17:09:00.470Z"
+      "persisted_at": "2026-11-30T17:46:10.381Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -385857,6 +385862,44 @@
       "content_hash": "08892e08cf1c9d3e3e0b2d669ed3cf7f125deec7b74618ea36e28defef306b06",
       "domain_letter": "G",
       "persisted_at": "2026-11-30T17:36:50.464Z"
+    },
+    "rule-11405": {
+      "learning_id": "rule-11405",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11405,
+      "title": "enforce file size bounds and avoid overflow in Truncate and Fallocate",
+      "source_url": "https://github.com/juicedata/juicefs",
+      "source_version": "be838fce",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T17:46:03.680Z"
+    },
+    "candidate_directive-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate": {
+      "item_id": "candidate_directive-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7F80-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate.md",
+      "title": "enforce file size bounds and avoid overflow in Truncate and Fallocate",
+      "repository": "juicedata/juicefs",
+      "source_version": "be838fce",
+      "content_hash": "c6e450c8b3b426c0e6ccdf11ea115eac02156c8dfea7cc92640a357e352445fe",
+      "domain_letter": "G",
+      "persisted_at": "2026-11-30T17:46:04.369Z"
+    },
+    "candidate_directive-meta-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate": {
+      "item_id": "candidate_directive-meta-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7ISR-meta-enforce-file-size-bounds-and-avoid-overflow-in-truncate-and-fallocate.md",
+      "title": "meta: enforce file size bounds and avoid overflow in Truncate and Fallocate",
+      "repository": "juicedata-juicefs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5cb971221ceb8a5bbca62bb11180c15fab3eb82ea47363edccd7fdb7a15b1ef7",
+      "domain_letter": "J",
+      "persisted_at": "2026-11-30T17:46:09.003Z"
     }
   },
   "ai-builder-brain": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T17:36:47.435Z",
-    "lastVerified": "2026-11-30T17:36:47.435Z",
+    "lastChecked": "2026-11-30T17:46:07.761Z",
+    "lastVerified": "2026-11-30T17:46:07.761Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -102,8 +102,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T17:08:57.362Z",
-    "lastVerified": "2026-11-30T17:08:57.362Z",
+    "lastChecked": "2026-11-30T17:46:04.034Z",
+    "lastVerified": "2026-11-30T17:46:04.034Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -822,9 +822,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-11-30T13:04:26.794Z",
+    "lastChecked": "2026-11-30T17:45:58.989Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-11-30T13:04:26.794Z"
+    "lastVerified": "2026-11-30T17:45:58.989Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -5348,5 +5348,60 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "alexpasmantier-television": {
+    "name": "television",
+    "officialUrl": "https://github.com/alexpasmantier/television",
+    "lastChecked": "2026-11-30T17:45:48.971Z",
+    "revisionIdentifier": "d91ab5b6",
+    "lastVerified": "2026-11-30T17:45:48.971Z"
+  },
+  "hf-google-vit-base-patch16-224": {
+    "name": "google/vit-base-patch16-224",
+    "officialUrl": "https://huggingface.co/google/vit-base-patch16-224",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T17:45:51.524Z",
+    "lastVerified": "2026-11-30T17:45:51.524Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-google-vit-base-patch16-224",
+    "contentHash": "189576123bf91d25a1879bee0779501fe995b24bd95cec1cad8d1b466b75dd67",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "lysine-dev-okio": {
+    "name": "okio",
+    "officialUrl": "https://github.com/lysine-dev/okio",
+    "lastChecked": "2026-11-30T17:45:54.108Z",
+    "revisionIdentifier": "f0e3f479",
+    "lastVerified": "2026-11-30T17:45:54.108Z"
+  },
+  "juicedata-juicefs": {
+    "name": "juicedata/juicefs",
+    "officialUrl": "https://github.com/juicedata/juicefs",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-11-30T17:46:02.588Z",
+    "lastVerified": "2026-11-30T17:46:02.588Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-juicedata-juicefs",
+    "contentHash": "7bfc20b3e71f7f3ad143c0a8f427b9535bec895dccfc1b35b65f678e891e2f9a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-incubator-pegasus": {
+    "name": "incubator-pegasus",
+    "officialUrl": "https://github.com/apache/incubator-pegasus",
+    "lastChecked": "2026-11-30T17:46:01.491Z",
+    "revisionIdentifier": "02051942",
+    "lastVerified": "2026-11-30T17:46:01.491Z"
   }
 }

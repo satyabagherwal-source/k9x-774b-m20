@@ -14723,3 +14723,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-qwen-qwen3-8b` | `https://huggingface.co/Qwen/Qwen3-8B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-11-30T17:36:27.547Z |
 | `learn-github-argoproj-argo-workflows` | `https://github.com/argoproj/argo-workflows` | `3544ff12` | Multi-dimensional audit evidence | 2026-11-30T17:36:38.057Z |
 | `learn-github-ytsaurus-ytsaurus` | `https://github.com/ytsaurus/ytsaurus` | `b0af7dad` | Multi-dimensional audit evidence | 2026-11-30T17:36:43.864Z |
+| `learn-huggingface-google-vit-base-patch16-224` | `https://huggingface.co/google/vit-base-patch16-224` | `hf-google-` | Multi-dimensional audit evidence | 2026-11-30T17:45:52.377Z |
+| `learn-github-juicedata-juicefs` | `https://github.com/juicedata/juicefs` | `be838fce` | Multi-dimensional audit evidence | 2026-11-30T17:46:04.048Z |

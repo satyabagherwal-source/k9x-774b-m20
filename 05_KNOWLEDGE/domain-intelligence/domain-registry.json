@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T17:36:52.121Z",
+  "last_updated": "2026-11-30T17:46:10.683Z",
   "total_records": 3018,
   "domains": {
     "A": {
@@ -8833,8 +8833,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "194d47259e5381e571d432fcd1f5e85fdb2b37e63bdbfb91c29eaf22c16451fa",
-      "created_at": "2026-11-30T17:09:00.770Z"
+      "content_hash": "bd05ca56335b451cb7e710b7db0619cf1dc4a6642401f3f82eff2578cc44fc26",
+      "created_at": "2026-11-30T17:46:10.683Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10786,8 +10786,8 @@
       "title": "Architecture Intelligence: juicedata/juicefs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-architecture-intelligence-juicedata-juicefs-core-invariants.md",
       "repository": "juicedata/juicefs",
-      "content_hash": "7f729321c7e66b77b570aec5a42a8641d93539010b3b631804d2cad9377fbd33",
-      "created_at": "2026-11-27T16:30:24.585Z"
+      "content_hash": "30d7e2c0ed80f5847c26e183a68eaa0e09fd9a1c19913f0c9e664fcc8b412829",
+      "created_at": "2026-11-30T17:46:04.651Z"
     },
     "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clockworklabs-spacetimedb-core-invariants",
@@ -16643,8 +16643,8 @@
       "title": "Research & Knowledge Intelligence: google/vit-base-patch16-224 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-research-knowledge-intelligence-google-vit-base-p.md",
       "repository": "google/vit-base-patch16-224",
-      "content_hash": "c2cbd4c31644a6ad364e7cdfcea351f8c87728559d642abd79a44cafe10e22a5",
-      "created_at": "2026-11-27T01:06:44.569Z"
+      "content_hash": "92b85d6231787dd67799b110583754c7a6862df4e14eba4fa197dbeaaddc0946",
+      "created_at": "2026-11-30T17:45:52.677Z"
     },
     "DOM-D-D7AD2A79": {
       "record_id": "DOM-D-D7AD2A79",
@@ -16694,8 +16694,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-vit-base-patch16-224-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-vit-base-patch16-224-learnings-research-knowledge-intelligence-hf-goog.md",
       "repository": "hf-google-vit-base-patch16-224-learnings",
-      "content_hash": "ddefe90ee0e7d2f998df30aff3e4ec74880695979dbf5db16cb1c2aee57df473",
-      "created_at": "2026-11-27T01:06:58.083Z"
+      "content_hash": "25b75b8bc2322d9a52fffdfb18a7abc3601ada4b3757f3796e956834f52d4d95",
+      "created_at": "2026-11-30T17:46:08.273Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-learnings-core-invariants",
@@ -24753,8 +24753,8 @@
       "title": "Architecture Intelligence: juicedata-juicefs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-juicedata-juicefs-learnings-architecture-intelligence-juicedata-juicefs-learning.md",
       "repository": "juicedata-juicefs-learnings",
-      "content_hash": "db405a3652d9ffb5f1c09a968f1fd908954fd87837a7fb3a4882f872c7e9eb6e",
-      "created_at": "2026-11-27T16:30:31.547Z"
+      "content_hash": "1bd4dd5cd517b296e1e5dd970d3e4b0463773344c719ccabd1a7b03c745694c4",
+      "created_at": "2026-11-30T17:46:09.311Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pika-labs-pika-h3-flex-core-invariants",

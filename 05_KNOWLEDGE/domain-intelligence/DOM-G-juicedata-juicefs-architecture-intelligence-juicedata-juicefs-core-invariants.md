@@ -4,24 +4,24 @@
 {
   "source_repository": "juicedata/juicefs",
   "source_url": "https://github.com/juicedata/juicefs",
-  "source_version": "e375c609",
+  "source_version": "be838fce",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T16:30:24.373Z",
+  "timestamp": "2026-11-30T17:46:04.369Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-juicedata-juicefs",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `e375c609`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T16:30:24.373Z`  
+> **Provenance**: Harvested from [juicedata/juicefs](https://github.com/juicedata/juicefs) (Revision: `be838fce`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T17:46:04.369Z`  
 > **Learning ID**: `learn-github-juicedata-juicefs`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 80%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 72%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from juicedata/juicefs:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/juicedata-juicefs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/juicedata/juicefs](https://github.com/juicedata/juicefs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T16:30:22.730Z  
+> **Harvest Timestamp**: 2026-11-30T17:46:02.588Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: JuiceFS is a distributed POSIX file system built on top of Redis and S3.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md
-- **Stars / Engagement**: 14791 stars
+- **Stars / Engagement**: 14798 stars
 
 ---
 
@@ -1173,11 +1173,11 @@ const (
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7932** (2026-11-27): **meta: reject out-of-range attribute fields in changelog replay**
-  *Symptoms*: AttrFields parsed every field as int64 and narrowed it without checks, so negative or overflowing uid/gid/mode/flags/nsec/acl/tier values were silently truncated during replay. Parse unsigned fields with the bounded Uint32/Uint16/Uint8 helpers and keep the signed second fields as Int64.
+- **Issue #7943** (2026-11-30): **meta: skip disabled user/group quota checks**
+  *Symptoms*: ## Problem  `juicefs quota check` scans the volume for user and group usage even when those quotas are disabled. The quota loader skips user and group records in that state, so a volume with files reports missing quotas and fails the check. The Go SDK reports the failure as `EINVAL`.  ## Change  Check `UserGroupQuota` before scanning usage. When it is disabled, the check succeeds with an empty result. The same early return skips repair and avoids writing quota records.  ## Validation  - Before the fix, `CheckQuota("")` on a SQLite volume containing a file returned `EINVAL`. After the fix it succeeds with an empty map. With quotas enabled, missing usage records still cause the check to fail. - `TestRedisClient`, `TestSQLiteClient`, and `TestBadgerClient` passed with local regression cases supplied through a Go test overlay. The cases cover both check and repair, including verification that repair writes no quota records while the feature is disabled. - The Go SDK suite passed with `-race`, and `TestHandleQuota` passed in `pkg/fs`. The broader metadata backend matrix requires additional services and was not run locally. 
 
-- **Issue #7931** (2026-11-27): **sdk/java: bump org.json to 20260719**
-  *Symptoms*: ## Problem  The Java SDK uses `org.json:json` 20240303, which is affected by the numeric parsing resource-exhaustion issue reported in [CVE-2026-59171](https://github.com/advisories/GHSA-ghc9-756g-vrcv). The optional HTTP node discovery path parses responses with this library.  ## Change  Upgrade `org.json:json` to 20260719, the first patched release.  ## Validation  - Java 8: `mvn -B -Dmaven.test.skip=true -Dmaven.javadoc.skip=true package` passed. The shaded JAR contains `org.json:json` 20260719. - With the shaded JAR on Java 8, YARN, Spark, Spark Thrift, and Presto node discovery all returned the expected hosts from a local HTTP server. 
+- **Issue #7942** (2026-11-30): **utils: validate uint32 bounds when parsing UID/GID**
+  *Symptoms*: Parse UID/GID strings with `strconv.ParseUint(..., 10, 32)` and check against `math.MaxInt` in `utils.LookupUser` and `utils.LookupGroup`, instead of unchecked `strconv.Atoi`. Also check `uid < 0 || gid < 0` before converting to `uint32` in `juiceFS.Chown`.  This prevents out-of-range or negative numeric owner/group strings (e.g. from HDFS during `juicefs sync --perms`) from silently truncating or wrapping to wrong IDs (such as `0` / `root`), avoids silently returning `0` on parse failures in the `user.Lookup`/`user.LookupGroup` branch
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1194,87 +1194,455 @@ const (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e375c609` (2026-11-27)
-**Commit Message**: object: omit DSNs from SQL initialization errors (#7929)
+### Incident Patch 1: `53afe9a6` (2026-11-30)
+**Commit Message**: meta: enforce file size bounds and avoid overflow in Truncate and Fallocate (#7941)
 
-Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
-
-**File**: `pkg/object/sql.go` (modified, +2/-2)
+**File**: `pkg/meta/base.go` (modified, +7/-0)
 ```diff
-@@ -174,7 +174,7 @@ func newSQLStore(driver, addr, user, password string) (ObjectStorage, error) {
+@@ -53,6 +53,7 @@ const (
+ 	nlocks         = 1024
+ 	maxSymCacheNum = int32(10000)
+ 	unknownUsage   = -1
++	maxFileSize    = ChunkSize << 31
+ )
  
- 		parse, err := url.Parse(uri)
- 		if err != nil {
--			return nil, fmt.Errorf("parse url %s failed: %s", uri, err)
-+			return nil, errors.New("invalid PostgreSQL object storage address")
+ var (
+@@ -2287,6 +2288,9 @@ func (m *baseMeta) Write(ctx Context, inode Ino, indx uint32, off uint32, slice
+ }
+ 
+ func (m *baseMeta) Truncate(ctx Context, inode Ino, flags uint8, length uint64, attr *Attr, skipPermCheck bool) syscall.Errno {
++	if length >= maxFileSize {
++		return syscall.EFBIG
++	}
+ 	defer m.timeit("Truncate", time.Now())
+ 	f := m.of.find(inode)
+ 	if f != nil {
+@@ -2322,6 +2326,9 @@ func (m *baseMeta) Fallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
+ 	if size == 0 {
+ 		return syscall.EINVAL
+ 	}
++	if off >= maxFileSize || size >= maxFileSize-off {
++		return syscall.EFBIG
++	}
+ 	defer m.timeit("Fallocate", time.Now())
+ 	f := m.of.find(inode)
+ 	if f != nil {
+```
+
+**File**: `pkg/meta/base_test.go` (modified, +16/-0)
+```diff
+@@ -25,6 +25,7 @@ import (
+ 	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"math"
+ 	"math/rand"
+ 	"os"
+ 	"reflect"
+@@ -1178,6 +1179,15 @@ func testMetaClient(t *testing.T, m Meta) {
+ 	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, 0, 0, nil); st != syscall.EINVAL {
+ 		t.Fatalf("fallocate: %s", st)
+ 	}
++	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, maxFileSize, 1, nil); st != syscall.EFBIG {
++		t.Fatalf("fallocate off >= maxFileSize: %s", st)
++	}
++	if st := m.Fallocate(ctx, inode, 0, maxFileSize-10, 10, nil); st != syscall.EFBIG {
++		t.Fatalf("fallocate off+size >= maxFileSize: %s", st)
++	}
++	if st := m.Fallocate(ctx, inode, fallocPunchHole|fallocKeepSize, 100, math.MaxUint64-50, nil); st != syscall.EFBIG {
++		t.Fatalf("fallocate off+size overflow: %s", st)
++	}
+ 	if st := m.Fallocate(ctx, parent, fallocPunchHole|fallocKeepSize, 100, 50, nil); st != syscall.EPERM {
+ 		t.Fatalf("fallocate dir: %s", st)
+ 	}
+@@ -2717,6 +2727,12 @@ func testTruncateAndDelete(t *testing.T, m Meta) {
+ 	if st := m.Truncate(ctx, inode, 0, (300<<20)+10, attr, false); st != 0 {
+ 		t.Fatalf("truncate file %s", st)
+ 	}
++	if st := m.Truncate(ctx, inode, 0, maxFileSize, attr, false); st != syscall.EFBIG {
++		t.Fatalf("truncate file >= maxFileSize: %s", st)
++	}
++	if st := m.Truncate(ctx, inode, 0, math.MaxUint64, attr, false); st != syscall.EFBIG {
++		t.Fatalf("truncate file overflow: %s", st)
++	}
+ 	var total int64
+ 	slices := make(map[Ino][]Slice)
+ 	m.ScanSlices(ctx, &ScanSlicesOption{Progress: func() { total++ }}, func(ino Ino, s Slice) error {
+```
+
+**File**: `pkg/meta/changelog_replay_test.go` (modified, +41/-0)
+```diff
+@@ -18,9 +18,12 @@ package meta
+ 
+ import (
+ 	"fmt"
++	"math"
+ 	"os"
+ 	"path/filepath"
++	"strings"
+ 	"sync"
++	"syscall"
+ 	"testing"
+ 	"time"
+ )
+@@ -147,3 +150,41 @@ func TestReplayMoveDuringDirStatFlush(t *testing.T) {
+ 		t.Fatalf("quota usage of q: %+v", got)
+ 	}
+ }
++
++func TestReplayTruncateAndFallocateBounds(t *testing.T) {
++	r, dst := newTestReplayer(t)
++	ctx := Background()
++	replayEntry(t, r, "CREATE(1,f,0,0,1,420,18,,Keep,true,0,420):5000")
++	replayEntry(t, r, "WRITE(5000,0,0,1,4096,1716440753,0):1")
++
++	entries := []string{
++		fmt.Sprintf("TRUNCATE(5000,4096,%d,0)", uint64(maxFileSize)),
++		fmt.Sprintf("TRUNCATE(5000,4096,%d,0)", uint64(math.MaxUint64)),
++		fmt.Sprintf("FALLOCATE(5000,%d,1,%d)", uint64(maxFileSize), fallocKeepSize),
++		fmt.Sprintf("FALLOCATE(5000,100,%d,%d)", uint64(math.MaxUint64-50), fallocPunchHole|fallocKeepSize),
++	}
++	for _, entry := range entries {
++		e, err := ParseChangeEntry(1, "1.0|"+entry+"|(3,1)")
++		if err != nil {
++			t.Fatalf("parse %s: %s", entry, err)
++		}
++		err = r.Replay(ctx, e)
++		if err == nil || !strings.Contains(err.Error(), syscall.EFBIG.Error()) {
++			t.Fatalf("replay %s: got %v, want %v", entry, err, syscall.EFBIG)
++		}
++	}
++
++	// Guard against uint64 addition overflow even if doFallocate is called directly.
++	var delta dirStat
++	var attr Attr
++	if st := dst.en.doFallocate(ctx, 5000, fallocPunchHole|fallocKeepSize, 100, math.MaxUint64-50, &delta, &attr); st != 0 {
++		t.Fatalf("doFallocate: %s", st)
++	}
++	var slices []Slice
++	if st := dst.Read(ctx, 5000, 0, &slices); st != 0 {
++		t.Fatalf("read chunk: %s", st)
++	}
++	if len(slices) != 2 || slices[0].Len != 100 || slices[1].Id != 0 || slices[1].Len != 3996 {
++		t.Fatalf("unexpected slices after doFallocate clamp: %+v", slices)
++	}
++}
+```
+
+**File**: `pkg/meta/redis.go` (modified, +10/-7)
+```diff
+@@ -1372,19 +1372,22 @@ func (m *redisMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64,
+ 			pipe.Set(ctx, m.inodeKey(inode), m.marshal(&t), 0)
+ 			if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
+ 				off, size := off, size
+-				if off+size > old {
++				if size > old-off {
+ 					size = old - off
+ 				}
+ 				for size > 0 {
+ 					indx := uint32(off / ChunkSize)
+-					coff := off % ChunkSize
+-					l := size
+-					if coff+size > ChunkSize {
++					coff := uint32(off % ChunkSize)
++					l := uint32(ChunkSize)
++					if size < ChunkSize {
++						l = uint32(size)
++					}
++					if l > ChunkSize-coff {
+ 						l = ChunkSize - coff
+ 					}
+-					pipe.RPush(ctx, m.chunkKey(inode, indx), marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
+-					off += l
+-					size -= l
++					pipe.RPush(ctx, m.chunkKey(inode, indx), marshalSlice(coff, 0, 0, 0, l))
++					off += uint64(l)
++					size -= uint64(l)
+ 				}
+ 			}
+ 			pipe.IncrBy(ctx, m.usedSpaceKey(), align4K(length)-align4K(old))
+```
+
+**File**: `pkg/meta/sql.go` (modified, +10/-7)
+```diff
+@@ -1823,22 +1823,25 @@ func (m *dbMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
  		}
- 		searchPath = parse.Query().Get("search_path")
- 		if searchPath != "" {
-@@ -185,7 +185,7 @@ func newSQLStore(driver, addr, user, password string) (ObjectStorage, error) {
- 	}
- 	engine, err := xorm.NewEngine(driver, uri)
- 	if err != nil {
--		return nil, fmt.Errorf("open %s: %s", uri, err)
-+		return nil, fmt.Errorf("open %s: %s", driver, err)
- 	}
- 	switch logger.Level { // make xorm less verbose
- 	case logrus.TraceLevel:
+ 		if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
+ 			off, size := off, size
+-			if off+size > old {
++			if size > old-off {
+ 				size = old - off
+ 			}
+ 			for size > 0 {
+ 				indx := uint32(off / ChunkSize)
+-				coff := off % ChunkSize
+-				l := size
+-				if coff+size > ChunkSize {
++				coff := uint32(off % ChunkSize)
++				l := uint32(ChunkSize)
++				if size < ChunkSize {
++					l = uint32(size)
++				}
++				if l > ChunkSize-coff {
+ 					l = ChunkSize - coff
+ 				}
+-				err = m.appendSlice(s, inode, indx, marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
++				err = m.appendSlice(s, inode, indx, marshalSlice(coff, 0, 0, 0, l))
+ 				if err != nil {
+ 					return err
+ 				}
+-				off += l
+-				size -= l
++				off += uint64(l)
++				size -= uint64(l)
+ 			}
+ 		}
+ 		m.parseAttr(&nodeAttr, attr)
+```
+
+**File**: `pkg/meta/tkv.go` (modified, +10/-7)
+```diff
+@@ -1434,19 +1434,22 @@ func (m *kvMeta) doFallocate(ctx Context, inode Ino, mode uint8, off uint64, siz
+ 		tx.set(m.inodeKey(inode), m.marshal(&t))
+ 		if mode&(fallocZeroRange|fallocPunchHole) != 0 && off < old {
+ 			off, size := off, size
+-			if off+size > old {
++			if size > old-off {
+ 				size = old - off
+ 			}
+ 			for size > 0 {
+ 				indx := uint32(off / ChunkSize)
+-				coff := off % ChunkSize
+-				l := size
+-				if coff+size > ChunkSize {
++				coff := uint32(off % ChunkSize)
++				l := uint32(ChunkSize)
++				if size < ChunkSize {
++					l = uint32(size)
++				}
++				if l > ChunkSize-coff {
+ 					l = ChunkSize - coff
+ 				}
+-				tx.append(m.chunkKey(inode, indx), marshalSlice(uint32(coff), 0, 0, 0, uint32(l)))
+-				off += l
+-				size -= l
++				tx.append(m.chunkKey(inode, indx), marshalSlice(coff, 0, 0, 0, l))
++				off += uint64(l)
++				size -= uint64(l)
+ 			}
+ 		}
+ 		*attr = t
 ```
 
 ---
 
-### Incident Patch 2: `bc456170` (2026-11-27)
-**Commit Message**: docs/deployment: update wording of go_sdk.md (#7930)
+### Incident Patch 2: `db40042f` (2026-11-30)
+**Commit Message**: utils: validate uint32 bounds when parsing UID/GID (#7942)
 
-**File**: `docs/en/deployment/go_sdk.md` (modified, +30/-29)
+Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
+
+**File**: `pkg/fs/jfs.go` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,7 @@
- ---
- title: Go SDK
- sidebar_position: 6
-+description: Learn how to use the JuiceFS Go SDK to access files directly from Go applications without FUSE, configure the client, run benchmarks, and understand API behavior and limitations.
- ---
+@@ -400,7 +400,7 @@ func (j *juiceFS) Chown(key string, owner, group string) error {
+ 	}
+ 	uid := utils.LookupUser(owner)
+ 	gid := utils.LookupGroup(group)
+-	if uid == -1 || gid == -1 {
++	if uid < 0 || gid < 0 {
+ 		return fmt.Errorf("user(%s):group(%s) not found", owner, group)
+ 	}
+ 	f, err := j.jfs.Lopen(ctx, j.path(key), 0)
+```
+
+**File**: `pkg/fs/jfs_test.go` (modified, +15/-0)
+```diff
+@@ -318,4 +318,19 @@ func TestJFS(t *testing.T) {
+ 	if data, err := io.ReadAll(r); err != nil || string(data) != "hello" {
+ 		t.Fatalf("read %q: %v", data, err)
+ 	}
++
++	jfsFS := vol.(object.FileSystem)
++	for _, tc := range []struct {
++		owner string
++		group string
++	}{
++		{"4294967296", "0"},
++		{"0", "4294967296"},
++		{"-2", "0"},
++		{"0", "-4294967296"},
++	} {
++		if err := jfsFS.Chown("d/f", tc.owner, tc.group); err == nil || !strings.Contains(err.Error(), "not found") {
++			t.Fatalf("Chown(%q, %q) = %v, want not found error", tc.owner, tc.group, err)
++		}
++	}
+ }
+```
+
+**File**: `pkg/utils/utils.go` (modified, +26/-10)
+```diff
+@@ -20,6 +20,7 @@ import (
+ 	"context"
+ 	"crypto/rand"
+ 	"fmt"
++	"math"
+ 	"mime"
+ 	"net"
+ 	"os"
+@@ -222,6 +223,17 @@ func GroupName(gid int) string {
+ 	return name
+ }
  
- The Go SDK lets Go programs access a JuiceFS volume directly through the metadata engine and object storage, without a FUSE mount. It suits containerized environments where FUSE is not available, and Go services that want to read and write JuiceFS in process.
-@@ -162,15 +163,15 @@ Logs of JuiceFS are global to the process and shared by all clients. The log lev
- | Names | `Rename`, `Link`, `Symlink`, `Readlink` |
- | Attributes | `Stat`, `Lstat`, `Chmod`, `Chown`, `Lchown`, `Chtimes` |
++func parseID(s string) (int, bool) {
++	id, err := strconv.ParseUint(s, 10, 32)
++	if err != nil {
++		return -1, false
++	}
++	if id > math.MaxInt {
++		return -1, false
++	}
++	return int(id), true
++}
++
+ func LookupUser(name string) int {
+ 	mutex.Lock()
+ 	defer mutex.Unlock()
+@@ -230,13 +242,15 @@ func LookupUser(name string) int {
+ 	}
+ 	var uid = -1
+ 	if u, err := user.Lookup(name); err == nil {
+-		uid, _ = strconv.Atoi(u.Uid)
+-	} else {
+-		if g, e := strconv.Atoi(name); e == nil {
+-			uid = g
++		if id, ok := parseID(u.Uid); ok {
++			uid = id
+ 		} else {
+-			logger.Warnf("lookup user %s: %s", name, err)
++			logger.Warnf("invalid uid %s for user %s", u.Uid, name)
+ 		}
++	} else if id, ok := parseID(name); ok {
++		uid = id
++	} else {
++		logger.Warnf("lookup user %s: %s", name, err)
+ 	}
+ 	users[name] = uid
+ 	return uid
+@@ -250,13 +264,15 @@ func LookupGroup(name string) int {
+ 	}
+ 	var gid = -1
+ 	if u, err := user.LookupGroup(name); err == nil {
+-		gid, _ = strconv.Atoi(u.Gid)
+-	} else {
+-		if g, e := strconv.Atoi(name); e == nil {
+-			gid = g
++		if id, ok := parseID(u.Gid); ok {
++			gid = id
+ 		} else {
+-			logger.Warnf("lookup group %s: %s", name, err)
++			logger.Warnf("invalid gid %s for group %s", u.Gid, name)
+ 		}
++	} else if id, ok := parseID(name); ok {
++		gid = id
++	} else {
++		logger.Warnf("lookup group %s: %s", name, err)
+ 	}
+ 	groups[name] = gid
+ 	return gid
+```
+
+**File**: `pkg/utils/utils_test.go` (modified, +71/-0)
+```diff
+@@ -18,6 +18,7 @@ package utils
  
--`*File` provides common `*os.File` operations, including `Read`, `ReadAt`, `Write`, `WriteAt`, `Seek`, `Stat`, `Sync`, `Truncate`, `Chmod`, `Chown`, `ReadDir`, `Readdir`, `Readdirnames` and `Close`, and implements `io.Reader`, `io.Writer`, `io.Seeker`, `io.ReaderAt`, `io.WriterAt` and `fs.ReadDirFile`. `OpenFile` supports the flags `O_RDONLY`, `O_WRONLY`, `O_RDWR`, `O_CREATE`, `O_EXCL`, `O_TRUNC` and `O_APPEND`; other flags give `EINVAL`.
-+`*File` provides common `*os.File` operations, including `Read`, `ReadAt`, `Write`, `WriteAt`, `Seek`, `Stat`, `Sync`, `Truncate`, `Chmod`, `Chown`, `ReadDir`, `Readdir`, `Readdirnames` and `Close`, and implements `io.Reader`, `io.Writer`, `io.Seeker`, `io.ReaderAt`, `io.WriterAt` and `fs.ReadDirFile`. `OpenFile` supports the flags `O_RDONLY`, `O_WRONLY`, `O_RDWR`, `O_CREATE`, `O_EXCL`, `O_TRUNC` and `O_APPEND`; other flags return `EINVAL`.
- 
--The `Sys` method of the `fs.FileInfo` returned by `Stat`, `Lstat` and `File.Stat` returns a `*juicefs.Stat` with the inode, the owner, the link count and the timestamps.
-+The `Sys` method of the `fs.FileInfo` returned by `Stat`, `Lstat` and `File.Stat` returns a `*juicefs.Stat` containing the inode, the owner, the link count, and the timestamps.
- 
--File system errors are generally `*fs.PathError` or `*os.LinkError` wrapping a `syscall.Errno`; `ListQuota`, `Warmup`, `Status` and `SessionInfo`, which take no single name, return `*os.SyscallError`. Check them with `errors.Is`, for example `errors.Is(err, fs.ErrNotExist)` or `errors.Is(err, syscall.ENOTDIR)`. After `Client.Close`, file system operations generally return errors wrapping `fs.ErrClosed`. `Name`, `FS` and `Gatherer` remain callable; repeated `Client.Close` and `RemoveAll("")` return nil.
-+File system errors are generally `*fs.PathError` or `*os.LinkError` wrapping a `syscall.Errno`. Methods such as `ListQuota`, `Warmup`, `Status`, and `SessionInfo`, which do not operate on a single path, return `*os.SyscallError`. Use `errors.Is` to check these errors, for example, `errors.Is(err, fs.ErrNotExist)` or `errors.Is(err, syscall.ENOTDIR)`. After `Client.Close`, file system operations generally return errors wrapping `fs.ErrClosed`. `Name`, `FS` and `Gatherer` remain callable; repeated `Client.Close` and `RemoveAll("")` return nil.
- 
- ### io/fs
- 
--`Client.FS()` returns an `fs.FS` view of the volume. It opens files for reading, but does not enforce read-only access through all methods of the underlying `*File`; use `Config.ReadOnly` for a read-only client. It also implements `fs.StatFS`, `fs.ReadDirFS`, `fs.ReadFileFS` and `fs.ReadLinkFS`. Its names follow `fs.ValidPath`: no leading `/`, and `"."` is the root of the volume.
-+`Client.FS()` returns an `fs.FS` view of the volume. It opens files in read-only mode, but this does not prevent all modification operations through the underlying `*File`. Set `Config.ReadOnly` to create a read-only client. It also implements `fs.StatFS`, `fs.ReadDirFS`, `fs.ReadFileFS` and `fs.ReadLinkFS`. Paths passed to this file system must satisfy `fs.ValidPath`: they must not start with `/`, and `"."` represents the root of the volume.
- 
- ```go
- fsys := c.FS()
-@@ -189,16 +190,16 @@ http.Handle("/", http.FileServerFS(fsys))
- 
- | Methods | Description |
- | --- | --- |
--| `Getxattr`, `Listxattr`, `Setxattr`, `Removexattr` | Extended attributes, following symbolic links. `Setxattr` takes `0`, `juicefs.XattrCreate` or `juicefs.XattrReplace`. A missing attribute gives `syscall.ENODATA` on Linux and `syscall.ENOATTR` on macOS |
--| `Clone` | Clone a file or a directory by copying its metadata, as [`juicefs clone`](../reference/command_reference.mdx#clone) |
--| `Info`, `Summary` | Usage of a file or a directory tree, as [`juicefs info`](../reference/command_reference.mdx#info) and [`juicefs summary`](../reference/command_reference.mdx#summary) |
--| `SetQuota`, `GetQuota`, `DelQuota`, `ListQuota`, `CheckQuota` | [Quotas](../guide/quota.md) of directories (by path) and of users and groups (`uid:<uid>` and `gid:<gid>`). They run as root, without permission checks |
--| `Warmup` | Warm up, check or evict the cache of files, as [`juicefs warmup`](../reference/command_reference.mdx#warmup) |
--| `Status`, `SessionInfo` | Setting, stat
+ import (
+ 	"context"
++	"math"
+ 	"strings"
+ 	"testing"
+ 	"time"
+@@ -178,3 +179,73 @@ func TestRemovePassword(t *testing.T) {
+ 		assertEqual(t, RemovePassword(tc.uri), tc.expected)
+ 	}
+ }
++
++func TestLookupUserGroupBounds(t *testing.T) {
++	maxValid := uint64(math.MaxUint32)
++	wantHighOK := maxValid <= math.MaxInt
++
++	parseCases := []struct {
++		input  string
++		wantID int
++		wantOK bool
++	}{
++		{"0", 0, true},
++		{"1000", 1000, true},
++		{"2147483647", math.MaxInt32, true},
++		{"4294967294", func() int {
++			if wantHighOK {
++				return int(maxValid - 1)
++			}
++			return -1
++		}(), wantHighOK},
++		{"4294967295", func() int {
++			if wantHighOK {
++				return int(maxValid)
++			}
++			return -1
++		}(), wantHighOK},
++		{"4294967296", -1, false},
++		{"99999999999999999999", -1, false},
++		{"-1", -1, false},
++		{"-2", -1, false},
++		{"-4294967296", -1, false},
++		{"", -1, false},
++		{"S-1-5-21-1234", -1, false},
++		{"notanumber", -1, false},
++	}
++	for _, tc := range parseCases {
++		gotID, gotOK := parseID(tc.input)
++		if gotID != tc.wantID || gotOK != tc.wantOK {
++			t.Fatalf("parseID(%q) = (%d, %v), want (%d, %v)", tc.input, gotID, gotOK, tc.wantID, tc.wantOK)
++		}
++	}
++
++	keys := []string{"123456", "4294967296", "-2", "-4294967296", "nonexistent_jfs_test_id"}
++	t.Cleanup(func() {
++		mutex.Lock()
++		defer mutex.Unlock()
++		for _, k := range keys {
++			delete(users, k)
++			delete(groups, k)
++		}
++	})
++
++	lookupCases := []struct {
++		name string
++		want int
++	}{
++		{"123456", 123456},
++		{"4294967296", -1},
++		{"-2", -1},
++		{"-4294967296", -1},
++		{"nonexistent_jfs_test_id", -1},
++	}
++	for _, tc := range lookupCases {
++		if got := LookupUser(tc.name); got != tc.want {
++			t.Fatalf("LookupUser(%q) = %d, want %d", tc.name, got, tc.want)
++		}
++		if got := LookupGroup(tc.name); got != tc.want {
++			t.Fatalf("LookupGroup(%q) = %d, want %d", tc.name, got, tc.want)
++		}
++	}
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7932** (2026-11-27): meta: reject out-of-range attribute fields in changelog replay (@zxh326)
-- **PR #7931** (2026-11-27): sdk/java: bump org.json to 20260719 (@myangitzh)
-- **PR #7930** (2026-11-27): docs/deployment: update wording of go_sdk.md (@CaitinChen)
-- **PR #7929** (2026-11-27): object: omit DSNs from SQL initialization errors (@myangitzh)
-- **PR #7924** (2026-11-26): fs: fix write bounds and chunk sizing (@myangitzh)
-- **PR #7923** (2026-11-26): ci: use go.mod for cached Go setup (@jiefenghuang)
+- **PR #7943** (2026-11-30): meta: skip disabled user/group quota checks (@myangitzh)
+- **PR #7942** (2026-11-30): utils: validate uint32 bounds when parsing UID/GID (@zxh326)
+- **PR #7941** (2026-11-30): meta: enforce file size bounds and avoid overflow in Truncate and Fallocate (@zxh326)
+- **PR #7940** (2026-11-30): meta: validate COMPACTCHUNK slice count bounds in changelog replay (@zxh326)
+- **PR #7939** (2026-11-30): CI: wait for cache mounts to exit (@myangitzh)
+- **PR #7938** (2026-11-30): grafanna: show mount points in the uptime panel (@nivekithan)
 
 ---
 
@@ -1294,33 +1662,37 @@ Co-authored-by: jiefenghuang <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. object: omit DSNs from SQL initialization errors
+## X. meta: enforce file size bounds and avoid overflow in Truncate and Fallocate
 
 **RULE**:
-When implementing operations in `pkg/object/sql.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/meta/base.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in juicedata/juicefs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e375c609`: object: omit DSNs from SQL initialization errors. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53afe9a6`: meta: enforce file size bounds and avoid overflow in Truncate and Fallocate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/object/sql.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/meta/base.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			return nil, errors.New("invalid PostgreSQL object storage address")
-		return nil, fmt.Errorf("open %s: %s", driver, err)
+	maxFileSize    = ChunkSize << 31
+	if length >= maxFileSize {
+		return syscall.EFBIG
+	}
+	if off >= maxFileSize || size >= maxFileSize-off {
+		return syscall.EFBIG
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			return nil, fmt.Errorf("parse url %s failed: %s", uri, err)
-		return nil, fmt.Errorf("open %s: %s", uri, err)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e375c609` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53afe9a6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
