@@ -14808,3 +14808,5 @@ Every entry in this ledger must capture:
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `6a49fe96` | Multi-dimensional audit evidence | 2026-11-30T22:05:10.461Z |
 | `learn-dom-d-3680545f` | `project://hf-sliderforthewin-looped-qwen3.8-27b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-sliderforthewin-looped-qwen3.8-27b-learnings.md` | 2026-11-30T22:05:50.156Z |
 | `learn-dom-d-cf919b8a` | `project://crosspaste-crosspaste-desktop` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crosspaste-crosspaste-desktop-learnings.md` | 2026-11-30T22:06:33.538Z |
+| `learn-huggingface-francisring-prism` | `https://huggingface.co/FrancisRing/Prism` | `hf-francis` | Multi-dimensional audit evidence | 2026-11-30T22:15:59.847Z |
+| `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `aee794ba` | Multi-dimensional audit evidence | 2026-11-30T22:16:12.323Z |

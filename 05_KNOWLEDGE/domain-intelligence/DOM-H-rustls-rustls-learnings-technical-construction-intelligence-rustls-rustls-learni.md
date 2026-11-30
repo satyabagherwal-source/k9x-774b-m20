@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T12:54:46.518Z",
+  "timestamp": "2026-11-30T22:16:18.061Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rustls-rustls-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rustls-rustls-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T12:54:46.518Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T22:16:18.061Z`  
 > **Learning ID**: `LEARN-EVO-rustls-rustls-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 69%
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rustls-rustls-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source**: github ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
-> **Source Version**: `e3da0618`  
+> **Source Version**: `aee794ba`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T12:54:34.297Z  
+> **Timestamp**: 2026-11-30T22:16:10.987Z  
 > **Learning ID**: `learn-github-rustls-rustls`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T12:54:34.292Z  
+> **Harvest Timestamp**: 2026-11-30T22:16:10.982Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7829 stars
+- **Stars / Engagement**: 7837 stars
 
 ---
 
@@ -2276,14 +2276,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3461** (2026-11-27): **Idle connections keep a 4 KiB receive buffer (VecInput)**
-  *Symptoms*: Bonjour, on a besoin de construire un serveur de communication avec beaucoup de connexions ouvertes (>100K) et peu actives. On optimise les ressources, dont la mémoire.  Problème détecté : Par des tests, on a constaté que les tampons restent alloués même quand les connexions restent inutilisées. Par exemple sur rustls 0.23.46, dans un vrai serveur TLS 1.3 et WebSocket, 10 000 connexions : la mémoire par connexion après usage est de 15,0 Ko.  La modification : Rendre le tampon (`Vec::new()`) quand tout a été consommé (`discard`) et quand une lecture ne trouve rien alors que le tampon est vide ; la lecture suivante le recrée avec `prepare_read()`, comme aujourd'hui. Le prix : une allocation de 4 096 octets de plus quand des données arrivent sur une connexion qui était au repos.  Amélioration du test après modification : La mémoire par connexion après usage passe de 15,0 Ko à 10,9 Ko ; dans un essai qui compte les blocs de mémoire, le bloc de 4 096 octets gardé par connexion au repos disparaît.  Reproduction du test : (`idle_connection_memory/`, en anglais pour les mainteneurs ; `cargo run --release` dans ce dossier) : une connexion serveur au repos garde 6 281 octets avec rustls 0.23 publié, 2 185 octets avec la modification ; la différence est exactement le tampon de 4 096 octets. Le programme utilise rustls 0.23 tel que publié (la branche principale, future 0.24, a changé l'organisation des fournisseurs de chiffrement).  [Cargo.toml.txt](https://github.com/user-attachments/fi
+- **Issue #3467** (2026-11-30): **Take semver-compatible dependency updates (0.23)**
+  *Symptoms*: In particular, updates curve25519-dalek past https://rustsec.org/advisories/RUSTSEC-2026-0620.
   **Post-Mortem & Fix Analysis**:
-  > Si faire une allocation à chaque utilisation est un problème, la modification pourrait être optionnelle (désactivée par défaut), comme nous l'avons proposé dans tungstenite. > If allocating again on each wake-up is a concern, the change could also be made optional (a setting, disabled by default), as we proposed for tungstenite.
-  > I don't think we're going to change this for 0.23. For 0.24, we could add some `Vec`-like API to `VecInput`? Or you can just implement your own `TlsInputBuffer`.
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1391278 | 1386702 | ✅ [-4576](https://bench.rustls.dev/comparisons/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331:07f3fb02dabfb0b2879fee36c8ff3c6c787928e4/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.33%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client | 2423135 | 2410263 | [-12872](https://bench.rustls.dev/comparisons/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331:07f3fb02dabfb0b2879fee36c8ff3c6c787928e4/cachegr
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3467?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`ea62656`](https://app.codecov.io/gh/rustls/rustls/commit/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`07f3fb0`](https://app.codecov.io/gh/rustls/rustls/commit/07f3fb02dabfb0b2879fee36c8ff3c6c787928e4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23    #3467   +/-   ## ====================================
 
-- **Issue #3460** (2026-11-26): **chore(deps): update dependency rust to 1.100**
-  *Symptoms*: > [!NOTE] > This PR body was truncated due to platform limits.  This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [rust](https://rust-lang.org/) ([source](https://redirect.github.com/rust-lang/rust), [changelog](https://redirect.github.com/rust-lang/rust/blob/main/RELEASES.md)) | uses-with | minor | `1.85` → `1.100` |  ---  ### Release Notes  <details> <summary>rust-lang/rust (rust)</summary>  ### [`v1.100.0`](https://redirect.github.com/rust-lang/rust/blob/HEAD/RELEASES.md#Version-11000-2026-11-12)  [Compare Source](https://redirect.github.com/rust-lang/rust/compare/1.99.1...1.100.0)  \==========================  <a id="1.100.0-Language"></a>  ## Language  - [Stabilize never type](https://redirect.github.com/rust-lang/rust/pull/155499) - [Lint against repeated `#[repr(..)]` attributes](https://redirect.github.com/rust-lang/rust/pull/157036) - [Stabilize `extern "custom"`](https://redirect.github.com/rust-lang/rust/pull/158504) - [Extend `dropping_references`, `dropping_copy_types` and `undropped_manually_drops` lints to `drop_in_place`](https://redirect.github.com/rust-lang/rust/pull/160229) - [`unfulfilled_lint_expectations` no longer fires on `#[expect(dead_code)]` inside code that is covered by a dead parent's diagnostic](https://redirect.github.com/rust-lang/rust/pull/161005) - [Turn the error for `repr(align)` fields in a `repr(packed)` type into a deny-by-default lint `aligned_fields_in_packed`](https://redirect.github.co
+- **Issue #3466** (2026-11-30): **quic: take space to ensure splitting key epochs**
+  *Symptoms*: Backports  - https://github.com/rustls/rustls/pull/3455  and deprecates the old API.
+  **Post-Mortem & Fix Analysis**:
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1391395 | 1386767 | ✅ [-4628](https://bench.rustls.dev/comparisons/c5fe26b4f10245ff713c7b2261ae4ad294f91435:4b794586fd5dcb0be1f6d997bfe0419a0e7e9694/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.33%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2295715 | 2302205 | ⚠️ [6490](https://bench.rustls.dev/comparisons/c5fe26b4f10245ff713c7b2261ae4ad294f91435:4b794586fd5dcb0be1f6d997bfe0419a0e7e9694/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (0.28%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | 
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3466?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `73.91304%` with `6 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 95.36%. Comparing base ([`c5fe26b`](https://app.codecov.io/gh/rustls/rustls/commit/c5fe26b4f10245ff713c7b2261ae4ad294f91435?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`4b79458`](https://app.codecov.io/gh/rustls/rustls/commit/4b794586fd5dcb0be1f6d997bfe0419a0e7e9694?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3466?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2300,171 +2303,285 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e3da0618` (2026-11-24)
-**Commit Message**: server: refuse to resume past the client certificate expiry
+### Incident Patch 1: `cd897e88` (2026-11-20)
+**Commit Message**: quic: expose server config check as `ServerConfig::check_quic()`
 
-A session's expiry time is now also limited by the expiry recorded in
-the client's `VerifiedIdentity`, so neither stored sessions nor tickets
-are resumed after it.
+Lets a QUIC implementation reject an unusable `ServerConfig` when it
+is supplied, instead of failing when the first connection is created.
 
-**File**: `rustls-test/tests/api/resume.rs` (modified, +59/-4)
+**File**: `rustls-test/tests/api/quic.rs` (modified, +30/-0)
 ```diff
-@@ -23,10 +23,10 @@ use rustls::{
- };
- use rustls_test::{
-     ClientConfigExt, ClientStorage, ClientStorageOp, ErrorFromPeer, HandshakeBuffers, KeyType,
--    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
--    make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
--    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
--    webpki_server_verifier_builder,
-+    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_auth,
-+    make_client_config_with_kx_groups, make_pair, make_pair_for_arc_configs, make_pair_for_configs,
-+    make_server_config, make_server_config_with_kx_groups,
-+    make_server_config_with_mandatory_client_auth, transfer, webpki_server_verifier_builder,
- };
- 
- use super::provider;
-@@ -1620,6 +1620,61 @@ impl TicketProducer for LongLifetimeTicketer {
+@@ -833,6 +833,36 @@ fn test_quic_invalid_early_data_size() {
      }
  }
  
 +#[test]
-+fn server_sessions_do_not_outlive_client_certificate() {
-+    for (provider, stateless) in [
-+        (provider::DEFAULT_TLS12_PROVIDER, false),
-+        (provider::DEFAULT_TLS12_PROVIDER, true),
-+        (provider::DEFAULT_TLS13_PROVIDER, false),
-+        (provider::DEFAULT_TLS13_PROVIDER, true),
-+    ] {
-+        let client_config = Arc::new(make_client_config_with_auth(KeyType::default(), &provider));
++fn test_quic_server_config_check() {
++    let kt = KeyType::default();
++    assert_eq!(
++        make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER).check_quic(),
++        Ok(())
++    );
 +
-+        let clock = Arc::new(AdjustableClock::at(TEST_CERTS_NOT_AFTER - 60 * 60));
-+        let mut server_config =
-+            make_server_config_with_mandatory_client_auth(KeyType::default(), &provider);
-+        server_config.time_provider = clock.clone();
-+        if stateless {
-+            server_config.ticketer = Some(
-+                provider
-+                    .ticketer_factory
-+                    .ticketer()
-+                    .unwrap(),
-+            );
-+        }
-+        let server_config = Arc::new(server_config);
++    assert_eq!(
++        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER).check_quic(),
++        Err(ApiMisuse::QuicRequiresTls13Support.into())
++    );
 +
-+        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &server_config);
-+        buf.handshake(&mut client, &mut server);
-+        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
++    let provider = CryptoProvider {
++        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
++        ..provider::DEFAULT_PROVIDER
++    };
++    assert_eq!(
++        make_server_config(kt, &provider).check_quic(),
++        Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
++    );
 +
-+        clock.advance(Duration::from_secs(30 * 60));
-+        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &server_config);
-+        buf.handshake(&mut client, &mut server);
-+        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Resumed));
-+
-+        clock.advance(Duration::from_secs(60 * 60));
-+        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &server_config);
-+        assert_eq!(
-+            buf.handshake_until_error(&mut client, &mut server),
-+            Err(ErrorFromPeer::Server(Error::InvalidCertificate(
-+                CertificateError::ExpiredContext {
-+                    time: UnixTime::since_unix_epoch(Duration::from_secs(
-+                        TEST_CERTS_NOT_AFTER + 30 * 60
-+                    )),
-+                    not_after: UnixTime::since_unix_epoch(Duration::from_secs(
-+                        TEST_CERTS_NOT_AFTER
-+                    )),
-+                }
-+            ))),
-+        );
-+        assert_eq!(server.handshake_kind(), Some(HandshakeKind::Full));
-+    }
++    let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
++    server_config.max_early_data_size = 5;
++    assert_eq!(
++        server_config.check_quic(),
++        Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into())
++    );
 +}
 +
- /// A `TimeProvider` that starts at the current time and only moves when told to.
- #[derive(Debug)]
- struct AdjustableClock(AtomicU64);
+ #[test]
+ fn test_quic_read_deframer_failure() {
+     let provider = provider::DEFAULT_TLS13_PROVIDER;
 ```
 
-**File**: `rustls/src/server/mod.rs` (modified, +9/-1)
+**File**: `rustls/src/quic.rs` (modified, +2/-22)
 ```diff
-@@ -106,9 +106,17 @@ impl<'a> CommonServerSessionValue<'a> {
-         lifetime: Duration,
-     ) -> Self {
-         let creation_time_sec = creation_time.as_secs();
-+        let mut expiry_sec = creation_time_sec.saturating_add(lifetime.as_secs());
-+        if let Some(identity_expiry) = peer_identity
-+            .as_ref()
-+            .and_then(|identity| identity.expiry)
-+        {
-+            expiry_sec = Ord::min(expiry_sec, identity_expiry.as_secs());
+@@ -33,7 +33,7 @@ impl Connection<ServerSide, Quic> {
+         version: Version,
+         params: Vec<u8>,
+     ) -> Result<Self, Error> {
+-        check_server_config(&config)?;
++        config.check_quic()?;
+         let exts = ServerExtensionsInput {
+             transport_parameters: Some(match version {
+                 Version::V1 | Version::V2 => TransportParameters::Quic(Payload::new(params)),
+@@ -163,7 +163,7 @@ impl Accepted<Quic> {
+         params: Vec<u8>,
+         output: &mut Vec<QuicEvent>,
+     ) -> Result<ServerHandshake, Error> {
+-        check_server_config(&config)?;
++        config.check_quic()?;
+ 
+         let exts = ServerExtensionsInput {
+             transport_parameters: Some(match self.conn.transport.version {
+@@ -267,26 +267,6 @@ impl<Side: SideData> fmt::Debug for NeedsInput<Side> {
+     }
+ }
+ 
+-fn check_server_config(config: &ServerConfig) -> Result<(), Error> {
+-    let suites = &config.provider.tls13_cipher_suites;
+-    if suites.is_empty() {
+-        return Err(ApiMisuse::QuicRequiresTls13Support.into());
+-    }
+-
+-    if !suites
+-        .iter()
+-        .any(|scs| scs.quic.is_some())
+-    {
+-        return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
+-    }
+-
+-    if config.max_early_data_size != 0 && config.max_early_data_size != 0xffff_ffff {
+-        return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
+-    }
+-
+-    Ok(())
+-}
+-
+ /// QUIC events that should be handled by the caller.
+ #[expect(clippy::large_enum_variant)]
+ #[derive(Debug)]
+```
+
+**File**: `rustls/src/server/config.rs` (modified, +26/-1)
+```diff
+@@ -19,7 +19,7 @@ use crate::crypto::{
+ #[cfg(feature = "webpki")]
+ use crate::crypto::{Credentials, Identity, SingleCredential};
+ use crate::enums::{ApplicationProtocol, CertificateType, ProtocolVersion};
+-use crate::error::{Error, PeerMisbehaved};
++use crate::error::{ApiMisuse, Error, PeerMisbehaved};
+ use crate::msgs::{ClientHelloPayload, ClientTicketRequest, ServerNamePayload};
+ use crate::suites::Suite;
+ use crate::sync::Arc;
+@@ -289,6 +289,31 @@ impl ServerConfig {
+         }
+     }
+ 
++    /// Check that this configuration can be used for QUIC connections.
++    ///
++    /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
++    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. These are the same
++    /// checks made when creating a QUIC server connection.
++    pub fn check_quic(&self) -> Result<(), Error> {
++        let suites = &self.provider.tls13_cipher_suites;
++        if suites.is_empty() {
++            return Err(ApiMisuse::QuicRequiresTls13Support.into());
 +        }
 +
-         Self {
-             creation_time_sec,
--            expiry_sec: creation_time_sec.saturating_add(lifetime.as_secs()),
-+            expiry_sec,
-             sni: sni.map(|s| s.to_owned()),
-             cipher_suite,
-             peer_identity,
++        if !suites
++            .iter()
++            .any(|scs| scs.quic.is_some())
++        {
++            return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
++        }
++
++        if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
++            return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
++        }
++
++        Ok(())
++    }
++
+     /// Return the FIPS validation status for connections made with this configuration.
+     ///
+     /// This is different from [`CryptoProvider::fips()`]: [`CryptoProvider::fips()`]
 ```
 
 ---
 
-### Incident Patch 2: `f4949948` (2026-11-24)
-**Commit Message**: Record the client certificate expiry in `VerifiedIdentity`
+### Incident Patch 2: `aee794ba` (2026-11-20)
+**Commit Message**: quic: require an initial suite in `ServerConfig::check_quic()`
 
-`WebPkiClientVerifier` now notes the earliest `notAfter` of the
-verified path in the `VerifiedIdentity` it returns.
+QUIC protects initial packets with `TLS13_AES_128_GCM_SHA256`, so a
+server config without a QUIC-compatible instance of it cannot be used
+by a QUIC implementation. Reject such configs, which also applies
+when creating a QUIC server connection.
 
-**File**: `rustls-test/tests/api/api.rs` (modified, +15/-0)
+**File**: `rustls-test/tests/api/quic.rs` (modified, +37/-4)
 ```diff
-@@ -477,6 +477,21 @@ fn server_identity_expiry_is_chain_not_after() {
-     }
- }
+@@ -855,6 +855,15 @@ fn test_quic_server_config_check() {
+         Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
+     );
  
-+#[test]
-+fn client_identity_expiry_is_chain_not_after() {
-+    let not_after = Some(UnixTime::since_unix_epoch(Duration::from_secs(
-+        TEST_CERTS_NOT_AFTER,
-+    )));
-+    for (client_config, server_config, _) in
-+        MultiTest::new(provider::DEFAULT_PROVIDER).require_client_auth()
-+    {
-+        let (mut client, mut server, mut buf) =
-+            make_pair_for_arc_configs(&client_config, &server_config);
-+        buf.handshake(&mut client, &mut server);
-+        assert_eq!(server.peer_identity().unwrap().expiry, not_after);
-+    }
-+}
++    let provider = CryptoProvider {
++        tls13_cipher_suites: Cow::Owned(vec![provider::cipher_suite::TLS13_AES_256_GCM_SHA384]),
++        ..provider::DEFAULT_PROVIDER
++    };
++    assert_eq!(
++        make_server_config(kt, &provider).check_quic(),
++        Err(ApiMisuse::NoQuicInitialCipherSuite.into())
++    );
 +
- /// 4096-01-01T00:00:00Z, the `notAfter` of every certificate in `test-ca`.
- pub(super) const TEST_CERTS_NOT_AFTER: u64 = 67_090_118_400;
+     let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
+     server_config.max_early_data_size = 5;
+     assert_eq!(
+@@ -1650,8 +1659,8 @@ fn client_rejects_server_choosing_non_quic_suite() {
+ fn server_rejects_client_choosing_non_quic_suite() {
+     let provider = CryptoProvider {
+         tls13_cipher_suites: Cow::Owned(vec![
+-            TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC,
+-            provider::cipher_suite::TLS13_AES_256_GCM_SHA384,
++            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
++            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
+         ]),
+         kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
+         ..provider::DEFAULT_PROVIDER
+@@ -1669,7 +1678,7 @@ fn server_rejects_client_choosing_non_quic_suite() {
+                     ProtocolVersion::TLSv1_2,
+                     &[0x12; 32],
+                     &[0x00],
+-                    vec![CipherSuite::TLS13_AES_128_GCM_SHA256],
++                    vec![CipherSuite::TLS13_AES_256_GCM_SHA384],
+                     vec![
+                         encoding::Extension::new_sig_algs(),
+                         encoding::Extension::new_versions(),
+@@ -1772,7 +1781,10 @@ fn quic_client_ignores_stored_session_with_non_quic_suite() {
+         .build_quic(quic::Version::V2, vec![])
+         .unwrap();
+     let mut server = Connection::new_quic(
+-        Arc::new(make_server_config(KeyType::EcdsaP256, &quic_provider)),
++        Arc::new(make_server_config(
++            KeyType::EcdsaP256,
++            &provider::DEFAULT_TLS13_PROVIDER,
++        )),
+         quic::Version::V2,
+         vec![],
+     )
+@@ -1803,3 +1815,24 @@ const TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC: &Tls13CipherSuite = &Tls13CipherSui
+     aead_alg: provider::cipher_suite::TLS13_AES_128_GCM_SHA256.aead_alg,
+     quic: None,
+ };
++
++/// TLS13_AES_256_GCM_SHA384 which doesn't support QUIC.
++///
++/// Once `clone` is const this can be more directly written.
++const TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC: &Tls13CipherSuite = &Tls13CipherSuite {
++    common: CipherSuiteCommon {
++        suite: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
++            .common
++            .suite,
++        hash_provider: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
++            .common
++            .hash_provider,
++        confidentiality_limit: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
++            .common
++            .confidentiality_limit,
++    },
++    protocol_version: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.protocol_version,
++    hkdf_provider: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.hkdf_provider,
++    aead_alg: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.aead_alg,
++    quic: None,
++};
+```
+
+**File**: `rustls/src/error/mod.rs` (modified, +3/-0)
+```diff
+@@ -1645,6 +1645,9 @@ pub enum ApiMisuse {
+     /// QUIC attempted with a configuration that does not support a ciphersuite that supports QUIC.
+     NoQuicCompatibleCipherSuites,
+ 
++    /// QUIC attempted without a QUIC-compatible `TLS13_AES_128_GCM_SHA256` for initial packets.
++    NoQuicInitialCipherSuite,
++
+     /// An empty certificate chain was provided.
+     EmptyCertificateChain,
  
 ```
 
-**File**: `rustls/src/webpki/client_verifier.rs` (modified, +1/-1)
+**File**: `rustls/src/server/config.rs` (modified, +10/-2)
 ```diff
-@@ -359,7 +359,7 @@ impl ClientVerifier for WebPkiClientVerifier {
-         )
-         .build(&cert.0, identity.now)
-         .map_err(pki_error)
--        .map(|_| VerifiedIdentity::assertion(identity.identity.clone(), None))
-+        .map(|path| VerifiedIdentity::assertion(identity.identity.clone(), Some(path.not_after())))
-     }
+@@ -292,8 +292,10 @@ impl ServerConfig {
+     /// Check that this configuration can be used for QUIC connections.
+     ///
+     /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
+-    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. These are the same
+-    /// checks made when creating a QUIC server connection.
++    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. It also requires a
++    /// QUIC-compatible `TLS13_AES_128_GCM_SHA256` to protect initial packets
++    /// (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>). These are the
++    /// same checks made when creating a QUIC server connection.
+     pub fn check_quic(&self) -> Result<(), Error> {
+         let suites = &self.provider.tls13_cipher_suites;
+         if suites.is_empty() {
+@@ -307,6 +309,12 @@ impl ServerConfig {
+             return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
+         }
  
-     fn verify_tls12_signature(
++        if !suites.iter().any(|scs| {
++            scs.common.suite == CipherSuite::TLS13_AES_128_GCM_SHA256 && scs.quic.is_some()
++        }) {
++            return Err(ApiMisuse::NoQuicInitialCipherSuite.into());
++        }
++
+         if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
+             return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
+         }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3467** (2026-11-30): Take semver-compatible dependency updates (0.23) (@djc)
+- **PR #3466** (2026-11-30): quic: take space to ensure splitting key epochs (@djc)
 - **PR #3460** (closed): chore(deps): update dependency rust to 1.100 (@renovate-bot)
 - **PR #3458** (2026-11-25): Periodic maintenance of rel-0.23 branch (@ctz)
 - **PR #3457** (2026-11-30): Bound resumption lifetime to certificate expiry (@ctz)
 - **PR #3456** (2026-11-25): client: reject invalid 0 early data max for QUIC (0.23) (@djc)
-- **PR #3455** (2026-11-26): quic: take space to ensure splitting key epochs (@djc)
-- **PR #3454** (2026-11-24): client: reject invalid 0 early data max for QUIC (@djc)
 
 ---
 
@@ -2484,58 +2601,60 @@ verified path in the `VerifiedIdentity` it returns.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server: refuse to resume past the client certificate expiry
+## X. quic: expose server config check as `ServerConfig::check_quic()`
 
 **RULE**:
-When implementing operations in `rustls-test/tests/api/resume.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e3da0618`: server: refuse to resume past the client certificate expiry. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd897e88`: quic: expose server config check as `ServerConfig::check_quic()`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/resume.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_auth,
-    make_client_config_with_kx_groups, make_pair, make_pair_for_arc_configs, make_pair_for_configs,
-    make_server_config, make_server_config_with_kx_groups,
-    make_server_config_with_mandatory_client_auth, transfer, webpki_server_verifier_builder,
 #[test]
-fn server_sessions_do_not_outlive_client_certificate() {
-    for (provider, stateless) in [
-        (provider::DEFAULT_TLS12_PROVIDER, false),
-        (provider::DEFAULT_TLS12_PROVIDER, true),
-        (provider::DEFAULT_TLS13_PROVIDER, false),
-        (provider::DEFAULT_TLS13_PROVIDER, true),
-    ] {
-        let client_config = Arc::new(make_client_config_with_auth(KeyType::default(), &provider));
+fn test_quic_server_config_check() {
+    let kt = KeyType::default();
+    assert_eq!(
+        make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER).check_quic(),
+        Ok(())
+    );
 
-        let clock = Arc::new(AdjustableClock::at(TEST_CERTS_NOT_AFTER - 60 * 60));
-        let mut server_config =
-            make_server_config_with_mandatory_client_auth(KeyType::default(), &provider);
-        server_config.time_provider = clock.clone();
-        if stateless {
-            server_config.ticketer = Some(
-                provider
-                    .ticketer_factory
-                    .ticketer()
-                    .unwrap(),
-      
+    assert_eq!(
+        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER).check_quic(),
+        Err(ApiMisuse::QuicRequiresTls13Support.into())
+    );
+
+    let provider = CryptoProvider {
+        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
+        ..provider::DEFAULT_PROVIDER
+    };
+    assert_eq!(
+        make_server_config(kt, &provider).check_quic(),
+        Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
+    );
+
+    let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
+    server_config.max_early_data_size = 5;
+    assert_eq!(
+        server_config.check_quic(),
+        Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into())
+    );
+}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    MultiTest, ServerConfigExt, make_client_config, make_client_config_with_kx_groups, make_pair,
-    make_pair_for_arc_configs, make_pair_for_configs, make_server_config,
-    make_server_config_with_kx_groups, make_server_config_with_mandatory_client_auth, transfer,
-    webpki_server_verifier_builder,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e3da0618` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd897e88` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

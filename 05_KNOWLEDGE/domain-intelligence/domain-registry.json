@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T22:06:33.982Z",
+  "last_updated": "2026-11-30T22:16:19.520Z",
   "total_records": 3034,
   "domains": {
     "A": {
@@ -9767,8 +9767,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8eadcba9dc868ef51025da1ac4f9c52d1fa6e7f4be9394de66dd898c3fbf0827",
-      "created_at": "2026-11-30T21:54:56.435Z"
+      "content_hash": "d21533a2126375f23666d983edd895f909683f408a1947c05819ba64c08beca9",
+      "created_at": "2026-11-30T22:16:19.520Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19060,8 +19060,8 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-research-knowledge-intelligence-francisring-prism-core-inva.md",
       "repository": "FrancisRing/Prism",
-      "content_hash": "cd21395cb32e4abc51b5ae19d619465d1240a25939c2dce1c7778e3ecbe805fd",
-      "created_at": "2026-11-27T05:48:14.860Z"
+      "content_hash": "538871bf5220d21d77862e66b8db644b4899d44196d78bb52cd19cf27e546d0b",
+      "created_at": "2026-11-30T22:16:00.096Z"
     },
     "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-dathere-qsv-core-invariants",
@@ -19120,8 +19120,8 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-francisring-prism-learnings-research-knowledge-intelligence-hf-francisring-pr.md",
       "repository": "hf-francisring-prism-learnings",
-      "content_hash": "ea71eb39be9545d2986647c9a50e0ce02449a948d2c9505140ddaf5075bce8f3",
-      "created_at": "2026-11-27T05:48:27.062Z"
+      "content_hash": "bc82719e6406887f7ddf0fa755ec22a88a5770ae8a4c6a8cc27598a46398fc6f",
+      "created_at": "2026-11-30T22:16:16.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nerkyor-qwen3-8-27b-coder390-efficientthink-opus",
@@ -25292,8 +25292,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "568ecbcdcc5d4cb323c4218a5eb15ead7b0f084c2387db87ec6bf29d26de6177",
-      "created_at": "2026-11-30T12:54:36.076Z"
+      "content_hash": "9998c691b5b159eb8f43acc75aafdf0a74a8635f029b2c8e76d5896ab8de802f",
+      "created_at": "2026-11-30T22:16:12.823Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25310,8 +25310,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "b7502762501c8455dbe297fd1cc2487452dce378cdf2923fad5b8cfc42f02cf2",
-      "created_at": "2026-11-30T12:54:46.862Z"
+      "content_hash": "cb810b2f6ce3e9bada6839f1418f4f577b68b321bd9eaa349f0491a7e1e7786b",
+      "created_at": "2026-11-30T22:16:18.446Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",

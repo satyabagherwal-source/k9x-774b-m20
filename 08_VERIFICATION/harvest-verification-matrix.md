@@ -14775,3 +14775,5 @@
 | `CYCLE-20261130-GMNS` | `2026-11-30T22:05:10.456Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11446` | Yes (`b0946c0c...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T22:05:50.156Z` | `hf-sliderforthewin-looped-qwen3.8-27b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-3680545F` [Domain D] | Yes (`5ddb7ee9...`) |
 | `CYCLE-2026-11-30-PROJ-EVOLVE` | `2026-11-30T22:06:33.538Z` | `crosspaste-crosspaste-desktop` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-CF919B8A` [Domain D] | Yes (`530ee836...`) |
+| `CYCLE-20261130-UJQA` | `2026-11-30T22:15:59.842Z` | `FrancisRing/Prism` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-francisring-prism-learnings.md` | Yes (`f77f8ae4...`) |
+| `CYCLE-20261130-UTCU` | `2026-11-30T22:16:12.318Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11447` | Yes (`5bd1042c...`) |

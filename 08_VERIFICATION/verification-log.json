@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-N4H1",
-    "timestamp": "2026-11-29T04:10:48.037Z",
-    "repository": "burner22/numbat",
-    "learningId": "learn-huggingface-burner22-numbat",
-    "contentHash": "20759cc776f38595060a492611dae71967630d23a4eb42d40ee3ffc3eb590fbe",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-NDEI",
-    "timestamp": "2026-11-29T04:10:59.610Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "3a45749fe18dc2bfdf86e7a3ebe2b994ccdf85b1fb655f31fbf43d929921c1ee",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-6D9W",
     "timestamp": "2026-11-29T04:25:45.908Z",
     "repository": "Edge0/Audio8-TTS-Realistic-Air",
@@ -7490,6 +7460,36 @@
     "repository": "milvus-io/milvus",
     "learningId": "learn-github-milvus-io-milvus",
     "contentHash": "b0946c0cc7df0313cf297743a1c726d8ed93a90cf089b5fd78885dd492831800",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UJQA",
+    "timestamp": "2026-11-30T22:15:59.842Z",
+    "repository": "FrancisRing/Prism",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261130-UTCU",
+    "timestamp": "2026-11-30T22:16:12.318Z",
+    "repository": "rustls/rustls",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

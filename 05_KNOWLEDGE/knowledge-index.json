@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-11-30T22:06:33.982Z",
+  "last_updated": "2026-11-30T22:16:19.755Z",
   "total_verified_learnings": 9166,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28118,
+  "total_items": 28121,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8eadcba9dc868ef51025da1ac4f9c52d1fa6e7f4be9394de66dd898c3fbf0827",
+      "content_hash": "d21533a2126375f23666d983edd895f909683f408a1947c05819ba64c08beca9",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:54:56.435Z"
+      "persisted_at": "2026-11-30T22:16:19.520Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "533ab8bc750b8eff04ec7a81920ec43e46580cd1a728e34bda99e3884ad982b6",
+      "content_hash": "f480b7763e1e799f095278860d920e771ad13c9c83d4c55daf548d70c5e510f7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:54:56.696Z"
+      "persisted_at": "2026-11-30T22:16:19.755Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -242862,7 +242862,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "5c88eb66457aaeadebb9881b217466da8d7b3f879dfd8cef7e5069fd6cc97026",
+      "content_hash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
       "dossier_path": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-francisring-prism-learnings.md",
       "promoted_rules": [],
@@ -242871,7 +242871,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T05:48:14.309Z",
+      "verified_at": "2026-11-30T22:15:59.551Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242888,9 +242888,9 @@
       "title": "Research & Knowledge Intelligence: FrancisRing/Prism Core Invariants",
       "repository": "FrancisRing/Prism",
       "source_version": "hf-francisring-prism",
-      "content_hash": "cd21395cb32e4abc51b5ae19d619465d1240a25939c2dce1c7778e3ecbe805fd",
+      "content_hash": "538871bf5220d21d77862e66b8db644b4899d44196d78bb52cd19cf27e546d0b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:48:14.860Z"
+      "persisted_at": "2026-11-30T22:16:00.096Z"
     },
     "learn-github-gocd-gocd": {
       "learning_id": "learn-github-gocd-gocd",
@@ -243191,9 +243191,9 @@
       "title": "Research & Knowledge Intelligence: hf-francisring-prism-learnings Core Invariants",
       "repository": "hf-francisring-prism-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea71eb39be9545d2986647c9a50e0ce02449a948d2c9505140ddaf5075bce8f3",
+      "content_hash": "bc82719e6406887f7ddf0fa755ec22a88a5770ae8a4c6a8cc27598a46398fc6f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T05:48:27.062Z"
+      "persisted_at": "2026-11-30T22:16:16.232Z"
     },
     "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails": {
       "item_id": "candidate_directive-search-keep-a-document-indexed-when-hincrby-fails",
@@ -266078,8 +266078,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "e3da0618",
-      "content_hash": "64e7b90774a7ccc294cb6f38d437c4be28927445f09dd02cbcdfbb5cbfc1d6db",
+      "source_version": "aee794ba",
+      "content_hash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -266142,6 +266142,11 @@
           "number": 11365,
           "title": "refuse to resume past the client certificate expiry",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11447,
+          "title": "expose server config check as `ServerConfig::check_quic()`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266149,7 +266154,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:54:35.306Z",
+      "verified_at": "2026-11-30T22:16:12.038Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266191,10 +266196,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "e3da0618",
-      "content_hash": "568ecbcdcc5d4cb323c4218a5eb15ead7b0f084c2387db87ec6bf29d26de6177",
+      "source_version": "aee794ba",
+      "content_hash": "9998c691b5b159eb8f43acc75aafdf0a74a8635f029b2c8e76d5896ab8de802f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T12:54:36.076Z"
+      "persisted_at": "2026-11-30T22:16:12.823Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -266203,10 +266208,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "e3da0618",
-      "content_hash": "3b7a492b4406a0747357d74a9e175dc92f18bf2599f562e979966fb5b9db0f91",
+      "source_version": "aee794ba",
+      "content_hash": "865b60acdd68c9c50f3a28908c2f7c486e5c437c3332804c61c3b893e93a70f9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:54:36.284Z"
+      "persisted_at": "2026-11-30T22:16:13.048Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -266266,9 +266271,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "b7502762501c8455dbe297fd1cc2487452dce378cdf2923fad5b8cfc42f02cf2",
+      "content_hash": "cb810b2f6ce3e9bada6839f1418f4f577b68b321bd9eaa349f0491a7e1e7786b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T12:54:46.862Z"
+      "persisted_at": "2026-11-30T22:16:18.446Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -266278,9 +266283,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "cffb651d3b2ff3a70bcb6330f9a84c2e09c51dc203bc9a691b6e1a5aaa1bc132",
+      "content_hash": "4ca8fe721c8fa54232513454ec816ad8f400bc85c3342bb5516cf9221bc53fe3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:54:47.053Z"
+      "persisted_at": "2026-11-30T22:16:18.667Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -363842,13 +363847,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-3GN8-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-UYQJ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb23b6af5f9ffb7b768ef5484e141992aea3d9d04847eab79ec353a659becaa0",
+      "content_hash": "20b4fbf933cd8c5241507b7da99f9ae8fc4e80fe97d5eb605595d7f964fc56d7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:54:56.137Z"
+      "persisted_at": "2026-11-30T22:16:19.294Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -387518,6 +387523,44 @@
       "content_hash": "5b269189888eacf360d6e651a09d6898652bf4d633f0de8b14ef50b029b99370",
       "domain_letter": "I",
       "persisted_at": "2026-11-30T22:06:33.982Z"
+    },
+    "rule-11447": {
+      "learning_id": "rule-11447",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11447,
+      "title": "expose server config check as `ServerConfig::check_quic()`",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "aee794ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-11-30T22:16:12.038Z"
+    },
+    "candidate_directive-expose-server-config-check-as-serverconfig-check_quic": {
+      "item_id": "candidate_directive-expose-server-config-check-as-serverconfig-check_quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UTKI-expose-server-config-check-as-serverconfig-check_quic.md",
+      "title": "expose server config check as `ServerConfig::check_quic()`",
+      "repository": "rustls/rustls",
+      "source_version": "aee794ba",
+      "content_hash": "ae979f4c1be3616d6b3715e3ca64c3d9d5585737e6f7e38ccdbc475df9f8d410",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T22:16:12.597Z"
+    },
+    "candidate_directive-quic-expose-server-config-check-as-serverconfig-check_quic": {
+      "item_id": "candidate_directive-quic-expose-server-config-check-as-serverconfig-check_quic",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UXWJ-quic-expose-server-config-check-as-serverconfig-check_quic.md",
+      "title": "quic: expose server config check as `ServerConfig::check_quic()`",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c64396c44f45439c04cdb653bdfc20097e36462f687cf2e3caf7f010a0b5d8c8",
+      "domain_letter": "H",
+      "persisted_at": "2026-11-30T22:16:18.215Z"
     }
   },
   "ai-builder-brain": {

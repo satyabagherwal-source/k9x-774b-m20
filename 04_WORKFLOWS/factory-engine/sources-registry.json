@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-11-30T22:05:14.238Z",
-    "lastVerified": "2026-11-30T22:05:14.238Z",
+    "lastChecked": "2026-11-30T22:16:15.784Z",
+    "lastVerified": "2026-11-30T22:16:15.784Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,8 +262,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T21:36:26.697Z",
-    "lastVerified": "2026-11-30T21:36:26.697Z",
+    "lastChecked": "2026-11-30T22:16:11.567Z",
+    "lastVerified": "2026-11-30T22:16:11.567Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -432,9 +432,9 @@
   "surrealdb-surrealdb": {
     "name": "surrealdb",
     "officialUrl": "https://github.com/surrealdb/surrealdb",
-    "lastChecked": "2026-11-30T01:39:22.318Z",
+    "lastChecked": "2026-11-30T22:16:09.092Z",
     "revisionIdentifier": "1b73f91b",
-    "lastVerified": "2026-11-30T01:39:22.318Z"
+    "lastVerified": "2026-11-30T22:16:09.092Z"
   },
   "hf-baai-bge-small-en-v1.5": {
     "name": "BAAI/bge-small-en-v1.5",
@@ -818,22 +818,21 @@
     "lastVerified": "2026-11-30T21:54:45.018Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T17:36:33.681Z",
-    "lastVerified": "2026-11-30T17:36:33.681Z",
+    "lastChecked": "2026-11-30T22:16:10.982Z",
+    "lastVerified": "2026-11-30T22:16:10.982Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
-    "contentHash": "64e7b90774a7ccc294cb6f38d437c4be28927445f09dd02cbcdfbb5cbfc1d6db",
+    "contentHash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "e3da0618"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -938,9 +937,9 @@
   "emberstack-kubernetes-reflector": {
     "name": "kubernetes-reflector",
     "officialUrl": "https://github.com/emberstack/kubernetes-reflector",
-    "lastChecked": "2026-11-30T02:45:28.197Z",
+    "lastChecked": "2026-11-30T22:16:04.062Z",
     "revisionIdentifier": "549d8f57",
-    "lastVerified": "2026-11-30T02:45:28.197Z"
+    "lastVerified": "2026-11-30T22:16:04.062Z"
   },
   "provablehq-snarkos": {
     "name": "aleo-labs-protocol/snarkOS",
@@ -6814,5 +6813,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "veirt-weathr": {
+    "name": "weathr",
+    "officialUrl": "https://github.com/Veirt/weathr",
+    "lastChecked": "2026-11-30T22:15:56.544Z",
+    "revisionIdentifier": "7d403a0c",
+    "lastVerified": "2026-11-30T22:15:56.544Z"
+  },
+  "hf-francisring-prism": {
+    "name": "FrancisRing/Prism",
+    "officialUrl": "https://huggingface.co/FrancisRing/Prism",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-11-30T22:15:59.073Z",
+    "lastVerified": "2026-11-30T22:15:59.073Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-francisring-prism",
+    "contentHash": "f77f8ae4b173fe04bc2a12ab1e4476949d0a37e62ebab9a5e3ef4538a37fcea7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "louiscad-splitties": {
+    "name": "Splitties",
+    "officialUrl": "https://github.com/LouisCAD/Splitties",
+    "lastChecked": "2026-11-30T22:16:01.677Z",
+    "revisionIdentifier": "1ed56ba2",
+    "lastVerified": "2026-11-30T22:16:01.677Z"
   }
 }
