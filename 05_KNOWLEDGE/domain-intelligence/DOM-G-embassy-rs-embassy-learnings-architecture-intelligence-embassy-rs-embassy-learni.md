@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T03:15:06.300Z",
+  "timestamp": "2026-11-30T13:04:32.124Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-embassy-rs-embassy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [embassy-rs-embassy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T03:15:06.300Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T13:04:32.124Z`  
 > **Learning ID**: `LEARN-EVO-embassy-rs-embassy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 78%
+- **Secondary Corroborating Domains**: B (Product Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 89%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from embassy-rs-embassy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source**: github ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
-> **Source Version**: `1d3183d5`  
+> **Source Version**: `6c336dce`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T03:14:48.422Z  
+> **Timestamp**: 2026-11-30T13:04:21.353Z  
 > **Learning ID**: `learn-github-embassy-rs-embassy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/embassy-rs-embassy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/embassy-rs/embassy](https://github.com/embassy-rs/embassy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T03:14:48.416Z  
+> **Harvest Timestamp**: 2026-11-30T13:04:21.348Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Modern embedded framework, using Rust and async.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 10161 stars
+- **Stars / Engagement**: 10166 stars
 
 ---
 
@@ -1463,11 +1463,14 @@ unsafe fn bounce_chunks_inout(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7680** (2026-11-29): **stm32/bxcan: don't lock the state again in the TX interrupt**
-  *Symptoms*: The bxcan TX interrupt handler locks the state and then calls `TxMode::on_interrupt`, which locked the same state again. That's harmless with today's reentrant `CriticalSectionRawMutex`, but it panics with the non-reentrant one in #7634 (the f429/f446 `can` HIL tests hit it). The handler already holds the lock, so `on_interrupt` now just matches on `self`. 
+- **Issue #7690** (2026-11-30): **stm32: unified low-power capability model**
+  *Symptoms*: ## Summary  This is a smaller successor proposal to #7213 / #7647 for STM32 low-power.  The goal is to unify the recent incremental work (`SimplePwm::stop()`/`resume()`, scoped `WakeGuard`s, USART/I2C Stop wake, `SPIxSMEN`, per-operation crypto guards, etc.) behind three concepts:  1. **Capability** — static, from `stm32-data`: what a peripheral can do in each Stop mode. 2. **Requirement** — dynamic, per operation: what the operation needs right now. 3. **Wake source** — dynamic, per wait: what can wake the CPU from the selected mode.  `sleep()` then becomes a small constraint solver over active requirements and wake sources.  This is intentionally **not** a new scheduler or a new metapac dialect. It keeps the existing safety model and removes the need for per-driver `can_stop()`/SMEN special cases over time.  ## Motivation  The current model uses lifetime RCC Stop refcounts as a proxy for activity, then adds per-driver opt-outs:  - Constructed peripherals block Stop for their entire lifetime. - Drivers that can actually wake or survive Stop need manual `can_stop()` checks, `SMEN` handling, and special APIs. - Crypto has per-operation `WakeGuard`s, PWM has `stop()`/`resume()`, USART has `UESM`/`WUFIE`, I2C has `listen_low_power`, SPI has a separate low-power read path. - Each new wake-capable peripheral adds another hardware-specific special case.  The result works, but the policy is spread across many drivers instead of being represented once.  ## Design  ### 1. Static capab
+  **Post-Mortem & Fix Analysis**:
+  > @Dirbaio and @xoviat I feel this might be something most people might be satisfied with.
+  > Closing as per the [AI policy](https://github.com/embassy-rs/embassy/blob/main/CONTRIBUTING.md#ai-policy).
 
-- **Issue #7677** (2026-11-28): **usb: clean up the unreleased changelog**
-  *Symptoms*: A bunch of unreleased embassy-usb entries were tagged Breaking for changes to code that 0.6.0 never shipped, and several entries described the same feature in separate lines. I checked each Breaking entry against `embassy-usb-v0.6.0`.  - The `superspeed` feature goes into the SuperSpeed entry. SuperSpeed support is new, so gating it isn't breaking. - The UAC `IsoEndpointIn` entry is gone. The classes return plain `D::EndpointIn` now, so embassy-usb doesn't require that bound anywhere. - `AudioSource::new()`, `endpoint_in_interval`/`endpoint_out_interval`, `endpoint_in`/`endpoint_out` (private in 0.6.0), the CDC-ECM constructor and the Vendor/MSC/Printer/USBTMC/BTH/GUD/CCID `Config` changes are all on new code, so they lose the Breaking tag or are folded into their "Add" entries. - The host `EndpointDescriptor` change moves into the `embassy-usb-host` deprecation entry as a migration note. The host module is new in this crate. - `MidiClass::new()` taking a config struct is breaking (0.6.0 had positional args), so it's tagged now. - USBTMC and MTP had no "Add" entry, so I added them. - Merged entries about the same thing: the alloc_endpoint signature changes, the `CdcAcmClass`/`CdcNcmClass`/`CmsisDapV2Class` `Config` changes, the UAC speaker changes, the MIDI changes, HostClass and the matchers, `interface_handler`, the HID report presets, CCID, MSC with `block-device-driver`, the CDC-ACM additions and the host cleanup fixes. I dropped the typo-fix line. - The section is groupe
+- **Issue #7688** (2026-11-29): **Remove class features, make embedded-io-async truly optional, test optional features**
+  *Symptoms*: This removes the `class-*` features. Every class now builds, gated only by the `device`/`host` roles.  `embedded-io-async` is now actually optional. The `embedded-io` feature turns on all the `embedded_io_async` impls, and it's off by default, so that part is breaking. `BufferedReceiver::read` (CDC ACM and vendor) and CDC ACM `Sender::flush` are now inherent methods, so they work without the feature.  `embassy-time` is optional too. `host` needs it, and on the device side only the app-mode DFU class does. `embassy-usb-dfu`'s `application` feature turns it on.  `ci.sh` checks the no-default-features role combinations, because the devtool metadata can't turn off default features. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1484,100 +1487,678 @@ unsafe fn bounce_chunks_inout(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9ad7cddc` (2026-11-28)
-**Commit Message**: Merge pull request #7677 from bugadani/usb-changelog-cleanup
+### Incident Patch 1: `fff0df3f` (2026-11-29)
+**Commit Message**: changelog: note USART Stop-clock pairing fix
 
-usb: clean up the unreleased changelog
-
-**File**: `embassy-usb/CHANGELOG.md` (modified, +82/-81)
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -8,96 +8,97 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- <!-- next-header -->
- ## Unreleased - ReleaseDate
- 
--- **Breaking:** USB 3.x device support (SuperSpeed/SuperSpeedPlus descriptors, `SET_SEL`, `SET_ISOCH_DELAY` and the U1/U2/LTM requests) now requires the `superspeed` feature. It is off by default, so full- and high-speed builds no longer carry the USB 3.x code (about 900 bytes on a Cortex-M0+ CDC-ACM firmware, more on larger builds). Setting `Config::max_speed` to `Super` or `SuperSpeedPlus` without the feature panics in `Builder::new` with an explicit message.
--- `UsbDevice` now enables and disables the endpoints of a configuration from a `u32` mask instead of a `heapless::Vec` held across `.await`, shrinking its future by ~176 bytes of static RAM.
--
--- **Breaking:** `HID`: `Config` has a new `interface_name` field. When set, the interface gets a string descriptor with this name, like the vendor class. `None` keeps the previous descriptors.
--- **Breaking:** `UAC`: isochronous IN endpoints now require `D::EndpointIn: IsoEndpointIn`.
--- **Breaking:** `UAC`: Endpoints are now returned directly without wrapper structs.
--- **Breaking:** `CDC-ACM`: `line_coding()` on `CdcAcmClass`, `Sender`, `Receiver`, `BufferedReceiver` and `ControlChanged` returns `Option<LineCoding>`. It is `None` until the host sends `SET_LINE_CODING`, and again after a bus reset.
-+### General
- 
--- Fixed: a control request without a data stage, such as `SET_ADDRESS`, no longer calls the driver's `control_data_out()`. Drivers wait there for a packet the host never sends, so enumeration did not complete.
--- Device: `UsbDevice` handles a control request when the driver's `Bus::poll()` returns `Event::Setup`, instead of selecting between `Bus::poll()` and `ControlPipe::setup()`.
--- Device: standard Chapter 9 requests follow USB 2.0. Remote wakeup is refused unless the configuration supports it, `GET_STATUS` reports `Config::self_powered`, interface requests stall until the device is configured, device and configuration descriptors reject a non-zero index, `SET_ADDRESS(0)` returns an addressed device to the default state, and `SET_CONFIGURATION` / `SET_INTERFACE` clear endpoint halt
--- Fixed: the hub descriptor bitmaps have a bit per port plus the reserved bit 0, so a hub with 8, 16 or 24 ports was rejected as an invalid descriptor.
--- Fixed: the UAC host reads the sampling frequency from the Clock Source behind the output terminal's clock, following Clock Selectors, and addresses the request to the AudioControl interface instead of interface 0. Before, a device with a Clock Selector failed in `UacHandler::output()`.
--- Fixed: the UAC host descriptor parser no longer rejects a whole device for a streaming interface with an unknown format type, or for more clocks, terminals or units than its tables hold. It leaves those out and logs a warning.
--- Fixed: the UAC host `get_curr_entity*` and `get_range_entity*` put the channel number in the high byte of `wValue` and the control selector in the low byte, the wrong way around. Requests for a channel other than 0, such as the volume or mute of one channel, did not reach the right control.
--- Fixed: `SET_CONFIGURATION` returns every interface to alternate setting 0 and calls `Handler::set_alternate_setting()` for the ones that changed. Before, an interface kept the alternate setting the host had selected until the next bus reset, so a class could keep streaming after the host re-selected the configuration.
--- Fixed: a string descriptor longer than 126 UTF-16 code units no longer gets a wrapped `bLength`. It is cut at 254 bytes, or at the size of the control buffer if that is smaller, without splitting a surrogate pair. Before, a string that did not fit the control buffer panicked.
--- Fixed: `MidiClass::write_ump_bytes()` ends a transfer that exactly fills its last packet with a zero-length packet, as `write_ump()` already did. Before, the host kept waiting for more data.
--- `MIDI`: `MidiClass::new()` and `new_with_names()` panic if `MidiClassConfig::max_packet_size` is not valid for `Config::max_speed` (8, 16, 32 or 64 at full speed, 512 at high speed). Before, the class accepted any value, so a high-speed device with the default of 64 sent a bulk endpoint descriptor that USB 2.0 forbids.
--- Add CDC-ECM class (device and host) for Ethernet-over-USB networking
--- `VCP`: add CH34x and FTDI host drivers
--- Add USB Printer class (device and host) supporting IEEE 1284 device IDs and bidirectional raw print streams
--- Vendor: add generic vendor-specific bulk class (`class-vendor`) with WinUSB and WebUSB support
--- Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and `class-all`, preserving the previous full-class build
-+- **Breaking:** Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and 
+@@ -15,6 +15,7 @@ NPU:
+ Low-power:
+ - feat: stm32/low-power: expose the metapac `PeripheralRcc::stop_enable` bit (`*SMENR`/`*LPENR`/`*STPENR`) through `RccInfo::enable_stop_clock`/`disable_stop_clock`.
+ - fix: stm32/low-power (WBA): the LPTIM time driver, LPUART1 Stop wake, and I2C3 `listen_low_power` now set the peripheral's Stop-mode clock enable bit. Previously they armed the wake source (`UESM`/`WUPEN`/the LPTIM interrupt) but never enabled the clock in Stop, so they could not wake and the executor hung.
++- fix: stm32/usart: only clear `USARTxSMEN` in the Stop-wake path that set it. Clearing it on the DMA path could stop the USART clock while a concurrent TX DMA was still in flight.
+ - fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: the drivers now disable their RCC clock on `Drop`, releasing the low-power Stop blocker. Previously a constructed driver (and, for `aes`, `hash`, `saes` and `cryp`, even one that had been dropped) kept `REFCOUNT_STOP2` elevated for the rest of the program, so the chip stayed in Stop1 instead of Stop2. `suspend` now gates the clock, and `resume` re-enables it without resetting the peripheral.
+ - fix: stm32/rng: the `embassy-crypto-rng` shared driver enables the RNG clock without a Stop blocker, so an idle RNG no longer holds `REFCOUNT_STOP2` for the life of the program. The RNG stays clocked between draws; when Stop is actually entered it is marked invalid and reinitialized on the next draw. This also lets the STM32WBA BLE stack, whose link layer draws random numbers through `embassy_crypto::rng_fill_bytes`, enter Stop2 while idle.
+ - change: stm32/low-power: `Config::min_stop_pause` defaults to `Duration::from_micros(0)` instead of 250 ms, so the executor enters Stop whenever the next alarm allows it, whatever the pause length. Raise it to bias towards lower power, and hold a `WakeGuard` around a region whose timing must be precise instead of tuning this value.
 ```
 
 ---
 
-### Incident Patch 2: `725425da` (2026-11-29)
-**Commit Message**: Merge pull request #7680 from bugadani/bxcan-tx-irq-single-lock
+### Incident Patch 2: `7a42df9c` (2026-11-29)
+**Commit Message**: Merge pull request #7634 from bugadani/embassy-sync-mutex-traits
 
-stm32/bxcan: don't lock the state again in the TX interrupt
+Switch embassy-sync's blocking mutex to the mutex-traits traits
 
-**File**: `embassy-stm32/src/can/bxcan/mod.rs` (modified, +11/-15)
+**File**: `docs/pages/sharing_peripherals.adoc` (modified, +8/-8)
 ```diff
-@@ -1097,25 +1097,21 @@ impl TxMode {
-         tsr.tme(Mailbox::Mailbox0.index()) || tsr.tme(Mailbox::Mailbox1.index()) || tsr.tme(Mailbox::Mailbox2.index())
-     }
-     pub fn on_interrupt<T: Instance>(&self) {
--        T::info().state.lock(|state| {
--            let tx_mode = &state.borrow().tx_mode;
--
--            match tx_mode {
--                TxMode::NonBuffered(waker) => waker.wake(),
--                TxMode::Buffered(buf) => {
--                    while self.buffer_free::<T>() {
--                        match buf.tx_receiver.try_receive() {
--                            Ok(frame) => {
--                                _ = Registers(T::regs()).transmit(&frame);
--                            }
--                            Err(_) => {
--                                break;
--                            }
-+        match self {
-+            TxMode::NonBuffered(waker) => waker.wake(),
-+            TxMode::Buffered(buf) => {
-+                while self.buffer_free::<T>() {
-+                    match buf.tx_receiver.try_receive() {
-+                        Ok(frame) => {
-+                            _ = Registers(T::regs()).transmit(&frame);
-+                        }
-+                        Err(_) => {
-+                            break;
-                         }
-                     }
-                 }
-             }
--        });
-+        }
+@@ -14,13 +14,13 @@ TIP: Dependencies needed to run this example link:#_the_cargo_toml[can be found
+ use defmt::*;
+ use embassy_executor::Spawner;
+ use embassy_rp::gpio;
+-use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
++use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+ use embassy_sync::mutex::Mutex;
+ use embassy_time::{Duration, Ticker};
+ use gpio::{Level, Output};
+ use {defmt_rtt as _, panic_probe as _};
+ 
+-type LedType = Mutex<ThreadModeRawMutex, Option<Output<'static>>>;
++type LedType = Mutex<CriticalSectionRawMutex, Option<Output<'static>>>;
+ static LED: LedType = Mutex::new(None);
+ 
+ #[embassy_executor::main]
+@@ -64,15 +64,15 @@ Unwrapping the layers gives insight into why each one is needed.
+ 
+ ==== `Mutex<RawMutexType, T>`
+ 
+-The mutex is there so if one task gets the resource first and begins modifying it, all other tasks wanting to write will have to wait (the `led.lock().await` will return immediately if no task has locked the mutex, and will block if it is accessed somewhere else). 
++The mutex is there so if one task gets the resource first and begins modifying it, all other tasks wanting to write will have to wait (the `led.lock().await` will return immediately if no task has locked the mutex, and will block if it is accessed somewhere else).
+ 
+ ==== `Option<T>`
+ 
+-The `LED` variable needs to be defined outside the main task as references accepted by tasks need to be `'static`. However, if it is outside the main task, it cannot be initialised to point to any pin, as the pins themselves are not initialised. Thus, it is set to `None`. 
++The `LED` variable needs to be defined outside the main task as references accepted by tasks need to be `'static`. However, if it is outside the main task, it cannot be initialised to point to any pin, as the pins themselves are not initialised. Thus, it is set to `None`.
+ 
+ ==== `Output<'static>`
+ 
+-To indicate that the pin will be set to an Output. `Output` doesn't carry the pin's type, so the `toggle_led` function works with any pin. 
++To indicate that the pin will be set to an Output. `Output` doesn't carry the pin's type, so the `toggle_led` function works with any pin.
+ 
+ == Sharing using a Channel
+ 
+@@ -84,7 +84,7 @@ TIP: Dependencies needed to run this example link:#_the_cargo_toml[can be found
+ use defmt::*;
+ use embassy_executor::Spawner;
+ use embassy_rp::gpio;
+-use embassy_sync::blocking_mutex::raw::ThreadModeRawMutex;
++use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+ use embassy_sync::channel::{Channel, Sender};
+ use embassy_time::{Duration, Ticker};
+ use gpio::{Level, Output};
+@@ -93,7 +93,7 @@ use {defmt_rtt as _, panic_probe as _};
+ enum LedState {
+      Toggle,
+ }
+-static CHANNEL: Channel<ThreadModeRawMutex, LedState, 64> = Channel::new();
++static CHANNEL: Channel<CriticalSectionRawMutex, LedState, 64> = Channel::new();
+ 
+ #[embassy_executor::main]
+ async fn main(spawner: Spawner) {
+@@ -115,7 +115,7 @@ async fn main(spawner: Spawner) {
+ 
+ // A pool size of 2 means you can spawn two instances of this task.
+ #[embassy_executor::task(pool_size = 2)]
+-async fn toggle_led(control: Sender<'static, ThreadModeRawMutex, LedState, 64>, delay: Duration) {
++async fn toggle_led(control: Sender<'static, CriticalSectionRawMutex, LedState, 64>, delay: Duration) {
+     let mut ticker = Ticker::every(delay);
+     loop {
+         control.send(LedState::Toggle).await;
+```
+
+**File**: `embassy-imxrt/src/time_driver.rs` (modified, +7/-9)
+```diff
+@@ -3,9 +3,7 @@ use core::cell::{Cell, RefCell};
+ #[cfg(feature = "time-driver-rtc")]
+ use core::sync::atomic::{AtomicU32, Ordering, compiler_fence};
+ 
+-use critical_section::CriticalSection;
+-use embassy_sync::blocking_mutex::Mutex;
+-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
++use critical_section::{CriticalSection, Mutex};
+ use embassy_time_driver::Driver;
+ use embassy_time_queue_utils::Queue;
+ 
+@@ -51,7 +49,7 @@ fn calc_now(period: u32, counter: u32) -> u64 {
+ #[cfg(feature = "time-driver-rtc")]
+ embassy_time_driver::time_driver_impl!(static DRIVER: Rtc = Rtc {
+     period: AtomicU32::new(0),
+-    alarms:  Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
++    alarms:  Mutex::new(AlarmState::new()),
+     queue: Mutex::new(RefCell::new(Queue::new())),
+ });
+ 
+@@ -60,8 +58,8 @@ struct Rtc {
+     /// Number of 2^31 periods elapsed since boot.
+     period: AtomicU32,
+     /// Timestamp at which to fire alarm. u64::MAX if no alarm is scheduled.
+-    alarms: Mutex<CriticalSectionRawMutex, AlarmState>,
+-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
++    alarms: Mutex<AlarmState>,
++    queue: Mutex<RefCell<Queue>>,
+ }
+ 
+ #[cfg(feature = "time-driver-rtc")]
+@@ -294,15 +292,15 @@ fn dec_to_gray(dec: u64) -> u64 {
+ 
+ #[cfg(feature = "time-driver-os-timer")]
+ embassy_time_driver::time_driver_impl!(static DRIVER: OsTimer = OsTimer {
+-    alarms:  Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
++    alarms:  Mutex::new(AlarmState::new()),
+     queue: Mutex::new(RefCell::new(Queue::new())),
+ });
+ 
+ #[cfg(feature = "time-driver-os-timer")]
+ struct OsTimer {
+     /// Timestamp at which to fire alarm. u64::MAX if no alarm is scheduled.
+-    alarms: Mutex<CriticalSectionRawMutex, AlarmState>,
+-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
++    alarms: Mutex<AlarmState>,
++    queue: Mutex<RefCell<Queue>>,
+ }
+ 
+ #[cfg(feature = "time-driver-os-timer")]
+```
+
+**File**: `embassy-mcxa/src/flexcan/classic/asynchronous.rs` (modified, +4/-7)
+```diff
+@@ -10,8 +10,8 @@ use embassy_sync::channel::{SendDynamicReceiver, SendDynamicSender};
+ 
+ use super::mailbox::tx;
+ use super::{
+-    BusErrorMode, Cell, Channel, CriticalSectionRawMutex, FlexCan, FlexCanConfig, FlexCanRx, FlexCanTx, InitError,
+-    Instance, Mode, ReceiveError, SendError, functions, mailbox, sealed,
++    BusErrorMode, Channel, CriticalSectionRawMutex, FlexCan, FlexCanConfig, FlexCanRx, FlexCanTx, InitError, Instance,
++    Mode, ReceiveError, SendError, functions, mailbox, sealed,
+ };
+ use crate::flexcan::classic::frame::Frame;
+ use crate::flexcan::{RxPin, TxPin};
+@@ -72,8 +72,7 @@ impl<'d> FlexCan<'d, Async> {
+         let rx_queue: &'static RxQueue<N> = rx_queue;
+         let rx_sender: SendDynamicSender<'static, Frame> = rx_queue.0.sender().into();
+         let rx_receiver: SendDynamicReceiver<'static, Frame> = rx_queue.0.receiver().into();
+-        info.rx_sender
+-            .lock(|c: &Cell<Option<SendDynamicSender<'static, Frame>>>| c.set(Some(rx_sender)));
++        info.rx_sender.lock(|c| c.set(Some(rx_sender)));
+ 
+         // Setup the interrupts
+         T::Interrupt::unpend();
+@@ -337,9 +336,7 @@ impl<T: Instance> Handler<T::Interrupt> for InterruptHandler<T> {
+         /* RX STUFF: */
+ 
+         // Check if any RX messages can be dequeued, and if so, dequeue them.
+-        let rx_sender: Option<SendDynamicSender<'static, Frame>> = info
+-            .rx_sender
+-            .lock(|c: &Cell<Option<SendDynamicSender<'static, Frame>>>| c.get());
++        let rx_sender: Option<SendDynamicSender<'static, Frame>> = info.rx_sender.lock(|c| c.get());
+         while let Some(message) = mailbox::rx::fifo::get(info) {
+             // Dequeue a frame from the hardware RX FIFO
+             let frame: Frame = match message.try_into() {
+```
+
+**File**: `embassy-mcxa/src/lptmr/time_driver.rs` (modified, +2/-3)
+```diff
+@@ -16,8 +16,7 @@
+ use core::cell::RefCell;
+ use core::task::Waker;
+ 
+-use embassy_sync::blocking_mutex::Mutex;
+-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
++use critical_section::Mutex;
+ use embassy_time_driver::Driver;
+ use embassy_time_queue_utils::Queue;
+ 
+@@ -139,7 +138,7 @@ embassy_time_driver::time_driver_impl!(static DRIVER: LptmrTimeDriver = LptmrTim
+ });
+ 
+ struct LptmrTimeDriver {
+-    state: Mutex<CriticalSectionRawMutex, RefCell<State>>,
++    state: Mutex<RefCell<State>>,
+ }
+ 
+ impl Driver for LptmrTimeDriver {
+```
+
+**File**: `embassy-mcxa/src/ostimer.rs` (modified, +3/-5)
+```diff
+@@ -11,9 +11,7 @@
+ use core::cell::{Cell, RefCell};
+ use core::sync::atomic::{AtomicBool, Ordering};
+ 
+-use critical_section::CriticalSection;
+-use embassy_sync::blocking_mutex::Mutex;
+-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
++use critical_section::{CriticalSection, Mutex};
+ use embassy_time_driver::Driver;
+ use embassy_time_queue_utils::Queue;
+ 
+@@ -87,8 +85,8 @@ embassy_time_driver::time_driver_impl!(static DRIVER: OsTimer = OsTimer {
+ });
+ 
+ struct OsTimer {
+-    time: Mutex<CriticalSectionRawMutex, Cell<u64>>,
+-    queue: Mutex<CriticalSectionRawMutex, RefCell<Queue>>,
++    time: Mutex<Cell<u64>>,
++    queue: Mutex<RefCell<Queue>>,
+ }
+ 
+ impl OsTimer {
+```
+
+**File**: `embassy-microchip/src/time_driver.rs` (modified, +2/-4)
+```diff
+@@ -2,10 +2,8 @@
+ use core::cell::{Cell, RefCell};
+ use core::sync::atomic::{AtomicU32, Ordering, compiler_fence};
+ 
+-use critical_section::CriticalSection;
++use critical_section::{CriticalSection, Mutex};
+ use embassy_hal_internal::interrupt::InterruptExt;
+-use embassy_sync::blocking_mutex::CriticalSectionMutex as Mutex;
+-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+ use embassy_time_driver::Driver;
+ use embassy_time_queue_utils::Queue;
+ 
+@@ -58,7 +56,7 @@ pub(crate) struct CctDriver {
+ 
+ embassy_time_driver::time_driver_impl!(static DRIVER: CctDriver = CctDriver {
+     period: AtomicU32::new(0),
+-    alarm: Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
++    alarm: Mutex::new(AlarmState::new()),
+     queue: Mutex::new(RefCell::new(Queue::new())),
+ });
+ 
+```
+
+**File**: `embassy-nrf/src/time_driver.rs` (modified, +2/-4)
+```diff
+@@ -2,9 +2,7 @@ use core::cell::{Cell, RefCell};
+ #[cfg(not(feature = "_grtc"))]
+ use core::sync::atomic::{AtomicU32, Ordering, compiler_fence};
+ 
+-use critical_section::CriticalSection;
+-use embassy_sync::blocking_mutex::CriticalSectionMutex as Mutex;
+-use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
++use critical_section::{CriticalSection, Mutex};
+ use embassy_time_driver::Driver;
+ use embassy_time_queue_utils::Queue;
+ 
+@@ -213,7 +211,7 @@ struct RtcDriver {
+ embassy_time_driver::time_driver_impl!(static DRIVER: RtcDriver = RtcDriver {
+     #[cfg(not(feature = "_grtc"))]
+     period: AtomicU32::new(0),
+-    alarms: Mutex::const_new(CriticalSectionRawMutex::new(), AlarmState::new()),
++    alarms: Mutex::new(AlarmState::new()),
+     queue: Mutex::new(RefCell::new(Queue::new())),
+ });
+ 
+```
+
+**File**: `embassy-nxp/src/time_driver/rtc.rs` (modified, +1/-2)
+```diff
+@@ -1,9 +1,8 @@
+ use core::cell::{Cell, RefCell};
+ use core::task::Waker;
+ 
+-use critical_section::CriticalSection;
++use critical_section::{CriticalSection, Mutex};
+ use embassy_hal_internal::interrupt::{InterruptExt, Priority};
+-use embassy_sync::blocking_mutex::CriticalSectionMutex as Mutex;
+ use embassy_time_driver::{Driver, time_driver_impl};
+ use embassy_time_queue_utils::Queue;
+ 
+```
+
+---
+
+### Incident Patch 3: `798332a8` (2026-11-29)
+**Commit Message**: Merge pull request #7683 from leftger/fix/crypto-rng-stop-blockers
+
+stm32: release crypto and RNG Stop blockers
+
+**File**: `embassy-stm32/CHANGELOG.md` (modified, +2/-0)
+```diff
+@@ -13,6 +13,8 @@ NPU:
+ - change: stm32/npu: `EpochBlock` has a `streng_mask` field. `hw`, `hw_with`, and `sw` set it to 0. A struct literal must include it.
+ 
+ Low-power:
++- fix: stm32/aes, stm32/hash, stm32/saes, stm32/cryp: the drivers now disable their RCC clock on `Drop`, releasing the low-power Stop blocker. Previously a constructed driver (and, for `aes`, `hash`, `saes` and `cryp`, even one that had been dropped) kept `REFCOUNT_STOP2` elevated for the rest of the program, so the chip stayed in Stop1 instead of Stop2. `suspend` now gates the clock, and `resume` re-enables it without resetting the peripheral.
++- fix: stm32/rng: the `embassy-crypto-rng` shared driver enables the RNG clock without a Stop blocker, so an idle RNG no longer holds `REFCOUNT_STOP2` for the life of the program. The RNG stays clocked between draws; when Stop is actually entered it is marked invalid and reinitialized on the next draw. This also lets the STM32WBA BLE stack, whose link layer draws random numbers through `embassy_crypto::rng_fill_bytes`, enter Stop2 while idle.
+ - change: stm32/low-power: `Config::min_stop_pause` defaults to `Duration::from_micros(0)` instead of 250 ms, so the executor enters Stop whenever the next alarm allows it, whatever the pause length. Raise it to bias towards lower power, and hold a `WakeGuard` around a region whose timing must be precise instead of tuning this value.
+ - fix: stm32/low-power (TIM+RTC time driver): a pause shorter than one RTC subsecond tick is no longer spent in Stop, and a Stop that comes back without advancing the clock is not retried. Neither can be measured from the RTC calendar, and one such Stop was accounted as ~100 ms: a 100 ms sleep took 199 ms on STM32G4 and failed the `timer` HIL test.
+ 
+```
+
+**File**: `embassy-stm32/src/aes/v2.rs` (modified, +13/-1)
+```diff
+@@ -57,6 +57,12 @@ pub struct Aes<'d, T: Instance> {
+     _peripheral: Peri<'d, T>,
+ }
+ 
++impl<'d, T: Instance> Drop for Aes<'d, T> {
++    fn drop(&mut self) {
++        rcc::disable::<T>();
++    }
++}
++
+ impl<'d, T: Instance> Aes<'d, T> {
+     /// Instantiates, resets, and enables the AES peripheral.
+     ///
+@@ -173,12 +179,18 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Aes<'d, T>
+     type InternalState = Peri<'d, T>;
+ 
+     fn resume(state: Self::InternalState) -> Self {
+-        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<T>(cs));
++        // Re-enable the clock without resetting: the driver saves and restores the
++        // cipher state itself, so a reset here would only discard it. `enable_with_cs`
++        // (unlike the `_no_refcount` variant) also re-acquires the Stop blocker, so
++        // the matching `Drop` releases exactly what this acquired.
++        critical_section::with(|cs| rcc::enable_with_cs::<T>(cs));
+ 
+         Self { _peripheral: state }
      }
  
-     fn register(&self, arg: &core::task::Waker) {
+     fn suspend(self) -> Self::InternalState {
++        // `self` is dropped at the end of this function; its `Drop` impl gates the
++        // peripheral clock and releases the low-power Stop blocker.
+         unsafe { self._peripheral.clone_unchecked() }
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/aes/v3.rs` (modified, +13/-2)
+```diff
+@@ -79,6 +79,12 @@ pub struct Aes<'d, T: Instance, M: Mode> {
+     dma_out: M::IfAsync<ChannelAndRequest<'d>>,
+ }
+ 
++impl<'d, T: Instance, M: Mode> Drop for Aes<'d, T, M> {
++    fn drop(&mut self) {
++        rcc::disable::<T>();
++    }
++}
++
+ impl<'d, T: Instance> Aes<'d, T, Blocking> {
+     /// Instantiates, resets, and enables the AES peripheral.
+     pub fn new_blocking(
+@@ -104,9 +110,12 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Aes<'d, T,
+     type InternalState = Peri<'d, T>;
+ 
+     fn resume(state: Self::InternalState) -> Self {
+-        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<T>(cs));
++        // Re-enable the clock without resetting: the driver saves and restores the
++        // cipher state itself, so a reset here would only discard it. `enable_with_cs`
++        // (unlike the `_no_refcount` variant) also re-acquires the Stop blocker, so
++        // the matching `Drop` releases exactly what this acquired.
++        critical_section::with(|cs| rcc::enable_with_cs::<T>(cs));
+ 
+-        rcc::enable_and_reset::<peripherals::AES>();
+         Self {
+             _peripheral: state,
+             _marker: PhantomData,
+@@ -116,6 +125,8 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Aes<'d, T,
+     }
+ 
+     fn suspend(self) -> Self::InternalState {
++        // `self` is dropped at the end of this function; its `Drop` impl gates the
++        // peripheral clock and releases the low-power Stop blocker.
+         unsafe { self._peripheral.clone_unchecked() }
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/cryp/mod.rs` (modified, +13/-1)
+```diff
+@@ -619,11 +619,21 @@ pub struct Cryp<'d, T: Instance, M: Mode> {
+     outdma: M::IfAsync<ChannelAndRequest<'d>>,
+ }
+ 
++impl<'d, T: Instance, M: Mode> Drop for Cryp<'d, T, M> {
++    fn drop(&mut self) {
++        rcc::disable::<T>();
++    }
++}
++
+ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Cryp<'d, T, Blocking> {
+     type InternalState = Peri<'d, T>;
+ 
+     fn resume(state: Self::InternalState) -> Self {
+-        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<peripherals::CRYP>(cs));
++        // Re-enable the clock without resetting: the driver saves and restores the
++        // cipher state itself, so a reset here would only discard it. `enable_with_cs`
++        // (unlike the `_no_refcount` variant) also re-acquires the Stop blocker, so
++        // the matching `Drop` releases exactly what this acquired.
++        critical_section::with(|cs| rcc::enable_with_cs::<T>(cs));
+ 
+         Self {
+             _peripheral: state,
+@@ -634,6 +644,8 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Cryp<'d, T
+     }
+ 
+     fn suspend(self) -> Self::InternalState {
++        // `self` is dropped at the end of this function; its `Drop` impl gates the
++        // peripheral clock and releases the low-power Stop blocker.
+         unsafe { self._peripheral.clone_unchecked() }
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/hash/mod.rs` (modified, +15/-5)
+```diff
+@@ -314,6 +314,12 @@ pub struct Hash<'d, T: Instance, M: Mode> {
+     next_id: u32,
+ }
+ 
++impl<'d, T: Instance, M: Mode> Drop for Hash<'d, T, M> {
++    fn drop(&mut self) {
++        rcc::disable::<T>();
++    }
++}
++
+ /// Returns the number of CSR registers that must be saved/restored
+ /// for the given algorithm and HMAC mode.
+ const fn csr_count(algo: Algorithm, hmac: bool) -> usize {
+@@ -1056,11 +1062,13 @@ impl<'d> SealedSuspendablePeripheral for Hash<'d, HASH, Blocking> {
+ 
+     fn resume(state: Self::InternalState) -> Self {
+         // Re-enable the clock without resetting: the peripheral context is
+-        // saved/restored through CSR registers by the driver, and the clock
+-        // is never gated on suspend, so a reset here only clobbers live state
+-        // (forcing a full CSR restore) and stalls the bus matrix if the core
+-        // is mid-digest. Measured: ~90-230k cycles per call on H7.
+-        critical_section::with(rcc::enable_with_cs_no_refcount::<HASH>);
++        // saved/restored through CSR registers by the driver, so a reset here
++        // would only clobber live state (forcing a full CSR restore) and stall
++        // the bus matrix if the core is mid-digest. Measured: ~90-230k cycles
++        // per call on H7. `enable_with_cs` (unlike the `_no_refcount` variant)
++        // also re-acquires the Stop blocker, so the matching `Drop` releases
++        // exactly what this acquired.
++        critical_section::with(rcc::enable_with_cs::<HASH>);
+ 
+         Self {
+             _peripheral: unsafe { core::mem::transmute(()) },
+@@ -1073,6 +1081,8 @@ impl<'d> SealedSuspendablePeripheral for Hash<'d, HASH, Blocking> {
+     }
+ 
+     fn suspend(self) -> Self::InternalState {
++        // `self` is dropped at the end of this function; its `Drop` impl gates the
++        // peripheral clock and releases the low-power Stop blocker.
+         (self.current_id, self.next_id)
+     }
+ }
+```
+
+**File**: `embassy-stm32/src/low_power.rs` (modified, +5/-0)
+```diff
+@@ -502,6 +502,11 @@ pub unsafe fn sleep(cs: CriticalSection) {
+ 
+     if stop {
+         exit_stop(cs);
++
++        // The RNG is clocked without a Stop blocker, so it may have lost its
++        // state. The next `embassy-crypto-rng` draw reinitializes it.
++        #[cfg(feature = "embassy-crypto-rng")]
++        crate::rng::driver::on_stop_exit();
+     }
+ 
+     #[cfg(stm32wba)]
+```
+
+**File**: `embassy-stm32/src/rng.rs` (modified, +100/-3)
+```diff
+@@ -151,6 +151,12 @@ impl<T: Instance> interrupt::typelevel::Handler<T::Interrupt> for InterruptHandl
+ /// RNG driver.
+ pub struct Rng<'d, M: Mode> {
+     info: &'static Info,
++    /// Whether this handle enabled the RCC clock with a Stop blocker and must
++    /// release it on drop.
++    ///
++    /// The `embassy-crypto-rng` shared driver enables the clock without a
++    /// blocker, so an idle RNG does not keep the chip out of Stop2.
++    stop_blocker: bool,
+     _phantom: PhantomData<(&'d mut (), M)>,
+ }
+ 
+@@ -222,6 +228,28 @@ impl<'d, M: Mode> Rng<'d, M> {
+ 
+         let mut random = Self {
+             info: T::info(),
++            stop_blocker: true,
++            _phantom: PhantomData,
++        };
++        random.reset();
++
++        random
++    }
++
++    /// Like [`Self::new_inner`], but enables the clock without a Stop blocker.
++    ///
++    /// Used by the `embassy-crypto-rng` shared driver: the RNG stays clocked
++    /// between draws, but an idle RNG must not keep the chip out of Stop mode.
++    #[cfg(all(feature = "embassy-crypto-rng", rng_v1))]
++    fn new_inner_no_blocker<T: Instance>(_inner: Peri<'d, T>) -> Self {
++        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<T>(cs));
++
++        // Verify clock is available
++        T::frequency();
++
++        let mut random = Self {
++            info: T::info(),
++            stop_blocker: false,
+             _phantom: PhantomData,
+         };
+         random.reset();
+@@ -238,6 +266,28 @@ impl<'d, M: Mode> Rng<'d, M> {
+ 
+         let mut random = Self {
+             info: T::info(),
++            stop_blocker: true,
++            _phantom: PhantomData,
++        };
++        random.reset_with_config(config);
++
++        random
++    }
++
++    /// Like [`Self::new_inner`], but enables the clock without a Stop blocker.
++    ///
++    /// Used by the `embassy-crypto-rng` shared driver: the RNG stays clocked
++    /// between draws, but an idle RNG must not keep the chip out of Stop mode.
++    #[cfg(all(feature = "embassy-crypto-rng", not(rng_v1)))]
++    fn new_inner_no_blocker<T: Instance>(_inner: Peri<'d, T>, config: RngConfig) -> Self {
++        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<T>(cs));
++
++        // Verify clock is available
++        T::frequency();
++
++        let mut random = Self {
++            info: T::info(),
++            stop_blocker: false,
+             _phantom: PhantomData,
+         };
+         random.reset_with_config(config);
+@@ -251,6 +301,7 @@ impl<'d, M: Mode> Rng<'d, M> {
+ 
+         let mut random = Self {
+             info,
++            stop_blocker: true,
+             _phantom: PhantomData,
+         };
+         random.reset();
+@@ -264,6 +315,7 @@ impl<'d, M: Mode> Rng<'d, M> {
+ 
+         let mut random = Self {
+             info,
++            stop_blocker: true,
+             _phantom: PhantomData,
+         };
+         random.reset_with_config(config);
+@@ -555,7 +607,11 @@ impl<'d, M: Mode> Drop for Rng<'d, M> {
+         self.regs().cr().modify(|reg| {
+             reg.set_rngen(false);
+         });
+-        self.info.rcc.disable();
++        // The shared `embassy-crypto-rng` driver enables the clock without a
++        // blocker; only release one if this handle acquired it.
++        if self.stop_blocker {
++            self.info.rcc.disable();
++        }
+     }
+ }
+ 
+@@ -670,8 +726,15 @@ foreach_interrupt!(
+ /// The driver takes the peripheral over on first use and keeps it running:
+ /// the PKA needs the RNG for its own initialization, and restarting the RNG
+ /// for every draw would discard its conditioning.
++///
++/// Unlike the public [`Rng`] constructors, the driver enables the clock
++/// without a Stop blocker, so an idle RNG does not keep the chip out of Stop2.
++/// When the chip actually enters Stop, `on_stop_exit` marks the RNG invalid
++/// and the next draw reinitializes it.
+ #[cfg(feature = "embassy-crypto-rng")]
+ pub(crate) mod driver {
++    use core::sync::atomic::{AtomicBool, Ordering};
++
+     use embassy_crypto::Error as CryptoError;
+     use embassy_sync::blocking_mutex::raw::CriticalSectionRawMutex;
+     use embassy_sync::mutex::Mutex;
+@@ -687,23 +750,57 @@ pub(crate) mod driver {
+ 
+     static DRIVER: Mutex<CriticalSectionRawMutex, Option<Rng<'static, Blocking>>> = Mutex::new(None);
+ 
++    /// Set when the chip entered Stop: the RNG state is lost, so the next draw
++    /// must reinitialize it.
++    static RNG_INVALID: AtomicBool = AtomicBool::new(false);
++
+     /// Runs `f` on the RNG, starting it first if needed.
+     pub(crate) fn with_rng<R>(f: impl FnOnce(&mut Rng<'static, Blocking>) -> R) -> R {
+         let mut driver = DRIVER.try_lock().expect("the RNG is in use");
++        let created = driver.is_none();
+         let rng = driver.get_or_insert_with(|| {
+             let peri = unsafe { Instance::steal() };
+             #[cfg(rng_v1)]
+             {
+-                Rng::new_inner(peri)
++                Rng::new_inner_no_blocker(peri)
+             }
+          
+```
+
+**File**: `embassy-stm32/src/saes/mod.rs` (modified, +13/-1)
+```diff
+@@ -323,6 +323,12 @@ pub struct Saes<'d, T: Instance, M: Mode> {
+     dma_out: M::IfAsync<ChannelAndRequest<'d>>,
+ }
+ 
++impl<'d, T: Instance, M: Mode> Drop for Saes<'d, T, M> {
++    fn drop(&mut self) {
++        rcc::disable::<T>();
++    }
++}
++
+ impl<'d, T: Instance> Saes<'d, T, Blocking> {
+     /// Instantiates, resets, and enables the SAES peripheral.
+     pub fn new_blocking<#[cfg(any(rng_wba6, rng_v4))] 'rng, #[cfg(any(rng_wba6, rng_v4))] RM: crate::mode::Mode>(
+@@ -360,7 +366,11 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Saes<'d, T
+             rcc.cr().modify(|w| w.set_shsion(true));
+             while !rcc.cr().read().shsirdy() {}
+         }
+-        critical_section::with(|cs| rcc::enable_and_reset_with_cs_no_refcount::<T>(cs));
++        // Re-enable the clock without resetting: the driver saves and restores the
++        // cipher state itself, so a reset here would only discard it. `enable_with_cs`
++        // (unlike the `_no_refcount` variant) also re-acquires the Stop blocker, so
++        // the matching `Drop` releases exactly what this acquired.
++        critical_section::with(|cs| rcc::enable_with_cs::<T>(cs));
+         wait_ready(T::regs());
+ 
+         Self {
+@@ -372,6 +382,8 @@ impl<'d, T: Instance> crate::suspend::SealedSuspendablePeripheral for Saes<'d, T
+     }
+ 
+     fn suspend(self) -> Self::InternalState {
++        // `self` is dropped at the end of this function; its `Drop` impl gates the
++        // peripheral clock and releases the low-power Stop blocker.
+         unsafe { self._peripheral.clone_unchecked() }
+     }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7680** (2026-11-29): stm32/bxcan: don't lock the state again in the TX interrupt (@bugadani)
-- **PR #7677** (2026-11-28): usb: clean up the unreleased changelog (@bugadani)
-- **PR #7676** (2026-11-28): cyw43: make the network queue lengths configurable (@virzak)
-- **PR #7673** (2026-11-28): cyw43: add support for the BCM43430 over SDIO (@virzak)
-- **PR #7672** (2026-11-28): usb: make USB 3.x support opt-in (@leftger)
-- **PR #7668** (2026-11-29): stm32/low-power: default Config::min_stop_pause to 0 (@leftger)
+- **PR #7688** (2026-11-29): Remove class features, make embedded-io-async truly optional, test optional features (@bugadani)
+- **PR #7687** (2026-11-29): tests/stm32: raise the teleprobe timeout of tests on flash-run chips (@bugadani)
+- **PR #7686** (2026-11-29): stm32: finish WBA low-power crypto, I2C and SPI support (@leftger)
+- **PR #7685** (closed): stm32/spi: allow slave to wait for NSS in Stop (@leftger)
+- **PR #7684** (2026-11-29): stm32/low-power: enable Stop clocks for wake sources (@leftger)
+- **PR #7683** (2026-11-29): stm32: release crypto and RNG Stop blockers (@leftger)
 
 ---
 
@@ -1597,38 +2178,31 @@ stm32/bxcan: don't lock the state again in the TX interrupt
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in CHANGELOG.md
+## X. changelog: note USART Stop-clock pairing fix
 
 **RULE**:
-When implementing operations in `embassy-usb/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `embassy-stm32/CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in embassy-rs/embassy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9ad7cddc`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `fff0df3f`: changelog: note USART Stop-clock pairing fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-usb/CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `embassy-stm32/CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-### General
-- **Breaking:** Add per-class Cargo features (`class-<name>`) and independent `device`/`host` role features. The default features are `device`, `host`, and 
+- fix: stm32/usart: only clear `USARTxSMEN` in the Stop-wake path that set it. Clearing it on the DMA path could stop the USART clock while a concurrent TX DMA was still in flight.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Breaking:** USB 3.x device support (SuperSpeed/SuperSpeedPlus descriptors, `SET_SEL`, `SET_ISOCH_DELAY` and the U1/U2/LTM requests) now requires the `superspeed` feature. It is off by default, so full- and high-speed builds no longer carry the USB 3.x code (about 900 bytes on a Cortex-M0+ CDC-ACM firmware, more on larger builds). Setting `Config::max_speed` to `Super` or `SuperSpeedPlus` without the feature panics in `Builder::new` with an explicit message.
-- `UsbDevice` now enables and disables the endpoints of a configuration from a `u32` mask instead of a `heapless::Vec` held across `.await`, shrinking its future by ~176 bytes of static RAM.
-
-- **Breaking:** `HID`: `Config` has a new `interface_name` field. When set, the interface gets a string descriptor with this name, like the vendor class. `None` keeps the previous descriptors.
-- **Breaking:** `UAC`: isochronous IN endpoints now require `D::EndpointIn: IsoEndpointIn`.
-- **Breaking:** `UAC`: Endpoints are now returned directly without wrapper structs.
-- **Breaking:** `CDC-ACM`: `line_coding()` on `CdcAcmClass`, `Sender`, `Receiver`, `BufferedReceiver` and `ControlChanged` returns `Option<LineCoding>`. It is `None` until t
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9ad7cddc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `fff0df3f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

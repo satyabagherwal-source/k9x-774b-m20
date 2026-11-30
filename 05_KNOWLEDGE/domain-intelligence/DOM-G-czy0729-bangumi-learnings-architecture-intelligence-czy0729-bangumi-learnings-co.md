@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T08:11:32.639Z",
+  "timestamp": "2026-11-30T13:04:33.638Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-czy0729-bangumi-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [czy0729-bangumi-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T08:11:32.639Z`  
+> **License**: Open-Source | **Timestamp**: `2026-11-30T13:04:33.638Z`  
 > **Learning ID**: `LEARN-EVO-czy0729-bangumi-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 66%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from czy0729-bangumi-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source**: github ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
-> **Source Version**: `fbfc1ac1`  
+> **Source Version**: `f393ce2b`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T08:11:26.150Z  
+> **Timestamp**: 2026-11-30T13:04:27.398Z  
 > **Learning ID**: `learn-github-czy0729-bangumi`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/czy0729/Bangumi](https://github.com/czy0729/Bangumi))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T08:11:14.092Z  
+> **Harvest Timestamp**: 2026-11-30T13:04:27.393Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :electron: An unofficial https://bgm.tv ui first app client for Android and iOS, built with React Native. 一个无广告、以爱好为驱动、不以盈利为目的、专门做 ACG 的类似豆瓣的追番记录，bgm.tv 第三方客户端。为移动端重新设计，内置大量加强的网页端难以实现的功能，且提供了相当的自定义选项。 目前已适配 iOS / Android。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json
-- **Stars / Engagement**: 6288 stars
+- **Stars / Engagement**: 6292 stars
 
 ---
 
@@ -1085,14 +1085,16 @@ export function useBackAndroid() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #426** (2026-11-29): **AltStore 源中的版本与实际版本不一致导致无法安装**
+  *Symptoms*: The downloaded version of Bangumi does not match the version specified by the source. Expected version: 8.42.3 Found version: 8.42.2
+  **Post-Mortem & Fix Analysis**:
+  > 现在应该是好了，但是实际上登录问题在 IPA 里面我还没修好，请注意如果还能用别随意登出。
+
 - **Issue #422** (2026-11-17): **passkey登录全流程文档**
   *Symptoms*: #419  https://github.com/Q16KBreak/Bangumi/tree/docs/passkey-docs/docs/passkey-login
   **Post-Mortem & Fix Analysis**:
   > 可以试试这个教程，看看哪里需要补充的
   > 我猜不行的大概是直接用了没单独授权的，迟点我会搬到语雀，还有给客户端加跳转连接，github 看会太慢
-
-- **Issue #421** (2026-11-24): **Passkey login doesn't support androidPackageName**
-  *Symptoms*: See https://github.com/czy0729/Bangumi/pull/419
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1925,6 +1927,339 @@ Observed empirical fixes and code patches:
 -    /** 生成 render-html 配置, 只区分是否命中大表情 */
 -    generateConfig = (isHasBigEmoji: boolean) => {
 -      const { imagesMaxWidth, bas
+```
+
+---
+
+### Incident Patch 2: `713001b7` (2026-11-19)
+**Commit Message**: - [UI] 修复 iOS 回复面板与收藏弹窗透过毛玻璃显出灰底的问题，统一各处毛玻璃的明暗表现
+
+**File**: `src/components/@/ds.ts` (removed, +0/-16)
+```diff
+@@ -1,16 +0,0 @@
+-/*
+- * @Author: czy0729
+- * @Date: 2024-06-28 13:12:00
+- * @Last Modified by: czy0729
+- * @Last Modified time: 2026-03-17 06:22:29
+- */
+-import { Platform } from 'react-native'
+-import Constants from 'expo-constants'
+-
+-const IOS = Platform.OS === 'ios'
+-
+-const IOS_IPA = Platform.OS === 'ios' && Constants.appOwnership !== 'expo'
+-
+-export const BLURVIEW_TINT_LIGHT = IOS && !IOS_IPA ? 'extraLight' : 'light'
+-
+-export const BLURVIEW_TINT_DARK = 'dark'
+```
+
+**File**: `src/components/blur-view/ds.ts` (modified, +1/-2)
+```diff
+@@ -6,13 +6,12 @@
+  */
+ import { rc } from '@utils/dev'
+ import { IOS } from '@constants'
+-import { IOS_IPA } from '@src/config'
+ import { COMPONENT as PARENT } from '../ds'
+ 
+ import type { Props } from './types'
+ 
+ export const COMPONENT = rc(PARENT, 'BlurView')
+ 
+-export const BLURVIEW_TINT_LIGHT = (IOS && !IOS_IPA ? 'extraLight' : 'light') as Props['tint']
++export const BLURVIEW_TINT_LIGHT = (IOS ? 'extraLight' : 'light') as Props['tint']
+ 
+ export const BLURVIEW_TINT_DARK = 'dark' as Props['tint']
+```
+
+**File**: `src/components/fixed-textarea/container/index.tsx` (modified, +12/-7)
+```diff
+@@ -2,8 +2,11 @@
+  * @Author: czy0729
+  * @Date: 2023-08-01 19:19:14
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-09-10 00:33:48
++ * @Last Modified time: 2026-11-20 00:00:00
++ *
++ * iOS 面板底色由自身提供, 毛玻璃只负责模糊, 不依赖背后画面的明暗
+  */
++import { StyleSheet, View } from 'react-native'
+ import { observer } from 'mobx-react'
+ import { BlurView } from 'expo-blur'
+ import { _ } from '@stores'
+@@ -19,13 +22,15 @@ function Container({ children }: Props) {
+ 
+   if (IOS || WEB) {
+     return (
+-      <BlurView
+-        style={styles.container}
+-        tint={_.select(BLURVIEW_TINT_LIGHT, BLURVIEW_TINT_DARK)}
+-        intensity={100}
+-      >
++      <View style={[styles.container, styles.base]}>
++        <BlurView
++          style={StyleSheet.absoluteFill}
++          tint={_.select(BLURVIEW_TINT_LIGHT, BLURVIEW_TINT_DARK)}
++          intensity={100}
++          pointerEvents='none'
++        />
+         {children}
+-      </BlurView>
++      </View>
+     )
+   }
+ 
+```
+
+**File**: `src/components/fixed-textarea/container/styles.ts` (modified, +4/-1)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2023-08-01 19:19:30
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-03-30 01:26:42
++ * @Last Modified time: 2026-11-20 05:33:08
+  */
+ import { _ } from '@stores'
+ 
+@@ -21,6 +21,9 @@ export const memoStyles = _.memoStyles(() => ({
+     border: 0,
+     borderRadius: 0
+   },
++  base: {
++    backgroundColor: _.select('rgba(255, 255, 255, 0.64)', 'rgba(255, 255, 255, 0.08)')
++  },
+   plain: {
+     backgroundColor: _.select(_.colorPlain, _._colorDarkModeLevel1),
+     borderTopWidth: _.select(_.hairlineWidth, 0),
+```
+
+**File**: `src/components/input/styles.main.ts` (modified, +4/-2)
+```diff
+@@ -2,21 +2,23 @@
+  * @Author: czy0729
+  * @Date: 2022-05-04 14:04:00
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-07-08 04:19:55
++ * @Last Modified time: 2026-11-20 05:28:36
+  */
+ import { _ } from '@stores'
+ 
+ export const memoStyles = _.memoStyles(() => ({
+   input: {
+     fontFamily: _.fontBoldFamily,
++    borderWidth: _.select(_.hairlineWidth, 0),
++    borderColor: _.colorBorder,
+     borderRadius: _.radiusXs
+   },
+   multiline: {
+     width: '100%',
+     paddingVertical: 8,
+     paddingHorizontal: 12,
+     backgroundColor: _.select(_.colorPlain, _._colorDarkModeLevel2),
+-    borderWidth: _.select(1, 0),
++    borderWidth: _.select(_.hairlineWidth, 0),
+     borderColor: _.colorBorder,
+     borderRadius: _.radiusXs,
+     overflow: 'hidden'
+```
+
+**File**: `src/components/toast/blur-view/ds.ts` (modified, +2/-7)
+```diff
+@@ -2,11 +2,6 @@
+  * @Author: czy0729
+  * @Date: 2024-07-09 08:00:36
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2024-07-09 08:00:36
++ * @Last Modified time: 2026-11-20 05:09:40
+  */
+-import { IOS } from '@constants/env'
+-import { IOS_IPA } from '@src/config'
+-
+-export const BLURVIEW_TINT_LIGHT = IOS && !IOS_IPA ? 'extraLight' : 'light'
+-
+-export const BLURVIEW_TINT_DARK = 'dark'
++export { BLURVIEW_TINT_DARK, BLURVIEW_TINT_LIGHT } from '../../blur-view/ds'
+```
+
+**File**: `src/screens/_/base/manage-modal/styles.ts` (modified, +3/-2)
+```diff
+@@ -2,15 +2,16 @@
+  * @Author: czy0729
+  * @Date: 2022-06-14 15:54:25
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-08-14 22:00:55
++ * @Last Modified time: 2026-11-20 05:29:51
+  */
+ import { _ } from '@stores'
+ 
+ export const memoStyles = _.memoStyles(() => ({
+   modal: {
+     width: _.r(_.window.width - 2 * (_.wind - 4)),
+     maxWidth: _.device(408, 560),
+-    marginTop: _.isSmallDevice ? -24 : 0
++    marginTop: _.isSmallDevice ? -24 : 0,
++    backgroundColor: _.select('rgba(255, 255, 255, 0.64)', 'rgba(255, 255, 255, 0.08)')
+   },
+   container: {
+     minHeight: _.device(380, 448),
+```
+
+**File**: `src/screens/_/base/manage-modal/submit/index.tsx` (modified, +2/-2)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2024-07-28 05:05:11
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-11-16 10:20:00
++ * @Last Modified time: 2026-11-20 05:24:10
+  */
+ import { observer } from 'mobx-react'
+ import { Button, Flex, Iconfont } from '@components'
+@@ -38,7 +38,7 @@ function Submit({
+ 
+       <Button
+         style={styles.privacy}
+-        type={isPrivate ? 'ghostPlain' : 'ghostMain'}
++        type={isPrivate ? 'plain' : 'ghostMain'}
+         extra={
+           isPrivate && (
+             <Iconfont style={_.ml.xs} name='md-visibility-off' color={_.colorSub} size={16} />
+```
+
+---
+
+### Incident Patch 3: `9b049fcb` (2026-11-19)
+**Commit Message**: - [UX] 统一登录与授权过期提示，失败时说明原因和下一步，设置说明与停用功能入口一并改成用户会说的词
+
+**File**: `src/screens/_/base/folder-manage-modal/subjects/index.tsx` (modified, +1/-1)
+```diff
+@@ -85,7 +85,7 @@ function Subjects({
+       renderItem={handleRenderItem}
+       footerNoMoreDataComponent={
+         <Text style={_.mt.md} type={_.select('sub', 'icon')} size={12} align='center'>
+-          - 到底了 -
++          - 到底啦 -
+         </Text>
+       }
+     />
+```
+
+**File**: `src/screens/_/base/login-notice/index.tsx` (modified, +1/-1)
+```diff
+@@ -54,7 +54,7 @@ export const LoginNotice = observer(() => {
+           <Flex.Item>
+             <Link style={styles.touch} path='LoginV2'>
+               <Text type='sub' size={12} bold>
+-                检测到授权信息过期，点击{i18n.login()}，或者下拉刷新试试
++                登录状态已过期，点击{i18n.login()}
+               </Text>
+             </Link>
+           </Flex.Item>
+```
+
+**File**: `src/screens/_/base/manage-modal/utils.ts` (modified, +1/-1)
+```diff
+@@ -52,7 +52,7 @@ export async function openCollection({
+     if (result?.error && result?.error?.includes?.('token')) {
+       // 提前告知授权信息失效
+       const navigation = navigationReference()
+-      const content = `获取收藏信息失败：${result.error}，授权信息可能过期了`
++      const content = '登录状态已过期，请重新登录'
+       if (navigation) {
+         confirm(
+           content,
+```
+
+**File**: `src/screens/_/base/recommend-topic/index.tsx` (modified, +1/-1)
+```diff
+@@ -27,7 +27,7 @@ export const RecommendTopic = observer(
+     loading,
+     data,
+     iconSize = 11,
+-    footerNoMoreText = '- 到底了 -',
++    footerNoMoreText = '- 到底啦 -',
+     openWebBrowser = false,
+     onShow,
+     onHide,
+```
+
+**File**: `src/screens/_/item/post/icon-extra/index.tsx` (modified, +1/-1)
+```diff
+@@ -183,7 +183,7 @@ function IconExtra({
+                   t('帖子.绝交')
+                 },
+                 () => {
+-                  info('添加失败，可能授权信息过期')
++                  info('操作失败，或登录状态已过期')
+                 }
+               )
+             }
+```
+
+**File**: `src/screens/discovery/catalog/component/list/index.tsx` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ function List() {
+         <View style={styles.container}>
+           {show &&
+             (!!isLoaded && !list.length ? (
+-              <Empty text='到底了' />
++              <Empty text='到底啦' />
+             ) : (
+               list
+                 .filter(item => {
+```
+
+**File**: `src/screens/discovery/like/store/fetch.ts` (modified, +8/-11)
+```diff
+@@ -2,7 +2,7 @@
+  * @Author: czy0729
+  * @Date: 2024-11-11 10:06:26
+  * @Last Modified by: czy0729
+- * @Last Modified time: 2026-10-15 12:00:00
++ * @Last Modified time: 2026-11-19 23:01:57
+  *
+  * 猜你喜欢数据请求
+  */
+@@ -31,16 +31,13 @@ export default class Fetch extends Computed {
+     const data = await this.fetchCollectionsQueue()
+     if (!data.length) {
+       setTimeout(() => {
+-        confirm(
+-          '没有获取到任何该类型的收藏数据，可能是您的授权信息过期了，也有可能是服务崩了，尝试重新自动授权后再次获取？',
+-          async () => {
+-            await userStore.reOauth()
+-
+-            setTimeout(() => {
+-              this.getList(true)
+-            }, 0)
+-          }
+-        )
++        confirm('没有获取到收藏数据，可能登录状态已过期，是否重新登录后再试？', async () => {
++          await userStore.reOauth()
++
++          setTimeout(() => {
++            this.getList(true)
++          }, 0)
++        })
+       }, 0)
+       return false
+     }
+```
+
+**File**: `src/screens/discovery/word-cloud/component/cavans/index.tsx` (modified, +1/-1)
+```diff
+@@ -26,7 +26,7 @@ function Cavans() {
+     return (
+       <Flex style={styles.empty} justify='center'>
+         <Text style={styles.transparent} type='__plain__' bold>
+-          没有足够的数据，或者授权过期
++          没有足够的数据，或登录状态已过期
+         </Text>
+       </Flex>
+     )
 ```
 
 #### Recent Merged Pull Requests:

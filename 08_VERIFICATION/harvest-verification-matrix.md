@@ -14615,3 +14615,6 @@
 | `CYCLE-20261130-SBPE` | `2026-11-30T12:54:23.810Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`4fd5ef50...`) |
 | `CYCLE-20261130-SKS0` | `2026-11-30T12:54:35.568Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11365` | Yes (`64e7b907...`) |
 | `CYCLE-20261130-SOAL` | `2026-11-30T12:54:40.125Z` | `dathere/qsv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11366` | Yes (`558e0e90...`) |
+| `CYCLE-20261130-53PI` | `2026-11-30T13:04:19.974Z` | `zai-org/GLM-5.2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-zai-org-glm-5.2-learnings.md` | Yes (`ed8106e8...`) |
+| `CYCLE-20261130-55QT` | `2026-11-30T13:04:22.613Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11367` | Yes (`2dd20b06...`) |
+| `CYCLE-20261130-5A3E` | `2026-11-30T13:04:28.250Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11216` | Yes (`512cece2...`) |

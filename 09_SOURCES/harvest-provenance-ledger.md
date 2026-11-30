@@ -14648,3 +14648,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b-instruct` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-11-30T12:54:23.815Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `e3da0618` | Multi-dimensional audit evidence | 2026-11-30T12:54:35.573Z |
 | `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `e3c903fb` | Multi-dimensional audit evidence | 2026-11-30T12:54:40.130Z |
+| `learn-huggingface-zai-org-glm-5-2` | `https://huggingface.co/zai-org/GLM-5.2` | `hf-zai-org` | Multi-dimensional audit evidence | 2026-11-30T13:04:19.980Z |
+| `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `6c336dce` | Multi-dimensional audit evidence | 2026-11-30T13:04:22.617Z |
+| `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `f393ce2b` | Multi-dimensional audit evidence | 2026-11-30T13:04:28.255Z |

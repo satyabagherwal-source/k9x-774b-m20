@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T12:54:46.862Z",
+  "last_updated": "2026-11-30T13:04:33.989Z",
   "total_records": 3006,
   "domains": {
     "A": {
@@ -10819,8 +10819,8 @@
       "title": "Architecture Intelligence: embassy-rs/embassy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-architecture-intelligence-embassy-rs-embassy-core-invariants.md",
       "repository": "embassy-rs/embassy",
-      "content_hash": "446501bc2a47a857ace9d61452e9b281f4c48b110cc7ad758f4ecbce71078833",
-      "created_at": "2026-11-29T03:14:49.777Z"
+      "content_hash": "901fb6abfd8968551dee6f49a9bdfdf2189a83fbd397edb035b8d6c3af6fe6ba",
+      "created_at": "2026-11-30T13:04:23.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-core",
@@ -10864,8 +10864,8 @@
       "title": "Architecture Intelligence: embassy-rs-embassy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-embassy-rs-embassy-learnings-architecture-intelligence-embassy-rs-embassy-learni.md",
       "repository": "embassy-rs-embassy-learnings",
-      "content_hash": "262115ff28649f4eea6e7fc5a0b0de2063fc93e78687815fa6f695368e10c4ec",
-      "created_at": "2026-11-29T03:15:06.710Z"
+      "content_hash": "2f51d2bc7fd4670558fb2e86851c4e5338838511c716899a5557459a787257c6",
+      "created_at": "2026-11-30T13:04:32.477Z"
     },
     "DOM-D-4AA06C1E": {
       "record_id": "DOM-D-4AA06C1E",
@@ -13606,8 +13606,8 @@
       "title": "Research & Knowledge Intelligence: zai-org/GLM-5.2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-research-knowledge-intelligence-zai-org-glm-5-2-core-invarian.md",
       "repository": "zai-org/GLM-5.2",
-      "content_hash": "7fa5d0c839277efb472307488f3e9beaea1cd757f9e20f63e3c27dd094e31356",
-      "created_at": "2026-11-26T20:13:54.601Z"
+      "content_hash": "34a982da115fb0b3abe97625bb07ed2964efed0659ca0f97f4b7021855009cef",
+      "created_at": "2026-11-30T13:04:20.220Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-core-invariants",
@@ -13675,8 +13675,8 @@
       "title": "Research & Knowledge Intelligence: hf-zai-org-glm-5.2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-zai-org-glm-5-2-learnings-research-knowledge-intelligence-hf-zai-org-glm-5-2-.md",
       "repository": "hf-zai-org-glm-5.2-learnings",
-      "content_hash": "122a4dc80b952d24f66a774e3b48bdd43b5bc73e8a71efa2401c8b41a9862cf1",
-      "created_at": "2026-11-26T20:14:12.345Z"
+      "content_hash": "e923a5846f7a4b6169625b2b6815284eed54a63befaa624f53214008d591506d",
+      "created_at": "2026-11-30T13:04:33.115Z"
     },
     "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-loft-sh-vcluster-learnings-core-invariants",
@@ -50191,8 +50191,8 @@
       "title": "Architecture Intelligence: czy0729/Bangumi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-architecture-intelligence-czy0729-bangumi-core-invariants.md",
       "repository": "czy0729/Bangumi",
-      "content_hash": "64272a5172321c5cb7576db26d14a2213861f8714a85ad5db093d88d23b52911",
-      "created_at": "2026-11-29T08:11:28.212Z"
+      "content_hash": "640e0bc6e415cc8a27830b91a754bef3a81f4335e5e8450eadd417d3ccd25c8d",
+      "created_at": "2026-11-30T13:04:28.707Z"
     },
     "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-czy0729-bangumi-learnings-core-invariants",
@@ -50200,8 +50200,8 @@
       "title": "Architecture Intelligence: czy0729-bangumi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-czy0729-bangumi-learnings-architecture-intelligence-czy0729-bangumi-learnings-co.md",
       "repository": "czy0729-bangumi-learnings",
-      "content_hash": "10b4e0b915a6400affe9cf14c64110c73145184ffa80cbebeb6b7ad1db4fcb48",
-      "created_at": "2026-11-29T08:11:33.088Z"
+      "content_hash": "923da577a45d76f7f9e6451ba4276eeb6d327c6d1460ac04274738bdc2765e05",
+      "created_at": "2026-11-30T13:04:33.989Z"
     },
     "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-baidu-ernie-5-5-flash-base-core-invariants",
