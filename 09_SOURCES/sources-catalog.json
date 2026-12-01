@@ -1565,8 +1565,8 @@
     "sourceUrl": "https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B",
     "sourceVersion": "hf-meta-models-muse-spark-open-816b-a42b",
     "license": "Open-Source",
-    "contentHash": "077ecf9115237fb1d75ce07863750d68f1ad5809eab2a0f3b5eea23b601d2e0d",
-    "lastHarvestedAt": "2026-11-27T08:58:14.715Z",
+    "contentHash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
+    "lastHarvestedAt": "2026-12-01T01:04:14.367Z",
     "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b"
   },
   "hf-black-forest-labs-flux-3-image-klein-comfy": {

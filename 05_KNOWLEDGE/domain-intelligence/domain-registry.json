@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T00:54:14.333Z",
+  "last_updated": "2026-12-01T01:04:29.412Z",
   "total_records": 3046,
   "domains": {
     "A": {
@@ -8861,8 +8861,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "a14f56501afa1fc5d82b155dc8804d2e685190b1dedce97981651c8475e3ec85",
-      "created_at": "2026-11-30T21:45:39.265Z"
+      "content_hash": "fd9549501f05af1ef6521238c2fe26a8ef89408cf537b27e411564d1853c7253",
+      "created_at": "2026-12-01T01:04:27.670Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -20383,8 +20383,8 @@
       "title": "Research & Knowledge Intelligence: meta-models/Muse-Spark-Open-816B-A42B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-research-knowledge-intelligence-meta-mo.md",
       "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "content_hash": "8cf2d9ee4389b01782f0ee1f25da43d44ddadb30c9247cff2fe79b2de531ea1b",
-      "created_at": "2026-11-27T08:58:14.954Z"
+      "content_hash": "36a444f6d56590e6973aa6978cd17e236dec9eb658ede19070c439019dde6951",
+      "created_at": "2026-12-01T01:04:14.720Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-core-invariants",
@@ -20449,8 +20449,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-models-muse-spark-open-816b-a42b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-models-muse-spark-open-816b-a42b-learnings-research-knowledge-intelligen.md",
       "repository": "hf-meta-models-muse-spark-open-816b-a42b-learnings",
-      "content_hash": "1c7f38273a8b4e0d100922ec5afaf65217198314f1f237257d9bb218d499e3d6",
-      "created_at": "2026-11-27T08:58:56.669Z"
+      "content_hash": "8165e050855206f307c08d75b308555f17e26f3abdccd90823ae7048eb78b2e4",
+      "created_at": "2026-12-01T01:04:26.353Z"
     },
     "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nativescript-nativescript-learnings-core-invariants",
@@ -34176,8 +34176,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "d1a30d06e310f209e4e88cc7282292ac3b5c2e115a9750abd9ac44915d804ffe",
-      "created_at": "2026-11-30T14:04:41.450Z"
+      "content_hash": "fcb388d786546bfd2cefce8226e35ca1f29a045833f29edd3f789b3c1c83c663",
+      "created_at": "2026-12-01T01:04:29.412Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

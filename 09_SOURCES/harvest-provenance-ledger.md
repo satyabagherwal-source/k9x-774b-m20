@@ -14866,3 +14866,4 @@ Every entry in this ledger must capture:
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `83304ade` | Multi-dimensional audit evidence | 2026-12-01T00:54:02.571Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `e8e608f8` | Multi-dimensional audit evidence | 2026-12-01T00:54:05.341Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2976fda0` | Multi-dimensional audit evidence | 2026-12-01T00:54:08.106Z |
+| `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-01T01:04:14.367Z |
