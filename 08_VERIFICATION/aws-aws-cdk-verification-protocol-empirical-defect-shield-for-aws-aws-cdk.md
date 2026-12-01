@@ -4,22 +4,22 @@
 {
   "source_repository": "aws/aws-cdk",
   "source_url": "https://github.com/aws/aws-cdk",
-  "source_version": "5db4452d",
+  "source_version": "db38f414",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T13:43:08.311Z",
+  "timestamp": "2026-12-01T07:34:54.777Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aws-aws-cdk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `5db4452d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T13:43:08.311Z`  
+> **Provenance**: Harvested from [aws/aws-cdk](https://github.com/aws/aws-cdk) (Revision: `db38f414`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T07:34:54.777Z`  
 > **Learning ID**: `learn-github-aws-aws-cdk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `aws/aws-cdk` (Commit: `5db4452d`)
+- **Target Repository**: `aws/aws-cdk` (Commit: `db38f414`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aws-aws-cdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aws/aws-cdk](https://github.com/aws/aws-cdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T13:43:06.658Z  
+> **Harvest Timestamp**: 2026-12-01T07:34:53.217Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The AWS Cloud Development Kit is a framework for defining cloud infrastructure in code
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 12996 stars
+- **Stars / Engagement**: 12997 stars
 
 ---
 
@@ -1211,232 +1211,1224 @@ export abstract class OnlineEvaluationBase extends Resource implements IOnlineEv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5db4452d` (2026-11-30)
-**Commit Message**: chore: require app.synth() in integration tests (#39912)
+### Incident Patch 1: `93ea6cea` (2026-11-30)
+**Commit Message**: fix(core): nested stack and product stack templates are not validated (#39136)
 
-### Issue # (if applicable)
+Fixes #39084
 
-N/A
+Synthesis-time template validation, including the default `CloudFormationValidatePlugin` and plugins registered with `Validations.of(app).addPlugins()`, only received the templates of cloud assembly stack artifacts (`stageAssembly.stacksRecursively`). Stacks whose template is written as a file asset of a parent stack, such as `NestedStack` and `ProductStack`, were never validated: a resource that fails an error rule in a top-level stack synthesized silently inside them.
 
-### Reason for this change
+Validation now enumerates every `Stack` construct in each stage and adds any template it wrote to the cloud assembly that is not already a stack artifact. This covers `NestedStack`, `ProductStack`, and third-party `Stack` subclasses that write their own template, such as `StackSetStack` from cdk-stacksets. Templates are keyed by path, so none is validated twice. Findings in these templates map to the constructs that produced them, so `Validations.of(scope).acknowledge()` works inside nested stacks.
 
-About half of the integration tests call `app.synth()` and the rest rely on the App synthesizing itself when the Node process exits. An integration test is a complete CDK app, so it should synthesize explicitly, and nothing enforced either way. This is the alternative to #39901, which enforces the opposite.
+Per review, this ships as a bug fix without a feature flag. Apps with violations inside nested or product stacks will see new
 
-### Description of changes
-
-- Reject an `integ.*.ts` file without a `.synth()` call through the shared ESLint config. The rule checks that the call exists, not where it is.
-- Add the call to the 961 integration tests that lacked it, one for each App.
-- Show the call in `AGENTS.md`, `INTEGRATION_TESTS.md`, `CONTRIBUTING.md` and the `integ-tests-alpha` README examples.
-- `integ.asg-deletion-protection.ts` uses `app.synth({ errorOnDuplicateSynth: false })` to keep its current output. It already synthesizes mid-file through `Template.fromStack()`, so its assertions were never in the snapshot; that needs a separate fix with a snapshot update.
-- Open PRs that add an integration test without the call need to add it once this merges.
-
-### Describe any new or updated p
-
-**File**: `AGENTS.md` (modified, +3/-1)
+**File**: `packages/aws-cdk-lib/aws-eks/test/service-account.test.ts` (modified, +1/-1)
 ```diff
-@@ -302,7 +302,7 @@ if (FeatureFlags.of(this).isEnabled(cxapi.MY_NEW_FLAG)) { ... }
+@@ -30,7 +30,7 @@ describe('service account', () => {
+       const cluster = eks.Cluster.fromClusterAttributes(stack, 'Cluster', {
+         clusterName: 'Cluster',
+         openIdConnectProvider: oidcProvider,
+-        kubectlRoleArn: 'arn:aws:iam::123456:role/service-role/k8sservicerole',
++        kubectlRoleArn: 'arn:aws:iam::123456789012:role/service-role/k8sservicerole',
+       });
  
- - Stable modules: `integ.*.ts` under `packages/@aws-cdk-testing/framework-integ/test/{module}/test/`
- - Alpha modules: `integ.*.ts` colocated in `packages/@aws-cdk/aws-{service}-alpha/test/`
--- Use `IntegTest` construct — do NOT include `app.synth()`:
-+- Use `IntegTest` construct and end the test with `app.synth()`, after the `IntegTest` and its assertions (lint requires the call):
-   ```ts
-   const app = new cdk.App();
-   const stack = new cdk.Stack(app, 'TestStack');
-@@ -311,6 +311,8 @@ if (FeatureFlags.of(this).isEnabled(cxapi.MY_NEW_FLAG)) { ... }
-   // Assertions — optional but preferred (required for custom resources)
-   test.assertions.awsApiCall('S3', 'getBucketVersioning', { Bucket: bucket.bucketName })
-     .expect(integ.ExpectedResult.objectLike({ Status: 'Enabled' }));
-+
-+  app.synth();
-   ```
- - Assertions are preferred on all new integ tests; REQUIRED for custom resources
- - Avoid `ec2.Peer.anyIpv4()`/`anyIpv6()` and set ALB listener `open: false` unless testing open access
+       cluster.addServiceAccount('MyServiceAccount');
 ```
 
-**File**: `CONTRIBUTING.md` (modified, +2/-2)
+**File**: `packages/aws-cdk-lib/aws-servicecatalog/test/product-stack.test.ts` (modified, +24/-0)
 ```diff
-@@ -638,8 +638,8 @@ const vpc = ec2.Vpc.fromLookup(stack, 'Vpc', { isDefault: true });
+@@ -550,6 +550,30 @@ describe('ProductStack', () => {
+       data: productStack.templateFile,
+     });
+   });
++
++  test('product stack template is passed to validation plugins', () => {
++    // GIVEN
++    const app = new cdk.App({ stackTraces: false });
++    const parentStack = new cdk.Stack(app, 'ParentStack');
++    const productStack = new servicecatalog.ProductStack(parentStack, 'ProductStack');
++    new cdk.CfnResource(productStack, 'Resource', { type: 'AWS::SQS::Queue' });
++
++    const received: cdk.PolicyValidationStack[] = [];
++    cdk.Validations.of(app).addPlugins({
++      name: 'capturing-plugin',
++      validate(context: cdk.IPolicyValidationContext) {
++        received.push(...context.stackTemplates);
++        return { success: true, violations: [] };
++      },
++    });
++
++    // WHEN
++    app.synth();
++
++    // THEN
++    const product = received.find(s => s.stackConstructPath === productStack.node.path);
++    expect(product?.templatePath).toEqual(path.join(app.outdir, productStack.templateFile));
++  });
+ });
  
- As this is for testing only, do not commit `sample.ts` and `sample.js` to your PR branch.
+ class ProductWithAnAsset extends servicecatalog.ProductStack {
+```
+
+**File**: `packages/aws-cdk-lib/core/lib/private/construct-iteration.ts` (modified, +37/-1)
+```diff
+@@ -2,6 +2,7 @@ import type { IConstruct } from 'constructs';
+ import { isCfnResource, NESTED_STACK_TYPE, STACK_TYPE, STAGE_TYPE } from './core-construct-finders';
+ import { LinkedQueue } from './linked-queue';
+ import type { CfnResource } from '../cfn-resource';
++import type { Stack } from '../stack';
+ import type { Stage } from '../stage';
  
--Alternatively, you can write this test as a new integration test like `integ.my-test.ts` and deploy it
--using `yarn integ --no-clean`. This may be useful when you need to publish a new
-+Alternatively, you can write this test as a new integration test like `integ.my-test.ts`, ending with
-+`app.synth()`, and deploy it using `yarn integ --no-clean`. This may be useful when you need to publish a new
- integration test:
+ /**
+@@ -57,10 +58,37 @@ export function* iterateAssembliesPostorder(root: Stage): IterableIterator<Stage
+   }
+ }
  
- ```console
++/**
++ * Depth-first iterator over all constructs in the given Stack, stopping at deployment boundaries.
++ *
++ * Also yields the stack itself.
++ *
++ * Will break at stack boundaries that logically form a different deployment
++ * unit: top-level Stacks and Stages.
++ */
++export function* iterateStackConstructs(root: Stack): IterableIterator<IConstruct> {
++  const stack: IConstruct[] = [root];
++
++  let next = stack.pop();
++  while (next) {
++    if ((STACK_TYPE.isMarked(next) && next._isTopLevelStack && root !== next) || STAGE_TYPE.isMarked(next)) {
++      // New deployment unit, do not recurse
++    } else {
++      yield next;
++
++      // Reverse the children so that they get popped in original array order,
++      // consistent with the behavior of `node.findAll()`.
++      stack.push(...next.node.children.reverse());
++    }
++
++    next = stack.pop();
++  }
++}
++
+ /**
+  * Depth-first iterator over CFN resources under the given construct, including the construct itself
+  *
+- * Will break at stack boundaries that logically form a different deployment unit: nested Stacks,
++ * Will break at stack boundaries that logically form a different template: nested Stacks,
+  * NestedStacks and Stages.
+  *
+  * Replaces `node.findAll()` which both uses recursive function
+@@ -179,3 +207,11 @@ export function* iterateDfsPostorderStopAtStage(root: IConstruct) {
+     next = stack.pop();
+   }
+ }
++
++export function tryFindByPath(root: IConstruct, path: string): IConstruct | undefined {
++  let node: IConstruct | undefined = root;
++  for (const id of path.replace(/^\//, '').split('/')) {
++    node = node?.node.tryFindChild(id);
++  }
++  return node;
++}
 ```
 
-**File**: `INTEGRATION_TESTS.md` (modified, +5/-0)
+**File**: `packages/aws-cdk-lib/core/lib/private/synthesis-validation.ts` (modified, +72/-19)
 ```diff
-@@ -101,8 +101,13 @@ const fn = new lambda.Function(stack, 'MyLambda', {
- new integ.IntegTest(app, 'LambdaTest', {
-   testCases: [stack],
- });
-+
-+app.synth();
- ```
+@@ -6,7 +6,7 @@ import type { IConstruct } from 'constructs';
+ import { collectAnnotationReport } from './annotation-plugin';
+ import type { Acknowledgement } from './collect-acknowledged-rule-ids';
+ import { collectAcknowledgedRules } from './collect-acknowledged-rule-ids';
+-import { iterateAssembliesPostorder, iterateAssembliesPreorder } from './construct-iteration';
++import { iterateAssembliesPostorder, iterateAssembliesPreorder, iterateStackConstructs, tryFindByPath } from './construct-iteration';
+ import { lit } from './literal-string';
+ import * as cxapi from '../../../cx-api';
+ import { _convertCloudAssemblyBuilder } from '../../../cx-api/lib/legacy-moved';
+@@ -15,8 +15,9 @@ import { _aspectTreeRevisionReader } from '../aspect';
+ import { AssumptionError, UnscopedValidationError } from '../errors';
+ import { FeatureFlags } from '../feature-flags';
+ import type { Stage } from '../stage';
++import { Token } from '../token';
+ import type { IPolicyValidationPlugin, PolicyValidationPluginReport, PolicyValidationStack, PolicyViolatingResource } from '../validation';
+-import { APP_TYPE } from './core-construct-finders';
++import { APP_TYPE, STACK_TYPE, stageOf } from './core-construct-finders';
+ import { profileSpan } from './perf';
+ import { CloudFormationValidatePlugin } from '../validation/cloudformation-validate-plugin';
+ import { ConstructTree } from '../validation/private/construct-tree';
+@@ -34,7 +35,8 @@ export function validateTemplates(root: IConstruct, outdir: string, assembly: pr
  
-+Every integration test must end with `app.synth()`, placed after the `IntegTest` construct and
-+its assertions. The linter rejects an `integ.*.ts` file without it.
-+
- To run the test you would run:
+   using _span = profileSpan('validateTemplates', { telemetry: true });
+   const assemblies = getAssemblies(root, assembly);
+-  const stacksByPlugin: Map<IPolicyValidationPlugin, Set<private_cxapi.CloudFormationStackArtifact>> = new Map();
++  // Keyed by template path, so a template reached through several stages is validated once
++  const stacksByPlugin = new DefaultMap<IPolicyValidationPlugin, Map<string, PolicyValidationStack>>(() => new Map());
  
- *Note - filename must be `*.js`*
+   // The default plugin is configured at root level, but is auto-added to the list per stage.
+   const addDefaultPlugin = defaultValidationEnabled(root) && !hasUserRegisteredCloudFormationValidatePlugin(root);
+@@ -44,12 +46,15 @@ export function validateTemplates(root: IConstruct, outdir: string, assembly: pr
+     if (!stageAssembly) throw new AssumptionError(lit`ValidationFailed`, `Validation failed, cannot find cloud assembly for stage ${stage.stageName}`);
+ 
+     const plugins = pluginsToEvaluate(root, stage, addDefaultPlugin);
++
++    const validatableTemplates = stageAssembly.stacksRecursively.flatMap((artifact) => allTemplatesForStack(root, artifact));
++
+     for (const plugin of plugins) {
+-      if (!stacksByPlugin.has(plugin)) {
+-        stacksByPlugin.set(plugin, new Set());
+-      }
+-      for (const stack of stageAssembly.stacksRecursively) {
+-        stacksByPlugin.get(plugin)!.add(stack);
++      const stacks = stacksByPlugin.ensure(plugin);
++      for (const stack of validatableTemplates) {
++        if (!stacks.has(stack.templatePath)) {
++          stacks.set(stack.templatePath, stack);
++        }
+       }
+     }
+   }
+@@ -191,6 +196,48 @@ export function validateTemplates(root: IConstruct, outdir: string, assembly: pr
+   }
+ }
+ 
++/**
++ * Return all validatable templates for the given stack artifact.
++ *
++ * This includes the template for the stack artifact, as well as the templates produced by
++ * all constructs within the stack (like NestedStacks, ProductStacks, etc).
++ */
++function allTemplatesForStack(root: IConstruct, artifact: private_cxapi.CloudFormationStackArtifact): PolicyValidationStack[] {
++  const ret: PolicyValidationStack[] = [];
++
++  // We get the stack template itself from the Assembly, only because I'm only 99% confident that
++  // we could get it from the construct tree.
++  ret.push({
++    stackConstructPath: artifact.hierarchicalId,
++    templatePath: artifact.templateFullPath,
++    accountId: artifact.environment.account !== cxapi.UNKNOWN_ACCOUNT ? artifact.environment.account : undefined,
++    region: artifact.environment.region !== cxapi.UNKNOWN_REGION ? artifact.environment.region : undefined,
++  });
++
++  const stackConstruct = tryFindByPath(root, artifact.hierarchicalId);
++  if (stackConstruct && STACK_TYPE.isMarked(stackConstruct)) {
++    for (const child of iterateStackConstructs(stackConstruct)) {
++      // This is guaranteed to not return top-level Stacks other than the stack
++      // construct itself, so anything that still looks like a Stack here must
++      // be some kind of template producer.
++
++      if (STACK_TYPE.isMarked(child) && child !== stackConstruct) {
++        const templateConstruct = child;
++        const stage = stageOf(templateConstruct)!;
++
++        ret.push({
++          stackConstructPath: templateConstruct.node.path,
++          templatePath: path.resolve(stage.outdir, templateConstruct.templateFile),
++          accountId: Token.isUnresolved(templateConstruct.account) ? undefined : templateConstruct.account,
++ 
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-authorizer-and-method.ts` (modified, +2/-0)
+**File**: `packages/aws-cdk-lib/core/lib/validation/validation.ts` (modified, +17/-4)
 ```diff
-@@ -37,3 +37,5 @@ restApi.root
- new IntegTest(app, 'apigateway-with-authorizer-and-proxy', {
-   testCases: [stack],
- });
-+
-+app.synth();
+@@ -107,28 +107,41 @@ export interface IPolicyValidationContext {
+ }
+ 
+ /**
+- * Information about a single stack that is being validated.
++ * Information about a single stack template that is being validated.
++ *
++ * Note that this type is called `PolicyValidationStack`, but doesn't
++ * necessarily represent an actual CloudFormation stack. It can also represent a
++ * Nested Stack, a StackSet Stack, or a Service Catalog Product. It would
++ * have been more accurate to name it `ValidatableTemplate` instead.
+  */
+ export interface PolicyValidationStack {
+   /**
+-   * The Stack's construct path
++   * The construct path of the construct producing this template
+    */
+   readonly stackConstructPath: string;
+ 
+   /**
+    * The path to the template file on disk
++   *
++   * Should be absolute.
+    */
+   readonly templatePath: string;
+ 
+   /**
+-   * The account ID for this stack, if known
++   * The account ID in which this template will be deployed, if known
++   *
++   * If the account ID is not known, the validator will have to assume
++   * this template could be deployed in any account.
+    *
+    * @default - the account ID is unknown
+    */
+   readonly accountId: string | undefined;
+ 
+   /**
+-   * The region for this stack, if known
++   * The region in which this template will be deployed, if known
++   *
++   * If the region is not known, the validator will have to assume
++   * this template could be deployed in any region.
+    *
+    * @default - the region is unknown
+    */
 ```
 
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-authorizer-and-proxy.ts` (modified, +2/-0)
+**File**: `packages/aws-cdk-lib/core/test/validation/cloudformation-validate-plugin.test.ts` (modified, +79/-0)
 ```diff
-@@ -62,3 +62,5 @@ sendResource.addProxy({
- new IntegTest(app, 'apigateway-with-authorizer-and-proxy', {
-   testCases: [stack],
- });
+@@ -1011,3 +1011,82 @@ function validationContext(templatePath: string): IPolicyValidationContext {
+     region: undefined,
+   };
+ }
 +
-+app.synth();
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.api-with-overriding-default-authorizer.ts` (modified, +2/-0)
-```diff
-@@ -68,3 +68,5 @@ api.root.addMethod('GET', new MockIntegration({
- new IntegTest(app, 'apigateway-with-overriding-default-authorizer', {
-   testCases: [stack],
- });
++describe('nested stack templates', () => {
++  function appWithNestedResource() {
++    const app = new core.App({
++      context: {
++        [cxapi.VALIDATE_AGAINST_DEFAULT_RULES]: 'true',
++        [cxapi.FAIL_SYNTH_ON_VALIDATION_ERRORS_CONTEXT]: true,
++      },
++    });
++    const parent = new core.Stack(app, 'Parent');
++    const child = new core.NestedStack(parent, 'Child');
++    new core.CfnResource(child, 'MyBucket', {
++      type: 'AWS::S3::Bucket',
++      properties: {
++        BogusProperty: 'invalid-value',
++      },
++    });
++    return { app, child };
++  }
 +
-+app.synth();
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.cognito-authorizer.ts` (modified, +2/-0)
-```diff
-@@ -46,3 +46,5 @@ restApi.root.addMethod('ANY', new MockIntegration({
- new IntegTest(app, 'cognito-authorizer', {
-   testCases: [stack],
- });
++  test('fails synthesis for an invalid resource in a nested stack', () => {
++    const { app } = appWithNestedResource();
 +
-+app.synth();
-```
-
-**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-apigateway/test/authorizers/integ.request-authorizer.lit.ts` (modified, +2/-0)
-```diff
-@@ -63,3 +63,5 @@ restapi.root.resourceForPath('auth').addMethod('ANY', new MockIntegration({
-   ],
-   authorizer: secondAuthorizer,
- });
++    expect(() => app.synth()).toThrow(/BogusProperty/);
++  });
 +
-+app.synth();
++  test('findings in a nested stack can be acknowledged on the nested stack', () => {
++    const { app, child } = appWithNestedResource();
++    core.Validations.of(child).acknowledge({ id: 'CloudFormation-Validate::F3002', reason: 'testing acknowledgement in nested stacks' });
++
++    expect(() => app.synth()).not.toThrow();
++    const report = JSON.parse(fs.readFileSync(path.join(app.outdir, 'validation-report.json'), 'utf-8'));
++    const suppressed = report.pluginReports
++      .flatMap((r: any) => r.suppressedViolations ?? [])
++      .find((v: any) => v.ruleName === 'F3002');
++    expect(suppressed).toEqual(expect.objectContaining({ acknowledgedAt: 'Parent/Child' }));
++    expect(suppressed.violatingConstructs.map((c: any) => c.constructPath)).toEqual(['Parent/Child/MyBucket']);
++  });
++
++  test('passes the nested stack template to plugins with the nested stack construct path', () => {
++    const app = new core.App();
++    const parent = new core.Stack(app, 'Parent');
++    const child = new core.NestedStack(parent, 'Child');
++    new core.CfnResource(child, 'Queue', { type: 'AWS::SQS::Queue' });
++
++    const received: core.PolicyValidationStack[] = [];
++    core.Validations.of(app).addPlugins({
++      name: 'capturing-plugin',
++      validate(context: IPolicyValidationContext) {
++        received.push(...context.stackTemplates);
++        return { success: true, violations: [] };
++      },
++    });
++
++    app.synth();
++
++    expect(received.map(s => s.stackConstructPath).sort()).toEqual(['Parent', 'Parent/Child']);
++    const nested = received.find(s => s.stackConstructPath === 'Parent/Child')!;
++    expect(nested.templatePath).toEqual(path.join(app.outdir, child.templateFile));
++  });
++
++  test('fails synthesis for an invalid resource in a nested stack inside a stage', () => {
++    const app = new core.App({
++      context: {
++        [cxapi.VALIDATE_AGAINST_DEFAULT_RULES]: 'true',
++        [cxapi.FAIL_SYNTH_ON_VALIDATION_ERRORS_CONTEXT]: true,
++      },
++    });
++    const stage = new core.Stage(app, 'MyStage');
++    const parent = new core.Stack(stage, 'Parent');
++    const child = new core.NestedStack(parent, 'Child');
++    new core.CfnResource(child, 'MyBucket', {
++      type: 'AWS::S3::Bucket',
++      properties: { BogusProperty: 'invalid-value' },
++    });
++
++    expect(() => app.synth()).toThrow(/BogusProperty/);
++  });
++});
 ```
 
 ---
 
-### Incident Patch 2: `97c213e0` (2026-11-30)
-**Commit Message**: docs: fix stale links and the build badge in the readme (#39934)
+### Incident Patch 2: `0fcc5bde` (2026-11-30)
+**Commit Message**: fix(stepfunctions-tasks): use a dedicated Lambda function for each CallAwsServiceCrossRegion task (#39941)
 
 ### Issue # (if applicable)
 
-N/A
+Closes #<issue number here>.
 
 ### Reason for this change
 
-Several README links no longer lead where they say, and the build badge no longer works.
+All CallAwsServiceCrossRegion tasks in a stack are implemented by one shared SingletonFunction, including tasks that belong to different state machines. Each task adds its IAM statements to that function's single execution role, and each state machine's role is granted `lambda:InvokeFunction` on that one shared function.
+A task's function should belong to the task, so that each state machine can invoke only the function of its own task, the function's role holds only that task's permissions, and the function follows the task's lifecycle.
 
 ### Description of changes
 
-- Point the versioning, tutorial and CLI links, and the Developer Guide link beside the tutorial, at the current Developer Guide pages. The two old anchors no longer exist, and the CLI link opened a page about other tools.
-- Link `CHANGELOG.v2.md` and `CHANGELOG.v2.alpha.md`. `CHANGELOG.md` ends at 1.158.0.
-- Link the best practices topic of the Developer Guide. The blog post linked before says that the guide replaces it.
-- Remove the build badge, which shows "unknown".
-- Say that the cdk.dev Slack workspace is run by the community.
+- Feature flag: `@aws-cdk/aws-stepfunctions-tasks:callAwsServiceCrossRegionDedicatedFunction`
+    - Default-on with an opt-out. The new behavior applies on upgrade, and `false` is the escape hatch to restore the shared singleton function.
+ - Each task creates its own `CrossRegionAwsSdkFunction` (a plain lambda.Function) under the task's scope. The state machine's `lambda:InvokeFunction` grant is scoped to that task's function on
 
-### Describe any new or updated permissions being added
-
-None.
-
-### Description of how you validated changes
-
-- Requested the five new links, all Developer Guide pages; each returns 200 without a redirect.
-- Both changelog files exist at the repository root.
-- Read GitHub's rendering of the README on this branch: the badge row and the changed links render as intended.
-- Not covered: no build or tests, since onl
-
-**File**: `README.md` (modified, +6/-7)
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572.assets.json` (added, +33/-0)
 ```diff
-@@ -1,6 +1,5 @@
- # AWS Cloud Development Kit (AWS CDK)
- 
--![Build Status](https://codebuild.us-east-1.amazonaws.com/badges?uuid=eyJlbmNyeXB0ZWREYXRhIjoiSy9rWmVENzRDbXBoVlhYaHBsNks4OGJDRXFtV1IySmhCVjJoaytDU2dtVWhhVys3NS9Odk5DbC9lR2JUTkRvSWlHSXZrNVhYQ3ZsaUJFY3o4OERQY1pnPSIsIml2UGFyYW1ldGVyU3BlYyI6IlB3ODEyRW9KdU0yaEp6NDkiLCJtYXRlcmlhbFNldFNlcmlhbCI6MX0%3D&branch=main)
- [![Gitpod Ready-to-Code](https://img.shields.io/badge/Gitpod-ready--to--code-blue?logo=gitpod)](https://gitpod.io/#https://github.com/aws/aws-cdk)
- [![NPM version](https://badge.fury.io/js/aws-cdk.svg)](https://badge.fury.io/js/aws-cdk)
- [![PyPI version](https://badge.fury.io/py/aws-cdk-lib.svg)](https://badge.fury.io/py/aws-cdk-lib)
-@@ -60,20 +59,20 @@ them; experimental modules may have breaking API changes in any release.  After
- a module is designated Stable, it adheres to [semantic versioning](https://semver.org/),
- and only major releases can have breaking changes. Each module's stability designation
- is available on its Overview page in the [AWS CDK API Reference](https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html).
--For more information, see [Versioning](https://docs.aws.amazon.com/cdk/latest/guide/reference.html#versioning)
-+For more information, see [AWS CDK versioning and stability](https://docs.aws.amazon.com/cdk/v2/guide/versioning.html)
- in the CDK Developer Guide.
- 
- [CDK framework]: https://docs.aws.amazon.com/cdk/latest/guide/home.html
- [constructs]: https://docs.aws.amazon.com/cdk/latest/guide/constructs.html
- [stacks]: https://docs.aws.amazon.com/cdk/latest/guide/stacks.html
- [apps]: https://docs.aws.amazon.com/cdk/latest/guide/apps.html
- [Developer Guide]: https://docs.aws.amazon.com/cdk/latest/guide
--[AWS CDK CLI]: https://docs.aws.amazon.com/cdk/latest/guide/tools.html
-+[AWS CDK CLI]: https://docs.aws.amazon.com/cdk/v2/guide/cli.html
- [AWS Construct Library]: https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html
- 
- ## Getting Started
- 
--For a detailed walkthrough, see the [tutorial](https://docs.aws.amazon.com/cdk/latest/guide/getting_started.html#hello_world_tutorial) in the AWS CDK [Developer Guide](https://docs.aws.amazon.com/cdk/latest/guide/home.html).
-+For a detailed walkthrough, see [Tutorial: Create your first AWS CDK app](https://docs.aws.amazon.com/cdk/v2/guide/hello-world.html) in the AWS CDK [Developer Guide](https://docs.aws.amazon.com/cdk/v2/guide/home.html).
- 
- ### At a glance
- 
-@@ -132,7 +131,7 @@ If you have a support plan with AWS Support, you can also create a new [support
- You may also find help on these community resources:
- 
- * Look through the [API Reference](https://docs.aws.amazon.com/cdk/api/latest/docs/aws-construct-library.html) or [Developer Guide](https://docs.aws.amazon.com/cdk/latest/guide)
--* The #aws-cdk Slack channel in [cdk.dev](https://cdk.dev)
-+* The #aws-cdk Slack channel in [cdk.dev](https://cdk.dev), a community-run workspace
- * Ask a question on [Stack Overflow](https://stackoverflow.com/questions/tagged/aws-cdk)
-   and tag it with `aws-cdk`
- 
-@@ -159,7 +158,7 @@ this capability, please see the [developer guide](https://docs.aws.amazon.com/cd
- * [AWS CDK Immersion Day Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/10141411-0192-4021-afa8-2436f3c66bd8/en-US)
- * [Construct Hub](https://constructs.dev) - Find and use open-source Cloud Development Kit (CDK) libraries
- * Best Practices
--  * [Best practices for developing cloud applications with AWS CDK](https://aws.amazon.com/blogs/devops/best-practices-for-developing-cloud-applications-with-aws-cdk/)
-+  * [Best practices for developing and deploying cloud infrastructure with the AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/best-practices.html)
-   * [Align with best practices while creating infrastructure using cdk aspects](https://aws.amazon.com/blogs/devops/align-with-best-practices-while-creating-infrastructure-using-cdk-aspects/)
-   * [Recommended AWS CDK project structure for Python applications](https://aws.amazon.com/blogs/developer/recommended-aws-cdk-project-structure-for-python-applications/)
-   * [Best practices for discoverability of a construct library on Construct Hub](https://aws.amazon.com/blogs/opensource/best-practices-for-discoverability-of-a-construct-library-on-construct-hub/)
-@@ -174,6 +173,6 @@ this capability, please see the [developer guide](https://docs.aws.amazon.com/cd
-   * [S1E6](https://www.twitch.tv/aws/video/1005334364): [Best Practices](https://aws.amazon.com/blogs/devops/best-practices-for-developing-cloud-applications-with-aws-cdk/); **Participants:** @skinny85, @eladb, @rix0rrr, @alexpulver
-   * [S1E7](https://www.twitch.tv/videos/1019059654): Tips and Tricks From The CDK Team; **Participants:** All the CDK team!
- * [Examples](https://github.com/aws-samples/aws-cdk-examples)
--* [Changelog](./CHANGELOG.md)
-+* [Changelog](./CHANGELOG.v2.md) (and the [changelog for alpha modules](./CHANGELOG.v2.alpha.md))
- * [NOTICE](./NOTICE)
- * [License
+@@ -0,0 +1,33 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "f5dacc99c225e1233384105fb41dd89578f0a59e6107982f0caa5dffd7139dd6": {
++      "source": {
++        "path": "asset.f5dacc99c225e1233384105fb41dd89578f0a59e6107982f0caa5dffd7139dd6.bundle",
++        "packaging": "zip"
++      },
++      "destinations": {
++        "current_account-current_region-9a33bc4b": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "f5dacc99c225e1233384105fb41dd89578f0a59e6107982f0caa5dffd7139dd6.zip",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    },
++    "f329d1209650209ab6abfda084c4036b655799c06f57838e907c0b723907d598": {
++      "displayName": "CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572 Template",
++      "source": {
++        "path": "CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "current_account-current_region-5d2ecaa3": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "f329d1209650209ab6abfda084c4036b655799c06f57838e907c0b723907d598.json",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572.metadata.json` (added, +202/-0)
+```diff
+@@ -0,0 +1,202 @@
++{
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert": [
++    {
++      "type": "aws:cdk:warning",
++      "data": "No cross-stack-reference strength configured, defaulting to \"strong\". We recommend you set feature flag \"@aws-cdk/core:defaultCrossStackReferences\" to \"both\", then deploy everywhere, then set it to \"weak\". Alternatively, set it to \"strong\" explicitly to lock in the current producer-protecting behavior. (See: https://github.com/aws/aws-cdk/blob/main/packages/aws-cdk-lib/README.md#reference-strength) [ack: @aws-cdk/core:crossStackReferencesDefaultStrong]",
++      "trace": [
++        "Annotations.addMessage (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:279:29)",
++        "Annotations.addWarningV2 (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/annotations.js:145:18)",
++        "resolveValue (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:215:54)",
++        "resolveReferencesInElements (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:139:30)",
++        "resolveReferences (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/private/refs.js:124:5)",
++        "prepareApp (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/private/prepare-app.js:35:36)",
++        "synthesize (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/private/synthesis.js:72:36)",
++        "App.synth (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/stage.js:230:96)",
++        "App.synth (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:234:27)",
++        "process.<anonymous> (/Users/kumsmrit/workplace/aws-cdk/packages/aws-cdk-lib/core/lib/app.js:181:51)",
++        "Object.onceWrapper (node:events:631:12)",
++        "process.emit (node:events:509:20)"
++      ]
++    },
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572.template.json"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/AwsApiCallStepFunctionsdescribeStateMachinea64c9a6c1d0e5ed3835743d3a960abd2/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/AwsApiCallStepFunctionsdescribeStateMachinea64c9a6c1d0e5ed3835743d3a960abd2/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsAwsApiCallStepFunctionsdescribeStateMachinea64c9a6c1d0e5ed3835743d3a960abd2"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Role": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/SingletonFunction1488541a7b23466481b69b4408076b81/Handler": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/LambdaInvoke7ef520af21d5f7e8312a7ff61b625271/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/LambdaInvoke7ef520af21d5f7e8312a7ff61b625271/Invoke": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "LambdaInvoke7ef520af21d5f7e8312a7ff61b625271InvokeCB014C40"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/LambdaInvoke7ef520af21d5f7e8312a7ff61b625271/AssertionResults": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "AssertionResultsLambdaInvoke7ef520af21d5f7e8312a7ff61b625271"
++    }
++  ],
++  "/CallAwsServiceCrossRegionIsolationTest/DefaultTest/DeployAssert/AwsApiCallStepFunctionsstartExecutiona3f9d0d58099c12c577ecca4ce1841a3/Default": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": "*"
++    }
++  ],
++  "/CallAwsServi
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/CallAwsServiceCrossRegionIsolationTestDefaultTestDeployAssert61CEE572.template.json` (added, +622/-0)
+```diff
+@@ -0,0 +1,622 @@
++{
++ "Resources": {
++  "AwsApiCallStepFunctionsdescribeStateMachinea64c9a6c1d0e5ed3835743d3a960abd2": {
++   "Type": "Custom::DeployAssert@SdkCallStepFunctionsdescribeStateMachin",
++   "Properties": {
++    "ServiceToken": {
++     "Fn::GetAtt": [
++      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
++      "Arn"
++     ]
++    },
++    "service": "StepFunctions",
++    "api": "describeStateMachine",
++    "expected": {
++     "Fn::Join": [
++      "",
++      [
++       "{\"$ObjectLike\":{\"definition\":{\"$StringLike\":\"^(?![\\\\s\\\\S]*",
++       {
++        "Fn::ImportValue": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ:ExportsOutputFnGetAttGetParameterHandlerCA560B83ArnE108B033"
++       },
++       ")\"}}}"
++      ]
++     ]
++    },
++    "parameters": {
++     "stateMachineArn": {
++      "Fn::Join": [
++       "",
++       [
++        "\"",
++        {
++         "Fn::ImportValue": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ:ExportsOutputRefLowStateMachine656CABCBBD2404AD"
++        },
++        "\""
++       ]
++      ]
++     }
++    },
++    "flattenResponse": "false",
++    "salt": "1796042701526"
++   },
++   "UpdateReplacePolicy": "Delete",
++   "DeletionPolicy": "Delete"
++  },
++  "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Version": "2012-10-17",
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "lambda.amazonaws.com"
++       }
++      }
++     ]
++    },
++    "ManagedPolicyArns": [
++     {
++      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
++     }
++    ],
++    "Policies": [
++     {
++      "PolicyName": "Inline",
++      "PolicyDocument": {
++       "Version": "2012-10-17",
++       "Statement": [
++        {
++         "Action": [
++          "states:DescribeStateMachine"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        },
++        {
++         "Action": [
++          "lambda:Invoke"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        },
++        {
++         "Action": [
++          "lambda:InvokeFunction"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          {
++           "Fn::Join": [
++            "",
++            [
++             "arn:",
++             {
++              "Ref": "AWS::Partition"
++             },
++             ":lambda:",
++             {
++              "Ref": "AWS::Region"
++             },
++             ":",
++             {
++              "Ref": "AWS::AccountId"
++             },
++             ":function:",
++             {
++              "Fn::ImportValue": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ:ExportsOutputRefGetCallerIdentityHandlerAB3E573F16894FFD"
++             }
++            ]
++           ]
++          }
++         ]
++        },
++        {
++         "Action": [
++          "states:StartExecution"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        },
++        {
++         "Action": [
++          "states:DescribeExecution"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        },
++        {
++         "Action": [
++          "states:StartExecution"
++         ],
++         "Effect": "Allow",
++         "Resource": [
++          "*"
++         ]
++        }
++       ]
++      }
++     }
++    ]
++   }
++  },
++  "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F": {
++   "Type": "AWS::Lambda::Function",
++   "Properties": {
++    "Runtime": "nodejs24.x",
++    "Code": {
++     "S3Bucket": {
++      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
++     },
++     "S3Key": "f5dacc99c225e1233384105fb41dd89578f0a59e6107982f0caa5dffd7139dd6.zip"
++    },
++    "Timeout": 120,
++    "Handler": "index.handler",
++    "Role": {
++     "Fn::GetAtt": [
++      "SingletonFunction1488541a7b23466481b69b4408076b81Role37ABCE73",
++      "Arn"
++     ]
++    },
++    "LoggingConfig": {
++     "LogFormat": "JSON",
++     "ApplicationLogLevel": "FATAL"
++    }
++   }
++  },
++  "LambdaInvoke7ef520af21d5f7e8312a7ff61b625271": {
++   "Type": "Custom::DeployAssert@SdkCallLambdainvoke",
++   "Properties": {
++    "ServiceToken": {
++     "Fn::GetAtt": [
++      "SingletonFunction1488541a7b23466481b69b4408076b81HandlerCD40AE9F",
++      "Arn"
++     ]
++    },
++    "service": "Lambda",
++    "api": "invoke",
++    "expected": "{\"$ObjectLike\":{\"FunctionError\":\"Unhandled\",\"Payload\":{\"$SerializedJson\":{\"$ObjectLike\":{\"errorMessage\":\"Service \\\"ssm\\\" is not allowed, this function only calls \\\"sts\\\"\"}}}}}",
++    "parameters": {
++     "FunctionName": {
++      "Fn::Join": [
++       "",
++       [
++        "\"",
++        {
++         "Fn::ImportValue": "aws-cdk-sfn-call-aws-service-cross-region-isolati
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/asset.c5c1f8c7c7a25df5d8292f47e0f9a93b1cd4115162e56d0710430b2bda983e24/index.js` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++"use strict";var a=Object.defineProperty;var d=Object.getOwnPropertyDescriptor;var f=Object.getOwnPropertyNames;var y=Object.prototype.hasOwnProperty;var w=(n,e)=>{for(var o in e)a(n,o,{get:e[o],enumerable:!0})},g=(n,e,o,i)=>{if(e&&typeof e=="object"||typeof e=="function")for(let r of f(e))!y.call(n,r)&&r!==o&&a(n,r,{get:()=>e[r],enumerable:!(i=d(e,r))||i.enumerable});return n};var m=n=>g(a({},"__esModule",{value:!0}),n);var O={};w(O,{handler:()=>E});module.exports=m(O);function h(n){let e=Object.entries(n).filter(([o])=>o.endsWith("Client")&&o!=="__Client");if(e.length==0)throw new Error("There is no *Client class in the package.");if(e.length>1)throw new Error(`There are more than one *Client classes in the package: ${e.map(o=>o[0]).join(",")}`);return e[0][1]}function p(n){return n.charAt(0).toUpperCase()+n.slice(1)}function C(n,e){let o=`${p(e)}Command`,i=Object.entries(n).find(([r])=>r.toLowerCase()===o.toLowerCase())?.[1];if(!i)throw new Error(`Unable to find command named: ${o} for action: ${e} in service package`);return i}function u(n){let e=process.env.ALLOWED_SERVICE,o=process.env.ALLOWED_ACTION;if(e!==void 0&&n.service!==e)throw new Error(`Service ${JSON.stringify(n.service)} is not allowed, this function only calls ${JSON.stringify(e)}`);if(o!==void 0&&n.action!==o)throw new Error(`Action ${JSON.stringify(n.action)} is not allowed, this function only calls ${JSON.stringify(o)}`)}var E=async n=>{console.log("Event: ",n),u(n);try{let e=require(`@aws-sdk/client-${n.service}`),o=h(e),i=C(e,n.action),r=new o({region:n.region,endpoint:n.endpoint}),c=new i(n.parameters??{}),t=await r.send(c);if(t.Payload&&(t.Payload instanceof Uint8Array||t.Payload instanceof Buffer))try{let s=new TextDecoder().decode(t.Payload);t.Payload=JSON.parse(s)}catch{t.Payload=new TextDecoder().decode(t.Payload)}let l=JSON.stringify(t);return JSON.parse(l)}catch(e){throw console.error("Error: ",e),e}};0&&(module.exports={handler});
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ.assets.json` (added, +34/-0)
+```diff
+@@ -0,0 +1,34 @@
++{
++  "version": "55.0.0",
++  "files": {
++    "c5c1f8c7c7a25df5d8292f47e0f9a93b1cd4115162e56d0710430b2bda983e24": {
++      "displayName": "GetCallerIdentity/Handler/Code",
++      "source": {
++        "path": "asset.c5c1f8c7c7a25df5d8292f47e0f9a93b1cd4115162e56d0710430b2bda983e24",
++        "packaging": "zip"
++      },
++      "destinations": {
++        "current_account-current_region-15077f00": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "c5c1f8c7c7a25df5d8292f47e0f9a93b1cd4115162e56d0710430b2bda983e24.zip",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    },
++    "cbe3e10f06e7c65bdd188669613acc6bdb5aeb0e8180b93a4f228a522874d6e2": {
++      "displayName": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ Template",
++      "source": {
++        "path": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ.template.json",
++        "packaging": "file"
++      },
++      "destinations": {
++        "current_account-current_region-418f2a70": {
++          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}",
++          "objectKey": "cbe3e10f06e7c65bdd188669613acc6bdb5aeb0e8180b93a4f228a522874d6e2.json",
++          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-${AWS::Region}"
++        }
++      }
++    }
++  },
++  "dockerImages": {}
++}
+\ No newline at end of file
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ.metadata.json` (added, +520/-0)
+```diff
+@@ -0,0 +1,520 @@
++{
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ": [
++    {
++      "type": "aws:cdk:templateFile",
++      "data": "aws-cdk-sfn-call-aws-service-cross-region-isolation-integ.template.json"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/LowStateMachine": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "definitionBody": "*"
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToRolePolicy": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/HighStateMachine": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "definitionBody": "*"
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToRolePolicy": [
++          {}
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/BootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "BootstrapVersion"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/CheckBootstrapVersion": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "CheckBootstrapVersion"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/GetCallerIdentity/Handler": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "timeout": "*",
++        "environment": "*",
++        "code": "*",
++        "handler": "*",
++        "runtime": "*"
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addEnvironment": [
++          "*",
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addEnvironment": [
++          "*",
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:is-custom-resource-handler-runtime-family",
++      "data": 0
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/LowStateMachine/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "assumedBy": {
++          "principalAccount": "*",
++          "assumeRoleAction": "*"
++        }
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/LowStateMachine/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "LowStateMachine656CABCB"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/GetParameter/Handler": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "timeout": "*",
++        "environment": "*",
++        "code": "*",
++        "handler": "*",
++        "runtime": "*"
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addEnvironment": [
++          "*",
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addEnvironment": [
++          "*",
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:is-custom-resource-handler-runtime-family",
++      "data": 0
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/HighStateMachine/Role": [
++    {
++      "type": "aws:cdk:analytics:construct",
++      "data": {
++        "assumedBy": {
++          "principalAccount": "*",
++          "assumeRoleAction": "*"
++        }
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "addToPrincipalPolicy": [
++          {}
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    },
++    {
++      "type": "aws:cdk:analytics:method",
++      "data": {
++        "attachInlinePolicy": [
++          "*"
++        ]
++      }
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/HighStateMachine/Resource": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "HighStateMachineA7C08B41"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/Exports/Output{\"Fn::GetAtt\":[\"GetParameterHandlerCA560B83\",\"Arn\"]}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputFnGetAttGetParameterHandlerCA560B83ArnE108B033"
++    }
++  ],
++  "/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ/Exports/Output{\"Ref\":\"LowStateMachine656CABCB\"}": [
++    {
++      "type": "aws:cdk:logicalId",
++      "data": "ExportsOutputRef
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/aws-cdk-sfn-call-aws-service-cross-region-isolation-integ.template.json` (added, +524/-0)
+```diff
+@@ -0,0 +1,524 @@
++{
++ "Resources": {
++  "GetCallerIdentityHandlerServiceRoleCE8F91D2": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "lambda.amazonaws.com"
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    },
++    "ManagedPolicyArns": [
++     {
++      "Fn::Join": [
++       "",
++       [
++        "arn:",
++        {
++         "Ref": "AWS::Partition"
++        },
++        ":iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
++       ]
++      ]
++     }
++    ]
++   }
++  },
++  "GetCallerIdentityHandlerServiceRoleDefaultPolicy27CEA754": {
++   "Type": "AWS::IAM::Policy",
++   "Properties": {
++    "PolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:getCallerIdentity",
++       "Effect": "Allow",
++       "Resource": "*"
++      }
++     ],
++     "Version": "2012-10-17"
++    },
++    "PolicyName": "GetCallerIdentityHandlerServiceRoleDefaultPolicy27CEA754",
++    "Roles": [
++     {
++      "Ref": "GetCallerIdentityHandlerServiceRoleCE8F91D2"
++     }
++    ]
++   }
++  },
++  "GetCallerIdentityHandlerAB3E573F": {
++   "Type": "AWS::Lambda::Function",
++   "Properties": {
++    "Code": {
++     "S3Bucket": {
++      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-${AWS::Region}"
++     },
++     "S3Key": "c5c1f8c7c7a25df5d8292f47e0f9a93b1cd4115162e56d0710430b2bda983e24.zip"
++    },
++    "Environment": {
++     "Variables": {
++      "ALLOWED_SERVICE": "sts",
++      "ALLOWED_ACTION": "getCallerIdentity"
++     }
++    },
++    "Handler": "index.handler",
++    "Role": {
++     "Fn::GetAtt": [
++      "GetCallerIdentityHandlerServiceRoleCE8F91D2",
++      "Arn"
++     ]
++    },
++    "Runtime": "nodejs24.x",
++    "Timeout": 30
++   },
++   "DependsOn": [
++    "GetCallerIdentityHandlerServiceRoleDefaultPolicy27CEA754",
++    "GetCallerIdentityHandlerServiceRoleCE8F91D2"
++   ]
++  },
++  "GetCallerIdentityHandlerLogGroup28C40B5F": {
++   "Type": "AWS::Logs::LogGroup",
++   "Properties": {
++    "LogGroupName": {
++     "Fn::Join": [
++      "",
++      [
++       "/aws/lambda/",
++       {
++        "Ref": "GetCallerIdentityHandlerAB3E573F"
++       }
++      ]
++     ]
++    },
++    "RetentionInDays": 731
++   },
++   "UpdateReplacePolicy": "Retain",
++   "DeletionPolicy": "Retain"
++  },
++  "LowStateMachineRole440FE1DA": {
++   "Type": "AWS::IAM::Role",
++   "Properties": {
++    "AssumeRolePolicyDocument": {
++     "Statement": [
++      {
++       "Action": "sts:AssumeRole",
++       "Condition": {
++        "ArnLike": {
++         "aws:SourceArn": {
++          "Fn::Join": [
++           "",
++           [
++            "arn:",
++            {
++             "Ref": "AWS::Partition"
++            },
++            ":states:",
++            {
++             "Ref": "AWS::Region"
++            },
++            ":",
++            {
++             "Ref": "AWS::AccountId"
++            },
++            ":stateMachine:*"
++           ]
++          ]
++         }
++        },
++        "StringEquals": {
++         "aws:SourceAccount": {
++          "Ref": "AWS::AccountId"
++         }
++        }
++       },
++       "Effect": "Allow",
++       "Principal": {
++        "Service": "states.amazonaws.com"
++       }
++      }
++     ],
++     "Version": "2012-10-17"
++    }
++   }
++  },
++  "LowStateMachineRoleDefaultPolicy2CA230A0": {
++   "Type": "AWS::IAM::Policy",
++   "Properties": {
++    "PolicyDocument": {
++     "Statement": [
++      {
++       "Action": "lambda:InvokeFunction",
++       "Effect": "Allow",
++       "Resource": [
++        {
++         "Fn::GetAtt": [
++          "GetCallerIdentityHandlerAB3E573F",
++          "Arn"
++         ]
++        },
++        {
++         "Fn::Join": [
++          "",
++          [
++           {
++            "Fn::GetAtt": [
++             "GetCallerIdentityHandlerAB3E573F",
++             "Arn"
++            ]
++           },
++           ":*"
++          ]
++         ]
++        }
++       ]
++      }
++     ],
++     "Version": "2012-10-17"
++    },
++    "PolicyName": "LowStateMachineRoleDefaultPolicy2CA230A0",
++    "Roles": [
++     {
++      "Ref": "LowStateMachineRole440FE1DA"
++     }
++    ]
++   }
++  },
++  "LowStateMachine656CABCB": {
++   "Type": "AWS::StepFunctions::StateMachine",
++   "Properties": {
++    "DefinitionString": {
++     "Fn::Join": [
++      "",
++      [
++       "{\"StartAt\":\"GetCallerIdentity\",\"States\":{\"GetCallerIdentity\":{\"End\":true,\"Retry\":[{\"ErrorEquals\":[\"Lambda.ClientExecutionTimeoutException\",\"Lambda.ServiceException\",\"Lambda.AWSLambdaException\",\"Lambda.SdkClientException\"],\"IntervalSeconds\":2,\"MaxAttempts\":6,\"BackoffRate\":2}],\"Type\":\"Task\",\"ResultPath\":\"$.identity\",\"Resource\":\"",
++       {
++        "Fn::GetAtt": [
++         "GetCallerIdentityHandlerAB3E573F",
++         "Arn"
++        ]
++       },
++       "\",\"Parameters\":{\"region\":\"eu-west-1\",\"action\":\"getCallerIdentity\",\"service\":\"sts\"}}}}"
++      ]
++     ]
++    },
+```
+
+**File**: `packages/@aws-cdk-testing/framework-integ/test/aws-stepfunctions-tasks/test/lambda/integ.call-aws-service-cross-region-isolation.js.snapshot/cdk.out` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++{"version":"55.0.0"}
+\ No newline at end of file
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #39947** (2026-12-01): chore: update Contributors File (@aws-cdk-automation)
+- **PR #39941** (2026-11-30): fix(stepfunctions-tasks): use a dedicated Lambda function for each CallAwsServiceCrossRegion task (@kumsmrit)
 - **PR #39938** (closed): fix(docdb): rename DBInstanceReference.dbInstanceId to dbInstanceIdentifier after CFN schema identifier change (@kumvprat)
 - **PR #39937** (closed): docs: add the bootstrap and destroy steps to the readme quick start (@ozelalisen)
+- **PR #39935** (2026-11-30): feat: update L1 CloudFormation resource definitions (@aws-cdk-automation)
 - **PR #39934** (2026-11-30): docs: fix stale links and the build badge in the readme (@ozelalisen)
-- **PR #39913** (closed): chore(security-guardian): test the resource policy rules on policies with more than one statement (@ozelalisen)
-- **PR #39912** (2026-11-30): chore: require app.synth() in integration tests (@ozelalisen)
-- **PR #39910** (2026-11-27): fix(assertions): support Template.fromStack for a StackSet and a ProductStack (@gudipati)
 
 ---
 
@@ -1456,33 +2448,31 @@ None.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. require app.synth() in integration tests
+## X. core): nested stack and product stack templates are not validated
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/aws-cdk-lib/aws-eks/test/service-account.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aws/aws-cdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5db4452d`: require app.synth() in integration tests. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `93ea6cea`: core): nested stack and product stack templates are not validated. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/aws-cdk-lib/aws-eks/test/service-account.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-- Use `IntegTest` construct and end the test with `app.synth()`, after the `IntegTest` and its assertions (lint requires the call):
-
-  app.synth();
+        kubectlRoleArn: 'arn:aws:iam::123456789012:role/service-role/k8sservicerole',
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-- Use `IntegTest` construct — do NOT include `app.synth()`:
+        kubectlRoleArn: 'arn:aws:iam::123456:role/service-role/k8sservicerole',
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5db4452d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `93ea6cea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

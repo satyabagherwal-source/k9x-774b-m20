@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-5D0G",
-    "timestamp": "2026-11-29T19:20:46.624Z",
-    "repository": "n4ze3m/tiny-voca",
-    "learningId": "learn-huggingface-n4ze3m-tiny-voca",
-    "contentHash": "0fc8fd469795228e3415f617152aeea83bbdba4f3155f80b0622b1648a606d57",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-5DNV",
-    "timestamp": "2026-11-29T19:20:47.467Z",
-    "repository": "tw93/Pake",
-    "learningId": "learn-github-tw93-pake",
-    "contentHash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-R5RB",
     "timestamp": "2026-11-29T19:37:43.655Z",
     "repository": "meituan-longcat/LongCat-Video-Avatar-1.6",
@@ -7490,6 +7460,36 @@
     "repository": "jellyfin/Swiftfin",
     "learningId": "learn-github-jellyfin-swiftfin",
     "contentHash": "ed0a0d9e6aa3d906b1bd0052d103b5f154124e354fffe51726d6a00bafdf3c3e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-TB8P",
+    "timestamp": "2026-12-01T07:34:54.505Z",
+    "repository": "aws/aws-cdk",
+    "learningId": "learn-github-aws-aws-cdk",
+    "contentHash": "c73e1547285a80787d55d31d9c0f85240904709c3212597d9f3aa9f0644649f1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-TC8O",
+    "timestamp": "2026-12-01T07:34:55.800Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

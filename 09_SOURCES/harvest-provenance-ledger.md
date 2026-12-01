@@ -14948,3 +14948,5 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `59bd94ae` | Multi-dimensional audit evidence | 2026-12-01T07:16:03.620Z |
 | `learn-github-flox-flox` | `https://github.com/flox/flox` | `c634afb6` | Multi-dimensional audit evidence | 2026-12-01T07:26:08.703Z |
 | `learn-github-jellyfin-swiftfin` | `https://github.com/jellyfin/Swiftfin` | `a59a363f` | Multi-dimensional audit evidence | 2026-12-01T07:26:13.702Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `db38f414` | Multi-dimensional audit evidence | 2026-12-01T07:34:54.508Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `60c5bf72` | Multi-dimensional audit evidence | 2026-12-01T07:34:55.804Z |

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T07:26:23.262Z",
+  "last_updated": "2026-12-01T07:35:02.214Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28371,
+  "total_items": 28377,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f9d11c2adf7f20d9ffe54863aa9af8c2d4e93bdc716231cee8de46d23f5192a7",
+      "content_hash": "a04efd70a535a5dc3c91f826ab81ad083d4e034cdee0c1187ee89bb7ed8867bb",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:35:37.817Z"
+      "persisted_at": "2026-12-01T07:35:01.989Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "31aa8e085b166d4bee723959af075d75ebeefec0cb4e7b0493574fef5eea9902",
+      "content_hash": "b1738d2b2063d3e3b2e400017f714eb14ea8d1b1dc055256f50ff5b4210a59f9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:35:38.037Z"
+      "persisted_at": "2026-12-01T07:35:02.214Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "09180a27",
-      "content_hash": "1908b5d429d6fb0f5087bad976ae2ab8e843dfe55a13b2778292ee75028248db",
+      "source_version": "60c5bf72",
+      "content_hash": "729b303c0eb0bb2ebf9cef20b81ed24eb65df5ea48a798c552e3fd2a8abb7447",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:14:07.886Z"
+      "persisted_at": "2026-12-01T07:34:56.268Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "09180a27",
-      "content_hash": "f68970153754c665ac71c3aa10cb4218182f8cfc5894fba11cee6a97a17cd840",
+      "source_version": "60c5bf72",
+      "content_hash": "da6aede0c4b61512c757acf5dd1a0e2bd00b90c509929212d259436fac8717de",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:14:08.175Z"
+      "persisted_at": "2026-12-01T07:34:56.469Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7a23ddfe5453c5e2d5e69b6d83cf9f7d738582e0ffc29a262ad10962bb90ac3",
+      "content_hash": "b12d4fc1ebe22633adc6298b4bb03463eae21b201fedea8496db00fe62cc4af8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:44:48.471Z"
+      "persisted_at": "2026-12-01T07:35:00.953Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "45d905f8fc96d3ed6f060039eb3096d7274d6d69b9e8dd7c8a777b36665670fe",
+      "content_hash": "4dbb176cc53184369607dc2f954057ec79201bfd15c37ed4f1f4b3c446715c94",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:44:48.695Z"
+      "persisted_at": "2026-12-01T07:35:01.155Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -221891,8 +221891,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "09180a27",
-      "content_hash": "87e20d2d2f5edff7fa98821718d4bf94bdfe29d0e9ee5b42b3a2010f02afe2ea",
+      "source_version": "60c5bf72",
+      "content_hash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222170,6 +222170,11 @@
           "number": 11500,
           "title": "sync main to 0.2.170 after release",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11530,
+          "title": "per-contract broadcast byte budget",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222177,7 +222182,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T03:14:06.886Z",
+      "verified_at": "2026-12-01T07:34:55.562Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241130,8 +241135,8 @@
       "slug": "aws-aws-cdk",
       "platform": "github",
       "source_url": "https://github.com/aws/aws-cdk",
-      "source_version": "5db4452d",
-      "content_hash": "e5461da0eb87ff2fed9f0e973d1ead26d5a036a26ebc1e78c23afd320665c5d9",
+      "source_version": "db38f414",
+      "content_hash": "c73e1547285a80787d55d31d9c0f85240904709c3212597d9f3aa9f0644649f1",
       "dossier_path": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
       "promoted_rules": [
@@ -241194,6 +241199,11 @@
           "number": 11372,
           "title": "require app.synth() in integration tests",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11529,
+          "title": "nested stack and product stack templates are not validated",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -241201,7 +241211,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:43:07.759Z",
+      "verified_at": "2026-12-01T07:34:54.262Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -241243,10 +241253,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aws-aws-cdk-technical-construction-intelligence-aws-aws-cdk-core-invariants.md",
       "title": "Technical Construction Intelligence: aws/aws-cdk Core Invariants",
       "repository": "aws/aws-cdk",
-      "source_version": "5db4452d",
-      "content_hash": "6c120058f3ff06d745fafe43f9706ba011f608e5f5bb905b61af296a0a409a37",
+      "source_version": "db38f414",
+      "content_hash": "4c012d48dfbdad66b07ac09c7dcfbcb8a27af0130dbd715f989a7e88c0dc53ee",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T13:43:08.545Z"
+      "persisted_at": "2026-12-01T07:34:55.094Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk",
@@ -241331,9 +241341,9 @@
       "title": "Technical Construction Intelligence: aws-aws-cdk-learnings Core Invariants",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "e233935eee571fe92dbe6a2beff26076c6ebc6cb7057d386e321393b86051294",
+      "content_hash": "9cf7e8d0d34c8229b4ee788dc5ff26ba2459d07af498f495e3a4ab3d7b1e1f82",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T13:43:48.557Z"
+      "persisted_at": "2026-12-01T07:35:00.009Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aws-aws-cdk-learnings",
@@ -241343,9 +241353,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aws-aws-cdk-learnings",
       "repository": "aws-aws-cdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "384dfb9b662f124d1065340beb59c2820068073fb08677e00962cc38f91fccef",
+      "content_hash": "c9fbc11c596545a3e89beb960c3351490dc71b736cb92e4a13f29aef6fd0a95f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T13:43:48.788Z"
+      "persisted_at": "2026-12-01T07:35:00.219Z"
     },
     "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0": {
       "learning_id": "learn-huggingface-conwayresearch-underdog-saluki-27b-1-0",
@@ -364252,13 +364262,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-P2OZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TGTB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aac06690842f540d2981ae55f23cd269d5919343471e1068b3cf39b99a06dbcf",
+      "content_hash": "866087cbc968b19be8524646e716b3735af56d8f19ef4ae846d9653c110f043c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T06:35:37.575Z"
+      "persisted_at": "2026-12-01T07:35:01.733Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -391248,6 +391258,82 @@
       "content_hash": "4346feae28b8d88c7cdb596c20cd07a773118c7ea1774259cfc4793101ad9a26",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T07:26:19.713Z"
+    },
+    "rule-11529": {
+      "learning_id": "rule-11529",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11529,
+      "title": "nested stack and product stack templates are not validated",
+      "source_url": "https://github.com/aws/aws-cdk",
+      "source_version": "db38f414",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T07:34:54.262Z"
+    },
+    "candidate_directive-nested-stack-and-product-stack-templates-are-not-validated": {
+      "item_id": "candidate_directive-nested-stack-and-product-stack-templates-are-not-validated",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TBG3-nested-stack-and-product-stack-templates-are-not-validated.md",
+      "title": "nested stack and product stack templates are not validated",
+      "repository": "aws/aws-cdk",
+      "source_version": "db38f414",
+      "content_hash": "26e59c6008ac3ab775e7e24b6adf838c9ef41a88acb60daa17900e50933bb9e5",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-01T07:34:54.777Z"
+    },
+    "rule-11530": {
+      "learning_id": "rule-11530",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11530,
+      "title": "per-contract broadcast byte budget",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "60c5bf72",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T07:34:55.562Z"
+    },
+    "candidate_directive-per-contract-broadcast-byte-budget": {
+      "item_id": "candidate_directive-per-contract-broadcast-byte-budget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TCFJ-per-contract-broadcast-byte-budget.md",
+      "title": "per-contract broadcast byte budget",
+      "repository": "freenet/freenet-core",
+      "source_version": "60c5bf72",
+      "content_hash": "ebd3391d40d5626c2fff64c9b864797f9b4b51ba0f19026a140a03e4fb344ad0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:34:56.053Z"
+    },
+    "candidate_directive-core-nested-stack-and-product-stack-templates-are-not-validated": {
+      "item_id": "candidate_directive-core-nested-stack-and-product-stack-templates-are-not-validated",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TFBS-core-nested-stack-and-product-stack-templates-are-not-validated.md",
+      "title": "core): nested stack and product stack templates are not validated",
+      "repository": "aws-aws-cdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6fb841252705fdc0eeddfd7ba23798a44c2fab4de6e00ad1764757079bdb505e",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-01T07:34:59.801Z"
+    },
+    "candidate_directive-broadcast-per-contract-broadcast-byte-budget": {
+      "item_id": "candidate_directive-broadcast-per-contract-broadcast-byte-budget",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TG0K-broadcast-per-contract-broadcast-byte-budget.md",
+      "title": "broadcast): per-contract broadcast byte budget",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ea1e3c6cfa22098acef60f14081899dc8234b23b101be5b1afffacfcb3f3268",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:35:00.698Z"
     }
   },
   "ai-builder-brain": {

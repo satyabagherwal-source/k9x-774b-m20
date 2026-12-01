@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T07:26:22.657Z",
+  "last_updated": "2026-12-01T07:35:01.733Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-P2OZ",
+      "id": "CD-TGTB",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-P2OZ-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TGTB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88270,6 +88270,59 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-48F088-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-TBG3",
+      "directive_title": "nested stack and product stack templates are not validated",
+      "source_repo": "aws/aws-cdk",
+      "source_commit": "db38f414",
+      "staged_file": "11_INBOX/candidate-directives/CD-TBG3-nested-stack-and-product-stack-templates-are-not-validated.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-TCFJ",
+      "directive_title": "per-contract broadcast byte budget",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "60c5bf72",
+      "staged_file": "11_INBOX/candidate-directives/CD-TCFJ-per-contract-broadcast-byte-budget.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-TFBS",
+      "directive_title": "core): nested stack and product stack templates are not validated",
+      "source_repo": "aws-aws-cdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TFBS-core-nested-stack-and-product-stack-templates-are-not-validated.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "B"
+    },
+    {
+      "id": "CD-TG0K",
+      "directive_title": "broadcast): per-contract broadcast byte budget",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TG0K-broadcast-per-contract-broadcast-byte-budget.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-8AD96A",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8AD96A-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-01"
     }
   ]

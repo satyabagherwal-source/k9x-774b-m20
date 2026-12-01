@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T07:26:13.708Z",
-  "total_cycles_completed": 14138,
-  "total_learnings_persisted": 14138,
-  "total_rules_promoted": 12490,
+  "last_updated": "2026-12-01T07:34:55.809Z",
+  "total_cycles_completed": 14140,
+  "total_learnings_persisted": 14140,
+  "total_rules_promoted": 12492,
   "history": [
-    {
-      "timestamp": "2026-11-30T18:26:26.278Z",
-      "repository": "RustCrypto/hashes",
-      "learningId": "learn-github-rustcrypto-hashes",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T18:26:29.485Z",
-      "repository": "vespa-engine/vespa",
-      "learningId": "learn-github-vespa-engine-vespa",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T18:37:11.732Z",
       "repository": "lilylilith/QI_2.1_AnyAngle",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T07:26:13.708Z",
       "repository": "jellyfin/Swiftfin",
       "learningId": "learn-github-jellyfin-swiftfin",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T07:34:54.513Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T07:34:55.809Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -14915,3 +14915,5 @@
 | `CYCLE-20261201-52N3` | `2026-12-01T07:16:03.615Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11527` | Yes (`01aea2d3...`) |
 | `CYCLE-20261201-I1IX` | `2026-12-01T07:26:08.697Z` | `flox/flox` | Commit diff / Patch analysis | `VERIFIED` | `Rule null` | Yes (`a5346830...`) |
 | `CYCLE-20261201-I5DS` | `2026-12-01T07:26:13.696Z` | `jellyfin/Swiftfin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11528` | Yes (`ed0a0d9e...`) |
+| `CYCLE-20261201-TB8P` | `2026-12-01T07:34:54.505Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11529` | Yes (`c73e1547...`) |
+| `CYCLE-20261201-TC8O` | `2026-12-01T07:34:55.800Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11530` | Yes (`0e1442bc...`) |

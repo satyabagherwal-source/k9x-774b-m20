@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "09180a27",
+    "sourceVersion": "60c5bf72",
     "license": "NOASSERTION",
-    "contentHash": "87e20d2d2f5edff7fa98821718d4bf94bdfe29d0e9ee5b42b3a2010f02afe2ea",
-    "lastHarvestedAt": "2026-12-01T03:14:07.228Z",
+    "contentHash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
+    "lastHarvestedAt": "2026-12-01T07:34:55.804Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "5db4452d",
+    "sourceVersion": "db38f414",
     "license": "Apache-2.0",
-    "contentHash": "e5461da0eb87ff2fed9f0e973d1ead26d5a036a26ebc1e78c23afd320665c5d9",
-    "lastHarvestedAt": "2026-11-30T13:43:08.045Z",
+    "contentHash": "c73e1547285a80787d55d31d9c0f85240904709c3212597d9f3aa9f0644649f1",
+    "lastHarvestedAt": "2026-12-01T07:34:54.508Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {

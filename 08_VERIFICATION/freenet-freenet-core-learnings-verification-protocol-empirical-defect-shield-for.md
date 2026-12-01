@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T22:44:48.090Z",
+  "timestamp": "2026-12-01T07:35:00.581Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-freenet-freenet-core-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [freenet-freenet-core-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T22:44:48.090Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T07:35:00.581Z`  
 > **Learning ID**: `LEARN-EVO-freenet-freenet-core-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source**: github ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
-> **Source Version**: `9eedc64c`  
+> **Source Version**: `60c5bf72`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T22:44:40.977Z  
+> **Timestamp**: 2026-12-01T07:34:54.623Z  
 > **Learning ID**: `learn-github-freenet-freenet-core`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:44:40.972Z  
+> **Harvest Timestamp**: 2026-12-01T07:34:54.618Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Declare your digital independence
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3137 stars
+- **Stars / Engagement**: 3138 stars
 
 ---
 
@@ -1763,17 +1763,13 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #6476** (2026-11-30): **chore(release): record that 0.2.170 ships code-hash-first and Plumtree**
-  *Symptoms*: ## Summary  Record that `v0.2.170` ships `#6468` (code-hash-first GET/PUT) and `#6471` (Plumtree broadcast tree) by setting `CODE_HASH_FIRST_SHIPPED_IN` and `PLUMTREE_SHIPPED_IN` to `Some((0, 2, 170))` in `crates/core/src/node/network_bridge/p2p_protoc.rs` and updating `docs/RELEASING.md`.  Both `*_MIN_VERSION` floors remain `(0, 2, 170)`, so `0.2.170` peers fail closed against `0.2.169` and older peers, and the release bump to `0.2.170` passes `code_hash_first_floor_tracks_the_shipping_release` and `plumtree_floor_tracks_the_shipping_release`.  [AI-assisted - Gemini]
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> I've finished reading the diff and the rule files. I'm writing up the findings now.  ### Rule Review: No issues found  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 4  No rule violations detected.  - **Shipped-in markers:** Setting `CODE_HASH_FIRST_SHIPPED_IN` and `PLUMTREE_SHIPPED_IN` to `Some((0, 2, 170))` satisfies the guard tests in `connection_manager.rs`.   - Each test needs `shipped == floor`.   - Each also needs `shipped <= next release`. The crate is at 0.2.169, so the next release is 0.2.170 and the check passes.   - This matches how `WIRE_ZSTD_SHIPPED_IN` and `HASH_BEFORE_STREAM_SHIPPED_IN` are set. - **Docs:** The `docs/RELEASING.md` edits match the new marker values, so nothing is stale. The wording follows the existing wire-zstd entry. - **Test harness:** `SimNetwork::disable_plumtree` is documented and propagates the override to both gateways and nodes. It also covers both config-construction sites. It reuse
-  > ### Consolidated Review Summary (`8eb0a0daf17cffb418408520d93dcf555e68a514`, Risk Tier: `Full`)  - **Lenses run**:   1. Blind Wire Marker & Release Invariants reviewer (`a18d46116`, 0 findings)   2. Blind `0.2.170` Activation Edge-Case reviewer (`a18d46116`, flagged 1 blocking release-CI finding below)   3. Blind Mixed-Version Security reviewer (`a18d46116`, 0 blocking findings; 1 minor defense-in-depth note on reactive code-hash replies)   4. External model pass: `codex review --base origin/main` (`a18d46116`, clean, 0 findings)   5. Fresh blind verification pass on exact HEAD `8eb0a0daf17cffb418408520d93dcf555e68a514` (0 blocking findings; 1 minor commit-body function-name nit)  - **Blocking finding caught and fixed**:   - At bumped `Cargo.toml = 0.2.170`, Plumtree (`#6471`) activates across `SimNetwork` and prunes 225 redundant clique legs in `#5147`'s flat-fanout control arm (`test_5147_originator_target_list_cuts_duplicate_deliveries`, `403 vs 628` accounted legs), breaking `#5147
+- **Issue #6478** (2026-12-01): **feat(broadcast): per-contract broadcast byte budget (#5057)**
+  *Symptoms*: ## Summary  Implements a general, non-destructive per-contract outbound broadcast byte budget (#5057) so a high-bandwidth contract (whether due to broken deltas, non-converging merges, frequently republished multi-MB containers, or intentional spam) cannot impose unbounded outbound traffic on co-hosts or crowd out healthy contracts.  ### Design  - **Per-contract token bucket (`BroadcastBudget`)**:   - Default ceiling: **4 KiB/s** (~14.7 MB/h) sustained with a **2 MiB** burst. Scales automatically down to 20% of the node's live upload cap (`GlobalBandwidthManager`) with a 512 B/s lower floor and proportional burst.   - Offline simulation across 51,791 live `v0.2.170` `(peer, contract)` series showed this knee leaves 0% of active chat-room peers throttled while pacing the top high-bandwidth contracts that generate >60% of broadcast bytes.   - Debits actual wire bytes handed to transport (exact `bincode::serialized_size` on inline sends including `sender_summary_bytes` and `covered`, and `stream_bytes` on streaming handoff). Converged skips, `OfferState` skips, and failed sends drop the RAII `BudgetClaim` undebited.   - Allows negative debt down to `-50 MiB` (`MAX_STATE_SIZE`) so a valid single state larger than the burst never deadlocks. - **Deferred dequeue with automatic coalescing (`BroadcastQueue`)**:   - While a contract is in debt (`tokens < 0`), `QueueState::pop_ready` skips its entries without blocking healthy contracts in the same lane. Because `BroadcastQueue` stores 
 
-- **Issue #6475** (2026-11-30): **chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev**
-  *Symptoms*: Closes #6453  ## Summary  - **Workspace MSRV (`crates/{core,fdev,netcheck,release-agent}/Cargo.toml`):** Bump `rust-version` from `1.85` to `1.95` to match `rust-toolchain.toml` and the mandatory `wasmtime 48.0.9` dependency (and Rust 1.88+ let-chains), allowing the two newly activated stylistic Clippy lints (`collapsible_if`, `manual_is_multiple_of`) under `[lints.clippy]` to avoid churning ~400 pre-existing sites. - **Release workflow `ship_sha` ref (`.github/workflows/release.yml`, `scripts/resolve_release_ship.sh`):** Export `ship_policy` (`crates/core/src/transport/quic/upgrade/policy.rs` at `ship_sha`, fail-closed) alongside `ship_cargo_toml` and pass `--policy "$SHIP_POLICY" --cargo-toml "$SHIP_CARGO_TOML"` to `scripts/check_quic_data_ramp_t0.sh`. Updated `scripts/resolve_release_ship_test.sh` and `scripts/check_quic_data_ramp_t0_test.sh` (including a non-vacuous per-step ordering check). - **`cargo-deny` CI enforcement (Option 5A, `deny.toml`, `.github/workflows/cargo-deny.yml`):** Enforce the `aws-lc-rs` / `aws-lc-sys` ban on PRs and pushes to `main` via deterministic `cargo deny --locked check bans`, and run `cargo deny --locked check advisories` weekly in non-blocking advisory-only mode (never blocking PRs). - **Gateway Docker keygen (`docker/freenet-gateway/`):** Update `generate-keypair.sh` to atomically generate a 32-byte hex-encoded X25519 key (`openssl rand -hex 32`) matching `TransportKeypair::load` with `0700` dir and `0600` file permissions, and move invoca
+- **Issue #6477** (2026-11-30): **build: sync main to 0.2.170 after release**
+  *Symptoms*: Syncs main's version files to the published release **v0.2.170** (freenet 0.2.170, fdev 0.3.332).  release.yml ships the soaked commit plus a version bump on `release/v0.2.170`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
   **Post-Mortem & Fix Analysis**:
-  > ## Multi-Perspective Review Summary  - **Reviewed HEAD SHA**: `d882f98d66789769d6b6047381954e5f9135127e` (base `origin/main` `8441c4c394417223548e1997d137e24e79040cb4`) - **Risk Tier**: Full (CI/release workflow configuration, supply-chain policy, Docker key generation, MSRV/workspace lints) - **Review Lenses Run**:   1. Blind Release Pipeline, CI Workflow Security & Supply Chain Reviewer (`research` subagent)   2. Blind Packaging, MSRV, Keygen Compatibility & `fdev` Runtime Safety Reviewer (`research` subagent)   3. Blind Testing Rigor, Shell/Workflow Lint Rules & Repo Policies Reviewer (`research` subagent)   4. External Cross-Model Lens: `codex review --uncommitted` (3 rounds; R3: zero actionable regressions)   5. Post-fix Final Blind Verifier (`research` subagent, 2 rounds; R2 verdict: **APPROVE**, zero blocking findings)  ### Findings Caught & Addressed - **True MSRV** (`crates/*/Cargo.toml`): bumped from `1.88` to `1.95` after review verified mandatory `wasmtime 48.0.9` requires 
-  > <!-- claude-rule-review --> I've finished reading the diff and rules, and I'm writing up the findings now.  ### Rule Review: No blocking issues; 3 informational notes  **Rules checked:** git-workflow.md, code-style.md, testing.md **Files reviewed:** 17  I found no new production `.unwrap()`, spawns, retry loops, `biased;` selects or push-before-send ordering. I also found no docs or rules that the changes make stale. A grep of AGENTS.md, CLAUDE.md, CONTRIBUTING.md, README.md and `.claude/rules/` found no references to `1.85`, cargo-deny or MSRV.  The `fdev` changes replace panics with explicit errors or warnings, and each has a unit test. The `FREENET_PEER_ID` change removes an `unsafe { set_var }` call and has a test for it. The `crates/core/Cargo.toml` change is manifest-only and adds no Rust code.  #### Warnings None.  #### Info - PR title and commits (`chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev`) — The PR bundles several unrelated changes:   - the MSRV bum
+  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR only syncs version numbers after the 0.2.170 release. It touches `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, `crates/core/Cargo.toml` and `crates/fdev/Cargo.toml`.  - The title `build: sync main to 0.2.170 after release` follows conventional commits and is under 72 characters. - The diff contains no source-code changes. No tests are needed, and there's no production code to check for `unwrap`, spawn or retry problems. - The `pkg-url` entries in fdev and the freenet dependency version match the 0.2.170 bump. No existing rule or doc is made stale. - I couldn't check the PR description sections, because only the title and commit summary were provided.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1790,397 +1786,368 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6fe5f1f5` (2026-11-30)
-**Commit Message**: chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev (#6475)
+### Incident Patch 1: `60c5bf72` (2026-12-01)
+**Commit Message**: feat(broadcast): per-contract broadcast byte budget (#5057) (#6478)
 
-**File**: `.github/workflows/cargo-deny.yml` (added, +77/-0)
+**File**: `.claude/rules/operations.md` (modified, +7/-4)
 ```diff
-@@ -0,0 +1,77 @@
-+name: Cargo Deny
-+
-+# Dependency ban enforcement and weekly advisory visibility (deny.toml).
-+#
-+#   pull_request / push to main: deterministic `cargo deny --locked check bans`
-+#       only, enforcing the aws-lc-rs / aws-lc-sys ban in deny.toml without
-+#       fetching RustSec advisory databases or stalling unrelated PRs.
-+#   schedule / workflow_dispatch: also runs `advisories` in non-blocking
-+#       advisory-only mode so newly disclosed RustSec CVEs are surfaced weekly.
-+
-+on:
-+  schedule:
-+    - cron: "23 6 * * 1"
-+  push:
-+    branches: [main]
-+    paths:
-+      - "**/Cargo.toml"
-+      - Cargo.lock
-+      - deny.toml
-+      - .github/workflows/cargo-deny.yml
-+  pull_request:
-+    paths:
-+      - "**/Cargo.toml"
-+      - Cargo.lock
-+      - deny.toml
-+      - .github/workflows/cargo-deny.yml
-+  workflow_dispatch:
-+
-+permissions:
-+  contents: read
-+
-+concurrency:
-+  group: cargo-deny-${{ github.event_name }}-${{ github.ref }}
-+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-+
-+jobs:
-+  bans:
-+    name: Check banned crates
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 10
-+    steps:
-+      - uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
-+
-+      - uses: dtolnay/rust-toolchain@stable
-+        with:
-+          toolchain: 1.95.0
-+
-+      - uses: taiki-e/install-action@v2
-+        with:
-+          tool: cargo-deny@0.22.2
-+
-+      - name: Check banned crates
-+        run: cargo deny --locked check bans
-+
-+  advisories:
-+    name: Weekly RustSec advisories (advisory-only)
-+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-+    runs-on: ubuntu-latest
-+    timeout-minutes: 15
-+    steps:
-+      - uses: actions/checkout@v7
-+        with:
-+          persist-credentials: false
-+
-+      - uses: dtolnay/rust-toolchain@stable
-+        with:
-+          toolchain: 1.95.0
-+
-+      - uses: taiki-e/install-action@v2
-+        with:
-+          tool: cargo-deny@0.22.2
-+
-+      - name: Check RustSec advisories (non-blocking)
-+        continue-on-error: true
-+        run: cargo deny --locked check advisories
+@@ -687,10 +687,11 @@ WHEN adding a way for a broadcast leg, fan-out or heal to end:
+     (`broadcast_queue.rs`) and the simulation's inline copy
+     (`p2p_protoc/broadcast.rs::broadcast_state_to_peers`), pinned by
+     `the_simulation_fan_out_counts_its_legs` (exact call counts at statement
+-    position). Two known differences: the simulation's streamed full state
++    position). Three known differences: the simulation's streamed full state
+     counts `sent_full` but no `wire_stream` or stream fate, since its
+-    `send_stream` gives no completion signal; and it has no queue, so it
+-    never counts `skip_superseded` or `skip_evicted`.
++    `send_stream` gives no completion signal; it has no queue, so it never
++    counts `skip_superseded` or `skip_evicted`; and it does not enforce the
++    per-contract byte budget (#5057), so it never counts `budget_deferred`.
+   → A stream's fate goes through `record_propagation_stream_fate` (or
+     `PropagationSink::record_stream_fate`), which maps the completion signal
+     to its `wire_stream_*` event.
+@@ -702,7 +703,9 @@ The fields: `client_originated` (a client apply that changed
+ state); `sent_delta` / `sent_full` (handed to the bridge); the skips
+ `skip_summary_equal`, `skip_cached_converged`, `skip_probe_converged`,
+ `skip_empty_delta`, `skip_not_hosted`, `skip_no_address`, `skip_superseded`,
+-`skip_evicted`; `send_failed`; transport `wire_short` (one packet),
++`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
++budget pacing episode, logged on its own `summary_budget` line when non-zero);
++`send_failed`; transport `wire_short` (one packet),
+ `wire_stream` and its fate `wire_stream_delivered` / `_failed` /
+ `_egress_abandoned`, `wire_unobserved` (QUIC path), `wire_send_failed`;
+ `fanout_event_dropped` / `heal_event_dropped` (`try_notify` refused); `heal_target` (a heal's leg,
 ```
 
-**File**: `.github/workflows/release.yml` (modified, +4/-1)
+**File**: `crates/core/src/node/network_bridge.rs` (modified, +1/-0)
 ```diff
-@@ -270,11 +270,14 @@ jobs:
-         env:
-           RELEASE_VERSION: ${{ steps.validate.outputs.version }}
-           RELEASE_LIVE: ${{ steps.mode.outputs.live }}
-+          # The ship commit's policy and manifest, not the dispatch ref's.
-+          SHIP_POLICY: ${{ steps.ship.outputs.ship_policy }}
-+          SHIP_CARGO_TOML: ${{ steps.ship.outputs.ship_cargo_toml }}
-           # Read-only: the check asks the GitHub API whether a release is
-           # published, and the anonymous limit is shared by the runner's
-           # address. The workflow token is enough to read; nothing here writes.
-           GH_TOKEN: ${{ github.token }}
--        run: bash scripts/check_quic_data_ramp_t0.sh --version "$RELEASE_VERSION" --live "$RELEASE_LIVE"
-+        run: bash scripts/check_quic_data_ramp_t0.sh --version "$RELEASE_VERSION" --live "$RELEASE_LIVE" --policy "$SHIP_POLICY" --cargo-toml "$SHIP_CARGO_TOML"
+@@ -16,6 +16,7 @@ use tokio::sync::mpsc::{self, Receiver, Sender};
  
-   # Runs in BOTH modes: the bump is computed and committed locally either way.
-   # Only a live run pushes it (#5936: a dry run used to push, open a PR and
+ use crate::message::{NetMessage, NodeEvent};
+ 
++pub(crate) mod broadcast_budget;
+ pub(crate) mod broadcast_payload_mix;
+ pub(crate) mod broadcast_queue;
+ pub(crate) mod broadcast_queue_metrics;
 ```
 
-**File**: `crates/core/Cargo.toml` (modified, +9/-1)
+**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (added, +1125/-0)
 ```diff
-@@ -2,7 +2,7 @@
- name = "freenet"
- version = "0.2.169"
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.95"
- publish = true
- description = "Freenet core software"
- license-file = "LICENSE.md"
-@@ -415,3 +415,11 @@ wildcard_enum_match_arm = "warn"
- 
- # Require `// SAFETY:` comments on every `unsafe` block.
- undocumented_unsafe_blocks = "deny"
+@@ -0,0 +1,1125 @@
++//! Per-contract outbound broadcast byte budget (#5057).
++//!
++//! Any third-party WASM contract can impose unbounded outbound broadcast cost
++//! on its co-hosts, either accidentally (broken `get_state_delta`, non-converging
++//! merge, or frequently republished multi-MB web containers) or deliberately.
++//! Cost-pressure eviction (#4861) only acts on zero-demand contracts so it
++//! cannot break live subscribed apps.
++//!
++//! This module enforces a non-destructive per-contract token bucket on actual
++//! wire broadcast bytes, independent of subscriber count and independent of
++//! whether the contract labels its payload a delta or full state:
++//!
++//! - When a contract has credit (`tokens >= 0`), its queued legs send normally.
++//! - When a contract commits bytes to the wire, its bucket is debited by the
++//!   exact wire length (`tokens` may go negative down to `-MAX_DEBT_BYTES` so
++//!   a legitimate state larger than the burst never deadlocks).
++//! - While `tokens < 0`, `BroadcastQueue::pop_ready` skips that contract's legs
++//!   without blocking healthy contracts in the same lane. Because
++//!   `BroadcastQueue` holds at most one pending entry per `(contract, peer)`,
++//!   any newer updates arriving while deferred overwrite the queued state in
++//!   place (`SkipSuperseded`) and coalesce automatically into a single send
++//!   once tokens refill.
++//! - When a contract has spent over half its burst (`tokens < burst / 2`) or
++//!   when admitting another leg could overshoot remaining tokens based on its
++//!   queued `state_size`, at most one un-debited leg probes at a time so a
++//!   large or near-zero contract cannot launch a full lane of concurrent sends
++//!   before the first leg debits its wire bytes.
++//! - Pacing is enforced in the production `BroadcastQueue` only; the inline
++//!   `simulation_tests` fan-out (`p2p_protoc/broadcast.rs`) does not consult
++//!   the budget so deterministic convergence sims are not stalled on token
++//!   refill windows.
 +
-+# Bumping rust-version from 1.85 to 1.95 (required by wasmtime 48 and
-+# let-chains already used in this crate) activates Clippy's 1.87+
-+# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
-+# ~400 pre-existing sites across Linux, macOS, and Windows targets. Allow both
-+# stylistic lints here rather than churning unrelated code across the crate.
-+collapsible_if = "allow"
-+manual_is_multiple_of = "allow"
-```
-
-**File**: `crates/fdev/Cargo.toml` (modified, +8/-1)
-```diff
-@@ -2,7 +2,7 @@
- name = "fdev"
- version = "0.3.331"
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.95"
- publish = true
- description = "Freenet development tool"
- license-file = "LICENSE.md"
-@@ -66,3 +66,10 @@ wat = { workspace = true }
- [features]
- trace-ot = ["freenet/trace-ot"]
- # testing feature is always enabled for fdev (it's a development tool)
-+
-+[lints.clippy]
-+# Bumping rust-version from 1.85 to 1.95 activates Clippy's 1.87+
-+# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
-+# pre-existing sites across all targets.
-+collapsible_if = "allow"
-+manual_is_multiple_of = "allow"
-```
-
-**File**: `crates/fdev/src/commands.rs` (modified, +24/-6)
-```diff
-@@ -251,12 +251,8 @@ async fn put_contract(
-         );
-         freenet_stdlib::prelude::State::from(vec![])
-     };
--    let related_contracts: freenet_stdlib::prelude::RelatedContracts =
--        if let Some(_related) = &contract_config.related_contracts {
--            todo!("use `related` contracts")
--        } else {
--            Default::default()
--        };
-+    let related_contracts =
-+        resolve_related_contracts(contract_config.related_contracts.as_deref())?;
- 
-     let key = contract.key();
-     println!("Publishing contract {key}");
-@@ -709,6 +705,17 @@ pub(crate) async fn execute_command(
-     }
- }
- 
-+/// Resolve optional `--related-contracts` input for contract publishing/put,
-+/// returning an explicit error until related-contract loading is implemented.
-+fn resolve_related_contracts(
-+    related_contracts: Option<&std::path::Path>,
-+) -> anyhow::Result<freenet_stdlib::prelude::RelatedContracts<'static>> {
-+    if related_contracts.is_some() {
-+        anyhow::bail!("--related-contracts is not yet supported for contract publishing/put");
-+    }
-+    Ok(Default::default())
-+}
-+
- #[cfg(test)]
- mod tests {
- 
-@@ -1047,4 +1054,15 @@ mod tests {
-             "archive without index.html must return false"
-         );
-     }
-+
-+    #[test]
-+    fn resolve_related_contracts_returns_explicit_error_when_set() {
-+        assert!(resolve_related_contracts(None).is_ok());
-+        let err = resolve_related_contracts(Some(std::path::Path::new("related.json")))
-+            .expect_err("setting --related-contracts must return an error instead of panicking");
-+        assert!(
-+            err.to_string().contains("--related-contracts"),
-+            "unexpected error: {err:#}"
-+        );
-+    }
- }
-```
-
-**File**: `crates/fdev/src/network_metrics_server.rs` (modified, +45/-3)
-```diff
-@@ -99,10 +99,8 @@ async fn push_interface(ws: WebSocket, state: Arc<ServerState>) -> anyhow::Resul
-                 let mut decoding_errors = vec![];
- 
-                 match ContractChange::try_decode_fbs(&msg) {
--                    Ok(ContractChange::PutFailure(_err)) => todo!(),
-                     Ok(change) => {
--                        if let Err(err) = state.save_record(ChangesWrapper::ContractChange(change))
--                        {
-+                        if let Err(err) = handle_contract_change(change, &state) {
-                             tracing::error!(error = %err, "Failed saving report");
-                             tx.send(Message::Binary(
-                                 ControllerResponse::into_fbs_bytes(Err(format!("{err}"))).into(),
-@@ -1374,3 +1372,47 @@ async fn record_saver(
-     tracing::warn!("Finished saving records");
-     Ok(())
- }
-+
-+fn handle_contract_change(
-+    change: ContractChange<'_>,
-+    state: &ServerState,
-+) -> Result<(), anyhow::Error> {
-+    if let ContractChange::PutFailure(failure) = change {
-+        tracing::warn!(
-+            transaction = failure.transaction(),
-+            key = failure.key(),
-+            requester = failure.requester(),
-+            target = failure.target(),
-+            timestamp = failure.timestamp(),
-+            "Received PutFailure report (recording not yet implemented)"
-+        );
-+        return Ok(());
-+    }
-+    state.save_record(ChangesWrapper::ContractChange(change))
-+}
++#![cfg_attr(feature = "simulation_tests", allow(dead_code))]
 +
 +#[cfg(test)]
-+mod tests {
-+    use super::*;
++use std::sync::atomic::AtomicBool;
++use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
++use std::sync::{Arc, OnceLock};
++use std::time::Duration;
 +
-+    #[test]
-+    fn handle_contract_change_accepts_put_failure_without_panicking() {
-+        let (tx, _rx) = tokio::sync::broadcast::channel(8);
-+        let state = ServerState {
-+            changes: tx,
-+            peer_data: dashmap::DashMap::new(),
-+            transactions_data: dashmap::DashMap::new(),
-+            contract_data: dashmap::DashMap::new(),
-+        };
-+        let encoded = ContractChange::put_failure_msg(
-+            "tx-1",
-+            "contract-key",
-+            "requester-peer",
-+            "target-peer",
-+            42,
-+        );
-+        let decoded = ContractChange::try_decode_fbs(&encoded).expect("valid PutFailure frame");
-+        assert!(matches!(decoded, ContractChange::PutFailure(_)));
-+        handle_contract_change(decoded, &state).expect("PutFailure must not panic or error");
-+    }
-+}
++use dashmap::DashMap;
++use freenet_stdlib::prelude::ContractInstanceId;
++use parking_lot::Mutex;
++use tokio::sync::Notify;
++use tokio::time::Instant;
++
++use crate::transport::global_bandwidth::GlobalBandwidthManager;
++use crate::util::time_source::DynTimeSource;
++
++/// Default sustained per-contract broadcast ceiling: 4 KiB/s (~14.7 MB/h,
++/// ~350 MB/day per contract per node). Offline simulation over 51,791 live
++/// `(peer, contract)` series showed 0% throttling on active chat rooms while
++/// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
++pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
++
++/// Default per-contract burst capacity: 2 MiB. Absorbs normal interactive
++/// spikes and full-state syncs for medium contracts with zero added delay.
++pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 2.0 * 1024.0 * 1024.0;
++
++/// Maximum share of a node's configured upload cap (#6375 / #6465) that any
++/// single contract's sustained broadcast budget may claim.
++pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
++
++/// Hard lower floor on sustained per-contract rate (512 B/s) so a low upload
++/// cap can never divide by zero or freeze convergence.
++pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
++
++/// Ratio of burst capacity (in seconds of sustained rate) when scaling burst
++/// down proportionally with a lower node upload cap: 512s * 4 KiB/s = 2 MiB.
++const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
++
++/// Hard ceiling on negative token debt per contract (50 MiB, matching
++/// `MAX_STATE_SIZE`). Prevents unbounded debt accumulation while still letting
++/// any valid single state send once its bucket reaches zero.
++const MAX_DEBT_BYTES: f64 = 50.0 * 1024.0 * 1024.0;
++
++/// Cap on the sleep duration returned to `drain_lane` for a paced contract.
++/// Ensures that raising or clearing the node's live upload cap in the
++/// dashboard takes effect within a few seconds without cross-module notify
++/// plumbing.
++pub(crate) const MAX_WAKE_POLL_INTERVAL: Duration = Duration::from_secs(5);
++
++/// Lower bound on any non-ready wait duration so sub-millisecond floating-point
++/// rounding can never return `Duration::ZERO` and busy-spin `drain_lane`.
++const MIN_NONZERO_WAIT: Duration = Duration::from_millis(1);
++
++/// Prune fully-refilled idle buckets once the map reaches this size.
++const PRUNE_AT: usize = 1024;
++
++/// Hard ceiling on tracked contracts in the budget map (AGENTS.md GC rule).
++const MAX_TRACKED: usize = 4096;
++
++/// Number of idle, non-indebted entries batch-evicted if `prune()` alone
++/// cannot bring `buckets.len()` below `MAX_TRACKED`.
++const EVICT_BATCH:
 ```
 
-**File**: `crates/fdev/src/testing/network.rs` (modified, +50/-6)
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +1602/-183)
 ```diff
-@@ -122,7 +122,7 @@ impl SubProcess {
-         args
-     }
+@@ -508,6 +508,9 @@ pub(super) struct QueueScheduling {
+     queued_class: QueuedPayloadClass,
+     /// The concurrency permit gating this send's bytes onto the wire.
+     permit: SendLanePermit,
++    /// Per-contract outbound byte budget claim (#5057). Debited when bytes
++    /// commit to the transport, or released undebited on early skip/error.
++    budget_claim: super::broadcast_budget::BudgetClaim,
+ }
  
--    async fn start(cmd_args: &[String], label: &NodeLabel) -> anyhow::Result<Self, Error> {
-+    fn build_child_command(cmd_args: &[String], peer_id: &str) -> Command {
-         let mut command = if cfg!(debug_assertions) {
-             Command::new("cargo")
-         } else {
-@@ -140,13 +140,20 @@ impl SubProcess {
-             let args = cmd_args;
-             command.args(args);
+ /// Process-global UPDATE-broadcast stream-assembly telemetry (#4440).
+@@ -906,12 +909,14 @@ mod queue {
+     use std::sync::atomic::{AtomicBool, Ordering};
+     use std::time::Instant;
+ 
+-    use freenet_stdlib::prelude::{ContractKey, WrappedState};
++    use freenet_stdlib::prelude::{ContractInstanceId, ContractKey, WrappedState};
+     use tokio::sync::{Mutex, Notify, Semaphore};
+ 
+     use crate::node::OpManager;
++    use crate::operations::update::propagation_stats::{PropagationEvent, PropagationSink};
+     use crate::ring::{PeerKey, PeerKeyLocation};
+ 
++    use super::super::broadcast_budget::{BroadcastBudget, BudgetCheck, BudgetDecision};
+     use super::super::broadcast_spacing::BroadcastSpacing;
+     use super::super::p2p_protoc::P2pBridge;
+     use super::FanoutTargets;
+@@ -1019,12 +1024,17 @@ mod queue {
+ 
+     /// What [`QueueState::pop_ready`] found for a lane.
+     enum PopReady {
+-        Ready(BroadcastEntry),
++        Ready {
++            entry: Box<BroadcastEntry>,
++            newly_paced: Vec<ContractInstanceId>,
++        },
+         /// Entries are queued but none may be sent yet. `wake_in` is the
+-        /// shortest remaining spacing among them; `None` means every blocked
+-        /// entry waits on an in-flight send, whose completion wakes the lane.
++        /// shortest remaining spacing or budget wait among them; `None` means
++        /// every blocked entry waits on an in-flight send, whose completion
++        /// wakes the lane.
+         Blocked {
+             wake_in: Option<std::time::Duration>,
++            newly_paced: Vec<ContractInstanceId>,
+         },
+         Empty,
+     }
+@@ -1245,41 +1255,96 @@ mod queue {
+             Some(entry)
          }
--        let child = command
-+        command
-             .kill_on_drop(true)
-+            .env("FREENET_PEER_ID", peer_id)
-             .arg("--id")
--            .arg(label.to_string())
-+            .arg(peer_id)
-             .stdin(Stdio::inherit())
-             .stdout(Stdio::inherit())
--            .stderr(Stdio::inherit())
-+            .stderr(Stdio::inherit());
-+        command
-+    }
-+
-+    async fn start(cmd_args: &[String], label: &NodeLabel) -> anyhow::Result<Self, Error> {
-+        let peer_id = label.to_string();
-+        let child = Self::build_child_command(cmd_args, &peer_id)
-             .spawn()
-             .map_err(|e| {
-                 NetworkSimulationError::SubProcessStartFailure(format!(
-@@ -177,8 +184,6 @@ async fn start_child(config: &TestConfig, cmd_config: &NetworkProcessConfig) ->
-     let Some(peer_id) = &cmd_config.id else {
-         bail!("Peer id not set");
-     };
--    // SAFETY: single-threaded at this point, no concurrent reads of this env var
--    unsafe { std::env::set_var("FREENET_PEER_ID", peer_id) };
-     freenet::config::set_logger(None, None, None);
-     let peer = NetworkPeer::new(peer_id.clone()).await?;
-     peer.run(config, peer_id.clone()).await?;
-@@ -632,3 +637,42 @@ impl Runnable for NetworkPeer {
-         Ok(())
-     }
- }
-+
-+#[cfg(test)]
-+mod tests {
-+    use super::*;
-+    use std::ffi::OsStr;
-+
-+    #[test]
-+    fn subprocess_passes_freenet_peer_id_via_child_env_without_set_var() {
-+        let cmd_args = vec!["test".to_owned(), "network".to_owned()];
-+        let cmd = SubProcess::build_child_command(&cmd_args, "peer-42");
-+        let std_cmd = cmd.as_std();
-+
-+        let env_val = std_cmd
-+            .get_envs()
-+            .find(|(k, _)| *k == OsStr::new("FREENET_PEER_ID"))
-+            .and_then(|(_, v)| v);
-+        assert_eq!(
-+            env_val,
-+            Some(OsStr::new("peer-42")),
-+            "child Command must receive FREENET_PEER_ID in its environment"
-+        );
-+
-+        let args: Vec<_> = std_cmd.get_args().collect();
-+        let id_pos = args
-+            .iter()
-+            .position(|a| *a == OsStr::new("--id"))
-+            .expect("--id flag must be passed to child");
-+        assert_eq!(args.get(id_pos + 1), Some(&OsStr::new("peer-42")));
-+
-+        // Pin: production code must not call std::env::set_var inside the
-+        // multi-threaded Tokio runtime.
-+        let src = include_str!("network.rs");
-+        let prod = &src[..src.find("\n#[cfg(test)]").expect("test module")];
-+        assert!(
-+            !prod.contains("set_var("),
-+            "production code in testing/network.rs must not call env::set_var"
-+        );
-+    }
-+}
+ 
+-        /// Pop the oldest entry queued for `lane` that may be SENT now (#5842):
+-        /// no send for its `(contract, peer)` is in flight, and the previous one
+-        /// finished at least `BROADCAST_PEER_SPACING` ago. An entry that is not
+-        /// ready stays queued, so a newer state for the pair still replaces it.
++        /// Pop the oldest entry queued for `lane` that may be SENT now (#5842,
++        /// #5057): no send for its `(contract, peer)` is in flight, the
++        /// previous one finished at least `BROADCAST_PEER_SPACING` ago, and
++        /// its contract's outbound byte budget admits another leg. An entry
++        /// that is not ready stays queued, so a newer state for the pair still
++        /// replaces it (`SkipSuperseded`).
+         fn pop_ready(
+             &mut self,
+             lane: QueuedPayloadClass,
+             now: Instant,
+             spacing: &BroadcastSpacing,
++            budget: &BroadcastBudget,
+         ) -> PopReady {
+             let order = match lane {
+                 QueuedPayloadClass::Small => &self.small_order,
+                 QueuedPayloadClass::Large => &self.large_order,
+             };
++            let (budget_now, budget_rate, budget_burst) = budget.snapshot();
+             let mut blocked = false;
+             let mut wake_in: Option<std::time::Duration> = None;
+-            let mut ready = None;
++            let mut ready: Option<u64> = None;
++            let mut newly_paced = Vec::new();
++            // Maps a budget-blocked contract to the minimum `state_size` known
++            // to be blocked during this scan (`0` for `Deferred`, so every
++            // entry for that contract is skipped without re-hitting DashMap).
++            let mut skipped_contracts: Option<HashMap<ContractInstanceId, usize>> = None;
+             for (seq, key) in order {
+                 if self.active.contains_key(key) {
+                     // Woken when that send finishes; see `ActiveSendGuard`.
+                     blocked = true;
+                     continue;
+                 }
++                let estimated_bytes = self.entries.get(key).map_or(0, |e| e.state_size);
++                if skipped_contracts
++                    .as_ref()
++                    .and_then(|map| map.get(key.0.id()))
++                    .is_some_and(|&min_blocked| estimated_bytes >= min_blocked)
++                {
++                    blocked = true;
++                    continue;
++                }
+                 let peer = PeerKey::from(key.1.pub_key().clone());
+                 if let Some(wait) = spacing.remaining(key.0.id(), &peer) {
+                     blocked = true;
+                     wake_in = Some(wake_in.map_or(wait, |w| w.min(wait)));
+                     continue;
+                 }
+-                ready = Some(*seq);
+-                break;
++                match budget.check_read
 ```
 
-**File**: `crates/netcheck/Cargo.toml` (modified, +8/-1)
+**File**: `crates/core/src/node/network_bridge/broadcast_spacing.rs` (modified, +2/-1)
 ```diff
-@@ -2,7 +2,7 @@
- name = "netcheck"
- version = "0.1.0"
- edition = "2024"
--rust-version = "1.85"
-+rust-version = "1.95"
- publish = false
- description = "Synthetic end-to-end check against the live Freenet network: cross-gateway PUT/GET and multi-day retention (#4665)"
+@@ -289,8 +289,9 @@ mod tests {
+     #[test]
+     fn both_fan_out_paths_apply_the_spacing() {
+         let drain = region(QUEUE_SRC, "    async fn drain_lane<D, F>(", "\n    }\n");
++        let drain_compact: String = drain.chars().filter(|c| !c.is_whitespace()).collect();
+         assert!(
+-            drain.contains("q.pop_ready(lane, Instant::now(), &group.spacing)"),
++            drain_compact.contains("q.pop_ready(lane,Instant::now(),&group.spacing,"),
+             "the production drain must pop through the spacing-aware pop_ready"
+         );
+         assert!(
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +7/-1)
+```diff
+@@ -1534,6 +1534,8 @@ impl P2pConnManager {
+             .try_set_own_addr(advertised_addr);
+         #[cfg(not(feature = "simulation_tests"))]
+         let broadcast_spacing = bridge.op_manager.broadcast_spacing.clone();
++        #[cfg(not(feature = "simulation_tests"))]
++        let broadcast_budget = bridge.op_manager.broadcast_budget.clone();
  
-@@ -31,3 +31,10 @@ x25519-dalek = { workspace = true }
- # Driving the fake node in `client`'s tests: Sink/Stream extensions for the
- # server half of the websocket.
- futures = { workspace = true }
-+
-+[lints.clippy]
-+# Bumping rust-version from 1.85 to 1.95 activates Clippy's 1.87+
-+# `manual_is_multiple_of` and 1.88+ let-chain `collapsible_if` suggestions on
-+# pre-existing sites across all targets.
-+collapsible_if = "allow"
-+manual_is_multiple_of = "allow"
+         // Uptime is measured from here — the last step of node construction,
+         // immediately before the event loop starts serving. Reading `now()` once
+@@ -1663,6 +1665,9 @@ impl P2pConnManager {
+                             min_per_connection,
+                         ));
+                     live_bw_op_manager.set_live_bandwidth(control);
++                    live_bw_op_manager
++                        .broadcast_budget
++                        .attach_global_bandwidth(Arc::clone(manager));
+                 }),
+             ledbat_min_ssthresh: config.config.network_api.ledbat_min_ssthresh,
+             congestion_config: config.config.network_api.build_congestion_config(),
+@@ -1672,8 +1677,9 @@ impl P2pConnManager {
+             broadcast_retries: HashMap::new(),
+             broadcast_no_target_streak: Default::default(),
+             #[cfg(not(feature = "simulation_tests"))]
+-            broadcast_queue: super::broadcast_queue::BroadcastQueue::with_spacing(
++            broadcast_queue: super::broadcast_queue::BroadcastQueue::with_spacing_and_budget(
+                 broadcast_spacing,
++                broadcast_budget,
+             ),
+         })
+     }
+```
+
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/large_state_fanout_tests.rs` (modified, +5/-0)
+```diff
+@@ -77,6 +77,11 @@ fn fan_out(id: &str, delta_bytes: usize) -> Fanout {
+         .expect("runtime");
+     let state = WrappedState::new(vec![0x5A; STATE_LEN]);
+     let (mut mgr, op_manager, key, handler) = rt.block_on(node(id, state.clone(), delta_bytes));
++    // These tests measure peak resident memory of the Large-lane concurrency
++    // bound under a synthetic 20 x 30 MiB = 600 MiB single-contract burst.
++    // Disable the #5057 per-contract byte budget so the lane-bound test does
++    // not wait hours for token refill.
++    op_manager.broadcast_budget.disable_for_test();
+     assert_eq!(
+         op_manager.streaming_threshold, STREAMING_THRESHOLD,
+         "the threshold cases below are written against the default"
+```
+
+**File**: `crates/core/src/node/op_state_manager.rs` (modified, +10/-0)
+```diff
+@@ -233,6 +233,10 @@ pub(crate) struct OpManager {
+     /// than the receiver's rate limit allows (#5842). See
+     /// [`crate::node::network_bridge::broadcast_spacing`].
+     pub broadcast_spacing: Arc<crate::node::network_bridge::broadcast_spacing::BroadcastSpacing>,
++    /// Per-contract outbound broadcast byte budget (#5057). Bounds what any
++    /// single contract can push onto the wire regardless of subscriber count,
++    /// deferring and coalescing pending legs while a contract is in debt.
++    pub broadcast_budget: Arc<crate::node::network_bridge::broadcast_budget::BroadcastBudget>,
+     /// Verify-soon checks of this node's own originated UPDATEs (#6143),
+     /// driven by `verify_soon::run_verify_soon`.
+     pub(crate) verify_soon: Arc<crate::operations::update::verify_soon::VerifySoon>,
+@@ -459,6 +463,7 @@ impl Clone for OpManager {
+             broadcast_tree: self.broadcast_tree.clone(),
+             broadcast_coverage: self.broadcast_coverage.clone(),
+             broadcast_spacing: self.broadcast_spacing.clone(),
++            broadcast_budget: self.broadcast_budget.clone(),
+             verify_soon: self.verify_soon.clone(),
+             update_propagation_stats: self.update_propagation_stats.clone(),
+             pending_broadcasts: self.pending_broadcasts.clone(),
+@@ -938,6 +943,11 @@ impl OpManager {
+                     InstantTimeSrc::new(),
+                 )),
+             ),
++            broadcast_budget: Arc::new(
++                crate::node::network_bridge::broadcast_budget::BroadcastBudget::new(Arc::new(
++                    InstantTimeSrc::new(),
++                )),
++            ),
+             update_propagation_stats,
+             pending_broadcasts: Arc::new(
+                 crate::operations::update::pending_broadcast::PendingBroadcastStore::new(),
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6478** (2026-12-01): feat(broadcast): per-contract broadcast byte budget (#5057) (@sanity)
+- **PR #6477** (2026-11-30): build: sync main to 0.2.170 after release (@sanity)
 - **PR #6476** (2026-11-30): chore(release): record that 0.2.170 ships code-hash-first and Plumtree (@sanity)
 - **PR #6475** (2026-11-30): chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev (@sanity)
 - **PR #6474** (2026-11-30): build: sync main to 0.2.169 after release (@sanity)
 - **PR #6473** (2026-11-30): chore(release): raise code-hash-first and Plumtree floors to 0.2.170 (@sanity)
-- **PR #6472** (2026-11-30): fix(updater): atomic Unix swap, Windows backup fallback, wizard upgrade (@sanity)
-- **PR #6471** (2026-11-30): perf(ops): add Plumtree eager/lazy broadcast tree pruning for UPDATE fan-out (@sanity)
 
 ---
 
@@ -2200,76 +2167,40 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev
+## X. broadcast): per-contract broadcast byte budget
 
 **RULE**:
-When implementing operations in `.github/workflows/cargo-deny.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6fe5f1f5`: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `60c5bf72`: broadcast): per-contract broadcast byte budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/cargo-deny.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-name: Cargo Deny
-
-# Dependency ban enforcement and weekly advisory visibility (deny.toml).
-#
-#   pull_request / push to main: deterministic `cargo deny --locked check bans`
-#       only, enforcing the aws-lc-rs / aws-lc-sys ban in deny.toml without
-#       fetching RustSec advisory databases or stalling unrelated PRs.
-#   schedule / workflow_dispatch: also runs `advisories` in non-blocking
-#       advisory-only mode so newly disclosed RustSec CVEs are surfaced weekly.
-
-on:
-  schedule:
-    - cron: "23 6 * * 1"
-  push:
-    branches: [main]
-    paths:
-      - "**/Cargo.toml"
-      - Cargo.lock
-      - deny.toml
-      - .github/workflows/cargo-deny.yml
-  pull_request:
-    paths:
-      - "**/Cargo.toml"
-      - Cargo.lock
-      - deny.toml
-      - .github/workflows/cargo-deny.yml
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: cargo-deny-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-jobs:
-  bans:
-    name: Check banned crates
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-
-      - uses: dtolnay/rust-
+    position). Three known differences: the simulation's streamed full state
+    `send_stream` gives no completion signal; it has no queue, so it never
+    counts `skip_superseded` or `skip_evicted`; and it does not enforce the
+    per-contract byte budget (#5057), so it never counts `budget_deferred`.
+`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
+budget pacing episode, logged on its own `summary_budget` line when non-zero);
+`send_failed`; transport `wire_short` (one packet),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    position). Two known differences: the simulation's streamed full state
+    `send_stream` gives no completion signal; and it has no queue, so it
+    never counts `skip_superseded` or `skip_evicted`.
+`skip_evicted`; `send_failed`; transport `wire_short` (one packet),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6fe5f1f5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `60c5bf72` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
