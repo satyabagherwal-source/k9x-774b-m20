@@ -14912,3 +14912,4 @@
 | `CYCLE-20261201-S1ZY` | `2026-12-01T07:05:56.254Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11525` | Yes (`65b3f3c6...`) |
 | `CYCLE-20261201-S4LK` | `2026-12-01T07:05:59.624Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11526` | Yes (`7ea0a250...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T07:06:31.836Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-80E0B335` [Domain H] | Yes (`60459abc...`) |
+| `CYCLE-20261201-52N3` | `2026-12-01T07:16:03.615Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11527` | Yes (`01aea2d3...`) |

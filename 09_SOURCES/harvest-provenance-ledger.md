@@ -14945,3 +14945,4 @@ Every entry in this ledger must capture:
 | `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `3485811d` | Multi-dimensional audit evidence | 2026-12-01T07:05:56.258Z |
 | `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `c62587f8` | Multi-dimensional audit evidence | 2026-12-01T07:05:59.629Z |
 | `learn-dom-h-80e0b335` | `project://helixdb-helix-db` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-01T07:06:31.836Z |
+| `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `59bd94ae` | Multi-dimensional audit evidence | 2026-12-01T07:16:03.620Z |
