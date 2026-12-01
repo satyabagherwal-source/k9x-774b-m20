@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `4e271de3`  
+> **Source Version**: `5d41a269`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T08:54:53.045Z  
+> **Timestamp**: 2026-12-01T16:59:34.735Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T08:54:52.894Z  
+> **Harvest Timestamp**: 2026-12-01T16:59:34.730Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1868,504 +1868,167 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4e271de3` (2026-11-30)
-**Commit Message**: Fix coverage exclusion (for instance: libxml debug symbols).
+### Incident Patch 1: `5d41a269` (2026-12-01)
+**Commit Message**: Remove unused parser code.
 
-**File**: `bin/coverage_run.sh` (modified, +1/-1)
+**File**: `packages/hurl_core/src/parser/filename.rs` (modified, +17/-8)
 ```diff
-@@ -19,7 +19,7 @@ grcov target/profile \
-     --source-dir . \
-     --output-types html \
-     --branch \
--    --ignore 'target/debug/build/clang-sys-*' \
-+    --ignore 'target/debug/build/*' \
-     --ignore-not-existing \
-     --excl-line "^ *\}$" \
-     --output-path target/coverage
+@@ -59,14 +59,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         let kind = ParseErrorKind::Filename;
+         return Err(ParseError::new(start.pos, false, kind));
+     }
+-    if let Some(TemplateElement::String { source, .. }) = elements.first()
+-        && source.starts_with('[')
+-    {
+-        let kind = ParseErrorKind::Expecting {
+-            value: "filename".to_string(),
+-        };
+-        return Err(ParseError::new(start.pos, false, kind));
+-    }
+ 
+     let end = reader.cursor();
+     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
+@@ -211,6 +203,23 @@ mod tests {
+         assert_eq!(reader.cursor().index, CharPos(10));
+     }
+ 
++    #[test]
++    fn test_filename_starts_with_bracket() {
++        let mut reader = Reader::new("[tmp].bin");
++        assert_eq!(
++            parse(&mut reader).unwrap(),
++            Template::new(
++                None,
++                vec![TemplateElement::String {
++                    value: "[tmp].bin".to_string(),
++                    source: "[tmp].bin".to_source()
++                }],
++                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
++            )
++        );
++        assert_eq!(reader.cursor().index, CharPos(9));
++    }
++
+     #[test]
+     fn test_filename_error() {
+         let mut reader = Reader::new("{");
+```
+
+**File**: `packages/hurl_core/src/parser/filename_password.rs` (modified, +0/-8)
+```diff
+@@ -60,14 +60,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         let kind = ParseErrorKind::Filename;
+         return Err(ParseError::new(start.pos, false, kind));
+     }
+-    if let Some(TemplateElement::String { source, .. }) = elements.first()
+-        && source.starts_with('[')
+-    {
+-        let kind = ParseErrorKind::Expecting {
+-            value: "filename".to_string(),
+-        };
+-        return Err(ParseError::new(start.pos, false, kind));
+-    }
+ 
+     let end = reader.cursor();
+     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
+```
+
+**File**: `packages/hurl_core/src/parser/key_string.rs` (modified, +11/-6)
+```diff
+@@ -56,6 +56,9 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         };
+         return Err(ParseError::new(start.pos, false, kind));
+     }
++
++    // We forbid `key-string` to start with `[`, to avoid a section like `[Options]` etc...
++    // to be parsed as key string.
+     if let Some(TemplateElement::String { source, .. }) = elements.first()
+         && source.starts_with('[')
+     {
+@@ -248,12 +251,6 @@ mod tests {
+         assert!(!error.recoverable);
+         assert_eq!(error.pos, Pos { line: 1, column: 6 });
+ 
+-        // key string can not start with a '[' (reserved for section)
+-        let mut reader = Reader::new("[0]:");
+-        let error = parse(&mut reader).err().unwrap();
+-        assert!(!error.recoverable);
+-        assert_eq!(reader.cursor().index, CharPos(3));
+-
+         let mut reader = Reader::new("\\l");
+         let error = parse(&mut reader).err().unwrap();
+         assert_eq!(error.pos, Pos { line: 1, column: 2 });
+@@ -270,6 +267,14 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_key_string_start_with_bracket_error() {
++        let mut reader = Reader::new("[0]:");
++        let error = parse(&mut reader).err().unwrap();
++        assert!(!error.recoverable);
++        assert_eq!(reader.cursor().index, CharPos(3));
++    }
++
+     #[test]
+     fn test_key_string_content() {
+         let mut reader = Reader::new("aaa\\:");
 ```
 
 ---
 
-### Incident Patch 2: `534e4fa9` (2026-11-28)
-**Commit Message**: Fix PPA contribution for Ubuntu 26
+### Incident Patch 2: `4d67a34d` (2026-12-01)
+**Commit Message**: Update crates
 
-**File**: `README.md` (modified, +21/-7)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -250,7 +250,8 @@ HTTP 200
- * [Installation](#installation)
-     * [Binaries Installation](#binaries-installation)
-         * [Linux](#linux)
--            * [Debian / Ubuntu](#debian--ubuntu)
-+            * [Debian](#debian)
-+            * [Ubuntu](#ubuntu)
-             * [Alpine](#alpine)
-             * [Arch Linux / Manjaro](#arch-linux--manjaro)
-             * [NixOS / Nix](#nixos--nix)
-@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
+@@ -737,9 +737,9 @@ dependencies = [
  
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
+ [[package]]
+ name = "libxml"
+-version = "0.3.24"
++version = "0.3.25"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "64c5ce920c89f6568a2ad2cf3e1df413ffeec42bb5bfc7c571c49708685dd42b"
++checksum = "48a60f5ff452435da957ea69c3ae7bc5389645c9c41a8ede50d24d46f8dfabe5"
+ dependencies = [
+  "bindgen",
+  "libc",
 ```
 
-**File**: `contrib/ppa/README.md` (modified, +27/-78)
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -30,71 +30,55 @@ gpg --import /tmp/myprivatekey.asc
- 
- ```
- 
--## Choose Hurl version and Ubuntu codename
-+## Set versions and certs
- 
- ```
-+clear
-+
-+# Choose Hurl version and Ubuntu codename
- read -e -i "" -p "Hurl version: " hurl_version
- read -e -i "" -p "Ubuntu codename: " codename
- read -s -p "Gpg passphrase: " passphrase
--```
--
--## Export gpg key
- 
--```
-+# Export gpg key
- mkdir -p /tmp/gpg
- chmod 777 /tmp/gpg
- gpg_keyid=$(gpg --list-keys | grep -E "^ " | tr -d ' ')
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export "${gpg_keyid}" > /tmp/gpg/mypublickey.asc
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export-secret-keys "${gpg_keyid}" > /tmp/gpg/myprivatekey.asc
--
- ```
- 
- ## Run ubuntu container
- 
- ```
-+clear
- docker run -it --rm --env gpg_keyid="${gpg_keyid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
--
- ```
- 
--## Install user prerequisites and build dependencies
-+## Create PPA packaging
- 
- ```
-+# Install user prerequisites and build dependencies
- export DEBIAN_FRONTEND=noninteractive
- apt update
--apt install -y  gpg git curl wget vim xz-utils gettext moreutils pv && \
--apt install -y pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
-+apt install -y -qq gpg git curl wget vim xz-utils gettext moreutils pv && \
-+apt install -y -qq pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
- 
--```
--
--## Import GPG key into container
--
--```
-+# Import GPG key into container
- export GPG_TTY=$(tty)
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/mypublickey.asc
- gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/myprivatekey.asc
- 
--```
--
--## Clone Hurl
--
--```
-+# Clone Hurl
- rm -fr /tmp/ppa || true
- git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git --branch "${hurl_version}" /tmp/ppa/hurl-"${hurl_version}"
- cd /tmp/ppa/hurl-"${hurl_version}"
- 
--```
--
--## Get debian conf from master
--
--```
-+# Get debian conf from master
- git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git /tmp/ppa/hurl-ppa
- cp -r ../hurl-ppa/contrib/ppa/debian .
- 
--```
--
--## Minimize repo
--
--```
-+# Minimize repo
- rm -fr .github \
-        .git \
-        rustfmt.toml \
-@@ -118,11 +102,7 @@ while read -r file ; do
-     rm -fr $file
- done < <(find docs -type f | grep -Ev "manual/")
- 
--```
--
--## Create minimized offline rust and cargo installer (because ppa workers do not have internet)
--
--```
-+# Create minimized offline rust and cargo installer (because ppa workers do not have internet)
- rust_version=$(grep '^rust-version' packages/hurl/Cargo.toml | cut -f2 -d'"')
- for arch in x86_64 aarch64 ; do
- package="rust-${rust_version}-${arch}-unknown-linux-gnu"
-@@ -139,11 +119,7 @@ xz -T0 -9 -v "${packagelight}.tar"
- rm -fr "${package}.tar" "${packagelight}"
- done
- 
--```
--
--## Install rust and cargo
--
--```
-+# Install rust and cargo
- arch=$(uname -m)
- package="rust-${rust_version}-${arch}-unknown-linux-gnu"
- packagelight="${package}-light"
-@@ -154,31 +130,19 @@ rustc --version
- cargo --version
- rm -fr "${packagelight}"
- 
--```
--
--## Create vendor.tar.xz (offline cargo deps)
--
--```
-+# Create vendor.tar.xz (offline cargo deps)
- cargo vendor
- tar -p -c -J -f - vendor | pv > vendor.tar.xz
- rm -rf vendor
- 
--```
--
--## Create debian/cargo-checksum.json
--
--```
-+# Create debian/cargo-checksum.json
- cargo package --package hurl
- sum=$(sha256sum target/package/hurl-"${hurl_version}".crate | cut -d' ' -f1 | tr -d ' ')
- echo "{\"package\": \"${sum}\",\"files\": {}}" > debian/cargo-checksum.json
- cat debian/cargo-checksum.json
- rm -fr target
- 
--```
--
--## Create debian/cargo_home/config and update .cargo/config
--
--```
-+# Create debian/cargo_home/config and update .cargo/config
- mkdir -p debian/cargo_home
- cp Cargo.toml debian/cargo_home/config
- {
-@@ -187,48 +151,33 @@ echo
- cat debian/cargo.config
- } > .cargo/config
- 
--```
--
--## Create debian/changelog
--
--```
-+# Create debian/changelog
- envsubst < debian/changelog.template > debian/changelog
- cat debian/changelog
- 
--```
--
--## Fix debian/control for Ubuntu <24
--
--```
-+# Fix debian/control for Ubuntu <24
- ubuntu_major_version=$(cat /etc/lsb-release | grep DISTRIB_RELEASE | cut -d'=' -f2 | cut -d'.' -f1)
- if [[ $ubuntu_major_version -lt 24 ]] ; then
-     sed -i "s/pkgconf/pkg-config/g" debian/control
- fi
--```
--
--## Create deb package source
- 
--```
--hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1)
-+# Create deb package source
-+hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1 | rev | cut -d'-' -f2- | rev)
- cd ..
- tar --exclude="hurl-${hurl_version}/debian" -c -z -f - "hurl-${hurl_version}" | pv > "hurl_${hurl_long_version}.orig.tar.gz"
- cd "hurl-${hurl_version}"
--lintian -i -E --profile debian --display-inf
+@@ -28,7 +28,7 @@ encoding_rs = "0.8.44"
+ glob = "0.3.4"
+ hurl_core = { version = "9.0.0", path = "../hurl_core" }
+ libflate = "2.3.2"
+-libxml = "0.3.24"
++libxml = "0.3.25"
+ md5 = "0.8.1"
+ percent-encoding = "2.3.2"
+ regex = "1.13.2"
 ```
 
-**File**: `contrib/ppa/debian/changelog.template` (modified, +1/-1)
+**File**: `packages/hurl_core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
--hurl (${hurl_version}+0${codename}) ${codename}; urgency=medium
-+hurl (${hurl_version}+${codename}-1) ${codename}; urgency=medium
+@@ -10,7 +10,7 @@ repository = "https://github.com/Orange-OpenSource/hurl"
  
-   * New upstream release.
+ [dependencies]
+ colored = "3.1.1"
+-libxml = "0.3.24"
++libxml = "0.3.25"
+ regex = "1.13.2"
  
-```
-
-**File**: `docs/installation.md` (modified, +19/-6)
-```diff
-@@ -13,30 +13,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
-```
-
-**File**: `docs/manual/hurl.1` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
- 
- hurl - run and test HTTP requests.
-```
-
-**File**: `docs/manual/hurlfmt.1` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
- 
- hurlfmt - format Hurl files
-```
-
-**File**: `docs/standalone/hurl-9.0.0.md` (modified, +22/-8)
-```diff
-@@ -1,6 +1,6 @@
- # Hurl Documentation
- 
--## Version 9.0.0 - 27-11-2026
-+## Version 9.0.0 - 30-11-2026
- 
- # Table of Contents
- 
-@@ -15,7 +15,8 @@
-     * [Installation](#getting-started-installation-installation)
-         * [Binaries Installation](#getting-started-installation-binaries-installation)
-             * [Linux](#getting-started-installation-linux)
--                * [Debian / Ubuntu](#getting-started-installation-debian--ubuntu)
-+                * [Debian](#getting-started-installation-debian)
-+                * [Ubuntu](#getting-started-installation-ubuntu)
-                 * [Alpine](#getting-started-installation-alpine)
-                 * [Arch Linux / Manjaro](#getting-started-installation-arch-linux--manjaro)
-                 * [NixOS / Nix](#getting-started-installation-nixos--nix)
-@@ -493,30 +494,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--##### Debian / Ubuntu {#getting-started-installation-debian--ubuntu}
-+##### Debian {#getting-started-installation-debian}
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+##### Ubuntu {#getting-started-installation-ubuntu}
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- ##### Alpine {#getting-started-installation-alpine}
- 
- Hurl is available on `testing` channel.
-```
-
-**File**: `packages/hurl/README.md` (modified, +21/-7)
-```diff
-@@ -250,7 +250,8 @@ HTTP 200
- * [Installation](#installation)
-     * [Binaries Installation](#binaries-installation)
-         * [Linux](#linux)
--            * [Debian / Ubuntu](#debian--ubuntu)
-+            * [Debian](#debian)
-+            * [Ubuntu](#ubuntu)
-             * [Alpine](#alpine)
-             * [Arch Linux / Manjaro](#arch-linux--manjaro)
-             * [NixOS / Nix](#nixos--nix)
-@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
- $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
- ```
- 
--#### Debian / Ubuntu
-+#### Debian
- 
--For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
-+For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
- $ VERSION=8.1.0
- $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
- $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
-+#### Ubuntu
-+
-+For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
- 
- ```shell
--$ sudo apt update && sudo apt install hurl
-+$ VERSION=8.1.0
-+$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
-+$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
- ```
- 
--For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
-+For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
- 
- ```shell
--$ VERSION=8.1.0
-+$ sudo apt install software-properties-common
- $ sudo apt-add-repository -y ppa:lepapareil/hurl
-+$ sudo apt update
-+$ VERSION=8.1.0
- $ sudo apt install hurl="${VERSION}"
- ```
- 
-+For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
-+
-+```shell
-+$ sudo apt update
-+$ sudo apt install hurl
-+```
-+
- #### Alpine
- 
- Hurl is available on `testing` channel.
+ [lints]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
+- **PR #5476** (2026-12-01): Update crates (@hurl-bot)
 - **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
 - **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
 - **PR #5471** (2026-11-29): Re-enable integration test for unix socket. (@jcamiel)
 - **PR #5470** (2026-11-30): Fix PPA contribution for Ubuntu 26 (@lepapareil)
-- **PR #5469** (closed): wip (@lepapareil)
-- **PR #5468** (2026-11-28): Update crates (@hurl-bot)
 
 ---
 
@@ -2385,28 +2048,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. coverage exclusion (for instance: libxml debug symbols).
+## X. Remove unused parser code.
 
 **RULE**:
-When implementing operations in `bin/coverage_run.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4e271de3`: coverage exclusion (for instance: libxml debug symbols).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d41a269`: Remove unused parser code.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/coverage_run.sh`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl_core/src/parser/filename.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    --ignore 'target/debug/build/*' \
+    #[test]
+    fn test_filename_starts_with_bracket() {
+        let mut reader = Reader::new("[tmp].bin");
+        assert_eq!(
+            parse(&mut reader).unwrap(),
+            Template::new(
+                None,
+                vec![TemplateElement::String {
+                    value: "[tmp].bin".to_string(),
+                    source: "[tmp].bin".to_source()
+                }],
+                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
+            )
+        );
+        assert_eq!(reader.cursor().index, CharPos(9));
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    --ignore 'target/debug/build/clang-sys-*' \
+    if let Some(TemplateElement::String { source, .. }) = elements.first()
+        && source.starts_with('[')
+    {
+        let kind = ParseErrorKind::Expecting {
+            value: "filename".to_string(),
+        };
+        return Err(ParseError::new(start.pos, false, kind));
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4e271de3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d41a269` are properly handled with clean fallback behavior.

@@ -15050,3 +15050,8 @@
 | `CYCLE-20261201-99BF` | `2026-12-01T16:39:11.211Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11610` | Yes (`f3a483ab...`) |
 | `CYCLE-20261201-MSE5` | `2026-12-01T16:49:42.461Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`a354d9e7...`) |
 | `CYCLE-20261201-N5XS` | `2026-12-01T16:50:00.016Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11611` | Yes (`7bc0e3ad...`) |
+| `CYCLE-20261201-ZFOA` | `2026-12-01T16:59:32.506Z` | `orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings.md` | Yes (`94c77d48...`) |
+| `CYCLE-20261201-ZIJF` | `2026-12-01T16:59:36.219Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11612` | Yes (`6fd9b601...`) |
+| `CYCLE-20261201-ZMKS` | `2026-12-01T16:59:41.452Z` | `software-mansion/react-native-reanimated` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11613` | Yes (`9cf72bf6...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T17:00:15.345Z` | `orange-opensource-hurl` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-A21967DF` [Domain H] | Yes (`1a7aed84...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T17:00:55.956Z` | `software-mansion-react-native-reanimated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6CD72FC1` [Domain K] | Yes (`8c94a7e6...`) |

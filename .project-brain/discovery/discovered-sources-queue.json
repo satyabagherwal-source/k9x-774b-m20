@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T16:08:17.150Z",
+  "updated_at": "2026-12-01T17:00:56.396Z",
   "stats": {
-    "total_discovered": 12392,
-    "approved_pending_harvest": 11761,
+    "total_discovered": 12393,
+    "approved_pending_harvest": 11762,
     "harvested_count": 0,
     "rejected_count": 631,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11793,
+      "COMMUNITY_AND_EXPERT": 11794,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -268237,6 +268237,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/crate-crate-learnings.md",
         "fileName": "crate-crate-learnings.md"
+      }
+    },
+    "SRC-C2F5BFBAA0D9": {
+      "id": "SRC-C2F5BFBAA0D9",
+      "url": "https://github.com/software-mansion/react-native-reanimated/actions/runs/44783368482/job/136451642836",
+      "title": "https://github.com/software-mansion/react-native-reanimated/actions/runs/44783368482/job/136451642836",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:00:56.396Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
+        "fileName": "software-mansion-react-native-reanimated-learnings.md"
       }
     }
   }

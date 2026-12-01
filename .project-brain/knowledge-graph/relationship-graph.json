@@ -2,16 +2,16 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T15:11:43.098Z",
+  "updated_at": "2026-12-01T17:00:55.952Z",
   "statistics": {
-    "total_nodes": 664,
-    "total_edges": 255,
+    "total_nodes": 666,
+    "total_edges": 258,
     "domain_distribution": {
       "D": 388,
       "M": 1,
-      "H": 138,
+      "H": 139,
       "J": 23,
-      "K": 43,
+      "K": 44,
       "L": 10,
       "G": 1,
       "F": 36,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 248,
+      "CONSTRAINED_BY_ARCHITECTURE": 251,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -14809,6 +14809,53 @@
       ],
       "created_at": "2026-12-01T15:11:43.098Z",
       "updated_at": "2026-12-01T15:11:43.098Z"
+    },
+    "DOM-H-A21967DF": {
+      "id": "DOM-H-A21967DF",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Remove unused parser code.",
+      "summary": "Prevents defects observed in production commit `5d41a269`: Remove unused parser code.. Unvalidated execution paths cause runtime exceptions, -> When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state",
+      "confidence": 0.9,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://orange-opensource-hurl/orange-opensource-hurl-learnings.md",
+        "source_version": "5d41a269",
+        "observed_at": "2026-12-01T16:59:34.735Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (orange-opensource-hurl)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-01T17:00:15.341Z",
+      "updated_at": "2026-12-01T17:00:15.341Z"
+    },
+    "DOM-K-6CD72FC1": {
+      "id": "DOM-K-6CD72FC1",
+      "domain": "K",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "test(Worklets): fix timing races in the serial run-loop order test and the setDi",
+      "summary": "Prevents defects observed in production commit `8e307ad7`: test(Worklets): fix timing races in the serial run-loop order test and the setDir -> When implementing operations in `apps/common-app/runtime-tests/worklets/tests/memory/synchronizable.test.tsx`, engineers MUST enforce rigoro",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://software-mansion-react-native-reanimated/software-mansion-react-native-reanimated-learnings.md",
+        "source_version": "5878cf99",
+        "observed_at": "2026-12-01T16:59:39.915Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-reanimated)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "K",
+        "Quality & Verification Intelligence",
+        "G",
+        "H"
+      ],
+      "created_at": "2026-12-01T17:00:55.952Z",
+      "updated_at": "2026-12-01T17:00:55.952Z"
     }
   },
   "edges": [
@@ -17361,6 +17408,36 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-4858871D [D] with Domain M",
       "created_at": "2026-12-01T13:04:13.777Z"
+    },
+    {
+      "id": "EDGE-22B4B6735DB1",
+      "sourceId": "DOM-H-A21967DF",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-A21967DF [H] with Domain G",
+      "created_at": "2026-12-01T17:00:15.341Z"
+    },
+    {
+      "id": "EDGE-82E53188F349",
+      "sourceId": "DOM-K-6CD72FC1",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-6CD72FC1 [K] with Domain G",
+      "created_at": "2026-12-01T17:00:55.952Z"
+    },
+    {
+      "id": "EDGE-C2F166E0AA81",
+      "sourceId": "DOM-K-6CD72FC1",
+      "targetId": "NODE-H-domain-bridge-h",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-K-6CD72FC1 [K] with Domain H",
+      "created_at": "2026-12-01T17:00:55.952Z"
     }
   ]
 }

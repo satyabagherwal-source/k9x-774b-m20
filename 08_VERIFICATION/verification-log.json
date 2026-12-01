@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-ZL2N",
-    "timestamp": "2026-11-30T04:36:09.455Z",
-    "repository": "fastino/GLiNER2.5-Decide",
-    "learningId": "learn-huggingface-fastino-gliner2-5-decide",
-    "contentHash": "6bbcd70c36af347d5f905985703b2f654e9a99f808c4f1acf7013520cce69ab2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZN5W",
-    "timestamp": "2026-11-30T04:36:12.164Z",
-    "repository": "fallow-rs/fallow",
-    "learningId": "learn-github-fallow-rs-fallow",
-    "contentHash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZSOK",
-    "timestamp": "2026-11-30T04:36:19.316Z",
-    "repository": "callstack/react-native-paper",
-    "learningId": "learn-github-callstack-react-native-paper",
-    "contentHash": "7f0ffe0204e0a5a95902906cf451888a59de7078c970814975612fd2b41ad0f8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-ZUD1",
     "timestamp": "2026-11-30T04:36:21.493Z",
     "repository": "higress-group/higress",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "7bc0e3ad834d8ac31921056fd9c679589ca19d42b8360f9b5828a1e645c385a5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ZFOA",
+    "timestamp": "2026-12-01T16:59:32.506Z",
+    "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf",
+    "contentHash": "94c77d4812857f277d89aca0279c82be851889b1b80068780a7b40d4ddaea72c",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ZIJF",
+    "timestamp": "2026-12-01T16:59:36.219Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "6fd9b601654955b5227b32c77e03af5cadfe8bc3cec68ed7723485048345874e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ZMKS",
+    "timestamp": "2026-12-01T16:59:41.452Z",
+    "repository": "software-mansion/react-native-reanimated",
+    "learningId": "learn-github-software-mansion-react-native-reanimated",
+    "contentHash": "9cf72bf6100027b6188798bf1e85808925f517689a512c967a82963bbde50ca3",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

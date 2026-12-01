@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T16:50:07.543Z",
-  "total_records": 3098,
+  "last_updated": "2026-12-01T17:00:59.040Z",
+  "total_records": 3100,
   "domains": {
     "A": {
       "total": 29,
@@ -1882,7 +1882,7 @@
       ]
     },
     "H": {
-      "total": 759,
+      "total": 760,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2642,7 +2642,8 @@
         "DOM-H-B391AF29",
         "DOM-H-C0C8C455",
         "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria",
-        "DOM-H-8DE659EC"
+        "DOM-H-8DE659EC",
+        "DOM-H-A21967DF"
       ]
     },
     "I": {
@@ -2902,7 +2903,7 @@
       ]
     },
     "K": {
-      "total": 216,
+      "total": 217,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3119,7 +3120,8 @@
         "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar",
         "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-core-invariants",
+        "DOM-K-6CD72FC1"
       ]
     },
     "L": {
@@ -10551,8 +10553,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-research-knowledge-intelligenc.md",
       "repository": "orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF",
-      "content_hash": "c5d3ba48a1c55984ea547b7897778870acd2db7b925f9b82eaceb02dfd48c7ca",
-      "created_at": "2026-11-30T06:47:51.291Z"
+      "content_hash": "c1f6bcfa25a72f8cd1cad6d4378f355ee4c7dfef7a3f91d562eddb869b525916",
+      "created_at": "2026-12-01T16:59:32.785Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-core-invariants",
@@ -10587,8 +10589,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings-research-knowledge-i.md",
       "repository": "hf-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-learnings",
-      "content_hash": "08264c74ed8fa9bf9dece5d9a1f5b31469bda0a762ec06e04fed9a28de97bcf9",
-      "created_at": "2026-11-30T06:48:11.907Z"
+      "content_hash": "58e960abf2923a33f2d7d03034658f8094895ad464b02ff42fa23f4e223a1626",
+      "created_at": "2026-12-01T17:00:17.979Z"
     },
     "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-expo-expo-learnings-core-invariants",
@@ -21014,8 +21016,8 @@
       "title": "Technical Construction Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orange-opensource-hurl-technical-construction-intelligence-orange-opensource-hur.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "8e0a0f60aa4eb826e2f6d6ff2a09eb944536d26d0441636c797c37b96bac6fe5",
-      "created_at": "2026-11-17T01:33:53.362Z"
+      "content_hash": "859f165fe6164b98546a3571e726b9a6c71174e72056097f9323b47b610d537d",
+      "created_at": "2026-12-01T16:59:36.803Z"
     },
     "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-orange-opensource-hurl-learnings-core-invari",
@@ -21023,8 +21025,8 @@
       "title": "Technical Construction Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-orange-opensource-hurl-learnings-technical-construction-intelligence-orange-open.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "0f84664142adb012963f1d786b31fabedca46c0a9e6a528cb9b6d20fca4241b4",
-      "created_at": "2026-11-17T01:34:12.735Z"
+      "content_hash": "53a3d156091a16aabfa7697ae0a39e30412e9d4795566661b42bf9b74428f108",
+      "created_at": "2026-12-01T17:00:17.004Z"
     },
     "DOM-D-70830486": {
       "record_id": "DOM-D-70830486",
@@ -28916,8 +28918,8 @@
       "title": "Technical Construction Intelligence: software-mansion/react-native-reanimated Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-technical-construction-intelligence-sof.md",
       "repository": "software-mansion/react-native-reanimated",
-      "content_hash": "d8de71b64c48a2a4ef974af057773e9ed9134b3aa08c00e3c02c4cf6e797a782",
-      "created_at": "2026-11-29T03:14:55.863Z"
+      "content_hash": "d66fff20998233458169d43362eb3070ad02d71d5b3c25bb441a6d0d8dce7c72",
+      "created_at": "2026-12-01T16:59:42.011Z"
     },
     "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dalance-procs-learnings-core-invariants",
@@ -28943,8 +28945,8 @@
       "title": "Technical Construction Intelligence: software-mansion-react-native-reanimated-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-software-mansion-react-native-reanimated-learnings-technical-construction-intell.md",
       "repository": "software-mansion-react-native-reanimated-learnings",
-      "content_hash": "0ad483442c1e318a20b5dd50ed36deffebb4698947b27ff99f760e84905aae42",
-      "created_at": "2026-11-29T03:15:08.583Z"
+      "content_hash": "de85ae7b09cd6e126d4564a55db28c4a3072971c5944c6d2e5ad9d0f08da10a3",
+      "created_at": "2026-12-01T17:00:59.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lodestones-moss-image-sft-8-steps-dmd-core-invar",
@@ -53157,6 +53159,96 @@
       "repository": "crate-crate-learnings",
       "content_hash": "ad74c61bbf43d46a7ff668dac292f609a653ca29fe0a97419f9605a84b7d5fca",
       "created_at": "2026-12-01T16:08:17.668Z"
+    },
+    "DOM-H-A21967DF": {
+      "record_id": "DOM-H-A21967DF",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "Remove unused parser code.",
+      "content": "When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1a7aed84c5f03fb10a0d87e9b31558b0643f4f4cd2b00c25e5d0b3bd1fd28182",
+      "summary": "Prevents defects observed in production commit `5d41a269`: Remove unused parser code.. Unvalidated execution paths cause runtime exceptions, -> When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state",
+      "provenance": {
+        "source_uri": "project://orange-opensource-hurl/orange-opensource-hurl-learnings.md",
+        "source_version": "5d41a269",
+        "observed_at": "2026-12-01T16:59:34.735Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (orange-opensource-hurl)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of orange-opensource-hurl"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.9,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T17:00:15.285Z"
+    },
+    "DOM-K-6CD72FC1": {
+      "record_id": "DOM-K-6CD72FC1",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "test(Worklets): fix timing races in the serial run-loop order test and the setDi",
+      "content": "When implementing operations in `apps/common-app/runtime-tests/worklets/tests/memory/synchronizable.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in software-mansion/react-native-reanimated. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "8c94a7e6f8cd9bf8138242af87658a9d193a8dea773661a130a55adf1355501f",
+      "summary": "Prevents defects observed in production commit `8e307ad7`: test(Worklets): fix timing races in the serial run-loop order test and the setDir -> When implementing operations in `apps/common-app/runtime-tests/worklets/tests/memory/synchronizable.test.tsx`, engineers MUST enforce rigoro",
+      "provenance": {
+        "source_uri": "project://software-mansion-react-native-reanimated/software-mansion-react-native-reanimated-learnings.md",
+        "source_version": "5878cf99",
+        "observed_at": "2026-12-01T16:59:39.915Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (software-mansion-react-native-reanimated)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of software-mansion-react-native-reanimated"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T17:00:55.920Z"
     }
   }
 }

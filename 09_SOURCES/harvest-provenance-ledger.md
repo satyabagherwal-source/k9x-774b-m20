@@ -15083,3 +15083,8 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `6a130d11` | Multi-dimensional audit evidence | 2026-12-01T16:39:11.216Z |
 | `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-01T16:49:42.467Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c369faef` | Multi-dimensional audit evidence | 2026-12-01T16:50:00.022Z |
+| `learn-huggingface-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf` | `https://huggingface.co/orcarouter/OrcaSAQ-2-Cyber-27B-Uncensored-GGUF` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-01T16:59:32.512Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `5d41a269` | Multi-dimensional audit evidence | 2026-12-01T16:59:36.225Z |
+| `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `5878cf99` | Multi-dimensional audit evidence | 2026-12-01T16:59:41.458Z |
+| `learn-dom-h-a21967df` | `project://orange-opensource-hurl` | `5d41a269` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md` | 2026-12-01T17:00:15.345Z |
+| `learn-dom-k-6cd72fc1` | `project://software-mansion-react-native-reanimated` | `5878cf99` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md` | 2026-12-01T17:00:55.956Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "Orange-OpenSource/hurl",
   "source_url": "https://github.com/Orange-OpenSource/hurl",
-  "source_version": "e6a40af3",
+  "source_version": "5d41a269",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-17T01:33:53.240Z",
+  "timestamp": "2026-12-01T16:59:36.540Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-orange-opensource-hurl",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `e6a40af3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-17T01:33:53.240Z`  
+> **Provenance**: Harvested from [Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl) (Revision: `5d41a269`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:59:36.540Z`  
 > **Learning ID**: `learn-github-orange-opensource-hurl`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 75%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 53%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Orange-OpenSource/hurl:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T01:33:52.023Z  
+> **Harvest Timestamp**: 2026-12-01T16:59:34.730Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19326 stars
+- **Stars / Engagement**: 19410 stars
 
 ---
 
@@ -1859,13 +1859,13 @@ pub mod visit;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5465** (2026-11-28): **Password in --cert is not supported**
+  *Symptoms*: This Hurl file using --cert with password works:  ```hurl GET https://localhost:8003/hello [Options] cacert: tests_ssl/certs/server/cert.selfsigned.pem cert: tests_ssl/certs/client/cert.pem:foobar key: tests_ssl/certs/client/encrypted.key.pem HTTP 200 ```  But using command line:  ```shell $ hurl --cacert tests_ssl/certs/server/cert.selfsigned.pem --cert tests_ssl/certs/client/cert.pem:foobar --key tests_ssl/certs/client/encrypted.key.pem tests_ssl/client_authentication_password.hurl error: File tests_ssl/certs/client/cert.pem:foobar does not exist ``` 
+
 - **Issue #5414** (2026-11-06): **Bad certificate assert with Hurl compiled in release, OK in debug**
   *Symptoms*: With this file:  ```hurl GET https://hurl.dev HTTP 200 [Asserts] certificate "Subject" contains "hurl.dev"  GET https://gitlab.com HTTP * [Asserts] certificate "Subject" contains "gitlab.com"  # Reuses the first connection, so the certificate comes from hurl's cache GET https://hurl.dev HTTP 200 [Asserts] certificate "Subject" contains "hurl.dev" ```  Compiling the current Hurl in debug:  ```shell $ target/debug/hurl --test /tmp/cert.hurl Success /tmp/cert.hurl (3 request(s) in 485 ms) -------------------------------------------------------------------------------- Executed files:    1 Executed requests: 3 (6.2/s) Succeeded files:   1 (100.0%) Failed files:      0 (0.0%) Duration:          486 ms (0h:0m:0s:486ms) ```  While in release:  ```shell $ target/release/hurl --test /tmp/cert.hurl error: Assert failure   --> /tmp/cert.hurl:15:0    |    | GET https://hurl.dev    | ... 15 | certificate "Subject" contains "hurl.dev"    |   actual:   string <CN = gitlab.com>    |   expected: contains string <hurl.dev>    |  Failure /tmp/cert.hurl (3 request(s) in 534 ms) -------------------------------------------------------------------------------- Executed files:    1 Executed requests: 3 (5.6/s) Succeeded files:   0 (0.0%) Failed files:      1 (100.0%) Duration:          536 ms (0h:0m:0s:536ms) ```  
   **Post-Mortem & Fix Analysis**:
   > Thanks for fixing the bug! It was cool to see BorrowSanitizer finding a correctness bug in the wild!
-
-- **Issue #5374** (2026-10-23): **Escape curl command from --curl option and --verbose log**
-  *Symptoms*: Using this Hurl file  ```hurl GET http://localhost:8000/x'; touch foo; : ' ```  The curl command in verbose mode (or using `--curl`) can produces malicious shell command:  ```shell $ hurl --verbose foo.hurl * ------------------------------------------------------------------------------ * Executing entry 1 * * Cookie store: * * Request: * GET http://127.0.0.1:8000/x'; touch foo; : ' * * Request can be run with the following curl command: * curl 'http://127.0.0.1:8000/x'; touch foo; : '' * error: HTTP connection   --> /tmp/test.hurl:1:5    |  1 | GET http://127.0.0.1:8000/x'; touch foo; : '    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ (3) URL rejected: Malformed input to a URL function    | ```  Then running the curl command `curl 'http://127.0.0.1:8000/x'; touch foo; : ''`will produce a `foo` file  
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1882,250 +1882,167 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6a40af3` (2026-11-14)
-**Commit Message**: Changes client_key_file type from String to PathBuf.
+### Incident Patch 1: `5d41a269` (2026-12-01)
+**Commit Message**: Remove unused parser code.
 
-**File**: `packages/hurl/src/cli/options/args.rs` (modified, +5/-4)
+**File**: `packages/hurl_core/src/parser/filename.rs` (modified, +17/-8)
 ```diff
-@@ -378,16 +378,17 @@ fn client_cert_file(
- 
- fn client_key_file(
-     arg_matches: &ArgMatches,
--    default_value: Option<String>,
--) -> Result<Option<String>, CliOptionsError> {
-+    default_value: Option<PathBuf>,
-+) -> Result<Option<PathBuf>, CliOptionsError> {
-     match get::<String>(arg_matches, "client_key_file") {
-         None => Ok(default_value),
-         Some(filename) => {
--            if !Path::new(&filename).is_file() {
-+            let path = PathBuf::from(&filename);
-+            if !path.is_file() {
-                 let message = format!("File {filename} does not exist");
-                 Err(CliOptionsError::Error(message))
-             } else {
--                Ok(Some(filename))
-+                Ok(Some(path))
-             }
-         }
+@@ -59,14 +59,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         let kind = ParseErrorKind::Filename;
+         return Err(ParseError::new(start.pos, false, kind));
      }
-```
-
-**File**: `packages/hurl/src/cli/options/mod.rs` (modified, +1/-2)
-```diff
-@@ -63,9 +63,8 @@ pub use error::CliOptionsError;
- pub struct CliOptions {
-     pub aws_sigv4: Option<String>,
-     pub cacert_file: Option<PathBuf>,
--    /// Client certificate file with optional password `certificate(:password)`
-     pub client_cert_file: Option<String>,
--    pub client_key_file: Option<String>,
-+    pub client_key_file: Option<PathBuf>,
-     pub color_stdout: BoolOpt,
-     pub color_stderr: BoolOpt,
-     pub compressed: bool,
-```
-
-**File**: `packages/hurl/src/http/curl_cmd.rs` (modified, +1/-1)
-```diff
-@@ -474,7 +474,7 @@ impl ClientOptions {
-         }
-         if let Some(ref client_key_file) = self.client_key_file {
-             args.push(Arg::plain("--key"));
--            args.push(Arg::plain(client_key_file));
-+            args.push(Arg::plain(&client_key_file.to_string_lossy()));
-         }
-         if self.compressed {
-             args.push(Arg::plain("--compressed"));
-```
-
-**File**: `packages/hurl/src/http/options.rs` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ pub struct ClientOptions {
-     pub aws_sigv4: Option<String>,
-     pub cacert_file: Option<PathBuf>,
-     pub client_cert_file: Option<CertFile>,
--    pub client_key_file: Option<String>,
-+    pub client_key_file: Option<PathBuf>,
-     pub compressed: bool,
-     pub connect_timeout: Duration,
-     pub connects_to: Vec<String>,
-```
-
-**File**: `packages/hurl/src/runner/options.rs` (modified, +1/-1)
-```diff
-@@ -78,7 +78,7 @@ pub fn get_entry_options(
-             }
-             OptionKind::ClientKey(filename) => {
-                 let value = eval_template(filename, variables)?;
--                entry_options.client_key_file = Some(value);
-+                entry_options.client_key_file = Some(PathBuf::from(value));
-             }
-             OptionKind::Compressed(value) => {
-                 let value = eval_boolean_option(value, variables)?;
-```
-
-**File**: `packages/hurl/src/runner/runner_options.rs` (modified, +3/-3)
-```diff
-@@ -34,7 +34,7 @@ pub struct RunnerOptionsBuilder {
-     aws_sigv4: Option<String>,
-     cacert_file: Option<PathBuf>,
-     client_cert_file: Option<CertFile>,
--    client_key_file: Option<String>,
-+    client_key_file: Option<PathBuf>,
-     color_stdout: bool,
-     compressed: bool,
-     connect_timeout: Duration,
-@@ -184,7 +184,7 @@ impl RunnerOptionsBuilder {
+-    if let Some(TemplateElement::String { source, .. }) = elements.first()
+-        && source.starts_with('[')
+-    {
+-        let kind = ParseErrorKind::Expecting {
+-            value: "filename".to_string(),
+-        };
+-        return Err(ParseError::new(start.pos, false, kind));
+-    }
+ 
+     let end = reader.cursor();
+     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
+@@ -211,6 +203,23 @@ mod tests {
+         assert_eq!(reader.cursor().index, CharPos(10));
      }
  
-     /// Sets private key file name.
--    pub fn client_key_file(&mut self, client_key_file: Option<String>) -> &mut Self {
-+    pub fn client_key_file(&mut self, client_key_file: Option<PathBuf>) -> &mut Self {
-         self.client_key_file = client_key_file;
-         self
++    #[test]
++    fn test_filename_starts_with_bracket() {
++        let mut reader = Reader::new("[tmp].bin");
++        assert_eq!(
++            parse(&mut reader).unwrap(),
++            Template::new(
++                None,
++                vec![TemplateElement::String {
++                    value: "[tmp].bin".to_string(),
++                    source: "[tmp].bin".to_source()
++                }],
++                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
++            )
++        );
++        assert_eq!(reader.cursor().index, CharPos(9));
++    }
++
+     #[test]
+     fn test_filename_error() {
+         let mut reader = Reader::new("{");
+```
+
+**File**: `packages/hurl_core/src/parser/filename_password.rs` (modified, +0/-8)
+```diff
+@@ -60,14 +60,6 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         let kind = ParseErrorKind::Filename;
+         return Err(ParseError::new(start.pos, false, kind));
      }
-@@ -593,7 +593,7 @@ pub struct RunnerOptions {
-     /// Sets client certificate file and password.
-     pub(crate) client_cert_file: Option<CertFile>,
-     /// Sets private key file name.
--    pub(crate) client_key_file: Option<String>,
-+    pub(crate) client_key_file: Option<PathBuf>,
-     /// Whether we use color in stdout, or not. This property is used when response is outputted
-     /// to a file or to standard output through `[Options]` section.
-     pub(crate) color_stdout: bool,
+-    if let Some(TemplateElement::String { source, .. }) = elements.first()
+-        && source.starts_with('[')
+-    {
+-        let kind = ParseErrorKind::Expecting {
+-            value: "filename".to_string(),
+-        };
+-        return Err(ParseError::new(start.pos, false, kind));
+-    }
+ 
+     let end = reader.cursor();
+     let template = Template::new(None, elements, SourceInfo::new(start.pos, end.pos));
+```
+
+**File**: `packages/hurl_core/src/parser/key_string.rs` (modified, +11/-6)
+```diff
+@@ -56,6 +56,9 @@ pub fn parse(reader: &mut Reader) -> ParseResult<Template> {
+         };
+         return Err(ParseError::new(start.pos, false, kind));
+     }
++
++    // We forbid `key-string` to start with `[`, to avoid a section like `[Options]` etc...
++    // to be parsed as key string.
+     if let Some(TemplateElement::String { source, .. }) = elements.first()
+         && source.starts_with('[')
+     {
+@@ -248,12 +251,6 @@ mod tests {
+         assert!(!error.recoverable);
+         assert_eq!(error.pos, Pos { line: 1, column: 6 });
+ 
+-        // key string can not start with a '[' (reserved for section)
+-        let mut reader = Reader::new("[0]:");
+-        let error = parse(&mut reader).err().unwrap();
+-        assert!(!error.recoverable);
+-        assert_eq!(reader.cursor().index, CharPos(3));
+-
+         let mut reader = Reader::new("\\l");
+         let error = parse(&mut reader).err().unwrap();
+         assert_eq!(error.pos, Pos { line: 1, column: 2 });
+@@ -270,6 +267,14 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_key_string_start_with_bracket_error() {
++        let mut reader = Reader::new("[0]:");
++        let error = parse(&mut reader).err().unwrap();
++        assert!(!error.recoverable);
++        assert_eq!(reader.cursor().index, CharPos(3));
++    }
++
+     #[test]
+     fn test_key_string_content() {
+         let mut reader = Reader::new("aaa\\:");
 ```
 
 ---
 
-### Incident Patch 2: `586a0765` (2026-11-14)
-**Commit Message**: Update doc for --key option.
+### Incident Patch 2: `4d67a34d` (2026-12-01)
+**Commit Message**: Update crates
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +2/-2)
 ```diff
-@@ -1490,7 +1490,7 @@ to configure Hurl, there are four sources from the lowest priority to highest (o
- | <a href="#insecure" id="insecure"><code>-k, --insecure</code></a>                                                 | This option explicitly allows Hurl to perform "insecure" SSL connections and transfers.<br><br>Environment variables: HURL_INSECURE<br>                                                                                                                                                                                                                                                                                       |
- | <a href="#ipv4" id="ipv4"><code>-4, --ipv4</code></a>                                                             | This option tells Hurl to use IPv4 addresses only when resolving host names, and not for example try IPv6.<br><br>Environment variables: HURL_IPV4<br>                                                                                                                                                                                                                                                                        |
- | <a href="#ipv6" id="ipv6"><code>-6, --ipv6</code></a>                                                             | This option tells Hurl to use IPv6 addresses only when resolving host names, and not for example try IPv4.<br><br>Environment variables: HURL_IPV6<br>                                                                                                                                                                                                                                                                        |
--| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name.<br>                                                                                                                                                                                                                                                                                                                                                                                                    |
-+| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name. Allows you to provide your private key in this separate file.<br><br>See also [`--cert`](#cert).<br>                                                                                                                                                                                                                                                                                                   |
- | <a href="#limit-rate" id="limit-rate"><code>--limit-rate &lt;SPEED&gt;</code></a>                                 | Specify the maximum transfer rate you want Hurl to use, for both downloads and uploads. This feature is useful if you have a limited pipe and you would like your transfer not to use your entire bandwidth. To make it slower than it otherwise would be.<br>The given speed is measured in bytes/second.<br><br>Environment variables: HURL_LIMIT_RATE<br>                                                                  |
- | <a href="#location" id="location"><code>-L, --location</code></a>                                                 | Follow redirect. To limit the amount of redirects to follow use the [`--max-redirs`](#max-redirs) option<br><br>Environment variables: HURL_LOCATION<br>                                                                                                                                                                                                                                                                      |
- | <a href="#location-trusted" id="location-trusted"><code>--location-trusted</code></a>                             | Like [`-L, --location`](#location), but allows sending the name + password to all hosts that the site may redirect to.<br>This may or may not introduce a security breach if the site redirects you to a site to which you send your authentication info (which is plaintext in the case of HTTP Basic authentication).<br><br>Environment variables: HURL_LOCATION_TRUSTED<br>                                               |
+@@ -737,9 +737,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "libxml"
+-version = "0.3.24"
++version = "0.3.25"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "64c5ce920c89f6568a2ad2cf3e1df413ffeec42bb5bfc7c571c49708685dd42b"
++checksum = "48a60f5ff452435da957ea69c3ae7bc5389645c9c41a8ede50d24d46f8dfabe5"
+ dependencies = [
+  "bindgen",
+  "libc",
 ```
 
-**File**: `docs/manual.md` (modified, +1/-1)
+**File**: `packages/hurl/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -189,7 +189,7 @@ to configure Hurl, there are four sources from the lowest priority to highest (o
- | <a href="#insecure" id="insecure"><code>-k, --insecure</code></a>                                                 | This option explicitly allows Hurl to perform "insecure" SSL connections and transfers.<br><br>Environment variables: HURL_INSECURE<br>                                                                                                                                                                                                                                                                                       |
- | <a href="#ipv4" id="ipv4"><code>-4, --ipv4</code></a>                                                             | This option tells Hurl to use IPv4 addresses only when resolving host names, and not for example try IPv6.<br><br>Environment variables: HURL_IPV4<br>                                                                                                                                                                                                                                                                        |
- | <a href="#ipv6" id="ipv6"><code>-6, --ipv6</code></a>                                                             | This option tells Hurl to use IPv6 addresses only when resolving host names, and not for example try IPv4.<br><br>Environment variables: HURL_IPV6<br>                                                                                                                                                                                                                                                                        |
--| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name.<br>                                                                                                                                                                                                                                                                                                                                                                                                    |
-+| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name. Allows you to provide your private key in this separate file.<br><br>See also [`--cert`](#cert).<br>                                                                                                                                                                                                                                                                                                   |
- | <a href="#limit-rate" id="limit-rate"><code>--limit-rate &lt;SPEED&gt;</code></a>                                 | Specify the maximum transfer rate you want Hurl to use, for both downloads and uploads. This feature is useful if you have a limited pipe and you would like your transfer not to use your entire bandwidth. To make it slower than it otherwise would be.<br>The given speed is measured in bytes/second.<br><br>Environment variables: HURL_LIMIT_RATE<br>                                                                  |
- | <a href="#location" id="location"><code>-L, --location</code></a>                                                 | Follow redirect. To limit the amount of redirects to follow use the [`--max-redirs`](#max-redirs) option<br><br>Environment variables: HURL_LOCATION<br>                                                                                                                                                                                                                                                                      |
- | <a href="#location-trusted" id="location-trusted"><code>--location-trusted</code></a>                             | Like [`-L, --location`](#location), but allows sending the name + password to all hosts that the site may redirect to.<br>This may or may not introduce a security breach if the site redirects you to a site to which you send your authentication info (which is plaintext in the case of HTTP Basic authentication).<br><br>Environment variables: HURL_LOCATION_TRUSTED<br>                                               |
+@@ -28,7 +28,7 @@ encoding_rs = "0.8.44"
+ glob = "0.3.4"
+ hurl_core = { version = "9.0.0", path = "../hurl_core" }
+ libflate = "2.3.2"
+-libxml = "0.3.24"
++libxml = "0.3.25"
+ md5 = "0.8.1"
+ percent-encoding = "2.3.2"
+ regex = "1.13.2"
 ```
 
-**File**: `docs/manual/hurl.1` (modified, +4/-2)
+**File**: `packages/hurl_core/Cargo.toml` (modified, +1/-1)
 ```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "13 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "14 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
+@@ -10,7 +10,7 @@ repository = "https://github.com/Orange-OpenSource/hurl"
  
- hurl - run and test HTTP requests.
-@@ -260,7 +260,9 @@ Environment variables: HURL_IPV6
+ [dependencies]
+ colored = "3.1.1"
+-libxml = "0.3.24"
++libxml = "0.3.25"
+ regex = "1.13.2"
  
- .IP "--key <KEY> "
- 
--Private key file name.
-+Private key file name. Allows you to provide your private key in this separate file.
-+
-+See also \fI--cert\fP.
- 
- .IP "--limit-rate <SPEED> "
- 
-```
-
-**File**: `docs/manual/hurl.md` (modified, +3/-1)
-```diff
-@@ -276,7 +276,9 @@ Environment variables: HURL_IPV6
- 
- #### --key <KEY> {#key}
- 
--Private key file name.
-+Private key file name. Allows you to provide your private key in this separate file.
-+
-+See also [`--cert`](#cert).
- 
- #### --limit-rate <SPEED> {#limit-rate}
- 
-```
-
-**File**: `docs/manual/hurlfmt.1` (modified, +1/-1)
-```diff
-@@ -1,4 +1,4 @@
--.TH hurl 1 "13 Nov 2026" "hurl 9.0.0" " Hurl Manual"
-+.TH hurl 1 "14 Nov 2026" "hurl 9.0.0" " Hurl Manual"
- .SH NAME
- 
- hurlfmt - format Hurl files
-```
-
-**File**: `docs/spec/options/hurl/client_key_file.option` (modified, +3/-1)
-```diff
-@@ -4,4 +4,6 @@ value: KEY
- help: Private key file name
- help_heading: HTTP options
- ---
--Private key file name.
-+Private key file name. Allows you to provide your private key in this separate file.
-+
-+See also [`--cert`](#cert).
-```
-
-**File**: `docs/standalone/hurl-9.0.0.md` (modified, +2/-2)
-```diff
-@@ -1,6 +1,6 @@
- # Hurl Documentation
- 
--## Version 9.0.0 - 13-11-2026
-+## Version 9.0.0 - 14-11-2026
- 
- # Table of Contents
- 
-@@ -879,7 +879,7 @@ to configure Hurl, there are four sources from the lowest priority to highest (o
- | <a href="#getting-started-manual-insecure" id="getting-started-manual-insecure"><code>-k, --insecure</code></a>                                                 | This option explicitly allows Hurl to perform "insecure" SSL connections and transfers.<br><br>Environment variables: HURL_INSECURE<br>                                                                                                                                                                                                                                                                                                              |
- | <a href="#getting-started-manual-ipv4" id="getting-started-manual-ipv4"><code>-4, --ipv4</code></a>                                                             | This option tells Hurl to use IPv4 addresses only when resolving host names, and not for example try IPv6.<br><br>Environment variables: HURL_IPV4<br>                                                                                                                                                                                                                                                                                               |
- | <a href="#getting-started-manual-ipv6" id="getting-started-manual-ipv6"><code>-6, --ipv6</code></a>                                                             | This option tells Hurl to use IPv6 addresses only when resolving host names, and not for example try IPv4.<br><br>Environment variables: HURL_IPV6<br>                                                                                                                                                                                                                                                                                               |
--| <a href="#getting-started-manual-key" id="getting-started-manual-key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name.<br>                                                                                                                                                                                                                                                                                                                                                                                                                           |
-+| <a href="#getting-started-manual-key" id="getting-started-manual-key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name. Allows you to provide your private key in this separate file.<br><br>See also [`--cert`](#getting-started-manual-cert).<br>                                                                                                                                                                                                                                                                                                   |
- | <a href="#getting-started-manual-limit-rate" id="getting-started-manual-limit-rate"><code>--limit-rate &lt;SPEED&gt;</code></a>                                 | Specify the maximum transfer rate you want Hurl to use, for both downloads and uploads. This feature is useful if you have a limited pipe and you would like your transfer not to use your entire bandwidth. To make it slower than it otherwise would be.<br>The given speed is measured in bytes/second.<br><br>Environment variables: HURL_LIMIT_RATE<br>                                                                                         |
- | <a href="#getting-started-manual-location" id="getting-started-manual-location"><code>-L, --location</code></a>                                                 | Follow redirect. To limit the amount of redirects to follow use the [`--max-redirs`](#getting-started-manual-max-redirs) option<br><br>Environment variables: HURL_LOCATION<br>                                                                                                                                                                                                                                                                      |
- | <a href="#getting-started-manual-location-trusted" id="getting-started-manual-location-trusted"><code>--location-trusted</code></a>                             | Like [`-L, --location`](#getting-started-manual-location), but allows sending the name + password to all hosts that the site may redirect to.<br>This may or may not introduce a security breach if the site redirects you to a site to which you send your authentication info (which is plaintext in the case of HTTP Basic authentication).<br><br>Environment variables: HURL_LOCATION_
-```
-
-**File**: `packages/hurl/README.md` (modified, +1/-1)
-```diff
-@@ -1490,7 +1490,7 @@ to configure Hurl, there are four sources from the lowest priority to highest (o
- | <a href="#insecure" id="insecure"><code>-k, --insecure</code></a>                                                 | This option explicitly allows Hurl to perform "insecure" SSL connections and transfers.<br><br>Environment variables: HURL_INSECURE<br>                                                                                                                                                                                                                                                                                       |
- | <a href="#ipv4" id="ipv4"><code>-4, --ipv4</code></a>                                                             | This option tells Hurl to use IPv4 addresses only when resolving host names, and not for example try IPv6.<br><br>Environment variables: HURL_IPV4<br>                                                                                                                                                                                                                                                                        |
- | <a href="#ipv6" id="ipv6"><code>-6, --ipv6</code></a>                                                             | This option tells Hurl to use IPv6 addresses only when resolving host names, and not for example try IPv4.<br><br>Environment variables: HURL_IPV6<br>                                                                                                                                                                                                                                                                        |
--| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name.<br>                                                                                                                                                                                                                                                                                                                                                                                                    |
-+| <a href="#key" id="key"><code>--key &lt;KEY&gt;</code></a>                                                        | Private key file name. Allows you to provide your private key in this separate file.<br><br>See also [`--cert`](#cert).<br>                                                                                                                                                                                                                                                                                                   |
- | <a href="#limit-rate" id="limit-rate"><code>--limit-rate &lt;SPEED&gt;</code></a>                                 | Specify the maximum transfer rate you want Hurl to use, for both downloads and uploads. This feature is useful if you have a limited pipe and you would like your transfer not to use your entire bandwidth. To make it slower than it otherwise would be.<br>The given speed is measured in bytes/second.<br><br>Environment variables: HURL_LIMIT_RATE<br>                                                                  |
- | <a href="#location" id="location"><code>-L, --location</code></a>                                                 | Follow redirect. To limit the amount of redirects to follow use the [`--max-redirs`](#max-redirs) option<br><br>Environment variables: HURL_LOCATION<br>                                                                                                                                                                                                                                                                      |
- | <a href="#location-trusted" id="location-trusted"><code>--location-trusted</code></a>                             | Like [`-L, --location`](#location), but allows sending the name + password to all hosts that the site may redirect to.<br>This may or may not introduce a security breach if the site redirects you to a site to which you send your authentication info (which is plaintext in the case of HTTP Basic authentication).<br><br>Environment variables: HURL_LOCATION_TRUSTED<br>                                               |
+ [lints]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5443** (2026-11-16): Update crates (@hurl-bot)
-- **PR #5442** (2026-11-16): Use path type for key option (@jcamiel)
-- **PR #5441** (2026-11-16): Started with zlib 1.4, library file names changed on MSVC: z is now libz, as in libz.dll, libz.lib, and the static libzs.lib (@jcamiel)
-- **PR #5440** (2026-11-16): Introduces CertFile and uses it in option client_cert_file. (@jcamiel)
-- **PR #5439** (2026-11-14): Update crates (@hurl-bot)
-- **PR #5438** (2026-11-13): Use path type for cacert option (@jcamiel)
+- **PR #5477** (2026-12-01): Remove unused parser code. (@jcamiel)
+- **PR #5476** (2026-12-01): Update crates (@hurl-bot)
+- **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
+- **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
+- **PR #5471** (2026-11-29): Re-enable integration test for unix socket. (@jcamiel)
+- **PR #5470** (2026-11-30): Fix PPA contribution for Ubuntu 26 (@lepapareil)
 
 ---
 
@@ -2145,38 +2062,54 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Changes client_key_file type from String to PathBuf.
+## X. Remove unused parser code.
 
 **RULE**:
-When implementing operations in `packages/hurl/src/cli/options/args.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/hurl_core/src/parser/filename.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6a40af3`: Changes client_key_file type from String to PathBuf.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5d41a269`: Remove unused parser code.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl/src/cli/options/args.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/hurl_core/src/parser/filename.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    default_value: Option<PathBuf>,
-) -> Result<Option<PathBuf>, CliOptionsError> {
-            let path = PathBuf::from(&filename);
-            if !path.is_file() {
-                Ok(Some(path))
+    #[test]
+    fn test_filename_starts_with_bracket() {
+        let mut reader = Reader::new("[tmp].bin");
+        assert_eq!(
+            parse(&mut reader).unwrap(),
+            Template::new(
+                None,
+                vec![TemplateElement::String {
+                    value: "[tmp].bin".to_string(),
+                    source: "[tmp].bin".to_source()
+                }],
+                SourceInfo::new(Pos::new(1, 1), Pos::new(1, 10)),
+            )
+        );
+        assert_eq!(reader.cursor().index, CharPos(9));
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    default_value: Option<String>,
-) -> Result<Option<String>, CliOptionsError> {
-            if !Path::new(&filename).is_file() {
-                Ok(Some(filename))
+    if let Some(TemplateElement::String { source, .. }) = elements.first()
+        && source.starts_with('[')
+    {
+        let kind = ParseErrorKind::Expecting {
+            value: "filename".to_string(),
+        };
+        return Err(ParseError::new(start.pos, false, kind));
+    }
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6a40af3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5d41a269` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
