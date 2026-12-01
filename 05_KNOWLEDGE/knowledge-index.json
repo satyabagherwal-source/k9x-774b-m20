@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T06:16:56.935Z",
+  "last_updated": "2026-12-01T06:26:19.086Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28341,
+  "total_items": 28348,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -59244,13 +59244,13 @@
       "rule_number": 3495,
       "title": "~ Version Bump",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "d4accc45",
+      "source_version": "e20ffaec",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-10-21T02:49:48.982Z"
+      "verified_at": "2026-12-01T06:26:03.698Z"
     },
     "rule-3496": {
       "learning_id": "rule-3496",
@@ -228434,8 +228434,8 @@
       "slug": "risingwavelabs-risingwave",
       "platform": "github",
       "source_url": "https://github.com/risingwavelabs/risingwave",
-      "source_version": "056dde65",
-      "content_hash": "3f684184a87b1a4a2b51ff615b328bf1f2604851bd33b7b5f3ae4f40824846e4",
+      "source_version": "32611bb1",
+      "content_hash": "d237c80eddafbf6164935ef7adbd11f72cbddeef87651c17a7d450ec85b41323",
       "dossier_path": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md",
       "promoted_rules": [
@@ -228488,6 +228488,11 @@
           "number": 11356,
           "title": "report schema change outcomes in logs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11522,
+          "title": "reject malformed frontend requests without panicking",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228495,7 +228500,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T10:56:30.708Z",
+      "verified_at": "2026-12-01T06:26:12.522Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228537,10 +228542,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "151572e0",
-      "content_hash": "8cdb9fd3654e933898c6480cd1e399c8d2c999d29cce3394804a3d755850b03b",
+      "source_version": "32611bb1",
+      "content_hash": "36fa253f083be7a98ba5f7cafb80641a5c61de06a1cda8b231a0b81bae6599c1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T05:29:20.651Z"
+      "persisted_at": "2026-12-01T06:26:13.265Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave",
@@ -228549,10 +228554,10 @@
       "relative_path": "08_VERIFICATION/risingwavelabs-risingwave-verification-protocol-empirical-defect-shield-for-risi.md",
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs/risingwave",
       "repository": "risingwavelabs/risingwave",
-      "source_version": "056dde65",
-      "content_hash": "6f851f44bb747cbfb70c7942de13aa7479f25753083967926194f4a280b8869a",
+      "source_version": "32611bb1",
+      "content_hash": "5105ca72912e58a722818d6e679228c02d1a70092bc4d00d4e71a442a67d26db",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:56:32.092Z"
+      "persisted_at": "2026-12-01T06:26:13.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fermionresearch-phonon-2-learnings-core-invar",
@@ -228598,9 +228603,9 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8e104729cc9ef971159498ba793516420537e753743835d1728435148a6935b",
+      "content_hash": "158571b4c008ec1959d3134843b76f3391bb91d8f58bfe2206c86e3e965d1cbb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T05:30:05.311Z"
+      "persisted_at": "2026-12-01T06:26:18.881Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-risingwavelabs-risingwave-lear",
@@ -228610,9 +228615,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for risingwavelabs-risingwave-learnings",
       "repository": "risingwavelabs-risingwave-learnings",
       "source_version": "HEAD",
-      "content_hash": "be01f526a552ea7d463810d965c309156ee08eb7e6c8a5f22fd28ca080e4acc6",
+      "content_hash": "f2f7e6435651259547f481c3f654e18bb359e7f9b945eac75fc49085cde0873c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:56:39.675Z"
+      "persisted_at": "2026-12-01T06:26:19.086Z"
     },
     "learn-github-zvec-ai-zvec-grep": {
       "learning_id": "learn-github-zvec-ai-zvec-grep",
@@ -245960,8 +245965,8 @@
       "slug": "falkordb-falkordb",
       "platform": "github",
       "source_url": "https://github.com/FalkorDB/FalkorDB",
-      "source_version": "3bba59f2",
-      "content_hash": "964805e790a0ea9933df1670fc3c1e93be883fe22a84b1d0a95941abeb3e302b",
+      "source_version": "da6fc169",
+      "content_hash": "e57952bee80f3c6e73d9e3534757a8181996c3bd2cdbe859d97731816d2808b4",
       "dossier_path": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
       "promoted_rules": [
@@ -246014,6 +246019,11 @@
           "number": 10924,
           "title": "wait for the output queue before each line, not after it",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11521,
+          "title": "a disjunction over two nodes restricts each node where it is bound",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -246021,7 +246031,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T16:03:02.110Z",
+      "verified_at": "2026-12-01T06:25:59.864Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -246063,10 +246073,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "3bba59f2",
-      "content_hash": "85bba4b6eb26b22ec7a0d0f79acde6dd2175a4be3cb56e5c192c0aea491f5605",
+      "source_version": "da6fc169",
+      "content_hash": "ec1984a1958c632a0104ce2f0c4e62c026b6212b9e2c954c7ae937c3983823ea",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T16:03:02.889Z"
+      "persisted_at": "2026-12-01T06:26:00.598Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb",
@@ -246075,10 +246085,10 @@
       "relative_path": "08_VERIFICATION/falkordb-falkordb-verification-protocol-empirical-defect-shield-for-falkordb-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for FalkorDB/FalkorDB",
       "repository": "FalkorDB/FalkorDB",
-      "source_version": "3bba59f2",
-      "content_hash": "3529233d352e32d31527c184a1c80d5e3c2abaf68a82293ee04514b143276ae8",
+      "source_version": "da6fc169",
+      "content_hash": "dfaf33085dfb214c55bf7060b321608d983d72be6438e2aa31025a2513a9f581",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:03:03.104Z"
+      "persisted_at": "2026-12-01T06:26:00.798Z"
     },
     "learn-github-tencent-tds-kuiklyui": {
       "learning_id": "learn-github-tencent-tds-kuiklyui",
@@ -246189,9 +246199,9 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "e72cab0c11a1c66375dcc0d2514c930daeaf2517613842a0d09a5f10a36fa055",
+      "content_hash": "993753e96e7ec0400a1680b028d0ed60d47e0c7c69832c05dae93732eae9047e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T16:03:12.284Z"
+      "persisted_at": "2026-12-01T06:26:16.913Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-falkordb-falkordb-learnings",
@@ -246201,9 +246211,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for falkordb-falkordb-learnings",
       "repository": "falkordb-falkordb-learnings",
       "source_version": "HEAD",
-      "content_hash": "b225462ca8511b353323e8952bed7db0838dc536ed912b639a98e7ea4af50554",
+      "content_hash": "cfe81d8ed6639f47f380acdb9cb8861200b031002841d444d34747382edfcf81",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T16:03:12.513Z"
+      "persisted_at": "2026-12-01T06:26:17.114Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-liquidai-lfm2-5-24b-a2b-learnings-core-invari",
@@ -331565,11 +331575,16 @@
       "slug": "buresdv-cork",
       "platform": "github",
       "source_url": "https://github.com/buresdv/Cork",
-      "source_version": "0330a6dc",
-      "content_hash": "1c4357e9d3b203a364d974a91593977ca4703d400ce3167785139f9e248f6b39",
+      "source_version": "e20ffaec",
+      "content_hash": "9ea8cd1ec3b0b00e184af4a00c20f9088e6ad43c42dbc00f6a6d081a7ace65b9",
       "dossier_path": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/buresdv-cork-learnings.md",
       "promoted_rules": [
+        {
+          "number": 3495,
+          "title": "~ Version Bump",
+          "status": "ALREADY_PRESENT_VERIFIED"
+        },
         {
           "number": 10008,
           "title": "Merge branch 'main.changed-cask-icon'",
@@ -331586,7 +331601,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T19:44:13.741Z",
+      "verified_at": "2026-12-01T06:26:03.698Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -331628,10 +331643,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "repository": "buresdv/Cork",
-      "source_version": "0330a6dc",
-      "content_hash": "55bcb519e1aa0468b052702d45955b76084c8fce4e5d6d3c529576f361417de1",
+      "source_version": "e20ffaec",
+      "content_hash": "6a408b29febe9400d11eb177bfd9d36c4a4b5c92b35e4ddb860886ba871167e9",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:44:14.489Z"
+      "persisted_at": "2026-12-01T06:26:04.445Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork",
@@ -331640,10 +331655,10 @@
       "relative_path": "08_VERIFICATION/buresdv-cork-verification-protocol-empirical-defect-shield-for-buresdv-cork.md",
       "title": "Verification Protocol: Empirical Defect Shield for buresdv/Cork",
       "repository": "buresdv/Cork",
-      "source_version": "0330a6dc",
-      "content_hash": "73a1781857eee0c5c99a5349bd7f9cd45cf98c1e23000c98dbb476d535a338bc",
+      "source_version": "e20ffaec",
+      "content_hash": "3cbe8f448dc0886eabc40b8843a541a4ae27915d4db2df67ae8d19eb777c85cf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:44:14.702Z"
+      "persisted_at": "2026-12-01T06:26:04.661Z"
     },
     "rule-10009": {
       "learning_id": "rule-10009",
@@ -331703,9 +331718,9 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "1b09cc5a553742411bf69ca1bd1b8b4e8db1e125e9c07010394195c84648246d",
+      "content_hash": "ccdd6b9bfea8453c7927e9b9e76bd2f6858eb09cab6a54ba22555067309e05ac",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T19:44:27.617Z"
+      "persisted_at": "2026-12-01T06:26:17.838Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-buresdv-cork-learnings",
@@ -331715,9 +331730,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for buresdv-cork-learnings",
       "repository": "buresdv-cork-learnings",
       "source_version": "HEAD",
-      "content_hash": "c9a18f61fbe7f9b7cae174227d8591519d0cfaeeb448b96bebd60d3d779f100b",
+      "content_hash": "5dc9e229a4e6e29135fdf77b1c2189cb3fb9d374c75de373d7a8066caee5c1fc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T19:44:27.851Z"
+      "persisted_at": "2026-12-01T06:26:18.047Z"
     },
     "rule-10010": {
       "learning_id": "rule-10010",
@@ -390822,6 +390837,94 @@
       "content_hash": "80ece85b9ca23fc58afc328d87db07e38f08ea3bd3f6514da812f2086835720e",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T06:16:53.980Z"
+    },
+    "rule-11521": {
+      "learning_id": "rule-11521",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11521,
+      "title": "a disjunction over two nodes restricts each node where it is bound",
+      "source_url": "https://github.com/FalkorDB/FalkorDB",
+      "source_version": "da6fc169",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T06:25:59.864Z"
+    },
+    "candidate_directive-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound": {
+      "item_id": "candidate_directive-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CPC2-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound.md",
+      "title": "a disjunction over two nodes restricts each node where it is bound",
+      "repository": "FalkorDB/FalkorDB",
+      "source_version": "da6fc169",
+      "content_hash": "f0531e3427df3a89c916af4bc3ffdacdd52cc27e8517bedb5894c89fb0cd29e6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:26:00.390Z"
+    },
+    "candidate_directive-version-bump": {
+      "item_id": "candidate_directive-version-bump",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D2N0-version-bump.md",
+      "title": "~ Version Bump",
+      "repository": "buresdv-cork-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e67a66aa202110cc54558be96f759b63521688762cebf98064e8f4b9dd7d1bdd",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T06:26:17.629Z"
+    },
+    "rule-11522": {
+      "learning_id": "rule-11522",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11522,
+      "title": "reject malformed frontend requests without panicking",
+      "source_url": "https://github.com/risingwavelabs/risingwave",
+      "source_version": "32611bb1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T06:26:12.522Z"
+    },
+    "candidate_directive-reject-malformed-frontend-requests-without-panicking": {
+      "item_id": "candidate_directive-reject-malformed-frontend-requests-without-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-CZ3J-reject-malformed-frontend-requests-without-panicking.md",
+      "title": "reject malformed frontend requests without panicking",
+      "repository": "risingwavelabs/risingwave",
+      "source_version": "32611bb1",
+      "content_hash": "b3d2ea2871fd42d4595188ede48cd9f0b6a66298a29796e2ce6d586ea9cfec63",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:26:13.043Z"
+    },
+    "candidate_directive-planner-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound": {
+      "item_id": "candidate_directive-planner-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D1WV-planner-a-disjunction-over-two-nodes-restricts-each-node-where-it-is-bound.md",
+      "title": "planner): a disjunction over two nodes restricts each node where it is bound",
+      "repository": "falkordb-falkordb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b8172fef01cf91dde4431bc9da4f194c423f605a434e7ca624b913acaf539c5d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:26:16.691Z"
+    },
+    "candidate_directive-pgwire-reject-malformed-frontend-requests-without-panicking": {
+      "item_id": "candidate_directive-pgwire-reject-malformed-frontend-requests-without-panicking",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-D3G6-pgwire-reject-malformed-frontend-requests-without-panicking.md",
+      "title": "pgwire): reject malformed frontend requests without panicking",
+      "repository": "risingwavelabs-risingwave-learnings",
+      "source_version": "HEAD",
+      "content_hash": "46f979f95dc9e2d6091b591b10a7358d465d0a4026541bed87672f0b14d5f3ba",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T06:26:18.681Z"
     }
   },
   "ai-builder-brain": {

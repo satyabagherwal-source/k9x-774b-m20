@@ -14935,3 +14935,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-41170248` | `project://hf-harness-hub-inkling-2-mini-pi-adapted` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-harness-hub-inkling-2-mini-pi-adapted-learnings.md` | 2026-12-01T05:57:02.293Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `20c3e819` | Multi-dimensional audit evidence | 2026-12-01T06:06:13.123Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `ac871457` | Multi-dimensional audit evidence | 2026-12-01T06:16:49.371Z |
+| `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `da6fc169` | Multi-dimensional audit evidence | 2026-12-01T06:26:00.128Z |
+| `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `e20ffaec` | Multi-dimensional audit evidence | 2026-12-01T06:26:03.951Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `32611bb1` | Multi-dimensional audit evidence | 2026-12-01T06:26:12.779Z |

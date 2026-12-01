@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T06:16:56.698Z",
+  "last_updated": "2026-12-01T06:26:18.881Z",
   "total_records": 3068,
   "domains": {
     "A": {
@@ -14863,8 +14863,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs/risingwave Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-technical-construction-intelligence-risingwavelabs-ris.md",
       "repository": "risingwavelabs/risingwave",
-      "content_hash": "8cdb9fd3654e933898c6480cd1e399c8d2c999d29cce3394804a3d755850b03b",
-      "created_at": "2026-11-26T05:29:20.651Z"
+      "content_hash": "36fa253f083be7a98ba5f7cafb80641a5c61de06a1cda8b231a0b81bae6599c1",
+      "created_at": "2026-12-01T06:26:13.265Z"
     },
     "DOM-D-683CD8F2": {
       "record_id": "DOM-D-683CD8F2",
@@ -14932,8 +14932,8 @@
       "title": "Technical Construction Intelligence: risingwavelabs-risingwave-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-risingwavelabs-risingwave-learnings-technical-construction-intelligence-risingwa.md",
       "repository": "risingwavelabs-risingwave-learnings",
-      "content_hash": "f8e104729cc9ef971159498ba793516420537e753743835d1728435148a6935b",
-      "created_at": "2026-11-26T05:30:05.311Z"
+      "content_hash": "158571b4c008ec1959d3134843b76f3391bb91d8f58bfe2206c86e3e965d1cbb",
+      "created_at": "2026-12-01T06:26:18.881Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-core-invariants",
@@ -19892,8 +19892,8 @@
       "title": "Technical Construction Intelligence: FalkorDB/FalkorDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-technical-construction-intelligence-falkordb-falkordb-core-inv.md",
       "repository": "FalkorDB/FalkorDB",
-      "content_hash": "85bba4b6eb26b22ec7a0d0f79acde6dd2175a4be3cb56e5c192c0aea491f5605",
-      "created_at": "2026-11-27T16:03:02.889Z"
+      "content_hash": "ec1984a1958c632a0104ce2f0c4e62c026b6212b9e2c954c7ae937c3983823ea",
+      "created_at": "2026-12-01T06:26:00.598Z"
     },
     "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tencent-tds-kuiklyui-core-invariants",
@@ -19910,8 +19910,8 @@
       "title": "Technical Construction Intelligence: falkordb-falkordb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-falkordb-falkordb-learnings-technical-construction-intelligence-falkordb-falkord.md",
       "repository": "falkordb-falkordb-learnings",
-      "content_hash": "e72cab0c11a1c66375dcc0d2514c930daeaf2517613842a0d09a5f10a36fa055",
-      "created_at": "2026-11-27T16:03:12.284Z"
+      "content_hash": "993753e96e7ec0400a1680b028d0ed60d47e0c7c69832c05dae93732eae9047e",
+      "created_at": "2026-12-01T06:26:16.913Z"
     },
     "DOM-D-04368044": {
       "record_id": "DOM-D-04368044",
@@ -40844,8 +40844,8 @@
       "title": "Architecture Intelligence: buresdv/Cork Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-architecture-intelligence-buresdv-cork-core-invariants.md",
       "repository": "buresdv/Cork",
-      "content_hash": "55bcb519e1aa0468b052702d45955b76084c8fce4e5d6d3c529576f361417de1",
-      "created_at": "2026-11-27T19:44:14.489Z"
+      "content_hash": "6a408b29febe9400d11eb177bfd9d36c4a4b5c92b35e4ddb860886ba871167e9",
+      "created_at": "2026-12-01T06:26:04.445Z"
     },
     "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-skyhook-io-radar-core-invariants",
@@ -40862,8 +40862,8 @@
       "title": "Architecture Intelligence: buresdv-cork-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-buresdv-cork-learnings-architecture-intelligence-buresdv-cork-learnings-core-inv.md",
       "repository": "buresdv-cork-learnings",
-      "content_hash": "1b09cc5a553742411bf69ca1bd1b8b4e8db1e125e9c07010394195c84648246d",
-      "created_at": "2026-11-27T19:44:27.617Z"
+      "content_hash": "ccdd6b9bfea8453c7927e9b9e76bd2f6858eb09cab6a54ba22555067309e05ac",
+      "created_at": "2026-12-01T06:26:17.838Z"
     },
     "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kuberwastaken-claurst-core-invariants",

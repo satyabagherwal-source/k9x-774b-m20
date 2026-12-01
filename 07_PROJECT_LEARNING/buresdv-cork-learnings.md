@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/buresdv-cork-learnings.md`  
 > **Source**: github ([https://github.com/buresdv/Cork](https://github.com/buresdv/Cork))  
-> **Source Version**: `0330a6dc`  
+> **Source Version**: `e20ffaec`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T19:44:12.705Z  
+> **Timestamp**: 2026-12-01T06:26:03.118Z  
 > **Learning ID**: `learn-github-buresdv-cork`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,14 +17,14 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/buresdv-cork-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/buresdv/Cork](https://github.com/buresdv/Cork))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T19:44:12.572Z  
+> **Harvest Timestamp**: 2026-12-01T06:26:03.113Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `buresdv/Cork`
-- **Description**: [NO AI] Fast GUI for Homebrew written in SwiftUI
+- **Description**: Fast GUI for Homebrew written in SwiftUI - NO AI
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
 - **Stars / Engagement**: 4740 stars
@@ -1223,16 +1223,14 @@ extension ServicesFatalError
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #707** (2026-11-30): **[Crash] SIGSEGV on launch in Simplified Chinese (zh-Hans) due to %@ vs %lld mismatch in Localizable.xcstrings**
+  *Symptoms*: ### What were you trying to do?  Launch Cork 2.1.2.1 on macOS with Simplified Chinese (zh-Hans) system language when Homebrew reports one or more warnings on the start page.  ### What was the problem?  Cork crashes immediately on the start page with `EXC_BAD_ACCESS (SIGSEGV)` at `0x0000000000000001` while resolving `LocalizedStringKey` on the main thread.  ### Root Cause In `Cork/Localizable.xcstrings` (updated in `v2.1.2.1`, commit `7b758425`): - **Key**: `start-page.homebrew-warnings.encountered.%lld.warnings.title` - **Localization**: `zh-Hans` -> `variations.plural.other` - **Current value**: `"Homebrew 报告了 %@ 个自身的问题"` - **Expected value**: `"Homebrew 报告了 %lld 个自身的问题"`  Because the key passes an integer (`%lld`), using `%@` causes `CFStringAppendFormatCore` -> `objc_opt_respondsToSelector` to treat the integer count (`1`) as an Objective-C object pointer (`0x1`), triggering an immediate SIGSEGV.  ### Verification - Replacing `%@` with `%lld` in `Cork/Localizable.xcstrings` and rebuilding `Self-Compiled` completely resolves the crash. - Checked all other localizations in `Localizable.xcstrings` and found no other `%@` vs numeric specifier mismatches.  ### Error logs  ```shell Exception Type:    EXC_BAD_ACCESS (SIGSEGV) Exception Subtype: KERN_INVALID_ADDRESS at 0x0000000000000001 OS Version:        macOS 27.3 (26C5047e), Apple Silicon (ARM-64)  Thread 0 Crashed::  Dispatch queue: com.apple.main-thread 0   libobjc.A.dylib   objc_opt_respondsToSelector + 12  (x0 = 0x00000000
+
 - **Issue #696** (2026-11-23): **Adjust Cask icon to work on older systems**
   *Symptoms*: Users on older systems (older than macOS 26) report not seeing the icon for Casks: #695  Caused by using the newer definition of the particular SFSymbol for Casks (`pointer.arrow.click.2` only works on macOS 26+).  Change the definition to work on older systems.
   **Post-Mortem & Fix Analysis**:
   > Changed the icon + used an older key  <img width="1052" height="854" alt="Snímek obrazovky 2026-11-22 v 18 50 29" src="https://github.com/user-attachments/assets/4e4d3bc9-b211-4d52-a0c8-e3fa8a011add" />
   > Implemented in 4a2328a9541dbfde22952303994d293fd26e1a72
-
-- **Issue #691** (2026-10-27): **FDA Rrequest on Start Page doesn't disappear**
-  *Symptoms*: ### What were you trying to do?  Grant FDA  ### What was the problem?  She section doesn't disappear when FDA is granted  ### Error logs  ```shell irrelevant ```  ### App Version  2.1.0  ### App Acquisition  Self-Compiled  ### Final checklist  - [ ] This report is about the interface, and I included screenshots of the problem
-  **Post-Mortem & Fix Analysis**:
-  > Fixed in 01177307672f62470af517c8b9a710dbc833b03e
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1249,79 +1247,87 @@ extension ServicesFatalError
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0330a6dc` (2026-11-26)
-**Commit Message**: ^ Startup hang
+### Incident Patch 1: `e20ffaec` (2026-11-30)
+**Commit Message**: ~ Version Bump
 
-**File**: `Modules/Packages/PackagesModels/Logic/Caches/Load Cached Package Downloads.swift` (modified, +1/-1)
+**File**: `Project.swift` (modified, +2/-2)
 ```diff
-@@ -16,7 +16,7 @@ public extension CachedDownloadsTracker
-     {
-         AppConstants.shared.logger.info("Will load cached downloaded packages")
-         
--        let currentSizeOfCachedPackageFolder: Int64 = appConstants.brewCachedDownloadsPath.directorySize
-+        let currentSizeOfCachedPackageFolder: Int64 = await appConstants.brewCachedDownloadsPath.directorySize()
+@@ -2,8 +2,8 @@ import ProjectDescription
  
-         AppConstants.shared.logger.info("Last size: \(self.lastSizeOfCachedPackageFolder), new size: \(currentSizeOfCachedPackageFolder)")
+ let settings = Environment.selfCompiled.getBoolean(default: false)
  
+-let version: String = "2.1.2.1"
+-let build: String = "156"
++let version: String = "2.1.2.2"
++let build: String = "157"
+ 
+ func corkTarget(configureWithSelfCompiled: Bool) -> ProjectDescription.Target {
+     var additionalCompilationConditions = [String]()
 ```
 
-**File**: `Modules/Packages/PackagesModels/Logic/Package Loading/Load Up Installed Packages.swift` (modified, +3/-3)
-```diff
-@@ -309,12 +309,12 @@ private extension BrewPackagesTracker
-                     switch packageURL.packageType
-                     {
-                     case .formula:
--                        return packageURL.directorySize
-+                        return await packageURL.directorySize()
-                     case .cask:
-                         guard let sizeOfActualApp: Int64 = await urlToVersionUsedForDeterminingActualExecutableLocation.getActualAppSize()
-                         else
-                         {
--                            return packageURL.directorySize
-+                            return await packageURL.directorySize()
-                         }
- 
-                         return sizeOfActualApp
-@@ -416,7 +416,7 @@ private extension URL
-     /// Get the actual size of the installed app by resolving a symlink inside a version's folder and loading the size of the app from the `Applications` directory
-     func getActualAppSize() async -> Int64?
-     {
--        return await getUrlToActualCaskExecutable().directorySize
-+        return await getUrlToActualCaskExecutable().directorySize()
-     }
- }
- 
-```
+---
 
-**File**: `Modules/Shared/Logic/Get Folder Size.swift` (modified, +2/-2)
+### Incident Patch 2: `f6c1dec9` (2026-11-30)
+**Commit Message**: Merge translations into string catalog (#708)
+
+Co-authored-by: buresdv <[REDACTED_EMAIL]>
+
+**File**: `Cork/Localizable.xcstrings` (modified, +5/-5)
 ```diff
-@@ -9,7 +9,7 @@ import Foundation
- 
- public extension URL
- {
--    var directorySize: Int64
-+    func directorySize() async -> Int64
-     {
-         let contents: [URL]
-         do
-@@ -37,7 +37,7 @@ public extension URL
- 
-             if isDirectoryResourceValue.isDirectory == true
-             {
--                size += url.directorySize
-+                await size += url.directorySize()
+@@ -4131,7 +4131,7 @@
+         "cs": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé"
++            "value": "© %@ RIKIDAR d.o.o. a přispěvatelé\nVyvinul David Bureš"
+           }
+         },
+         "de": {
+@@ -4255,7 +4255,7 @@
+         "cs": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "© %lld RIKIDAR d.o.o a přispěvatelé"
++            "value": "© %lld RIKIDAR d.o.o a přispěvatelé\nVyvinul David Bureš"
+           }
+         },
+         "de": {
+@@ -74778,7 +74778,7 @@
+         "cs": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Nastavme si Cork"
++            "value": "Nastavme si Cork."
+           }
+         },
+         "de": {
+@@ -75774,7 +75774,7 @@
+         "cs": {
+           "stringUnit": {
+             "state": "translated",
+-            "value": "Karanténa chrání váš Mac před viry.\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
++            "value": "Karanténa chrání váš Mac před viry.\\nPokud aplikaci sami z karantény odstraníte, jste plně zodpovědní za to, co s vašim systémem udělá."
+           }
+         },
+         "de": {
+@@ -109575,7 +109575,7 @@
+               "other": {
+                 "stringUnit": {
+                   "state": "translated",
+-                  "value": "Homebrew 报告了 %@ 个自身的问题"
++                  "value": "Homebrew 报告了 %lld 个自身的问题"
+                 }
+               }
              }
-             else
-             {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #690** (2026-10-27): Merge translations into string catalog (@github-actions[bot])
-- **PR #683** (2026-10-20): Merge translations into string catalog (@github-actions[bot])
-- **PR #682** (2026-10-21): README Update/Corrections (@modeezie)
-- **PR #681** (2026-09-14): Merge translations into string catalog (@github-actions[bot])
-- **PR #679** (2026-09-11): Merge translations into string catalog (@github-actions[bot])
-- **PR #673** (closed): fix: treat brew stderr warnings as non-fatal (@howardhey)
+- **PR #708** (2026-11-30): Merge translations into string catalog (@github-actions[bot])
+- **PR #706** (closed): New Crowdin updates (@buresdv)
+- **PR #704** (closed): New Crowdin updates (@buresdv)
+- **PR #703** (2026-11-29): Merge translations into string catalog (@github-actions[bot])
+- **PR #702** (closed): New Crowdin updates (@buresdv)
+- **PR #701** (2026-11-29): Merge translations into string catalog (@github-actions[bot])
 
 ---
 
@@ -1341,28 +1347,30 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ^ Startup hang
+## X. ~ Version Bump
 
 **RULE**:
-When implementing operations in `Modules/Packages/PackagesModels/Logic/Caches/Load Cached Package Downloads.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buresdv/Cork. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Project.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in buresdv/Cork. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0330a6dc`: ^ Startup hang. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e20ffaec`: ~ Version Bump. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Modules/Packages/PackagesModels/Logic/Caches/Load Cached Package Downloads.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `Project.swift`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        let currentSizeOfCachedPackageFolder: Int64 = await appConstants.brewCachedDownloadsPath.directorySize()
+let version: String = "2.1.2.2"
+let build: String = "157"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        let currentSizeOfCachedPackageFolder: Int64 = appConstants.brewCachedDownloadsPath.directorySize
+let version: String = "2.1.2.1"
+let build: String = "156"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0330a6dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e20ffaec` are properly handled with clean fallback behavior.

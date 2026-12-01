@@ -2893,10 +2893,10 @@
     "repository": "FalkorDB/FalkorDB",
     "platform": "github",
     "sourceUrl": "https://github.com/FalkorDB/FalkorDB",
-    "sourceVersion": "3bba59f2",
+    "sourceVersion": "da6fc169",
     "license": "NOASSERTION",
-    "contentHash": "964805e790a0ea9933df1670fc3c1e93be883fe22a84b1d0a95941abeb3e302b",
-    "lastHarvestedAt": "2026-11-27T16:03:02.396Z",
+    "contentHash": "e57952bee80f3c6e73d9e3534757a8181996c3bd2cdbe859d97731816d2808b4",
+    "lastHarvestedAt": "2026-12-01T06:26:00.128Z",
     "learningId": "learn-github-falkordb-falkordb"
   },
   "feathersjs-feathers": {
@@ -3773,10 +3773,10 @@
     "repository": "risingwavelabs/risingwave",
     "platform": "github",
     "sourceUrl": "https://github.com/risingwavelabs/risingwave",
-    "sourceVersion": "056dde65",
+    "sourceVersion": "32611bb1",
     "license": "Apache-2.0",
-    "contentHash": "3f684184a87b1a4a2b51ff615b328bf1f2604851bd33b7b5f3ae4f40824846e4",
-    "lastHarvestedAt": "2026-11-30T10:56:31.075Z",
+    "contentHash": "d237c80eddafbf6164935ef7adbd11f72cbddeef87651c17a7d450ec85b41323",
+    "lastHarvestedAt": "2026-12-01T06:26:12.779Z",
     "learningId": "learn-github-risingwavelabs-risingwave"
   },
   "mertjf-tailblocks": {
@@ -8253,10 +8253,10 @@
     "repository": "buresdv/Cork",
     "platform": "github",
     "sourceUrl": "https://github.com/buresdv/Cork",
-    "sourceVersion": "0330a6dc",
+    "sourceVersion": "e20ffaec",
     "license": "NOASSERTION",
-    "contentHash": "1c4357e9d3b203a364d974a91593977ca4703d400ce3167785139f9e248f6b39",
-    "lastHarvestedAt": "2026-11-27T19:44:14.025Z",
+    "contentHash": "9ea8cd1ec3b0b00e184af4a00c20f9088e6ad43c42dbc00f6a6d081a7ace65b9",
+    "lastHarvestedAt": "2026-12-01T06:26:03.951Z",
     "learningId": "learn-github-buresdv-cork"
   },
   "productdevbook-port-killer": {

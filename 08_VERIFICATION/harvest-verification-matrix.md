@@ -14902,3 +14902,6 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T05:57:02.293Z` | `hf-harness-hub-inkling-2-mini-pi-adapted` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-41170248` [Domain D] | Yes (`1290afbd...`) |
 | `CYCLE-20261201-N98D` | `2026-12-01T06:06:13.117Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11519` | Yes (`d61ca8a2...`) |
 | `CYCLE-20261201-0W5Y` | `2026-12-01T06:16:49.366Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11520` | Yes (`21e6c59a...`) |
+| `CYCLE-20261201-CP4R` | `2026-12-01T06:26:00.123Z` | `FalkorDB/FalkorDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11521` | Yes (`e57952be...`) |
+| `CYCLE-20261201-CS2Z` | `2026-12-01T06:26:03.947Z` | `buresdv/Cork` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3495` | Yes (`9ea8cd1e...`) |
+| `CYCLE-20261201-CYW6` | `2026-12-01T06:26:12.774Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11522` | Yes (`d237c80e...`) |

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T06:16:53.680Z",
+  "updated_at": "2026-12-01T06:26:16.404Z",
   "stats": {
-    "total_discovered": 12126,
+    "total_discovered": 12127,
     "approved_pending_harvest": 11506,
     "harvested_count": 0,
-    "rejected_count": 620,
+    "rejected_count": 621,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11539,
+      "COMMUNITY_AND_EXPERT": 11540,
       "OFFICIAL_DOCUMENTATION": 329,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -262461,6 +262461,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
         "fileName": "pixeltable-pixeltable-learnings.md"
+      }
+    },
+    "SRC-173A09CE7D76": {
+      "id": "SRC-173A09CE7D76",
+      "url": "http://127.0.0.1:$PORT",
+      "title": "http://127.0.0.1:$PORT",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T06:26:16.404Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/falkordb-falkordb-learnings.md",
+        "fileName": "falkordb-falkordb-learnings.md"
       }
     }
   }

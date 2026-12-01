@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T05:30:04.870Z",
+  "timestamp": "2026-12-01T06:26:18.537Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-risingwavelabs-risingwave-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [risingwavelabs-risingwave-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T05:30:04.870Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T06:26:18.537Z`  
 > **Learning ID**: `LEARN-EVO-risingwavelabs-risingwave-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), K (Quality & Verification Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence)
 - **Confidence Rating**: 66%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `151572e0`  
+> **Source Version**: `32611bb1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T05:29:18.633Z  
+> **Timestamp**: 2026-12-01T06:26:11.504Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T05:29:18.626Z  
+> **Harvest Timestamp**: 2026-12-01T06:26:11.499Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9430 stars
+- **Stars / Engagement**: 9435 stars
 
 ---
 
@@ -1105,789 +1105,1275 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `30d05555` (2026-11-25)
-**Commit Message**: feat(connector): bump tiberius to 0.13.0 with configurable SQL Server timeouts (#28169)
+### Incident Patch 1: `2eb7dc3c` (2026-11-30)
+**Commit Message**: fix(pgwire): reject malformed frontend requests without panicking (#28032)
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +80/-151)
+**File**: `src/utils/pgwire/src/pg_message.rs` (modified, +374/-45)
 ```diff
-@@ -266,7 +266,7 @@ version = "0.21.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "36fa98bc79671c7981272d91a8753a928ff6a1cd8e4f20a44c45bd5d313840bf"
- dependencies = [
-- "bigdecimal 0.4.10",
-+ "bigdecimal",
-  "bon",
-  "crc32fast",
-  "digest 0.10.7",
-@@ -292,7 +292,7 @@ name = "apache-avro"
- version = "0.21.0"
- source = "git+https://github.com/risingwavelabs/avro-rs?rev=1f2723802d4fb77b97fa084f7bb81e3b60b9e03f#1f2723802d4fb77b97fa084f7bb81e3b60b9e03f"
- dependencies = [
-- "bigdecimal 0.4.10",
-+ "bigdecimal",
-  "bon",
-  "digest 0.10.7",
-  "log",
-@@ -748,7 +748,7 @@ dependencies = [
-  "rand 0.10.1",
-  "regex",
-  "ring",
-- "rustls-native-certs 0.8.1",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "rustls-webpki 0.103.15",
-  "serde",
-@@ -758,7 +758,7 @@ dependencies = [
-  "thiserror 2.0.21",
-  "time",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tokio-stream 0.1.17",
-  "tokio-util",
-  "tokio-websockets",
-@@ -873,9 +873,9 @@ checksum = "f2d85fd3d291fabcc40c7232c92c280ec1754fd7b5d7ea769f143222143e179a"
+@@ -28,6 +28,9 @@ use crate::pg_field_descriptor::PgFieldDescriptor;
+ use crate::pg_response::StatementType;
+ use crate::types::{Format, Row};
  
- [[package]]
- name = "asynchronous-codec"
--version = "0.6.2"
-+version = "0.7.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "4057f2c32adbb2fc158e22fb38433c8e9bbf76b75a4732c7c0cbaf695fb65568"
-+checksum = "a860072022177f903e59730004fb5dc13db9275b79bb2aef7ba8ce831956c233"
- dependencies = [
-  "bytes",
-  "futures-sink",
-@@ -1422,11 +1422,11 @@ dependencies = [
-  "hyper-rustls",
-  "hyper-util",
-  "pin-project-lite",
-- "rustls 0.23.46",
-- "rustls-native-certs 0.8.1",
-+ "rustls",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tower",
-  "tracing",
- ]
-@@ -1830,17 +1830,6 @@ version = "0.5.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "3a8241f3ebb85c056b509d4327ad0358fbbba6ffb340bf388f26350aeda225b1"
- 
--[[package]]
--name = "bigdecimal"
--version = "0.3.1"
--source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "a6773ddc0eafc0e509fb60e48dff7f450f8e674a0686ae8605e8d9901bd5eefa"
--dependencies = [
-- "num-bigint 0.4.6",
-- "num-integer",
-- "num-traits",
--]
--
- [[package]]
- name = "bigdecimal"
- version = "0.4.10"
-@@ -2622,7 +2611,7 @@ dependencies = [
-  "hyper-util",
-  "lz4_flex 0.14.0",
-  "rand 0.9.5",
-- "rustls 0.23.46",
-+ "rustls",
-  "serde",
-  "serde_json",
-  "thiserror 2.0.21",
-@@ -4315,7 +4304,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
- checksum = "b1d71cb454da682b2af7488e1fc1ddd72ee1b28f19297b8ccad73f0a21ee9a69"
- dependencies = [
-  "arrow",
-- "bigdecimal 0.4.10",
-+ "bigdecimal",
-  "chrono",
-  "datafusion-common",
-  "datafusion-expr",
-@@ -5963,7 +5952,7 @@ dependencies = [
-  "async-trait",
-  "backon",
-  "base64 0.22.1",
-- "bigdecimal 0.4.10",
-+ "bigdecimal",
-  "gcloud-auth",
-  "gcloud-gax",
-  "gcloud-googleapis",
-@@ -6731,11 +6720,11 @@ dependencies = [
-  "http",
-  "hyper",
-  "hyper-util",
-- "rustls 0.23.46",
-- "rustls-native-certs 0.8.1",
-+ "rustls",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tower-service",
-  "webpki-roots 0.26.1",
- ]
-@@ -8419,11 +8408,11 @@ dependencies = [
-  "log",
-  "nom 7.1.3",
-  "percent-encoding",
-- "rustls 0.23.46",
-- "rustls-native-certs 0.8.1",
-+ "rustls",
-+ "rustls-native-certs",
-  "thiserror 2.0.21",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tokio-stream 0.1.17",
-  "tokio-util",
-  "url",
-@@ -9378,7 +9367,7 @@ dependencies = [
-  "percent-encoding",
-  "rand 0.9.5",
-  "rustc_version_runtime",
-- "rustls 0.23.46",
-+ "rustls",
-  "serde",
-  "serde_bytes",
-  "serde_with",
-@@ -9390,7 +9379,7 @@ dependencies = [
-  "take_mut",
-  "thiserror 2.0.21",
-  "tokio",
-- "tokio-rustls 0.26.4",
-+ "tokio-rustls",
-  "tokio-util",
-  "typed-builder 0.22.0",
-  "uuid",
-@@ -9548,7 +9537,7 @@ dependencies = [
-  "openssl-probe 0.2.1",
-  "openssl-sys",
-  "schannel",
-- "security-framework 3.5.1",
-+ "security-framework",
-  "security-framework-sys",
-  "tempfile",
- ]
-@@ -10994,7 +10983,7 @@ name = "pg_bigdecimal"
- version = "0.1.5"
- source = "git+https://github.com/risingwavelabs/rust-pg_bigdecimal?rev=0b7893d88894ca082b4525f94f812da034486f7c#0b7893d88894ca082b4525f94f812da034486f7c"
- dependencies = [
-- "bigdecimal 0.4.10",
-+ "bigdecimal",
-  "byteorder",
-  "bytes",
-  "num-bigint 0.4.6",
-@@ -11035,8 +11024,8 @@ dependencies = [
-  "reqwest 0.13.4",
-  "risingwave_common",
-  "risingwave_sqlparser",
-- "rustls 0.23.46",
-- "rustls-native-certs 0.8.1",
-+ "rustls",
-+ "rustls-native-certs",
-  "rustls-pki-types",
-  "serde",
-  "serde_json",
-@@ -11507,9 +11496,9 @@ dependencies = [
- 
- [[package]]
- name = "pretty-hex"
--version = "0.3.0"
-+version = "0.4.2"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c6fa0831dd7cc608c38a5e323422a0077678fa5744aa2be4ad91c4ece8eec8d5"
-+checksum = "9a65843dfefbafd3c879c683306959a6de478443ffe9c9adf02f5976432402d7"
- 
- [[package]]
- name = "pretty-xmlish"
-@@ -12177,7 +12166,7 @@ dependencies = [
-
-```
-
-**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_cdc.slt.serial` (modified, +20/-0)
-```diff
-@@ -650,6 +650,26 @@ select count(*) from shared_single_type_schema_table;
- ----
- 2
- 
-+# SQL Server does not enforce well-formed UTF-16 in nvarchar/ntext. A lone surrogate is read as
-+# U+FFFD instead of failing the backfill. The rows are inserted before CDC is enabled, so they reach
-+# RisingWave only through the backfill.
-+system ok
-+sqlcmd -C -Q "CREATE TABLE ill_formed_utf16 (id INT PRIMARY KEY, c_nvarchar NVARCHAR(10), c_ntext NTEXT); INSERT INTO ill_formed_utf16 VALUES (1, N'a' + NCHAR(0xD83D) + N'b', CAST(N'c' + NCHAR(0xDC00) AS NTEXT)), (2, N'ok', N'ok'); EXEC sys.sp_cdc_enable_table @source_schema = 'dbo', @source_name = 'ill_formed_utf16', @role_name = NULL;" -b
++// Maximum startup packet size excluding the length word, matching PostgreSQL.
++const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
 +
-+statement ok
-+CREATE TABLE shared_ill_formed_utf16 (
-+    id INT,
-+    c_nvarchar VARCHAR,
-+    c_ntext VARCHAR,
-+    PRIMARY KEY (id)
-+) from mssql_source table 'mydb.dbo.ill_formed_utf16';
-+
-+query ITT retry 20 backoff 1s
-+SELECT id, c_nvarchar, c_ntext FROM shared_ill_formed_utf16 ORDER BY id;
-+----
-+1 a�b c�
-+2 ok ok
-+
- # ------------ drop stage ------------
- statement ok
- drop source upper_mssql_source cascade;
-```
-
-**File**: `src/connector/Cargo.toml` (modified, +3/-3)
-```diff
-@@ -191,9 +191,9 @@ strum_macros = "0.28"
- tempfile = "3"
- thiserror = { workspace = true }
- thiserror-ext = { workspace = true }
--# To easiy get the type_name and impl IntoSql for rust_decimal, we fork the crate.
--# Another reason is that we are planning to refactor their IntoSql trait to allow specifying the type to convert.
--tiberius = { git = "https://github.com/risingwavelabs/tiberius.git", rev = "cd69774fb1a4e08c0a3ea3b2041de7cc09662464", default-features = false, features = [
-+# Forked to decode money as the exact scaled i64 instead of a lossy f64, and to bound
-+# reading the rest of a dropped result stream by `command_timeout`.
-+tiberius = { git = "https://github.com/risingwavelabs/tiberius.git", rev = "35aeb71059ebd849abe3561d86607a7e5b909a07", default-features = false, features = [
-     "chrono",
-     "sql-browser-tokio",
-     "rustls",
-```
-
-**File**: `src/connector/src/connector_common/sql_server.rs` (modified, +140/-5)
-```diff
-@@ -12,6 +12,8 @@
- // See the License for the specific language governing permissions and
- // limitations under the License.
+ /// Messages that can be sent from pg client to server. Implement `read`.
+ #[derive(Debug)]
+ pub enum FeMessage {
+@@ -151,7 +154,7 @@ pub struct FeCancelMessage {
  
-+use std::time::Duration;
-+
- use anyhow::{Context, anyhow};
- use futures::TryStreamExt;
- use risingwave_common::types::DataType;
-@@ -44,6 +46,49 @@ pub struct MssqlConnectionConfig {
-     pub trust_cert: bool,
+ impl FeCancelMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+-        if buf.remaining() < 8 {
++        if buf.remaining() != 8 {
+             return Err(Error::new(
+                 ErrorKind::InvalidInput,
+                 format!(
+@@ -171,8 +174,9 @@ impl FeCancelMessage {
+ 
+ impl FeDescribeMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+-        let kind = buf.get_u8();
++        let kind = buf.try_get_u8()?;
+         let name = read_null_terminated(&mut buf)?;
++        ensure_empty(&buf)?;
+ 
+         Ok(FeMessage::Describe(FeDescribeMessage { kind, name }))
+     }
+@@ -200,24 +204,38 @@ impl FeBindMessage {
+         let portal_name = read_null_terminated(&mut buf)?;
+         let statement_name = read_null_terminated(&mut buf)?;
+ 
+-        let len = buf.get_i16();
+-        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
++        let len = read_count(&mut buf, 2)?;
++        let param_format_codes = (0..len)
++            .map(|_| buf.try_get_i16())
++            .collect::<std::result::Result<Vec<_>, _>>()?;
+ 
+         // Read Params
+-        let len = buf.get_i16();
++        let len = read_count(&mut buf, 4)?;
+         let params = (0..len)
+             .map(|_| {
+-                let val_len = buf.get_i32();
++                let val_len = buf.try_get_i32()?;
+                 if val_len == -1 {
+-                    None
++                    Ok(None)
+                 } else {
+-                    Some(buf.copy_to_bytes(val_len as usize))
++                    let val_len = usize::try_from(val_len).map_err(|_| {
++                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
++                    })?;
++                    if val_len > buf.remaining() {
++                        return Err(Error::new(
++                            ErrorKind::InvalidInput,
++                            "parameter length exceeds remaining payload",
++                        ));
++                    }
++                    Ok(Some(buf.copy_to_bytes(val_len)))
+                 }
+             })
+-            .collect();
++            .collect::<Result<Vec<_>>>()?;
+ 
+-        let len = buf.get_i16();
+-        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
++        let len = read_count(&mut buf, 2)?;
++        let result_format_codes = (0..len)
++            .map(|_| buf.try_get_i16())
++            .collect::<std::result::Result<Vec<_>, _>>()?;
++        ensure_empty(&buf)?;
+ 
+         Ok(FeMessage::Bind(FeBindMessage {
+             param_format_codes,
+@@ -232,7 +250,8 @@ impl FeBindMessage {
+ impl FeExecuteMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+         let portal_name = read_null_terminated(&mut buf)?;
+-        let max_rows = buf.get_i32();
++        let max_rows = buf.try_get_i32()?;
++        ensure_empty(&buf)?;
+ 
+         Ok(FeMessage::Execute(FeExecuteMessage {
+             portal_name,
+@@ -245,9 +264,12 @@ impl FeParseMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+         let statement_name = read_null_terminated(&mut buf)?;
+         let sql_bytes = read_null_terminated(&mut buf)?;
+-        let nparams = buf.get_i16();
++        let nparams = read_count(&mut buf, 4)?;
+ 
+-        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
++        let type_ids = (0..nparams)
++            .map(|_| buf.try_get_i32())
++            .collect::<std::result::Result<Vec<_>, _>>()?;
++        ensure_empty(&buf)?;
+ 
+         Ok(FeMessage::Parse(FeParseMessage {
+             statement_name,
+@@ -260,6 +282,7 @@ impl FeParseMessage {
+ impl FePasswordMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+         let password = read_null_terminated(&mut buf)?;
++        ensure_empty(&buf)?;
+ 
+         Ok(FeMessage::Password(FePasswordMessage { password }))
+     }
+@@ -294,16 +317,17 @@ fn get_sql_from_bytes(sql_bytes: &[u8]) -> Result<&str> {
+ 
+ impl FeCloseMessage {
+     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
+-        let kind = buf.get_u8();
++        let kind = buf.try_get_u8()?;
+         let name = read_null_terminated(&mut buf)?;
++        ensure_empty(&buf)?;
+         Ok(FeMessage::Close(FeCloseMessage { kind, name }))
+     }
  }
  
-+/// How long a SQL Server client waits. `None` waits without a limit.
-+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
-+pub struct MssqlTimeouts {
-+    /// Establishing a connection: TCP connect, TLS and login, including a routing redirect.
-+    pub connect: Option<Duration>,
-+    /// Each response of the server while a statement runs, including the first one. This does not
-+    /// limit the total time of a statement.
-+    pub command: Option<Duration>,
-+}
-+
-+impl MssqlTimeouts {
-+    /// Builds the limits from option values in milliseconds, where unset or `0` means no limit.
-+    pub fn from_millis(connect_ms: Option<u64>, command_ms: Option<u64>) -> Self {
-+        let limit = |ms: Option<u64>| ms.filter(|&ms| ms > 0).map(Duration::from_millis);
-+        Self {
-+            connect: limit(connect_ms),
-+            command: limit(command_ms),
+ #[derive(Clone)]
+ pub struct FeMessageHeader {
+     pub tag: u8,
+-    pub payload_len: i32,
++    pub payload_len: usize,
+ }
+ 
+ impl FeMessage {
+@@ -312,7 +336,13 @@ impl FeMessage {
+         let tag = stream.read_u8().await?;
+         let len = stream.read_i32().await?;
+ 
+-        let payload_len = len - 4
+```
+
+**File**: `src/utils/pgwire/src/pg_protocol.rs` (modified, +195/-18)
+```diff
+@@ -17,7 +17,6 @@ use std::collections::HashMap;
+ use std::io::ErrorKind;
+ use std::panic::AssertUnwindSafe;
+ use std::pin::Pin;
+-use std::str::Utf8Error;
+ use std::sync::{Arc, LazyLock, Weak};
+ use std::time::{Duration, Instant};
+ use std::{io, str};
+@@ -198,13 +197,18 @@ struct PortalData<P> {
+ /// Truncate 0 from C string in Bytes and stringify it (returns slice, no allocations).
+ ///
+ /// PG protocol strings are always C strings.
+-pub fn cstr_to_str(b: &Bytes) -> Result<&str, Utf8Error> {
++pub fn cstr_to_str(b: &Bytes) -> PsqlResult<&str> {
+     let without_null = if b.last() == Some(&0) {
+         &b[..b.len() - 1]
+     } else {
+         &b[..]
+     };
+-    std::str::from_utf8(without_null)
++    std::str::from_utf8(without_null).map_err(|err| {
++        PsqlError::protocol_error(format!(
++            "invalid UTF-8 in protocol string: {}",
++            err.as_report()
++        ))
++    })
+ }
+ 
+ fn get_redacted_and_truncated_sql(
+@@ -681,7 +685,7 @@ where
+             PgProtocolState::Authentication | PgProtocolState::Regular => {
+                 self.stream.read_header().await?;
+                 let guard = if let Some(ref header) = self.stream.read_header {
+-                    let payload_len = std::cmp::max(header.payload_len, 0) as u64;
++                    let payload_len = header.payload_len as u64;
+                     let (reason, guard) = self.message_memory_manager.add(payload_len);
+                     if let Some(reason) = reason {
+                         // Release the memory ASAP.
+@@ -716,6 +720,9 @@ where
+     }
+ 
+     async fn process_ssl_msg(&mut self) -> PsqlResult<()> {
++        if self.stream.is_ssl_connection().await {
++            return Err(PsqlError::protocol_error("SSL is already established"));
 +        }
-+    }
-+}
-+
-+/// Start of the message of tiberius' command timeout error. An operating system timeout is also an
-+/// `Io` error of kind `TimedOut`, so only the message tells them apart.
-+const COMMAND_TIMEOUT_MESSAGE: &str = "the server did not send the next part of the command result";
-+
-+/// Converts a tiberius error. A command timeout error suggests tiberius' own
-+/// `Config::command_timeout`, so also name `option`, the setting users have.
-+pub fn hint_command_timeout(error: tiberius::error::Error, option: &str) -> anyhow::Error {
-+    let is_command_timeout = matches!(
-+        &error,
-+        tiberius::error::Error::Io { kind: std::io::ErrorKind::TimedOut, message }
-+            if message.starts_with(COMMAND_TIMEOUT_MESSAGE)
-+    );
-+    let error = anyhow::Error::from(error);
-+    if is_command_timeout {
-+        error.context(format!(
-+            "the wait exceeded `{option}`; raise it, or set it to 0 to wait without a limit"
-+        ))
-+    } else {
-+        error
-+    }
-+}
-+
- /// Create an authenticated `tiberius::Client` connected to a SQL Server
- /// instance. Uses tokio's TCP stream wrapped with `TokioAsyncWriteCompatExt`
- /// to bridge between tokio's async I/O and tiberius's `futures-io` traits.
-@@ -68,7 +113,7 @@ pub async fn create_mssql_client(config: &MssqlConnectionConfig) -> anyhow::Resu
+         if let Some(context) = self.tls_context.as_ref() {
+             // If got and ssl context, say yes for ssl connection.
+             // Construct ssl stream and replace with current one.
+@@ -1002,9 +1009,9 @@ where
      }
-     tiberius_config.authentication(AuthMethod::sql_server(&config.user, &config.password));
  
--    create_mssql_client_with_config(tiberius_config)
-+    create_mssql_client_with_config(tiberius_config, MssqlTimeouts::default())
-         .await
-         .with_context(|| {
-             format!(
-@@ -94,17 +139,36 @@ async fn connect_mssql_tcp(config: &Config, after_routing: bool) -> anyhow::Resu
- /// SQL Server gateways, notably Azure SQL, can return one routing redirect
- /// during login. Follow that redirect here so query, CDC, and sink callers all
- /// use identical connection behavior.
--pub async fn create_mssql_client_with_config(mut config: Config) -> anyhow::Result<MssqlClient> {
-+pub async fn create_mssql_client_with_config(
-+    mut config: Config,
-+    timeouts: MssqlTimeouts,
-+) -> anyhow::Result<MssqlClient> {
-+    // SQL Server does not enforce well-formed UTF-16 in nvarchar/nchar/ntext values. Decode a
-+    // lone surrogate as U+FFFD instead of failing the row, which would stall CDC backfill on it.
-+    config.lossy_utf16_decoding(true);
-+    // `timeouts.connect` bounds the whole connection below, including the login.
-+    config.handshake_timeout(None);
-+    config.command_timeout(timeouts.command);
-+    match timeouts.connect {
-+        Some(limit) => tokio::time::timeout(limit, connect_mssql(config))
-+            .await
-+            .map_err(|_| anyhow!("timed out after {limit:?} while connecting to sql server"))?,
-+        None => connect_mssql(config).await,
-+    }
-+}
-+
-+async fn connect_mssql(mut config: Config) -> anyhow::Result<MssqlClient> {
-     let tcp = connect_mssql_tcp(&config, false).await?;
--    let connect_result = Client::connect(config.clone(), tcp.compat_write()).await;
-+    // Box the login futures; they are large (see `clippy::large_futures`).
-+    let connect_result = Box::pin(Client::connect(config.clone(), tcp.compat_write())).await;
+     async fn process_parse_msg(&mut self, mut msg: FeParseMessage) -> PsqlResult<()> {
+-        let sql = Arc::from(cstr_to_str(&msg.sql_bytes).unwrap());
++        let sql = Arc::from(cstr_to_str(&msg.sql_bytes)?);
+         let session = self.session.clone().unwrap();
+-        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
++        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
+         let type_ids = std::mem::take(&mut msg.type_ids);
+         // The inner_process_parse_msg can be slow. Release potential large FeParseMessage early.
+         drop(msg);
+@@ -1083,8 +1090,8 @@ where
+     }
  
-     match connect_result {
-         Ok(client) => Ok(client),
-         Err(tiberius::error::Error::Routing { host, port }) => {
-             config.host(&host);
-             config.port(port);
-             let tcp = connect_mssql_tcp(&config, true).await?;
--            Client::connect(config, tcp.compat_write())
-+            Box::pin(Client::connect(config, tcp.compat_write()))
-                 .await
-                 .context("failed to authenticate with sql server after routing")
-         }
-@@ -222,9 +286,15 @@ pub fn mssql_t
+     fn process_bind_msg(&mut self, msg: FeBindMessage) -> PsqlResult<()> {
+-        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
+-        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
++        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
++        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
+         let session = self.session.clone().unwrap();
+ 
+         if self.portal_store.contains_key(&portal_name) {
+@@ -1138,7 +1145,7 @@ where
+     }
+ 
+     async fn process_execute_msg(&mut self, msg: FeExecuteMessage) -> PsqlResult<()> {
+-        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
++        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
+         let row_max = msg.max_rows as usize;
+         drop(msg);
+         let session = self.session.clone().unwrap();
+@@ -1180,12 +1187,14 @@ where
+     }
+ 
+     fn process_describe_msg(&mut self, msg: FeDescribeMessage) -> PsqlResult<()> {
+-        let name = cstr_to_str(&msg.name).unwrap().to_owned();
++        let name = cstr_to_str(&msg.name)?.to_owned();
+         let session = self.session.clone().unwrap();
+         //  b'S' => Statement
+         //  b'P' => Portal
+ 
+-        assert!(msg.kind == b'S' || msg.kind == b'P');
++        if !matches!(msg.kind, b'S' | b'P') {
++            return Err(PsqlError::protocol_error("invalid Describe message kind"));
++        }
+         if msg.kind == b'S' {
+             let prepare_statement = self.get_statement(&name)?;
+ 
+@@ -1227,8 +1236,10 @@ where
+     }
+ 
+     fn process_close_msg(&mut self, msg: FeCloseMessage) -> PsqlResult<()> {
+-        let name = cstr_to_str(&msg.name).unwrap().to_owned();
+-        assert!(msg.kind == b'S' || msg.kind == b'P');
++        let name = cstr_to_str(&msg.name)?.to_owned();
++        if !matches!(msg.kind, b'S' | b'P') {
++            return Err(PsqlError::protocol_error("invalid Close message kind"));
++        }
+         if msg.kind == b'S' {
+             if name.is_empty() {
+                 self.unnamed_prepare_statement = None;
+@@ -1504,11 +1515,14 @@ where
+     async fn upgrade_to_ssl(&mut self, ssl_ctx: &SslContextRef) -> PsqlResult<()> {
+         let mut stream = self.stream.lock().await;
+ 
++        if matches!(&*stream, PgStreamInner::Ssl(_)) {
++            return Err(PsqlErr
 ```
 
-**File**: `src/connector/src/error.rs` (modified, +11/-1)
+**File**: `src/utils/pgwire/src/pg_server.rs` (modified, +87/-5)
 ```diff
-@@ -60,7 +60,6 @@ def_anyhow_newtype! {
-     sqlx::Error => transparent, // believed to be self-explanatory
-     mysql_async::Error => "MySQL error",
-     tokio_postgres::Error => "Postgres error",
--    tiberius::error::Error => "Sql Server error",
-     apache_avro::Error => "Avro error",
-     rdkafka::error::KafkaError => "Kafka error",
-     pulsar::Error => "Pulsar error",
-@@ -101,6 +100,17 @@ impl From<ConnectorError> for RpcError {
-     }
+@@ -438,33 +438,36 @@ pub async fn handle_connection<S, SM>(
+         .await;
  }
- 
-+impl From<tiberius::error::Error> for ConnectorError {
-+    fn from(error: tiberius::error::Error) -> Self {
-+        crate::connector_common::sql_server::hint_command_timeout(
-+            error,
-+            "database.command.timeout.ms",
-+        )
-+        .context("Sql Server error")
-+        .into()
-+    }
-+}
-+
- #[expect(clippy::disallowed_types)]
- impl From<iceberg::Error> for ConnectorError {
-     fn from(value: iceberg::Error) -> Self {
-```
-
-**File**: `src/connector/src/sink/mod.rs` (modified, +4/-1)
-```diff
-@@ -1312,7 +1312,10 @@ impl From<RedisError> for SinkError {
- 
- impl From<tiberius::error::Error> for SinkError {
-     fn from(err: tiberius::error::Error) -> Self {
--        SinkError::SqlServer(anyhow!(err))
-+        SinkError::SqlServer(crate::connector_common::sql_server::hint_command_timeout(
-+            err,
-+            "sqlserver.command_timeout_ms",
-+        ))
-     }
- }
- 
-```
-
-**File**: `src/connector/src/sink/sqlserver.rs` (modified, +18/-4)
-```diff
-@@ -32,7 +32,7 @@ use with_options::WithOptions;
- use super::{
-     SINK_TYPE_APPEND_ONLY, SINK_TYPE_OPTION, SINK_TYPE_UPSERT, SinkError, SinkWriterMetrics,
- };
--use crate::connector_common::sql_server::create_mssql_client_with_config;
-+use crate::connector_common::sql_server::{MssqlTimeouts, create_mssql_client_with_config};
- use crate::enforce_secret::EnforceSecret;
- use crate::sink::writer::{LogSinkerOf, SinkWriter, SinkWriterExt};
- use crate::sink::{Result, Sink, SinkParam, SinkWriterParam};
-@@ -67,6 +67,16 @@ pub struct SqlServerConfig {
-     )]
-     #[serde_as(as = "DisplayFromStr")]
-     pub max_batch_rows: usize,
-+    /// Milliseconds allowed to establish a connection: TCP connect, TLS and login. Unset or 0
-+    /// means no limit.
-+    #[serde(rename = "sqlserver.connect_timeout_ms", default)]
-+    #[serde_as(as = "Option<DisplayFromStr>")]
-+    pub connect_timeout_ms: Option<u64>,
-+    /// Milliseconds to wait for each response of SQL Server while a statement runs, including the
-+    /// first one. This does not limit the total time of a statement. Unset or 0 means no limit.
-+    #[serde(rename = "sqlserver.command_timeout_ms", default)]
-+    #[serde_as(as = "Option<DisplayFromStr>")]
-+    pub command_timeout_ms: Option<u64>,
-     pub r#type: String, // accept "append-only" or "upsert"
- 
-     #[serde(flatten)]
-@@ -80,6 +90,10 @@ pub fn sql_server_default_schema() -> String {
- }
- 
- impl SqlServerConfig {
-+    pub fn timeouts(&self) -> MssqlTimeouts {
-+        MssqlTimeouts::from_millis(self.connect_timeout_ms, self.command_timeout_ms)
-+    }
-+
-     pub fn from_btreemap(properties: BTreeMap<String, String>) -> Result<Self> {
-         let config =
-             serde_json::from_value::<SqlServerConfig>(serde_json::to_value(properties).unwrap())
-@@ -543,11 +557,11 @@ impl SqlServerClient {
-         config.authentication(AuthMethod::sql_server(&msconfig.user, &msconfig.password));
-         config.database(&msconfig.database);
-         config.trust_cert();
--        Self::new_with_config(config).await
-+        Self::new_with_config(config, msconfig.timeouts()).await
-     }
- 
--    pub async fn new_with_config(config: Config) -> Result<Self> {
--        let inner_client = create_mssql_client_with_config(config)
-+    pub async fn new_with_config(config: Config, timeouts: MssqlTimeouts) -> Result<Self> {
-+        let inner_client = create_mssql_client_with_config(config, timeouts)
-             .await
-             .map_err(SinkError::SqlServer)?;
-         Ok(Self { inner_client })
-```
-
-**File**: `src/connector/src/source/cdc/enumerator/mod.rs` (modified, +14/-3)
-```diff
-@@ -31,16 +31,18 @@ use risingwave_pb::connector_service::{SourceType, ValidateSourceRequest, Valida
- use tiberius::Config;
- use tokio_postgres::types::PgLsn;
- 
-+use crate::connector_common::sql_server::MssqlTimeouts;
- use crate::connector_common::{SslMode, create_pg_client, pg_connection_config_from_properties};
- use crate::error::ConnectorResult;
- use crate::sink::sqlserver::SqlServerClient;
- use crate::source::cdc::external::mysql::{
-     build_mariadb_connection_pool, build_mysql_connection_pool,
- };
-+use crate::source::cdc::external::sql_server::SqlServerCdcTimeouts;
- use crate::source::cdc::split::{extract_binlog_file_seq, parse_sql_server_lsn_str};
- use crate::source::cdc::{
--    CdcProperties, CdcSourceTypeTrait, DebeziumCdcSplit, Mariadb, Mongodb, Mysql, Oracle, Postgres,
--    SqlServer, table_schema_exclude_additional_columns,
-+    CdcProperties, CdcSourceType, CdcSourceTypeTrait, DebeziumCdcSplit, Mariadb, Mongodb, Mysql,
-+    Oracle, Postgres, SqlServer, table_schema_exclude_additional_columns,
- };
- use crate::source::monitor::metrics::EnumeratorMetrics;
- use crate::source::{SourceEnumeratorContextRef, SplitEnumerator};
-@@ -58,6 +60,7 @@ pub struct DebeziumSplitEnumerator<T: CdcSourceTypeTrait> {
-     mariadb_cdc_binlog_file_seq_max: Option<LabelGuardedIntGauge>,
-     sqlserver_cdc_upstream_min_lsn: Option<LabelGuardedIntGauge>,
-     sqlserver_cdc_upstream_max_lsn: Option<LabelGuardedIntGauge>,
-+    sqlserver_cdc_timeouts: MssqlTimeouts,
-     /// Properties specified in the WITH clause by user for database connection
-     properties: Arc<BTreeMap<String, String>>,
-     _phantom: PhantomData<T>,
-@@ -96,6 +99,12 @@ where
- 
-         // Create Arc once and share it
-         let properties_arc = Arc::new(props.properties);
-+        let sqlserver_cdc_timeouts = match T::source_type() {
-+            CdcSourceType::SqlServer => {
-+                SqlServerCdcTimeouts::from_properties(&properties_arc)?.timeouts()
-+            }
-+            _ => MssqlTimeouts::default(),
-+        };
-         let properties_arc_for_validation = properties_arc.clone();
-         let table_schema_for_validation = props.table_schema;
- 
-@@ -149,6 +158,7 @@ where
-             mariadb_cdc_binlog_file_seq_max: None,
-             sqlserver_cdc_upstream_min_lsn: None,
-             sqlserver_cdc_upstream_max_lsn: None,
-+            sqlserver_cdc_timeouts,
-             properties: properties_arc,
-             _phantom: PhantomData,
-         })
-@@ -292,7 +302,8 @@ impl<T: CdcSourceTypeTrait> DebeziumSplitEnumerator<T> {
-         config.authentication(tiberius::AuthMethod::sql_server(username, password));
-         config.trust_cert();
- 
--        let mut client = SqlServerClient::new_with_config(config).await?;
-+        let mut client =
-+            SqlServerClient::new_with_config(config, self.sqlserver_cdc_timeouts).await?;
-         let row = client
-             .inner_client
-             .simple_query(
-```
-
----
-
-### Incident Patch 2: `6bd970c5` (2026-11-25)
-**Commit Message**: fix(meta): notify worker deletion before refreshing cluster resources (#28174)
-
-**File**: `src/meta/src/controller/cluster.rs` (modified, +82/-6)
-```diff
-@@ -202,16 +202,15 @@ impl ClusterController {
-                 .notify_frontend_without_version(Operation::Delete, Info::Node(worker.clone()));
-         }
- 
--        // Keep license manager in sync with the latest cluster resource.
--        self.update_cluster_resource_for_license().await?;
--
--        // Notify local subscribers.
--        // Note: Any type of workers may pin some hummock resource. So `HummockManager` expect this
--        // local notification.
-+        // Any worker type may pin Hummock resources. Notify local subscribers before the
-+        // fallible resource refresh so its failure cannot skip cleanup for a deleted worker.
-         self.env
-             .notification_manager()
-             .notify_local_subscribers(LocalNotification::WorkerNodeDeleted(worker.clone()));
- 
-+        // Keep license manager in sync with the latest cluster resource.
-+        self.update_cluster_resource_for_license().await?;
-+
-         Ok(worker)
-     }
- 
-@@ -974,7 +973,12 @@ impl ClusterControllerInner {
- 
  #[cfg(test)]
- mod tests {
-+    use risingwave_hummock_sdk::version::MAX_HUMMOCK_VERSION_ID;
-+    use risingwave_meta_model::hummock_pinned_version;
-+    use sea_orm::ConnectionTrait;
-+
-     use super::*;
-+    use crate::hummock::test_utils::setup_compute_env;
+-mod tests {
++pub(crate) mod tests {
+     use std::sync::{Arc, Mutex};
+     use std::time::{Duration, Instant};
  
-     fn mock_worker_hosts_for_test(count: usize) -> Vec<HostAddress> {
-         (0..count)
-@@ -1073,6 +1077,78 @@ mod tests {
-         Ok(())
+-    use bytes::Bytes;
++    use bytes::{BufMut, Bytes, BytesMut};
+     use futures::StreamExt;
+     use futures::stream::BoxStream;
+     use risingwave_common::id::DatabaseId;
+     use risingwave_common::types::DataType;
+     use risingwave_common::util::tokio_util::sync::CancellationToken;
+     use risingwave_sqlparser::ast::Statement;
++    use tokio::io::{AsyncReadExt, AsyncWriteExt};
++    use tokio::net::{TcpListener, TcpStream};
+     use tokio_postgres::NoTls;
+ 
+     use crate::error::PsqlResult;
+     use crate::memory_manager::MessageMemoryManager;
++    use crate::net::Address;
+     use crate::pg_field_descriptor::PgFieldDescriptor;
+     use crate::pg_message::TransactionStatus;
+     use crate::pg_protocol::ConnectionContext;
+     use crate::pg_response::{PgResponse, RowSetResult, StatementType};
+     use crate::pg_server::{
+         BoxedError, ExecContext, ExecContextGuard, Session, SessionId, SessionManager,
+-        UserAuthenticator, pg_serve,
++        UserAuthenticator, handle_connection, pg_serve,
+     };
+     use crate::types;
+     use crate::types::Row;
+ 
+-    struct MockSessionManager {
++    pub(crate) struct MockSessionManager {
+         authenticator: UserAuthenticator,
+         session_id: SessionId,
+         cancelled: Arc<Mutex<Vec<SessionId>>>,
+@@ -480,7 +483,7 @@ mod tests {
+         }
+     }
+ 
+-    struct MockSession {
++    pub(crate) struct MockSession {
+         authenticator: UserAuthenticator,
+         id: SessionId,
+     }
+@@ -770,6 +773,85 @@ mod tests {
+         do_test_query("127.0.0.1:10000", "host=localhost port=10000").await;
      }
  
 +    #[tokio::test]
-+    async fn test_delete_worker_notifies_on_resource_refresh_error() -> MetaResult<()> {
-+        let (env, hummock_manager, cluster_ctl, worker_id) = setup_compute_env(5013).await;
-+        let worker = cluster_ctl.get_worker_by_id(worker_id).await?.unwrap();
-+        let remaining_worker_id = cluster_ctl
-+            .add_worker(
-+                PbWorkerType::ComputeNode,
-+                HostAddress {
-+                    host: "127.0.0.1".to_owned(),
-+                    port: 5014,
-+                },
-+                AddNodeProperty::default(),
-+                PbResource::default(),
-+            )
-+            .await?;
-+        let pinned_version = hummock_manager.pin_version(worker_id).await.unwrap();
-+        assert_eq!(
-+            hummock_manager.get_min_pinned_version_id().await,
-+            pinned_version.id
-+        );
-+
-+        let (notification_tx, mut notification_rx) = unbounded_channel();
-+        env.notification_manager()
-+            .insert_local_sender(notification_tx);
-+
-+        // Inject a decoding error into the resource query only after worker deletion succeeds.
-+        // The trigger affects this test's database without a process-wide failpoint.
-+        let db = &env.meta_store_ref().conn;
-+        db.execute_unprepared(&format!(
-+            "CREATE TRIGGER fail_resource_refresh AFTER DELETE ON worker
-+             WHEN OLD.worker_id = {worker_id}
-+             BEGIN
-+                 UPDATE worker_property SET parallelism = 'invalid integer'
-+                 WHERE worker_id = {remaining_worker_id};
-+             END"
-+        ))
-+        .await?;
-+        cluster_ctl.cluster_resource().await?;
-+
-+        // Keep reporting the refresh error, even though deletion has already succeeded.
-+        assert!(
-+            cluster_ctl
-+                .delete_worker(worker.host.unwrap())
-+                .await
-+                .is_err()
-+        );
-+        assert!(cluster_ctl.cluster_resource().await.is_err());
-+        assert!(cluster_ctl.get_worker_by_id(worker_id).await?.is_none());
-+        assert!(cluster_ctl.heartbeat(worker_id).await.is_err());
-+        assert!(matches!(
-+            notification_rx.try_recv().unwrap(),
-+            LocalNotification::WorkerNodeDeleted(deleted) if deleted.id == worker_id
-+        ));
-+
-+        // The running Hummock notification worker must release the pin without a meta restart.
++    async fn test_malformed_startup_requests_keep_server_accepting_connections() {
 +        tokio::time::timeout(Duration::from_secs(10), async {
-+            while hummock_manager.get_min_pinned_version_id().await != MAX_HUMMOCK_VERSION_ID {
-+                tokio::time::sleep(Duration::from_millis(10)).await;
++            let mut packets = Vec::new();
++            for len in [8, 12, 17] {
++                let mut packet = BytesMut::new();
++                packet.put_i32(len);
++                packet.put_i32(80877102);
++                packet.resize(len as usize, 0);
++                packets.push(packet.freeze());
 +            }
-+        })
-+        .await
-+        .expect("deleted worker's Hummock pin was not released");
-+        assert!(
-+            hummock_pinned_version::Entity::find_by_id(worker_id)
-+                .one(db)
-+                .await?
-+                .is_none()
-+        );
++            for len in [i32::MIN, -1, 0, 7, i32::MAX] {
++                packets.push(Bytes::copy_from_slice(&len.to_be_bytes()));
++            }
++            for code in [80877103, 80877104, 0] {
++                let mut packet = BytesMut::new();
++                packet.put_i32(9);
++                packet.put_i32(code);
++                packet.put_u8(0);
++                packets.push(packet.freeze());
++            }
++            let connections = packets.len() + 1;
++            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
++            let addr = listener.local_addr().unwrap();
++            let server = tokio::spawn(async move {
++                let session_mgr = Arc::new(MockSessionManager::default());
++                // Handle malformed requests followed by a normal query connection.
++                for _ in 0..connections {
++                    let (stream, peer_addr) = listener.accept().await.unwrap();
++                    handle_connection(
++                        stream,
++                        session_mgr.clone(),
++                        Arc::new(Address::Tcp(peer_addr)),
++                        ConnectionContext {
++                            tls_config: None,
++                            sql_option_redaction: None,
++                            message_memory_manager: MessageMemoryManager::new(
++                                u64::MAX,
++                                u64::MAX,
++                                u64::MAX,
++                            )
++                            .into(),
++                            stream_flush_threshold_bytes: 64 * 1024,
++                        },
++                    )
++                    .await;
++                }
++            });
 +
-+        Ok(())
-+    }
++            for packet in packets {
++                let mut stream = TcpStream::connect(addr).await.unwrap();
++                stream.write_all(&packet).await.unwrap();
++                stream.flush().await.unwrap();
++                // The complete malformed frame must be rejected while the client stays open.
++                match stream.read(&mut [0]).await {
++                    Ok(0) => {}
++                    // Rejecting a header before reading its body can reset the connection.
++                    Err(err) if err.kind() == std::io::ErrorKind::ConnectionReset => {}
++                    result => panic!("expected connection closure, got {result:?}"),
++                }
++            }
 +
-     #[tokio::test]
-     async fn test_list_workers_include_meta_node() -> MetaResult<()> {
-         let env = MetaSrvEnv::for_test().await;
++            let (client, connection) = tokio_postgres::connect(
++                &format!("host=127.0.0.1 port={} user=mock", addr.port()),
++                NoTls,
++            )
++            .await
++            .unwrap();
++            let connection = tokio::spa
 ```
 
 ---
 
-### Incident Patch 3: `18b29990` (2026-11-25)
-**Commit Message**: fix: report cgroup memory usage without clamping to host usage (#27982)
+### Incident Patch 2: `55b97ed5` (2026-12-01)
+**Commit Message**: feat(meta): remove manual subscription requirement for cross-database MVs (#27195)
 
-**File**: `docs/dev/src/benchmark-and-profile/memory-profiling.md` (modified, +1/-1)
+**File**: `e2e_test/backfill/cross_db/cross_db_mv.slt` (modified, +0/-24)
 ```diff
-@@ -124,7 +124,7 @@ For Cloud deployments, the necessary configuration is already done, and you can
+@@ -28,18 +28,6 @@ select distinct on (k) k, v
+ from t_order
+ order by k, ts desc, id desc;
  
- The dumped files will be saved on the target node.
+-statement ok
+-set database to d2;
+-
+-statement ok
+-set database to d1;
+-
+-statement ok
+-create subscription sub from t1 with(retention = '1D');
+-
+-statement ok
+-create subscription sub_order from mv_order_src with(retention = '1D');
+-
+ statement ok
+ insert into t_order values (2, 1, 20, '2026-01-02 00:00:00');
  
--Besides manual dumps, RisingWave deployments on Cloud will also **auto dump** heap profiles when the process memory usage crosses a configured threshold. See `[server.heap_profiling]` section in the configuration file.
-+Besides manual dumps, RisingWave deployments on Cloud will also **auto dump** heap profiles when memory usage crosses a configured threshold. The trigger uses cgroup memory usage in containers and falls back to host memory usage if the cgroup reading is unavailable. See the `[server.heap_profiling]` section in the configuration file.
+@@ -104,9 +92,6 @@ set database to d1;
+ statement ok
+ create table t_rate_limit(v1 int);
  
- ## Step 2 - Analyze Heap Dump
+-statement ok
+-create subscription sub_rate_limit from t_rate_limit with(retention = '1D');
+-
+ statement ok
+ set database to d2;
+ 
+@@ -164,15 +149,6 @@ drop materialized view mv_order_dst;
+ statement ok
+ set database to d1;
+ 
+-statement ok
+-drop subscription sub_order;
+-
+-statement ok
+-drop subscription sub_rate_limit;
+-
+-statement ok
+-drop subscription sub;
+-
+ statement ok
+ drop materialized view mv_order_src;
  
 ```
 
-**File**: `src/common/heap_profiling/src/profiler.rs` (modified, +2/-1)
+**File**: `e2e_test/streaming/cross_db_mv.slt` (modified, +7/-26)
 ```diff
-@@ -39,7 +39,8 @@ impl HeapProfiler {
-     /// # Arguments
-     ///
-     /// `total_memory` must be the total available memory for the process.
--    /// It will be compared with the process resident memory.
-+    /// The threshold derived from it is compared with cgroup memory usage in containers,
-+    /// or system memory usage when cgroup usage is unavailable.
-     pub fn new(total_memory: usize, config: HeapProfilingConfig) -> Self {
-         let threshold_auto_dump_heap_profile =
-             (total_memory as f64 * config.threshold_auto as f64) as usize;
+@@ -19,21 +19,8 @@ insert into t1 select * from generate_series(1, 10000);
+ statement ok
+ set database to d2;
+ 
+-# requires log store to support cross-db mv
+-statement error
+-create materialized view mv1 as select * from d1.public.t1;
+-
+-statement ok
+-set database to d1;
+-
+-statement ok
+-create subscription sub from t1 with(retention = '1D');
+-
+ statement ok
+-create subscription sub2 from t1 with(retention = '1D');
+-
+-statement ok
+-set database to d2;
++create schema s2;
+ 
+ query ok
+ select count(*) from d1.public.t1;
+@@ -49,16 +36,17 @@ select count(*) from mv1;
+ 10000
+ 
+ statement ok
+-create table t2(v2 int);
++create table s2.t2(v2 int);
+ 
+ statement ok
+-insert into t2 select * from generate_series(1, 100);
++insert into s2.t2 select * from generate_series(1, 100);
+ 
+ statement ok
+-create materialized view mv2 as select t2.v2 from d1.public.t1 join t2 on t1.v1 = t2.v2;
++create materialized view s2.mv2 as
++select t2.v2 from d1.public.t1 join s2.t2 on t1.v1 = t2.v2;
+ 
+ query ok
+-select count(*) from mv2;
++select count(*) from s2.mv2;
+ ----
+ 100
+ 
+@@ -69,21 +57,14 @@ set database to d1;
+ statement error
+ drop table t1 cascade;
+ 
+-statement ok
+-drop subscription sub2;
+-
+-# requires at least one active subscription to maintain log store.
+-statement error
+-drop subscription sub;
+-
+ statement ok
+ set database to d2;
+ 
+ statement ok
+ drop materialized view mv1;
+ 
+ statement ok
+-drop materialized view mv2;
++drop schema s2 cascade;
+ 
+ statement ok
+ set database to d1;
 ```
 
-**File**: `src/utils/resource_util/src/lib.rs` (modified, +43/-17)
+**File**: `proto/catalog.proto` (modified, +5/-1)
 ```diff
-@@ -168,11 +168,11 @@ pub mod memory {
-         system_with_memory().used_memory() as usize
-     }
+@@ -248,7 +248,7 @@ message Subscription {
+   uint32 id = 1;
+   string name = 2;
+   string definition = 3;
+-  uint64 retention_seconds = 6;
++  optional uint64 retention_seconds = 6;
+   uint32 database_id = 8;
+   uint32 schema_id = 9;
+   uint32 dependent_table_id = 10;
+@@ -259,6 +259,10 @@ message Subscription {
+   optional string created_at_cluster_version = 16;
  
--    /// Returns the total memory used by the system in bytes.
-+    /// Returns the total memory used in bytes.
-     ///
--    /// If running in container, this function will read the cgroup interface files for the
--    /// memory used, if interface files are not found, will return the memory used in the system
--    /// as default. The cgroup mount point is assumed to be at /sys/fs/cgroup by default.
-+    /// In a container, this returns the cgroup's memory usage, including memory charged for
-+    /// file cache. If the cgroup usage is unavailable or invalid, this returns the host's
-+    /// used memory instead. The cgroup mount point is assumed to be at /sys/fs/cgroup.
-     ///
-     ///
-     /// # Examples
-@@ -186,7 +186,13 @@ pub mod memory {
-             "memory used",
-             super::Controller::Memory,
-             get_system_memory_used,
--            get_container_memory_used,
-+            |cgroup_version| {
-+                let usage_path = match cgroup_version {
-+                    super::CgroupVersion::V1 => V1_MEMORY_CURRENT_PATH,
-+                    super::CgroupVersion::V2 => V2_MEMORY_CURRENT_PATH,
-+                };
-+                get_container_memory_used(usage_path)
-+            },
-         )
-     }
+   SubscriptionState subscription_state = 19;
++
++  // Set only for the internal subscription that keeps an upstream cross-database
++  // materialized view's change log alive for a downstream streaming job.
++  optional uint32 cross_db_downstream_job_id = 20;
+ }
  
-@@ -228,18 +234,38 @@ pub mod memory {
-         Ok(std::cmp::min(value, system))
-     }
+ message ConnectionParams {
+```
+
+**File**: `src/frontend/src/catalog/subscription_catalog.rs` (modified, +7/-14)
+```diff
+@@ -14,15 +14,12 @@
  
--    /// Returns the memory used in a container if running in a container else returns the system
--    /// memory used.
--    fn get_container_memory_used(
--        cgroup_version: super::CgroupVersion,
--    ) -> Result<usize, std::io::Error> {
--        let usage_path = match cgroup_version {
--            super::CgroupVersion::V1 => V1_MEMORY_CURRENT_PATH,
--            super::CgroupVersion::V2 => V2_MEMORY_CURRENT_PATH,
--        };
--        let system = get_system_memory_used();
--        let value = super::util::read_usize_or_max(usage_path, system)?;
--        Ok(std::cmp::min(value, system))
-+    fn get_container_memory_used(usage_path: &str) -> Result<usize, std::io::Error> {
-+        // Host used memory can exclude reclaimable cache charged to the cgroup.
-+        super::util::read_usize(usage_path)
-+    }
+ use risingwave_common::catalog::{TableId, UserId};
+ pub use risingwave_common::id::SubscriptionId;
+-use risingwave_common::id::{DatabaseId, SchemaId};
++use risingwave_common::id::{DatabaseId, JobId, SchemaId};
+ use risingwave_common::util::epoch::Epoch;
+ use risingwave_pb::catalog::PbSubscription;
+ use risingwave_pb::catalog::subscription::PbSubscriptionState;
+ 
+ use super::OwnedByUserCatalog;
+-use crate::WithOptions;
+-use crate::error::{ErrorCode, Result};
+-use crate::handler::util::convert_interval_to_u64_seconds;
+ 
+ #[derive(Clone, Debug, PartialEq, Eq, Hash)]
+ #[cfg_attr(test, derive(Default))]
+@@ -37,7 +34,10 @@ pub struct SubscriptionCatalog {
+     pub definition: String,
+ 
+     /// The retention seconds of the subscription.
+-    pub retention_seconds: u64,
++    pub retention_seconds: Option<u64>,
 +
-+    #[cfg(test)]
-+    mod tests {
-+        use std::io::ErrorKind;
-+
-+        use super::get_container_memory_used;
-+
-+        #[test]
-+        fn test_container_memory_usage() {
-+            let dir = tempfile::tempdir().unwrap();
-+            let usage_path = dir.path().join("memory.current");
-+            let path = usage_path.to_str().unwrap();
-+
-+            // An intentionally large counter must be returned without a host-dependent cap.
-+            std::fs::write(&usage_path, format!("{}\n", usize::MAX)).unwrap();
-+            assert_eq!(get_container_memory_used(path).unwrap(), usize::MAX);
-+
-+            std::fs::write(&usage_path, "max\n").unwrap();
-+            assert_eq!(
-+                get_container_memory_used(path).unwrap_err().kind(),
-+                ErrorKind::InvalidData
-+            );
-+            std::fs::remove_file(&usage_path).unwrap();
-+            assert_eq!(
-+                get_container_memory_used(path).unwrap_err().kind(),
-+                ErrorKind::NotFound
-+            );
-+        }
++    /// The downstream job owning an internal cross-database subscription.
++    pub cross_db_downstream_job_id: Option<JobId>,
+ 
+     /// The database id
+     pub database_id: DatabaseId,
+@@ -68,15 +68,6 @@ pub enum SubscriptionState {
+ }
+ 
+ impl SubscriptionCatalog {
+-    pub fn set_retention_seconds(&mut self, properties: &WithOptions) -> Result<()> {
+-        let retention_seconds_str = properties.get("retention").ok_or_else(|| {
+-            ErrorCode::InternalError("Subscription retention time not set.".to_owned())
+-        })?;
+-        let retention_seconds = convert_interval_to_u64_seconds(retention_seconds_str)?;
+-        self.retention_seconds = retention_seconds;
+-        Ok(())
+-    }
+-
+     pub fn create_sql(&self) -> String {
+         self.definition.clone()
      }
+@@ -99,6 +90,7 @@ impl SubscriptionCatalog {
+                 SubscriptionState::Init => PbSubscriptionState::Init.into(),
+                 SubscriptionState::Created => PbSubscriptionState::Created.into(),
+             },
++            cross_db_downstream_job_id: self.cross_db_downstream_job_id,
+         }
+     }
+ }
+@@ -110,6 +102,7 @@ impl From<&PbSubscription> for SubscriptionCatalog {
+             name: prost.name.clone(),
+             definition: prost.definition.clone(),
+             retention_seconds: prost.retention_seconds,
++            cross_db_downstream_job_id: prost.cross_db_downstream_job_id,
+             database_id: prost.database_id,
+             schema_id: prost.schema_id,
+             dependent_table_id: prost.dependent_table_id,
+```
+
+**File**: `src/frontend/src/catalog/system_catalog/rw_catalog/rw_subscriptions.rs` (modified, +3/-2)
+```diff
+@@ -28,7 +28,7 @@ struct RwSubscription {
+     schema_name: String,
+     owner: UserId,
+     definition: String,
+-    retention_seconds: i64,
++    retention_seconds: Option<i64>,
+     acl: Vec<String>,
+     initialized_at: Option<Timestamptz>,
+     created_at: Option<Timestamptz>,
+@@ -51,14 +51,15 @@ fn read_rw_subscriptions_info(reader: &SysCatalogReaderImpl) -> Result<Vec<RwSub
+         .flat_map(|schema| {
+             schema
+                 .iter_subscription_with_acl(current_user)
++                .filter(|subscription| subscription.cross_db_downstream_job_id.is_none())
+                 .map(|subscription| RwSubscription {
+                     id: subscription.id,
+                     name: subscription.name.clone(),
+                     schema_id: schema.id(),
+                     schema_name: schema.name(),
+                     owner: subscription.owner,
+                     definition: subscription.definition.clone(),
+-                    retention_seconds: subscription.retention_seconds as i64,
++                    retention_seconds: subscription.retention_seconds.map(|v| v as i64),
+                     acl: get_acl_items(subscription.id, false, &users, username_map),
+                     initialized_at: subscription
+                         .initialized_at_epoch
+```
+
+**File**: `src/frontend/src/handler/create_subscription.rs` (modified, +9/-6)
+```diff
+@@ -22,8 +22,8 @@ use super::{HandlerArgs, RwPgResponse};
+ use crate::catalog::subscription_catalog::{
+     SubscriptionCatalog, SubscriptionId, SubscriptionState,
+ };
+-use crate::error::Result;
+-use crate::handler::util::reject_internal_table_dependency;
++use crate::error::{ErrorCode, Result};
++use crate::handler::util::{convert_interval_to_u64_seconds, reject_internal_table_dependency};
+ use crate::scheduler::streaming_manager::CreatingStreamingJobInfo;
+ use crate::session::SessionImpl;
+ use crate::{Binder, OptimizerContext, OptimizerContextRef};
+@@ -50,12 +50,17 @@ pub fn create_subscription_catalog(
+     )?;
+     reject_internal_table_dependency(dependent_table.as_ref(), "CREATE SUBSCRIPTION")?;
+     let dependent_table_id = dependent_table.id;
++    let retention = context.with_options().get("retention").ok_or_else(|| {
++        ErrorCode::InternalError("Subscription retention time not set.".to_owned())
++    })?;
++    let retention_seconds = convert_interval_to_u64_seconds(retention)?;
+ 
+-    let mut subscription_catalog = SubscriptionCatalog {
++    let subscription_catalog = SubscriptionCatalog {
+         id: SubscriptionId::placeholder(),
+         name: subscription_name,
+         definition,
+-        retention_seconds: 0,
++        retention_seconds: Some(retention_seconds),
++        cross_db_downstream_job_id: None,
+         database_id: subscription_database_id,
+         schema_id: subscription_schema_id,
+         dependent_table_id,
+@@ -67,8 +72,6 @@ pub fn create_subscription_catalog(
+         subscription_state: SubscriptionState::Init,
+     };
+ 
+-    subscription_catalog.set_retention_seconds(context.with_options())?;
+-
+     Ok(subscription_catalog)
  }
  
 ```
 
+**File**: `src/frontend/src/handler/declare_cursor.rs` (modified, +25/-4)
+```diff
+@@ -66,30 +66,51 @@ pub async fn handle_declare_subscription_cursor(
+             Binder::resolve_schema_qualified_name(db_name, &sub_name)?;
+         session.get_subscription_by_name(sub_schema_name, &sub_name)?
+     };
++    let retention_seconds = match (
++        subscription.cross_db_downstream_job_id,
++        subscription.retention_seconds,
++    ) {
++        (Some(_), _) => {
++            return Err(ErrorCode::InvalidInputSyntax(
++                "internal cross-database subscriptions cannot be used by cursors".to_owned(),
++            )
++            .into());
++        }
++        (None, Some(retention_seconds)) => retention_seconds,
++        (None, None) => {
++            return Err(ErrorCode::InternalError(
++                "user subscription has no retention time".to_owned(),
++            )
++            .into());
++        }
++    };
+     // Start the first query of cursor, which includes querying the table and querying the subscription's logstore
+     let start_rw_timestamp = match rw_timestamp {
+         risingwave_sqlparser::ast::Since::TimestampMsNum(start_rw_timestamp) => {
+-            check_cursor_unix_millis(start_rw_timestamp, subscription.retention_seconds)?;
++            check_cursor_unix_millis(start_rw_timestamp, retention_seconds)?;
+             Some(convert_unix_millis_to_logstore_u64(start_rw_timestamp))
+         }
+         risingwave_sqlparser::ast::Since::ProcessTime => Some(Epoch::now().0),
+         risingwave_sqlparser::ast::Since::Begin => {
+-            let min_unix_millis =
+-                Epoch::now().as_unix_millis() - subscription.retention_seconds * 1000;
++            let min_unix_millis = Epoch::now().as_unix_millis() - retention_seconds * 1000;
+             let subscription_build_millis = subscription.created_at_epoch.unwrap().as_unix_millis();
+             let min_unix_millis = std::cmp::max(min_unix_millis, subscription_build_millis);
+             Some(convert_unix_millis_to_logstore_u64(min_unix_millis))
+         }
+         risingwave_sqlparser::ast::Since::Full => None,
+     };
++    let subscription_schema_id = subscription.schema_id;
++    let subscription_name = subscription.name.clone();
+     // Create cursor based on the response
+     if let Err(e) = session
+         .get_cursor_manager()
+         .add_subscription_cursor(
+             cursor_name.real_value(),
+             start_rw_timestamp,
+             subscription.dependent_table_id,
+-            subscription,
++            retention_seconds,
++            subscription_schema_id,
++            subscription_name,
+             &handler_args,
+         )
+         .await
+```
+
+**File**: `src/frontend/src/handler/show.rs` (modified, +2/-2)
+```diff
+@@ -442,7 +442,7 @@ struct ShowCreateObjectRow {
+ #[fields(style = "Title Case")]
+ struct ShowSubscriptionRow {
+     name: ObjectNameField,
+-    retention_seconds: i64,
++    retention_seconds: Option<i64>,
+ }
+ 
+ #[derive(Fields)]
+@@ -619,7 +619,7 @@ pub async fn handle_show_object(
+                     .iter_subscription_with_acl(&current_user)
+                     .map(|t| ShowSubscriptionRow {
+                         name: with_schema_name(&schema.name, &t.name),
+-                        retention_seconds: t.retention_seconds as i64,
++                        retention_seconds: t.retention_seconds.map(|v| v as i64),
+                     })
+                     .collect()
+             });
+```
+
+---
+
+### Incident Patch 3: `f17dbbbb` (2026-11-30)
+**Commit Message**: fix(frontend): preserve snapshot scan keys through predicate pull-up (#28068)
+
+**File**: `ci/scripts/run-backfill-tests.sh` (modified, +2/-0)
+```diff
+@@ -335,6 +335,8 @@ test_snapshot_backfill() {
+ 
+   sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/distinct_on_join_double_insert.slt'
+ 
++  sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/filtered_union.slt'
++
+   kill_cluster
+ }
+ 
+```
+
+**File**: `e2e_test/backfill/snapshot_backfill/filtered_union.slt` (added, +162/-0)
+```diff
+@@ -0,0 +1,162 @@
++# Preserve the physical scan key through predicate pull-up under UNION ALL.
++statement ok
++SET RW_IMPLICIT_FLUSH = true;
++
++statement ok
++SET streaming_parallelism = 2;
++
++statement ok
++SET streaming_use_snapshot_backfill = true;
++
++statement ok
++CREATE TABLE union_input (id int PRIMARY KEY, k int, v int);
++
++statement ok
++INSERT INTO union_input VALUES (1, 1, 10), (2, -1, 20), (3, 2, -30);
++
++# Storage PK is (v, id), while the logical stream key is id.
++statement ok
++CREATE MATERIALIZED VIEW union_ordered AS SELECT * FROM union_input ORDER BY v;
++
++statement ok
++CREATE MATERIALIZED VIEW union_plain AS SELECT * FROM union_input;
++
++statement ok
++SET streaming_use_snapshot_backfill = false;
++
++statement ok
++CREATE MATERIALIZED VIEW union_arrangement AS
++SELECT id, k FROM union_ordered WHERE k > 0
++UNION ALL
++SELECT id, k FROM union_plain;
++
++statement ok
++SET streaming_use_snapshot_backfill = true;
++
++statement ok
++SET BACKGROUND_DDL = true;
++
++# k is not a PK column, so this exercises the residual predicate path.
++# v is hidden in the union output but must remain part of the scan key.
++statement ok
++CREATE MATERIALIZED VIEW union_snapshot WITH (backfill_rate_limit = 0) AS
++SELECT id, k FROM union_ordered WHERE k > 0
++UNION ALL
++SELECT id, k FROM union_plain;
++
++query T retry 4 backoff 1s
++SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
++----
++SNAPSHOT_BACKFILL
++
++# Change both predicate membership and the physical row identity during backfill.
++statement ok
++UPDATE union_input SET k = -1, v = 40 WHERE id = 1;
++
++statement ok
++UPDATE union_input SET k = 2, v = -50 WHERE id = 2;
++
++statement ok
++DELETE FROM union_input WHERE id = 3;
++
++statement ok
++INSERT INTO union_input VALUES (4, 3, 60);
++
++statement ok
++ALTER MATERIALIZED VIEW union_snapshot SET backfill_rate_limit = default;
++
++statement ok
++wait;
++
++query II rowsort
++SELECT * FROM union_snapshot;
++----
++1 -1
++2 2
++2 2
++4 3
++4 3
++
++query II rowsort
++SELECT * FROM union_arrangement;
++----
++1 -1
++2 2
++2 2
++4 3
++4 3
++
++# The leading physical PK predicate exercises the direct scan-range path.
++statement ok
++CREATE MATERIALIZED VIEW union_range WITH (backfill_rate_limit = 0) AS
++SELECT id, k FROM union_ordered WHERE v > 0
++UNION ALL
++SELECT id, k FROM union_plain;
++
++query T retry 4 backoff 1s
++SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
++----
++SNAPSHOT_BACKFILL
++
++statement ok
++UPDATE union_input SET v = -40 WHERE id = 1;
++
++statement ok
++UPDATE union_input SET v = 50 WHERE id = 2;
++
++statement ok
++ALTER MATERIALIZED VIEW union_range SET backfill_rate_limit = default;
++
++statement ok
++wait;
++
++query II rowsort
++SELECT * FROM union_range;
++----
++1 -1
++2 2
++2 2
++4 3
++4 3
++
++# Verify subsequent streaming updates still use the right row identity.
++statement ok
++UPDATE union_input SET k = 5, v = 80 WHERE id = 1;
++
++query II rowsort
++SELECT * FROM union_snapshot;
++----
++1 5
++1 5
++2 2
++2 2
++4 3
++4 3
++
++query II rowsort
++SELECT * FROM union_range;
++----
++1 5
++1 5
++2 2
++2 2
++4 3
++4 3
++
++statement ok
++DROP MATERIALIZED VIEW union_range;
++
++statement ok
++DROP MATERIALIZED VIEW union_snapshot;
++
++statement ok
++DROP MATERIALIZED VIEW union_arrangement;
++
++statement ok
++DROP MATERIALIZED VIEW union_plain;
++
++statement ok
++DROP MATERIALIZED VIEW union_ordered;
++
++statement ok
++DROP TABLE union_input;
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/input/snapshot_scan_key.yaml` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++# ORDER BY v puts v before the logical stream key id in the storage primary key.
++- id: setup
++  sql: |
++    create table t (id int primary key, k int, v int);
++    create materialized view ordered_mv as select * from t order by v;
++    create materialized view plain_mv as select * from t;
++  expected_outputs: []
++
++- name: snapshot backfill preserves expanded key when pulling up a residual predicate
++  before:
++    - setup
++  sql: |
++    set streaming_use_snapshot_backfill = true;
++    explain (verbose) create materialized view downstream as
++    select id from ordered_mv where k > 0
++    union all
++    select id from plain_mv;
++  expected_outputs:
++    - explain_output
++
++- name: snapshot backfill preserves expanded key when pushing down a scan range
++  before:
++    - setup
++  sql: |
++    set streaming_use_snapshot_backfill = true;
++    select id, k from ordered_mv where v > 0
++    union all
++    select id, k from plain_mv;
++  expected_outputs:
++    - stream_plan
++
++- name: arrangement backfill keeps the logical key when pulling up a residual predicate
++  before:
++    - setup
++  sql: |
++    set streaming_use_snapshot_backfill = false;
++    select id, k from ordered_mv where k > 0
++    union all
++    select id, k from plain_mv;
++  expected_outputs:
++    - stream_plan
++
++- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
++  before:
++    - setup
++  sql: |
++    set streaming_use_snapshot_backfill = false;
++    select id, k from ordered_mv where v > 0
++    union all
++    select id, k from plain_mv;
++  expected_outputs:
++    - stream_plan
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/input/vector_search.yaml` (modified, +7/-0)
+```diff
+@@ -62,6 +62,13 @@
+     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
+     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
+   expected_outputs: []
++- before:
++    - create_table_and_index
++  name: a vector index cannot be consumed by an ordinary streaming scan
++  sql: |
++    SELECT * FROM vector_index;
++  expected_outputs:
++    - stream_error
+ - before:
+     - create_table_and_index
+   sql: |
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/output/snapshot_scan_key.yaml` (added, +79/-0)
+```diff
+@@ -0,0 +1,79 @@
++# This file is automatically generated. See `src/frontend/planner_test/README.md` for more information.
++- id: setup
++  sql: |
++    create table t (id int primary key, k int, v int);
++    create materialized view ordered_mv as select * from t order by v;
++    create materialized view plain_mv as select * from t;
++- name: snapshot backfill preserves expanded key when pulling up a residual predicate
++  before:
++  - setup
++  sql: |
++    set streaming_use_snapshot_backfill = true;
++    explain (verbose) create materialized view downstream as
++    select id from ordered_mv where k > 0
++    union all
++    select id from plain_mv;
++  explain_output: |
++    StreamMaterialize { columns: [id, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
++    └─StreamUnion { all: true }
++      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
++      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.id, ordered_mv.v, 0:Int32] }
++      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
++      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.v, ordered_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
++      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
++        └─StreamProject { exprs: [plain_mv.id, plain_mv.id, null:Int32, 1:Int32] }
++          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
++- name: snapshot backfill preserves expanded key when pushing down a scan range
++  before:
++  - setup
++  sql: |
++    set streaming_use_snapshot_backfill = true;
++    select id, k from ordered_mv where v > 0
++    union all
++    select id, k from plain_mv;
++  stream_plan: |-
++    StreamMaterialize { columns: [id, k, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
++    └─StreamUnion { all: true }
++      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
++      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, ordered_mv.id, ordered_mv.v, 0:Int32] }
++      │   └─StreamFilter { predicate: (ordered_mv.v > 0:Int32) }
++      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], pk_scan_range: v > Some(Int32(0)), stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
++      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
++        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, plain_mv.id, null:Int32, 1:Int32] }
++          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
++- name: arrangement backfill keeps the logical key when pulling up a residual predicate
++  before:
++  - setup
++  sql: |
++    set streaming_use_snapshot_backfill = false;
++    select id, k from ordered_mv where k > 0
++    union all
++    select id, k from plain_mv;
++  stream_plan: |-
++    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
++    └─StreamUnion { all: true }
++      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
++      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
++      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
++      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], stream_scan_type: ArrangementBackfill, stream_key: [ordered_mv.id], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
++      └─StreamExchange { dist: HashShard(plain_mv.id, 1:Int32) }
++        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, 1:Int32] }
++          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: ArrangementBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
++- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
++  before:
++  - setup
++  sql: |
++    set streaming_use_snapshot_backfill = false;
++    select id, k from ordered_mv where v > 0
++    union all
++    select id, k from plain_mv;
++  stream_plan: |-
++    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
++    └─StreamUnion { all: true }
++      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
++      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
++      │   └─Stre
+```
+
+**File**: `src/frontend/planner_test/tests/testdata/output/vector_search.yaml` (modified, +8/-0)
+```diff
+@@ -142,6 +142,14 @@
+   sql: |
+     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
+     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
++- name: a vector index cannot be consumed by an ordinary streaming scan
++  before:
++  - create_table_and_index
++  sql: |
++    SELECT * FROM vector_index;
++  stream_error: |-
++    Not supported: table "vector_index" cannot be read by a streaming scan
++    HINT: Read from the upstream table or materialized view instead.
+ - before:
+   - create_table_and_index
+   sql: |
+```
+
+**File**: `src/frontend/src/catalog/table_catalog.rs` (modified, +10/-0)
+```diff
+@@ -388,6 +388,16 @@ impl TableCatalog {
+         self.table_type == TableType::Internal
+     }
+ 
++    /// Whether an ordinary streaming table scan can consume this relation.
++    /// Executor state tables are not exposed as upstream streaming relations, and
++    /// vector indexes use specialized storage and search operators instead of table scans.
++    pub fn supports_streaming_scan(&self) -> bool {
++        matches!(
++            self.table_type,
++            TableType::Table | TableType::MaterializedView | TableType::Index
++        )
++    }
++
+     pub fn is_mview(&self) -> bool {
+         self.table_type == TableType::MaterializedView
+     }
+```
+
+**File**: `src/frontend/src/optimizer/plan_node/generic/table_scan.rs` (modified, +70/-8)
+```diff
+@@ -27,7 +27,6 @@ use super::GenericPlanNode;
+ use crate::TableCatalog;
+ use crate::catalog::ColumnId;
+ use crate::catalog::index_catalog::{TableIndex, VectorIndex};
+-use crate::catalog::table_catalog::TableType;
+ use crate::expr::{Expr, ExprImpl, ExprRewriter, ExprVisitor, FunctionCall, InputRef};
+ use crate::optimizer::optimizer_context::OptimizerContextRef;
+ use crate::optimizer::property::{FunctionalDependencySet, Order, WatermarkColumns};
+@@ -52,6 +51,7 @@ pub struct TableScan {
+     pub table_indexes: Vec<Arc<TableIndex>>,
+     pub vector_indexes: Vec<Arc<VectorIndex>>,
+     /// Table column indices used as the stream key of this scan operator.
++    /// `None` means no known key; `Some(vec![])` means at most one row.
+     table_scan_stream_key: Option<Vec<usize>>,
+     /// The pushed down predicates. It refers to column indexes of the table.
+     pub predicate: Condition,
+@@ -282,6 +282,7 @@ impl TableScan {
+         };
+ 
+         let new_predicate = self.predicate.clone().rewrite_expr(&mut rewriter);
++        let table_scan_stream_key = Some(index_table_catalog.stream_key());
+ 
+         Self::new(
+             new_output_col_idx,
+@@ -291,23 +292,29 @@ impl TableScan {
+             self.ctx.clone(),
+             new_predicate,
+             self.as_of.clone(),
++            table_scan_stream_key,
+         )
+     }
+ 
+-    /// Create a `LogicalScan` node. Used internally by optimizer.
++    /// Create a fresh batch scan, retaining keys for logical uniqueness inference.
++    /// Do not use this to rebuild a scan after stream rewriting; preserve its key instead.
+     #[allow(clippy::too_many_arguments)]
+-    pub(crate) fn new(
+-        output_col_idx: Vec<usize>, // the column index in the table
++    pub(crate) fn new_for_batch(
++        output_col_idx: Vec<usize>,
+         table_catalog: Arc<TableCatalog>,
+         table_indexes: Vec<Arc<TableIndex>>,
+         vector_indexes: Vec<Arc<VectorIndex>>,
+         ctx: OptimizerContextRef,
+-        predicate: Condition, // refers to column indexes of the table
++        predicate: Condition,
+         as_of: Option<AsOf>,
+     ) -> Self {
+-        let table_scan_stream_key = (!matches!(table_catalog.table_type, TableType::Internal))
++        // Internal catalogs do not declare a logical row key: an empty catalog key
++        // or the distribution columns alone must not imply uniqueness. Vector
++        // indexes likewise do not expose rows through an ordinary streaming scan.
++        let table_scan_stream_key = table_catalog
++            .supports_streaming_scan()
+             .then(|| table_catalog.stream_key());
+-        Self::new_inner(
++        Self::new(
+             output_col_idx,
+             table_catalog,
+             table_indexes,
+@@ -319,7 +326,11 @@ impl TableScan {
+         )
+     }
+ 
+-    pub(crate) fn new_inner(
++    /// Create a scan with an explicit stream key in table-column coordinates.
++    /// Pass `None` for internal-table scans without a known logical stream key.
++    /// When rebuilding a scan of the same table, preserve its existing key.
++    #[allow(clippy::too_many_arguments)]
++    pub(crate) fn new(
+         output_col_idx: Vec<usize>, // the column index in the table
+         table_catalog: Arc<TableCatalog>,
+         table_indexes: Vec<Arc<TableIndex>>,
+@@ -452,3 +463,54 @@ impl TableScan {
+         ColumnDesc::get_id_to_op_idx_mapping(&table_catalog.columns, Some(output_col_idx))
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use risingwave_common::types::DataType;
++
++    use super::*;
++    use crate::catalog::table_catalog::TableType;
++    use crate::optimizer::optimizer_context::OptimizerContext;
++    use crate::optimizer::plan_node::utils::TableCatalogBuilder;
++
++    #[tokio::test]
++    async fn test_batch_scan_key_functional_dependency() {
++        let mut builder = TableCatalogBuilder::default();
++        builder.add_column(&Field::with_name(DataType::Int32, "v"));
++        builder.add_column(&Field::with_name(DataType::Int32, "w"));
++        let mut table = builder.build(vec![], 0);
++
++        for (table_type, distribution_key, expected_key) in [
++            (TableType::Internal, vec![], None),
++            (TableType::Internal, vec![0], None),
++            (TableType::MaterializedView, vec![], Some(vec![])),
++            (TableType::Table, vec![0], Some(vec![0])),
++            (TableType::Index, vec![0], Some(vec![0])),
++            (TableType::VectorIndex, vec![0], None),
++        ] {
++            table.table_type = table_type;
++            table.distribution_key = distribution_key;
++            let scan = TableScan::new_for_batch(
++                vec![0, 1],
++                Arc::new(table.clone()),
++                vec![],
++                vec![],
++                OptimizerContext::mock(),
++                Condition::true_cond(),
++                None,
++            );
++
++            assert_eq!(scan.stream_key(), expected_key);
++            // Only an explicit empty key (e.g. a global aggregate MV) implies at most
++        
+```
+
 #### Recent Merged Pull Requests:
+- **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
+- **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
+- **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
+- **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
 - **PR #28181** (2026-11-26): chore(deps): Bump axum-server from 0.8.0 to 0.9.2 (@dependabot[bot])
-- **PR #28174** (2026-11-25): fix(meta): notify worker deletion before refreshing cluster resources (@zwang28)
-- **PR #28169** (2026-11-25): feat(connector): bump tiberius to 0.13.0 with configurable SQL Server timeouts (@yuhao-su)
-- **PR #28167** (closed): chore(deps): Bump jiff from 0.2.35 to 0.2.42 (@dependabot[bot])
-- **PR #28156** (closed): chore(deps): Bump jiff from 0.2.35 to 0.2.42 (@dependabot[bot])
-- **PR #28151** (closed): WIP: fix(meta): order frontend worker notifications against snapshots (@Li0k)
+- **PR #28180** (closed): chore(deps): Bump jiff from 0.2.35 to 0.2.43 (@dependabot[bot])
 
 ---
 
@@ -1907,92 +2393,73 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. connector): bump tiberius to 0.13.0 with configurable SQL Server timeouts
+## X. pgwire): reject malformed frontend requests without panicking
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/utils/pgwire/src/pg_message.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `30d05555`: connector): bump tiberius to 0.13.0 with configurable SQL Server timeouts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2eb7dc3c`: pgwire): reject malformed frontend requests without panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/utils/pgwire/src/pg_message.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "bigdecimal",
- "bigdecimal",
- "rustls-native-certs",
- "tokio-rustls",
-version = "0.7.0"
-checksum = "a860072022177f903e59730004fb5dc13db9275b79bb2aef7ba8ce831956c233"
- "rustls",
- "rustls-native-certs",
- "tokio-rustls",
- "rustls",
- "bigdecimal",
- "bigdecimal",
- "rustls",
- "rustls-native-certs",
- "tokio-rustls",
- "rustls",
- "rustls-native-certs",
- "tokio-rustls",
- "rustls",
- "tokio-rustls",
- "security-framework",
- "bigdecimal",
- "rustls",
- "rustls-native-certs",
-version = "0.4.2"
-checksum = "9a65843dfefbafd3c879c683306959a6de478443ffe9c9adf02f5976432402d7"
+// Maximum startup packet size excluding the length word, matching PostgreSQL.
+const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
+
+        if buf.remaining() != 8 {
+        let kind = buf.try_get_u8()?;
+        ensure_empty(&buf)?;
+        let len = read_count(&mut buf, 2)?;
+        let param_format_codes = (0..len)
+            .map(|_| buf.try_get_i16())
+            .collect::<std::result::Result<Vec<_>, _>>()?;
+        let len = read_count(&mut buf, 4)?;
+                let val_len = buf.try_get_i32()?;
+                    Ok(None)
+                    let val_len = usize::try_from(val_len).map_err(|_| {
+                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
+                    })?;
+                    if val_len > buf.remaining() {
+                        return Err(Error::new(
+                            ErrorKind::InvalidInput,
+                            "parameter length exceeds remaining payload",
+                        ));
+                    }
+                    Ok(Some(buf.copy_to_bytes(val_len)))
+            .collect::<Result<Vec<_>>>()?;
+        let len = read_count(&mut buf, 2)?;
+        let result_format_codes = (0..len)
+            .map(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "bigdecimal 0.4.10",
- "bigdecimal 0.4.10",
- "rustls-native-certs 0.8.1",
- "tokio-rustls 0.26.4",
-version = "0.6.2"
-checksum = "4057f2c32adbb2fc158e22fb38433c8e9bbf76b75a4732c7c0cbaf695fb65568"
- "rustls 0.23.46",
- "rustls-native-certs 0.8.1",
- "tokio-rustls 0.26.4",
-[[package]]
-name = "bigdecimal"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a6773ddc0eafc0e509fb60e48dff7f450f8e674a0686ae8605e8d9901bd5eefa"
-dependencies = [
- "num-bigint 0.4.6",
- "num-integer",
- "num-traits",
-]
-
- "rustls 0.23.46",
- "bigdecimal 0.4.10",
- "bigdecimal 0.4.10",
- "rustls 0.23.46",
- "rustls-native-certs 0.8.1",
- "tokio-rustls 0.26.4",
- "rustls 0.23.46",
- "rustls-native-certs 0.8.1",
- "tokio-rustls 0.26.4",
- "rustls 0.23.46",
- "tokio-rustls 0.26.4",
- "security-framework 3.5.1",
- "bigdecimal 0.4.10",
- "rustls 0.23.46",
- "rustls-native-certs 0.8.1",
-version = "0.3.0"
-checksum = "c6fa0831dd7cc608c38a5e323422a0077678fa5744aa2be4ad91c4ece8eec8d5"
+        if buf.remaining() < 8 {
+        let kind = buf.get_u8();
+        let len = buf.get_i16();
+        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
+        let len = buf.get_i16();
+                let val_len = buf.get_i32();
+                    None
+                    Some(buf.copy_to_bytes(val_len as usize))
+            .collect();
+        let len = buf.get_i16();
+        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
+        let max_rows = buf.get_i32();
+        let nparams = buf.get_i16();
+        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
+        let kind = buf.get_u8();
+    pub payload_len: i32,
+        let payload_len = len - 4
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `30d05555` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2eb7dc3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
