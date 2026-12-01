@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T05:56:29.384Z",
+  "last_updated": "2026-12-01T06:06:13.132Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "ce9d64990d60815165bbfa8b9ccf0a1505bcb185d04488b76643a13ba0b6e25a",
-      "verified_at": "2026-11-27T15:45:25.834Z",
+      "content_hash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
+      "verified_at": "2026-12-01T06:06:13.131Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T15:45:25.834Z"
+      "last_updated": "2026-12-01T06:06:13.131Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",

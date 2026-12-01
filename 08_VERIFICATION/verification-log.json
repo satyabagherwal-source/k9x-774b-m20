@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-NOIB",
-    "timestamp": "2026-11-29T18:11:02.483Z",
-    "repository": "oven-sh/bun",
-    "learningId": "learn-github-oven-sh-bun",
-    "contentHash": "a71f8b559cdd941aa39cd05cb32af68cd68f9df22558a18d0ab54c418ab716b0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-0R5J",
     "timestamp": "2026-11-29T18:21:12.439Z",
     "repository": "higurashi-ai/Haru-4B",
@@ -7490,6 +7475,21 @@
     "repository": "zarf-dev/zarf",
     "learningId": "learn-github-zarf-dev-zarf",
     "contentHash": "5a1e06aad9a92cfcfa8a7b3b485c9ab8015a7f2ba9f6f6310e053b991a03b7b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-N98D",
+    "timestamp": "2026-12-01T06:06:13.117Z",
+    "repository": "cachix/devenv",
+    "learningId": "learn-github-cachix-devenv",
+    "contentHash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T05:56:29.381Z",
-  "total_cycles_completed": 14124,
-  "total_learnings_persisted": 14124,
-  "total_rules_promoted": 12477,
+  "last_updated": "2026-12-01T06:06:13.129Z",
+  "total_cycles_completed": 14125,
+  "total_learnings_persisted": 14125,
+  "total_rules_promoted": 12478,
   "history": [
-    {
-      "timestamp": "2026-11-30T17:27:08.791Z",
-      "repository": "amir1376/ab-download-manager",
-      "learningId": "learn-github-amir1376-ab-download-manager",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T17:36:27.552Z",
       "repository": "Qwen/Qwen3-8B",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-01T05:56:29.381Z",
       "repository": "zarf-dev/zarf",
       "learningId": "learn-github-zarf-dev-zarf",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T06:06:13.129Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

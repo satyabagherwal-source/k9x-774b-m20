@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T05:57:05.792Z",
+  "last_updated": "2026-12-01T06:06:27.257Z",
   "total_records": 3068,
   "domains": {
     "A": {
@@ -8883,8 +8883,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "9f241a2dcfdd521cbdf4d5757911dc6472bb3ee491ae520874d21efea44c330b",
-      "created_at": "2026-12-01T05:47:24.046Z"
+      "content_hash": "209f99aebdd204c97cb8172948299cb7117607c1f8928661d207799c604017f8",
+      "created_at": "2026-12-01T06:06:27.257Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9801,8 +9801,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "2ab3dc53dfee7f7a42c0e200ca56ea7e25a19cde156e2b3f451fa6b01e54e772",
-      "created_at": "2026-12-01T05:47:22.472Z"
+      "content_hash": "2a39c7291e82b99801312a4f05270b393b52916144c684363117edb4853ca00d",
+      "created_at": "2026-12-01T06:06:26.070Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -19718,8 +19718,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "6f8c892650f0e26d450d8a082c65d5aa4521367dc1c692a592f5049ce1e94117",
-      "created_at": "2026-11-27T15:45:26.260Z"
+      "content_hash": "1d752a3a790041be8e432e527c65e8f3e0af8d0659e53d7016f9e7df8aa12f0f",
+      "created_at": "2026-12-01T06:06:13.607Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -19736,8 +19736,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "084174932d7e43895f8dc1fd43ead7b980f2ae97a69d2e4981243113e4e0e122",
-      "created_at": "2026-11-27T15:45:44.204Z"
+      "content_hash": "8538a506c70642e1a921e670659e4dc504f435cba7818b609b24021c46aa7ed3",
+      "created_at": "2026-12-01T06:06:24.991Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",

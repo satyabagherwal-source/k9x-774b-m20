@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T05:57:04.840Z",
+  "updated_at": "2026-12-01T06:06:24.462Z",
   "stats": {
-    "total_discovered": 12118,
-    "approved_pending_harvest": 11500,
+    "total_discovered": 12125,
+    "approved_pending_harvest": 11505,
     "harvested_count": 0,
-    "rejected_count": 618,
+    "rejected_count": 620,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11536,
-      "OFFICIAL_DOCUMENTATION": 324,
+      "COMMUNITY_AND_EXPERT": 11538,
+      "OFFICIAL_DOCUMENTATION": 329,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 67,
@@ -262299,6 +262299,146 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/zarf-dev-zarf-learnings.md",
         "fileName": "zarf-dev-zarf-learnings.md"
+      }
+    },
+    "SRC-B0D0FE8B7431": {
+      "id": "SRC-B0D0FE8B7431",
+      "url": "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/records.config.en.html",
+      "title": "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/records.config.en.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T06:06:23.842Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-1B1B57C14F88": {
+      "id": "SRC-1B1B57C14F88",
+      "url": "https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html",
+      "title": "https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T06:06:23.938Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-57B04318A128": {
+      "id": "SRC-57B04318A128",
+      "url": "https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html",
+      "title": "https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T06:06:24.034Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-49D058966A98": {
+      "id": "SRC-49D058966A98",
+      "url": "https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html",
+      "title": "https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T06:06:24.129Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-CE091156E03F": {
+      "id": "SRC-CE091156E03F",
+      "url": "http://localhost:8080/nocache/32",
+      "title": "http://localhost:8080/nocache/32",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T06:06:24.243Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-B0C9D0E5BEBD": {
+      "id": "SRC-B0C9D0E5BEBD",
+      "url": "http://127.0.0.1:$TRAFFICSERVER_PORT/nocache/32",
+      "title": "http://127.0.0.1:$TRAFFICSERVER_PORT/nocache/32",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T06:06:24.330Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
+      }
+    },
+    "SRC-8D091471882C": {
+      "id": "SRC-8D091471882C",
+      "url": "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/$%7Bname",
+      "title": "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/$%7Bname",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T06:06:24.462Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cachix-devenv-learnings.md",
+        "fileName": "cachix-devenv-learnings.md"
       }
     }
   }

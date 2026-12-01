@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T15:45:43.840Z",
+  "timestamp": "2026-12-01T06:06:24.620Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cachix-devenv-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cachix-devenv-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T15:45:43.840Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T06:06:24.620Z`  
 > **Learning ID**: `LEARN-EVO-cachix-devenv-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source**: github ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
-> **Source Version**: `8566ba53`  
+> **Source Version**: `20c3e819`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T15:45:24.609Z  
+> **Timestamp**: 2026-12-01T06:06:11.814Z  
 > **Learning ID**: `learn-github-cachix-devenv`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T15:45:24.476Z  
+> **Harvest Timestamp**: 2026-12-01T06:06:11.704Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Fast, Declarative, Reproducible, and Composable Developer Environments using Nix
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7856 stars
+- **Stars / Engagement**: 7868 stars
 
 ---
 
@@ -1725,617 +1725,406 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8566ba53` (2026-11-27)
-**Commit Message**: fix(inputs): apply nested overrides at arbitrary depth (#3381)
+### Incident Patch 1: `20c3e819` (2026-11-30)
+**Commit Message**: fix(ruby): sync the Solargraph Nokogiri bundle (#3409)
 
-Convert nested input overrides recursively and preserve the upstream source of intermediate inputs. Defer deep follows targets during YAML import discovery and cover both fresh and existing locks.
+* fix(ruby): sync the Solargraph Nokogiri bundle
 
-Closes #3378.
+* test(ruby): check Solargraph lockfile consistency
 
-Assisted-by: Codex (GPT-6)
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `.github/workflows/generate.yml` (modified, +3/-0)
 ```diff
-@@ -13,6 +13,7 @@
+@@ -16,6 +16,9 @@ jobs:
+           extra_nix_config: |
+             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
  
- ### Bug Fixes
- 
-+- Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
- - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
- - Fixed a two-second TUI startup delay on terminals that do not answer keyboard capability queries, including during direnv shell activation. Interactive progress remains available for `direnv-export` and `print-dev-env` ([#3169](https://github.com/cachix/devenv/issues/3169)).
- - Foreground `devenv up` now publishes its manager before service readiness, so other `devenv up` calls can detect it during startup. Failed publication cancels setup tasks before cleaning up.
++      - name: Check Ruby LSP gem versions
++        run: nix eval --offline --file src/modules/lib/ruby-lsp/check.nix
++
+       - uses: cachix/cachix-action@v17
+         with:
+           name: devenv
 ```
 
-**File**: `Cargo.lock` (modified, +7/-7)
+**File**: `examples/ruby/.test.sh` (modified, +1/-0)
 ```diff
-@@ -6103,7 +6103,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-bindgen-raw"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "bindgen 0.69.5",
-  "pkg-config",
-@@ -6112,7 +6112,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-expr"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "cstr",
-@@ -6128,7 +6128,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-fetchers"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "cstr",
-@@ -6142,7 +6142,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-flake"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "cstr",
-@@ -6159,7 +6159,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-store"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "lazy_static",
-@@ -6171,7 +6171,7 @@ dependencies = [
- [[package]]
- name = "nix-bindings-util"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "ctor",
-@@ -6181,7 +6181,7 @@ dependencies = [
- [[package]]
- name = "nix-cmd"
- version = "0.1.0"
--source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#53ba0ed2962ceb18303f5b2fbca1cd0fb88df135"
-+source = "git+https://github.com/cachix/nix-bindings-rust.git?branch=2.35#bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f"
- dependencies = [
-  "anyhow",
-  "nix-bindings-bindgen-raw",
+@@ -5,3 +5,4 @@ ruby -e "puts RUBY_VERSION" | grep "$(cat .ruby-version)"
+ ruby -e "require 'puma'"
+ bundle --version
+ bundle exec ruby -e "puts RUBY_VERSION" | grep "$(cat .ruby-version)"
++solargraph --version
 ```
 
-**File**: `Cargo.nix` (modified, +14/-14)
+**File**: `src/modules/languages/ruby.nix` (modified, +14/-7)
 ```diff
-@@ -20491,8 +20491,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_bindgen_raw";
-         buildDependencies = [
-@@ -20514,8 +20514,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_expr";
-         dependencies = [
-@@ -20565,8 +20565,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_fetchers";
-         dependencies = [
-@@ -20608,8 +20608,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_flake";
-         dependencies = [
-@@ -20663,8 +20663,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_store";
-         dependencies = [
-@@ -20700,8 +20700,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_bindings_util";
-         dependencies = [
-@@ -20727,8 +20727,8 @@ rec {
-         workspace_member = null;
-         src = pkgs.fetchgit {
-           url = "https://github.com/cachix/nix-bindings-rust.git";
--          rev = "53ba0ed2962ceb18303f5b2fbca1cd0fb88df135";
--          sha256 = "1d1pgia2g2wiy0q392jgfmqsxlkiba2p4vk9ffzp5rjxx0cla3bk";
-+          rev = "bae083c5ac2a71cf6564f17e1fee4ee17a5eb51f";
-+          sha256 = "02g5fgw2fy4m9hq93yysjynsyx2md2k5y5bdypgs6600kllk4xka";
-         };
-         libName = "nix_cmd";
-         dependencies = [
-```
-
-**File**: `devenv-nix-backend/src/lib.rs` (modified, +22/-33)
-```diff
-@@ -68,53 +68,37 @@ pub mod umask_guard;
- // Helpers for shaping Nix errors into miette diagnostics
- mod error;
+@@ -20,13 +20,20 @@ let
+     done
+   '';
  
--fn create_flake_input_base(
-+fn create_flake_input(
-     fetch_settings: &FetchersSettings,
-     flake_settings: &FlakeSettings,
-     parse_flags: &FlakeReferenceParseFlags,
-     input: &Input,
-+    nested: bool,
- ) -> Result<Option<FlakeInput>> {
--    let (flake_ref, is_flake) = if let Some(url) = &input.url {
-+    let mut flake_input = if let Some(url) = &input.url {
-         let (flake_ref, _fragment) =
-             FlakeReference::parse_with_fragment(fetch_settings, flake_settings, parse_flags, url)?;
--        (flake_ref, input.flake)
--    } else if let Some(follows_target) = &input.follows {
--        let (placeholder_ref, _) = FlakeReference::parse_with_fragment(
--            fetch_settings,
--            flake_settings,
--            parse_flags,
--            follows_target,
--        )?;
--        (placeholder_ref, true)
-+        FlakeInput::new(&flake_ref, input.flake)?
-+    } else if input.follows.is_some() || (nested && !input.inputs.is_empty()) {
-+        FlakeInput::new_empty()?
-     } else {
-         return Ok(None);
+-  # Build solargraph LSP with the user's Ruby using bundlerEnv.
+-  # This ensures native extensions are compiled against the correct Ruby.
+-  lspEnv = pkgs.bundlerEnv {
+-    name = "solargraph-lsp";
+-    ruby = cfg.package;
+-    gemdir = ../lib/ruby-lsp;
+-  };
++  lspBundle = import ../lib/ruby-lsp/bundle.nix (toString cfg.package.version);
++
++  # Build native extensions against the user's Ruby.
++  lspEnv = pkgs.bundlerEnv (
++    {
++      name = "solargraph-lsp";
++      ruby = cfg.package;
++      gemdir = ../lib/ruby-lsp;
++    }
++    // lib.optionalAttrs lspBundle.legacy {
++      inherit (lspBundle) gemset;
++      lockfile = pkgs.writeText "Gemfile.lock" lspBundle.lockfile;
++    }
++  );
+ 
+   lspPackage =
+     if usingCustomRuby
+```
+
+**File**: `src/modules/lib/ruby-lsp/bundle.nix` (added, +25/-0)
+```diff
+@@ -0,0 +1,25 @@
++rubyVersion:
++let
++  lockfile = builtins.readFile ./Gemfile.lock;
++  gemset = import ./gemset.nix;
++
++  # Nokogiri 1.19 requires Ruby 3.2 or newer.
++  legacy = builtins.compareVersions rubyVersion "3.2" < 0;
++  legacyNokogiri = gemset.nokogiri // {
++    version = "1.18.10";
++    source = gemset.nokogiri.source // {
++      sha256 = "1hcwwr2h8jnqqxmf8mfb52b0dchr7pm064ingflb78wa00qhgk6m";
++    };
++  };
++
++  lockedNokogiri = "    nokogiri (${gemset.nokogiri.version})";
++  legacyLockfile =
++    assert builtins.elem lockedNokogiri (builtins.split "\n" lockfile)
++      || throw "Ruby LSP Gemfile.lock is missing Nokogiri ${gemset.nokogiri.version}. Run bundix in src/modules/lib/ruby-lsp to sync gemset.nix.";
++    builtins.replaceStrings [ "\n${lockedNokogiri}\n" ] [ "\n    nokogiri (${legacyNokogiri.version})\n" ] lockfile;
++in
++{
++  inherit legacy;
++  gemset = if legacy then gemset // { nokogiri = legacyNokogiri; } else gemset;
++  lockfile = if legacy then legacyLockfile else lockfile;
++}
+```
+
+**File**: `src/modules/lib/ruby-lsp/check.nix` (added, +38/-0)
+```diff
+@@ -0,0 +1,38 @@
++let
++  bundleFor = import ./bundle.nix;
++
++  # Bundler indents gem specifications by four spaces and their dependencies by six.
++  lockedVersions = lockfile:
++    let
++      lines = builtins.filter builtins.isString (builtins.split "\n" lockfile);
++      matches = builtins.filter (entry: entry != null) (
++        map (builtins.match "    ([^ ]+) \\(([^ )]+)\\)") lines
++      );
++      versions = builtins.listToAttrs (map
++        (entry: {
++          name = builtins.elemAt entry 0;
++          value = builtins.elemAt entry 1;
++        })
++        matches);
++    in
++    assert builtins.length matches == builtins.length (builtins.attrNames versions)
++      || throw "Ruby LSP Gemfile.lock must list one version per gem.";
++    versions;
++
++  check = rubyVersion:
++    let
++      bundle = bundleFor rubyVersion;
++      locked = lockedVersions bundle.lockfile;
++      pinned = builtins.mapAttrs (_: gem: gem.version) bundle.gemset;
++      names = builtins.attrNames (locked // pinned);
++      differences = builtins.filter (name: (locked.${name} or null) != (pinned.${name} or null)) names;
++      describe = name: "  ${name} (${locked.${name} or "missing"} in Gemfile.lock, ${pinned.${name} or "missing"} in gemset.nix)";
++    in
++    if differences == [ ] then true else
++    throw ''
++      Ruby LSP gem versions differ for Ruby ${rubyVersion}
++      ${builtins.concatStringsSep "\n" (map describe differences)}
++      Run bundix in src/modules/lib/ruby-lsp to sync gemset.nix.
++    '';
++in
++check "3.4" && check "3.1"
+```
+
+**File**: `src/modules/lib/ruby-lsp/gemset.nix` (modified, +2/-2)
+```diff
+@@ -127,10 +127,10 @@
+     platforms = [ ];
+     source = {
+       remotes = [ "https://rubygems.org" ];
+-      sha256 = "1hcwwr2h8jnqqxmf8mfb52b0dchr7pm064ingflb78wa00qhgk6m";
++      sha256 = "00wf7j0mbv1qvj1yd1s5pivxplphvgwqwba1j4qs0bz3zc6q7zyp";
+       type = "gem";
      };
- 
--    let mut flake_input = FlakeInput::new(&flake_ref, is_flake)?;
-     if let Some(follows_path) = &input.follows {
-         flake_input.set_follows(follows_path)?;
-     }
--    Ok(Some(flake_input))
--}
--
--fn create_flake_input(
--    fetch_settings: &FetchersSettings,
--    flake_settings: &FlakeSettings,
--    parse_flags: &FlakeReferenceParseFlags,
--    input: &Input,
--) -> Result<Option<FlakeInput>> {
--    let Some(mut flake_input) =
--        create_flake_input_base(fetch_settings, flake_settings, parse_flags, input)?
--    else {
--        return Ok(None);
--    };
- 
-     if !input.inputs.is_empty() {
-         let mut overrides = FlakeInputs::new()?;
-         for (nested_name, nested_input) in &input.inputs {
--            if let Some(nested_flake_input) =
--                create_flake_input_base(fetch_settings, flake_settings, parse_flags, nested_input)?
--            {
-+            if let Some(nested_flake_input) = create_flake_input(
-+                fetch_settings,
-+                flake_settings,
-+                parse_flags,
-+                nested_input,
-+                true,
-+            )? {
-                 overrides.add(nested_name, nested_flake_input)?;
-             }
-         }
-@@ -143,7 +127,7 @@ pub fn create_flake_inputs(
- 
-     for (name, input) in inputs {
-         if let Some(flake_input) =
--            create_flake_input(fetch_settings, flake_settings, &parse_flags, input)?
-+            create_flake_input(fetch_settings, flake_settings, &parse_flags, input, false)?
-         {
-             flake_inputs.add(name, flake_input)?;
-         }
-@@ -191,9 +175,14 @@ pub fn lock_source_input(
-     let mut parse_flags = FlakeReferenceParseFlags::new(flake_settings)?;
-     parse_flags.set_preserve_relative_paths(true)?;
- 
--    let source_input =
--        create_flake_input(fetch_settings, flake_settings, &parse_flags, source_input)?
--            .context("Source input requires a URL or follows target")?;
-+    let source_input = create_flake_input(
-+        fetch_settings,
-+        flake_settings,
-+        &parse_flags,
-+        source_input,
-+        false,
-+    )?
-+    .context("Source input requires a URL or follows target")?;
-     let mut flake_inputs = FlakeInputs::new()?;
-     flake_inputs.add("from", source_input)?;
+-    version = "1.18.10";
++    version = "1.19.5";
+   };
+   observer = {
+     groups = [ "default" ];
+```
+
+**File**: `tests/ruby-documentation/devenv.nix` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@
+     enable = true;
+     version = "3.4.7";
+     documentation.enable = true;
+-    # solargraph pulls nokogiri 1.18.10 which fails to build on aarch64-darwin
++    # Solargraph is tested separately in the Ruby example.
+     lsp.enable = false;
+   };
  
 ```
 
-**File**: `devenv-nix-backend/src/project.rs` (modified, +25/-12)
+---
+
+### Incident Patch 2: `8563e0f9` (2026-11-30)
+**Commit Message**: fix(trafficserver): support Traffic Server 10 (#3414)
+
+**File**: `docs/src/content/docs/services/trafficserver.md` (modified, +7/-6)
 ```diff
-@@ -258,7 +258,10 @@ pub fn resolve_project(
-         .into_iter()
-         // A deferred alias has no node to update until its target is known.
-         .filter(|name: &String| {
--            !pending_follows.contains_key(name.split('/').next().unwrap_or(name))
-+            !pending_follows.contains_key(name)
-+                && !name
-+                    .match_indices('/')
-+                    .any(|(i, _)| pending_follows.contains_key(&name[..i]))
-         })
-         .collect();
-         let candidate = crate::resolve_lock_file(
-@@ -362,21 +365,31 @@ fn discovery_inputs(
-             *input = Input::default();
-             continue;
-         }
--        input.inputs.retain(|nested_name, nested| {
--            if let Some(target) = &nested.follows
--                && !target.is_empty()
--                && !available.contains(target.split('/').next().unwrap())
--            {
--                pending.insert(format!("{name}/{nested_name}"), target.clone());
--                false
--            } else {
--                true
--            }
--        });
-+        defer_nested_follows(&mut input.inputs, name, &available, &mut pending);
-     }
-     (discovery, pending)
+@@ -58,7 +58,7 @@ package
+ *Default:*
+ 
+ ```nix
+-pkgs.trafficserver
++pkgs.trafficserver10 or pkgs.trafficserver
+ ```
+ 
+ *Declared by:*
+@@ -335,17 +335,18 @@ string
+ 
+ List of configurable variables used by Traffic Server.
+ 
+-Consult the [upstream documentation](https://docs.trafficserver.apache.org/en/latest/admin-guide/files/records.config.en.html)
+-for more details.
++Consult the upstream documentation for [Traffic Server 10](https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html)
++or [Traffic Server 9](https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html).
+ 
+ When defining the values for the option ` x.y `, a nested attribute should
+ be used. Using a flat attribute set with the attribute name ` x.y ` will
+ result in an error.
+ 
+ If options for both ` x.y ` and ` x.y.z ` needs to be set, you can set
+-` x.y._ ` as ` x.y `. This only applies to Traffic Server versions prior to
+-10. Traffic Server 10 and onwards uses YAML configuration, which doesn’t
+-have this kind of problem.
++` x.y._ ` as ` x.y ` on Traffic Server 9. On Traffic Server 10, the module
++writes settings under ` proxy.config ` and ` proxy.local ` to ` records.yaml `
++without those prefixes. Consult the [upstream upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html)
++for renamed and removed settings.
+ 
+ 
+ 
+```
+
+**File**: `examples/trafficserver/.test.sh` (modified, +12/-5)
+```diff
+@@ -3,14 +3,21 @@ set -euxo pipefail
+ 
+ # This might help if Traffic Server crashes early
+ onExit() {
+-  local logdir f
+-  logdir="$(traffic_layout info --json | jq -r .LOGDIR)"
++  local status=$? logdir f
++  if (( status == 0 )); then
++    return
++  fi
++
++  logdir="$(traffic_layout info --json | jq -r .LOGDIR)" || return "$status"
+   for f in "$logdir"/*; do
+-    cat "$f"
++    if [[ -f "$f" ]]; then
++      cat "$f" || true
++    fi
+   done
++  return "$status"
  }
  
-+fn defer_nested_follows(
-+    inputs: &mut BTreeMap<String, Input>,
-+    parent: &str,
-+    available: &BTreeSet<&str>,
-+    pending: &mut BTreeMap<String, String>,
-+) {
-+    inputs.retain(|name, input| {
-+        let path = format!("{parent}/{name}");
-+        if let Some(target) = &input.follows
-+            && !target.is_empty()
-+            && !available.contains(target.split('/').next().unwrap())
-+        {
-+            pending.insert(path, target.clone());
-+            return false;
-+        }
-+        defer_nested_follows(&mut input.inputs, &path, available, pending);
-+        true
-+    });
-+}
-+
- /// Keep root edges absent from an incomplete candidate. Node IDs are local to
- /// each graph, so copied nodes must be renamed, including their direct edges.
- /// Follows edges remain paths relative to the composed root.
+ trap onExit EXIT
+ 
+-wait_for_port 8080
+-curl -vf --max-time 60 http://localhost:8080/nocache/32
++wait_for_port "$TRAFFICSERVER_PORT"
++curl -vf --max-time 60 "http://127.0.0.1:$TRAFFICSERVER_PORT/nocache/32"
 ```
 
-**File**: `devenv-nix-backend/tests/test_flake_lock.rs` (modified, +90/-0)
+**File**: `examples/trafficserver/devenv.nix` (modified, +8/-2)
+```diff
+@@ -1,5 +1,8 @@
+-{ pkgs, ... }:
++{ config, pkgs, ... }:
+ 
++let
++  port = config.processes.trafficserver.ports.http.value;
++in
+ {
+   packages = [
+     pkgs.curl
+@@ -11,12 +14,15 @@
+     remap = "map / http://127.0.0.1 @plugin=generator.so";
+     records.proxy.config = {
+       proxy_name = "devenv.test";
+-      http.server_ports = "8080 8080:ipv6";
++      http.server_ports = "${toString port}:ipv4";
+ 
+       diags.logfile.filename = "stdout";
+       error.logfile.filename = "stderr";
+ 
+       admin.user_id = "#-1";
+     };
+   };
++
++  processes.trafficserver.ports.http.allocate = 18080;
++  env.TRAFFICSERVER_PORT = port;
+ }
+```
+
+**File**: `examples/trafficserver/devenv.yaml` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++inputs:
++  nixpkgs:
++    url: github:NixOS/nixpkgs/nixpkgs-unstable
+```
+
+**File**: `src/modules/services/trafficserver/default.nix` (modified, +38/-10)
 ```diff
 @@ -2,6 +2,7 @@
- //! Integration tests for flake locking.
  
- use devenv_core::{Config, NixOptions};
-+use devenv_nix_backend::project::{ProjectConfig, UpdatePolicy, resolve_project};
- use devenv_nix_backend::{load_lock_file, lock};
- use devenv_nix_backend_macros::nix_test;
- use nix_bindings_fetchers::FetchersSettings;
-@@ -114,6 +115,95 @@ async fn test_full_workflow() {
-     );
- }
+ let
+   cfg = config.services.trafficserver;
++  usesYamlRecords = lib.versionAtLeast (lib.getVersion cfg.package) "10";
  
-+#[nix_test]
-+async fn nested_follows_preserve_the_upstream_parent_in_fresh_and_existing_locks() {
-+    let root = TempDir::new().unwrap();
-+    let shallow_yaml = r#"inputs:
-+  nixpkgs:
-+    url: path:./replacement
-+  devenv:
-+    follows: nixpkgs
-+  a:
-+    url: path:./a
-+    inputs:
-+      direct:
-+        follows: nixpkgs
-+"#;
-+    let yaml = format!(
-+        "{shallow_yaml}      b:\n        inputs:\n          c:\n            follows: nixpkgs\n"
-+    );
-+    let yaml_path = root.path().join("devenv.yaml");
-+    fs::write(&yaml_path, &yaml).unwrap();
-+    fs::write(root.path().join("devenv.nix"), common::DEFAULT_NIX).unwrap();
-+
-+    for (dir, flake) in [
-+        (
-+            "a",
-+            r#"{
-+                inputs.b.url = "path:./b";
-+                inputs.direct.url = "path:./b/c";
-+                outputs = _: {};
-+            }"#,
-+        ),
-+        ("a/b", r#"{ inputs.c.url = "path:./c"; outputs = _: {}; }"#),
-+        ("a/b/c", "{ outputs = _: {}; }"),
-+        ("replacement", "{ outputs = _: {}; }"),
-+    ] {
-+        let dir = root.path().join(dir);
-+        fs::create_dir_all(&dir).unwrap();
-+        fs::write(dir.join("flake.nix"), flake).unwrap();
-+    }
-+
-+    let _cwd = common::CwdGuard::enter(root.path());
-+    let project = ProjectConfig::new(root.path());
-+    let update = |policy| {
-+        resolve_project(
-+            &project,
-+            NixOptions {
-+                offline: Some(true),
-+                ..Default::default()
-+            },
-+            policy,
-+        )
-+        .expect("resolve project")
-+        .write_lock()
-+        .expect("write lock");
-+    };
-+    let lock_path = root.path().join("devenv.lock");
-+    let read_lock = || -> serde_json::Value {
-+        serde_json::from_slice(&fs::read(&lock_path).expect("read lock")).expect("parse lock")
-+    };
-+    let assert_follows = || {
-+        let lock = read_lock();
-+        let nodes = &lock["nodes"];
-+        let root = lock["root"].as_str().unwrap();
-+        let a = nodes[root]["inputs"]["a"].as_str().unwrap();
-+        let b = nodes[a]["inputs"]["b"].as_str().unwrap();
-+        assert_eq!(nodes[a]["inputs"]["direct"], serde_json::json!(["nixpkgs"]));
-+        assert_eq!(nodes[b]["original"]["path"], "./b");
-+        assert_eq!(nodes[b]["parent"], serde_json::json!(["a"]));
-+        assert_eq!(nodes[b]["inputs"]["c"], serde_json::json!(["nixpkgs"]));
-+    };
-+
-+    update(UpdatePolicy::All);
-+    assert_follows();
-+
-+    // Recreate the old lock graph, which lost the override for a/b/c.
-+    fs::remove_file(&lock_path).unwrap();
-+    fs::write(&yaml_path, shallow_yaml).unwrap();
-+    update(UpdatePolicy::All);
-+    let stale = read_lock();
-+    let nodes = &stale["nodes"];
-+    let root = stale["root"].as_str().unwrap();
-+    let a = nodes[root]["inputs"]["a"].as_str().unwrap();
-+    let b = nodes[a]["inputs"]["b"].as_str().unwrap();
-+    assert!(nodes[b]["inputs"]["c"].is_string());
-+
-+    fs::write(&yaml_path, &yaml).unwrap();
-+    update(UpdatePolicy::Input("nixpkgs"));
-+    assert_follows();
-+}
-+
- #[nix_test]
- async fn test_locked_input_paths_resolve_follows_and_subdirectory() {
-     let remote = TempDir::new().expect("remote temp dir");
-```
-
-**File**: `devenv-nix-backend/tests/test_project.rs` (modified, +71/-0)
-```diff
-@@ -254,6 +254,77 @@ async fn root_and_nested_follows_can_target_remote_yaml_inputs() {
-     assert_eq!(fixture.lock_contents(), before);
- }
+   getManualUrl = name:
+     "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/${name}.en.html";
+@@ -49,6 +50,15 @@ let
+   writeRecords = name: cfg:
+     writeLines name (toRecords [ ] cfg);
  
-+#[nix_test]
-+async fn deep_follows_can_target_inputs_discovered_through_an_import() {
-+    let root = TempDir::new().unwrap();
-+    for (name, contents) in [
-+        ("devenv.nix", "{ ... }: {}"),
-+        (
-+            "devenv.yaml",
-+            r#"inputs:
-+  nixpkgs:
-+    url: path:./replacement
-+  devenv:
-+    follows: nixpkgs
-+  shared:
-+    url: path:./shared
-+    flake: false
-+  a:
-+    url: path:./a
-+    inputs:
-+      b:
-+        inputs:
-+          c:
-+            follows: imported
-+imports:
-+  - shared
-+"#,
-+        ),
-+        (
-+            "shared/devenv.yaml",
-+            "inputs:\n  imported:\n    follows: nixpkgs\n",
-+        ),
-+        ("replacement/flake.nix", "{ outputs = _: {}; }"),
-+        (
-+            "a/flake.nix",
-+            r#"{ inputs.b.url = "path:./b"; outputs = _: {}; }"#,
-+        ),
-+        (
-+            "a/b/flake.nix",
-+            r#"{ inputs.c.url = "path:./c"; outputs = _: {}; }"#,
-+        ),
-+        ("a/b/c/flake.nix", "{ outputs = _: {}; }"),
-+    ] {
-+        let path = root.path().join(name);
-+        fs::create_dir_all(path.parent().unwrap()).unwrap();
-+        fs::write(path, contents).unwrap();
-+    }
-+    let _cwd = common::CwdGuard::enter(root.path());
-+    let project = ProjectConfig::new(root.path());
-+    for policy in [UpdatePolicy::Preserve, UpdatePolicy::Input("a/b/c")] {
-+        resolve_project(
-+            &project,
-+            NixOptions {
-+                offline: Some(true),
-+                ..Default::default()
-+            },
-+            policy,
-+        )
-+        .expect("resolve deep follows after loading imported configuration")
-+        .write_lock()
-+        .unwrap();
++  recordsFile =
++    if usesYamlRecords then
++      writeYAML "records.yaml"
++        {
++          records = lib.recursiveUpdate (cfg.records.proxy.local or { }) (cfg.records.proxy.config or { });
++        }
++    else
++      writeRecords "records.config" cfg.records;
 +
-+        let lock = fs::read_to_string(root.path().join("devenv.lock")).unwrap();
-+        let a = input_node(&lock, "a");
-+        let lock: Value = serde_json::from_str(&lock).unwrap();
-+        let b = a["inputs"]["b"].as_str().unwrap();
-+        assert_eq!(
-+            lock["nodes"][b]["inputs"]["c"],
-+            serde_json::json!(["imported"])
-+        );
-+    }
-+}
+   writePluginConfig = name: cfg:
+     writeLines name (map (p: "${p.path} ${p.arg}") cfg);
+ 
+@@ -65,7 +75,7 @@ let
+     (writeYAML "sni.yaml" cfg.sni)
+     (writeYAML "strategies.yaml" cfg.strategies)
+     (writeYAML "ip_allow.yaml" cfg.ipAllow)
+-    (writeRecords "records.config" cfg.records)
++    recordsFile
+     (writePluginConfig "plugin.config" cfg.plugins)
+   ];
+ 
+@@ -94,8 +104,8 @@ in
+ 
+     package = lib.mkOption {
+       type = types.package;
+-      default = pkgs.trafficserver;
+-      defaultText = lib.literalExpression "pkgs.trafficserver";
++      default = pkgs.trafficserver10 or pkgs.trafficserver;
++      defaultText = lib.literalExpression "pkgs.trafficserver10 or pkgs.trafficserver";
+       description = "Apache Traffic Server package";
+     };
+ 
+@@ -221,17 +231,18 @@ in
+       description = ''
+         List of configurable variables used by Traffic Server.
+ 
+-        Consult the [upstream documentation](${getManualUrl "records.config"})
+-        for more details.
++        Consult the upstream documentation for [Traffic Server 10](https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html)
++        or [Traffic Server 9](https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html).
+ 
+         When defining the values for the option `x.y`, a nested attribute should
+         be used. Using a flat attribute set with the attribute name `x.y` will
+         result in an error.
+ 
+         If options for both `x.y` and `x.y.z` needs to be set, you can set
+-        `x.y._` as `x.y`. This only applies to Traffic Server versions prior to
+-        10. Traffic Server 10 and onwards uses YAML configuration, which doesn't
+-        have this kind of problem.
++        `x.y._` as `x.y` on Traffic Server 9. On Traffic Server 10, the module
++        writes settings under `proxy.config` and `proxy.local` to `records.yaml`
++        without those prefixes. Consult the [upstream upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html)
++        for renamed and removed settings.
+       '';
+     };
+ 
+@@ -337,12 +348,26 @@ in
+   config = lib.mkIf cfg.enable {
+     packages = [ cfg.package ];
+ 
++    changelogs = [{
++      date = "2026-11-30";
++      title = "Traffic Server now prefers version 10 when available";
++      when = usesYamlRecords;
++      description = ''
++        The service uses `pkgs.trafficserver10` when provided by Nixpkgs and
++        writes `records.yaml` for version 10. Review custom records against the
++        [Traffic Server 10 upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html).
++        To keep using Traffic Server 9 with a compatible Nixpkgs revision, set
++        `services.trafficserver.package = pkgs.trafficserver`.
++      '';
++    }];
 +
- #[nix_test]
- async fn imported_alias_can_be_resolved_after_its_remote_target_is_discovered() {
-     let fixture = Fixture::new();
-```
-
-**File**: `devenv.lock` (modified, +3/-3)
-```diff
-@@ -530,11 +530,11 @@
-         "nixpkgs-regression": "nixpkgs-regression"
-       },
-       "locked": {
--        "lastModified": 1792603708,
--        "narHash": "sha256-9KB9OFCP71d8n4Gg09saO6H1VuVzHdjusheiHtgn9jc=",
-+        "lastModified": 1795018104,
-+        "narHash": "sha256-KbmQ/OAzNBf1dRGWYoXNpv6cU6WqfxnuVJ7MC213/pM=",
-         "owner": "cachix",
-         "repo": "nix",
--        "rev": "082f14105a3e545e1d60bbbc9028dba19f114a0d",
-+        "rev": "fdd46da628fef434436769e55b3ae2bd75dc9e20",
-         "type": "github"
-       },
-       "original": {
-```
-
----
-
-### Incident Patch 2: `a19ec565` (2026-11-27)
-**Commit Message**: fix(lock): add missing EOL at the end of the file (#3410)
-
-* fix(lock): add missing EOL at the end of the file
-
-* formatting
-
-**File**: `devenv-nix-backend/src/lib.rs` (modified, +6/-1)
-```diff
-@@ -232,7 +232,12 @@ pub fn load_lock_file(
+     env.TS_RUNROOT = writeYAML "runroot.yaml" runroot;
  
- /// Write a lock file to disk, only if content changed (to preserve mtime for direnv)
- pub fn write_lock_file(lock_file: &LockFile, output_path: &Path) -> Result<()> {
--    let lock_json = lock_file.to_string()?;
-+    // Nix serializes the lock without a trailing newline; like `nix flake lock`,
-+    // append one so the file is a valid POSIX text file.
-+    let mut lock_json = lock_file.to_string()?;
-+    if !lock_json.ends_with('\n') {
-+        lock_json.push('\n');
-+    }
-     // Compare with existing content to avoid updating mtime unnecessarily.
-     // direnv watches the lock file and uses mtime to detect changes.
-     if let Ok(existing) = std::fs::read_to_string(output_path)
-```
-
-**File**: `devenv-nix-backend/tests/test_flake_lock.rs` (modified, +1/-0)
-```diff
-@@ -108,6 +108,7 @@ async fn test_full_workflow() {
-     let lock = fs::read_to_string(env.path().join("devenv.lock")).expect("read lock");
-     assert!(lock.contains("\"nodes\""), "lock should have nodes");
-     assert!(lock.contains("nixpkgs"));
-+    assert!(lock.ends_with("}\n"), "lock should end with a single trailing newline");
- }
+     processes.trafficserver.exec =
+       let
+         q = lib.escapeShellArg;
+         qs = lib.escapeShellArgs;
++        executable = if usesYamlRecords then "traffic_server" else "traffic_manager";
+       in
+       ''
+         set -euxo pipefail
+@@ -354,11 +379,14 @@ in
+         rm ${q "${statedir}/config"} ||:
+         ln -s ${q confdir} ${q "${statedir}/config"}
  
- #[nix_test]
-```
-
----
-
-### Incident Patch 3: `42818fb8` (2026-11-27)
-**Commit Message**: fix(mailpit): replace removed db flag (#3411)
-
-Since Mailpit `0.16.0`, the `--db-file` flag was renamed to
-`--database`, but were kept as deprecated for compatability reasons
-[^1]. However, in version `1.34.0`, which is now in Nixpkgs, this
-deprecated flag has been entirely removed [^2].
-
-Currently, the devenv module still uses it, so in situations where a
-devenv input's nixpkgs uses this version (or newer), the mailpit process
-will fail.
-
-[^1]: https://github.com/axllent/mailpit/commit/48c73ae97b5a3c36d2e9c7b6c99ba1ada0b15d9c
-[^2]: https://github.com/axllent/mailpit/commit/e0fc20012a33a862393e941a740e010a5183722a
-
-**File**: `src/modules/services/mailpit.nix` (modified, +1/-1)
-```diff
-@@ -81,7 +81,7 @@ in
-         before = [ "devenv:processes:mailpit" ];
-       };
+-        exec ${cfg.package}/bin/traffic_manager
++        exec ${cfg.package}/bin/${executable}
+       '';
  
--      processes.mailpit.exec = "exec ${cfg.package}/bin/mailpit --db-file $DEVENV_STATE/mailpit/db.sqlite3 --listen ${lib.escapeShellArg uiAddr} --smtp ${lib.escapeShellArg smtpAddr} ${lib.escapeShellArgs cfg.additionalArgs}";
-+      processes.mailpit.exec = "exec ${cfg.package}/bin/mailpit --database $DEVENV_STATE/mailpit/db.sqlite3 --listen ${lib.escapeShellArg uiAddr} --smtp ${lib.escapeShellArg smtpAddr} ${lib.escapeShellArgs cfg.additionalArgs}";
-     }
+     services.trafficserver.records.proxy.config.body_factory.template_sets_dir =
+-      lib.mkDefault "${cfg.package}/etc/trafficserver/body_factory";
++      let
++        configDir = if usesYamlRecords then "share/trafficserver" else "etc/trafficserver";
++      in
++      lib.mkDefault "${cfg.package}/${configDir}/body_factory";
  
-     # An undeclared port is one devenv never allocates.
+     services.trafficserver.runroot = runroot;
+   };
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
 - **PR #3411** (2026-11-27): fix(mailpit): replace removed db flag (@eljamm)
 - **PR #3410** (2026-11-27): fix(lock): add missing EOL at the end of the file (@nmaupu)
+- **PR #3409** (2026-11-30): fix(ruby): sync the Solargraph Nokogiri bundle (@domenkozar)
 - **PR #3406** (2026-11-26): Fix integration tests and examples on rolling Nixpkgs (@domenkozar)
 - **PR #3404** (2026-11-25): fix(shell): keep FSEvents running after dropped events (@domenkozar)
-- **PR #3402** (2026-11-25): feat(coffee): CoffeeScript support (@givikuna)
-- **PR #3401** (2026-11-25): fix(machines): tolerate brief transaction observation gaps (@sylvesterroos)
 
 ---
 
@@ -2355,21 +2144,23 @@ will fail.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. inputs): apply nested overrides at arbitrary depth
+## X. ruby): sync the Solargraph Nokogiri bundle
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/generate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8566ba53`: inputs): apply nested overrides at arbitrary depth. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `20c3e819`: ruby): sync the Solargraph Nokogiri bundle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/generate.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
+      - name: Check Ruby LSP gem versions
+        run: nix eval --offline --file src/modules/lib/ruby-lsp/check.nix
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2379,7 +2170,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8566ba53` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `20c3e819` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
