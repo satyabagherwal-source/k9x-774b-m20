@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T01:23:13.054Z",
+  "last_updated": "2026-12-01T01:32:39.440Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2631,14 +2631,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local",
-      "content_hash": "f76446da44394ca2836346335674aac741d9bc63d737260fe76171f6bfb75afd",
-      "verified_at": "2026-11-27T09:34:23.736Z",
+      "content_hash": "0dff36f8aadc8e033de32c0c2d336f416a1ea818ee3e052072bb6391911da2ee",
+      "verified_at": "2026-12-01T01:32:22.774Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T09:34:23.736Z"
+      "last_updated": "2026-12-01T01:32:22.774Z"
     },
     "OpenMOSS-Team/MOSS-Image-Base": {
       "repository": "OpenMOSS-Team/MOSS-Image-Base",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "06932174f9ddb1d9ca29395b9d8a36510364f58e61031c9070c4701098382a54",
-      "verified_at": "2026-12-01T00:54:08.161Z",
+      "content_hash": "548a1fe9500f026a8c141492ce38d2db34d69fddc44b3f5d9229fd7e57c1a4ce",
+      "verified_at": "2026-12-01T01:32:39.439Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:54:08.161Z"
+      "last_updated": "2026-12-01T01:32:39.439Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4341,14 +4341,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-karmada-io-karmada",
-      "content_hash": "020188a41ace231d3e92178e74ff454a1b9deea60c4cc01f995a7070799bdec9",
-      "verified_at": "2026-11-30T06:18:32.745Z",
+      "content_hash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
+      "verified_at": "2026-12-01T01:32:34.438Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T06:18:32.745Z"
+      "last_updated": "2026-12-01T01:32:34.438Z"
     },
     "milvus-io/bootcamp": {
       "repository": "milvus-io/bootcamp",
@@ -18516,14 +18516,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-yyjeqhc-webcodex",
-      "content_hash": "86562dd74c4f458516414587195a6014dea85b389ddec973a1ad949bd2402713",
-      "verified_at": "2026-11-28T15:05:58.186Z",
+      "content_hash": "c589e84a6e1eefb35ad3154502ae681419b614651bf44477299552d11743efde",
+      "verified_at": "2026-12-01T01:32:24.977Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T15:05:58.186Z"
+      "last_updated": "2026-12-01T01:32:24.977Z"
     },
     "MiniMaxAI/MiniMax-H3-Image": {
       "repository": "MiniMaxAI/MiniMax-H3-Image",

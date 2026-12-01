@@ -14871,3 +14871,7 @@ Every entry in this ledger must capture:
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `43d839c1` | Multi-dimensional audit evidence | 2026-12-01T01:13:48.744Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `b29666cb` | Multi-dimensional audit evidence | 2026-12-01T01:14:02.422Z |
 | `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-01T01:23:13.046Z |
+| `learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local` | `https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local` | `hf-nvidia-` | Multi-dimensional audit evidence | 2026-12-01T01:32:22.766Z |
+| `learn-github-yyjeqhc-webcodex` | `https://github.com/yyjeqhc/webcodex` | `5fe966e3` | Multi-dimensional audit evidence | 2026-12-01T01:32:24.968Z |
+| `learn-github-karmada-io-karmada` | `https://github.com/karmada-io/karmada` | `ee38cb6e` | Multi-dimensional audit evidence | 2026-12-01T01:32:34.427Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `fbdfcd00` | Multi-dimensional audit evidence | 2026-12-01T01:32:39.431Z |

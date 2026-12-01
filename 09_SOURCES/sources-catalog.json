@@ -1665,8 +1665,8 @@
     "sourceUrl": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local",
     "sourceVersion": "hf-nvidia-qwen3.8-flash-next-fp4-local",
     "license": "Open-Source",
-    "contentHash": "f76446da44394ca2836346335674aac741d9bc63d737260fe76171f6bfb75afd",
-    "lastHarvestedAt": "2026-11-27T09:34:23.718Z",
+    "contentHash": "0dff36f8aadc8e033de32c0c2d336f416a1ea818ee3e052072bb6391911da2ee",
+    "lastHarvestedAt": "2026-12-01T01:32:22.766Z",
     "learningId": "learn-huggingface-nvidia-qwen3-8-flash-next-fp4-local"
   },
   "hf-openmoss-team-moss-image-base": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "2976fda0",
+    "sourceVersion": "fbdfcd00",
     "license": "Apache-2.0",
-    "contentHash": "06932174f9ddb1d9ca29395b9d8a36510364f58e61031c9070c4701098382a54",
-    "lastHarvestedAt": "2026-12-01T00:54:08.106Z",
+    "contentHash": "548a1fe9500f026a8c141492ce38d2db34d69fddc44b3f5d9229fd7e57c1a4ce",
+    "lastHarvestedAt": "2026-12-01T01:32:39.431Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2803,10 +2803,10 @@
     "repository": "karmada-io/karmada",
     "platform": "github",
     "sourceUrl": "https://github.com/karmada-io/karmada",
-    "sourceVersion": "ad12135d",
+    "sourceVersion": "ee38cb6e",
     "license": "Apache-2.0",
-    "contentHash": "020188a41ace231d3e92178e74ff454a1b9deea60c4cc01f995a7070799bdec9",
-    "lastHarvestedAt": "2026-11-30T06:18:32.736Z",
+    "contentHash": "f2427888cccf2e9279f6d6b6bd7765b2779a23fb49f55f913dff9538f5b9a213",
+    "lastHarvestedAt": "2026-12-01T01:32:34.427Z",
     "learningId": "learn-github-karmada-io-karmada"
   },
   "milvus-io-bootcamp": {
@@ -12303,10 +12303,10 @@
     "repository": "yyjeqhc/webcodex",
     "platform": "github",
     "sourceUrl": "https://github.com/yyjeqhc/webcodex",
-    "sourceVersion": "f5411166",
+    "sourceVersion": "5fe966e3",
     "license": "Apache-2.0",
-    "contentHash": "86562dd74c4f458516414587195a6014dea85b389ddec973a1ad949bd2402713",
-    "lastHarvestedAt": "2026-11-28T15:05:58.177Z",
+    "contentHash": "c589e84a6e1eefb35ad3154502ae681419b614651bf44477299552d11743efde",
+    "lastHarvestedAt": "2026-12-01T01:32:24.968Z",
     "learningId": "learn-github-yyjeqhc-webcodex"
   },
   "hf-minimaxai-minimax-h3-image": {

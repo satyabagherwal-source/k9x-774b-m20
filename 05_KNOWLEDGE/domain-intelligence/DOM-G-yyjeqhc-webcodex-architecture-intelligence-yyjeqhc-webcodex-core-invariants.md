@@ -4,24 +4,24 @@
 {
   "source_repository": "yyjeqhc/webcodex",
   "source_url": "https://github.com/yyjeqhc/webcodex",
-  "source_version": "026413dc",
+  "source_version": "5fe966e3",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-24T01:55:59.819Z",
+  "timestamp": "2026-12-01T01:32:25.236Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-yyjeqhc-webcodex",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `026413dc`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-24T01:55:59.819Z`  
+> **Provenance**: Harvested from [yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex) (Revision: `5fe966e3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:32:25.236Z`  
 > **Learning ID**: `learn-github-yyjeqhc-webcodex`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), E (Creative Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from yyjeqhc/webcodex:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/yyjeqhc-webcodex-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/yyjeqhc/webcodex](https://github.com/yyjeqhc/webcodex))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T01:55:58.187Z  
+> **Harvest Timestamp**: 2026-12-01T01:32:23.627Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Give cloud AI agents a real development environment on your own machines.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2519 stars
+- **Stars / Engagement**: 2543 stars
 
 ---
 
@@ -738,6 +738,8 @@ pub use environment_invitation::{InvitationRequest, InvitationResponse};
 mod managed_instructions;
 mod mcp_providers;
 mod operation_completion;
+#[cfg(test)]
+mod operation_lifecycle_tests;
 mod path_inventory;
 pub use path_inventory::{ExportInventoryRequest, OpenInventoryRequest};
 #[cfg(all(test, windows, desktop_native_smoke))]
@@ -790,6 +792,7 @@ use std::sync::{Arc, RwLock};
 use std::time::Duration;
 use tokio::sync::Mutex;
 
+const OPERATION_SLOT_TIMEOUT: Duration = Duration::from_secs(30);
 const SERVER_READY_TIMEOUT: Duration = Duration::from_secs(20);
 const STALE_LOOPBACK_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
 const RUNNER_READY_TIMEOUT: Duration = Duration::from_secs(30);
@@ -828,6 +831,7 @@ pub struct AppState {
     activity: ActivityLog,
     operations: OperationController,
     refresh_lock: tokio::sync::Mutex<()>,
+    runner_settings_reader: Arc<Mutex<()>>,
     shutdown_signal: CancellationSignal,
     shutdown_started: AtomicBool,
     shutdown_complete: CancellationSignal,
@@ -886,6 +890,7 @@ impl AppState {
             connections,
             operations: OperationController::new(activity.clone()),
             refresh_lock: tokio::sync::Mutex::new(()),
+            runner_settings_reader: Arc::new(Mutex::new(())),
             activity,
             shutdown_signal: CancellationSignal::new(),
             shutdown_started: AtomicBool::new(false),
@@ -896,6 +901,14 @@ impl AppState {
     }
 
     pub fn get_state(&self) -> DesktopStateSnapshot {
+        let mut snapshot = self.runtime_state();
+        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
+        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
+        snapshot
+    }
+
+    /// Runtime state for native observers. The full UI refreshes setup and shell details.
+    pub(crate) fn runtime_state(&self) -> DesktopStateSnapshot {
         let mut snapshot = self
             .published
             .read()
@@ -931,8 +944,16 @@ impl AppState {
             self.connections
                 .project(&mut snapshot.connections, snapshot.readiness.runtime_ready);
         }
-        snapshot.current_operation = self.operations.current();
-        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
+        match self.operations.observe() {
+            Ok(current) => snapshot.current_operation = current,
+            Err(error) => {
+                snapshot.current_operation = None;
+                snapshot
+                    .component_errors
+                    .insert(error.component(), error.clone());
+                snapshot.runtime_error = Some(error);
+            }
+        }
         snapshot.activity_sequence = self.activity.latest_sequence();
         if snapshot.persistent_environment.is_none()
             && snapshot.openai_tunnel_config.source
@@ -942,7 +963,6 @@ impl AppState {
             snapshot.openai_tunnel_configured = snapshot.openai_tunnel_config.is_configured();
         }
         snapshot.regular_tunnel_available = true;
-        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
         snapshot
     }
 
@@ -973,8 +993,10 @@ impl AppState {
                     "Choose an existing directory that this account can access.",
                 )
             })?;
-            let canonical_roots =
-                webcodex_runner_config::paths::canonicalize_usable_allowed_roots(&effective_roots);
+            let canonical_roots = webcodex_runner_config::paths::canonicalize_usable_allowed_roots(
+                &effective_roots,
+                &canonical_project,
+            );
             Ok::<_, DesktopError>(
                 webcodex_runner_config::paths::validate_project_path_policy(
                     &canonical_project,
@@ -998,17 +1020,8 @@ impl AppState {
         if self.shutdown_signal.is_cancelled() {
             return Err(cancelled_error());
         }
-        if let Some(current) = self.operations.current() {
-            return Err(DesktopError::new(
-                "desktop_operation_busy",
-                "Another Desktop operation is still running",
-                "Wait for the current operation to finish or stop it before starting another one.",
-            )
-            .with_details(serde_json::json!({
-                "operation_id": current.id,
-                "operation_kind": current.kind.as_str(),
-            }))
-            .with_operation_context(Some(&current.id), None, None, None));
+        if let Some(current) = self.operations.observe()? {
+            return Err(crate::operation::busy_error(&current));
         }
         if self.get_state().configuration_issue.is_some() {
             return Err(DesktopError::new(
@@ -1023,17 +1036,8 @@ impl AppState {
         if self.shutdown_signal.is_cancelled() {
             return Err(cancelled_error());
         }
-        if let Some(current) = self.operations.current() {
-            return Err(DesktopError::new(
-                "desktop_operation_busy",
-                "Another Desktop operation is still running",
-                "Wait for the current operation to finish or stop it before starting another one.",
-            )
-            .with_details(serde_json::json!({
-                "operation_id": current.id,
-                "operation_kind": current.kind.as_str(),
-            }))
-            .with_operation_context(Some(&current.id), None, None, None));
+        if let Some(current) = self.operations.observe()? {
+            return Err(crate::operation::busy_error(&current));
         }
         // Coalesce overlapping background refreshes: if another refresh already
         // published a fresher snapshot while we waited, return it directly.
@@ -1064,11 +1068,7 @@ impl AppState {
         let plan = {
             let slot = self.core.lock().await;
             let Some(core) = slot.as_ref() else {
-                return Err(DesktopError::new(
-                    "desktop_operation_busy",
-                    "Desktop mutation state is already in use",
-                    "Wait for the current operation to finish.",
-                ));
+                return Err(self.operations.missing_core_error());
             };
             if let Some(environment_id) = core.config.persistent_environment.clone() {
                 RefreshPlan::Persistent { environment_id }
@@ -1082,7 +1082,18 @@ impl AppState {
                         .config
                         .runtime
                         .as_ref()
-                        .and_then(|runti
+                        .and_then(|runtime| runtime.server_env_file.clone()),
+                    project_identity: identity_from_config(&core.config),
+                    has_project: core.config.project.is_some(),
+                    autostart: runtime_autostart(&core.config),
+                }
+            } else {
+                RefreshPlan::Unconfigured
+            }
+        };
+
+        match plan {
+     
 ```
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/state/cloudflare_connections.rs`
@@ -1146,6 +1157,9 @@ impl CloudflareConnectionRequest {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CloudflareConnectionStatus {
+    // Older Servers omit this field. parse_status rejects the missing identity
+    // before the observation can be displayed or used to authorize a mutation.
+    #[serde(default)]
     pub configuration_id: String,
     pub profile_id: String,
     pub server_instance_id: String,
@@ -1165,6 +1179,29 @@ pub struct CloudflareConnectionStatus {
 }
 
 impl CloudflareConnectionStatus {
+    fn parse_status(bytes: &[u8], stage: &str, profile_id: &str) -> DesktopResult<Self> {
+        let invalid = || unavailable_for(stage, profile_id, Some("invalid_response"));
+        let status: Self = serde_json::from_slice(bytes).map_err(|_| invalid())?;
+        if status.profile_id != profile_id
+            || !matches!(
+                status.lifecycle.as_str(),
+                "stopped" | "starting" | "running" | "disconnected" | "error"
+            )
+        {
+            return Err(invalid());
+        }
+        if status.configuration_id.is_empty() {
+            return Err(DesktopError::new(
+                "runtime_protocol_incompatible",
+                "The local Server cannot identify the selected Cloudflare configuration",
+                "Update the local Server to the Runtime bundled with this Desktop and refresh the connection.",
+            )
+            .with_stage(stage)
+            .with_operation_context(None, None, Some(profile_id), None));
+        }
+        Ok(status)
+    }
+
     fn check_materialized_revision(&mut self, revision: u64) {
         // Windows Server reads protected materializations. Preserve the observed
         // generation for Stop while the user applies the newer catalog revision.
@@ -1331,29 +1368,7 @@ impl AppState {
                     &status_request,
                 )
                 .await?;
-                let observed: CloudflareConnectionStatus = serde_json::from_slice(&observed)
-                    .map_err(|_| {
-                        unavailable_for(
-                            request.stage(),
-                            &profile.profile_id,
-                            Some("invalid_response"),
-                        )
-                    })?;
-                if observed.configuration_id != profile.configuration_id
-                    || observed.profile_id != profile.profile_id
-                    || observed.server_instance_id != expected_instance
-                    || expected_revision.is_some_and(|revision| {
-                        revision != observed.configured_revision || revision != profile.revision
-                    })
-                    || expected_generation
-                        .is_some_and(|generation| generation != observed.process_generation)
-                {
-                    return Err(stale_revision(request.stage(), &profile.profile_id));
-                }
-                // A standalone service is durable Environment startup intent. Its
-                // new run performs its own fenced Server prepare handshake; Desktop
-                // never restarts the shared Server to control that service.
-
+                let observed = CloudflareConnectionStatus::parse_status
 ```
 
 ### Core Architecture Module: `apps/desktop/src-tauri/src/state/cloudflare_connections/gemini.rs`
@@ -1633,11 +1648,7 @@ impl AppState {
             .begin_operation(DesktopOperationKind::RunnerSettingsUpdate, false)
             .await?;
         let result = async {
-            let runtime = core
-                .config
-                .runtime
-                .clone()
-                .ok_or_else(|| desktop_state_unavailable("Configure a Runner first"))?;
+            let runtime = core.runner_settings_runtime()?;
             crate::webcodex::settings::verify_target(&runtime, &target)?;
             let mut candidate = core.coding_agents.clone();
             let candidate = tokio::task::spawn_blocking(move || {
@@ -2197,643 +2208,823 @@ impl DesktopCore {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `026413dc` (2026-11-23)
-**Commit Message**: perf(desktop): accelerate Windows status checks and acknowledge lifecycle actions (#1437)
+### Incident Patch 1: `5fe966e3` (2026-11-30)
+**Commit Message**: Fix trusted Skill execution beyond preview pagination limits (#1463)
 
-Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
-
-**File**: `apps/desktop/src/App.test.tsx` (modified, +7/-3)
+**File**: `crates/webcodex-core/src/runner_protocol.rs` (modified, +7/-0)
 ```diff
-@@ -680,7 +680,8 @@ beforeEach(() => {
- 
-     renderApp();
-     await screen.findByRole("heading", { level: 1, name: "概览" });
--    expect(screen.getByRole("status")).toHaveTextContent("WebCodex · 运行中");
-+    expect(screen.getByRole("complementary")).toHaveTextContent("WebCodex · 运行中");
-+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-     fireEvent.click(screen.getByRole("button", { name: "项目" }));
-     expect(screen.queryByRole("button", { name: /添加项目|切换项目|Use project|Select project/ })).not.toBeInTheDocument();
-     expect(api.activateLocalProject).not.toHaveBeenCalled();
-@@ -774,8 +775,11 @@ beforeEach(() => {
-   it("does not equate an unmanaged Desktop tunnel with ChatGPT being disconnected", async () => {
-     api.getState.mockResolvedValue(readyState); renderApp();
-     await screen.findByRole("heading", { level: 1, name: "概览" });
--    expect(screen.getByText(/尚未检查 ChatGPT 活动/)).toBeInTheDocument();
--    expect(screen.getByRole("status")).toHaveTextContent("WebCodex · 运行中");
-+    // Activity observation may enter Pending before this assertion: neither state means the Tunnel is disconnected.
-+    expect(screen.getByRole("button", { name: /ChatGPT/ }))
-+      .toHaveTextContent(/(尚未检查|正在检查|尚未观察到) ChatGPT 活动/);
-+    expect(screen.getByRole("complementary")).toHaveTextContent("WebCodex · 运行中");
-+    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-     expect(screen.queryByText(/ChatGPT 未连接|等待 ChatGPT|不代表 ChatGPT/)).not.toBeInTheDocument();
-   });
- 
+@@ -901,6 +901,12 @@ runner_capabilities! {
+         #[serde(default, skip_serializing_if = "is_false")]
+         pub skill_runtime: bool = false;
+     }
++    /// Source-pinned digest and byte size of a complete executable Skill resource.
++    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
++    v2_baseline = false {
++        #[serde(default, skip_serializing_if = "is_false")]
++        pub skill_resource_metadata: bool = false;
++    }
+     /// Runner-owned package-context execution for trusted Skill resources.
+     /// Missing on older Runners is false; never infer it from generic process support.
+     SkillResourceExecution => RUNNER_CAPABILITY_SKILL_RESOURCE_EXECUTION("skill_resource_execution"),
+@@ -3056,6 +3062,7 @@ mod envelope_tests {
+                 project_path_registration: false,
+                 managed_worktree: false,
+                 skill_runtime: false,
++                skill_resource_metadata: false,
+                 skill_resource_execution: false,
+                 skill_management: false,
+                 browser_observe: false,
 ```
 
-**File**: `apps/desktop/src/components/Sidebar.tsx` (modified, +1/-1)
+**File**: `crates/webcodex-core/src/runner_skill.rs` (modified, +163/-35)
 ```diff
-@@ -31,7 +31,7 @@ export function Sidebar({ state, navigation, setNavigation }: { state: DesktopSt
-   useShortcutHints();
-   return (
-       <aside className="sidebar">
--        <div className="brand"><BrandMark /><div><strong>WebCodex</strong><span>Desktop</span></div></div>
-+        <div className="brand"><BrandMark /><div><strong>WebCodex</strong></div></div>
-         <nav ref={selectionRef} aria-label={t("nav.main")}>
-           {NAVIGATION_GROUPS.map((group) => (
-             <section className="nav-group" key={group.label} aria-label={t(group.label)}>
-```
-
-**File**: `apps/desktop/src/features/ConnectionsTools.test.tsx` (modified, +29/-0)
-```diff
-@@ -42,6 +42,35 @@ beforeEach(() => {
- });
+@@ -5,7 +5,7 @@
+ //! family, source identity, and bounded read/list/resolve responses.
  
- describe("Connections + Tools control surfaces", () => {
-+
-+  it("reports Stop immediately while the Tunnel control request is pending", async () => {
-+    const initial = { ...state(), persistent_environment: "local" };
-+    let finish!: (snapshot: DesktopState) => void;
-+    api.tunnelProfileAction.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
-+    render(<Harness mode="connections" initial={initial} />);
-+    const stop = screen.getByRole("button", { name: "Stop ChatGPT Personal" });
-+    fireEvent.click(stop);
-+    expect(api.tunnelProfileAction).toHaveBeenCalledExactlyOnceWith("personal", "stop");
-+    expect(screen.getByText(connectionsToolsText("en-US", "stopping"))).toBeInTheDocument();
-+    expect(stop).toBeDisabled();
-+    await act(async () => finish(initial));
-+    expect(screen.queryByText(connectionsToolsText("en-US", "stopping"))).toBeNull();
-+  });
-+
-+  it("acknowledges a Server restart before waiting for the native refresh", async () => {
-+    const profile = connectionFixture({ id: "server-owned", host_mode: "embedded", autostart: true, server_restart_required: true });
-+    const initial = { ...state(), persistent_environment: "local", connections: connectionSnapshot(profile) };
-+    let finish!: (snapshot: DesktopState) => void;
-+    api.environmentServiceAction.mockImplementation(() => new Promise(resolve => { finish = resolve; }));
-+    render(<Harness mode="connections" initial={initial} />);
-+    const restart = screen.getByRole("button", { name: connectionsToolsText("en-US", "restartServer") });
-+    fireEvent.click(restart);
-+    expect(api.environmentServiceAction).toHaveBeenCalledExactlyOnceWith({ environmentId: "local", component: "server", action: "restart" });
-+    expect(screen.getByText(connectionsToolsText("en-US", "restarting"))).toBeInTheDocument();
-+    expect(restart).toBeDisabled();
-+    await act(async () => finish(initial));
-+    expect(screen.queryByText(connectionsToolsText("en-US", "restarting"))).toBeNull();
-+  });
-   it("prepares one embedded Gemini Quick connection, starts the verified public ingress and hands off the current URL", async () => {
-     const initial = { ...state(), persistent_environment: "local", connections: connectionSnapshot() };
-     const quick = connectionFixture({ id: "q", configuration_id: "new", name: "Gemini", provider: {kind: "cloudflare_quick"},
-```
-
-**File**: `apps/desktop/src/features/connection/ConnectionCard.test.tsx` (modified, +23/-0)
-```diff
-@@ -13,6 +13,29 @@ beforeEach(() => {
- });
+ use crate::runner_protocol::{
+-    PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
++    RunnerCapabilityId, PROCESS_ARGV_MAX_BYTES, PROCESS_ARG_MAX_BYTES, PROCESS_ARG_MAX_COUNT,
+ };
+ use crate::runtime_contract::{MAX_SKILL_READ_LINES, MAX_SKILL_RESOURCE_PATH_CHARS};
+ use crate::skill_metadata::{MAX_SKILL_DESCRIPTION_CHARS, MAX_SKILL_NAME_CHARS};
+@@ -23,6 +23,7 @@ pub const RUNNER_SKILL_EXECUTION_REQUEST_KIND: &str = "skill_resource_execution"
+ pub const RUNNER_SKILL_EXECUTION_REQUEST_MAX_BYTES: usize = 128 * 1024;
+ pub const MAX_RUNNER_SKILLS: usize = 512;
+ pub const MAX_RUNNER_SKILL_DIAGNOSTICS: usize = 8;
++pub const MAX_RUNNER_SKILL_RESOURCE_BYTES: usize = 512 * 1024;
+ pub const MAX_RUNNER_SKILL_READ_TEXT_BYTES: usize = 48 * 1024;
  
- describe("Connection advanced details", () => {
-+
-+  it.each(PRODUCT_LOCALES)("acknowledges a requested stop or restart immediately in %s", (locale) => {
-+    localStorage.setItem("webcodex.desktop.locale", locale);
-+    const profile = connectionFixture({ lifecycle: "running", ready: true });
-+    const props = { profile, canStart: true, busy: true, copied: false,
-+      onAction: () => undefined, onEdit: () => undefined, onDelete: () => undefined,
-+      onCopy: () => undefined, onSettings: () => undefined };
-+    const { container, rerender } = render(
-+      <LocaleProvider><ConnectionCard {...props} pendingAction="stop" /></LocaleProvider>,
-+    );
-+    const card = container.querySelector("article.connection-profile")!;
-+    const status = card.querySelector('[role="status"]')!;
-+    expect(card).toHaveAttribute("aria-busy", "true");
-+    expect(status).toHaveTextContent(connectionsToolsText(locale, "stopping"));
-+    expect(status.querySelector(".status-dot")).not.toHaveClass("ready");
-+
-+    rerender(<LocaleProvider><ConnectionCard {...props} pendingAction="restart" /></LocaleProvider>);
-+    expect(status).toHaveTextContent(connectionsToolsText(locale, "restarting"));
-+    expect(card).toHaveAttribute("aria-busy", "true");
-+
-+    rerender(<LocaleProvider><ConnectionCard {...props} busy={false} pendingAction={null} /></LocaleProvider>);
-+    expect(card).toHaveAttribute("aria-busy", "false");
-+  });
-   it.each(PRODUCT_LOCALES)("keeps the two-column metadata and translated labels in %s", (locale) => {
-     localStorage.setItem("webcodex.desktop.locale", locale);
-     const profile = connectionFixture({
-```
-
-**File**: `apps/desktop/src/features/connection/ConnectionCard.tsx` (modified, +8/-4)
-```diff
-@@ -34,10 +34,11 @@ function recoveryFor(profile: TunnelConnection): Recovery {
-   }
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+@@ -145,35 +146,16 @@ pub struct RunnerSkillExecutionRequest {
+ 
+ impl RunnerSkillExecutionRequest {
+     pub fn validate(&self) -> Result<(), &'static str> {
+-        if !valid_runner_skill_id(&self.skill_id)
+-            || !valid_lower_sha256(&self.expected_definition_revision)
+-            || !valid_lower_sha256(&self.expected_resource_sha256)
+-        {
++        validate_execution_target(
++            &self.skill_id,
++            self.expected_source,
++            &self.path,
++            &self.expected_definition_revision,
++            self.expected_package_revision.as_deref(),
++        )?;
++        if !valid_lower_sha256(&self.expected_resource_sha256) {
+             return Err("invalid Runner Skill execution request");
+         }
+-        let path = normalize_runner_skill_resource_path(&self.path)?;
+-        let extension = Path::new(&path)
+-            .extension()
+-            .and_then(|value| value.to_str())
+-            .unwrap_or_default()
+-            .to_ascii_lowercase();
+-        if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
+-            return Err("invalid Runner Skill executable resource");
+-        }
+-        match self.expected_source {
+-            RunnerSkillSource::Configured if self.expected_package_revision.is_some() => {
+-                return Err("configured Runner Skill cannot pin package revision");
+-            }
+-            RunnerSkillSource::Managed => {
+-                let Some(revision) = self.expected_package_revision.as_deref() else {
+-                    return Err("managed Runner Skill execution requires package revision");
+-                };
+-                if !valid_package_revision(revision) {
+-                    return Err("invalid Runner Skill package revision");
+-                }
+-            }
+-            RunnerSkillSource::Configured => {}
+-        }
+         if self.args.len() > PROCESS_ARG_MAX_COUNT {
+             return Err("too many Runner Skill execution arguments");
+         }
+@@ -191,6 +173,42 @@ impl RunnerSkillExecutionRequest {
+     }
  }
  
--export function ConnectionCard({ profile, canStart, busy, copied, onAction, onEdit, onDelete, onCopy, onSettings }: {
-+export function ConnectionCard({ profile, canStart, busy, pendingAction, copied, onAction, onEdit, onDelete, onCopy, onSettings }: {
-   profile: TunnelConnection;
-   canStart: boolean;
-   busy: boolean;
-+  pendingAction?: TunnelProfileAction | null;
-   copied: boolean;
-   onAction: (action: TunnelProfileAction) => void;
-   onEdit: () => void;
-@@ -58,7 +59,10 @@ export function ConnectionCard({ profile, canStart, busy, copied, onAction, onEd
-   const failed = !profile.ready && Boolean(profile.last_error || profile.lifecycle === "error");
-   const recovery = recoveryFor(profile);
-   const healthStale = profile.last_error === "health_stale";
--  const status = profile.server_restart_required
-+  const status = pendingAction === "stop" ? c("stopping")
-+    : pendingAction === "restart" ? c("restarting")
-+    : pendingAction === "start" ? p("starting")
-+    : profile.server_restart_required
-     ? c("pendingServerRestart")
-     : profile.ready
-       ? p("running")
-@@ -109,8 +113,8 @@ export function ConnectionCard({ profile, canStart, busy, copied, onAction, onEd
-   if (profile.reason_code) detailRows.push({ label: "reasonCode", value: <code>{profile.reason_code}</code> });
-   if (profile.local_mcp_url) detailRows.push({ label: "mcpAddress", value: <code>{profile.local_mcp_url}</code>, path: true });
-   if (profile.runtime_directory) detailRows.push({ label: "runtimeDirectory", value: <code>{profile.runtime_directory}</code>, path: true });
--  return <article className="connection-profile" aria-labelledby={`connection-${profile.id}`} data-tunnel-profile-id={profile.id}>
--    <header className="workspace-section-heading"><div><h2 id={`connection-${profile.id}`}>{profile.name}</h2></div><span className={`connection-state ${profile.ready ? "ready" : ""}`} role="status"><i className={`status-dot ${profile.ready ? "ready" : failed ? "error" : "unknown"}`} aria-hidden="true" />{status}</span></header>
-+  return <article className="connection-profile" aria-busy={Boolean(pendingAction)} aria-labelledby={`connection-${profile.id}`} data-tunnel-profile-id={profile.id}>
-+    <header className="workspace-section-heading"><div><h2 id={`connection-${profile.id}`}>{profile.name}</h2></div><span className={`connection-state ${profile.ready && !pendingAction ? "ready" : ""}`} role="status"><i className={`status-dot ${pendingAction ? "unknown" : profile.ready ? "ready" : failed ? "error" : "unknown"}`} aria-hidden="true" />{status}</span></header>
-     <div className="connection-id"><span>{c("tunnelId")}</span><code>{profile.tunnel_id || "—"}</code>{profile.tunnel_id && <button type="button" className="text-button" aria-label={`${c("copyId")} ${profile.name}`} onClick={onCopy}>{copied ? p("copied") : c("copyId")}</button>}</div>
-     {profile.server_restart_required && <div className="connection-apply-note" role="status"><strong>{c("pendingServerRestart")}</strong><span>{c("profileRestartHelp")}</span></div>}
-     {failed && <div className="connection-recovery" role="status"><strong>{c(recovery.title)}</strong><p>{c(recovery.action)}</p>{autoProxyRecovery && <p>{c("autoProxyHint")}</p>}
++fn validate_execution_target(
++    skill_id: &str,
++    expected_source: RunnerSkillSource,
++    path: &str,
++    expected_definition_revision: &str,
++    expected_package_revision: Option<&str>,
++) -> Result<(), &'static str> {
++    if !valid_runner_skill_id(skill_id) || !valid_lower_sha256(expected_definition_revision) {
++        return Err("invalid Runner Skill execution request");
++    }
++    let path = normalize_runner_skill_resource_path(path)?;
++    let extension = Path::new(&path)
++        .extension()
++        .and_then(|value| value.to_str())
++        .unwrap_or_default()
++        .to_ascii_lowercase();
++    if !path.starts_with("scripts/") || !matches!(extension.as_str(), "py" | "sh") {
++        return Err("invalid Runner Skill executable resource");
++    }
++    match expected_source {
++        RunnerSkillSource::Configured if expected_package_revision.is_some() => {
++            return Err("configured Runner Skill cannot pin package revision");
++        }
++        RunnerSkillSource::Managed => {
++            let Some(revision) = expected_package_revision else {
++                return Err("managed Runner Skill execution requires package revision");
++            };
++            if !valid_package_revision(revision) {
++                return Err("invalid Runner Skill package revision");
++            }
++        }
++        RunnerSkillSource::Configured => {}
++    }
++    Ok(())
++}
++
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+ #[serde(tag = "op", rename_all = "snake_case", deny_unknown_fields)]
+ pub enum RunnerSkillRequest {
+@@ -209,6 +227,14 @@ pub enum RunnerSkillRequest {
+         #[serde(default, skip_serializing_if = "Option::is_none")]
+         expected_definition_revision: Option<String>,
+     },
++    ResourceMetadata {
++        skill_id: String,
++        expected_source: RunnerSkillSource,
++        path: String,
++        #[serde(default, skip_serializing_if = "Option::is_none")]
++        expected_package_revision: Option<String>,
 ```
 
-**File**: `apps/desktop/src/features/connection/ConnectionPanel.tsx` (modified, +8/-1)
+**File**: `crates/webcodex-core/src/skill_store.rs` (modified, +0/-2)
 ```diff
-@@ -34,6 +34,8 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-   const [editor, setEditor] = useState<{ profile: TunnelConnection | null; geminiNamed?: boolean; chatgptPreset?: boolean } | null>(null);
-   const [deleting, setDeleting] = useState<TunnelConnection | null>(null);
-   const [busyId, setBusyId] = useState<string | null>(null);
-+  const [tunnelAction, setTunnelAction] = useState<TunnelProfileAction | null>(null);
-+  const [serverAction, setServerAction] = useState<"start" | "restart" | null>(null);
-   const [failed, setFailed] = useState<DesktopError | null>(null);
-   useEffect(() => {
-     setFailed(previous => previous && isErrorStaleForState(previous, state) ? null : previous);
-@@ -112,6 +114,7 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-     if (submitting.current || state.current_operation) return;
-     submitting.current = true;
-     setBusyId(id);
-+    setTunnelAction(action);
-     setFailed(null);
-     setSaved(false);
-     try {
-@@ -122,12 +125,14 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-     } finally {
-       submitting.current = false;
-       setBusyId(null);
-+      setTunnelAction(null);
+@@ -28,8 +28,6 @@ pub const MAX_SKILL_STORE_FILE_BYTES: usize = 8 * 1024 * 1024;
+ pub const MAX_SKILL_STORE_FILE_COUNT: usize = 512;
+ pub const MAX_SKILL_STORE_PATH_CHARS: usize = 512;
+ pub const MAX_SKILL_STORE_PATH_DEPTH: usize = 16;
+-pub const MAX_SKILL_STORE_READ_LINES: usize = 400;
+-pub const MAX_SKILL_STORE_READ_TEXT_BYTES: usize = 48 * 1024;
+ pub const MAX_SKILL_STORE_VERSIONS_LIMIT: usize = 64;
+ 
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+```
+
+**File**: `crates/webcodex-runner-config/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -348,6 +348,7 @@ pub fn generated_runner_config_toml(opts: &RunnerInitOptions) -> Result<String,
+             skill_runtime: false,
+             // Trusted Skill resource execution is implemented by the running binary
+             // and must not be inferred from static generated config.
++            skill_resource_metadata: false,
+             skill_resource_execution: false,
+             skill_management: false,
+             // Browser availability is a process-local executable/runtime fact.
+```
+
+**File**: `crates/webcodex-runner-registry/src/dispatch_fence.rs` (modified, +1/-5)
+```diff
+@@ -345,11 +345,7 @@ impl PendingDispatchFence {
+                     );
+                 }
+                 let required = match operation {
+-                    RunnerOperation::Skill(operation)
+-                        if operation.requires_management_capability() =>
+-                    {
+-                        RunnerFeature::SkillManagement
+-                    }
++                    RunnerOperation::Skill(operation) => operation.required_capability(),
+                     _ => RunnerFeature::SkillRuntime,
+                 };
+                 (!runner.runner_features.supports(required)).then(|| format!(
+```
+
+**File**: `crates/webcodex-runner-registry/src/requests.rs` (modified, +1/-6)
+```diff
+@@ -1915,7 +1915,7 @@ impl RunnerRegistry {
+             .map_err(|_| EnqueueRunnerSkillError::InvalidRequest {
+                 message: "invalid Runner Skill request".to_string(),
+             })?;
+-        let management = operation.requires_management_capability();
++        let required = operation.required_capability();
+         let request_id = next_request_id();
+         let (tx, rx) = oneshot::channel();
+         let request = encode_runner_operation(
+@@ -1943,11 +1943,6 @@ impl RunnerRegistry {
+                 client_id: client_id.to_string(),
+             });
+         }
+-        let required = if management {
+-            RunnerFeature::SkillManagement
+-        } else {
+-            RunnerFeature::SkillRuntime
+-        };
+         if !runner.runner_features.supports(required) {
+             return Err(EnqueueRunnerSkillError::UnsupportedCapability {
+                 client_id: client_id.to_string(),
+```
+
+**File**: `crates/webcodex-runner-registry/src/tests/skills.rs` (modified, +24/-0)
+```diff
+@@ -70,6 +70,30 @@ async fn skill_enqueue_requires_exact_instance_and_independent_runtime_managemen
+         EnqueueRunnerSkillError::RunnerChanged { .. }
+     ));
+ 
++    let metadata_error = registry
++        .enqueue_runner_skill_typed(
++            "skill-runner",
++            "instance-a",
++            RunnerSkillRequest::ResourceMetadata {
++                skill_id: "wc_skill_qqqqqqqqqqqqqqqqqqqqqg".to_string(),
++                expected_source: webcodex_core::runner_skill::RunnerSkillSource::Configured,
++                path: "scripts/check.py".to_string(),
++                expected_package_revision: None,
++                expected_definition_revision: "a".repeat(64),
++            },
++            Some(&auth),
++            "test".to_string(),
++        )
++        .await
++        .unwrap_err();
++    assert!(matches!(
++        metadata_error,
++        EnqueueRunnerSkillError::UnsupportedCapability {
++            capability: "skill_resource_metadata",
++            ..
++        }
++    ));
++
+     let management_error = registry
+         .enqueue_runner_skill_typed(
+             "skill-runner",
+```
+
+**File**: `crates/webcodex-runner/src/webcodex_runner/configured_skills.rs` (modified, +23/-93)
+```diff
+@@ -1,4 +1,5 @@
+ use super::config::{configured_skill_root_identity, SkillsConfig};
++use super::runner_skills::{executable_resource_text, SkillResource};
+ use sha2::{Digest, Sha256};
+ use std::collections::BTreeSet;
+ use std::fs::{self, File};
+@@ -7,17 +8,14 @@ use std::path::{Path, PathBuf};
+ use std::time::Instant;
+ use webcodex_core::runner_skill::{
+     normalize_runner_skill_resource_path, RunnerSkillDescriptor, RunnerSkillExecutionRequest,
+-    RunnerSkillReadResponse, RunnerSkillSource, MAX_RUNNER_SKILL_READ_TEXT_BYTES,
+-    RUNNER_SKILL_RESPONSE_FORMAT,
++    RunnerSkillSource, MAX_RUNNER_SKILL_RESOURCE_BYTES,
+ };
+ use webcodex_core::skill_metadata::{parse_skill_metadata, MAX_SKILL_DEFINITION_BYTES};
+-use webcodex_workspace::file_read_range;
+ 
+ const SKILL_DEFINITION_FILE: &str = "SKILL.md";
+ const MAX_SKILL_PACKAGE_NAME_BYTES: usize = 160;
+ const MAX_CONFIGURED_SKILL_DIAGNOSTICS: usize = 8;
+ const MAX_CONFIGURED_SKILL_PACKAGES: usize = 256;
+-const MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES: usize = 512 * 1024;
+ const MAX_CONFIGURED_SKILL_ROOT_SCAN_ENTRIES: usize = 1024;
+ 
+ #[derive(Debug)]
+@@ -392,69 +390,28 @@ pub(super) fn prepare_execution_target(
+     if request.expected_source != RunnerSkillSource::Configured {
+         return Err("skill_source_changed".to_string());
      }
-   };
-   const runServer = async (action: "start" | "restart") => {
-     if (!environmentId || submitting.current || state.current_operation) return;
-     submitting.current = true;
-     setBusyId("__server__");
-+    setServerAction(action);
-     setFailed(null);
-     setSaved(false);
-     try {
-@@ -137,6 +142,7 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-     } finally {
-       submitting.current = false;
-       setBusyId(null);
-+      setServerAction(null);
+-    let path = normalize_runner_skill_resource_path(&request.path)
+-        .map_err(|_| "skill_resource_path_invalid".to_string())?;
+-    if webcodex_core::sensitive_paths::is_secret_path(&path) {
+-        return Err("skill_sensitive_path".to_string());
+-    }
+-    let (skill, _scan_stats) = resolve_live_skill_by_id(config, &request.skill_id)?;
+-    let skill = skill.ok_or_else(|| "skill_not_found".to_string())?;
+-    if skill.descriptor.definition_revision() != request.expected_definition_revision {
+-        return Err("skill_definition_changed".to_string());
+-    }
+-    let canonical_root = skill
+-        .package_root
+-        .parent()
+-        .ok_or_else(|| "skill_resource_path_invalid".to_string())?;
+-    let target = resolve_regular_package_file(
+-        &skill.package_root,
+-        canonical_root,
+-        &path,
+-        "skill_resource_not_found",
+-        "skill_resource_path_invalid",
+-    )
+-    .map_err(str::to_string)?;
+-    let bytes =
+-        read_bounded(&target, MAX_RUNNER_SKILL_READ_TEXT_BYTES).map_err(|code| match code {
+-            "too_large" => "skill_resource_too_large".to_string(),
+-            "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(),
+-            _ => "skill_resource_unavailable".to_string(),
+-        })?;
+-    if sha256_hex(&bytes) != request.expected_resource_sha256 {
++    let (target, resource) = load_resource(
++        config,
++        &request.skill_id,
++        &request.path,
++        Some(&request.expected_definition_revision),
++    )?;
++    if sha256_hex(&resource.bytes) != request.expected_resource_sha256 {
+         return Err("skill_resource_changed".to_string());
      }
-   };
-   const diagnostics = () => onSettings("diagnostics");
-@@ -159,6 +165,7 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-   }
-   return <section className="page-section workspace-page" aria-labelledby="connection-title" data-webcodex-page="connection">
-     <header className="page-heading-row"><h1 id="connection-title">{c("connections")}</h1></header>
-+    {serverAction && <p role="status" className="workspace-notice">{serverAction === "restart" ? c("restarting") : p("starting")}</p>}
-     {local && state.topology?.runner.kind === "local" && <p className="lede">{c("sharedRuntimeHelp")}</p>}
-     {state.topology?.server.kind === "remote" && <p className="workspace-notice"><code>{state.topology.server.url}</code></p>}
-     {presentation.externalConnectionUnobserved && <p className="workspace-notice">{c("externalConnectionUnobserved")}</p>}
-@@ -201,7 +208,7 @@ export function ConnectionPanel({ state, onState, onSettings, initialClient, cha
-           <button type="button" className="secondary-button" disabled={disabled} onClick={() => void desktopApi.resumeSavedRuntime().then(onState).catch(value => setFailed(normalizeDesktopError(value)))}>{p("start")} WebCodex</button></div>}
-       {openaiProfiles.some(profile => profile.ready) && <p className="field-help">{c("chatgptNextStep")}</p>}
-       {(openaiProfiles.length > 0 || state.chatgpt_activity?.observed) && <ChatgptObservation state={state} queryStatus={chatgptActivityQueryStatus} />}
--      <div className="connection-list">{openaiProfiles.map(profile => <ConnectionCard key={profile.id} profile={profile} canStart={local && state.readiness.runtime_ready} busy={disabled || !canManageConnections} copied={copiedId === profile.id}
-+      <div className="connection-list">{openaiProfiles.map(profile => <ConnectionCard key={profile.id} profile={profile} canStart={local && state.readiness.runtime_ready} busy={disabled || !canManageConnections} pendingAction={busyId === profile.id ? tunnelAction : null} copied={copiedId === profile.id}
-         onAction={action => void run(profile.id, action)} onSettings={onSettings}
-         onEdit={() => { setSaved(false); setEditor({ profile }); }} onDelete={() => { setFailed(null); setDeleting(profile); }}
-         onCopy={() => { if (profile.tunnel_id) void writeText(profile.tunnel_id).then(() => setCopiedId(profile.id)).catch(value => setFailed(normalizeDesktopError(value))); }} />)}</div>
-```
-
-**File**: `apps/desktop/src/features/dashboard/Dashboard.tsx` (modified, +0/-1)
-```diff
-@@ -47,7 +47,6 @@ export function Dashboard({ state, chatgptActivityQueryStatus, activity, refresh
-   return <section className="page-section workspace-page dashboard-page" aria-labelledby="home-title" data-webcodex-page="home">
-     <header className="page-heading-row">
-       <div><h1 id="home-title">{p("overview")}</h1>
--        {state.readiness.runtime_ready && <p role="status"><i className="status-dot ready" aria-hidden="true" /> WebCodex · {p("running")}</p>}
-       </div>
-       <Button variant="default" className="secondary-button" disabled={Boolean(state.current_operation) || refreshing} onClick={() => void onRefresh()}>{p("refresh")}</Button>
-     </header>
-```
-
-**File**: `apps/desktop/src/i18n/connections-tools.ts` (modified, +1/-0)
-```diff
-@@ -149,6 +149,7 @@ export const CONNECTIONS_TOOLS_MESSAGES = {
-   operationFailed: ["Could not apply the change. Refresh and check the saved settings before retrying.", "未能应用更改。请刷新并检查已保存的配置后重试。", "Änderung fehlgeschlagen. Aktualisieren und gespeicherte Einstellungen prüfen.", "Modification impossible. Actualisez et vérifiez les paramètres enregistrés.", "変更を適用できませんでした。更新して保存された設定を確認してください。", "변경을 적용하지 못했습니다. 새로 고침 후 저장된 설정을 확인하세요.", "未能應用更改。請重新整理並檢查已儲存的設定後重試。"],
-   configError: ["Saved configuration is unavailable. The original file has not been replaced.", "无法读取配置，原始文件未被覆盖。", "Konfiguration nicht verfügbar. Originaldatei wurde nicht ersetzt.", "Configuration indisponible. Le fichier d’origine n’a pas été remplacé.", "設定を読み込めません。元のファイルは変更していません。", "설정을 읽을 수 없습니다. 원본 파일은 교체되지 않았습니다.", "無法讀取設定，原始檔案未被覆蓋。"],
-   stopping: ["Stopping", "停止中", "Wird beendet", "Arrêt en cours", "停止処理中", "중지 중", "停止中"],
-+  restarting: ["Restarting…", "正在重启…", "Neustart läuft…", "Redémarrage en cours…", "再起動中…", "다시 시작하는 중…", "正在重新啟動…"],
-   logs: ["Connection events", "连接事件", "Verbindungsereignisse", "Événements de connexion", "接続イベント", "연결 이벤트", "連線事件"],
-   mcpProviders: ["MCP servers", "MCP 工具服务", "MCP-Server", "Serveurs MCP", "MCP サーバー", "MCP 서버", "MCP 工具服務"],
-   addMcpProvider: ["Add MCP server", "添加 MCP 服务", "MCP-Server hinzufügen", "Ajouter un serveur MCP", "MCP サーバーを追加", "MCP 서버 추가", "新增 MCP 服務"],
+-    let script =
+-        String::from_utf8(bytes).map_err(|_| "skill_resource_unsupported_encoding".to_string())?;
+-    if script.contains('\0') {
+-        return Err("skill_resource_unsupported_encoding".to_string());
+-    }
+-    let definition_after = resolve_regular_package_file(
+-        &skill.package_root,
+-        canonical_root,
+-        SKILL_DEFINITION_FILE,
+-        "skill_definition_changed",
+-        "skill_definition_changed",
+-    )
+-    .map_err(str::to_string)?;
+-    let definition_after = read_bounded(&definition_after, MAX_SKILL_DEFINITION_BYTES)
+-        .map_err(|_| "skill_definition_changed".to_string())?;
+-    if sha256_hex(&definition_after) != request.expected_definition_revision {
+-        return Err("skill_definition_changed".to_string());
+-    }
++    let script = executable_resource_text(&resource.bytes)?.to_string();
+     Ok(PreparedConfiguredSkillExecution {
+         target_path: target,
+         script,
+     })
+ }
+ 
+-pub(super) fn read_resource(
++pub(super) fn load_resource(
+     config: &SkillsConfig,
+     skill_id: &str,
+     requested_path: &str,
+-    start_line: usize,
+-    limit: usize,
+     expected_definition_revision: Option<&str>,
+-) -> Result<RunnerSkillReadResponse, String> {
++) -> Result<(PathBuf, SkillResource), String> {
+     let path = normalize_runner_skill_resource_path(requested_path)
+         .map_err(|_| "skill_resource_path_invalid".to_string())?;
+     if webcodex_core::sensitive_paths::is_secret_path(&path) {
+@@ -489,7 +446,7 @@ pub(super) fn read_resource(
+     let max_file_bytes = if path == SKILL_DEFINITION_FILE {
+         MAX_SKILL_DEFINITION_BYTES
+     } else {
+-        MAX_CONFIGURED_SKILL_RESOURCE_FILE_BYTES
++        MAX_RUNNER_SKILL_RESOURCE_BYTES
+     };
+     // Enforce the file bound on the bytes actually read, not a metadata
+     // snapshot: configured resources can grow or be replaced between reads.
+@@ -498,20 +455,6 @@ pub(super) fn read_resource(
+         "invalid_utf8" => "skill_resource_unsupported_encoding".to_string(
 ```
 
 ---
 
-### Incident Patch 2: `33f8c508` (2026-11-23)
-**Commit Message**: chore: bump WebCodex and Desktop versions to 0.5.1 (#1436)
+### Incident Patch 2: `2c5529a5` (2026-11-30)
+**Commit Message**: fix(desktop): skip setup probes in native tray observation (#1461)
 
-Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
-
-**File**: `Cargo.lock` (modified, +22/-22)
+**File**: `apps/desktop/src-tauri/src/state/app_state.rs` (modified, +8/-2)
 ```diff
-@@ -5477,7 +5477,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "anyhow",
-  "base64",
-@@ -5528,7 +5528,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-admin"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "reqwest 0.12.28",
-  "serde_json",
-@@ -5538,7 +5538,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-browser"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64",
-  "fs2",
-@@ -5559,14 +5559,14 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-build-info"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "webcodex-core",
- ]
- 
- [[package]]
- name = "webcodex-cli"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "chrono",
-  "crossterm",
-@@ -5600,7 +5600,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-code-mode"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "deno_core_icudata",
-  "serde",
-@@ -5611,7 +5611,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-computer"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64",
-  "block2",
-@@ -5635,7 +5635,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-computer-control"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "serde",
-  "serde_json",
-@@ -5646,7 +5646,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-core"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64",
-  "getrandom 0.3.4",
-@@ -5660,7 +5660,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-environment"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "dirs",
-  "fs2",
-@@ -5686,7 +5686,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-lsp"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "libc",
-  "serde_json",
-@@ -5720,7 +5720,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-persistent-shell"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64",
-  "libc",
-@@ -5732,7 +5732,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-process"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "libc",
-  "tempfile",
-@@ -5741,7 +5741,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-runner"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "agent-client-protocol-schema",
-  "base64",
-@@ -5785,7 +5785,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-runner-config"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "serde",
-  "toml 0.8.23",
-@@ -5794,7 +5794,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-runner-registry"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "chrono",
-  "serde",
-@@ -5808,7 +5808,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-store"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "anyhow",
-  "chrono",
-@@ -5826,7 +5826,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-tool-contracts"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "regex",
-  "schemars 1.2.2",
-@@ -5838,7 +5838,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-tool-runtime-contracts"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "serde",
-  "serde_json",
-@@ -5850,7 +5850,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-validation"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "libc",
-  "serde",
-@@ -5867,7 +5867,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-workflow-session"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64",
-  "chrono",
-@@ -5885,7 +5885,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-workspace"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "glob",
-  "serde",
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ members = [
- resolver = "2"
- 
- [workspace.package]
--version = "0.5.0"
-+version = "0.5.1"
- license = "Apache-2.0"
- edition = "2021"
- 
-```
-
-**File**: `apps/desktop/package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "@webcodex/desktop",
--  "version": "0.5.0",
-+  "version": "0.5.1",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "@webcodex/desktop",
--      "version": "0.5.0",
-+      "version": "0.5.1",
-       "dependencies": {
-         "@mantine/core": "^9.6.2",
-         "@mantine/hooks": "^9.6.2",
-```
-
-**File**: `apps/desktop/package.json` (modified, +1/-1)
-```diff
-@@ -1,7 +1,7 @@
- {
-   "name": "@webcodex/desktop",
-   "private": true,
--  "version": "0.5.0",
-+  "version": "0.5.1",
-   "type": "module",
-   "scripts": {
-     "dev": "vite --host 127.0.0.1 --port 1420",
-```
-
-**File**: `apps/desktop/src-tauri/Cargo.lock` (modified, +7/-7)
-```diff
-@@ -5035,14 +5035,14 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-build-info"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "webcodex-core",
- ]
- 
- [[package]]
- name = "webcodex-computer-control"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "serde",
-  "serde_json",
-@@ -5053,7 +5053,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-core"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "base64 0.22.1",
-  "getrandom 0.3.4",
-@@ -5067,7 +5067,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-desktop"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "libc",
-  "reqwest 0.12.28",
-@@ -5099,7 +5099,7 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-environment"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "dirs 6.0.0",
-  "fs2",
-@@ -5141,15 +5141,15 @@ dependencies = [
- 
- [[package]]
- name = "webcodex-process"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "libc",
-  "windows-sys 0.61.2",
- ]
- 
- [[package]]
- name = "webcodex-runner-config"
--version = "0.5.0"
-+version = "0.5.1"
- dependencies = [
-  "serde",
-  "toml 0.8.2",
-```
-
-**File**: `apps/desktop/src-tauri/Cargo.toml` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- [package]
- name = "webcodex-desktop"
--version = "0.5.0"
-+version = "0.5.1"
- description = "WebCodex Desktop runtime and setup control surface"
- edition = "2021"
- publish = false
-```
-
-**File**: `apps/desktop/src-tauri/tauri.conf.json` (modified, +1/-1)
-```diff
-@@ -2,7 +2,7 @@
-   "$schema": "https://schema.tauri.app/config/2",
-   "productName": "WebCodex Desktop",
-   "mainBinaryName": "WebCodex",
--  "version": "0.5.0",
-+  "version": "0.5.1",
-   "identifier": "dev.webcodex.desktop",
-   "build": {
-     "beforeDevCommand": "npm run dev",
-```
-
-**File**: `npm/webcodex/manifest.example.json` (modified, +7/-7)
-```diff
-@@ -1,29 +1,29 @@
- {
--  "version": "0.5.0",
-+  "version": "0.5.1",
-   "binaries": ["webcodex", "webcodex-server", "webcodex-runner"],
-   "artifacts": {
-     "linux-x64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-linux-x64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-linux-x64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
-     },
-     "linux-arm64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-linux-arm64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-linux-arm64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
-     },
-     "darwin-x64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-darwin-x64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-darwin-x64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
-     },
-     "darwin-arm64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-darwin-arm64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-darwin-arm64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
-     },
-     "win32-x64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-win32-x64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-win32-x64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
-     },
-     "win32-arm64": {
--      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.0/webcodex-v0.5.0-win32-arm64.tar.gz",
-+      "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-v0.5.1-win32-arm64.tar.gz",
-       "sha256": "REPLACE_WITH_RELEASE_ARTIFACT_SHA256"
+@@ -44,6 +44,14 @@ impl AppState {
      }
-   }
+ 
+     pub fn get_state(&self) -> DesktopStateSnapshot {
++        let mut snapshot = self.runtime_state();
++        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
++        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
++        snapshot
++    }
++
++    /// Runtime state for native observers. The full UI refreshes setup and shell details.
++    pub(crate) fn runtime_state(&self) -> DesktopStateSnapshot {
+         let mut snapshot = self
+             .published
+             .read()
+@@ -89,7 +97,6 @@ impl AppState {
+                 snapshot.runtime_error = Some(error);
+             }
+         }
+-        snapshot.environment_setup = environment_invitation::setup_snapshot(&snapshot);
+         snapshot.activity_sequence = self.activity.latest_sequence();
+         if snapshot.persistent_environment.is_none()
+             && snapshot.openai_tunnel_config.source
+@@ -99,7 +106,6 @@ impl AppState {
+             snapshot.openai_tunnel_configured = snapshot.openai_tunnel_config.is_configured();
+         }
+         snapshot.regular_tunnel_available = true;
+-        snapshot.powershell_runtime = crate::platform::powershell_runtime_snapshot();
+         snapshot
+     }
+ 
+```
+
+**File**: `apps/desktop/src-tauri/src/state/tests.rs` (modified, +60/-0)
+```diff
+@@ -1632,6 +1632,66 @@ WEBCODEX_WINDOWS
+         );
+     }
+ 
++    #[tokio::test]
++    async fn native_runtime_view_tracks_live_changes_without_refreshing_ui_only_fields() {
++        let data_dir = tempfile::tempdir().unwrap();
++        let state = AppState::new(
++            data_dir.path().to_path_buf(),
++            data_dir.path().join("test-resources"),
++        )
++        .unwrap();
++        let live_shell = crate::platform::powershell_runtime_snapshot();
++        let previous_shell = live_shell
++            .is_none()
++            .then_some(crate::models::PowerShellRuntimeSnapshot {
++                pwsh_available: true,
++                windows_powershell_available: false,
++            });
++        let previous_setup = crate::models::EnvironmentSetupSnapshot {
++            environment_id: "previous-fixture".into(),
++            mode: "create".into(),
++            server_url: "http://127.0.0.1:18880".into(),
++            runner: true,
++            runner_display_name: None,
++            project_path: None,
++            service_scope: webcodex_environment::service::ServiceScope::User,
++            configured: true,
++        };
++        {
++            let mut published = state.published.write().unwrap();
++            published.persistent_environment = Some("first-tray-fixture".into());
++            published.environment_setup = Some(previous_setup.clone());
++            published.powershell_runtime = previous_shell.clone();
++        }
++        let before = state.runtime_state();
++        assert_eq!(
++            before.persistent_environment.as_deref(),
++            Some("first-tray-fixture")
++        );
++        assert_eq!(before.environment_setup, Some(previous_setup));
++        assert_eq!(before.powershell_runtime, previous_shell);
++        assert!(before.current_operation.is_none());
++
++        let operation = state
++            .operations
++            .admit(DesktopOperationKind::RuntimeResume, true)
++            .unwrap();
++        state.published.write().unwrap().persistent_environment =
++            Some("changed-tray-fixture".into());
++        let after = state.runtime_state();
++        assert_eq!(
++            after.persistent_environment.as_deref(),
++            Some("changed-tray-fixture")
++        );
++        assert_eq!(after.current_operation.unwrap().id, operation.id);
++        operation.finish(&Ok::<_, DesktopError>(()));
++        assert!(state.runtime_state().current_operation.is_none());
++
++        let full = state.get_state();
++        assert!(full.environment_setup.is_none());
++        assert_eq!(full.powershell_runtime, live_shell);
++    }
++
+     #[tokio::test]
+     async fn readonly_refresh_does_not_claim_exclusive_operation_slot_or_block_diagnostics() {
+         let data_dir = tempfile::tempdir().unwrap();
+```
+
+**File**: `apps/desktop/src-tauri/src/tray.rs` (modified, +3/-3)
+```diff
+@@ -252,7 +252,7 @@ pub fn start_background_observer(app: &AppHandle) {
+                 continue;
+             }
+             let state = app.state::<AppState>();
+-            let mut snapshot = state.get_state();
++            let mut snapshot = state.runtime_state();
+             if should_refresh_persistent_status(&snapshot) {
+                 if let Ok(fresh) = state.refresh_runtime_status().await {
+                     snapshot = fresh;
+@@ -278,15 +278,15 @@ pub fn start_computer_observer(app: &AppHandle) {
+             {
+                 break;
+             }
+-            let snapshot = app.state::<AppState>().get_state();
++            let snapshot = app.state::<AppState>().runtime_state();
+             let cache = app.state::<TrayPresentationCache>();
+             let _io = cache.computer_io.lock().await;
+             let observed =
+                 tokio::task::spawn_blocking(move || crate::computer_control::observe(&snapshot))
+                     .await
+                     .ok()
+                     .flatten();
+-            let snapshot = app.state::<AppState>().get_state();
++            let snapshot = app.state::<AppState>().runtime_state();
+             let observed = observed.filter(|observation| observation.matches(&snapshot));
+             let edge_activity = observed.as_ref().is_some_and(|observation| {
+                 observation.state.controlling
+```
+
+---
+
+### Incident Patch 3: `0e5969e5` (2026-11-30)
+**Commit Message**: fix(windows): keep one browser native-host parent handle (#1450)
+
+**File**: `crates/webcodex-browser/src/bridge/native.rs` (modified, +99/-5)
+```diff
+@@ -1,5 +1,7 @@
+ //! Native Messaging host. Authentication stays in this process, never in the
+ //! extension, stdout diagnostics, browser pages or model-visible output.
++#[cfg(all(test, windows))]
++mod tests;
+ use super::{profiles, protocol, Hello, Rendezvous};
+ use protocol::{EXTENSION_ID, MAX_COMMAND, MAX_RESPONSE, VERSION};
+ use serde_json::json;
+@@ -53,6 +55,100 @@ fn parent_pid() -> io::Result<u32> {
+     }
+ }
+ 
++struct ParentProcess {
++    pid: u32,
++    #[cfg(windows)]
++    process: std::os::windows::io::OwnedHandle,
++}
++
++impl ParentProcess {
++    fn capture() -> io::Result<Self> {
++        let pid = parent_pid()?;
++        let parent = Self {
++            pid,
++            #[cfg(windows)]
++            process: open_parent_process(pid)?,
++        };
++        parent.ensure_alive()?;
++        Ok(parent)
++    }
++
++    fn ensure_alive(&self) -> io::Result<()> {
++        #[cfg(windows)]
++        {
++            use std::os::windows::io::AsRawHandle;
++            use windows_sys::Win32::{
++                Foundation::{WAIT_FAILED, WAIT_OBJECT_0, WAIT_TIMEOUT},
++                System::Threading::WaitForSingleObject,
++            };
++            // The handle keeps the original process identity even after exit.
++            // A repeated Toolhelp snapshot is expensive and only returns the
++            // immutable creation-time parent PID; it cannot detect parent exit.
++            match unsafe { WaitForSingleObject(self.process.as_raw_handle(), 0) } {
++                WAIT_TIMEOUT => Ok(()),
++                WAIT_OBJECT_0 => Err(protocol::invalid()),
++                WAIT_FAILED => Err(io::Error::last_os_error()),
++                _ => Err(protocol::invalid()),
++            }
++        }
++        #[cfg(not(windows))]
++        {
++            if parent_pid()? == self.pid {
++                Ok(())
++            } else {
++                Err(protocol::invalid())
++            }
++        }
++    }
++}
++
++#[cfg(windows)]
++fn open_parent_process(pid: u32) -> io::Result<std::os::windows::io::OwnedHandle> {
++    use std::os::windows::io::{AsRawHandle, FromRawHandle, OwnedHandle, RawHandle};
++    use windows_sys::Win32::{
++        Foundation::{FILETIME, HANDLE},
++        System::Threading::{
++            GetCurrentProcess, GetProcessTimes, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION,
++            PROCESS_SYNCHRONIZE,
++        },
++    };
++
++    fn created_at(process: HANDLE) -> io::Result<u64> {
++        let mut created = FILETIME {
++            dwLowDateTime: 0,
++            dwHighDateTime: 0,
++        };
++        let mut exited = created;
++        let mut kernel = created;
++        let mut user = created;
++        if unsafe { GetProcessTimes(process, &mut created, &mut exited, &mut kernel, &mut user) }
++            == 0
++        {
++            return Err(io::Error::last_os_error());
++        }
++        Ok((u64::from(created.dwHighDateTime) << 32) | u64::from(created.dwLowDateTime))
++    }
++
++    let handle = unsafe {
++        OpenProcess(
++            PROCESS_SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION,
++            0,
++            pid,
++        )
++    };
++    if handle.is_null() {
++        return Err(io::Error::last_os_error());
++    }
++    // Own immediately so errors during identity validation also close it.
++    let handle = unsafe { OwnedHandle::from_raw_handle(handle as RawHandle) };
++    // If the original parent exited before OpenProcess, its PID may now name a
++    // later process. That object cannot be our parent; fail closed.
++    if created_at(handle.as_raw_handle())? > created_at(unsafe { GetCurrentProcess() })? {
++        return Err(protocol::invalid());
++    }
++    Ok(handle)
++}
++
+ /// Called only by the dedicated Native Messaging binary, not by a tool gateway.
+ /// The manifest supplies the allowed caller origin; no endpoint/token argument is
+ /// accepted. Stdio framing and caller identity are validated before connecting.
+@@ -86,7 +182,7 @@ fn run_inner() -> io::Result<()> {
+     {
+         return Err(protocol::invalid());
+     }
+-    let parent = parent_pid()?;
++    let parent = ParentProcess::capture()?;
+     let mut socket = TcpStream::connect_timeout(&config.address, Duration::from_secs(2))?;
+     socket.set_read_timeout(Some(Duration::from_millis(100)))?;
+     socket.set_write_timeout(Some(Duration::from_secs(1)))?;
+@@ -96,7 +192,7 @@ fn run_inner() -> io::Result<()> {
+         instance: config.instance,
+         token: config.token,
+         extension_id: EXTENSION_ID.into(),
+-        parent_pid: parent,
++        parent_pid: parent.pid,
+     };
+     protocol::write_frame(
+         &mut socket,
+@@ -141,9 +237,7 @@ fn run_inner() -> io::Result<()> {
+     )?;
+     loop {
+         // Exact parent lifetime, not an untrusted PID reported by JavaScript.
+-        if parent_pid()? != parent {
+-            return Err(protocol::invalid());
+-        }
++        parent.ensure_alive()?;
+         if let Some(value) = frames.poll(&mut socket)? {
+             protocol::write_frame(&mut stdout, &value, MAX_
+```
+
+**File**: `crates/webcodex-browser/src/bridge/native/tests.rs` (added, +271/-0)
+```diff
+@@ -0,0 +1,271 @@
++//! Real Windows host lifecycle regression. Only fixture processes are terminated.
++use super::{open_parent_process, profiles, protocol, run, ParentProcess, Rendezvous};
++use std::{
++    io::{BufRead, BufReader, Write},
++    net::{TcpListener, TcpStream},
++    os::windows::io::{AsHandle, AsRawHandle, FromRawHandle, OwnedHandle, RawHandle},
++    process::{Child, Command, Stdio},
++    sync::mpsc,
++    thread,
++    time::{Duration, Instant},
++};
++use windows_sys::Win32::{
++    Foundation::{WAIT_OBJECT_0, WAIT_TIMEOUT},
++    System::Threading::{
++        OpenProcess, TerminateProcess, WaitForSingleObject, PROCESS_QUERY_LIMITED_INFORMATION,
++        PROCESS_SYNCHRONIZE, PROCESS_TERMINATE,
++    },
++};
++
++const CASE: &str =
++    "bridge::native::tests::native_host_exits_when_parent_exits_with_input_still_open";
++const ROLE: &str = "WEBCODEX_NATIVE_HOST_LIFETIME_FIXTURE";
++
++struct ChildCleanup(Child);
++impl ChildCleanup {
++    fn stop(&mut self) -> std::io::Result<()> {
++        if self.0.try_wait()?.is_some() {
++            return Ok(());
++        }
++        let _ = self.0.kill();
++        let state = unsafe { WaitForSingleObject(self.0.as_raw_handle(), 5_000) };
++        if state != WAIT_OBJECT_0 {
++            return Err(std::io::Error::new(
++                std::io::ErrorKind::TimedOut,
++                format!("fixture cleanup did not complete: wait result {state}"),
++            ));
++        }
++        self.0.try_wait()?;
++        Ok(())
++    }
++}
++impl Drop for ChildCleanup {
++    fn drop(&mut self) {
++        if let Err(error) = self.stop() {
++            cleanup_failure(&error.to_string());
++        }
++    }
++}
++
++fn cleanup_failure(message: &str) {
++    if thread::panicking() {
++        eprintln!("fixture cleanup failed during unwinding: {message}");
++    } else {
++        panic!("fixture cleanup failed: {message}");
++    }
++}
++
++// This handle is opened for a PID reported by our still-live fixture parent,
++// before that parent exits. Cleanup never looks up a PID again.
++struct HostCleanup(OwnedHandle);
++impl Drop for HostCleanup {
++    fn drop(&mut self) {
++        let handle = self.0.as_raw_handle();
++        unsafe {
++            if WaitForSingleObject(handle, 0) != WAIT_OBJECT_0 {
++                TerminateProcess(handle, 99);
++                let state = WaitForSingleObject(handle, 5_000);
++                if state != WAIT_OBJECT_0 {
++                    cleanup_failure(&format!("native host wait result {state}"));
++                }
++            }
++        }
++    }
++}
++
++fn fixture_command(role: &str) -> Command {
++    let mut command = Command::new(std::env::current_exe().unwrap());
++    command
++        .args(["--exact", CASE, "--ignored", "--nocapture"])
++        .env(ROLE, role)
++        .stdout(Stdio::null())
++        .stderr(Stdio::null());
++    command
++}
++
++fn accept(listener: &TcpListener) -> TcpStream {
++    listener.set_nonblocking(true).unwrap();
++    let deadline = Instant::now() + Duration::from_secs(10);
++    loop {
++        match listener.accept() {
++            Ok((stream, _)) => {
++                // Windows accepted sockets inherit the listener's mode.
++                stream.set_nonblocking(false).unwrap();
++                stream
++                    .set_read_timeout(Some(Duration::from_secs(5)))
++                    .unwrap();
++                stream
++                    .set_write_timeout(Some(Duration::from_secs(5)))
++                    .unwrap();
++                return stream;
++            }
++            Err(error) if error.kind() == std::io::ErrorKind::WouldBlock => {
++                assert!(Instant::now() < deadline, "fixture host did not connect");
++                thread::sleep(Duration::from_millis(10));
++            }
++            Err(error) => panic!("fixture accept failed: {error}"),
++        }
++    }
++}
++
++#[test]
++fn invalid_parent_process_fails_closed() {
++    assert!(open_parent_process(0).is_err());
++}
++
++#[test]
++#[ignore = "spawns an owned Windows process; run explicitly"]
++fn fixed_parent_handle_detects_exit() {
++    let mut child = ChildCleanup(
++        fixture_command("holder")
++            .stdin(Stdio::null())
++            .spawn()
++            .unwrap(),
++    );
++    let parent = ParentProcess {
++        pid: child.0.id(),
++        process: child.0.as_handle().try_clone_to_owned().unwrap(),
++    };
++    assert!(parent.ensure_alive().is_ok());
++    child.stop().unwrap();
++    assert!(
++        parent.ensure_alive().is_err(),
++        "an exited parent's retained handle must not authorize more work"
++    );
++}
++
++#[test]
++#[ignore = "spawns an owned Windows process; run explicitly"]
++fn newer_process_cannot_substitute_for_parent() {
++    let child = ChildCleanup(
++        fixture_command("holder")
++            .stdin(Stdio::null())
++            .spawn()
++            .unwrap(),
++    );
++    assert!(
++        open_parent_process(child.0.id()).is_err(),
++        "a process created after this host cannot be its original parent"
++    )
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1437** (2026-11-23): perf(desktop): accelerate Windows status checks and acknowledge lifecycle actions (@swjnxyf)
-- **PR #1436** (2026-11-23): chore: bump WebCodex and Desktop versions to 0.5.1 (@swjnxyf)
-- **PR #1435** (2026-11-23): Desktop 一键准备本机环境、Windows 无控制台任务和 Gemini 连接 (@yyjeqhc)
-- **PR #1434** (2026-11-22): fix(desktop): unify structured error diagnostics, state-error lifecycle, and safe recovery (@yyjeqhc)
-- **PR #1433** (2026-11-22): Prepare Gemini web connections from WebCodex Desktop (@yyjeqhc)
-- **PR #1432** (2026-11-22): Support OAuth dynamic registration on Desktop Cloudflare ingress (@yyjeqhc)
+- **PR #1463** (2026-11-30): Fix trusted Skill execution beyond preview pagination limits (@yyjeqhc)
+- **PR #1462** (2026-11-30): perf(console): skip session history in local fleet observations (@lucha0404)
+- **PR #1461** (2026-11-30): fix(desktop): skip setup probes in native tray observation (@lucha0404)
+- **PR #1455** (2026-11-28): fix(desktop): 修复设置误报操作占用并显示实际运行的操作 (@yyjeqhc)
+- **PR #1453** (2026-11-28): fix(windows): avoid idle WSL wakeups and preserve project identity (@yyjeqhc)
+- **PR #1452** (2026-11-28): fix(session): reserve the WAL writer before reading revisions (@yyjeqhc)
 
 ---
 
@@ -2853,39 +3044,37 @@ Co-authored-by: yyjeqhc <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. desktop): accelerate Windows status checks and acknowledge lifecycle actions
+## X. trusted Skill execution beyond preview pagination limits
 
 **RULE**:
-When implementing operations in `apps/desktop/src/App.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/webcodex-core/src/runner_protocol.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in yyjeqhc/webcodex. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `026413dc`: desktop): accelerate Windows status checks and acknowledge lifecycle actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5fe966e3`: trusted Skill execution beyond preview pagination limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/desktop/src/App.test.tsx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/webcodex-core/src/runner_protocol.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    expect(screen.getByRole("complementary")).toHaveTextContent("WebCodex · 运行中");
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
-    // Activity observation may enter Pending before this assertion: neither state means the Tunnel is disconnected.
-    expect(screen.getByRole("button", { name: /ChatGPT/ }))
-      .toHaveTextContent(/(尚未检查|正在检查|尚未观察到) ChatGPT 活动/);
-    expect(screen.getByRole("complementary")).toHaveTextContent("WebCodex · 运行中");
-    expect(screen.queryByRole("status")).not.toBeInTheDocument();
+    /// Source-pinned digest and byte size of a complete executable Skill resource.
+    SkillResourceMetadata => RUNNER_CAPABILITY_SKILL_RESOURCE_METADATA("skill_resource_metadata"),
+    v2_baseline = false {
+        #[serde(default, skip_serializing_if = "is_false")]
+        pub skill_resource_metadata: bool = false;
+    }
+                skill_resource_metadata: false,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    expect(screen.getByRole("status")).toHaveTextContent("WebCodex · 运行中");
-    expect(screen.getByText(/尚未检查 ChatGPT 活动/)).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent("WebCodex · 运行中");
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `026413dc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5fe966e3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

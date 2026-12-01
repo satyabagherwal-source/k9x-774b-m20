@@ -14838,3 +14838,7 @@
 | `CYCLE-20261201-77WK` | `2026-12-01T01:13:48.740Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | Yes (`d600c360...`) |
 | `CYCLE-20261201-7IGH` | `2026-12-01T01:14:02.417Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11478` | Yes (`1fd3f471...`) |
 | `CYCLE-20261201-JBBL` | `2026-12-01T01:23:13.041Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`e3643760...`) |
+| `CYCLE-20261201-V3HL` | `2026-12-01T01:32:22.761Z` | `nvidia/Qwen3.8-Flash-Next-FP4-Local` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-nvidia-qwen3.8-flash-next-fp4-local-learnings.md` | Yes (`0dff36f8...`) |
+| `CYCLE-20261201-V56R` | `2026-12-01T01:32:24.963Z` | `yyjeqhc/webcodex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11479` | Yes (`c589e84a...`) |
+| `CYCLE-20261201-VCHH` | `2026-12-01T01:32:34.421Z` | `karmada-io/karmada` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11480` | Yes (`f2427888...`) |
+| `CYCLE-20261201-VGCI` | `2026-12-01T01:32:39.426Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11481` | Yes (`548a1fe9...`) |

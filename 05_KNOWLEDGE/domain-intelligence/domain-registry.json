@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T01:23:27.139Z",
+  "last_updated": "2026-12-01T01:32:47.549Z",
   "total_records": 3046,
   "domains": {
     "A": {
@@ -16125,8 +16125,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "bf9e25635400b4521bc51dc857280bbae2255246bdb1ede6f58406b9345756a4",
-      "created_at": "2026-12-01T00:54:08.657Z"
+      "content_hash": "3b3556ab29afe6bbbc0a52a9fdca8f6b01ae12e8b80fc1fd74923a3ac04b7d1d",
+      "created_at": "2026-12-01T01:32:39.912Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -20590,8 +20590,8 @@
       "title": "Research & Knowledge Intelligence: nvidia/Qwen3.8-Flash-Next-FP4-Local Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-research-knowledge-intelligence-nvidia-qw.md",
       "repository": "nvidia/Qwen3.8-Flash-Next-FP4-Local",
-      "content_hash": "e327fc4a1c925bdc4c9b23b28f2b17c9c2bd01491e0e55b11712031cfa5252ac",
-      "created_at": "2026-11-23T23:48:41.082Z"
+      "content_hash": "16d5b9b0af6c6f2d31ccfe971d900bfec455b07892aa8b56f0891c643c53cb54",
+      "created_at": "2026-12-01T01:32:23.019Z"
     },
     "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-microsoft-react-native-windows-core-invarian",
@@ -20650,8 +20650,8 @@
       "title": "Research & Knowledge Intelligence: hf-nvidia-qwen3.8-flash-next-fp4-local-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-nvidia-qwen3-8-flash-next-fp4-local-learnings-research-knowledge-intelligence.md",
       "repository": "hf-nvidia-qwen3.8-flash-next-fp4-local-learnings",
-      "content_hash": "296bcac2f9c5d274a5a36d6baf406dee3037765ad60d3910efe559989bda7008",
-      "created_at": "2026-11-23T23:48:57.181Z"
+      "content_hash": "95eb0b2ce264a3d6ad25f4435f3c041f4b02f50d4586307364a31a14556d5250",
+      "created_at": "2026-12-01T01:32:44.659Z"
     },
     "DOM-H-E5AA5217": {
       "record_id": "DOM-H-E5AA5217",
@@ -41862,8 +41862,8 @@
       "title": "Technical Construction Intelligence: karmada-io/karmada Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karmada-io-karmada-technical-construction-intelligence-karmada-io-karmada-core-i.md",
       "repository": "karmada-io/karmada",
-      "content_hash": "5214c5c826d61b722cdcbb01e00e2e73698c8ab19fb33d3d78be2574c2ca731a",
-      "created_at": "2026-11-26T12:59:31.354Z"
+      "content_hash": "cf8765799537abc5bd6cce878116414b35b23d80a0c5d573842d060db40f0d69",
+      "created_at": "2026-12-01T01:32:34.917Z"
     },
     "domain_intelligence-technical-construction-intelligence-karmada-io-karmada-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karmada-io-karmada-learnings-core-invariants",
@@ -41871,8 +41871,8 @@
       "title": "Technical Construction Intelligence: karmada-io-karmada-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-karmada-io-karmada-learnings-technical-construction-intelligence-karmada-io-karm.md",
       "repository": "karmada-io-karmada-learnings",
-      "content_hash": "03563b06c7ced3037469d0f2ad8a1ffd4b9c7278be5d3f2bb68469cfee1e8ecf",
-      "created_at": "2026-11-26T12:59:40.751Z"
+      "content_hash": "c3f3d41c5a7c3352bf8fbe67e323d1ff4073ad051db70a14670394b86103c69d",
+      "created_at": "2026-12-01T01:32:47.549Z"
     },
     "DOM-D-E322F459": {
       "record_id": "DOM-D-E322F459",
@@ -42146,8 +42146,8 @@
       "title": "Architecture Intelligence: yyjeqhc/webcodex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-architecture-intelligence-yyjeqhc-webcodex-core-invariants.md",
       "repository": "yyjeqhc/webcodex",
-      "content_hash": "6a4adf0a2b51241327898f00cab3241ab699bd41e681ddf4a2b77760deeed62e",
-      "created_at": "2026-11-24T01:56:00.025Z"
+      "content_hash": "d0650ebb6994a0a5f3b12b231ad51996b2c915cff16f7cdc7a010d92ee604c02",
+      "created_at": "2026-12-01T01:32:25.458Z"
     },
     "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yyjeqhc-webcodex-learnings-core-invariants",
@@ -42155,8 +42155,8 @@
       "title": "Architecture Intelligence: yyjeqhc-webcodex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-yyjeqhc-webcodex-learnings-architecture-intelligence-yyjeqhc-webcodex-learnings-.md",
       "repository": "yyjeqhc-webcodex-learnings",
-      "content_hash": "291e8d72e772e749e66172c6e71086b8a4dca5edf2435be9d38744d53e3f00b1",
-      "created_at": "2026-11-24T01:56:06.451Z"
+      "content_hash": "ea6abac7cc3c29506053b1423a1a98f34315cc08a92059e9175ad56b57f784d9",
+      "created_at": "2026-12-01T01:32:43.763Z"
     },
     "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-folkbench-folkbench-core-invariants",
