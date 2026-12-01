@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T21:05:38.460Z",
+    "lastChecked": "2026-12-01T21:43:00.919Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T21:05:38.460Z"
+    "lastVerified": "2026-12-01T21:43:00.919Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T21:34:16.667Z",
-    "lastVerified": "2026-12-01T21:34:16.667Z",
+    "lastChecked": "2026-12-01T21:43:00.927Z",
+    "lastVerified": "2026-12-01T21:43:00.927Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -779,9 +779,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-12-01T17:10:43.410Z",
+    "lastChecked": "2026-12-01T21:42:55.824Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-12-01T17:10:43.410Z"
+    "lastVerified": "2026-12-01T21:42:55.824Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -4045,5 +4045,60 @@
     "lastChecked": "2026-12-01T21:34:14.136Z",
     "revisionIdentifier": "5504db91",
     "lastVerified": "2026-12-01T21:34:14.136Z"
+  },
+  "actix-actix-web": {
+    "name": "actix/actix-web",
+    "officialUrl": "https://github.com/actix/actix-web",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T21:42:50.911Z",
+    "lastVerified": "2026-12-01T21:42:50.911Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "a01efe093efd0b07c20d70083039a6e73f106523796bc6c7f4dcbf90bb56eb90",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openai-gpt-oss-120b": {
+    "name": "openai/gpt-oss-120b",
+    "officialUrl": "https://huggingface.co/openai/gpt-oss-120b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T21:42:48.875Z",
+    "lastVerified": "2026-12-01T21:42:48.875Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "ee6c686c513aec3c5cd35cf43f674c795983e4033afb38c2224c685bd418fc52",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ivpusic-react-native-image-crop-picker": {
+    "name": "react-native-image-crop-picker",
+    "officialUrl": "https://github.com/ivpusic/react-native-image-crop-picker",
+    "lastChecked": "2026-12-01T21:42:51.171Z",
+    "revisionIdentifier": "a18a50d4",
+    "lastVerified": "2026-12-01T21:42:51.171Z"
+  },
+  "vinceanalytics-vince": {
+    "name": "vince",
+    "officialUrl": "https://github.com/vinceanalytics/vince",
+    "lastChecked": "2026-12-01T21:42:53.624Z",
+    "revisionIdentifier": "fc06f7a2",
+    "lastVerified": "2026-12-01T21:42:53.624Z"
+  },
+  "skyzh-mini-lsm": {
+    "name": "mini-lsm",
+    "officialUrl": "https://github.com/skyzh/mini-lsm",
+    "lastChecked": "2026-12-01T21:42:58.409Z",
+    "revisionIdentifier": "4c10ba4b",
+    "lastVerified": "2026-12-01T21:42:58.409Z"
   }
 }

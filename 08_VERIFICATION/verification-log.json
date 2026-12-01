@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-QABY",
-    "timestamp": "2026-11-30T10:04:51.022Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "9c608eb30491f99a4a17d7882d7f895f5bd3d9a7e209fc588aa2cecc515ead24",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-B8RQ",
-    "timestamp": "2026-11-30T10:21:08.774Z",
-    "repository": "tailscale/tailscale",
-    "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "5687858735615cb87469ad2ef4e560c9987f574335f258ef9e2f975f639db063",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-G719",
     "timestamp": "2026-11-30T10:24:59.805Z",
     "repository": "amazon/chronos-2",
@@ -7492,6 +7462,36 @@
     "contentHash": "8df863367b6c38961c5aa489d7a236834e71cc846516c3749e63f3fd974990e9",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-3QS8",
+    "timestamp": "2026-12-01T21:42:49.688Z",
+    "repository": "openai/gpt-oss-120b",
+    "learningId": "learn-huggingface-openai-gpt-oss-120b",
+    "contentHash": "ee6c686c513aec3c5cd35cf43f674c795983e4033afb38c2224c685bd418fc52",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-3SPJ",
+    "timestamp": "2026-12-01T21:42:52.183Z",
+    "repository": "actix/actix-web",
+    "learningId": "learn-github-actix-actix-web",
+    "contentHash": "a01efe093efd0b07c20d70083039a6e73f106523796bc6c7f4dcbf90bb56eb90",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T21:34:19.919Z",
+  "last_updated": "2026-12-01T21:43:04.284Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28673,
+  "total_items": 28676,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114945,10 +114945,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "repository": "actix/actix-web",
-      "source_version": "4ef39d1f",
-      "content_hash": "c67de700de2f3b709bac1d9a4e1661bd0f7268b94ca2c2be6321d775b04319f7",
+      "source_version": "187946d7",
+      "content_hash": "0e4c150570a39728e075060392d80019c5639dd11e330977dd16fe0ff90f0fc7",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T12:07:17.805Z"
+      "persisted_at": "2026-12-01T21:42:52.676Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web",
@@ -114957,10 +114957,10 @@
       "relative_path": "08_VERIFICATION/actix-actix-web-verification-protocol-empirical-defect-shield-for-actix-actix-we.md",
       "title": "Verification Protocol: Empirical Defect Shield for actix/actix-web",
       "repository": "actix/actix-web",
-      "source_version": "4ef39d1f",
-      "content_hash": "351829ae34f57a238215d154328c90710cee440237a93d2c4155ba5b518bd0be",
+      "source_version": "187946d7",
+      "content_hash": "b2a6f63462cb403d5c1dde1a358a52dfa348d3b9aedf3b6023f237da4a546f85",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:07:18.042Z"
+      "persisted_at": "2026-12-01T21:42:52.899Z"
     },
     "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523": {
       "item_id": "candidate_directive-update-yt-music-now-a-native-swiftui-app-2523",
@@ -115042,9 +115042,9 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "8932f72eea1148c9f846ef6446c792607e3aa92df8a59441cae5117aa82e573e",
+      "content_hash": "91bd9d19004c664fe47c4802dd067a72c6f212149a1e54f8283ddb0803f1c21b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T12:07:26.952Z"
+      "persisted_at": "2026-12-01T21:43:01.911Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-actix-actix-web-learnings",
@@ -115054,9 +115054,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for actix-actix-web-learnings",
       "repository": "actix-actix-web-learnings",
       "source_version": "HEAD",
-      "content_hash": "bdcb364e06bc0da1a5f55f77d83daa27362844e1ed3482b7c31c1307295a6cac",
+      "content_hash": "8d3c7104056e04f185eab1af389465e646cea17b14568f102c94591dd28d809f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T12:07:27.190Z"
+      "persisted_at": "2026-12-01T21:43:02.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -223948,7 +223948,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "532908036ea0a39b0f2373a784431b61ebe88df22d6faa3677fb4f54f6c5fb31",
+      "content_hash": "ee6c686c513aec3c5cd35cf43f674c795983e4033afb38c2224c685bd418fc52",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md",
       "promoted_rules": [],
@@ -223957,7 +223957,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:44:47.724Z",
+      "verified_at": "2026-12-01T21:42:49.344Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223974,9 +223974,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "repository": "openai/gpt-oss-120b",
       "source_version": "hf-openai-gpt-oss-120b",
-      "content_hash": "11f236ae587e3de362ae29683dc37f1f50a0f38beeac3069a75bed8bcaa37dae",
+      "content_hash": "93697aa9bed92d62e2c5c4ea368f00b8afc1a707ae1b655870f9a339e677c330",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:44:48.425Z"
+      "persisted_at": "2026-12-01T21:42:49.952Z"
     },
     "learn-github-nats-io-nats-server": {
       "learning_id": "learn-github-nats-io-nats-server",
@@ -224141,9 +224141,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-120b-learnings",
       "source_version": "HEAD",
-      "content_hash": "b24470f52ad1cc798533476f33a6f3a2f629b257bf432d729dcba33c0b2f5d8f",
+      "content_hash": "6ad5a8ecd78802c74fa63dbf3fc844412dd83aca63a1a28c8863ffb2d4c1f3eb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:45:00.007Z"
+      "persisted_at": "2026-12-01T21:43:02.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -241701,9 +241701,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0fbfd3023e7d913f17caee732f026c81d9412d5d042c360ea2705625041c29d",
+      "content_hash": "e0addfb533918da49aaf50c4900d26dd822f082e6ec2b6ecaefd55ae70567c75",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T16:29:50.562Z"
+      "persisted_at": "2026-12-01T21:43:04.284Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -254994,8 +254994,8 @@
       "slug": "actix-actix-web",
       "platform": "github",
       "source_url": "https://github.com/actix/actix-web",
-      "source_version": "4ef39d1f",
-      "content_hash": "e48d62559295c9855f277ea2ac6092e2ca4367d6f0633bf59a0e4af22f5c7a36",
+      "source_version": "187946d7",
+      "content_hash": "a01efe093efd0b07c20d70083039a6e73f106523796bc6c7f4dcbf90bb56eb90",
       "dossier_path": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/actix-actix-web-learnings.md",
       "promoted_rules": [
@@ -255038,6 +255038,11 @@
           "number": 11362,
           "title": "deduplicate allowed methods across overlapping routes",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11642,
+          "title": "don't panic on unknown %{..}a keys in Logger format",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255045,7 +255050,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:07:16.778Z",
+      "verified_at": "2026-12-01T21:42:51.873Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -395736,6 +395741,44 @@
       "content_hash": "687f11b326b008b8ed07c675b42568fb3a252844f2068fef2ae85a8eb933376b",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T21:24:43.488Z"
+    },
+    "rule-11642": {
+      "learning_id": "rule-11642",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11642,
+      "title": "don't panic on unknown %{..}a keys in Logger format",
+      "source_url": "https://github.com/actix/actix-web",
+      "source_version": "187946d7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T21:42:51.873Z"
+    },
+    "candidate_directive-don-t-panic-on-unknown-a-keys-in-logger-format": {
+      "item_id": "candidate_directive-don-t-panic-on-unknown-a-keys-in-logger-format",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-3SWY-don-t-panic-on-unknown-a-keys-in-logger-format.md",
+      "title": "don't panic on unknown %{..}a keys in Logger format",
+      "repository": "actix/actix-web",
+      "source_version": "187946d7",
+      "content_hash": "6139245f1288b750a6273efd10354fa9b62238fed1b4cb759aa6e148d9023c42",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T21:42:52.451Z"
+    },
+    "candidate_directive-web-don-t-panic-on-unknown-a-keys-in-logger-format": {
+      "item_id": "candidate_directive-web-don-t-panic-on-unknown-a-keys-in-logger-format",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4000-web-don-t-panic-on-unknown-a-keys-in-logger-format.md",
+      "title": "web): don't panic on unknown %{..}a keys in Logger format",
+      "repository": "actix-actix-web-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1beac7fa28a35145538b5249b84bed5bd27816097762d17a45a08662db4dfd53",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T21:43:01.633Z"
     }
   },
   "ai-builder-brain": {

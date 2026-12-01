@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T21:34:19.679Z",
+  "last_updated": "2026-12-01T21:43:04.284Z",
   "total_records": 3108,
   "domains": {
     "A": {
@@ -10624,8 +10624,8 @@
       "title": "Technical Construction Intelligence: actix/actix-web Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-technical-construction-intelligence-actix-actix-web-core-invaria.md",
       "repository": "actix/actix-web",
-      "content_hash": "c67de700de2f3b709bac1d9a4e1661bd0f7268b94ca2c2be6321d775b04319f7",
-      "created_at": "2026-11-30T12:07:17.805Z"
+      "content_hash": "0e4c150570a39728e075060392d80019c5639dd11e330977dd16fe0ff90f0fc7",
+      "created_at": "2026-12-01T21:42:52.676Z"
     },
     "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dkhamsing-open-source-ios-apps-core-invariants",
@@ -10693,8 +10693,8 @@
       "title": "Technical Construction Intelligence: actix-actix-web-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-actix-actix-web-learnings-technical-construction-intelligence-actix-actix-web-le.md",
       "repository": "actix-actix-web-learnings",
-      "content_hash": "8932f72eea1148c9f846ef6446c792607e3aa92df8a59441cae5117aa82e573e",
-      "created_at": "2026-11-30T12:07:26.952Z"
+      "content_hash": "91bd9d19004c664fe47c4802dd067a72c6f212149a1e54f8283ddb0803f1c21b",
+      "created_at": "2026-12-01T21:43:01.911Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-core-i",
@@ -13513,8 +13513,8 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-120b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-research-knowledge-intelligence-openai-gpt-oss-120b-core-.md",
       "repository": "openai/gpt-oss-120b",
-      "content_hash": "11f236ae587e3de362ae29683dc37f1f50a0f38beeac3069a75bed8bcaa37dae",
-      "created_at": "2026-11-30T12:44:48.425Z"
+      "content_hash": "93697aa9bed92d62e2c5c4ea368f00b8afc1a707ae1b655870f9a339e677c330",
+      "created_at": "2026-12-01T21:42:49.952Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-core-invariants",
@@ -13624,8 +13624,8 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-120b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openai-gpt-oss-120b-learnings-research-knowledge-intelligence-hf-openai-gpt-o.md",
       "repository": "hf-openai-gpt-oss-120b-learnings",
-      "content_hash": "b24470f52ad1cc798533476f33a6f3a2f629b257bf432d729dcba33c0b2f5d8f",
-      "created_at": "2026-11-30T12:45:00.007Z"
+      "content_hash": "6ad5a8ecd78802c74fa63dbf3fc844412dd83aca63a1a28c8863ffb2d4c1f3eb",
+      "created_at": "2026-12-01T21:43:02.683Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-server-learnings-core-invariant",
@@ -18758,8 +18758,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "e0fbfd3023e7d913f17caee732f026c81d9412d5d042c360ea2705625041c29d",
-      "created_at": "2026-12-01T16:29:50.562Z"
+      "content_hash": "e0addfb533918da49aaf50c4900d26dd822f082e6ec2b6ecaefd55ae70567c75",
+      "created_at": "2026-12-01T21:43:04.284Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",

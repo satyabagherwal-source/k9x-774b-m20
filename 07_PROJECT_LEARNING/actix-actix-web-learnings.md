@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source**: github ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
-> **Source Version**: `4ef39d1f`  
+> **Source Version**: `187946d7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T12:07:15.611Z  
+> **Timestamp**: 2026-12-01T21:42:50.915Z  
 > **Learning ID**: `learn-github-actix-actix-web`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/actix-actix-web-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/actix/actix-web](https://github.com/actix/actix-web))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T12:07:15.491Z  
+> **Harvest Timestamp**: 2026-12-01T21:42:50.911Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Actix Web is a powerful, pragmatic, and extremely fast web framework for Rust.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 25010 stars
+- **Stars / Engagement**: 25019 stars
 
 ---
 
@@ -1391,13 +1391,15 @@ impl Files {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4483** (2026-12-01): **refactor: replace trivial impls with impl-more macros**
+  *Symptoms*: ## PR Type  Refactor  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Replace 49 handwritten trait implementations with `impl-more` macros across `actix-web`, `actix-http`, `actix-files`, and `awc`. The replacements preserve existing trait bounds, formatting behavior, and feature gates.  All 847 library tests passed across the four crates, with one ignored. Formatting and the `actix-http` check without default features passed. Workspace Clippy passed with one warning in `content_disposition.rs`.  Change produced by: gpt-6.2-astra, Codex
+  **Post-Mortem & Fix Analysis**:
+  > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/1120af0adc76bc6ceaad22a521179c85f21c59ff">1120af0</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/replace-trivial-impls">t3/replace-trivial-i...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/733b2a0cf823193361aa29b305c2f6e2529bbc96">733b2a0</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 10 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:main">main</span> <a id="cc-sha-link" href="/actix/actix-web/commit/1120af0adc76bc6ceaad22a521179c85f21c59ff">1120af0</a></th> <th scope="col"><span id="cc-branch-
+
 - **Issue #4482** (2026-11-29): **feat(files): show serving settings in FilesService debug output**
   *Symptoms*: ## PR Type  Feature  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Stacked on #4478. Formatting `FilesService` with `Debug` previously printed only the type name. The output now includes the serving directories, index, redirect settings, file flags, symlink and hidden-file policies, compression setting, and read threshold.  The regression test checks that a configured index filename and disabled symlink following appear in the output. It failed on the parent commit. `cargo test -p actix-files --all-features` and `cargo +nightly fmt -p actix-files -- --check` passed.
   **Post-Mortem & Fix Analysis**:
   > <!-- code-coverage-overview --> ### Code coverage overview  <b>Languages:</b> Rust <h4>Rust / code-coverage/cargo-llvm-cov</h4>  <table> <tr> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28396c6adf04885">4c4a0a0</a></th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:files-service-debug">files-service-debug</span> <a id="cc-sha-link" href="/actix/actix-web/commit/21e30ba3daac356183bcb0b3ef7b966defceada9">21e30ba</a></th> <th scope="col">+/-</th> </tr> <tr> <td>88%</td> <td>88%</td> <td>0%</td> </tr> </table>  <details> <summary>View coverage of the 4 most impacted files.</summary>  <table> <tr> <th scope="col">File</th> <th scope="col"><span id="cc-branch-badge" title="actix/actix-web:t3/files-follow-symlinks">t3/files-follow-syml...</span> <a id="cc-sha-link" href="/actix/actix-web/commit/4c4a0a0e4aaf6ec165d33956f28
-
-- **Issue #4479** (2026-11-29): **fix(files): enforce hidden-file policy on all platforms**
-  *Symptoms*: ## PR Type  Bug Fix  ## PR Checklist  - [x] Tests for the changes have been added / updated. - [x] Documentation comments have been added / updated. - [x] A changelog entry has been made for the appropriate packages. - [x] (Team) Label with affected crates and semver status.  ## Overview  Apply the hidden-file policy to resolved file paths on all platforms. Symlinks to hidden targets now return 404 when hidden files are disabled, including targets outside the serving root. Calling `.use_hidden_files()` allows those files.  Add a Unix regression test for a symlink to an outside-root hidden file. Update the `open_named_file` and `canonicalize_path` documentation to describe the platform-neutral behavior.  Change produced by: gpt-6.2-astra, Codex
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1414,294 +1416,83 @@ impl Files {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f6f18f4f` (2026-11-29)
-**Commit Message**: fix(web): deduplicate allowed methods across overlapping routes (#4477)
-
-* fix(web): deduplicate allowed methods across overlapping routes
-
-- Keep one registered method per request when guards overlap
-- Add regression coverage for the Allow header
-
-* docs(web): note Allow header deduplication
+### Incident Patch 1: `1120af0a` (2026-12-01)
+**Commit Message**: fix(web): don't panic on unknown %{..}a keys in Logger format (#4473)
 
 **File**: `actix-web/CHANGES.md` (modified, +1/-0)
 ```diff
-@@ -10,6 +10,7 @@
- - Make `HttpResponse::del_cookie()` available with either cookie feature.
+@@ -11,6 +11,7 @@
  - Enable signed and private cookies for cookie (v0.18) when both `cookies-0_18` and `secure-cookies` are enabled.
  - Fix `guard::Acceptable` matching media ranges that the `Accept` header marks as not acceptable (`q=0`); the most specific matching media range now decides the outcome.
-+- List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
+ - List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
++- Fix `middleware::Logger` panicking on construction when the format string contains a `%{..}a` sequence other than `%{r}a`; such sequences are now logged as literal text.
  
  ## 4.20.0
  
 ```
 
-**File**: `actix-web/src/app.rs` (modified, +21/-0)
+**File**: `actix-web/src/middleware/logger.rs` (modified, +30/-7)
 ```diff
-@@ -487,6 +487,27 @@ mod tests {
-         web, HttpRequest, HttpResponse,
-     };
+@@ -515,13 +515,9 @@ impl Format {
  
-+    #[tokio::test(flavor = "local")]
-+    async fn test_overlapping_routes_list_allowed_method_once() {
-+        let srv = init_service(
-+            App::new()
-+                .route("/test", web::get().to(HttpResponse::Ok))
-+                .route("/{id}", web::get().to(HttpResponse::Created)),
-+        )
-+        .await;
-+
-+        let req = TestRequest::with_uri("/test").to_request();
-+        let resp = call_service(&srv, req).await;
-+        assert_eq!(resp.status(), StatusCode::OK);
-+
-+        let req = TestRequest::with_uri("/test")
-+            .method(Method::OPTIONS)
-+            .to_request();
-+        let resp = call_service(&srv, req).await;
-+        assert_eq!(resp.status(), StatusCode::METHOD_NOT_ALLOWED);
-+        assert_eq!(resp.headers().get(header::ALLOW).unwrap(), "GET");
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn test_default_resource() {
-         let srv =
-```
-
-**File**: `actix-web/src/guard/mod.rs` (modified, +3/-6)
-```diff
-@@ -399,14 +399,11 @@ pub(crate) struct MethodGuard(HttpMethod);
- 
- impl Guard for MethodGuard {
-     fn check(&self, ctx: &GuardContext<'_>) -> bool {
--        let registered = ctx.req_data_mut().remove::<RegisteredMethods>();
-+        let mut extensions = ctx.req_data_mut();
-+        let methods = extensions.get_or_insert_with(|| RegisteredMethods(Vec::new()));
- 
--        if let Some(mut methods) = registered {
-+        if !methods.0.contains(&self.0) {
-             methods.0.push(self.0.clone());
--            ctx.req_data_mut().insert(methods);
--        } else {
--            ctx.req_data_mut()
--                .insert(RegisteredMethods(vec![self.0.clone()]));
-         }
- 
-         ctx.head().method == self.0
-```
-
----
-
-### Incident Patch 2: `4ef39d1f` (2026-11-29)
-**Commit Message**: feat(files): show serving settings in FilesService debug output (#4482)
-
-* feat(files): show serving settings in FilesService debug output
-
-* refactor(files): destructure all fields in FilesService debug output
-
-**File**: `actix-files/CHANGES.md` (modified, +1/-0)
-```diff
-@@ -4,6 +4,7 @@
- 
- - Return 404 on all platforms for symlinks that resolve to hidden files or directories unless `Files::use_hidden_files()` is enabled.
- - Add `Files::follow_symlinks(false)` to disable serving files through symbolic links.
-+- Include file-serving settings in the `Debug` output of `FilesService`.
- 
- ## 0.7.5
- 
-```
-
-**File**: `actix-files/src/files.rs` (modified, +15/-0)
-```diff
-@@ -599,6 +599,21 @@ mod tests {
- 
-     use super::*;
- 
-+    #[tokio::test(flavor = "local")]
-+    async fn service_debug_shows_configuration() {
-+        let service = Files::new("/", "./tests")
-+            .index_file("home.html")
-+            .follow_symlinks(false)
-+            .new_service(())
-+            .await
-+            .unwrap();
-+
-+        let debug = format!("{service:?}");
-+        assert!(debug.starts_with("FilesService {"));
-+        assert!(debug.contains(r#"index: Some("home.html")"#));
-+        assert!(debug.contains("follow_symlinks: false"));
-+    }
-+
-     #[tokio::test(flavor = "local")]
-     async fn custom_files_listing_renderer() {
-         let srv = test::init_service(
-```
-
-**File**: `actix-files/src/service.rs` (modified, +31/-1)
-```diff
-@@ -27,7 +27,37 @@ impl_more::impl_deref!(FilesService => FilesServiceInner);
- 
- impl fmt::Debug for FilesService {
-     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
--        f.write_str("FilesService")
-+        let Self(inner) = self;
-+        let FilesServiceInner {
-+            directories,
-+            index,
-+            show_index,
-+            redirect_to_slash,
-+            default: _,
-+            renderer: _,
-+            mime_override: _,
-+            path_filter: _,
-+            file_flags,
-+            guards: _,
-+            follow_symlinks,
-+            hidden_files,
-+            try_compressed,
-+            size_threshold,
-+            with_permanent_redirect,
-+        } = inner.as_ref();
-+
-+        f.debug_struct("FilesService")
-+            .field("directories", directories)
-+            .field("index", index)
-+            .field("show_index", show_index)
-+            .field("redirect_to_slash", redirect_to_slash)
-+            .field("with_permanent_redirect", with_permanent_redirect)
-+            .field("file_flags", file_flags)
-+            .field("follow_symlinks", follow_symlinks)
-+            .field("hidden_files", hidden_files)
-+            .field("try_compressed", try_compressed)
-+            .field("size_threshold", size_threshold)
-+            .finish_non_exhaustive()
-     }
- }
- 
-```
-
----
-
-### Incident Patch 3: `4c4a0a0e` (2026-11-29)
-**Commit Message**: fix(files): enforce hidden-file policy on all platforms (#4479)
-
-* fix(files): enforce hidden-file policy on all platforms
-
-- Check resolved paths for hidden components on every platform
-- Add coverage for symlinks to hidden targets outside the root
-
-* docs(files): note hidden symlink target handling
-
-**File**: `actix-files/CHANGES.md` (modified, +2/-0)
-```diff
-@@ -2,6 +2,8 @@
- 
- ## Unreleased
- 
-+- Return 404 on all platforms for symlinks that resolve to hidden files or directories unless `Files::use_hidden_files()` is enabled.
-+
- ## 0.7.5
- 
- - Reject malformed byte positions in `Range` headers.
-```
-
-**File**: `actix-files/src/lib.rs` (modified, +25/-0)
-```diff
-@@ -1656,6 +1656,31 @@ mod tests {
-         );
+             if let Some(key) = cap.get(2) {
+                 results.push(match cap.get(3).unwrap().as_str() {
+-                    "a" => {
+-                        if key.as_str() == "r" {
+-                            FormatText::RealIpRemoteAddr
+-                        } else {
+-                            unreachable!("regex and code mismatch")
+-                        }
+-                    }
++                    "a" if key.as_str() == "r" => FormatText::RealIpRemoteAddr,
++                    // only `%{r}a` is supported; keep other `%{..}a` sequences as literal text
++                    "a" => FormatText::Str(m.as_str().to_owned()),
+                     "i" => FormatText::RequestHeader(HeaderName::try_from(key.as_str()).unwrap()),
+                     "o" => FormatText::ResponseHeader(HeaderName::try_from(key.as_str()).unwrap()),
+                     "e" => FormatText::EnvironHeader(key.as_str().to_owned()),
+@@ -830,6 +826,33 @@ mod tests {
+         assert_eq!(s, "%{r}a");
      }
  
-+    #[cfg(unix)]
 +    #[tokio::test(flavor = "local")]
-+    async fn symlink_to_hidden_target_outside_root() {
-+        let temp = tempfile::Builder::new()
-+            .prefix("actix-files-")
-+            .tempdir()
-+            .unwrap();
-+        let root = temp.path().join("www");
-+        let hidden = temp.path().join(".hidden");
-+        fs::create_dir(&root).unwrap();
-+        fs::create_dir(&hidden).unwrap();
-+        let target = hidden.join("secret.txt");
-+        fs::write(&target, "secret").unwrap();
-+        std::os::unix::fs::symlink(&target, root.join("link.txt")).unwrap();
++    async fn test_unknown_remote_addr_key() {
++        let mut format = Format::new("%{x}a %s");
 +
-+        for (files, expected) in [
-+            (Files::new("/", &root), StatusCode::NOT_FOUND),
-+            (Files::new("/", &root).use_hidden_files(), StatusCode::OK),
-+        ] {
-+            let app = test::init_service(App::new().service(files)).await;
-+            let req = TestRequest::with_uri("/link.txt").to_request();
-+            assert_eq!(test::call_service(&app, req).await.status(), expected);
++        let req = TestRequest::default().to_srv_request();
++        let now = OffsetDateTime::now_utc();
++        for unit in &mut format.0 {
++            unit.render_request(now, &req);
 +        }
++
++        let req = TestRequest::default().to_http_request();
++        let res = ServiceResponse::new(req, HttpResponse::Ok().finish());
++        for unit in &mut format.0 {
++            unit.render_response(&res);
++        }
++
++        let entry_time = OffsetDateTime::now_utc();
++        let render = |fmt: &mut fmt::Formatter<'_>| {
++            for unit in &format.0 {
++                unit.render(fmt, 1024, entry_time)?;
++            }
++            Ok(())
++        };
++        let s = format!("{}", FormatDisplay(&render));
++        assert_eq!(s, "%{x}a 200");
 +    }
 +
      #[tokio::test(flavor = "local")]
-     async fn test_index_with_show_files_listing() {
-         let service = Files::new(".", ".")
-```
-
-**File**: `actix-files/src/service.rs` (modified, +4/-15)
-```diff
-@@ -56,35 +56,27 @@ impl fmt::Debug for FilesServiceInner {
- }
- 
- impl FilesService {
--    /// Opens a file after checking its resolved path on Windows.
-+    /// Opens a file after applying the hidden-file policy to its resolved path.
-     ///
--    /// `directory` is the canonical path of the configured serving root. On Windows, returns
--    /// errors from [`Self::canonicalize_path`]. On all platforms, returns file-open errors.
-+    /// `directory` is the canonical path of the configured serving root.
-     fn open_named_file(&self, directory: &Path, path: &Path) -> io::Result<NamedFile> {
--        #[cfg(windows)]
-         self.canonicalize_path(directory, path)?;
- 
--        #[cfg(not(windows))]
--        let _ = directory;
--
-         NamedFile::open(path)
-     }
- 
--    /// Resolves a path and applies the hidden-file policy to the resolved names on Windows.
-+    /// Resolves a path and applies the hidden-file policy to the resolved names.
-     ///
-     /// `directory` must be the canonical path of the configured serving root. When hidden files
-     /// are disabled, checks components below that root for a leading dot. If the resolved path
-     /// is outside the root, checks all of its components instead.
-     ///
--    /// Returns [`io::ErrorKind::NotFound`] for a hidden path on Windows, or an error from
-+    /// Returns [`io::ErrorKind::NotFound`] for a disallowed hidden path, or an error from
-     /// [`Path::canonicalize`] if the path cannot be resolved.
-     fn canonicalize_path(&self, directory: &Path, path: &Path) -> io::Result<PathBuf> {
-         let resolved = path.canonicalize()?;
- 
--        #[cfg(windows)]
-         if !self.hidden_files {
--            // Windows short names can hide a leading dot. Check the resolved names, excluding
--            // the configured root. For symlinks outside the root, check the full target path.
-             let relative = resolved.strip_prefix(directory).unwrap_or(&resolved);
- 
-             if relative.components().any(|component| {
-@@ -97,9 +89,6 @@ impl FilesService {
-             }
-         }
- 
--        #[cfg(not(windows))]
--        let _ = directory;
--
-         Ok(resolved)
-     }
- 
+     async fn test_url_path() {
+         let mut format = Format::new("%T %U");
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4483** (2026-12-01): refactor: replace trivial impls with impl-more macros (@robjtede)
 - **PR #4482** (2026-11-29): feat(files): show serving settings in FilesService debug output (@robjtede)
 - **PR #4479** (2026-11-29): fix(files): enforce hidden-file policy on all platforms (@robjtede)
 - **PR #4478** (2026-11-29): feat(files): add option to disable symlink following (@robjtede)
 - **PR #4477** (2026-11-29): fix(web): deduplicate allowed methods across overlapping routes (@robjtede)
-- **PR #4471** (2026-11-26): fix(web): reject q=0 media ranges in Acceptable guard (@andretorresdg)
-- **PR #4467** (2026-11-26): perf(router): outline cold decoding path in Quoter::requote (@robjtede)
+- **PR #4473** (2026-12-01): fix(web): don't panic on unknown %{..}a keys in Logger format (@andretorresdg)
 
 ---
 
@@ -1721,13 +1512,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. web): deduplicate allowed methods across overlapping routes
+## X. web): don't panic on unknown %{..}a keys in Logger format
 
 **RULE**:
 When implementing operations in `actix-web/CHANGES.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in actix/actix-web. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f6f18f4f`: web): deduplicate allowed methods across overlapping routes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1120af0a`: web): don't panic on unknown %{..}a keys in Logger format. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `actix-web/CHANGES.md`.
@@ -1735,7 +1526,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- List each method once in the `Allow` header of a 405 response when multiple routes match the request path.
+- Fix `middleware::Logger` panicking on construction when the format string contains a `%{..}a` sequence other than `%{r}a`; such sequences are now logged as literal text.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1745,4 +1536,4 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f6f18f4f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1120af0a` are properly handled with clean fallback behavior.

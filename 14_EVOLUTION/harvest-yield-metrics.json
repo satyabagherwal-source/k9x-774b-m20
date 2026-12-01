@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T21:34:05.447Z",
-  "total_cycles_completed": 14328,
-  "total_learnings_persisted": 14328,
-  "total_rules_promoted": 12612,
+  "last_updated": "2026-12-01T21:42:52.192Z",
+  "total_cycles_completed": 14330,
+  "total_learnings_persisted": 14330,
+  "total_rules_promoted": 12613,
   "history": [
-    {
-      "timestamp": "2026-12-01T06:26:12.785Z",
-      "repository": "risingwavelabs/risingwave",
-      "learningId": "learn-github-risingwavelabs-risingwave",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T06:44:44.788Z",
-      "repository": "metalbear-co/mirrord",
-      "learningId": "learn-github-metalbear-co-mirrord",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T06:56:12.422Z",
       "repository": "unhappychoice/gitlogue",
@@ -1403,6 +1389,20 @@
       "repository": "Tongyi-MAI/Z-Image-Turbo",
       "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T21:42:49.698Z",
+      "repository": "openai/gpt-oss-120b",
+      "learningId": "learn-huggingface-openai-gpt-oss-120b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T21:42:52.192Z",
+      "repository": "actix/actix-web",
+      "learningId": "learn-github-actix-actix-web",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
