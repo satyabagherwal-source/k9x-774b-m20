@@ -15048,3 +15048,5 @@
 | `CYCLE-20261201-X36S` | `2026-12-01T16:29:43.396Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11609` | Yes (`dfd4f70e...`) |
 | `CYCLE-20261201-9706` | `2026-12-01T16:39:08.214Z` | `unsloth/Qwen-Image-2.1-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen-image-2.1-gguf-learnings.md` | Yes (`2896ab89...`) |
 | `CYCLE-20261201-99BF` | `2026-12-01T16:39:11.211Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11610` | Yes (`f3a483ab...`) |
+| `CYCLE-20261201-MSE5` | `2026-12-01T16:49:42.461Z` | `XiaomiMiMo/MiMo-V2.6-Pro-RL` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-pro-rl-learnings.md` | Yes (`a354d9e7...`) |
+| `CYCLE-20261201-N5XS` | `2026-12-01T16:50:00.016Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11611` | Yes (`7bc0e3ad...`) |

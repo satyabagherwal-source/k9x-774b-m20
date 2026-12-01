@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T16:39:11.221Z",
-  "total_cycles_completed": 14262,
-  "total_learnings_persisted": 14262,
-  "total_rules_promoted": 12577,
+  "last_updated": "2026-12-01T16:50:00.029Z",
+  "total_cycles_completed": 14264,
+  "total_learnings_persisted": 14264,
+  "total_rules_promoted": 12578,
   "history": [
-    {
-      "timestamp": "2026-12-01T01:04:14.375Z",
-      "repository": "meta-models/Muse-Spark-Open-816B-A42B",
-      "learningId": "learn-huggingface-meta-models-muse-spark-open-816b-a42b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T01:13:47.656Z",
-      "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T01:13:48.803Z",
       "repository": "vercel-labs/agent-desktop",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T16:39:11.221Z",
       "repository": "1jehuang/jcode",
       "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:49:42.474Z",
+      "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+      "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:50:00.029Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

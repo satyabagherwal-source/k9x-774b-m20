@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-AVK1",
-    "timestamp": "2026-11-30T04:16:56.641Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "abeb9f1518b706e655551cafa5c503ed57c5400c07dfa63669dfd7db59b20c5f",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-MDWZ",
-    "timestamp": "2026-11-30T04:25:53.651Z",
-    "repository": "apple/LensVLM-9B",
-    "learningId": "learn-huggingface-apple-lensvlm-9b",
-    "contentHash": "7aee5fbc59c5b655ddb54cc0011644e03fab10bf1a3d53985d443086f0087082",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-ZL2N",
     "timestamp": "2026-11-30T04:36:09.455Z",
     "repository": "fastino/GLiNER2.5-Decide",
@@ -7490,6 +7460,36 @@
     "repository": "1jehuang/jcode",
     "learningId": "learn-github-1jehuang-jcode",
     "contentHash": "f3a483abbaa59c0b609cd1a7b84ecfc033c23e95701972d98429cfa86ce018d0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-MSE5",
+    "timestamp": "2026-12-01T16:49:42.461Z",
+    "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
+    "learningId": "learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl",
+    "contentHash": "a354d9e7b4ac623e20215700a25fe18d3402f989015d8ce4d218dd8e8eadceb9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-N5XS",
+    "timestamp": "2026-12-01T16:50:00.016Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "7bc0e3ad834d8ac31921056fd9c679589ca19d42b8360f9b5828a1e645c385a5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

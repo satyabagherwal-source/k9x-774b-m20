@@ -15081,3 +15081,5 @@ Every entry in this ledger must capture:
 | `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4e72d480` | Multi-dimensional audit evidence | 2026-12-01T16:29:43.402Z |
 | `learn-huggingface-unsloth-qwen-image-2-1-gguf` | `https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-01T16:39:08.219Z |
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `6a130d11` | Multi-dimensional audit evidence | 2026-12-01T16:39:11.216Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-pro-rl` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-01T16:49:42.467Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `c369faef` | Multi-dimensional audit evidence | 2026-12-01T16:50:00.022Z |
