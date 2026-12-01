@@ -3183,10 +3183,10 @@
     "repository": "fallow-rs/fallow",
     "platform": "github",
     "sourceUrl": "https://github.com/fallow-rs/fallow",
-    "sourceVersion": "93d144f6",
+    "sourceVersion": "cf74c301",
     "license": "MIT",
-    "contentHash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
-    "lastHarvestedAt": "2026-11-30T04:36:12.170Z",
+    "contentHash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
+    "lastHarvestedAt": "2026-12-01T07:05:47.479Z",
     "learningId": "learn-github-fallow-rs-fallow"
   },
   "expo-create-react-native-app": {
@@ -3973,10 +3973,10 @@
     "repository": "HelixDB/helix-db",
     "platform": "github",
     "sourceUrl": "https://github.com/HelixDB/helix-db",
-    "sourceVersion": "76904050",
+    "sourceVersion": "c62587f8",
     "license": "Apache-2.0",
-    "contentHash": "7d745df17b2b252c84644e6664e649a60788a889b2bc835a8d1d99661bd241b9",
-    "lastHarvestedAt": "2026-11-27T00:50:22.353Z",
+    "contentHash": "7ea0a2500e78de39e50320b909c7399d733d0770322f51d0d62c418aa79ba52a",
+    "lastHarvestedAt": "2026-12-01T07:05:59.629Z",
     "learningId": "learn-github-helixdb-helix-db"
   },
   "microsoft-fluentui": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "e7c77205",
+    "sourceVersion": "3485811d",
     "license": "Apache-2.0",
-    "contentHash": "d4e93ad8bd6957ca297b6466c8c3d037547a5a87c921e74ac00bad4a7f642952",
-    "lastHarvestedAt": "2026-11-27T12:03:39.854Z",
+    "contentHash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
+    "lastHarvestedAt": "2026-12-01T07:05:56.258Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {

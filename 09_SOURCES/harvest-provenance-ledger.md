@@ -14941,3 +14941,7 @@ Every entry in this ledger must capture:
 | `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `12f4c628` | Multi-dimensional audit evidence | 2026-12-01T06:44:44.783Z |
 | `learn-github-unhappychoice-gitlogue` | `https://github.com/unhappychoice/gitlogue` | `41347bb7` | Multi-dimensional audit evidence | 2026-12-01T06:56:12.415Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `65d0a67a` | Multi-dimensional audit evidence | 2026-12-01T06:56:26.558Z |
+| `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `cf74c301` | Multi-dimensional audit evidence | 2026-12-01T07:05:47.479Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `3485811d` | Multi-dimensional audit evidence | 2026-12-01T07:05:56.258Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `c62587f8` | Multi-dimensional audit evidence | 2026-12-01T07:05:59.629Z |
+| `learn-dom-h-80e0b335` | `project://helixdb-helix-db` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-01T07:06:31.836Z |

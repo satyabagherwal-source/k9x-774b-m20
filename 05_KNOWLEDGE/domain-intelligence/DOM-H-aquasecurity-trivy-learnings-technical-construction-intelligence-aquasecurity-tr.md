@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T12:03:51.286Z",
+  "timestamp": "2026-12-01T07:06:05.338Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-aquasecurity-trivy-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [aquasecurity-trivy-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T12:03:51.286Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T07:06:05.338Z`  
 > **Learning ID**: `LEARN-EVO-aquasecurity-trivy-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 79%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), E (Creative Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 84%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aquasecurity-trivy-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source**: github ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
-> **Source Version**: `e7c77205`  
+> **Source Version**: `3485811d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T12:03:38.615Z  
+> **Timestamp**: 2026-12-01T07:05:55.062Z  
 > **Learning ID**: `learn-github-aquasecurity-trivy`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aquasecurity/trivy](https://github.com/aquasecurity/trivy))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:03:38.610Z  
+> **Harvest Timestamp**: 2026-12-01T07:05:55.057Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39814 stars
+- **Stars / Engagement**: 39927 stars
 
 ---
 
@@ -1030,194 +1030,547 @@ type TracingConfiguration struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e7c77205` (2026-11-27)
-**Commit Message**: docs: describe package digests and their sources (#11674)
+### Incident Patch 1: `3fd6cca8` (2026-11-30)
+**Commit Message**: fix(java): resolve repositories from pom.xml, parent POMs and imported BOMs as Maven does (#11437)
 
-**File**: `docs/guide/configuration/reporting.md` (modified, +44/-2)
+**File**: `pkg/dependency/parser/java/pom/mirror_test.go` (modified, +67/-26)
 ```diff
-@@ -338,14 +338,51 @@ $ trivy image -f json -o results.json alpine:latest
-       "Target": "alpine:latest (alpine 3.20.3)",
-       "Class": "os-pkgs",
-       "Type": "alpine",
-+      "Packages": [
-+        {
-+          "ID": "libssl3@3.3.2-r0",
-+          "Name": "libssl3",
-+          "Identifier": {
-+            "PURL": "pkg:apk/alpine/libssl3@3.3.2-r0?arch=aarch64\u0026distro=3.20.3",
-+            "UID": "c063faeb15a10ea8"
-+          },
-+          "Version": "3.3.2-r0",
-+          "Arch": "aarch64",
-+          "SrcName": "openssl",
-+          "SrcVersion": "3.3.2-r0",
-+          "Licenses": [
-+            "Apache-2.0"
-+          ],
-+          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
-+          "DependsOn": [
-+            "libcrypto3@3.3.2-r0",
-+            "musl@1.2.5-r0"
-+          ],
-+          "Layer": {
-+            "DiffID": "sha256:651d9022c23486dfbd396c13db293af6845731cbd098a5f5606db4bc9f5573e8"
-+          },
-+          "Digest": "sha1:5dd7435b217a4f82c2320879582d7c266a9c4b20",
-+          "Digests": [
-+            {
-+              "Digest": "sha1:5dd7435b217a4f82c2320879582d7c266a9c4b20",
-+              "Source": "apk-installed-db"
-+            }
-+          ],
-+          "InstalledFiles": [
-+            "lib/libssl.so.3",
-+            "usr/lib/libssl.so.3"
-+          ],
-+          "AnalyzedBy": "apk"
-+        }
-+      ],
-       "Vulnerabilities": [
-         {
-           "VulnerabilityID": "CVE-2024-9143",
-           "PkgID": "libcrypto3@3.3.2-r0",
-           "PkgName": "libcrypto3",
-           "PkgIdentifier": {
-             "PURL": "pkg:apk/alpine/libcrypto3@3.3.2-r0?arch=aarch64\u0026distro=3.20.3",
--            "UID": "f705555b49cd2259"
-+            "UID": "6046f49632a11363"
-           },
-           "InstalledVersion": "3.3.2-r0",
-           "FixedVersion": "3.3.2-r1",
-@@ -397,7 +434,7 @@ $ trivy image -f json -o results.json alpine:latest
-           "PkgName": "libssl3",
-           "PkgIdentifier": {
-             "PURL": "pkg:apk/alpine/libssl3@3.3.2-r0?arch=aarch64\u0026distro=3.20.3",
--            "UID": "c4a39ef718e71832"
-+            "UID": "c063faeb15a10ea8"
-           },
-           "InstalledVersion": "3.3.2-r0",
-           "FixedVersion": "3.3.2-r1",
-@@ -454,6 +491,11 @@ $ trivy image -f json -o results.json alpine:latest
+@@ -13,6 +13,7 @@ import (
+ 	"github.com/stretchr/testify/require"
  
- `VulnerabilityID`, `PkgName`, `InstalledVersion`, and `Severity` in `Vulnerabilities` are always filled with values, but other fields might be empty.
+ 	"github.com/aquasecurity/trivy/pkg/log"
++	"github.com/aquasecurity/trivy/pkg/set"
+ )
  
-+The `Digests` field of each package in `Packages` holds the [package digests](../supply-chain/package-digests.md).
-+
-+!!! warning
-+    The `Digest` field of a package is deprecated. Use `Digests` instead. `Digest` holds a single value without its source and is not filled for digests from newer sources, such as `go-module-h1`.
-+
- ### SARIF
- |     Scanner      | Supported |
- |:----------------:|:---------:|
+ func Test_mirror_matches(t *testing.T) {
+@@ -794,9 +795,10 @@ func Test_fetchPOMFromRemoteRepositories_rejectedCredentials(t *testing.T) {
+ 			paths := []string{"com", "example", "example-api", "1.0.0", "example-api-1.0.0.pom"}
+ 			for range tt.parsers {
+ 				p := &Parser{
+-					logger:     logger,
+-					mirrors:    resolveMirrors(settingsMirrors, servers, nil),
+-					httpClient: http.DefaultClient,
++					logger:       logger,
++					mirrors:      resolveMirrors(settingsMirrors, servers, nil),
++					httpClient:   http.DefaultClient,
++					notFoundPOMs: set.New[string](),
+ 				}
+ 				got, err := p.fetchPOMFromRemoteRepositories(t.Context(), paths, tt.snapshot, repos)
+ 				if tt.wantErr != "" {
+@@ -845,14 +847,16 @@ func Test_fetchPOMFromRemoteRepositories_mirror(t *testing.T) {
+ 	// can only be observed end-to-end through HTTP: that mirrorFor is applied to the
+ 	// fetch loop, that mirror credentials reach the remote request as Basic Auth, that
+ 	// a settings.xml -> trivy.yaml chain routes the fetch through to the final mirror,
+-	// that the fetch falls back to the next trivy.yaml mirror on 404 or 429, and that a
+-	// 429 is returned only when every mirror is rate-limited.
++	// that the fetch falls back to the next trivy.yaml mirror on 404 or 429, that a
++	// 429 is returned only when every mirror is rate-limited, and that a POM not found
++	// or denied with a 403 in a mirror is not requested from it again, while a 503 is retried.
+ 	tests := []struct {
+ 		name            string
+ 		mirrorPatterns  []string
+ 		mirrorWithCreds bool
+ 		wantBasicAuth   string
+ 		configMirrors   map[string][]string // trivy.yaml mirrors, by server role: source-role -> []mirror-role
++		refetch         bool                // fetch the same POM again after the first fetch
+ 		wantHits        map[string]int      // expected request count per server role
+ 		wantErr         string              // non-empty: fetch must fail with an error containing this
+ 		wantWarn        string              // non-empty: the logged output must contain this text
+@@ -880,6 +884,32 @@ func Test_fetchPOMFromRemoteRepositories_mirror(t *testing.T) {
+ 			configMirrors:  map[string][]string{"mirror": {"dead", "chain"}},
+ 			wantHits:       map[string]int{"dead": 1, "chain": 1},
+ 		},
++		{
++			// The POM is fetched twice; the mirror that 404'd the first time is not requested again.
++			name:           "trivy.yaml fallback: not found POM is not requested again",
++			mirrorPatterns: []string{"*"},
++			configMirrors:  map[string][]string{"mirror": {"dead", "chain"}},
++			refetch:        true,
++			wantHits:       map[string]int{"dead": 1, "chain": 2},
++		},
++		{
++			// The POM is fetched twice; the mirror that returned 503 is requested again,
++			// since it may have recovered.
++			name:           "trivy.yaml fallback: POM failed with 503 is requested again",
++			mirrorPatterns: []string{"*"},
++			configMirrors:  map[string][]string{"mirror": {"unavailable", "chain"}},
++			refetch:        true,
++			wantHits:       map[string]int{"unavailable": 2, "chain": 2},
++		},
++		{
++			// The POM is fetched twice; a 403 is not expected to change, so the mirror that
++			// returned it is not requested again.
++			name:           "trivy.yaml fallback: POM denied with 403 is not requested again",
++			mirrorPatterns: []string{"*"},
++			configMirrors:  map[string][]string{"mirror": {"forbidden", "chain"}},
++			refetch:        true,
++			wantHits:       map[string]int{"forbidden": 1, "chain": 2},
++		},
+ 		{
+ 			// A POM that fails to parse is not retried against another repository: the
+ 			// repository that served it is treated as authoritative, same as Maven.
+@@ -951,13 +981,15 @@ func Test_fetchPOMFromRemoteRepositories_mirror(t *testing.T) {
+ 			// repo1: original repository; mirror: settings.xml target; chain/dead:
+ 			// trivy.yaml targets (dead always 404s).
+ 			servers := map[string]*httptest.Server{
+-				"repo1":   newServer("repo1", http.StatusOK, ""),
+-				"mirror":  newServer("mirror", http.StatusOK, ""),
+-				"chain":   newServer("chain", http.StatusOK, ""),
+-				"dead":    newServer("dead", http.StatusNotFound, ""),
+-				"limited": newServer("limited", http.StatusTooManyRequests, ""),
+-				"broken":  newServer("broken", http.StatusOK, "not a pom"),
+-				"limit2":  newServer("limit2", http.StatusTooManyRequests, ""),
++				"repo1":       newServer("repo1", http.StatusOK, ""),
++				"mirror":      newServer("mirror", http.StatusOK, ""),
++				"chain":       newServer("chain", http.StatusOK, ""),
++				"dead":        newServer("dead", http.StatusNotFound, ""),
++				"limited":     newServer("limited", http.StatusTooManyRequests, ""),
++				"broken":      newServer("broken", http.StatusOK, "not a pom"),
++				"limit2":      newServer("limit2", http.StatusTooManyRequests, ""),
++				"unavailable": newServer("unavailable", http.S
 ```
 
-**File**: `docs/guide/coverage/language/golang.md` (modified, +1/-1)
+**File**: `pkg/dependency/parser/java/pom/parse.go` (modified, +134/-36)
 ```diff
-@@ -131,7 +131,7 @@ It possibly produces false positives.
- See [the caveat](#stdlib-vulnerabilities) for details.
+@@ -96,6 +96,8 @@ type Parser struct {
+ 	logger          *log.Logger
+ 	rootPath        string
+ 	cache           pomCache
++	importCache     pomCache        // POMs imported into dependencyManagement are resolved without dependencies, so they are cached separately
++	notFoundPOMs    set.Set[string] // POMs for which remote repositories returned a 4xx response other than 429, keyed by repository URL and POM path
+ 	localRepository string
+ 	remoteRepos     repositories
+ 	offline         bool
+@@ -158,6 +160,8 @@ func NewParser(filePath string, opts ...option) *Parser {
+ 		logger:          log.WithPrefix("pom"),
+ 		rootPath:        filepath.Clean(filePath),
+ 		cache:           newPOMCache(),
++		importCache:     newPOMCache(),
++		notFoundPOMs:    set.New[string](),
+ 		localRepository: localRepository,
+ 		remoteRepos:     remoteRepos,
+ 		offline:         o.offline,
+@@ -303,14 +307,14 @@ func (p *Parser) parseRoot(ctx context.Context, root artifact, uniqModules set.S
+ 			}
+ 		}
  
- ## Module Checksums
--Trivy records the h1 checksum of a Go module as a SHA-256 digest of the package with the `go-module-h1` source. For a replaced module, Trivy reports the replacement and its checksum. The h1 checksum is a SHA-256 hash over the list of the module files and their SHA-256 hashes, so it does not match the SHA-256 of the module zip file. See [go.sum files](https://go.dev/ref/mod#go-sum-files) for details.
-+Trivy records the h1 checksum of a Go module as a SHA-256 [digest](../../supply-chain/package-digests.md) of the package with the `go-module-h1` source. For a replaced module, Trivy reports the replacement and its checksum. The h1 checksum is a SHA-256 hash over the list of the module files and their SHA-256 hashes, so it does not match the SHA-256 of the module zip file. See [go.sum files](https://go.dev/ref/mod#go-sum-files) for details.
+-		result, err := p.resolve(ctx, art, rootDepManagement)
++		result, err := p.resolve(ctx, art, rootDepManagement, false)
+ 		if err != nil {
+ 			return nil, nil, xerrors.Errorf("resolve error (%s): %w", art, err)
+ 		}
  
- For Go modules, Trivy takes the checksum from the `go.sum` file next to `go.mod`. A module gets no checksum if `go.sum` has only its `/go.mod` line, because that line covers only the `go.mod` file of the module.
+ 		if art.Relationship == ftypes.RelationshipRoot || art.Relationship == ftypes.RelationshipWorkspace {
+ 			// Managed dependencies in the root POM affect transitive dependencies
+-			rootDepManagement, err = p.resolveDepManagement(ctx, result.properties, result.dependencyManagement)
++			rootDepManagement, err = p.resolveDepManagement(ctx, result.properties, result.dependencyManagement, result.artifact.Repositories, set.New[string]())
+ 			if err != nil {
+ 				return nil, nil, xerrors.Errorf("unable to resolve dep management: %w", err)
+ 			}
+@@ -324,7 +328,7 @@ func (p *Parser) parseRoot(ctx context.Context, root artifact, uniqModules set.S
  
+ 		// Parse, cache, and enqueue modules.
+ 		for _, relativePath := range result.modules {
+-			moduleArtifact, err := p.parseModule(ctx, result.filePath, relativePath, root.Repositories)
++			moduleArtifact, err := p.parseModule(ctx, result.filePath, relativePath)
+ 			if err != nil {
+ 				p.logger.Debug("Unable to parse the module",
+ 					log.FilePath(result.filePath), log.Err(err))
+@@ -403,16 +407,17 @@ func depVersion(depName string, uniqArtifacts map[string]artifact) string {
+ 	return ""
+ }
+ 
+-func (p *Parser) parseModule(ctx context.Context, currentPath, relativePath string, repos []repository) (artifact, error) {
++func (p *Parser) parseModule(ctx context.Context, currentPath, relativePath string) (artifact, error) {
+ 	// modulePath: "root/" + "module/" => "root/module"
+ 	module, err := p.openRelativePom(currentPath, relativePath)
+ 	if err != nil {
+ 		return artifact{}, xerrors.Errorf("unable to open the relative path: %w", err)
+ 	}
+ 
++	// As in Maven, repositories of an aggregator POM are not used for its modules,
++	// unless the module inherits them from the aggregator POM as its parent.
+ 	result, err := p.analyze(ctx, module, analysisOptions{
+ 		rootFilePath: module.filePath,
+-		repositories: repos,
+ 	})
+ 	if err != nil {
+ 		return artifact{}, xerrors.Errorf("analyze error: %w", err)
+@@ -428,9 +433,14 @@ func (p *Parser) parseModule(ctx context.Context, currentPath, relativePath stri
+ 	return moduleArtifact, nil
+ }
+ 
+-func (p *Parser) resolve(ctx context.Context, art artifact, rootDepManagement []pomDependency) (analysisResult, error) {
++func (p *Parser) resolve(ctx context.Context, art artifact, rootDepManagement []pomDependency, isImportedArt bool) (analysisResult, error) {
++	cache := p.cache
++	if isImportedArt {
++		cache = p.importCache
++	}
++
+ 	// If the artifact is found in cache, it is returned.
+-	if result := p.cache.get(art); result != nil {
++	if result := cache.get(art); result != nil {
+ 		return *result, nil
+ 	}
+ 
+@@ -453,16 +463,21 @@ func (p *Parser) resolve(ctx context.Context, art artifact, rootDepManagement []
+ 	}
+ 
+ 	result, err := p.analyze(ctx, pomContent, analysisOptions{
+-		exclusions:    art.Exclusions,
+-		depManagement: rootDepManagement,
+-		rootFilePath:  art.RootFilePath,
+-		repositories:  art.Repositories,
++		exclusions:       art.Exclusions,
++		depManagement:    rootDepManagement,
++		rootFilePath:     art.RootFilePath,
++		repositories:     art.Repositories,
++		skipDependencies: isImportedArt,
+ 	})
+ 	if err != nil {
+ 		return analysisResult{}, xerrors.Errorf("analyze error: %w", err)
+ 	}
+ 
+-	p.cache.put(art, result)
++	// As in Maven, an imported (from depManagement) POM that was not found is not cached,
++	// because another POM importing it may declare other repositories where it can be found.
++	if pomContent != nil || !isImportedArt {
++		cache.put(art, result)
++	}
+ 	return result, nil
+ }
+ 
+@@ -476,10 +491,11 @@ type analysisResult struct {
+ }
+ 
+ type analysisOptions struct {
+-	exclusions    set.Set[string]
+-	depManagement []pomDependency // from the root POM
+-	rootFilePath  string          // File path of the root POM or module POM
+-	repositories  []repository  
 ```
 
-**File**: `docs/guide/supply-chain/package-digests.md` (added, +20/-0)
+**File**: `pkg/dependency/parser/java/pom/parse_test.go` (modified, +175/-23)
 ```diff
-@@ -0,0 +1,20 @@
-+# Package Digests
-+
-+Trivy reports the digests it collects for a package. Each digest has an algorithm, a value and a source. The source tells where Trivy got the value and which bytes the value covers. Two digests with the same algorithm can cover different bytes.
-+
-+| Source | Algorithm | Where the value comes from | What the value covers |
-+|---|---|---|---|
-+| `rpm-sigmd5` | MD5 | The `SIGMD5` tag of the RPM database | The header and the payload of the `.rpm` file, without the signature header |
-+| `dpkg-available-sha256` | SHA-256 | The `SHA256` field of `/var/lib/dpkg/available` | The whole `.deb` file |
-+| `apk-installed-db` | SHA-1, or MD5 in old databases | The `C:` field of `/lib/apk/db/installed` or `/usr/lib/apk/db/installed` | The compressed control section of the `.apk` file |
-+| `java-archive` | SHA-1 | Trivy computes it | The whole JAR, WAR, EAR or PAR file, including a nested one |
-+| `file-content` | SHA-1 | Trivy computes it | The metadata file that Trivy read, such as `METADATA`, `PKG-INFO`, `package.json`, a `.gemspec` file or a conda meta file. It does not cover the package archive. |
-+| `go-module-h1` | SHA-256 | The `go.sum` file or the build info of a Go binary | The list of the module files and their SHA-256 hashes. It does not match the SHA-256 of the module zip file. See [Module Checksums](../coverage/language/golang.md#module-checksums). |
-+| `sbom` | As stated in the SBOM | An SBOM that Trivy scanned, found in the target or fetched with `--sbom-sources`, for a hash without a `SourcedDigest` record | Unknown |
-+| `unknown` | Any | A JSON report of an older Trivy version, such as one passed to `trivy convert` | Unknown |
-+
-+Trivy computes `java-archive` and `file-content` digests only for the SBOM formats: `cyclonedx`, `spdx` and `spdx-json`. Trivy does not verify any of the digests.
-+
-+A package has no digest when its source has no value for the installed version. For example, `/var/lib/dpkg/available` is not updated when a package is upgraded, so an upgraded Debian or Ubuntu package often has no `dpkg-available-sha256` digest.
-+
-+See [JSON](../configuration/reporting.md#json) and [SBOM](sbom.md#package-digests) for how the digests appear in each format.
+@@ -4,10 +4,12 @@ import (
+ 	"bytes"
+ 	"fmt"
+ 	"io/fs"
++	"maps"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"os"
+ 	"path/filepath"
++	"sync/atomic"
+ 	"testing"
+ 
+ 	"github.com/samber/lo"
+@@ -2551,7 +2553,8 @@ func TestPom_Parse_Remote_Repos(t *testing.T) {
+ 		inputFile     string
+ 		rootRepoTxtar string            // txtar file for root repository
+ 		repos         map[string]string // key: repository URL placeholder, value: txtar file path
+-		wantPackages  map[string]string
++		unusedRepos   []string          // repository URL placeholders that must not receive any requests
++		wantPackages  map[string]string // key: package name and version, value: license; empty if the POM must not be found
+ 	}{
+ 		{
+ 			name:          "different repos for different dependencies",
+@@ -2562,9 +2565,9 @@ func TestPom_Parse_Remote_Repos(t *testing.T) {
+ 				"REPO2_URL": filepath.Join("testdata", "different-repos-for-different-poms", "repo2-artifacts.txtar"),
+ 			},
+ 			wantPackages: map[string]string{
+-				"org.example:example-api:1.7.30::2cbe1ca4": "License from repo1",
+-				"org.example:example-api2:1.0.0::f8958ec7": "License from repo2",
+-				"org.example:example-api3:1.0.0::887fc940": "License from reporoot",
++				"org.example:example-api:1.7.30": "License from repo1",
++				"org.example:example-api2:1.0.0": "License from repo2",
++				"org.example:example-api3:1.0.0": "License from reporoot",
+ 			},
+ 		},
+ 		{
+@@ -2573,7 +2576,109 @@ func TestPom_Parse_Remote_Repos(t *testing.T) {
+ 			rootRepoTxtar: filepath.Join("testdata", "repo-from-root-for-dep-from-module", "repo-artifacts.txtar"),
+ 			repos:         nil,
+ 			wantPackages: map[string]string{
+-				"org.example:example-api:1.0.0::4a790a84": "License from root repo",
++				"org.example:example-api:1.0.0": "License from root repo",
++			},
++		},
++		{
++			name:          "imported BOMs are fetched from repositories of the importing POM, import cycles are skipped",
++			inputFile:     filepath.Join("testdata", "import-bom-from-pom-repos", "pom.xml"),
++			rootRepoTxtar: filepath.Join("testdata", "import-bom-from-pom-repos", "repo-root-artifacts.txtar"),
++			repos: map[string]string{
++				"REPO1_URL": filepath.Join("testdata", "import-bom-from-pom-repos", "repo1-artifacts.txtar"),
++				"REPO2_URL": filepath.Join("testdata", "import-bom-from-pom-repos", "repo2-artifacts.txtar"),
++			},
++			wantPackages: map[string]string{
++				// version from the BOM in the root POM repository
++				"org.example:example-api:1.1.0": "License from reporoot",
++				// version from the nested BOM in the repository of the imported BOM
++				"org.example:example-api-nested:1.2.0": "License from reporoot",
++				// version from the BOM imported by two BOMs, found only in the repository of the second one
++				"org.example:example-api-shared:1.4.0": "License from reporoot",
++				// version from the BOM in the repository of the transitive dependency
++				"org.example:example-api-transitive:1.3.0": "License from repo2",
++			},
++		},
++		{
++			name:          "repositories are inherited from parent POMs and overridden by ID",
++			inputFile:     filepath.Join("testdata", "repos-from-parent-poms", "pom.xml"),
++			rootRepoTxtar: filepath.Join("testdata", "repos-from-parent-poms", "repo-root-artifacts.txtar"),
++			repos: map[string]string{
++				"REPO1_URL": filepath.Join("testdata", "repos-from-parent-poms", "repo1-artifacts.txtar"),
++				"REPO2_URL": filepath.Join("testdata", "repos-from-parent-poms", "repo2-artifacts.txtar"),
++				"REPO3_URL": filepath.Join("testdata", "repos-from-parent-poms", "repo3-artifacts.txtar"),
++				"REPO4_URL": filepath.Join("testdata", "repos-from-parent-poms", "repo4-artifacts.txtar"),
++			},
++			// overridden and disabled by the child POM
++			unusedRepos: []string{"REPO2_URL", "REPO3_URL"},
++			wantPackages: map[string]string{
++				// version from the BOM in the repository of the parent POM
++				"org.example:example-api:1.1.0": "License from repo1",
++				// version from the grandparent POM in the repository of the parent POM
++				"org.example:example-api2:1.0.0": "License from repo1",
++				// repositories of the POM take precedence over the ones inherited from the parent POM
++				"org.example:example-api3:1.0.0": "License from reporoot",
++				// the parent repository is overridden by the child repository with the same ID
++				"org.example:example-api4:1.0.0": "",
++				// the parent repository is disabled by the child repository with the same ID
++				"org.example:example-api5:1.0.0": "",
++				// version from the greatgrandparent POM in the child's overridden repository
++				"org.example:example-api6:1.0.0-reporoot": "License from reporoot",
++				// the version from the ancestor in the child's disabled repository is not resolved,
++				// so example-api7 is skipped (checked by requests to unusedRepos)
++				// the parent repository without an ID is kept along with the child repository without an ID
++				"org.example:example-api8:1.0.0": "License from repo4",
++			},
++		},
++		{
++			name:          "repo
 ```
 
-**File**: `docs/guide/supply-chain/sbom.md` (modified, +39/-0)
+**File**: `pkg/dependency/parser/java/pom/repository.go` (modified, +7/-6)
 ```diff
-@@ -1740,6 +1740,45 @@ $ trivy image --format spdx-json --output result.spdx alpine:3.15
+@@ -37,6 +37,7 @@ var mavenCentralRepo = repository{
+ 	releaseEnabled: true,
+ }
  
- </details>
++// resolvePomRepos also returns disabled repositories, so that they hide repositories with the same ID, as in Maven.
+ func resolvePomRepos(servers []Server, pomRepos []pomRepository) []repository {
+ 	logger := log.WithPrefix("pom")
+ 	var repos []repository
+@@ -49,11 +50,6 @@ func resolvePomRepos(servers []Server, pomRepos []pomRepository) []repository {
+ 			snapshotEnabled: rep.SnapshotsEnabled == trueString || rep.SnapshotsEnabled == "",
+ 		}
  
-+### Package Digests
-+Trivy writes the [package digests](package-digests.md) to CycloneDX `hashes` and SPDX `checksums`. These fields cannot hold the source of a digest, so Trivy writes it to the `aquasecurity:trivy:SourcedDigest` property in CycloneDX and to the `SourcedDigest` annotation in SPDX. The value has the `<source>:<algorithm>:<value>` form and refers to the hash with the same value. A hash without such a property has no known source.
-+
-+```json
-+"hashes": [
-+  {
-+    "alg": "SHA-1",
-+    "content": "237db0da53131e4548cb1181337fa0f420299e1f"
-+  }
-+],
-+"properties": [
-+  {
-+    "name": "aquasecurity:trivy:SourcedDigest",
-+    "value": "file-content:sha1:237db0da53131e4548cb1181337fa0f420299e1f"
-+  }
-+]
-+```
-+
-+In SPDX, if a package was read from its own file, such as a JAR or a metadata file, Trivy puts the digests of the package on the file element that the package contains, for example the `java-archive` and `file-content` digests. The `SourcedDigest` annotations stay on the package. Packages from lock files and binaries, such as `go.mod` or a Go binary, and OS packages have their digests in the package `checksums`. The annotation holds the value in `comment` after the `SourcedDigest: ` prefix.
-+
-+```json
-+"checksums": [
-+  {
-+    "algorithm": "SHA1",
-+    "checksumValue": "b1d943abdafd90a5481993600d7ea690f64c6871"
-+  }
-+],
-+"annotations": [
-+  {
-+    "annotator": "Tool: trivy-dev",
-+    "annotationDate": "2026-11-26T07:33:39Z",
-+    "annotationType": "OTHER",
-+    "comment": "SourcedDigest: apk-installed-db:sha1:b1d943abdafd90a5481993600d7ea690f64c6871"
-+  }
-+]
-+```
-+
-+When Trivy reads an SBOM, it restores the sources from these properties. The restored source is what the SBOM claims, and Trivy does not verify it. A hash without a property gets the `sbom` source.
-+
- ## Scanning
+-		// Add only enabled repositories
+-		if !r.releaseEnabled && !r.snapshotEnabled {
+-			continue
+-		}
+-
+ 		repoURL, err := url.Parse(rep.URL)
+ 		if err != nil {
+ 			if ue, ok := errors.AsType[*url.Error](err); ok {
+@@ -62,6 +58,10 @@ func resolvePomRepos(servers []Server, pomRepos []pomRepository) []repository {
+ 			logger.Debug("Unable to parse remote repository url", log.String("id", rep.ID), log.Err(err))
+ 			continue
+ 		}
++		if !repoURL.IsAbs() {
++			logger.Debug("Remote repository url must be absolute", log.String("id", rep.ID))
++			continue
++		}
  
- ### SBOM as Target
+ 		// Get the credentials from settings.xml based on matching server id
+ 		// with the repository id from pom.xml and use it for accessing the repository url
+@@ -72,7 +72,8 @@ func resolvePomRepos(servers []Server, pomRepos []pomRepository) []repository {
+ 			}
+ 		}
+ 
+-		logger.Debug("Adding repository", log.String("id", rep.ID), log.String("url", repoURL.Redacted()))
++		logger.Debug("Adding repository", log.String("id", rep.ID), log.String("url", repoURL.Redacted()),
++			log.Bool("releases", r.releaseEnabled), log.Bool("snapshots", r.snapshotEnabled))
+ 		r.url = *repoURL
+ 		repos = append(repos, r)
+ 	}
 ```
 
-**File**: `mkdocs.yml` (modified, +1/-0)
+**File**: `pkg/dependency/parser/java/pom/settings_test.go` (modified, +37/-1)
 ```diff
-@@ -136,6 +136,7 @@ nav:
-           - Others: guide/configuration/others.md
-       - Supply Chain:
-           - SBOM: guide/supply-chain/sbom.md
-+          - Package Digests: guide/supply-chain/package-digests.md
-           - Attestation:
-               - SBOM: guide/supply-chain/attestation/sbom.md
-               - Cosign Vulnerability Scan Record: guide/supply-chain/attestation/vuln.md
+@@ -602,7 +602,7 @@ func Test_effectiveRepositories(t *testing.T) {
+ 			},
+ 		},
+ 		{
+-			name: "disabled repositories are ignored",
++			name: "disabled repositories are kept",
+ 			s: settings{
+ 				Profiles: []Profile{
+ 					{
+@@ -625,13 +625,49 @@ func Test_effectiveRepositories(t *testing.T) {
+ 					},
+ 				},
+ 			},
++			// Reversed, as Maven takes repositories from settings in reverse order
+ 			want: []repository{
+ 				{
+ 					id:              "enabled",
+ 					url:             mustParseURL(t, "https://example.com/enabled"),
+ 					releaseEnabled:  true,
+ 					snapshotEnabled: false,
+ 				},
++				{
++					id:              "disabled",
++					url:             mustParseURL(t, "https://example.com/disabled"),
++					releaseEnabled:  false,
++					snapshotEnabled: false,
++				},
++			},
++		},
++		{
++			name: "repositories with relative URLs are skipped",
++			s: settings{
++				Profiles: []Profile{
++					{
++						ID:              "p",
++						ActiveByDefault: true,
++						Repositories: []pomRepository{
++							{
++								ID:  "relative",
++								URL: "repo/relative",
++							},
++							{
++								ID:  "absolute",
++								URL: "https://example.com/absolute",
++							},
++						},
++					},
++				},
++			},
++			want: []repository{
++				{
++					id:              "absolute",
++					url:             mustParseURL(t, "https://example.com/absolute"),
++					releaseEnabled:  true,
++					snapshotEnabled: true,
++				},
+ 			},
+ 		},
+ 	}
+```
+
+**File**: `pkg/dependency/parser/java/pom/testdata/aggregator-repos-not-used-for-modules/module/pom.xml` (added, +52/-0)
+```diff
+@@ -0,0 +1,52 @@
++<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++
++    <!-- the module doesn't inherit from the aggregator -->
++    <parent>
++        <groupId>org.example</groupId>
++        <artifactId>company-parent</artifactId>
++        <version>1.0.0</version>
++        <relativePath/>
++    </parent>
++
++    <artifactId>module</artifactId>
++
++    <repositories>
++        <repository>
++            <id>corp</id>
++            <url>REPO_ROOT_URL</url>
++        </repository>
++    </repositories>
++
++    <dependencyManagement>
++        <dependencies>
++            <dependency>
++                <groupId>org.example</groupId>
++                <artifactId>example-bom</artifactId>
++                <version>1.0.0</version>
++                <type>pom</type>
++                <scope>import</scope>
++            </dependency>
++        </dependencies>
++    </dependencyManagement>
++
++    <dependencies>
++        <!-- version from the parent POM -->
++        <dependency>
++            <groupId>org.example</groupId>
++            <artifactId>example-api</artifactId>
++        </dependency>
++        <!-- version from the BOM -->
++        <dependency>
++            <groupId>org.example</groupId>
++            <artifactId>example-api2</artifactId>
++        </dependency>
++        <!-- published only to a repository of the aggregator POM, so it is not found -->
++        <dependency>
++            <groupId>org.example</groupId>
++            <artifactId>example-api3</artifactId>
++            <version>1.0.0</version>
++        </dependency>
++    </dependencies>
++</project>
+```
+
+**File**: `pkg/dependency/parser/java/pom/testdata/aggregator-repos-not-used-for-modules/pom.xml` (added, +26/-0)
+```diff
+@@ -0,0 +1,26 @@
++<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++
++    <groupId>com.example</groupId>
++    <artifactId>aggregator</artifactId>
++    <version>1.0.0</version>
++    <packaging>pom</packaging>
++
++    <repositories>
++        <!-- the module declares the same ID with another URL -->
++        <repository>
++            <id>corp</id>
++            <url>REPO_AGGREGATOR_URL</url>
++        </repository>
++        <!-- the module declares no repository with this ID -->
++        <repository>
++            <id>aggregator-other</id>
++            <url>REPO_AGGREGATOR_OTHER_URL</url>
++        </repository>
++    </repositories>
++
++    <modules>
++        <module>module</module>
++    </modules>
++</project>
+```
+
+**File**: `pkg/dependency/parser/java/pom/testdata/aggregator-repos-not-used-for-modules/repo-aggregator-artifacts.txtar` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++Aggregator repository (declared in the aggregator as "corp", which the module declares with another URL): must not be used for the module, which doesn't inherit from the aggregator POM.
++
++-- org/example/company-parent/1.0.0/company-parent-1.0.0.pom --
++<?xml version="1.0" encoding="UTF-8"?>
++<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
++    <modelVersion>4.0.0</modelVersion>
++
++    <groupId>org.example</groupId>
++    <artifactId>company-parent</artifactId>
++    <version>1.0.0</version>
++    <packaging>pom</packaging>
++</project>
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #11792** (2026-12-01): chore(deps): bump trivy-checks (@nikpivkin)
 - **PR #11767** (closed): feat(misconf): adapt control_plane_endpoints_config.ip_endpoints_config.enabled for GKE (@adityagupta26)
 - **PR #11727** (2026-11-26): fix(go): parse `-X` ldflags values without CSV splitting (@DmitriyLewen)
 - **PR #11726** (2026-11-24): chore(deps): bump the common group across 1 directory with 18 updates (@dependabot[bot])
 - **PR #11725** (2026-11-24): chore(deps): bump the github-actions group across 1 directory with 11 updates (@dependabot[bot])
 - **PR #11722** (2026-11-24): fix(cloudformation): read SqsManagedSseEnabled for SQS queues (@NarenAdithya14)
-- **PR #11720** (closed): fix(misconf): read SqsManagedSseEnabled in CloudFormation SQS adapter (@jtoledo3970)
 
 ---
 
@@ -1237,69 +1590,64 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: describe package digests and their sources
+## X. java): resolve repositories from pom.xml, parent POMs and imported BOMs as Maven
 
 **RULE**:
-When implementing operations in `docs/guide/configuration/reporting.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/dependency/parser/java/pom/mirror_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aquasecurity/trivy. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e7c77205`: docs: describe package digests and their sources. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3fd6cca8`: java): resolve repositories from pom.xml, parent POMs and imported BOMs as Maven does. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/guide/configuration/reporting.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/dependency/parser/java/pom/mirror_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      "Packages": [
-        {
-          "ID": "libssl3@3.3.2-r0",
-          "Name": "libssl3",
-          "Identifier": {
-            "PURL": "pkg:apk/alpine/libssl3@3.3.2-r0?arch=aarch64\u0026distro=3.20.3",
-            "UID": "c063faeb15a10ea8"
-          },
-          "Version": "3.3.2-r0",
-          "Arch": "aarch64",
-          "SrcName": "openssl",
-          "SrcVersion": "3.3.2-r0",
-          "Licenses": [
-            "Apache-2.0"
-          ],
-          "Maintainer": "Natanael Copa \u003cncopa@alpinelinux.org\u003e",
-          "DependsOn": [
-            "libcrypto3@3.3.2-r0",
-            "musl@1.2.5-r0"
-          ],
-          "Layer": {
-            "DiffID": "sha256:651d9022c23486dfbd396c13db293af6845731cbd098a5f5606db4bc9f5573e8"
-          },
-          "Digest": "sha1:5dd7435b217a4f82c2320879582d7c266a9c4b20",
-          "Digests": [
-            {
-              "Digest": "sha1:5dd7435b217a4f82c2320879582d7c266a9c4b20",
-              "Source": "apk-installed-db"
-            }
-          ],
-          "InstalledFiles": [
-            "lib/libssl.so.3",
-            "usr/lib/libssl.so.3"
-          ],
-          "AnalyzedBy": "apk"
-        }
-      ],
-            "UID": "6046f49632a11363"
+	"github.com/aquasecurity/trivy/pkg/set"
+					logger:       logger,
+					mirrors:      resolveMirrors(settingsMirrors, servers, nil),
+					httpClient:   http.DefaultClient,
+					notFoundPOMs: set.New[string](),
+	// that the fetch falls back to the next trivy.yaml mirror on 404 or 429, that a
+	// 429 is returned only when every mirror is rate-limited, and that a POM not found
+	// or denied with a 403 in a mirror is not requested from it again, while a 503 is retried.
+		refetch         bool                // fetch the same POM again after the first fetch
+		{
+			// The POM is fetched twice; the mirror that 404'd the first time is not requested again.
+			name:           "trivy.yaml fallback: not found POM is not requested again",
+			mirrorPatterns: []string{"*"},
+			configMirrors:  map[string][]string{"mirror": {"dead", "chain"}},
+			refetch:        true,
+			wantHits:       map[string]int{"dead": 1, "chain": 2},
+		},
+		{
+			// The POM is fetched twice; the mirror that returned 503 is requested again,
+			// since it may have recovered.
+			name:           "trivy.yaml fallback: POM failed with 503 is requested again",
+			mirrorPatterns: []string{"*"},
+			configMirrors:  map[string][]strin
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-            "UID": "f705555b49cd2259"
-            "UID": "c4a39ef718e71832"
+					logger:     logger,
+					mirrors:    resolveMirrors(settingsMirrors, servers, nil),
+					httpClient: http.DefaultClient,
+	// that the fetch falls back to the next trivy.yaml mirror on 404 or 429, and that a
+	// 429 is returned only when every mirror is rate-limited.
+				"repo1":   newServer("repo1", http.StatusOK, ""),
+				"mirror":  newServer("mirror", http.StatusOK, ""),
+				"chain":   newServer("chain", http.StatusOK, ""),
+				"dead":    newServer("dead", http.StatusNotFound, ""),
+				"limited": newServer("limited", http.StatusTooManyRequests, ""),
+				"broken":  newServer("broken", http.StatusOK, "not a pom"),
+				"limit2":  newServer("limit2", http.StatusTooManyRequests, ""),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e7c77205` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3fd6cca8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -14908,3 +14908,7 @@
 | `CYCLE-20261201-0SX6` | `2026-12-01T06:44:44.778Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11523` | Yes (`dc35ed72...`) |
 | `CYCLE-20261201-FJI1` | `2026-12-01T06:56:12.409Z` | `unhappychoice/gitlogue` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8012` | Yes (`c62cf5d0...`) |
 | `CYCLE-20261201-FUEX` | `2026-12-01T06:56:26.553Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11524` | Yes (`4bbe7038...`) |
+| `CYCLE-20261201-RV83` | `2026-12-01T07:05:47.475Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md` | Yes (`41a215ce...`) |
+| `CYCLE-20261201-S1ZY` | `2026-12-01T07:05:56.254Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11525` | Yes (`65b3f3c6...`) |
+| `CYCLE-20261201-S4LK` | `2026-12-01T07:05:59.624Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11526` | Yes (`7ea0a250...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T07:06:31.836Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-80E0B335` [Domain H] | Yes (`60459abc...`) |

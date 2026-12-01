@@ -2,15 +2,15 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T06:56:33.465Z",
+  "updated_at": "2026-12-01T07:06:33.007Z",
   "stats": {
-    "total_discovered": 12144,
-    "approved_pending_harvest": 11522,
+    "total_discovered": 12165,
+    "approved_pending_harvest": 11541,
     "harvested_count": 0,
-    "rejected_count": 622,
+    "rejected_count": 624,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11554,
-      "OFFICIAL_DOCUMENTATION": 332,
+      "COMMUNITY_AND_EXPERT": 11571,
+      "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
       "SECURITY_ADVISORIES": 67,
@@ -262843,6 +262843,454 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/materializeinc-materialize-learnings.md",
         "fileName": "materializeinc-materialize-learnings.md"
+      }
+    },
+    "SRC-825909D78A82": {
+      "id": "SRC-825909D78A82",
+      "url": "https://github.com/fallow-rs/fallow/issues/5588",
+      "title": "https://github.com/fallow-rs/fallow/issues/5588",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:03.263Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-DE94C7F0CF4E": {
+      "id": "SRC-DE94C7F0CF4E",
+      "url": "https://github.com/fallow-rs/fallow/issues/5586",
+      "title": "https://github.com/fallow-rs/fallow/issues/5586",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:03.345Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-68D6B7933B98": {
+      "id": "SRC-68D6B7933B98",
+      "url": "https://github.com/cr101",
+      "title": "https://github.com/cr101",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:03.429Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-7E2C10029080": {
+      "id": "SRC-7E2C10029080",
+      "url": "https://github.com/fallow-rs/fallow/issues/5406",
+      "title": "https://github.com/fallow-rs/fallow/issues/5406",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:03.512Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-A9A23A6B65B1": {
+      "id": "SRC-A9A23A6B65B1",
+      "url": "https://github.com/fallow-rs/fallow/issues/5017",
+      "title": "https://github.com/fallow-rs/fallow/issues/5017",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:03.601Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
+        "fileName": "fallow-rs-fallow-learnings.md"
+      }
+    },
+    "SRC-70D0699B04B8": {
+      "id": "SRC-70D0699B04B8",
+      "url": "https://example.com/enabled",
+      "title": "https://example.com/enabled",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:04.945Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-14C89E9B372B": {
+      "id": "SRC-14C89E9B372B",
+      "url": "https://example.com/disabled",
+      "title": "https://example.com/disabled",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:05.022Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-67B13D86DBD7": {
+      "id": "SRC-67B13D86DBD7",
+      "url": "https://example.com/absolute",
+      "title": "https://example.com/absolute",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:05.097Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
+        "fileName": "aquasecurity-trivy-learnings.md"
+      }
+    },
+    "SRC-6152816EE726": {
+      "id": "SRC-6152816EE726",
+      "url": "http://localhost:6969`",
+      "title": "http://localhost:6969`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T07:06:31.938Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-F175B0864B98": {
+      "id": "SRC-F175B0864B98",
+      "url": "https://crates.io/crates/helix-db",
+      "title": "https://crates.io/crates/helix-db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-E9EF1B9D2A6F": {
+      "id": "SRC-E9EF1B9D2A6F",
+      "url": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup",
+      "title": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.118Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-A8BDC36A607C": {
+      "id": "SRC-A8BDC36A607C",
+      "url": "https://www.npmjs.com/package/@helix-db/helix-db",
+      "title": "https://www.npmjs.com/package/@helix-db/helix-db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-C3BF854F1116": {
+      "id": "SRC-C3BF854F1116",
+      "url": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup",
+      "title": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.296Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-74FD3CC3CE90": {
+      "id": "SRC-74FD3CC3CE90",
+      "url": "https://pypi.org/project/helix-db",
+      "title": "https://pypi.org/project/helix-db",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.386Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-3444DBC59681": {
+      "id": "SRC-3444DBC59681",
+      "url": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup",
+      "title": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.475Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-B4315ACE143A": {
+      "id": "SRC-B4315ACE143A",
+      "url": "https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go",
+      "title": "https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.563Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-79AADAD5098A": {
+      "id": "SRC-79AADAD5098A",
+      "url": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup",
+      "title": "https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "OFFICIAL_DOCUMENTATION",
+      "authorityTier": "AUTHORITATIVE_DOC",
+      "trustScore": 0.92,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.652Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-39077E70B630": {
+      "id": "SRC-39077E70B630",
+      "url": "https://github.com/helixdb/helix-db/tree/main/crates/ast-arena-derive",
+      "title": "https://github.com/helixdb/helix-db/tree/main/crates/ast-arena-derive",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.740Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-296C8A21B603": {
+      "id": "SRC-296C8A21B603",
+      "url": "https://github.com/helixdb/helix-db/tree/main/crates/ast",
+      "title": "https://github.com/helixdb/helix-db/tree/main/crates/ast",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.830Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-B0CC32C5BC85": {
+      "id": "SRC-B0CC32C5BC85",
+      "url": "https://github.com/helixdb/helix-db/tree/main/crates/graph-algorithms",
+      "title": "https://github.com/helixdb/helix-db/tree/main/crates/graph-algorithms",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T07:06:32.919Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
+      }
+    },
+    "SRC-4D83FE0F6531": {
+      "id": "SRC-4D83FE0F6531",
+      "url": "https://raw.githubusercontent.com/HelixDB/helix-db/main/crates/cli/install.ps1",
+      "title": "https://raw.githubusercontent.com/HelixDB/helix-db/main/crates/cli/install.ps1",
+      "status": "REJECTED_BINARY_EXECUTABLE_REJECTED",
+      "rejection_reasons": [
+        "BINARY_EXECUTABLE_REJECTED"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T07:06:33.007Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
+        "fileName": "helixdb-helix-db-learnings.md"
       }
     }
   }

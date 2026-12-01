@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T06:56:36.188Z",
+  "last_updated": "2026-12-01T07:06:33.780Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28354,
+  "total_items": 28363,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -229747,8 +229747,8 @@
       "slug": "helixdb-helix-db",
       "platform": "github",
       "source_url": "https://github.com/HelixDB/helix-db",
-      "source_version": "76904050",
-      "content_hash": "7d745df17b2b252c84644e6664e649a60788a889b2bc835a8d1d99661bd241b9",
+      "source_version": "c62587f8",
+      "content_hash": "7ea0a2500e78de39e50320b909c7399d733d0770322f51d0d62c418aa79ba52a",
       "dossier_path": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/helixdb-helix-db-learnings.md",
       "promoted_rules": [
@@ -229796,6 +229796,11 @@
           "number": 10803,
           "title": "Default the CLI to Docker v0.0.19",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11526,
+          "title": "Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -229803,7 +229808,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:50:22.094Z",
+      "verified_at": "2026-12-01T07:05:59.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -229845,10 +229850,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "repository": "HelixDB/helix-db",
-      "source_version": "76904050",
-      "content_hash": "ccce1b8779d34b6b2dcf9ff42f98d03cf30541849dd406876a8ec295a8ff45b7",
+      "source_version": "c62587f8",
+      "content_hash": "40ba4756d70c6810bb169dd2cb7373f189c6f5c2ff91e735bbf8d77af0d7c9c7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T00:50:22.822Z"
+      "persisted_at": "2026-12-01T07:06:00.106Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db",
@@ -229857,10 +229862,10 @@
       "relative_path": "08_VERIFICATION/helixdb-helix-db-verification-protocol-empirical-defect-shield-for-helixdb-helix.md",
       "title": "Verification Protocol: Empirical Defect Shield for HelixDB/helix-db",
       "repository": "HelixDB/helix-db",
-      "source_version": "76904050",
-      "content_hash": "f063a4ccb9a1a8e77607b072a97a49007fbd08af29e35c77376b09776c54c199",
+      "source_version": "c62587f8",
+      "content_hash": "72b0bf179ec605760ed643914c8e09aa6ce6339a2306fd4c3f87472031ebce83",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T00:50:23.027Z"
+      "persisted_at": "2026-12-01T07:06:00.309Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-venastine-research-xing4-0-29b-a4b-gguf-learn",
@@ -229894,9 +229899,9 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "812a5d284053c4899a3f36ba75d5a2bcc5904c967b5c68d3f4995f7838f0d315",
+      "content_hash": "8aac5fea7c0c7c2f0e983d9add9d297cf737ad830870972099723a25fe07b4aa",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T00:50:27.967Z"
+      "persisted_at": "2026-12-01T07:06:33.543Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-helixdb-helix-db-learnings",
@@ -229906,9 +229911,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for helixdb-helix-db-learnings",
       "repository": "helixdb-helix-db-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cfb82746e03e81748db1e2b37664a1970ba262e3eda26b26684bba756d2ce70",
+      "content_hash": "3affea4a3f9c1ac080d25467ea647f9f372e2f38876bacc28a1a0d6885b9f887",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T00:50:28.172Z"
+      "persisted_at": "2026-12-01T07:06:33.780Z"
     },
     "learn-github-lingyired-status-trio": {
       "learning_id": "learn-github-lingyired-status-trio",
@@ -240436,8 +240441,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "e7c77205",
-      "content_hash": "d4e93ad8bd6957ca297b6466c8c3d037547a5a87c921e74ac00bad4a7f642952",
+      "source_version": "3485811d",
+      "content_hash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -240495,6 +240500,11 @@
           "number": 10892,
           "title": "describe package digests and their sources",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11525,
+          "title": "resolve repositories from pom.xml, parent POMs and imported BOMs as Maven",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240502,7 +240512,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T12:03:39.570Z",
+      "verified_at": "2026-12-01T07:05:56.006Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240544,10 +240554,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "e7c77205",
-      "content_hash": "b628ad581d24bcc6b42d85e6074e0c433ece261c5c02eec35c11f2d43a317756",
+      "source_version": "3485811d",
+      "content_hash": "becb3194a2e05453bb28685696c3b691db250a58303c786f844e1b51709a8ec3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T12:03:40.321Z"
+      "persisted_at": "2026-12-01T07:05:56.709Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -240556,10 +240566,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "e7c77205",
-      "content_hash": "05b41723eb74f5d42808f77c090029dc19bf94e7ca8a140cddfd6bf7dac6174f",
+      "source_version": "3485811d",
+      "content_hash": "62853b45209d1a80e10ecbe2776d9a883ec7498a8ce8de9bca77935308dee4f8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:03:40.528Z"
+      "persisted_at": "2026-12-01T07:05:56.898Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -240655,9 +240665,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "f3a3937f8c522c63d4636b0835a94759f289da459db0e2737c8e6a061f6c5156",
+      "content_hash": "63d5e5eedcde9288f7a3677d64a9b5390a1fe26504af5d63cbdf7eba15a32587",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T12:03:51.632Z"
+      "persisted_at": "2026-12-01T07:06:05.683Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -240667,9 +240677,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "98a6874807dccbc636f34f3116c8ca2429a8ecdf0f3ac162312dfe344ba86bd4",
+      "content_hash": "1275d43a92685319b83cd133492eba4851d9099506fbb663d0b2463e819471b0",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T12:03:51.844Z"
+      "persisted_at": "2026-12-01T07:06:05.869Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -246981,8 +246991,8 @@
       "slug": "fallow-rs-fallow",
       "platform": "github",
       "source_url": "https://github.com/fallow-rs/fallow",
-      "source_version": "93d144f6",
-      "content_hash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
+      "source_version": "cf74c301",
+      "content_hash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
       "dossier_path": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/fallow-rs-fallow-learnings.md",
       "promoted_rules": [
@@ -247042,7 +247052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:36:11.718Z",
+      "verified_at": "2026-12-01T07:05:47.238Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247082,10 +247092,10 @@
       "relative_path": "08_VERIFICATION/fallow-rs-fallow-verification-protocol-empirical-defect-shield-for-fallow-rs-fal.md",
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs/fallow",
       "repository": "fallow-rs/fallow",
-      "source_version": "93d144f6",
-      "content_hash": "b5dff9b1d81deb947073aafd4598f258d7b02704b39585932b8d71b574433c7d",
+      "source_version": "cf74c301",
+      "content_hash": "8671492056c230c87702bd5916d4e66e2eefbfcb80a66d9019d0772f4b7c7f85",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:36:13.414Z"
+      "persisted_at": "2026-12-01T07:05:48.368Z"
     },
     "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf": {
       "learning_id": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
@@ -247209,9 +247219,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for fallow-rs-fallow-learnings",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "d40f5915e5bf80777446ad95491f4b3837b8b54d5a4cc9adc079e686a9ebffc2",
+      "content_hash": "ebbadfc2b10f8584c836e043aea7870273a36a782053a57752ebfee0ea38f4ea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:36:29.873Z"
+      "persisted_at": "2026-12-01T07:06:04.453Z"
     },
     "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment": {
       "item_id": "candidate_directive-embedded-metadata-parameter-authority-gguf-sampling-self-containment",
@@ -269463,10 +269473,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-fallow-rs-fallow-quality-verification-intelligence-fallow-rs-fallow-core-invaria.md",
       "title": "Quality & Verification Intelligence: fallow-rs/fallow Core Invariants",
       "repository": "fallow-rs/fallow",
-      "source_version": "0c0dee79",
-      "content_hash": "fe1a9dadcbb306262ef84c821775fde46a560f8c081d387dab622793eeb7abd1",
+      "source_version": "cf74c301",
+      "content_hash": "1917bc1d32f9bc579625dc5d7ee5de16ea3a19fdb86feefbb08198177a701be9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:28:12.137Z"
+      "persisted_at": "2026-12-01T07:05:47.994Z"
     },
     "learn-github-sozercan-kaset": {
       "learning_id": "learn-github-sozercan-kaset",
@@ -269612,9 +269622,9 @@
       "title": "Quality & Verification Intelligence: fallow-rs-fallow-learnings Core Invariants",
       "repository": "fallow-rs-fallow-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2c811c49dde2286c7d0b4d900fb1eb4e23638f6f849f3ae15438ce6488db1c1",
+      "content_hash": "c5b2c9194da209f99bdd4a367428615b950a9c0be2a7a0d65e105a63291c1793",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:28:26.579Z"
+      "persisted_at": "2026-12-01T07:06:04.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abenzerps-qwen-image-2-1-turbo-quantized-lear",
@@ -391011,6 +391021,118 @@
       "content_hash": "99c7ce296764e697a7e3402d2dfd2774cbd7b7a5cc43114ebd45ff35f94cfe52",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T06:56:33.867Z"
+    },
+    "candidate_directive-ignore-type-only-imports-of-server-only-modules": {
+      "item_id": "candidate_directive-ignore-type-only-imports-of-server-only-modules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RVGU-ignore-type-only-imports-of-server-only-modules.md",
+      "title": "ignore type-only imports of server-only modules",
+      "repository": "fallow-rs/fallow",
+      "source_version": "cf74c301",
+      "content_hash": "878ca02df191f697b3ec0ac047c26e2d01a232bb71a4a6048444600d54d10217",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:05:47.793Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-fallow-rs-fallow-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in fallow-rs/fallow",
+      "repository": "fallow-rs/fallow",
+      "source_version": "cf74c301",
+      "content_hash": "73d71424655be1bb7ca078a6700fef42534dc5618ef80a1476df5b035fabaab8",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:05:48.202Z"
+    },
+    "rule-11525": {
+      "learning_id": "rule-11525",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11525,
+      "title": "resolve repositories from pom.xml, parent POMs and imported BOMs as Maven",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "3485811d",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T07:05:56.006Z"
+    },
+    "candidate_directive-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven": {
+      "item_id": "candidate_directive-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S270-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven.md",
+      "title": "resolve repositories from pom.xml, parent POMs and imported BOMs as Maven",
+      "repository": "aquasecurity/trivy",
+      "source_version": "3485811d",
+      "content_hash": "b9507307043b9ff9a27a18583d92468a67736a62c547c9ec66b6aff0bfd7994b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:05:56.510Z"
+    },
+    "rule-11526": {
+      "learning_id": "rule-11526",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11526,
+      "title": "Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0",
+      "source_url": "https://github.com/HelixDB/helix-db",
+      "source_version": "c62587f8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T07:05:59.384Z"
+    },
+    "candidate_directive-release-sdks-typescript-4-0-0-rust-4-0-0-python-0-4-0-and-go-v0-4-0": {
+      "item_id": "candidate_directive-release-sdks-typescript-4-0-0-rust-4-0-0-python-0-4-0-and-go-v0-4-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SUL7-release-sdks-typescript-4-0-0-rust-4-0-0-python-0-4-0-and-go-v0-4-0.md",
+      "title": "Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0",
+      "repository": "helixdb-helix-db-learnings",
+      "source_version": "HEAD",
+      "content_hash": "28bb814ac573c12775bf78c2c2f4656602404631729753fd997f3cd3aad1933a",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:06:33.316Z"
+    },
+    "candidate_directive-security-ignore-type-only-imports-of-server-only-modules": {
+      "item_id": "candidate_directive-security-ignore-type-only-imports-of-server-only-modules",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S7VR-security-ignore-type-only-imports-of-server-only-modules.md",
+      "title": "security): ignore type-only imports of server-only modules",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8874aaa689a88bfc497a2ab3edfc194e8b9d5145b9885bb4b9144f0c1aa91fbb",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:06:03.883Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow-learnings": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-fallow-rs-fallow-learnings",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-fallow-rs-fallow-learnings-adr-subsystem-boundary-modular-decoupling-in-fallow-r.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in fallow-rs-fallow-learnings",
+      "repository": "fallow-rs-fallow-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd7cf2235908ad02f46f675a3978991626760d907019b120a6b54740f323453a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T07:06:04.286Z"
+    },
+    "candidate_directive-java-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven": {
+      "item_id": "candidate_directive-java-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-S941-java-resolve-repositories-from-pom-xml-parent-poms-and-imported-boms-as-maven.md",
+      "title": "java): resolve repositories from pom.xml, parent POMs and imported BOMs as Maven",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dac76a68381bc57ee81f60bb18e9a79e3f97b57613202def5066d1f8938f8a2e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T07:06:05.478Z"
     }
   },
   "ai-builder-brain": {

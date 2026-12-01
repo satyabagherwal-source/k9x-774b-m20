@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T06:56:26.572Z",
+  "last_updated": "2026-12-01T07:05:59.637Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4896,14 +4896,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-fallow-rs-fallow",
-      "content_hash": "d01182f39f88a64ce380d148e98e44616aaf8cfa96f0ab052c33a1e57578f9e2",
-      "verified_at": "2026-11-30T04:36:12.245Z",
+      "content_hash": "41a215ced2e875b16e2ae22e77652bf5a2ab5ecde5735aab1fd85fe870dab1b4",
+      "verified_at": "2026-12-01T07:05:47.531Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:36:12.245Z"
+      "last_updated": "2026-12-01T07:05:47.531Z"
     },
     "expo/create-react-native-app": {
       "repository": "expo/create-react-native-app",
@@ -6081,14 +6081,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-helixdb-helix-db",
-      "content_hash": "7d745df17b2b252c84644e6664e649a60788a889b2bc835a8d1d99661bd241b9",
-      "verified_at": "2026-11-27T00:50:22.376Z",
+      "content_hash": "7ea0a2500e78de39e50320b909c7399d733d0770322f51d0d62c418aa79ba52a",
+      "verified_at": "2026-12-01T07:05:59.636Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T00:50:22.376Z"
+      "last_updated": "2026-12-01T07:05:59.636Z"
     },
     "microsoft/fluentui": {
       "repository": "microsoft/fluentui",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "d4e93ad8bd6957ca297b6466c8c3d037547a5a87c921e74ac00bad4a7f642952",
-      "verified_at": "2026-11-27T12:03:39.867Z",
+      "content_hash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
+      "verified_at": "2026-12-01T07:05:56.266Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T12:03:39.867Z"
+      "last_updated": "2026-12-01T07:05:56.266Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
