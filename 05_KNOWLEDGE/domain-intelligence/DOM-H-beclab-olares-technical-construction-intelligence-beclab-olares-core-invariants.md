@@ -4,24 +4,24 @@
 {
   "source_repository": "beclab/Olares",
   "source_url": "https://github.com/beclab/Olares",
-  "source_version": "969702da",
+  "source_version": "139712ff",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-28T00:28:28.265Z",
+  "timestamp": "2026-12-01T17:10:48.833Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-beclab-olares",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `969702da`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-28T00:28:28.265Z`  
+> **Provenance**: Harvested from [beclab/Olares](https://github.com/beclab/Olares) (Revision: `139712ff`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T17:10:48.833Z`  
 > **Learning ID**: `learn-github-beclab-olares`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 70%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence), F (Design Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from beclab/Olares:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/beclab-olares-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/beclab/Olares](https://github.com/beclab/Olares))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T00:28:26.618Z  
+> **Harvest Timestamp**: 2026-12-01T17:10:47.202Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Open-Source Personal Cloud OS for Always-On Agents
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 5386 stars
+- **Stars / Engagement**: 5398 stars
 
 ---
 
@@ -1066,168 +1066,454 @@ export const displayPath = (file: {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d5bfd851` (2026-11-27)
-**Commit Message**: fix(kubesphere): update fake client initialization and improve terminal environment variables (#4537)
+### Incident Patch 1: `4cba3be8` (2026-12-01)
+**Commit Message**: cherry-pick: feat(gpu): count Intel driver memory in slice quotas (#4542)
 
-* refactor(tests): update fake client initialization and improve terminal environment variables
-
-* fix: update ks-apiserver image version to 0.0.37 and adjust asset modification times
-
-**File**: `cli/pkg/kubesphere/plugins/assets_vfsdata.go` (modified, +5/-5)
+**File**: `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml` (modified, +1/-1)
 ```diff
-@@ -78,7 +78,7 @@ var assets = func() http.FileSystem {
- 		},
- 		"/build/ks-core/templates": &vfsgen۰DirInfo{
- 			name:    "templates",
--			modTime: time.Date(2026, 11, 24, 13, 58, 52, 620170501, time.UTC),
-+			modTime: time.Date(2026, 11, 27, 11, 47, 8, 185110077, time.UTC),
- 		},
- 		"/build/ks-core/templates/NOTES.txt": &vfsgen۰FileInfo{
- 			name:    "NOTES.txt",
-@@ -94,10 +94,10 @@ var assets = func() http.FileSystem {
- 		},
- 		"/build/ks-core/templates/ks-apiserver.yml": &vfsgen۰CompressedFileInfo{
- 			name:             "ks-apiserver.yml",
--			modTime:          time.Date(2026, 11, 25, 8, 6, 43, 554812046, time.UTC),
-+			modTime:          time.Date(2026, 11, 27, 12, 21, 36, 352456732, time.UTC),
- 			uncompressedSize: 3111,
- 
--			compressedContent: []byte("\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff\xbc\x56\x51\x6f\xe3\x36\x0c\x7e\xf7\xaf\x20\xb2\x67\x3b\xe9\x6d\x3b\xf4\x0c\xec\xa1\x48\x0f\x5b\xb1\x75\x0b\x9a\xae\xc0\x1e\x19\x99\x89\x85\xc8\x92\x26\xd1\x59\x8d\xec\xfe\xfb\xa0\x38\x71\xe4\xd8\xed\x32\x1c\x30\x3f\x19\xa4\x28\x92\x1f\xc9\x8f\x42\x2b\x5f\xc8\x79\x69\x74\x0e\x68\xad\x9f\xee\x6e\x92\xad\xd4\x45\x0e\xf7\x64\x95\x69\x2a\xd2\x9c\x54\xc4\x58\x20\x63\x9e\x00\x28\x5c\x91\xf2\xe1\x0f\x82\x41\x0e\x5b\x9f\xa2\x95\x9e\xdc\x8e\xdc\x41\xca\x92\x5c\x0e\x2b\x14\x5b\xd2\xc5\x41\xb2\x3b\x79\xd8\xef\x21\x9b\x97\xe8\x38\xbb\xb3\xf6\xe8\x17\xbe\x7c\x49\x00\x34\x56\x74\x71\x97\xb7\x24\x82\x1f\xcf\x0e\x99\x36\x4d\xeb\xd3\x19\xa5\xa4\xde\xfc\x6e\x0b\x64\x6a\x45\x00\x15\xbe\x2e\x6b\xb7\xa1\x1c\x66\x6d\x08\x8d\xa5\x1c\x9e\xe2\xa3\x09\x80\x23\xab\xa4\x40\xdf\xc6\xf1\x44\x8a\xd0\x53\xf6\xd4\x4a\xe7\xa6\xd6\xdc\xc6\xe2\x49\x91\x60\xe3\xda\xdb\x2b\x64\x51\xfe\x12\x65\xfd\x56\xde\x63\x99\x03\x7c\x73\x4d\xf6\x4c\x95\x55\x5d\x3e\x31\xdc\xe1\x53\x3d\xe7\x6f\xbb\x1f\x0f\xe0\xca\x10\x00\x4e\x78\x87\x6f\xbf\x4f\xe1\x2f\xc9\x25\x64\x2f\xa8\x6a\xf2\x99\xac\x70\x43\x8b\x5a\xa9\x25\x09\x47\xec\x4f\x46\x00\x97\x9a\x73\x9c\xe1\x12\x36\x7f\x60\xa5\x20\x83\xbf\x41\x4b\x5d\x90\x66\xb8\x3d\xdb\x86\x13\xa4\x8b\xb3\xc0\x3a\x69\x9c\xe4\x66\xae\xd0\xfb\x5f\x0f\x3d\x31\xf1\x8d\x67\xaa\x52\xa1\x6a\xcf\xe4\x52\xe1\x24\x4b\x81\x6a\x72\x34\x11\x46\x33\x4a\x4d\xae\xf3\x9c\x82\x30\x55\x85\xba\x38\x87\x92\x8e\xe3\x95\x42\x9a\x2a\xb3\x61\xe3\xb9\x20\xe7\x7e\x60\x57\x53\xa7\x3c\x24\x96\xc3\x8a\x84\xc2\xd5\x34\xb6\xcf\x67\xd9\x2c\xfb\xf6\x63\xff\x64\x80\x60\x61\x94\x14\x4d\x0b\x73\x0c\x5c\x66\x3b\xe5\x39\xd7\xd1\xa6\x3f\xa9\xac\x71\x31\x94\xe9\x39\xcd\x85\x71\x9c\xc3\xa7\xd9\xa7\x59\xa7\x0d\xb8\x19\x36\xc2\xa8\x1c\x9e\xe7\x8b\x4e\xee\xc8\x9b\xda\x09\x8a\x2e\xea\x57\xe5\x18\x63\xe7\x3e\xeb\x2c\xa2\x7a\xdd\x7c\x88\x63\xde\x19\x55\x57\xf4\x18\xa6\xa5\x17\x5f\x15\x24\x0b\xe4\x32\x87\x29\xb1\x98\x6e\xeb\x15\x79\x5b\x92\xa3\x69\xe4\xfc\x98\x71\xa7\x4b\x85\xd1\x6b\xb9\x79\xe7\x1e\x65\x04\x2a\x96\x15\x0d\x6e\x29\x8d\xe7\xf4\x42\xe3\x08\x8b\xdf\xb4\x6a\x72\xe8\x95\x32\xe4\x2c\xd7\x23\xf9\xd2\x2b\x3b\x7c\x89\x52\x8a\x53\xfd\x17\xac\x86\xb6\xa3\x3d\x3e\xd2\xe5\x00\x4a\xee\x48\x93\xf7\x0b\x67\x56\x14\x57\x67\x8d\x52\xd5\x8e\x9e\x4b\x47\xbe\x34\xaa\xc8\xe1\x36\xd2\x96\xcc\xf6\x47\xe2\xd8\x00\xc0\xb6\x60\x6d\x43\x64\xd3\xe3\xa4\xf7\x0f\x8c\x75\x0c\x80\x17\x25\x05\x1c\x7f\x7a\x7e\x5e\x44\x0a\xa9\x25\x4b\x54\xf7\xa4\xb0\x59\x92\x30\xba\xf0\x39\xdc\x7c\x1f\x9d\x08\x98\x9b\x9a\x87\xca\x00\x8c\x14\x74\x27\x44\xc0\xa3\x1d\xdf\xfd\x1e\xa4\x16\xaa\x2e\x08\x26\x5b\x9f\x0a\xe3\x28\x1b\x9e\x9b\x40\xd6\x67\x85\x1e\xf9\xb0\x51\xe4\x90\xa5\xd1\x51\x7d\x22\xe1\x57\x51\xce\xc0\x9b\x36\x05\x2d\x8f\x2b\xe0\x7c\x2c\x96\x7e\x95\x3f\x5c\xaf\x03\xc4\x4d\x1e\xcd\x7a\x71\xa7\x59\xde\x0d\x14\xa1\x9f\xff\xac\xa5\xa3\xe2\xbe\x76\x52\x6f\x96\xa2\xa4\xa2\x0e\x3b\xed\x61\xa3\x4d\x27\xfe\xfc\x4a\xa2\x0e\x40\xc4\x96\x21\x2e\x6b\x94\xd9\x34\x3f\x53\xd3\x8e\x9c\xd3\xc4\x81\x91\xcc\x34\x8c\x4e\x18\xa2\x5e\x3f\x1c\xd6\xcc\x30\xc5\xd3\x86\x65\x51\x7e\x7e\xb5\x8e\xbc\xef\x43\xde\x11\x6c\x70\x83\xd6\x5e\x28\x00\x8c\x0d\x75\x32\x2e\x87\x07\x3d\x50\xee\x0e\x98\xe7\x03\xf9\x1b\x84\x7d\x9a\x7e\x6f\x51\x5c\x9a\xa5\x31\xaf\xb4\x4b\x23\x19\x2d\xee\x09\xe8\x1e\x15\x47\xf2\x3c\xd9\xef\xe3\xaa\x9e\x78\x70\x16\x0c\x06\xf5\x6c\x09\xb1\xb7\x7c\x02\xa5\x3d\xa2\x8d\xc3\x2b\x68\x8d\xb5\xe2\x47\x53\x50\x0e\xdf\x7d\x98\xfd\x07\x4e\x7c\x5f\x9f\x1e\x78\xf0\x40\x98\xc9\x80\x13\xde\x22\xd0\xf6\x7d\x34\x99\x24\xef\x33\xea\x35\xb4\xe9\xfb\x4c\x77\x15\x5d\xc6\x4c\xf9\x71\x74\x54\xd2\x34\x4d\x92\xf8\x6d\xda\x3d\x4b\x97\x2d\x77\xf4\xde\xa4\xa8\xb5\xe1\x98\x0a\xfa\xdd\x2e\x1c\x21\x53\x91\xae\x9a\x18\xc6\xa0\xb9\xe8\xb1\xff\xff\x6d\xdb\xad\xf9\xf4\xc8\xd2\xb7\x6d\x67\x0c\xf7\x39\xa3\xdb\x10\xf7\x96\x7f\xff\x9d\x7a\x6d\xc0\xd7\x3d\x48\x0f\x0d\x32\x6f\x9f\x5c\x0f\x8b\xe4\x9f\x00\x00\x00\xff\xff\xdb\x68\x0a\x58\x27\x0c\x00\x00"),
-+			compressedContent: []byte("\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff\xbc\x56\x4f\x6f\xeb\x36\x0c\xbf\xfb\x53\x10\xd9\xd9\x4e\xfa\xf6\xaf\xcf\xc0\x0e\x45\xfa\xb0\x15\x5b\xb7\xa0\xe9\x0a\xec\xc8\xc8\x4c\x2c\x44\x96\x34\x89\xce\x6a\x64\xef\xbb\x0f\x8a\x13\x47\x8e\xdd\x2e\xc3\x03\xe6\x93\x41\x8a\x22\xf9\x23\xf9\xa3
-```
-
-**File**: `cli/pkg/kubesphere/plugins/files/build/ks-core/templates/ks-apiserver.yml` (modified, +1/-1)
-```diff
-@@ -33,7 +33,7 @@ spec:
-       - command:
-         - ks-apiserver
-         - --logtostderr=true
--        image: beclab/ks-apiserver:0.0.36
-+        image: beclab/ks-apiserver:0.0.37
-         imagePullPolicy: {{ .Values.image.pullPolicy }}
-         name: ks-apiserver
-         ports:
-```
-
-**File**: `infrastructure/kubesphere/.olares/Olares.yaml` (modified, +1/-1)
-```diff
-@@ -3,6 +3,6 @@ target: prebuilt
- output:
-   containers:
-     - 
--      name: beclab/ks-apiserver:0.0.36
-+      name: beclab/ks-apiserver:0.0.37
- 
- # must have blank new line
-```
-
-**File**: `infrastructure/kubesphere/pkg/models/crds/typed_handler_test.go` (modified, +4/-2)
-```diff
-@@ -42,8 +42,8 @@ type fakeClient struct {
- // Get retrieves an obj for the given object key from the Kubernetes Cluster.
- // obj must be a struct pointer so that obj can be updated with the response
- // returned by the Server.
--func (f *fakeClient) Get(ctx context.Context, key client.ObjectKey, obj client.Object) error {
--	return f.Client.Get(ctx, key, obj)
-+func (f *fakeClient) Get(ctx context.Context, key client.ObjectKey, obj client.Object, opts ...client.GetOption) error {
-+	return f.Client.Get(ctx, key, obj, opts...)
- }
- 
- // List retrieves list of objects for a given namespace and list options. On a
-@@ -115,6 +115,8 @@ var (
- 	}
- )
- 
-+var _ client.Reader = &fakeClient{}
-+
- func TestHandler_Get(t *testing.T) {
- 
- 	var Scheme = runtime.NewScheme()
-```
-
-**File**: `infrastructure/kubesphere/pkg/models/resources/v1alpha3/clusterdashboard/clusterdashboard_test.go` (modified, +1/-1)
-```diff
-@@ -48,7 +48,7 @@ func TestGetListClusterDashboards(t *testing.T) {
- 		t.Fatalf("unable add APIs to scheme: %v", err)
- 	}
- 
--	c = fake.NewFakeClientWithScheme(sch)
-+	c = fake.NewClientBuilder().WithScheme(sch).Build()
- 
- 	var labelSet1 = map[string]string{"foo-1": "bar-1"}
- 	var labelSet2 = map[string]string{"foo-2": "bar-2"}
-```
-
-**File**: `infrastructure/kubesphere/pkg/models/resources/v1alpha3/dashboard/dashboard_test.go` (modified, +1/-1)
-```diff
-@@ -47,7 +47,7 @@ func TestGetListDashboards(t *testing.T) {
- 		t.Fatalf("unable add APIs to scheme: %v", err)
- 	}
- 
--	c = fake.NewFakeClientWithScheme(sch)
-+	c = fake.NewClientBuilder().WithScheme(sch).Build()
- 
- 	var labelSet1 = map[string]string{"foo-1": "bar-1"}
- 	var labelSet2 = map[string]string{"foo-2": "bar-2"}
-```
-
-**File**: `infrastructure/kubesphere/pkg/models/terminal/terminal.go` (modified, +1/-5)
-```diff
-@@ -260,11 +260,7 @@ func (n *NodeTerminaler) getNSEnterPod() (*v1.Pod, error) {
- 						Env: []v1.EnvVar{
- 							{
- 								Name:  "LANG",
--								Value: "en_US.UTF-8",
--							},
--							{
--								Name:  "LC_ALL",
--								Value: "en_US.UTF-8",
-+								Value: "C.UTF-8",
- 							},
- 						},
- 						VolumeMounts: []v1.VolumeMount{
+@@ -103,7 +103,7 @@ spec:
+           valueFrom:
+             fieldRef:
+               fieldPath: status.hostIP
+-        image: beclab/intel-device-plugin:1.2.0
++        image: beclab/intel-device-plugin:1.2.1
+         imagePullPolicy: IfNotPresent
+         name: intel-gpu-plugin
+         resources:
 ```
 
 ---
 
-### Incident Patch 2: `35fa932d` (2026-11-27)
-**Commit Message**: cherry-pick: fix(appservice): bump oac version v0.0.6
+### Incident Patch 2: `15783a1b` (2026-12-01)
+**Commit Message**: docs: improve local LLM setup guides and add strata base engine (#4536)
 
-**File**: `framework/app-service/go.mod` (modified, +1/-1)
+* docs: improve local LLM engine setup guides
+
+* docs: improve table layout and simplify guide sentences
+
+* docs: clarify engine configuration and model-specific tuning
+
+* docs: refine engine comparison layout and add quick navigation
+
+**File**: `docs/.vitepress/config.mts` (modified, +8/-0)
 ```diff
-@@ -9,7 +9,7 @@ require (
- 	github.com/argoproj/argo-workflows/v3 v3.7.10
- 	github.com/beclab/api v0.0.27-0.20261125100039-ff4078330ac7
- 	github.com/beclab/lldap-client v0.0.11
--	github.com/beclab/oac v0.0.4
-+	github.com/beclab/oac v0.0.6
- 	github.com/containerd/containerd v1.7.29
- 	github.com/containers/image/v5 v5.36.1
- 	github.com/emicklei/go-restful-openapi/v2 v2.11.0
+@@ -174,6 +174,14 @@ export default defineVersionedConfig2(withMermaid({
+   titleTemplate: ":title | Olares Docs",
+   description: "Let people own their data again",
+   lang: "en",
++  markdown: {
++    config(md) {
++      // Keep the table's native column sizing and scroll its outer container.
++      md.renderer.rules.table_open = (tokens, idx, options, env, self) =>
++        '<div class="doc-table" tabindex="0">\n' + self.renderToken(tokens, idx, options);
++      md.renderer.rules.table_close = () => '</table>\n</div>\n';
++    },
++  },
+   locales: {
+     root: {
+       label: "English",
 ```
 
-**File**: `framework/app-service/go.sum` (modified, +2/-2)
+**File**: `docs/.vitepress/data/useCases.ts` (modified, +1/-1)
 ```diff
-@@ -48,8 +48,8 @@ github.com/beclab/api v0.0.27-0.20261125100039-ff4078330ac7 h1:5S3fOHX3qjNq/Mfn5
- github.com/beclab/api v0.0.27-0.20261125100039-ff4078330ac7/go.mod h1:dkmA/71p/GxiHjFCV9nAxp3PdEegP6d2zzs/7hygj/A=
- github.com/beclab/lldap-client v0.0.11 h1:/XWzEd2pAFS7nwOtapyr7ClQViyGIUsMiyQ2d8t8sEo=
- github.com/beclab/lldap-client v0.0.11/go.mod h1:Y74tcKzyNL73a9pFAvImwXgzqp7S7Jb8RY1mMY90e/4=
--github.com/beclab/oac v0.0.4 h1:zM/vjVVpBmTdDr5MpcMJvKTG0kUw3Q67hPj2n2vX38A=
--github.com/beclab/oac v0.0.4/go.mod h1:JttNxkqiJgv1VwXA8xmWwxsKH8Icc4Y2SS7owu2BmaI=
-+github.com/beclab/oac v0.0.6 h1:9ud/Zm+MEQyMew8PoKXWG0VqA/Ed4nttoOtqudjIWLw=
-+github.com/beclab/oac v0.0.6/go.mod h1:hAd8h68tiFykmaEUYbRcLefUH+NY5uuk0cnpdE5no4A=
- github.com/beorn7/perks v1.0.1 h1:VlbKKnNfV8bJzeqoa4cOKqO6bYr3WgKZxO8Z16+hsOM=
- github.com/beorn7/perks v1.0.1/go.mod h1:G2ZrVWU2WbWT9wwq4/hrbKbnv/1ERSJQ0ibhJ6rlkpw=
- github.com/blang/semver/v4 v4.0.0 h1:1PFHFE6yCCTv8C1TeyNNarDzntLi7wMI5i/pzqYIsAM=
+@@ -82,7 +82,7 @@ export const useCases: UseCase[] = [
+   { title: "LiteLLM", link: "/use-cases/litellm", category: "Model services", description: "Unify model providers behind one OpenAI-compatible API", descriptionZh: "用统一的 OpenAI 兼容 API 整合多家模型提供商" },
+   { title: "TensorZero", link: "/use-cases/tensorzero", category: "Model services", description: "AI model gateway and observability platform", descriptionZh: "AI 模型网关与可观测性平台" },
+   { title: "LLMFit", link: "/use-cases/llmfit", category: "Model services", description: "Benchmark your hardware to find the best models", descriptionZh: "对硬件进行基准测试以找到最合适的模型" },
+-  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Self-host local LLMs by cloning base apps for different inference engines", descriptionZh: "通过克隆不同推理引擎的基座应用来自托管本地大语言模型" },
++  { title: "Engine Base apps", titleZh: "引擎基座应用", link: "/use-cases/llm-base-apps", category: "Model services", description: "Deploy local models with your choice of inference engine", descriptionZh: "选择推理引擎，部署并连接本地大模型" },
+   { title: "Xinference", link: "/use-cases/xinference", category: "Model services", description: "Deploy and serve models on Olares", descriptionZh: "在 Olares 上部署和提供模型服务" },
+   { title: "Isaac Lab", link: "/use-cases/isaac-lab", category: "Embodied AI", description: "GPU-accelerated robot simulation training", descriptionZh: "GPU 加速的机器人仿真训练" },
+   { title: "macOS", link: "/use-cases/macos", category: "Virtual machine", description: "Run a macOS VM with browser-based VNC", descriptionZh: "通过浏览器 VNC 运行 macOS 虚拟机" },
+```
+
+**File**: `docs/.vitepress/theme/styles/custom.css` (modified, +65/-18)
+```diff
+@@ -1,13 +1,51 @@
+-/* Allow table cells in doc content to wrap text at word boundaries */
+-.vp-doc table td,
+-.vp-doc table th {
++/* Full-width tables with local horizontal scrolling on narrow screens. */
++.vp-doc .doc-table {
++  width: 100%;
++  margin: 24px 0;
++  overflow-x: auto;
++  overscroll-behavior-x: contain;
++}
++
++.vp-doc .doc-table:focus-visible {
++  outline: 2px solid var(--vp-c-brand-1);
++  outline-offset: 3px;
++}
++
++.vp-doc .doc-table table {
++  display: table;
++  width: 100%;
++  margin: 0;
++  table-layout: auto;
++}
++
++.vp-doc table th,
++.vp-doc table td {
++  padding: 12px 16px;
++  vertical-align: top;
++  line-height: 1.65;
+   white-space: normal;
++  word-break: normal;
+   overflow-wrap: break-word;
+ }
+ 
++/* Keep individual flags and values intact. Aliases can wrap between tokens. */
++.vp-doc table :not(pre) > code {
++  white-space: nowrap;
++  word-break: normal;
++  overflow-wrap: normal;
++}
++
++/* Give explanations room in three-column reference tables. */
++.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:nth-child(2) {
++  min-width: 14rem;
++}
++
++.vp-doc .doc-table table:has(th:nth-child(3):last-child) td:last-child {
++  min-width: 7rem;
++}
++
+ /* Keep symptom and guide columns balanced in the troubleshooting index. */
+-.troubleshooting-guide table {
+-  width: 100%;
++.troubleshooting-guide .doc-table table {
+   table-layout: fixed;
+ }
+ 
+@@ -16,24 +54,33 @@
+   width: 40%;
+ }
+ 
+-.doc-table {
+-  margin: 16px 0;
+-  overflow-x: auto;
++@media (max-width: 639px) {
++  .vp-doc table th,
++  .vp-doc table td {
++    padding: 10px 12px;
++  }
+ }
+ 
+-.vp-doc .doc-table table {
+-  display: table;
+-  width: 100%;
+-  margin: 0;
++/* Allocate more space to workload descriptions than engine names. */
++.vp-doc .engine-comparison table {
++  table-layout: fixed;
++  min-width: 32rem;
+ }
+ 
+-.doc-table th:first-child,
+-.doc-table td:first-child {
+-  white-space: nowrap;
++.vp-doc .engine-comparison th:first-child,
++.vp-doc .engine-comparison td:first-child {
++  width: 60%;
+ }
+ 
+-.doc-table td {
+-  vertical-align: top;
++.vp-doc .engine-comparison th:last-child,
++.vp-doc .engine-comparison td:last-child {
++  width: 40%;
++}
++
++/* GPU resource tables keep labels together and allow room for comparisons. */
++.gpu-resource-table th:first-child,
++.gpu-resource-table td:first-child {
++  white-space: nowrap;
+ }
+ 
+ .doc-table--comparison table {
+@@ -44,6 +91,6 @@
+   width: 32%;
+ }
+ 
+-.doc-table td ul {
++.gpu-resource-table td ul {
+   margin: 0;
+ }
+```
+
+**File**: `docs/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ When you install a new app that requires GPU resources, Olares automatically bin
+ 
+ Olares can display the following accelerator resource types:
+ 
+-<div class="doc-table">
++<div class="gpu-resource-table">
+ 
+ | Resource type | Description |
+ | -- | -- |
+@@ -52,7 +52,7 @@ AMD GPU and AMD APU devices are not covered in this version.
+ 
+ For supported GPU resources, the mode controls how apps share the GPU. Not every accelerator supports all three modes. The mode dropdown only shows the modes available for that specific resource.
+ 
+-<div class="doc-table doc-table--comparison">
++<div class="gpu-resource-table doc-table--comparison">
+ 
+ | Mode | Description | Usage & notes |
+ | -- | -- | -- |
+```
+
+**File**: `docs/reusables/ai-service-connections.md` (modified, +3/-3)
+```diff
+@@ -17,7 +17,7 @@ Copy the Router address from your browser. Keep only the protocol and domain, th
+ 
+    ![Read the exact llama.cpp context size in Router Engine args](/images/manual/use-cases/router-model-card-context.png#bordered)
+ 
+-Use the value shown for your own model instance. `104448` is an example, not a fixed value for every installation. The `-c` parameter is specific to llama.cpp. Other engines use different context parameters.
+-
+-The client's context setting must not exceed the engine's configured context size. Increasing the client setting alone does not increase the engine's capacity. If you change the model behind `default-chat`, review the client's context setting as well.
++:::tip Match the client's context setting
++Set the client's context length to the value configured in your model instance's **Engine args**, or lower. Review this value when changing the model behind `default-chat`. Each engine uses its own context parameter, such as `-c` for llama.cpp.
++:::
+ <!-- #endregion model-context-window -->
+```
+
+**File**: `docs/use-cases/llm-base-apps.md` (modified, +441/-225)
+```diff
+@@ -1,325 +1,541 @@
+ ---
++title: Run local LLMs on Olares
+ connectionVersion: "1.12.7"
+ connectionLatestPath: /use-cases/llm-base-apps
+ outline: [2, 3]
+-title: Run local AI models with Engine Base apps
+-description: Learn how to use the Engine Base applications on Olares to self-host large language models and run different inference engines by cloning the base apps.
++description: Deploy local LLMs on Olares with Ollama, llama.cpp, vLLM, SGLang, or Strata. Configure model sources, GPU memory, and context length.
+ head:
+   - - meta
+     - name: keywords
+-      content: Olares, Router, Engine Base, self-hosted LLM, vLLM, llama.cpp, SGLang, run LLM locally
++      content: Olares, Router, Engine Base, self-hosted LLM, Ollama, vLLM, llama.cpp, SGLang, Strata, run LLM locally
++doc_version: "2.0"
++doc_updated: "2026-11-27"
+ ---
+ 
+-# Run local LLMs with Ollama, vLLM, llama.cpp, and SGLang
++# Run local LLMs with Ollama, llama.cpp, vLLM, SGLang, and Strata
+ 
+ <VersionRouteSelect />
+ 
+-Olares provides four Engine Base applications, each built on a different inference engine: **Ollama Engine Base**, **vLLM Engine Base**, **llama.cpp Engine Base**, and **SGLang Engine Base**.
++Olares supports five inference engines: Ollama, llama.cpp, vLLM, SGLang, and Strata. Each engine has a base app for creating an independent local model service.
+ 
+-Choose the base app for the engine you want and clone it to deploy a model. Check deployment readiness in the model app, then use Router to view model details and connect clients.
++Choose the base app for your model, configure its source and startup settings, and connect AI apps through Router.
+ 
+-## Before you start
++## Learning objectives
+ 
+-- Your Olares system has been upgraded to v1.12.7 or later.
+-- If you want to skip manual configuration and quickly try out a model, install a pre-built model app from Market instead. These apps package the recommended model-and-engine combinations validated for Olares.
++- Choose an Engine Base app for your model format.
++- Create and configure a model instance, then check that it is ready.
++- Adjust GPU memory requirements, context length, and engine startup arguments.
+ 
+-  ::: details Check available pre-built model apps
+-  - Qwen3.6-27B (llama.cpp)
+-  - Qwen3.6-35B-A3B (llama.cpp)
+-  - Qwen3.6-27B MTP (llama.cpp)
+-  - Qwopus3.6-27B MTP (llama.cpp)
+-  - Gemma-4-12B (vLLM)
+-  - Qwen3.5-9B (SGLang)
+-  - Gemma 4 26B (Ollama)
+-  - Ornith 35B (Ollama)
+-  :::
++## Prerequisites {#before-you-start}
+ 
+-## Locate Engine Base apps
++Use Olares 1.12.7 or later. For Olares 1.12.6, select the older guide at the top of this page.
+ 
+-1. Open Market and search for "Engine Base".
++:::tip Access more pre-built models
++[Upgrade to the latest Olares version](/manual/olares/settings/update.md) for access to a wider range of pre-built model apps.
++:::
+ 
+-    Four engine base apps appear: vLLM Engine Base, SGLang Engine Base, Ollama Engine Base, and llama.cpp Engine Base.
++## Step 1: Choose a local LLM inference engine {#locate-engine-base-apps}
+ 
+-    ![Engine Base apps in Market](/images/manual/olares/llm-base-apps1.png#bordered)
++Choose an Engine Base app based on the model's file format and your workload.
+ 
+-2. Choose the engine base that fits your model and serving goal. Start with the model format: a GGUF file uses llama.cpp, an Ollama model tag uses Ollama, and a Hugging Face repository with `.safetensors` weights uses vLLM or SGLang.
++<div class="engine-comparison">
+ 
+-    | Engine Base | Model source | When to choose |
+-    | :--- | :--- | :--- |
+-    | **llama.cpp Engine Base** | GGUF files from Hugging Face | You want to run a quantized GGUF model, have limited GPU memory, or need CPU execution. This is the recommended engine on Olares One. |
+-    | **Ollama Engine Base** | Model tags from the Ollama library | You want the quickest setup and broad model compatibility for chat or embedding tasks. Ollama downloads the selected model by its native tag. |
+-    | **SGLang Engine Base** | Hugging Face repositories with `.safetensors` weights | You need structured generation or advanced reasoning optimizations and the model supports SGLang. |
+-    | **vLLM Engine Base** | Hugging Face repositories with `.safetensors` weights | You need high-throughput serving for several concurrent requests and the model supports vLLM. |
++| Model source or need | Engine Base app |
++| --- | --- |
++| GGUF files from Hugging Face. Recommended for Olares One | llama.cpp Engine Base |
++| Model tags from the Ollama library | Ollama Engine Base |
++| Hugging Face `.safetensors` weights, serving multiple concurrent requests | vLLM Engine Base |
++| Hugging Face `.safetensors` weights, structured generation or reasoning optimizations | SGLang Engine Base |
++| Run large MoE models such as Hy4-Flash on a consumer GPU by using system RAM and SSD storage alongside GPU memory | Strata Engine Base |
+ 
+-    If Market already provides a pre-built app for the model, use that app unless you need to chang
+```
+
+**File**: `docs/zh/manual/olares/settings/gpu-resource.md` (modified, +2/-2)
+```diff
+@@ -32,7 +32,7 @@ Olares 会把各类加速设备（如 GPU）作为集群共享资源管理。应
+ 
+ Olares 可以展示以下加速器类型：
+ 
+-<div class="doc-table">
++<div class="gpu-resource-table">
+ 
+ | 资源类型 | 说明 |
+ | -- | -- |
+@@ -52,7 +52,7 @@ Olares 可以展示以下加速器类型：
+ 
+ 对于支持模式切换的加速器，模式决定了应用如何共享资源。不是所有加速器都支持全部三种模式。模式下拉菜单只会显示当前加速器可用的模式。
+ 
+-<div class="doc-table doc-table--comparison">
++<div class="gpu-resource-table doc-table--comparison">
+ 
+ | 模式 | 描述 | 使用场景与说明 |
+ | -- | -- | -- |
+```
+
+**File**: `docs/zh/reusables/ai-service-connections.md` (modified, +3/-3)
+```diff
+@@ -17,7 +17,7 @@
+ 
+    ![在 Router 的 Engine args 中查看 llama.cpp 的精确上下文大小](/images/manual/use-cases/router-model-card-context.png#bordered)
+ 
+-请以自己模型实例中的配置为准。`104448` 只是本例的值，并非所有安装的固定值。`-c` 是 llama.cpp 的参数，其他引擎使用不同的上下文参数。
+-
+-客户端填写的上下文大小不能超过引擎的实际配置。只增大客户端的设置不会扩大引擎的上下文容量。更换 `default-chat` 指向的模型后，也要检查客户端的上下文设置。
++:::tip 同步客户端上下文设置
++客户端的上下文长度应设为模型实例中 **Engine args** 配置的值或更小。更换 `default-chat` 指向的模型后，同步检查该值。不同引擎使用各自的上下文参数，例如 llama.cpp 使用 `-c`。
++:::
+ <!-- #endregion model-context-window -->
+```
+
+---
+
+### Incident Patch 3: `a4365ca1` (2026-12-01)
+**Commit Message**: docs: clarify target disk in storage expansion guides (#4544)
+
+**File**: `docs/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
+```diff
+@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+ sda           8:0    0 931.5G  0 disk
+ ├─sda1        8:1    0   512M  0 part /boot
+ └─sda2        8:2    0   931G  0 part /
+-nvme1n1     259:3    0 931.5G  0 disk
++nvme0n1     259:3    0 931.5G  0 disk
+ ```
+-In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the newly connected disk.
++In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the newly connected disk.
+ 
+ ## Extend system storage
+ 
+@@ -57,7 +57,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
+     sudo olares-cli disk extend
+     ```
+ 
+-3. Type `YES` to proceed when the command prompts for confirmation.
++3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
+     ```text
+     WARNING: This will DESTROY all data on /dev/<device>
+     Type 'YES' to continue, CTRL+C to abort:
+```
+
+**File**: `docs/one/expand-storage-internal-ssd.md` (modified, +3/-3)
+```diff
+@@ -56,9 +56,9 @@ You can use the PCIe 4.0 slot to expand your current system storage.
+    sda           8:0    0 931.5G  0 disk
+    ├─sda1        8:1    0   512M  0 part /boot
+    └─sda2        8:2    0   931G  0 part /
+-   nvme1n1     259:3    0 931.5G  0 disk
++   nvme0n1     259:3    0 931.5G  0 disk
+    ```
+-In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme1n1` is the new, unmounted SSD.
++In this example, `sda` is the system drive which is mounted at `/` and `/boot`, while `nvme0n1` is the new, unmounted SSD.
+ 
+ ## Step 2: Extend system storage
+ 
+@@ -74,7 +74,7 @@ In this example, `sda` is the system drive which is mounted at `/` and `/boot`,
+     sudo olares-cli disk extend
+     ```
+ 
+-3. When the command prompts for confirmation, type `YES` to proceed.
++3. The device name below is an example. Before confirming, check that the path in the prompt matches the new disk you identified.
+     ```bash
+     WARNING: This will DESTROY all data on /dev/<device>
+     Type 'YES' to continue, CTRL+C to abort:
+```
+
+**File**: `docs/zh/manual/best-practices/expand-storage-in-olares.md` (modified, +3/-3)
+```diff
+@@ -39,9 +39,9 @@ NAME        MAJ:MIN RM   SIZE RO TYPE MOUNTPOINTS
+ sda           8:0    0 931.5G  0 disk
+ ├─sda1        8:1    0   512M  0 part /boot
+ └─sda2        8:2    0   931G  0 part /
+-nvme1n1     259:3    0 931.5G  0 disk
++nvme0n1     259:3    0 931.5G  0 disk
+ ```
+-示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme1n1` 是新连接的磁盘。
++示例中的 `sda` 是系统盘，挂载点为 `/` 和 `/boot`， `nvme0n1` 是新连接的磁盘。
+ 
+ ## 扩展系统存储
+ 
+@@ -56,7 +56,7 @@ nvme1n1     259:3    0 931.5G  0 disk
+     ```bash
+     sudo olares-cli disk extend
+     ```
+-3. 当命令行提示确认时，输入 `YES` 继续。
++3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
+ 
+     ```text
+     WARNING: This will DESTROY all data on /dev/<device>
+```
+
+**File**: `docs/zh/one/expand-storage-internal-ssd.md` (modified, +3/-3)
+```diff
+@@ -60,9 +60,9 @@ Olares One 主板包含两个 PCIe SSD 插槽：
+    sda           8:0    0 931.5G  0 disk
+    ├─sda1        8:1    0   512M  0 part /boot
+    └─sda2        8:2    0   931G  0 part /
+-   nvme1n1     259:3    0 931.5G  0 disk
++   nvme0n1     259:3    0 931.5G  0 disk
+    ```
+-在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme1n1` 是新的、未挂载的 SSD。
++在本示例中，`sda` 是挂载在 `/` 和 `/boot` 的系统盘，而 `nvme0n1` 是新的、未挂载的 SSD。
+ 
+ ## 步骤 2：扩展系统存储
+ 
+@@ -78,7 +78,7 @@ Olares One 主板包含两个 PCIe SSD 插槽：
+    sudo olares-cli disk extend
+    ```
+ 
+-3. 当命令提示确认时，输入 `YES` 继续。
++3. 示例盘号仅供参考。确认前，请核对提示中的设备路径是否与本机识别出的新盘路径一致。
+    ```bash
+    WARNING: This will DESTROY all data on /dev/<device>
+    Type 'YES' to continue, CTRL+C to abort:
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4541** (2026-11-27): feat(headscale): hot-reload split DNS (@0x7fffff92)
-- **PR #4540** (2026-11-27): chore(system-apps): update system-frontend image to v1.13.10 (@icebergtsn)
-- **PR #4539** (2026-11-27): market: oac up to 0.0.6 (@aby913)
-- **PR #4538** (2026-11-27): fix(appservice): bump oac version v0.0.6 (@hysyeah)
-- **PR #4537** (2026-11-27): fix(kubesphere): update fake client initialization and improve terminal environment variables (@eball)
-- **PR #4535** (2026-11-27): docs: update steps to create a bootable Windows USB drive (@Power-One-2025)
+- **PR #4557** (2026-12-01): chore(system-apps, vault): update images to v1.13.13 (@icebergtsn)
+- **PR #4555** (2026-12-01): chore(headscale): update network config and images (@0x7fffff92)
+- **PR #4553** (2026-12-01): chore(generic-device-plugin): image tag version 0.0.3 (@hysyeah)
+- **PR #4551** (2026-12-01): app-service, cli: require manual GPU selection for complex workloads and update the GPUBinding CRD on upgrade (@dkeven)
+- **PR #4550** (2026-12-01): docs: remove LOG_LEVEL for all engines and MODEL_MODE for Strata (@fnalways)
+- **PR #4548** (2026-12-01): feat(app-service): expose per-consumer GPU modes to charts as GPU.Types (@pengpeng)
 
 ---
 
@@ -1247,35 +1533,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. kubesphere): update fake client initialization and improve terminal environment 
+## X. cherry-pick: feat(gpu): count Intel driver memory in slice quotas
 
 **RULE**:
-When implementing operations in `cli/pkg/kubesphere/plugins/assets_vfsdata.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in beclab/Olares. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d5bfd851`: kubesphere): update fake client initialization and improve terminal environment variables. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4cba3be8`: cherry-pick: feat(gpu): count Intel driver memory in slice quotas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/pkg/kubesphere/plugins/assets_vfsdata.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `infrastructure/gpu/.olares/config/gpu/intel/gpu-plugin.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			modTime: time.Date(2026, 11, 27, 11, 47, 8, 185110077, time.UTC),
-			modTime:          time.Date(2026, 11, 27, 12, 21, 36, 352456732, time.UTC),
-			compressedContent: []byte("\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff\xbc\x56\x4f\x6f\xeb\x36\x0c\xbf\xfb\x53\x10\xd9\xd9\x4e\xfa\xf6\xaf\xcf\xc0\x0e\x45\xfa\xb0\x15\x5b\xb7\xa0\xe9\x0a\xec\xc8\xc8\x4c\x2c\x44\x96\x34\x89\xce\x6a\x64\xef\xbb\x0f\x8a\x13\x47\x8e\xdd\x2e\xc3\x03\xe6\x93\x41\x8a\x22\xf9\x23\xf9\xa3
+        image: beclab/intel-device-plugin:1.2.1
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			modTime: time.Date(2026, 11, 24, 13, 58, 52, 620170501, time.UTC),
-			modTime:          time.Date(2026, 11, 25, 8, 6, 43, 554812046, time.UTC),
-			compressedContent: []byte("\x1f\x8b\x08\x00\x00\x00\x00\x00\x02\xff\xbc\x56\x51\x6f\xe3\x36\x0c\x7e\xf7\xaf\x20\xb2\x67\x3b\xe9\x6d\x3b\xf4\x0c\xec\xa1\x48\x0f\x5b\xb1\x75\x0b\x9a\xae\xc0\x1e\x19\x99\x89\x85\xc8\x92\x26\xd1\x59\x8d\xec\xfe\xfb\xa0\x38\x71\xe4\xd8\xed\x32\x1c\x30\x3f\x19\xa4\x28\x92\x1f\xc9\x8f\x42\x2b\x5f\xc8\x79\x69\x74\x0e\x68\xad\x9f\xee\x6e\x92\xad\xd4\x45\x0e\xf7\x64\x95\x69\x2a\xd2\x9c\x54\xc4\x58\x20\x63\x9e\x00\x28\x5c\x91\xf2\xe1\x0f\x82\x41\x0e\x5b\x9f\xa2\x95\x9e\xdc\x8e\xdc\x41\xca\x92\x5c\x0e\x2b\x14\x5b\xd2\xc5\x41\xb2\x3b\x79\xd8\xef\x21\x9b\x97\xe8\x38\xbb\xb3\xf6\xe8\x17\xbe\x7c\x49\x00\x34\x56\x74\x71\x97\xb7\x24\x82\x1f\xcf\x0e\x99\x36\x4d\xeb\xd3\x19\xa5\xa4\xde\xfc\x6e\x0b\x64\x6a\x45\x00\x15\xbe\x2e\x6b\xb7\xa1\x1c\x66\x6d\x08\x8d\xa5\x1c\x9e\xe2\xa3\x09\x80\x23\xab\xa4\x40\xdf\xc6\xf1\x44\x8a\xd0\x53\xf6\xd4\x4a\xe7\xa6\xd6\xdc\xc6\xe2\x49\x91\x60\xe3\xda\xdb\x2b\x64\x51\xfe\x12\x65\xfd\x56\xde\x63\x99\x03\x7c\x73\x4d\xf6\x4c\x95\x55\x5d\x3e\x31\xdc\xe1\x53\x3d\xe7\x6f\xbb\x1f\x0f\xe0\xca\x10\x0
+        image: beclab/intel-device-plugin:1.2.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d5bfd851` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4cba3be8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15088,3 +15088,5 @@ Every entry in this ledger must capture:
 | `learn-github-software-mansion-react-native-reanimated` | `https://github.com/software-mansion/react-native-reanimated` | `5878cf99` | Multi-dimensional audit evidence | 2026-12-01T16:59:41.458Z |
 | `learn-dom-h-a21967df` | `project://orange-opensource-hurl` | `5d41a269` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md` | 2026-12-01T17:00:15.345Z |
 | `learn-dom-k-6cd72fc1` | `project://software-mansion-react-native-reanimated` | `5878cf99` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md` | 2026-12-01T17:00:55.956Z |
+| `learn-huggingface-alissonerdx-bfs-best-face-swap` | `https://huggingface.co/Alissonerdx/BFS-Best-Face-Swap` | `hf-alisson` | Multi-dimensional audit evidence | 2026-12-01T17:10:36.735Z |
+| `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `139712ff` | Multi-dimensional audit evidence | 2026-12-01T17:10:48.562Z |

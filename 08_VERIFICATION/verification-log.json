@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-ZUD1",
-    "timestamp": "2026-11-30T04:36:21.493Z",
-    "repository": "higress-group/higress",
-    "learningId": "learn-github-higress-group-higress",
-    "contentHash": "36237b0c23903e754aa4f17fa3330356d45ed5f08197177f18f1e30b5d566108",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZWSV",
-    "timestamp": "2026-11-30T04:36:24.655Z",
-    "repository": "lancedb/lancedb",
-    "learningId": "learn-github-lancedb-lancedb",
-    "contentHash": "4397dc4885cd9ed9a175a99fdc240ca883c4173e6484ed942326e2217a5bf0f0",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-DYT0",
     "timestamp": "2026-11-30T04:47:20.436Z",
     "repository": "HemmingwayAI/Hemmingway-1",
@@ -7490,6 +7460,36 @@
     "repository": "software-mansion/react-native-reanimated",
     "learningId": "learn-github-software-mansion-react-native-reanimated",
     "contentHash": "9cf72bf6100027b6188798bf1e85808925f517689a512c967a82963bbde50ca3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-DO6Y",
+    "timestamp": "2026-12-01T17:10:36.730Z",
+    "repository": "Alissonerdx/BFS-Best-Face-Swap",
+    "learningId": "learn-huggingface-alissonerdx-bfs-best-face-swap",
+    "contentHash": "2d0bd37e396c7f532155beae606acab2b0263305c55b806764b86ed1d16d2820",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-DXBH",
+    "timestamp": "2026-12-01T17:10:48.557Z",
+    "repository": "beclab/Olares",
+    "learningId": "learn-github-beclab-olares",
+    "contentHash": "6ac1bdadabbf47d0742d02ad750ecf9cf1a9683e120b4c157b4bba2251df21ba",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
