@@ -14874,3 +14874,4 @@
 | `CYCLE-20261201-HVYU` | `2026-12-01T03:14:04.950Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11499` | Yes (`cadac898...`) |
 | `CYCLE-20261201-HXPZ` | `2026-12-01T03:14:07.223Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11500` | Yes (`87e20d2d...`) |
 | `CYCLE-20261201-TSF5` | `2026-12-01T03:23:20.225Z` | `okteto/okteto` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/okteto-okteto-learnings.md` | Yes (`2a213be5...`) |
+| `CYCLE-20261201-J4N5` | `2026-12-01T03:43:02.465Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11501` | Yes (`e1f7149a...`) |

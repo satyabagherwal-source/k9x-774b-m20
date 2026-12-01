@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T03:32:39.296Z",
+  "last_updated": "2026-12-01T03:43:11.748Z",
   "total_verified_learnings": 9169,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28274,
+  "total_items": 28277,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231231,9 +231231,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac3ffed239ee50915d49b4c1fab7a4d962ef7d6d7e212aaf3292a379af3a9310",
+      "content_hash": "4d7731bb293a42457e7e9fa52764897b33e0e9bf3b1f62f19379f01261ca69c1",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:32:37.995Z"
+      "persisted_at": "2026-12-01T03:43:11.461Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231243,9 +231243,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "89d56dd0b19f7715c76736b7830f3016316dbed9f0743c82f3d2a6d6f242c886",
+      "content_hash": "4b8fb8e5002e2881b408c2771b16e81abb404c17d186ce2a2c518c7dc405b116",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:32:38.210Z"
+      "persisted_at": "2026-12-01T03:43:11.748Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -233188,8 +233188,8 @@
       "slug": "peerdb-io-peerdb",
       "platform": "github",
       "source_url": "https://github.com/PeerDB-io/peerdb",
-      "source_version": "fd6b973e",
-      "content_hash": "5de5b660eaf9b389a9c11856cb155f17eebb87d7e5a4812fe71ca0a3ab172972",
+      "source_version": "081213c7",
+      "content_hash": "e1f7149a5d5f894d3cc1271985d56d0d658eefa431381d43592951fcb0d365f4",
       "dossier_path": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md",
       "promoted_rules": [
@@ -233262,6 +233262,11 @@
           "number": 11347,
           "title": "Upgrade to ESLint 10",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11501,
+          "title": "reject new mirrors with a destination below Postgres 15",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -233269,7 +233274,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T08:47:56.627Z",
+      "verified_at": "2026-12-01T03:43:02.126Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233323,10 +233328,10 @@
       "relative_path": "08_VERIFICATION/peerdb-io-peerdb-verification-protocol-empirical-defect-shield-for-peerdb-io-pee.md",
       "title": "Verification Protocol: Empirical Defect Shield for PeerDB-io/peerdb",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "fd6b973e",
-      "content_hash": "662d48cebcb0699dc9b35b249048eca577ecb310afa4afbd517f01ca77796deb",
+      "source_version": "081213c7",
+      "content_hash": "11148d2b047d0d16b3205cd62c8d72bfba73a6538ccdbeaf96419c8df04472bc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:47:57.568Z"
+      "persisted_at": "2026-12-01T03:43:03.451Z"
     },
     "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants": {
       "item_id": "domain_intelligence-deployment-operations-intelligence-bahdotsh-wrkflw-learnings-core-invariants",
@@ -241341,9 +241346,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "b93c330133f8783435f18dc26829f73b630fb1b9081dabc4fcc8447ebde40811",
+      "content_hash": "d16c21f5b019a01307c3ce582b76d0ac0bdd2c83109df3665da958b087387e0e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:32:37.007Z"
+      "persisted_at": "2026-12-01T03:43:10.165Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -290767,10 +290772,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-peerdb-io-peerdb-architecture-intelligence-peerdb-io-peerdb-core-invariants.md",
       "title": "Architecture Intelligence: PeerDB-io/peerdb Core Invariants",
       "repository": "PeerDB-io/peerdb",
-      "source_version": "fd6b973e",
-      "content_hash": "ff69f75ccf7e5453b99b57a7696b032cbde0eef935c0d16b939d7ceaa52350ac",
+      "source_version": "081213c7",
+      "content_hash": "91187c5bcc66bb1de26f1a2341dfef515b17dc3f93e6a95f6461fbcc1ca08a1c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T08:47:57.366Z"
+      "persisted_at": "2026-12-01T03:43:03.164Z"
     },
     "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla": {
       "item_id": "candidate_directive-postgres-keep-sql-null-elements-of-a-json-add-column-default-as-null-on-nulla",
@@ -290792,9 +290797,9 @@
       "title": "Architecture Intelligence: peerdb-io-peerdb-learnings Core Invariants",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "999bcf02fbb69b1d995e53679d4ca49641df59094cdb03220af322c4b33ee5c0",
+      "content_hash": "60f814de9ee97fa9bc2093622808ac1e068b7929c26468133073bf062eded60f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T08:52:04.828Z"
+      "persisted_at": "2026-12-01T03:43:07.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-peerdb-io-peerdb-learnings",
@@ -290804,9 +290809,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for peerdb-io-peerdb-learnings",
       "repository": "peerdb-io-peerdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "8cca457dbf4791b55b28c2ff316e96e9e2d4d8702f8f8f144037cb25261ca594",
+      "content_hash": "a1f914837650372865e97d3366cc5df9d613d9c1596273f35fcce17b65f28a0a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:52:05.040Z"
+      "persisted_at": "2026-12-01T03:43:08.174Z"
     },
     "learn-huggingface-comfy-org-wan-2-2": {
       "learning_id": "learn-huggingface-comfy-org-wan-2-2",
@@ -353184,13 +353189,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5RGL-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JBCF-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2a9571a464f7365d7b71e8c34bb87a3ddec34effec776fb2dcac5e0714a453b",
+      "content_hash": "940e38660844864dcedfbe40d0de1d535f8da4a7ec13c1b1b9fd13e278d8cb8a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:32:38.853Z"
+      "persisted_at": "2026-12-01T03:43:11.152Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -389816,6 +389821,44 @@
       "content_hash": "6da49121130a1a191e895a92c96bd4bcc15e3f6023ca4dcc6cf99e78a3190f25",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T03:23:25.124Z"
+    },
+    "rule-11501": {
+      "learning_id": "rule-11501",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11501,
+      "title": "reject new mirrors with a destination below Postgres 15",
+      "source_url": "https://github.com/PeerDB-io/peerdb",
+      "source_version": "081213c7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:43:02.126Z"
+    },
+    "candidate_directive-reject-new-mirrors-with-a-destination-below-postgres-15": {
+      "item_id": "candidate_directive-reject-new-mirrors-with-a-destination-below-postgres-15",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J4YD-reject-new-mirrors-with-a-destination-below-postgres-15.md",
+      "title": "reject new mirrors with a destination below Postgres 15",
+      "repository": "PeerDB-io/peerdb",
+      "source_version": "081213c7",
+      "content_hash": "467e3469895e400568bc110d22d179b78a2aed7c757f9cfbf515614c55f9de48",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T03:43:02.876Z"
+    },
+    "candidate_directive-pg-pg-reject-new-mirrors-with-a-destination-below-postgres-15": {
+      "item_id": "candidate_directive-pg-pg-reject-new-mirrors-with-a-destination-below-postgres-15",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J8L0-pg-pg-reject-new-mirrors-with-a-destination-below-postgres-15.md",
+      "title": "PG-PG: reject new mirrors with a destination below Postgres 15",
+      "repository": "peerdb-io-peerdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d66a1a2eda0d64d1a71f77c787e903e7d667fa5ecd920e0af0ce882e4f8e678b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T03:43:07.580Z"
     }
   },
   "ai-builder-brain": {

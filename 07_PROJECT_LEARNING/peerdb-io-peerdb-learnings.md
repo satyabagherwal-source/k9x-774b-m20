@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source**: github ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
-> **Source Version**: `fd6b973e`  
+> **Source Version**: `081213c7`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T08:47:55.567Z  
+> **Timestamp**: 2026-12-01T03:43:00.856Z  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T08:45:51.228Z  
+> **Harvest Timestamp**: 2026-12-01T03:43:00.627Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1879,161 +1879,461 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fd6b973e` (2026-11-30)
-**Commit Message**: Upgrade to ESLint 10 (#5133)
+### Incident Patch 1: `081213c7` (2026-11-30)
+**Commit Message**: PG-PG: reject new mirrors with a destination below Postgres 15 (#5150)
 
-Remove unused packages prop-types & copy-webpack-plugin
+# Reject new Postgres mirrors whose destination is below Postgres 15
 
-**File**: `ui/package-lock.json` (modified, +414/-598)
-```diff
-@@ -36,7 +36,6 @@
-         "moment-timezone": "^0.6.0",
-         "next": "^16.0.7",
-         "next-auth": "^4.24.13",
--        "prop-types": "^15.8.1",
-         "protobufjs": "^8.0.0",
-         "react": "^19.2.1",
-         "react-chartjs-2": "^5.3.0",
-@@ -49,8 +48,7 @@
-         "zod": "^4.0.0"
-       },
-       "devDependencies": {
--        "copy-webpack-plugin": "^14.0.0",
--        "eslint": "^9.39.2",
-+        "eslint": "^10.15.0",
-         "eslint-config-next": "^16.0.0",
-         "eslint-config-prettier": "^10.1.2",
-         "less": "^4.3.0",
-@@ -305,33 +303,34 @@
-       "integrity": "sha512-FWa0sPlqYGJgpTs6OxBRcL/AW4JT0OIO+W1ajerluoTVh8CV0B7XM1qsNCRgnkSCkRCgOICKHRQlY17jrsm0+Q==",
-       "license": "(Apache-2.0 AND BSD-3-Clause)"
-     },
--    "node_modules/@emnapi/core": {
--      "version": "1.10.0",
--      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
--      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
-+    "node_modules/@cacheable/memory": {
-+      "version": "2.2.0",
-+      "resolved": "https://registry.npmjs.org/@cacheable/memory/-/memory-2.2.0.tgz",
-+      "integrity": "sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==",
-       "dev": true,
-       "license": "MIT",
--      "optional": true,
-       "dependencies": {
--        "@emnapi/wasi-threads": "1.2.1",
--        "tslib": "^2.4.0"
-+        "@cacheable/utils": "^2.5.0",
-+        "@keyv/bigmap": "^1.3.1",
-+        "hookified": "^1.15.1",
-+        "keyv": "^5.6.0"
-       }
-     },
--    "node_modules/@emnapi/runtime": {
--      "version": "1.11.3",
--      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
--      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-+    "node_modules/@cacheable/utils": {
-+      "version": "2.5.0",
-+      "resolved": "https://registry.npmjs.org/@cacheable/utils/-/utils-2.5.0.tgz",
-+      "integrity": "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==",
-+      "dev": true,
-       "license": "MIT",
--      "optional": true,
-       "dependencies": {
--        "tslib": "^2.4.0"
-+        "hashery": "^1.5.1",
-+        "keyv": "^5.6.0"
-       }
-     },
--    "node_modules/@emnapi/wasi-threads": {
--      "version": "1.2.1",
--      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
--      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
--      "dev": true,
-+    "node_modules/@emnapi/runtime": {
-+      "version": "1.11.3",
-+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-       "license": "MIT",
-       "optional": true,
-       "dependencies": {
-@@ -519,105 +518,68 @@
-       }
-     },
-     "node_modules/@eslint/config-array": {
--      "version": "0.21.2",
--      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.2.tgz",
--      "integrity": "sha512-nJl2KGTlrf9GjLimgIru+V/mzgSK0ABCDQRvxw5BjURL7WfH5uoWmizbH7QB6MmnMBd8cIC9uceWnezL1VZWWw==",
-+      "version": "0.23.6",
-+      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
-+      "integrity": "sha512-WrTH7nioI9QPY4NZGnsywmecswJdgeq4BCM76qok9VgjTO29ZgUzUvcuJLVPYVQM4uDbaPBU0M33R9DIxI8X3w==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
--        "@eslint/object-schema": "^2.1.7",
-+        "@eslint/object-schema": "^3.0.5",
-         "debug": "^4.3.1",
--        "minimatch": "^3.1.5"
-+        "minimatch": "^11.0.5"
-       },
-       "engines": {
--        "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-+        "node": "^20.19.0 || ^22.13.0 || >=24"
-       }
-     },
-     "node_modules/@eslint/config-helpers": {
--      "version": "0.4.2",
--      "resolved": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.4.2.tgz",
--      "integrity": "sha512-gBrxN88gOIf3R7ja5K9slwNayVcZgK6SOUORm2uBzTeIEfeVaIhOpCtTox3P6R7o2jLFwLFTLnC7kU/RGcYEgw==",
-+      "version": "0.7.0",
-+      "resolved": "https://registry.npmjs.org/@eslint/config-helpers/-/config-helpers-0.7.0.tgz",
-+      "integrity": "sha512-DObd/KKUsU+FaFv4PLxSRenpXfQWmPXXP3pPZ6/K1PCrMu2vQpMDMuQe/BqYeoLcz8ro0bVDF1RxOJgfVEdhUw==",
-       "dev": true,
-       "license": "Apache-2.0",
-       "dependencies": {
--        "@eslint/core": "^0.17.0"
-+        "@eslint/core": "^1.2.1"
-       },
-       "engines": {
--        "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
-+        "node": "^20.19.0 || ^22.13.0 || >=24"
-       }
-     },
-     "node_modules/@eslint/core": {
--      "version": "0.17.0",
--      "resolved": "https://registry.npmjs.org/@eslint/core/-/core-0.17.0.tgz",
--      "integrity": "sha512-yL/sLrpmtDaFEiUj1osRP4TI2MDz1AddJL+jZ7
+## What changes and why
+
+PeerDB normalizes CDC changes into a Postgres destination with `MERGE`,
+which arrived in Postgres 15. On older destinations it falls back to
+`INSERT ... ON CONFLICT` plus `DELETE`. That fallback can't keep
+unchanged TOAST values: it writes NULL over them, or fails when the
+column is NOT NULL. Mirrors into Postgres 14 and older can therefore
+lose data without any error.
+
+`PostgresConnector.ValidateMirrorDestination`
+(`flow/connectors/postgres/validate.go`) now reads the destination's
+major version with `MajorVersion` (the value is cached on the
+connector). It rejects anything below `shared.POSTGRES_15` with an error
+like this:
+
+```
+destination Postgres version 14 is not supported, Postgres 15 or later is required so that unchanged TOAST values are preserved during CDC
 ```
 
-**File**: `ui/package.json` (modified, +1/-3)
+Where the check sits:
+- **After** the `cfg.Resync` early return, so existing mirrors on older
+destinations can still be resynced.
+- **Before** the `PEERDB_PG_AUTOMATED_SCHEMA_DUMP` early return, so
+mirrors that use the automated schema dump are check
+
+**File**: `flow/connectors/postgres/validate.go` (modified, +13/-0)
 ```diff
-@@ -39,7 +39,6 @@
-     "moment-timezone": "^0.6.0",
-     "next": "^16.0.7",
-     "next-auth": "^4.24.13",
--    "prop-types": "^15.8.1",
-     "protobufjs": "^8.0.0",
-     "react": "^19.2.1",
-     "react-chartjs-2": "^5.3.0",
-@@ -52,8 +51,7 @@
-     "zod": "^4.0.0"
-   },
-   "devDependencies": {
--    "copy-webpack-plugin": "^14.0.0",
--    "eslint": "^9.39.2",
-+    "eslint": "^10.15.0",
-     "eslint-config-next": "^16.0.0",
-     "eslint-config-prettier": "^10.1.2",
-     "less": "^4.3.0",
+@@ -282,6 +282,19 @@ func (c *PostgresConnector) ValidateMirrorDestination(
+ 		return nil // no need to validate schema for resync, as we will create or replace the tables
+ 	}
+ 
++	// Normalize relies on MERGE (Postgres 15+) to keep unchanged TOAST values. The older
++	// INSERT ... ON CONFLICT fallback writes NULL over them (or fails on NOT NULL columns),
++	// so new mirrors must not target older versions. Resyncs return above so existing
++	// mirrors on older destinations keep working.
++	pgVersion, err := c.MajorVersion(ctx)
++	if err != nil {
++		return fmt.Errorf("failed to get destination Postgres version: %w", err)
++	}
++	if pgVersion < shared.POSTGRES_15 {
++		return fmt.Errorf("destination Postgres version %d is not supported, Postgres 15 or later is required "+
++			"so that unchanged TOAST values are preserved during CDC", pgVersion/10000)
++	}
++
+ 	if cfg.System == protos.TypeSystem_PG && cfg.Env["PEERDB_PG_AUTOMATED_SCHEMA_DUMP"] == "true" {
+ 		return nil // pg_dump will create the schema and tables on the destination
+ 	}
+```
+
+**File**: `flow/connectors/postgres/validate_test.go` (added, +46/-0)
+```diff
+@@ -0,0 +1,46 @@
++package connpostgres
++
++import (
++	"testing"
++
++	"github.com/stretchr/testify/require"
++
++	"github.com/PeerDB-io/peerdb/flow/generated/protos"
++	"github.com/PeerDB-io/peerdb/flow/shared"
++)
++
++// The connectors below have no database connection: pgVersion is preset so MajorVersion
++// does not query, and each case returns before any check that would need the connection.
++func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
++	// The automated schema dump skips the table checks that follow the version check,
++	// which lets the passing case run without a connection.
++	dumpEnv := map[string]string{"PEERDB_PG_AUTOMATED_SCHEMA_DUMP": "true"}
++
++	t.Run("PG 14 is rejected", func(t *testing.T) {
++		c := &PostgresConnector{pgVersion: shared.POSTGRES_14}
++		err := c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
++			System: protos.TypeSystem_PG,
++			Env:    dumpEnv,
++		}, nil)
++		require.ErrorContains(t, err, "destination Postgres version 14 is not supported")
++		require.ErrorContains(t, err, "Postgres 15 or later is required")
++	})
++
++	t.Run("PG 15 and later pass", func(t *testing.T) {
++		for _, version := range []shared.PGVersion{shared.POSTGRES_15, shared.POSTGRES_17} {
++			c := &PostgresConnector{pgVersion: version}
++			require.NoError(t, c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
++				System: protos.TypeSystem_PG,
++				Env:    dumpEnv,
++			}, nil))
++		}
++	})
++
++	t.Run("resync of a PG 14 destination is allowed", func(t *testing.T) {
++		// Existing mirrors on older destinations must stay resyncable.
++		c := &PostgresConnector{pgVersion: shared.POSTGRES_14}
++		require.NoError(t, c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
++			Resync: true,
++		}, nil))
++	})
++}
+```
+
+---
+
+### Incident Patch 2: `b830d75f` (2026-11-30)
+**Commit Message**: CI optimizations (#5118)
+
+## Summary
+
+This PR makes the e2e CI cheaper without slowing down. It turns out that
+on main, the tilt jobs kept only 3% to 32% of their 32 cores busy, and
+most test time was spent waiting on a fixed 15-second CDC batch window.
+
+| Measure | main | this PR |
+|---|---|---|
+| Billed core-minutes per flow run | 3,104 | 1,088 (−65%) |
+| CI total run time | 463 s | 450 s |
+
+Measured with a temporary timing commit, which is not part of this PR,
+in [run
+45904825283](https://github.com/PeerDB-io/peerdb/actions/runs/45904825283)
+(main) and [run
+45917384092](https://github.com/PeerDB-io/peerdb/actions/runs/45917384092)
+(this PR).
+
+
+
+## Changes
+
+- **Lower the e2e CDC idle timeout from 15s to 2s.** Test-seconds go
+down by about 25%. Also fixes the tests that the shorter window affects:
+removes a leftover 60s timeout from two tests, fixes a race in
+`TestResyncWithSnapshotConfigOnPausedPipe`, keeps 15s for one BigQuery
+test because of the BigQuery table update quota, and snapshots the
+tables of `Test_Fuzz_Table_Names` 8 in parallel, so its mirror start
+drops from about 115s to 55s, below the 120s limit.
+- **Pull service images in parallel and gate the flow services.** Ti
+
+**File**: `.github/workflows/flow.yml` (modified, +7/-0)
+```diff
+@@ -305,6 +305,7 @@ jobs:
+           - {job: bigquery_clickhouse,    ch: latest, label: bigquery_ch-latest}
+         jobs:
+           - postgres_clickhouse:
++              runner: ubuntu-latest-16-cores
+               packages: >-
+                 ./e2e/postgres_clickhouse/...
+                 ./e2e/postgres_postgres/...
+@@ -318,28 +319,33 @@ jobs:
+               pkg: ./clickhouse/...
+               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 postgres postgres2
+             postgres_other:
++              runner: ubuntu-latest-8-cores
+               packages: ./e2e/postgres_other/...
+               pkg: ''
+               services: otel-collector toxiproxy openssh postgres
+             mysql_clickhouse:
++              runner: ubuntu-latest-16-cores
+               packages: >-
+                 ./e2e/mysql_clickhouse/...
+                 ./e2e/switchboard_mysql/...
+                 ./connectors/mysql/...
+               pkg: ./mysql/...
+               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02
+             mongo_clickhouse:
++              runner: ubuntu-latest-8-cores
+               packages: >-
+                 ./e2e/mongo_clickhouse/...
+                 ./e2e/switchboard_mongo/...
+                 ./connectors/mongo/...
+               pkg: ./mongo/...
+               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 mongodb
+             cockroachdb_clickhouse:
++              runner: ubuntu-latest-8-cores
+               packages: ./e2e/cockroachdb_clickhouse/...
+               pkg: ''
+               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 cockroachdb
+             bigquery_clickhouse:
++              runner: ubuntu-latest-8-cores
+               packages: >-
+                 ./e2e/bigquery_clickhouse/...
+                 ./connectors/bigquery/...
+@@ -368,6 +374,7 @@ jobs:
+     with:
+       checkout_ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.ref }}
+       run_label: ${{ matrix.target.label }}
++      runner: ${{ matrix.jobs[matrix.target.job].runner }}
+       go_build_cache_artifact_id: ${{ needs.go_build_cache.outputs.artifact-id }}
+       go_build_cache_artifact_digest: ${{ needs.go_build_cache.outputs.artifact-digest }}
+       flow_images_artifact_id: ${{ needs.flow_images.outputs.artifact-id }}
+```
+
+**File**: `.github/workflows/tilt-flow.yml` (modified, +44/-14)
+```diff
+@@ -40,6 +40,13 @@ on:
+         type: string
+         required: false
+         default: ''
++      runner:
++        description: >-
++          GitHub-hosted runner label for the tilt job. flow.yml sets it per
++          source family.
++        type: string
++        required: false
++        default: ubuntu-latest-8-cores
+       run_label:
+         description: >-
+           Short label identifying this run's version/flavor combination; used in
+@@ -239,7 +246,7 @@ env:
+ 
+ jobs:
+   tilt:
+-    runs-on: ubuntu-latest-32-cores
++    runs-on: ${{ inputs.runner }}
+     timeout-minutes: 60
+     steps:
+       - uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1
+@@ -265,6 +272,41 @@ jobs:
+           suffix="$(printf '%s' "$label" | tr -c 'A-Za-z0-9._-' '-' | tr -s '-' | sed 's/^-*//; s/-*$//')"
+           echo "suffix=${suffix:-all}" >> "$GITHUB_OUTPUT"
+ 
++      - name: Prepare environment for Tilt
++        run: |
++          # Tilt reads .env at the project root; it is gitignored, so seed it
++          # from the checked-in template.
++          if [ ! -f .env ]; then
++            cp .env.example .env
++          fi
++          # The test launchers run `go test` on the host (Tilt local_resource),
++          # but .env points the DBs at host.docker.internal. Map that name to the
++          # loopback so the host can reach the docker-compose published ports.
++          echo "127.0.0.1 host.docker.internal" | sudo tee -a /etc/hosts
++
++      # Optimization: Tilt pulls the service images one at a time. Pull them all in
++      # parallel in the background in advance, so they are on the runner when Tilt
++      # starts the services. If a pull here fails, Tilt pulls that image itself,
++      # and a pull still running here is joined, not repeated.
++      - name: Start pulling service images
++        continue-on-error: true
++        env:
++          ANCILLARY_SERVICES: ${{ inputs.ancillary_services }}
++        run: |
++          # Unset empty *_IMAGE pins, as the Tiltfile does, so compose uses ancillary.env.
++          for var in $(compgen -e); do
++            if [[ "$var" == *_IMAGE && -z "${!var}" ]]; then unset "$var"; fi
++          done
++          ./scripts/generate-test-environment.sh
++          images="$RUNNER_TEMP/service-images.txt"
++          {
++            docker compose -f docker-compose-dev.yml --env-file .env config --images \
++              catalog temporal temporal-admin-tools minio
++            docker compose -f ancillary-docker-compose.yml --env-file ancillary.env config --images \
++              $ANCILLARY_SERVICES
++          } > "$images"
++          nohup xargs -P 16 -n 1 docker pull --quiet < "$images" > "$RUNNER_TEMP/image-pull.log" 2>&1 &
++
+       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+         with:
+           go-version: '1.27.4'
+@@ -289,18 +331,6 @@ jobs:
+           curl -fsSL https://raw.githubusercontent.com/tilt-dev/tilt/master/scripts/install.sh | bash
+           tilt version
+ 
+-      - name: Prepare environment for Tilt
+-        run: |
+-          # Tilt reads .env at the project root; it is gitignored, so seed it
+-          # from the checked-in template.
+-          if [ ! -f .env ]; then
+-            cp .env.example .env
+-          fi
+-          # The test launchers run `go test` on the host (Tilt local_resource),
+-          # but .env points the DBs at host.docker.internal. Map that name to the
+-          # loopback so the host can reach the docker-compose published ports.
+-          echo "127.0.0.1 host.docker.internal" | sudo tee -a /etc/hosts
+-
+       # Load the flow images built once by the caller, so Tilt runs them instead
+       # of compiling peer-flow in Docker on every runner. Must finish before
+       # Tilt starts, since Tilt brings the flow containers up right away. Best
+@@ -486,7 +516,7 @@ jobs:
+           # feeds the image builds; flow-migrate applies the catalog schema;
+           # catalog/flow-api/flow-worker/flow-snapshot-worker back the
+           # suites; minio supports S3 staging.
+-          MAIN_SERVICES="proto-gen catalog flow-migrate flow-api flow-worker flow-snapshot-worker minio"
++          MAIN_SERVICES="proto-gen catalog catalog-ready flow-migrate temporal-ready flow-api flow-worker flow-snapshot-worker minio"
+           # Per-attempt wait budget (generous, since flow images are built here).
+           PER_ATTEMPT_TIMEOUT=600
+ 
+```
+
+**File**: `Tiltfile` (modified, +22/-7)
+```diff
+@@ -98,20 +98,35 @@ if not ci:
+         link('http://localhost:' + str(peerbd_ui_port), 'PeerDB UI'),
+     ])
+     dc_resource('peerdb', resource_deps=['proto-gen'], labels=['PeerDB'])
+-dc_resource('flow-migrate', resource_deps=['proto-gen'], labels=['PeerDB'])
+-dc_resource('flow-api', resource_deps=['proto-gen'], labels=['PeerDB'], links=[
++local_resource(
++    'catalog-ready',
++    cmd='for i in $(seq 240); do docker exec catalog pg_isready -q -h 127.0.0.1 -U postgres && exit 0; sleep 0.5; done; exit 1',
++    resource_deps=['catalog'],
++    labels=['PeerDB'],
++    allow_parallel=True,
++)
++dc_resource('flow-migrate', resource_deps=['proto-gen', 'catalog-ready'], labels=['PeerDB'])
++temporal_deps = [] if external_temporal else ['temporal-ready']
++dc_resource('flow-api', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'], links=[
+     link('http://localhost:' + str(flow_api_grpc_port), 'Flow API gRPC'),
+     link('http://localhost:' + str(flow_api_http_port), 'Flow API HTTP'),
+ ])
+ if not external_temporal:
+-    dc_resource('temporal-ui', labels=['PeerDB'], links=[
++    dc_resource('temporal-ui', labels=['PeerDB'], auto_init=not ci, links=[
+         link('http://localhost:' + str(temporal_ui_port), 'Temporal UI'),
+     ])
+-    dc_resource('temporal', labels=['PeerDB'])
++    dc_resource('temporal', resource_deps=['catalog-ready'], labels=['PeerDB'])
+     dc_resource('temporal-admin-tools', labels=['PeerDB'])
++    local_resource(
++        'temporal-ready',
++        cmd='for i in $(seq 240); do docker exec temporal-admin-tools temporal operator search-attribute list --namespace default 2>/dev/null | grep -qw MirrorName && exit 0; sleep 0.5; done; exit 1',
++        resource_deps=['temporal-admin-tools'],
++        labels=['PeerDB'],
++        allow_parallel=True,
++    )
+ dc_resource('catalog', labels=['PeerDB'])
+-dc_resource('flow-worker', resource_deps=['proto-gen'], labels=['PeerDB'])
+-dc_resource('flow-snapshot-worker', resource_deps=['proto-gen'], labels=['PeerDB'])
++dc_resource('flow-worker', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'])
++dc_resource('flow-snapshot-worker', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'])
+ dc_resource('minio', labels=['PeerDB'])
+ 
+ 
+@@ -334,7 +349,7 @@ local_resource(
+ 
+ # Monitoring and utility tools
+ 
+-dc_resource('dozzle', labels=['Monitoring'], links=[
++dc_resource('dozzle', labels=['Monitoring'], auto_init=not ci, links=[
+     link('http://localhost:8118', 'Dozzle Container Monitor'),
+ ])
+ 
+```
+
+**File**: `flow/e2e/api_suite.go` (modified, +11/-11)
+```diff
+@@ -1979,7 +1979,17 @@ func (s APITestSuite) TestResyncWithSnapshotConfigOnPausedPipe() {
+ 	})
+ 	RequireEqualTables(s.ch, tableName, cols)
+ 
+-	// add a row so the resync has something to snapshot
++	// Pause the flow.
++	_, err = s.FlowStateChange(s.t.Context(), &protos.FlowStateChangeRequest{
++		FlowJobName:        flowConnConfig.FlowJobName,
++		RequestedFlowState: protos.FlowStatus_STATUS_PAUSED,
++	})
++	require.NoError(s.t, err)
++	EnvWaitFor(s.t, env, time.Minute, "wait for mirror to pause", func() bool {
++		return env.GetFlowStatus(s.t) == protos.FlowStatus_STATUS_PAUSED
++	})
++
++	// Insert while paused, so the row can only reach the destination through the resync snapshot.
+ 	switch s.source.(type) {
+ 	case *PostgresSource, *MySqlSource:
+ 		require.NoError(s.t, s.source.Exec(s.t.Context(),
+@@ -1992,16 +2002,6 @@ func (s APITestSuite) TestResyncWithSnapshotConfigOnPausedPipe() {
+ 		require.True(s.t, res.Acknowledged)
+ 	}
+ 
+-	// Pause the flow.
+-	_, err = s.FlowStateChange(s.t.Context(), &protos.FlowStateChangeRequest{
+-		FlowJobName:        flowConnConfig.FlowJobName,
+-		RequestedFlowState: protos.FlowStatus_STATUS_PAUSED,
+-	})
+-	require.NoError(s.t, err)
+-	EnvWaitFor(s.t, env, time.Minute, "wait for mirror to pause", func() bool {
+-		return env.GetFlowStatus(s.t) == protos.FlowStatus_STATUS_PAUSED
+-	})
+-
+ 	const (
+ 		newMaxParallelWorkers    uint32 = 4
+ 		newNumTablesInParallel   uint32 = 2
+```
+
+**File**: `flow/e2e/congen.go` (modified, +1/-1)
+```diff
+@@ -82,7 +82,7 @@ func (c *FlowConnectionGenerationConfig) GenerateFlowConnectionConfigs(s Suite)
+ 		SourceName:         s.Source().GeneratePeer(t).Name,
+ 		DestinationName:    c.Destination,
+ 		SyncedAtColName:    "_PEERDB_SYNCED_AT",
+-		IdleTimeoutSeconds: 15,
++		IdleTimeoutSeconds: 2,
+ 		Version:            shared.InternalVersion_Latest,
+ 	}
+ 	if c.SoftDelete {
+```
+
+**File**: `flow/e2e/generic_fuzzer.go` (modified, +2/-0)
+```diff
+@@ -183,6 +183,8 @@ func (s GenericFuzzer) mirrorAndCompare(job string, pairs []string, cols string,
+ 	}
+ 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
+ 	flowConnConfig.DoInitialSnapshot = true
++	// Parallelize snapshot to help speed up the mirror start
++	flowConnConfig.SnapshotNumTablesInParallel = 8
+ 
+ 	// PEERDB_NULLABLE added to use real null values rather than go type defaults.
+ 	// It also routes nullable columns through Avro ["null", T] unions.
+```
+
+**File**: `flow/e2e/generic_suite.go` (modified, +0/-2)
+```diff
+@@ -805,7 +805,6 @@ func (s Generic) Test_Partitioned_Table_Without_Publish_Via_Partition_Root() {
+ 	}
+ 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
+ 	flowConnConfig.PublicationName = srcPublicationName
+-	flowConnConfig.IdleTimeoutSeconds = 60
+ 
+ 	tc := NewTemporalClient(t)
+ 	env := ExecutePeerflow(t, tc, flowConnConfig)
+@@ -932,7 +931,6 @@ func (s Generic) Test_Inheritance_Table_With_Dynamic_Setting() {
+ 	}
+ 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
+ 	flowConnConfig.PublicationName = srcPublicationName
+-	flowConnConfig.IdleTimeoutSeconds = 60
+ 	flowConnConfig.DoInitialSnapshot = true
+ 
+ 	tc := NewTemporalClient(t)
+```
+
+**File**: `flow/e2e/postgres_other/bigquery_test.go` (modified, +4/-0)
+```diff
+@@ -720,6 +720,10 @@ func (s PeerFlowE2ETestSuiteBQ) Test_All_Types_Schema_Changes() {
+ 
+ 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
+ 	flowConnConfig.MaxBatchSize = 100
++	// BigQuery allows 5 metadata updates per table every 10 seconds. With the short default
++	// idle timeout, the five added columns are replayed right after the previous batch
++	// updated the table, and the replay can fail with jobRateLimitExceeded.
++	flowConnConfig.IdleTimeoutSeconds = 15
+ 
+ 	// wait for PeerFlowStatusQuery to finish setup
+ 	env := e2e.ExecutePeerflow(s.t, tc, flowConnConfig)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5176** (2026-11-30): Add coding and review rules from recurring PR review feedback (@dtunikov)
+- **PR #5175** (2026-11-30): Predictable (always use mutations) delete queries for table removal from raw table (@pfcoperez)
+- **PR #5173** (2026-11-30): Add Postgres 19 to CI (@gheorghepucea)
+- **PR #5150** (2026-11-30): PG-PG: reject new mirrors with a destination below Postgres 15 (@iskakaushik)
 - **PR #5146** (closed): Postgres DDL replication (2/2): capture, planner and apply (@iskakaushik)
 - **PR #5145** (closed): Postgres DDL replication (1/2): hooks, option, API and UI (@iskakaushik)
-- **PR #5142** (2026-11-29): PG-PG: speed up the normalize info query and the replay's batch filter (@iskakaushik)
-- **PR #5141** (2026-11-29): PG-PG: quote the primary key in the pre-15 UPSERT's ON CONFLICT (@iskakaushik)
-- **PR #5140** (closed): CDC: keep unchanged TOAST columns when an update changes the primary key (@iskakaushik)
-- **PR #5137** (closed): Tag source connection failures in slot and stat info APIs (@gheorghepucea)
 
 ---
 
@@ -2053,73 +2353,40 @@ Remove unused packages prop-types & copy-webpack-plugin
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Upgrade to ESLint 10
+## X. PG-PG: reject new mirrors with a destination below Postgres 15
 
 **RULE**:
-When implementing operations in `ui/package-lock.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/connectors/postgres/validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fd6b973e`: Upgrade to ESLint 10. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `081213c7`: PG-PG: reject new mirrors with a destination below Postgres 15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/package-lock.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/validate.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "eslint": "^10.15.0",
-    "node_modules/@cacheable/memory": {
-      "version": "2.2.0",
-      "resolved": "https://registry.npmjs.org/@cacheable/memory/-/memory-2.2.0.tgz",
-      "integrity": "sha512-CTLKqLItRCEixEAewD3/j9DB3/o96gpTPD4eJ1v+DGOlxZRZncRQkGYqqnAGCscYd6RNeXfGeiuCphsPtqyIfQ==",
-        "@cacheable/utils": "^2.5.0",
-        "@keyv/bigmap": "^1.3.1",
-        "hookified": "^1.15.1",
-        "keyv": "^5.6.0"
-    "node_modules/@cacheable/utils": {
-      "version": "2.5.0",
-      "resolved": "https://registry.npmjs.org/@cacheable/utils/-/utils-2.5.0.tgz",
-      "integrity": "sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==",
-      "dev": true,
-        "hashery": "^1.5.1",
-        "keyv": "^5.6.0"
-    "node_modules/@emnapi/runtime": {
-      "version": "1.11.3",
-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-      "version": "0.23.6",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.23.6.tgz",
-      "integrity": "sha512-WrTH7nioI9QPY4NZ
+	// Normalize relies on MERGE (Postgres 15+) to keep unchanged TOAST values. The older
+	// INSERT ... ON CONFLICT fallback writes NULL over them (or fails on NOT NULL columns),
+	// so new mirrors must not target older versions. Resyncs return above so existing
+	// mirrors on older destinations keep working.
+	pgVersion, err := c.MajorVersion(ctx)
+	if err != nil {
+		return fmt.Errorf("failed to get destination Postgres version: %w", err)
+	}
+	if pgVersion < shared.POSTGRES_15 {
+		return fmt.Errorf("destination Postgres version %d is not supported, Postgres 15 or later is required "+
+			"so that unchanged TOAST values are preserved during CDC", pgVersion/10000)
+	}
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        "prop-types": "^15.8.1",
-        "copy-webpack-plugin": "^14.0.0",
-        "eslint": "^9.39.2",
-    "node_modules/@emnapi/core": {
-      "version": "1.10.0",
-      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.10.0.tgz",
-      "integrity": "sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==",
-      "optional": true,
-        "@emnapi/wasi-threads": "1.2.1",
-        "tslib": "^2.4.0"
-    "node_modules/@emnapi/runtime": {
-      "version": "1.11.3",
-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-      "optional": true,
-        "tslib": "^2.4.0"
-    "node_modules/@emnapi/wasi-threads": {
-      "version": "1.2.1",
-      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.1.tgz",
-      "integrity": "sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==",
-      "dev": true,
-      "version": "0.21.2",
-      "resolved": "https://registry.npmjs.org/@eslint/config-array/-/config-array-0.21.2.tgz",
-      
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fd6b973e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `081213c7` are properly handled with clean fallback behavior.

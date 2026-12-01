@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T03:23:20.283Z",
-  "total_cycles_completed": 14100,
-  "total_learnings_persisted": 14100,
-  "total_rules_promoted": 12457,
+  "last_updated": "2026-12-01T03:43:02.480Z",
+  "total_cycles_completed": 14101,
+  "total_learnings_persisted": 14101,
+  "total_rules_promoted": 12458,
   "history": [
-    {
-      "timestamp": "2026-11-30T15:53:35.385Z",
-      "repository": "sentence-transformers/all-mpnet-base-v2",
-      "learningId": "learn-huggingface-sentence-transformers-all-mpnet-base-v2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T15:53:42.838Z",
       "repository": "callstack/agent-device",
@@ -1403,6 +1396,13 @@
       "repository": "okteto/okteto",
       "learningId": "learn-github-okteto-okteto",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T03:43:02.480Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]
