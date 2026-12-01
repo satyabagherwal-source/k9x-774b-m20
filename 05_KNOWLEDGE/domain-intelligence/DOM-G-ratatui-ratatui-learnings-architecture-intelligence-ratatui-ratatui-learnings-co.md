@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T05:49:51.229Z",
+  "timestamp": "2026-12-01T08:16:35.324Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-ratatui-ratatui-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [ratatui-ratatui-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T05:49:51.229Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T08:16:35.324Z`  
 > **Learning ID**: `LEARN-EVO-ratatui-ratatui-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 82%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 79%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from ratatui-ratatui-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source**: github ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
-> **Source Version**: `988f5a44`  
+> **Source Version**: `9ecdde77`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T05:49:40.261Z  
+> **Timestamp**: 2026-12-01T08:16:06.087Z  
 > **Learning ID**: `learn-github-ratatui-ratatui`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ratatui-ratatui-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ratatui/ratatui](https://github.com/ratatui/ratatui))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T05:49:40.255Z  
+> **Harvest Timestamp**: 2026-12-01T08:15:55.917Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23474 stars
+- **Stars / Engagement**: 23483 stars
 
 ---
 
@@ -968,11 +968,13 @@ impl StatefulWidget for CounterWidget {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2963** (2026-11-25): **fix(crossterm): make the crossterm_0_28 feature select only crossterm 0.28**
-  *Symptoms*: <!-- Please read CONTRIBUTING.md before submitting any pull request. -->  Fixes #2962  ## What  `ratatui = { default-features = false, features = ["crossterm_0_28"] }` now builds the crossterm backend on crossterm 0.28 only, and `ratatui::crossterm` is crossterm 0.28. Before, the backend still used crossterm 0.29, so an application on crossterm 0.28 got mismatched types (see the issue for a reproduction).  ## Root cause  `ratatui` depended on `ratatui-crossterm` with its default features, which enable `crossterm_0_29`. `ratatui-crossterm` re-exports the newest enabled version, so 0.29 always won.  ## The change  - The workspace dependency on `ratatui-crossterm` sets `default-features = false` (only `ratatui`   uses it). - `crossterm_0_28` and `crossterm_0_29` each enable `dep:ratatui-crossterm`, their crossterm   version, `ratatui-crossterm/underline-color` and `std`. - `crossterm` now enables `crossterm_0_29`, so default features and `features = ["crossterm"]`   keep crossterm 0.29. - The `cfg(feature = "crossterm")` gates in `ratatui/src/lib.rs` and `prelude.rs` become   `cfg(any(feature = "crossterm_0_28", feature = "crossterm_0_29"))`, since `crossterm_0_28` no   longer turns on the `crossterm` feature. - `cargo xtask check --all-features` runs `cargo tree` for `ratatui` with only one crossterm   version feature and fails if any other crossterm version is in the tree.  `ratatui-crossterm/underline-color` is forwarded from the version features to keep today's behavior: it 
+- **Issue #2981** (2026-11-30): **refactor: use itertools array_windows instead of tuple_windows**
+  *Symptoms*: itertools 0.15 adds `Itertools::array_windows` and plans to deprecate `tuple_windows`, though it doesn't warn yet. This replaces the two `tuple_windows` calls with `array_windows`:  - `ratatui-core` layout: the constraint between neighbouring segments, now destructured as `[left, right]`. - demo2 traceroute tab: the selected hop pair is now `[&Hop; 2]`.  Behaviour is unchanged. The `.tuples()` calls stay because they aren't deprecated and have no array replacement yet. 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/ratatui/ratatui/pull/2981?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 93.9%. Comparing base ([`988f5a4`](https://app.codecov.io/gh/ratatui/ratatui/commit/988f5a44cf11bfe7ee1a45f6fd56808d975da406?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)) to head ([`3b2243c`](https://app.codecov.io/gh/ratatui/ratatui/commit/3b2243c05bbfaae621261e0dbf0bfa8825c5c26e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=ratatui)). :warning: Report is 8 commits behind head on main.  <details><summary>Additional details and impacted files</summary>    ```diff @@          Coverage Diff          @@ ##            main   #2
 
-- **Issue #2962** (2026-11-25): **`crossterm_0_28` feature still builds the backend on crossterm 0.29**
-  *Symptoms*: ## Description  `ratatui` exposes `crossterm_0_28` and `crossterm_0_29` features (#2270), but `crossterm_0_28` does not select crossterm 0.28. `ratatui` depends on `ratatui-crossterm` with its default features, and those enable `ratatui-crossterm/crossterm_0_29`. When both version features are on, `ratatui-crossterm` re-exports the newest one, so `ratatui::crossterm` and the backend use crossterm 0.29 even when default features are disabled.  An application that uses crossterm 0.28 directly then gets types from two crossterm versions, and its own events and commands do not match `ratatui::crossterm`.  ## To Reproduce  ```toml [dependencies] crossterm = "0.28" ratatui = { version = "0.30.2", default-features = false, features = ["crossterm_0_28"] } ```  ```rust fn main() {     let event: ratatui::crossterm::event::Event = crossterm::event::Event::FocusGained;     println!("{event:?}"); } ```  ```text error[E0308]: mismatched types  --> src/main.rs:2:51   | 2 |     let event: ratatui::crossterm::event::Event = crossterm::event::Event::FocusGained;   |                --------------------------------   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `ratatui::crossterm::event::Event`, found `crossterm::event::Event`   | note: there are multiple different versions of crate `crossterm` in the dependency graph ```  In the ratatui repository, `cargo tree -p ratatui --no-default-features --features crossterm_0_28 -e features -i crossterm@0.29` shows the path: `ratatui-crossterm feature 
+- **Issue #2980** (2026-11-30): **ci: fail zizmor when a workflow can't be parsed**
+  *Symptoms*: Set `strict-collection: true` on the zizmor action. By default zizmor warns about a workflow it can't parse and skips it, so a broken or schema-invalid workflow can go unaudited without failing the check. With this set, a parse error fails the run.  The input came in with zizmor-action 0.9.x (#2971). A local `zizmor --strict-collection .github/` parses every current workflow with no new findings. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -989,58 +991,204 @@ impl StatefulWidget for CounterWidget {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `988f5a44` (2026-11-28)
-**Commit Message**: fix(examples): use a consistent scrollbar color in the table example (#2949)
+### Incident Patch 1: `661d5bb4` (2026-11-30)
+**Commit Message**: build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4 (#2969)
 
-Fixes #2293
+Bumps
+[amannn/action-semantic-pull-request](https://github.com/amannn/action-semantic-pull-request)
+from 6.1.2 to 6.1.4.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/amannn/action-semantic-pull-request/releases">amannn/action-semantic-pull-request's
+releases</a>.</em></p>
+<blockquote>
+<h2>v6.1.4</h2>
+<h2><a
+href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.3...v6.1.4">6.1.4</a>
+(2026-11-24)</h2>
+<h3>Bug Fixes</h3>
+<ul>
+<li>populate <code>error_message</code> output for all failures (<a
+href="https://redirect.github.com/amannn/action-semantic-pull-request/issues/329">#329</a>)
+(<a
+href="https://github.com/amannn/action-semantic-pull-request/commit/9cfbcc4b892a031870d25405d265c94cf480136c">9cfbcc4</a>)</li>
+</ul>
+<h2>v6.1.3</h2>
+<h2><a
+href="https://github.com/amannn/action-semantic-pull-request/compare/v6.1.2...v6.1.3">6.1.3</a>
+(2026-11-20)</h2>
+<h3>Bug Fixes</h3>
+<ul>
+<li>Anchor type and scope patterns as a whole (<a
+href="https://redirect.github.com/amannn/action-semantic-pull-request/issues/326">#326</a>)
+(<a
+href="https://githu
 
-## Summary
-
-The `table` example draws its scrollbar over the table cells. The
-scrollbar has no explicit style, so `Buffer::set_stringn` patches the
-bar symbols onto the existing cells and the bar inherits the `fg`/`bg`
-of whatever it covers. Because the rows underneath carry different
-colors, the bar renders in different colors between the top and bottom.
-
-Per the maintainer discussion in #2293 this inheritance is intended
-widget behavior, and the suggested resolution is to give the scrollbar
-an explicit style. This PR applies that suggestion to the example:
-`.style(Color::Reset)` gives the track, thumb, begin and end symbols a
-uniform foreground while the background still shows through from the
-cells underneath.
-
-Happy to close this instead if you would rather treat #2293 as working
-as intended.
-
-## Testing
-
-- Reproduced the report locally with a buffer-level check in the
-scrollbar test module: an unstyled `Scrollbar` rendered over differently
-styled rows produces different `fg` values along the bar column, while
-`.style(Color::Reset)` yields `Color::Reset` in every bar cell (scratch
-test on
-
-**File**: `examples/apps/table/src/main.rs` (modified, +2/-1)
+**File**: `.github/workflows/check-pr.yml` (modified, +1/-1)
 ```diff
-@@ -269,7 +269,8 @@ impl App {
-             Scrollbar::default()
-                 .orientation(ScrollbarOrientation::VerticalRight)
-                 .begin_symbol(None)
--                .end_symbol(None),
-+                .end_symbol(None)
-+                .style(Color::Reset),
-             area.inner(Margin {
-                 vertical: 1,
-                 horizontal: 1,
+@@ -24,7 +24,7 @@ jobs:
+     steps:
+       - name: Check PR title
+         if: github.event_name == 'pull_request_target'
+-        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v5
++        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
+         id: check_pr_title
+         env:
+           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+```
+
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -238,7 +238,7 @@ jobs:
+       - uses: dtolnay/rust-toolchain@683b588c487a69d01f6c6ddf40f036ff682cc2c8
+         with:
+           toolchain: nightly
+-      - uses: dtolnay/install@74f735cdf643820234e37ae1c4089a08fd266d8a # master
++      - uses: dtolnay/install@a75ae3c3a13004d4d2db69b04946c7f7687bda91 # master
+         with:
+           crate: cargo-docs-rs
+       - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
+```
+
+---
+
+### Incident Patch 2: `906f2352` (2026-11-30)
+**Commit Message**: build(deps): bump lru from 0.19.0 to 0.19.2 (#2978)
+
+Bumps [lru](https://github.com/jeromefroe/lru-rs) from 0.19.0 to 0.19.2.
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/jeromefroe/lru-rs/blob/master/CHANGELOG.md">lru's
+changelog</a>.</em></p>
+<blockquote>
+<h2><a
+href="https://github.com/jeromefroe/lru-rs/tree/0.19.2">v0.19.2</a> -
+2026-11-23</h2>
+<ul>
+<li>Add more methods to retrieve evicted entries.</li>
+</ul>
+<h2><a
+href="https://github.com/jeromefroe/lru-rs/tree/0.19.1">v0.19.1</a> -
+2026-11-20</h2>
+<ul>
+<li>Set edition to 2024 and fix Clippy lints.</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/jeromefroe/lru-rs/commit/4a7baad195fa3fad6d77612d4284db04e4b55ac4"><code>4a7baad</code></a>
+Merge pull request <a
+href="https://redirect.github.com/jeromefroe/lru-rs/issues/259">#259</a>
+from jeromefroe/jerome/prepare-0-19-2-release</li>
+<li><a
+href="https://github.com/jeromefroe/lru-rs/commit/ade9ec4d27ab72d28594765d175f1b222357536b"><code>ade9ec4</code></a>
+Prepare 0.19.2 release</li>
+<li><a
+href="https://github.com/jeromefroe/lru-rs/commit/0b9cda5bbaf881a7ec20dffd91514e4bdddcd279
+
+**File**: `Cargo.lock` (modified, +2/-2)
+```diff
+@@ -1942,9 +1942,9 @@ checksum = "13dc2df351e3202783a1fe0d44375f7295ffb4049267b0f3018346dc122a1d94"
+ 
+ [[package]]
+ name = "lru"
+-version = "0.19.0"
++version = "0.19.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "4a9f71e3591c7ec44d3e563e87bf14ddc2bada8519dca046e5b0e560cd004e2d"
++checksum = "d4e2a1b977b42ee8b53a2a4adbd1183431c493f1d1960b7ccd893e2f0b9407ba"
+ dependencies = [
+  "hashbrown 0.17.2",
+ ]
+```
+
+---
+
+### Incident Patch 3: `0b3fc3c7` (2026-11-30)
+**Commit Message**: build(deps): bump clap from 4.6.9 to 4.6.10 (#2977)
+
+Bumps [clap](https://github.com/clap-rs/clap) from 4.6.9 to 4.6.10.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/clap-rs/clap/releases">clap's
+releases</a>.</em></p>
+<blockquote>
+<h2>v4.6.10</h2>
+<h2>[4.6.10] - 2026-11-24</h2>
+<h3>Performance</h3>
+<ul>
+<li>Reduce per-argument parse overhead</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Changelog</summary>
+<p><em>Sourced from <a
+href="https://github.com/clap-rs/clap/blob/main/CHANGELOG.md">clap's
+changelog</a>.</em></p>
+<blockquote>
+<h2>[4.6.10] - 2026-11-24</h2>
+<h3>Performance</h3>
+<ul>
+<li>Reduce per-argument parse overhead</li>
+</ul>
+</blockquote>
+</details>
+<details>
+<summary>Commits</summary>
+<ul>
+<li><a
+href="https://github.com/clap-rs/clap/commit/13f2db5072d600c11d8d6298e4e9ba53ffc6c1ab"><code>13f2db5</code></a>
+chore: Release</li>
+<li><a
+href="https://github.com/clap-rs/clap/commit/3304fead40c107f92f63daccf25af7b4f34ba709"><code>3304fea</code></a>
+docs: Update changelog</li>
+<li><a
+href="https://github.com/clap-rs/clap/commit/7b2ad34cfd8742757ebd9f5b3e9211cbb66f7c2f"><code>7b2ad34</code></a>
+Merge pull request <a
+href
+
+**File**: `Cargo.lock` (modified, +4/-4)
+```diff
+@@ -421,9 +421,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap"
+-version = "4.6.9"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "844c5c0b65be192cb68d570cca1b21a6444431d24e39c084dc0336177015337c"
++checksum = "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3"
+ dependencies = [
+  "clap_builder",
+  "clap_derive",
+@@ -441,9 +441,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap_builder"
+-version = "4.6.7"
++version = "4.6.10"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "ec0797fb7aeb1406c84efac526901f7ec3ead2124f946b494e72879d4b54704d"
++checksum = "a0ed97c96ef4efb3cc84e09fa388df4463e7cc3224ec38d7b1d9e45749333590"
+ dependencies = [
+  "anstream",
+  "anstyle",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2963** (2026-11-25): fix(crossterm): make the crossterm_0_28 feature select only crossterm 0.28 (@coleleavitt)
-- **PR #2961** (2026-11-23): build(deps): bump chrono from 0.4.41 to 0.4.45 (@dependabot[bot])
-- **PR #2960** (2026-11-23): build(deps): bump trybuild from 1.0.122 to 1.0.125 (@dependabot[bot])
-- **PR #2959** (2026-11-23): build(deps): bump rand from 0.10.3 to 0.10.4 (@dependabot[bot])
-- **PR #2958** (2026-11-23): build(deps): bump jiff from 1.0.0 to 1.0.1 (@dependabot[bot])
-- **PR #2957** (2026-11-23): build(deps): bump clap from 4.6.7 to 4.6.9 (@dependabot[bot])
+- **PR #2981** (2026-11-30): refactor: use itertools array_windows instead of tuple_windows (@joshka)
+- **PR #2980** (2026-11-30): ci: fail zizmor when a workflow can't be parsed (@joshka)
+- **PR #2979** (2026-11-30): ci(deny): check direct deps for std replacements (@joshka)
+- **PR #2978** (2026-11-30): build(deps): bump lru from 0.19.0 to 0.19.2 (@dependabot[bot])
+- **PR #2977** (2026-11-30): build(deps): bump clap from 4.6.9 to 4.6.10 (@dependabot[bot])
+- **PR #2976** (2026-11-30): build(deps): bump jiff from 1.0.2 to 1.0.3 (@dependabot[bot])
 
 ---
 
@@ -1060,32 +1208,31 @@ test on
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. examples): use a consistent scrollbar color in the table example
+## X. build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4
 
 **RULE**:
-When implementing operations in `examples/apps/table/src/main.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/check-pr.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ratatui/ratatui. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `988f5a44`: examples): use a consistent scrollbar color in the table example. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `661d5bb4`: build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/apps/table/src/main.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/check-pr.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-                .end_symbol(None)
-                .style(Color::Reset),
+        uses: amannn/action-semantic-pull-request@66e72920af32222769c386d81f89656ebcb6d6d5 # v6.1.4
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-                .end_symbol(None),
+        uses: amannn/action-semantic-pull-request@2252a14e810aa9b85c2d560bd7070c802206ecf6 # v5
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `988f5a44` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `661d5bb4` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

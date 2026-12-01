@@ -3553,10 +3553,10 @@
     "repository": "ratatui/ratatui",
     "platform": "github",
     "sourceUrl": "https://github.com/ratatui/ratatui",
-    "sourceVersion": "988f5a44",
+    "sourceVersion": "9ecdde77",
     "license": "MIT",
-    "contentHash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
-    "lastHarvestedAt": "2026-11-30T05:49:41.868Z",
+    "contentHash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
+    "lastHarvestedAt": "2026-12-01T08:16:07.689Z",
     "learningId": "learn-github-ratatui-ratatui"
   },
   "invertase-react-native-firebase": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "ad378523",
+    "sourceVersion": "ff75949c",
     "license": "Apache-2.0",
-    "contentHash": "f6bed50eb41c7e18481897e0c8547e9da678f2e6664bda33062afb4a39d6356a",
-    "lastHarvestedAt": "2026-11-30T14:31:21.286Z",
+    "contentHash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
+    "lastHarvestedAt": "2026-12-01T08:16:28.151Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {

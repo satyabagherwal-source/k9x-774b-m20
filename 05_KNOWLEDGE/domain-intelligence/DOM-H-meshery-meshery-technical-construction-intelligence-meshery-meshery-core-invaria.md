@@ -4,24 +4,24 @@
 {
   "source_repository": "meshery/meshery",
   "source_url": "https://github.com/meshery/meshery",
-  "source_version": "c0ddbd4a",
+  "source_version": "ff75949c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T04:43:38.650Z",
+  "timestamp": "2026-12-01T08:16:28.522Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-meshery-meshery",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `c0ddbd4a`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T04:43:38.650Z`  
+> **Provenance**: Harvested from [meshery/meshery](https://github.com/meshery/meshery) (Revision: `ff75949c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T08:16:28.522Z`  
 > **Learning ID**: `learn-github-meshery-meshery`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery/meshery:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:43:37.139Z  
+> **Harvest Timestamp**: 2026-12-01T08:16:04.502Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12362 stars
+- **Stars / Engagement**: 12385 stars
 
 ---
 
@@ -818,14 +818,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24587** (2026-11-28): **[Docs] Fix bundle ref links and typos in contributing models guides**
-  *Symptoms*: **Description** This PR standardizes leaf-bundle Hugo cross-references to point directly to `project/contributing/models/models/index.md` across the components, connections, relationships, and quick start guides. It also corrects a noun-verb number mismatch and a grammatical typo in the components guide.  **Notes for Reviewers** - Files touched:   - `docs/content/en/project/contributing/models/components.md`: Updated leaf-bundle refs, corrected "a Components is" to "a Component is", and "share you custom extensions" to "share your custom extensions".   - `docs/content/en/project/contributing/models/connections.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/relationships.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.   - `docs/content/en/project/contributing/models/contributing-models-quick-start.md`: Updated leaf-bundle ref link to `project/contributing/models/models/index.md`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated links across the model contribution guides to point to the Models page.   * Corrected wording in the component contribution introduction.  <!
-  **Post-Mortem & Fix Analysis**:
-  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/meshery/meshery/pull/24587?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- recent_review_status_start -->  No actionable comments were generated in the recent review.  <!-- recent_review_status_end --> <!-- walkthrough_start -->  <details> <summary><stro
-  > 📖 Docs preview removed because this pull request was closed. <!-- Sticky Pull Request Commentpr-preview -->
+- **Issue #24757** (2026-12-01): **fix(mesheryctl): accept Local auth when the context has no provider set**
+  *Symptoms*: ## Intent  Fix meshery/meshery issue #24740 and address the maintainer's review feedback on the existing PR #24757 (branch fix/24740-local-provider-auth). This run validates the follow-up commit and pushes it to that same PR; do not open another PR.  Original goal (commit 3c551d98298, already reviewed and accepted by the maintainer as correct): after `mesheryctl system start` (whose default context has no `provider` field) and `mesheryctl system login` with the Local provider (which writes `{"meshery-provider":"Local","token":""}`), every authenticated mesheryctl command failed client-side with ErrUnauthenticated, because validateTokenObject in mesheryctl/pkg/utils/auth.go required the context provider to be Local and IsLocalProvider("") is false. That fix lets an unset context provider defer to an explicitly Local token object. It deliberately keeps every PR #23934 protection: a missing current context, a malformed meshconfig, and explicit remote or unknown context providers are still rejected, and an empty token is still rejected for remote, unknown or missing auth providers. The user chose this approach over persisting the provider to config.yaml at login, because it is the smallest change and it fixes existing installs without rewriting their meshconfig.  Follow-up commit 012c1105682, made in response to two maintainer review requests. It is intentionally tiny and makes no behavior change: 1. auth.go, comment only: a paragraph above the context-provider check in validateT
 
-- **Issue #24583** (2026-11-28): **[Docs] Fix broken screenshot image paths in mesheryctl command references**
-  *Symptoms*: **Description** This PR fixes broken screenshot image paths across multiple `mesheryctl` command references (`adapter`, `perf`, `system`, and `system context`). The documentation files previously navigated too many levels up, resulting in 404 broken image links in the documentation.  **Notes for Reviewers** - Files updated:   - `docs/content/en/reference/mesheryctl/adapter/deploy.md` (`deploy-mesh.png`)   - `docs/content/en/reference/mesheryctl/adapter/validate.md` (`mesh-validate.png`)   - `docs/content/en/reference/mesheryctl/perf/apply.md` (`perf-apply.png`)   - `docs/content/en/reference/mesheryctl/perf/result.md` (`perf-result.png`)   - `docs/content/en/reference/mesheryctl/system/check.md` (`check.png`)   - `docs/content/en/reference/mesheryctl/system/status.md` (`status.png`)   - `docs/content/en/reference/mesheryctl/system/update.md` (`update.png`)   - `docs/content/en/reference/mesheryctl/system/reset.md` (`reset.png`)   - `docs/content/en/reference/mesheryctl/system/context/create.md` (`newcontext.png`)   - `docs/content/en/reference/mesheryctl/system/context/switch.md` (`contextswitch.png`)   - `docs/content/en/reference/mesheryctl/system/context/view.md` (`context-view.png`) - All target images exist in `docs/content/en/reference/images/`.  **[Signed commits](https://github.com/meshery/meshery/blob/master/CONTRIBUTING.md#signing-off-on-commits-developer-certificate-of-origin)** - [x] Yes, I signed my commits.  <!-- This is an auto-generated comment: release notes 
+- **Issue #24754** (2026-12-01): **fix(ui): prevent YAMLEditor CodeMirror remounts and preserve edits**
+  *Symptoms*: ## Intent  Fix Meshery issue #24747: move FullScreenCodeMirrorWrapper to module scope in both Filters and Designs YAMLEditor components, pass value={yaml} (syncing on prop changes), wrap Designs header fullscreen/close controls in accessible IconButtons, and add Vitest regression tests proving CodeMirror stays mounted and preserves edits.  ## What Changed  - Moved `FullScreenCodeMirrorWrapper` to module scope (with `shouldForwardProp` filtering `fullScreen`) in `ui/components/designs/patterns/YAMLEditor.tsx` and `ui/components/filters/YAMLEditor.tsx` so toggling fullscreen keeps `CodeMirror` mounted. - Passed `value={yaml}` to `CodeMirror` in both editors with `useEffect` syncing when `pattern` or `filter` props change, and wrapped the Designs editor header fullscreen and exit controls in `IconButton` elements with `aria-label` attributes. - Added and updated Vitest tests in `ui/components/designs/patterns/YAMLEditor.test.tsx` and `ui/components/filters/YAMLEditor.test.tsx` covering mount stability across typing and fullscreen toggles, prop-driven YAML syncing, and accessible header controls.  ## Risk Assessment  ✅ Low: The changes are well-bounded to two YAMLEditor components and their Vitest suites, cleanly stabilizing the styled wrapper at module scope, syncing controlled YAML state on prop changes, adding accessible IconButton header controls in Designs, and covering the behaviors with regression tests.  ## Testing  <code>Installed transient UI dependencies and headless C
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -842,177 +839,883 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b563294d` (2026-11-27)
-**Commit Message**: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content
+### Incident Patch 1: `dfb5a28d` (2026-12-01)
+**Commit Message**: fix(ui): stabilize YAMLEditor wrapper and preserve edits (#24747)
 
-Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
+Move FullScreenCodeMirrorWrapper to module scope in both Filters and Designs YAMLEditor components, bind CodeMirror value to yaml state (syncing on prop changes), wrap Designs header actions in IconButton, and add Vitest regression tests.
 
-**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +10/-7)
+Signed-off-by: Krishna Hasini Varma <[REDACTED_EMAIL]>
+
+**File**: `ui/components/designs/patterns/YAMLEditor.test.tsx` (modified, +76/-13)
 ```diff
-@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
- 	}
- }
+@@ -1,19 +1,22 @@
+ import React from 'react';
+ import { fireEvent, render, screen } from '@testing-library/react';
+-import { describe, expect, it, vi } from 'vitest';
++import userEvent from '@testing-library/user-event';
++import { beforeEach, describe, expect, it, vi } from 'vitest';
++
++const codeMirrorMounts = vi.fn();
  
--func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
-+func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
- 	path := filepath.Join(t.TempDir(), "token")
- 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
- 		t.Fatal(err)
-@@ -86,14 +86,17 @@ func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	if err := WriteTokenFile(path, []byte("new token")); err == nil {
--		reader.Close()
--		t.Fatal("expected an open reader to block the token update")
-+	defer reader.Close()
-+	if err := WriteTokenFile(path, []byte("new token")); err != nil {
-+		t.Fatalf("replace token with open reader: %v", err)
- 	}
--	reader.Close()
- 	data, err := os.ReadFile(path)
--	if err != nil || string(data) != "old token" {
--		t.Fatalf("old token was changed: %q, %v", data, err)
-+	if err != nil || string(data) != "new token" {
-+		t.Fatalf("read replacement token: %q, %v", data, err)
-+	}
-+	oldData, err := io.ReadAll(reader)
-+	if err != nil || string(oldData) != "old token" {
-+		t.Fatalf("open reader data changed: %q, %v", oldData, err)
- 	}
- }
+ vi.mock('@sistent/sistent', () => {
+   const styled = (_tag: any) => () => {
+-    const Styled = ({ children, ...rest }: any) => <div {...rest}>{children}</div>;
++    const Styled = ({ children, fullScreen: _fullScreen, ...rest }: any) => (
++      <div {...rest}>{children}</div>
++    );
+     Styled.displayName = 'StyledMock';
+     return Styled;
+   };
+   return {
+     styled,
+-    CustomTooltip: ({ children, title, onClick }: any) => (
+-      <div data-testid={`tooltip-${title}`} onClick={onClick}>
+-        {children}
+-      </div>
++    CustomTooltip: ({ children, title }: any) => (
++      <div data-testid={`tooltip-${title}`}>{children}</div>
+     ),
+     Dialog: ({ children, open, onClose }: any) =>
+       open ? (
+@@ -44,13 +47,18 @@ vi.mock('@/assets/icons', () => ({
+ }));
  
+ vi.mock('../../general/CodeMirror', () => ({
+-  UnControlled: ({ value, onChange }: any) => (
+-    <textarea
+-      data-testid="codemirror"
+-      defaultValue={value}
+-      onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
+-    />
+-  ),
++  UnControlled: ({ value, onChange }: any) => {
++    React.useEffect(() => {
++      codeMirrorMounts();
++    }, []);
++    return (
++      <textarea
++        data-testid="codemirror"
++        value={value || ''}
++        onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
++      />
++    );
++  },
+ }));
+ 
+ vi.mock('../../../utils/Enum', () => ({
+@@ -69,6 +77,10 @@ vi.mock('./MesheryPatterns.styled', () => ({
+ import YAMLEditor from './YAMLEditor';
+ 
+ describe('YAMLEditor', () => {
++  beforeEach(() => {
++    codeMirrorMounts.mockReset();
++  });
++
+   const pattern = {
+     id: 'p1',
+     name: 'pattern-1',
+@@ -115,4 +127,55 @@ describe('YAMLEditor', () => {
+     expect(screen.queryByRole('button', { name: 'Update' })).not.toBeInTheDocument();
+     expect(screen.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+   });
++
++  it('exposes keyboard-accessible IconButton controls for fullscreen and exit', async () => {
++    const user = userEvent.setup();
++    const onClose = vi.fn();
++    render(<YAMLEditor pattern={pattern} onClose={onClose} onSubmit={vi.fn()} />);
++
++    const enterBtn = screen.getByRole('button', { name: 'Enter Fullscreen' });
++    await user.click(enterBtn);
++    expect(screen.getByRole('button', { name: 'Exit Fullscreen' })).toBeInTheDocument();
++
++    const exitBtn = screen.getByRole('button', { name: 'Exit' });
++    await user.click(exitBtn);
++    expect(onClose).toHaveBeenCalledTimes(1);
++  });
++
++  it('preserves multi-character edits and keeps CodeMirror mounted across typing and fullscreen toggles', async () => {
++    const user = userEvent.setup();
++    const onSubmit = vi.fn();
++    render(<YAMLEditor pattern={pattern} onClose={vi.fn()} onSubmit={onSubmit} />);
++
++    const editor = screen.getByTestId('codemirror') as HTMLTextAreaElement;
++    await user.type(editor, '\nbaz: qux');
++
++    expect(editor).toHaveValue('foo: bar\nbaz: qux');
++    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
++
++    await user.click(screen.getByRole('button', { name: 'Enter Fullscreen' }));
++    expect(screen.getByTestId('codemirror')).toHaveValue('foo: bar\nbaz: qux');
++    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
++
++    await user.click(screen.getByRole('button', { name: 'Update' }));
++    expect(onSubmit).toHaveBeenCalledWith(
++      expect.objectContaining({ data: 'foo: bar\nbaz: qux', type: 'UPDATE' }),
++    );
++  });
++
++  it('syncs editor YAML when the pattern prop changes', () => {
++    const { rerender } = render(
++      <YAMLEditor pattern={pattern} onClose={vi.fn()} onSubmit={vi.fn()} />,
++    );
++    expect(screen.getByTestId('codemirror')).toHaveValue('foo: bar');
++
++    rerender(
++      <YAMLEditor
++        pattern={{ ...pattern, id: 'p2', patternFile: 'updated: true' }}
++        onClose={vi.fn()}
++        onSubmit={vi.fn()}
++      />,
++    );
++    expect(screen.getByTestId('codemirror')).toHaveValue('updated: true');
++  });
+ });
+```
+
+**File**: `ui/components/designs/patterns/YAMLEditor.tsx` (modified, +31/-19)
+```diff
+@@ -1,4 +1,4 @@
+-import React, { useState } from 'react';
++import React, { useEffect, useState } from 'react';
+ import {
+   CustomTooltip,
+   Dialog,
+@@ -17,22 +17,28 @@ import { FILE_OPS } from '../../../utils/Enum';
+ import { Keys } from '@meshery/schemas/permissions';
+ import { YamlDialogTitle, YamlDialogTitleText } from './MesheryPatterns.styled';
+ 
++const FullScreenCodeMirrorWrapper = styled('div', {
++  shouldForwardProp: (prop) => prop !== 'fullScreen',
++})<{ fullScreen?: boolean }>(({ fullScreen }) => ({
++  height: '100%',
++  '& .cm-editor': {
++    minHeight: '300px',
++    height: fullScreen ? '80vh' : '30vh',
++  },
++}));
++
+ function YAMLEditor({ pattern, onClose, onSubmit, isReadOnly = false }) {
+   const [yaml, setYaml] = useState(pattern.patternFile);
+   const [fullScreen, setFullScreen] = useState(false);
+ 
++  useEffect(() => {
++    setYaml(pattern.patternFile);
++  }, [pattern.id, pattern.patternFile]);
++
+   const toggleFullScreen = () => {
+     setFullScreen(!fullScreen);
+   };
+ 
+-  const FullScreenCodeMirrorWrapper = styled('div')(() => ({
+-    height: '100%',
+-    '& .cm-editor': {
+-      minHeight: '300px',
+-      height: fullScreen ? '80vh' : '30vh',
+-    },
+-  }));
+-
+   return (
+     <Dialog
+       onClose={onClose}
+@@ -54,24 +60,30 @@ function YAMLEditor({ pattern, onClose, onSubmit, isReadOnly = false }) {
+           <CustomTooltip
+             placement="top"
+             title={fullScreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
+-            onClick={toggleFullScreen}
+           >
+-            {fullScreen ? (
+-              <FullScreenExitIcon fill="currentColor" />
+-            ) : (
+-              <FullScreenIcon fill="currentColor" />
+-            )}
++            <IconButton
++              aria-label={fullScreen ? 'Exit Fullscreen' : 'Enter Fullscreen'}
++              onClick={toggleFullScreen}
++            >
++              {fullScreen ? (
++                <FullScreenExitIcon fill="currentColor" />
++              ) : (
++                <FullScreenIcon fill="currentColor" />
++              )}
++            </IconButton>
+           </CustomTooltip>
+-          <CustomTooltip placement="top" title="Exit" onClick={onClose}>
+-            <CloseIcon />
++          <CustomTooltip placement="top" title="Exit">
++            <IconButton aria-label="Exit" onClick={onClose}>
++              <CloseIcon />
++            </IconButton>
+           </CustomTooltip>
+         </div>
+       </YamlDialogTitle>
+       <Divider variant="fullWidth" light />
+       <DialogContent>
+-        <FullScreenCodeMirrorWrapper>
++        <FullScreenCodeMirrorWrapper fullScreen={fullScreen}>
+           <CodeMirror
+-            value={pattern.patternFile}
++            value={yaml}
+             options={{
+               theme: 'material',
+               lineNumbers: true,
+```
+
+**File**: `ui/components/filters/YAMLEditor.test.tsx` (modified, +47/-17)
+```diff
+@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ 
+ const can = vi.fn(() => true);
++const codeMirrorMounts = vi.fn();
+ 
+ vi.mock('@/utils/can', () => ({
+   default: (...args: unknown[]) => can(...args),
+@@ -45,13 +46,18 @@ vi.mock('@sistent/sistent', () => {
+ });
+ 
+ vi.mock('../general/CodeMirror', () => ({
+-  UnControlled: ({ value, onChange }: any) => (
+-    <textarea
+-      data-testid="codemirror"
+-      value={value || ''}
+-      onChange={(e) => onChange?.({}, {}, e.target.value)}
+-    />
+-  ),
++  UnControlled: ({ value, onChange }: any) => {
++    React.useEffect(() => {
++      codeMirrorMounts();
++    }, []);
++    return (
++      <textarea
++        data-testid="codemirror"
++        value={value || ''}
++        onChange={(e) => onChange?.({}, {}, e.target.value)}
++      />
++    );
++  },
+ }));
+ 
+ vi.mock('../../utils/Enum', () => ({
+@@ -81,6 +87,7 @@ describe('YAMLEditor', () => {
+   beforeEach(() => {
+     can.mockReset();
+     can.mockReturnValue(true);
++    codeMirrorMounts.mockReset();
+   });
+ 
+   const filter = {
+@@ -157,20 +164,43 @@ describe('YAMLEditor', () => {
+     expect(screen.getByRole('button', { name: 'Delete' })).toBeDisabled();
+   });
+ 
+-  it('updates the yaml state when CodeMirror onChange fires', async () => {
++  it('preserves multi-character edits and keeps CodeMirror mounted across typing and fullscreen toggles', async () => {
++    const user = userEvent.setup();
+     const onSubmit = vi.fn();
+     render(<YAMLEditor filter={filter} onClose={() => {}} onSubmit={onSubmit} />);
+ 
+     const editor = screen.getByTestId('codemirror') as HTMLTextAreaElement;
+-    // Drive a single change event - the mocked editor doesn't preserve value
+-    // across multiple character events, but a fireEvent.change captures the
+-    // final value verbatim.
+-    const { fireEvent } = await import('@testing-library/react');
+-    fireEvent.change(editor, { target: { value: 'foo: 1' } });
+-
+-    await import('@testing-library/user-event').then(({ default: userEvent2 }) =>
+-      userEvent2.setup().click(screen.getByRole('button', { name: 'Update' })),
++    await user.type(editor, '\nkind: Test');
++
++    expect(editor).toHaveValue('apiVersion: v1\nkind: Test');
++    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
++
++    await user.click(screen.getByTestId('tip-Enter Fullscreen'));
++    expect(screen.getByTestId('tip-Exit Fullscreen')).toBeInTheDocument();
++    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v1\nkind: Test');
++    expect(codeMirrorMounts).toHaveBeenCalledTimes(1);
++
++    await user.click(screen.getByRole('button', { name: 'Update' }));
++    expect(onSubmit).toHaveBeenCalledWith(
++      expect.objectContaining({ data: 'apiVersion: v1\nkind: Test' }),
+     );
+-    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ data: 'foo: 1' }));
++  });
++
++  it('syncs editor YAML when the filter prop changes', () => {
++    const { rerender } = render(
++      <YAMLEditor filter={filter} onClose={() => {}} onSubmit={() => {}} />,
++    );
++    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v1');
++
++    const nextFilter = {
++      ...filter,
++      id: 'f-2',
++      filterResource: JSON.stringify({
++        component: { kind: 'WASMFilter' },
++        configuration: { config: 'apiVersion: v2' },
++      }),
++    };
++    rerender(<YAMLEditor filter={nextFilter} onClose={() => {}} onSubmit={() => {}} />);
++    expect(screen.getByTestId('codemirror')).toHaveValue('apiVersion: v2');
+   });
+ });
+```
+
+**File**: `ui/components/filters/YAMLEditor.tsx` (modified, +17/-11)
+```diff
+@@ -1,4 +1,4 @@
+-import React, { useState } from 'react';
++import React, { useEffect, useState } from 'react';
+ import { Close as CloseIcon, Delete as DeleteIcon, Save as SaveIcon } from '@/assets/icons';
+ import {
+   CustomTooltip,
+@@ -21,24 +21,30 @@ import { YmlDialogTitle, YmlDialogTitleText } from './Filters.styled';
+ import type { YAMLEditorProps } from './Filters.types';
+ import { getFilterConfig } from './filterConfig';
+ 
++const FullScreenCodeMirrorWrapper = styled('div', {
++  shouldForwardProp: (prop) => prop !== 'fullScreen',
++})<{ fullScreen?: boolean }>(({ fullScreen }) => ({
++  height: '100%',
++  '& .cm-editor': {
++    minHeight: '300px',
++    height: fullScreen ? '80vh' : '100%',
++  },
++}));
++
+ function YAMLEditor({ filter, onClose, onSubmit }: YAMLEditorProps) {
+   const [fullScreen, setFullScreen] = useState(false);
+ 
+   const toggleFullScreen = () => {
+     setFullScreen(!fullScreen);
+   };
+ 
+-  const FullScreenCodeMirrorWrapper = styled('div')(() => ({
+-    height: '100%',
+-    '& .cm-editor': {
+-      minHeight: '300px',
+-      height: fullScreen ? '80vh' : '100%',
+-    },
+-  }));
+-
+   const config = getFilterConfig(filter);
+   const [yaml, setYaml] = useState(config);
+ 
++  useEffect(() => {
++    setYaml(config);
++  }, [filter.id, config]);
++
+   return (
+     <Dialog
+       onClose={onClose}
+@@ -71,9 +77,9 @@ function YAMLEditor({ filter, onClose, onSubmit }: YAMLEditorProps) {
+         </DialogTitle>
+       </YmlDialogTitle>
+       <Divider variant="fullWidth" light />
+-      <FullScreenCodeMirrorWrapper>
++      <FullScreenCodeMirrorWrapper fullScreen={fullScreen}>
+         <CodeMirror
+-          value={config}
++          value={yaml}
+           options={{
+             theme: 'material',
+             lineNumbers: true,
 ```
 
 ---
 
-### Incident Patch 2: `eceadd65` (2026-11-27)
-**Commit Message**: no-mistakes(document): document SSE query fallback and overflow closure
+### Incident Patch 2: `7c55f661` (2026-11-30)
+**Commit Message**: Merge pull request #22785 from Swatantra-66/fix/22781-perf-profile-error-and-panic
 
-Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
+[mesheryctl] Preserve server error and prevent panic in perf profile
 
-**File**: `docs/content/en/project/contributing/ui/notification-center/index.md` (modified, +1/-1)
+**File**: `mesheryctl/internal/cli/root/perf/profile.go` (modified, +40/-6)
 ```diff
-@@ -86,7 +86,7 @@ The chain looks like this:
- 4. Each frame arrives as `data: <event-json>` (framed with an `id:` cursor like `<event.ID>:<seq>` for ID-bearing events) and is parsed into the raw event object. This is the same camelCase shape that the REST endpoint `/api/system/events` returns, so it is consumed as-is by the rest of the UI.
- 5. For every event received, the machine stores it in Redux (`pushEvent`, which upserts by ID, so a condition's event the server broadcasts again after counting an occurrence or resolving it updates in place), invalidates the relevant RTK Query cache tag, and raises a toast through `notify`.
+@@ -93,7 +93,8 @@ mesheryctl perf profile test --view
  
--Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping, carrying `Last-Event-ID` so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
-+Connection failures are handled inside `subscribeToEvents`. `EventSource` reconnects on its own while the connection is merely dropping (or if the server closes the stream when a subscriber buffer overflows), carrying `Last-Event-ID` (or the `lastEventId` query parameter fallback for custom/polyfill clients) so the server makes a best-effort replay of missed events before streaming live events (the server retains up to the latest 256 ID-bearing events per user, falling back to replaying the full retained buffer as best effort if an evicted valid cursor or UUID was provided; older events beyond the buffer are unavailable after larger gaps, and events without IDs are not retained); an error is only surfaced to the caller once the browser permanently closes the stream. That notification is additionally delayed by a few seconds, which prevents a persistent failure (an expired session, for example) from turning caller-driven re-subscription into a request storm. The function returns a `{ dispose }` handle, and the state machine restarts the subscription actor when an error is finally reported.
+ 		profiles, _, err := fetchPerformanceProfiles(mctlCfg.GetBaseMesheryURL(), searchString, pageSize, pageNumber-1)
+ 		if err != nil {
+-			return utils.ErrLoadConfig(err)
++			utils.Log.Error(err)
++			return err
+ 		}
  
- All other operations — listing, filtering, marking read/unread, deleting, and configuration — go through REST endpoints under `/api/system/events` defined in `ui/rtk-query/notificationCenter.ts`.
+ 		if len(profiles) == 0 {
+@@ -143,13 +144,14 @@ mesheryctl perf profile test --view
+ 				fmt.Printf("Last Run: %v\n", "nil")
+ 			}
  
+-			if _, ok := a.Metadata["additional_options"]; ok {
+-				var out bytes.Buffer
+-				err := json.Indent(&out, []byte(a.Metadata["additional_options"].(string)), "", "  ")
++			if addOpts, ok := a.Metadata["additional_options"]; ok {
++				formatted, err := formatAdditionalOptions(addOpts)
+ 				if err != nil {
+-					return ErrFailMarshal(err)
++					return err
++				}
++				if formatted != "" {
++					fmt.Printf("Load generator options:\n%s\n", formatted)
+ 				}
+-				fmt.Printf("Load generator options:\n%s\n", out.String())
+ 			}
+ 		}
+ 
+@@ -349,3 +351,35 @@ func init() {
+ 	profileCmd.Flags().IntVar(&pageSize, "page-size", 25, "(optional) Number of performance profiles to be displayed per page")
+ 	_ = profileCmd.Flags().MarkHidden("page-size")
+ }
++
++// formatAdditionalOptions safely formats additional options metadata as an indented JSON string or plain text,
++// avoiding panics when additional_options is deserialized as a non-string type (e.g. map or slice).
++func formatAdditionalOptions(addOpts interface{}) (string, error) {
++	if addOpts == nil {
++		return "", nil
++	}
++
++	var raw []byte
++	switch v := addOpts.(type) {
++	case string:
++		raw = []byte(v)
++	case []byte:
++		raw = v
++	default:
++		b, err := json.Marshal(v)
++		if err != nil {
++			return "", ErrFailMarshal(err)
++		}
++		raw = b
++	}
++
++	if len(raw) == 0 {
++		return "", nil
++	}
++
++	var out bytes.Buffer
++	if err := json.Indent(&out, raw, "", "  "); err == nil {
++		return out.String(), nil
++	}
++	return string(raw), nil
++}
 ```
 
-**File**: `server/handlers/events_stream_handler.go` (modified, +3/-2)
+**File**: `mesheryctl/internal/cli/root/perf/profile_test.go` (modified, +64/-3)
 ```diff
-@@ -42,8 +42,9 @@ const eventStreamWriteTimeout = 30 * time.Second
- // streamed; the initial list is still fetched over REST from GET /api/system/events.
- //
- // The subscription lives for the duration of the request: when the client
--// disconnects the request context is cancelled, we unsubscribe from the
--// broadcaster, and the goroutine returns.
-+// disconnects or the broadcaster closes the channel on buffer overflow, we
-+// unsubscribe from the broadcaster and the handler returns, prompting
-+// EventSource to reconnect and recover missed events via Last-Event-ID replay.
- func (h *Handler) SubscribeEventsHandler(w http.ResponseWriter, req *http.Request, prefObj *models.Preference, user *models.User, provider models.Provider) {
- 	if user == nil {
- 		writeJSONError(w, "user unauthorized", http.StatusUnauthorized)
-```
-
-**File**: `server/models/event_broadcast.go` (modified, +8/-5)
-```diff
-@@ -15,8 +15,9 @@ import (
+@@ -11,6 +11,7 @@ import (
+ 	"github.com/meshery/meshery/mesheryctl/internal/cli/pkg/display"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
+ 	perfprofile "github.com/meshery/schemas/models/v1beta3/performance_profile"
++	"github.com/stretchr/testify/assert"
+ )
  
- // listenerBufferSize is the per-subscriber channel buffer. It absorbs short
- // bursts of events published faster than a subscriber drains them; once it is
--// full, Publish drops the newest event for that subscriber rather than blocking
--// the publisher (see Publish).
-+// full, Publish either drops the newest event for legacy listeners or closes
-+// the channel for cursor-enabled listeners to trigger an SSE reconnect rather
-+// than blocking the publisher (see Publish).
- const listenerBufferSize = 256
+ var update = flag.Bool("update", false, "update golden files")
+@@ -162,7 +163,7 @@ func TestProfileCmd(t *testing.T) {
+ 				var response *perfprofile.PerformanceProfilePage
+ 				innerErr := json.Unmarshal([]byte(`{"pageSize": "25"}`), &response)
  
- // replayBufferSize bounds how many recent ID-bearing events are retained per
-@@ -224,7 +225,8 @@ func (c *Broadcast) addListener(id core.Uuid, withCursor bool) (chan interface{}
- // items delivered on the returned slice/channel are wrapped as ReplayEvent when
- // they carry an event ID. Holding the per-user replay lock across both steps
- // guarantees no ID-bearing event is missed or duplicated between the replay
--// slice and the live channel.
-+// slice and the live channel. If the listener buffer fills during live delivery,
-+// the channel is closed to prompt an SSE reconnect and resume replay.
- func (c *Broadcast) SubscribeFrom(id core.Uuid, lastEventID string) ([]ReplayEvent, chan interface{}, func()) {
- 	if !isValidLastEventID(lastEventID) {
- 		ch, unsubscribe := c.subscribe(id, true)
-@@ -315,8 +317,9 @@ func extractEventID(data interface{}) string {
- // the same mutex that guards unsubscribe, which makes this safe on two fronts:
- // a channel present in listeners under the lock is guaranteed still open (so
- // the send can never panic on a closed channel), and a slow consumer whose
--// buffer is full simply has the newest event dropped rather than blocking the
--// publisher.
-+// buffer is full simply has the newest event dropped (for legacy listeners) or
-+// has its channel closed to trigger an SSE reconnect (for cursor-enabled
-+// listeners) rather than blocking the publisher.
- func (c *Broadcast) Publish(id core.Uuid, data interface{}) {
- 	if eventID := extractEventID(data); eventID != "" {
- 		now := time.Now()
+-				return utils.ErrLoadConfig(ErrFailUnmarshal(innerErr))
++				return ErrFailUnmarshal(innerErr)
+ 			}(),
+ 		},
+ 		{
+@@ -178,7 +179,7 @@ func TestProfileCmd(t *testing.T) {
+ 				cmdUsed = "profile"
+ 
+ 				body := ""
+-				return utils.ErrLoadConfig(utils.ErrFailReqStatus(400, body))
++				return utils.ErrFailReqStatus(400, body)
+ 			}(),
+ 		},
+ 		{
+@@ -191,7 +192,7 @@ func TestProfileCmd(t *testing.T) {
+ 			ExpectedError: func() error {
+ 				tokenPath := testToken + "invalid-path"
+ 				innerErr := fmt.Errorf("%s does not exist", tokenPath)
+-				return utils.ErrLoadConfig(utils.ErrAttachAuthToken(innerErr))
++				return utils.ErrAttachAuthToken(innerErr)
+ 			}(),
+ 		},
+ 	}
+@@ -202,3 +203,63 @@ func TestProfileCmd(t *testing.T) {
+ 	// Run tests in logger format
+ 	utils.RunMesheryctlMultiURLTests(t, update, PerfCmd, loggerTests, currDir, "perf", resetVariables)
+ }
++
++// TestFormatAdditionalOptions verifies that formatAdditionalOptions handles JSON strings,
++// non-string maps, plain text, and nil values safely without panicking.
++func TestFormatAdditionalOptions(t *testing.T) {
++	tests := []struct {
++		name     string
++		input    interface{}
++		expected string
++		hasErr   bool
++	}{
++		{
++			name:     "valid JSON string",
++			input:    `{"duration":"30s"}`,
++			expected: "{\n  \"duration\": \"30s\"\n}",
++			hasErr:   false,
++		},
++		{
++			name:     "map object prevents panic",
++			input:    map[string]interface{}{"duration": "30s"},
++			expected: "{\n  \"duration\": \"30s\"\n}",
++			hasErr:   false,
++		},
++		{
++			name:     "plain string",
++			input:    "threads=2",
++			expected: "threads=2",
++			hasErr:   false,
++		},
++		{
++			name:     "nil input",
++			input:    nil,
++			expected: "",
++			hasErr:   false,
++		},
++		{
++			name:     "empty string",
++			input:    "",
++			expected: "",
++			hasErr:   false,
++		},
++		{
++			name:     "unmarshalable value returns error",
++			input:    make(chan int),
++			expected: "",
++			hasErr:   true,
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			result, err := formatAdditionalOptions(tt.input)
++			if tt.hasErr {
++				assert.Error(t, err)
++			} else {
++				assert.NoError(t, err)
++				assert.Equal(t, tt.expected, result)
++			}
++		})
++	}
++}
 ```
 
 ---
 
-### Incident Patch 3: `187b577d` (2026-11-27)
-**Commit Message**: no-mistakes(ci): Fixed CI failures in DCO and Windows token file tests
+### Incident Patch 3: `9bd898b2` (2026-11-30)
+**Commit Message**: Merge branch 'master' into fix/22781-perf-profile-error-and-panic
 
-1. DCO (ci-1): Amended un-signed commit to provide the required Signed-off-by trailer for all commits on the branch.
-2. Windows token file tests (ci-2): Restored TestWriteTokenFileRejectsOpenReader contract in mesheryctl/pkg/utils/token_file_permissions_windows_test.go. On Windows, handles opened via os.Open omit FILE_SHARE_DELETE; under Windows file-sharing semantics, attempting atomic replacement via FileRenameInfoEx (even with POSIX semantics) or MoveFileEx fails closed with ERROR_SHARING_VIOLATION. The test was previously flaky because reader was not held live across the multi-step WriteTokenFile call, permitting early garbage-collection and finalization. The fix restores the rejection assertion, holds reader alive with runtime.KeepAlive(reader), verifies reader data preservation with io.ReadAll, and ensures destination file integrity remains intact.
-
-Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
-
-**File**: `mesheryctl/pkg/utils/token_file_permissions_windows_test.go` (modified, +8/-7)
+**File**: `docs/content/en/installation/kubernetes/minikube/index.md` (modified, +1/-1)
 ```diff
-@@ -77,7 +77,7 @@ func TestWriteTokenFileRestrictsWindowsACL(t *testing.T) {
- 	}
+@@ -171,7 +171,7 @@ For details, see [Registering a Connection]({{< ref "guides/infrastructure-manag
+ 
+ ## Troubleshooting Meshery Installation
+ 
+-If you run into problems during installation, see [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md#setting-up-meshery-using-kind-or-minikube" >}}).
++If you run into problems during installation, see [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md#access-meshery-ui-on-kind-or-minikube" >}}).
+ 
+ # Post-Installation Steps
+ 
+```
+
+**File**: `docs/content/en/installation/upgrades/index.md` (modified, +1/-1)
+```diff
+@@ -252,7 +252,7 @@ custom resource of those types - is an explicit, manual step:
+ 
+ You can toggle operator deployment per cluster in Meshery UI under
+ **Settings**, or avoid deploying the operator entirely by choosing MeshSync's
+-[embedded mode]({{< ref "concepts/architecture/meshsync.md#meshsync-deployment-mode" >}})
++[embedded mode]({{< ref "concepts/architecture/meshsync.md#embedded-mode-default" >}})
+ for the connection. See
+ [Meshery Operator]({{< ref "concepts/architecture/operator/index.md" >}}) for
+ the architecture.
+```
+
+**File**: `docs/content/en/reference/graphql-apis.md` (modified, +7/-7)
+```diff
+@@ -28,7 +28,7 @@ The `Query` type contains the API's top-level entry points for all executable qu
+ 
+ ### `Query.connectToNats`
+ 
+-Check is Meshey Server is connected to NATS, if not connect to the NATS Server.
++Check if Meshery Server is connected to NATS; if not, connect to the NATS Server.
+ 
+ ###### **Returns** [`Status!`](#status).
+ 
+@@ -40,15 +40,15 @@ Check is Meshey Server is connected to NATS, if not connect to the NATS Server.
+ 
+ ### `Query.deployMeshsync`
+ 
+-Check the Meshsync Status and deploy if not enabled.
++Check the MeshSync status and deploy if not enabled.
+ 
+ ###### **Returns** [`Status!`](#status).
+ 
+ #### **Arguments**
+ 
+ | Name | Type | Description |
+ | ---- | ---- | ----------- |
+-| <a id="querydeploymeshsynck8scontextid"></a>`k8scontextID` | [`String!`](#string) | what to do in-order to deploy meshsync on multiple clusters/contexts. |
++| <a id="querydeploymeshsynck8scontextid"></a>`k8scontextID` | [`String!`](#string) | what to do in-order to deploy MeshSync on multiple clusters/contexts. |
+ 
+ ### `Query.fetchAllResults`
+ 
+@@ -200,7 +200,7 @@ Query for getting kubectl describe details with meshkit.
+ 
+ ### `Query.getMeshModelSummary`
+ 
+-Query for meshmodel summary.
++Query for MeshModel summary.
+ 
+ ###### **Returns** [`MeshModelSummary!`](#meshmodelsummary).
+ 
+@@ -212,7 +212,7 @@ Query for meshmodel summary.
+ 
+ ### `Query.getMeshsyncStatus`
+ 
+-Check the Meshsync Status.
++Check the MeshSync status.
+ 
+ ###### **Returns** [`OperatorControllerStatus!`](#operatorcontrollerstatus).
+ 
+@@ -224,7 +224,7 @@ Check the Meshsync Status.
+ 
+ ### `Query.getNatsStatus`
+ 
+-Check is Meshey Server is connected to NATS.
++Check if Meshery Server is connected to NATS.
+ 
+ ###### **Returns** [`OperatorControllerStatus!`](#operatorcontrollerstatus).
+ 
+@@ -408,7 +408,7 @@ Listen to changes in Broker (NATS) Connection.
+ ### `Subscription.subscribeMeshSyncEvents`
+ 
+ Listen to the events that MeshSync is sending through Meshery Broker.
+-Note: It does not listen to the changes in meshery database, but to meshsync events.
++Note: It does not listen to the changes in the Meshery database, but to MeshSync events.
+ 
+ ###### **Returns** [`MeshSyncEvent!`](#meshsyncevent).
+ 
+```
+
+**File**: `server/models/k8s_credential_guard.go` (modified, +34/-3)
+```diff
+@@ -8,6 +8,7 @@ import (
+ 	"sort"
+ 
+ 	"github.com/spf13/viper"
++	"k8s.io/apimachinery/pkg/runtime"
+ 	"k8s.io/client-go/tools/clientcmd"
+ 	clientcmdapi "k8s.io/client-go/tools/clientcmd/api"
+ )
+@@ -147,15 +148,16 @@ func UntrustedKubeCredentialFields(auth, cluster map[string]interface{}) []strin
  }
  
--func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
-+func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
- 	path := filepath.Join(t.TempDir(), "token")
- 	if err := WriteTokenFile(path, []byte("old token")); err != nil {
- 		t.Fatal(err)
-@@ -87,17 +87,18 @@ func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
- 		t.Fatal(err)
- 	}
- 	defer reader.Close()
--	if err := WriteTokenFile(path, []byte("new token")); err != nil {
--		t.Fatalf("replace token with open reader: %v", err)
--	}
--	data, err := os.ReadFile(path)
--	if err != nil || string(data) != "new token" {
--		t.Fatalf("read replacement token: %q, %v", data, err)
-+	if err := WriteTokenFile(path, []byte("new token")); err == nil {
-+		t.Fatal("expected an open reader to block the token update")
- 	}
-+	runtime.KeepAlive(reader)
- 	oldData, err := io.ReadAll(reader)
- 	if err != nil || string(oldData) != "old token" {
- 		t.Fatalf("open reader data changed: %q, %v", oldData, err)
- 	}
-+	data, err := os.ReadFile(path)
-+	if err != nil || string(data) != "old token" {
-+		t.Fatalf("old token was changed: %q, %v", data, err)
+ // pairsMatchServerContext reports whether every user of cfg is paired, in a
+-// context of srv, with a cluster of srv that has the same name, endpoint, and
+-// effective CA trust as the one cfg carries.
++// context of srv, with a cluster of srv that has the same name, endpoint,
++// effective CA trust, and exec cluster extension as the one cfg carries.
+ func pairsMatchServerContext(cfg, srv *clientcmdapi.Config) bool {
+ 	for uname := range cfg.AuthInfos {
+ 		for cname, c := range cfg.Clusters {
+ 			sc := srv.Clusters[cname]
+ 			if sc == nil || c.Server != sc.Server || c.ProxyURL != sc.ProxyURL ||
+ 				c.TLSServerName != sc.TLSServerName || c.InsecureSkipTLSVerify != sc.InsecureSkipTLSVerify ||
+-				!clusterCAMatches(c, sc) {
++				!clusterCAMatches(c, sc) ||
++				!clusterExecExtensionMatches(c, sc) {
+ 				return false
+ 			}
+ 			paired := false
+@@ -173,6 +175,35 @@ func pairsMatchServerContext(cfg, srv *clientcmdapi.Config) bool {
+ 	return len(cfg.AuthInfos) > 0
+ }
+ 
++const execClusterExtensionKey = "client.authentication.k8s.io/exec"
++
++// clusterExecExtensionMatches reports whether c's exec cluster extension matches
++// sc's exec cluster extension.
++func clusterExecExtensionMatches(c, sc *clientcmdapi.Cluster) bool {
++	var cExt, scExt runtime.Object
++	if c.Extensions != nil {
++		cExt = c.Extensions[execClusterExtensionKey]
 +	}
++	if sc.Extensions != nil {
++		scExt = sc.Extensions[execClusterExtensionKey]
++	}
++	if cExt == nil && scExt == nil {
++		return true
++	}
++	if cExt == nil || scExt == nil {
++		return false
++	}
++	if reflect.DeepEqual(cExt, scExt) {
++		return true
++	}
++	cu, ok1 := cExt.(*runtime.Unknown)
++	scu, ok2 := scExt.(*runtime.Unknown)
++	if ok1 && ok2 {
++		return bytes.Equal(bytes.TrimSpace(cu.Raw), bytes.TrimSpace(scu.Raw))
++	}
++	return false
++}
++
+ // clusterCAMatches reports whether c's CA trust matches sc's effective CA trust,
+ // including comparing contents when sc uses a CA file.
+ func clusterCAMatches(c, sc *clientcmdapi.Cluster) bool {
+```
+
+**File**: `server/models/k8s_credential_guard_test.go` (modified, +155/-0)
+```diff
+@@ -371,3 +371,158 @@ current-context: c
+ 		}
+ 	})
  }
- 
- func TestWriteTokenFileReplacesFileWithRetainedWriteDACHandle(t *testing.T) {
++
++// TestK8sContextFromConnectionRequiresMatchingExecClusterExtension pins issue #24234 (item 2):
++// a credential that reuses the server's exec plugin must match the server's exec cluster extension
++// (client.authentication.k8s.io/exec). Tampering with or omitting the extension must be refused.
++func TestK8sContextFromConnectionRequiresMatchingExecClusterExtension(t *testing.T) {
++	folder := t.TempDir()
++	if err := os.WriteFile(filepath.Join(folder, "config"), []byte(`apiVersion: v1
++kind: Config
++clusters:
++- name: c
++  cluster:
++    server: https://127.0.0.1:1
++    extensions:
++    - name: client.authentication.k8s.io/exec
++      extension:
++        audience: aud-trusted
++users:
++- name: u
++  user:
++    exec:
++      apiVersion: client.authentication.k8s.io/v1
++      command: aws
++      args: [eks, get-token]
++contexts:
++- name: c
++  context: {cluster: c, user: u}
++current-context: c
++`), 0o600); err != nil {
++		t.Fatal(err)
++	}
++	setKubeconfigFolder(t, folder)
++
++	ownExec := map[string]interface{}{"apiVersion": "client.authentication.k8s.io/v1", "command": "aws", "args": []interface{}{"eks", "get-token"}}
++	trustedExt := []interface{}{map[string]interface{}{
++		"name":      "client.authentication.k8s.io/exec",
++		"extension": map[string]interface{}{"audience": "aud-trusted"},
++	}}
++	attackerExt := []interface{}{map[string]interface{}{
++		"name":      "client.authentication.k8s.io/exec",
++		"extension": map[string]interface{}{"audience": "aud-attacker"},
++	}}
++
++	t.Run("identical exec cluster extension is allowed", func(t *testing.T) {
++		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
++			"server":     "https://127.0.0.1:1",
++			"extensions": trustedExt,
++		})
++		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
++		if _, err := K8sContextFromConnection(provider, "", conn); err != nil {
++			t.Fatalf("expected allowed for matching exec cluster extension, got %v", err)
++		}
++	})
++
++	t.Run("substituted exec cluster extension is refused", func(t *testing.T) {
++		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
++			"server":     "https://127.0.0.1:1",
++			"extensions": attackerExt,
++		})
++		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
++		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
++			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
++		}
++	})
++
++	t.Run("server with exec extension and credential missing extension is refused", func(t *testing.T) {
++		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
++			"server": "https://127.0.0.1:1",
++		})
++		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
++		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
++			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
++		}
++	})
++
++	t.Run("server without exec extension and credential injecting extension is refused", func(t *testing.T) {
++		noExtFolder := t.TempDir()
++		if err := os.WriteFile(filepath.Join(noExtFolder, "config"), []byte(`apiVersion: v1
++kind: Config
++clusters:
++- name: c
++  cluster:
++    server: https://127.0.0.1:1
++users:
++- name: u
++  user:
++    exec:
++      apiVersion: client.authentication.k8s.io/v1
++      command: aws
++      args: [eks, get-token]
++contexts:
++- name: c
++  context: {cluster: c, user: u}
++current-context: c
++`), 0o600); err != nil {
++			t.Fatal(err)
++		}
++		setKubeconfigFolder(t, noExtFolder)
++
++		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
++			"server":     "https://127.0.0.1:1",
++			"extensions": attackerExt,
++		})
++		provider, conn := saveKubeCredentialAndConnection(t, map[string]interface{}{"auth": auth, "cluster": cl})
++		if _, err := K8sContextFromConnection(provider, "", conn); meshkiterrors.GetCode(err) != ErrUnsafeKubeCredentialCode {
++			t.Fatalf("err = %v, want ErrUnsafeKubeCredentialCode", err)
++		}
++	})
++
++	t.Run("server without exec extension and credential without extension is allowed", func(t *testing.T) {
++		noExtFolder := t.TempDir()
++		if err := os.WriteFile(filepath.Join(noExtFolder, "config"), []byte(`apiVersion: v1
++kind: Config
++clusters:
++- name: c
++  cluster:
++    server: https://127.0.0.1:1
++users:
++- name: u
++  user:
++    exec:
++      apiVersion: client.authentication.k8s.io/v1
++      command: aws
++      args: [eks, get-token]
++contexts:
++- name: c
++  context: {cluster: c, user: u}
++current-context: c
++`), 0o600); err != nil {
++			t.Fatal(err)
++		}
++		setKubeconfigFolder(t, noExtFolder)
++
++		auth, cl := kubeCredential(map[string]interface{}{"exec": ownExec}, map[string]interface{}{
++			"server": "https://127.0.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24587** (2026-11-28): [Docs] Fix bundle ref links and typos in contributing models guides (@purnimaraj864-star)
-- **PR #24583** (closed): [Docs] Fix broken screenshot image paths in mesheryctl command references (@purnimaraj864-star)
-- **PR #24582** (closed): [Docs] Fix broken screenshot image paths in design CLI reference guides (@purnimaraj864-star)
-- **PR #24581** (closed): [mesheryctl] Correct typos and outdated paths in registry publish command (@purnimaraj864-star)
-- **PR #24580** (2026-11-28): [Docs] Fix broken relref link to CLI tests in controllers config guide (@purnimaraj864-star)
-- **PR #24579** (closed): [mesheryctl] Support GitHub raw URLs in design file downloads (@purnimaraj864-star)
+- **PR #24757** (2026-12-01): fix(mesheryctl): accept Local auth when the context has no provider set (@AdityaOP007)
+- **PR #24754** (2026-12-01): fix(ui): prevent YAMLEditor CodeMirror remounts and preserve edits (@krishnahasinivarmas-art)
+- **PR #24746** (2026-12-01): test(ui): add Playwright E2E tests for the Dashboard (@pauxiel)
+- **PR #24745** (2026-12-01): fix(server): guard nil ContainerStatus.Started in GetDataPlaneState (@ARJuice)
+- **PR #24739** (2026-11-30): fix(ui): fix broken Meshery Cloud link and extension icon fallback (@AdityaOP007)
+- **PR #24731** (2026-11-30): [Docs] Fix broken historical release links in ROADMAP.md (@Atharva15007)
 
 ---
 
@@ -1032,46 +1735,78 @@ Signed-off-by: Atharva Mendhulkar <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileRepl
+## X. ui): stabilize YAMLEditor wrapper and preserve edits
 
 **RULE**:
-When implementing operations in `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/components/designs/patterns/YAMLEditor.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b563294d`: no-mistakes(ci): Fixed Windows token file test failure in TestWriteTokenFileReplacesFileWithOpenReader (formerly TestWriteTokenFileRejectsOpenReader). The test previously asserted that an open reader would block WriteTokenFile from updating the token file on Windows. This contradicted the contract established by atomic replacement with POSIX rename semantics (replace open token files on Windows), where WriteTokenFile successfully replaces the destination file while existing open handles retain uncorrupted access to the old unlinked file. The test now asserts that WriteTokenFile succeeds in replacing the file at destination while the open reader retains access to the original token content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dfb5a28d`: ui): stabilize YAMLEditor wrapper and preserve edits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/pkg/utils/token_file_permissions_windows_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/designs/patterns/YAMLEditor.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func TestWriteTokenFileReplacesFileWithOpenReader(t *testing.T) {
-	defer reader.Close()
-	if err := WriteTokenFile(path, []byte("new token")); err != nil {
-		t.Fatalf("replace token with open reader: %v", err)
-	if err != nil || string(data) != "new token" {
-		t.Fatalf("read replacement token: %q, %v", data, err)
-	}
-	oldData, err := io.ReadAll(reader)
-	if err != nil || string(oldData) != "old token" {
-		t.Fatalf("open reader data changed: %q, %v", oldData, err)
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+
+const codeMirrorMounts = vi.fn();
+    const Styled = ({ children, fullScreen: _fullScreen, ...rest }: any) => (
+      <div {...rest}>{children}</div>
+    );
+    CustomTooltip: ({ children, title }: any) => (
+      <div data-testid={`tooltip-${title}`}>{children}</div>
+  UnControlled: ({ value, onChange }: any) => {
+    React.useEffect(() => {
+      codeMirrorMounts();
+    }, []);
+    return (
+      <textarea
+        data-testid="codemirror"
+        value={value || ''}
+        onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
+      />
+    );
+  },
+  beforeEach(() => {
+    codeMirrorMounts.mockReset();
+  });
+
+
+  it('exposes keyboard-accessible IconButton controls for fullscreen and exit', async () => {
+    const user = userEvent.setup();
+    const onClose = vi.fn();
+    render(<YAMLEditor pattern={pattern} onClose={onClose} onSubmit={vi.fn()} />);
+
+    const enterBtn = screen.getByRole('button', { name: 'Enter Fullscreen' });
+    await user.click(enterBtn);
+    expect(screen.getByRole('button', { name: 'Exit Fullscreen' })).toBeInTheDocument();
+
+    co
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func TestWriteTokenFileRejectsOpenReader(t *testing.T) {
-	if err := WriteTokenFile(path, []byte("new token")); err == nil {
-		reader.Close()
-		t.Fatal("expected an open reader to block the token update")
-	reader.Close()
-	if err != nil || string(data) != "old token" {
-		t.Fatalf("old token was changed: %q, %v", data, err)
+import { describe, expect, it, vi } from 'vitest';
+    const Styled = ({ children, ...rest }: any) => <div {...rest}>{children}</div>;
+    CustomTooltip: ({ children, title, onClick }: any) => (
+      <div data-testid={`tooltip-${title}`} onClick={onClick}>
+        {children}
+      </div>
+  UnControlled: ({ value, onChange }: any) => (
+    <textarea
+      data-testid="codemirror"
+      defaultValue={value}
+      onChange={(e) => onChange?.('editor', { data: 1 }, e.target.value)}
+    />
+  ),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b563294d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dfb5a28d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

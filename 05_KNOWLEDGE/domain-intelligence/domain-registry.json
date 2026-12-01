@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T08:01:54.925Z",
+  "last_updated": "2026-12-01T08:16:38.801Z",
   "total_records": 3071,
   "domains": {
     "A": {
@@ -9168,8 +9168,8 @@
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "repository": "meshery/meshery",
-      "content_hash": "6215ba02d642ab0c605be5fad5602ee60948cad8c9c94c27035c688879153808",
-      "created_at": "2026-11-29T04:43:38.861Z"
+      "content_hash": "4506e4486b9f9aa4be4641e17a01212ac805a15ec846057701031aad8c7fc33b",
+      "created_at": "2026-12-01T08:16:28.868Z"
     },
     "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
@@ -9246,8 +9246,8 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-learnings-technical-construction-intelligence-meshery-meshery-le.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "52e4cae1ae0eabfabd01856e7a4ec16a3cc29a6a50433c5466cb76c968516267",
-      "created_at": "2026-11-29T04:43:50.325Z"
+      "content_hash": "37a3801a0f74d77b543f38e55a539f30b6ba1003468f2a74acbe9953a26ef095",
+      "created_at": "2026-12-01T08:16:37.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -15862,8 +15862,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "90fa158a6ad0e986f139823a2b70b1d1693dab1ab4993816612c1c1d96206610",
-      "created_at": "2026-12-01T07:26:22.974Z"
+      "content_hash": "b7e853302f145abb882b1a7c68dcfc19f74319bf3863234683532c029f390c61",
+      "created_at": "2026-12-01T08:16:38.801Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -26055,8 +26055,8 @@
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "repository": "ratatui/ratatui",
-      "content_hash": "dd2473ff9b6b091261f078c8b1b594ba1495dc2153e475789c9fc937ce689d69",
-      "created_at": "2026-11-30T05:49:42.523Z"
+      "content_hash": "681d6dd2057ee4e0d4bd94b35c16b453753c0eec1e66ff58637edb1c7cca1e59",
+      "created_at": "2026-12-01T08:16:08.345Z"
     },
     "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ratatui-ratatui-learnings-core-invariants",
@@ -26064,8 +26064,8 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-learnings-architecture-intelligence-ratatui-ratatui-learnings-co.md",
       "repository": "ratatui-ratatui-learnings",
-      "content_hash": "ce63aa9d65cfd789fb8eac8ccb2c9b34b60f5ae0c7e52c683b4faa19f8c1fba1",
-      "created_at": "2026-11-30T05:49:51.687Z"
+      "content_hash": "bfb6c08d8758303e38d2866bac59c99c415df4e237db9cde7515ce77129dd218",
+      "created_at": "2026-12-01T08:16:35.797Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",

@@ -14951,3 +14951,5 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `db38f414` | Multi-dimensional audit evidence | 2026-12-01T07:34:54.508Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `60c5bf72` | Multi-dimensional audit evidence | 2026-12-01T07:34:55.804Z |
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `8257f95d` | Multi-dimensional audit evidence | 2026-12-01T07:43:13.361Z |
+| `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `9ecdde77` | Multi-dimensional audit evidence | 2026-12-01T08:16:07.689Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `ff75949c` | Multi-dimensional audit evidence | 2026-12-01T08:16:28.151Z |

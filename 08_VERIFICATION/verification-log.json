@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-RIOT",
-    "timestamp": "2026-11-29T19:38:00.413Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "12c1dd4e30613dfd0b2d0f0e205c0d1572b0bccbbdf3d28f30cfb347f668f2e4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-2V64",
-    "timestamp": "2026-11-29T19:46:49.804Z",
-    "repository": "nex-agi/Nex-N2.6",
-    "learningId": "learn-huggingface-nex-agi-nex-n2-6",
-    "contentHash": "bf2583b011be867d7f367b464c92d29278626382aa19eb2fe0aea4c54ca8825f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-EES0",
     "timestamp": "2026-11-29T19:55:48.432Z",
     "repository": "maxwell-model/Maxwell-V1-Flash",
@@ -7492,6 +7462,36 @@
     "contentHash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ABK4",
+    "timestamp": "2026-12-01T08:16:07.684Z",
+    "repository": "ratatui/ratatui",
+    "learningId": "learn-github-ratatui-ratatui",
+    "contentHash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ARCI",
+    "timestamp": "2026-12-01T08:16:28.146Z",
+    "repository": "meshery/meshery",
+    "learningId": "learn-github-meshery-meshery",
+    "contentHash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

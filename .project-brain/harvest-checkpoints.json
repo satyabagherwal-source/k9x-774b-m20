@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T07:43:13.405Z",
+  "last_updated": "2026-12-01T08:16:28.162Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5451,14 +5451,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ratatui-ratatui",
-      "content_hash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
-      "verified_at": "2026-11-30T05:49:41.879Z",
+      "content_hash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
+      "verified_at": "2026-12-01T08:16:07.700Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T05:49:41.879Z"
+      "last_updated": "2026-12-01T08:16:07.700Z"
     },
     "invertase/react-native-firebase": {
       "repository": "invertase/react-native-firebase",
@@ -7626,14 +7626,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meshery-meshery",
-      "content_hash": "f6bed50eb41c7e18481897e0c8547e9da678f2e6664bda33062afb4a39d6356a",
-      "verified_at": "2026-11-30T14:31:21.294Z",
+      "content_hash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
+      "verified_at": "2026-12-01T08:16:28.161Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:31:21.294Z"
+      "last_updated": "2026-12-01T08:16:28.161Z"
     },
     "arangodb/arangodb": {
       "repository": "arangodb/arangodb",

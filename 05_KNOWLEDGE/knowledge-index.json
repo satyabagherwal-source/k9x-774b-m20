@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T08:01:55.141Z",
+  "last_updated": "2026-12-01T08:16:39.091Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28378,
+  "total_items": 28383,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112882,9 +112882,9 @@
       "title": "Technical Construction Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "52e4cae1ae0eabfabd01856e7a4ec16a3cc29a6a50433c5466cb76c968516267",
+      "content_hash": "37a3801a0f74d77b543f38e55a539f30b6ba1003468f2a74acbe9953a26ef095",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:43:50.325Z"
+      "persisted_at": "2026-12-01T08:16:37.254Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery-learnings",
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2834ba6dbf72bb7dc3b62488595ae60a249643b64655ae8656ab99693c53094",
+      "content_hash": "66c71b04f50226834ec6c2b59e6fc75e324d6c544cd8bf211d60b5bf86f37e6b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:31:30.715Z"
+      "persisted_at": "2026-12-01T08:16:37.539Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -231281,9 +231281,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "90fa158a6ad0e986f139823a2b70b1d1693dab1ab4993816612c1c1d96206610",
+      "content_hash": "b7e853302f145abb882b1a7c68dcfc19f74319bf3863234683532c029f390c61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:26:22.974Z"
+      "persisted_at": "2026-12-01T08:16:38.801Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231293,9 +231293,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "0d12c3cec7cff5ba9375a11ef2e5ace20c9fd713d7148e46410c109e8e473cba",
+      "content_hash": "20c0c74476278d538307b95930a77223893ab4a060db04c727eb92c6fc1c0ddc",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:26:23.262Z"
+      "persisted_at": "2026-12-01T08:16:39.091Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -242130,8 +242130,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "ad378523",
-      "content_hash": "f6bed50eb41c7e18481897e0c8547e9da678f2e6664bda33062afb4a39d6356a",
+      "source_version": "ff75949c",
+      "content_hash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -242219,6 +242219,11 @@
           "number": 11376,
           "title": "Empirical Invariant Guard in error.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11532,
+          "title": "stabilize YAMLEditor wrapper and preserve edits",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242226,7 +242231,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:31:21.014Z",
+      "verified_at": "2026-12-01T08:16:27.809Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242268,10 +242273,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-meshery-meshery-technical-construction-intelligence-meshery-meshery-core-invaria.md",
       "title": "Technical Construction Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "c0ddbd4a",
-      "content_hash": "6215ba02d642ab0c605be5fad5602ee60948cad8c9c94c27035c688879153808",
+      "source_version": "ff75949c",
+      "content_hash": "4506e4486b9f9aa4be4641e17a01212ac805a15ec846057701031aad8c7fc33b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T04:43:38.861Z"
+      "persisted_at": "2026-12-01T08:16:28.868Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-meshery-meshery",
@@ -242280,10 +242285,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "ad378523",
-      "content_hash": "2b488e450101efc74b4758b79ddccd49fcb289508151e7a5f422fb9e930101f4",
+      "source_version": "ff75949c",
+      "content_hash": "b2f6e53e6315cba7328974303bf0c30752788adb004ce368d2b6c192dd944173",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:31:21.984Z"
+      "persisted_at": "2026-12-01T08:16:29.155Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -271131,8 +271136,8 @@
       "slug": "ratatui-ratatui",
       "platform": "github",
       "source_url": "https://github.com/ratatui/ratatui",
-      "source_version": "988f5a44",
-      "content_hash": "c98774415a67421ac0aacb0486a33a935e2c938e140a3b1e3fad30d2befc9c70",
+      "source_version": "9ecdde77",
+      "content_hash": "80c343b9e5541aa330281e257e605039c88c69160fff192aa1f694c210cc3770",
       "dossier_path": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ratatui-ratatui-learnings.md",
       "promoted_rules": [
@@ -271175,6 +271180,11 @@
           "number": 11333,
           "title": "use a consistent scrollbar color in the table example",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11531,
+          "title": "build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -271182,7 +271192,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T05:49:41.519Z",
+      "verified_at": "2026-12-01T08:16:07.348Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -271224,10 +271234,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ratatui-ratatui-architecture-intelligence-ratatui-ratatui-core-invariants.md",
       "title": "Architecture Intelligence: ratatui/ratatui Core Invariants",
       "repository": "ratatui/ratatui",
-      "source_version": "988f5a44",
-      "content_hash": "dd2473ff9b6b091261f078c8b1b594ba1495dc2153e475789c9fc937ce689d69",
+      "source_version": "9ecdde77",
+      "content_hash": "681d6dd2057ee4e0d4bd94b35c16b453753c0eec1e66ff58637edb1c7cca1e59",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:49:42.523Z"
+      "persisted_at": "2026-12-01T08:16:08.345Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui",
@@ -271236,10 +271246,10 @@
       "relative_path": "08_VERIFICATION/ratatui-ratatui-verification-protocol-empirical-defect-shield-for-ratatui-ratatu.md",
       "title": "Verification Protocol: Empirical Defect Shield for ratatui/ratatui",
       "repository": "ratatui/ratatui",
-      "source_version": "988f5a44",
-      "content_hash": "d348d651171ca7e7041c8e6fb5e1a73ef06f38a9bafe0c7c112ccd693150d7bb",
+      "source_version": "9ecdde77",
+      "content_hash": "7f37bb80dc3c6ad8b0a8eb58d9dd4e51d9de285e640ab63e1db62791b8005ae7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:49:42.823Z"
+      "persisted_at": "2026-12-01T08:16:08.635Z"
     },
     "rule-8825": {
       "learning_id": "rule-8825",
@@ -271313,9 +271323,9 @@
       "title": "Architecture Intelligence: ratatui-ratatui-learnings Core Invariants",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "ce63aa9d65cfd789fb8eac8ccb2c9b34b60f5ae0c7e52c683b4faa19f8c1fba1",
+      "content_hash": "bfb6c08d8758303e38d2866bac59c99c415df4e237db9cde7515ce77129dd218",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T05:49:51.687Z"
+      "persisted_at": "2026-12-01T08:16:35.797Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ratatui-ratatui-learnings",
@@ -271325,9 +271335,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ratatui-ratatui-learnings",
       "repository": "ratatui-ratatui-learnings",
       "source_version": "HEAD",
-      "content_hash": "9e83b0777b8292ed128cf67c851382003ba6c50a4f54ead421409abcacf7fd72",
+      "content_hash": "5e5e6caac7c6cff799816f07363fe451dde431ee7cc660a3ea5e1ab67a900edc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T05:49:52.001Z"
+      "persisted_at": "2026-12-01T08:16:36.083Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-prunaai-p-h3-image-learnings-core-invariants",
@@ -353329,13 +353339,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-RZOW-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AZBR-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "46307ec784175b0fefc02027b4451e026ad6cb3091d54ad253ad828997fb72e1",
+      "content_hash": "fc2cbfd5356e3e0972eb3392eaab5d3c7d8677ca363c28f45c41af37ecc07b3d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:01:52.497Z"
+      "persisted_at": "2026-12-01T08:16:38.488Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -391346,6 +391356,70 @@
       "content_hash": "f857fd8447fd758e9a1afa81d78942927421a5a4dcdf8e74ea11752aa8d9d275",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T07:43:23.625Z"
+    },
+    "rule-11531": {
+      "learning_id": "rule-11531",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11531,
+      "title": "build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4",
+      "source_url": "https://github.com/ratatui/ratatui",
+      "source_version": "9ecdde77",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:16:07.348Z"
+    },
+    "candidate_directive-build-deps-bump-amannn-action-semantic-pull-request-from-6-1-2-to-6-1-4": {
+      "item_id": "candidate_directive-build-deps-bump-amannn-action-semantic-pull-request-from-6-1-2-to-6-1-4",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AX0F-build-deps-bump-amannn-action-semantic-pull-request-from-6-1-2-to-6-1-4.md",
+      "title": "build(deps): bump amannn/action-semantic-pull-request from 6.1.2 to 6.1.4",
+      "repository": "ratatui-ratatui-learnings",
+      "source_version": "HEAD",
+      "content_hash": "02645d243ab4c2f9110c331a757c69590589d1c6ce13b6e7a940c74d664fcdd1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T08:16:35.488Z"
+    },
+    "rule-11532": {
+      "learning_id": "rule-11532",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11532,
+      "title": "stabilize YAMLEditor wrapper and preserve edits",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "ff75949c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:16:27.809Z"
+    },
+    "candidate_directive-stabilize-yamleditor-wrapper-and-preserve-edits": {
+      "item_id": "candidate_directive-stabilize-yamleditor-wrapper-and-preserve-edits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-ARMX-stabilize-yamleditor-wrapper-and-preserve-edits.md",
+      "title": "stabilize YAMLEditor wrapper and preserve edits",
+      "repository": "meshery/meshery",
+      "source_version": "ff75949c",
+      "content_hash": "149b29db9eb053802b61e6d8cb70cd595315bf68fd478e7505f1d017ff2d497d",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T08:16:28.523Z"
+    },
+    "candidate_directive-ui-stabilize-yamleditor-wrapper-and-preserve-edits": {
+      "item_id": "candidate_directive-ui-stabilize-yamleditor-wrapper-and-preserve-edits",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AY4V-ui-stabilize-yamleditor-wrapper-and-preserve-edits.md",
+      "title": "ui): stabilize YAMLEditor wrapper and preserve edits",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0e46df1a7760cabdee04eed1c9ea852e70188557c6f5a5627d569a6d3be4671b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T08:16:36.944Z"
     }
   },
   "ai-builder-brain": {

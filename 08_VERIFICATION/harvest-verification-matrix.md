@@ -14918,3 +14918,5 @@
 | `CYCLE-20261201-TB8P` | `2026-12-01T07:34:54.505Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11529` | Yes (`c73e1547...`) |
 | `CYCLE-20261201-TC8O` | `2026-12-01T07:34:55.800Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11530` | Yes (`0e1442bc...`) |
 | `CYCLE-20261201-405P` | `2026-12-01T07:43:13.357Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`9e05f4f9...`) |
+| `CYCLE-20261201-ABK4` | `2026-12-01T08:16:07.684Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11531` | Yes (`80c343b9...`) |
+| `CYCLE-20261201-ARCI` | `2026-12-01T08:16:28.146Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11532` | Yes (`caee0472...`) |
