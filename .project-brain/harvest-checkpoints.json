@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T04:01:35.489Z",
+  "last_updated": "2026-12-01T04:10:53.893Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3396,14 +3396,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-iii-hq-iii",
-      "content_hash": "1783d1838ba58b528479dade1ef6fff31f958874b1a57711a7626c19abc90450",
-      "verified_at": "2026-11-26T13:44:36.993Z",
+      "content_hash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
+      "verified_at": "2026-12-01T04:10:51.593Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T13:44:36.993Z"
+      "last_updated": "2026-12-01T04:10:51.593Z"
     },
     "crawlseo/crawlseo": {
       "repository": "crawlseo/crawlseo",
@@ -12216,14 +12216,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vanniktech-gradle-maven-publish-plugin",
-      "content_hash": "020f628bef35792dc3f126dc7b12bdb66bc7bdde4de5faa9e7c2333fa9f142b9",
-      "verified_at": "2026-11-27T17:32:14.760Z",
+      "content_hash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
+      "verified_at": "2026-12-01T04:10:53.893Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T17:32:14.760Z"
+      "last_updated": "2026-12-01T04:10:53.893Z"
     },
     "MohamedRejeb/Calf": {
       "repository": "MohamedRejeb/Calf",

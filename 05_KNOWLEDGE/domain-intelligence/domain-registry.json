@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T04:01:42.226Z",
+  "last_updated": "2026-12-01T04:11:03.932Z",
   "total_records": 3060,
   "domains": {
     "A": {
@@ -15851,8 +15851,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "4d7731bb293a42457e7e9fa52764897b33e0e9bf3b1f62f19379f01261ca69c1",
-      "created_at": "2026-12-01T03:43:11.461Z"
+      "content_hash": "33214aafe9fae977664a0ca2efbcfcd822abf0b2868c88445f3dcf4e0782e9a4",
+      "created_at": "2026-12-01T04:11:03.932Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -18834,8 +18834,8 @@
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "repository": "iii-hq/iii",
-      "content_hash": "e1c161172054b1c65d48dcb2073949382f74e524356fda8b75673083adf72639",
-      "created_at": "2026-11-26T13:44:37.535Z"
+      "content_hash": "ef664ef622111f3e34bc53768b221416ad1b1dcb9ff5d5979a4245b3502281ce",
+      "created_at": "2026-12-01T04:10:51.862Z"
     },
     "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-iii-hq-iii-learnings-core-invariants",
@@ -18843,8 +18843,8 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-learnings-architecture-intelligence-iii-hq-iii-learnings-core-invaria.md",
       "repository": "iii-hq-iii-learnings",
-      "content_hash": "0f0285ae15c53c4ac6fdff74be36a2c41f021d13f54e50664a1d10090cc600e2",
-      "created_at": "2026-11-26T13:44:55.421Z"
+      "content_hash": "6e44019ac335386be558caaf80d96d3e16e3eb12097a8c3f11b8e937dd1a32db",
+      "created_at": "2026-12-01T04:11:01.489Z"
     },
     "DOM-D-73A9B4FE": {
       "record_id": "DOM-D-73A9B4FE",
@@ -35156,8 +35156,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "content_hash": "86d9764a71206e2e67e6aba3df52eb7a63c11db92e780d795ddba3f43f0b8356",
-      "created_at": "2026-11-27T17:32:15.366Z"
+      "content_hash": "5f0ab4d6840752eb61dfa62c07e3116f6c805a6d6f8ff5808f475cc6062d79da",
+      "created_at": "2026-12-01T04:10:54.386Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-core-invariants",
@@ -35174,8 +35174,8 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-learnings-deployment-operations-intellige.md",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
-      "content_hash": "56df420d2e53b75652d3da5235490a79ba9467597300d0f4966cb4c4a01d9094",
-      "created_at": "2026-11-27T17:33:00.035Z"
+      "content_hash": "fc4aa0bf26fde5804754b52511af78017dc57cc273a7d33f7eece85b5ff7cabb",
+      "created_at": "2026-12-01T04:11:02.729Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",

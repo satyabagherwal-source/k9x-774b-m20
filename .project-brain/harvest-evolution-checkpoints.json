@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:01:42.804Z",
+  "last_updated": "2026-12-01T04:11:04.362Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T03:23:26.785Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-01T03:43:10.484Z",
+      "processed_at": "2026-12-01T04:11:03.184Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -273,9 +273,9 @@
       "staged_for_review": 1
     },
     "iii-hq-iii-learnings.md": {
-      "processed_at": "2026-11-26T13:44:54.600Z",
+      "processed_at": "2026-12-01T04:10:58.819Z",
       "promoted_canonical": 0,
-      "staged_for_review": 1
+      "staged_for_review": 0
     },
     "aquasecurity-trivy-operator-learnings.md": {
       "processed_at": "2026-11-11T12:53:40.702Z",
@@ -863,7 +863,7 @@
       "staged_for_review": 1
     },
     "vanniktech-gradle-maven-publish-plugin-learnings.md": {
-      "processed_at": "2026-11-27T17:32:58.999Z",
+      "processed_at": "2026-12-01T04:11:01.957Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4168,7 +4168,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6327,
+  "total_dossiers_evaluated": 6330,
   "total_canonical_promoted": 648,
-  "total_staged_for_review": 4737
+  "total_staged_for_review": 4739
 }

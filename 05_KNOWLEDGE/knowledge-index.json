@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T04:01:42.604Z",
+  "last_updated": "2026-12-01T04:11:04.160Z",
   "total_verified_learnings": 9171,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28293,
+  "total_items": 28295,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -231236,9 +231236,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4d7731bb293a42457e7e9fa52764897b33e0e9bf3b1f62f19379f01261ca69c1",
+      "content_hash": "33214aafe9fae977664a0ca2efbcfcd822abf0b2868c88445f3dcf4e0782e9a4",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:43:11.461Z"
+      "persisted_at": "2026-12-01T04:11:03.932Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231248,9 +231248,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "4b8fb8e5002e2881b408c2771b16e81abb404c17d186ce2a2c518c7dc405b116",
+      "content_hash": "27f2e2cb9521bcb1cec88b91865795e04930d8947c10d3677bebf8777fe7762f",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:43:11.748Z"
+      "persisted_at": "2026-12-01T04:11:04.160Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -241930,8 +241930,8 @@
       "slug": "iii-hq-iii",
       "platform": "github",
       "source_url": "https://github.com/iii-hq/iii",
-      "source_version": "f06f7917",
-      "content_hash": "1783d1838ba58b528479dade1ef6fff31f958874b1a57711a7626c19abc90450",
+      "source_version": "0bd1b01b",
+      "content_hash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
       "dossier_path": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
       "promoted_rules": [
@@ -241986,7 +241986,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T13:44:36.688Z",
+      "verified_at": "2026-12-01T04:10:51.242Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242028,10 +242028,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-iii-hq-iii-architecture-intelligence-iii-hq-iii-core-invariants.md",
       "title": "Architecture Intelligence: iii-hq/iii Core Invariants",
       "repository": "iii-hq/iii",
-      "source_version": "f06f7917",
-      "content_hash": "e1c161172054b1c65d48dcb2073949382f74e524356fda8b75673083adf72639",
+      "source_version": "0bd1b01b",
+      "content_hash": "ef664ef622111f3e34bc53768b221416ad1b1dcb9ff5d5979a4245b3502281ce",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T13:44:37.535Z"
+      "persisted_at": "2026-12-01T04:10:51.862Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-autonomous-specialist-persona",
@@ -242040,10 +242040,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/iii-hq-iii-agent-contract-iii-hq-iii-autonomous-specialist-persona.md",
       "title": "Agent Contract: iii-hq/iii Autonomous Specialist Persona",
       "repository": "iii-hq/iii",
-      "source_version": "f06f7917",
-      "content_hash": "cfe49ebebdf4056b734776e976e5dbadc12a9eb1778dd1214fc5b2c95691e352",
+      "source_version": "0bd1b01b",
+      "content_hash": "1d4848a8aa33de018d542c6e6893ddc07c2ca1df7202bbd0c8620f70b8dda371",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T13:44:37.760Z"
+      "persisted_at": "2026-12-01T04:10:52.098Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii",
@@ -242240,9 +242240,9 @@
       "title": "Architecture Intelligence: iii-hq-iii-learnings Core Invariants",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f0285ae15c53c4ac6fdff74be36a2c41f021d13f54e50664a1d10090cc600e2",
+      "content_hash": "6e44019ac335386be558caaf80d96d3e16e3eb12097a8c3f11b8e937dd1a32db",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T13:44:55.421Z"
+      "persisted_at": "2026-12-01T04:11:01.489Z"
     },
     "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-iii-hq-iii-learnings-autonomous-specialist-persona",
@@ -242252,9 +242252,9 @@
       "title": "Agent Contract: iii-hq-iii-learnings Autonomous Specialist Persona",
       "repository": "iii-hq-iii-learnings",
       "source_version": "HEAD",
-      "content_hash": "12c0c7ce198867780de9b9ff16b0d8f262eeec7160747e1785eb6e66b5b16fb8",
+      "content_hash": "bc9aad80769e6b7faabd55cf8b83c3096cee1d6248df5c25415db5370eef8cc5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T13:44:55.642Z"
+      "persisted_at": "2026-12-01T04:11:01.711Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-iii-hq-iii-learnings",
@@ -307521,8 +307521,8 @@
       "slug": "vanniktech-gradle-maven-publish-plugin",
       "platform": "github",
       "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-      "source_version": "f256317e",
-      "content_hash": "020f628bef35792dc3f126dc7b12bdb66bc7bdde4de5faa9e7c2333fa9f142b9",
+      "source_version": "5530b6bd",
+      "content_hash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
       "dossier_path": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md",
       "promoted_rules": [
@@ -307545,6 +307545,11 @@
           "number": 10935,
           "title": "Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.43.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11505,
+          "title": "Update Gradle to v9.9.3",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -307552,7 +307557,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T17:32:14.381Z",
+      "verified_at": "2026-12-01T04:10:53.595Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -307594,10 +307599,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-vanniktech-gradle-maven-publish-plugin-deployment-operations-intelligence-vannik.md",
       "title": "Deployment & Operations Intelligence: vanniktech/gradle-maven-publish-plugin Core Invariants",
       "repository": "vanniktech/gradle-maven-publish-plugin",
-      "source_version": "f256317e",
-      "content_hash": "86d9764a71206e2e67e6aba3df52eb7a63c11db92e780d795ddba3f43f0b8356",
+      "source_version": "5530b6bd",
+      "content_hash": "5f0ab4d6840752eb61dfa62c07e3116f6c805a6d6f8ff5808f475cc6062d79da",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T17:32:15.366Z"
+      "persisted_at": "2026-12-01T04:10:54.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vanniktech-gradle-maven-publis",
@@ -307607,9 +307612,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vanniktech-gradle-maven-publish-plugin-learnings",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "5cdbe070d80c74c3abf8a1f04b4d06c899d07121a888e472fa526879f483cbc4",
+      "content_hash": "810937eb6b539af78ab82bf6c2ed389d97cbf543ffb17d78d577bc7d7b9328ba",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:33:00.326Z"
+      "persisted_at": "2026-12-01T04:11:02.953Z"
     },
     "rule-9462": {
       "learning_id": "rule-9462",
@@ -307683,9 +307688,9 @@
       "title": "Deployment & Operations Intelligence: vanniktech-gradle-maven-publish-plugin-learnings Core Invariants",
       "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
       "source_version": "HEAD",
-      "content_hash": "56df420d2e53b75652d3da5235490a79ba9467597300d0f4966cb4c4a01d9094",
+      "content_hash": "fc4aa0bf26fde5804754b52511af78017dc57cc273a7d33f7eece85b5ff7cabb",
       "domain_letter": "L",
-      "persisted_at": "2026-11-27T17:33:00.035Z"
+      "persisted_at": "2026-12-01T04:11:02.729Z"
     },
     "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants": {
       "item_id": "domain_intelligence-quality-verification-intelligence-sigstore-cosign-learnings-core-invariants",
@@ -353194,13 +353199,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V3B7-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-J5VT-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c6e7de2359c9fede5ac55430adba4d8b64a99225abf34a9d8d2fccb9ef2fb61",
+      "content_hash": "c9a8630cb55228c383b1a0575b9a016d636448d7bdc5327d8504941dbfaf4bbe",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:52:20.612Z"
+      "persisted_at": "2026-12-01T04:11:03.689Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -390104,6 +390109,32 @@
       "content_hash": "2683b194c17674e576db2a6e1cdee82ffc30711c5396a24ff9a80e168c9d5483",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T04:01:40.208Z"
+    },
+    "rule-11505": {
+      "learning_id": "rule-11505",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11505,
+      "title": "Update Gradle to v9.9.3",
+      "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
+      "source_version": "5530b6bd",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:10:53.595Z"
+    },
+    "candidate_directive-update-gradle-to-v9-9-3": {
+      "item_id": "candidate_directive-update-gradle-to-v9-9-3",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-J4Y6-update-gradle-to-v9-9-3.md",
+      "title": "Update Gradle to v9.9.3",
+      "repository": "vanniktech-gradle-maven-publish-plugin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dcdcc54aa385558ece8b90a2ca29141742286e63cd7944264f7c897531e56e3c",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-01T04:11:02.479Z"
     }
   },
   "ai-builder-brain": {

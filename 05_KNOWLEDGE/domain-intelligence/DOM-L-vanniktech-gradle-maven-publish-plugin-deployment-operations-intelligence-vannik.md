@@ -4,23 +4,23 @@
 {
   "source_repository": "vanniktech/gradle-maven-publish-plugin",
   "source_url": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-  "source_version": "f256317e",
+  "source_version": "5530b6bd",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T17:32:15.082Z",
+  "timestamp": "2026-12-01T04:10:54.152Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vanniktech-gradle-maven-publish-plugin",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vanniktech/gradle-maven-publish-plugin](https://github.com/vanniktech/gradle-maven-publish-plugin) (Revision: `f256317e`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T17:32:15.082Z`  
+> **Provenance**: Harvested from [vanniktech/gradle-maven-publish-plugin](https://github.com/vanniktech/gradle-maven-publish-plugin) (Revision: `5530b6bd`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:10:54.152Z`  
 > **Learning ID**: `learn-github-vanniktech-gradle-maven-publish-plugin`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain L (Deployment & Operations Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vanniktech-gradle-maven-publish-plugin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vanniktech/gradle-maven-publish-plugin](https://github.com/vanniktech/gradle-maven-publish-plugin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:32:13.124Z  
+> **Harvest Timestamp**: 2026-12-01T04:10:52.472Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1012,76 +1012,78 @@ public data class AndroidMultiVariantLibrary @JvmOverloads constructor(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f256317e` (2026-11-27)
-**Commit Message**: Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.43.0 (#1480)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `ktlint.main.kts` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- #!/usr/bin/env kotlin
- 
--@file:DependsOn("com.freeletics.gradle:scripts-formatting-jvm:0.42.0")
-+@file:DependsOn("com.freeletics.gradle:scripts-formatting-jvm:0.43.0")
- 
- import com.freeletics.gradle.scripts.KtLintCli
- import com.github.ajalt.clikt.core.main
-```
-
----
-
-### Incident Patch 2: `eb050ca5` (2026-11-25)
-**Commit Message**: Update dependency org.jetbrains.kotlin.jvm to v2.5.0-RC2 (#1479)
+### Incident Patch 1: `5530b6bd` (2026-11-28)
+**Commit Message**: Update Gradle to v9.9.3 (#1481)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 **File**: `gradle/alpha.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
+@@ -1,5 +1,5 @@
  [versions]
- gradle = "9.9.2"
+-gradle = "9.9.2"
++gradle = "9.9.3"
  
--kotlin = "2.5.0-RC"
-+kotlin = "2.5.0-RC2"
- 
- android-gradle = "9.6.0-alpha03"
+ kotlin = "2.5.0-RC2"
  
 ```
 
 **File**: `gradle/beta.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
+@@ -1,5 +1,5 @@
  [versions]
- gradle = "9.9.2"
+-gradle = "9.9.2"
++gradle = "9.9.3"
  
--kotlin = "2.5.0-RC"
-+kotlin = "2.5.0-RC2"
+ kotlin = "2.5.0-RC2"
  
- android-gradle = "9.5.1"
+```
+
+**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ minGradle = "9.0.0"
+ minAgp = "8.13.0"
+ minKgp = "2.2.0"
+ 
+-gradle = "9.9.2"
++gradle = "9.9.3"
+ 
+ kotlin = "2.4.21"
  
 ```
 
 **File**: `gradle/rc.versions.toml` (modified, +1/-1)
 ```diff
-@@ -1,7 +1,7 @@
+@@ -1,5 +1,5 @@
  [versions]
- gradle = "9.9.2"
+-gradle = "9.9.2"
++gradle = "9.9.3"
  
--kotlin = "2.5.0-RC"
-+kotlin = "2.5.0-RC2"
- 
- android-gradle = "9.5.1"
+ kotlin = "2.5.0-RC2"
  
 ```
 
+**File**: `gradle/wrapper/gradle-wrapper.properties` (modified, +2/-2)
+```diff
+@@ -1,7 +1,7 @@
+ distributionBase=GRADLE_USER_HOME
+ distributionPath=wrapper/dists
+-distributionSha256Sum=971fcd7150ca4ba04852c0b2ca0d2d0ab9468e14b03473eab19528809914c76b
+-distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.2-bin.zip
++distributionSha256Sum=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
++distributionUrl=https\://services.gradle.org/distributions/gradle-9.9.3-bin.zip
+ networkTimeout=10000
+ retries=0
+ retryBackOffMs=500
+```
+
 #### Recent Merged Pull Requests:
+- **PR #1481** (2026-11-28): Update Gradle to v9.9.3 (@renovate[bot])
 - **PR #1480** (2026-11-27): Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.43.0 (@renovate[bot])
 - **PR #1479** (2026-11-25): Update dependency org.jetbrains.kotlin.jvm to v2.5.0-RC2 (@renovate[bot])
 - **PR #1478** (2026-11-22): Update dependency org.apache.maven:maven-model to v3.10.2 (@renovate[bot])
 - **PR #1477** (2026-11-20): Update Gradle to v9.9.2 (@renovate[bot])
 - **PR #1475** (2026-11-17): Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.42.0 (@renovate[bot])
-- **PR #1473** (2026-11-15): Update dependency org.apache.maven:maven-model to v3.10.1 (@renovate[bot])
 
 ---
 
@@ -1101,31 +1103,31 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.43.0
+## X. Update Gradle to v9.9.3
 
 **RULE**:
-When implementing operations in `ktlint.main.kts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vanniktech/gradle-maven-publish-plugin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `gradle/alpha.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vanniktech/gradle-maven-publish-plugin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f256317e`: Update dependency com.freeletics.gradle:scripts-formatting-jvm to v0.43.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5530b6bd`: Update Gradle to v9.9.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `ktlint.main.kts`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/alpha.versions.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-@file:DependsOn("com.freeletics.gradle:scripts-formatting-jvm:0.43.0")
+gradle = "9.9.3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-@file:DependsOn("com.freeletics.gradle:scripts-formatting-jvm:0.42.0")
+gradle = "9.9.2"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f256317e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5530b6bd` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

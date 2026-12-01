@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:01:35.485Z",
-  "total_cycles_completed": 14104,
-  "total_learnings_persisted": 14104,
-  "total_rules_promoted": 12461,
+  "last_updated": "2026-12-01T04:10:53.890Z",
+  "total_cycles_completed": 14106,
+  "total_learnings_persisted": 14106,
+  "total_rules_promoted": 12462,
   "history": [
-    {
-      "timestamp": "2026-11-30T16:03:05.594Z",
-      "repository": "citusdata/citus",
-      "learningId": "learn-github-citusdata-citus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T16:03:06.556Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T16:16:10.707Z",
       "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T04:01:35.485Z",
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:10:51.590Z",
+      "repository": "iii-hq/iii",
+      "learningId": "learn-github-iii-hq-iii",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:10:53.890Z",
+      "repository": "vanniktech/gradle-maven-publish-plugin",
+      "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T04:01:39.463Z",
+  "updated_at": "2026-12-01T04:11:01.178Z",
   "stats": {
-    "total_discovered": 12079,
-    "approved_pending_harvest": 11466,
+    "total_discovered": 12101,
+    "approved_pending_harvest": 11484,
     "harvested_count": 0,
-    "rejected_count": 613,
+    "rejected_count": 617,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11497,
+      "COMMUNITY_AND_EXPERT": 11519,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -261476,6 +261476,462 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
         "fileName": "atilaahmettaner-tradingmcp-learnings.md"
+      }
+    },
+    "SRC-7E43D7CA22E5": {
+      "id": "SRC-7E43D7CA22E5",
+      "url": "https://user:[REDACTED",
+      "title": "https://user:[REDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.101Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-56CE574589FB": {
+      "id": "SRC-56CE574589FB",
+      "url": "https://[REDACTED",
+      "title": "https://[REDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.194Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-70B26498F04D": {
+      "id": "SRC-70B26498F04D",
+      "url": "https://…`",
+      "title": "https://…`",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.300Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-1B5A86983CFD": {
+      "id": "SRC-1B5A86983CFD",
+      "url": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=3f2a9c1d7e8b4a5f6c0d1e2f3a4b5c6d%2F20261126%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=300&X-Amz-Signature=9b1c6d0e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c&X-Amz-SignedHeaders=host&x-id=GetObject",
+      "title": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=3f2a9c1d7e8b4a5f6c0d1e2f3a4b5c6d%2F20261126%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=300&X-Amz-Signature=9b1c6d0e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c&X-Amz-SignedHeaders=host&x-id=GetObject",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.400Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-FE7749F35110": {
+      "id": "SRC-FE7749F35110",
+      "url": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=%5BREDACTED",
+      "title": "https://0123456789abcdef0123456789abcdef.r2.cloudflarestorage.com/iii-registry/workers/acme/image-resize/1.4.0/worker.tar.gz?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=%5BREDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.502Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-D4651E60B613": {
+      "id": "SRC-D4651E60B613",
+      "url": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXAMPLEKEYID0000%2F20261126%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=900&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEXAMPLE%2F%2F%2F%2Fwqb3JpZ2luX2Vj&X-Amz-Signature=5d41402abc4b2a76b9719d911017c592ae0f1f9c3d2e1b0a9f8e7d6c5b4a3921&X-Amz-SignedHeaders=content-length%3Bhost&x-id=PutObject",
+      "title": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=EXAMPLEKEYID0000%2F20261126%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Date=20261126T120000Z&X-Amz-Expires=900&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEXAMPLE%2F%2F%2F%2Fwqb3JpZ2luX2Vj&X-Amz-Signature=5d41402abc4b2a76b9719d911017c592ae0f1f9c3d2e1b0a9f8e7d6c5b4a3921&X-Amz-SignedHeaders=content-length%3Bhost&x-id=PutObject",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.603Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-DBBA53772909": {
+      "id": "SRC-DBBA53772909",
+      "url": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=%5BREDACTED",
+      "title": "https://iii-uploads.s3.us-east-1.amazonaws.com/skills/acme/1.4.0/skill.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=%5BREDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:10:59.706Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-2EED3E2DBF40": {
+      "id": "SRC-2EED3E2DBF40",
+      "url": "http://localhost:49200/v1/objects/download?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJidWNrZXQiOiJyZWdpc3RyeSIsImtleSI6IndvcmtlcnMvYWNtZS50Z3oifQ.ZXhhbXBsZS1zaWduYXR1cmU",
+      "title": "http://localhost:49200/v1/objects/download?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJidWNrZXQiOiJyZWdpc3RyeSIsImtleSI6IndvcmtlcnMvYWNtZS50Z3oifQ.ZXhhbXBsZS1zaWduYXR1cmU",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T04:10:59.805Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-F43D788081E0": {
+      "id": "SRC-F43D788081E0",
+      "url": "http://localhost:49200/v1/objects/download?token=%5BREDACTED",
+      "title": "http://localhost:49200/v1/objects/download?token=%5BREDACTED",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T04:10:59.903Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-58BEF886D60A": {
+      "id": "SRC-58BEF886D60A",
+      "url": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=registry%40example-project.iam.gserviceaccount.com%2F20261126%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261126T120000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=1a2b3c4d5e6f7a8b9c0d",
+      "title": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=registry%40example-project.iam.gserviceaccount.com%2F20261126%2Fauto%2Fstorage%2Fgoog4_request&X-Goog-Date=20261126T120000Z&X-Goog-Expires=600&X-Goog-SignedHeaders=host&X-Goog-Signature=1a2b3c4d5e6f7a8b9c0d",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-5F07CEFDF878": {
+      "id": "SRC-5F07CEFDF878",
+      "url": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=%5BREDACTED",
+      "title": "https://storage.googleapis.com/iii-registry/workers/acme.tar.gz?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential=%5BREDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.117Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-B6E638685C28": {
+      "id": "SRC-B6E638685C28",
+      "url": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=2026-11-26T12%3A00%3A00Z&se=2026-11-26T12%3A05%3A00Z&sr=b&sp=r&sig=k1J0bZQ8%2Bq3yXcVb7nP2wT5sR9uL4mH6gF1dE0cA%3D",
+      "title": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=2026-11-26T12%3A00%3A00Z&se=2026-11-26T12%3A05%3A00Z&sr=b&sp=r&sig=k1J0bZQ8%2Bq3yXcVb7nP2wT5sR9uL4mH6gF1dE0cA%3D",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-632280E1F3EF": {
+      "id": "SRC-632280E1F3EF",
+      "url": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=202",
+      "title": "https://iiiregistry.blob.core.windows.net/workers/acme.tar.gz?sv=2025-01-05&st=202",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-440A29061BC9": {
+      "id": "SRC-440A29061BC9",
+      "url": "https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AK%2F20261126&X-Amz-Signature=abc",
+      "title": "https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AK%2F20261126&X-Amz-Signature=abc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.412Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-AF9322CC2919": {
+      "id": "SRC-AF9322CC2919",
+      "url": "http://localhost:49200/v1/objects/upload?token=eyJ.a.b",
+      "title": "http://localhost:49200/v1/objects/upload?token=eyJ.a.b",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T04:11:00.506Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-C3FE96BC3F3A": {
+      "id": "SRC-C3FE96BC3F3A",
+      "url": "http://localhost:49200/v1/objects/upload?token=%5BREDACTED",
+      "title": "http://localhost:49200/v1/objects/upload?token=%5BREDACTED",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T04:11:00.600Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-D9BF1636F046": {
+      "id": "SRC-D9BF1636F046",
+      "url": "https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=%5BREDACTED",
+      "title": "https://acct.r2.cloudflarestorage.com/bucket/key?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=%5BREDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.696Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-357493041E0A": {
+      "id": "SRC-357493041E0A",
+      "url": "https://h.example/?token=abc",
+      "title": "https://h.example/?token=abc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.791Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-049F0C7A9175": {
+      "id": "SRC-049F0C7A9175",
+      "url": "https://u:pw@h.example/",
+      "title": "https://u:pw@h.example/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.885Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-348299A1EE90": {
+      "id": "SRC-348299A1EE90",
+      "url": "https://u:[REDACTED",
+      "title": "https://u:[REDACTED",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:00.981Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-54E350C62A8E": {
+      "id": "SRC-54E350C62A8E",
+      "url": "https://ghp_x@github.com/o/r.git",
+      "title": "https://ghp_x@github.com/o/r.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:01.091Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
+      }
+    },
+    "SRC-880B6572BC06": {
+      "id": "SRC-880B6572BC06",
+      "url": "https://h.example/?sig=a",
+      "title": "https://h.example/?sig=a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:11:01.178Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/iii-hq-iii-learnings.md",
+        "fileName": "iii-hq-iii-learnings.md"
       }
     }
   }

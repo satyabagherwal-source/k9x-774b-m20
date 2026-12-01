@@ -2173,10 +2173,10 @@
     "repository": "iii-hq/iii",
     "platform": "github",
     "sourceUrl": "https://github.com/iii-hq/iii",
-    "sourceVersion": "f06f7917",
+    "sourceVersion": "0bd1b01b",
     "license": "PERMISSIVE_OPEN_SOURCE",
-    "contentHash": "1783d1838ba58b528479dade1ef6fff31f958874b1a57711a7626c19abc90450",
-    "lastHarvestedAt": "2026-11-26T13:44:36.970Z",
+    "contentHash": "c04f6872012eaa2825dab28ad99c08eb34a38adb6ac0d02ece5ba4bf32a29daa",
+    "lastHarvestedAt": "2026-12-01T04:10:51.584Z",
     "learningId": "learn-github-iii-hq-iii"
   },
   "crawlseo-crawlseo": {
@@ -8123,10 +8123,10 @@
     "repository": "vanniktech/gradle-maven-publish-plugin",
     "platform": "github",
     "sourceUrl": "https://github.com/vanniktech/gradle-maven-publish-plugin",
-    "sourceVersion": "f256317e",
+    "sourceVersion": "5530b6bd",
     "license": "Apache-2.0",
-    "contentHash": "020f628bef35792dc3f126dc7b12bdb66bc7bdde4de5faa9e7c2333fa9f142b9",
-    "lastHarvestedAt": "2026-11-27T17:32:14.749Z",
+    "contentHash": "110f8d2a5a7feec580ec7875c8c480f59963836ac199fe8beeca67dd3eb118e6",
+    "lastHarvestedAt": "2026-12-01T04:10:53.884Z",
     "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin"
   },
   "mohamedrejeb-calf": {
