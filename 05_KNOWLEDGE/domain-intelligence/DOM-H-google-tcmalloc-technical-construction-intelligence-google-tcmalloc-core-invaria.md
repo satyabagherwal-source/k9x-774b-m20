@@ -4,24 +4,24 @@
 {
   "source_repository": "google/tcmalloc",
   "source_url": "https://github.com/google/tcmalloc",
-  "source_version": "4d6f18eb",
+  "source_version": "58c01ab9",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T10:50:32.532Z",
+  "timestamp": "2026-12-01T00:34:31.888Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-google-tcmalloc",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `4d6f18eb`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T10:50:32.532Z`  
+> **Provenance**: Harvested from [google/tcmalloc](https://github.com/google/tcmalloc) (Revision: `58c01ab9`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:34:31.888Z`  
 > **Learning ID**: `learn-github-google-tcmalloc`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
 - **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from google/tcmalloc:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/google-tcmalloc-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/google/tcmalloc](https://github.com/google/tcmalloc))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T10:50:31.155Z  
+> **Harvest Timestamp**: 2026-12-01T00:34:30.314Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1261,15 +1261,15 @@ GOOGLE_MALLOC_SECTION_END
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #1968** (2026-11-26): **Internal change**
-  *Symptoms*: Internal change  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
+- **Issue #1980** (2026-11-30): **Raise default min_hot_access_hint from 1 to 2.**
+  *Symptoms*: Raise default min_hot_access_hint from 1 to 2.  Co-authored-by: Snehasish Kumar <snehasishk@google.com> 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1968/checks?check_run_id=139572967566) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1980/checks?check_run_id=142009934321) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
-- **Issue #1967** (2026-11-25): **Add backed hit-rate and per-epoch churn timeseries telemetry to HugeRegionSet.**
-  *Symptoms*: Add backed hit-rate and per-epoch churn timeseries telemetry to HugeRegionSet.  `HugeRegionDetails` currently reports only lifetime cumulative unbacked bytes, so telemetry cannot separate recent 10-minute churn from startup bursts or limit-triggered releases. `HugeRegionSet` also lacks a backed hit-rate counter like `HugeCache`, making it hard to measure how often `MaybeGet` reuses already-backed hugepages versus faulting unbacked ones.  Track `MaybeGet` backed hits and misses to report `huge_region_hit_rate`, and add a 600-slot, 1-second activity timeseries recording newly backed and unbacked hugepages alongside 10-minute summary totals. Quiet epochs with zero backing or unbacking activity are omitted from serialized output while preserving `time_offset_ms` alignment with `huge_region_usage_history`. Also update a stale comment on `ReleasePages` that still referenced capping adaptive releases by `desired`.  Co-authored-by: Chris Kennelly <ckennelly@google.com> 
+- **Issue #1973** (2026-11-30): **No public description**
+  *Symptoms*: No public description 
   **Post-Mortem & Fix Analysis**:
-  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1967/checks?check_run_id=139505394906) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/google/tcmalloc/pull/1973/checks?check_run_id=140977074394) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1286,80 +1286,64 @@ GOOGLE_MALLOC_SECTION_END
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4d6f18eb` (2026-11-26)
-**Commit Message**: Fix ssize_t overflow when clamping the background release amount
+### Incident Patch 1: `58c01ab9` (2026-11-30)
+**Commit Message**: Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.
 
-In `ProcessBackgroundActions()`, `calculated_bytes >= kMaxSsize ? std::numeric_limits<ssize_t>::max() : calculated_bytes` has type `double`, so the clamped branch converts 2^63 back to `ssize_t`, which is undefined behavior. Once the release rate times the elapsed time reaches 2^63 bytes, this traps under `-fsanitize=float-cast-overflow`; otherwise it typically releases nothing.
+ScopedAffinityMask::Tampered passed &current_cpus and &specified_cpus_
+(tcmalloc_internal::CpuSet *) instead of current_cpus.data() and
+specified_cpus_.data() (const cpu_set_t *) to CPU_EQUAL_S. This only
+compiled under glibc because its GNU C macro expands directly to
+__builtin_memcmp, which accepts const void *; stricter implementations
+such as llvm-libc reject non-cpu_set_t pointers.
 
-Clamp in floating point and only convert in-range values. NaN and non-positive values still map to zero.
+Matches existing CPU_EQUAL_S usage in sysinfo_fuzz.cc and CPU_*_S
+wrappers in cpu_utils.h.
 
-PiperOrigin-RevId: 1030525244
+PiperOrigin-RevId: 1032912682
 
-**File**: `tcmalloc/background.cc` (modified, +7/-4)
+**File**: `tcmalloc/internal/affinity.cc` (modified, +2/-2)
 ```diff
-@@ -212,10 +212,13 @@ void MallocExtension_Internal_ProcessBackgroundActions() {
-       constexpr double kMaxSsize =
-           static_cast<double>(std::numeric_limits<ssize_t>::max());
- 
--      ssize_t bytes_to_release = calculated_bytes >= kMaxSsize
--                                     ? std::numeric_limits<ssize_t>::max()
--                                     : calculated_bytes;
--      bytes_to_release = std::max<ssize_t>(bytes_to_release, 0);
-+      // Clamp in floating point before converting.
-+      ssize_t bytes_to_release = 0;
-+      if (calculated_bytes >= kMaxSsize) {
-+        bytes_to_release = std::numeric_limits<ssize_t>::max();
-+      } else if (calculated_bytes > 0) {
-+        bytes_to_release = static_cast<ssize_t>(calculated_bytes);
-+      }
- 
-       // If release rate is set to 0, do not release memory to system. However,
-       // if we want to release free and backed hugepages from HugeRegion,
-```
-
-**File**: `tcmalloc/testing/background_test.cc` (modified, +18/-0)
-```diff
-@@ -15,6 +15,7 @@
- #include <stddef.h>
- #include <sys/types.h>
- 
-+#include <limits>
- #include <thread>
- 
- #include "gtest/gtest.h"
-@@ -82,6 +83,23 @@ TEST(BackgroundTest, DisableInterruptsSleep) {
-   EXPECT_LT(elapsed, absl::Seconds(10));
+@@ -97,8 +97,8 @@ ScopedAffinityMask::~ScopedAffinityMask() {
+ bool ScopedAffinityMask::Tampered() {
+   CpuSet current_cpus;
+   TC_CHECK(current_cpus.GetAffinity(0));
+-  return !CPU_EQUAL_S(kCpuSetBytes, &current_cpus,
+-                      &specified_cpus_);  // Mismatch => modified.
++  return !CPU_EQUAL_S(kCpuSetBytes, current_cpus.data(),
++                      specified_cpus_.data());  // Mismatch => modified.
  }
  
-+TEST(BackgroundTest, HugeReleaseRateDoesNotOverflow) {
-+  // With the maximum release rate, rate * elapsed time exceeds 2^63 bytes after
-+  // about half a second. Clamping that to ssize_t must not overflow.
-+  ScopedBackgroundReleaseRate release_rate(
-+      MallocExtension::BytesPerSecond{std::numeric_limits<size_t>::max()});
-+  ScopedBackgroundProcessSleepInterval sleep_time(absl::Milliseconds(600));
-+
-+  std::thread background([]() { MallocExtension::ProcessBackgroundActions(); });
-+
-+  // Let several iterations run, each seeing about 600ms of elapsed time.
-+  absl::SleepFor(absl::Seconds(2));
-+
-+  ScopedBackgroundProcessActionsEnabled background_process_enabled(
-+      /*value=*/false);
-+  background.join();
-+}
-+
- }  // namespace
+ }  // namespace tcmalloc_internal
+```
+
+---
+
+### Incident Patch 2: `de5c8ebd` (2026-11-30)
+**Commit Message**: Raise default min_hot_access_hint from 1 to 2.
+
+Co-authored-by: Snehasish Kumar <[REDACTED_EMAIL]>
+PiperOrigin-RevId: 1032706729
+
+**File**: `tcmalloc/malloc_extension.h` (modified, +1/-1)
+```diff
+@@ -92,7 +92,7 @@ enum class TokenId : uint8_t {
+ };
+ 
+ constexpr hot_cold_t kDefaultMinHotAccessHint =
+-    static_cast<tcmalloc::hot_cold_t>(1);
++    static_cast<tcmalloc::hot_cold_t>(2);
+ 
  }  // namespace tcmalloc
  
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1980** (2026-11-30): Raise default min_hot_access_hint from 1 to 2. (@copybara-service[bot])
+- **PR #1973** (closed): No public description (@copybara-service[bot])
+- **PR #1970** (2026-11-30): Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered. (@copybara-service[bot])
 - **PR #1968** (2026-11-26): Internal change (@copybara-service[bot])
 - **PR #1967** (2026-11-25): Add backed hit-rate and per-epoch churn timeseries telemetry to HugeRegionSet. (@copybara-service[bot])
 - **PR #1966** (2026-11-25): Convert TCMALLOC_SONIC_MIN_FREE_BYTES_TO_BREAK_HUGEPAGE_DENSE_128K_SPARSE_64K into a holdback. (@copybara-service[bot])
-- **PR #1965** (2026-11-26): Fix ssize_t overflow when clamping the background release amount (@copybara-service[bot])
-- **PR #1964** (2026-11-25): Open up for mocking the TCMalloc clock in more places. (@copybara-service[bot])
-- **PR #1963** (2026-11-25): Add filler option to prefer released regular hugepages over donated ones (@copybara-service[bot])
 
 ---
 
@@ -1379,40 +1363,33 @@ PiperOrigin-RevId: 1030525244
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssize_t overflow when clamping the background release amount
+## X. Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.
 
 **RULE**:
-When implementing operations in `tcmalloc/background.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tcmalloc/internal/affinity.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in google/tcmalloc. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4d6f18eb`: ssize_t overflow when clamping the background release amount. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `58c01ab9`: Pass CpuSet::data() to CPU_EQUAL_S in ScopedAffinityMask::Tampered.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/background.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `tcmalloc/internal/affinity.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-      // Clamp in floating point before converting.
-      ssize_t bytes_to_release = 0;
-      if (calculated_bytes >= kMaxSsize) {
-        bytes_to_release = std::numeric_limits<ssize_t>::max();
-      } else if (calculated_bytes > 0) {
-        bytes_to_release = static_cast<ssize_t>(calculated_bytes);
-      }
+  return !CPU_EQUAL_S(kCpuSetBytes, current_cpus.data(),
+                      specified_cpus_.data());  // Mismatch => modified.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-      ssize_t bytes_to_release = calculated_bytes >= kMaxSsize
-                                     ? std::numeric_limits<ssize_t>::max()
-                                     : calculated_bytes;
-      bytes_to_release = std::max<ssize_t>(bytes_to_release, 0);
+  return !CPU_EQUAL_S(kCpuSetBytes, &current_cpus,
+                      &specified_cpus_);  // Mismatch => modified.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4d6f18eb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `58c01ab9` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

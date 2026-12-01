@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T00:25:29.891Z",
-    "lastVerified": "2026-12-01T00:25:29.891Z",
+    "lastChecked": "2026-12-01T00:34:44.560Z",
+    "lastVerified": "2026-12-01T00:34:44.560Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,8 +103,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T23:54:26.885Z",
-    "lastVerified": "2026-11-30T23:54:26.885Z",
+    "lastChecked": "2026-12-01T00:34:41.652Z",
+    "lastVerified": "2026-12-01T00:34:41.652Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1404,9 +1404,9 @@
   "memvid-memvid": {
     "name": "memvid",
     "officialUrl": "https://github.com/memvid/memvid",
-    "lastChecked": "2026-11-30T03:54:31.633Z",
+    "lastChecked": "2026-12-01T00:34:38.970Z",
     "revisionIdentifier": "e6bd9f7b",
-    "lastVerified": "2026-11-30T03:54:31.633Z"
+    "lastVerified": "2026-12-01T00:34:38.970Z"
   },
   "michael-a-kuykendall-shimmy": {
     "name": "shimmy",
@@ -1813,12 +1813,12 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T20:03:51.728Z",
-    "lastVerified": "2026-11-30T20:03:51.728Z",
+    "lastChecked": "2026-12-01T00:34:39.848Z",
+    "lastVerified": "2026-12-01T00:34:39.848Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "fc945fcbe02f4af52f1d41827cd42b22f92f8c07c6efeacb97dfdc9fa033d7b9",
+    "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -1928,9 +1928,9 @@
   "alexellis-k3sup": {
     "name": "k3sup",
     "officialUrl": "https://github.com/alexellis/k3sup",
-    "lastChecked": "2026-11-30T05:14:44.164Z",
+    "lastChecked": "2026-12-01T00:34:34.092Z",
     "revisionIdentifier": "07ee3911",
-    "lastVerified": "2026-11-30T05:14:44.164Z"
+    "lastVerified": "2026-12-01T00:34:34.092Z"
   },
   "aleo-labs-protocol-snarkos": {
     "name": "snarkOS",
@@ -7479,5 +7479,46 @@
     "lastChecked": "2026-12-01T00:25:13.990Z",
     "revisionIdentifier": "2285279d",
     "lastVerified": "2026-12-01T00:25:13.990Z"
+  },
+  "google-tcmalloc": {
+    "name": "google/tcmalloc",
+    "officialUrl": "https://github.com/google/tcmalloc",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-01T00:34:30.314Z",
+    "lastVerified": "2026-12-01T00:34:30.314Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-google-tcmalloc",
+    "contentHash": "c65b7700ed11502002554e8322418275d877b557eac76358e04101a7bed681e5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-liquidai-lfm2.5-24b-a2b-gguf": {
+    "name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "officialUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T00:34:29.017Z",
+    "lastVerified": "2026-12-01T00:34:29.017Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf",
+    "contentHash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "darrylmorley-whatcable": {
+    "name": "whatcable",
+    "officialUrl": "https://github.com/darrylmorley/whatcable",
+    "lastChecked": "2026-12-01T00:34:31.616Z",
+    "revisionIdentifier": "40e18b81",
+    "lastVerified": "2026-12-01T00:34:31.616Z"
   }
 }

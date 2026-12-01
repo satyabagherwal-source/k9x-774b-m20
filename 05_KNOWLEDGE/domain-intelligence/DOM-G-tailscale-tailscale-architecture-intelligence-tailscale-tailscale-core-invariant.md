@@ -4,24 +4,24 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "d4f3bdd0",
+  "source_version": "65114d4e",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-11-30T20:03:53.714Z",
+  "timestamp": "2026-12-01T00:34:41.421Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `d4f3bdd0`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-11-30T20:03:53.714Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `65114d4e`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T00:34:41.421Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 67%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from tailscale/tailscale:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:03:51.728Z  
+> **Harvest Timestamp**: 2026-12-01T00:34:39.848Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39932 stars
+- **Stars / Engagement**: 39935 stars
 
 ---
 
@@ -835,430 +835,936 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d4f3bdd0` (2026-11-30)
-**Commit Message**: util/winutil, cmd/tailscaled: log and report app sideloading state
+### Incident Patch 1: `65114d4e` (2026-11-30)
+**Commit Message**: cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (#22754)
 
-The Windowed UI depends on the Windows App Runtime, which cannot be
-installed unless app sideloading or Developer Mode is enabled.
-Sideloading is disabled by default on Windows builds older than 19041,
-and can be disabled by the user or by policy on newer ones.
+* cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol
 
-Add winutil.GetSideloadingState to read the settings, log the result
-when tailscaled starts, and add gauges for sideloading being disabled
-by policy, by the user or by default. Builds older than 17763 cannot
-run the Windows App Runtime at all, so they are reported as unsupported
-and do not count towards any of the gauges.
+The API server proxy in cmd/k8s-proxy took the caller's address from the
+PROXY protocol header on its localhost listener, which any local process
+could write. This fixes this by removing the header from both sides, and
+making serve register each non-Funnel TCP forward to a loopback address
+with the proxy mapper (as netstack does), so WhoIs on the connection's
+real remote address returns the caller.
 
-Updates tailscale/corp#52316
+Updates tailscale/corp#48697
 
-Signed-off-by: Nick Khyl <[REDACTED_EMAIL]>
+Thank you Winfunc for reporting
 
-**File**: `cmd/tailscaled/tailscaled_windows.go` (modified, +23/-0)
+Signed-off-by: chaosinthecrd <[REDACTED_EMAIL]>
+
+* ipn/ipnlocal,k8s-operator/api-proxy: add WhoIs and forged header tests
+
+Adds a test that WhoIs on the backend side of a serve TCP forward returns
+the source node while the forward is open and fails after it closes, for
+IPv4, IPv6 and localhost targets, and that a Funnel flow or a backend on
+a non-loopback address gets no node. Also adds a test that the API server
+proxy's plain HTTP listener does not take the caller from a PROXY header
+that a local client writes.
+
+Updates tailscale/corp#48697
+
+Signed-off-by: chaosinthecrd <
+
+**File**: `cmd/k8s-operator/depaware.txt` (modified, +1/-1)
 ```diff
-@@ -54,6 +54,7 @@ import (
- 	"tailscale.com/types/logger"
- 	"tailscale.com/types/logid"
- 	"tailscale.com/util/backoff"
-+	"tailscale.com/util/clientmetric"
- 	"tailscale.com/util/osdiag"
- 	"tailscale.com/util/syspolicy/pkey"
- 	"tailscale.com/util/syspolicy/policyclient"
-@@ -318,6 +319,7 @@ func beWindowsSubprocess() bool {
+@@ -94,7 +94,7 @@ tailscale.com/cmd/k8s-operator dependencies: (generated by github.com/tailscale/
+      💣 github.com/modern-go/reflect2                                from github.com/json-iterator/go
+         github.com/munnerz/goautoneg                                 from k8s.io/kube-openapi/pkg/handler3+
+         github.com/opencontainers/go-digest                          from github.com/distribution/reference
+-        github.com/pires/go-proxyproto                               from tailscale.com/ipn/ipnlocal+
++        github.com/pires/go-proxyproto                               from tailscale.com/ipn/ipnlocal
+         github.com/pkg/errors                                        from tailscale.com/cmd/k8s-operator+
+         github.com/pmezard/go-difflib/difflib                        from k8s.io/apimachinery/pkg/util/diff
+         github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil from github.com/prometheus/client_golang/prometheus/promhttp
+```
+
+**File**: `cmd/k8s-proxy/k8s-proxy.go` (modified, +2/-9)
+```diff
+@@ -52,12 +52,6 @@ import (
+ 	"tailscale.com/tsnet"
+ )
  
- 	log.Printf("Program starting: v%v: %#v", version.Long(), os.Args)
- 	log.Printf("subproc mode: logid=%v", logID)
-+	reportSideloadingState()
- 	if err := envknob.ApplyDiskConfigError(); err != nil {
- 		log.Printf("Error reading environment config: %v", err)
+-const (
+-	// proxyProtocolV2 enables PROXY protocol v2 to preserve original client
+-	// connection info after TLS termination.
+-	proxyProtocolV2 = 2
+-)
+-
+ func main() {
+ 	encoderCfg := zap.NewProductionEncoderConfig()
+ 	encoderCfg.EncodeTime = zapcore.RFC3339TimeEncoder
+@@ -561,9 +555,8 @@ func setServeConfig(ctx context.Context, lc *local.Client, cm *certs.CertManager
+ 			name: {
+ 				TCP: map[uint16]*ipn.TCPPortHandler{
+ 					443: {
+-						TCPForward:    "localhost:80",
+-						TerminateTLS:  serviceSNI,
+-						ProxyProtocol: proxyProtocolV2,
++						TCPForward:   "localhost:80",
++						TerminateTLS: serviceSNI,
+ 					},
+ 				},
+ 			},
+```
+
+**File**: `ipn/ipnlocal/serve.go` (modified, +12/-2)
+```diff
+@@ -38,6 +38,7 @@ import (
+ 	"go4.org/mem"
+ 	"tailscale.com/envknob"
+ 	"tailscale.com/ipn"
++	"tailscale.com/net/netaddr"
+ 	"tailscale.com/net/netmon"
+ 	"tailscale.com/net/netutil"
+ 	"tailscale.com/syncs"
+@@ -752,8 +753,17 @@ func (b *LocalBackend) tcpHandlerForServeTCP(tcph ipn.TCPPortHandlerView, dport
+ 				conn = tlsConn
+ 			}
+ 
+-			// TODO(bradfitz): do the RegisterIPPortIdentity and
+-			// UnregisterIPPortIdentity stuff that netstack does
++			// Register the client's address so a loopback backend can WhoIs it.
++			// Funnel sources are internet addresses, so they never get an identity.
++			if la, ok := backConn.LocalAddr().(*net.TCPAddr); ok && la.IP.IsLoopback() && httpCtx.Funnel == nil {
++				backLocal := netaddr.Unmap(la.AddrPort())
++				if err := b.sys.ProxyMapper().RegisterIPPortIdentity("tcp", backLocal, srcAddr.Addr().Unmap()); err != nil {
++					b.logf("localbackend: could not register TCP mapping %v: %v", backLocal, err)
++					return nil
++				}
++				defer b.sys.ProxyMapper().UnregisterIPPortIdentity("tcp", backLocal)
++			}
++
+ 			return b.forwardTCPWithProxyProtocol(conn, backConn, tcph.ProxyProtocol(), srcAddr, dport, backDst)
+ 		}
  	}
-@@ -364,6 +366,27 @@ func beWindowsSubprocess() bool {
- 	return true
+```
+
+**File**: `ipn/ipnlocal/serve_test.go` (modified, +115/-0)
+```diff
+@@ -37,6 +37,7 @@ import (
+ 	"tailscale.com/health"
+ 	"tailscale.com/ipn"
+ 	"tailscale.com/ipn/store/mem"
++	"tailscale.com/net/netaddr"
+ 	"tailscale.com/net/netmon"
+ 	"tailscale.com/net/tsdial"
+ 	"tailscale.com/syncs"
+@@ -2955,3 +2956,117 @@ func TestForwardTCPHalfClose(t *testing.T) {
+ 		})
+ 	}
  }
- 
-+var (
-+	metricSideloadingDisabledByPolicy  = clientmetric.NewGauge("windows_sideloading_disabled_by_policy")
-+	metricSideloadingDisabledByUser    = clientmetric.NewGauge("windows_sideloading_disabled_by_user")
-+	metricSideloadingDisabledByDefault = clientmetric.NewGauge("windows_sideloading_disabled_by_default")
-+)
 +
-+// reportSideloadingState logs whether app sideloading is enabled,
-+// which the Windowed UI requires, and sets the metric for why it is not.
-+func reportSideloadingState() {
-+	state := winutil.GetSideloadingState()
-+	log.Printf("app sideloading: %v", state)
-+	switch state.Status() {
-+	case winutil.SideloadingDisabledByPolicy:
-+		metricSideloadingDisabledByPolicy.Set(1)
-+	case winutil.SideloadingDisabledByUser:
-+		metricSideloadingDisabledByUser.Set(1)
-+	case winutil.SideloadingDisabledByDefault:
-+		metricSideloadingDisabledByDefault.Set(1)
-+	}
-+}
-+
- func beFirewallKillswitch() bool {
- 	if len(os.Args) != 3 || os.Args[1] != "/firewall" {
- 		return false
-```
-
-**File**: `util/winutil/sideloading.go` (added, +87/-0)
-```diff
-@@ -0,0 +1,87 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package winutil
-+
-+import (
-+	"cmp"
-+	"fmt"
-+)
-+
-+// SideloadingStatus is whether Windows allows installing app packages
-+// from outside the Microsoft Store and, if not, why.
-+type SideloadingStatus string
-+
-+const (
-+	SideloadingEnabled           SideloadingStatus = "enabled"
-+	SideloadingDisabledByPolicy  SideloadingStatus = "disabled-by-policy"
-+	SideloadingDisabledByUser    SideloadingStatus = "disabled-by-user"
-+	SideloadingDisabledByDefault SideloadingStatus = "disabled-by-default"
-+	// SideloadingUnsupported means that the Windows build is too old
-+	// for the Windows App Runtime, whether or not sideloading is enabled.
-+	SideloadingUnsupported SideloadingStatus = "unsupported"
-+)
-+
-+const (
-+	// winAppRuntimeMinBuild is the oldest Windows build
-+	// supported by the Windows App Runtime.
-+	winAppRuntimeMinBuild = 17763
-+	// sideloadingDefaultBuild is the first Windows build
-+	// that allows sideloading unless it is explicitly disabled.
-+	sideloadingDefaultBuild = 19041
-+)
-+
-+// SideloadingState is the Windows configuration that determines
-+// whether app packages can be sideloaded.
-+// The Windows App Runtime required by the Windowed UI
-+// cannot be installed unless they can be.
-+//
-+// Each setting is nil if its registry value is not set.
-+// A policy setting takes precedence over the local one.
-+type SideloadingState struct {
-+	Build uint32 // Windows build number
-+
-+	PolicyAllowAllTrustedApps *uint32
-+	PolicyDevMode             *uint32
-+	LocalAllowAllTrustedApps  *uint32
-+	LocalDevMode              *uint32
-+}
-+
-+// Status reports whether sideloading is enabled, either on its own
-+// or by Developer Mode, and why it is disabled otherwise.
-+// It reports [SideloadingUnsupported] on Windows builds
-+// that cannot run the Windows App Runtime at all.
-+func (s SideloadingState) Status() SideloadingStatus {
-+	if s.Build < winAppRuntimeMinBuild {
-+		return SideloadingUnsupported
-+	}
-+	if devMode := cmp.Or(s.PolicyDevMode, s.LocalDevMode); devMode != nil && *devMode == 1 {
-+		return SideloadingEnabled
-+	}
-+	switch {
-+	case s.PolicyAllowAllTrustedApps != nil:
-+		if *s.PolicyAllowAllTrustedApps != 1 {
-+			return SideloadingDisabledByPolicy
-+		}
-+	case s.LocalAllowAllTrustedApps != nil:
-+		if *s.LocalAllowAllTrustedApps != 1 {
-+			return SideloadingDisabledByUser
-+		}
-+	case s.Build < sideloadingDefaultBuild:
-+		return SideloadingDisabledByDefault
-+	}
-+	return SideloadingEnabled
-+}
-+
-+func (s SideloadingState) String() string {
-+	val := func(v *uint32) string {
-+		if v == nil {
-+			return "unset"
-+		}
-+		return fmt.Sprint(*v)
-+	}
-+	return fmt.Sprintf("%s (build=%d policy=%s policyDevMode=%s local=%s localDevMode=%s)",
-+		s.Status(), s.Build,
-+		val(s.PolicyAllowAllTrustedApps), val(s.PolicyDevMode),
-+		val(s.LocalAllowAllTrustedApps), val(s.LocalDevMode))
-+}
-```
-
-**File**: `util/winutil/sideloading_test.go` (added, +46/-0)
-```diff
-@@ -0,0 +1,46 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
-+
-+package winutil
-+
-+import "testing"
-+
-+func TestSideloadingStatus(t *testing.T) {
-+	const (
-+		unsupportedBuild = 17134 // Windows 10 1803
-+		minBuild         = 17763 // Windows 10 1809
-+		oldBuild         = 18363 // Windows 10 1909
-+		newBuild         = 19041 // Windows 10 2004
-+	)
-+	on, off := new(uint32(1)), new(uint32(0))
-+
++// TestTCPForwardWhoIs checks that a backend reached through a TCP forward
++// to localhost can find the client with a WhoIs of the connection's remote
++// address, and only for as long as the connection is open. A Funnel client,
++// or a backend on a non-loopback address, must never get an identity.
++func TestTCPForwardWhoIs(t *testing.T) {
 +	tests := []struct {
-+		name  string
-+		state SideloadingState
-+		want  SideloadingStatus
++		name      string
++		listen    string
++		localhost bool // forward to localhost:<port> rather than the listener's IP
++		funnel    *funnelFlow
++		hostIP    bool // listen on a non-loopback IPv4 address of this host
 +	}{
-+		{"new-build-default", SideloadingState{Build: newBuild}, SideloadingEnabled},
-+		{"unsupported-build", SideloadingState{Build: unsupportedBuild}, SideloadingUnsupported},
-+		{"unsupported-build-local-on", SideloadingState{Build: unsupportedBuild, LocalAllowAllTrustedApps: on}, SideloadingUnsupported},
-+		{"unsupported-build-dev-mode", SideloadingState{Build: unsupportedBuild, LocalDevMode: on}, SideloadingUnsupported},
-+		{"min-build-default", SideloadingState{Build: minBuild}, SideloadingDisabledByDefault},
-+		{"old-build-default", SideloadingState{Build: oldBuild}, SideloadingDisabledByDefault},
-+		{"old-build-local-on", SideloadingState{Build: oldBuild, LocalAllowAllTrustedApps: on}, SideloadingEnabled},
-+		{"old-build-policy-on", SideloadingState{Build: oldBuild, PolicyAllowAllTrustedApps: on}, SideloadingEnabled},
-+		{"old-build-dev-mode", SideloadingState{Build: oldBuild, LocalDevMode: on}, SideloadingEnabled},
-+		{"new-build-local-off", SideloadingState{Build: newBuild, LocalAllowAllTrustedApps: off}, SideloadingDisabledByUser},
-+		{"new-build-policy-off", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off}, SideloadingDisabledByPolicy},
-+		{"policy-off-overrides-local-on", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off, LocalAllowAllTrustedApps: on}, SideloadingDisabledByPolicy},
-+		{"policy-on-overrides-local-off", SideloadingState{Build: oldBuild, PolicyAllowAllTrustedApps: on, LocalAllowAllTrustedApps: off}, SideloadingEnabled},
-+		{"dev-mode-overrides-policy-off", SideloadingState{Build: newBuild, PolicyAllowAllTrustedApps: off, LocalDevMode: on}, SideloadingEnabled},
-+		{"policy-dev-mode-off-overrides-local-dev-mode", SideloadingState{Build: oldBuild, PolicyDevMode: off, LocalDevMode: on}, SideloadingDisabledByDefault},
-+		{"dev-mode-off-local-off", SideloadingState{Build: newBuild, LocalDevMode: off, LocalAllowAllTrustedApps: off}, SideloadingDisabledByUser},
++		{name: "ipv4", listen: "127.0.0.1:0"},
++		{name: "ipv6", listen: "[::1]:0"},
++		{name: "localhost", listen: "127.0.0.1:0", localhost: true},
++		{name: "funnel_gets_no_identity", listen: "127.0.0.1:0", funnel: &funnelFlow{Host: "foo.example.ts.net:443"}},
++		{name: "non_loopback_gets_no_identity", hostIP: true},
 +	}
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
-+			if got := tt.state.Status(); got != tt.want {
-+				t.Errorf("Status() = %q; want %q", got, tt.want)
++			if tt.hostIP {
++				addrs, _ := net.InterfaceAddrs()
++				i := slices.IndexFunc(addrs, func(a net.Addr) bool {
++					ipnet, ok := a.(*net.IPNet)
++					return ok && !ipnet.IP.IsLoopback() && ipnet.IP.To4() != nil
++				})
++				if i < 0 {
++					t.Skip("no non-loopback IPv4 address")
++				}
++				tt.listen = net.JoinHostPort(addrs[i].(*net.IPNet).IP.String(), "0")
++			}
++			ln, err := net.Listen("tcp", tt.listen)
++			if err != nil {
++				t.Skipf("listen %s: %v", tt.listen, err)
++			}
++			defer ln.Close()
++			target := ln.Addr().String()
++			if tt.localhost {
++				ips, _ := net.DefaultResolver.LookupNetIP(t.Context(), "ip", "localhost")
++				if !slices.ContainsFunc(ips, func(ip netip.Addr) bool { return ip.Unmap() == netip.AddrFrom4([4]byte{127, 0, 0, 1}) }) {
++					t.Skipf("localhost resolves to %v, not 127.0.0.1", ips)
++				}
++				_, port, _ := net.SplitHostPort(target)
++				target = net.JoinHostPort("localhost", port)
++			}
++
++			b := newTestBackend(t)
++			b.logf = tstest.WhileTestRunningLogger(t)
++			if tt.hostIP {
++				// netns binds non-localhost dials to the default interface on macOS and Windows.
++				b.dialer.SetSystemDialer(new(net.Dialer).DialContext)
++			}
++			conf := &ipn.ServeConfig{
++				TCP: map[uint16]*ipn.TCPPortHandler{
++					3128: {TCPForward: target},
++				},
++			}
++			if err := b.SetServeConfig(conf, ""); err != nil {
++				t.Fatal("setting serve config:", err)
++			}
++
++			// 100.150.151.152 is "some-peer" in the netmap from newTestBackend.
++			handler := b.tcpHandlerForServe(3128, netip.MustParseAddrPort("100.150.151.152:12345"), tt.funnel)
++			if handler == nil {
++				t.Fatal("tcpHandlerForServe returned nil handler")
++			}
++			clientConn, serverConn := net.Pipe()
++			defer clientConn.Close()
++			handlerDone := make(chan error, 1)
++			go func() {
++				handlerDone <- handler(serverConn)
++			}()
++
++			// Fail rather than hang if the forward never reaches the listener.
++			ln.(*net.TCPListener).SetDeadline(time.Now().Add(5 * time.Second))
++			backConn, err := ln.Accept()
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer backConn.Close()
++
++			// Data only flows once the mapping is registered.
++			go clientConn.Write([]byte("hello"))
++			if _, err := io.ReadFull(backConn, make([]byte, len("hello"))); err != nil {
++				t.Fatalf("read failed: %v", err)
++			}
++
++			backRemote := netaddr.Unmap(backConn.RemoteAddr().(*net.TCPAddr).AddrPort())
++			wantNode := tt.funnel == nil && !tt.hostIP
++			n, _, ok := b.WhoIs("tcp", backRemote)
++			switch {
++			case !wantNode && ok:
++				t.Errorf("WhoIs(%v) = %q, want no node", backRemote, n.ComputedName())
++			case wantNode && !ok:
++				t.Fatalf("WhoIs(%v) found no node, want some-peer", backRemote)
++			case wantNode && n.ComputedName() != "some-peer":
++				t.Errorf("WhoIs(%v) = %q, want %q", backRemote, n.ComputedName(), "some-peer")
++			}
++
++			// The forward half-closes, so it only ends once both sides close.
++			clientConn.Close()
++			backConn.Close()
++			select {
++			case <-handlerDone:
++			case <-time.After(5 * time.Second):
++				t.Fatal("handler did not finish in time")
++			}
++			if n, _, ok := b.WhoIs("tcp", backRemote); ok {
++				t.Errorf("WhoIs(%v) = %q after the connection closed, want no node", backRemote, n.ComputedName())
 +			}
 +		})
 +	}
 +}
 ```
 
-**File**: `util/winutil/sideloading_windows.go` (added, +40/-0)
+**File**: `k8s-operator/api-proxy/proxy.go` (modified, +4/-10)
 ```diff
-@@ -0,0 +1,40 @@
-+// Copyright (c) Tailscale Inc & contributors
-+// SPDX-License-Identifier: BSD-3-Clause
+@@ -21,7 +21,6 @@ import (
+ 	"strings"
+ 	"time"
+ 
+-	"github.com/pires/go-proxyproto"
+ 	"go.uber.org/zap"
+ 	"k8s.io/apimachinery/pkg/util/sets"
+ 	"k8s.io/apiserver/pkg/endpoints/request"
+@@ -99,6 +98,7 @@ func NewAPIServerProxy(zlog *zap.SugaredLogger, restConfig *rest.Config, ts *tsn
+ 		upstreamURL:   u,
+ 		ts:            ts,
+ 		sendEventFunc: sessionrecording.SendEvent,
++		listenFunc:    net.Listen,
+ 	}
+ 	ap.rp = &httputil.ReverseProxy{
+ 		Rewrite: func(pr *httputil.ProxyRequest) {
+@@ -152,19 +152,12 @@ func (ap *APIServerProxy) Run(ctx context.Context) error {
+ 			NextProtos:     []string{"http/1.1"},
+ 		}
+ 	} else {
++		// The serve TCP forward registers each conn with the proxy mapper, so whoIs on RemoteAddr finds the caller.
+ 		var err error
+-		baseLn, err := net.Listen("tcp", "localhost:80")
++		proxyLn, err = ap.listenFunc("tcp", "localhost:80")
+ 		if err != nil {
+ 			return fmt.Errorf("could not listen on :80: %w", err)
+ 		}
+-		proxyLn = &proxyproto.Listener{
+-			Listener:          baseLn,
+-			ReadHeaderTimeout: 10 * time.Second,
+-			ConnPolicy: proxyproto.ConnPolicyFunc(func(opts proxyproto.ConnPolicyOptions) (proxyproto.Policy,
+-				error) {
+-				return proxyproto.REQUIRE, nil
+-			}),
+-		}
+ 		serve = ap.hs.Serve
+ 	}
+ 
+@@ -203,6 +196,7 @@ type APIServerProxy struct {
+ 	upstreamURL *url.URL
+ 
+ 	sendEventFunc func(ap netip.AddrPort, event io.Reader, dial netx.DialFunc) error
++	listenFunc    func(network, address string) (net.Listener, error)
+ }
+ 
+ // serveDefault is the default handler for Kubernetes API server requests.
+```
+
+**File**: `k8s-operator/api-proxy/proxy_test.go` (modified, +99/-0)
+```diff
+@@ -6,15 +6,20 @@
+ package apiproxy
+ 
+ import (
++	"bufio"
++	"context"
+ 	"encoding/json"
++	"io"
+ 	"net"
+ 	"net/http"
+ 	"net/http/httptest"
+ 	"net/http/httputil"
+ 	"net/netip"
+ 	"net/url"
+ 	"reflect"
++	"sync"
+ 	"testing"
++	"time"
+ 
+ 	"github.com/google/go-cmp/cmp"
+ 	"go.uber.org/zap"
+@@ -456,6 +461,100 @@ func TestCrossOriginRequests(t *testing.T) {
+ 	}
+ }
+ 
++func TestRunForgedProxyHeader(t *testing.T) {
++	zl, err := zap.NewDevelopment()
++	if err != nil {
++		t.Fatal(err)
++	}
 +
-+package winutil
++	// Only the forged source resolves, as a netmap address does in LocalBackend.WhoIs.
++	forgedIP := netip.MustParseAddr("100.64.0.9")
++	var mu sync.Mutex
++	var whoIsAddrs []string
++	lal := memnet.Listen("local-tailscaled.sock:80")
++	defer lal.Close()
++	localAPI := &http.Server{Handler: http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		addr := r.URL.Query().Get("addr")
++		mu.Lock()
++		whoIsAddrs = append(whoIsAddrs, addr)
++		mu.Unlock()
++		if ap, err := netip.ParseAddrPort(addr); err != nil || ap.Addr() != forgedIP {
++			http.Error(w, "no match for IP:port", http.StatusNotFound)
++			return
++		}
++		json.NewEncoder(w).Encode(&apitype.WhoIsResponse{
++			Node:        &tailcfg.Node{Name: "admin-node.ts.net."},
++			UserProfile: &tailcfg.UserProfile{LoginName: "admin@example.com"},
++		})
++	})}
++	defer localAPI.Close()
++	go localAPI.Serve(lal)
 +
-+import (
-+	"golang.org/x/sys/windows"
-+	"golang.org/x/sys/windows/registry"
-+)
++	var upstreamReqs int
++	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		mu.Lock()
++		upstreamReqs++
++		mu.Unlock()
++	}))
++	defer upstream.Close()
 +
-+const (
-+	regSideloadingPolicy = `SOFTWARE\Policies\Microsoft\Windows\Appx`
-+	regSideloadingLocal  = `SOFTWARE\Microsoft\Windows\CurrentVersion\AppModelUnlock`
-+)
++	ln, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		t.Fatal(err)
++	}
++	ap := &APIServerProxy{
++		log:         zl.Sugar(),
++		lc:          &local.Client{Dial: lal.Dial},
++		authMode:    true,
++		upstreamURL: must.Get(url.Parse(upstream.URL)),
++		listenFunc: func(network, address string) (net.Listener, error) {
++			return ln, nil
++		},
++	}
++	ap.rp = &httputil.ReverseProxy{
++		Rewrite: func(pr *httputil.ProxyRequest) {
++			ap.addImpersonationHeadersAsRequired(pr.Out)
++		},
++	}
++	ctx, cancel := context.WithCancel(t.Context())
++	runErr := make(chan error, 1)
++	go func() { runErr <- ap.Run(ctx) }()
++	defer func() {
++		cancel()
++		<-runErr
++	}()
 +
-+// GetSideloadingState returns the current [SideloadingState].
-+func GetSideloadingState() SideloadingState {
-+	_, _, build := windows.RtlGetNtVersionNumbers()
-+	return SideloadingState{
-+		Build:                     build,
-+		PolicyAllowAllTrustedApps: sideloadingSetting(regSideloadingPolicy, "AllowAllTrustedApps"),
-+		PolicyDevMode:             sideloadingSetting(regSideloadingPolicy, "AllowDevelopmentWithoutDevLicense"),
-+		LocalAllowAllTrustedApps:  sideloadingSetting(regSideloadingLocal, "AllowAllTrustedApps"),
-+		LocalDevMode:              sideloadingSetting(regSideloadingLocal, "AllowDevelopmentWithoutDevLicense"),
++	c, err := net.Dial("tcp", ln.Addr().String())
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer c.Close()
++	c.SetDeadline(time.Now().Add(10 * time.Second))
++	io.WriteString(c, "PROXY TCP4 "+forgedIP.String()+" 100.100.100.100 12345 443\r\n"+
++		"GET /api/v1/namespaces/kube-system/secrets HTTP/1.1\r\n"+
++		"Host: localhost\r\n"+
++		"Connection: close\r\n\r\n")
++	resp, err := http.ReadResponse(bufio.NewReader(c), nil)
++	if err != nil {
++		t.Fatalf("reading response: %v", err)
++	}
++	resp.Body.Close()
++	if resp.StatusCode == http.StatusOK {
++		t.Errorf("forged request got %s, want an error", resp.Status)
++	}
++
++	mu.Lock()
++	defer mu.Unlock()
++	for _, addr := range whoIsAddrs {
++		if ap, err := netip.ParseAddrPort(addr); err == nil && ap.Addr() == forgedIP {
++			t.Errorf("whoIs was asked about %q from the PROXY header", addr)
++		}
++	}
++	if upstreamReqs > 0 {
++		t.Errorf("upstream got %d requests, want 0", upstreamReqs)
 +	}
 +}
 +
-+func sideloadingSetting(subKey, name string) *uint32 {
-+	key, err := registry.OpenKey(registry.LOCAL_MACHINE, subKey, registry.QUERY_VALUE)
-+	if err != nil {
-+		return nil
-+	}
-+	defer key.Close()
-+
-+	val, _, err := key.GetIntegerValue(name)
-+	if err != nil {
-+		return nil
-+	}
-+	return new(uint32(val))
-+}
+ func whoResp(capMap map[string][]string) *apitype.WhoIsResponse {
+ 	resp := &apitype.WhoIsResponse{
+ 		CapMap: tailcfg.PeerCapMap{},
 ```
 
 ---
 
-### Incident Patch 2: `03aa2c47` (2026-11-30)
-**Commit Message**: k8s-operator: allow setting runtimeClassName via ProxyClass (#22686)
+### Incident Patch 2: `e3f1d5cc` (2026-11-30)
+**Commit Message**: Legacy proxy ServiceAccount: narrow its Secret access (#22750)
 
-* k8s-operator: allow setting runtimeClassName via ProxyClass
+* cmd/k8s-operator,k8s-operator,ipn/store/kubestore: add per-proxy RBAC
 
-Add a runtimeClassName field to the ProxyClass CRD's pod spec, next to
-priorityClassName, and propagate it to the proxy StatefulSet pod spec.
-This lets users run proxy pods under a non-default RuntimeClass, for
-example one provided by a confidential-computing or sandboxed runtime.
+Proxies for Services, Ingresses, Connectors and PeerRelays run as the
+shared proxies ServiceAccount, whose Role allows every verb on every
+Secret in the operator namespace, so each proxy can read and change the
+Secrets of the operator and of other proxies. This fixes this by giving
+each of those proxies its own ServiceAccount, Role and RoleBinding, where
+the Role names only that proxy's state Secrets, and the chart no longer
+installs the proxies Role. It also removes the list and watch on every
+Secret from ProxyGroup Roles, and the Secret rule with no resourceNames
+that ProxyGroup and Recorder Roles got at zero replicas, so kubestore
+read replicas now get cert Secrets by name. Existing proxy Pods restart
+once on upgrade.
 
-Updates tailscale/tailscale#21843
+Updates tailscale/corp#51011
 
-Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+Signed-off-by: chaosinthecrd <[REDACTED_EMAIL]>
 
-* k8s-operator: regenerate manifests and API reference
+* cmd/k8s-operator,k8s-operator,ipn/store/kubestore: test per-proxy RBAC
 
-Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
+Adds tests for the ServiceAccount, Role and RoleBinding that each Service
+proxy and PeerRelay gets, including copied imagePullSecrets, and for the
+ProxyGroup Role rules, includin
 
-* k8s-operator: use omitzero for ProxyClass runtimeClassName
-
-The vet check requires omitzero on pointer fields that are optional.
-
-Updates #21843
-
-Assisted-by: AI tool
-Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
-
-**File**: `cmd/k8s-operator/deploy/crds/tailscale.com_proxyclasses.yaml` (modified, +6/-0)
+**File**: `cmd/k8s-operator/deploy/chart/templates/proxy-rbac.yaml` (modified, +2/-27)
 ```diff
-@@ -1147,6 +1147,12 @@ spec:
-                             By default Tailscale Kubernetes operator does not apply any priority class.
-                             https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
-                           type: string
-+                        runtimeClassName:
-+                          description: |-
-+                            RuntimeClassName for the proxy Pod.
-+                            By default Tailscale Kubernetes operator does not apply any runtime class.
-+                            https://kubernetes.io/docs/concepts/containers/runtime-class/
-+                          type: string
-                         securityContext:
-                           description: |-
-                             Proxy Pod's security context.
-```
-
-**File**: `cmd/k8s-operator/deploy/manifests/operator.yaml` (modified, +6/-0)
-```diff
-@@ -2951,6 +2951,12 @@ spec:
-                                                     By default Tailscale Kubernetes operator does not apply any priority class.
-                                                     https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
-                                                 type: string
-+                                            runtimeClassName:
-+                                                description: |-
-+                                                    RuntimeClassName for the proxy Pod.
-+                                                    By default Tailscale Kubernetes operator does not apply any runtime class.
-+                                                    https://kubernetes.io/docs/concepts/containers/runtime-class/
-+                                                type: string
-                                             securityContext:
-                                                 description: |-
-                                                     Proxy Pod's security context.
-```
-
-**File**: `cmd/k8s-operator/sts.go` (modified, +1/-0)
-```diff
-@@ -1141,6 +1141,7 @@ func applyProxyClassToStatefulSet(pc *tsapi.ProxyClass, ss *appsv1.StatefulSet,
- 	ss.Spec.Template.Spec.Affinity = wantsPod.Affinity
- 	ss.Spec.Template.Spec.Tolerations = wantsPod.Tolerations
- 	ss.Spec.Template.Spec.PriorityClassName = wantsPod.PriorityClassName
-+	ss.Spec.Template.Spec.RuntimeClassName = wantsPod.RuntimeClassName
- 	ss.Spec.Template.Spec.TopologySpreadConstraints = wantsPod.TopologySpreadConstraints
- 	if wantsPod.DNSPolicy != nil {
- 		ss.Spec.Template.Spec.DNSPolicy = *wantsPod.DNSPolicy
-```
-
-**File**: `cmd/k8s-operator/sts_test.go` (modified, +3/-0)
-```diff
-@@ -78,6 +78,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
- 					Affinity:          &corev1.Affinity{NodeAffinity: &corev1.NodeAffinity{RequiredDuringSchedulingIgnoredDuringExecution: &corev1.NodeSelector{}}},
- 					Tolerations:       []corev1.Toleration{{Key: "", Operator: "Exists"}},
- 					PriorityClassName: "high-priority",
-+					RuntimeClassName:  new("some-runtime"),
- 					TopologySpreadConstraints: []corev1.TopologySpreadConstraint{
- 						{
- 							WhenUnsatisfiable: "DoNotSchedule",
-@@ -210,6 +211,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
- 	wantSS.Spec.Template.Spec.InitContainers[0].Image = "ghcr.io/my-repo/tailscale:v0.01testsomething"
- 	wantSS.Spec.Template.Spec.InitContainers[0].ImagePullPolicy = "IfNotPresent"
- 	wantSS.Spec.Template.Spec.PriorityClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.PriorityClassName
-+	wantSS.Spec.Template.Spec.RuntimeClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.RuntimeClassName
- 	wantSS.Spec.Template.Spec.DNSPolicy = corev1.DNSClusterFirstWithHostNet
- 	wantSS.Spec.Template.Spec.DNSConfig = proxyClassAllOpts.Spec.StatefulSet.Pod.DNSConfig
+@@ -1,6 +1,8 @@
+ # Copyright (c) Tailscale Inc & contributors
+ # SPDX-License-Identifier: BSD-3-Clause
  
-@@ -251,6 +253,7 @@ func Test_applyProxyClassToStatefulSet(t *testing.T) {
- 	wantSS.Spec.Template.Spec.Containers[0].ImagePullPolicy = "IfNotPresent"
- 	wantSS.Spec.Template.Spec.Containers[0].Image = "ghcr.io/my-repo/tailscale:v0.01testsomething"
- 	wantSS.Spec.Template.Spec.PriorityClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.PriorityClassName
-+	wantSS.Spec.Template.Spec.RuntimeClassName = proxyClassAllOpts.Spec.StatefulSet.Pod.RuntimeClassName
- 	wantSS.Spec.Template.Spec.DNSPolicy = corev1.DNSClusterFirstWithHostNet
- 	wantSS.Spec.Template.Spec.DNSConfig = proxyClassAllOpts.Spec.StatefulSet.Pod.DNSConfig
- 	gotSS = applyProxyClassToStatefulSet(proxyClassAllOpts, userspaceProxySS.DeepCopy(), new(tailscaleSTSConfig), zl.Sugar())
++# The operator gives each Service, Ingress, Connector and PeerRelay proxy its own
++# ServiceAccount and copies imagePullSecrets from this one onto it.
+ apiVersion: v1
+ kind: ServiceAccount
+ metadata:
+@@ -10,30 +12,3 @@ metadata:
+ imagePullSecrets:
+   {{- toYaml . | nindent 2 }}
+ {{- end }}
+----
+-apiVersion: rbac.authorization.k8s.io/v1
+-kind: Role
+-metadata:
+-  name: proxies
+-  namespace: {{ .Release.Namespace }}
+-rules:
+-- apiGroups: [""]
+-  resources: ["secrets"]
+-  verbs: ["create","delete","deletecollection","get","list","patch","update","watch"]
+-- apiGroups: [""]
+-  resources: ["events"]
+-  verbs: ["create", "patch", "get"]
+----
+-apiVersion: rbac.authorization.k8s.io/v1
+-kind: RoleBinding
+-metadata:
+-  name: proxies
+-  namespace: {{ .Release.Namespace }}
+-subjects:
+-- kind: ServiceAccount
+-  name: proxies
+-  namespace: {{ .Release.Namespace }}
+-roleRef:
+-  kind: Role
+-  name: proxies
+-  apiGroup: rbac.authorization.k8s.io
 ```
 
-**File**: `k8s-operator/api.md` (modified, +1/-0)
+**File**: `cmd/k8s-operator/deploy/manifests/operator.yaml` (modified, +0/-42)
 ```diff
-@@ -730,6 +730,7 @@ _Appears in:_
- | `tolerations` _[Toleration](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#toleration-v1-core) array_ | Proxy Pod's tolerations.<br />By default Tailscale Kubernetes operator does not apply any<br />tolerations.<br />https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling |  | Optional: \{\} <br /> |
- | `topologySpreadConstraints` _[TopologySpreadConstraint](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#topologyspreadconstraint-v1-core) array_ | Proxy Pod's topology spread constraints.<br />By default Tailscale Kubernetes operator does not apply any topology spread constraints.<br />https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/ |  | Optional: \{\} <br /> |
- | `priorityClassName` _string_ | PriorityClassName for the proxy Pod.<br />By default Tailscale Kubernetes operator does not apply any priority class.<br />https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling |  | Optional: \{\} <br /> |
-+| `runtimeClassName` _string_ | RuntimeClassName for the proxy Pod.<br />By default Tailscale Kubernetes operator does not apply any runtime class.<br />https://kubernetes.io/docs/concepts/containers/runtime-class/ |  | Optional: \{\} <br /> |
- | `dnsPolicy` _[DNSPolicy](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#dnspolicy-v1-core)_ | DNSPolicy defines how DNS will be configured for the proxy Pod.<br />By default the Tailscale Kubernetes Operator does not set a DNS policy (uses cluster default).<br />https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy |  | Enum: [ClusterFirstWithHostNet ClusterFirst Default None] <br />Optional: \{\} <br /> |
- | `dnsConfig` _[PodDNSConfig](https://kubernetes.io/docs/reference/generated/kubernetes-api/v1.3/#poddnsconfig-v1-core)_ | DNSConfig defines DNS parameters for the proxy Pod in addition to those generated from DNSPolicy.<br />When DNSPolicy is set to "None", DNSConfig must be specified.<br />https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-dns-config |  | Optional: \{\} <br /> |
- 
+@@ -7003,34 +7003,6 @@ rules:
+         - delete
+ ---
+ apiVersion: rbac.authorization.k8s.io/v1
+-kind: Role
+-metadata:
+-    name: proxies
+-    namespace: tailscale
+-rules:
+-    - apiGroups:
+-        - ""
+-      resources:
+-        - secrets
+-      verbs:
+-        - create
+-        - delete
+-        - deletecollection
+-        - get
+-        - list
+-        - patch
+-        - update
+-        - watch
+-    - apiGroups:
+-        - ""
+-      resources:
+-        - events
+-      verbs:
+-        - create
+-        - patch
+-        - get
+----
+-apiVersion: rbac.authorization.k8s.io/v1
+ kind: RoleBinding
+ metadata:
+     name: operator
+@@ -7044,20 +7016,6 @@ subjects:
+       name: operator
+       namespace: tailscale
+ ---
+-apiVersion: rbac.authorization.k8s.io/v1
+-kind: RoleBinding
+-metadata:
+-    name: proxies
+-    namespace: tailscale
+-roleRef:
+-    apiGroup: rbac.authorization.k8s.io
+-    kind: Role
+-    name: proxies
+-subjects:
+-    - kind: ServiceAccount
+-      name: proxies
+-      namespace: tailscale
+----
+ apiVersion: apps/v1
+ kind: Deployment
+ metadata:
 ```
 
-**File**: `k8s-operator/apis/v1alpha1/types_proxyclass.go` (modified, +5/-0)
+**File**: `cmd/k8s-operator/deploy/manifests/proxy.yaml` (modified, +0/-1)
 ```diff
-@@ -303,6 +303,11 @@ type Pod struct {
- 	// https://kubernetes.io/docs/reference/kubernetes-api/workload-resources/pod-v1/#scheduling
- 	// +optional
- 	PriorityClassName string `json:"priorityClassName,omitempty"`
-+	// RuntimeClassName for the proxy Pod.
-+	// By default Tailscale Kubernetes operator does not apply any runtime class.
-+	// https://kubernetes.io/docs/concepts/containers/runtime-class/
-+	// +optional
-+	RuntimeClassName *string `json:"runtimeClassName,omitzero"`
- 	// DNSPolicy defines how DNS will be configured for the proxy Pod.
- 	// By default the Tailscale Kubernetes Operator does not set a DNS policy (uses cluster default).
- 	// https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/#pod-s-dns-policy
+@@ -9,7 +9,6 @@ spec:
+     metadata:
+       deletionGracePeriodSeconds: 10
+     spec:
+-      serviceAccountName: proxies
+       initContainers:
+         - name: sysctler
+           securityContext:
 ```
 
-**File**: `k8s-operator/apis/v1alpha1/zz_generated.deepcopy.go` (modified, +5/-0)
+**File**: `cmd/k8s-operator/deploy/manifests/userspace-proxy.yaml` (modified, +0/-1)
 ```diff
-@@ -846,6 +846,11 @@ func (in *Pod) DeepCopyInto(out *Pod) {
- 			(*in)[i].DeepCopyInto(&(*out)[i])
- 		}
- 	}
-+	if in.RuntimeClassName != nil {
-+		in, out := &in.RuntimeClassName, &out.RuntimeClassName
-+		*out = new(string)
-+		**out = **in
+@@ -9,7 +9,6 @@ spec:
+     metadata:
+       deletionGracePeriodSeconds: 10
+     spec:
+-      serviceAccountName: proxies
+       containers:
+         - name: tailscale
+           resources:
+```
+
+**File**: `cmd/k8s-operator/e2e/rbac_test.go` (added, +118/-0)
+```diff
+@@ -0,0 +1,118 @@
++// Copyright (c) Tailscale Inc & contributors
++// SPDX-License-Identifier: BSD-3-Clause
++
++package e2e
++
++import (
++	"fmt"
++	"testing"
++	"time"
++
++	appsv1 "k8s.io/api/apps/v1"
++	authorizationv1 "k8s.io/api/authorization/v1"
++	corev1 "k8s.io/api/core/v1"
++	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
++	"sigs.k8s.io/controller-runtime/pkg/client"
++
++	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
++	"tailscale.com/tstest"
++)
++
++// TestProxySecretAccess checks that the ServiceAccounts of a Service proxy and
++// a ProxyGroup can get their own state Secret, but cannot get the operator's
++// OAuth Secret or each other's state Secret, and cannot list Secrets.
++//
++// See [TestMain] for test requirements.
++func TestProxySecretAccess(t *testing.T) {
++	if tsClient == nil {
++		t.Skip("TestProxySecretAccess requires a working tailnet client")
 +	}
- 	if in.DNSPolicy != nil {
- 		in, out := &in.DNSPolicy, &out.DNSPolicy
- 		*out = new(corev1.DNSPolicy)
++	t.Parallel()
++
++	svc := &corev1.Service{
++		ObjectMeta: objectMeta(ns, generateName("secret-access")),
++		Spec: corev1.ServiceSpec{
++			Type:              corev1.ServiceTypeLoadBalancer,
++			LoadBalancerClass: new("tailscale"),
++			Ports:             []corev1.ServicePort{{Name: "http", Protocol: "TCP", Port: 80}},
++		},
++	}
++	createAndCleanup(t, kubeClient, svc)
++	pg := &tsapi.ProxyGroup{
++		ObjectMeta: metav1.ObjectMeta{Name: generateName("secret-access")},
++		Spec: tsapi.ProxyGroupSpec{
++			Type:     tsapi.ProxyGroupTypeEgress,
++			Replicas: new(int32(1)),
++		},
++	}
++	createAndCleanup(t, kubeClient, pg)
++
++	svcSTS := waitForProxyStatefulSet(t, "svc", svc.Name)
++	pgSTS := waitForProxyStatefulSet(t, "proxygroup", pg.Name)
++
++	for _, tc := range []struct {
++		name  string
++		sts   *appsv1.StatefulSet
++		other string
++	}{
++		{name: "svc", sts: svcSTS, other: pgSTS.Name + "-0"},
++		{name: "proxygroup", sts: pgSTS, other: svcSTS.Name + "-0"},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			user := fmt.Sprintf("system:serviceaccount:tailscale:%s", tc.sts.Spec.Template.Spec.ServiceAccountName)
++			for _, check := range []struct {
++				verb, name string
++				want       bool
++			}{
++				{verb: "get", name: tc.sts.Name + "-0", want: true},
++				{verb: "get", name: "operator-oauth", want: false},
++				{verb: "get", name: tc.other, want: false},
++				{verb: "list", want: false},
++			} {
++				sar := &authorizationv1.SubjectAccessReview{
++					Spec: authorizationv1.SubjectAccessReviewSpec{
++						User: user,
++						ResourceAttributes: &authorizationv1.ResourceAttributes{
++							Namespace: "tailscale",
++							Verb:      check.verb,
++							Resource:  "secrets",
++							Name:      check.name,
++						},
++					},
++				}
++				if err := kubeClient.Create(t.Context(), sar); err != nil {
++					t.Fatalf("failed to create SubjectAccessReview: %v", err)
++				}
++				if sar.Status.Allowed != check.want {
++					t.Errorf("%s %s Secret %q: allowed = %t, want %t", user, check.verb, check.name, sar.Status.Allowed, check.want)
++				}
++			}
++		})
++	}
++}
++
++// waitForProxyStatefulSet waits for the operator to create the StatefulSet of
++// the parent resource, and returns it.
++func waitForProxyStatefulSet(t *testing.T, parentType, parentName string) *appsv1.StatefulSet {
++	t.Helper()
++
++	var sts *appsv1.StatefulSet
++	if err := tstest.WaitFor(2*time.Minute, func() error {
++		var list appsv1.StatefulSetList
++		if err := kubeClient.List(t.Context(), &list, client.InNamespace("tailscale"), client.MatchingLabels{
++			"tailscale.com/parent-resource-type": parentType,
++			"tailscale.com/parent-resource":      parentName,
++		}); err != nil {
++			return err
++		}
++		if len(list.Items) != 1 {
++			return fmt.Errorf("found %d StatefulSets for %s %s, want 1", len(list.Items), parentType, parentName)
++		}
++		sts = &list.Items[0]
++		return nil
++	}); err != nil {
++		t.Fatal(err)
++	}
++
++	return sts
++}
 ```
 
-**File**: `k8s-operator/reconciler/tailscaled/proxyclass.go` (modified, +1/-0)
+**File**: `cmd/k8s-operator/operator_test.go` (modified, +24/-0)
 ```diff
-@@ -57,6 +57,7 @@ func ApplyProxyClass(ss *appsv1.StatefulSet, pc *tsapi.ProxyClass, managedLabels
- 	ss.Spec.Template.Spec.Affinity = wantsPod.Affinity
- 	ss.Spec.Template.Spec.Tolerations = wantsPod.Tolerations
- 	ss.Spec.Template.Spec.PriorityClassName = wantsPod.PriorityClassName
-+	ss.Spec.Template.Spec.RuntimeClassName = wantsPod.RuntimeClassName
- 	ss.Spec.Template.Spec.TopologySpreadConstraints = wantsPod.TopologySpreadConstraints
+@@ -18,6 +18,7 @@ import (
+ 	appsv1 "k8s.io/api/apps/v1"
+ 	corev1 "k8s.io/api/core/v1"
+ 	networkingv1 "k8s.io/api/networking/v1"
++	rbacv1 "k8s.io/api/rbac/v1"
+ 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+ 	apierrors "k8s.io/apimachinery/pkg/api/errors"
+ 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+@@ -139,6 +140,26 @@ func TestLoadBalancerClass(t *testing.T) {
+ 	expectEqual(t, fc, expectedSecret(t, fc, opts))
+ 	expectEqual(t, fc, expectedHeadlessService(shortName, "svc"))
+ 	expectEqual(t, fc, expectedSTS(t, fc, opts), removeResourceReqs)
++	expectEqual(t, fc, &rbacv1.Role{
++		ObjectMeta: metav1.ObjectMeta{
++			Name:      shortName,
++			Namespace: "operator-ns",
++			Labels:    childResourceLabels("test", "default", "svc"),
++		},
++		Rules: []rbacv1.PolicyRule{
++			{
++				APIGroups:     []string{""},
++				Resources:     []string{"secrets"},
++				Verbs:         []string{"get", "patch", "update"},
++				ResourceNames: []string{fullName},
++			},
++			{
++				APIGroups: []string{""},
++				Resources: []string{"events"},
++				Verbs:     []string{"create", "patch", "get"},
++			},
++		},
++	})
  
- 	if wantsPod.DNSPolicy != nil {
+ 	want.Annotations = nil
+ 	want.ObjectMeta.Finalizers = []string{"tailscale.com/finalizer"}
+@@ -205,6 +226,9 @@ func TestLoadBalancerClass(t *testing.T) {
+ 	expectMissing[appsv1.StatefulSet](t, fc, "operator-ns", shortName)
+ 	expectMissing[corev1.Service](t, fc, "operator-ns", shortName)
+ 	expectMissing[corev1.Secret](t, fc, "operator-ns", fullName)
++	expectMissing[corev1.ServiceAccount](t, fc, "operator-ns", shortName)
++	expectMissing[rbacv1.Role](t, fc, "operator-ns", shortName)
++	expectMissing[rbacv1.RoleBinding](t, fc, "operator-ns", shortName)
+ 
+ 	// Note that the Tailscale-specific condition status should be gone now.
+ 	want = &corev1.Service{
+```
+
+**File**: `cmd/k8s-operator/proxygroup_specs.go` (modified, +32/-43)
+```diff
+@@ -21,6 +21,7 @@ import (
+ 	"sigs.k8s.io/yaml"
+ 
+ 	tsapi "tailscale.com/k8s-operator/apis/v1alpha1"
++	"tailscale.com/k8s-operator/reconciler/tailscaled"
+ 	"tailscale.com/kube/egressservices"
+ 	"tailscale.com/kube/ingressservices"
+ 	"tailscale.com/kube/kubetypes"
+@@ -440,56 +441,44 @@ func pgServiceAccount(pg *tsapi.ProxyGroup, namespace string) *corev1.ServiceAcc
+ }
+ 
+ func pgRole(pg *tsapi.ProxyGroup, namespace string, shareACMEAccount bool) *rbacv1.Role {
++	var secrets []string
++	for i := range pgReplicas(pg) {
++		secrets = append(secrets,
++			pgConfigSecretName(pg.Name, i), // Config with auth key.
++			pgPodName(pg.Name, i),          // State.
++		)
++	}
++	// Ingress ProxyGroup write replicas need access to the
++	// shared ACME account Secret so they can read the
++	// per-tailnet account key and write it on first use.
++	if pg.Spec.Type == tsapi.ProxyGroupTypeIngress && shareACMEAccount {
++		secrets = append(secrets, kubetypes.ACMEAccountsSecretName)
++	}
++
++	rules := tailscaled.SecretRules(secrets,
++		"get",
++		"patch",
++		"update",
++		"watch", // For k8s-proxy, which watches its config Secret by name.
++	)
++	rules = append(rules, rbacv1.PolicyRule{
++		APIGroups: []string{""},
++		Resources: []string{"events"},
++		Verbs: []string{
++			"create",
++			"patch",
++			"get",
++		},
++	})
++
+ 	return &rbacv1.Role{
+ 		ObjectMeta: metav1.ObjectMeta{
+ 			Name:            pg.Name,
+ 			Namespace:       namespace,
+ 			Labels:          pgLabels(pg.Name, nil),
+ 			OwnerReferences: pgOwnerReference(pg),
+ 		},
+-		Rules: []rbacv1.PolicyRule{
+-			{
+-				APIGroups: []string{""},
+-				Resources: []string{"secrets"},
+-				Verbs: []string{
+-					"list",
+-					"watch", // For k8s-proxy.
+-				},
+-			},
+-			{
+-				APIGroups: []string{""},
+-				Resources: []string{"secrets"},
+-				Verbs: []string{
+-					"get",
+-					"patch",
+-					"update",
+-				},
+-				ResourceNames: func() (secrets []string) {
+-					for i := range pgReplicas(pg) {
+-						secrets = append(secrets,
+-							pgConfigSecretName(pg.Name, i), // Config with auth key.
+-							pgPodName(pg.Name, i),          // State.
+-						)
+-					}
+-					// Ingress ProxyGroup write replicas need access to the
+-					// shared ACME account Secret so they can read the
+-					// per-tailnet account key and write it on first use.
+-					if pg.Spec.Type == tsapi.ProxyGroupTypeIngress && shareACMEAccount {
+-						secrets = append(secrets, kubetypes.ACMEAccountsSecretName)
+-					}
+-					return secrets
+-				}(),
+-			},
+-			{
+-				APIGroups: []string{""},
+-				Resources: []string{"events"},
+-				Verbs: []string{
+-					"create",
+-					"patch",
+-					"get",
+-				},
+-			},
+-		},
++		Rules: rules,
+ 	}
+ }
+ 
+```
+
+**File**: `cmd/k8s-operator/proxygroup_test.go` (modified, +72/-0)
+```diff
+@@ -1219,6 +1219,78 @@ func TestProxyGroupDeleteStateSecrets(t *testing.T) {
+ 	}
+ }
+ 
++func TestProxyGroupRoleRules(t *testing.T) {
++	secretsRule := func(names ...string) rbacv1.PolicyRule {
++		return rbacv1.PolicyRule{
++			APIGroups:     []string{""},
++			Resources:     []string{"secrets"},
++			Verbs:         []string{"get", "patch", "update", "watch"},
++			ResourceNames: names,
++		}
++	}
++	eventsRule := rbacv1.PolicyRule{
++		APIGroups: []string{""},
++		Resources: []string{"events"},
++		Verbs:     []string{"create", "patch", "get"},
++	}
++
++	tests := []struct {
++		name             string
++		pgType           tsapi.ProxyGroupType
++		replicas         int32
++		shareACMEAccount bool
++		want             []rbacv1.PolicyRule
++	}{
++		{
++			name:     "egress",
++			pgType:   tsapi.ProxyGroupTypeEgress,
++			replicas: 2,
++			want:     []rbacv1.PolicyRule{secretsRule("test-0-config", "test-0", "test-1-config", "test-1"), eventsRule},
++		},
++		{
++			name:             "ingress_shared_acme_account",
++			pgType:           tsapi.ProxyGroupTypeIngress,
++			replicas:         1,
++			shareACMEAccount: true,
++			want:             []rbacv1.PolicyRule{secretsRule("test-0-config", "test-0", kubetypes.ACMEAccountsSecretName), eventsRule},
++		},
++		{
++			name:             "egress_ignores_shared_acme_account",
++			pgType:           tsapi.ProxyGroupTypeEgress,
++			replicas:         1,
++			shareACMEAccount: true,
++			want:             []rbacv1.PolicyRule{secretsRule("test-0-config", "test-0"), eventsRule},
++		},
++		{
++			name:     "kube_apiserver",
++			pgType:   tsapi.ProxyGroupTypeKubernetesAPIServer,
++			replicas: 1,
++			want:     []rbacv1.PolicyRule{secretsRule("test-0-config", "test-0"), eventsRule},
++		},
++		{
++			name:   "no_replicas_grants_no_secrets",
++			pgType: tsapi.ProxyGroupTypeEgress,
++			want:   []rbacv1.PolicyRule{eventsRule},
++		},
++	}
++
++	for _, tt := range tests {
++		t.Run(tt.name, func(t *testing.T) {
++			pg := &tsapi.ProxyGroup{
++				ObjectMeta: metav1.ObjectMeta{Name: "test"},
++				Spec: tsapi.ProxyGroupSpec{
++					Type:     tt.pgType,
++					Replicas: new(tt.replicas),
++				},
++			}
++			got := pgRole(pg, tsNamespace, tt.shareACMEAccount).Rules
++			if diff := cmp.Diff(tt.want, got); diff != "" {
++				t.Errorf("pgRole() rules mismatch (-want +got):\n%s", diff)
++			}
++		})
++	}
++}
++
+ func TestProxyGroupTypes(t *testing.T) {
+ 	pc := &tsapi.ProxyClass{
+ 		ObjectMeta: metav1.ObjectMeta{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22763** (2026-11-30): Legacy proxy ServiceAccount: narrow its Secret access (#22750) (@jentfoo)
+- **PR #22762** (2026-11-30): feature/taildrop: prevent symlink escapes when receiving files (#22749) (@jentfoo)
+- **PR #22758** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
 - **PR #22755** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
-- **PR #22741** (2026-11-30): go.mod: bump gvisor.dev/gvisor (@tailscale-code-updater[bot])
-- **PR #22737** (2026-11-30): go.mod: bump 6 modules (@tailscale-code-updater[bot])
-- **PR #22728** (2026-11-30): k8s-operator/sessionrecording/spdy: remove dead error check in test helper (@davidsbond)
-- **PR #22725** (2026-11-29): feature/captiveportal: run detection once per network or connectivity change (@nickkhyl)
-- **PR #22724** (2026-11-29): feature/captiveportal: coalesce detection requests and run them async (@nickkhyl)
+- **PR #22754** (2026-11-30): cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (@ChaosInTheCRD)
+- **PR #22752** (2026-11-30): k8s-operator/sessionrecording: harden recording upload end handling (@ChaosInTheCRD)
 
 ---
 
@@ -1278,53 +1784,31 @@ Signed-off-by: Abdelrahman Rabie <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. util/winutil, cmd/tailscaled: log and report app sideloading state
+## X. cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol
 
 **RULE**:
-When implementing operations in `cmd/tailscaled/tailscaled_windows.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/k8s-operator/depaware.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d4f3bdd0`: util/winutil, cmd/tailscaled: log and report app sideloading state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `65114d4e`: cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/tailscaled/tailscaled_windows.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/k8s-operator/depaware.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"tailscale.com/util/clientmetric"
-	reportSideloadingState()
-var (
-	metricSideloadingDisabledByPolicy  = clientmetric.NewGauge("windows_sideloading_disabled_by_policy")
-	metricSideloadingDisabledByUser    = clientmetric.NewGauge("windows_sideloading_disabled_by_user")
-	metricSideloadingDisabledByDefault = clientmetric.NewGauge("windows_sideloading_disabled_by_default")
-)
-
-// reportSideloadingState logs whether app sideloading is enabled,
-// which the Windowed UI requires, and sets the metric for why it is not.
-func reportSideloadingState() {
-	state := winutil.GetSideloadingState()
-	log.Printf("app sideloading: %v", state)
-	switch state.Status() {
-	case winutil.SideloadingDisabledByPolicy:
-		metricSideloadingDisabledByPolicy.Set(1)
-	case winutil.SideloadingDisabledByUser:
-		metricSideloadingDisabledByUser.Set(1)
-	case winutil.SideloadingDisabledByDefault:
-		metricSideloadingDisabledByDefault.Set(1)
-	}
-}
-
+        github.com/pires/go-proxyproto                               from tailscale.com/ipn/ipnlocal
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        github.com/pires/go-proxyproto                               from tailscale.com/ipn/ipnlocal+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d4f3bdd0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `65114d4e` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

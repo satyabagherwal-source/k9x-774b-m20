@@ -14856,3 +14856,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-01T00:25:12.348Z |
 | `learn-github-meta-folly` | `https://github.com/facebook/folly` | `681c93b4` | Multi-dimensional audit evidence | 2026-12-01T00:25:15.824Z |
 | `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `bc259b89` | Multi-dimensional audit evidence | 2026-12-01T00:25:26.117Z |
+| `learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf` | `https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF` | `hf-liquida` | Multi-dimensional audit evidence | 2026-12-01T00:34:29.761Z |
+| `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `58c01ab9` | Multi-dimensional audit evidence | 2026-12-01T00:34:31.631Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `65114d4e` | Multi-dimensional audit evidence | 2026-12-01T00:34:41.142Z |

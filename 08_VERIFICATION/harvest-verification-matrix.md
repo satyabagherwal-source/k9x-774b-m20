@@ -14823,3 +14823,6 @@
 | `CYCLE-20261201-GPLJ` | `2026-12-01T00:25:12.343Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`7b6a8791...`) |
 | `CYCLE-20261201-GSA3` | `2026-12-01T00:25:15.819Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11471` | Yes (`9eee8bb0...`) |
 | `CYCLE-20261201-H080` | `2026-12-01T00:25:26.112Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11472` | Yes (`30101402...`) |
+| `CYCLE-20261201-SNP8` | `2026-12-01T00:34:29.756Z` | `LiquidAI/LFM2.5-24B-A2B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-liquidai-lfm2.5-24b-a2b-gguf-learnings.md` | Yes (`187362a7...`) |
+| `CYCLE-20261201-SP56` | `2026-12-01T00:34:31.626Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11473` | Yes (`c65b7700...`) |
+| `CYCLE-20261201-SWHE` | `2026-12-01T00:34:41.138Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11474` | Yes (`b400cce3...`) |

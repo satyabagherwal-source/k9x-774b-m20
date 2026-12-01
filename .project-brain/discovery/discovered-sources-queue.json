@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T00:25:32.761Z",
+  "updated_at": "2026-12-01T00:34:44.932Z",
   "stats": {
-    "total_discovered": 11966,
-    "approved_pending_harvest": 11364,
+    "total_discovered": 11968,
+    "approved_pending_harvest": 11366,
     "harvested_count": 0,
     "rejected_count": 602,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11388,
+      "COMMUNITY_AND_EXPERT": 11390,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -259067,6 +259067,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/seaql-sea-orm-learnings.md",
         "fileName": "seaql-sea-orm-learnings.md"
+      }
+    },
+    "SRC-33A87CBE62DA": {
+      "id": "SRC-33A87CBE62DA",
+      "url": "https://github.com/google/tcmalloc/pull/1980/checks?check_run_id=142009934321",
+      "title": "https://github.com/google/tcmalloc/pull/1980/checks?check_run_id=142009934321",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T00:34:44.850Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-BE405C919B9F": {
+      "id": "SRC-BE405C919B9F",
+      "url": "https://github.com/google/tcmalloc/pull/1973/checks?check_run_id=140977074394",
+      "title": "https://github.com/google/tcmalloc/pull/1973/checks?check_run_id=140977074394",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T00:34:44.932Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
+        "fileName": "google-tcmalloc-learnings.md"
       }
     }
   }

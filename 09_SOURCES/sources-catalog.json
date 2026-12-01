@@ -1525,8 +1525,8 @@
     "sourceUrl": "https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF",
     "sourceVersion": "hf-liquidai-lfm2.5-24b-a2b-gguf",
     "license": "Open-Source",
-    "contentHash": "bdffe863124d299b587dbd5bddf5568a427e997c2dec04fc56182141f7a166f6",
-    "lastHarvestedAt": "2026-11-27T08:14:31.830Z",
+    "contentHash": "187362a7c81dab04e1ec9885114c592ee6315c894906dd1ec7491e2a33543e63",
+    "lastHarvestedAt": "2026-12-01T00:34:29.761Z",
     "learningId": "learn-huggingface-liquidai-lfm2-5-24b-a2b-gguf"
   },
   "amplifthq-openmeld": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "d4f3bdd0",
+    "sourceVersion": "65114d4e",
     "license": "BSD-3-Clause",
-    "contentHash": "fc945fcbe02f4af52f1d41827cd42b22f92f8c07c6efeacb97dfdc9fa033d7b9",
-    "lastHarvestedAt": "2026-11-30T20:03:53.388Z",
+    "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
+    "lastHarvestedAt": "2026-12-01T00:34:41.142Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -7683,10 +7683,10 @@
     "repository": "google/tcmalloc",
     "platform": "github",
     "sourceUrl": "https://github.com/google/tcmalloc",
-    "sourceVersion": "4d6f18eb",
+    "sourceVersion": "58c01ab9",
     "license": "Apache-2.0",
-    "contentHash": "8322c8d3d6d2d7c8c245334a40300495c5e77a76e3c581d1d4d82302a4eb6dac",
-    "lastHarvestedAt": "2026-11-26T10:50:32.298Z",
+    "contentHash": "c65b7700ed11502002554e8322418275d877b557eac76358e04101a7bed681e5",
+    "lastHarvestedAt": "2026-12-01T00:34:31.631Z",
     "learningId": "learn-github-google-tcmalloc"
   },
   "russhwolf-multiplatform-settings": {
