@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T12:24:11.714Z",
+  "updated_at": "2026-12-01T12:34:05.060Z",
   "stats": {
-    "total_discovered": 12326,
-    "approved_pending_harvest": 11696,
+    "total_discovered": 12328,
+    "approved_pending_harvest": 11698,
     "harvested_count": 0,
     "rejected_count": 630,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11730,
+      "COMMUNITY_AND_EXPERT": 11732,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -266792,6 +266792,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/weaviate-weaviate-learnings.md",
         "fileName": "weaviate-weaviate-learnings.md"
+      }
+    },
+    "SRC-B8A03DE78907": {
+      "id": "SRC-B8A03DE78907",
+      "url": "https://mattermost.com/pl/configure-site-url",
+      "title": "https://mattermost.com/pl/configure-site-url",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T12:34:04.948Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
+        "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-8F424CA439DF": {
+      "id": "SRC-8F424CA439DF",
+      "url": "https://chat.example.com/admin_console/environment/web_server",
+      "title": "https://chat.example.com/admin_console/environment/web_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T12:34:05.060Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
+        "fileName": "mattermost-mattermost-learnings.md"
       }
     }
   }

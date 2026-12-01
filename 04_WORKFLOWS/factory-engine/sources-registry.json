@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T12:24:09.078Z",
-    "lastVerified": "2026-12-01T12:24:09.078Z",
+    "lastChecked": "2026-12-01T12:33:30.384Z",
+    "lastVerified": "2026-12-01T12:33:30.384Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -269,9 +269,9 @@
   "nucleoidai-nucleoid": {
     "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "lastChecked": "2026-12-01T11:54:16.367Z",
+    "lastChecked": "2026-12-01T12:33:28.578Z",
     "revisionIdentifier": "fbdfcd00",
-    "lastVerified": "2026-12-01T11:54:16.367Z"
+    "lastVerified": "2026-12-01T12:33:28.578Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -776,5 +776,67 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ducaale-xh": {
+    "name": "xh",
+    "officialUrl": "https://github.com/ducaale/xh",
+    "lastChecked": "2026-12-01T12:33:13.398Z",
+    "revisionIdentifier": "8b21cc07",
+    "lastVerified": "2026-12-01T12:33:13.398Z"
+  },
+  "hf-stabilityai-stable-diffusion-xl-base-1.0": {
+    "name": "stabilityai/stable-diffusion-xl-base-1.0",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T12:33:16.221Z",
+    "lastVerified": "2026-12-01T12:33:16.221Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "f03a1f25b91371b28f36d1a740a8edf876eada88078f50929296fb9f6ff2b095",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mattermost-mattermost": {
+    "name": "mattermost/mattermost",
+    "officialUrl": "https://github.com/mattermost/mattermost",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-01T12:33:25.362Z",
+    "lastVerified": "2026-12-01T12:33:25.362Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "ba9d565bd0d023839ad4a4ec34cf9a735c19dbcc2400e620fb558091233cc32d",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kong-kubernetes-ingress-controller": {
+    "name": "kubernetes-ingress-controller",
+    "officialUrl": "https://github.com/Kong/kubernetes-ingress-controller",
+    "lastChecked": "2026-12-01T12:33:20.991Z",
+    "revisionIdentifier": "41e944f8",
+    "lastVerified": "2026-12-01T12:33:20.991Z"
+  },
+  "rustls-rustls": {
+    "name": "rustls",
+    "officialUrl": "https://github.com/rustls/rustls",
+    "lastChecked": "2026-12-01T12:33:23.606Z",
+    "revisionIdentifier": "aee794ba",
+    "lastVerified": "2026-12-01T12:33:23.606Z"
+  },
+  "influxdata-influxdb": {
+    "name": "influxdb",
+    "officialUrl": "https://github.com/influxdata/influxdb",
+    "lastChecked": "2026-12-01T12:33:25.992Z",
+    "revisionIdentifier": "185688a5",
+    "lastVerified": "2026-12-01T12:33:25.992Z"
   }
 }

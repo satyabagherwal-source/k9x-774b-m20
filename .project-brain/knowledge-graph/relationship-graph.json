@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T11:07:40.347Z",
+  "updated_at": "2026-12-01T12:34:04.442Z",
   "statistics": {
-    "total_nodes": 658,
-    "total_edges": 251,
+    "total_nodes": 659,
+    "total_edges": 252,
     "domain_distribution": {
       "D": 384,
       "M": 1,
@@ -14,7 +14,7 @@
       "K": 43,
       "L": 10,
       "G": 1,
-      "F": 35,
+      "F": 36,
       "B": 5,
       "E": 2,
       "I": 15,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 245,
+      "CONSTRAINED_BY_ARCHITECTURE": 246,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 3
     }
@@ -14673,6 +14673,29 @@
       ],
       "created_at": "2026-12-01T11:07:40.346Z",
       "updated_at": "2026-12-01T11:07:40.346Z"
+    },
+    "DOM-F-D29DE4C2": {
+      "id": "DOM-F-D29DE4C2",
+      "domain": "F",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[MM-72360] Fix spacing, contrast and wording on the Site Health page",
+      "summary": "Prevents defects observed in production commit `e7d32f9d`: [MM-72360] Fix spacing, contrast and wording on the Site Health page. Unvalidated -> When implementing operations in `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx`, engineers MUST enforce rigorous boundar",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "3a6deaff",
+        "observed_at": "2026-12-01T12:33:25.368Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "F",
+        "Design Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-01T12:34:04.441Z",
+      "updated_at": "2026-12-01T12:34:04.441Z"
     }
   },
   "edges": [
@@ -17185,6 +17208,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-C0C8C455 [H] with Domain K",
       "created_at": "2026-12-01T11:07:40.346Z"
+    },
+    {
+      "id": "EDGE-D8821E257740",
+      "sourceId": "DOM-F-D29DE4C2",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-F-D29DE4C2 [F] with Domain G",
+      "created_at": "2026-12-01T12:34:04.442Z"
     }
   ]
 }

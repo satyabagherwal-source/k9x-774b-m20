@@ -15001,3 +15001,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-01T12:23:51.513Z |
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `00913fa6` | Multi-dimensional audit evidence | 2026-12-01T12:23:53.121Z |
 | `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `488ea1d6` | Multi-dimensional audit evidence | 2026-12-01T12:24:05.655Z |
+| `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-01T12:33:17.023Z |
+| `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `3a6deaff` | Multi-dimensional audit evidence | 2026-12-01T12:33:26.861Z |
+| `learn-dom-f-d29de4c2` | `project://mattermost-mattermost` | `3a6deaff` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-01T12:34:04.445Z |

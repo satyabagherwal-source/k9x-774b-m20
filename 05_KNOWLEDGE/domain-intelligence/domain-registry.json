@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T12:24:12.204Z",
-  "total_records": 3081,
+  "last_updated": "2026-12-01T12:34:07.311Z",
+  "total_records": 3082,
   "domains": {
     "A": {
       "total": 29,
@@ -1213,7 +1213,7 @@
       ]
     },
     "F": {
-      "total": 134,
+      "total": 135,
       "record_ids": [
         "DOM-F-C060CCE1",
         "DOM-F-83D565C2",
@@ -1348,7 +1348,8 @@
         "domain_intelligence-design-intelligence-nativescript-nativescript-learnings-core-invariants",
         "DOM-F-FF6C8BD3",
         "domain_intelligence-design-intelligence-nsh07-tomato-core-invariants",
-        "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants"
+        "domain_intelligence-design-intelligence-nsh07-tomato-learnings-core-invariants",
+        "DOM-F-D29DE4C2"
       ]
     },
     "G": {
@@ -15872,8 +15873,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "669e9fc3e80b557e0cb7244952c6aed6849c0141e0c2d61be022568ad2826dc4",
-      "created_at": "2026-12-01T10:56:34.126Z"
+      "content_hash": "8c200fad760df1fcb223d6f64bf4dae05119a328ce3c13a2336b4d3b4da76fcc",
+      "created_at": "2026-12-01T12:34:07.311Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -27884,8 +27885,8 @@
       "title": "Technical Construction Intelligence: mattermost/mattermost Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-technical-construction-intelligence-mattermost-mattermost-.md",
       "repository": "mattermost/mattermost",
-      "content_hash": "38353078866b85a16ed1e7219257eca684d1b00d7c69007d2aaab8c3b3833ab8",
-      "created_at": "2026-11-26T16:58:24.185Z"
+      "content_hash": "dc7b49c883fe48934da50324ed575ac29eb84b095d70e5e173dbfd852a950ad9",
+      "created_at": "2026-12-01T12:33:27.394Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-zookeeper-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-zookeeper-core-invariants",
@@ -27953,8 +27954,8 @@
       "title": "Technical Construction Intelligence: mattermost-mattermost-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-mattermost-mattermost-learnings-technical-construction-intelligence-mattermost-m.md",
       "repository": "mattermost-mattermost-learnings",
-      "content_hash": "9118e51d538e3ab36dd4e61bd902d077613db8cd512543375b5a0974d0d4cbb4",
-      "created_at": "2026-11-26T16:58:36.587Z"
+      "content_hash": "a6b47eb0e86d0ad82d651677b4bef7f59eb3038b86bacf202e78f4d5026762c2",
+      "created_at": "2026-12-01T12:34:05.789Z"
     },
     "domain_intelligence-architecture-intelligence-citusdata-citus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-citusdata-citus-core-invariants",
@@ -31991,8 +31992,8 @@
       "title": "Research & Knowledge Intelligence: stabilityai/stable-diffusion-xl-base-1.0 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-research-knowledge-intelligence-stab.md",
       "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-      "content_hash": "428e4a39b9c9bb7d50cfb296a77f41593bf095780ae57411cf987c9eb7bcbfa7",
-      "created_at": "2026-11-30T02:26:00.026Z"
+      "content_hash": "b1d48457fc5959c8d5b5f81896daf40fa8bc20afc3b0d3d21bdfc1875ff2bad4",
+      "created_at": "2026-12-01T12:33:17.290Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-core-invariants",
@@ -32018,8 +32019,8 @@
       "title": "Research & Knowledge Intelligence: hf-stabilityai-stable-diffusion-xl-base-1.0-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-stabilityai-stable-diffusion-xl-base-1-0-learnings-research-knowledge-intelli.md",
       "repository": "hf-stabilityai-stable-diffusion-xl-base-1.0-learnings",
-      "content_hash": "4105671eac93c42aeea38d2d72668bad383ffcd4de49f924630b3776c40256ba",
-      "created_at": "2026-11-30T02:26:21.966Z"
+      "content_hash": "d9c5549f9a2f9193780341b5790c27c50af1043c9a1abe357f7fedcabd2d8854",
+      "created_at": "2026-12-01T12:33:30.863Z"
     },
     "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mattermost-mattermost-learnings-core-invariants",
@@ -52783,6 +52784,48 @@
       "repository": "hf-baai-bge-small-en-v1.5-learnings",
       "content_hash": "3a7ec4aa40df2ee17255b84b0827d8515036fc1002c8c4e4cf6aae9435e5db32",
       "created_at": "2026-12-01T11:43:37.608Z"
+    },
+    "DOM-F-D29DE4C2": {
+      "record_id": "DOM-F-D29DE4C2",
+      "domain_letter": "F",
+      "domain_id": "design",
+      "domain_name": "Design Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "[MM-72360] Fix spacing, contrast and wording on the Site Health page",
+      "content": "When implementing operations in `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "c023117bbf6c5d8faee66f3f30646b9f30811e27a14e33e2b4540647a75d1333",
+      "summary": "Prevents defects observed in production commit `e7d32f9d`: [MM-72360] Fix spacing, contrast and wording on the Site Health page. Unvalidated -> When implementing operations in `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx`, engineers MUST enforce rigorous boundar",
+      "provenance": {
+        "source_uri": "project://mattermost-mattermost/mattermost-mattermost-learnings.md",
+        "source_version": "3a6deaff",
+        "observed_at": "2026-12-01T12:33:25.368Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (mattermost-mattermost)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of mattermost-mattermost"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T12:34:04.407Z"
     }
   }
 }

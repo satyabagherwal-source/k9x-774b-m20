@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-NIBC",
-    "timestamp": "2026-11-29T22:50:50.616Z",
-    "repository": "dosco/deeporg",
-    "learningId": "learn-github-dosco-deeporg",
-    "contentHash": "34a78dc464cdc038740e3f5196fd09e0d20c9da9921ef724e8c4aba9d7c2bfcb",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-06T3",
-    "timestamp": "2026-11-29T23:00:42.231Z",
-    "repository": "black-forest-labs/FLUX.1-dev",
-    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
-    "contentHash": "3beee9cbb7c677496144b3bca94246c520e7a067fab930eba846f64f3bee49d4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-084I",
     "timestamp": "2026-11-29T23:00:43.938Z",
     "repository": "ajeetdsouza/zoxide",
@@ -7490,6 +7460,36 @@
     "repository": "weaviate/weaviate",
     "learningId": "learn-github-weaviate-weaviate",
     "contentHash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-H0WQ",
+    "timestamp": "2026-12-01T12:33:17.018Z",
+    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+    "contentHash": "f03a1f25b91371b28f36d1a740a8edf876eada88078f50929296fb9f6ff2b095",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-H8I0",
+    "timestamp": "2026-12-01T12:33:26.856Z",
+    "repository": "mattermost/mattermost",
+    "learningId": "learn-github-mattermost-mattermost",
+    "contentHash": "ba9d565bd0d023839ad4a4ec34cf9a735c19dbcc2400e620fb558091233cc32d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

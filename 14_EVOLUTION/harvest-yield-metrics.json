@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T12:24:05.661Z",
-  "total_cycles_completed": 14188,
-  "total_learnings_persisted": 14188,
-  "total_rules_promoted": 12533,
+  "last_updated": "2026-12-01T12:33:26.867Z",
+  "total_cycles_completed": 14190,
+  "total_learnings_persisted": 14190,
+  "total_rules_promoted": 12534,
   "history": [
-    {
-      "timestamp": "2026-11-30T21:06:19.008Z",
-      "repository": "tw93/Mole",
-      "learningId": "learn-github-tw93-mole",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T21:06:26.078Z",
-      "repository": "kividbio/kividb",
-      "learningId": "learn-github-kividbio-kividb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T21:16:56.941Z",
       "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T12:24:05.661Z",
       "repository": "weaviate/weaviate",
       "learningId": "learn-github-weaviate-weaviate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:33:17.029Z",
+      "repository": "stabilityai/stable-diffusion-xl-base-1.0",
+      "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:33:26.867Z",
+      "repository": "mattermost/mattermost",
+      "learningId": "learn-github-mattermost-mattermost",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

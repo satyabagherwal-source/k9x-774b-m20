@@ -14968,3 +14968,6 @@
 | `CYCLE-20261201-4WK4` | `2026-12-01T12:23:51.508Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`321a03c6...`) |
 | `CYCLE-20261201-4XSS` | `2026-12-01T12:23:53.116Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11567` | Yes (`e432f14d...`) |
 | `CYCLE-20261201-57GY` | `2026-12-01T12:24:05.650Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11568` | Yes (`bb5b2eda...`) |
+| `CYCLE-20261201-H0WQ` | `2026-12-01T12:33:17.018Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`f03a1f25...`) |
+| `CYCLE-20261201-H8I0` | `2026-12-01T12:33:26.856Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11569` | Yes (`ba9d565b...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T12:34:04.445Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D29DE4C2` [Domain F] | Yes (`c023117b...`) |

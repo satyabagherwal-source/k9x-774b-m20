@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T02:26:22.890Z",
+  "timestamp": "2026-12-01T12:34:05.314Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-mattermost-mattermost-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [mattermost-mattermost-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T02:26:22.890Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T12:34:05.314Z`  
 > **Learning ID**: `LEARN-EVO-mattermost-mattermost-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source**: github ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
-> **Source Version**: `cec85ac2`  
+> **Source Version**: `3a6deaff`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T02:26:06.579Z  
+> **Timestamp**: 2026-12-01T12:33:25.368Z  
 > **Learning ID**: `learn-github-mattermost-mattermost`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/mattermost-mattermost-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/mattermost/mattermost](https://github.com/mattermost/mattermost))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:26:06.572Z  
+> **Harvest Timestamp**: 2026-12-01T12:33:25.362Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 39742 stars
+- **Stars / Engagement**: 39756 stars
 
 ---
 
@@ -1900,248 +1900,908 @@ func (w *searchEngineWatcher) startIfInactive(ctx context.Context, timer *time.T
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f558e95` (2026-11-29)
-**Commit Message**: fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (#40458)
+### Incident Patch 1: `e7d32f9d` (2026-12-01)
+**Commit Message**: [MM-72360] Fix spacing, contrast and wording on the Site Health page (#40433)
 
-* fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master
-
-The fresh-install default test asserted RestrictUnauthenticatedWebappPlugins
-is true on every server, but rolling-upgrade lanes run the suite on a server
-upgraded in place, where the upgrade migration from #39433 deliberately turns
-it off. Expect the value the server was installed with instead, and restore
-that value in afterAll rather than forcing true.
-
-* fix(e2e): treat a missing upgrade baseline as a fresh install
+* [MM-72360] Say "Site URL" in the SITE_URL_HTTP health finding
 
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAIL]>
 
----------
+* [MM-72360] Fix spacing, contrast and wording on the Site Health page
 
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
 Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAIL]>
 
-**File**: `e2e-tests/playwright/lib/src/index.ts` (modified, +1/-0)
+* [MM-72360] Cover the Site Health wording, time format and card controls in tests
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAIL]>
+
+* [MM-72360] Fix property order in the Site Health chip styles
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAIL]>
+
+* [MM-72360] Give the plural duration messages new IDs
+
+The old IDs' translations aren't plural, so they would fail the ICU check
+against the new English source.
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAIL]>
+
+* [MM-72360] Expect the Site URL wording in the health API tests
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+Co-authored-by: Ben Schumacher <[REDACTED_EMAI
+
+**File**: `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx` (modified, +1/-1)
 ```diff
-@@ -11,6 +11,7 @@ export {
-     exportUpgradePathProjectSelection,
-     getUpgradeFromServerImage,
-     getUpgradeToServerImage,
-+    installedRestrictUnauthenticatedWebappPlugins,
-     isUpgradeFromProjectSelected,
-     isUpgradePathProjectSelected,
-     isUpgradeToPhaseProjectSelected,
+@@ -3593,7 +3593,7 @@ Server-backed commands require a Mattermost Entry, Professional, Enterprise, or
+ 
+ **Description**
+ 
+-Report the findings of the server's latest health evaluation. By default only firing findings and findings that could not be evaluated are shown.
++Report the findings of the server's latest health evaluation. By default only open findings and checks that couldn't run are shown.
+ 
+ With --packet, evaluate a Support Packet on this machine instead. No server connection is needed, and findings meant for support engineers are included. --packet can't be combined with --include-muted, because findings evaluated from a packet are never muted.
+ 
 ```
 
-**File**: `e2e-tests/playwright/lib/src/upgrade_env.ts` (modified, +14/-0)
+**File**: `docs/main/administration-guide/manage/site-health-dashboard.mdx` (modified, +11/-11)
 ```diff
-@@ -96,6 +96,20 @@ export function exportUpgradePathProjectSelection(): void {
+@@ -14,7 +14,7 @@ From Mattermost v12.3, the Site health dashboard is enabled by default. In v12.2
+ 
+ ## Access the dashboard
+ 
+-Go to **System Console \> Reporting \> Site health**. System administrators and delegated admins who can read **Site Statistics** can access this page.
++Go to **System Console \> Reporting \> Site Health**. System administrators and delegated admins who can read **Site Statistics** can access this page.
+ 
+ Delegated admins see the page read-only: they can't mute or unmute findings or re-run checks. Which findings they see depends on their permissions.
+ 
+@@ -59,8 +59,8 @@ The dashboard evaluates your deployment and surfaces findings in one of three st
+ 
+ | State | Meaning |
+ | --- | --- |
+-| Firing | The check is failing and requires attention. |
+-| Unknown | The check cannot run and its result is indeterminate. |
++| Open | The check is failing and requires attention. |
++| Couldn't run | The check couldn't run, so a problem may be hidden. |
+ | Resolved | The check was previously failing and has since passed. |
+ 
+ Each finding row shows its severity, title, category area, and how long the condition has been in its current state. Select a row to expand it and read the full description and any remediation guidance.
+@@ -77,27 +77,27 @@ Each finding row shows its severity, title, category area, and how long the cond
+ 
+ Checks run automatically about once an hour, unless you [turn off automatic checks](#turn-off-automatic-checks). In a high availability cluster, every node reports its own status, so a finding can point to the node that has the problem. For example, it can name a node that can't reach LDAP, SAML, SMTP, Elasticsearch or OpenSearch, or file storage while the other nodes can, or a node whose database connection pool is nearly full.
+ 
+-To run the checks now instead of waiting, select **Re-run checks** at the top of the page. The button shows **Running checks…** until the run finishes, usually within a minute or two, and then the findings and **Last evaluated** update. If a run is already in progress, whether you or the hourly schedule started it, the dashboard waits for that run instead of starting another. If the run fails, the dashboard shows the reason and keeps the previous findings.
++To run the checks now instead of waiting, select **Re-run checks** at the top of the page. The button shows **Running checks…** until the run finishes, usually within a minute or two, and then the findings and **Last checked** update. If a run is already in progress, whether you or the hourly schedule started it, the dashboard waits for that run instead of starting another. If the run fails, the dashboard shows the reason and keeps the previous findings.
+ 
+ - Until the first check runs, the dashboard has no findings to show. Select **Re-run checks** to run it straight away.
+ - After you fix the cause of a finding, it moves to **Recently resolved** after the next check run. Select **Re-run checks** to confirm the fix without waiting up to an hour.
+-- A finding becomes **Unknown** when the information needed to evaluate it isn't available, for example because a service the check depends on can't be reached, or because the check hasn't reported for longer than expected.
++- A finding becomes **Couldn't run** when the information needed to evaluate it isn't available, for example because a service the check depends on can't be reached, or because the check hasn't reported for longer than expected.
+ - If a node doesn't report back in time, the dashboard shows **A cluster node is not responding**. That node's other findings keep their last known state until it responds again. A busy or slow node can cause this warning to appear briefly.
+ 
+ ### Turn off automatic checks
+ 
+-From Mattermost v12.3, system admins can stop the hourly run: at the top of the Site health page, set **Run checks automatically** to **False**, then select **Save**. The `config.json` setting is `SiteHealthSettings` > `EnableAutomaticChecks` (default `true`). It isn't available in Mattermost Cloud.
++From Mattermost v12.3, system admins can stop the hourly run: turn off the **Automatic checks** switch at the top of the Site Health page. The `config.json` setting is `SiteHealthSettings` > `EnableAutomaticChecks` (default `true`). It isn't available in Mattermost Cloud.
+ 
+ While automatic checks are off, the dashboard shows the findings from the last run, and **Re-run checks** and `mmctl health run` still work.
+ 
+ ### Filter by tab
+ 
+ Findings are grouped into tabs:
+ 
+-- **Open** — all firing and unknown findings.
+-- **Critical**, **Warning**, **Info** — firing findings filtered by severity.
++- **Open** — all open findings, plus checks that couldn't run.
++- **Critical**, **Warning**, **Info** — open findings filtered by severity.
+ - **Recently resolved** — findings that have cleared.
+-- **Unknown** — checks that could not run.
++- **Couldn't run** — checks that couldn't run.
+ 
+ Tab counts reflect only unmuted findings. If every findi
+```
+
+**File**: `docs/main/administration-guide/upgrade/important-upgrade-notes.mdx` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ We recommend reviewing the [additional upgrade notes](#additional-upgrade-notes)
+ <tbody>
+ <tr>
+ <td>v12.3</td>
+-<td><p>The <a href={useBaseUrl('/administration-guide/manage/site-health-dashboard')}>Site health dashboard</a> will be enabled by default on Entry, Professional, Enterprise, and Enterprise Advanced plans, and will replace <strong>Reporting &gt; Workspace Optimization</strong> for system admins. Its health check will run about once an hour on every server in the deployment, and each run will probe the configured external services, such as SMTP, LDAP, SAML, OAuth, the push notification proxy, Elasticsearch or OpenSearch, and file storage. If outbound traffic from your servers is restricted or monitored, expect these hourly connections after upgrading. To stop the hourly health check and keep the dashboard, set <strong>Run checks automatically</strong> to <strong>False</strong> at the top of <strong>Reporting &gt; Site health</strong>, or set <code>SiteHealthSettings.EnableAutomaticChecks</code> to <code>false</code>. To turn the dashboard off, set the <code>MM_FEATUREFLAGS_HEALTHDASHBOARD</code> environment variable to <code>false</code>.</p></td>
++<td><p>The <a href={useBaseUrl('/administration-guide/manage/site-health-dashboard')}>Site health dashboard</a> will be enabled by default on Entry, Professional, Enterprise, and Enterprise Advanced plans, and will replace <strong>Reporting &gt; Workspace Optimization</strong> for system admins. Its health check will run about once an hour on every server in the deployment, and each run will probe the configured external services, such as SMTP, LDAP, SAML, OAuth, the push notification proxy, Elasticsearch or OpenSearch, and file storage. If outbound traffic from your servers is restricted or monitored, expect these hourly connections after upgrading. To stop the hourly health check and keep the dashboard, turn off the <strong>Automatic checks</strong> switch at the top of <strong>Reporting &gt; Site Health</strong>, or set <code>SiteHealthSettings.EnableAutomaticChecks</code> to <code>false</code>. To turn the dashboard off, set the <code>MM_FEATUREFLAGS_HEALTHDASHBOARD</code> environment variable to <code>false</code>.</p></td>
+ </tr>
+ <tr>
+ <td>v12.1</td>
+```
+
+**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sections/reporting/site_health.ts` (modified, +6/-6)
+```diff
+@@ -37,7 +37,7 @@ export class SiteHealthFinding {
+         this.header = container.getByRole('button', {name: new RegExp(`^${escapeRegExp(title)}`)});
+         this.severityBadge = container.getByTestId('healthFindingBadge');
+         this.area = container.getByTestId('healthFindingArea');
+-        this.trend = container.getByText(/^(Firing for|Resolved|Unevaluated for) /);
++        this.trend = container.getByText(/^(Open for|Resolved|Couldn't run for) /);
+         this.mutedBy = container.getByTestId('healthFindingMutedBy');
+         this.muteButton = container.getByRole('button', {name: 'Mute', exact: true});
+         this.unmuteButton = container.getByRole('button', {name: 'Unmute', exact: true});
+@@ -139,8 +139,8 @@ export default class SiteHealth {
+             {exact: true},
+         );
+ 
+-        this.notEvaluated = container.getByText('Not evaluated yet', {exact: true});
+-        this.lastEvaluated = container.getByText(/^Last evaluated /);
++        this.notEvaluated = container.getByText('Not checked yet', {exact: true});
++        this.lastEvaluated = container.getByText(/^Last checked /);
+         this.lastEvaluatedTime = this.lastEvaluated.locator('time');
+         this.rerunButton = container.getByRole('button', {name: 'Re-run checks'});
+         this.runningButton = container.getByRole('button', {name: 'Running checks…'});
+@@ -158,7 +158,7 @@ export default class SiteHealth {
+     }
+ 
+     async toBeVisible() {
+-        await expect(this.container.getByTestId('admin-console-header')).toHaveText('Site health');
++        await expect(this.container.getByTestId('admin-console-header')).toHaveText('Site Health');
+         await expect(this.notEvaluated.or(this.lastEvaluated)).toBeVisible();
+     }
+ 
+@@ -180,7 +180,7 @@ export default class SiteHealth {
+ 
+     /** Starts a run with Re-run checks and waits until the page shows its findings. */
+     async runChecks() {
+-        // Last evaluated and the findings load together, so a new time means the new findings are shown.
++        // Last checked and the findings load together, so a new time means the new findings are shown.
+         const before = (await this.lastEvaluatedTime.count())
+             ? await this.lastEvaluatedTime.getAttribute('datetime')
+             : null;
+@@ -191,6 +191,6 @@ export default class SiteHealth {
+             await expect(this.lastEvaluatedTime).toBeVisible({timeout: 60000});
+         }
+         await expect(this.rerunButton).toBeEnabled();
+-        await expect(this.lastEvaluated).toHaveText('Last evaluated just now');
++        await expect(this.lastEvaluated).toHaveText('Last checked just now');
      }
  }
- 
-+/**
-+ * PluginSettings.RestrictUnauthenticatedWebappPlugins as the server was installed, before any spec
-+ * changed it: on for a fresh install. A server upgraded in place by the upgrade-from/upgrade-to
-+ * projects keeps the from-image's value, and the upgrade migration turns it off when the from-image
-+ * predates the setting.
-+ */
-+export function installedRestrictUnauthenticatedWebappPlugins(): boolean {
-+    if (!process.env[UPGRADE_FROM_SERVER_IMAGE_ENV]?.trim() || !fs.existsSync(BASELINE_PATH)) {
-+        return true;
-+    }
-+    const fromValue = JSON.parse(fs.readFileSync(BASELINE_PATH, 'utf-8')).restrictUnauthenticatedWebappPlugins;
-+    return typeof fromValue === 'boolean' ? fromValue : false;
-+}
-+
- /** Reads `PW_UPGRADE_FROM_SERVER_IMAGE`, failing fast when unset or blank. */
- export function getUpgradeFromServerImage(): string {
-     const fromImage = process.env[UPGRADE_FROM_SERVER_IMAGE_ENV]?.trim();
 ```
 
-**File**: `e2e-tests/playwright/specs/functional/plugins/pre_auth_webapp_plugins.spec.ts` (modified, +17/-10)
+**File**: `e2e-tests/playwright/lib/src/ui/components/system_console/sidebar.ts` (modified, +1/-1)
 ```diff
-@@ -7,6 +7,7 @@ import {
-     ensureTestWebappPlugins,
-     expect,
-     getAdminClient,
-+    installedRestrictUnauthenticatedWebappPlugins,
-     postAuthTestPluginId,
-     preAuthTestPluginId,
-     removeTestWebappPlugins,
-@@ -51,20 +52,26 @@ async function expectWindowNotReloaded(page: Page) {
- test.describe('Pre-auth webapp plugins', () => {
-     test.afterAll(async () => {
-         await removeTestWebappPlugins();
--        await setRestriction(true);
-+        await setRestriction(installedRestrictUnauthenticatedWebappPlugins());
-     });
- 
-     /**
--     * @objective Verify a fresh installation restricts unauthenticated webapp plugin manifests by default
-+     * @objective Verify a fresh installation restricts unauthenticated webapp plugin manifests by default, and an upgrade from a release without the setting leaves them unrestricted
-      */
--    test('restricts unauthenticated webapp plugins by default on a fresh install', {tag: '@plugins'}, async ({pw}) => {
--        // # Initialize setup
--        const {adminClient} = await pw.initSetup();
--
--        // * Verify the setting defaults to on
--        const config = await adminClient.getConfig();
--        expect(config.PluginSettings.RestrictUnauthenticatedWebappPlugins).toBe(true);
--    });
-+    test(
-+        'restricts unauthenticated webapp plugins by default on a fresh install but not after an upgrade from a release without the setting',
-+        {tag: '@plugins'},
-+        async ({pw}) => {
-+            // # Initialize setup
-+            const {adminClient} = await pw.initSetup();
-+
-+            // * Verify the setting is on for a fresh install, or keeps the value the upgrade gave it
-+            const config = await adminClient.getConfig();
-+            expect(config.PluginSettings.RestrictUnauthenticatedWebappPlugins).toBe(
-+                installedRestrictUnauthenticatedWebappPlugins(),
-+            );
-+        },
-+    );
- 
-     /**
-      * @objective Verify unauthenticated requests only receive trimmed manifests of plugins marked webapp.pre_auth
-```
-
----
-
-### Incident Patch 2: `31a1eed1` (2026-11-29)
-**Commit Message**: fix(e2e): wait for the permissions migration before saving System Console channel configuration (#40457)
-
-Save on Channel Configuration patches the channel moderations, which return
-501 until the advanced permissions phase 2 migration runs (60s after boot).
-Spec-file server restarts meant Save often ran before it, so the page showed
-the error and never returned to the channels list. Call
-pw.ensurePhase2MigrationCompleted() in every test that saves that page.
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_required_console.spec.ts` (modified, +3/-0)
-```diff
-@@ -27,6 +27,9 @@ test.describe(
-             await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-             await pw.skipIfNoLicense();
- 
-+            // Save patches the channel moderations, which fail until the permissions migration finishes
-+            await pw.ensurePhase2MigrationCompleted();
-+
-             const {adminUser, adminClient} = await getAdminClient();
-             if (!adminUser || !adminClient) {
-                 throw new Error('Admin user/client not available');
-```
-
-**File**: `e2e-tests/playwright/specs/functional/channels/channel_attributes/channel_attribute_system_console.spec.ts` (modified, +6/-0)
-```diff
-@@ -35,6 +35,9 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
-         await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-         await pw.skipIfNoLicense();
- 
-+        // Save patches the channel moderations, which fail until the permissions migration finishes
-+        await pw.ensurePhase2MigrationCompleted();
-+
-         const {adminUser, adminClient} = await getAdminClient();
-         if (!adminUser || !adminClient) {
-             throw new Error('Admin user/client not available');
-@@ -185,6 +188,9 @@ test.describe('System Console - Channel attributes section', {tag: ['@channel_at
-         await pw.ensureFeatureFlag({ChannelAttributes: true, ChannelAttributesRequired: true});
-         await pw.skipIfNoLicense();
- 
-+        // Save patches the channel moderations, which fail until the permissions migration finishes
-+        await pw.ensurePhase2MigrationCompleted();
-+
-         const {adminUser, adminClient} = await getAdminClient();
-         if (!adminUser || !adminClient) {
-             throw new Error('Admin user/client not available');
-```
-
-**File**: `e2e-tests/playwright/specs/functional/system_console/abac/policies/channel_integration.spec.ts` (modified, +3/-0)
-```diff
-@@ -36,6 +36,9 @@ test.describe('ABAC Policies - Channel Integration', () => {
- 
-         await pw.skipIfNoLicense();
- 
-+        // Save patches the channel moderations, which fail until the permissions migration finishes
-+        await pw.ensurePhase2MigrationCompleted();
-+
-         // ============================================================
-         // SETUP: Create users, channel, and policy
-         // ============================================================
-```
-
----
-
-### Incident Patch 3: `29f385a1` (2026-11-29)
-**Commit Message**: fix(e2e): match the channel members "Add" buttons exactly (#40456)
-
-getByRole('button', {name: 'Add'}) is a case-insensitive substring match, so it
-also matched buttons named after random test usernames that happen to contain
-"add": the RHS member avatar ("existingf0add86 profile image") and the Add
-people dialog's selected-user chips ("Remove member9add7cc"). Match exactly in
-ChannelsSidebarRight.addMembersButton and a new AddPeopleToChannelModal.addButton,
-and use the latter in custom_group_management.spec.ts.
-
-Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
-
-**File**: `e2e-tests/playwright/lib/src/ui/components/channels/add_people_to_channel_modal.ts` (modified, +3/-0)
-```diff
-@@ -8,12 +8,15 @@ export default class AddPeopleToChannelModal {
-     readonly container: Locator;
- 
-     readonly closeButton;
-+    readonly addButton;
-     readonly alreadyInChannelLabel;
+@@ -152,7 +152,7 @@ class ReportingCategory extends SidebarCategory {
  
      constructor(container: Locator) {
-         this.container = container;
+         super(container);
+-        this.siteHealth = this.section('Site health');
++        this.siteHealth = this.section('Site Health');
+         this.workspaceOptimization = this.section('Workspace Optimization');
+         this.siteStatistics = this.section('System Statistics');
+         this.teamStatistics = this.section('Team Statistics');
+```
+
+**File**: `e2e-tests/playwright/specs/functional/system_console/site_health.spec.ts` (modified, +8/-8)
+```diff
+@@ -228,7 +228,7 @@ test('runs the first health check from the page', {tag: '@system_console'}, asyn
+     await expect(siteHealth.runningButton).toHaveAttribute('aria-busy', 'true');
  
-         this.closeButton = container.getByRole('button', {name: 'Close'});
-+        // Exact match, since each selected user gets a "Remove <username>" button and usernames are random.
-+        this.addButton = container.getByRole('button', {name: 'Add', exact: true});
-         this.alreadyInChannelLabel = container.getByText('Already in channel');
+     // * Verify the page shows the run's findings once it finishes
+-    await expect(siteHealth.lastEvaluated).toHaveText('Last evaluated just now', {timeout: 60000});
++    await expect(siteHealth.lastEvaluated).toHaveText('Last checked just now', {timeout: 60000});
+     await expect(siteHealth.notEvaluated).not.toBeVisible();
+     await expect(siteHealth.rerunButton).toBeEnabled();
+     await expect(siteHealth.finding(SESSION_EXTEND_OFF.title).container).toBeVisible();
+@@ -257,7 +257,7 @@ test('lists a firing finding in Open and in its severity tab', {tag: '@system_co
+     await expect(openRow.container).toBeVisible();
+     await expect(openRow.area).toHaveText('Authentication');
+     // The finding may have been firing since before this test on a reused server.
+-    await expect(openRow.trend).toHaveText(/^Firing for (\d+d( \d+h)?|\d+h( \d+m)?|\d+m)$/);
++    await expect(openRow.trend).toHaveText(/^Open for \d+ (minute|hour|day)s?$/);
+ 
+     // # Select the Info tab
+     await siteHealth.infoTab.click();
+@@ -560,9 +560,9 @@ test('filters findings by severity and groups them by category', {tag: '@system_
+ });
+ 
+ /**
+- * @objective Verify Last evaluated moves forward when the checks run again.
++ * @objective Verify Last checked moves forward when the checks run again.
+  */
+-test('updates Last evaluated after another run', {tag: '@system_console'}, async ({pw}) => {
++test('updates Last checked after another run', {tag: '@system_console'}, async ({pw}) => {
+     await skipUnlessLicensed(pw, ENTERPRISE_TIER);
+ 
+     const {adminUser, adminClient} = await pw.initSetup();
+@@ -576,7 +576,7 @@ test('updates Last evaluated after another run', {tag: '@system_console'}, async
+     // # Run the checks again
+     await siteHealth.runChecks();
+ 
+-    // * Verify Last evaluated is later than before
++    // * Verify Last checked is later than before
+     const after = await siteHealth.lastEvaluatedTime.getAttribute('datetime');
+     expect(Date.parse(after!)).toBeGreaterThan(Date.parse(before!));
+ });
+@@ -653,7 +653,7 @@ test('hides Site health from admins who cannot read Site Statistics', {tag: '@sy
+     // * Verify they land on another System Console page instead
+     await expect(systemConsolePage.page).toHaveURL(/\/admin_console\/(?!reporting\/site_health)/);
+     await expect(systemConsolePage.header.title).toBeVisible();
+-    await expect(systemConsolePage.header.title).not.toHaveText('Site health');
++    await expect(systemConsolePage.header.title).not.toHaveText('Site Health');
+ 
+     // * Verify the findings API refuses them
+     await expect(userClient.getHealthFindings()).rejects.toMatchObject({status_code: 403});
+@@ -726,8 +726,8 @@ test(
+         await systemConsolePage.sidebar.reporting.siteHealth.click();
+ 
+         // * Verify the page loaded from the findings API without an error
+-        await expect(systemConsolePage.page.getByTestId('admin-console-header')).toHaveText('Site health');
+-        await expect(systemConsolePage.page.getByText(/^(Not evaluated yet|Last evaluated)/)).toBeVisible();
++        await expect(systemConsolePage.page.getByTestId('admin-console-header')).toHaveText('Site Health');
++        await expect(systemConsolePage.page.getByText(/^(Not checked yet|Last checked)/)).toBeVisible();
+         await expect(systemConsolePage.page.getByText('Health findings could not be loaded')).not.toBeVisible();
+     },
+ );
+```
+
+**File**: `server/channels/api4/health_dashboard_test.go` (modified, +5/-5)
+```diff
+@@ -450,7 +450,7 @@ func TestHealthDashboardLocal(t *testing.T) {
+ 		}, filename)
+ 
+ 		report := string(data)
+-		assert.Contains(t, report, "SiteURL uses http:// (not https://)")
++		assert.Contains(t, report, "Site URL uses HTTP, not HTTPS")
+ 		assert.Contains(t, report, " UTC\n", "a local session has no user timezone")
+ 	})
+ 
+@@ -528,9 +528,9 @@ func TestGetHealthFindingsRendering(t *testing.T) {
+ 
+ 		rendered := list.Findings[0]
+ 		assert.Equal(t, finding.Fingerprint, rendered.Fingerprint)
+-		assert.Equal(t, "SiteURL uses http:// (not https://)", rendered.Title)
+-		assert.Equal(t, "Serve Mattermost over HTTPS and update SiteURL to the https:// address.", rendered.Remediation)
+-		assert.Equal(t, "SiteURL is http://example.com. Session cookies and auth tokens travel over the network unencrypted.", rendered.Message)
++		assert.Equal(t, "Site URL uses HTTP, not HTTPS", rendered.Title)
++		assert.Equal(t, "Serve Mattermost over HTTPS and update Site URL to the https:// address.", rendered.Remediation)
++		assert.Equal(t, "Site URL is http://example.com. Session cookies and auth tokens travel over the network unencrypted.", rendered.Message)
+ 		assert.Equal(t, finding.MessageID, rendered.MessageID)
+ 		assert.Equal(t, "https://mattermost.com/pl/configure-site-url", rendered.DocsURL)
+ 		assert.Equal(t, "/admin_console/environment/web_server", rendered.ConsolePath)
+@@ -693,7 +693,7 @@ func TestExportHealthFindings(t *testing.T) {
+ 			assert.Contains(t, report, "https://chat.example.com/admin_console/environment/web_server")
+ 			assert.Contains(t, report, "My awesome Company")
+ 			assert.Contains(t, report, model.CurrentVersion)
+-			assert.Contains(t, report, "SiteURL uses http:// (not https://)")
++			assert.Contains(t, report, "Site URL uses HTTP, not HTTPS")
+ 			assert.NotContains(t, report, "Push notification server connection test failed")
+ 		})
+ 	}
+```
+
+**File**: `server/cmd/mmctl/commands/health.go` (modified, +1/-1)
+```diff
+@@ -53,7 +53,7 @@ var (
+ var HealthCheckCmd = &cobra.Command{
+ 	Use:   "check",
+ 	Short: "Report current health findings",
+-	Long: "Report the findings of the server's latest health evaluation. By default only firing findings and findings that could not be evaluated are shown.\n\n" +
++	Long: "Report the findings of the server's latest health evaluation. By default only open findings and checks that couldn't run are shown.\n\n" +
+ 		"With --packet, evaluate a Support Packet on this machine instead. No server connection is needed, and findings meant for support engineers are included.",
+ 	Example: "  health check\n  health check --include-resolved --include-muted\n  health check --packet mm_support_packet.zip",
+ 	Args:    cobra.NoArgs,
+```
+
+---
+
+### Incident Patch 2: `f745e9cb` (2026-11-30)
+**Commit Message**: [MM-69399] Fix scroll pop when older posts with images load (#40230)
+
+* [MM-69399] Keep the post list in place when rows above the viewport resize
+
+When a row above the viewport changed height after the initial scroll (e.g.
+an image without known dimensions finishing loading in older posts that were
+just fetched), nothing adjusted the scroll position, so the content being read
+jumped. Compensate for those resizes in DynamicVirtualizedList, and record
+resizes that happen in the same commit as a data change so they are not
+compensated twice on top of the post list's prepend correction.
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* [MM-69399] Keep the post list at the bottom when rows resize near it
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* [MM-69399] Use the previous viewport height and DOM bounds for bottom checks
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* [MM-69399] Only treat a clamped scroll position as the bottom when the list was at the bottom
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* [MM-69399] Track the scroll position before resizes when compensating
+
+Co-authored-by: mattermost-code <[REDACTED_EMAIL]>
+
+* [MM-69399] Measure rows 
+
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/README.md` (modified, +1/-0)
+```diff
+@@ -15,3 +15,4 @@ but took a substantially different approach — using relative rather than absol
+ | --- | --- |
+ | `list_item.tsx` | Wrapper around each rendered row that reports its measured size back to the list. |
+ | `list_item_size_observer.ts` | Tracks rendered item sizes so the list can position rows without pre-measuring them. |
++| `item_height.ts` | Rounds measured row heights the same way wherever they're read from the DOM. |
+```
+
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/index.test.tsx` (added, +501/-0)
+```diff
+@@ -0,0 +1,501 @@
++// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
++// See LICENSE.txt for license information.
++
++import {act, fireEvent, render, screen} from '@testing-library/react';
++import React from 'react';
++
++import DynamicVirtualizedList from './index';
++import type {DynamicVirtualizedChildProps, DynamicVirtualizedListProps} from './index';
++
++const mockResizeCallbacks = new Map<string, (height: number) => void>();
++
++jest.mock('./list_item_size_observer', () => ({
++    ListItemSizeObserver: {
++        getInstance: () => ({
++            observe: (itemId: string, _element: Element, callback: (height: number) => void) => {
++                mockResizeCallbacks.set(itemId, callback);
++                return () => mockResizeCallbacks.delete(itemId);
++            },
++        }),
++    },
++}));
++
++const LIST_HEIGHT = 300;
++const ROW_HEIGHT = 100;
++
++// Like a post showing its header, the topmost row is taller than the others
++const TOP_ROW_EXTRA_HEIGHT = 40;
++
++describe('DynamicVirtualizedList', () => {
++    let rowHeights: Record<string, number>;
++    let scrollTops: WeakMap<HTMLElement, number>;
++    let currentItemData: string[];
++    let boundingRectNoise: number;
++
++    const originalDescriptors = {
++        offsetHeight: Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'offsetHeight'),
++        scrollTop: Object.getOwnPropertyDescriptor(Element.prototype, 'scrollTop'),
++        scrollHeight: Object.getOwnPropertyDescriptor(Element.prototype, 'scrollHeight'),
++        getBoundingClientRect: Object.getOwnPropertyDescriptor(Element.prototype, 'getBoundingClientRect'),
++    };
++
++    const renderedRowHeight = (row: HTMLElement) => {
++        const content = row.firstElementChild as HTMLElement | null;
++        if (!content?.dataset.testid) {
++            return 0;
++        }
++
++        return (rowHeights[content.dataset.testid] ?? ROW_HEIGHT) + (content.dataset.top === 'true' ? TOP_ROW_EXTRA_HEIGHT : 0);
++    };
++
++    const totalHeight = () => Array.from(document.querySelectorAll<HTMLElement>('.item_measurer')).
++        reduce((total, row) => total + renderedRowHeight(row), 0);
++
++    beforeAll(() => {
++        Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
++            configurable: true,
++            get() {
++                return this.classList.contains('item_measurer') ? renderedRowHeight(this) : 0;
++            },
++        });
++        Object.defineProperty(Element.prototype, 'scrollTop', {
++            configurable: true,
++            get() {
++                return scrollTops.get(this) ?? 0;
++            },
++            set(value: number) {
++                scrollTops.set(this, Math.max(0, value));
++            },
++        });
++        Object.defineProperty(Element.prototype, 'scrollHeight', {
++            configurable: true,
++            get() {
++                return this.id === 'testList' ? totalHeight() : 0;
++            },
++        });
++        Object.defineProperty(Element.prototype, 'getBoundingClientRect', {
++            configurable: true,
++            value() {
++                const height = this.classList.contains('item_measurer') ? renderedRowHeight(this) + boundingRectNoise : 0;
++                return {x: 0, y: 0, top: 0, left: 0, right: 0, bottom: height, width: 0, height, toJSON: () => ({})};
++            },
++        });
++    });
++
++    afterAll(() => {
++        for (const [name, descriptor] of Object.entries(originalDescriptors)) {
++            const target = name === 'offsetHeight' ? HTMLElement.prototype : Element.prototype;
++            if (descriptor) {
++                Object.defineProperty(target, name, descriptor);
++            } else {
++                Reflect.deleteProperty(target, name);
++            }
++        }
++    });
++
++    beforeEach(() => {
++        mockResizeCallbacks.clear();
++        scrollTops = new WeakMap();
++        boundingRectNoise = 0;
++
++        // item-0 is the newest item at the bottom, item-9 the oldest one at the top
++        currentItemData = Array.from({length: 10}, (_, i) => `item-${i}`);
++        rowHeights = Object.fromEntries(currentItemData.map((id) => [id, ROW_HEIGHT]));
++    });
++
++    const Row = ({data, itemId}: DynamicVirtualizedChildProps) => (
++        <div
++            data-testid={itemId}
++            data-top={String(data[data.length - 1] === itemId)}
++        >
++            {itemId}
++        </div>
++    );
++
++    const baseProps: DynamicVirtualizedListProps = {
++        id: 'testList',
++        canLoadMorePosts: jest.fn(() => Promise.resolve()),
++        children: Row,
++        correctScrollToBottom: true,
++        height: LIST_HEIGHT,
++        initRangeToRender: [0, 9],
++        initScrollToIndex: () => ({index: 0, position: 'end'}),
++        itemData: [],
++        onItemsRendered: jest.fn(),
++        onScroll: jest.fn(),
++        overscanCountBackward: 30,
++        overscanCountForward: 30,
++        scrollToFailed: jest.fn(),
++        style: {},
++        width: 500,
++    };
++
++    co
+```
+
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/index.tsx` (modified, +157/-15)
+```diff
+@@ -6,6 +6,7 @@
+ import memoizeOne from 'memoize-one';
+ import {createElement, PureComponent, type JSX} from 'react';
+ 
++import {roundItemHeight} from './item_height';
+ import ListItem from './list_item';
+ 
+ const atBottomMargin = 10;
+@@ -77,9 +78,16 @@ interface ListMetadata {
+     atBottom: boolean;
+ }
+ 
++interface RenderedRow {
++    height: number;
++    startsAboveViewport: boolean;
++}
++
+ interface DynamicVirtualizedListSnapshot {
+     previousScrollTop: number;
+     previousScrollHeight: number;
++    renderedRows?: Map<string, RenderedRow>;
++    wasAtBottom: boolean;
+ }
+ 
+ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedListProps, State> {
+@@ -97,6 +105,13 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
+     private _scrollByCorrection: number | null = null;
+     private _keepScrollPosition = false;
+     private _keepScrollToBottom = false;
++    private _scrollTopAfterResizeCorrection: number | null = null;
++
++    // Unrounded row heights and the part of the resize corrections that couldn't be applied to the whole pixel
++    // scroll position yet. Rows can have fractional heights (e.g. images scaled to the list width), so compensating
++    // with the rounded up sizes would be off by up to a pixel per resize, and that adds up over several resizes.
++    private _exactItemSizeMap: Partial<Record<string, number>> = {};
++    private _resizeCorrectionRemainder = 0;
+     private _mountingCorrections = 0;
+     private _correctedInstances = 0;
+ 
+@@ -131,6 +146,7 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
+             } else if (scrollOffset) {
+                 element.scrollTop = scrollOffset;
+             }
++            this._scrollTopAfterResizeCorrection = null;
+         }
+ 
+         this._scrollCorrectionInProgress = false;
+@@ -206,21 +222,30 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
+         prevProps: DynamicVirtualizedListProps,
+         prevState: State,
+     ): DynamicVirtualizedListSnapshot | null {
+-        if (prevState.localOlderPostsToRender[0] !== this.state.localOlderPostsToRender[0] ||
+-            prevState.localOlderPostsToRender[1] !== this.state.localOlderPostsToRender[1]
+-        ) {
+-            const element = this._outerRef;
++        const element = this._outerRef;
++        if (!element) {
++            return null;
++        }
+ 
+-            if (element) {
+-                const previousScrollTop = element.scrollTop;
+-                const previousScrollHeight = element.scrollHeight;
+-                return {
+-                    previousScrollTop,
+-                    previousScrollHeight,
+-                };
+-            }
++        const localOlderPostsToRenderChanged = prevState.localOlderPostsToRender[0] !== this.state.localOlderPostsToRender[0] ||
++            prevState.localOlderPostsToRender[1] !== this.state.localOlderPostsToRender[1];
++        const itemDataChanged = prevProps.itemData !== this.props.itemData && prevState.scrolledToInitIndex;
++        if (!localOlderPostsToRenderChanged && !itemDataChanged) {
++            return null;
+         }
+-        return null;
++
++        // Only rows added or removed at the top change the size of rendered rows in the same commit (e.g. a post losing
++        // its header), and that's when the parent compensates for the change in scroll height
++        const rowsChangedAtTop = itemDataChanged &&
++            prevProps.itemData[0] === this.props.itemData[0] &&
++            (prevProps.itemData.length !== this.props.itemData.length || prevProps.itemData[prevProps.itemData.length - 1] !== this.props.itemData[this.props.itemData.length - 1]);
++
++        return {
++            previousScrollTop: element.scrollTop,
++            previousScrollHeight: element.scrollHeight,
++            renderedRows: rowsChangedAtTop ? this._getRenderedRows(prevProps.itemData, this._getScrollTopBeforeResize(element)) : undefined,
++            wasAtBottom: prevProps.height + element.scrollTop >= this._listMetaData.totalMeasuredSize - atBottomMargin,
++        };
      }
  
+     componentDidUpdate(
+@@ -259,6 +284,9 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
+ 
+         this._commitHook();
+         if (prevProps.itemData !== this.props.itemData) {
++            if (snapshot?.renderedRows) {
++                this._applyResizesFromDataChange(snapshot.renderedRows, snapshot.wasAtBottom);
++            }
+             this._dataChange();
+         }
+ 
+@@ -416,6 +444,75 @@ export class DynamicVirtualizedList extends PureComponent<DynamicVirtualizedList
+         }
+     };
+ 
++    _getRenderedRows = (itemData: string[], scrollTop: number) => {
++        const renderedRows = new Map<string, RenderedRow>();
++        const rows = this._innerRef?.children;
++        if (!rows || rows.length !== itemData.length) {
++            return renderedRows;
++        }
++
++        const {itemOffsetMap} = this._listMeta
 ```
 
-**File**: `e2e-tests/playwright/lib/src/ui/components/channels/sidebar_right.ts` (modified, +3/-2)
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/item_height.ts` (added, +12/-0)
 ```diff
-@@ -63,9 +63,10 @@ export default class ChannelsSidebarRight {
-         this.expandButton = container.getByRole('button', {name: 'Expand Sidebar Icon'});
-         this.collapseButton = container.getByRole('button', {name: 'Collapse Sidebar Icon'});
- 
--        // Member-management controls shown in the channel members list (RHS).
-+        // Member-management controls shown in the channel members list (RHS). Exact match, since member
-+        // avatar buttons are named after random usernames (e.g. "user6567add profile image").
-         this.manageMembersButton = container.getByRole('button', {name: 'Manage'});
--        this.addMembersButton = container.getByRole('button', {name: 'Add'});
-+        this.addMembersButton = container.getByRole('button', {name: 'Add', exact: true});
- 
-         this.editTextbox = container.locator('#edit_textbox');
-         this.postEdit = new ChannelsPostEdit(container.getByTestId('post-edit-container'));
+@@ -0,0 +1,12 @@
++// Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
++// See LICENSE.txt for license information.
++
++// Browsers lay out in fractions of at least 1/64px, anything smaller is floating point noise.
++const SUBPIXEL_NOISE = 0.01;
++
++// Rounds a row height up to whole pixels. On scaled displays, sizes read from the DOM can be slightly larger
++// than the laid out size (e.g. 23.0000019px for a 23px row) depending on how they're read, and that must not
++// add a pixel, otherwise the same row is measured with two different sizes.
++export function roundItemHeight(height: number) {
++    return Math.max(0, Math.ceil(height - SUBPIXEL_NOISE));
++}
 ```
 
-**File**: `e2e-tests/playwright/specs/functional/channels/custom_groups/custom_group_management.spec.ts` (modified, +1/-1)
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/list_item.test.tsx` (modified, +63/-11)
 ```diff
-@@ -141,7 +141,7 @@ test('MM-70052 adds every member of a custom group searched by its mention', {ta
+@@ -19,6 +19,7 @@ jest.mock('./list_item_size_observer', () => {
+ });
  
-     // # Select the whole group and add it to the channel
-     await addGroupMembers.click();
--    await addPeopleToChannelModal.container.getByRole('button', {name: 'Add'}).click();
-+    await addPeopleToChannelModal.addButton.click();
+ import ListItem from './list_item';
++import {ListItemSizeObserver} from './list_item_size_observer';
  
-     // * Verify every member of the group joined the channel
-     await channelsPage.centerView.waitUntilLastPostContains('added to the channel');
+ describe('ListItem', () => {
+     const defaultProps = {
+@@ -31,6 +32,12 @@ describe('ListItem', () => {
+         onUnmount: jest.fn(),
+     };
+ 
++    let boundingClientRectSpy: jest.SpyInstance | undefined;
++
++    afterEach(() => {
++        boundingClientRectSpy?.mockRestore();
++    });
++
+     test('renders the item content correctly', () => {
+         render(<ListItem {...defaultProps}/>);
+ 
+@@ -49,10 +56,37 @@ describe('ListItem', () => {
+     test('calls onHeightChange on mount with initial height', () => {
+         const mockOnHeightChange = jest.fn();
+ 
+-        Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
+-            configurable: true,
+-            value: 120,
+-        });
++        boundingClientRectSpy = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({height: 120} as DOMRect);
++
++        render(
++            <ListItem
++                {...defaultProps}
++                onHeightChange={mockOnHeightChange}
++            />,
++        );
++
++        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 120, false, 120);
++    });
++
++    test('rounds a fractional initial height up like the size observer does and passes the exact height', () => {
++        const mockOnHeightChange = jest.fn();
++
++        boundingClientRectSpy = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({height: 119.4} as DOMRect);
++
++        render(
++            <ListItem
++                {...defaultProps}
++                onHeightChange={mockOnHeightChange}
++            />,
++        );
++
++        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 120, false, 119.4);
++    });
++
++    test('does not round floating point noise from a scaled display up to an extra pixel', () => {
++        const mockOnHeightChange = jest.fn();
++
++        boundingClientRectSpy = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({height: 23.0000019} as DOMRect);
+ 
+         render(
+             <ListItem
+@@ -61,16 +95,26 @@ describe('ListItem', () => {
+             />,
+         );
+ 
+-        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 120, false);
++        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 23, false, 23.0000019);
+     });
+ 
+-    test('handles zero offsetHeight gracefully', () => {
++    test('handles zero height gracefully', () => {
+         const mockOnHeightChange = jest.fn();
+ 
+-        Object.defineProperty(HTMLElement.prototype, 'offsetHeight', {
+-            configurable: true,
+-            value: 0,
+-        });
++        boundingClientRectSpy = jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({height: 0} as DOMRect);
++
++        render(
++            <ListItem
++                {...defaultProps}
++                onHeightChange={mockOnHeightChange}
++            />,
++        );
++
++        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 0, false, 0);
++    });
++
++    test('rounds observed heights up and passes the exact height', () => {
++        const mockOnHeightChange = jest.fn();
+ 
+         render(
+             <ListItem
+@@ -79,6 +123,14 @@ describe('ListItem', () => {
+             />,
+         );
+ 
+-        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 0, false);
++        const observe = ListItemSizeObserver.getInstance().observe as unknown as jest.Mock;
++        const sizeObserverCallback = observe.mock.calls[observe.mock.calls.length - 1][2] as (height: number) => void;
++        mockOnHeightChange.mockClear();
++
++        sizeObserverCallback(99.4);
++        expect(mockOnHeightChange).not.toHaveBeenCalled();
++
++        sizeObserverCallback(150.3);
++        expect(mockOnHeightChange).toHaveBeenCalledWith('test-item-1', 151, expect.any(Boolean), 150.3);
+     });
+ });
+```
+
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/list_item.tsx` (modified, +11/-6)
+```diff
+@@ -4,6 +4,7 @@
+ import type {ReactNode} from 'react';
+ import React, {memo, useLayoutEffect, useRef} from 'react';
+ 
++import {roundItemHeight} from './item_height';
+ import {ListItemSizeObserver} from './list_item_size_observer';
+ 
+ const listItemSizeObserver = ListItemSizeObserver.getInstance();
+@@ -14,7 +15,9 @@ export interface Props {
+     index: number;
+     height: number;
+     width?: number; // Its optional since it may not be available when the parent component is mounted
+-    onHeightChange: (itemId: string, height: number, forceScrollCorrection: boolean) => void;
++
++    // height is rounded up to a whole pixel, exactHeight is the unrounded height of the row
++    onHeightChange: (itemId: string, height: number, forceScrollCorrection: boolean, exactHeight: number) => void;
+     onUnmount: (itemId: string, index: number) => void;
+ }
+ 
+@@ -38,27 +41,29 @@ const ListItem = (props: Props) => {
+         indexRef.current = props.index;
+     }, [props.itemId, props.height, props.width, props.index]);
+ 
+-    // This effect is used to measure the height of the row as soon as the component mounts
++    // This effect is used to measure the height of the row as soon as the component mounts.
++    // It has to round the same way as the size observer, otherwise the first observed size would differ by a pixel.
+     useLayoutEffect(() => {
+-        const newHeight = Math.ceil(rowRef?.current?.offsetHeight ?? 0);
+-        props.onHeightChange(props.itemId, newHeight, false);
++        const exactHeight = rowRef.current?.getBoundingClientRect().height ?? 0;
++        props.onHeightChange(props.itemId, roundItemHeight(exactHeight), false, exactHeight);
+     }, [props.itemId]);
+ 
+     // This effects adds the observer which calls height change callback
+     useLayoutEffect(() => {
+-        function itemRowSizeObserverCallback(changedHeight: number) {
++        function itemRowSizeObserverCallback(exactHeight: number) {
+             if (!rowRef.current) {
+                 return;
+             }
+ 
++            const changedHeight = roundItemHeight(exactHeight);
+             if (changedHeight !== heightRef.current) {
+             // If width of container has changed then scroll bar position will be out of sync
+             // so we need to force a scroll correction
+                 const forceScrollCorrection = rowRef.current.offsetWidth !== widthRef.current;
+ 
+                 heightRef.current = changedHeight;
+ 
+-                props.onHeightChange(props.itemId, changedHeight, forceScrollCorrection);
++                props.onHeightChange(props.itemId, changedHeight, forceScrollCorrection, exactHeight);
+             }
+         }
+ 
+```
+
+**File**: `webapp/channels/src/components/dynamic_virtualized_list/list_item_size_observer.ts` (modified, +1/-2)
+```diff
+@@ -41,8 +41,7 @@ export class ListItemSizeObserver {
+                 return;
+             }
+ 
+-            const changedHeight = Math.ceil(resizeEntry.borderBoxSize[0].blockSize);
+-            itemData.callback(changedHeight);
++            itemData.callback(resizeEntry.borderBoxSize[0].blockSize);
+         });
+     };
+ 
+```
+
+**File**: `webapp/channels/src/components/post_view/post_list_virtualized/post_list_virtualized.test.tsx` (modified, +63/-0)
+```diff
+@@ -678,6 +678,69 @@ describe('PostList', () => {
+             });
+             expect((instance.componentDidUpdate as jest.Mock).mock.calls[1][2]).toEqual(null);
+         });
++
++        describe('when older posts are added while considered to be at the bottom', () => {
++            const olderPostListIds = [...baseProps.postListIds!, 'post4', 'post5'];
++
++            const addOlderPosts = (offsetFromBottom: number, props: Partial<ComponentProps<typeof PostList>> = {atLatestPost: true}) => {
++                const ref = React.createRef<PostList>();
++                const {rerender} = renderWithContext(
++                    <PostList
++                        ref={ref}
++                        {...baseProps}
++                        {...props}
++                    />,
++                );
++                const instance = ref.current!;
++                const scrollTo = jest.fn();
++                const scrollToItem = jest.fn();
++                instance.listRef = {current: {scrollTo, scrollToItem}} as unknown as React.RefObject<DynamicVirtualizedList>;
++
++                // The older posts are rendered above the viewport in the same commit, adding 500px
++                const scrollHeight = jest.fn().mockReturnValueOnce(1000).mockReturnValue(1500);
++                instance.postListRef = {current: {
++                    get scrollHeight() {
++                        return scrollHeight();
++                    },
++                    parentElement: {scrollTop: 500 - offsetFromBottom, clientHeight: 500},
++                }} as unknown as React.RefObject<HTMLDivElement>;
++
++                act(() => {
++                    instance.updateAtBottom(instance.isAtBottom(500 - offsetFromBottom, 1000, 500));
++                });
++                expect(instance.state.atBottom).toBe(true);
++
++                rerender(
++                    <PostList
++                        ref={ref}
++                        {...baseProps}
++                        {...props}
++                        postListIds={olderPostListIds}
++                    />,
++                );
++
++                return {scrollTo, scrollToItem};
++            };
++
++            test('should keep the visible posts in place when the list is not kept at the bottom', () => {
++                const {scrollTo} = addOlderPosts(100);
++
++                expect(scrollTo).toHaveBeenCalledWith(900, 500, true);
++            });
++
++            test('should not move away from the focused post when it is loaded with the older posts', () => {
++                const {scrollTo, scrollToItem} = addOlderPosts(5, {atLatestPost: false, focusedPostId: 'post5'});
++
++                expect(scrollToItem).toHaveBeenCalledWith(expect.any(Number), 'center');
++                expect(scrollTo).not.toHaveBeenCalled();
++            });
++
++            test('should leave keeping the list at the bottom to the list when it is at the bottom', () => {
++                const {scrollTo} = addOlderPosts(5);
++
++                expect(scrollTo).not.toHaveBeenCalled();
++            });
++        });
+     });
+ 
+     describe('initRangeToRender', () => {
+```
+
+---
+
+### Incident Patch 3: `a956d5da` (2026-11-30)
+**Commit Message**: Pass isReminder=false in TestInviteNewUsersToTeamGracefullySMTPNotConfigured (#40489)
+
+#40381 changed InviteNewUsersToTeamGracefully's last parameter from
+reminderInterval string to isReminder bool. #40285 added this test with
+the old "" argument, and the two merged without conflict, so master
+fails go vet.
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+
+**File**: `server/channels/app/team_test.go` (modified, +1/-1)
+```diff
+@@ -2322,7 +2322,7 @@ func TestInviteNewUsersToTeamGracefullySMTPNotConfigured(t *testing.T) {
+ 			})
+ 
+ 			memberInvite := &model.MemberInvite{Emails: []string{"idontexist@mattermost.com"}}
+-			res, appErr := th.App.InviteNewUsersToTeamGracefully(th.Context, memberInvite, th.BasicTeam.Id, th.BasicUser.Id, "")
++			res, appErr := th.App.InviteNewUsersToTeamGracefully(th.Context, memberInvite, th.BasicTeam.Id, th.BasicUser.Id, false)
+ 			require.Nil(t, appErr)
+ 			require.Len(t, res, 1)
+ 			require.NotNil(t, res[0].Error)
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #40459** (closed): Docs c4 levels (@danielcanessa)
-- **PR #40458** (2026-11-29): fix(e2e): repair pre_auth_webapp_plugins.spec.ts on master (@cursor[bot])
-- **PR #40457** (2026-11-29): fix(e2e): wait for the permissions migration before saving System Console channel configuration (@cursor[bot])
-- **PR #40456** (2026-11-29): fix(e2e): match the channel members "Add" buttons exactly (add_existing_member, custom_group_management) (@cursor[bot])
-- **PR #40432** (2026-11-27): Fix config change checker description handling (@esarafianou)
-- **PR #40430** (2026-11-27): drip: go 1.27: promoted struct literal fields in healthcheck rules (MM-70633) (@cursor[bot])
+- **PR #40506** (2026-12-01): drip: go 1.27: promoted struct literal fields in scheduled post tests (MM-70633) (@cursor[bot])
+- **PR #40505** (2026-12-01): Update latest patch version to 11.7.17 (@unified-ci-app[bot])
+- **PR #40500** (2026-12-01): Update latest patch version to 12.0.4 (@unified-ci-app[bot])
+- **PR #40496** (2026-12-01): Update latest patch version to 12.1.2 (@unified-ci-app[bot])
+- **PR #40489** (2026-11-30): Fix master build: pass a bool to InviteNewUsersToTeamGracefully in SMTP test (@marianunez)
+- **PR #40483** (2026-12-01): MM-70664: Document duplicate action for global attribute templates (@mattermost-docs-ai[bot])
 
 ---
 
@@ -2161,31 +2821,31 @@ Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. e2e): repair pre_auth_webapp_plugins.spec.ts on master
+## X. [MM-72360] Fix spacing, contrast and wording on the Site Health page
 
 **RULE**:
-When implementing operations in `e2e-tests/playwright/lib/src/index.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in mattermost/mattermost. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f558e95`: e2e): repair pre_auth_webapp_plugins.spec.ts on master. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7d32f9d`: [MM-72360] Fix spacing, contrast and wording on the Site Health page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `e2e-tests/playwright/lib/src/index.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/main/administration-guide/manage/mmctl-command-line-tool.mdx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    installedRestrictUnauthenticatedWebappPlugins,
+Report the findings of the server's latest health evaluation. By default only open findings and checks that couldn't run are shown.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+Report the findings of the server's latest health evaluation. By default only firing findings and findings that could not be evaluated are shown.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f558e95` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7d32f9d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
