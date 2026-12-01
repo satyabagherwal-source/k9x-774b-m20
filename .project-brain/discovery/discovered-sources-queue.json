@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T22:42:18.048Z",
+  "updated_at": "2026-12-01T23:13:48.495Z",
   "stats": {
-    "total_discovered": 12545,
-    "approved_pending_harvest": 11913,
+    "total_discovered": 12552,
+    "approved_pending_harvest": 11920,
     "harvested_count": 0,
     "rejected_count": 632,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11939,
+      "COMMUNITY_AND_EXPERT": 11946,
       "OFFICIAL_DOCUMENTATION": 341,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -271596,6 +271596,160 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/aws-aws-cdk-learnings.md",
         "fileName": "aws-aws-cdk-learnings.md"
+      }
+    },
+    "SRC-7B8694D1FFCF": {
+      "id": "SRC-7B8694D1FFCF",
+      "url": "https://lingo.dev/docs/devtools/cli/migration",
+      "title": "https://lingo.dev/docs/devtools/cli/migration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:47.717Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-72B163080186": {
+      "id": "SRC-72B163080186",
+      "url": "https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a",
+      "title": "https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:47.859Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-FE1839DC0AFD": {
+      "id": "SRC-FE1839DC0AFD",
+      "url": "https://github.com/lingodotdev/lingo.dev/pull/2272",
+      "title": "https://github.com/lingodotdev/lingo.dev/pull/2272",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:47.998Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-3F18F377D744": {
+      "id": "SRC-3F18F377D744",
+      "url": "https://github.com/lingodotdev/lingo.dev/commit/d5bc0b0190990161d41206c898f817c7d52d5916",
+      "title": "https://github.com/lingodotdev/lingo.dev/commit/d5bc0b0190990161d41206c898f817c7d52d5916",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:48.122Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-4A2301A83CBE": {
+      "id": "SRC-4A2301A83CBE",
+      "url": "https://github.com/cherkanovart",
+      "title": "https://github.com/cherkanovart",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:48.247Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-44BB5800E03A": {
+      "id": "SRC-44BB5800E03A",
+      "url": "https://github.com/lingodotdev/lingo.dev/pull/2269",
+      "title": "https://github.com/lingodotdev/lingo.dev/pull/2269",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:48.371Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
+      }
+    },
+    "SRC-1177A32EC0FC": {
+      "id": "SRC-1177A32EC0FC",
+      "url": "https://github.com/ohmoses",
+      "title": "https://github.com/ohmoses",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T23:13:48.495Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md",
+        "fileName": "lingodotdev-lingo.dev-learnings.md"
       }
     }
   }

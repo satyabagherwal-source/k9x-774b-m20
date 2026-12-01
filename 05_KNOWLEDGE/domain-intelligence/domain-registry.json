@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T23:03:23.967Z",
-  "total_records": 3110,
+  "last_updated": "2026-12-01T23:13:50.342Z",
+  "total_records": 3113,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1136,
+      "total": 1137,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1218,7 +1218,8 @@
         "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
         "DOM-D-FC46EB35",
         "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants",
-        "DOM-D-B9B5E9BA"
+        "DOM-D-B9B5E9BA",
+        "DOM-D-58DF545F"
       ]
     },
     "E": {
@@ -1370,7 +1371,7 @@
       ]
     },
     "G": {
-      "total": 515,
+      "total": 517,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1886,7 +1887,9 @@
         "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants",
         "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-gary23w-f-ck_data_brokers-core-invariants"
+        "domain_intelligence-architecture-intelligence-gary23w-f-ck_data_brokers-core-invariants",
+        "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-core-invariants",
+        "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants"
       ]
     },
     "H": {
@@ -9093,8 +9096,8 @@
       "title": "Content & Information Intelligence: crossplane/crossplane Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-content-information-intelligence-crossplane-crossplane-cor.md",
       "repository": "crossplane/crossplane",
-      "content_hash": "036e633cc3d18844fffff9805b52df497e77b875053a292a8e3688f8a4981994",
-      "created_at": "2026-11-30T14:21:53.458Z"
+      "content_hash": "69d2df26f00e2c94fcc5aa32b908f214dba5afd5822d52306b6cc5bf6a6664a7",
+      "created_at": "2026-12-01T23:13:05.108Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-core-invariants",
@@ -9171,8 +9174,8 @@
       "title": "Content & Information Intelligence: crossplane-crossplane-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crossplane-crossplane-learnings-content-information-intelligence-crossplane-cros.md",
       "repository": "crossplane-crossplane-learnings",
-      "content_hash": "675a16b15a19bea7cfd8949c7aa7e3e2e3c725530b4d7fb5ff76577a83a139d0",
-      "created_at": "2026-11-30T14:22:06.708Z"
+      "content_hash": "e81ec34665b811d5fe81c7e40257413c10d525e3880515326d951c15aee647da",
+      "created_at": "2026-12-01T23:13:50.342Z"
     },
     "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mitmproxy-mitmproxy-learnings-core-invariants",
@@ -14472,8 +14475,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-research-knowledge-intelligence-deepseek-ai-deepseek-.md",
       "repository": "deepseek-ai/DeepSeek-V3",
-      "content_hash": "250b9081c06af92aff0ab98a4c7f236d5c8008e1873079c5dc152c0ee4aae430",
-      "created_at": "2026-11-30T14:21:42.631Z"
+      "content_hash": "c9ca2a0b70f17c9a0ffb9d69609fa821e57a5213552d385a3d347068133479e6",
+      "created_at": "2026-12-01T23:12:51.685Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-core-invariants",
@@ -14532,8 +14535,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v3-learnings-research-knowledge-intelligence-hf-deepseek.md",
       "repository": "hf-deepseek-ai-deepseek-v3-learnings",
-      "content_hash": "c31e3cb9dec78b737e965f03741f6394ea0edad3fc69d167fdb5297915708074",
-      "created_at": "2026-11-30T14:22:05.369Z"
+      "content_hash": "c68ae0d88828d1558b35a80e422941fe25de3307648617999bd72e34ce7c43c4",
+      "created_at": "2026-12-01T23:13:08.781Z"
     },
     "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-keybase-client-learnings-core-invariants",
@@ -53520,6 +53523,66 @@
       "repository": "gary23w/f-ck_data_brokers",
       "content_hash": "faa38f539e234e4f36606c34b8d564d9905b6d6cc3d4233ae9a2c2f404acc989",
       "created_at": "2026-12-01T22:41:54.113Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lingodotdev/lingo.dev Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-architecture-intelligence-lingodotdev-lingo-dev-core-invar.md",
+      "repository": "lingodotdev/lingo.dev",
+      "content_hash": "cdec427383b6efbcfb05a98d112c010f429a92a0d6221b79da71c42b8c23255b",
+      "created_at": "2026-12-01T23:12:59.922Z"
+    },
+    "DOM-D-58DF545F": {
+      "record_id": "DOM-D-58DF545F",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): lingodotdev/lingo.dev",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  \n> **Source Version**: `b6dc2a7c`  \n> **License**: Apache-2.0  \n> **Synthesized By**: zero-clone-",
+      "content_hash": "a15f7ff00970c013ef091906bd83edb0230e14f192929399d07ebf05dc9842f9",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  \n> **Source**: github ([https://github.com/ling",
+      "provenance": {
+        "source_uri": "project://lingodotdev-lingo.dev/lingodotdev-lingo.dev-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T23:13:09.096Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (lingodotdev-lingo.dev)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of lingodotdev-lingo.dev"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T23:13:47.453Z"
+    },
+    "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-lingodotdev-lingo-dev-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: lingodotdev-lingo.dev-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-lingodotdev-lingo-dev-learnings-architecture-intelligence-lingodotdev-lingo-dev-.md",
+      "repository": "lingodotdev-lingo.dev-learnings",
+      "content_hash": "bc61e86edae2eba12e26aca1d6f2337e4be595702afafdcbd7e68be40adf8124",
+      "created_at": "2026-12-01T23:13:48.901Z"
     }
   }
 }

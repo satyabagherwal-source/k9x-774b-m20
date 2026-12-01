@@ -15175,3 +15175,7 @@ Every entry in this ledger must capture:
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `74746b68` | Multi-dimensional audit evidence | 2026-12-01T22:42:08.960Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-01T22:52:35.618Z |
 | `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T23:03:09.099Z |
+| `learn-huggingface-deepseek-ai-deepseek-v3` | `https://huggingface.co/deepseek-ai/DeepSeek-V3` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T23:12:51.375Z |
+| `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `b6dc2a7c` | Multi-dimensional audit evidence | 2026-12-01T23:12:59.579Z |
+| `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `8fb9c618` | Multi-dimensional audit evidence | 2026-12-01T23:13:04.491Z |
+| `learn-dom-d-58df545f` | `project://lingodotdev-lingo.dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | 2026-12-01T23:13:47.511Z |

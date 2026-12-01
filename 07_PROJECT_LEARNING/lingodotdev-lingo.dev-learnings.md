@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source**: github ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
-> **Source Version**: `b3fba7d0`  
+> **Source Version**: `b6dc2a7c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-22T03:37:49.198Z  
+> **Timestamp**: 2026-12-01T23:12:58.737Z  
 > **Learning ID**: `learn-github-lingodotdev-lingo-dev`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lingodotdev/lingo.dev](https://github.com/lingodotdev/lingo.dev))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-22T03:37:49.192Z  
+> **Harvest Timestamp**: 2026-12-01T23:12:58.732Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1209,232 +1209,259 @@ function _getConfigFilePath() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b3fba7d0` (2026-11-20)
-**Commit Message**: fix(deps): bump next and fast-xml-parser for security advisories (#2269)
+### Incident Patch 1: `b6dc2a7c` (2026-11-30)
+**Commit Message**: chore: bump package versions (#2270)
 
-- next 16.4.1 -> 16.4.6 (fixes advisories affecting <=16.4.4)
-- fast-xml-parser 5.7.0 -> 5.12.1, and raise the workspace override floor to 5.12.0
+Co-authored-by: Max Prilutskiy <[REDACTED_EMAIL]>
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `.changeset/patched-next-xml-parser.md` (added, +6/-0)
+**File**: `.changeset/lingo-dev-replaced-notice.md` (removed, +0/-5)
 ```diff
-@@ -0,0 +1,6 @@
-+---
-+"@lingo.dev/_compiler": patch
-+"@lingo.dev/compiler": patch
-+---
+@@ -1,5 +0,0 @@
+----
+-"lingo.dev": patch
+----
+-
+-Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
+```
+
+**File**: `.changeset/patched-next-xml-parser.md` (removed, +0/-6)
+```diff
+@@ -1,6 +0,0 @@
+----
+-"@lingo.dev/_compiler": patch
+-"@lingo.dev/compiler": patch
+----
+-
+-Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
+```
+
+**File**: `demo/new-compiler-next16/CHANGELOG.md` (modified, +7/-0)
+```diff
+@@ -1,5 +1,12 @@
+ # @compiler/demo-next
+ 
++## 0.1.42
 +
-+Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
++### Patch Changes
++
++- Updated dependencies [[`b3fba7d`](https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a)]:
++  - @lingo.dev/compiler@0.4.15
++
+ ## 0.1.41
+ 
+ ### Patch Changes
 ```
 
 **File**: `demo/new-compiler-next16/package.json` (modified, +1/-1)
 ```diff
-@@ -9,7 +9,7 @@
-   },
-   "dependencies": {
-     "@lingo.dev/compiler": "workspace:*",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "react": "19.2.0",
-     "react-dom": "19.2.0"
-   },
+@@ -1,6 +1,6 @@
+ {
+   "name": "@compiler/demo-next",
+-  "version": "0.1.41",
++  "version": "0.1.42",
+   "private": true,
+   "scripts": {
+     "dev": "next dev",
 ```
 
-**File**: `packages/compiler/package.json` (modified, +2/-2)
+**File**: `packages/cli/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -45,7 +45,7 @@
-     "@types/lodash": "4.17.21",
-     "@types/object-hash": "3.0.6",
-     "@types/react": "19.2.7",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "tsup": "8.5.1",
-     "typescript": "5.9.3",
-     "vitest": "4.1.12"
-@@ -66,7 +66,7 @@
-     "ai": "6.0.280",
-     "dedent": "1.7.0",
-     "dotenv": "16.4.5",
--    "fast-xml-parser": "5.7.0",
-+    "fast-xml-parser": "5.12.1",
-     "ini": "5.0.0",
-     "lodash": "4.18.1",
-     "node-machine-id": "1.1.12",
+@@ -1,5 +1,11 @@
+ # lingo.dev
+ 
++## 0.138.13
++
++### Patch Changes
++
++- [#2272](https://github.com/lingodotdev/lingo.dev/pull/2272) [`d5bc0b0`](https://github.com/lingodotdev/lingo.dev/commit/d5bc0b0190990161d41206c898f817c7d52d5916) Thanks [@cherkanovart](https://github.com/cherkanovart)! - Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
++
+ ## 0.138.12
+ 
+ ### Patch Changes
 ```
 
-**File**: `packages/new-compiler/package.json` (modified, +2/-2)
+**File**: `packages/cli/package.json` (modified, +1/-1)
 ```diff
-@@ -146,7 +146,7 @@
-     "@types/react": "19.2.7",
-     "@types/react-dom": "19.2.3",
-     "@types/ws": "8.18.1",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "tsdown": "0.18.2",
-     "tsx": "4.21.0",
-     "typescript": "5.9.3",
-@@ -170,7 +170,7 @@
-     "ai": "6.0.280",
-     "ai-sdk-ollama": "3.8.8",
-     "dotenv": "17.2.3",
--    "fast-xml-parser": "5.7.0",
-+    "fast-xml-parser": "5.12.1",
-     "ini": "5.0.0",
-     "intl-messageformat": "11.0.6",
-     "lingo.dev": "workspace:^",
+@@ -1,6 +1,6 @@
+ {
+   "name": "lingo.dev",
+-  "version": "0.138.12",
++  "version": "0.138.13",
+   "description": "Lingo.dev CLI",
+   "private": false,
+   "repository": {
 ```
 
-**File**: `packages/react/package.json` (modified, +1/-1)
+**File**: `packages/compiler/CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -53,7 +53,7 @@
-     "@types/react": "19.2.7",
-     "@types/react-dom": "19.2.3",
-     "@vitejs/plugin-react": "4.4.1",
--    "next": "16.4.1",
-+    "next": "16.4.6",
-     "react": "19.2.3",
-     "react-dom": "19.2.3",
-     "tsup": "8.5.1",
+@@ -1,5 +1,11 @@
+ # @lingo.dev/\_compiler
+ 
++## 0.12.17
++
++### Patch Changes
++
++- [#2269](https://github.com/lingodotdev/lingo.dev/pull/2269) [`b3fba7d`](https://github.com/lingodotdev/lingo.dev/commit/b3fba7d0272d139176064a9162a834bdace0712a) Thanks [@ohmoses](https://github.com/ohmoses)! - Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
++
+ ## 0.12.16
+ 
+ ### Patch Changes
 ```
 
-**File**: `pnpm-lock.yaml` (modified, +121/-112)
+**File**: `packages/compiler/package.json` (modified, +1/-1)
 ```diff
-@@ -5,7 +5,7 @@ settings:
-   excludeLinksFromLockfile: false
- 
- overrides:
--  fast-xml-parser: '>=5.5.6 <6'
-+  fast-xml-parser: '>=5.12.0 <6'
-   shell-quote: '>=1.11.0 <2'
-   seroval: '>=1.6.11 <2'
-   '@modelcontextprotocol/sdk': '>=1.26.0 <2'
-@@ -120,8 +120,8 @@ importers:
-         specifier: workspace:*
-         version: link:../../packages/new-compiler
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@20.19.25)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-+        specifier: 16.4.6
-+        version: 16.4.6(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@20.19.25)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
-       react:
-         specifier: 19.2.0
-         version: 19.2.0
-@@ -625,8 +625,8 @@ importers:
-         specifier: 16.4.5
-         version: 16.4.5
-       fast-xml-parser:
--        specifier: '>=5.5.6 <6'
--        version: 5.7.0
-+        specifier: '>=5.12.0 <6'
-+        version: 5.12.1
-       ini:
-         specifier: 5.0.0
-         version: 5.0.0
-@@ -674,8 +674,8 @@ importers:
-         specifier: 19.2.7
-         version: 19.2.7
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       tsup:
-         specifier: 8.5.1
-         version: 8.5.1(@swc/core@1.15.3(@swc/helpers@0.5.23))(jiti@2.7.0)(postcss@8.5.23)(tsx@4.21.0)(typescript@5.9.3)(yaml@2.9.0)
-@@ -781,8 +781,8 @@ importers:
-         specifier: 17.2.3
-         version: 17.2.3
-       fast-xml-parser:
--        specifier: '>=5.5.6 <6'
--        version: 5.7.0
-+        specifier: '>=5.12.0 <6'
-+        version: 5.12.1
-       ini:
-         specifier: 5.0.0
-         version: 5.0.0
-@@ -842,8 +842,8 @@ importers:
-         specifier: 8.18.1
-         version: 8.18.1
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.56.1)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.56.1)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       tsdown:
-         specifier: 0.18.2
-         version: 0.18.2(synckit@0.11.11)(typescript@5.9.3)
-@@ -888,8 +888,8 @@ importers:
-         specifier: 4.4.1
-         version: 4.4.1(vite@7.3.7(@types/node@25.0.3)(jiti@2.7.0)(lightningcss@1.30.2)(terser@5.44.1)(tsx@4.21.0)(yaml@2.9.0))
-       next:
--        specifier: 16.4.1
--        version: 16.4.1(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-+        specifier: 16.4.6
-+        version: 16.4.6(@babel/core@7.29.7)(@opentelemetry/api@1.9.0)(@playwright/test@1.57.0)(@types/node@25.0.3)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-       react:
-         specifier: 19.2.3
-         version: 19.2.3
-@@ -2530,57 +2530,57 @@ packages:
-       '@emnapi/core': ^1.7.1
-       '@emnapi/runtime': ^1.7.1
- 
--  '@next/env@16.4.1':
--    resolution: {integrity: sha512-5sUUrrSvs/2/2LnLoesybMGx12EtPB46fdZ6RhAw0XDGSPxU2LFyQBB7yuEiOFFJPKmBY6+q2jTr1/AMbnp0/g==}
-+  '@next/env@16.4.6':
-+    resolution: {integrity: sha512-SunBjJ6t+oBtecS3dTjdVuMhUogP5wD/vrGL5EVuQYM1iS4O5ilL51HkiJ3sPjMzRHiCChvr4dbaSJbR7F3lxA==}
- 
--  '@next/swc-darwin-arm64@16.4.1':
--    resolution: {integrity: sha512-U+hQ5Gj3fpzf4fveTIF3dpUFYhaSW8vHhdAnbiIomzXzg7boreYFgBqprepXFtW4sw+aTttiNmg0gew/iFNhbg==}
-+  '@next/swc-darwin-arm64@16.4.6':
-+    resolution: {integrity: sha512-kJ4VVZkley17xKaJx72QN2IBqjrj7zenCQZaUF0l9ShS/1Mt2kW4+Z5KGG6vgr3L/J562xTOizVyM1iA/u5nlg==}
-     engines: {node: '>= 10'}
-     cpu: [arm64]
-     os: [darwin]
- 
--  '@next/swc-darwin-x64@16.4.1':
--    resolution: {integrity: sha512-/hqC3V1XLUjhMASf/WridKdO9FXoEgN3HBWmtKbj00MPgnltutfraWJ3bYTpCRIgEIpbjJyOVLpYgAhh/BkdcQ==}
-+  '@next/swc-darwin-x64@16.4.6':
-+    resolution: {integrity: sha512-eIPGZIqC+8JKaeZmvnCANJQF4xWkkHqSnAAajtFxgwDMAOnCgxNvP52SeWZ41PyVwoe+Le/NQuZSaQ8j7YshSA==}
-     engines: {node: '>= 10'}
-     cpu: [x64]
-     os: [darwin]
- 
--  '@next/swc-linux-arm64-gnu@16.4.1':
--    resolution: {integrity: sha512-GHzncHbcaS9g95kcvTNtKQW3aCLoR+xc3Jm7qrkpk1R+D2BjMHIPyvQGRPKCdMX95BsH/421jBUK06q9tEwzjw==}
-+  '@next/swc-linux-arm64-gnu@16.4.6':
-+    resolution: {integrity: sha512-9nI6O8vvczH2D9ZNdMGqb/3NuT15T9ksOZnAmx9/gjF2cOi74+xxyf1Hk96uIMfm14c9y6wHeBq6SH8g6udvcA==}
-     engines: {node: '>= 10'}
-     cpu: [arm64]
-     os: [linux]
-     libc: [glibc]
- 
--  '@next/swc-linux-arm64-musl@16.4.1':
--    resolution: {integrity: sha512-1SuJyDxW/PR9dHJat/ZRgcYLhuSZ+1psP4DlKb2tKIuXbjygqpLrJWRSq+onZQBv8LcmU67EIrmb6c3XTaJLjw==}
-+  '@next/swc-linux-arm64-musl@16.4.6':
-+    resolution: {integrity:
+@@ -1,6 +1,6 @@
+ {
+   "name": "@lingo.dev/_compiler",
+-  "version": "0.12.16",
++  "version": "0.12.17",
+   "description": "Lingo.dev Compiler",
+   "private": false,
+   "repository": {
 ```
 
-**File**: `pnpm-workspace.yaml` (modified, +1/-1)
+---
+
+### Incident Patch 2: `d5bc0b01` (2026-11-30)
+**Commit Message**: feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli (#2272)
+
+* feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli
+
+Every run prints, to stderr, that lingo.dev is replaced by @lingo.dev/cli,
+that support ends at the end of 2026, the migrate command and the migration
+guide link. Under GitHub Actions the same text is also emitted once as a
+::warning:: annotation so it shows in pull request checks. Commands that
+clear the screen print the notice again after clearing in a terminal.
+
+* chore: rerun pull request checks
+
+**File**: `.changeset/lingo-dev-replaced-notice.md` (added, +5/-0)
 ```diff
-@@ -7,7 +7,7 @@ packages:
-   - "php/*"
-   - "scripts/*"
- overrides:
--  fast-xml-parser: ">=5.5.6 <6"
-+  fast-xml-parser: ">=5.12.0 <6"
-   shell-quote: ">=1.11.0 <2"
-   seroval: ">=1.6.11 <2"
-   "@modelcontextprotocol/sdk": ">=1.26.0 <2"
+@@ -0,0 +1,5 @@
++---
++"lingo.dev": patch
++---
++
++Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
+```
+
+**File**: `packages/cli/src/cli/index.ts` (modified, +2/-0)
+```diff
+@@ -1,5 +1,7 @@
+ import { loadDotenv } from "./utils/env";
++import { announceReplacement } from "./utils/replacement-notice";
+ loadDotenv();
++announceReplacement();
+ 
+ import { InteractiveCommand } from "interactive-commander";
+ import figlet from "figlet";
+```
+
+**File**: `packages/cli/src/cli/utils/replacement-notice.spec.ts` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { announceReplacement } from "./replacement-notice";
++
++function runAnnouncement(githubActions: string) {
++  vi.stubEnv("GITHUB_ACTIONS", githubActions);
++  const stdoutWrite = vi
++    .spyOn(process.stdout, "write")
++    .mockImplementation(() => true);
++  const log = vi.spyOn(console, "log").mockImplementation(() => {});
++  const info = vi.spyOn(console, "info").mockImplementation(() => {});
++  const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
++
++  announceReplacement();
++
++  return {
++    stdoutCalls:
++      stdoutWrite.mock.calls.length +
++      log.mock.calls.length +
++      info.mock.calls.length,
++    stderrCalls: warn.mock.calls.length,
++    annotations: warn.mock.calls
++      .flat()
++      .map(String)
++      .filter((line) => line.startsWith("::warning::")),
++  };
++}
++
++describe("announceReplacement", () => {
++  afterEach(() => {
++    vi.restoreAllMocks();
++    vi.unstubAllEnvs();
++  });
++
++  it("keeps stdout clean and adds one single-line annotation under GitHub Actions", () => {
++    const { stdoutCalls, annotations } = runAnnouncement("true");
++
++    expect(stdoutCalls).toBe(0);
++    expect(annotations).toHaveLength(1);
++    expect(annotations[0]).not.toContain("\n");
++  });
++
++  it("writes only to stderr and adds no annotation outside GitHub Actions", () => {
++    const { stdoutCalls, stderrCalls, annotations } = runAnnouncement("");
++
++    expect(stdoutCalls).toBe(0);
++    expect(stderrCalls).toBeGreaterThan(0);
++    expect(annotations).toHaveLength(0);
++  });
++});
+```
+
+**File**: `packages/cli/src/cli/utils/replacement-notice.ts` (added, +17/-0)
+```diff
+@@ -0,0 +1,17 @@
++const replacementNotice = [
++  "lingo.dev is replaced by @lingo.dev/cli. Support for this package ends at the end of 2026.",
++  "Convert your i18n.json with npx @lingo.dev/cli migrate, then follow the migration guide:",
++  "https://lingo.dev/docs/devtools/cli/migration",
++];
++
++export function renderReplacementNotice() {
++  console.warn("\x1b[33m%s\x1b[0m", `\n⚠️  ${replacementNotice.join("\n")}\n`);
++}
++
++export function announceReplacement() {
++  renderReplacementNotice();
++
++  if (process.env.GITHUB_ACTIONS === "true") {
++    console.warn(`::warning::${replacementNotice.join(" ")}`);
++  }
++}
+```
+
+**File**: `packages/cli/src/cli/utils/ui.ts` (modified, +4/-0)
+```diff
+@@ -3,6 +3,7 @@ import figlet from "figlet";
+ import { vice } from "gradient-string";
+ import readline from "readline";
+ import { colors } from "../constants";
++import { renderReplacementNotice } from "./replacement-notice";
+ import fs from "fs"; // <-- ADD THIS IMPORT
+ 
+ function isCI(): boolean {
+@@ -11,6 +12,9 @@ function isCI(): boolean {
+ 
+ export async function renderClear() {
+   process.stdout.write("\x1b[2J\x1b[H");
++  if (process.stdout.isTTY && process.stderr.isTTY) {
++    renderReplacementNotice();
++  }
+ }
+ 
+ export async function renderSpacer() {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2275** (closed): fix(deps): bump minimatch and glob for security advisories (@qtrgq)
+- **PR #2272** (2026-11-30): feat(cli): warn on every run that lingo.dev is replaced by @lingo.dev/cli (@cherkanovart)
+- **PR #2270** (2026-11-30): chore: bump package versions (@github-actions[bot])
 - **PR #2269** (2026-11-20): fix(deps): bump next and fast-xml-parser for security advisories (@ohmoses)
 - **PR #2268** (closed): chore(deps): bump the npm_and_yarn group across 4 directories with 2 updates (@dependabot[bot])
 - **PR #2267** (closed): chore(deps): bump the npm_and_yarn group across 1 directory with 2 updates (@dependabot[bot])
-- **PR #2265** (2026-11-09): fix(deps): bump glob and minimatch for security advisories (@AndreyHirsa)
-- **PR #2264** (2026-11-09): fix(deps): override joi, decode-uri-component and qs for security advisories (@AndreyHirsa)
-- **PR #2263** (closed): chore(deps): bump minimatch from 10.2.6 to 11.0.1 in the npm_and_yarn group across 1 directory (@dependabot[bot])
 
 ---
 
@@ -1448,39 +1475,3 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. deps): bump next and fast-xml-parser for security advisories
-
-**RULE**:
-When implementing operations in `.changeset/patched-next-xml-parser.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lingodotdev/lingo.dev. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `b3fba7d0`: deps): bump next and fast-xml-parser for security advisories. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/patched-next-xml-parser.md`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```typescript
-// Verified production-grade fix pattern:
----
-"@lingo.dev/_compiler": patch
-"@lingo.dev/compiler": patch
----
-
-Update fast-xml-parser to 5.12.1 and next (dev) to 16.4.6 to fix Dependabot security advisories.
-```
-
-**NEGATIVE CONSTRAINT**:
-```typescript
-// Induced defect failure mode:
-// Defect-prone omission of boundary validation
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b3fba7d0` are properly handled with clean fallback behavior.

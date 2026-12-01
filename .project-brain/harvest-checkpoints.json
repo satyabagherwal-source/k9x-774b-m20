@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T23:03:09.113Z",
+  "last_updated": "2026-12-01T23:13:04.503Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1310,14 +1310,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3",
-      "content_hash": "86c321d8e4d4e353f65a4ca045aaefa8a9d298e0cd6c7941c875de2744b4e8db",
-      "verified_at": "2026-11-30T14:21:42.294Z",
+      "content_hash": "b6b6645852443436329fbc530a937c17af9f4d9e7d5e36244c271f093ba15524",
+      "verified_at": "2026-12-01T23:12:51.386Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:21:42.294Z"
+      "last_updated": "2026-12-01T23:12:51.386Z"
     },
     "baidu/Unlimited-OCR": {
       "repository": "baidu/Unlimited-OCR",
@@ -7566,14 +7566,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crossplane-crossplane",
-      "content_hash": "33d82152fb4c910294cad699e134b45fac1f753d61b81ff33640eb855c6f2ee1",
-      "verified_at": "2026-11-30T14:21:52.756Z",
+      "content_hash": "1c48599588c0dfbdbbc8f5e0525b119732e6bc4d75e9971eedb851ce8440bbd1",
+      "verified_at": "2026-12-01T23:13:04.502Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:21:52.756Z"
+      "last_updated": "2026-12-01T23:13:04.502Z"
     },
     "apple/foundationdb": {
       "repository": "apple/foundationdb",
@@ -8616,14 +8616,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lingodotdev-lingo-dev",
-      "content_hash": "dded2e742ff0a8766990c5b06805cc8c2df6d665916cd1dd4e9fe10ba3e61a8c",
-      "verified_at": "2026-11-22T03:37:50.236Z",
+      "content_hash": "f38cf139cf4387b8c09b22e89c8c7885237dbb3b270918c7b2a80c93ad3f8781",
+      "verified_at": "2026-12-01T23:12:59.590Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-22T03:37:50.236Z"
+      "last_updated": "2026-12-01T23:12:59.590Z"
     },
     "StarTrail-org/LEANN": {
       "repository": "StarTrail-org/LEANN",

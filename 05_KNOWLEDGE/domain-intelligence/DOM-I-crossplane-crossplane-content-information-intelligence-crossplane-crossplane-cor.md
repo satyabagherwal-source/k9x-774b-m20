@@ -4,17 +4,17 @@
 {
   "source_repository": "crossplane/crossplane",
   "source_url": "https://github.com/crossplane/crossplane",
-  "source_version": "53c03a65",
+  "source_version": "8fb9c618",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T14:21:53.097Z",
+  "timestamp": "2026-12-01T23:13:04.812Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crossplane-crossplane",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `53c03a65`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T14:21:53.097Z`  
+> **Provenance**: Harvested from [crossplane/crossplane](https://github.com/crossplane/crossplane) (Revision: `8fb9c618`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T23:13:04.812Z`  
 > **Learning ID**: `learn-github-crossplane-crossplane`
 
 
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crossplane-crossplane-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crossplane/crossplane](https://github.com/crossplane/crossplane))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:21:51.078Z  
+> **Harvest Timestamp**: 2026-12-01T23:13:03.362Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The Cloud Native Control Plane
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12274 stars
+- **Stars / Engagement**: 12289 stars
 
 ---
 
@@ -1539,10 +1539,10 @@ type startCommand struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `53c03a65` (2026-11-30)
-**Commit Message**: Merge pull request #8107 from crossplane/renovate/main-renovate-45.x
+### Incident Patch 1: `8fb9c618` (2026-12-01)
+**Commit Message**: Merge pull request #8117 from crossplane/renovate/main-renovate-45.x
 
-chore(deps): update dependency renovate to v45.4.0 (main)
+chore(deps): update dependency renovate to v45.6.5 (main)
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
@@ -1550,8 +1550,8 @@ chore(deps): update dependency renovate to v45.4.0 (main)
  
  env:
    LOG_LEVEL: "info"
--  RENOVATE_VERSION: "45.3.2"
-+  RENOVATE_VERSION: "45.4.0"
+-  RENOVATE_VERSION: "45.4.0"
++  RENOVATE_VERSION: "45.6.5"
  
  jobs:
    renovate:
@@ -1559,31 +1559,29 @@ chore(deps): update dependency renovate to v45.4.0 (main)
 
 ---
 
-### Incident Patch 2: `eea51886` (2026-11-30)
-**Commit Message**: Merge pull request #8106 from crossplane/renovate/main-renovatebot-github-action-48.x
-
-chore(deps): update renovatebot/github-action action to v48.0.1 (main)
+### Incident Patch 2: `2080d373` (2026-12-01)
+**Commit Message**: chore(deps): update dependency renovate to v45.6.5
 
 **File**: `.github/workflows/renovate.yml` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
-           private-key: ${{ secrets.RENOVATE_GITHUB_APP_PRIVATE_KEY }}
+@@ -16,7 +16,7 @@ permissions:
  
-       - name: Self-hosted Renovate
--        uses: renovatebot/github-action@1376d90bcd3a4d4e7393ae762eea56ac684aee38 # v48.0.0
-+        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5 # v48.0.1
-         env:
-           RENOVATE_REPOSITORIES: ${{ github.repository }}
-           # Use GitHub API to create commits
+ env:
+   LOG_LEVEL: "info"
+-  RENOVATE_VERSION: "45.4.0"
++  RENOVATE_VERSION: "45.6.5"
+ 
+ jobs:
+   renovate:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8117** (2026-12-01): chore(deps): update dependency renovate to v45.6.5 (main) (@crossplane-renovate[bot])
+- **PR #8113** (closed): perf(composite): skip no-op SSA applies and fix reconcile token loop (@nilpntr)
+- **PR #8112** (closed): perf(core): scope informers, slim managedFields, guard status writes (@nilpntr)
+- **PR #8111** (closed): perf(apiextensions): skip no-op MRD CRD applies and gate events (@nilpntr)
 - **PR #8107** (2026-11-30): chore(deps): update dependency renovate to v45.4.0 (main) (@crossplane-renovate[bot])
 - **PR #8106** (2026-11-30): chore(deps): update renovatebot/github-action action to v48.0.1 (main) (@crossplane-renovate[bot])
-- **PR #8102** (2026-11-29): chore(deps): update renovatebot/github-action action to v48 (main) (@crossplane-renovate[bot])
-- **PR #8100** (closed): chore(deps): update renovatebot/github-action action to v47 (main) - autoclosed (@crossplane-renovate[bot])
-- **PR #8099** (2026-11-29): chore(deps): update dependency renovate to v45 (main) (@crossplane-renovate[bot])
-- **PR #8095** (2026-11-29): chore(deps): update cachix/install-nix-action action to v32 (main) (@crossplane-renovate[bot])
 
 ---
 
@@ -1609,7 +1607,7 @@ chore(deps): update renovatebot/github-action action to v48.0.1 (main)
 When implementing operations in `.github/workflows/renovate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crossplane/crossplane. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `53c03a65`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8fb9c618`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/renovate.yml`.
@@ -1617,17 +1615,17 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  RENOVATE_VERSION: "45.4.0"
+  RENOVATE_VERSION: "45.6.5"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  RENOVATE_VERSION: "45.3.2"
+  RENOVATE_VERSION: "45.4.0"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `53c03a65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8fb9c618` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

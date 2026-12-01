@@ -15142,3 +15142,7 @@
 | `CYCLE-20261201-814R` | `2026-12-01T22:42:08.955Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11651` | Yes (`638b380b...`) |
 | `CYCLE-20261201-LGNX` | `2026-12-01T22:52:35.613Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`888e33bc...`) |
 | `CYCLE-20261201-Z1GL` | `2026-12-01T23:03:09.093Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`2c4baba9...`) |
+| `CYCLE-20261201-BIQY` | `2026-12-01T23:12:51.370Z` | `deepseek-ai/DeepSeek-V3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v3-learnings.md` | Yes (`b6b66458...`) |
+| `CYCLE-20261201-BP2U` | `2026-12-01T23:12:59.574Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | Yes (`f38cf139...`) |
+| `CYCLE-20261201-BSV9` | `2026-12-01T23:13:04.485Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`1c485995...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T23:13:47.511Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58DF545F` [Domain D] | Yes (`a15f7ff0...`) |

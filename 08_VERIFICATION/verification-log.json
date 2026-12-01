@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-NDUW",
-    "timestamp": "2026-11-30T12:22:33.704Z",
-    "repository": "clastix/kamaji",
-    "learningId": "learn-github-clastix-kamaji",
-    "contentHash": "1915ccf786f257c97b752df35ff20ca48f97d75e7b259da8c935842f05f8900d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-2RLH",
-    "timestamp": "2026-11-30T12:34:31.349Z",
-    "repository": "Tongyi-MAI/Z-Image-Turbo",
-    "learningId": "learn-huggingface-tongyi-mai-z-image-turbo",
-    "contentHash": "3a0f9bbba699b8cb06cb73ac7974064117736fd0308ab746a44c261279bc54a2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-FZGV",
-    "timestamp": "2026-11-30T12:44:48.079Z",
-    "repository": "openai/gpt-oss-120b",
-    "learningId": "learn-huggingface-openai-gpt-oss-120b",
-    "contentHash": "532908036ea0a39b0f2373a784431b61ebe88df22d6faa3677fb4f54f6c5fb31",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-S9FE",
     "timestamp": "2026-11-30T12:54:20.858Z",
     "repository": "spree/spree",
@@ -7492,6 +7447,51 @@
     "contentHash": "2c4baba9c8051f3a53122924f59b6cc795711b530e2529ddfb3c66696595b03c",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BIQY",
+    "timestamp": "2026-12-01T23:12:51.370Z",
+    "repository": "deepseek-ai/DeepSeek-V3",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v3",
+    "contentHash": "b6b6645852443436329fbc530a937c17af9f4d9e7d5e36244c271f093ba15524",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BP2U",
+    "timestamp": "2026-12-01T23:12:59.574Z",
+    "repository": "lingodotdev/lingo.dev",
+    "learningId": "learn-github-lingodotdev-lingo-dev",
+    "contentHash": "f38cf139cf4387b8c09b22e89c8c7885237dbb3b270918c7b2a80c93ad3f8781",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BSV9",
+    "timestamp": "2026-12-01T23:13:04.485Z",
+    "repository": "crossplane/crossplane",
+    "learningId": "learn-github-crossplane-crossplane",
+    "contentHash": "1c48599588c0dfbdbbc8f5e0525b119732e6bc4d75e9971eedb851ce8440bbd1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,
