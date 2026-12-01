@@ -7843,10 +7843,10 @@
     "repository": "rtk-ai/rtk",
     "platform": "github",
     "sourceUrl": "https://github.com/rtk-ai/rtk",
-    "sourceVersion": "1c6fe07c",
+    "sourceVersion": "bec5b70b",
     "license": "Apache-2.0",
-    "contentHash": "ed6917591802b9e42ca4f7e7e9c016ed4ddd2bb24d71e8215ca1df10d6f617c7",
-    "lastHarvestedAt": "2026-11-29T20:37:40.008Z",
+    "contentHash": "65134dbf7ca19889629caf90e773968177778e1d4e29bf28f2a95c99708621bf",
+    "lastHarvestedAt": "2026-12-01T02:53:37.626Z",
     "learningId": "learn-github-rtk-ai-rtk"
   },
   "gao-sun-eul": {
@@ -8043,10 +8043,10 @@
     "repository": "TableProApp/TablePro",
     "platform": "github",
     "sourceUrl": "https://github.com/TableProApp/TablePro",
-    "sourceVersion": "806d4c96",
+    "sourceVersion": "87a3ec41",
     "license": "AGPL-3.0",
-    "contentHash": "98801262b1d34e9ec59771db0503b71bf5fadcc0cd0f89d6e2a1ddc4d19cf78c",
-    "lastHarvestedAt": "2026-11-27T16:03:07.695Z",
+    "contentHash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
+    "lastHarvestedAt": "2026-12-01T02:53:44.220Z",
     "learningId": "learn-github-tableproapp-tablepro"
   },
   "twostraws-controlroom": {

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T16:03:12.923Z",
+  "timestamp": "2026-12-01T02:53:50.535Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tableproapp-tablepro-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tableproapp-tablepro-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T16:03:12.923Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T02:53:50.535Z`  
 > **Learning ID**: `LEARN-EVO-tableproapp-tablepro-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source**: github ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
-> **Source Version**: `806d4c96`  
+> **Source Version**: `87a3ec41`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T16:03:06.410Z  
+> **Timestamp**: 2026-12-01T02:53:42.623Z  
 > **Learning ID**: `learn-github-tableproapp-tablepro`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T16:03:06.404Z  
+> **Harvest Timestamp**: 2026-12-01T02:53:42.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6548 stars
+- **Stars / Engagement**: 6572 stars
 
 ---
 
@@ -539,7 +539,7 @@ let package = Package(
         ),
         .target(
             name: "TableProTrinoCore",
-            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity"],
+            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity", "TableProHTTP"],
             path: "Sources/TableProTrinoCore"
         ),
         .target(
@@ -579,8 +579,7 @@ let package = Package(
             path: "Sources/TableProWeaviateCore"
         ),
         // Only the plugin links this; the app tiers statements with TableProWeaviateCore alone.
-        .target(
-            
+        .targ
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1821,11 +1820,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4635** (2026-11-27): **fix(theme): stop a themed window covering the sidebar in full screen**
-  *Symptoms*: ## Summary  - Content windows keep an opaque titlebar in full screen. Transparent under a theme's window color (macOS 26+), AppKit's full-screen toolbar window draws an opaque system backstop under one titlebar section: the sidebar's when the window has an inspector (main, Data File), over the workspace rail, Tables/Favorites and Filter. Handing the color back at `willEnterFullScreen` is too late to remove it. - The full-screen toolbar is now the system material in every theme, as it already was with the default theme. - The titlebar policy no longer reads toolbar visibility: drop the `toggleToolbarShown` override and the re-apply after the toolbar attaches. - A refused full-screen entry (`windowDidFailToEnterFullScreen`) restores the transparent titlebar in the main, Data File and Compare & Sync windows. - An opaque titlebar makes its accessories vibrant, where the selected editor tab drew below the track (76 over 88; One Dark 76 over 25). A vibrant tab strip now resolves its fills in its window's appearance, and its track takes the theme only while not vibrant. This also changes the strip before macOS 26, where every titlebar is opaque; not measured there. - `apple/scripts/probes/check-fullscreen-titlebar-backstop.sh` measures the backstop and the vibrant accessory. - `.claude/rules/theme.md`, Windows: the full-screen titlebar, the vibrant strip and the failed-entry forward. - `ContentWindowTitlebarTests` pinned a transparent titlebar in full screen with a toolbar; updated 
+- **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
+  *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
 
-- **Issue #4629** (2026-11-27): **Oracle 11.2.0.4 (SID): sidebar table list spins forever, session stuck at "SQL*Net more data from client"**
-  *Symptoms*: ### What happened?  Environment - TablePro 0.88.0 (880099), macOS - Oracle Database 11g Enterprise Edition 11.2.0.4.0, Linux - Connection Type: SID (equivalent JDBC URL: jdbc:oracle:thin:@host:1521:orcl)  Problem After connecting, the left sidebar never loads the table list. It spins until the query timeout, then shows: "The query did not finish within the configured timeout, so the connection was reset." Raising the timeout from 60s to 600s does not help.  Running queries in the SQL editor works fine and returns instantly (e.g. select * from dual; select table_name from user_tables).  Server-side observation While the sidebar is spinning, v$session shows no active SQL from TablePro. The TablePro session sits INACTIVE with event "SQL*Net more data from client" and last_call_et grows continuously. The server appears to be waiting for the rest of a request that the client never finishes sending. The editor connection is normal ("SQL*Net message from client"). Each retry leaves another stuck session behind.  Other clients (PL/SQL Developer, JDBC thin) against the same database work fine.  Expected: sidebar loads the table list.   Additional info from Console logs (subsystem com.TablePro):  16:33:36 Connected to Oracle ...:1521 16:33:36 [schema] activation action=load 16:34:26 OracleCoreConnection: Closed the Oracle connection: the query timeout fired 16:34:38 OracleCoreConnection: Oracle query timed out after 60s; the connection was closed to recover 16:34:38 SchemaService: [sch
+- **Issue #4705** (2026-11-29): **Amazon Keyspaces IAM (SigV4) login fails with "Internal Server Error (0x02000000)"**
+  *Symptoms*: ### What happened?  **Environment:** TablePro 0.88.0 on macOS 27.2.1  **Setup:**  - Host `cassandra.<region>.amazonaws.com`, port 9142, SSL on - Auth: AWS IAM with an IAM Identity Center (SSO) profile (`aws sso login` done beforehand) - Region set to `<region>`, matching the host  **Result:** Connecting fails with `Internal Server Error' (0x02000000)`. That's the driver's server-error code, so Keyspaces itself rejected the request.  **Expected:** Connection succeeds.  **Same credentials work elsewhere:** `cqlsh-expansion` with the AWS SigV4 auth plugin connects using the same profile and region:  ```sh AWS_PROFILE=<profile> AWS_DEFAULT_REGION=<region> cqlsh-expansion cassandra.<region>.amazonaws.com 9142 --ssl ```  **Possibly related:** The review on #1572 flagged that the Keyspaces login sends its timestamp (`amzdate`) in the compact SigV4 format. AWS's plugins send `YYYY-MM-DDTHH:mm:ss.SSSZ`. That thread was never resolved.  ### Steps to reproduce  _No response_  ### Expected behavior  _No response_  ### Database type  Cassandra  ### Database server version  _No response_  ### TablePro version  0.88.0  ### Platform  macOS  ### OS version & hardware  macOS 27.2.1 / Apple Silicon  ### Installed from (Linux)  None  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1842,127 +1841,1089 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `806d4c96` (2026-11-27)
-**Commit Message**: fix(windows): mark ShortcutRecorderButton partial for the AOT publish (#4640)
+### Incident Patch 1: `2cb1566b` (2026-11-30)
+**Commit Message**: fix(sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset (#4765)
 
-**File**: `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs` (modified, +1/-1)
+**File**: `apple/changelog.d/4765.fixed.md` (added, +1/-0)
 ```diff
-@@ -16,7 +16,7 @@ namespace TablePro.App.Controls;
- // while armed it rides its own key events, swallows them before any accelerator fires, reads the modifier state, maps
- // the key through EditorKey and reports the chord; Delete removes the binding, Esc or losing focus cancels, and plain
- // Tab is let through so focus can move on.
--internal sealed class ShortcutRecorderButton : Button
-+internal sealed partial class ShortcutRecorderButton : Button
- {
-     private bool _armed;
-     private bool _swallowing;
+@@ -0,0 +1 @@
++The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
 ```
 
----
-
-### Incident Patch 2: `ddafb121` (2026-11-27)
-**Commit Message**: test(core-storage): the report test builds its profile without serde_json::json! (#4641)
-
-**File**: `core/crates/storage/src/connections/library/mod.rs` (modified, +3/-2)
+**File**: `core/crates/sync/src/keys/mod.rs` (modified, +21/-4)
 ```diff
-@@ -93,8 +93,9 @@ impl ConnectionStore {
-             // Nothing written, so the file must still be the one it answers for.
-             return Err(StorageError::LibraryChanged.into());
-         }
--        // The write has landed, so a cleanup that cannot be written stays listed for the next write, and the host still
--        // gets the digest the file holds; an error here would leave it a tag for bytes the file no longer has.
-+        // The write has landed, so a cleanup that cannot be written stays listed for the next write and the host still
-+        // gets the landed write's digest. One that fails after its rename leaves bytes the host is not given, so its
-+        // next write is refused as a change: bytes read back from the file are never vouched for.
-         if let Err(error) = self.settle_secrets(&mut state, delete) {
-             tracing::warn!(%error, "the secrets a library write took out stay listed for the next write");
-         }
-```
-
-**File**: `core/crates/storage/src/connections/store_tests.rs` (modified, +1/-1)
-```diff
-@@ -556,7 +556,7 @@ fn journaled(root: &TempDir) -> (ConnectionStore, Arc<Recording>) {
-     (store, journal)
+@@ -124,6 +124,9 @@ pub struct KeyService {
+     // pushed back for. No row takes a released key device again within an epoch, so every later plan in it leaves them
+     // out whatever a listing says, and planning again ends. Another restore can give a row its key device back.
+     released_key_devices: Mutex<(Option<EpochId>, HashSet<KeyDeviceId>)>,
++    // Each own reset whose lost proposal asked the person to step up this session: the personal epoch it asked in, and
++    // whether the person dismissed the notice, which then stays dismissed until another restore (0106).
++    step_up_asks: Mutex<HashMap<ResetId, reset::StepUpAsk>>,
  }
  
--fn ssh_profile() -> SshProfile {
-+pub(super) fn ssh_profile() -> SshProfile {
-     SshProfile {
-         id: Uuid::new_v4(),
-         name: "p".to_owned(),
+ impl KeyService {
+@@ -151,6 +154,7 @@ impl KeyService {
+             met_rotations: Mutex::new(HashMap::new()),
+             personal_unlisted: AtomicBool::new(false),
+             released_key_devices: Mutex::new((None, HashSet::new())),
++            step_up_asks: Mutex::new(HashMap::new()),
+         }
+     }
+ 
+@@ -328,10 +332,23 @@ impl KeyService {
+     }
+ 
+     pub fn dismiss(&self, notice: NoticeId) -> bool {
+-        let mut notices = lock(&self.notices);
+-        let before = notices.len();
+-        notices.retain(|held| held.id != notice);
+-        notices.len() != before
++        // The step-up asks first, as a pass that raises one takes them, so no pass raises it again between the notice
++        // going and the mark that keeps it dismissed.
++        let mut asks = lock(&self.step_up_asks);
++        let dismissed = {
++            let mut notices = lock(&self.notices);
++            let at = notices.iter().position(|held| held.id == notice);
++            at.map(|at| notices.remove(at))
++        };
++        let Some(dismissed) = dismissed else {
++            return false;
++        };
++        if let KeyNoticeKind::ResetWaitsForStepUp { reset } = dismissed.kind
++            && let Some(ask) = asks.get_mut(&reset)
++        {
++            ask.dismissed = true;
++        }
++        true
+     }
+ 
+     // A key object at its id in a scope, as `key_objects` holds it.
 ```
 
-**File**: `core/crates/storage/src/connections/written_tests.rs` (modified, +5/-8)
+**File**: `core/crates/sync/src/keys/reset/mod.rs` (modified, +30/-6)
 ```diff
-@@ -2,12 +2,11 @@ use std::path::Path;
+@@ -21,7 +21,7 @@ use self::record::{HOLD_US, ResetRecord};
+ use self::steps::proposal_digest;
+ use super::account_genesis::ShownKey;
+ use super::approval::{Pushed, pushed};
+-use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change};
++use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change, lock};
+ use crate::api::error::SyncError;
+ use crate::api::ids::ScopeName;
+ use crate::api::key_flows::{
+@@ -31,6 +31,12 @@ use crate::api::key_flows::{
+ use crate::api::state::{Row, RowKey, RowRange, StateTxn, Table};
+ use crate::api::transport::{DpopKey, RejectedCode, TransportError};
  
- use secrecy::SecretString;
- use tempfile::TempDir;
--use uuid::Uuid;
- 
--use super::super::store_tests::plain;
-+use super::super::store_tests::{plain, ssh_profile};
- use super::*;
- use crate::StoragePaths;
--use crate::connections::{LibraryChange, LibraryWrite, SshProfile};
-+use crate::connections::{LibraryChange, LibraryWrite};
- 
- fn paths(root: &TempDir) -> StoragePaths {
-     StoragePaths::under(root.path(), "tablepro", "app.tablepro.TablePro")
-@@ -66,10 +65,8 @@ fn a_pull_reports_what_it_wrote_once() {
- fn a_host_write_is_not_reported() {
-     let root = TempDir::new().expect("tempdir");
-     let store = reporting(&root);
--    let profile: SshProfile = serde_json::from_value(serde_json::json!({
--        "id": Uuid::from_u128(7), "name": "edge", "host": "edge.example.com", "auth": {"kind": "agent"},
--    }))
--    .expect("a profile");
-+    let profile = ssh_profile();
-+    let profile_id = profile.id;
- 
-     let with_profile = store
-         .replace_library_blocking::<StorageError>(
-@@ -110,7 +107,7 @@ fn a_host_write_is_not_reported() {
-         .expect("a rebuild");
- 
-     assert!(written.is_some());
--    assert_eq!(deleted, [Uuid::from_u128(7)]);
-+    assert_eq!(deleted, [profile_id]);
-     assert!(store.take_written_blocking().expect("take").is_empty());
- }
- 
-```
-
----
-
-### Incident Patch 3: `dc152430` (2026-11-27)
-**Commit Message**: fix(windows): make the command palette's commit event args a class (#4638)
-
-**File**: `windows/src/TablePro.App/Views/CommandPalette.xaml.cs` (modified, +6/-1)
-```diff
-@@ -11,7 +11,12 @@
- 
- namespace TablePro.App.Views;
- 
--public sealed record PaletteCommitEventArgs(PaletteItem Item, PaletteCommitIntent Intent) : System.EventArgs;
-+public sealed class PaletteCommitEventArgs(PaletteItem item, PaletteCommitIntent intent) : EventArgs
-+{
-+    public PaletteItem Item { get; } = item;
-+
-+    public PaletteCommitIntent Intent { get; } = intent;
++// A lost kind 3 proposal's ask for a step-up: the personal epoch it was raised in, and whether the person dismissed it.
++pub(super) struct StepUpAsk {
++    pub(super) epoch: Option<crate::api::ids::EpochId>,
++    pub(super) dismissed: bool,
 +}
++
+ // R' as shown, with the two of its 14 groups the person types back before anything is pushed.
+ struct ResetDraft {
+     kind: ResetKind,
+@@ -257,7 +263,7 @@ impl ResetFlows for KeyService {
+                             Err(error @ SyncError::Transport(TransportError::StepUpRequired(_)))
+                                 if record.kind == ResetKind::StartEmpty =>
+                             {
+-                                self.awaits_step_up(reset)?;
++                                self.awaits_step_up(reset).await?;
+                                 return Err(error);
+                             }
+                             other => other?,
+@@ -622,17 +628,35 @@ impl KeyService {
+         Ok(())
+     }
  
- // The command palette overlay: a Popup over the owning window's Root, a search box, a scope bar and the ranked list the
- // PaletteModel feeds. It mirrors the macOS QuickSwitcher panel, which WinUI has no borderless NSPanel for.
+-    // Raised once: the notice stays until the person dismisses it or the proposal goes up.
+-    fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
++    // Raised once per restore that lost the proposal: the notice stays until the person dismisses it or the proposal
++    // goes up, and one the person dismissed comes back only when another restore moves the epoch (0106).
++    async fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
++        let epoch = {
++            let mut txn = self.begin().await?;
++            personal_epoch(txn.as_mut()).await?
++        };
+         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
+-        if !self.held_notices().iter().any(|notice| notice.kind == kind) {
+-            self.raise_notice(kind)?;
++        // Held while the notice is judged and raised, so a dismissal lands wholly before or after it.
++        let mut asks = lock(&self.step_up_asks);
++        if self.held_notices().iter().any(|notice| notice.kind == kind)
++            || asks.get(&reset).is_some_and(|ask| ask.dismissed && ask.epoch == epoch)
++        {
++            return Ok(());
+         }
++        asks.insert(
++            reset,
++            StepUpAsk {
++                epoch,
++                dismissed: false,
++            },
++        );
++        self.raise_notice(kind)?;
+         Ok(())
+     }
+ 
+     // The proposal went up again, so nothing asks the person to confirm it's them any more.
+     fn step_up_no_longer_awaited(&self, reset: ResetId) {
++        lock(&self.step_up_asks).remove(&reset);
+         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
+         for notice in self.held_notices() {
+             if notice.kind == kind {
+```
+
+**File**: `core/crates/sync/tests/device_flows/reset_kinds.rs` (modified, +51/-2)
+```diff
+@@ -7,11 +7,11 @@ use tablepro_keys::record_id::KeyRecordId;
+ use tablepro_sync::api::error::SyncError;
+ use tablepro_sync::api::ids::ScopeName;
+ use tablepro_sync::api::key_flows::{
+-    AccountFlows, CancelWith, DeviceFlows, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
++    AccountFlows, CancelWith, DeviceFlows, KeyNoticeKind, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
+ };
+ use tablepro_sync::api::scopes::Role;
+ use tablepro_sync::api::state::{KeyVersionState, Row, RowKey, StoppedCause};
+-use tablepro_sync::api::transport::{RejectedCode, TransportError};
++use tablepro_sync::api::transport::{RejectedCode, StepUpChallenge, TransportError};
+ use tablepro_sync_testing::FakeServer;
+ 
+ use crate::harness::{
+@@ -256,3 +256,52 @@ async fn a_kind_3_proposal_s_own_certificate_served_back_ends_nothing() {
+     assert_eq!(d.pending_reset_state().await, Some(ResetState::Pending));
+     assert!(d.service.reset_keys(proposed.reset).await.unwrap().is_some());
+ }
++
++fn step_up_challenge() -> TransportError {
++    TransportError::StepUpRequired(StepUpChallenge {
++        acr_values: vec!["urn:tablepro:acr:passkey".to_owned()],
++        max_age_secs: 300,
++    })
++}
++
++// A kind 3 proposal a restore lost waits for a step-up, and its notice asks the person once. Dismissed, it stays
++// dismissed while every later pass meets the same challenge, until another restore loses the proposal again (0106).
++#[tokio::test]
++async fn a_dismissed_step_up_notice_comes_back_only_after_another_restore() {
++    let server = FakeServer::new();
++    let account = new_account();
++    let a = Device::new(&server, account, "dev_a").await;
++    a.genesis().await;
++    let d = Device::new(&server, account, "dev_d").await;
++    d.pull().await;
++    let backup = server.backup();
++    let proposed = propose_reset(&d, ResetKind::StartEmpty).await;
++    server.restore(&backup);
++    d.pull().await;
++    let waits = KeyNoticeKind::ResetWaitsForStepUp { reset: proposed.reset };
++    let asking = |device: &Device| {
++        device
++            .service
++            .held_notices()
++            .into_iter()
++            .filter(|notice| notice.kind == waits)
++            .collect::<Vec<_>>()
++    };
++
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let asked = asking(&d);
++    d.service.dismiss_notice(asked[0].id).await.unwrap();
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let after_dismissal = asking(&d).len();
++    server.restore(&backup);
++    d.pull().await;
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let after_another_restore = asking(&d).len();
++
++    assert_eq!(asked.len(), 1);
++    assert_eq!(after_dismissal, 0);
++    assert_eq!(after_another_restore, 1);
++}
+```
+
+**File**: `windows/changelog.d/4765.fixed.1.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
+```
+
+**File**: `windows/changelog.d/4765.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++A key reset this computer's lock refused never said that signing out and in again is the way to reset.
+```
+
+**File**: `windows/src/TablePro.App.Model/ResetKeys.cs` (modified, +3/-0)
+```diff
+@@ -246,6 +246,9 @@ public sealed class ResetProposal(ResetKind kind, Func<Task<IKeyFlows>> flows, S
+ 
+     public PendingReset? Proposed { get; private set; }
+ 
++    // This computer's lock refused the reset, which a new sign-in clears (core ADR 0106), so the dialog says so.
++    public bool RefusedForLock => Failure?.Sync is SyncFailure.Locked;
++
+     // The teams a reset would leave with no one to confirm this account again (core ADR 0106).
+     public IReadOnlyList<ResetTeam> TeamsOnlyYouConfirm { get; private set; } = [];
+ 
+```
+
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +3/-0)
+```diff
+@@ -8007,6 +8007,9 @@ New fingerprint: {2}</value>
+   <data name="KeysResetSignOutFirst" xml:space="preserve">
+     <value>To reset your keys from this computer, sign out, then sign in again.</value>
+   </data>
++  <data name="KeysResetLockedSignOut" xml:space="preserve">
++    <value>This computer can't reset your keys while it's locked. Sign out, then sign in again to reset them.</value>
++  </data>
+   <data name="KeysResetOnlyYouConfirm" xml:space="preserve">
+     <value>You're the only owner or admin of {0}, and others there hold the team key. Make another holder an admin first, so they can confirm you after the reset.</value>
+   </data>
+```
+
+---
+
+### Incident Patch 2: `2816e637` (2026-11-30)
+**Commit Message**: fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (#4784)
+
+**File**: `apple/Plugins/MySQLDriverPlugin/MariaDBPluginConnection.swift` (modified, +57/-12)
+```diff
+@@ -213,6 +213,8 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+     /// next statement to collect. Written from the cancel queue and the statement queue, so it lives
+     /// under the same lock the flavor does.
+     private var _killLatch = MySQLKillLatch()
++    private var _runsHostCleanup = false
++    private let pendingKills = DispatchGroup()
+ 
+     private func recordKillDelivered(generation: Int) {
+         stateLock.withLock { _killLatch.recordDelivered(generation: generation) }
+@@ -696,13 +698,27 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+     ///
+     /// A kill that ends the session goes out only when the caller says nothing in it would be lost;
+     /// otherwise only the gate is set, and the server runs the statement to its end.
+-    func cancelCurrentQuery(mayEndSession: Bool) {
+-        guard let generation = cancellationGate.cancel() else { return }
++    // `beforeEndingSession` runs only when the kill about to go out ends the session. The kill counts as pending from
++    // the moment the generation is cancelled, so the host's cleanup waits for it to be out first.
++    func cancelCurrentQuery(mayEndSession: Bool, beforeEndingSession: () -> Void = {}) {
++        let cancelled: Int? = stateLock.withLock {
++            guard !_runsHostCleanup, let generation = cancellationGate.cancel() else { return nil }
++            pendingKills.enter()
++            return generation
++        }
++        guard let generation = cancelled else { return }
+ 
+         let target = killTarget
+-        guard mayEndSession || !target.endsSession else { return }
+-        guard let threadId = connectedThreadId, let statement = target.statement(threadId: threadId) else { return }
++        guard mayEndSession || !target.endsSession,
++              let threadId = connectedThreadId,
++              let statement = target.statement(threadId: threadId)
++        else {
++            pendingKills.leave()
++            return
++        }
++        if target.endsSession { beforeEndingSession() }
+         cancelQueue.async { [self] in
++            defer { pendingKills.leave() }
+             let delivered = deliverKill(statement)
+             if delivered, target.endsSession {
+                 recordSessionEndedByKill(approved: true)
+@@ -1042,14 +1058,16 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         ticket: PluginStatementTickets.Ticket? = nil,
+-        progress: MySQLStatementProgress? = nil
++        progress: MySQLStatementProgress? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> MariaDBPluginQueryResult {
+         let queryToRun = String(query)
+ 
+         return try await pluginDispatchAsync(on: queue) { [self] in
+             guard !isShuttingDown else { throw MariaDBPluginError.notConnected }
+             return try executeQuerySync(
+-                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
++                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
++                isHostCleanup: isHostCleanup
+             )
+         }
+     }
+@@ -1150,15 +1168,42 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         ticket: PluginStatementTickets.Ticket? = nil,
+-        progress: MySQLStatementProgress? = nil
++        progress: MySQLStatementProgress? = nil,
++        isHostCleanup: Bool = false
+     ) throws -> MariaDBPluginQueryResult {
+-        try runStatement(query) {
+-            try self.runCancellableStatement(admitting: ticket) { mysql, generation in
+-                try self.runTextStatement(
+-                    query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
+-                )
++        let run = { (mysql: UnsafeMutablePointer<MYSQL>, generation: Int) in
++            try self.runTextStatement(
++                query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
++            )
++        }
++        // A kill a Stop sent for the statement before goes out first, so the latch check in `runStatement` sees it.
++        if isHostCleanup { pendingKills.wait() }
++        return try runStatement(query) {
++            guard isHostCleanup else { return try self.runCancellableStatement(admitting: ticket, run) }
++            return try self.runHostCleanup(run)
++        }
++    }
++
++    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
++    // `isHostCleanup`. A Stop meant for the statement before can reach the driver only now, and cancelling the
++    // `SQL_SELECT_LIMIT` reset ahead of it skipped the statement, so no Stop reaches this one: its generation opens with
++    // the flag under `stateLock`, where a Stop reads it.
++    private func runHostCleanup<T>(_ body: (UnsafeMutablePointer<MYSQL>, Int) 
+```
+
+**File**: `apple/Plugins/MySQLDriverPlugin/MySQLPluginDriver.swift` (modified, +27/-8)
+```diff
+@@ -397,6 +397,19 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+         _ = try await execute(query: flavor.beginTransactionStatement(mode: mode))
+     }
+ 
++    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
++    func commitTransaction() async throws {
++        _ = try await retryingAfterStop {
++            try await self.executeWithReconnect(query: "COMMIT", isRetry: false, isHostCleanup: true)
++        }
++    }
++
++    func rollbackTransaction() async throws {
++        _ = try await retryingAfterStop {
++            try await self.executeWithReconnect(query: "ROLLBACK", isRetry: false, isHostCleanup: true)
++        }
++    }
++
+     /// No round trip: the transaction is the flag the server put in the reply to the last statement,
+     /// and the table lock is what the footprint saw go past. The connection's flags are read before
+     /// the lock is taken, which is the order `endOperation` writes them in.
+@@ -531,10 +544,7 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+     func cancelQuery() throws {
+         statementTickets.stop {
+             guard let conn = sessionLock.withLock({ mariadbConnection }) else { return }
+-            if conn.killTarget.endsSession {
+-                noteSessionMayEnd(on: ObjectIdentifier(conn))
+-            }
+-            conn.cancelCurrentQuery(mayEndSession: true)
++            conn.cancelCurrentQuery(mayEndSession: true) { noteSessionMayEnd(on: ObjectIdentifier(conn)) }
+         }
+     }
+ 
+@@ -561,7 +571,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         countsAsActivity: Bool = true,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> PluginQueryResult {
+         let startTime = Date()
+ 
+@@ -572,7 +583,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+ 
+         do {
+             let result = try await conn.executeQuery(
+-                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
++                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
++                isHostCleanup: isHostCleanup
+             )
+             return Self.pluginResult(result, startedAt: startTime)
+         } catch let error as MariaDBPluginError where !isRetry
+@@ -585,7 +597,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+                 rowCap: rowCap,
+                 byteLimit: byteLimit,
+                 countsAsActivity: countsAsActivity,
+-                ticket: ticket
++                ticket: ticket,
++                isHostCleanup: isHostCleanup
+             )
+         } catch {
+             if let noted {
+@@ -1528,8 +1541,14 @@ extension MySQLPluginDriver {
+         }
+     }
+ 
+-    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
++    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and one
++    // it marks as its cleanup runs where no Stop reaches it.
+     func execute(query: String, context: PluginStatementContext) async throws -> PluginQueryResult {
++        if context.isHostCleanup {
++            return try await retryingAfterStop {
++                try await self.executeWithReconnect(query: query, isRetry: false, isHostCleanup: true)
++            }
++        }
+         guard context.isUserStatement else { return try await execute(query: query, context: context, ticket: nil) }
+         return try await statementTickets.ticketed { ticket in
+             try await execute(query: query, context: context, ticket: ticket)
+```
+
+**File**: `apple/Plugins/MySQLDriverTests/MySQLStopBeforeStatementTests.swift` (modified, +53/-0)
+```diff
+@@ -336,4 +336,57 @@ struct MySQLStopBeforeStatementTests {
+         #expect(alone.footprint == MySQLSessionFootprint())
+         #expect(overlapped.footprint.hasLockedTables)
+     }
++
++    // The host ends the transaction a Stop left open, or puts the session back, and a Stop meant for the stopped
++    // statement can reach the driver only then. A capped read left `SQL_SELECT_LIMIT` set, so the cleanup first resets it.
++    private static func runningHostCleanup(
++        _ cleanup: @escaping @Sendable (MySQLPluginDriver) async throws -> Void
++    ) async throws -> (failure: (any Error)?, queries: [String]) {
++        let trigger = Trigger()
++        let server = try Self.server(
++            firingAt: { $0.uppercased().hasPrefix("SET") && $0.uppercased().contains("SQL_SELECT_LIMIT") },
++            trigger: trigger
++        )
++        defer { server.close() }
++        async let session = server.serveOneSession()
++        let driver = Self.driver(port: server.port)
++        try await driver.connect()
++        _ = try await driver.executeUserQuery(
++            query: "SELECT id FROM t", rowCap: 5, parameters: nil, context: PluginStatementContext()
++        )
++        trigger.arm { try? driver.cancelQuery() }
++
++        let failure = await Self.failure { try await cleanup(driver) }
++        driver.disconnect()
++
++        return (failure, await session.queries)
++    }
++
++    @Test("A Stop that reaches the driver while the host's ROLLBACK resets the row cap still sends the ROLLBACK")
++    func stopDuringHostRollbackStillRollsBack() async throws {
++        let outcome = try await Self.runningHostCleanup { try await $0.rollbackTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("ROLLBACK"))
++    }
++
++    @Test("A Stop that reaches the driver while the host's COMMIT resets the row cap still sends the COMMIT")
++    func stopDuringHostCommitStillCommits() async throws {
++        let outcome = try await Self.runningHostCleanup { try await $0.commitTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("COMMIT"))
++    }
++
++    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup resets the row cap still sends it")
++    func stopDuringMarkedHostCleanupStillSendsIt() async throws {
++        var cleanup = PluginStatementContext()
++        cleanup.isHostCleanup = true
++        let outcome = try await Self.runningHostCleanup { [cleanup] driver in
++            _ = try await driver.execute(query: "SET FOREIGN_KEY_CHECKS = 1", context: cleanup)
++        }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("SET FOREIGN_KEY_CHECKS = 1"))
++    }
+ }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQDriverCore.swift` (modified, +17/-3)
+```diff
+@@ -334,11 +334,14 @@ final class LibPQDriverCore: @unchecked Sendable {
+     func execute(
+         query: String,
+         probesBeforeBlock: Bool = false,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> PluginQueryResult {
+         let pqConn = try connection()
+         let startTime = Date()
+-        let result = try await pqConn.executeQuery(query, probesBeforeBlock: probesBeforeBlock, ticket: ticket)
++        let result = try await pqConn.executeQuery(
++            query, probesBeforeBlock: probesBeforeBlock, ticket: ticket, isHostCleanup: isHostCleanup
++        )
+         return PluginQueryResult(
+             columns: result.columns,
+             columnTypeNames: result.columnTypeNames,
+@@ -921,7 +924,9 @@ extension LibPQBackedDriver {
+         }
+         // The catalog entry runs its text as a multi-statement string, so it takes only the app's own SQL.
+         if context.readsCatalog, context.origin == .app { return try await catalogRead(query) }
+-        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
++        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and
++        // one it marks as its cleanup runs where no Stop reaches it.
++        if context.isHostCleanup { return try await core.execute(query: query, probesBeforeBlock: true, isHostCleanup: true) }
+         guard context.isUserStatement else { return try await execute(query: query) }
+         return try await core.statementTickets.ticketed { ticket in
+             try await core.execute(query: query, probesBeforeBlock: true, ticket: ticket)
+@@ -1112,6 +1117,15 @@ extension LibPQBackedDriver {
+         _ = try await core.execute(query: postgresBeginTransactionStatement(mode: mode), probesBeforeBlock: true)
+     }
+ 
++    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
++    func commitTransaction() async throws {
++        _ = try await core.execute(query: "COMMIT", isHostCleanup: true)
++    }
++
++    func rollbackTransaction() async throws {
++        _ = try await core.execute(query: "ROLLBACK", isHostCleanup: true)
++    }
++
+     var serverVersion: String? { core.serverVersion }
+     var hasLostConnection: Bool { core.hasLostConnection }
+     var parameterStyle: ParameterStyle { .dollar }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQPluginConnection.swift` (modified, +59/-11)
+```diff
+@@ -85,6 +85,10 @@ final class LibPQPluginConnection: @unchecked Sendable {
+     private var _interruptsBlockedCallOnDisconnect = false
+     // A copy-in sends its own cancel request (LibPQCopyIn), so none outlives it.
+     private var copyInRunning = false
++    private var hostCleanupRunning = false
++    // A cancel `stopRunningQuery()` agreed to, until it is out. The host's cleanup waits for it, so a cancel meant for
++    // the statement before lands while the session is idle, where the server drops it.
++    private let pendingStopCancels = DispatchGroup()
+     private var serverMessages: Unmanaged<LibPQServerMessageSink>?
+     private var _standardConformingStrings = true
+     // Queue-confined. Non-nil until every schema/flavor/catalog bootstrap probe has completed.
+@@ -653,15 +657,21 @@ final class LibPQPluginConnection: @unchecked Sendable {
+ 
+     // PQgetCancel copies what the request needs while the lock is held: disconnect() takes `conn` under that lock
+     // before the PQfinish it queues can free the connection.
+-    private func requestServerCancelOnCurrentConnection(evenWhenSuppressed: Bool = false) {
++    private func requestServerCancelOnCurrentConnection(
++        evenWhenSuppressed: Bool = false,
++        whenSent: @escaping @Sendable () -> Void = {}
++    ) {
+         let request: LibPQCancelRequest? = stateLock.withLock {
+             guard evenWhenSuppressed || !suppressServerSideCancel, let conn, let cancelObject = PQgetCancel(conn) else {
+                 return nil
+             }
+             return LibPQCancelRequest(cancelObject)
+         }
+-        guard let request else { return }
+-        Self.cancellationQueue.async { request.perform() }
++        guard let request else { return whenSent() }
++        Self.cancellationQueue.async {
++            request.perform()
++            whenSent()
++        }
+     }
+ 
+     private func requestServerCancel(on connection: OpaquePointer, evenWhenSuppressed: Bool = false) {
+@@ -781,17 +791,48 @@ final class LibPQPluginConnection: @unchecked Sendable {
+ 
+     func cancelCurrentQuery() {
+         guard stopRunningQuery() else { return }
+-        requestServerCancelOnCurrentConnection()
++        requestServerCancelForStop()
+     }
+ 
+     // The half of a Stop that runs under the driver's ticket lock. Whether a server cancel has to follow, which
+     // `requestServerCancelForStop()` sends once the lock is let go.
+     func stopRunningQuery() -> Bool {
+-        cancellationGate.cancel() != nil && !stateLock.withLock({ copyInRunning })
++        stateLock.withLock {
++            guard !hostCleanupRunning, cancellationGate.cancel() != nil, !copyInRunning else { return false }
++            pendingStopCancels.enter()
++            return true
++        }
++    }
++
++    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
++    // `isHostCleanup`. A cancel that lands while a COMMIT runs its deferred triggers rolls the whole transaction back
++    // (measured on PostgreSQL 18.7), and a Stop meant for the statement before can reach the driver only now. So no Stop
++    // reaches this one: its generation opens with the flag under `stateLock`, where a Stop reads it.
++    private func beginHostCleanup() -> Int {
++        stateLock.withLock {
++            hostCleanupRunning = true
++            return cancellationGate.beginQuery()
++        }
++    }
++
++    // Bounded as `sendServerCancelAndWait` is: a cancel connection that never answers must not hold the cleanup, or the
++    // disconnect queued behind it, for good. Its cancel can then still reach a COMMIT, which the server rolls back.
++    private func awaitPendingStopCancels() {
++        let deadline = DispatchTime.now() + .milliseconds(connectTimeout.milliseconds)
++        while pendingStopCancels.wait(timeout: .now() + .milliseconds(100)) == .timedOut {
++            guard !isShuttingDown, DispatchTime.now() < deadline else { return }
++        }
++    }
++
++    private func endHostCleanup(_ generation: Int) {
++        stateLock.withLock {
++            cancellationGate.endQuery(generation)
++            hostCleanupRunning = false
++        }
+     }
+ 
+     func requestServerCancelForStop() {
+-        requestServerCancelOnCurrentConnection()
++        requestServerCancelOnCurrentConnection { [pendingStopCancels] in pendingStopCancels.leave() }
+     }
+ 
+     private func beginGeneration() throws -> Int {
+@@ -811,7 +852,8 @@ final class LibPQPluginConnection: @unchecked Sendable {
+     func executeQuery(
+         _ query: String,
+         probesBeforeBlock: Bool = false,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> LibPQPluginQueryResult {
+         let queryToRun = String(query)
+ 
+@@ -821,7 +863,9 @@ final class LibPQPluginConnection: @unchecked Sendable {
+                 if let deadline = activeConnectDeadline {
+                     return try e
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQScriptedServer.swift` (modified, +24/-4)
+```diff
+@@ -14,7 +14,9 @@ import Foundation
+ // requests arrive on connections of their own: each is counted, and a statement waiting for one then fails as a
+ // cancelled statement does. A query answered with `copyIn` starts a copy-in: the server keeps every CopyData byte, and
+ // answers CopyDone with `COPY <line count>` (or the scripted failure) and CopyFail with 57014, as PostgreSQL does, or
+-// takes no data until a cancel request arrives.
++// takes no data until a cancel request arrives. With `holdsCancelUntil`, the server keeps each cancel request's connection
++// open until that query arrives on the session or five seconds pass, as libpq's PQcancel waits for the server to
++// close it, and `events` records the order of each query and each closed cancel.
+ final class LibPQScriptedServer: @unchecked Sendable {
+     struct SetupFailure: Error {}
+ 
+@@ -81,6 +83,9 @@ final class LibPQScriptedServer: @unchecked Sendable {
+     private let onQuery: @Sendable (String) -> Void
+     private let answer: @Sendable (String) -> Answer?
+     private let cancelArrived = DispatchSemaphore(value: 0)
++    private let holdsCancelUntil: String?
++    private let heldQueryArrived = DispatchSemaphore(value: 0)
++    private var happened: [String] = []
+     private let failingStatement: String?
+     private let lock = NSLock()
+     private var received: [String] = []
+@@ -110,6 +115,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
+         lock.withLock { cancels }
+     }
+ 
++    var events: [String] {
++        lock.withLock { happened }
++    }
++
+     var copyData: Data {
+         lock.withLock { copied }
+     }
+@@ -123,12 +132,14 @@ final class LibPQScriptedServer: @unchecked Sendable {
+         status: @escaping @Sendable (_ query: String, _ earlier: [String]) -> UInt8 = { _, _ in LibPQScriptedServer.idle },
+         onQuery: @escaping @Sendable (String) -> Void = { _ in },
+         answer: @escaping @Sendable (String) -> Answer? = { _ in nil },
+-        failingStatement: String? = nil
++        failingStatement: String? = nil,
++        holdsCancelUntil: String? = nil
+     ) throws {
+         self.status = status
+         self.onQuery = onQuery
+         self.answer = answer
+         self.failingStatement = failingStatement
++        self.holdsCancelUntil = holdsCancelUntil
+         let socketFD = socket(AF_INET, SOCK_STREAM, 0)
+         guard socketFD >= 0 else { throw SetupFailure() }
+         var option: Int32 = 1
+@@ -237,10 +248,15 @@ final class LibPQScriptedServer: @unchecked Sendable {
+     }
+ 
+     private func record(_ query: String) -> [String] {
+-        lock.withLock { () -> [String] in
+-            defer { received.append(query) }
++        let earlier = lock.withLock { () -> [String] in
++            defer {
++                received.append(query)
++                happened.append("query \(query)")
++            }
+             return received
+         }
++        if query == holdsCancelUntil { heldQueryArrived.signal() }
++        return earlier
+     }
+ 
+     // The rows go out before any wait, as a server streams them, so the client can stop and cancel while it waits.
+@@ -318,6 +334,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
+             if let packet = receiveBody(client), packet.count == 12, Self.uint32(packet.prefix(4)) == Self.cancelRequest {
+                 lock.withLock { cancels += 1 }
+                 cancelArrived.signal()
++                if holdsCancelUntil != nil {
++                    _ = heldQueryArrived.wait(timeout: .now() + Self.cancelWait)
++                    lock.withLock { happened.append("cancel closed") }
++                }
+             }
+             Darwin.close(client)
+         }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQStopWhileQueuedTests.swift` (modified, +88/-0)
+```diff
+@@ -153,4 +153,92 @@ struct LibPQStopWhileQueuedTests {
+         #expect(failure is CancellationError)
+         #expect(!server.queries.contains("SELECT 'stopped'"))
+     }
++
++    // A COMMIT runs the transaction's deferred triggers and constraint checks, and a cancel that lands then rolls the
++    // whole transaction back (measured on PostgreSQL 18.7, apple/scripts/probes/check-stop-during-transaction-end.sh).
++    // A Stop meant for the stopped statement can reach the driver only while the host runs its cleanup.
++    private static func runningHostCleanup(
++        with statement: String,
++        _ cleanup: @escaping @Sendable (PostgreSQLPluginDriver) async throws -> Void
++    ) async throws -> (failure: (any Error)?, cancels: Int) {
++        let trigger = Trigger()
++        let server = try LibPQScriptedServer(
++            onQuery: { if $0 == statement { trigger.fire() } },
++            answer: { $0 == statement ? .init(waitsForCancel: true, completion: statement) : nil }
++        )
++        server.start()
++        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
++            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
++        ))
++        defer {
++            driver.disconnect()
++            server.close()
++        }
++        try await driver.connect()
++        trigger.arm { try? driver.cancelQuery() }
++
++        let failure = await Self.failure { try await cleanup(driver) }
++        return (failure, server.cancelRequests)
++    }
++
++    @Test("A Stop that reaches the driver while the host's COMMIT runs sends the server no cancel")
++    func stopDuringHostCommitCancelsNothing() async throws {
++        let outcome = try await Self.runningHostCleanup(with: "COMMIT") { try await $0.commitTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    @Test("A Stop that reaches the driver while the host's ROLLBACK runs sends the server no cancel")
++    func stopDuringHostRollbackCancelsNothing() async throws {
++        let outcome = try await Self.runningHostCleanup(with: "ROLLBACK") { try await $0.rollbackTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup runs sends the server no cancel")
++    func stopDuringMarkedHostCleanupCancelsNothing() async throws {
++        var cleanup = PluginStatementContext()
++        cleanup.isHostCleanup = true
++        let statement = "ROLLBACK TO SAVEPOINT tp_cleanup"
++        let outcome = try await Self.runningHostCleanup(with: statement) { [cleanup] driver in
++            _ = try await driver.execute(query: statement, context: cleanup)
++        }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    // The cancel meant for the stopped statement must be out before the host's COMMIT goes, so it reaches the server
++    // while the session is idle, where PostgreSQL drops it, and not during the COMMIT.
++    @Test("The host's COMMIT after a Stop waits until the Stop's cancel is out")
++    func hostCommitWaitsForTheStopsCancel() async throws {
++        let trigger = Trigger()
++        let server = try LibPQScriptedServer(
++            onQuery: { if $0 == "SELECT 'stopped'" { trigger.fire() } },
++            answer: { $0 == "SELECT 'stopped'" ? .init(waitsForCancel: true) : nil },
++            holdsCancelUntil: "COMMIT"
++        )
++        server.start()
++        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
++            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
++        ))
++        defer {
++            driver.disconnect()
++            server.close()
++        }
++        try await driver.connect()
++        trigger.arm { try? driver.cancelQuery() }
++
++        let stopped = await Self.failure { _ = try await driver.execute(query: "SELECT 'stopped'") }
++        let committed = await Self.failure { try await driver.commitTransaction() }
++
++        let events = server.events
++        let cancelOut = try #require(events.firstIndex(of: "cancel closed"))
++        let commit = try #require(events.firstIndex(of: "query COMMIT"))
++        #expect(stopped != nil)
++        #expect(committed == nil)
++        #expect(cancelOut < commit)
++    }
+ }
+```
+
+**File**: `apple/changelog.d/4784.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++After Stop on MySQL, MariaDB or PostgreSQL, the open transaction could stay open with its locks, or its COMMIT could roll it back.
+```
+
+---
+
+### Incident Patch 3: `f2adcfd1` (2026-11-30)
+**Commit Message**: fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (#4785)
+
+**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/DriverConnectionConfigOpenForwardTests.swift` (added, +37/-0)
+```diff
+@@ -0,0 +1,37 @@
++import Foundation
++import TableProPluginKit
++import Testing
++
++struct DriverConnectionConfigOpenForwardTests {
++    @Test("A config the host builds without a forward-capable tunnel offers no forward")
++    func noForwardByDefault() {
++        let config = DriverConnectionConfig(
++            host: "db.example.com",
++            port: 1_521,
++            username: "scott",
++            password: "tiger",
++            database: "orcl",
++            refreshPassword: nil
++        )
++        #expect(config.openForward == nil)
++    }
++
++    @Test("The host's forward opener reaches the driver as given")
++    func forwardOpenerReachesTheDriver() async throws {
++        let config = DriverConnectionConfig(
++            host: "127.0.0.1",
++            port: 60_001,
++            username: "scott",
++            password: "tiger",
++            database: "orcl",
++            openForward: { host, port in
++                #expect(host == "node2.example.com")
++                #expect(port == 1_531)
++                return PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002)
++            }
++        )
++        let open = try #require(config.openForward)
++
++        #expect(try await open("node2.example.com", 1_531) == PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002))
++    }
++}
+```
+
+**File**: `apple/Packages/TableProOracle/Package.resolved` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/TableProApp/oracle-nio",
+       "state" : {
+-        "revision" : "628e4d457ff12d9d1c41548b659bd270ded1bc82"
++        "revision" : "3f594c31b5f936bb8c79994058b8028bf1149284"
+       }
+     },
+     {
+```
+
+**File**: `apple/Packages/TableProOracle/Package.swift` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ let package = Package(
+     dependencies: [
+         .package(
+             url: "https://github.com/TableProApp/oracle-nio",
+-            revision: "628e4d457ff12d9d1c41548b659bd270ded1bc82"
++            revision: "3f594c31b5f936bb8c79994058b8028bf1149284"
+         ),
+         .package(url: "https://github.com/apple/swift-nio.git", from: "2.81.0"),
+         .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.29.0"),
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectFailureMapping.swift` (modified, +9/-1)
+```diff
+@@ -100,7 +100,7 @@ enum OracleConnectFailureMapping {
+         }
+         switch redirect.reason {
+         case .notFollowed:
+-            // Following is turned off only when the dial is a tunnel's forward.
++            // Following is turned off only when the dial is a tunnel's forward that carries one address.
+             return .listenerRedirectFailed(.throughTunnel, target: target)
+         case .unreadable:
+             return .listenerRedirectFailed(.unreadable, target: nil)
+@@ -109,6 +109,14 @@ enum OracleConnectFailureMapping {
+         case .tooManyRedirects:
+             return .listenerRedirectFailed(.tooManyRedirects, target: target)
+         case .targetUnreachable:
++            switch redirect.underlying as? OracleRedirectForwardFailure {
++            case .targetIsAnAddress:
++                return .listenerRedirectFailed(.needsHostName, target: target)
++            case .tunnel(let detail):
++                return .listenerRedirectFailed(.forwardFailed(detail: detail), target: target)
++            case nil:
++                break
++            }
+             let detail = redirect.underlying.flatMap(OracleTransportFailure.detail)
+             return .listenerRedirectFailed(.unreachable(detail: detail), target: target)
+         case .targetRefused:
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectionOptions.swift` (modified, +4/-5)
+```diff
+@@ -1,6 +1,6 @@
+ import Foundation
+ 
+-public struct OracleConnectionOptions: Sendable, Equatable {
++public struct OracleConnectionOptions: Sendable {
+     public enum IdentifierMode: String, Sendable, Equatable, Codable, CaseIterable {
+         case service
+         case sid
+@@ -55,8 +55,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+     public var tls: OracleTLSDescription
+     public var networkEncryption: NetworkEncryption
+     public var loginTimeoutSeconds: Double
+-    // Off when the dial is a tunnel's forward: the address a listener redirects to is one only the far side reaches.
+-    public var followsListenerRedirects: Bool
++    public var listenerRedirects: OracleListenerRedirects
+ 
+     public init(
+         host: String,
+@@ -71,7 +70,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+         tls: OracleTLSDescription = OracleTLSDescription(),
+         networkEncryption: NetworkEncryption = .accepted,
+         loginTimeoutSeconds: Double = OracleConnectionOptions.defaultLoginTimeoutSeconds,
+-        followsListenerRedirects: Bool = true
++        listenerRedirects: OracleListenerRedirects = .dialTarget
+     ) {
+         self.host = host
+         self.port = port
+@@ -85,7 +84,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+         self.tls = tls
+         self.networkEncryption = networkEncryption
+         self.loginTimeoutSeconds = loginTimeoutSeconds
+-        self.followsListenerRedirects = followsListenerRedirects
++        self.listenerRedirects = listenerRedirects
+     }
+ 
+     public var identifier: String {
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +9/-1)
+```diff
+@@ -157,7 +157,15 @@ public final class OracleCoreConnection: @unchecked Sendable {
+         )
+         configuration.mode = authenticationMode(for: options.role)
+         configuration.nativeNetworkEncryption = encryptionLevel(for: options.networkEncryption)
+-        configuration.followsListenerRedirects = options.followsListenerRedirects
++        switch options.listenerRedirects {
++        case .dialTarget:
++            configuration.followsListenerRedirects = true
++        case .forwardThroughTunnel(let open):
++            configuration.followsListenerRedirects = true
++            configuration.redirectDialAddress = OracleRedirectForward.dialAddress(open, tls: options.tls)
++        case .notFollowed:
++            configuration.followsListenerRedirects = false
++        }
+         // The driver owns the channel, so it is the only thing that can end a login the
+         // server has stopped answering, and it names the handshake phase when it does.
+         // The wrapper in connect() stays a grace period behind it as a backstop for a driver
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreError.swift` (modified, +16/-0)
+```diff
+@@ -20,6 +20,8 @@ public enum OracleRedirectFailure: Sendable, Equatable {
+     case tooManyRedirects
+     case unreachable(detail: String?)
+     case refused(detail: String)
++    case forwardFailed(detail: String)
++    case needsHostName
+ }
+ 
+ public enum OracleCoreError: LocalizedError, Sendable, Equatable {
+@@ -149,6 +151,20 @@ public enum OracleCoreError: LocalizedError, Sendable, Equatable {
+                 target,
+                 detail
+             )
++        case .needsHostName:
++            return String(
++                format: String(localized: """
++                    The Oracle listener redirected the connection to %@, an IP address. Through a tunnel, Verify \
++                    Identity checks the certificate against a host name. Set SSL Mode to Verify CA for this connection.
++                    """),
++                target
++            )
++        case .forwardFailed(let detail):
++            return String(
++                format: String(localized: "The Oracle listener redirected the connection to %1$@, and the tunnel could not open a forward to it. %2$@"),
++                target,
++                detail
++            )
+         case .unreachable(let detail):
+             guard let detail else {
+                 return String(
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleListenerRedirects.swift` (added, +49/-0)
+```diff
+@@ -0,0 +1,49 @@
++import Foundation
++
++public enum OracleListenerRedirects: Sendable {
++    case dialTarget
++    // The dial is a tunnel's forward, and the target is an address only the tunnel's far side reaches.
++    case forwardThroughTunnel(@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))
++    // The tunnel carries one address only.
++    case notFollowed
++}
++
++public extension OracleListenerRedirects {
++    // A tunnel that opens more forwards follows a redirect through one; any other tunnel names the target instead.
++    static func forDial(
++        throughTunnel: Bool,
++        openForward: (@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))?
++    ) -> OracleListenerRedirects {
++        if let openForward {
++            return .forwardThroughTunnel(openForward)
++        }
++        return throughTunnel ? .notFollowed : .dialTarget
++    }
++}
++
++// Why a hop through the tunnel never dialed, kept apart from a hop that failed after it dialed.
++public enum OracleRedirectForwardFailure: Error, Sendable, Equatable {
++    case targetIsAnAddress
++    case tunnel(detail: String)
++}
++
++enum OracleRedirectForward {
++    static func dialAddress(
++        _ open: @escaping @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int),
++        tls: OracleTLSDescription
++    ) -> @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int) {
++        { host, port in
++            // NIOSSL matches an address only against the peer it dialed, which is the forward on this device.
++            if tls.mode == .verifyIdentity, OracleTLSMapper.isIPAddress(host) {
++                throw OracleRedirectForwardFailure.targetIsAnAddress
++            }
++            do {
++                return try await open(host, port)
++            } catch let cancellation as CancellationError {
++                throw cancellation
++            } catch {
++                throw OracleRedirectForwardFailure.tunnel(detail: error.localizedDescription)
++            }
++        }
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4641** (2026-11-27): test(core-storage): the report test builds its profile without serde_json::json! (@datlechin)
-- **PR #4640** (2026-11-27): fix(windows): mark ShortcutRecorderButton partial for the AOT publish (@datlechin)
-- **PR #4639** (2026-11-27): fix(linux): read the assistant message text through ChatMessage::text() (@datlechin)
-- **PR #4638** (2026-11-27): fix(windows): make the command palette's commit event args a class (@datlechin)
-- **PR #4637** (2026-11-27): feat(core): end-to-end sync engine, accounts and keys (ADR 0044, 0056) (@datlechin)
-- **PR #4636** (2026-11-27): fix(theme): make selections visible in every built-in theme (@datlechin)
+- **PR #4789** (2026-11-30): chore(release): move release/0.89 to main 87a3ec417d for v0.89.0-beta.4 (@datlechin)
+- **PR #4788** (2026-11-30): test(plugins): an in-app statement's context carries the user-statement mark #4778 added (@datlechin)
+- **PR #4787** (2026-11-30): chore(release): move release/0.89 to main 76fe312f8d for v0.89.0-beta.4 (@datlechin)
+- **PR #4786** (2026-11-30): docs(release): the 4784 fragment fits 120 characters (@datlechin)
+- **PR #4785** (2026-11-30): fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (@datlechin)
+- **PR #4784** (2026-11-30): fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (@datlechin)
 
 ---
 
@@ -1982,31 +2943,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. windows): mark ShortcutRecorderButton partial for the AOT publish
+## X. sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows 
 
 **RULE**:
-When implementing operations in `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/changelog.d/4765.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `806d4c96`: windows): mark ShortcutRecorderButton partial for the AOT publish. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cb1566b`: sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `windows/src/TablePro.App/Controls/ShortcutRecorderButton.cs`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4765.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-internal sealed partial class ShortcutRecorderButton : Button
+The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-internal sealed class ShortcutRecorderButton : Button
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `806d4c96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cb1566b` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

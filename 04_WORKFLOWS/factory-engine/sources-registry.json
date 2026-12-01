@@ -29,19 +29,29 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:40:16.647Z",
-    "lastVerified": "2026-12-01T02:40:16.647Z",
+    "lastChecked": "2026-12-01T02:53:48.051Z",
+    "lastVerified": "2026-12-01T02:53:48.051Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "rtk-ai-rtk": {
-    "name": "rtk",
+    "name": "rtk-ai/rtk",
     "officialUrl": "https://github.com/rtk-ai/rtk",
-    "lastChecked": "2026-11-30T00:47:46.352Z",
-    "revisionIdentifier": "1c6fe07c",
-    "lastVerified": "2026-11-30T00:47:46.352Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:53:36.253Z",
+    "lastVerified": "2026-12-01T02:53:36.253Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "65134dbf7ca19889629caf90e773968177778e1d4e29bf28f2a95c99708621bf",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-convaiinnovations-laya": {
     "name": "convaiinnovations/laya",
@@ -263,8 +273,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T02:11:22.966Z",
-    "lastVerified": "2026-12-01T02:11:22.966Z",
+    "lastChecked": "2026-12-01T02:53:46.096Z",
+    "lastVerified": "2026-12-01T02:53:46.096Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -906,9 +916,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-11-30T22:25:29.637Z",
+    "lastChecked": "2026-12-01T02:53:40.928Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-11-30T22:25:29.637Z"
+    "lastVerified": "2026-12-01T02:53:40.928Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2337,9 +2347,9 @@
   "giancarloerra-socraticode": {
     "name": "SocratiCode",
     "officialUrl": "https://github.com/giancarloerra/SocratiCode",
-    "lastChecked": "2026-11-30T06:18:31.204Z",
+    "lastChecked": "2026-12-01T02:53:43.169Z",
     "revisionIdentifier": "0afa01aa",
-    "lastVerified": "2026-11-30T06:18:31.204Z"
+    "lastVerified": "2026-12-01T02:53:43.169Z"
   },
   "asciinema-asciinema": {
     "name": "asciinema",
@@ -2771,9 +2781,9 @@
   "aliyuncontainerservice-pouch": {
     "name": "pouch",
     "officialUrl": "https://github.com/AliyunContainerService/pouch",
-    "lastChecked": "2026-11-30T07:34:57.292Z",
+    "lastChecked": "2026-12-01T02:53:38.469Z",
     "revisionIdentifier": "ba854f2d",
-    "lastVerified": "2026-11-30T07:34:57.292Z"
+    "lastVerified": "2026-12-01T02:53:38.469Z"
   },
   "vearch-vearch": {
     "name": "vearch",
@@ -8078,5 +8088,29 @@
     "lastChecked": "2026-12-01T02:40:06.554Z",
     "revisionIdentifier": "258d4577",
     "lastVerified": "2026-12-01T02:40:06.554Z"
+  },
+  "istifano-seo-auditor": {
+    "name": "seo-auditor",
+    "officialUrl": "https://github.com/ISTIFANO/seo-auditor",
+    "lastChecked": "2026-12-01T02:53:33.126Z",
+    "revisionIdentifier": "87ba51e6",
+    "lastVerified": "2026-12-01T02:53:33.126Z"
+  },
+  "tableproapp-tablepro": {
+    "name": "TableProApp/TablePro",
+    "officialUrl": "https://github.com/TableProApp/TablePro",
+    "sourceType": "github",
+    "technology": "Swift",
+    "lastChecked": "2026-12-01T02:53:42.616Z",
+    "lastVerified": "2026-12-01T02:53:42.616Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 25,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

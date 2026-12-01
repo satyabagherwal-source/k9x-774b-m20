@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T02:40:19.807Z",
+  "updated_at": "2026-12-01T02:53:50.309Z",
   "stats": {
-    "total_discovered": 12043,
-    "approved_pending_harvest": 11435,
+    "total_discovered": 12045,
+    "approved_pending_harvest": 11437,
     "harvested_count": 0,
     "rejected_count": 608,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11464,
+      "COMMUNITY_AND_EXPERT": 11466,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -260719,6 +260719,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
         "fileName": "melnixdev-seo-crawl-audit-learnings.md"
+      }
+    },
+    "SRC-946852B76251": {
+      "id": "SRC-946852B76251",
+      "url": "https://github.com/TableProApp/oracle-nio",
+      "title": "https://github.com/TableProApp/oracle-nio",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T02:53:50.139Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-93EB7DFA3DE4": {
+      "id": "SRC-93EB7DFA3DE4",
+      "url": "https://github.com/apple/swift-nio-ssl.git",
+      "title": "https://github.com/apple/swift-nio-ssl.git",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T02:53:50.309Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
+        "fileName": "tableproapp-tablepro-learnings.md"
       }
     }
   }

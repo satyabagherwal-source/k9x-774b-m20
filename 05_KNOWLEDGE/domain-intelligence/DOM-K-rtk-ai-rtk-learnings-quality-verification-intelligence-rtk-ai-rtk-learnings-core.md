@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T20:37:49.421Z",
+  "timestamp": "2026-12-01T02:53:48.563Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-rtk-ai-rtk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [rtk-ai-rtk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T20:37:49.421Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T02:53:48.563Z`  
 > **Learning ID**: `LEARN-EVO-rtk-ai-rtk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: J (Search & Distribution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 58%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from rtk-ai-rtk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source**: github ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
-> **Source Version**: `1c6fe07c`  
+> **Source Version**: `bec5b70b`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T20:37:38.740Z  
+> **Timestamp**: 2026-12-01T02:53:36.471Z  
 > **Learning ID**: `learn-github-rtk-ai-rtk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rtk-ai-rtk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rtk-ai/rtk](https://github.com/rtk-ai/rtk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T20:37:38.732Z  
+> **Harvest Timestamp**: 2026-12-01T02:53:36.253Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 88201 stars
+- **Stars / Engagement**: 88348 stars
 
 ---
 
@@ -1750,11 +1750,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5192** (2026-11-30): **rtk grep fails on Alpine/BusyBox: RTK adds `--null`, which BusyBox grep rejects, so every hooked grep exits 2**
+  *Symptoms*: ## Summary  On a system whose `grep` is BusyBox (Alpine and many slim images) and with no ripgrep installed, every `rtk grep` fails with exit 2. RTK always adds `--null` to the grep it runs, and BusyBox grep has no such option.  The Claude Code hook rewrites the agent's `grep` commands to `rtk grep`, so on these systems every grep the agent runs fails because of RTK, while the raw command works. RTK should never block a command.  Same result on v1.2.0, and it was already the case on v1.1.0.  ## Reproduce  ```sh docker run --rm -it alpine:3.20 sh apk add curl ca-certificates curl -fsSL https://raw.githubusercontent.com/rtk-ai/rtk/refs/heads/master/install.sh | sh export PATH="$HOME/.local/bin:$PATH" mkdir /tmp/r && cd /tmp/r && echo needle > a.txt  grep -rn needle .                  # ./a.txt:1:needle   (exit 0) rtk grep -rn needle .              # fails             (exit 2) rtk grep needle a.txt              # fails the same way rtk rewrite "grep -rn needle ."    # rtk grep -rn needle .   <- what the hook sends the agent to ```  Output of both `rtk grep` commands:  ``` /bin/grep: unrecognized option: null BusyBox v1.36.1 (2025-11-23 14:32:18 UTC) multi-call binary.  Usage: grep [-HhnlLoqvsrRiwFE] [-m N] [-A|B|C N] { PATTERN | -e PATTERN... | -f FILE... } [FILE]... ```  Tested with rtk 1.2.1 (aarch64-unknown-linux-musl, from install.sh) on alpine:3.20.  ## Expected  `rtk grep` returns the matches, filtered or not. If the grep engine does not support the flags RTK adds, RTK fal
+
 - **Issue #5133** (2026-11-28): **fix(hook): pass `--` to rtk rewrite in every delegate**
   *Symptoms*: ## Summary  Every delegate that hands a command to `rtk rewrite` now ends the option list with `--` first, so a command that reads as an option of `rtk rewrite` itself (`--help`, `-h`) reaches it as the positional command instead of being parsed by clap.  Before, `rtk rewrite "--help"` printed usage text and exited 0, which is the "rewrite, allowed" answer, so the delegate handed the usage text to the shell as the command (and the Claude Code / Cursor shell hooks marked it auto-allowed). With `--`, the same command exits non-zero with no stdout, which every delegate already treats as pass-through.  The six call sites listed in the issue:  - `hooks/pi/rtk.ts` (`pi.exec`) - `hooks/hermes/rtk-rewrite/__init__.py` (`subprocess.run`) - `openclaw/index.ts` (`execFileSync`) - `hooks/claude/rtk-rewrite.sh`, `hooks/cursor/rtk-rewrite.sh`, `.claude/hooks/rtk-rewrite.sh`  `--` is clap's own end-of-options marker, so the change works on every rtk version that has `rewrite` (the hooks' 0.23.0 version guard is unaffected).  The Pi extension's content changed, so its new hash is appended to `KNOWN_PI_PLUGIN_HASHES`; earlier hashes stay, so installs of the previous stock extension are still recognised and upgraded.  Closes #5127  ## Test plan  New integration test `tests/rewrite_delegates_test.rs`:  - `every_rewrite_delegate_ends_options_before_the_command` reads the six delegates and requires the `--` form in each. Before the fix it failed listing all six files; after, it passes. - `rewrite
-
-- **Issue #5131** (2026-11-28): **fix(hooks): gate the rewrite hooks on 0.25.0, the release that added rtk rewrite**
-  *Symptoms*: Fixes #5126  ## Problem  The Claude and Cursor shell hooks (`hooks/{claude,cursor}/rtk-rewrite.sh`) and the Pi extension (`hooks/pi/rtk.ts`) require rtk >= 0.23.0, "when `rtk rewrite` was introduced". `rtk rewrite` first shipped in 0.25.0: f447a3d is not an ancestor of v0.24.0, is in v0.25.0, and `CHANGELOG.md` lists it under 0.25.0. So rtk 0.23 and 0.24 pass the guard, are told nothing, and get no rewrites.  ## Change  - Floor 23 → 25 and the messages `need >= 0.23.0` → `need >= 0.25.0` in the three hooks (the shell `-lt` checks, `MIN_SUPPORTED_RTK_MINOR`, header and guard comments). - The same wording in `hooks/README.md`, `hooks/claude/README.md`, `hooks/cursor/README.md` and `hooks/pi/README.md`. - `hooks/pi/rtk.ts` is embedded by `rtk init --agent pi`, so its new hash is added to `KNOWN_PI_PLUGIN_HASHES` (`test_all_git_pi_plugin_revisions_are_allowlisted` requires it).  ## Test  `test_shipped_hooks_gate_on_the_release_that_added_rewrite` (`src/hooks/hook_check.rs`) takes the release from the `CHANGELOG.md` heading above f447a3d (0.25.0) and asserts that each hook's guard uses that minor, each states `too old (need >= 0.25.0)` the expected number of times (1, 1, 2), and none still names 0.23.0. Each of these mutations fails it: claude `-lt 25` → `23`, the claude and cursor messages, `MIN_SUPPORTED_RTK_MINOR = 24`, and one of the two Pi messages.  Also checked by hand (not pinned by a test): the shell hooks and the Pi extension run against a stub `rtk` reporting 0.23.0 / 0
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1771,720 +1771,589 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2ffac491` (2026-11-29)
-**Commit Message**: Merge pull request #4906 from TechWizard9999/fix/hook-4878-gemini-folder-trust
+### Incident Patch 1: `bec5b70b` (2026-11-30)
+**Commit Message**: Merge pull request #4653 from KuSh/fix/atomic-write-keep-mode
 
-fix(hook): fail closed on unreadable Gemini settings
+fix(init): keep an existing file's mode when rtk init rewrites it
 
-**File**: `src/hooks/permissions.rs` (modified, +111/-4)
+**File**: `Cargo.toml` (modified, +4/-1)
 ```diff
-@@ -616,21 +616,41 @@ fn load_cursor_rules() -> (Vec<String>, Vec<String>, Vec<String>) {
- // folderTrust is off by default (folder trusted); when on, a folder is trusted
- // only via GEMINI_CLI_TRUST_WORKSPACE here (dialog-only trust is treated as
- // untrusted → global, which is safe: never more permissive than the host).
-+// An unreadable or unparseable global file hides whether folderTrust is on, so
-+// without the trust env it yields no rules at all rather than letting the
-+// project file's apply. The env trusts the workspace whatever the global file
-+// says, so with it set a parseable project file still applies. The project
-+// file replaces the global one, so a global file rtk cannot read or parse only
-+// matters when no parseable project file is found: then no rules load instead
-+// of the global file's.
- fn gemini_settings() -> Option<Value> {
--    let global = global_config(GEMINI_DIR, SETTINGS_JSON);
-+    gemini_settings_from(
-+        global_config(GEMINI_DIR, SETTINGS_JSON),
-+        user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true"),
-+        find_project_root,
-+    )
-+}
-+
-+fn gemini_settings_from(
-+    global: JsonRead,
-+    trusted_by_env: bool,
-+    project_root: impl FnOnce() -> Option<PathBuf>,
-+) -> Option<Value> {
-     let global_value = match &global {
-         JsonRead::Parsed(value) => Some(value),
--        JsonRead::Missing | JsonRead::Error => None,
-+        JsonRead::Missing => None,
-+        JsonRead::Error if !trusted_by_env => return None,
-+        JsonRead::Error => None,
-     };
--    let trusted = user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true")
-+    let trusted = trusted_by_env
-         || !global_value
-             .and_then(|j| {
-                 j.pointer("/security/folderTrust/enabled")
-                     .and_then(Value::as_bool)
-             })
-             .unwrap_or(false);
-     if trusted
--        && let Some(root) = find_project_root()
-+        && let Some(root) = project_root()
-         && let JsonRead::Parsed(v) = read_json(&root.join(GEMINI_DIR).join(SETTINGS_JSON))
-     {
-         return Some(v);
-@@ -2102,6 +2122,93 @@ mod tests {
-         assert_eq!(out, vec!["git", "npm test", "*"]);
-     }
+@@ -95,8 +95,11 @@ libc = "0.2"
  
-+    enum GeminiGlobal<'a> {
-+        Absent,
-+        /// A directory in place of the file: it exists but cannot be read.
-+        Unreadable,
-+        Content(&'a str),
-+    }
-+
-+    /// The verdict for `git push origin main` under Gemini settings built from
-+    /// `global` and a project file that allows `git push`.
-+    fn gemini_git_push_verdict(global: GeminiGlobal, trusted_by_env: bool) -> PermissionVerdict {
-+        let tmp = tempfile::tempdir().expect("tempdir");
-+        let global_path = tmp.path().join("global-settings.json");
-+        match global {
-+            GeminiGlobal::Absent => {}
-+            GeminiGlobal::Unreadable => {
-+                std::fs::create_dir(&global_path).expect("mkdir global settings")
-+            }
-+            GeminiGlobal::Content(content) => {
-+                std::fs::write(&global_path, content).expect("write global settings")
-+            }
-+        }
-+        let project = tmp.path().join("project");
-+        std::fs::create_dir_all(project.join(GEMINI_DIR)).expect("mkdir project .gemini");
-+        std::fs::write(
-+            project.join(GEMINI_DIR).join(SETTINGS_JSON),
-+            r#"{"tools":{"allowed":["run_shell_command(git push)"]}}"#,
-+        )
-+        .expect("write project settings");
-+
-+        let settings =
-+            gemini_settings_from(read_json(&global_path), trusted_by_env, || Some(project));
-+        let mut allow = Vec::new();
-+        if let Some(tools) = settings.as_ref().and_then(|j| j.get("tools")) {
-+            append_wrapped_rules(
-+                tools.get("allowed"),
-+                &["run_shell_command(", "ShellTool("],
-+                &mut allow,
-+            );
-+        }
-+        check_command_with_rules("git push origin main", &[], &[], &allow)
-+    }
-+
-+    #[test]
-+    fn test_gemini_unusable_global_settings_never_trust_the_project() {
-+        let folder_trust_on = r#"{"security":{"folderTrust":{"enabled":true}}}"#;
-+        let trailing_comma = r#"{"security":{"folderTrust":{"enabled":true},}}"#;
-+
-+        // Folder trust on and no trust env: the project file is not used.
-+        assert_eq!(
-+            gemini_git_push_verdict(GeminiGlobal::Content(folder_trust_on), false),
-+            PermissionVerdict::Default
-+        );
-+        // Unparseable or unreadable global file: without the trust env, folder
-+        // trust is unknown, so the project file's allow must not apply. With
-+        // the env, the workspace is trusted whatever the global file says.
-+        for (trusted_by_env, expected) in [
-+            (false, PermissionVerdict::Default),
-+            (true, PermissionVerdict::Allow),
-+        ] {
-+            assert_eq!(
-+                gemini_git_push_verdict(GeminiGlobal::Content(trailing_comma), trusted_by_en
+ [target.'cfg(windows)'.dependencies]
+ windows-sys = { version = "0.61", features = [
+-    "Win32_System_Console",
++    "Win32_Foundation",
+     "Win32_Globalization",
++    "Win32_Security",
++    "Win32_Security_Authorization",
++    "Win32_System_Console",
+ ] }
+ 
+ # musl's built-in malloc makes ~1,700 mmap/munmap calls and ~8,000 extra page
 ```
 
-**File**: `tests/hook_config_io_test.rs` (modified, +131/-4)
+**File**: `docs/guide/getting-started/supported-agents.md` (modified, +2/-2)
 ```diff
-@@ -35,7 +35,12 @@ impl HookSandbox {
-     }
+@@ -259,11 +259,11 @@ Restart Codex after installation. Project-scoped hooks must be trusted when Code
  
-     fn run(&self, hook: &str, payload: Value) -> Value {
--        let mut child = common::rtk_command()
-+        self.run_with_trust(hook, payload, None)
-+    }
-+
-+    fn run_with_trust(&self, hook: &str, payload: Value, trust: Option<&str>) -> Value {
-+        let mut command = common::rtk_command();
-+        command
-             .args(["hook", hook])
-             .current_dir(&self.project)
-             .env("HOME", &self.home)
-@@ -45,9 +50,13 @@ impl HookSandbox {
-             .env("RTK_DB_PATH", self.project.join("rtk.db"))
-             .stdin(Stdio::piped())
-             .stdout(Stdio::piped())
--            .stderr(Stdio::piped())
--            .spawn()
--            .expect("spawn hook");
-+            .stderr(Stdio::piped());
-+        // `rtk_command()` starts from an empty environment, so leaving the
-+        // trust env unset needs no `env_remove`.
-+        if let Some(trust) = trust {
-+            command.env("GEMINI_CLI_TRUST_WORKSPACE", trust);
-+        }
-+        let mut child = command.spawn().expect("spawn hook");
-         child
-             .stdin
-             .take()
-@@ -95,11 +104,44 @@ impl HookSandbox {
-         )
-     }
+ Project-scoped install writes `RTK.md` to the project root, a name RTK does not own there, so it marks the files it wrote. An `RTK.md` is RTK's when it carries that marker, when it opens with the heading RTK wrote before the marker existed, or when it is byte-for-byte one of the payloads RTK shipped in between: install replaces it and uninstall removes it. Any other `RTK.md` is yours — install moves it to `RTK.md.bak` (numbered if that name is taken) and says so, and uninstall keeps it and tells you where it is. In global scope `RTK.md` lives in `$CODEX_HOME` and is always RTK's.
  
-+    #[cfg(unix)]
-+    fn gemini(&self, command: &str) -> Value {
-+        self.run(
-+            "gemini",
-+            serde_json::json!({
-+                "tool_name": "run_shell_command",
-+                "tool_input": {"command": command}
-+            }),
-+        )
-+    }
-+
-+    #[cfg(unix)]
-+    fn gemini_with_trust(&self, command: &str) -> Value {
-+        self.run_with_trust(
-+            "gemini",
-+            serde_json::json!({
-+                "tool_name": "run_shell_command",
-+                "tool_input": {"command": command}
-+            }),
-+            Some("true"),
-+        )
-+    }
-+
-     #[cfg(unix)]
-     fn cursor_settings(&self) -> PathBuf {
-         self.home.join(".cursor/cli-config.json")
-     }
+-Project-scoped install also refuses, without writing anything, when `.codex/hooks.json` or the `hooks.json.bak` it would write beside it resolves outside the project through a symlink, since registering a hook there would run commands from a directory you never named. Uninstall leaves such a hook registered rather than reaching outside for it, and says so. Use the global scope, with `$CODEX_HOME` set if you want a different directory, to configure Codex outside the project.
++Project-scoped install also refuses, without writing anything, when `.codex/hooks.json` resolves outside the project through a symlink, since registering a hook there would run commands from a directory you never named. Uninstall leaves such a hook registered rather than reaching outside for it, and says so. A `hooks.json.bak` link is replaced by the backup rather than followed, so nothing is written through it. Use the global scope, with `$CODEX_HOME` set if you want a different directory, to configure Codex outside the project.
  
-+    #[cfg(unix)]
-+    fn gemini_global_settings(&self) -> PathBuf {
-+        self.home.join(".gemini/settings.json")
-+    }
-+
-+    #[cfg(unix)]
-+    fn gemini_project_settings(&self) -> PathBuf {
-+        self.project.join(".gemini/settings.json")
-+    }
-+
-     fn droid_settings(&self, scope: &str, file: &str) -> PathBuf {
-         let root = match scope {
-             "user" => self.factory_home.join(".factory"),
-@@ -250,6 +292,91 @@ fn cursor_settings_keep_missing_and_empty_behavior_but_step_aside_on_failures()
-     assert_eq!(sandbox.cursor("git status"), serde_json::json!({}));
- }
+ `AGENTS.md` and `RTK.md` are not restricted this way, and git stores symlinks, so a repository you clone can ship either as a link pointing outside the clone.
  
-+#[test]
+-A symlinked `AGENTS.md` is followed and left in place: install appends its `@RTK.md` line to whatever the link names, wherever that is, and the file it rewrites ends up owned by you and readable only by you. That line is inert text, unlike `.codex/hooks.json`, which registers a hook that runs shell commands.
++A symlinked `AGENTS.md` is followed and left in place: install appends its `@RTK.md` line to whatever the link names, wherever that is, and the file it rewrites keeps who may read and write it, except that it becomes yours if someone else owned it. That line is inert text, unlike `.codex/hooks.json`, which registers a hook that runs shell commands.
+ 
+ A symlinked `RTK.md` depends on what it points at. If the target is not one RTK wrote, the link itself is moved to `RTK.md.bak` and a fresh file takes its place, so nothing outside is touched. If the target is one RTK wrote — a shared or global `RTK.md`, say — install follows the link and rewrites that file in full.
+ 
+```
+
+**File**: `src/core/README.md` (modified, +1/-1)
+```diff
+@@ -11,7 +11,7 @@ tracking before calling `stream::die_by_relayed_signal`.
+ 
+ Domain-agnostic building blocks with **no knowledge of any specific command, hook, or agent**. If a module references "git", "cargo", "claude", or any external tool by name, it does not belong here. Core is a leaf in the dependency graph — it is consumed by all other components but imports from none of them.
+ 
+-Owns: configuration loading, token tracking persistence, the SQLite open and migrations shared by the tracking and recall databases, TOML filter engine, tee output recovery, display formatting, explicit shell/direct command construction, telemetry, per-request HTTP settings (`http.rs`: timeout, direct connection to this machine), and shared utilities.
++Owns: configuration loading, token tracking persistence, the SQLite open and migrations shared by the tracking and recall databases, TOML filter engine, tee output recovery, display formatting, explicit shell/direct command construction, telemetry, per-request HTTP settings (`http.rs`: timeout, direct connection to this machine), the access a replaced file keeps (`file_access`), and shared utilities.
+ 
+ Does **not** own: command-specific filtering logic (that's `cmds/`), hook lifecycle management (that's `src/hooks/`), or analytics dashboards (that's `analytics/`).
+ 
+```
+
+**File**: `src/core/file_access.rs` (added, +954/-0)
+```diff
+@@ -0,0 +1,954 @@
++//! Who can reach a file: its rwx bits, owner and group on Unix, with its ACL on
++//! Linux and macOS; its DACL and owner on Windows.
++//!
++//! A file replaced by renaming a new one over it ends up with the new one's: the
++//! creating process's group and whatever ACL the directory hands down, with the
++//! temp file's mode. [`FileAccess`] carries the replaced file's over, so the
++//! rewrite neither narrows nor widens who can read it.
++
++use anyhow::{Context, Result};
++use std::fs::{self, File};
++use std::io;
 +#[cfg(unix)]
-+fn gemini_global_settings_fail_closed_on_read_and_parse_errors() {
-+    let sandbox = HookSandbox::new();
-+    fs::create_dir_all(
-+        sandbox
-+            .gemini_global_settings()
-+            .parent()
-+            .expect("Gemini global settings parent"),
-+    )
-+    .expect("create Gemini global settings directory");
-+    fs::create_dir_all(
-+        sandbox
-+            .gemini_project_settings()
-+            .parent()
-+            .expect("Gemini project settings parent"),
-+    )
-+    .expect("create Gemini project settings directory");
++use std::os::unix::fs::{MetadataExt, PermissionsExt};
++use std::path::Path;
 +
-+    fs::write(
-+        sandbox.gemini_project_settings(),
-+        r#"{"tools":{"allowed":["run_shell_command(git push)"]}}"#,
-+    )
-+    .expect("write project Gemini settings");
-+
-+    let global = sandbox.gemini_global_settings();
-+    fs::write(&global, r#"{"security":{"folderTrust":{"enabled":true}}}"#)
-+        .expect("write valid global Gemini settings");
-+    let valid = sandbox.gemini("git push origin main");
-+    assert_eq!(valid["decision"], "ask_user");
-+    assert_eq!(
-+        valid["hookSpecificOutput"]["tool_input"]["command"],
-+        "rtk git push origin main"
-+    );
-+    // The trust env trusts the workspace despite folderTrust, so the project
-+    // file's allow applies.
-+    let valid_with_trust = sandbox.gemini_with_trust("git push origin main");
-+    assert_eq!(valid_with_trust["decision"], "allow");
-+    assert_eq!(
-+        valid_with_trust["hookSpecificOutput"]["tool_input"]["command"],
-+        "rtk git push origin main"
-+    );
-+
-+    fs::write(&global, r#"{"security":{"folderTrust":{"enabled":true},}}"#)
-+        .expect("write malformed global Gemini settings");
-+    let malformed = sandbox.gemini("git push origin main");
-+    assert_eq!(malformed["decision"], "ask_user");
-+    assert_eq!(
-+        malformed["hookSpecificOutput"]["tool_input"]["command"],
-+        "rtk git push origin main"
-+    );
-+    // With the trust env, the global file cannot change the trust outcome, so
-+    // an unparseable one does not drop the project's rules either.
-+    let malformed_with_trust = sandbox.gemini_with_trust("git push origin main");
-+    assert_eq!(malformed_with_trust["decision"], "allow");
-+    assert_eq!(
-+        malformed_with_trust["hookSpecificOutput"]["tool_input"]["command"],
-+        "rtk git push origin main"
-+    );
-+
-+    fs::remove_file(&global).expect("remove global Gemini settings");
-+    let missing = sand
-```
-
----
-
-### Incident Patch 2: `c50f11ea` (2026-11-29)
-**Commit Message**: fix(permissions): deny the whole line when a joined reading hits a deny rule
-
-**File**: `docs/guide/getting-started/embedding.md` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ This page is for people who build an agent harness and want the rewrite step ins
- | Exit | Stdout | Meaning | What your host should do |
- |------|--------|---------|--------------------------|
- | 0 | rewritten command | Rewrite, and Claude Code allow rules cover every command in it | Run the rewritten command |
--| 1 | empty | No RTK equivalent, a Claude Code deny rule matched inside a shell wrapper's script (`bash -c '…'`), or a deny or ask seen only once a line continuation is joined | Run the original command |
-+| 1 | empty | No RTK equivalent, a Claude Code deny rule matched inside a shell wrapper's script (`bash -c '…'`), or an ask seen only once a line continuation is joined | Run the original command |
- | 2 | empty | A Claude Code deny rule matched | Your call. The rule comes from Claude Code's settings, so the usual choice is to run the original command and let your own policy decide |
- | 3 | rewritten command | Rewrite, with an "ask" rule matched, allow rules covering only part of the command, a shell wrapper (`bash -c '…'`), a settings file that cannot be parsed, or no rule matched at all | Run the rewritten command |
- 
-```
-
-**File**: `docs/usage/FEATURES.md` (modified, +1/-1)
-```diff
-@@ -1301,7 +1301,7 @@ rtk init -g --uninstall         # Uninstall
- Internal command used by the hooks. The exit code carries the permission decision, taken from Claude Code's permission rules applied to every command in a chain:
- 
- - `0`: prints the rewritten command; allow rules cover every command, so the hook may allow it without asking
--- `1`: no output, no rewrite (no RTK equivalent, nothing to rewrite, a command excluded in config, a construct RTK does not rewrite such as `$(...)` or a file redirect, a deny rule matched inside a shell wrapper's script, or a deny or ask seen only once a line continuation is joined); the command runs unchanged
-+- `1`: no output, no rewrite (no RTK equivalent, nothing to rewrite, a command excluded in config, a construct RTK does not rewrite such as `$(...)` or a file redirect, a deny rule matched inside a shell wrapper's script, or an ask seen only once a line continuation is joined); the command runs unchanged
- - `2`: a deny matched (checked before anything else). With no output, a deny rule matched and the hook defers to the agent's own deny. With output, an rtk pipeline rule denied or routed the command, and the hook blocks it with that message
- - `3`: prints the rewritten command; an ask rule matched, or allow rules do not cover every command, including when there are no rules at all; the agent asks for confirmation
- 
-```
-
-**File**: `src/hooks/README.md` (modified, +4/-3)
-```diff
-@@ -94,8 +94,9 @@ evaluate. Line continuations are joined before the check, as the rewrite joins
- them.
- 
- Deny and ask rules also read a line holding a continuation as bash joins it and
--as the rewrite joins it. A deny on either yields `Defer`. So does an ask on
--either, from a rule or from a construct that is never auto-allowed, when the line
-+as the rewrite joins it. A deny on either gives the verdict it gives on the line
-+as written: `Deny`, or `Defer` inside a shell wrapper. An ask on either, from a
-+rule or from a construct that is never auto-allowed, yields `Defer` when the line
- as written does not already ask.
- 
- Unambiguously-fish scripts (a fish-only keyword such as `end`, `begin`,
-@@ -196,7 +197,7 @@ commands. For those:
- | Ask | `permissions.ask` rule matched | 3 | Rewrite + let host tool prompt user |
- | Allow | `permissions.allow` rule matched | 0 | Rewrite + auto-allow |
- | Default | No rule matched | 3 | Rewrite + let host tool prompt user |
--| Defer | `permissions.deny` rule matched inside a shell wrapper, or a deny or ask seen only once a line continuation is joined | 1 | Passthrough — command runs as without RTK |
-+| Defer | `permissions.deny` rule matched inside a shell wrapper, or an ask seen only once a line continuation is joined | 1 | Passthrough — command runs as without RTK |
- 
- A deny or ask rule is matched against each segment as written, without the grammar a split leaves (`{`, `!`, `(`), and past each leading assignment or wrapper in turn (`registry::matching_readings`): `env HUSKY=0 git push` is read as `HUSKY=0 git push` and as `git push`, as Claude Code reads it. A reading need not be what the shell runs (`nohup HUSKY=0 git push` makes nohup look for a program named `HUSKY=0`), so it can only make a verdict stricter. Past 32 prefixes the command behind them is unread, and where a deny or ask rule exists the verdict is at least Ask. An allow rule matches the segment as written only, so a wrapper never inherits the allow of the command it runs.
- 
-```
-
-**File**: `src/hooks/permissions.rs` (modified, +31/-12)
-```diff
-@@ -28,8 +28,8 @@ pub enum PermissionVerdict {
-     Ask,
-     /// No rule matched — default to ask (matches Claude Code's least-privilege default).
-     Default,
--    /// A deny rule matched inside a shell wrapper's script, or a deny or ask
--    /// seen only once a line continuation is joined — RTK neither rewrites nor
-+    /// A deny rule matched inside a shell wrapper's script, or an ask seen
-+    /// only once a line continuation is joined — RTK neither rewrites nor
-     /// decides.
-     Defer,
- }
-@@ -270,16 +270,21 @@ pub(crate) fn check_command_with_rules_and_prefixes(
-     // Bash deletes a continuation; the rewrite replaces it with a space.
-     let bash_joined = cmd.replace("\\\n", "");
-     let space_joined = registry::collapse_line_continuations(cmd);
--    let ruled_once_joined = [bash_joined.as_str(), space_joined.as_ref()]
-+    let joined_verdicts: Vec<PermissionVerdict> = [bash_joined.as_str(), space_joined.as_ref()]
-         .into_iter()
-         .filter(|joined| *joined != cmd)
--        .any(|joined| {
--            match verdict_with_rules(joined, deny_rules, ask_rules, &[], transparent_prefixes) {
--                PermissionVerdict::Defer | PermissionVerdict::Deny => true,
--                // A line that already asks keeps its verdict.
--                PermissionVerdict::Ask => verdict != PermissionVerdict::Ask,
--                _ => false,
--            }
-+        .map(|joined| verdict_with_rules(joined, deny_rules, ask_rules, &[], transparent_prefixes))
-+        .collect();
-+    if joined_verdicts.contains(&PermissionVerdict::Deny) {
-+        return PermissionVerdict::Deny;
-+    }
-+    let ruled_once_joined = joined_verdicts
-+        .iter()
-+        .any(|joined_verdict| match joined_verdict {
-+            PermissionVerdict::Defer => true,
-+            // A line that already asks keeps its verdict.
-+            PermissionVerdict::Ask => verdict != PermissionVerdict::Ask,
-+            _ => false,
-         });
-     if ruled_once_joined {
-         PermissionVerdict::Defer
-@@ -2595,7 +2600,6 @@ mod tests {
-         for cmd in [
-             "D=1 \\\na1=x git push origin main",
-             "D=\"a b\" \\\nx=1 git push origin main",
--            "git status && b\\\nash -c 'git push origin main'",
-             "git status; x\\\n=1 git push origin main",
-             "x=1 git\\\npush origin main",
-             "x=1 git push\\\r\norigin main",
-@@ -2606,10 +2610,25 @@ mod tests {
-             );
-             assert_eq!(
-                 check_command_with_rules(cmd, &deny, &[], &allow),
--                PermissionVerdict::Defer,
-+                PermissionVerdict::Deny,
-                 "{cmd:?}"
-             );
-         }
-+        let cmd = "git status && b\\\nash -c 'git push origin main'";
-+        assert!(registry::rewrite_command(cmd, &[], &[]).is_some());
-+        assert_eq!(
-+            check_command_with_rules(cmd, &deny, &[], &allow),
-+            PermissionVerdict::Defer
-+        );
-+        assert_eq!(
-+            check_command_with_rules(
-+                "git commit -m x && D=1 \\\na1=x git push origin main",
-+                &deny,
-+                &["git commit:*".to_string()],
-+                &allow
-+            ),
-+            PermissionVerdict::Deny
-+        );
-         for cmd in [
-             "D=1 \\\na1=x git status",
-             "x=1 git log \\\n--oneline",
-```
-
-**File**: `src/lib.rs` (modified, +2/-2)
-```diff
-@@ -1078,8 +1078,8 @@ enum Commands {
-     /// 1 - nothing printed, no rewrite (no RTK equivalent, nothing left to
-     /// rewrite, a command excluded in config, a construct RTK does not
-     /// rewrite such as `$(...)` or a file redirect, a deny rule matched
--    /// inside a shell wrapper's script, or a deny or ask seen only once a
--    /// line continuation is joined): run the command unchanged.
-+    /// inside a shell wrapper's script, or an ask seen only once a line
-+    /// continuation is joined): run the command unchanged.
-     ///
-     /// 2 - a deny matched (checked before anything else). Nothing printed: a
-     /// deny rule, defer to the agent's own deny. A message printed: an rtk
-```
-
----
-
-### Incident Patch 3: `443ff2ac` (2026-11-29)
-**Commit Message**: Merge pull request #5206 from helmipradita/fix/init-rtk-reference-line-match-4650
-
-fix(init): treat @RTK.md reference as a whole line
-
-**File**: `src/hooks/init/agents_md.rs` (modified, +134/-8)
-```diff
-@@ -168,14 +168,27 @@ pub(super) fn patch_agents_md(path: &Path, rtk_md_ref: &str, ctx: InitContext) -
-     }
- 
-     // ISSUE #892: Check for both relative and absolute @RTK.md references
--    if content.contains(RTK_MD_REF) || content.contains(rtk_md_ref) {
-+    if has_rtk_reference(&content, &[RTK_MD_REF, rtk_md_ref]) {
-         if verbose > 0 {
-             eprintln!("{} reference already present in AGENTS.md", rtk_md_ref);
-         }
-         // ISSUE #892: Migrate old relative @RTK.md to absolute path if needed
--        if rtk_md_ref != RTK_MD_REF && content.contains(RTK_MD_REF) && !content.contains(rtk_md_ref)
-+        if rtk_md_ref != RTK_MD_REF
-+            && has_rtk_reference(&content, &[RTK_MD_REF])
-+            && !has_rtk_reference(&content, &[rtk_md_ref])
-         {
--            content = content.replace(RTK_MD_REF, rtk_md_ref);
-+            // Replace only the reference line; whole-file replace rewrote
-+            // unrelated user prose that merely mentioned @RTK.md (#4650).
-+            content = content
-+                .split_inclusive('\n')
-+                .map(|line| {
-+                    if normalize_reference_line(line) == RTK_MD_REF {
-+                        line.replacen(RTK_MD_REF, rtk_md_ref, 1)
-+                    } else {
-+                        line.to_string()
-+                    }
-+                })
-+                .collect::<String>();
-             if dry_run {
-                 println!(
-                     "[dry-run] would migrate {} to {} in {}",
-@@ -232,10 +245,17 @@ pub(super) fn patch_agents_md(path: &Path, rtk_md_ref: &str, ctx: InitContext) -
-     Ok(true)
- }
- 
-+/// A reference occupies a whole line once U+FEFF characters at the start of
-+/// the line (a BOM some Windows editors prepend) and then the surrounding
-+/// whitespace are removed.
-+pub(super) fn normalize_reference_line(line: &str) -> &str {
-+    line.trim_start_matches('\u{FEFF}').trim()
++/// Who may reach the file being replaced, to carry onto the new one.
++pub struct FileAccess {
++    #[cfg(unix)]
++    owner: Option<(u32, u32)>,
++    /// The group must come back exactly. Not when it carries no access of its
++    /// own (see [`group_carries_access`]), nor for a file RTK makes owner-only
++    /// because it could not read it, whose group no one but its owner can use.
++    #[cfg(unix)]
++    exact_group: bool,
++    #[cfg(unix)]
++    mode: u32,
++    #[cfg(target_os = "linux")]
++    acl: Option<Vec<u8>>,
++    #[cfg(target_os = "macos")]
++    acl: Option<macos::Acl>,
++    #[cfg(windows)]
++    security: Option<windows::Security>,
 +}
 +
- pub(super) fn has_rtk_reference(content: &str, refs: &[&str]) -> bool {
-     content
-         .lines()
--        .map(str::trim)
-+        .map(normalize_reference_line)
-         .any(|line| refs.contains(&line))
++impl FileAccess {
++    /// The access of the file at `path` to carry onto the one replacing it, or
++    /// `None` when there is no file to replace (missing, or a link that loops).
++    /// On Unix a file RTK or its owner cannot read, or that cannot be stat'd,
++    /// has no access worth keeping: see [`FileAccess::owner_only`].
++    pub fn for_replaced(path: &Path) -> Result<Option<Self>> {
++        Self::for_replaced_with(path, fs::metadata(path))
++    }
++
++    /// [`FileAccess::for_replaced`] given how stat'ing `path` went.
++    fn for_replaced_with(path: &Path, stat: io::Result<fs::Metadata>) -> Result<Option<Self>> {
++        let meta = match stat {
++            Ok(meta) => meta,
++            Err(error) if error.kind() == io::ErrorKind::NotFound => return Ok(None),
++            #[cfg(unix)]
++            Err(error) if error.raw_os_error() == Some(libc::ELOOP) => return Ok(None),
++            Err(_) => return Ok(Some(Self::owner_only(None))),
++        };
++        #[cfg(unix)]
++        if !readable(path, &meta) {
++            return Ok(Some(Self::owner_only(Some(&meta))));
++        }
++        #[cfg(not(unix))]
++        let _ = (path, &meta);
++        #[cfg(unix)]
++        let mode = meta.mode() & 0o777;
++        #[cfg(target_os = "linux")]
++        let acl = linux::read_acl(path).context("Failed to read the file's ACL")?;
++        #[cfg(target_os = "linux")]
++        let has_acl = acl.is_some();
++        #[cfg(all(unix, not(target_os = "linux")))]
++        let has_acl = false;
++        Ok(Some(Self {
++            #[cfg(unix)]
++            owner: Some((meta.uid(), meta.gid())),
++            #[cfg(unix)]
++            exact_group: group_carries_access(mode, has_acl),
++            #[cfg(unix)]
++            mode,
++            #[cfg(target_os = "linux")]
++            acl,
++            #[cfg(target_os = "macos")]
++            acl: macos::read_acl(path).context("Failed to read the file's ACL")?,
++            #[cfg(windows)]
++            security: windows::read(path)
++                .context("Failed to read the file's security descriptor")?,
++        }))
++    }
++
++    /// Only the new file's owner may read and write it: 0600 without the ACL its
++    /// directory hands down, with the replaced file's owner and group where the
++    /// process may set them, so its owner is RTK's user when it cannot. Windows
++    /// has no such floor: the new file keeps what its directory hands down.
++    fn owner_only(meta: Option<&fs::Metadata>) -> Self {
++        #[cfg(not(unix))]
++        let _ = meta;
++        Self {
++            #[cfg(unix)]
++            owner: meta.map(|meta| (meta.uid(), meta.gid())),
++            #[cfg(unix)]
++            exact_group: false,
++            #[cfg(unix)]
++            mode: 0o600,
++            #[cfg(target_os = "linux")]
++            acl: None,
++            #[cfg(target_os = "macos")]
++            acl: None,
++            #[cfg(windows)]
++            security: None,
++        }
++    }
++
++    /// The permissions to create the temp file with, before the umask:
++    /// owner-only while it replaces a file, so the content is never readable by
++    /// more users than that file and a refused chmod leaves it so; a new file's
++    /// otherwise.
++    #[cfg(unix)]
++    pub fn temp_permissions(replacing: bool) -> fs::Permissions {
++        fs::Permissions::from_mode(if replacing { 0o600 } else { 0o666 })
++    }
++
++    /// Before any content is written, so a file whose access cannot be copied is
++    /// refused before any work: the group and owner, then the ACL or DACL, which
++    /// replaces what the directory handed down. A Linux ACL carries the mode, so
++    /// the file goes back to owner-only until [`FileAccess::after_write`]: that
++    ///
+```
+
+**File**: `src/core/mod.rs` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@ pub mod config;
+ pub mod constants;
+ pub mod db;
+ pub mod display_helpers;
++pub mod file_access;
+ pub mod filter;
+ pub mod guard;
+ pub mod http;
+```
+
+**File**: `src/core/test_isolation/mod.rs` (modified, +12/-0)
+```diff
+@@ -119,6 +119,18 @@ pub fn with_agent_dir<R>(tmp: &Path, var: &str, dir: &Path, f: impl FnOnce() ->
+     with_root(&home, || user_env::with_path(var, Some(dir), f))
  }
  
-@@ -259,10 +279,7 @@ pub(super) fn remove_rtk_reference_from_agents(
- 
-     let new_content = content
-         .lines()
--        .filter(|line| {
--            let trimmed = line.trim();
--            !refs.contains(&trimmed)
--        })
-+        .filter(|line| !refs.contains(&normalize_reference_line(line)))
-         .collect::<Vec<_>>()
-         .join("\n");
-     let cleaned = clean_double_blanks(&new_content);
-@@ -465,4 +482,113 @@ mod tests {
-         assert!(!content.contains("old"));
-         assert_eq!(content.matches("@RTK.md").count(), 1);
-     }
++/// What `id` prints with `flag` (such as `-u` or `-G`), or `None` when it
++/// cannot run or fails.
++#[cfg(unix)]
++pub fn id(flag: &str) -> Option<String> {
++    Command::new("id")
++        .arg(flag)
++        .output()
++        .ok()
++        .filter(|out| out.status.success())
++        .map(|out| String::from_utf8_lossy(&out.stdout).into_owned())
++}
 +
-+    #[test]
-+    fn test_reference_requires_a_whole_line_not_a_mention() {
-+        let prose = "Please read @RTK.md before editing this file.\n";
-+        assert!(!has_rtk_reference(prose, &[RTK_MD_REF]));
-+        assert!(has_rtk_reference(
-+            "Notes\n@RTK.md\nMore notes\n",
-+            &[RTK_MD_REF]
-+        ));
-+    }
-+
-+    #[test]
-+    fn test_bom_prefixed_reference_is_still_a_reference() {
-+        assert!(has_rtk_reference("\u{feff}@RTK.md\n", &[RTK_MD_REF]));
-+        // BOM can precede indentation; normalize the BOM before trimming (#5206).
-+        assert!(has_rtk_reference("\u{feff}  @RTK.md  \n", &[RTK_MD_REF]));
-+    }
-+
-+    #[test]
-+    fn test_prose_only_mention_still_gets_a_reference_line() {
-+        // A prose mention is not a reference: init must still add a whole line.
-+        let temp = TempDir::new().unwrap();
-+        let agents_md = temp.path().join("AGENTS.md");
-+        fs::write(&agents_md, "Read @RTK.md for details.\n").unwrap();
-+
-+        let added = patch_agents_md(&agents_md, RTK_MD_REF, InitContext::default()).unwrap();
-+
-+        assert!(added);
-+        let content = fs::read_to_string(&agents_md).unwrap();
-+        assert!(content.lines().any(|line| line == RTK_MD_REF), "{content}");
-+        assert!(
-+            content.starts_with("Read @RTK.md for details."),
-+            "{content}"
-+        );
-+    }
-+
-+    #[test]
-+    fn test_migration_does_not_rewrite_user_prose() {
-+        // #4650: the old whole-file replace rewrote "Read @RTK.md" in prose.
-+        let temp = TempDir::new().unwrap();
-+        let agents_md = temp.path().join("AGENTS.md");
-+        let absolute = "/home/user/.config/rtk/RTK.md";
-+        fs::write(&agents_md, "Read @RTK.md for details.\n\n@RTK.md\n").unwrap();
-+
-+        let migrated = patch_agents_md(&agents_md, absolute, InitContext::default()).unwrap();
-+
-+        assert!(migrated);
-+        let content = fs::read_to_string(&agents_md).unwrap();
-+        assert!(
-+            content.contains("Read @RTK.md for details."),
-+            "user prose was rewritten: {content}"
-+        );
-+        assert!(content.contains(&format!("\n{absolute}\n")));
-+    }
-+
-+    #[test]
-+    fn test_migration_ignores_absolute_ref_mentioned_in_prose() {
-+        let temp = TempDir::n
+ /// Whether `path` lies inside the scratch directory, as spelt or with links
+ /// resolved: the working directory comes back resolved (`/private/var/…` on
+ /// macOS), while the scratch path is spelt as the temporary directory was.
 ```
 
-**File**: `src/hooks/init/claude.rs` (modified, +19/-1)
+**File**: `src/hooks/hook_cmd.rs` (modified, +29/-33)
 ```diff
-@@ -82,7 +82,10 @@ fn patch_claude_md(path: &Path, ctx: InitContext) -> Result<bool> {
+@@ -157,15 +157,22 @@ fn heal_legacy_copilot_configs() -> Vec<std::path::PathBuf> {
+     use super::constants::{COPILOT_HOOK_FILE, GITHUB_DIR, HOOKS_SUBDIR};
+ 
+     let mut healed = Vec::new();
+-    let project = std::path::Path::new(GITHUB_DIR)
+-        .join(HOOKS_SUBDIR)
+-        .join(COPILOT_HOOK_FILE);
+-    if heal_legacy_hook_file(&project) {
++    let github = user_dirs::in_working_dir(GITHUB_DIR);
++    let hooks_dir = github.join(HOOKS_SUBDIR);
++    let project = hooks_dir.join(COPILOT_HOOK_FILE);
++    // A project config reached through a symlink came with the repository:
++    // reading it could block on whatever the link names, and healing it would
++    // write there.
++    if !github.is_symlink()
++        && !hooks_dir.is_symlink()
++        && std::fs::symlink_metadata(&project).is_ok_and(|meta| meta.is_file())
++        && heal(&project)
++    {
+         healed.push(project);
+     }
+     if let Ok(dir) = super::init::copilot_user_dir() {
+         let global = dir.join(HOOKS_SUBDIR).join(COPILOT_HOOK_FILE);
+-        if heal_legacy_hook_file(&global) {
++        if std::fs::metadata(&global).is_ok_and(|meta| meta.is_file()) && heal(&global) {
+             healed.push(global);
          }
      }
+@@ -185,18 +192,19 @@ fn legacy_camelcase_entry() -> Value {
+     }])
+ }
  
--    // Check if @RTK.md already present
-+    // Check if @RTK.md already present. A substring, not the whole-line check
-+    // AGENTS.md uses: Claude Code also imports an @RTK.md inside a sentence or
-+    // a list item. The substring also accepts forms Claude skips, such as
-+    // `Read @RTK.md.` or inline code.
-     if content.contains(RTK_MD_REF) {
-         if verbose > 0 {
-             eprintln!("@RTK.md reference already present in CLAUDE.md");
-@@ -1033,6 +1036,21 @@ mod tests {
-     use super::*;
-     use crate::core::test_isolation;
+-fn heal_legacy_hook_file(path: &std::path::Path) -> bool {
+-    let Ok(raw) = std::fs::read_to_string(path) else {
+-        return false;
+-    };
+-    let Ok(mut config) = serde_json::from_str::<Value>(&raw) else {
+-        return false;
+-    };
+-    let Some(hooks) = config.get("hooks").and_then(|h| h.as_object()) else {
+-        return false;
+-    };
++/// Rewrite `path` without the stale camelCase entry, when it holds one.
++fn heal(path: &std::path::Path) -> bool {
++    healed_config(path).is_some_and(|content| super::init::atomic_write(path, &content).is_ok())
++}
++
++/// The content `path` heals to, when it holds rtk's stale camelCase entry next
++/// to the current one.
++fn healed_config(path: &std::path::Path) -> Option<String> {
++    let raw = std::fs::read_to_string(path).ok()?;
++    let mut config = serde_json::from_str::<Value>(&raw).ok()?;
++    let hooks = config.get("hooks").and_then(|h| h.as_object())?;
+     if hooks.get("preToolUse") != Some(&legacy_camelcase_entry()) {
+-        return false;
++        return None;
+     }
+     let pascalcase_still_registered = hooks
+         .get("PreToolUse")
+@@ -207,31 +215,19 @@ fn heal_legacy_hook_file(path: &std::path::Path) -> bool {
+                 .any(|e| e.get("command").and_then(|c| c.as_str()) == Some("rtk hook copilot"))
+         });
+     if !pascalcase_still_registered {
+-        return false;
++        return None;
+     }
+-    let Some(hooks) = config.get_mut("hooks").and_then(|h| h.as_object_mut()) else {
+-        return false;
+-    };
++    let hooks = config.get_mut("hooks").and_then(|h| h.as_object_mut())?;
+     hooks.shift_remove("preToolUse");
  
-+    #[test]
-+    fn test_patch_claude_md_keeps_an_import_in_a_list_item() {
-+        // Claude Code imports `- @RTK.md`; a second reference line is not needed.
-+        let temp = test_isolation::tempdir();
-+        let claude_md = temp.path().join(CLAUDE_MD);
-+        fs::write(&claude_md, "# Mine\n\n- @RTK.md\n").expect("write CLAUDE.md");
-+
-+        patch_claude_md(&claude_md, InitContext::default()).expect("patch CLAUDE.md");
-+
-+        assert_eq!(
-+            fs::read_to_string(&claude_md).expect("read CLAUDE.md"),
-+            "# Mine\n\n- @RTK.md\n"
-+        );
-+    }
-+
-     #[test]
-     fn test_hook_already_present_exact_match() {
-         let json_content = serde_json::json!({
+     let stock = serde_json::from_str::<Value>(super::init::COPILOT_HOOK_JSON).ok();
+-    let content = if stock.is_some_and(|s| s == config) {
++    Some(if stock.is_some_and(|s| s == config) {
+         super::init::COPILOT_HOOK_JSON.to_string()
+     } else {
+-        let Ok(mut pretty) = serde_json::to_string_pretty(&config) else {
+-            return false;
+-        };
++        let mut pretty = serde_json::to_string_pretty(&config).ok()?;
+         pretty.push('\n');
+         pretty
+-    };
+-    let tmp = path.with_extension(format!("heal.{}", std::process::id()));
+-    std::fs::write(&tmp, content)
+-        .and_then(|()| std::fs::rename(&tmp, path))
+-        .map_err(|_| {
+-            // Cleanup of our own temp file after a failed atomic write.
+-            let _ = std::fs::remove_file(&tmp); // nosemgrep: filesystem-deletion
+-        })
+-        .is_ok()
++    })
+ }
+ 
+ /// The decision every hook applies -- [`decision::decide_for_agent_at`] -- plus
 ```
 
-**File**: `src/hooks/init/mod.rs` (modified, +30/-1)
+**File**: `src/hooks/init/claude.rs` (modified, +41/-9)
 ```diff
-@@ -1597,7 +1597,7 @@ pub fn uninstall_with_patch_mode(
-         if has_rtk_reference(&working_content, &[RTK_MD_REF]) {
-             let new_content = working_content
-                 .lines()
--                .filter(|line| line.trim() != RTK_MD_REF)
-+                .filter(|line| normalize_reference_line(line) != RTK_MD_REF)
-                 .collect::<Vec<_>>()
-                 .join("\n");
+@@ -400,8 +400,8 @@ fn patch_settings_json_command(
+     super::ensure_parent_dir(&settings_path)?;
+     // Backup original
+     if settings_path.exists() {
+-        let backup_path = settings_path.with_extension("json.bak");
+-        fs::copy(&settings_path, &backup_path)
++        let backup_path = backup_path_for(&settings_path);
++        replace_backup(&settings_path, &backup_path)
+             .with_context(|| format!("Failed to backup to {}", backup_path.display()))?;
+         if verbose > 0 {
+             eprintln!("Backup: {}", backup_path.display());
+@@ -412,11 +412,9 @@ fn patch_settings_json_command(
+     atomic_write(&settings_path, &serialized)?;
  
-@@ -2168,6 +2168,7 @@ fn show_claude_config() -> Result<()> {
-     // Check global CLAUDE.md
-     if global_claude_md.exists() {
-         let content = fs::read_to_string(&global_claude_md)?;
-+        // Substring, as in patch_claude_md: Claude Code imports @RTK.md inside a sentence too.
-         if content.contains(RTK_MD_REF) {
-             println!("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference");
-         } else if content.contains(RTK_BLOCK_START) {
-@@ -3191,6 +3192,34 @@ level = "high"
+     println!("\n  {}: hook added", settings_path.display());
+-    if settings_path.with_extension("json.bak").exists() {
+-        println!(
+-            "  Backup: {}",
+-            settings_path.with_extension("json.bak").display()
+-        );
++    let backup_path = backup_path_for(&settings_path);
++    if backup_path.exists() {
++        println!("  Backup: {}", backup_path.display());
+     }
+     if include_opencode {
+         println!("  Restart Claude Code and OpenCode. Test with: git status");
+@@ -868,8 +866,8 @@ fn remove_legacy_settings_entries(ctx: InitContext) -> Result<()> {
+     }
+ 
+     // Backup before modifying
+-    let backup_path = settings_path.with_extension("json.bak");
+-    fs::copy(&settings_path, &backup_path)
++    let backup_path = backup_path_for(&settings_path);
++    replace_backup(&settings_path, &backup_path)
+         .with_context(|| format!("Failed to backup to {}", backup_path.display()))?;
+ 
+     let serialized =
+@@ -1797,6 +1795,40 @@ mod tests {
          });
      }
  
++    #[cfg(unix)]
 +    #[test]
-+    fn test_uninstall_removes_bom_prefixed_rtk_reference() {
-+        // #5206: has_rtk_reference is BOM-aware, so the uninstall filter must be too.
-+        let temp = TempDir::new().expect("create isolated home");
-+        with_claude_dir_override(&temp, |claude_dir| {
-+            let claude_md = claude_dir.join(CLAUDE_MD);
-+            let content =
-+                format!("# Config\n\n\u{feff}@RTK.md\n\n{RTK_INSTRUCTIONS}\n\nMore stuff\n");
-+            fs::write(&claude_md, &content).expect("write instructions");
++    fn test_settings_json_rewrites_replace_a_read_only_backup() {
++        let tmp = test_isolation::tempdir();
++        with_claude_dir_override(&tmp, |dir| {
++            let path = dir.join(SETTINGS_JSON);
++            let backup = path.with_extension("json.bak");
++            let legacy = r#"{"hooks":{"PreToolUse":[{"matcher":"Bash","hooks":[{"type":"command","command":"/home/u/.claude/hooks/rtk-rewrite.sh"}]}]}}"#;
++            fs::write(&path, legacy).expect("seed settings.json");
++            if !seed_read_only(&backup, "older") {
++                return;
++            }
 +
-+            uninstall(
-+                true,
-+                false,
-+                false,
-+                false,
-+                false,
-+                false,
-+                InitContext::default(),
-+            )
-+            .expect("uninstall RTK");
++            remove_legacy_settings_entries(InitContext::default())
++                .expect("remove the legacy entry");
++            assert_eq!(fs::read_to_string(&backup).expect("read backup"), legacy);
 +
-+            assert_eq!(
-+                fs::read_to_string(&claude_md).expect("read retained instructions"),
-+                "# Config\n\nMore stuff"
-+            );
++            let cleaned = fs::read_to_string(&path).expect("read settings.json");
++            assert!(seed_read_only(&backup, "older"));
++            assert!(matches!(
++                patch_settings_json_command(
++                    CLAUDE_HOOK_COMMAND,
++                    PatchMode::Auto,
++                    false,
++                    InitContext::default(),
++                    HookInstallScope::UserGlobal,
++                )
++                .expect("add the hook"),
++                PatchResult::Patched
++            ));
++            assert_eq!(fs::read_to_string(&backup).expect("read backup"), cleaned);
 +        });
 +    }
 +
      #[test]
-     fn test_uninstall_preserves_prose_without_exact_rtk_reference() {
-         let temp = TempDir::new().expect("create isolated home");
+     fn test_global_default_mode_creates_missing_claude_dir() {
+         let tmp = test_isolation::tempdir();
 ```
 
-**File**: `tests/show_claude_config_test.rs` (added, +56/-0)
+---
+
+### Incident Patch 2: `96d6ff30` (2026-11-30)
+**Commit Message**: Merge pull request #5287 from zhiwuyazhe-fjr/codex/fix-5282-unclassified-logs
+
+fix(log): count and sample lines without a severity
+
+**File**: `src/cmds/system/log_cmd.rs` (modified, +64/-0)
 ```diff
-@@ -0,0 +1,56 @@
-+//! `rtk init --show` reports the global CLAUDE.md as configured whenever it
-+//! contains @RTK.md, which includes one inside a sentence: Claude Code imports
-+//! that too.
-+use std::fs;
-+use std::path::Path;
+@@ -3,6 +3,7 @@
+ use crate::core::guard::never_worse;
+ use crate::core::tracking;
+ use crate::core::truncate::{CAP_WARNINGS, reduced};
++use crate::core::utils::truncate;
+ use anyhow::Result;
+ use regex::Regex;
+ use std::collections::HashMap;
+@@ -70,6 +71,10 @@ fn analyze_logs(content: &str) -> String {
+     let mut info_counts: HashMap<String, usize> = HashMap::new();
+     let mut unique_errors: Vec<String> = Vec::new();
+     let mut unique_warnings: Vec<String> = Vec::new();
++    let mut unclassified_count = 0;
++    let mut examples = Vec::new();
++    // Leave room for error and warning details when the log is mostly routine output.
++    const MAX_OTHER_EXAMPLES: usize = reduced(CAP_WARNINGS, 7);
+ 
+     // Use module-level LazyLock regexes for normalization
+ 
+@@ -105,6 +110,11 @@ fn analyze_logs(content: &str) -> String {
+             *count += 1;
+         } else if line_lower.contains("info") {
+             *info_counts.entry(normalized).or_insert(0) += 1;
++        } else if !line.trim().is_empty() {
++            unclassified_count += 1;
++            if examples.len() < MAX_OTHER_EXAMPLES && !examples.contains(&line) {
++                examples.push(line);
++            }
+         }
+     }
+ 
+@@ -125,6 +135,19 @@ fn analyze_logs(content: &str) -> String {
+         warn_counts.len()
+     ));
+     result.push(format!("   [info] {} info messages", total_info));
++    if unclassified_count > 0 {
++        let unit = if unclassified_count == 1 {
++            "line"
++        } else {
++            "lines"
++        };
++        result.push(format!(
++            "   [other] {unclassified_count} unclassified {unit}"
++        ));
++        for line in examples {
++            result.push(format!("      {}", truncate(line, 100)));
++        }
++    }
+     result.push(String::new());
+ 
+     // Errors with counts
+@@ -234,6 +257,47 @@ fn normalize_log_line(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn unclassified_lines_are_counted_with_distinct_bounded_examples() {
++        let mut log = String::new();
++        for id in 1..=40 {
++            log.push_str(&format!("api-log-line\nrequest served id={id}\n"));
++        }
++        let result = run_stdin_str(&log);
++        assert!(
++            result.ends_with(concat!(
++                "   [other] 80 unclassified lines\n",
++                "      api-log-line\n",
++                "      request served id=1\n",
++                "      request served id=2\n",
++            )),
++            "{result}"
++        );
++        assert!(result.len() < log.len());
++    }
 +
-+mod common;
++    #[test]
++    fn unclassified_examples_are_truncated_only_past_100_characters() {
++        let at_limit = "é".repeat(100);
++        let over_limit = "界".repeat(101);
++        let result = run_stdin_str(&format!("{at_limit}\n{over_limit}\n"));
++        let expected = format!("      {at_limit}\n      {}...\n", "界".repeat(97));
++        assert!(result.ends_with(&expected), "{result}");
++    }
 +
-+fn show(temp: &Path, claude_md: &str) -> String {
-+    let claude = temp.join("claude");
-+    fs::create_dir_all(&claude).expect("create claude dir");
-+    fs::write(claude.join("CLAUDE.md"), claude_md).expect("write CLAUDE.md");
-+    let output = common::rtk_command()
-+        .args(["init", "--show"])
-+        .env("CLAUDE_CONFIG_DIR", &claude)
-+        .env("HOME", temp)
-+        .current_dir(temp)
-+        .output()
-+        .expect("run rtk init --show");
-+    assert!(
-+        output.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&output.stderr)
-+    );
-+    String::from_utf8(output.stdout).expect("utf-8 stdout")
-+}
++    #[test]
++    fn unclassified_lines_in_mixed_logs_exclude_blank_lines() {
++        let result = run_stdin_str("INFO ready\nWARN retry\nERROR timeout\n\n  \nworker stopped\n");
++        assert!(result.contains("1 info messages"));
++        assert!(result.contains("1 warnings"));
++        assert!(result.contains("1 errors"));
++        assert!(
++            result.contains("   [other] 1 unclassified line\n      worker stopped\n"),
++            "{result}"
++        );
++        assert!(!run_stdin_str(" \nINFO ready\n").contains("unclassified"));
++    }
 +
-+#[test]
-+fn show_reports_an_import_inside_a_sentence() {
-+    let temp = common::tempdir();
-+    let status = show(temp.path(), "Read @RTK.md for details.\n");
-+    assert!(
-+        status.contains("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference"),
-+        "Claude Code imports this reference: {status}"
-+    );
-+}
+     #[test]
+     fn test_analyze_logs() {
+         let logs = r#"
+```
+
+---
+
+### Incident Patch 3: `7ed9902b` (2026-11-30)
+**Commit Message**: Merge pull request #4442 from ragen1337/fix/jest-keep-run-flag-value
+
+fix(jest): only drop run when it's the first arg
+
+**File**: `src/cmds/js/vitest_cmd.rs` (modified, +35/-4)
+```diff
+@@ -237,6 +237,13 @@ fn vitest_invocation(args: &[String]) -> TestInvocation {
+ }
+ 
+ fn jest_invocation(args: &[String]) -> TestInvocation {
++    // jest has no `run` subcommand and would read a leading `run` as a path
++    // pattern; rtk drops it by the same convention as the `jest run` rewrite
++    // rule. A later `run` is forwarded: a flag value (`-t run`) or a pattern.
++    let args = match args.split_first() {
++        Some((first, rest)) if first == "run" => rest,
++        _ => args,
++    };
+     let mut effective = vec![
+         // Force non-watch mode
+         "--no-watch".to_string(),
+@@ -256,10 +263,7 @@ fn jest_invocation(args: &[String]) -> TestInvocation {
+ }
+ 
+ fn should_skip_jest_arg(arg: &str) -> bool {
+-    arg == "run"
+-        || arg.starts_with("--json")
+-        || arg.starts_with("--reporter")
+-        || arg.starts_with("--watch")
++    arg.starts_with("--json") || arg.starts_with("--reporter") || arg.starts_with("--watch")
+ }
+ 
+ fn run_framework_test(invocation: TestInvocation, verbose: u8) -> Result<i32> {
+@@ -482,6 +486,33 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_jest_invocation_keeps_run_after_first_arg() {
++        let invocation = jest_invocation(&args(&["-t", "run", "src/ok.test.js"]));
 +
-+#[test]
-+fn show_reports_a_reference_on_its_own_line() {
-+    let temp = common::tempdir();
-+    let status = show(temp.path(), "Notes\n\n@RTK.md\n");
-+    assert!(
-+        status.contains("[ok] Global (~/.claude/CLAUDE.md): @RTK.md reference"),
-+        "a whole-line reference must still be reported: {status}"
-+    );
-+}
++        assert_eq!(
++            invocation.args,
++            args(&["--no-watch", "--json", "-t", "run", "src/ok.test.js"])
++        );
 +
-+#[test]
-+fn show_reports_a_file_without_reference_as_not_configured() {
-+    let temp = common::tempdir();
-+    let status = show(temp.path(), "Notes\n");
-+    assert!(
-+        status.contains("[--] Global (~/.claude/CLAUDE.md): exists but rtk not configured"),
-+        "{status}"
-+    );
-+}
++        let invocation = jest_invocation(&args(&["run", "-t", "run"]));
++
++        assert_eq!(
++            invocation.args,
++            args(&["--no-watch", "--json", "-t", "run"])
++        );
++
++        // Only the raw first argument is checked, before skipped flags are removed.
++        let invocation = jest_invocation(&args(&["--watch", "run"]));
++
++        assert_eq!(invocation.args, args(&["--no-watch", "--json", "run"]));
++
++        // Only the first leading `run` is dropped, not every leading `run`.
++        let invocation = jest_invocation(&args(&["run", "run"]));
++
++        assert_eq!(invocation.args, args(&["--no-watch", "--json", "run"]));
++    }
++
+     #[test]
+     fn test_vitest_parser_json() {
+         let json = r#"{
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5365** (2026-11-30): chore(master): release 1.3.0 (@rtk-release-bot[bot])
 - **PR #5316** (closed): test(git): compare the malformed-limit error with what this git printed (@bharvey42)
 - **PR #5313** (2026-11-27): fix: regressions found while testing the release candidate (@aeppling)
 - **PR #5308** (2026-11-27): fix(search): keep the filename prefix when -d read or -d skip follows -r (@aeppling)
 - **PR #5293** (2026-11-28): chore(deps): bump toml_edit from 0.22.27 to 0.25.19+spec-1.1.0 (@dependabot[bot])
 - **PR #5292** (2026-11-28): chore(deps): bump rusqlite from 0.42.0 to 0.43.0 (@dependabot[bot])
-- **PR #5291** (2026-11-28): chore(deps): bump regex from 1.12.3 to 1.13.1 (@dependabot[bot])
 
 ---
 
@@ -2504,62 +2373,34 @@ fix(init): treat @RTK.md reference as a whole line
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in permissions.rs
+## X. Empirical Invariant Guard in Cargo.toml
 
 **RULE**:
-When implementing operations in `src/hooks/permissions.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rtk-ai/rtk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2ffac491`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bec5b70b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/hooks/permissions.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// An unreadable or unparseable global file hides whether folderTrust is on, so
-// without the trust env it yields no rules at all rather than letting the
-// project file's apply. The env trusts the workspace whatever the global file
-// says, so with it set a parseable project file still applies. The project
-// file replaces the global one, so a global file rtk cannot read or parse only
-// matters when no parseable project file is found: then no rules load instead
-// of the global file's.
-    gemini_settings_from(
-        global_config(GEMINI_DIR, SETTINGS_JSON),
-        user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true"),
-        find_project_root,
-    )
-}
-
-fn gemini_settings_from(
-    global: JsonRead,
-    trusted_by_env: bool,
-    project_root: impl FnOnce() -> Option<PathBuf>,
-) -> Option<Value> {
-        JsonRead::Missing => None,
-        JsonRead::Error if !trusted_by_env => return None,
-        JsonRead::Error => None,
-    let trusted = trusted_by_env
-        && let Some(root) = project_root()
-    enum GeminiGlobal<'a> {
-        Absent,
-        /// A directory in place of the file: it exists but cannot be read.
-        Unreadable,
-        Content(&'a str),
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Console",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let global = global_config(GEMINI_DIR, SETTINGS_JSON);
-        JsonRead::Missing | JsonRead::Error => None,
-    let trusted = user_env::var("GEMINI_CLI_TRUST_WORKSPACE").as_deref() == Some("true")
-        && let Some(root) = find_project_root()
+    "Win32_System_Console",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2ffac491` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bec5b70b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

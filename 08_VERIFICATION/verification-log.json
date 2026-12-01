@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-JMYG",
-    "timestamp": "2026-11-29T14:51:56.536Z",
-    "repository": "zenbu-labs/terminal-browser",
-    "learningId": "learn-github-zenbu-labs-terminal-browser",
-    "contentHash": "7b347e59a4b9c11ef80b92fd5035f531a8b0ab58a9f783a09184006df7c2b8b3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-JSHY",
-    "timestamp": "2026-11-29T14:52:03.718Z",
-    "repository": "callstack/agent-device",
-    "learningId": "learn-github-callstack-agent-device",
-    "contentHash": "0f23c7ec989874b952cde0d3cdd51456e3523372a39d3e0a24c305c60eddd5a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-JYU6",
     "timestamp": "2026-11-29T14:52:11.934Z",
     "repository": "dathere/qsv",
@@ -7490,6 +7460,36 @@
     "repository": "MelnixDev/seo-crawl-audit",
     "learningId": "learn-github-melnixdev-seo-crawl-audit",
     "contentHash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-RKYD",
+    "timestamp": "2026-12-01T02:53:37.621Z",
+    "repository": "rtk-ai/rtk",
+    "learningId": "learn-github-rtk-ai-rtk",
+    "contentHash": "65134dbf7ca19889629caf90e773968177778e1d4e29bf28f2a95c99708621bf",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-RQ1J",
+    "timestamp": "2026-12-01T02:53:44.215Z",
+    "repository": "TableProApp/TablePro",
+    "learningId": "learn-github-tableproapp-tablepro",
+    "contentHash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

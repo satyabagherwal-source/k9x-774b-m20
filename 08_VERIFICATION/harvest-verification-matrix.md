@@ -14863,3 +14863,5 @@
 | `CYCLE-20261201-YAKQ` | `2026-12-01T02:30:51.146Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11491` | Yes (`76c48796...`) |
 | `CYCLE-20261201-A9WE` | `2026-12-01T02:40:10.142Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11492` | Yes (`f25b7277...`) |
 | `CYCLE-20261201-ABZI` | `2026-12-01T02:40:12.846Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11493` | Yes (`684279af...`) |
+| `CYCLE-20261201-RKYD` | `2026-12-01T02:53:37.621Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9414` | Yes (`65134dbf...`) |
+| `CYCLE-20261201-RQ1J` | `2026-12-01T02:53:44.215Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11494` | Yes (`4bb2344a...`) |

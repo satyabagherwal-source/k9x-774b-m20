@@ -14896,3 +14896,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `08f06b74` | Multi-dimensional audit evidence | 2026-12-01T02:30:51.150Z |
 | `learn-github-indexable-inc-blaze` | `https://github.com/indexable-inc/blaze` | `6ccd12aa` | Multi-dimensional audit evidence | 2026-12-01T02:40:10.147Z |
 | `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `15818e3e` | Multi-dimensional audit evidence | 2026-12-01T02:40:12.851Z |
+| `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `bec5b70b` | Multi-dimensional audit evidence | 2026-12-01T02:53:37.626Z |
+| `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `87a3ec41` | Multi-dimensional audit evidence | 2026-12-01T02:53:44.220Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "TableProApp/TablePro",
   "source_url": "https://github.com/TableProApp/TablePro",
-  "source_version": "0b0c7243",
+  "source_version": "87a3ec41",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-19T20:24:20.921Z",
+  "timestamp": "2026-12-01T02:53:44.583Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tableproapp-tablepro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `0b0c7243`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-19T20:24:20.921Z`  
+> **Provenance**: Harvested from [TableProApp/TablePro](https://github.com/TableProApp/TablePro) (Revision: `87a3ec41`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T02:53:44.583Z`  
 > **Learning ID**: `learn-github-tableproapp-tablepro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 86%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from TableProApp/TablePro:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/TableProApp/TablePro](https://github.com/TableProApp/TablePro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T20:24:19.579Z  
+> **Harvest Timestamp**: 2026-12-01T02:53:42.616Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Free, open-source native database client for macOS, Linux, iPhone and iPad.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 6491 stars
+- **Stars / Engagement**: 6572 stars
 
 ---
 
@@ -528,7 +528,7 @@ let package = Package(
         ),
         .target(
             name: "TableProTrinoCore",
-            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity"],
+            dependencies: ["TableProSQLGrammar", "TableProSQLQuoting", "TableProTLSClientIdentity", "TableProHTTP"],
             path: "Sources/TableProTrinoCore"
         ),
         .target(
@@ -568,8 +568,7 @@ let package = Package(
             path: "Sources/TableProWeaviateCore"
         ),
         // Only the plugin links this; the app tiers statements with TableProWeaviateCore alone.
-        .target(
-            
+        .targ
 ```
 
 ### Core Architecture Module: `apple/Packages/TableProCore/Sources/CSQLite/include/sqlite3.h`
@@ -1315,12 +1314,17 @@ public enum KeywordUppercaseHelper {
         (ch >= 0x30 && ch <= 0x39) || ch == 0x5F
     }
 
-    // Read from the start of the text with the session's grammar: a literal can open any distance back, and where it
-    // ends is the engine's rule.
-    static func isInsideProtectedContext(_ text: NSString, at position: Int, grammar: SQLLexicalGrammar) -> Bool {
+    // Read with the session's grammar from `codeStart`, a point known to sit in code such as the start of the statement:
+    // a literal can open any distance back, and where it ends is the engine's rule.
+    static func isInsideProtectedContext(
+        _ text: NSString,
+        at position: Int,
+        from codeStart: Int = 0,
+        grammar: SQLLexicalGrammar
+    ) -> Bool {
         let length = text.length
         let runsExecutableComments = grammar.contains(.executableComments)
-        var index = 0
+        var index = min(max(0, codeStart), position)
         while index < position {
             // The server runs the body of `/*! ... */`, so it is code.
             if runsExecutableComments, let opener = SqlLexer.executableCommentOpenerLength(text, at: index, length: length) {
@@ -1338,10 +1342,13 @@ public enum KeywordUppercaseHelper {
     }
 
     // Nil when the word is not a keyword, sits in a comment, a literal or a quoted name, or is already in the target case.
+    // `codeStart` is where reading for a literal or comment may begin: a statement start the scanner found, or the top.
+    // Finding it can cost a scan, so it is asked for only once the word is a keyword that would change.
     public static func keywordBeforePosition(
         _ text: NSString,
         at position: Int,
         uppercase: Bool = true,
+        codeStart: @autoclosure () -> Int = 0,
         grammar: SQLLexicalGrammar
     ) -> (word: String, folded: String, range: NSRange)? {
         var wordStart = position
@@ -1356,10 +1363,10 @@ public enum KeywordUppercaseHelper {
 
         let word = text.substring(with: NSRange(location: wordStart, length: wordLength))
         guard SQLKeywords.keywordSet.contains(word.lowercased()) else { return nil }
-        guard !isInsideProtectedContext(text, at: wordStart, grammar: grammar) else { return nil }
 
         let folded = uppercase ? word.uppercased() : word.lowercased()
         guard folded != word else { return nil }
+        guard !isInsideProtectedContext(text, at: wordStart, from: codeStart(), grammar: grammar) else { return nil }
 
         return (word: word, folded: folded, range: NSRange(location: wordStart, length: wordLength))
     }
@@ -1802,13 +1809,11 @@ public enum MongoVocabulary {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4268** (2026-11-14): **Edits and transactions: remaining audit items**
-  *Symptoms*: ### What happened?  Items left from the 2026-11-10 and 2026-11-12 audits.  - [ ] DL-02: after a reconnect loses a transaction, temp tables or SET values, the refusal also blocks the app's own work on that database, not only the user's next SQL - [ ] GE-06: switching tabs drops the data undo history while the edits stay pending - [ ] QT-09: one window-wide `DataChangeManager`, swapped by snapshot, is the root of the edit-loss bugs - [ ] WD-2: on Windows, a forced shutdown through Restart Manager still ends the app with pending edits and an open transaction  ### Expected behavior  Pending edits and open transactions are never lost without asking.  ### TablePro version  main after 0.87.0-beta.1  ### Platform  macOS, Windows 
+- **Issue #4712** (2026-11-29): **fix(cassandra): Amazon Keyspaces IAM sign-in signs with the ISO 8601 timestamp Keyspaces reads**
+  *Symptoms*: ## Summary  - The Amazon Keyspaces SigV4 login sends `amzdate`, `X-Amz-Date` and the string-to-sign time as `yyyy-MM-ddTHH:mm:ss.SSSZ`, the form AWS's Java, Python, Go and Node.js Keyspaces plugins send. The compact SigV4 form we sent made Keyspaces answer "Internal Server Error". - Milliseconds are truncated, never rounded into the next second, and the scope date comes from the same instant. - `KeyspacesSigV4Tests/authResponseShape` pinned the old compact `amzdate` and is updated with it. - Body-only change in PluginKit, no ABI change. The host's PluginKit carries it, so installed Cassandra plugins get it with the app.  ## Test plan  - `KeyspacesSigV4Tests/awsReferenceVector` and `awsReferenceVectorWithSessionToken` check the full response against the test vector AWS's plugins share (signature `7f3691c1…`). Both fail on `main` and pass here. - `KeyspacesSigV4Tests/amzDateMilliseconds` covers truncation at a second and a year boundary. - Not run against a live Keyspaces endpoint.  Fixes #4705 
 
-- **Issue #4106** (2026-11-12): **Linux: the MCP token's locked-keyring message has no default-keyring step**
-  *Symptoms*: With no default keyring, the MCP status row in Preferences reads "The keyring is locked, so the access token cannot be read. Unlock it and try again." Unlocking does not help when there is no default keyring.  - Where: `linux/crates/app/src/ui/preferences_dialog/mcp_page.rs:309`. - Expected: the same recovery as the Remember Password toast from #4105 (troubleshooting.md, Flatpak connections: create a default keyring in Passwords and Keys). - Left out of #4105, which fixed the save paths.
-  **Post-Mortem & Fix Analysis**:
-  > The shared message for Locked and UnlockDismissed only suggested unlocking and retrying. It omitted the missing-default-keyring case that can occur with GNOME automatic login.  The message now covers accepting the unlock prompt and creating a default keyring in Passwords and Keys. Added tests cover both errors, the recovery text, retry visibility, disabled client controls, and the transition back to Off.  https://github.com/TableProApp/TablePro/pull/4234
+- **Issue #4705** (2026-11-29): **Amazon Keyspaces IAM (SigV4) login fails with "Internal Server Error (0x02000000)"**
+  *Symptoms*: ### What happened?  **Environment:** TablePro 0.88.0 on macOS 27.2.1  **Setup:**  - Host `cassandra.<region>.amazonaws.com`, port 9142, SSL on - Auth: AWS IAM with an IAM Identity Center (SSO) profile (`aws sso login` done beforehand) - Region set to `<region>`, matching the host  **Result:** Connecting fails with `Internal Server Error' (0x02000000)`. That's the driver's server-error code, so Keyspaces itself rejected the request.  **Expected:** Connection succeeds.  **Same credentials work elsewhere:** `cqlsh-expansion` with the AWS SigV4 auth plugin connects using the same profile and region:  ```sh AWS_PROFILE=<profile> AWS_DEFAULT_REGION=<region> cqlsh-expansion cassandra.<region>.amazonaws.com 9142 --ssl ```  **Possibly related:** The review on #1572 flagged that the Keyspaces login sends its timestamp (`amzdate`) in the compact SigV4 format. AWS's plugins send `YYYY-MM-DDTHH:mm:ss.SSSZ`. That thread was never resolved.  ### Steps to reproduce  _No response_  ### Expected behavior  _No response_  ### Database type  Cassandra  ### Database server version  _No response_  ### TablePro version  0.88.0  ### Platform  macOS  ### OS version & hardware  macOS 27.2.1 / Apple Silicon  ### Installed from (Linux)  None  ### Debugging information (Linux)  ```text  ```  ### Screenshots / Logs  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1825,1624 +1830,1089 @@ public enum MongoVocabulary {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `68da8db7` (2026-11-19)
-**Commit Message**: fix(duckdb): run DuckDB's tasks on 8 MiB threads so a deep ATTACH cannot overflow (#4354)
+### Incident Patch 1: `2cb1566b` (2026-11-30)
+**Commit Message**: fix(sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset (#4765)
 
-**File**: `apple/Plugins/DuckDBDriverPlugin/DuckDBConnection.swift` (modified, +13/-0)
-```diff
-@@ -42,6 +42,7 @@ actor DuckDBConnectionActor {
-     nonisolated var unownedExecutor: UnownedSerialExecutor { executor.asUnownedSerialExecutor() }
- 
-     private var database: duckdb_database?
-+    private var taskThreads: DuckDBTaskThreads?
-     private var connection: duckdb_connection?
-     // Renders the rows of a result the session's own connection is still producing.
-     private var renderConnection: duckdb_connection?
-@@ -291,6 +292,12 @@ actor DuckDBConnectionActor {
-                 String(localized: "This build of DuckDB does not accept a limit on how deep an expression nests")
-             )
-         }
-+        for option in DuckDBTaskThreads.sessionOptions
-+            where duckdb_set_config(config, option.name, option.value) == DuckDBError {
-+            throw DuckDBPluginError.connectionFailed(
-+                String(localized: "This build of DuckDB does not accept running its tasks on threads TablePro starts")
-+            )
-+        }
-         if !spec.allowsPersistentSecrets {
-             guard duckdb_set_config(config, "allow_persistent_secrets", "false") != DuckDBError else {
-                 throw DuckDBPluginError.connectionFailed(
-@@ -365,6 +372,7 @@ actor DuckDBConnectionActor {
-             throw error
-         }
-         database = db
-+        taskThreads = DuckDBTaskThreads(database: openedDB)
-         connection = conn
-         renderConnection = renderConn
-         renderSettings = [:]
-@@ -382,6 +390,8 @@ actor DuckDBConnectionActor {
-             duckdb_disconnect(&connection)
-             connection = nil
-         }
-+        taskThreads?.close()
-+        taskThreads = nil
-         if database != nil {
-             duckdb_close(&database)
-             database = nil
-@@ -559,6 +569,9 @@ actor DuckDBConnectionActor {
- 
-         var result = duckdb_result()
-         let state = streams ? duckdb_execute_prepared_streaming(stmt, &result) : duckdb_execute_prepared(stmt, &result)
-+        if !DuckDBTaskThreads.keepsCount(statementType) {
-+            taskThreads?.followCount()
-+        }
-         guard state != DuckDBError else {
-             let message = Self.errorMessage(from: &result)
-             duckdb_destroy_result(&result)
-```
-
-**File**: `apple/Plugins/DuckDBDriverPlugin/DuckDBExpressionDepth.swift` (modified, +150/-0)
-```diff
-@@ -52,6 +52,156 @@ nonisolated enum DuckDBExpressionDepth {
-     }
- }
- 
-+// DuckDB runs a statement's tasks on the caller and on threads of its own, which get 512 KiB on macOS and iOS, and an
-+// ATTACH or read_duckdb() reads the other file's expressions inside one. With external_threads at the thread count
-+// DuckDB starts none, and these run its tasks with its command line's stack instead.
-+nonisolated final class DuckDBTaskThreads {
-+    // DuckDB's own default, std::thread::hardware_concurrency().
-+    static let count = max(ProcessInfo.processInfo.processorCount, 1)
-+    static let openOptions: [(name: String, value: String)] = [
-+        (name: "threads", value: String(count)),
-+        (name: "external_threads", value: String(count)),
-+    ]
-+    // A statement that raises the count and locks the configuration, as IMPORT DATABASE can, still lets these take
-+    // DuckDB's threads over.
-+    static let sessionOptions = openOptions + [(name: "allowed_configs", value: "[external_threads]")]
-+
-+    private let database: duckdb_database
-+    // Its own, so a cancel or an aborted transaction on a session cannot stop a change of the count halfway.
-+    private var connection: duckdb_connection?
-+    private var state: duckdb_task_state?
-+    private var workers = 0
-+    // threads and external_threads as these last set them; nil once DuckDB keeps threads of its own.
-+    private var pinned: Int? = DuckDBTaskThreads.count
-+    private let running = DispatchGroup()
-+
-+    // Without its connection it starts no thread, and every task runs on the caller's.
-+    init(database: duckdb_database) {
-+        self.database = database
-+        guard duckdb_connect(database, &connection) != DuckDBError else {
-+            connection = nil
-+            return
-+        }
-+        start(Self.count - 1)
-+    }
-+
-+    // Before duckdb_close: a connection left open keeps the file.
-+    func close() {
-+        stop()
-+        if connection != nil {
-+            duckdb_disconnect(&connection)
-+        }
-+    }
-+
-+    // DuckDB refuses a count below external_threads. One above it makes DuckDB start threads of its own, which these
-+    // take over before anything else runs: a later change ends them with one wake-up each through the semaphore these
-+    // wait on too, and a wake-up one of these took leaves DuckDB's join waiting for good (measured).
-+    func followCount() {
-+        guard !pinnedStillHolds() else { return }
-+        retake()
-+    }
-+
-+    static func keepsCount(_ type: duckdb_statement_type) -> Bool {
-+        switch type {
-+        case DUCKDB_STATEMENT_TYPE_SELECT, DUCKDB_STATEMENT_TYPE_INSERT, DUCKDB_STATEMENT_TYPE_UPDATE,
-+             DUCKDB_STATEMENT_TYPE_DELETE, DUCKDB_STATEMENT_TYPE_TRANSACTION:
-+            return true
-+        default:
-+            return false
-+        }
-+    }
-+
-+    private func pinnedStillHolds() -> Bool {
-+        guard let pinned, let connection, let counts = Self.counts(on: connection) else { return false }
-+        return counts.threads == pinned && counts.external == pinned
-+    }
-+
-+    private func retake() {
-+        stop()
-+        pinned = nil
-+        guard let connection, let threads = Self.counts(on: connection)?.threads,
-+              Self.run("SET external_threads = \(threads)", on: connection) else { return }
-+        pinned = threads
-+        start(threads - 1)
-+    }
-+
-+    private func stop() {
-+        guard let state else { return }
-+        // A thread DuckDB started itself, after a statement raised the count, can take the wake-up meant for one of these.
-+        repeat {
-+            duckdb_finish_execution(state)
-+        } while running.wait(timeout: .now() + .milliseconds(10)) == .timedOut
-+        duckdb_destroy_task_state(state)
-+        self.state = nil
-+        workers = 0
-+    }
-+
-+    private func start(_ count: Int) {
-+        guard count > 0, let state = duckdb_create_task_state(database) else { return }
-+        self.state = state
-+        var attributes = pthread_attr_t()
-+        pthread_attr_init(&attributes)
-+        defer { pthread_attr_destroy(&attributes) }
-+        pthread_attr_setstacksize(&attributes, DuckDBExpressionDepth.stackSize)
-+        pthread_attr_setdetachstate(&attributes, PTHREAD_CREATE_DETACHED)
-+        pthread_attr_set_qos_class_np(&attributes, QOS_CLASS_USER_INITIATED, 0)
-+        for _ in 0..<count {
-+            let worker = Unmanaged.passRetained(DuckDBTaskWorker(state: state, running: running)).toOpaque()
-+            running.enter()
-+            var thread: pthread_t?
-+            let created = pthread_create(&thread, &attributes, { context in
-+                let worker = Unmanaged<DuckDBTaskWorker>.fromOpaque(context).takeRetainedValue()
-+                pthread_setname_np("com.TablePro.duckdb.task")
-+                duckdb_execute_tasks_state(worker.state)
-+                worker.running.leave()
-+                return nil
-+            }, worker)
-+            // DuckDB stops starting threads at the system's li
-```
-
-**File**: `apple/Plugins/DuckDBDriverPlugin/DuckDBIsolatedImport.swift` (modified, +3/-1)
-```diff
-@@ -14,7 +14,7 @@ enum DuckDBIsolatedImport {
-         ("autoload_known_extensions", "false"),
-         ("allow_community_extensions", "false"),
-         (DuckDBExpressionDepth.configurationOption, DuckDBExpressionDepth.limit),
--    ]
-+    ] + DuckDBTaskThreads.openOptions
- 
-     // duckdb_set_config rejects allowed_directories, and DuckDB refuses to change it once external access is off.
-     static func lockdownStatements(allowing folder: String) -> [String] {
-@@ -56,6 +56,8 @@ enum DuckDBIsolatedImport {
-             throw DuckDBPluginError.connectionFailed("Failed to open DuckDB database at '\(file)': \(detail)")
-         }
-         defer { DuckDBExpressionDepth.close(&database) }
-+        let taskThreads = database.map { DuckDBTaskThreads(database: $0) }
-+        defer { taskThreads?.close() }
- 
-         var handle: duckdb_connection?
-         guard duckdb_connect(database, &handle) != DuckDBError, let connection = handle else {
-```
-
-**File**: `apple/TablePro/Resources/Localizable.xcstrings` (modified, +4/-0)
-```diff
-@@ -201534,6 +201534,10 @@
-         }
-       }
-     },
-+    "This build of DuckDB does not accept running its tasks on threads TablePro starts" : {
-+      "extractionState" : "manual",
-+      "generatesSymbol" : false
-+    },
-     "This build of DuckDB does not accept the storage version that keeps files readable by DuckDB 1.x" : {
-       "extractionState" : "manual",
-       "generatesSymbol" : false
-```
-
-**File**: `apple/TableProMobile/TableProMobile/Drivers/DuckDBDriver+Transfer.swift` (modified, +4/-3)
-```diff
-@@ -189,8 +189,7 @@ extension DuckDBActor {
-         }
-         var result = duckdb_result()
-         guard !parameters.isEmpty else {
--            if duckdb_query(connection, sql, &result) == DuckDBError {
--                let message = duckdb_result_error(&result).map { String(cString: $0) } ?? "Unknown DuckDB error"
-+            if let message = run(sql, on: connection, into: &result) {
-                 duckdb_destroy_result(&result)
-                 throw DuckDBDriverError.queryFailed(message)
-             }
-@@ -204,7 +203,9 @@ extension DuckDBActor {
-         }
-         defer { duckdb_destroy_prepare(&statement) }
-         try Self.bind(parameters, to: prepared)
--        if duckdb_execute_prepared(prepared, &result) == DuckDBError {
-+        let state = duckdb_execute_prepared(prepared, &result)
-+        followThreadCount(after: duckdb_prepared_statement_type(prepared))
-+        if state == DuckDBError {
-             let message = duckdb_result_error(&result).map { String(cString: $0) } ?? "Unknown DuckDB error"
-             duckdb_destroy_result(&result)
-             throw DuckDBDriverError.queryFailed(message)
-```
-
-**File**: `apple/TableProMobile/TableProMobile/Drivers/DuckDBDriver.swift` (modified, +72/-3)
-```diff
-@@ -3,6 +3,7 @@ import Dispatch
- import Foundation
- import TableProDatabase
- import TableProModels
-+import TableProSQLGrammar
- import TableProSQLQuoting
- 
- nonisolated final class DuckDBDriver: DatabaseDriver, CatalogQuerying, ExportRowStreaming,
-@@ -196,6 +197,7 @@ actor DuckDBActor {
-     nonisolated let interruptHandle = DuckDBInterruptHandle()
-     private(set) var database: duckdb_database?
-     var connection: duckdb_connection?
-+    private var taskThreads: DuckDBTaskThreads?
-     // The transfer connections on `database`, which `close()` ends before the database.
-     var transferLanes: [UInt64: DuckDBTransferLane] = [:]
-     var lastTransferLane: UInt64 = 0
-@@ -216,7 +218,7 @@ actor DuckDBActor {
-         ("autoinstall_known_extensions", "false"),
-         ("autoload_known_extensions", "false"),
-         (DuckDBExpressionDepth.configurationOption, DuckDBExpressionDepth.limit),
--    ]
-+    ] + DuckDBTaskThreads.sessionOptions
- 
-     func open(path: String) throws {
-         _ = Self.registeredExtensions
-@@ -256,6 +258,7 @@ actor DuckDBActor {
- 
-         database = db
-         connection = conn
-+        if let db { taskThreads = DuckDBTaskThreads(database: db) }
-         if let conn { interruptHandle.attach(conn) }
-     }
- 
-@@ -275,6 +278,8 @@ actor DuckDBActor {
-             duckdb_disconnect(&connection)
-             connection = nil
-         }
-+        taskThreads?.close()
-+        taskThreads = nil
-         if database != nil {
-             duckdb_close(&database)
-             database = nil
-@@ -294,8 +299,7 @@ actor DuckDBActor {
-         let startTime = Date()
-         var result = duckdb_result()
- 
--        if duckdb_query(connection, sql, &result) == DuckDBError {
--            let message = duckdb_result_error(&result).map { String(cString: $0) } ?? "Unknown DuckDB error"
-+        if let message = run(sql, on: connection, into: &result) {
-             duckdb_destroy_result(&result)
-             throw DuckDBDriverError.queryFailed(message)
-         }
-@@ -342,6 +346,71 @@ actor DuckDBActor {
-         return Self.decodeMaterialized(&result, plan: plan, rowsChanged: rowsChanged, startTime: startTime)
-     }
- 
-+    // Several statements run one at a time, split as the editor splits them, so a count one raises is taken over
-+    // before the next runs, and a text DuckDB cannot parse runs none of them. The result is the one duckdb_query
-+    // gives: the first with rows, else the last. Returns the error.
-+    func run(_ sql: String, on connection: duckdb_connection, into result: inout duckdb_result) -> String? {
-+        guard let taskThreads else {
-+            return duckdb_query(connection, sql, &result) == DuckDBError ? Self.error(of: &result) : nil
-+        }
-+        var extracted: duckdb_extracted_statements?
-+        defer { duckdb_destroy_extracted(&extracted) }
-+        let count = duckdb_extract_statements(connection, sql, &extracted)
-+        if let error = duckdb_extract_statements_error(extracted) {
-+            return String(cString: error)
-+        }
-+        guard count > 1 else { return Self.run(sql, on: connection, taskThreads, into: &result) }
-+        let statements = SQLStatementScanner.executableStatements(in: sql, grammar: Self.grammar)
-+        guard statements.count == count else {
-+            return "DuckDB reads \(count) statements here where TablePro splits \(statements.count); run them one at a time"
-+        }
-+        var kept: duckdb_result?
-+        var keptHasRows = false
-+        for statement in statements {
-+            var current = duckdb_result()
-+            if let failure = Self.run(statement.sql, on: connection, taskThreads, into: &current) {
-+                duckdb_destroy_result(&current)
-+                if var kept { duckdb_destroy_result(&kept) }
-+                return failure
-+            }
-+            if kept != nil, keptHasRows {
-+                duckdb_destroy_result(&current)
-+                continue
-+            }
-+            if var earlier = kept { duckdb_destroy_result(&earlier) }
-+            keptHasRows = duckdb_result_return_type(current) == DUCKDB_RESULT_TYPE_QUERY_RESULT
-+            kept = current
-+        }
-+        if let kept { result = kept }
-+        return nil
-+    }
-+
-+    func followThreadCount(after type: duckdb_statement_type) {
-+        guard !DuckDBTaskThreads.keepsCount(type) else { return }
-+        taskThreads?.followCount()
-+    }
-+
-+    private static let grammar = SQLLexicalReadings.resolve(
-+        databaseTypeId: DatabaseType.duckdb.rawValue, declared: nil, session: nil
-+    ).execution
-+
-+    private static func run(
-+        _ sql: String,
-+        on connection: duckdb_connection,
-+        _ taskThreads: DuckDBTaskThreads,
-+        into result: inout duckdb_result
-+    ) -> String? {
-+        let state = duckdb_query(connection, sql, &result)
-+        if !DuckDBTaskThreads.keepsCount(duckdb_result_statement_type(result)) {
-+            taskThreads.followCount()
-+        }
-+        return state == DuckDBErro
-```
-
-**File**: `apple/TableProMobile/TableProMobileTests/Drivers/DuckDBDriverTests.swift` (modified, +185/-0)
-```diff
-@@ -602,4 +602,189 @@ struct DuckDBDeepExpressionTests {
- 
-         #expect(tables.rows == [["t"]])
-     }
-+
-+    @Test("A file nested 900 deep attaches a hundred times, each read on a thread with DuckDB's stack")
-+    func deepFileAttachesRepeatedly() async throws {
-+        let directory = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("duckdb-deep-reattach-\(UUID().uuidString)", isDirectory: true)
-+        defer { try? FileManager.default.removeItem(at: directory) }
-+        let file = try await deepFile(in: directory)
-+
-+        let driver = DuckDBDriver(source: .inMemory)
-+        try await driver.connect()
-+        for _ in 0..<100 {
-+            _ = try await driver.execute(query: "ATTACH '\(file.path)' AS deep (READ_ONLY)")
-+            _ = try await driver.execute(query: "DETACH deep")
-+        }
-+        let threads = try await driver.execute(query: "SELECT current_setting('threads'), current_setting('external_threads')")
-+        try await driver.disconnect()
-+
-+        let count = String(ProcessInfo.processInfo.processorCount)
-+        #expect(threads.rows == [[count, count]])
-+    }
-+
-+    @Test(
-+        "A raised thread count is taken over, a deep file still attaches, and a count below it is refused",
-+        .timeLimit(.minutes(1))
-+    )
-+    func raisedThreadCountIsTakenOver() async throws {
-+        let directory = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("duckdb-deep-threads-\(UUID().uuidString)", isDirectory: true)
-+        defer { try? FileManager.default.removeItem(at: directory) }
-+        let file = try await deepFile(in: directory)
-+
-+        let driver = DuckDBDriver(source: .inMemory)
-+        try await driver.connect()
-+        let base = ProcessInfo.processInfo.processorCount
-+        var counts: [[String?]] = []
-+        for statement in [
-+            "SET threads = \(base + 8)", "PRAGMA threads = \(base + 16)", "EXPLAIN ANALYZE SET threads = \(base + 24)",
-+        ] {
-+            _ = try await driver.execute(query: statement)
-+            for _ in 0..<20 {
-+                _ = try await driver.execute(query: "ATTACH '\(file.path)' AS deep (READ_ONLY)")
-+                _ = try await driver.execute(query: "DETACH deep")
-+            }
-+            counts += try await driver.execute(
-+                query: "SELECT current_setting('threads'), current_setting('external_threads')"
-+            ).rows
-+        }
-+        let lowering = await #expect(throws: DuckDBDriverError.self) {
-+            try await driver.execute(query: "SET threads = \(base)")
-+        }
-+        try await driver.disconnect()
-+
-+        let raised = [base + 8, base + 16, base + 24].map { [String($0), String($0)] as [String?] }
-+        #expect(counts == raised)
-+        #expect(lowering?.localizedDescription.contains("external threads") == true)
-+    }
-+
-+    @Test(
-+        "A text of several statements takes each raised count over before the next statement reads a deep file",
-+        .timeLimit(.minutes(1))
-+    )
-+    func threadCountFollowsSetsInOneText() async throws {
-+        let directory = FileManager.default.temporaryDirectory
-+            .appendingPathComponent("duckdb-deep-text-\(UUID().uuidString)", isDirectory: true)
-+        defer { try? FileManager.default.removeItem(at: directory) }
-+        let file = try await deepFile(in: directory)
-+
-+        let driver = DuckDBDriver(source: .inMemory)
-+        try await driver.connect()
-+        let base = ProcessInfo.processInfo.processorCount
-+        let selected = try await driver.execute(
-+            query: "SET threads = \(base + 8); SET threads = \(base + 16); SELECT 42"
-+        )
-+        var threads = base + 16
-+        for _ in 0..<20 {
-+            threads += 1
-+            _ = try await driver.execute(
-+                query: "SET threads = \(threads); ATTACH '\(file.path)' AS deep (READ_ONLY); DETACH deep"
-+            )
-+        }
-+        _ = try await driver.execute(query: "SET threads = \(base + 48); SET lock_configuration = true")
-+        for _ in 0..<20 {
-+            _ = try await driver.execute(query: "ATTACH '\(file.path)' AS deep (READ_ONLY); DETACH deep")
-+        }
-+        let counts = try await driver.execute(query: "SELECT current_setting('threads'), current_setting('external_threads')")
-+        try await driver.disconnect()
-+
-+        #expect(selected.rows == [["42"]])
-+        #expect(counts.rows == [[String(base + 48), String(base + 48)]])
-+    }
-+
-+    @Test("A text DuckDB cannot parse runs none of its statements")
-+    func unparsedTextRunsNothing() async throws {
-+        let driver = DuckDBDriver(source: .inMemory)
-+        try await driver.connect()
-+        await #expect(throws: DuckDBDriverError.self) {
-+            try await driver.execute(query: "SET threads = 64; CREATE TABLE never (i INTEGER); SELEC 1")
-+        }
-+        let counts = try await driver.execute(query: "SELECT current_setting('threads'), current_setting('external_threads'
-```
-
-**File**: `apple/changelog.d/4354.changed.md` (added, +1/-0)
+**File**: `apple/changelog.d/4765.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+DuckDB connections now refuse SET threads below the number of processors.
++The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
+```
+
+**File**: `core/crates/sync/src/keys/mod.rs` (modified, +21/-4)
+```diff
+@@ -124,6 +124,9 @@ pub struct KeyService {
+     // pushed back for. No row takes a released key device again within an epoch, so every later plan in it leaves them
+     // out whatever a listing says, and planning again ends. Another restore can give a row its key device back.
+     released_key_devices: Mutex<(Option<EpochId>, HashSet<KeyDeviceId>)>,
++    // Each own reset whose lost proposal asked the person to step up this session: the personal epoch it asked in, and
++    // whether the person dismissed the notice, which then stays dismissed until another restore (0106).
++    step_up_asks: Mutex<HashMap<ResetId, reset::StepUpAsk>>,
+ }
+ 
+ impl KeyService {
+@@ -151,6 +154,7 @@ impl KeyService {
+             met_rotations: Mutex::new(HashMap::new()),
+             personal_unlisted: AtomicBool::new(false),
+             released_key_devices: Mutex::new((None, HashSet::new())),
++            step_up_asks: Mutex::new(HashMap::new()),
+         }
+     }
+ 
+@@ -328,10 +332,23 @@ impl KeyService {
+     }
+ 
+     pub fn dismiss(&self, notice: NoticeId) -> bool {
+-        let mut notices = lock(&self.notices);
+-        let before = notices.len();
+-        notices.retain(|held| held.id != notice);
+-        notices.len() != before
++        // The step-up asks first, as a pass that raises one takes them, so no pass raises it again between the notice
++        // going and the mark that keeps it dismissed.
++        let mut asks = lock(&self.step_up_asks);
++        let dismissed = {
++            let mut notices = lock(&self.notices);
++            let at = notices.iter().position(|held| held.id == notice);
++            at.map(|at| notices.remove(at))
++        };
++        let Some(dismissed) = dismissed else {
++            return false;
++        };
++        if let KeyNoticeKind::ResetWaitsForStepUp { reset } = dismissed.kind
++            && let Some(ask) = asks.get_mut(&reset)
++        {
++            ask.dismissed = true;
++        }
++        true
+     }
+ 
+     // A key object at its id in a scope, as `key_objects` holds it.
+```
+
+**File**: `core/crates/sync/src/keys/reset/mod.rs` (modified, +30/-6)
+```diff
+@@ -21,7 +21,7 @@ use self::record::{HOLD_US, ResetRecord};
+ use self::steps::proposal_digest;
+ use super::account_genesis::ShownKey;
+ use super::approval::{Pushed, pushed};
+-use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change};
++use super::{HeldDeviceKeys, KeyService, ResetKeys, create_change, lock};
+ use crate::api::error::SyncError;
+ use crate::api::ids::ScopeName;
+ use crate::api::key_flows::{
+@@ -31,6 +31,12 @@ use crate::api::key_flows::{
+ use crate::api::state::{Row, RowKey, RowRange, StateTxn, Table};
+ use crate::api::transport::{DpopKey, RejectedCode, TransportError};
+ 
++// A lost kind 3 proposal's ask for a step-up: the personal epoch it was raised in, and whether the person dismissed it.
++pub(super) struct StepUpAsk {
++    pub(super) epoch: Option<crate::api::ids::EpochId>,
++    pub(super) dismissed: bool,
++}
++
+ // R' as shown, with the two of its 14 groups the person types back before anything is pushed.
+ struct ResetDraft {
+     kind: ResetKind,
+@@ -257,7 +263,7 @@ impl ResetFlows for KeyService {
+                             Err(error @ SyncError::Transport(TransportError::StepUpRequired(_)))
+                                 if record.kind == ResetKind::StartEmpty =>
+                             {
+-                                self.awaits_step_up(reset)?;
++                                self.awaits_step_up(reset).await?;
+                                 return Err(error);
+                             }
+                             other => other?,
+@@ -622,17 +628,35 @@ impl KeyService {
+         Ok(())
+     }
+ 
+-    // Raised once: the notice stays until the person dismisses it or the proposal goes up.
+-    fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
++    // Raised once per restore that lost the proposal: the notice stays until the person dismisses it or the proposal
++    // goes up, and one the person dismissed comes back only when another restore moves the epoch (0106).
++    async fn awaits_step_up(&self, reset: ResetId) -> Result<(), SyncError> {
++        let epoch = {
++            let mut txn = self.begin().await?;
++            personal_epoch(txn.as_mut()).await?
++        };
+         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
+-        if !self.held_notices().iter().any(|notice| notice.kind == kind) {
+-            self.raise_notice(kind)?;
++        // Held while the notice is judged and raised, so a dismissal lands wholly before or after it.
++        let mut asks = lock(&self.step_up_asks);
++        if self.held_notices().iter().any(|notice| notice.kind == kind)
++            || asks.get(&reset).is_some_and(|ask| ask.dismissed && ask.epoch == epoch)
++        {
++            return Ok(());
+         }
++        asks.insert(
++            reset,
++            StepUpAsk {
++                epoch,
++                dismissed: false,
++            },
++        );
++        self.raise_notice(kind)?;
+         Ok(())
+     }
+ 
+     // The proposal went up again, so nothing asks the person to confirm it's them any more.
+     fn step_up_no_longer_awaited(&self, reset: ResetId) {
++        lock(&self.step_up_asks).remove(&reset);
+         let kind = KeyNoticeKind::ResetWaitsForStepUp { reset };
+         for notice in self.held_notices() {
+             if notice.kind == kind {
+```
+
+**File**: `core/crates/sync/tests/device_flows/reset_kinds.rs` (modified, +51/-2)
+```diff
+@@ -7,11 +7,11 @@ use tablepro_keys::record_id::KeyRecordId;
+ use tablepro_sync::api::error::SyncError;
+ use tablepro_sync::api::ids::ScopeName;
+ use tablepro_sync::api::key_flows::{
+-    AccountFlows, CancelWith, DeviceFlows, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
++    AccountFlows, CancelWith, DeviceFlows, KeyNoticeKind, KeyState, LockCause, ResetFlows, ResetKind, ResetState,
+ };
+ use tablepro_sync::api::scopes::Role;
+ use tablepro_sync::api::state::{KeyVersionState, Row, RowKey, StoppedCause};
+-use tablepro_sync::api::transport::{RejectedCode, TransportError};
++use tablepro_sync::api::transport::{RejectedCode, StepUpChallenge, TransportError};
+ use tablepro_sync_testing::FakeServer;
+ 
+ use crate::harness::{
+@@ -256,3 +256,52 @@ async fn a_kind_3_proposal_s_own_certificate_served_back_ends_nothing() {
+     assert_eq!(d.pending_reset_state().await, Some(ResetState::Pending));
+     assert!(d.service.reset_keys(proposed.reset).await.unwrap().is_some());
+ }
++
++fn step_up_challenge() -> TransportError {
++    TransportError::StepUpRequired(StepUpChallenge {
++        acr_values: vec!["urn:tablepro:acr:passkey".to_owned()],
++        max_age_secs: 300,
++    })
++}
++
++// A kind 3 proposal a restore lost waits for a step-up, and its notice asks the person once. Dismissed, it stays
++// dismissed while every later pass meets the same challenge, until another restore loses the proposal again (0106).
++#[tokio::test]
++async fn a_dismissed_step_up_notice_comes_back_only_after_another_restore() {
++    let server = FakeServer::new();
++    let account = new_account();
++    let a = Device::new(&server, account, "dev_a").await;
++    a.genesis().await;
++    let d = Device::new(&server, account, "dev_d").await;
++    d.pull().await;
++    let backup = server.backup();
++    let proposed = propose_reset(&d, ResetKind::StartEmpty).await;
++    server.restore(&backup);
++    d.pull().await;
++    let waits = KeyNoticeKind::ResetWaitsForStepUp { reset: proposed.reset };
++    let asking = |device: &Device| {
++        device
++            .service
++            .held_notices()
++            .into_iter()
++            .filter(|notice| notice.kind == waits)
++            .collect::<Vec<_>>()
++    };
++
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let asked = asking(&d);
++    d.service.dismiss_notice(asked[0].id).await.unwrap();
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let after_dismissal = asking(&d).len();
++    server.restore(&backup);
++    d.pull().await;
++    d.wire.fail_next_push(step_up_challenge());
++    d.service.resume_reset(proposed.reset).await.unwrap_err();
++    let after_another_restore = asking(&d).len();
++
++    assert_eq!(asked.len(), 1);
++    assert_eq!(after_dismissal, 0);
++    assert_eq!(after_another_restore, 1);
++}
+```
+
+**File**: `windows/changelog.d/4765.fixed.1.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
+```
+
+**File**: `windows/changelog.d/4765.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++A key reset this computer's lock refused never said that signing out and in again is the way to reset.
+```
+
+**File**: `windows/src/TablePro.App.Model/ResetKeys.cs` (modified, +3/-0)
+```diff
+@@ -246,6 +246,9 @@ public sealed class ResetProposal(ResetKind kind, Func<Task<IKeyFlows>> flows, S
+ 
+     public PendingReset? Proposed { get; private set; }
+ 
++    // This computer's lock refused the reset, which a new sign-in clears (core ADR 0106), so the dialog says so.
++    public bool RefusedForLock => Failure?.Sync is SyncFailure.Locked;
++
+     // The teams a reset would leave with no one to confirm this account again (core ADR 0106).
+     public IReadOnlyList<ResetTeam> TeamsOnlyYouConfirm { get; private set; } = [];
+ 
+```
+
+**File**: `windows/src/TablePro.App/Strings/en-US/Resources.resw` (modified, +3/-0)
+```diff
+@@ -8007,6 +8007,9 @@ New fingerprint: {2}</value>
+   <data name="KeysResetSignOutFirst" xml:space="preserve">
+     <value>To reset your keys from this computer, sign out, then sign in again.</value>
+   </data>
++  <data name="KeysResetLockedSignOut" xml:space="preserve">
++    <value>This computer can't reset your keys while it's locked. Sign out, then sign in again to reset them.</value>
++  </data>
+   <data name="KeysResetOnlyYouConfirm" xml:space="preserve">
+     <value>You're the only owner or admin of {0}, and others there hold the team key. Make another holder an admin first, so they can confirm you after the reset.</value>
+   </data>
 ```
 
 ---
 
-### Incident Patch 2: `7c310aed` (2026-11-19)
-**Commit Message**: fix(sync): apply changes and deletions to library records a build cannot read by id and standing (#4345)
+### Incident Patch 2: `2816e637` (2026-11-30)
+**Commit Message**: fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (#4784)
 
-**File**: `.claude/rules/data-sync-storage.md` (modified, +5/-1)
+**File**: `apple/Plugins/MySQLDriverPlugin/MariaDBPluginConnection.swift` (modified, +57/-12)
 ```diff
-@@ -147,6 +147,7 @@ This path holds user data. A silent wrong answer here looks exactly like an empt
+@@ -213,6 +213,8 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+     /// next statement to collect. Written from the cancel queue and the statement queue, so it lives
+     /// under the same lock the flavor does.
+     private var _killLatch = MySQLKillLatch()
++    private var _runsHostCleanup = false
++    private let pendingKills = DispatchGroup()
  
- - **A synced CKRecord type or field reaches CloudKit Production before anything writes it.** Both apps pin the container to Production, where nothing is auto-created, and CloudKit rejects a whole record that carries an undeclared field. Write fields only through `record.fields(SomeSyncField.self)`, never `record["..."]`. To ship one: add it in Development, deploy to Production in the Console, run `apple/scripts/export-cloudkit-schema.sh`, commit `apple/CloudKit/production-schema.ckdb`, then add it to the matching `verifiedInProduction`. `ProductionSchemaParityTests` checks code against the snapshot in both directions, not against the server, so never edit the snapshot by hand: `apple/scripts/export-cloudkit-schema.sh --check` compares it with Production. A tag's `app` job runs `--check-deployed` instead, which fails only on a record type, field, field type, index, role or grant the tag's snapshot has and Production lacks.
- - **A storage format stays readable by the previous stable.** Sparkle never downgrades, and a beta user can turn betas off (`apple/RELEASING.md`, Storage check). The one exception is a value the previous stable has no field for, such as a theme color in a slot added after it: that file and its synced record are written at the oldest schema that holds it, and everything else keeps the old format (`.claude/rules/theme.md`, Model and Sync).
-+- **A record this build cannot read meets sync by its id and its standing, never by its payload.** CloudKit hands a deletion over as a record ID and type alone, and a save starts from the last known server record, so a field this build does not know survives on the server. Here: a library record that does not decode is never re-encoded or written over (a save carrying its id is refused); a pulled change to it is held and kept out of the record cache (a Local only one takes none), and a build that reads the copy fetches that record by id, never by resetting the change token, which would drop the deletions a delta still carries; a deletion removes it by id when its standing says it syncs, with the device-only Keychain items its id owns (macOS finds them by the id they end with), leaves a Local only one, and waits for a build that reads it when no standing was recorded; its dirty mark is held, not dropped; an import treats its id as taken. Standing is written by id whenever the store reads a record, because a Local only connection keeps its iCloud copy and cached server record. Profiles, groups and tags always sync, except that a profile's deletion waits for a build that reads it, since unlinking its connections needs it.
- - **Persist, then notify.** `SyncChangeTracker.markDeleted()` runs after the storage write, because its notification can start a sync that re-uploads the record from the stale file.
- - **Concurrent schema loads await the one in-flight `loadTask`** in `SQLSchemaProvider`; never guard with a flag that returns without data.
- - **Every metadata read goes through `DatabaseManager.withMetadataDriver`**, never `MetadataConnectionPool.shared` directly, so an embedded engine with `supportsConnectionPooling = false` (DuckDB, PGlite) stays on its session driver; a second connection to it is a different, empty database.
-@@ -188,7 +189,10 @@ This path holds user data. A silent wrong answer here looks exactly like an empt
- | `connections.json` and `credentialProfiles.json` as last saved, copied with the tag after each save, restored when the file no longer parses. A save that moves secrets out first drops the old copy and the damaged file, or writes nothing | `<file>.backup` and `<file>.backup.hmac` beside the file, device-local, never synced | `IntegrityStampedFileStore` |
- | A `connections.json` or `credentialProfiles.json` that no longer parsed, set aside when its backup was restored; the next one replaces it | `<file>.unreadable` beside the file, device-local, never synced | `IntegrityStampedFileStore` |
- | Records this build cannot read from a file changed outside TablePro, which a save would otherwise sign; added to, never replaced | `<file>.unreadable-records` beside the file, device-local, never synced | `IntegrityStampedFileStore` |
--| iOS: `connections.json`, `groups.json` and `tags.json` as last saved, copied after each save, restored when the file no longer parses; the damaged file is kept and the next one replaces it. A save that moves secrets out first drops the old copy and the damaged file, or writes nothing. Records the build cannot read stay in the file until a save writes a record with their id, and their ids keep their Keychain items, files and preferences, and keep what they own off iCloud | `<file>.backup` and `<file>.unreadable` beside the file, device-local, never synced | `LibraryFile` |
-+| iOS: `connections.json`, `groups.json` and `tags.json` as last saved, copied after each save, restored when the file no longer parses; th
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProConnectionLibrary/LibraryFileRecords.swift` (modified, +13/-6)
-```diff
-@@ -27,19 +27,26 @@ public struct LibraryFileRecords<Element: Decodable> {
-     }
- }
- 
-+public enum LibraryFileError: Error, Equatable {
-+    case idHeldByUnreadableRecord(UUID)
-+}
-+
- public extension LibraryFileRecords where Element: Encodable {
--    // A kept record gives way to a saved one with its id, such as the same connection pulled again by sync,
--    // so the file never holds two records for one id.
-+    // A kept record is never written over, since this build would re-encode it without what it cannot read: a save
-+    // carrying its id is refused. `removing` drops kept records by id, as a deletion another device made does.
-     static func encoded(
-         _ elements: [Element],
-         keeping unreadable: [UnreadableLibraryRecord],
-+        removing removedIds: Set<UUID> = [],
-         using encoder: JSONEncoder = JSONEncoder()
-     ) throws -> (data: Data, kept: [UnreadableLibraryRecord]) {
--        var kept = unreadable
--        if !kept.isEmpty {
-+        let kept = unreadable.filter { record in record.id.map { !removedIds.contains($0) } ?? true }
-+        let keptIds = Set(kept.compactMap(\.id))
-+        if !keptIds.isEmpty {
-             let saved = try JSONDecoder().decode([UnreadableLibraryRecord].self, from: encoder.encode(elements))
--            let savedIds = Set(saved.compactMap(\.id))
--            kept.removeAll { $0.id.map(savedIds.contains) ?? false }
-+            if let taken = saved.lazy.compactMap(\.id).first(where: keptIds.contains) {
-+                throw LibraryFileError.idHeldByUnreadableRecord(taken)
-+            }
-         }
-         let data = try encoder.encode(elements.map(LibraryFileEntry.decoded) + kept.map(LibraryFileEntry.unreadable))
-         return (data, kept)
-```
-
-**File**: `apple/Packages/TableProCore/Sources/TableProSyncTransport/CloudKitSyncEngine.swift` (modified, +19/-3)
-```diff
-@@ -242,10 +242,26 @@ public actor CloudKitSyncEngine {
-     public func fetch(recordIDs: [CKRecord.ID]) async throws -> [CKRecord.ID: CKRecord] {
-         guard !recordIDs.isEmpty else { return [:] }
-         guard let database else { throw Self.unavailable }
--        let results = try await withRetry {
--            try await database.records(for: recordIDs)
-+        var records: [CKRecord.ID: CKRecord] = [:]
-+        for start in stride(from: 0, to: recordIDs.count, by: Self.refetchBatchSize) {
-+            let batch = Array(recordIDs[start..<min(start + Self.refetchBatchSize, recordIDs.count)])
-+            records.merge(try await fetch(batch, from: database)) { _, last in last }
+     private func recordKillDelivered(generation: Int) {
+         stateLock.withLock { _killLatch.recordDelivered(generation: generation) }
+@@ -696,13 +698,27 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+     ///
+     /// A kill that ends the session goes out only when the caller says nothing in it would be lost;
+     /// otherwise only the gate is set, and the server runs the statement to its end.
+-    func cancelCurrentQuery(mayEndSession: Bool) {
+-        guard let generation = cancellationGate.cancel() else { return }
++    // `beforeEndingSession` runs only when the kill about to go out ends the session. The kill counts as pending from
++    // the moment the generation is cancelled, so the host's cleanup waits for it to be out first.
++    func cancelCurrentQuery(mayEndSession: Bool, beforeEndingSession: () -> Void = {}) {
++        let cancelled: Int? = stateLock.withLock {
++            guard !_runsHostCleanup, let generation = cancellationGate.cancel() else { return nil }
++            pendingKills.enter()
++            return generation
 +        }
-+        return records
++        guard let generation = cancelled else { return }
+ 
+         let target = killTarget
+-        guard mayEndSession || !target.endsSession else { return }
+-        guard let threadId = connectedThreadId, let statement = target.statement(threadId: threadId) else { return }
++        guard mayEndSession || !target.endsSession,
++              let threadId = connectedThreadId,
++              let statement = target.statement(threadId: threadId)
++        else {
++            pendingKills.leave()
++            return
++        }
++        if target.endsSession { beforeEndingSession() }
+         cancelQueue.async { [self] in
++            defer { pendingKills.leave() }
+             let delivered = deliverKill(statement)
+             if delivered, target.endsSession {
+                 recordSessionEndedByKill(approved: true)
+@@ -1042,14 +1058,16 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         ticket: PluginStatementTickets.Ticket? = nil,
+-        progress: MySQLStatementProgress? = nil
++        progress: MySQLStatementProgress? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> MariaDBPluginQueryResult {
+         let queryToRun = String(query)
+ 
+         return try await pluginDispatchAsync(on: queue) { [self] in
+             guard !isShuttingDown else { throw MariaDBPluginError.notConnected }
+             return try executeQuerySync(
+-                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
++                queryToRun, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
++                isHostCleanup: isHostCleanup
+             )
+         }
+     }
+@@ -1150,15 +1168,42 @@ final class MariaDBPluginConnection: @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         ticket: PluginStatementTickets.Ticket? = nil,
+-        progress: MySQLStatementProgress? = nil
++        progress: MySQLStatementProgress? = nil,
++        isHostCleanup: Bool = false
+     ) throws -> MariaDBPluginQueryResult {
+-        try runStatement(query) {
+-            try self.runCancellableStatement(admitting: ticket) { mysql, generation in
+-                try self.runTextStatement(
+-                    query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
+-                )
++        let run = { (mysql: UnsafeMutablePointer<MYSQL>, generation: Int) in
++            try self.runTextStatement(
++                query, rowCap: rowCap, byteLimit: byteLimit, on: mysql, generation: generation, progress: progress
++            )
++        }
++        // A kill a Stop sent for the statement before goes out first, so the latch check in `runStatement` sees it.
++        if isHostCleanup { pendingKills.wait() }
++        return try runStatement(query) {
++            guard isHostCleanup else { return try self.runCancellableStatement(admitting: ticket, run) }
++            return try self.runHostCleanup(run)
++        }
 +    }
 +
-+    // CloudKit asks a request it finds too large to be split in half and sent again.
-+    private func fetch(_ batch: [CKRecord.ID], from database: CKDatabase) async throws -> [CKRecord.ID: CKRecord] {
-+        do {
-+            let results = try await withRetry {
-+                try await database.records(for: batch)
-+            }
-+            return results.compactMapValues { try? $0.get() }
-+        } catch let error as CKError where error.code == .limitExceeded && batch.count > 1 {
-+            let middle = batch.count / 2
-+            let first = try await fetch(Array(batch[..<middle]), from: database)
-+            return first.merging(try await fetch(Array(batch[middle...]), from: database)) { _, last in last }
-         }
--        return results.compactMapValues { try? $0.get() }
-     }
- 
-     public func pull(since token: CKServerChangeToken?) async throws -> PullResult {
++    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
++    // `isHostCleanup`. A Stop meant for the statement before can reach the driver only now, and cancelling the
++    // `SQL_SELECT_LIMIT` reset ahead of it skipped the statement, so no Stop reaches this one: its generation opens with
++    // the flag under `stateLock`, where a Stop reads it.
++    private func runHostCleanup<T>(_ body: (UnsafeMutablePointer<MYSQL>, Int) 
 ```
 
-**File**: `apple/Packages/TableProCore/Sources/TableProSyncTransport/SyncMetadataStorage.swift` (modified, +116/-0)
+**File**: `apple/Plugins/MySQLDriverPlugin/MySQLPluginDriver.swift` (modified, +27/-8)
 ```diff
-@@ -14,6 +14,13 @@ public struct Tombstone: Codable, Equatable, Sendable {
+@@ -397,6 +397,19 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+         _ = try await execute(query: flavor.beginTransactionStatement(mode: mode))
      }
- }
  
-+// A record's part in sync as this device last read it, for a copy it can no longer read.
-+public enum SyncStanding: Equatable, Sendable {
-+    case syncs
-+    case keptOff
-+    case unknown
-+}
++    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
++    func commitTransaction() async throws {
++        _ = try await retryingAfterStop {
++            try await self.executeWithReconnect(query: "COMMIT", isRetry: false, isHostCleanup: true)
++        }
++    }
 +
- public enum SyncAccountChange: Equatable, Sendable {
-     case firstSeen
-     case unchanged
-@@ -209,6 +216,97 @@ public final class SyncMetadataStorage: @unchecked Sendable {
++    func rollbackTransaction() async throws {
++        _ = try await retryingAfterStop {
++            try await self.executeWithReconnect(query: "ROLLBACK", isRetry: false, isHostCleanup: true)
++        }
++    }
++
+     /// No round trip: the transaction is the flag the server put in the reply to the last statement,
+     /// and the table lock is what the footprint saw go past. The connection's flags are read before
+     /// the lock is taken, which is the order `endOperation` writes them in.
+@@ -531,10 +544,7 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+     func cancelQuery() throws {
+         statementTickets.stop {
+             guard let conn = sessionLock.withLock({ mariadbConnection }) else { return }
+-            if conn.killTarget.endsSession {
+-                noteSessionMayEnd(on: ObjectIdentifier(conn))
+-            }
+-            conn.cancelCurrentQuery(mayEndSession: true)
++            conn.cancelCurrentQuery(mayEndSession: true) { noteSessionMayEnd(on: ObjectIdentifier(conn)) }
          }
      }
  
-+    // MARK: - Copies This Device Cannot Read
-+
-+    // Record names a pull changed while this device's copy could not be read. Not applied, since a re-encode by
-+    // this build would drop what it cannot read, so a build that reads the copy fetches those records by id.
-+    public var changesHeldForUnreadableCopies: Set<String> {
-+        get { stringSet("changesHeldForUnreadableCopies") }
-+        set { saveStringSet(newValue, key: "changesHeldForUnreadableCopies") }
-+    }
-+
-+    // Record names of unread copies a pull deleted, removed by the next save of their file; the account that sent
-+    // the deletion owns it, like the rest of the server position.
-+    public var removalsPendingForUnreadableCopies: Set<String> {
-+        get { stringSet("removalsPendingForUnreadableCopies") }
-+        set { saveStringSet(newValue, key: "removalsPendingForUnreadableCopies") }
-+    }
-+
-+    // Record names a pull deleted while this device could not tell whether its unreadable copy syncs.
-+    public var deletionsHeldForUnreadableCopies: Set<String> {
-+        get { stringSet("deletionsHeldForUnreadableCopies") }
-+        set { saveStringSet(newValue, key: "deletionsHeldForUnreadableCopies") }
-+    }
-+
-+    // The held changes to fetch by id, since a delta never resends them: those whose copy reads now. One whose copy is
-+    // gone, or no longer syncs, is dropped. `syncing` names every stored copy that syncs, read or not.
-+    public func readableHeldChanges(syncing: Set<String>, unreadable: Set<String>) -> Set<String> {
-+        let held = changesHeldForUnreadableCopies.intersection(syncing)
-+        if held != changesHeldForUnreadableCopies {
-+            changesHeldForUnreadableCopies = held
-+        }
-+        return held.subtracting(unreadable)
-+    }
-+
-+    // A held deletion is due once its copy reads; one whose record the server sent again was saved after it, so it
-+    // settles without applying. The caller removes what it settled once the pull is saved.
-+    public func heldDeletions(live: Set<String>, unreadable: Set<String>) -> (due: Set<String>, settled: Set<String>) {
-+        let held = deletionsHeldForUnreadableCopies
-+        guard !held.isEmpty else { return ([], []) }
-+        let due = held.subtracting(live).subtracting(unreadable)
-+        return (due, due.union(held.intersection(live)))
-+    }
-+
-+    // MARK: - Connection Standing
-+
-+    // Whether each connection takes part in sync, by id and outside the record, so one the store can no longer read
-+    // keeps the standing it last had: a Local only copy shares its id with a record iCloud may still hold.
-+    public func connectionsKnownToSync() -> Set<UUID> {
-+        Set(stringSet("connectionsKnownToSync").compactMap(UUID.init(uuidString:)))
-+    }
-+
-+    public func connectionsKeptOffSync() -> Set<UUID> {
-+        Set(stringSet("connectionsKeptOffSync").compactMap(UUID.init(uuidString:)))
-+    }
-+
-+    public func standing(ofConnection id: UUID) -> SyncStanding {
-+        if connectionsKeptOffSync().contains(id) { return .keptOff }
-+        return connectionsKnownToSync().contains(id) ? .syncs : .unknown
-+    }
-+
-+    // Of the unread copies a deletion names, the ones to remove: those that sync. A Local only one stays, and one with
-+    // no standing recorded waits in the held deletions for a build that reads it.
-+    public func unreadableConnectionsRemoved(byDeletionOf ids: Set<UUID>) -> Set<UUID> {
-+        var removed: Set<UUID> = []
-+        var held: Set<String> = []
-+        for id in ids {
-+            switch standing(ofConnection: id) {
-+            case .syncs:
-+                removed.insert(id)
-+            case .keptOff:
-+                continue
-+            case .unknown:
-+                held.insert(SyncRecordType.connection.recordName(for: id.uuidString))
+@@ -561,7 +571,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+         rowCap: Int? = nil,
+         byteLimit: Int? = nil,
+         countsAsActivity: Bool = true,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> PluginQueryResult {
+         let startTime = Date()
+ 
+@@ -572,7 +583,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+ 
+         do {
+             let result = try await conn.executeQuery(
+-                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress
++                query, rowCap: rowCap, byteLimit: byteLimit, ticket: ticket, progress: progress,
++                isHostCleanup: isHostCleanup
+             )
+             return Self.pluginResult(result, startedAt: startTime)
+         } catch let error as MariaDBPluginError where !isRetry
+@@ -585,7 +597,8 @@ final class MySQLPluginDriver: PluginDatabaseDriver, @unchecked Sendable {
+                 rowCap: rowCap,
+                 byteLimit: byteLimit,
+                 countsAsActivity: countsAsActivity,
+-                ticket: ticket
++                ticket: ticket,
++                isHostCleanup: isHostCleanup
+             )
+         } catch {
+             if let noted {
+@@ -1528,8 +1541,14 @@ extension MySQLPluginDriver {
+         }
+     }
+ 
+-    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
++    // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and one
++    // it marks as its cleanup runs where no Stop reaches it.
+     func execute(query: String, context: PluginStatementContext) async throws -> PluginQueryResult {
++        if context.isHostCleanup {
++            return try await retryingAfterStop {
++                try await self.executeWithReconnect(query: query, isRetry: false, isHostCleanup: true)
 +            }
 +        }
-+        if !held.isEmpty {
-+            deletionsHeldForUnreadableCopies.formUnion(held)
-+        }
-+        return removed
-+    }
-+
-+    // Read records set their standing, an unread one keeps its last, and one no longer stored loses it.
-+    public func recordConnectionStanding(syncing: Set<UUID>, keptOff: Set<UUID>, unreadable: Set<UUID>) {
-+        let known = syncing.union(connectionsKnownToSync().intersection(unreadable))
-+        let off = keptOff.union(connectionsKeptOffSync().intersection(unreadable))
-+        if known != connectionsKnownToSync() {
-+            saveStringSet(Set(known.map(\.uuidString)), key: "connectionsKnownToSync")
-+        }
-+        if o
+         guard context.isUserStatement else { return try await execute(query: query, context: context, ticket: nil) }
+         return try await statementTickets.ticketed { ticket in
+             try await execute(query: query, context: context, ticket: ticket)
 ```
 
-**File**: `apple/Packages/TableProCore/Tests/TableProConnectionLibraryTests/LibraryFileRecordsTests.swift` (modified, +11/-8)
+**File**: `apple/Plugins/MySQLDriverTests/MySQLStopBeforeStatementTests.swift` (modified, +53/-0)
 ```diff
-@@ -32,22 +32,25 @@ struct LibraryFileRecordsTests {
-         #expect(try LibraryFileRecords<Row>(decoding: written).elements == [Row(id: 1, name: "One")])
-     }
- 
--    @Test("A kept record gives way to a saved record with its id")
--    func savedRecordSupersedesKeptOne() throws {
-+    @Test("A save never writes over a kept record: one carrying its id is refused, and removing it by id is how it goes")
-+    func keptRecordKeepsItsId() throws {
-         struct Named: Codable, Equatable {
-             let id: UUID
-             let name: String
-         }
--        let superseded = UUID()
-+        let held = UUID()
-         let other = UUID()
--        let data = Data(#"[{"id":"\#(superseded.uuidString)","name":7},{"id":"\#(other.uuidString)","name":8}]"#.utf8)
-+        let data = Data(#"[{"id":"\#(held.uuidString)","name":7},{"id":"\#(other.uuidString)","name":8}]"#.utf8)
-         let records = try LibraryFileRecords<Named>(decoding: data)
--        #expect(records.unreadable.map(\.id) == [superseded, other])
-+        #expect(records.unreadable.map(\.id) == [held, other])
- 
--        let saved = try LibraryFileRecords.encoded([Named(id: superseded, name: "Pulled")], keeping: records.unreadable)
-+        #expect(throws: LibraryFileError.idHeldByUnreadableRecord(held)) {
-+            try LibraryFileRecords.encoded([Named(id: held, name: "Pulled")], keeping: records.unreadable)
-+        }
- 
--        #expect(saved.kept.map(\.id) == [other])
--        let rows = try #require(try JSONSerialization.jsonObject(with: saved.data) as? [NSDictionary])
-+        let removed = try LibraryFileRecords.encoded([Named(id: held, name: "Pulled")], keeping: records.unreadable, removing: [held])
-+        #expect(removed.kept.map(\.id) == [other])
-+        let rows = try #require(try JSONSerialization.jsonObject(with: removed.data) as? [NSDictionary])
-         #expect(rows.count == 2)
-         #expect(rows.first?["name"] as? String == "Pulled")
-         #expect(rows.last?["name"] as? Int == 8)
-```
-
-**File**: `apple/Packages/TableProCore/Tests/TableProSyncTests/SyncMetadataStorageTests.swift` (modified, +72/-0)
-```diff
-@@ -302,4 +302,76 @@ struct SyncMetadataStorageTests {
-         #expect(defaults.data(forKey: "com.TablePro.sync.tombstones.Connection") != nil)
-         #expect(defaults.string(forKey: "com.TablePro.sync.lastAccountId") == "account")
+@@ -336,4 +336,57 @@ struct MySQLStopBeforeStatementTests {
+         #expect(alone.footprint == MySQLSessionFootprint())
+         #expect(overlapped.footprint.hasLockedTables)
      }
 +
-+    // MARK: - Copies this device cannot read
-+
-+    @Test("A connection's standing follows the last read of it, is kept while it cannot be read, and goes with it")
-+    func connectionStandingFollowsReads() throws {
-+        let storage = makeStorage()
-+        let synced = UUID()
-+        let localOnly = UUID()
-+        let never = UUID()
-+        storage.recordConnectionStanding(syncing: [synced], keptOff: [localOnly], unreadable: [])
-+
-+        storage.recordConnectionStanding(syncing: [], keptOff: [], unreadable: [synced, localOnly, never])
-+
-+        #expect(storage.standing(ofConnection: synced) == .syncs)
-+        #expect(storage.standing(ofConnection: localOnly) == .keptOff)
-+        #expect(storage.standing(ofConnection: never) == .unknown)
-+
-+        storage.recordConnectionStanding(syncing: [], keptOff: [], unreadable: [])
-+        #expect(storage.standing(ofConnection: synced) == .unknown)
-+        #expect(storage.standing(ofConnection: localOnly) == .unknown)
-+    }
-+
-+    @Test("A deletion removes an unread copy that syncs, leaves a Local only one, and holds one with no standing")
-+    func deletionOfUnreadCopiesFollowsStanding() {
-+        let storage = makeStorage()
-+        let synced = UUID()
-+        let localOnly = UUID()
-+        let unknown = UUID()
-+        storage.recordConnectionStanding(syncing: [synced], keptOff: [localOnly], unreadable: [])
-+
-+        let removed = storage.unreadableConnectionsRemoved(byDeletionOf: [synced, localOnly, unknown])
-+
-+        #expect(removed == [synced])
-+        #expect(storage.deletionsHeldForUnreadableCopies == [SyncRecordType.connection.recordName(for: unknown.uuidString)])
-+    }
-+
-+    @Test("A held change is fetched once its copy reads, and dropped once its copy is gone or no longer syncs")
-+    func heldChangesWaitForAReadableCopy() {
-+        let storage = makeStorage()
-+        storage.changesHeldForUnreadableCopies = ["Connection_A", "Connection_B", "Connection_C"]
-+
-+        let readable = storage.readableHeldChanges(syncing: ["Connection_A", "Connection_B"], unreadable: ["Connection_B"])
-+
-+        #expect(readable == ["Connection_A"])
-+        #expect(storage.changesHeldForUnreadableCopies == ["Connection_A", "Connection_B"])
-+    }
-+
-+    @Test("Records held for unread copies belong to the account that sent them, so switching accounts drops them")
-+    func heldRecordsGoWithTheAccount() {
-+        let storage = makeStorage()
-+        _ = storage.adoptAccount("first")
-+        storage.changesHeldForUnreadableCopies = ["Connection_A"]
-+        storage.deletionsHeldForUnreadableCopies = ["Connection_B"]
-+        storage.removalsPendingForUnreadableCopies = ["Connection_C"]
-+
-+        _ = storage.adoptAccount("second")
-+
-+        #expect(storage.changesHeldForUnreadableCopies.isEmpty)
-+        #expect(storage.deletionsHeldForUnreadableCopies.isEmpty)
-+        #expect(storage.removalsPendingForUnreadableCopies.isEmpty)
-+    }
-+
-+    @Test("A held deletion falls due once its copy reads, and settles unapplied when the server sent the record again")
-+    func heldDeletionsFallDueWhenReadable() {
-+        let storage = makeStorage()
-+        storage.deletionsHeldForUnreadableCopies = ["Connection_A", "Connection_B", "Connection_C"]
-+
-+        let held = storage.heldDeletions(live: ["Connection_C"], unreadable: ["Connection_B"])
-+
-+        #expect(held.due == ["Connection_A"])
-+        #expect(held.settled == ["Connection_A", "Connection_C"])
-+    }
- }
-```
-
-**File**: `apple/TablePro/Core/Services/Import/MacImportLibraryStore.swift` (modified, +2/-1)
-```diff
-@@ -103,8 +103,9 @@ internal struct MacImportLibraryStore: ImportLibraryStore {
-         return write
-     }
- 
-+    // With the records this build cannot read, which keep their ids.
-     func existingConnectionIds() -> Set<UUID> {
--        Set(connections.loadConnections().map(\.id))
-+        Set(connections.loadConnections().map(\.id)).union(connections.unreadableConnectionIds)
-     }
- 
-     // A file's credential is the secret itself: a key document given as a path would read a key file on this Mac.
-```
-
-**File**: `apple/TablePro/Core/Storage/ConnectionStorage.swift` (modified, +42/-5)
-```diff
-@@ -108,6 +108,11 @@ final class ConnectionStorage {
-         let connections = storedConnections.map { stored in
-             stored.toConnection()
-         }
-+        syncTracker.recordConnectionStanding(
-+            syncing: Set(connections.filter(\.participatesInSync).map(\.id)),
-+            keptOff: Set(connections.filter { !$0.participatesInSync }.map(\.id)),
-+            unreadable: file.unreadableIds
++    // The host ends the transaction a Stop left open, or puts the session back, and a Stop meant for the stopped
++    // statement can reach the driver only then. A capped read left `SQL_SELECT_LIMIT` set, so the cleanup first resets it.
++    private static func runningHostCleanup(
++        _ cleanup: @escaping @Sendable (MySQLPluginDriver) async throws -> Void
++    ) async throws -> (failure: (any Error)?, queries: [String]) {
++        let trigger = Trigger()
++        let server = try Self.server(
++            firingAt: { $0.uppercased().hasPrefix("SET") && $0.uppercased().contains("SQL_SELECT_LIMIT") },
++            trigger: trigger
 +        )
- 
-         let migrated = Self.numberingUnrankedGroups(connections)
-         if migrated != connections, storeIsTrusted {
-@@ -129,21 +134,39 @@ final class ConnectionStorage {
- 
-     // False refuses dependent writes (sync marks, keychain items), or a password goes while its record stays.
-     // `byUser` false is a write the app makes itself, which never clears a failed integrity check.
-+    // `removingUnreadable` drops records this build cannot read, by id, as a deletion another device made does.
-     @discardableResult
--    func saveConnections(_ connections: [DatabaseConnection], byUser: Bool = true, removingSecrets: Bool = false) -> Bool {
-+    func saveConnections(
-+        _ connections: [DatabaseConnection],
-+        byUser: Bool = true,
-+        removingSecrets: Bool = false,
-+        removingUnreadable removedIds: Set<UUID> = []
-+    ) -> Bool {
-         let previous = loadConnections()
-         guard !lastLoadFailed else {
-             Self.logger.error("Refused to save over connections.json: it could not be read")
-             return false
-         }
--        guard persist(connections, byUser: byUser, removingSecrets: removingSecrets) else { return false }
-+        guard persist(connections, byUser: byUser, removingSecrets: removingSecrets, removingUnreadable: removedIds) else {
-+            return false
++        defer { server.close() }
++        async let session = server.serveOneSession()
++        let driver = Self.driver(port: server.port)
++        try await driver.connect()
++        _ = try await driver.executeUserQuery(
++            query: "SELECT id FROM t", rowCap: 5, parameters: nil, context: PluginStatementContext()
++        )
++        trigger.arm { try? driver.cancelQuery() }
++
++        let failure = await Self.failure { try await cleanup(driver) }
++        driver.disconnect()
++
++        return (failure, await session.queries)
++    }
++
++    @Test("A Stop that reaches the driver while the host's ROLLBACK resets the row cap still sends the ROLLBACK")
++    func stopDuringHostRollbackStillRollsBack() async throws {
++        let outcome = try await Self.runningHostCleanup { try await $0.rollbackTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("ROLLBACK"))
++    }
++
++    @Test("A Stop that reaches the driver while the host's COMMIT resets the row cap still sends the COMMIT")
++    func stopDuringHostCommitStillCommits() async throws {
++        let outcome = try await Self.runningHostCleanup { try await $0.commitTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("COMMIT"))
++    }
++
++    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup resets the row cap still sends it")
++    func stopDuringMarkedHostCleanupStillSendsIt() async throws {
++        var cleanup = PluginStatementContext()
++        cleanup.isHostCleanup = true
++        let outcome = try await Self.runningHostCleanup { [cleanup] driver in
++            _ = try await driver.execute(query: "SET FOREIGN_KEY_CHECKS = 1", context: cleanup)
 +        }
-         moveSecretsWhoseScopeChanged(from: previous, to: connections)
-         return true
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.queries.contains("SET FOREIGN_KEY_CHECKS = 1"))
++    }
+ }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQDriverCore.swift` (modified, +17/-3)
+```diff
+@@ -334,11 +334,14 @@ final class LibPQDriverCore: @unchecked Sendable {
+     func execute(
+         query: String,
+         probesBeforeBlock: Bool = false,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> PluginQueryResult {
+         let pqConn = try connection()
+         let startTime = Date()
+-        let result = try await pqConn.executeQuery(query, probesBeforeBlock: probesBeforeBlock, ticket: ticket)
++        let result = try await pqConn.executeQuery(
++            query, probesBeforeBlock: probesBeforeBlock, ticket: ticket, isHostCleanup: isHostCleanup
++        )
+         return PluginQueryResult(
+             columns: result.columns,
+             columnTypeNames: result.columnTypeNames,
+@@ -921,7 +924,9 @@ extension LibPQBackedDriver {
+         }
+         // The catalog entry runs its text as a multi-statement string, so it takes only the app's own SQL.
+         if context.readsCatalog, context.origin == .app { return try await catalogRead(query) }
+-        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket.
++        // Host cleanup after a Stop comes here too, so only a statement the host marks as the user's takes a ticket, and
++        // one it marks as its cleanup runs where no Stop reaches it.
++        if context.isHostCleanup { return try await core.execute(query: query, probesBeforeBlock: true, isHostCleanup: true) }
+         guard context.isUserStatement else { return try await execute(query: query) }
+         return try await core.statementTickets.ticketed { ticket in
+             try await core.execute(query: query, probesBeforeBlock: true, ticket: ticket)
+@@ -1112,6 +1117,15 @@ extension LibPQBackedDriver {
+         _ = try await core.execute(query: postgresBeginTransactionStatement(mode: mode), probesBeforeBlock: true)
      }
  
-     @discardableResult
--    private func persist(_ connections: [DatabaseConnection], byUser: Bool = true, removingSecrets: Bool = false) -> Bool {
--        guard file.save(connections.map { StoredConnection(from: $0) }, byUser: byUser, removingSecrets: removingSecrets) else {
-+    private func persist(
-+        _ connections: [DatabaseConnection],
-+        byUser: Bool = true,
-+        removingSecrets: Bool = false,
-+        removingUnreadable removedIds: Set<UUID> = []
-+    ) -> Bool {
-+        guard file.save(
-+            connections.map { StoredConnection(from: $0) },
-+            byUser: byUser,
-+            removingSecrets: removingSecrets,
-+            removingUnreadable: removedIds
-+        ) else {
-             return false
-         }
-         fileWriteCount += 1
-@@ -211,7 +234,8 @@ final class ConnectionStorage {
-             replaced.append(updated)
-         }
++    // The host ends the transaction a Stop left open through these, so no Stop reaches them.
++    func commitTransaction() async throws {
++        _ = try await core.execute(query: "COMMIT", isHostCleanup: true)
++    }
++
++    func rollbackTransaction() async throws {
++        _ = try await core.execute(query: "ROLLBACK", isHostCleanup: true)
++    }
++
+     var serverVersion: String? { core.serverVersion }
+     var hasLostConnection: Bool { core.hasLostConnection }
+     var parameterStyle: ParameterStyle { .dollar }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverPlugin/LibPQPluginConnection.swift` (modified, +59/-11)
+```diff
+@@ -85,6 +85,10 @@ final class LibPQPluginConnection: @unchecked Sendable {
+     private var _interruptsBlockedCallOnDisconnect = false
+     // A copy-in sends its own cancel request (LibPQCopyIn), so none outlives it.
+     private var copyInRunning = false
++    private var hostCleanupRunning = false
++    // A cancel `stopRunningQuery()` agreed to, until it is out. The host's cleanup waits for it, so a cancel meant for
++    // the statement before lands while the session is idle, where the server drops it.
++    private let pendingStopCancels = DispatchGroup()
+     private var serverMessages: Unmanaged<LibPQServerMessageSink>?
+     private var _standardConformingStrings = true
+     // Queue-confined. Non-nil until every schema/flavor/catalog bootstrap probe has completed.
+@@ -653,15 +657,21 @@ final class LibPQPluginConnection: @unchecked Sendable {
  
--        var knownIds = Set(connections.map(\.id))
-+        // A record this build cannot read keeps its id, so the import leaves it alone.
-+        var knownIds = Set(connections.map(\.id)).union(file.unreadableIds)
-         var added: [DatabaseConnection] = []
-         for incoming in adding {
-             guard knownIds.insert(incoming.id).inserted else { continue }
-@@ -805,6 +829,19 @@ final class ConnectionStorage {
-             + fieldIds.map { "com.TablePro.plugin.\($0).\(id)" }
+     // PQgetCancel copies what the request needs while the lock is held: disconnect() takes `conn` under that lock
+     // before the PQfinish it queues can free the connection.
+-    private func requestServerCancelOnCurrentConnection(evenWhenSuppressed: Bool = false) {
++    private func requestServerCancelOnCurrentConnection(
++        evenWhenSuppressed: Bool = false,
++        whenSent: @escaping @Sendable () -> Void = {}
++    ) {
+         let request: LibPQCancelRequest? = stateLock.withLock {
+             guard evenWhenSuppressed || !suppressServerSideCancel, let conn, let cancelObject = PQgetCancel(conn) else {
+                 return nil
+             }
+             return LibPQCancelRequest(cancelObject)
+         }
+-        guard let request else { return }
+-        Self.cancellationQueue.async { request.perform() }
++        guard let request else { return whenSent() }
++        Self.cancellationQueue.async {
++            request.perform()
++            whenSent()
++        }
      }
  
-+    // Found by the id they end with: naming a plugin's secure fields needs the type the record no longer gives, and
-+    // one left behind would reach whatever later saves a record with that id. Device-only, as for a remote delete.
-+    func deleteSecrets(ofUnreadable ids: Set<UUID>) {
-+        for id in ids {
-+            let keys = keychain.deviceOnlyKeys(endingWith: ".\(id.uuidString)").filter { key in
-+                key.hasPrefix("com.TablePro.") && !key.hasPrefix(CredentialProfileStorage.secretKeyPrefix)
-+            }
-+            for key in keys {
-+                keychain.delete(forKey: key, deviceOnly: true)
-+            }
+     private func requestServerCancel(on connection: OpaquePointer, evenWhenSuppressed: Bool = false) {
+@@ -781,17 +791,48 @@ final class LibPQPluginConnection: @unchecked Sendable {
+ 
+     func cancelCurrentQuery() {
+         guard stopRunningQuery() else { return }
+-        requestServerCancelOnCurrentConnection()
++        requestServerCancelForStop()
+     }
+ 
+     // The half of a Stop that runs under the driver's ticket lock. Whether a server cancel has to follow, which
+     // `requestServerCancelForStop()` sends once the lock is let go.
+     func stopRunningQuery() -> Bool {
+-        cancellationGate.cancel() != nil && !stateLock.withLock({ copyInRunning })
++        stateLock.withLock {
++            guard !hostCleanupRunning, cancellationGate.cancel() != nil, !copyInRunning else { return false }
++            pendingStopCancels.enter()
++            return true
 +        }
 +    }
 +
-     // Removing an iCloud Keychain item removes it from every device, so only a delete the other devices follow does.
-     // One from another device leaves it to that device. A Local only delete cannot tell whether another device still
-     // syncs the row, so it keeps it.
++    // The host's cleanup: the COMMIT or ROLLBACK that ends the transaction a Stop left open, and what it marks
++    // `isHostCleanup`. A cancel that lands while a COMMIT runs its deferred triggers rolls the whole transaction back
++    // (measured on PostgreSQL 18.7), and a Stop meant for the statement before can reach the driver only now. So no Stop
++    // reaches this one: its generation opens with the flag under `stateLock`, where a Stop reads it.
++    private func beginHostCleanup() -> Int {
++        stateLock.withLock {
++            hostCleanupRunning = true
++            return cancellationGate.beginQuery()
++        }
++    }
++
++    // Bounded as `sendServerCancelAndWait` is: a cancel connection that never answers must not hold the cleanup, or the
++    // disconnect queued behind it, for good. Its cancel can then still reach a COMMIT, which the server rolls back.
++    private func awaitPendingStopCancels() {
++        let deadline = DispatchTime.now() + .milliseconds(connectTimeout.milliseconds)
++        while pendingStopCancels.wait(timeout: .now() + .milliseconds(100)) == .timedOut {
++            guard !isShuttingDown, DispatchTime.now() < deadline else { return }
++        }
++    }
++
++    private func endHostCleanup(_ generation: Int) {
++        stateLock.withLock {
++            cancellationGate.endQuery(generation)
++            hostCleanupRunning = false
++        }
+     }
+ 
+     func requestServerCancelForStop() {
+-        requestServerCancelOnCurrentConnection()
++        requestServerCancelOnCurrentConnection { [pendingStopCancels] in pendingStopCancels.leave() }
+     }
+ 
+     private func beginGeneration() throws -> Int {
+@@ -811,7 +852,8 @@ final class LibPQPluginConnection: @unchecked Sendable {
+     func executeQuery(
+         _ query: String,
+         probesBeforeBlock: Bool = false,
+-        ticket: PluginStatementTickets.Ticket? = nil
++        ticket: PluginStatementTickets.Ticket? = nil,
++        isHostCleanup: Bool = false
+     ) async throws -> LibPQPluginQueryResult {
+         let queryToRun = String(query)
+ 
+@@ -821,7 +863,9 @@ final class LibPQPluginConnection: @unchecked Sendable {
+                 if let deadline = activeConnectDeadline {
+                     return try e
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQScriptedServer.swift` (modified, +24/-4)
+```diff
+@@ -14,7 +14,9 @@ import Foundation
+ // requests arrive on connections of their own: each is counted, and a statement waiting for one then fails as a
+ // cancelled statement does. A query answered with `copyIn` starts a copy-in: the server keeps every CopyData byte, and
+ // answers CopyDone with `COPY <line count>` (or the scripted failure) and CopyFail with 57014, as PostgreSQL does, or
+-// takes no data until a cancel request arrives.
++// takes no data until a cancel request arrives. With `holdsCancelUntil`, the server keeps each cancel request's connection
++// open until that query arrives on the session or five seconds pass, as libpq's PQcancel waits for the server to
++// close it, and `events` records the order of each query and each closed cancel.
+ final class LibPQScriptedServer: @unchecked Sendable {
+     struct SetupFailure: Error {}
+ 
+@@ -81,6 +83,9 @@ final class LibPQScriptedServer: @unchecked Sendable {
+     private let onQuery: @Sendable (String) -> Void
+     private let answer: @Sendable (String) -> Answer?
+     private let cancelArrived = DispatchSemaphore(value: 0)
++    private let holdsCancelUntil: String?
++    private let heldQueryArrived = DispatchSemaphore(value: 0)
++    private var happened: [String] = []
+     private let failingStatement: String?
+     private let lock = NSLock()
+     private var received: [String] = []
+@@ -110,6 +115,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
+         lock.withLock { cancels }
+     }
+ 
++    var events: [String] {
++        lock.withLock { happened }
++    }
++
+     var copyData: Data {
+         lock.withLock { copied }
+     }
+@@ -123,12 +132,14 @@ final class LibPQScriptedServer: @unchecked Sendable {
+         status: @escaping @Sendable (_ query: String, _ earlier: [String]) -> UInt8 = { _, _ in LibPQScriptedServer.idle },
+         onQuery: @escaping @Sendable (String) -> Void = { _ in },
+         answer: @escaping @Sendable (String) -> Answer? = { _ in nil },
+-        failingStatement: String? = nil
++        failingStatement: String? = nil,
++        holdsCancelUntil: String? = nil
+     ) throws {
+         self.status = status
+         self.onQuery = onQuery
+         self.answer = answer
+         self.failingStatement = failingStatement
++        self.holdsCancelUntil = holdsCancelUntil
+         let socketFD = socket(AF_INET, SOCK_STREAM, 0)
+         guard socketFD >= 0 else { throw SetupFailure() }
+         var option: Int32 = 1
+@@ -237,10 +248,15 @@ final class LibPQScriptedServer: @unchecked Sendable {
+     }
+ 
+     private func record(_ query: String) -> [String] {
+-        lock.withLock { () -> [String] in
+-            defer { received.append(query) }
++        let earlier = lock.withLock { () -> [String] in
++            defer {
++                received.append(query)
++                happened.append("query \(query)")
++            }
+             return received
+         }
++        if query == holdsCancelUntil { heldQueryArrived.signal() }
++        return earlier
+     }
+ 
+     // The rows go out before any wait, as a server streams them, so the client can stop and cancel while it waits.
+@@ -318,6 +334,10 @@ final class LibPQScriptedServer: @unchecked Sendable {
+             if let packet = receiveBody(client), packet.count == 12, Self.uint32(packet.prefix(4)) == Self.cancelRequest {
+                 lock.withLock { cancels += 1 }
+                 cancelArrived.signal()
++                if holdsCancelUntil != nil {
++                    _ = heldQueryArrived.wait(timeout: .now() + Self.cancelWait)
++                    lock.withLock { happened.append("cancel closed") }
++                }
+             }
+             Darwin.close(client)
+         }
+```
+
+**File**: `apple/Plugins/PostgreSQLDriverTests/LibPQStopWhileQueuedTests.swift` (modified, +88/-0)
+```diff
+@@ -153,4 +153,92 @@ struct LibPQStopWhileQueuedTests {
+         #expect(failure is CancellationError)
+         #expect(!server.queries.contains("SELECT 'stopped'"))
+     }
++
++    // A COMMIT runs the transaction's deferred triggers and constraint checks, and a cancel that lands then rolls the
++    // whole transaction back (measured on PostgreSQL 18.7, apple/scripts/probes/check-stop-during-transaction-end.sh).
++    // A Stop meant for the stopped statement can reach the driver only while the host runs its cleanup.
++    private static func runningHostCleanup(
++        with statement: String,
++        _ cleanup: @escaping @Sendable (PostgreSQLPluginDriver) async throws -> Void
++    ) async throws -> (failure: (any Error)?, cancels: Int) {
++        let trigger = Trigger()
++        let server = try LibPQScriptedServer(
++            onQuery: { if $0 == statement { trigger.fire() } },
++            answer: { $0 == statement ? .init(waitsForCancel: true, completion: statement) : nil }
++        )
++        server.start()
++        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
++            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
++        ))
++        defer {
++            driver.disconnect()
++            server.close()
++        }
++        try await driver.connect()
++        trigger.arm { try? driver.cancelQuery() }
++
++        let failure = await Self.failure { try await cleanup(driver) }
++        return (failure, server.cancelRequests)
++    }
++
++    @Test("A Stop that reaches the driver while the host's COMMIT runs sends the server no cancel")
++    func stopDuringHostCommitCancelsNothing() async throws {
++        let outcome = try await Self.runningHostCleanup(with: "COMMIT") { try await $0.commitTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    @Test("A Stop that reaches the driver while the host's ROLLBACK runs sends the server no cancel")
++    func stopDuringHostRollbackCancelsNothing() async throws {
++        let outcome = try await Self.runningHostCleanup(with: "ROLLBACK") { try await $0.rollbackTransaction() }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    @Test("A Stop that reaches the driver while a statement the host marks as its cleanup runs sends the server no cancel")
++    func stopDuringMarkedHostCleanupCancelsNothing() async throws {
++        var cleanup = PluginStatementContext()
++        cleanup.isHostCleanup = true
++        let statement = "ROLLBACK TO SAVEPOINT tp_cleanup"
++        let outcome = try await Self.runningHostCleanup(with: statement) { [cleanup] driver in
++            _ = try await driver.execute(query: statement, context: cleanup)
++        }
++
++        #expect(outcome.failure == nil)
++        #expect(outcome.cancels == 0)
++    }
++
++    // The cancel meant for the stopped statement must be out before the host's COMMIT goes, so it reaches the server
++    // while the session is idle, where PostgreSQL drops it, and not during the COMMIT.
++    @Test("The host's COMMIT after a Stop waits until the Stop's cancel is out")
++    func hostCommitWaitsForTheStopsCancel() async throws {
++        let trigger = Trigger()
++        let server = try LibPQScriptedServer(
++            onQuery: { if $0 == "SELECT 'stopped'" { trigger.fire() } },
++            answer: { $0 == "SELECT 'stopped'" ? .init(waitsForCancel: true) : nil },
++            holdsCancelUntil: "COMMIT"
++        )
++        server.start()
++        let driver = PostgreSQLPluginDriver(config: DriverConnectionConfig(
++            host: "127.0.0.1", port: server.port, username: "postgres", password: "", database: "postgres"
++        ))
++        defer {
++            driver.disconnect()
++            server.close()
++        }
++        try await driver.connect()
++        trigger.arm { try? driver.cancelQuery() }
++
++        let stopped = await Self.failure { _ = try await driver.execute(query: "SELECT 'stopped'") }
++        let committed = await Self.failure { try await driver.commitTransaction() }
++
++        let events = server.events
++        let cancelOut = try #require(events.firstIndex(of: "cancel closed"))
++        let commit = try #require(events.firstIndex(of: "query COMMIT"))
++        #expect(stopped != nil)
++        #expect(committed == nil)
++        #expect(cancelOut < commit)
++    }
+ }
+```
+
+**File**: `apple/changelog.d/4784.fixed.md` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++After Stop on MySQL, MariaDB or PostgreSQL, the open transaction could stay open with its locks, or its COMMIT could roll it back.
 ```
 
 ---
 
-### Incident Patch 3: `e4a09da3` (2026-11-19)
-**Commit Message**: fix(macos): make Vim mode's operators, motions, paste and marks match Vim (#4347)
+### Incident Patch 3: `f2adcfd1` (2026-11-30)
+**Commit Message**: fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (#4785)
 
-**File**: `apple/TablePro/Core/Vim/VimEngine+Characters.swift` (modified, +11/-0)
+**File**: `apple/Packages/TableProCore/Tests/TableProPluginKitTests/DriverConnectionConfigOpenForwardTests.swift` (added, +37/-0)
 ```diff
-@@ -29,4 +29,15 @@ extension VimEngine {
+@@ -0,0 +1,37 @@
++import Foundation
++import TableProPluginKit
++import Testing
++
++struct DriverConnectionConfigOpenForwardTests {
++    @Test("A config the host builds without a forward-capable tunnel offers no forward")
++    func noForwardByDefault() {
++        let config = DriverConnectionConfig(
++            host: "db.example.com",
++            port: 1_521,
++            username: "scott",
++            password: "tiger",
++            database: "orcl",
++            refreshPassword: nil
++        )
++        #expect(config.openForward == nil)
++    }
++
++    @Test("The host's forward opener reaches the driver as given")
++    func forwardOpenerReachesTheDriver() async throws {
++        let config = DriverConnectionConfig(
++            host: "127.0.0.1",
++            port: 60_001,
++            username: "scott",
++            password: "tiger",
++            database: "orcl",
++            openForward: { host, port in
++                #expect(host == "node2.example.com")
++                #expect(port == 1_531)
++                return PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002)
++            }
++        )
++        let open = try #require(config.openForward)
++
++        #expect(try await open("node2.example.com", 1_531) == PluginForwardedEndpoint(host: "127.0.0.1", port: 60_002))
++    }
++}
+```
+
+**File**: `apple/Packages/TableProOracle/Package.resolved` (modified, +1/-1)
+```diff
+@@ -15,7 +15,7 @@
+       "kind" : "remoteSourceControl",
+       "location" : "https://github.com/TableProApp/oracle-nio",
+       "state" : {
+-        "revision" : "628e4d457ff12d9d1c41548b659bd270ded1bc82"
++        "revision" : "3f594c31b5f936bb8c79994058b8028bf1149284"
+       }
+     },
+     {
+```
+
+**File**: `apple/Packages/TableProOracle/Package.swift` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ let package = Package(
+     dependencies: [
+         .package(
+             url: "https://github.com/TableProApp/oracle-nio",
+-            revision: "628e4d457ff12d9d1c41548b659bd270ded1bc82"
++            revision: "3f594c31b5f936bb8c79994058b8028bf1149284"
+         ),
+         .package(url: "https://github.com/apple/swift-nio.git", from: "2.81.0"),
+         .package(url: "https://github.com/apple/swift-nio-ssl.git", from: "2.29.0"),
+```
+
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectFailureMapping.swift` (modified, +9/-1)
+```diff
+@@ -100,7 +100,7 @@ enum OracleConnectFailureMapping {
          }
-         return max(position, limit)
-     }
-+
-+    // A character's class is its first scalar's, so a variation selector or mark never splits it.
-+    func wordClass(at offset: Int, in buffer: VimTextBuffer) -> VimWordScanner.CharacterClass {
-+        let base = characterStart(at: offset, in: buffer)
-+        let trail = base + 1 < buffer.length ? buffer.character(at: base + 1) : nil
-+        return VimWordScanner.characterClass(lead: buffer.character(at: base), trail: trail)
-+    }
-+
-+    func isWordCharacter(at offset: Int, in buffer: VimTextBuffer) -> Bool {
-+        wordClass(at: offset, in: buffer) == .word
-+    }
- }
+         switch redirect.reason {
+         case .notFollowed:
+-            // Following is turned off only when the dial is a tunnel's forward.
++            // Following is turned off only when the dial is a tunnel's forward that carries one address.
+             return .listenerRedirectFailed(.throughTunnel, target: target)
+         case .unreadable:
+             return .listenerRedirectFailed(.unreadable, target: nil)
+@@ -109,6 +109,14 @@ enum OracleConnectFailureMapping {
+         case .tooManyRedirects:
+             return .listenerRedirectFailed(.tooManyRedirects, target: target)
+         case .targetUnreachable:
++            switch redirect.underlying as? OracleRedirectForwardFailure {
++            case .targetIsAnAddress:
++                return .listenerRedirectFailed(.needsHostName, target: target)
++            case .tunnel(let detail):
++                return .listenerRedirectFailed(.forwardFailed(detail: detail), target: target)
++            case nil:
++                break
++            }
+             let detail = redirect.underlying.flatMap(OracleTransportFailure.detail)
+             return .listenerRedirectFailed(.unreachable(detail: detail), target: target)
+         case .targetRefused:
 ```
 
-**File**: `apple/TablePro/Core/Vim/VimEngine+InsertReplace.swift` (modified, +12/-4)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleConnectionOptions.swift` (modified, +4/-5)
 ```diff
-@@ -94,25 +94,33 @@ extension VimEngine {
- 
-     func processCommandLine(_ char: Character, buffer commandBuffer: String) -> Bool {
-         switch char {
-+        // Leaving the command line ends the command it is part of, an operator typed before it included.
-         case "\u{1B}":
-+            cancelPendingCommand()
-             setMode(.normal)
-             return true
-         case "\r", "\n":
-             let prefix = commandBuffer.first
-             let body = String(commandBuffer.dropFirst())
-             setMode(.normal)
--            if prefix == "/" {
--                runSearch(pattern: body, forward: true)
--            } else if prefix == "?" {
--                runSearch(pattern: body, forward: false)
-+            if prefix == "/" || prefix == "?" {
-+                // A search after an operator is its motion, as `d/foo` deletes up to foo.
-+                if pendingOperator != nil, let buffer {
-+                    let target = searchTarget(pattern: body, forward: prefix == "/", count: searchCount, in: buffer)
-+                    applyMotion(to: target, kind: .exclusive, in: buffer)
-+                } else {
-+                    runSearch(pattern: body, forward: prefix == "/", count: searchCount)
-+                }
-             } else {
-                 onCommand?(body)
-             }
-+            cancelPendingCommand()
-             return true
-         case "\u{7F}", "\u{08}":
-             if (commandBuffer as NSString).length > 1 {
-                 setMode(.commandLine(buffer: String(commandBuffer.dropLast())))
-             } else {
-+                cancelPendingCommand()
-                 setMode(.normal)
-             }
-             return true
-```
-
-**File**: `apple/TablePro/Core/Vim/VimEngine+Motions.swift` (modified, +124/-120)
-```diff
-@@ -34,47 +34,29 @@ extension VimEngine {
-     }
- 
-     func moveDown(_ count: Int, in buffer: VimTextBuffer) {
--        let pos = buffer.selectedRange().location
--        let (line, col) = buffer.lineAndColumn(forOffset: pos)
--        if goalColumn == nil { goalColumn = col }
--        let targetLine = min(buffer.lineCount - 1, line + count)
--        let newPos = buffer.offset(forLine: targetLine, column: goalColumn ?? col)
--        if let op = pendingOperator {
--            let startLineRange = buffer.lineRange(forOffset: pos)
--            let endLineRange = buffer.lineRange(forOffset: newPos)
--            let rangeStart = min(startLineRange.location, endLineRange.location)
--            let rangeEnd = max(
--                startLineRange.location + startLineRange.length,
--                endLineRange.location + endLineRange.length
--            )
--            let opRange = NSRange(location: rangeStart, length: rangeEnd - rangeStart)
--            executeOperatorOnRange(op, range: opRange, linewise: true, in: buffer)
--            pendingOperator = nil
--        } else {
--            buffer.setSelectedRange(NSRange(location: newPos, length: 0))
--        }
-+        moveVertically(by: count, in: buffer)
-     }
- 
-     func moveUp(_ count: Int, in buffer: VimTextBuffer) {
-+        moveVertically(by: -count, in: buffer)
-+    }
-+
-+    // An operator takes the lines whole; on the first or last line it has nothing to take and the command ends.
-+    private func moveVertically(by delta: Int, in buffer: VimTextBuffer) {
-         let pos = buffer.selectedRange().location
-         let (line, col) = buffer.lineAndColumn(forOffset: pos)
-         if goalColumn == nil { goalColumn = col }
--        let targetLine = max(0, line - count)
-+        let targetLine = min(max(0, line + delta), buffer.lineCount - 1)
-         let newPos = buffer.offset(forLine: targetLine, column: goalColumn ?? col)
--        if let op = pendingOperator {
--            let startLineRange = buffer.lineRange(forOffset: newPos)
--            let endLineRange = buffer.lineRange(forOffset: pos)
--            let rangeStart = min(startLineRange.location, endLineRange.location)
--            let rangeEnd = max(
--                startLineRange.location + startLineRange.length,
--                endLineRange.location + endLineRange.length
--            )
--            let opRange = NSRange(location: rangeStart, length: rangeEnd - rangeStart)
--            executeOperatorOnRange(op, range: opRange, linewise: true, in: buffer)
--            pendingOperator = nil
--        } else {
-+        guard let op = pendingOperator else {
-             buffer.setSelectedRange(NSRange(location: newPos, length: 0))
-+            return
-+        }
-+        guard targetLine != line else {
-+            cancelPendingCommand()
-+            return
-         }
-+        operate(op, from: pos, to: newPos, kind: .linewise, in: buffer)
-     }
- 
-     func moveToLineStart(in buffer: VimTextBuffer) {
-@@ -118,28 +100,51 @@ extension VimEngine {
-         buffer.setSelectedRange(NSRange(location: offset, length: 0))
-     }
- 
--    func wordForward(_ count: Int, in buffer: VimTextBuffer) {
-+    // `cw` on a word changes to its end, as `ce` does; elsewhere `w` and `W` go to the next word's start.
-+    func wordMotion(_ count: Int, bigWord: Bool, in buffer: VimTextBuffer) {
-+        let pos = buffer.selectedRange().location
-+        if pendingOperator == .change, pos < buffer.length, !isBlank(buffer.character(at: pos)) {
-+            let end: (Int) -> Int = { bigWord ? buffer.bigWordEnd(from: $0) : buffer.wordEnd(from: $0) }
-+            var target = end(pos - 1)
-+            for _ in 1..<max(1, count) { target = end(target) }
-+            applyMotion(to: target, kind: .inclusive, in: buffer)
-+            return
-+        }
-+        applyMotion(to: wordForwardTarget(count, bigWord: bigWord, in: buffer), kind: .exclusive, in: buffer)
-+    }
-+
-+    // After an operator the last word stops at the end of its line, and from an empty line at the next line's
-+    // start, which `:help exclusive` turns into the empty line.
-+    func wordForwardTarget(_ count: Int, bigWord: Bool, in buffer: VimTextBuffer) -> Int? {
-         var pos = buffer.selectedRange().location
-         let isOperator = pendingOperator != nil
-         for i in 0..<count {
--            let prev = pos
--            let next = buffer.wordBoundary(forward: true, from: pos)
-+            let next = bigWord
-+                ? buffer.bigWordBoundary(forward: true, from: pos)
-+                : buffer.wordBoundary(forward: true, from: pos)
-             if isOperator && i == count - 1 {
--                let prevLineRange = buffer.lineRange(forOffset: prev)
--                let nextLineRange = buffer.lineRange(forOffset: min(next, buffer.length))
--                if prevLineRange.location != nextLineRange.location {
--                    let lineEnd = prevLineRange.location + prevLineRange.length
--                    let contentEnd = lineEnd > prevLineRange.locat
-```
-
-**File**: `apple/TablePro/Core/Vim/VimEngine+NormalMode.swift` (modified, +150/-94)
-```diff
-@@ -6,72 +6,81 @@
+@@ -1,6 +1,6 @@
  import Foundation
  
- extension VimEngine {
--    func processNormal(_ char: Character, shift: Bool) -> Bool { // swiftlint:disable:this function_body_length cyclomatic_complexity
-+    func processNormal(_ char: Character, shift: Bool) -> Bool {
-         guard let buffer else { return false }
-+        if char == "\u{1B}" {
-+            cancelPendingCommand()
-+            return true
-+        }
-+        if pendingRegisterSelect {
-+            pendingRegisterSelect = false
-+            // `""` names the unnamed register.
-+            selectedRegister = char == "\"" ? nil : char
-+            return true
-+        }
-+        if !takesCharacterArgument, char.isASCII, let digit = char.wholeNumberValue, countPrefix > 0 || digit > 0 {
-+            if countPrefix <= 99_999 { countPrefix = countPrefix * 10 + digit }
-+            return true
-+        }
-+        let consumed = processNormalCommand(char, shift: shift, in: buffer)
-+        // A finished command drops the count and register typed for it, used or not.
-+        if !hasPendingCommand {
-+            countPrefix = 0
-+            operatorCount = 0
-+            selectedRegister = nil
-+        }
-+        return consumed
-+    }
-+
-+    private var takesCharacterArgument: Bool {
-+        pendingFindChar != nil || pendingReplaceChar || pendingMarkSet || pendingMarkJumpExact != nil || pendingZ
-+            || pendingTextObject || pendingMacroTarget != nil || pendingBracket != nil
-+    }
+-public struct OracleConnectionOptions: Sendable, Equatable {
++public struct OracleConnectionOptions: Sendable {
+     public enum IdentifierMode: String, Sendable, Equatable, Codable, CaseIterable {
+         case service
+         case sid
+@@ -55,8 +55,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+     public var tls: OracleTLSDescription
+     public var networkEncryption: NetworkEncryption
+     public var loginTimeoutSeconds: Double
+-    // Off when the dial is a tunnel's forward: the address a listener redirects to is one only the far side reaches.
+-    public var followsListenerRedirects: Bool
++    public var listenerRedirects: OracleListenerRedirects
  
-+    private func processNormalCommand(_ char: Character, shift: Bool, in buffer: VimTextBuffer) -> Bool { // swiftlint:disable:this function_body_length
-         if let req = pendingFindChar {
-             pendingFindChar = nil
--            if char == "\u{1B}" { return true }
-             return executeFindChar(char, request: req, in: buffer)
-         }
-         if pendingReplaceChar {
-             pendingReplaceChar = false
--            if char == "\u{1B}" { return true }
-             return executeReplaceChar(char, in: buffer)
-         }
-         if pendingMarkSet {
-             pendingMarkSet = false
--            if char == "\u{1B}" { return true }
--            marks[char] = buffer.selectedRange().location
-+            setMark(char, at: buffer.selectedRange().location, in: buffer)
-             return true
-         }
-         if let exact = pendingMarkJumpExact {
-             pendingMarkJumpExact = nil
--            if char == "\u{1B}" { return true }
-             jumpToMark(char, exact: exact, in: buffer)
-             return true
-         }
--        if pendingRegisterSelect {
--            pendingRegisterSelect = false
--            if char == "\u{1B}" { return true }
--            selectedRegister = char
--            return true
--        }
-         if pendingZ {
-             pendingZ = false
-             return true
-         }
-         if pendingTextObject {
-             pendingTextObject = false
--            if char == "\u{1B}" {
--                pendingOperator = nil
--                return true
--            }
-             return executeTextObject(char, around: pendingTextObjectAround, in: buffer)
-         }
-         if let kind = pendingMacroTarget {
-             pendingMacroTarget = nil
--            if char == "\u{1B}" { return true }
-             handleMacroTarget(kind: kind, register: char)
-             return true
-         }
-         if let bracketKind = pendingBracket {
-             pendingBracket = nil
--            if char == "\u{1B}" { return true }
-+            let count = consumeCount()
-             switch (bracketKind, char) {
--            case (.openBracket, "["): sectionBackward(in: buffer); return true
--            case (.closeBracket, "]"): sectionForward(in: buffer); return true
--            default: return true
--            }
--        }
--
--        if char.isNumber {
--            let digit = char.wholeNumberValue ?? 0
--            if countPrefix > 0 || digit > 0 {
--                guard countPrefix <= 99_999 else { return true }
--                countPrefix = countPrefix * 10 + digit
--                return true
-+            case (.openBracket, "["):
-+                applyMotion(to: sectionTarget(forward: false, count: count, in: buffer), kind: .exclusive, jump: true, in: buffer)
-+            case (.closeBracket, "]"):
-+                applyMotion(to: sectionTarget(forward: true, count: count, in: buffer), kind: .exclusive, jump: true, in: buffer)
-+            default:
-+                cancelPendingCommand()
-             }
-+            return true
-         }
- 
-         if pendingG {
-@@ -83,6 +92,13 @@ extension VimEngine {
-             return true
-         }
- 
-+        // A key that is not a motion, a text object or the operator doubled ends the command, as Vim's operators
-+        // accept nothing else.
-+        if let op = pendingOperator, !acceptsAfterOperator(char, op) {
-+            cancelPendingCommand()
-+            return true
-+        }
-+
-         switch char {
-         case "h":
-             let count = consumeCount()
-@@ -101,13 +117,14 @
-```
-
-**File**: `apple/TablePro/Core/Vim/VimEngine+Operators.swift` (modified, +98/-46)
-```diff
-@@ -16,16 +16,73 @@ extension VimEngine {
-         let startPos = buffer.selectedRange().location
-         motion()
-         let endPos = buffer.selectedRange().location
-+        operate(op, from: startPos, to: endPos, kind: inclusive ? .inclusive : .exclusive, in: buffer)
-+    }
- 
--        let rangeStart = min(startPos, endPos)
--        var rangeEnd = max(startPos, endPos)
--        if inclusive && rangeEnd < buffer.length && buffer.character(at: rangeEnd) != 0x0A {
--            rangeEnd = characterEnd(at: rangeEnd, in: buffer)
-+    func operate(_ op: VimOperator, from origin: Int, to target: Int, kind: VimMotionKind, in buffer: VimTextBuffer) {
-+        pendingOperator = nil
-+        let start = min(origin, target)
-+        let end = max(origin, target)
-+        if kind == .linewise {
-+            executeOperatorOnRange(op, range: wholeLines(from: start, through: end, in: buffer), linewise: true, in: buffer)
-+            return
-+        }
-+        var rangeEnd = end
-+        if kind == .inclusive, end < buffer.length, buffer.character(at: end) != 0x0A {
-+            rangeEnd = characterEnd(at: end, in: buffer)
-+        }
-+        let startsInIndent = isInIndent(start, in: buffer)
-+        // `:help exclusive`: an exclusive motion that ends at the start of a later line stops at the end of the line
-+        // before, and takes whole lines when it starts in the indent.
-+        if kind == .exclusive, end > start, buffer.lineRange(forOffset: end).location == end {
-+            if startsInIndent {
-+                executeOperatorOnRange(op, range: wholeLines(from: start, through: end - 1, in: buffer), linewise: true, in: buffer)
-+                return
-+            }
-+            rangeEnd = characterStart(at: end - 1, in: buffer)
-+        }
-+        // `>` and `<` shift the lines the motion covers whatever its kind.
-+        if op == .indent || op == .outdent {
-+            let lines = wholeLines(from: start, through: max(start, rangeEnd - 1), in: buffer)
-+            executeOperatorOnRange(op, range: lines, linewise: true, in: buffer)
-+            return
-         }
--        let range = NSRange(location: rangeStart, length: rangeEnd - rangeStart)
-+        // A delete over several lines from the indent to the end of a line takes the lines, as Vim's `d` does.
-+        if op == .delete, startsInIndent, rangeEnd > start,
-+           buffer.lineRange(forOffset: start).location != buffer.lineRange(forOffset: rangeEnd - 1).location,
-+           isBlankToLineEnd(from: rangeEnd, in: buffer) {
-+            executeOperatorOnRange(op, range: wholeLines(from: start, through: rangeEnd - 1, in: buffer), linewise: true, in: buffer)
-+            return
-+        }
-+        executeOperatorOnRange(op, range: NSRange(location: start, length: rangeEnd - start), linewise: false, in: buffer)
-+    }
- 
--        executeOperatorOnRange(op, range: range, linewise: false, in: buffer)
--        pendingOperator = nil
-+    func wholeLines(from start: Int, through end: Int, in buffer: VimTextBuffer) -> NSRange {
-+        let first = buffer.lineRange(forOffset: start).location
-+        let last = NSMaxRange(buffer.lineRange(forOffset: max(start, end)))
-+        return NSRange(location: first, length: last - first)
-+    }
-+
-+    // Only blanks come before `offset` on its line.
-+    func isInIndent(_ offset: Int, in buffer: VimTextBuffer) -> Bool {
-+        var scan = buffer.lineRange(forOffset: offset).location
-+        while scan < offset {
-+            let ch = buffer.character(at: scan)
-+            guard ch == 0x20 || ch == 0x09 else { return false }
-+            scan += 1
-+        }
-+        return true
-+    }
-+
-+    func isBlankToLineEnd(from offset: Int, in buffer: VimTextBuffer) -> Bool {
-+        let lineEnd = contentEnd(ofLineAt: offset, in: buffer)
-+        var scan = offset
-+        while scan < lineEnd {
-+            let ch = buffer.character(at: scan)
-+            guard ch == 0x20 || ch == 0x09 || ch == 0x0D else { return false }
-+            scan += 1
-+        }
-+        return true
+     public init(
+         host: String,
+@@ -71,7 +70,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+         tls: OracleTLSDescription = OracleTLSDescription(),
+         networkEncryption: NetworkEncryption = .accepted,
+         loginTimeoutSeconds: Double = OracleConnectionOptions.defaultLoginTimeoutSeconds,
+-        followsListenerRedirects: Bool = true
++        listenerRedirects: OracleListenerRedirects = .dialTarget
+     ) {
+         self.host = host
+         self.port = port
+@@ -85,7 +84,7 @@ public struct OracleConnectionOptions: Sendable, Equatable {
+         self.tls = tls
+         self.networkEncryption = networkEncryption
+         self.loginTimeoutSeconds = loginTimeoutSeconds
+-        self.followsListenerRedirects = followsListenerRedirects
++        self.listenerRedirects = listenerRedirects
      }
  
-     func executeOperatorOnRange(_ op: VimOperator, range proposed: NSRange, linewise: Bool, in buffer: VimTextBuffer) {
-@@ -39,17 +96,20 @@ extension VimEngine {
-             let text = buffer.string(in: range)
-             writeToActiveRegister(text: text, linewise: linewise, asDelete: true)
-             buffer.replaceCharacters(in: range, with: "")
--            adjustMarksForEdit(in: range, replacementLength: 0)
--            buffer.setSelectedRange(NSRange(location: clampToContentPosition(range.location, in: buffer), length: 0))
-+            let landing = linewise ? firstNonBlankOffset(from: range.location, in: buffer) : range.location
-+            buffer.setSelectedRange(NSRange(location: clampToContentPosition(landing, in: buffer), length: 0))
-         case .yank:
-             let text = buffer.string(in: range)
-             writeToActiveRegister(text: text, linewise: linewise, asDelete: false)
-             buffer.setSelectedRange(NSRange(
+     public var identifier: String {
 ```
 
-**File**: `apple/TablePro/Core/Vim/VimEngine+RegistersMarks.swift` (modified, +274/-33)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreConnection.swift` (modified, +9/-1)
 ```diff
-@@ -13,9 +13,12 @@ struct VimDocumentMarks {
-     var lastVisualLinewise = false
-     var lastJumpOrigin: Int?
-     var lastInsertOffset: Int?
-+    var markColumns: [Character: Int] = [:]
-+    var editJournal: [VimEditRecord] = []
- 
-     var isEmpty: Bool {
-         marks.isEmpty && lastVisualStart == nil && lastVisualEnd == nil && lastJumpOrigin == nil && lastInsertOffset == nil
-+            && editJournal.isEmpty
-     }
- }
- 
-@@ -27,12 +30,17 @@ extension VimEngine {
-             lastVisualEnd: lastVisualEnd,
-             lastVisualLinewise: lastVisualLinewise,
-             lastJumpOrigin: lastJumpOrigin,
--            lastInsertOffset: lastInsertOffset
-+            lastInsertOffset: lastInsertOffset,
-+            markColumns: markColumns,
-+            editJournal: editJournal
+@@ -157,7 +157,15 @@ public final class OracleCoreConnection: @unchecked Sendable {
          )
-     }
- 
-     func restoreDocumentMarks(_ saved: VimDocumentMarks) {
-         marks = saved.marks
-+        markColumns = saved.markColumns
-+        editJournal = saved.editJournal
-+        editJournalTextLength = saved.editJournal.reduce(0) { $0 + $1.textLength }
-         lastVisualStart = saved.lastVisualStart
-         lastVisualEnd = saved.lastVisualEnd
-         lastVisualLinewise = saved.lastVisualLinewise
-@@ -81,39 +89,32 @@ extension VimEngine {
-         return register
-     }
- 
-+    // `'` goes to the first non-blank of the mark's line and takes whole lines after an operator; `` ` `` goes to
-+    // the mark itself. An unset mark ends the command.
-     func jumpToMark(_ name: Character, exact: Bool, in buffer: VimTextBuffer) {
--        if name == "'" || name == "`" {
--            if let origin = lastJumpOrigin {
--                let originPos = buffer.selectedRange().location
--                let clamped = min(max(0, origin), buffer.length)
--                buffer.setSelectedRange(NSRange(location: clamped, length: 0))
--                lastJumpOrigin = originPos
--            }
--            return
-+        let offset: Int?
-+        switch name {
-+        case "'", "`": offset = lastJumpOrigin
-+        case "<": offset = lastVisualStart
-+        case ">": offset = lastVisualEnd
-+        default: offset = marks[name]
-         }
--        if name == "<", let start = lastVisualStart {
--            let originPos = buffer.selectedRange().location
--            buffer.setSelectedRange(NSRange(location: min(max(0, start), buffer.length), length: 0))
--            lastJumpOrigin = originPos
-+        guard let offset else {
-+            applyMotion(to: nil, kind: .exclusive, in: buffer)
-             return
-         }
--        if name == ">", let end = lastVisualEnd {
--            let originPos = buffer.selectedRange().location
--            buffer.setSelectedRange(NSRange(location: min(max(0, end), buffer.length), length: 0))
--            lastJumpOrigin = originPos
--            return
-+        var clamped = min(max(0, offset), buffer.length)
-+        if let column = markColumns[name] {
-+            let lineStart = buffer.lineRange(forOffset: clamped).location
-+            let lastCharacter = max(lineStart, contentEnd(ofLineAt: clamped, in: buffer) - 1)
-+            clamped = min(lineStart + column, lastCharacter)
-         }
--        guard let offset = marks[name] else { return }
--        let originPos = buffer.selectedRange().location
--        let clamped = min(max(0, offset), buffer.length)
-         if exact {
--            buffer.setSelectedRange(NSRange(location: clamped, length: 0))
-+            applyMotion(to: clamped, kind: .exclusive, jump: true, in: buffer)
-         } else {
-             let lineStart = buffer.lineRange(forOffset: clamped).location
--            let target = firstNonBlankOffset(from: lineStart, in: buffer)
--            buffer.setSelectedRange(NSRange(location: target, length: 0))
-+            applyMotion(to: firstNonBlankOffset(from: lineStart, in: buffer), kind: .linewise, jump: true, in: buffer)
-         }
--        lastJumpOrigin = originPos
-     }
- 
-     func recordVisualSelection(linewise: Bool, in buffer: VimTextBuffer) {
-@@ -144,15 +145,255 @@ extension VimEngine {
-         }
-     }
- 
--    func adjustMarksForEdit(in editRange: NSRange, replacementLength: Int) {
--        let delta = replacementLength - editRange.length
--        guard delta != 0 else { return }
--        for (key, offset) in marks {
--            if offset >= editRange.location + editRange.length {
--                marks[key] = offset + delta
--            } else if offset >= editRange.location {
--                marks[key] = editRange.location
-+    func setMark(_ name: Character, at offset: Int, in buffer: VimTextBuffer) {
-+        marks[name] = offset
-+        markColumns[name] = offset - buffer.lineRange(forOffset: offset).location
-+    }
-+
-+    var positionSnapshot: VimPositionSnapshot {
-+        VimPositionSnapshot(
-+            marks: marks,
-+            markColumns: markColumns,
-+            lastJumpOrigin: lastJumpOrigin,
-+            lastInsertOffset: lastInsertOffset,
-+            lastVisualStart: lastVisualStart,
-+            lastV
+         configuration.mode = authenticationMode(for: options.role)
+         configuration.nativeNetworkEncryption = encryptionLevel(for: options.networkEncryption)
+-        configuration.followsListenerRedirects = options.followsListenerRedirects
++        switch options.listenerRedirects {
++        case .dialTarget:
++            configuration.followsListenerRedirects = true
++        case .forwardThroughTunnel(let open):
++            configuration.followsListenerRedirects = true
++            configuration.redirectDialAddress = OracleRedirectForward.dialAddress(open, tls: options.tls)
++        case .notFollowed:
++            configuration.followsListenerRedirects = false
++        }
+         // The driver owns the channel, so it is the only thing that can end a login the
+         // server has stopped answering, and it names the handshake phase when it does.
+         // The wrapper in connect() stays a grace period behind it as a backstop for a driver
 ```
 
-**File**: `apple/TablePro/Core/Vim/VimEngine+Search.swift` (modified, +41/-28)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleCoreError.swift` (modified, +16/-0)
 ```diff
-@@ -6,43 +6,62 @@
- import Foundation
+@@ -20,6 +20,8 @@ public enum OracleRedirectFailure: Sendable, Equatable {
+     case tooManyRedirects
+     case unreachable(detail: String?)
+     case refused(detail: String)
++    case forwardFailed(detail: String)
++    case needsHostName
+ }
  
- extension VimEngine {
--    func runSearch(pattern: String, forward: Bool) {
--        guard !pattern.isEmpty, let buffer else { return }
--        lastSearchPattern = pattern
--        lastSearchForward = forward
-+    func runSearch(pattern: String, forward: Bool, count: Int = 1) {
-+        guard let buffer else { return }
-         let origin = buffer.selectedRange().location
--        if let target = findPattern(pattern, from: origin, forward: forward, wholeWord: false, in: buffer) {
-+        if let target = searchTarget(pattern: pattern, forward: forward, count: count, in: buffer) {
-             buffer.setSelectedRange(NSRange(location: target, length: 0))
-             lastJumpOrigin = origin
-         }
-     }
- 
--    func searchNext(in buffer: VimTextBuffer, reverseDirection: Bool) {
--        guard let pattern = lastSearchPattern else { return }
-+    // Remembers the pattern for `n` and `N`, as a search does even when nothing matches.
-+    func searchTarget(pattern: String, forward: Bool, count: Int = 1, in buffer: VimTextBuffer) -> Int? {
-+        guard !pattern.isEmpty else { return nil }
-+        lastSearchPattern = pattern
-+        lastSearchForward = forward
-+        var position = buffer.selectedRange().location
-+        for _ in 0..<max(1, count) {
-+            guard let next = findPattern(pattern, from: position, forward: forward, wholeWord: false, in: buffer) else {
-+                return nil
-+            }
-+            position = next
-+        }
-+        return position
-+    }
-+
-+    func searchNextTarget(count: Int, reverseDirection: Bool, in buffer: VimTextBuffer) -> Int? {
-+        guard let pattern = lastSearchPattern else { return nil }
-         let forward = reverseDirection ? !lastSearchForward : lastSearchForward
--        let origin = buffer.selectedRange().location
--        if let target = findPattern(pattern, from: origin, forward: forward, wholeWord: false, in: buffer) {
--            buffer.setSelectedRange(NSRange(location: target, length: 0))
--            lastJumpOrigin = origin
-+        var position = buffer.selectedRange().location
-+        for _ in 0..<max(1, count) {
-+            guard let next = findPattern(pattern, from: position, forward: forward, wholeWord: false, in: buffer) else {
-+                return nil
-+            }
-+            position = next
-         }
-+        return position
-     }
- 
--    func searchWordUnderCursor(forward: Bool, in buffer: VimTextBuffer) {
-+    func searchWordUnderCursorTarget(forward: Bool, count: Int, in buffer: VimTextBuffer) -> Int? {
-         let pos = buffer.selectedRange().location
--        guard pos < buffer.length else { return }
-+        guard pos < buffer.length else { return nil }
-         var start = pos
--        while start > 0 && isWordChar(buffer.character(at: start - 1)) { start -= 1 }
-+        while start > 0 && isWordCharacter(at: start - 1, in: buffer) { start -= 1 }
-         var end = pos
--        while end < buffer.length && isWordChar(buffer.character(at: end)) { end += 1 }
--        guard end > start else { return }
-+        while end < buffer.length && isWordCharacter(at: end, in: buffer) { end += 1 }
-+        guard end > start else { return nil }
-         let word = buffer.string(in: NSRange(location: start, length: end - start))
-         lastSearchPattern = word
-         lastSearchForward = forward
--        let origin = pos
--        if let target = findPattern(word, from: origin, forward: forward, wholeWord: true, in: buffer) {
--            buffer.setSelectedRange(NSRange(location: target, length: 0))
--            lastJumpOrigin = origin
-+        var position = pos
-+        for _ in 0..<max(1, count) {
-+            guard let next = findPattern(word, from: position, forward: forward, wholeWord: true, in: buffer) else {
-+                return nil
-+            }
-+            position = next
-         }
-+        return position
-     }
- 
-     func findPattern(
-@@ -62,9 +81,9 @@ extension VimEngine {
-             let candidate = nsBuffer.substring(with: NSRange(location: idx, length: needle.length))
-             guard candidate == pattern else { return false }
-             if !wholeWord { return true }
--            let beforeOk = idx == 0 || !self.isWordChar(nsBuffer.character(at: idx - 1))
-+            let beforeOk = idx == 0 || VimWordScanner.characterClass(at: idx - 1, in: nsBuffer) != .word
-             let afterIdx = idx + needle.length
--            let afterOk = afterIdx >= total || !self.isWordChar(nsBuffer.character(at: afterIdx))
-+            let afterOk = afterIdx >= total || VimWordScanner.characterClass(at: afterIdx, in: nsBuffer) != .word
-             return beforeOk && afterOk
-         }
- 
-@@ -95,10 +114,4 @@ extension VimEngine {
-         }
-         return nil
-     }
--
--    func isWordChar(_ ch: unichar) -> Bool {
--        if ch == 0x5F { return true }
--        guard let scalar = UnicodeScalar(ch) else { return false }
--        return CharacterSet.alphanumerics.contains(sc
+ public enum OracleCoreError: LocalizedError, Sendable, Equatable {
+@@ -149,6 +151,20 @@ public enum OracleCoreError: LocalizedError, Sendable, Equatable {
+                 target,
+                 detail
+             )
++        case .needsHostName:
++            return String(
++                format: String(localized: """
++                    The Oracle listener redirected the connection to %@, an IP address. Through a tunnel, Verify \
++                    Identity checks the certificate against a host name. Set SSL Mode to Verify CA for this connection.
++                    """),
++                target
++            )
++        case .forwardFailed(let detail):
++            return String(
++                format: String(localized: "The Oracle listener redirected the connection to %1$@, and the tunnel could not open a forward to it. %2$@"),
++                target,
++                detail
++            )
+         case .unreachable(let detail):
+             guard let detail else {
+                 return String(
 ```
 
-**File**: `apple/TablePro/Core/Vim/VimEngine+TextObjects.swift` (modified, +37/-34)
+**File**: `apple/Packages/TableProOracle/Sources/TableProOracleCore/OracleListenerRedirects.swift` (added, +49/-0)
 ```diff
-@@ -12,12 +12,18 @@ extension VimEngine {
-             pendingOperator = nil
-             return true
-         }
-+        // A paragraph is whole lines, every other object characters, and Visual mode takes the object's kind.
-+        let linewise = key == "p"
-         if mode.isVisual {
--            buffer.setSelectedRange(range)
-+            // The object's start becomes Visual's anchor and its end the cursor, so the next motion extends it.
-+            guard range.length > 0 else { return true }
-+            if linewise != mode.isVisualLinewise { setMode(.visual(linewise: linewise)) }
-+            visualAnchor = range.location
-+            updateVisualSelection(cursorPos: NSMaxRange(range) - 1, linewise: linewise, in: buffer)
-             return true
-         }
-         if let op = pendingOperator {
--            executeOperatorOnRange(op, range: range, linewise: false, in: buffer)
-+            executeOperatorOnRange(op, range: range, linewise: linewise, in: buffer)
-             pendingOperator = nil
-         }
-         return true
-@@ -41,20 +47,22 @@ extension VimEngine {
- 
-     func wordObject(at cursor: Int, bigWord: Bool, around: Bool, in buffer: VimTextBuffer) -> NSRange? {
-         guard buffer.length > 0 else { return nil }
--        let pos = min(max(0, cursor), buffer.length - 1)
--        let classifier: (unichar) -> Int = { ch in
--            if ch == 0x20 || ch == 0x09 || ch == 0x0A || ch == 0x0D { return 0 }
--            if bigWord { return 1 }
--            if ch == 0x5F { return 1 }
--            if let scalar = UnicodeScalar(ch), CharacterSet.alphanumerics.contains(scalar) { return 1 }
--            return 2
-+        let pos = characterStart(at: min(max(0, cursor), buffer.length - 1), in: buffer)
-+        let classOf: (Int) -> VimWordScanner.CharacterClass = { offset in
-+            let cls = self.wordClass(at: offset, in: buffer)
-+            return bigWord && cls != .whitespace ? .word : cls
-         }
--        let startClass = classifier(buffer.character(at: pos))
-+        let startClass = classOf(pos)
-         var start = pos
--        while start > 0 && classifier(buffer.character(at: start - 1)) == startClass { start -= 1 }
--        var end = pos
--        while end < buffer.length - 1 && classifier(buffer.character(at: end + 1)) == startClass { end += 1 }
--        var rangeEnd = end + 1
-+        while start > 0 {
-+            let previous = characterStart(at: start - 1, in: buffer)
-+            guard classOf(previous) == startClass else { break }
-+            start = previous
+@@ -0,0 +1,49 @@
++import Foundation
++
++public enum OracleListenerRedirects: Sendable {
++    case dialTarget
++    // The dial is a tunnel's forward, and the target is an address only the tunnel's far side reaches.
++    case forwardThroughTunnel(@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))
++    // The tunnel carries one address only.
++    case notFollowed
++}
++
++public extension OracleListenerRedirects {
++    // A tunnel that opens more forwards follows a redirect through one; any other tunnel names the target instead.
++    static func forDial(
++        throughTunnel: Bool,
++        openForward: (@Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int))?
++    ) -> OracleListenerRedirects {
++        if let openForward {
++            return .forwardThroughTunnel(openForward)
 +        }
-+        var rangeEnd = characterEnd(at: pos, in: buffer)
-+        while rangeEnd < buffer.length && classOf(rangeEnd) == startClass {
-+            rangeEnd = characterEnd(at: rangeEnd, in: buffer)
++        return throughTunnel ? .notFollowed : .dialTarget
++    }
++}
++
++// Why a hop through the tunnel never dialed, kept apart from a hop that failed after it dialed.
++public enum OracleRedirectForwardFailure: Error, Sendable, Equatable {
++    case targetIsAnAddress
++    case tunnel(detail: String)
++}
++
++enum OracleRedirectForward {
++    static func dialAddress(
++        _ open: @escaping @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int),
++        tls: OracleTLSDescription
++    ) -> @Sendable (_ host: String, _ port: Int) async throws -> (host: String, port: Int) {
++        { host, port in
++            // NIOSSL matches an address only against the peer it dialed, which is the forward on this device.
++            if tls.mode == .verifyIdentity, OracleTLSMapper.isIPAddress(host) {
++                throw OracleRedirectForwardFailure.targetIsAnAddress
++            }
++            do {
++                return try await open(host, port)
++            } catch let cancellation as CancellationError {
++                throw cancellation
++            } catch {
++                throw OracleRedirectForwardFailure.tunnel(detail: error.localizedDescription)
++            }
 +        }
-         if around {
-             var trail = rangeEnd
-             while trail < buffer.length {
-@@ -219,32 +227,27 @@ extension VimEngine {
-         return NSRange(location: oe + 1, length: closeStart - oe - 1)
-     }
- 
-+    // Whole lines: the run of paragraph or blank lines at the cursor. `ap` adds the blank lines after a paragraph,
-+    // or the paragraph after blank lines, and with nothing after it the blank lines before.
-     func paragraphObject(at cursor: Int, around: Bool, in buffer: VimTextBuffer) -> NSRange? {
--        let (currentLine, _) = buffer.lineAndColumn(forOffset: cursor)
-+        let lineCount = buffer.lineCount
-+        let currentLine = buffer.lineAndColumn(forOffset: cursor).line
-+        let blank = lineIsWhite(currentLine, in: buffer)
-         var startLine = currentLine
--        while startLine > 0 && !lineIsBlank(startLine - 1, in: buffer) {
--            startLine -= 1
--        }
-+        while startLine > 0 && lineIsWhite(startLine - 1, in: buffer) == blank { startLine -= 1 }
-         var endLine = currentLine
--        while endLine < buffer.lineCount - 1 && !lineIsBlank(endLine + 1, in: buffer) {
--            endLine += 1
--        }
--        let start = buffer.offset(forLine: startLine, column: 0)
--        let lastContentLineRange = buffer.lineRange(forOffset: buffer.offset(forLine: endLine, column: 0))
--        var end = lastContentLineRange.location + lastContentLineRange.length
--        if !around && end > start {
--            end -= 1
--        }
-+        while endLine < lineCount - 1 && lineIsWhite(endLine + 1, in: buffer) == blank { endLine += 1 }
-         if around {
--            var trailing = endLine
--            while trailing < buffer.lineCount - 1 && lineIsBlank(trailing + 1, in: buffer) {
--                trailing += 1
--            }
--            if trailing > endLine {
--                let trailingRange = buffer.lineRange(forOffset: buffer.offset(forLine: trailing, column: 0))
--                end = trailingRange.location + trailingRange.length
-+            var next = endLine
-+            while next < lineCount - 1 && lineIsWhite(next + 1, in: buffer) != blank { next += 1 }
-+            if next > endLine {
-+                endLine = next
-+            } else i
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4358** (2026-11-19): docs(roadmap): tick the items #4326 shipped (@datlechin)
-- **PR #4357** (2026-11-19): perf(schema): open a table from the shared column catalog (@datlechin)
-- **PR #4356** (2026-11-19): perf(import): send a SQL import's writes to PostgreSQL in pipelined batches (@datlechin)
-- **PR #4355** (2026-11-19): perf(export): read a PostgreSQL dump's index, comment, sequence and enum DDL once per schema (@datlechin)
-- **PR #4354** (2026-11-19): fix(duckdb): run DuckDB's tasks on 8 MiB threads so a deep ATTACH cannot overflow (@datlechin)
-- **PR #4353** (2026-11-19): ci(deps): bump taiki-e/install-action from 2.90.1 to 2.90.3 in the actions group across 1 directory (@dependabot[bot])
+- **PR #4789** (2026-11-30): chore(release): move release/0.89 to main 87a3ec417d for v0.89.0-beta.4 (@datlechin)
+- **PR #4788** (2026-11-30): test(plugins): an in-app statement's context carries the user-statement mark #4778 added (@datlechin)
+- **PR #4787** (2026-11-30): chore(release): move release/0.89 to main 76fe312f8d for v0.89.0-beta.4 (@datlechin)
+- **PR #4786** (2026-11-30): docs(release): the 4784 fragment fits 120 characters (@datlechin)
+- **PR #4785** (2026-11-30): fix(oracle): follow a listener redirect through the connection's SSH tunnel or SOCKS proxy (@datlechin)
+- **PR #4784** (2026-11-30): fix(drivers): a Stop that reaches MySQL or PostgreSQL late never skips or cancels the host's COMMIT or ROLLBACK (@datlechin)
 
 ---
 
@@ -3462,33 +2932,21 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. duckdb): run DuckDB's tasks on 8 MiB threads so a deep ATTACH cannot overflow
+## X. sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows 
 
 **RULE**:
-When implementing operations in `apple/Plugins/DuckDBDriverPlugin/DuckDBConnection.swift`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apple/changelog.d/4765.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in TableProApp/TablePro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `68da8db7`: duckdb): run DuckDB's tasks on 8 MiB threads so a deep ATTACH cannot overflow. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cb1566b`: sync): a dismissed step-up notice for a lost reset stays dismissed, and Windows says to sign out when its lock refuses a reset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/Plugins/DuckDBDriverPlugin/DuckDBConnection.swift`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `apple/changelog.d/4765.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-    private var taskThreads: DuckDBTaskThreads?
-        for option in DuckDBTaskThreads.sessionOptions
-            where duckdb_set_config(config, option.name, option.value) == DuckDBError {
-            throw DuckDBPluginError.connectionFailed(
-                String(localized: "This build of DuckDB does not accept running its tasks on threads TablePro starts")
-            )
-        }
-        taskThreads = DuckDBTaskThreads(database: openedDB)
-        taskThreads?.close()
-        taskThreads = nil
-        if !DuckDBTaskThreads.keepsCount(statementType) {
-            taskThreads?.followCount()
-        }
+The ask to confirm it's you for a key reset a server restore lost came back on every sync after you dismissed it.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3498,7 +2956,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `68da8db7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cb1566b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

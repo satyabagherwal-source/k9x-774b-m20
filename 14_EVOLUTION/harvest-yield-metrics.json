@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T02:40:12.857Z",
-  "total_cycles_completed": 14090,
-  "total_learnings_persisted": 14090,
-  "total_rules_promoted": 12449,
+  "last_updated": "2026-12-01T02:53:44.227Z",
+  "total_cycles_completed": 14092,
+  "total_learnings_persisted": 14092,
+  "total_rules_promoted": 12451,
   "history": [
-    {
-      "timestamp": "2026-11-30T15:18:45.562Z",
-      "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
-      "learningId": "learn-huggingface-venastine-research-xing4-0-29b-a4b-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T15:18:56.957Z",
-      "repository": "goss-org/goss",
-      "learningId": "learn-github-goss-org-goss",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T15:18:58.835Z",
       "repository": "tailscale/tailscale",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T02:40:12.857Z",
       "repository": "MelnixDev/seo-crawl-audit",
       "learningId": "learn-github-melnixdev-seo-crawl-audit",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:53:37.634Z",
+      "repository": "rtk-ai/rtk",
+      "learningId": "learn-github-rtk-ai-rtk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:53:44.227Z",
+      "repository": "TableProApp/TablePro",
+      "learningId": "learn-github-tableproapp-tablepro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
