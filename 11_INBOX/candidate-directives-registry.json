@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:23:52.005Z",
+  "last_updated": "2026-12-01T10:32:51.865Z",
   "directives": [
     {
       "id": "CD-001",
@@ -88900,6 +88900,55 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-BBE274-calls-set-timeout-for-all-failed-to-crea.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-64Q7",
+      "directive_title": "Empirical Invariant Guard in FruittieScreen.kt",
+      "source_repo": "android-kotlin-multiplatform-samples-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-64Q7-empirical-invariant-guard-in-fruittiescreen-kt.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-65G7",
+      "directive_title": "ProxyConfigurationLoaderTest",
+      "source_repo": "apache-shardingsphere-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-65G7-proxyconfigurationloadertest.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-80A31C",
+      "directive_title": "Empirical Invariant Guard in FruittieScreen.kt",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "android-kotlin-multiplatform-samples",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-80A31C-empirical-invariant-guard-in-fruittiescr.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-787D8C",
+      "directive_title": "ProxyConfigurationLoaderTest",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "apache-shardingsphere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-787D8C-proxyconfigurationloadertest.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-D5F96B",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-D5F96B-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-01"
     }
   ]

@@ -14934,3 +14934,5 @@
 | `CYCLE-20261201-EWL7` | `2026-12-01T09:43:40.411Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11545` | Yes (`efefd346...`) |
 | `CYCLE-20261201-BCMU` | `2026-12-01T10:08:54.198Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11546` | Yes (`16d8b7af...`) |
 | `CYCLE-20261201-BLUT` | `2026-12-01T10:09:06.149Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11547` | Yes (`c5ddb5f1...`) |
+| `CYCLE-20261201-5VT0` | `2026-12-01T10:32:38.724Z` | `android/kotlin-multiplatform-samples` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11548` | Yes (`568919d0...`) |
+| `CYCLE-20261201-61HT` | `2026-12-01T10:32:46.097Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11549` | Yes (`dd199135...`) |

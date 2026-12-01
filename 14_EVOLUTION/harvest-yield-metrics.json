@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:09:06.161Z",
-  "total_cycles_completed": 14156,
-  "total_learnings_persisted": 14156,
-  "total_rules_promoted": 12509,
+  "last_updated": "2026-12-01T10:32:46.116Z",
+  "total_cycles_completed": 14158,
+  "total_learnings_persisted": 14158,
+  "total_rules_promoted": 12511,
   "history": [
-    {
-      "timestamp": "2026-11-30T19:06:05.416Z",
-      "repository": "dragonflydb/dragonfly",
-      "learningId": "learn-github-dragonflydb-dragonfly",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:15:27.192Z",
-      "repository": "jialinyyzz/humanizer",
-      "learningId": "learn-huggingface-jialinyyzz-humanizer",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T19:15:43.327Z",
       "repository": "duckdb/duckdb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T10:09:06.161Z",
       "repository": "etcd-io/etcd",
       "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:32:38.733Z",
+      "repository": "android/kotlin-multiplatform-samples",
+      "learningId": "learn-github-android-kotlin-multiplatform-samples",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:32:46.116Z",
+      "repository": "apache/shardingsphere",
+      "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

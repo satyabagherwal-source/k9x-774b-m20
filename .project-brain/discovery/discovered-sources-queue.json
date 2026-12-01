@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T10:09:10.487Z",
+  "updated_at": "2026-12-01T10:32:50.003Z",
   "stats": {
-    "total_discovered": 12229,
-    "approved_pending_harvest": 11604,
+    "total_discovered": 12232,
+    "approved_pending_harvest": 11607,
     "harvested_count": 0,
     "rejected_count": 625,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11635,
+      "COMMUNITY_AND_EXPERT": 11638,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -264692,6 +264692,72 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
         "fileName": "gitoxidelabs-gitoxide-learnings.md"
+      }
+    },
+    "SRC-2048096B3220": {
+      "id": "SRC-2048096B3220",
+      "url": "https://github.com/android/kotlin-multiplatform-samples",
+      "title": "https://github.com/android/kotlin-multiplatform-samples",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:32:49.748Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md",
+        "fileName": "android-kotlin-multiplatform-samples-learnings.md"
+      }
+    },
+    "SRC-FC2F856669A3": {
+      "id": "SRC-FC2F856669A3",
+      "url": "https://github.com/android/kotlin-multiplatform-samples/pull/114/checks?check_run_id=64031265033",
+      "title": "https://github.com/android/kotlin-multiplatform-samples/pull/114/checks?check_run_id=64031265033",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:32:49.912Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md",
+        "fileName": "android-kotlin-multiplatform-samples-learnings.md"
+      }
+    },
+    "SRC-66D90801A077": {
+      "id": "SRC-66D90801A077",
+      "url": "https://codeassist.google/code-review/login",
+      "title": "https://codeassist.google/code-review/login",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:32:50.003Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md",
+        "fileName": "android-kotlin-multiplatform-samples-learnings.md"
       }
     }
   }

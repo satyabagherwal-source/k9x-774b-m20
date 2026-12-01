@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T10:09:06.165Z",
+  "last_updated": "2026-12-01T10:32:46.120Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -7431,14 +7431,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-shardingsphere",
-      "content_hash": "4e36d0e7f6d6105b197cc6d0f661a1bb9b7648bd5954623afff1ca9cf978c82c",
-      "verified_at": "2026-11-30T14:59:18.700Z",
+      "content_hash": "dd19913501da97fd0619947575579d14aa7389b33342ffe45709c5d8e4d6895d",
+      "verified_at": "2026-12-01T10:32:46.120Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T14:59:18.700Z"
+      "last_updated": "2026-12-01T10:32:46.120Z"
     },
     "sharkdp/pastel": {
       "repository": "sharkdp/pastel",
@@ -12951,14 +12951,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-android-kotlin-multiplatform-samples",
-      "content_hash": "3a76ec1c141829bb1e2a9c7327a7b25b988779abe0bc22cffe15fd2cc2d52908",
-      "verified_at": "2026-10-19T18:29:48.952Z",
+      "content_hash": "568919d091b22f88ada5502c91c3835319e4726ec8b5c207199ecd1c5f5253c1",
+      "verified_at": "2026-12-01T10:32:38.735Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-10-19T18:29:48.952Z"
+      "last_updated": "2026-12-01T10:32:38.735Z"
     },
     "adobe/structured-data-validator": {
       "repository": "adobe/structured-data-validator",

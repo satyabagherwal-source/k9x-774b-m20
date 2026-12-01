@@ -14967,3 +14967,5 @@ Every entry in this ledger must capture:
 | `learn-github-sfu-db-connector-x` | `https://github.com/sfu-db/connector-x` | `df5ccf38` | Multi-dimensional audit evidence | 2026-12-01T09:43:40.416Z |
 | `learn-github-gitoxidelabs-gitoxide` | `https://github.com/GitoxideLabs/gitoxide` | `3c55237a` | Multi-dimensional audit evidence | 2026-12-01T10:08:54.203Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `e956bf39` | Multi-dimensional audit evidence | 2026-12-01T10:09:06.154Z |
+| `learn-github-android-kotlin-multiplatform-samples` | `https://github.com/android/kotlin-multiplatform-samples` | `6c1890ea` | Multi-dimensional audit evidence | 2026-12-01T10:32:38.728Z |
+| `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `47cd8f0e` | Multi-dimensional audit evidence | 2026-12-01T10:32:46.107Z |

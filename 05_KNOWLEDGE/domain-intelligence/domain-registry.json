@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T10:23:52.220Z",
-  "total_records": 3072,
+  "last_updated": "2026-12-01T10:32:52.979Z",
+  "total_records": 3074,
   "domains": {
     "A": {
       "total": 29,
@@ -2629,7 +2629,7 @@
       ]
     },
     "I": {
-      "total": 179,
+      "total": 181,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2809,7 +2809,9 @@
         "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
         "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
         "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in",
-        "DOM-I-8F2FE99E"
+        "DOM-I-8F2FE99E",
+        "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-core-invar",
+        "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-learnings-"
       ]
     },
     "J": {
@@ -18722,8 +18724,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "4c3e4e58e8e17ec90673f4325202e27ff503499cfa7c4ac98a47b69a8c87d95f",
-      "created_at": "2026-12-01T08:32:10.877Z"
+      "content_hash": "c5ba08789e0352c6f72ea685b84dfbc98030a8089c52a1233e0a3d49821aea65",
+      "created_at": "2026-12-01T10:32:52.979Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -23835,8 +23837,8 @@
       "title": "Research & Knowledge Intelligence: apache/shardingsphere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-research-knowledge-intelligence-apache-shardingsphere-core.md",
       "repository": "apache/shardingsphere",
-      "content_hash": "db4f3171a3ef1dbaf192d193b7316be96646616a4742dc8dda41d136f7eb9d28",
-      "created_at": "2026-11-30T14:59:19.138Z"
+      "content_hash": "87bbc6986bdc7ae31a84843ac413016ff6d4a4d2b0c7e38a6ee4cdfe3cb3171e",
+      "created_at": "2026-12-01T10:32:46.557Z"
     },
     "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-metrolistgroup-metrolist-learnings-core-invariants",
@@ -23862,8 +23864,8 @@
       "title": "Research & Knowledge Intelligence: apache-shardingsphere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-apache-shardingsphere-learnings-research-knowledge-intelligence-apache-shardings.md",
       "repository": "apache-shardingsphere-learnings",
-      "content_hash": "d80f6d59be4898bc3928350e3bdc37eb4c6a7ebb2f10dbb55444919b41493297",
-      "created_at": "2026-11-30T14:59:26.745Z"
+      "content_hash": "10404717677c51723184e996f3105866b2abd57dbbec7bbc90fd313c4d73c9ca",
+      "created_at": "2026-12-01T10:32:51.489Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liconstudio-minimax-h3-vbvr-core-invariants",
@@ -52621,6 +52623,24 @@
       "confidence": 1,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T08:32:07.363Z"
+    },
+    "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-core-invar": {
+      "record_id": "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-core-invar",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: android/kotlin-multiplatform-samples Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-android-kotlin-multiplatform-samples-content-information-intelligence-android-ko.md",
+      "repository": "android/kotlin-multiplatform-samples",
+      "content_hash": "bdffb38286eaef913bcfb1e55a338459d87202766feaf8c08960a2350ab1907d",
+      "created_at": "2026-12-01T10:32:39.202Z"
+    },
+    "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-learnings-": {
+      "record_id": "domain_intelligence-content-information-intelligence-android-kotlin-multiplatform-samples-learnings-",
+      "domain_letter": "I",
+      "title": "Content & Information Intelligence: android-kotlin-multiplatform-samples-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-android-kotlin-multiplatform-samples-learnings-content-information-intelligence-.md",
+      "repository": "android-kotlin-multiplatform-samples-learnings",
+      "content_hash": "20eafe732e3cd50914af2f050acf8b21f9c60ef45b6a8f1218410af0c32ad6cc",
+      "created_at": "2026-12-01T10:32:50.500Z"
     }
   }
 }

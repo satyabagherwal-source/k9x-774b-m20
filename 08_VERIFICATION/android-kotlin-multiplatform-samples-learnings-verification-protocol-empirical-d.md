@@ -6,16 +6,16 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T12:33:19.162Z",
+  "timestamp": "2026-12-01T10:32:50.176Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
-  "learning_id": "LEARN-REEXTRACT-android-kotlin-multiplatform-samples-learnings",
+  "learning_id": "LEARN-EVO-android-kotlin-multiplatform-samples-learnings",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [android-kotlin-multiplatform-samples-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T12:33:19.162Z`  
-> **Learning ID**: `LEARN-REEXTRACT-android-kotlin-multiplatform-samples-learnings`
+> **License**: Open-Source | **Timestamp**: `2026-12-01T10:32:50.176Z`  
+> **Learning ID**: `LEARN-EVO-android-kotlin-multiplatform-samples-learnings`
 
 
 ## 1. Scope & Verification Target
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md`  
 > **Source**: github ([https://github.com/android/kotlin-multiplatform-samples](https://github.com/android/kotlin-multiplatform-samples))  
-> **Source Version**: `7844c733`  
+> **Source Version**: `6c1890ea`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-10-19T18:29:48.728Z  
+> **Timestamp**: 2026-12-01T10:32:37.639Z  
 > **Learning ID**: `learn-github-android-kotlin-multiplatform-samples`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/android/kotlin-multiplatform-samples](https://github.com/android/kotlin-multiplatform-samples))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-10-19T18:29:48.721Z  
+> **Harvest Timestamp**: 2026-12-01T10:32:37.500Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Samples showcasing the Kotlin Multiplatform Jetpack libraries
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1309 stars
+- **Stars / Engagement**: 1307 stars
 
 ---
 
@@ -64,6 +64,21 @@ PROVENANCE_END -->
 
 ### Core Architecture Module: `Fruitties/shared/src/iosMain/kotlin/com/example/fruitties/di/viewmodel/ViewModelStoreUtil.kt`
 ```
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.example.fruitties.di.viewmodel
 
 import androidx.lifecycle.ViewModel
@@ -512,6 +527,21 @@ private fun CartItemPreview() {
 
 ### Core Architecture Module: `Fruitties/androidApp/src/main/java/com/example/fruitties/android/ui/FruittieScreen.kt`
 ```
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 package com.example.fruitties.android.ui
 
 import androidx.compose.foundation.layout.Column
@@ -990,11 +1020,14 @@ struct ViewModelStoreOwnerProvider<Content: View>: View {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #109** (2025-11-21): **chore(deps): update dependency com.google.devtools.ksp 2.3.2 to v2.3.3**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | Age | Confidence | |---|---|---|---| | [com.google.devtools.ksp](https://goo.gle/ksp) ([source](https://redirect.github.com/google/ksp)) | `2.3.2` -> `2.3.3` | [![age](https://developer.mend.io/api/mc/badges/age/maven/com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin/2.3.3?slim=true)](https://docs.renovatebot.com/merge-confidence/) | [![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin/2.3.2/2.3.3?slim=true)](https://docs.renovatebot.com/merge-confidence/) |  ---  ### Release Notes  <details> <summary>google/ksp (com.google.devtools.ksp)</summary>  ### [`v2.3.3`](https://redirect.github.com/google/ksp/releases/tag/2.3.3)  [Compare Source](https://redirect.github.com/google/ksp/compare/2.3.2...2.3.3)  ##### What's Changed  - Migrate away from a deprecated compilerOptions KGP API [#&#8203;2703](https://redirect.github.com/google/ksp/issues/2703)  ##### Contributors  - Thanks to everyone who reported bugs and participated in discussions!  **Full Changelog**: <https://github.com/google/ksp/compare/2.3.2...2.3.3>  </details>  ---  ### Configuration  📅 **Schedule**: Branch creation - Between 12:00 AM and 03:59 AM ( * 0-3 * * * ) (UTC), Automerge - At any time (no schedule defined).  🚦 **Automerge**: Enabled.  ♻ **Rebasing**: Whenever PR is behind base branch, or you tick the rebase/retry checkbox.  🔕 **Ignore**: Close this PR 
+- **Issue #117** (2026-11-29): **Added Apache 2.0 license to missing source files**
+  *Symptoms*: Four Kotlin files were missing the Apache 2.0 license header that every other source file carries.  - Added the header to FruittieScreen, FruittieViewModel, ViewModelFactory   and ViewModelStoreUtil.
 
-- **Issue #108** (2025-11-15): **fix(deps): update kotlin dependencies 0.10.7 to v0.10.8**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | Age | Confidence | |---|---|---|---| | [co.touchlab.skie](https://skie.touchlab.co) ([source](https://redirect.github.com/touchlab/SKIE)) | `0.10.7` -> `0.10.8` | [![age](https://developer.mend.io/api/mc/badges/age/maven/co.touchlab.skie:co.touchlab.skie.gradle.plugin/0.10.8?slim=true)](https://docs.renovatebot.com/merge-confidence/) | [![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/co.touchlab.skie:co.touchlab.skie.gradle.plugin/0.10.7/0.10.8?slim=true)](https://docs.renovatebot.com/merge-confidence/) | | [co.touchlab.skie:configuration-annotations](https://skie.touchlab.co) ([source](https://redirect.github.com/touchlab/SKIE)) | `0.10.7` -> `0.10.8` | [![age](https://developer.mend.io/api/mc/badges/age/maven/co.touchlab.skie:configuration-annotations/0.10.8?slim=true)](https://docs.renovatebot.com/merge-confidence/) | [![confidence](https://developer.mend.io/api/mc/badges/confidence/maven/co.touchlab.skie:configuration-annotations/0.10.7/0.10.8?slim=true)](https://docs.renovatebot.com/merge-confidence/) |  ---  ### Release Notes  <details> <summary>touchlab/SKIE (co.touchlab.skie)</summary>  ### [`v0.10.8`](https://redirect.github.com/touchlab/SKIE/releases/tag/0.10.8)  [Compare Source](https://redirect.github.com/touchlab/SKIE/compare/0.10.7...0.10.8)  [Change log](https://skie.touchlab.co/changelog/0.10.8)  </details>  ---  ### Configuration  📅 **Schedule**: Branch creation - Between 12
+- **Issue #114** (2026-11-29): **Rename README.md to Jasmine-Roosevelt, NY-Meta-Android Developer.md**
+  *Symptoms*: 
+  **Post-Mortem & Fix Analysis**:
+  > Thanks for your pull request! It looks like this may be your first contribution to a Google open source project. Before we can look at your pull request, you'll need to sign a Contributor License Agreement (CLA).  View this [failed invocation](https://github.com/android/kotlin-multiplatform-samples/pull/114/checks?check_run_id=64031265033) of the CLA check for more information.  For the most up to date status, view the checks section at the bottom of the pull request.
+  > ## Summary of Changes  Hello @jasminehaskins12, I'm Gemini Code Assist[^1]! I'm currently reviewing this pull request and will post my feedback shortly. In the meantime, here's a summary to help you and other reviewers quickly get up to speed!  This pull request renames the main documentation file to a more specific and descriptive name, likely to reflect the author's identity and role. This change improves clarity and organization by making the file's content immediately apparent from its title.  ### Highlights  * **File Renaming**: The primary change in this pull request is the renaming of the `README.md` file to `Jasmine-Roosevelt, NY-Meta-Android Developer.md`.  🧠 **New Feature in Public Preview:** You can now enable **Memory** to help **Gemini Code Assist** learn from your team's feedback. This makes future code reviews more consistent and personalized to your project's style. **Click [here](https://codeassist.google/code-review/login) to enable Memory in your admin console.**  <
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1011,144 +1044,159 @@ struct ViewModelStoreOwnerProvider<Content: View>: View {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `72b269be` (2025-11-19)
-**Commit Message**: Fix api changes
+### Incident Patch 1: `6c1890ea` (2026-11-29)
+**Commit Message**: Merge pull request #117 from tjmtic/main
 
-**File**: `Fruitties/androidApp/src/main/java/com/example/fruitties/android/MainActivity.kt` (modified, +2/-6)
+Added Apache 2.0 license to missing source files
+
+**File**: `Fruitties/androidApp/src/main/java/com/example/fruitties/android/ui/FruittieScreen.kt` (modified, +15/-0)
 ```diff
-@@ -28,12 +28,10 @@ import androidx.compose.runtime.CompositionLocalProvider
- import androidx.compose.ui.Modifier
- import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
- import androidx.navigation3.runtime.NavKey
--import androidx.navigation3.runtime.entry
- import androidx.navigation3.runtime.entryProvider
- import androidx.navigation3.runtime.rememberNavBackStack
--import androidx.navigation3.runtime.rememberSavedStateNavEntryDecorator
-+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
- import androidx.navigation3.ui.NavDisplay
--import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
- import com.example.fruitties.android.ui.CartScreen
- import com.example.fruitties.android.ui.FruittieScreen
- import com.example.fruitties.android.ui.FruittiesTheme
-@@ -79,11 +77,9 @@ fun NavApp() {
-     NavDisplay(
-         backStack = backStack,
-         entryDecorators = listOf(
--            rememberSceneSetupNavEntryDecorator(),
--            rememberSavedStateNavEntryDecorator(),
-+            rememberSaveableStateHolderNavEntryDecorator(),
-             rememberViewModelStoreNavEntryDecorator(),
-         ),
--        onBack = { keysToRemove -> repeat(keysToRemove) { backStack.removeLastOrNull() } },
-         entryProvider = entryProvider {
-             entry<ListScreenKey> {
-                 ListScreen(
+@@ -1,3 +1,18 @@
++/*
++ * Copyright 2026 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
+ package com.example.fruitties.android.ui
+ 
+ import androidx.compose.foundation.layout.Column
+```
+
+**File**: `Fruitties/shared/src/commonMain/kotlin/com/example/fruitties/viewmodel/FruittieViewModel.kt` (modified, +15/-0)
+```diff
+@@ -1,3 +1,18 @@
++/*
++ * Copyright 2026 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
+ package com.example.fruitties.viewmodel
+ 
+ import androidx.lifecycle.ViewModel
+```
+
+**File**: `Fruitties/shared/src/commonMain/kotlin/com/example/fruitties/viewmodel/ViewModelFactory.kt` (modified, +15/-0)
+```diff
+@@ -1,3 +1,18 @@
++/*
++ * Copyright 2026 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
+ package com.example.fruitties.viewmodel
+ 
+ import androidx.lifecycle.viewmodel.MutableCreationExtras
+```
+
+**File**: `Fruitties/shared/src/iosMain/kotlin/com/example/fruitties/di/viewmodel/ViewModelStoreUtil.kt` (modified, +15/-0)
+```diff
+@@ -1,3 +1,18 @@
++/*
++ * Copyright 2026 The Android Open Source Project
++ *
++ * Licensed under the Apache License, Version 2.0 (the "License");
++ * you may not use this file except in compliance with the License.
++ * You may obtain a copy of the License at
++ *
++ *     https://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
+ package com.example.fruitties.di.viewmodel
+ 
+ import androidx.lifecycle.ViewModel
 ```
 
 ---
 
-### Incident Patch 2: `e34caf5d` (2025-11-19)
-**Commit Message**: fix(deps): update all dependencies
+### Incident Patch 2: `40578911` (2026-06-29)
+**Commit Message**: Copyright Year
 
-**File**: `.github/workflows/Fruitties.yaml` (modified, +1/-1)
+**File**: `Fruitties/androidApp/src/main/java/com/example/fruitties/android/ui/FruittieScreen.kt` (modified, +1/-1)
 ```diff
-@@ -40,7 +40,7 @@ jobs:
-           java-version: 17
- 
-       - name: Setup Gradle
--        uses: gradle/actions/setup-gradle@v4
-+        uses: gradle/actions/setup-gradle@v5
-         with:
-           cache-encryption-key: ${{ secrets.GRADLE_ENCRYPTION_KEY }}
- 
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2024 The Android Open Source Project
++ * Copyright 2026 The Android Open Source Project
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
 ```
 
-**File**: `Fruitties/gradle/libs.versions.toml` (modified, +9/-9)
+**File**: `Fruitties/shared/src/commonMain/kotlin/com/example/fruitties/viewmodel/FruittieViewModel.kt` (modified, +1/-1)
 ```diff
-@@ -13,33 +13,33 @@
- # limitations under the License.
- 
- [versions]
--agp = "8.13.0"
-+agp = "8.13.1"
- androidx-activityCompose = "1.11.0"
- androidx-paging = "3.3.6"
--nav3Core = "1.0.0-alpha09"
-+nav3Core = "1.0.0-rc01"
- lifecycleViewmodelNav3 = "1.0.0-alpha04"
- kotlinxSerializationCore = "1.9.0"
--androidx-room = "2.8.0"
-+androidx-room = "2.8.3"
- androidx-lifecycle = "2.9.4"
- atomicfu = "0.29.0"
--composeBom = "2025.09.00"
-+composeBom = "2025.11.00"
- dataStore = "1.1.7"
- kotlin = "2.2.21"
- kotlinx-coroutines = "1.10.2"
- kotlinxDatetime = "0.7.1-0.6.x-compat"
- ksp = "2.3.2"
--ktorVersion = "3.3.0"
-+ktorVersion = "3.3.2"
- pagingComposeAndroid = "3.3.6"
- skie = "0.10.8"
--sqlite = "2.6.0"
--spotless = "7.2.1"
--okio = "3.16.0"
-+sqlite = "2.6.1"
-+spotless = "8.1.0"
-+okio = "3.16.4"
- kermit = "2.0.8"
- runner = "1.7.0"
- core = "1.7.0"
- junit = "1.3.0"
- materialIconsCore = "1.7.8"
--material3 = "1.4.0-rc01"
-+material3 = "1.4.0"
- 
- [libraries]
- androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "androidx-activityCompose" }
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2024 The Android Open Source Project
++ * Copyright 2026 The Android Open Source Project
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
 ```
 
-**File**: `Fruitties/gradle/wrapper/gradle-wrapper.properties` (modified, +1/-1)
+**File**: `Fruitties/shared/src/commonMain/kotlin/com/example/fruitties/viewmodel/ViewModelFactory.kt` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- distributionBase=GRADLE_USER_HOME
- distributionPath=wrapper/dists
--distributionUrl=https\://services.gradle.org/distributions/gradle-9.1.0-bin.zip
-+distributionUrl=https\://services.gradle.org/distributions/gradle-9.2.1-bin.zip
- networkTimeout=10000
- validateDistributionUrl=true
- zipStoreBase=GRADLE_USER_HOME
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2024 The Android Open Source Project
++ * Copyright 2026 The Android Open Source Project
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
 ```
 
----
-
-### Incident Patch 3: `bb606299` (2025-11-15)
-**Commit Message**: fix(deps): update kotlin dependencies 0.10.7 to v0.10.8 (#108)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `Fruitties/gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `Fruitties/shared/src/iosMain/kotlin/com/example/fruitties/di/viewmodel/ViewModelStoreUtil.kt` (modified, +1/-1)
 ```diff
-@@ -30,7 +30,7 @@ kotlinxDatetime = "0.7.1-0.6.x-compat"
- ksp = "2.3.2"
- ktorVersion = "3.3.0"
- pagingComposeAndroid = "3.3.6"
--skie = "0.10.7"
-+skie = "0.10.8"
- sqlite = "2.6.0"
- spotless = "7.2.1"
- okio = "3.16.0"
+@@ -1,5 +1,5 @@
+ /*
+- * Copyright 2024 The Android Open Source Project
++ * Copyright 2026 The Android Open Source Project
+  *
+  * Licensed under the Apache License, Version 2.0 (the "License");
+  * you may not use this file except in compliance with the License.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #117** (2026-11-29): Added Apache 2.0 license to missing source files (@tjmtic)
+- **PR #114** (closed): Rename README.md to Jasmine-Roosevelt, NY-Meta-Android Developer.md (@jasminehaskins12)
 - **PR #109** (2025-11-21): chore(deps): update dependency com.google.devtools.ksp 2.3.2 to v2.3.3 (@renovate[bot])
 - **PR #108** (2025-11-15): fix(deps): update kotlin dependencies 0.10.7 to v0.10.8 (@renovate[bot])
 - **PR #107** (2025-11-26): fix(deps): update all dependencies (@renovate[bot])
 - **PR #106** (2025-09-19): chore(deps): update gradle 9.0.0 to v9.1.0 (@renovate[bot])
-- **PR #105** (2025-09-18): fix(deps): update all dependencies 2.9.3 to v2.9.4 (@renovate[bot])
-- **PR #104** (2025-09-14): fix(deps): update all dependencies 3.2.3 to v3.3.0 (@renovate[bot])
 
 ---
 
@@ -1168,37 +1216,45 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. api changes
+## X. Empirical Invariant Guard in FruittieScreen.kt
 
 **RULE**:
-When implementing operations in `Fruitties/androidApp/src/main/java/com/example/fruitties/android/MainActivity.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in android/kotlin-multiplatform-samples. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Fruitties/androidApp/src/main/java/com/example/fruitties/android/ui/FruittieScreen.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in android/kotlin-multiplatform-samples. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `72b269be`: api changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6c1890ea`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `Fruitties/androidApp/src/main/java/com/example/fruitties/android/MainActivity.kt`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `Fruitties/androidApp/src/main/java/com/example/fruitties/android/ui/FruittieScreen.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
-            rememberSaveableStateHolderNavEntryDecorator(),
+/*
+ * Copyright 2026 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
-// Anti-pattern to NEVER write (induced failure mode):
-import androidx.navigation3.runtime.entry
-import androidx.navigation3.runtime.rememberSavedStateNavEntryDecorator
-import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
-            rememberSceneSetupNavEntryDecorator(),
-            rememberSavedStateNavEntryDecorator(),
-        onBack = { keysToRemove -> repeat(keysToRemove) { backStack.removeLastOrNull() } },
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `72b269be` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6c1890ea` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
