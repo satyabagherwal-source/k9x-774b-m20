@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T05:19:21.475Z",
-    "lastVerified": "2026-12-01T05:19:21.475Z",
+    "lastChecked": "2026-12-01T05:28:42.242Z",
+    "lastVerified": "2026-12-01T05:28:42.242Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -97,9 +97,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-01T01:04:20.777Z",
+    "lastChecked": "2026-12-01T05:28:37.460Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-01T01:04:20.777Z"
+    "lastVerified": "2026-12-01T05:28:37.460Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -283,8 +283,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T04:49:12.063Z",
-    "lastVerified": "2026-12-01T04:49:12.063Z",
+    "lastChecked": "2026-12-01T05:28:42.235Z",
+    "lastVerified": "2026-12-01T05:28:42.235Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1040,11 +1040,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "hmbown-codewhale": {
-    "name": "Codewhale",
+    "name": "codewhale-hq/Codewhale",
     "officialUrl": "https://github.com/Hmbown/Codewhale",
-    "lastChecked": "2026-11-30T02:54:33.529Z",
-    "revisionIdentifier": "54f552af",
-    "lastVerified": "2026-11-30T02:54:33.529Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T05:28:33.545Z",
+    "lastVerified": "2026-12-01T05:28:33.545Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-codewhale-hq-codewhale",
+    "contentHash": "f9431520f952ab2ffe5b8df321b06e737a0e58156c3dfb1204b1cba7dd2290d7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 18,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "hf-qwen-qwen-image-2.1": {
     "name": "Qwen/Qwen-Image-2.1",
@@ -3285,9 +3295,9 @@
   "supervc-stack-vectorchord": {
     "name": "VectorChord",
     "officialUrl": "https://github.com/supervc-stack/VectorChord",
-    "lastChecked": "2026-11-30T09:32:35.638Z",
+    "lastChecked": "2026-12-01T05:28:39.828Z",
     "revisionIdentifier": "0768657e",
-    "lastVerified": "2026-11-30T09:32:35.638Z"
+    "lastVerified": "2026-12-01T05:28:39.828Z"
   },
   "hf-xingchen-agi-xing4.1-preview-nvfp4": {
     "name": "XingChen-AGI/Xing4.1-Preview-NVFP4",
@@ -3695,9 +3705,9 @@
   "go-eagle-eagle": {
     "name": "eagle",
     "officialUrl": "https://github.com/go-eagle/eagle",
-    "lastChecked": "2026-11-30T11:15:52.219Z",
+    "lastChecked": "2026-12-01T05:28:34.733Z",
     "revisionIdentifier": "b1301b09",
-    "lastVerified": "2026-11-30T11:15:52.219Z"
+    "lastVerified": "2026-12-01T05:28:34.733Z"
   },
   "erikgrinaker-toydb": {
     "name": "toydb",
@@ -8489,6 +8499,30 @@
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nsh07-tomato",
     "contentHash": "aa1fc163ef64e97728427beed5bab8d8e3598393d71aec884772c7d2e3708330",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "turbopress-x-seo-auditing-software": {
+    "name": "seo-auditing-software",
+    "officialUrl": "https://github.com/TurboPress-X/seo-auditing-software",
+    "lastChecked": "2026-12-01T05:28:29.603Z",
+    "revisionIdentifier": "68d4a606db",
+    "lastVerified": "2026-12-01T05:28:29.603Z"
+  },
+  "modelcontextprotocol-kotlin-sdk": {
+    "name": "modelcontextprotocol/kotlin-sdk",
+    "officialUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
+    "sourceType": "github",
+    "technology": "Kotlin",
+    "lastChecked": "2026-12-01T05:28:36.093Z",
+    "lastVerified": "2026-12-01T05:28:36.093Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
+    "contentHash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
     "promotedRulesCount": 1,
     "recentFixesCount": 1,
     "closedIssuesCount": 2,

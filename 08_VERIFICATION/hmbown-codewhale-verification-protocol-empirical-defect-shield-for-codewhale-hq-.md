@@ -4,22 +4,22 @@
 {
   "source_repository": "codewhale-hq/Codewhale",
   "source_url": "https://github.com/Hmbown/Codewhale",
-  "source_version": "54f552af",
+  "source_version": "fe4d29f1",
   "license": "MIT",
-  "timestamp": "2026-11-29T22:41:34.996Z",
+  "timestamp": "2026-12-01T05:28:35.246Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-codewhale-hq-codewhale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `54f552af`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T22:41:34.996Z`  
+> **Provenance**: Harvested from [codewhale-hq/Codewhale](https://github.com/Hmbown/Codewhale) (Revision: `fe4d29f1`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T05:28:35.246Z`  
 > **Learning ID**: `learn-github-codewhale-hq-codewhale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `codewhale-hq/Codewhale` (Commit: `54f552af`)
+- **Target Repository**: `codewhale-hq/Codewhale` (Commit: `fe4d29f1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/hmbown-codewhale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Hmbown/Codewhale](https://github.com/Hmbown/Codewhale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T22:41:33.393Z  
+> **Harvest Timestamp**: 2026-12-01T05:28:33.545Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Open-source Rust coding agent for terminal, web, and desktop. Any model, multi-agent fleets, MCP & plugins, OS sandboxing, and session receipts.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 41220 stars
+- **Stars / Engagement**: 41224 stars
 
 ---
 
@@ -1883,11 +1883,11 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #7565** (2026-11-27): **fix(engine): preserve pasted summary headers during compaction**
-  *Symptoms*: ## What and why  Compaction could replace a real user message that began with the exact legacy summary header. This change uses checkpoint structure and provenance to choose what it can replace. A bare header follows the normal user-text retention budget. When a pasted header shares a message with a tool result, the result stays only if its matching call survives.  The next compaction replaces the previous verified checkpoint. A legacy checkpoint can be identified during restore when the saved system summary matches it. An older save with only a bare history row keeps that row as conversation text. Under pressure this can make compaction preserve the original history and report that it could not shrink it. The published era-based retention API keeps its existing behavior.  ## Where this came from  Closes #7562. Thanks for tracing the compaction-time deletion and separating it from the restore case.  ## How I tested it  - The baseline compaction path dropped the pasted text. The isolated harness used the production selection, replacement, and shrink checks and reported `test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s`. With a fixed summary response, two consecutive passes reduced the fixture from 2,429 to 809 and from 3,068 to 809 estimated tokens. The pasted text survived exactly once, each tool result kept its matching call, and the previous checkpoint was replaced. - The same harness covered an older bare TUI snapshot and a sna
+- **Issue #7601** (2026-11-30): **fix(tui): accept paste in command search**
+  *Symptoms*: ## What and why  Pasting into the Ctrl+K command search now extends the current query and refreshes the matches. An embedded line break or tab becomes a space. A trailing line break is ignored.  ## Where this came from  Reproduced on `616b6f542ed7` in a 100×32 Linux terminal. Open command search with Ctrl+K, type `t`, paste `ranscrip`, then type `t` again.  ## How I tested it  - All 40 command picker tests passed with `cargo test -p codewhale-tui --lib --locked command_palette::tests`. The paste regression covers an existing prefix, Unicode, CRLF, a tab and the resulting match. - `scripts/preflight.sh --check` passed. - The built CLI in a real Linux terminal showed the following filter and result after the same keystrokes.  <details> <summary>Terminal capture before and after the fix</summary>  **Before**  ```text │ Filter: tt ```  **After**  ```text │ Filter: transcript │ ▸ /transcript               Open the live transcript overlay ```  </details>  ## Checklist  - [x] One focused change based on `main` - [x] Formatting checked and changed behavior covered by a regression test - [x] The commit describes the behavior change 
 
-- **Issue #7563** (2026-11-27): **fix(tui): open inline skill completion after CJK text**
-  *Symptoms*: ## What and why  An inline skill mention (`/my-review` or `$my-review` inside a message) only opens the skill completion popup when the `/` or `$` follows whitespace or an ASCII bracket or quote. Chinese and Japanese text has no spaces between words, so `请用$my` or `请用/my` shows nothing, while `please use $my` lists `$my-review`.  This is the same check #7258 relaxed for `@` file mentions. `is_inline_skill_mention_start` now also accepts a CJK character before the trigger, using the same `codewhale_tui_kit::translation::is_cjk`, so `（$my` and `看看，/my` open the popup too. A `/` after ASCII text, as in `path/my`, still doesn't open it.  One side effect: in `是/否`, the popup briefly lists every skill right after the `/` is typed and closes once `否` is typed, because skill names are ASCII and the partial no longer matches. Pressing Enter right after a trailing `/` picks a skill, which is what `please use /` already does.  ## Where this came from  Bug fix, a sister of #7258.  ## How I tested it  - Added `inline_skill_popup_opens_directly_after_cjk_text`. It covers `请用/my`, `请用$my`, `（$my` and `看看，/my`, and checks that `path/my` stays closed. Without the `is_cjk` line it fails on the first input with `left: []` against `right: ["/my-review"]`. - `cargo test -p codewhale-tui --lib` filtered to `inline_skill` (6), `slash` (88), `skill` (121) and `mention` (90): all pass. - `RUST_MIN_STACK=16777216 cargo test -p codewhale-tui --lib tui::`: 3998 passed. The 1 failure is `config_panel_gol
+- **Issue #7599** (2026-12-01): **fix(tui): keep the selected file visible in short terminals**
+  *Symptoms*: ## What and why  In a short terminal, the file picker can select a file beyond the last visible row. It now uses the number of rows it actually draws for scrolling and page movement, and brings the selection into view when the window changes size. The scroll rail and mouse targets follow the same rows.  ## Where this came from  Independently reproduced on `616b6f542ed7` with 30 files in a 60×16 terminal. Pressing End selected `fixture-30.txt` while the screen still showed only files 17 through 26.  ## How I tested it  - All 25 focused file picker tests passed on Linux, including a regression for PageDown, End and resizing. - In the built CLI, I verified that PageDown advanced by the ten displayed rows, End showed files 21 through 30, and the selected file stayed visible when resizing to 60×12 and then 100×32. Enter inserted `@fixture-30.txt`.  <details> <summary>Terminal recording after End at 60×16</summary>  **Before**  ```text ╭─ @ attach · 30 matches ────────────────────────── @path ─╮ │ >                                                      │ │ │ ───────────────────────────────────────────────────────│ │ │       fixture-17.txt                                   │ │ │       fixture-18.txt                                   │ │ │       fixture-19.txt                                   │ │ │       fixture-20.txt                                   │ │ │       fixture-21.txt                                   █ │ │       fixture-22.txt                                   █ │ │      
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1904,198 +1904,713 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54f552af` (2026-11-29)
-**Commit Message**: Give network-policy install refusals a stable error code
+### Incident Patch 1: `e3790672` (2026-11-30)
+**Commit Message**: fix(acp): clear stopped-session thought_level on model switch and roll back partial SetChoices
 
-The plugin and skill install routes answered 403 with prose only, so
-clients had to match the sentence to recognise a host that still needs
-approval. The refusal now also carries error.code: network_approval_required
-when the host needs approval and network_denied when the policy refuses it,
-using the existing ApiError code mechanism.
+Clear persisted executor.thought_level when switching models on a stopped
+external-agent session without an explicit thought_level, roll back live ACP
+model changes if a subsequent choice in SetChoices fails so live session and
+store state never diverge, align thought_level validation to MAX_VALUE_BYTES
+(128), and cover all three paths in external_agent_options tests.
 
-The network policy is unchanged (the default stays prompt, nothing newly
-allowed) and the message strings are byte-for-byte the same, so clients
-that match the sentence keep working. ApiError has no structured detail
-field, so the host stays in the message only.
+Checks:
+- sh scripts/sync-changelog.sh: pass
+- ./scripts/dev-cargo.sh fmt --all -- --check: pass
+- ./scripts/dev-cargo.sh clippy -p codewhale-engine -p codewhale-app-server --lib --locked -- -D warnings: pass
+- codewhale-app-server runtime_api::tests::external_agent_options::the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it: 1 passed, 0 failed
 
-Adds an app-server test that a plugin install from github:owner/repo,
-refused by the default policy before any download, answers 403 with the
-code and the unchanged message.
-
-Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/app-server/src/runtime_api/tests/external_agent_options.rs` (modified, +88/-0)
 ```diff
-@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Native stdio submissions recover a lost acknowledgement through the Runtime’s saved operation receipt. Disconnecting during admission cleans up the matching turn without resubmitting the prompt.
+@@ -342,6 +342,94 @@ async fn the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it
+     assert_eq!(second_prompt["state"]["model"], switched_to);
+     assert_eq!(second_prompt["state"]["effort"], "low");
  
- - External agent discovery and launches use the first compatible installed CLI when an older copy comes first on the executable search path.
-+- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
- 
- ### Added
- 
-```
-
-**File**: `crates/app-server/src/runtime_api.rs` (modified, +13/-2)
-```diff
-@@ -6882,6 +6882,15 @@ fn outcome_is_policy_error(outcome: &codewhale_skills::mutation::SkillMutationOu
-     )
- }
- 
-+fn policy_error_code(outcome: &codewhale_skills::mutation::SkillMutationOutcome) -> &'static str {
-+    match outcome {
-+        codewhale_skills::mutation::SkillMutationOutcome::NeedsApproval(_) => {
-+            "network_approval_required"
-+        }
-+        _ => "network_denied",
-+    }
-+}
-+
- fn policy_error_message(outcome: &codewhale_skills::mutation::SkillMutationOutcome) -> String {
-     match outcome {
-         codewhale_skills::mutation::SkillMutationOutcome::NeedsApproval(host) => format!(
-@@ -6928,7 +6937,8 @@ async fn install_skill_api(
-     .map_err(|err| ApiError::bad_request(format!("install failed: {err:#}")))?;
- 
-     if outcome_is_policy_error(&receipt.outcome) {
--        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome)));
-+        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome))
-+            .with_code(policy_error_code(&receipt.outcome)));
-     }
- 
-     let status = if receipt.outcome == codewhale_skills::mutation::SkillMutationOutcome::Installed {
-@@ -6980,7 +6990,8 @@ async fn update_skill_api(
-     })?;
- 
-     if outcome_is_policy_error(&receipt.outcome) {
--        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome)));
-+        return Err(ApiError::forbidden(policy_error_message(&receipt.outcome))
-+            .with_code(policy_error_code(&receipt.outcome)));
-     }
- 
-     Ok(Json(receipt_to_response(&receipt)))
-```
-
-**File**: `crates/app-server/src/runtime_api/plugins.rs` (modified, +4/-2)
-```diff
-@@ -1498,12 +1498,14 @@ async fn run_plugin_mutation(
-             return Err(ApiError::forbidden(format!(
-                 "network access to '{host}' requires explicit approval; \
-                  approve the host in your network policy before installing this plugin"
--            )));
-+            ))
-+            .with_code("network_approval_required"));
-         }
-         PluginMutationOutcome::NetworkDenied(host) => {
-             return Err(ApiError::forbidden(format!(
-                 "network access to '{host}' was denied by the active network policy"
--            )));
-+            ))
-+            .with_code("network_denied"));
-         }
-         PluginMutationOutcome::Installed => "installed",
-         PluginMutationOutcome::Updated => "updated",
-```
-
-**File**: `crates/app-server/src/runtime_api/tests.rs` (modified, +32/-0)
-```diff
-@@ -20776,6 +20776,38 @@ async fn marketplace_catalog_lifecycle_over_http_lists_installs_and_removes() ->
-     Ok(())
- }
- 
-+#[tokio::test]
-+async fn plugin_install_from_unapproved_host_answers_typed_network_refusal() -> Result<()> {
-+    let tmp = tempfile::tempdir()?;
-+    let root = tmp.path().join("runtime");
-+    let workspace = tmp.path().join("ws");
-+    fs::create_dir_all(&root)?;
-+    let Some((addr, handle)) = spawn_plugin_api_server(root.clone(), workspace).await? else {
-+        return Ok(());
-+    };
-+    let client = codewhale_release::tls::reqwest_client();
-+    let refused = client
-+        .post(format!("http://{addr}/v1/apps/plugins/install"))
-+        .json(&serde_json::json!({"source": "github:owner/repo"}))
++    let long_valid_len = "x".repeat(100);
++    let long_unoffered = client
++        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
++        .json(&json!({"thought_level": long_valid_len}))
 +        .send()
 +        .await?;
-+    assert_eq!(refused.status(), StatusCode::FORBIDDEN);
-+    let refused: serde_json::Value = refused.json().await?;
-+    assert_eq!(refused["error"]["status"], 403);
-+    assert_eq!(refused["error"]["code"], "network_approval_required");
-+    let message = refused["error"]["message"].as_str().unwrap();
-+    assert!(message.starts_with("network access to '"), "{message}");
-+    assert!(
-+        message.ends_with(
-+            "' requires explicit approval; approve the host in your network policy before installing this plugin"
-+        ),
-+        "{message}"
-+    );
-+    assert!(!root.join("plugins/repo").exists());
-+    handle.abort();
-+    Ok(())
-+}
++    assert_eq!(long_unoffered.status(), HttpStatus::FAILED_DEPENDENCY);
++    let long_unoffered_body: Value = long_unoffered.json().await?;
++    assert_eq!(long_unoffered_body["error"]["code"], "choice_not_offered");
 +
- #[tokio::test]
- async fn marketplace_builtin_name_is_reviewable_without_install_or_network_access() -> Result<()> {
-     let tmp = tempfile::tempdir()?;
++    let too_long_thought = client
++        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
++        .json(&json!({"thought_level": "x".repeat(129)}))
++        .send()
++        .await?;
++    assert_eq!(too_long_thought.status(), HttpStatus::BAD_REQUEST);
++
++    let combined_failed = client
++        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
++        .json(&json!({"model": values[0], "thought_level": "invalid"}))
++        .send()
++        .await?;
++    assert_eq!(combined_failed.status(), HttpStatus::FAILED_DEPENDENCY);
++    let combined_failed_body: Value = combined_failed.json().await?;
++    assert_eq!(combined_failed_body["error"]["code"], "choice_not_offered");
++
++    let after_rollback_summaries: Vec<Value> = client
++        .get(format!("http://{addr}/v1/threads/summary"))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    let after_rollback_row = after_rollback_summaries
++        .iter()
++        .find(|row| row["id"] == thread_id)
++        .expect("thread summary after rollback");
++    assert_eq!(after_rollback_row["executor"]["model"], switched_to);
++    assert_eq!(after_rollback_row["executor"]["thought_level"], "low");
++
++    client
++        .post(format!("http://{addr}/v1/threads/{thread_id}/turns"))
++        .json(&json!({"prompt": "after rollback"}))
++        .send()
++        .await?
++        .error_for_status()?;
++    wait_for_idle_turn(&manager, &thread_id, 3).await?;
++    let rollback_log = received(&cwd);
++    let rollback_prompt = rollback_log
++        .iter()
++        .rfind(|e| e["method"] == "session/prompt")
++        .unwrap();
++    assert_eq!(rollback_prompt["state"]["model"], switched_to);
++    assert_eq!(rollback_prompt["state"]["effort"], "low");
++
++    assert!(manager.stop_external_agent(&thread_id).await?);
++    let plan_file = cwd.join("options-fixture.json");
++    fs::write(
++        &plan_file,
++        json!({"efforts_by_model": {(values[0]): null}}).to_string(),
++    )?;
++    let stopped_switch: Value = client
++        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
++        .json(&json!({"model": values[0]}))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    assert_eq!(stopped_switch["executor"]["model"], values[0]);
++    assert!(stopped_switch["executor"]["thought_level"].is_null());
++
++    client
++        .post(format!("http://{addr}/v1/threads/{thread_id}/turns"))
++        .json(&json!({"prompt": "after stopped model switch"}))
++        .send()
++        .await?
++        .error_for_status()?;
++    wait_for_idle_turn(&manager, &thread_id, 4).await?;
++    let stopped_switch_log = received(&cwd);
++    let stopped_switch_prompt = stopped_switch_log
++        .iter()
++        .rfind(|e| e["method"] == "session/prompt")
++        .unwrap();
++    assert_eq!(stopped_switch_prompt["state"]["model"], values[0]);
++    assert!(manager.stop_external_agent(&thread_id).await?);
++    fs::remove_file(&plan_file)?;
++
+     let default_thread: Value = client
+         .post(format!("http://{addr}/v1/threads"))
+         .json(&json!({
 ```
 
-**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+**File**: `crates/engine/src/runtime_threads.rs` (modified, +1/-2)
 ```diff
-@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
- - Native stdio submissions recover a lost acknowledgement through the Runtime’s saved operation receipt. Disconnecting during admission cleans up the matching turn without resubmitting the prompt.
+@@ -510,8 +510,7 @@ impl ExecutorRecord {
+         if let Some(level) = self.thought_level.as_deref() {
+             anyhow::ensure!(
+                 !level.is_empty()
+-                    && level.chars().count() <= 64
+-                    && level.len() <= 64
++                    && level.len() <= crate::fleet::acp::MAX_VALUE_BYTES
+                     && !level.chars().any(char::is_control),
+                 "executor thought_level must be the agent's own option value"
+             );
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +13/-7)
+```diff
+@@ -64,8 +64,7 @@ async fn external_executor_record(requested: &CreateThreadExecutor) -> Result<Ex
+         Some(level) => {
+             anyhow::ensure!(
+                 !level.is_empty()
+-                    && level.chars().count() <= 64
+-                    && level.len() <= 64
++                    && level.len() <= crate::fleet::acp::MAX_VALUE_BYTES
+                     && !level.chars().any(char::is_control),
+                 "executor thought_level must be the agent's own option value"
+             );
+@@ -10249,8 +10248,7 @@ impl RuntimeThreadManager {
+                 Some(value) => {
+                     anyhow::ensure!(
+                         !value.is_empty()
+-                            && value.chars().count() <= 64
+-                            && value.len() <= 64
++                            && value.len() <= crate::fleet::acp::MAX_VALUE_BYTES
+                             && !value.chars().any(char::is_control),
+                         "executor thought_level must be the agent's own option value"
+                     );
+@@ -10618,10 +10616,12 @@ impl RuntimeThreadManager {
+             if updating_executor {
+                 if let Some(record) = thread.executor.as_mut() {
+                     let mut record_changed = false;
++                    let mut model_changed = false;
+                     if let Some(target_model) = executor_model {
+                         if record.model.as_deref() != Some(target_model.as_str()) {
+                             record.model = Some(target_model.clone());
+                             record_changed = true;
++                            model_changed = true;
+                         }
+                         if thread.model != target_model {
+                             thread.model = target_model.clone();
+@@ -10633,10 +10633,16 @@ impl RuntimeThreadManager {
+                             record.thought_level = Some(target_thought);
+                             record_changed = true;
+                         }
+-                    } else if let Some(reconciled) = live_reconciled_thought
+-                        && record.thought_level != reconciled
++                    } else if let Some(reconciled) = live_reconciled_thought {
++                        if record.thought_level != reconciled {
++                            record.thought_level = reconciled;
++                            record_changed = true;
++                        }
++                    } else if live_session.is_none()
++                        && model_changed
++                        && record.thought_level.is_some()
+                     {
+-                        record.thought_level = reconciled;
++                        record.thought_level = None;
+                         record_changed = true;
+                     }
+                     if record_changed {
+```
+
+**File**: `crates/engine/src/runtime_threads/manager/external_agent.rs` (modified, +64/-12)
+```diff
+@@ -303,19 +303,56 @@ fn run_session(
+                 let _ = signals.blocking_send(AgentSignal::Finished(result));
+             }
+             SessionCommand::SetChoices { choices, reply } => {
+-                let result = apply_choices(&mut client, &session_id, &mut offer, &choices)
+-                    .map(|()| {
+-                        (!offer.controls.is_empty()).then(|| {
+-                            offer.thought_level_control().and_then(|control| {
+-                                control
+-                                    .current
+-                                    .as_deref()
+-                                    .filter(|value| control.offers(value))
+-                                    .map(str::to_owned)
+-                            })
++                let prev_offer = offer.clone();
++                let prev_model = offer
++                    .controls
++                    .iter()
++                    .find(|control| control.id == "model")
++                    .and_then(|control| control.current.clone());
++                let mut model_applied = false;
++                let result = match apply_choices_tracked(
++                    &mut client,
++                    &session_id,
++                    &mut offer,
++                    &choices,
++                    &mut model_applied,
++                ) {
++                    Ok(()) => Ok((!offer.controls.is_empty()).then(|| {
++                        offer.thought_level_control().and_then(|control| {
++                            control
++                                .current
++                                .as_deref()
++                                .filter(|value| control.offers(value))
++                                .map(str::to_owned)
+                         })
+-                    })
+-                    .map_err(|error| sign_in_or(error, &launch, login));
++                    })),
++                    Err(error) => {
++                        offer = prev_offer;
++                        if model_applied && let Some(prev_model_id) = prev_model.as_deref() {
++                            if offer.controls.is_empty() {
++                                let _ = client.set_config_option(
++                                    &session_id,
++                                    "model",
++                                    prev_model_id,
++                                    SETUP_TIMEOUT,
++                                );
++                            } else if let Some(prev_control) = offer.control("model").cloned()
++                                && prev_control.unavailable.is_none()
++                                && prev_control.write.is_some()
++                                && let Ok(rollback) = client.apply_control_with_result(
++                                    &session_id,
++                                    &prev_control,
++                                    prev_model_id,
++                                    SETUP_TIMEOUT,
++                                )
++                            {
++                                offer.refresh_config_options(&rollback);
++                                set_choice_current(&mut offer, "model", prev_model_id.to_string());
++                            }
++                        }
++                        Err(sign_in_or(error, &launch, login))
++                    }
++                };
+                 let _ = reply.send(result);
+             }
+         }
+@@ -451,13 +488,25 @@ fn apply_choices(
+     session_id: &str,
+     offer: &mut SessionOffer,
+     choices: &[(&'static str, String)],
++) -> Result<()> {
++    let mut model_applied = false;
++    apply_choices_tracked(client, session_id, offer, choices, &mut model_applied)
++}
++
++fn apply_choices_tracked(
++    client: &mut AcpClient,
++    session_id: &str,
++    offer: &mut SessionOffer,
++    choices: &[(&'static str, String)],
++    model_applied: &mut bool,
+ ) -> Result<()> {
+     for (id, value) in choices {
+         let shown = label(Some(&Value::String(value.clone())), "");
+         if offer.controls.is_empty() && *id == "model" {
+             client
+                 .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
+                 .map_err(|error| rejected_choice(id, &shown, error))?;
++            *model_applied = true;
+             continue;
+         }
+         let Some(control) = resolve_choice_control(offer, id).cloned() else {
+@@ -483,6 +532,9 @@ fn apply_choices(
+         let response = client
+             .apply_control_with_result(session_id, &control, value, SETUP_TIMEOUT)
+             .map_err(|error| rejected_choice(id, &shown, error))?;
++        if *id == "model" {
++            *model_applied = true;
++        }
+         offer.refresh_config_options(&response);
+         set_choice_current(offer, id, value.clone());
+     }
+```
+
+**File**: `crates/engine/tests/fixtures/acp-options-agent.mjs` (modified, +23/-4)
+```diff
+@@ -37,22 +37,41 @@ const failure = (id, code, message) => send({ jsonrpc: '2.0', id, error: { code,
+ const notify = (method, params) => send({ jsonrpc: '2.0', method, params });
  
- - External agent discovery and launches use the first compatible installed CLI when an older copy comes first on the executable search path.
-+- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
- 
- ### Added
- 
+ function offer() {
+-  const withdrawn = new Set(plan().withdraw ?? []);
++  const currentPlan = plan();
++  const withdrawn = new Set(currentPlan.withdraw ?? []);
+   const models = MODELS.filter((model) => !withdrawn.has(model.value));
++  const modelEfforts =
++    currentPlan.efforts_by_model
++    && Object.prototype.hasOwnProperty.call(currentPlan.efforts_by_model, state.model)
++      ? currentPlan.efforts_by_model[state.model]
++      : EFFORTS;
+   const configOptions = [
+     { id: 'model', name: 'Model', category: 'model', type: 'select', currentValue: state.model, options: models },
+-    { id: 'effort', name: 'Reasoning effort', category: 'thought_level', type: 'select', currentValue: state.effort, options: EFFORTS },
++    ...(Array.isArray(modelEfforts)
++      ? [
++          {
++            id: 'effort',
++            name: 'Reasoning effort',
++            category: 'thought_level',
++            type: 'select',
++            currentValue: modelEfforts.some((item) => item.value === state.effort)
++              ? state.effort
++              : (modelEfforts[0]?.value ?? state.effort),
++            options: modelEfforts,
++          },
++        ]
++      : []),
+     { id: 'verbose', name: 'Verbose logging', type: 'boolean', currentValue: false },
+   ];
+   const reply = {
+     configOptions,
+     modes: { currentModeId: state.mode, availableModes: MODES },
+   };
+-  if (plan().malformed) {
++  if (currentPlan.malformed) {
+     reply.configOptions.push({ id: '', name: 'No id', type: 'select', currentValue: 'x', options: [] });
+     reply.configOptions.push({ id: 'empty', name: 'Empty', type: 'select', currentValue: 'x', options: [] });
+   }
+-  if (plan().huge) {
++  if (currentPlan.huge) {
+     reply.configOptions.push({
+       id: 'many',
+       name: 'Many',
 ```
 
 ---
 
-### Incident Patch 2: `4e7a1bea` (2026-11-29)
-**Commit Message**: Restore the English README so its translations stay in sync
+### Incident Patch 2: `db826845` (2026-11-30)
+**Commit Message**: fix(acp): refresh per-model SessionOffer configOptions and satisfy clippy
 
-The docs refresh in this batch reworded the approval-keys sentence in
-README.md. The 18 translated READMEs are stamped against the English
-file, so the Lint job's translation check failed on every one of them.
-The English wording goes back to what the translations match; the
-approval keys are documented in docs/MODES.md and docs/KEYBINDINGS.md,
-which this batch already corrects. Rewording the README belongs in a
-change that retranslates it.
+Refresh SessionOffer configOptions from SetSessionConfigOptionResponse when
+switching external agent models, support optional ?model= scoping on
+GET /v1/agents/external/{id}/options so model-dependent thought_level choices
+match the chosen model, reconcile executor.thought_level after live model
+switches, and collapse nested if let in apply_posture.
 
-check-readme-translations.py: 18 translations in sync.
-check-readme-locales.sh, check-tui-locale-parity.py,
-check-tui-product-vocabulary.sh and web/scripts/check-locales.mjs pass;
-docs/run-checks.sh reports the same 53 advisory broken links as main.
+Checks:
+- cargo fmt --all -- --check: pass
+- sh scripts/sync-changelog.sh: pass
+- cargo clippy -p codewhale-engine -p codewhale-app-server --lib --locked -- -D warnings: pass
+- codewhale-app-server runtime_api::tests::external_agent_options::the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it: 1 passed, 0 failed
+- cargo build --bin codewhale --locked: pass
 
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +2/-4)
+**File**: `crates/app-server/src/runtime_api/external_agent_options.rs` (modified, +14/-1)
 ```diff
-@@ -61,10 +61,8 @@ Fix the failing tests and explain what changed.
- ```
+@@ -11,10 +11,12 @@ use super::{ApiError, RuntimeApiState, external_agent_refusal};
  
- Read-only commands run immediately, except in Ask, which asks before every
--command. Mutating shell commands prompt for approval: `Enter` allows the one action
--shown, `y` runs once, `a` allows matching commands for the rest of the
--session, `n` denies and the turn carries on, and `Esc` refuses and stops the
--turn (see [Modes](docs/MODES.md#answering-an-approval)). Run `/undo` to revert the last turn and its file
-+command. Mutating shell commands prompt for approval: `y` runs once, `a` allows matching commands for the rest of the
-+session, and `n` denies. Run `/undo` to revert the last turn and its file
- edits, or `/help` for commands and keybindings.
+ const MAX_AGENT_ID_BYTES: usize = 64;
+ const MAX_CWD_BYTES: usize = 4096;
++const MAX_MODEL_BYTES: usize = 128;
  
- ## Capabilities
+ #[derive(Debug, Deserialize)]
+ pub(super) struct OptionsQuery {
+     cwd: Option<PathBuf>,
++    model: Option<String>,
+ }
+ 
+ fn valid_agent_id(id: &str) -> bool {
+@@ -53,9 +55,20 @@ pub(super) async fn get_external_agent_options(
+             "cwd is not a directory on this computer",
+         ));
+     }
++    let requested_model = match query.model.as_deref().map(str::trim) {
++        Some("") | None => None,
++        Some(model) if model.len() <= MAX_MODEL_BYTES && !model.chars().any(char::is_control) => {
++            Some(model)
++        }
++        Some(_) => {
++            return Err(ApiError::bad_request(
++                "model must be the agent's own option value",
++            ));
++        }
++    };
+     match state
+         .runtime_threads
+-        .external_agent_options(&id, &cwd)
++        .external_agent_options_for_model(&id, &cwd, requested_model)
+         .await
+     {
+         Ok(options) => Ok(Json(options)),
+```
+
+**File**: `crates/app-server/src/runtime_api/tests/external_agent_options.rs` (modified, +35/-0)
+```diff
+@@ -397,6 +397,41 @@ async fn the_options_route_offers_the_agents_choices_and_a_chosen_one_reaches_it
+     let body: Value = response.json().await?;
+     assert_eq!(body["error"]["code"], "choice_not_offered");
+ 
++    let model_scoped: Value = client
++        .get(with_query(
++            &url,
++            &[("cwd", cwd.to_str().unwrap()), ("model", chosen)],
++        ))
++        .send()
++        .await?
++        .error_for_status()?
++        .json()
++        .await?;
++    assert_eq!(
++        model_scoped["controls"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .find(|c| c["id"] == "model")
++            .unwrap()["current"],
++        values[0]
++    );
++    assert!(
++        model_scoped["controls"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .any(|c| c["id"] == "mode")
++    );
++    let invalid_model_query = client
++        .get(with_query(
++            &url,
++            &[("cwd", cwd.to_str().unwrap()), ("model", "bad\nmodel")],
++        ))
++        .send()
++        .await?;
++    assert_eq!(invalid_model_query.status(), HttpStatus::BAD_REQUEST);
++
+     handle.abort();
+     Ok(())
+ }
+```
+
+**File**: `crates/engine/src/fleet/acp.rs` (modified, +33/-1)
+```diff
+@@ -612,6 +612,28 @@ impl SessionOffer {
+         offer
+     }
+ 
++    pub fn refresh_config_options(&mut self, result: &Value) {
++        if result
++            .get("configOptions")
++            .and_then(Value::as_array)
++            .is_none()
++        {
++            return;
++        }
++        let mut next = Self::from_session_result(result);
++        if next.control("model").is_none()
++            && let Some(legacy_model) = self.control("model").cloned()
++        {
++            next.controls.push(legacy_model);
++        }
++        if next.control("mode").is_none()
++            && let Some(legacy_mode) = self.control("mode").cloned()
++        {
++            next.controls.push(legacy_mode);
++        }
++        *self = next;
++    }
++
+     fn push_legacy(
+         &mut self,
+         kind: ControlKind,
+@@ -1289,6 +1311,17 @@ impl AcpClient {
+         value: &str,
+         timeout: Duration,
+     ) -> Result<(), AcpError> {
++        self.apply_control_with_result(session, control, value, timeout)
++            .map(|_| ())
++    }
++
++    pub fn apply_control_with_result(
++        &mut self,
++        session: &str,
++        control: &Control,
++        value: &str,
++        timeout: Duration,
++    ) -> Result<Value, AcpError> {
+         let deadline = Instant::now() + timeout;
+         let (method, params) = match control.write.as_ref() {
+             Some(ControlWrite::SetConfigOption { config_id }) => (
+@@ -1324,7 +1357,6 @@ impl AcpClient {
+             &mut DiscardHandler,
+             None,
+         )
+-        .map(|_| ())
+     }
+ 
+     pub fn set_config_option(
+```
+
+**File**: `crates/engine/src/runtime_threads/manager.rs` (modified, +12/-7)
+```diff
+@@ -10412,7 +10412,7 @@ impl RuntimeThreadManager {
+         } else {
+             None
+         };
+-        let mut live_external = if updating_executor {
++        let (mut live_external, live_reconciled_thought) = if updating_executor {
+             let guard = {
+                 let mut active = self.active.lock().await;
+                 if let Some(state) = active.external.get_mut(id) {
+@@ -10440,7 +10440,7 @@ impl RuntimeThreadManager {
+                         .await
+                         .context("external agent model update worker failed");
+                 match applied {
+-                    Ok(Ok(())) => Some(guard),
++                    Ok(Ok(reconciled)) => (Some(guard), reconciled),
+                     other => {
+                         if let Some(state) = self.active.lock().await.external.get_mut(id)
+                             && Arc::ptr_eq(&state.session, &guard.session)
+@@ -10453,10 +10453,10 @@ impl RuntimeThreadManager {
+                     }
+                 }
+             } else {
+-                None
++                (None, None)
+             }
+         } else {
+-            None
++            (None, None)
+         };
+         let (thread, changes, evicted_engine, posture_engine, ended_grants, permission_receipt) = {
+             // Take the active guard first so a workspace mutation can check
+@@ -10628,10 +10628,15 @@ impl RuntimeThreadManager {
+                             changes.insert("model".to_string(), json!(target_model));
+                         }
+                     }
+-                    if let Some(target_thought) = executor_thought_level
+-                        && record.thought_level.as_deref() != Some(target_thought.as_str())
++                    if let Some(target_thought) = executor_thought_level {
++                        if record.thought_level.as_deref() != Some(target_thought.as_str()) {
++                            record.thought_level = Some(target_thought);
++                            record_changed = true;
++                        }
++                    } else if let Some(reconciled) = live_reconciled_thought
++                        && record.thought_level != reconciled
+                     {
+-                        record.thought_level = Some(target_thought);
++                        record.thought_level = reconciled;
+                         record_changed = true;
+                     }
+                     if record_changed {
+```
+
+**File**: `crates/engine/src/runtime_threads/manager/external_agent.rs` (modified, +87/-44)
+```diff
+@@ -78,7 +78,7 @@ enum SessionCommand {
+     },
+     SetChoices {
+         choices: Vec<(&'static str, String)>,
+-        reply: std_mpsc::Sender<Result<(), anyhow::Error>>,
++        reply: std_mpsc::Sender<Result<Option<Option<String>>, anyhow::Error>>,
+     },
+ }
+ 
+@@ -109,7 +109,10 @@ impl ExternalSession {
+             .map_err(|_| anyhow!("the agent session has ended"))
+     }
+ 
+-    pub(super) fn set_choices_blocking(&self, choices: Vec<(&'static str, String)>) -> Result<()> {
++    pub(super) fn set_choices_blocking(
++        &self,
++        choices: Vec<(&'static str, String)>,
++    ) -> Result<Option<Option<String>>> {
+         let (reply, receiver) = std_mpsc::channel();
+         self.send(SessionCommand::SetChoices { choices, reply })?;
+         receiver
+@@ -218,20 +221,20 @@ fn apply_posture(
+         return Ok(None);
+     };
+     let chosen = posture_choice(mode.as_ref(), &tiers);
+-    if let (Some(control), Some(value)) = (mode.as_mut(), chosen.as_ref()) {
+-        if control.current.as_deref() != Some(value.as_str()) {
+-            client
+-                .apply_control(session_id, control, value, SETUP_TIMEOUT)
+-                .map_err(|error| {
+-                    label(
+-                        Some(&Value::String(format!(
+-                            "The agent refused mode `{value}`, which Codewhale needs to keep this session's approval posture: {error}"
+-                        ))),
+-                        "the agent refused its mode",
+-                    )
+-                })?;
+-            control.current = Some(value.clone());
+-        }
++    if let (Some(control), Some(value)) = (mode.as_mut(), chosen.as_ref())
++        && control.current.as_deref() != Some(value.as_str())
++    {
++        client
++            .apply_control(session_id, control, value, SETUP_TIMEOUT)
++            .map_err(|error| {
++                label(
++                    Some(&Value::String(format!(
++                        "The agent refused mode `{value}`, which Codewhale needs to keep this session's approval posture: {error}"
++                    ))),
++                    "the agent refused its mode",
++                )
++            })?;
++        control.current = Some(value.clone());
+     }
+     let enforced = chosen.is_some();
+     Ok(Some(json!({
+@@ -300,13 +303,19 @@ fn run_session(
+                 let _ = signals.blocking_send(AgentSignal::Finished(result));
+             }
+             SessionCommand::SetChoices { choices, reply } => {
+-                let result = apply_choices(&mut client, &session_id, &offer, &choices)
++                let result = apply_choices(&mut client, &session_id, &mut offer, &choices)
++                    .map(|()| {
++                        (!offer.controls.is_empty()).then(|| {
++                            offer.thought_level_control().and_then(|control| {
++                                control
++                                    .current
++                                    .as_deref()
++                                    .filter(|value| control.offers(value))
++                                    .map(str::to_owned)
++                            })
++                        })
++                    })
+                     .map_err(|error| sign_in_or(error, &launch, login));
+-                if result.is_ok() {
+-                    for (id, value) in choices {
+-                        set_choice_current(&mut offer, id, value);
+-                    }
+-                }
+                 let _ = reply.send(result);
+             }
+         }
+@@ -440,15 +449,18 @@ fn set_choice_current(offer: &mut SessionOffer, id: &str, value: String) {
+ fn apply_choices(
+     client: &mut AcpClient,
+     session_id: &str,
+-    offer: &SessionOffer,
++    offer: &mut SessionOffer,
+     choices: &[(&'static str, String)],
+ ) -> Result<()> {
+     for (id, value) in choices {
+         let shown = label(Some(&Value::String(value.clone())), "");
+         if offer.controls.is_empty() && *id == "model" {
++            client
++                .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
++                .map_err(|error| rejected_choice(id, &shown, error))?;
+             continue;
+         }
+-        let Some(control) = resolve_choice_control(offer, id) else {
++        let Some(control) = resolve_choice_control(offer, id).cloned() else {
+             return Err(refuse(
+                 refusal::CONTROL_NOT_OFFERED,
+                 format!("The agent does not offer a {id} choice, so `{shown}` was not applied."),
+@@ -465,24 +477,14 @@ fn apply_choices(
+                 ),
+             ));
+         }
+-    }
+-    for (id, value) in choices {
+-        let shown = label(Some(&Value::String(value.clone())), "");
+-        if offer.controls.is_empty() && *id == "model" {
+-            client
+-                .set_config_option(session_id, "model", value, SETUP_TIMEOUT)
+-                .map_err(|error| rejected_choice(id, &shown, error))?;
+-            continue;
+-        }
+-        let Some(cont
+```
+
+---
+
+### Incident Patch 3: `d612e93e` (2026-12-01)
+**Commit Message**: chore(changelog): sync crates/tui/CHANGELOG.md with root CHANGELOG.md
+
+Fixes Version drift check on PR #7603 (check-versions.sh --range-audit-advisory clean).
+
+**File**: `crates/tui/CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -33,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Changed
+ 
++- **Trimmed default starter skills (generation 24):** moved optional consumer/lifestyle skills (`flights`, `image-search`, `money`, `photos`, `podcast`, `shopping`, `spotify`, `tts`) out of Core's default bundled starter pack so new sessions start with a leaner system prompt; existing unmodified copies stay in place cleanly across upgrades, and they remain available via the `everyday-skills` marketplace plugin.
+ - **Effortless ChatGPT account switching:** `codewhale auth chatgpt-revoke` clears cached dynamic OAuth client registrations in `chatgpt-host.json`, interactive ChatGPT login starts fresh without pinning a previous `login_hint`, and `--reauth` forces a clean re-authentication flow.
+ - **The plugin runtime is now called the plugin host:** `/plugin` status, tool, command and hook messages, approval cards, `codewhale doctor`, the docs, the feature table, the translations in 14 languages and the bundled plugin-creator skill say "plugin host" and "plugin" where they said "extension host" and "extension" (an untouched copy of the skill updates; an edited one stays as it is). The bundled first-party catalog (marketplace revision `2138f8b`) says plugin in its own description and in the Hello Extension sample's. The `[extension_host]` setting, `--enable extension_host`, the `/extensions` alias, `extension:<id>` origins and the sample's name are unchanged, and an error raised by a plugin still ends "(extension error N)".
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7565** (2026-11-27): fix(engine): preserve pasted summary headers during compaction (@NieZhuZhu)
-- **PR #7563** (2026-11-27): fix(tui): open inline skill completion after CJK text (@chuenchen309)
-- **PR #7561** (2026-11-25): fix(util,engine): resolve remaining R5 durability, grep timeout cancel, and bounded review read defects (@NieZhuZhu)
-- **PR #7560** (2026-11-25): chore(release): cut 0.10.5 (@Hmbown)
-- **PR #7559** (closed): docs(changelog): consolidate and deduplicate the 0.10.5 Unreleased notes (@Hmbown)
-- **PR #7558** (2026-11-24): feat(0.10.5): DSH 0.2.2 host services, per-plugin settings, telemetry honesty, and Wave 2 runtime (@Hmbown)
+- **PR #7604** (2026-12-01): Keep spaces in hotbar search (@NieZhuZhu)
+- **PR #7603** (2026-12-01): feat(skills): move 8 optional lifestyle skills out of Core default starter pack (generation 24) (@Hmbown)
+- **PR #7602** (2026-12-01): Fix paste in the F1 help filter (@NieZhuZhu)
+- **PR #7601** (2026-11-30): fix(tui): accept paste in command search (@NieZhuZhu)
+- **PR #7600** (closed): web: repin the membership terms draft to compute minutes (@Hmbown)
+- **PR #7599** (2026-12-01): fix(tui): keep the selected file visible in short terminals (@NieZhuZhu)
 
 ---
 
@@ -2115,21 +2630,48 @@ Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Give network-policy install refusals a stable error code
+## X. acp): clear stopped-session thought_level on model switch and roll back partial 
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/app-server/src/runtime_api/tests/external_agent_options.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in codewhale-hq/Codewhale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54f552af`: Give network-policy install refusals a stable error code. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e3790672`: acp): clear stopped-session thought_level on model switch and roll back partial SetChoices. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/app-server/src/runtime_api/tests/external_agent_options.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- Plugin and skill installs refused by the network policy now answer HTTP 403 with `error.code` set to `network_approval_required` (host needs approval) or `network_denied` (host refused), so clients can show a clear message without matching the sentence. The policy and message text are unchanged.
+    let long_valid_len = "x".repeat(100);
+    let long_unoffered = client
+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
+        .json(&json!({"thought_level": long_valid_len}))
+        .send()
+        .await?;
+    assert_eq!(long_unoffered.status(), HttpStatus::FAILED_DEPENDENCY);
+    let long_unoffered_body: Value = long_unoffered.json().await?;
+    assert_eq!(long_unoffered_body["error"]["code"], "choice_not_offered");
+
+    let too_long_thought = client
+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
+        .json(&json!({"thought_level": "x".repeat(129)}))
+        .send()
+        .await?;
+    assert_eq!(too_long_thought.status(), HttpStatus::BAD_REQUEST);
+
+    let combined_failed = client
+        .patch(format!("http://{addr}/v1/threads/{thread_id}"))
+        .json(&json!({"model": values[0], "thought_level": "invalid"}))
+        .send()
+        .await?;
+    assert_eq!(combined_failed.status(), HttpStatus::FAILED_DEPENDENCY);
+    let combined_failed_body: Value = combined_failed.json().await?;
+    assert_eq!(combined_failed_body["error"]["code"], "choice_not_offered");
+
+    let after_rollback_summaries: Vec<Value> = client
+        .get(format!("
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2139,7 +2681,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54f552af` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e3790672` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

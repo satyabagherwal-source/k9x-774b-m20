@@ -2603,10 +2603,10 @@
     "repository": "codewhale-hq/Codewhale",
     "platform": "github",
     "sourceUrl": "https://github.com/Hmbown/Codewhale",
-    "sourceVersion": "54f552af",
+    "sourceVersion": "fe4d29f1",
     "license": "MIT",
-    "contentHash": "c9c77c7241c049ed7caaa8e27eb31a59ba9b7a7a5e838b7e4ebc8a21ac164b52",
-    "lastHarvestedAt": "2026-11-29T22:41:34.730Z",
+    "contentHash": "f9431520f952ab2ffe5b8df321b06e737a0e58156c3dfb1204b1cba7dd2290d7",
+    "lastHarvestedAt": "2026-12-01T05:28:34.976Z",
     "learningId": "learn-github-codewhale-hq-codewhale"
   },
   "zulip-zulip": {
@@ -8203,10 +8203,10 @@
     "repository": "modelcontextprotocol/kotlin-sdk",
     "platform": "github",
     "sourceUrl": "https://github.com/modelcontextprotocol/kotlin-sdk",
-    "sourceVersion": "2deddb62",
+    "sourceVersion": "8a70f583",
     "license": "NOASSERTION",
-    "contentHash": "8b16d4a7182e820ba44444836bff61315ab8062b07711164a9620764d4928e89",
-    "lastHarvestedAt": "2026-11-27T18:43:48.095Z",
+    "contentHash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
+    "lastHarvestedAt": "2026-12-01T05:28:37.390Z",
     "learningId": "learn-github-modelcontextprotocol-kotlin-sdk"
   },
   "ivanvorobei-swiftui": {

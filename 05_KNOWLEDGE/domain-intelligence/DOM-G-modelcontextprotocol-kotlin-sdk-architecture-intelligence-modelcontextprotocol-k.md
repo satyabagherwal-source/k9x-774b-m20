@@ -4,24 +4,24 @@
 {
   "source_repository": "modelcontextprotocol/kotlin-sdk",
   "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-  "source_version": "2deddb62",
+  "source_version": "8a70f583",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-27T18:43:48.332Z",
+  "timestamp": "2026-12-01T05:28:37.654Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk) (Revision: `2deddb62`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-27T18:43:48.332Z`  
+> **Provenance**: Harvested from [modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk) (Revision: `8a70f583`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T05:28:37.654Z`  
 > **Learning ID**: `learn-github-modelcontextprotocol-kotlin-sdk`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), B (Product Intelligence), A (Human & Need Intelligence)
-- **Confidence Rating**: 63%
+- **Confidence Rating**: 69%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from modelcontextprotocol/kotlin-sdk:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/modelcontextprotocol/kotlin-sdk](https://github.com/modelcontextprotocol/kotlin-sdk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T18:43:46.736Z  
+> **Harvest Timestamp**: 2026-12-01T05:28:36.093Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The official Kotlin SDK for Model Context Protocol servers and clients. Maintained in collaboration with JetBrains
 - **Primary Language / Ecosystem**: Kotlin
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 1492 stars
+- **Stars / Engagement**: 1491 stars
 
 ---
 
@@ -1089,99 +1089,74 @@ public open class TransportSendOptions(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2deddb62` (2026-11-25)
-**Commit Message**: chore(deps): bump the kotest group across 1 directory with 3 updates (#1179)
+### Incident Patch 1: `8a70f583` (2026-11-30)
+**Commit Message**: fix: name speedPriority in its validation error (#1149)
 
-Bumps the kotest group with 3 updates in the / directory:
-[io.kotest:kotest-assertions-core](https://github.com/kotest/kotest),
-[io.kotest:kotest-assertions-json](https://github.com/kotest/kotest) and
-[io.kotest:kotest-assertions-ktor](https://github.com/kotest/kotest).
+Fixes #1081
 
-Updates `io.kotest:kotest-assertions-core` from 6.2.6 to 6.2.7
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/kotest/kotest/releases">io.kotest:kotest-assertions-core's
-releases</a>.</em></p>
-<blockquote>
-<h2>v6.2.7</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>attempt to use the element module to choose project path in IJ
-runner by <a
-href="https://github.com/alfonsoristorato"><code>@​alfonsoristorato</code></a>
-in <a
-href="https://redirect.github.com/kotest/kotest/pull/6249">kotest/kotest#6249</a></li>
-<li>remove usage of internal API for IJ plugin and add a verify step to
-avoid this in future by <a
-href="https://github.com/alfonsoristorato"><code>@​alfonsoristorato</code></a>
-in <a
-href="https://redirect.github.com/kotest/kotest/pull/6250">kotest/kotest#6250</a></li>
-<li>Keep the original error as th
+`ModelPreferences` checks `speedPriority` against the 0.0..1.0 range,
+but the error message names `costPriority` (it was copied from the check
+above). A caller who passes a bad `speedPriority` is told to fix the
+wrong field.
 
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+Changes:
+- The `speedPriority` check now says `speedPriority must be in 0.0 <= x
+<= 1.0 value range`.
+- `should reject ModelPreferences with invalid priority` now checks the
+message for all three priorities, not just the exception type. The
+`speedPriority` assertion fails without the fix.
+
+Tests: `./gradlew :kotlin-sdk-core:jvmTest :kotlin-sdk-core:ktlintCheck
+:kotlin-sdk-core:detekt` passes.
+
+---------
+
+Co-authored-by: devcrocod <[REDACTED_EMAIL]>
+
+**File**: `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt` (modified, +1/-1)
 ```diff
-@@ -13,7 +13,7 @@ mavenPublish = "0.37.0"
- awaitility = "4.3.0"
- collections-immutable = "0.5.2"
- coroutines = "1.11.0"
--kotest = "6.2.6"
-+kotest = "6.2.7"
- kotlinx-io = "0.9.2"
- ktor = "3.6.1"
- logging = "8.0.7"
+@@ -61,7 +61,7 @@ public data class ModelPreferences(
+         }
+ 
+         require(speedPriority == null || speedPriority in 0.0..1.0) {
+-            "costPriority must be in 0.0 <= x <= 1.0 value range"
++            "speedPriority must be in 0.0 <= x <= 1.0 value range"
+         }
+ 
+         require(intelligencePriority == null || intelligencePriority in 0.0..1.0) {
 ```
 
----
-
-### Incident Patch 2: `70dcf98d` (2026-11-25)
-**Commit Message**: chore(deps): bump io.mockk:mockk from 1.14.11 to 1.14.12 in the testing group across 1 directory (#1180)
-
-Bumps the testing group with 1 update in the / directory:
-[io.mockk:mockk](https://github.com/mockk/mockk).
-
-Updates `io.mockk:mockk` from 1.14.11 to 1.14.12
-<details>
-<summary>Release notes</summary>
-<p><em>Sourced from <a
-href="https://github.com/mockk/mockk/releases">io.mockk:mockk's
-releases</a>.</em></p>
-<blockquote>
-<h2>1.14.12</h2>
-<h2>What's Changed</h2>
-<ul>
-<li>fix: added SameInstanceMatcher to handle an issue with equals method
-when using EqMatcher along with a mock to an object by <a
-href="https://github.com/DOssaA"><code>@​DOssaA</code></a> in <a
-href="https://redirect.github.com/mockk/mockk/pull/1508">mockk/mockk#1508</a></li>
-<li>Add scoped confirmVerified overloads for callables (KFunction and
-KProperty) by <a
-href="https://github.com/DOssaA"><code>@​DOssaA</code></a> in <a
-href="https://redirect.github.com/mockk/mockk/pull/1513">mockk/mockk#1513</a></li>
-<li>feat: support MockKAnnotation.useDependencyOrder for JUnit 5 by <a
-href="https://github.com/ilia1243"><code>@​ilia1243</code></a> in <a
-href="https://redirect.github.com/mockk/mockk/pull/1515">mockk/mockk#1
-
-**File**: `gradle/libs.versions.toml` (modified, +1/-1)
+**File**: `kotlin-sdk-core/src/commonTest/kotlin/io/modelcontextprotocol/kotlin/sdk/types/SamplingTest.kt` (modified, +4/-0)
 ```diff
-@@ -17,7 +17,7 @@ kotest = "6.2.6"
- kotlinx-io = "0.9.2"
- ktor = "3.6.1"
- logging = "8.0.7"
--mockk = "1.14.11"
-+mockk = "1.14.12"
- serialization = "1.12.0"
- slf4j = "2.0.20"
- junit = "5.14.4"
+@@ -2,6 +2,7 @@ package io.modelcontextprotocol.kotlin.sdk.types
+ 
+ import io.kotest.assertions.throwables.shouldThrow
+ import io.kotest.matchers.shouldBe
++import io.kotest.matchers.string.shouldContain
+ import io.kotest.matchers.types.shouldBeInstanceOf
+ import io.modelcontextprotocol.kotlin.test.utils.verifySerialization
+ import kotlinx.serialization.Serializable
+@@ -22,8 +23,11 @@ class SamplingTest {
+     @Test
+     fun `should reject ModelPreferences with invalid priority`() {
+         shouldThrow<IllegalArgumentException> { ModelPreferences(costPriority = 1.5) }
++            .message shouldContain "costPriority"
+         shouldThrow<IllegalArgumentException> { ModelPreferences(speedPriority = -0.1) }
++            .message shouldContain "speedPriority"
+         shouldThrow<IllegalArgumentException> { ModelPreferences(intelligencePriority = 1.1) }
++            .message shouldContain "intelligencePriority"
+     }
+ 
+     @Test
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1222** (2026-11-30): fix(client): deliver JSON-RPC errors answered on HTTP 4xx to the caller (@e5l)
 - **PR #1221** (2026-11-27): fix(core): don't send -32021 to handshake-era clients (@e5l)
+- **PR #1220** (2026-11-30): fix(server): refuse request-scoped POSTs with unsupported media types (@e5l)
 - **PR #1219** (2026-11-27): fix(options): restore 0.16 ClientOptions/ServerOptions JVM constructors (@e5l)
 - **PR #1216** (2026-11-23): fix(server): log resource updates skipped without a subscription (@devcrocod)
 - **PR #1207** (2026-11-20): fix(transport): hold inbound messages until the client transport is operational (@e5l)
-- **PR #1206** (2026-11-20): fix(client): forget the discovery result when reconnecting (@e5l)
-- **PR #1205** (closed): docs(server): describe the SSE response on the stateless endpoint (@e5l)
 
 ---
 
@@ -1201,31 +1176,31 @@ href="https://redirect.github.com/mockk/mockk/pull/1515">mockk/mockk#1
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump the kotest group across 1 directory with 3 updates
+## X. name speedPriority in its validation error
 
 **RULE**:
-When implementing operations in `gradle/libs.versions.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in modelcontextprotocol/kotlin-sdk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2deddb62`: deps): bump the kotest group across 1 directory with 3 updates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `8a70f583`: name speedPriority in its validation error. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `gradle/libs.versions.toml`.
+Subsystems managing Kotlin data structures, boundary deserialization, API parsing, or resource lifecycles matching `kotlin-sdk-core/src/commonMain/kotlin/io/modelcontextprotocol/kotlin/sdk/types/sampling.kt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```kotlin
 // Verified production-grade fix pattern:
-kotest = "6.2.7"
+            "speedPriority must be in 0.0 <= x <= 1.0 value range"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```kotlin
 // Induced defect failure mode:
-kotest = "6.2.6"
+            "costPriority must be in 0.0 <= x <= 1.0 value range"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2deddb62` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `8a70f583` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

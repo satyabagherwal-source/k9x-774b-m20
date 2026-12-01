@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T05:19:24.917Z",
+  "last_updated": "2026-12-01T05:28:45.153Z",
   "total_records": 3065,
   "domains": {
     "A": {
@@ -9798,8 +9798,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "765489b9aadd666a6684c444fe9392d98e6f6f375262ef41dcef5928c8b2132b",
-      "created_at": "2026-12-01T03:52:21.869Z"
+      "content_hash": "8588f9be618bc209065bf4b61aa20b107928c5b8d02d7d9f26e403857d87e85e",
+      "created_at": "2026-12-01T05:28:45.153Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16906,8 +16906,8 @@
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "repository": "codewhale-hq/Codewhale",
-      "content_hash": "f7ffdcdabc1aba2c0164571e7069bfdd4ca53e29e1b0757f694c02d88ec6e089",
-      "created_at": "2026-11-29T22:41:35.216Z"
+      "content_hash": "d5c7847779c39ee2b7d2be5c566b7649d060df1913d20a0725ee7802377309c0",
+      "created_at": "2026-12-01T05:28:35.481Z"
     },
     "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-codewhale-hq-codewhale-learnings-core-invariants",
@@ -19397,8 +19397,8 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-learnings-architecture-intelligence-hmbown-codewhale-learnings-.md",
       "repository": "hmbown-codewhale-learnings",
-      "content_hash": "21fd8eae6a073e29a056de66c419b4261970250c8bae8c4f6b45b27dc951fe4f",
-      "created_at": "2026-11-29T22:41:52.668Z"
+      "content_hash": "ce161326d521901b59b2bb23229a713280a2c0636adf9046250996f8fb46ec59",
+      "created_at": "2026-12-01T05:28:43.034Z"
     },
     "DOM-D-D6B073D5": {
       "record_id": "DOM-D-D6B073D5",
@@ -23097,8 +23097,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "content_hash": "f7b6ed2544a5c62b05a100443aa11e95bc61fdb9425c164adb8dde14dd00abb8",
-      "created_at": "2026-11-27T18:43:48.528Z"
+      "content_hash": "d4bb2d3b3385e6838629e711a63c66e59afe8655b716cd5f2af0b491696d5af3",
+      "created_at": "2026-12-01T05:28:37.874Z"
     },
     "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria": {
       "record_id": "domain_intelligence-architecture-intelligence-modelcontextprotocol-kotlin-sdk-learnings-core-invaria",
@@ -23106,8 +23106,8 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-learnings-architecture-intelligence-modelcontext.md",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
-      "content_hash": "ac75554c2a7df29ce18f0b29a9f2dfe18c1cce9fad2b09869e3d77a1d2d028e1",
-      "created_at": "2026-11-27T18:44:03.203Z"
+      "content_hash": "17fe1d0ec3dc9e97f91b52d3ac39546146c2e8bee292f30c35f28a8b0a58f276",
+      "created_at": "2026-12-01T05:28:44.190Z"
     },
     "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-materializeinc-materialize-learnings-core-invariants",

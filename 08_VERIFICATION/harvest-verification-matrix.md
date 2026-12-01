@@ -14893,3 +14893,5 @@
 | `CYCLE-20261201-MW6D` | `2026-12-01T05:09:56.965Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11513` | Yes (`b267d7c2...`) |
 | `CYCLE-20261201-YTAC` | `2026-12-01T05:19:13.092Z` | `nsh07/Tomato` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11514` | Yes (`aa1fc163...`) |
 | `CYCLE-20261201-YX33` | `2026-12-01T05:19:18.015Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11496` | Yes (`9605fd9a...`) |
+| `CYCLE-20261201-AUU4` | `2026-12-01T05:28:34.972Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11515` | Yes (`f9431520...`) |
+| `CYCLE-20261201-AWP5` | `2026-12-01T05:28:37.385Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11516` | Yes (`5ac1cd43...`) |

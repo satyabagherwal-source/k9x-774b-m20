@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T05:19:25.331Z",
+  "last_updated": "2026-12-01T05:28:45.525Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T05:19:24.236Z",
@@ -268,7 +268,7 @@
       "staged_for_review": 1
     },
     "zseven-w-openpencil-learnings.md": {
-      "processed_at": "2026-12-01T03:52:21.276Z",
+      "processed_at": "2026-12-01T05:28:44.596Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -353,7 +353,7 @@
       "staged_for_review": 0
     },
     "hmbown-codewhale-learnings.md": {
-      "processed_at": "2026-11-29T22:41:51.963Z",
+      "processed_at": "2026-12-01T05:28:42.414Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -948,7 +948,7 @@
       "staged_for_review": 1
     },
     "modelcontextprotocol-kotlin-sdk-learnings.md": {
-      "processed_at": "2026-11-27T18:44:01.826Z",
+      "processed_at": "2026-12-01T05:28:43.632Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4173,7 +4173,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6351,
+  "total_dossiers_evaluated": 6354,
   "total_canonical_promoted": 649,
-  "total_staged_for_review": 4759
+  "total_staged_for_review": 4762
 }

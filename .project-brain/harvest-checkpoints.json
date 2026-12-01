@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T05:19:18.029Z",
+  "last_updated": "2026-12-01T05:28:37.398Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4041,14 +4041,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-codewhale-hq-codewhale",
-      "content_hash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
-      "verified_at": "2026-11-30T22:25:25.583Z",
+      "content_hash": "f9431520f952ab2ffe5b8df321b06e737a0e58156c3dfb1204b1cba7dd2290d7",
+      "verified_at": "2026-12-01T05:28:34.985Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:25:25.583Z"
+      "last_updated": "2026-12-01T05:28:34.985Z"
     },
     "zulip/zulip": {
       "repository": "zulip/zulip",
@@ -12336,14 +12336,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "content_hash": "8b16d4a7182e820ba44444836bff61315ab8062b07711164a9620764d4928e89",
-      "verified_at": "2026-11-27T18:43:48.103Z",
+      "content_hash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
+      "verified_at": "2026-12-01T05:28:37.398Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T18:43:48.103Z"
+      "last_updated": "2026-12-01T05:28:37.398Z"
     },
     "ivanvorobei/SwiftUI": {
       "repository": "ivanvorobei/SwiftUI",

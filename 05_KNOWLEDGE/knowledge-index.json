@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T05:19:25.141Z",
+  "last_updated": "2026-12-01T05:28:45.349Z",
   "total_verified_learnings": 9172,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28322,
+  "total_items": 28327,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "765489b9aadd666a6684c444fe9392d98e6f6f375262ef41dcef5928c8b2132b",
+      "content_hash": "8588f9be618bc209065bf4b61aa20b107928c5b8d02d7d9f26e403857d87e85e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:52:21.869Z"
+      "persisted_at": "2026-12-01T05:28:45.153Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "4c0f57b5e5fa833052b3dbc464909d4a1ed0367d71f0984f4e0d7b8706edf16e",
+      "content_hash": "a0067b64497dd3dc54258936865146690b0f15e630dc10bb30ffb82e2a3e4531",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:52:22.079Z"
+      "persisted_at": "2026-12-01T05:28:45.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -234708,13 +234708,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "slug": "codewhale-hq-codewhale",
+      "slug": "hmbown-codewhale",
       "platform": "github",
-      "source_url": "https://github.com/codewhale-hq/Codewhale",
-      "source_version": "616b6f54",
-      "content_hash": "a7bffa47c2ece00d298d4c79b0a3d7c8c155999bd44d96b4582989bca122a030",
-      "dossier_path": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/codewhale-hq-codewhale-learnings.md",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fe4d29f1",
+      "content_hash": "f9431520f952ab2ffe5b8df321b06e737a0e58156c3dfb1204b1cba7dd2290d7",
+      "dossier_path": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hmbown-codewhale-learnings.md",
       "promoted_rules": [
         {
           "number": 8492,
@@ -234835,6 +234835,11 @@
           "number": 11448,
           "title": "Serialize the three real web-search Node host fixtures in nextest",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11515,
+          "title": "clear stopped-session thought_level on model switch and roll back partial",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -234842,7 +234847,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:25:25.212Z",
+      "verified_at": "2026-12-01T05:28:34.705Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -234884,34 +234889,34 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-hmbown-codewhale-architecture-intelligence-codewhale-hq-codewhale-core-invariant.md",
       "title": "Architecture Intelligence: codewhale-hq/Codewhale Core Invariants",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "54f552af",
-      "content_hash": "f7ffdcdabc1aba2c0164571e7069bfdd4ca53e29e1b0757f694c02d88ec6e089",
+      "source_version": "fe4d29f1",
+      "content_hash": "d5c7847779c39ee2b7d2be5c566b7649d060df1913d20a0725ee7802377309c0",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T22:41:35.216Z"
+      "persisted_at": "2026-12-01T05:28:35.481Z"
     },
     "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona": {
       "item_id": "agent_contract-agent-contract-codewhale-hq-codewhale-autonomous-specialist-persona",
       "artifact_type": "agent_contract",
       "target_folder": "02_AGENT_INTELLIGENCE",
-      "relative_path": "02_AGENT_INTELLIGENCE/codewhale-hq-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-speciali.md",
+      "relative_path": "02_AGENT_INTELLIGENCE/hmbown-codewhale-agent-contract-codewhale-hq-codewhale-autonomous-specialist-per.md",
       "title": "Agent Contract: codewhale-hq/Codewhale Autonomous Specialist Persona",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "616b6f54",
-      "content_hash": "b0ced63861a2178a7e35d3b734ab1988af39bb3d83ac7e4a01f2b3ee92b1afc0",
-      "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:25:26.535Z"
+      "source_version": "fe4d29f1",
+      "content_hash": "b4db1846d2f6615348f0eb895ed5a24d96e6666f0117b875941b330ea92480d8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:28:35.689Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-codewhale-hq-codewhale",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/codewhale-hq-codewhale-verification-protocol-empirical-defect-shield-for-codewha.md",
+      "relative_path": "08_VERIFICATION/hmbown-codewhale-verification-protocol-empirical-defect-shield-for-codewhale-hq-.md",
       "title": "Verification Protocol: Empirical Defect Shield for codewhale-hq/Codewhale",
       "repository": "codewhale-hq/Codewhale",
-      "source_version": "616b6f54",
-      "content_hash": "0d7ad7af21a311efc83025335ac6a5269a61f83e89ef6f43231dcc6e3c80388c",
+      "source_version": "fe4d29f1",
+      "content_hash": "fac8fccd7e1cc83a025e03fdfe5d21ff879ff378c467df14ad17cb81cdd3fb8e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:25:26.885Z"
+      "persisted_at": "2026-12-01T05:28:35.871Z"
     },
     "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model": {
       "item_id": "candidate_directive-extension-host-fill-the-dsh-broker-llm-arm-on-the-engine-s-own-auxiliary-model",
@@ -244466,9 +244471,9 @@
       "title": "Architecture Intelligence: hmbown-codewhale-learnings Core Invariants",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "21fd8eae6a073e29a056de66c419b4261970250c8bae8c4f6b45b27dc951fe4f",
+      "content_hash": "ce161326d521901b59b2bb23229a713280a2c0636adf9046250996f8fb46ec59",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T22:41:52.668Z"
+      "persisted_at": "2026-12-01T05:28:43.034Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-hmbown-codewhale-learnings",
@@ -244490,9 +244495,9 @@
       "title": "Agent Contract: hmbown-codewhale-learnings Autonomous Specialist Persona",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d8a701d98cf79132ab6cf75f89233fd47c40268a73554aaa74d658820e45f7f",
+      "content_hash": "c5b60828477884a52feddc4cfcb77b1ec63f0528291ef7548f59aeed4c5f8a01",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T22:41:52.888Z"
+      "persisted_at": "2026-12-01T05:28:43.252Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hmbown-codewhale-learnings",
@@ -244502,9 +244507,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for hmbown-codewhale-learnings",
       "repository": "hmbown-codewhale-learnings",
       "source_version": "HEAD",
-      "content_hash": "bb3045377a3072b92540c5fb6e93f3874f45a7e942e228c296daf5bde91f710d",
+      "content_hash": "1fc0ec5bc46c3842fdfd7132bf0304944e0b7149b93fcd53f47449993c9a6c6d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T22:41:53.090Z"
+      "persisted_at": "2026-12-01T05:28:43.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-speridlabs-iris-3b-learnings-core-invariants",
@@ -256068,8 +256073,8 @@
       "slug": "modelcontextprotocol-kotlin-sdk",
       "platform": "github",
       "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
-      "source_version": "2deddb62",
-      "content_hash": "8b16d4a7182e820ba44444836bff61315ab8062b07711164a9620764d4928e89",
+      "source_version": "8a70f583",
+      "content_hash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
       "dossier_path": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/modelcontextprotocol-kotlin-sdk-learnings.md",
       "promoted_rules": [
@@ -256087,6 +256092,11 @@
           "number": 10950,
           "title": "bump the kotest group across 1 directory with 3 updates",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11516,
+          "title": "name speedPriority in its validation error",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -256094,7 +256104,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T18:43:47.821Z",
+      "verified_at": "2026-12-01T05:28:37.123Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -256136,10 +256146,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-modelcontextprotocol-kotlin-sdk-architecture-intelligence-modelcontextprotocol-k.md",
       "title": "Architecture Intelligence: modelcontextprotocol/kotlin-sdk Core Invariants",
       "repository": "modelcontextprotocol/kotlin-sdk",
-      "source_version": "2deddb62",
-      "content_hash": "f7b6ed2544a5c62b05a100443aa11e95bc61fdb9425c164adb8dde14dd00abb8",
+      "source_version": "8a70f583",
+      "content_hash": "d4bb2d3b3385e6838629e711a63c66e59afe8655b716cd5f2af0b491696d5af3",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:43:48.528Z"
+      "persisted_at": "2026-12-01T05:28:37.874Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-modelcontextprotocol-kotlin-sd",
@@ -256149,9 +256159,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for modelcontextprotocol-kotlin-sdk-learnings",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0de228d8826eae89b195c655db31a3afe3cc64c32cd0a7e916dbe050a98f99d",
+      "content_hash": "a86a134c5c0d34de162a1a540267083b06fbbddf6e4ee2c3fe936ff3bec56317",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T18:44:03.398Z"
+      "persisted_at": "2026-12-01T05:28:44.393Z"
     },
     "rule-8647": {
       "learning_id": "rule-8647",
@@ -256211,9 +256221,9 @@
       "title": "Architecture Intelligence: modelcontextprotocol-kotlin-sdk-learnings Core Invariants",
       "repository": "modelcontextprotocol-kotlin-sdk-learnings",
       "source_version": "HEAD",
-      "content_hash": "ac75554c2a7df29ce18f0b29a9f2dfe18c1cce9fad2b09869e3d77a1d2d028e1",
+      "content_hash": "17fe1d0ec3dc9e97f91b52d3ac39546146c2e8bee292f30c35f28a8b0a58f276",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T18:44:03.203Z"
+      "persisted_at": "2026-12-01T05:28:44.190Z"
     },
     "candidate_directive-ci-nightly-fixes-2026-11-13": {
       "item_id": "candidate_directive-ci-nightly-fixes-2026-11-13",
@@ -364172,13 +364182,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-V43M-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-B2IU-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e30d96650ea07d4e5c8b38891151109a91ba2d9e6fc51340830499fc61470004",
+      "content_hash": "193e6c6cc9eb0e198339b70d8b624db5a1ab899d8a8f7c9862d842dee61116d0",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:52:21.637Z"
+      "persisted_at": "2026-12-01T05:28:44.937Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -390537,6 +390547,70 @@
       "content_hash": "d5548491e06a1e572509712ba591d4737e2cb983fdd49de05e3b958f75426a17",
       "domain_letter": "F",
       "persisted_at": "2026-12-01T05:19:22.457Z"
+    },
+    "rule-11515": {
+      "learning_id": "rule-11515",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11515,
+      "title": "clear stopped-session thought_level on model switch and roll back partial",
+      "source_url": "https://github.com/Hmbown/Codewhale",
+      "source_version": "fe4d29f1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T05:28:34.705Z"
+    },
+    "candidate_directive-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial": {
+      "item_id": "candidate_directive-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AV1M-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial.md",
+      "title": "clear stopped-session thought_level on model switch and roll back partial",
+      "repository": "codewhale-hq/Codewhale",
+      "source_version": "fe4d29f1",
+      "content_hash": "1ee33d4b0a67eb136f3458ab96665f0c80a82680e163bb37a0998a16d4c08cc3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:28:35.246Z"
+    },
+    "rule-11516": {
+      "learning_id": "rule-11516",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11516,
+      "title": "name speedPriority in its validation error",
+      "source_url": "https://github.com/modelcontextprotocol/kotlin-sdk",
+      "source_version": "8a70f583",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T05:28:37.123Z"
+    },
+    "candidate_directive-name-speedpriority-in-its-validation-error": {
+      "item_id": "candidate_directive-name-speedpriority-in-its-validation-error",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B1SG-name-speedpriority-in-its-validation-error.md",
+      "title": "name speedPriority in its validation error",
+      "repository": "modelcontextprotocol-kotlin-sdk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c14d5822e40f4ceea7c31eca6066adddb7249bccc3bba2ec5dd628153db0c041",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:28:43.984Z"
+    },
+    "candidate_directive-acp-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial": {
+      "item_id": "candidate_directive-acp-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-B0W8-acp-clear-stopped-session-thought_level-on-model-switch-and-roll-back-partial.md",
+      "title": "acp): clear stopped-session thought_level on model switch and roll back partial",
+      "repository": "hmbown-codewhale-learnings",
+      "source_version": "HEAD",
+      "content_hash": "148760071c7e5c664294ae78b01538cd7eb3d12361d6cc6b961badbd7144641f",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T05:28:42.828Z"
     }
   },
   "ai-builder-brain": {

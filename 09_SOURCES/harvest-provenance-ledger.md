@@ -14926,3 +14926,5 @@ Every entry in this ledger must capture:
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `a1491d50` | Multi-dimensional audit evidence | 2026-12-01T05:09:56.970Z |
 | `learn-github-nsh07-tomato` | `https://github.com/nsh07/Tomato` | `719a5800` | Multi-dimensional audit evidence | 2026-12-01T05:19:13.097Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d1034f83` | Multi-dimensional audit evidence | 2026-12-01T05:19:18.021Z |
+| `learn-github-codewhale-hq-codewhale` | `https://github.com/Hmbown/Codewhale` | `fe4d29f1` | Multi-dimensional audit evidence | 2026-12-01T05:28:34.976Z |
+| `learn-github-modelcontextprotocol-kotlin-sdk` | `https://github.com/modelcontextprotocol/kotlin-sdk` | `8a70f583` | Multi-dimensional audit evidence | 2026-12-01T05:28:37.390Z |
