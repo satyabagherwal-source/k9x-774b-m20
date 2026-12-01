@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T02:21:35.961Z",
-  "total_records": 3052,
+  "last_updated": "2026-12-01T02:30:58.366Z",
+  "total_records": 3053,
   "domains": {
     "A": {
       "total": 29,
@@ -2864,7 +2864,7 @@
       ]
     },
     "K": {
-      "total": 208,
+      "total": 209,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3073,7 +3073,8 @@
         "domain_intelligence-quality-verification-intelligence-codewhale-hq-codewhale-learnings-core-invarian",
         "DOM-K-60179838",
         "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants"
       ]
     },
     "L": {
@@ -9785,8 +9786,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "c08c0f3513e65519bba9be2f03b90a5b62f24d9b90670f4ec0033f233e36ecf8",
-      "created_at": "2026-12-01T02:21:35.961Z"
+      "content_hash": "e0e3c7965add7d4ad82431b566b4c1e1925fa299be6529508149b3cec584fce5",
+      "created_at": "2026-12-01T02:30:58.366Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -25712,8 +25713,8 @@
       "title": "Quality & Verification Intelligence: crate/crate Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-quality-verification-intelligence-crate-crate-core-invariants.md",
       "repository": "crate/crate",
-      "content_hash": "1bc3d7bc5c7c275b9d1adbc05ba76f3902cfd3cf17f914123fc46ebea1824a44",
-      "created_at": "2026-11-25T00:26:53.145Z"
+      "content_hash": "745f043ab871df8080aa70861d91040088526368477f61711d999ecafd5ba062",
+      "created_at": "2026-12-01T02:30:51.725Z"
     },
     "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-falkordb-falkordb-learnings-core-invariants",
@@ -41125,8 +41126,8 @@
       "title": "Architecture Intelligence: EL4CTEO/fast-anything Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-architecture-intelligence-el4cteo-fast-anything-core-invar.md",
       "repository": "EL4CTEO/fast-anything",
-      "content_hash": "c4993479c7626e3612c961f8f11b1d6a0c82878cf30b71009e025a07c895f611",
-      "created_at": "2026-11-29T02:40:32.720Z"
+      "content_hash": "d6a30c6f3cf9a3bbf4e2c7018f3f377d015bac24fd6803755e8abdb0ab07aac8",
+      "created_at": "2026-12-01T02:30:40.480Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-core-invariants",
@@ -41143,8 +41144,8 @@
       "title": "Architecture Intelligence: el4cteo-fast-anything-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-el4cteo-fast-anything-learnings-architecture-intelligence-el4cteo-fast-anything-.md",
       "repository": "el4cteo-fast-anything-learnings",
-      "content_hash": "06f965f25bf5ba8748f7f1c8a21fee66d3461c0d14b0649c2ccbc618aebc9593",
-      "created_at": "2026-11-29T02:40:53.705Z"
+      "content_hash": "ac8b3d1d175bdb5874ac4d32868fa9335f1b5a52313f5dc5f63f4d6f6273053d",
+      "created_at": "2026-12-01T02:30:55.665Z"
     },
     "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-bridgecrewio-checkov-learnings-core-invariants",
@@ -52272,6 +52273,15 @@
       "repository": "momenbasel-puremac-learnings",
       "content_hash": "2d9ef56b13cf88fbae3f47e5695e0bea6ce9d5c257ad517e4f97451ecb0d6f30",
       "created_at": "2026-12-01T02:12:03.987Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: crate-crate-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-crate-crate-learnings-quality-verification-intelligence-crate-crate-learnings-co.md",
+      "repository": "crate-crate-learnings",
+      "content_hash": "a502548b51f423d004013913084b73534200f713527a9861bb875759a633de11",
+      "created_at": "2026-12-01T02:30:57.135Z"
     }
   }
 }

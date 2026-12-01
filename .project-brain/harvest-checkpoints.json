@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T02:21:24.041Z",
+  "last_updated": "2026-12-01T02:30:51.160Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3471,14 +3471,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-crate-crate",
-      "content_hash": "5950376ea3e4435a9528ff1887d1cf568b5402bc4b620a93d4127262c812ece4",
-      "verified_at": "2026-11-27T15:36:46.802Z",
+      "content_hash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
+      "verified_at": "2026-12-01T02:30:51.159Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T15:36:46.802Z"
+      "last_updated": "2026-12-01T02:30:51.159Z"
     },
     "NucleoidAI/Nucleoid": {
       "repository": "NucleoidAI/Nucleoid",
@@ -19971,14 +19971,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-el4cteo-fast-anything",
-      "content_hash": "8634e2a047e83e38158b92525e6fdbe3021021e3c0024d0cf850d626f5794671",
-      "verified_at": "2026-11-29T02:40:32.270Z",
+      "content_hash": "9b4aec30605c2e03cdb7f1d9d9bb4eb96bce204f19730414f55ddea9a30e15c2",
+      "verified_at": "2026-12-01T02:30:39.911Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T02:40:32.270Z"
+      "last_updated": "2026-12-01T02:30:39.911Z"
     },
     "daveebbelaar/bama": {
       "repository": "daveebbelaar/bama",

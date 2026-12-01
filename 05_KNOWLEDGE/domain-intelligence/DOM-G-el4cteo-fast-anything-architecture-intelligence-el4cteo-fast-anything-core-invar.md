@@ -4,24 +4,24 @@
 {
   "source_repository": "EL4CTEO/fast-anything",
   "source_url": "https://github.com/EL4CTEO/fast-anything",
-  "source_version": "c3e3dc5b",
+  "source_version": "53161c9c",
   "license": "MIT",
-  "timestamp": "2026-11-29T02:40:32.519Z",
+  "timestamp": "2026-12-01T02:30:40.203Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-el4cteo-fast-anything",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `c3e3dc5b`).  
-> **License**: MIT | **Timestamp**: `2026-11-29T02:40:32.519Z`  
+> **Provenance**: Harvested from [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) (Revision: `53161c9c`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T02:30:40.203Z`  
 > **Learning ID**: `learn-github-el4cteo-fast-anything`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from EL4CTEO/fast-anything:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/el4cteo-fast-anything-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T02:40:31.093Z  
+> **Harvest Timestamp**: 2026-12-01T02:30:38.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the hot functions with your coding agent, prove they behave the same. Python, JS/TS, Ruby, Java, Kotlin, Go, PHP, C/C++, C#, R.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4711 stars
+- **Stars / Engagement**: 5131 stars
 
 ---
 
@@ -184,6 +184,8 @@ pub struct Verify {
     pub lang: Lang,
     /// Hash of the crate's sources this result is for (see backend::source_hash).
     pub source_hash: Option<String>,
+    /// The port was switched on and this verify failed, so the app is back on the original code.
+    pub switched_off: bool,
 }
 
 /// The forms a source may take in the file: as recorded, or with const and let swapped (a Node
@@ -362,9 +364,7 @@ impl Ctx {
     pub fn resolve_port(&self, id: Option<&str>) -> Result<String> {
         let ports = &self.state.ports;
         let names = || ports.keys().cloned().collect::<Vec<_>>().join(", ");
-        match id {
-            None => match ports.len() {
-                0 => bail!("nothing ported yet: run  fast-anything port
+    
 ```
 
 ### Core Architecture Module: `src/util.rs`
@@ -1059,11 +1059,11 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #173** (2026-11-29): **fix(php): scan tolerates Latin-1 sources and trailing commas (#171, #172)**
-  *Symptoms*: ## Summary - PHP `describe.php`: skip phantom parameters from trailing commas or whitespace-only lists between `(` and `)` (PHP 8 valid syntax). - Instrument/record PHP sources as bytes; `Patches` backs up/restores bytes so Latin-1 (and other non-UTF-8) comments no longer abort `scan` with a bare UTF-8 error, and the original encoding is restored. - Tests: trailing-comma/`__construct()` describe, Latin-1 `profile`, byte `insert_at`.  Fixes #171 Fixes #172  ## Test plan - [x] `cargo test --bin fast-anything php::` (Docker rust:1.91-bookworm + php-cli) — 7/7 ok - [ ] CI matrix on the PR
+- **Issue #191** (2026-11-30): **fix: coygeek's open issues (report, Android jank, R shim, docs, agent guidance)**
+  *Symptoms*: Fixes #182, #183, #184, #185, #186, #187, #188. Refs #189.  - report: replay cases and recorded real calls are counted separately; "stopped early" is only claimed against a calibrated baseline, with a 20% margin - Android: jank percentage shown when the frame count is absent - R shim: no `normalizePath(NA)` warning when there is no `--file=` argument (#189, not run: no Rscript here) - SKILL.md and MCP: editable file read from TASK.md (Kotlin and R use `src/port.rs`); TASK.md can hold real sample values - report: CLI/MCP text and output say the SVG card needs a saved bench  Tests: `cargo test --locked` 192 passed (Windows).  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-- **Issue #172** (2026-11-29): **PHP scan aborts with "stream did not contain valid UTF-8" (no file named) if any source file isn't UTF-8**
-  *Symptoms*: [Claude Opus 5.5] posting on behalf of [alekb]  ## What happens  If any `.php` file under the entry script's directory is not valid UTF-8, `fast-anything scan` aborts before profiling and does not say which file:  ``` $ fast-anything scan -- php app.php ⚡ fast-anything v0.9.0 ▸ profiling php app.php ✗ stream did not contain valid UTF-8 ```  Minimal repro, with a single Latin-1 byte in a comment:  ```sh mkdir repro && cd repro cat > app.php <<'PHP' <?php require __DIR__.'/lib.php'; $t = 0; for ($i = 0; $i < 100000; $i++) $t += twice($i); echo $t, "\n"; PHP printf '<?php\n// caf\xe9 (Latin-1 byte in a comment)\nfunction twice(int $x): int { return $x * 2; }\n' > lib.php php app.php                       # runs fine: 9999900000 fast-anything scan -- php app.php # ✗ stream did not contain valid UTF-8 ```  PHP itself doesn't care about the encoding of source files. Legacy code with Latin-1 or Windows-1252 comments, or a stray non-UTF-8 byte, runs fine, but it makes the whole project unscannable. In my case the culprit was one file with broken bytes in a commented-out block. I found it only by running `iconv` over every file by hand, because the error names no path.  ## Expected  Any of these, roughly in order of preference:  1. Read and patch the file as bytes (the inserted profiler line is ASCII and is placed at a byte offset `describe.php` already computes), so encoding doesn't matter. 2. Skip the file with a warning that names it, and profile the rest. 3. At minimum, name the f
+- **Issue #190** (2026-11-30): **docs: credit contributors of #181 and open issues**
+  *Symptoms*: Adds the three contributors missing from CONTRIBUTORS.md: 1985epma (#181), anmolsrivastavadev-pixel and coygeek (issues).  🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1080,186 +1080,506 @@ fn pairs<T: PartialEq + Sync>(clean: &[Vec<T>], max: usize) -> Vec<(usize, usize
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `f7d3e167` (2026-11-29)
-**Commit Message**: fix(php): scan tolerates Latin-1 sources and trailing commas in params (#173)
+### Incident Patch 1: `53161c9c` (2026-11-30)
+**Commit Message**: Merge pull request #191 from EL4CTEO/fix-coygeek-issues
 
-PHP 8 trailing commas and empty multiline parameter lists no longer
-deserialize as null names. Instrumenting reads files as bytes so
-non-UTF-8 comments do not abort the scan, and Patches backs up bytes
-so restores keep the original encoding. Fixes #171 and #172.
+fix: coygeek's open issues (report, Android jank, R shim, docs, agent guidance)
 
-Co-authored-by: SIGEX <[REDACTED_EMAIL]>
-Co-authored-by: Cursor <[REDACTED_EMAIL]>
-
-**File**: `src/native.rs` (modified, +11/-6)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -493,7 +493,7 @@ fn close(x: f64, y: f64, scale: f64) -> bool {
- /// sits in .fast/backup until then, so even a killed run is undone by the next one.
- pub struct Patches {
-     dir: PathBuf,
--    files: Vec<(PathBuf, Option<String>)>,
-+    files: Vec<(PathBuf, Option<Vec<u8>>)>,
- }
+@@ -50,7 +50,7 @@ Step by step:
+ | `report` | markdown + SVG card for your PR |
+ | `status` / `doctor` | where things stand / what's installed |
  
- impl Patches {
-@@ -508,30 +508,35 @@ impl Patches {
-         if self.files.iter().any(|(p, _)| p == path) {
-             return Ok(());
-         }
-+        // bytes: source may not be UTF-8 (PHP Latin-1 comments, etc.)
-         let original = if path.exists() {
--            Some(fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?)
-+            Some(fs::read(path).with_context(|| format!("reading {}", path.display()))?)
-         } else {
-             None
-         };
-         let n = self.files.len();
-         fs::write(self.dir.join(format!("{n}.path")), path.to_string_lossy().as_bytes())?;
--        if let Some(text) = &original {
--            fs::write(self.dir.join(format!("{n}.orig")), text)?;
-+        if let Some(bytes) = &original {
-+            fs::write(self.dir.join(format!("{n}.orig")), bytes)?;
-         }
-         self.files.push((path.to_path_buf(), original));
-         Ok(())
-     }
+-Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Every command takes `--json`.
++Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
  
-     pub fn write(&mut self, path: &Path, text: &str) -> Result<()> {
-+        self.write_bytes(path, text.as_bytes())
-+    }
-+
-+    pub fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> Result<()> {
-         self.track(path)?;
--        fs::write(path, text).with_context(|| format!("writing {}", path.display()))
-+        fs::write(path, bytes).with_context(|| format!("writing {}", path.display()))
-     }
+ ## Proof, not vibes
  
-     pub fn restore(&mut self) -> Result<()> {
-         let mut first_err = None;
-         for (path, original) in self.files.drain(..).rev() {
-             let r = match original {
--                Some(text) => fs::write(&path, text),
-+                Some(bytes) => fs::write(&path, bytes),
-                 None => fs::remove_file(&path)
-                     .or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) }),
-             };
 ```
 
-**File**: `src/php.rs` (modified, +69/-8)
+**File**: `skills/fast-anything/SKILL.md` (modified, +4/-2)
 ```diff
-@@ -133,11 +133,12 @@ fn hotspot(ctx: &Ctx, f: &Func, calls: u64, own: f64, cum: f64) -> Hotspot {
- }
+@@ -14,8 +14,10 @@ The `fast-anything` CLI measures, records, builds, checks and swaps. You write t
+    (a representative workload, not the test suite). Pick the top function marked "port it".
+    Skip anything under 2% of the run: porting it can't make a visible difference.
+ 2. **Port**: `fast-anything port <id>`. It re-runs the app, records up to 500 real calls, and creates
+-   `.fast/ports/<id>/` with a stub `src/lib.rs` and a `TASK.md`. Read TASK.md fully.
+-3. **Write the Rust** in `src/lib.rs` (Ruby, Java, Go, PHP, C, C++, C#: `src/port.rs`; `src/lib.rs` there is generated glue):
++   `.fast/ports/<id>/` with a stub and a `TASK.md`. Read TASK.md fully: it names the editable file and can
++   contain real argument and return values from the workload. If the workload has sensitive data, record with a
++   representative workload using synthetic or sanitized values.
++3. **Write the Rust** in the editable file TASK.md names (`src/lib.rs`, or `src/port.rs` for Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R; the other file is generated glue):
+    - Same semantics: Unicode code points (`.chars()`; JavaScript compares UTF-16 units), integer ranges, float operation order, error cases.
+    - Fast: borrow, no needless allocation, ASCII fast paths, `with_capacity`.
+    - Keep the function and module names. Run `cargo check` in the crate.
+```
+
+**File**: `src/android.rs` (modified, +4/-2)
+```diff
+@@ -488,8 +488,10 @@ pub fn samples_line(doc: &Value) -> String {
+         return format!("{frames} frame{s}{runs}: insufficient for a jank percentage ({why})");
+     }
+     let mut parts = vec![format!("**{frames}** frame{s}{runs}")];
+-    if let (Some(j), Some(p)) = (n("janky_frames"), n("janky_percent")) {
+-        parts.push(format!("**{p:.2}%** janky ({j})"));
++    match (n("janky_frames"), n("janky_percent")) {
++        (Some(j), Some(p)) => parts.push(format!("**{p:.2}%** janky ({j})")),
++        (None, Some(p)) => parts.push(format!("**{p:.2}%** janky")),
++        _ => {}
+     }
+     let pct: Vec<String> = ["p50", "p90", "p95", "p99"]
+         .iter()
+```
+
+**File**: `src/main.rs` (modified, +1/-1)
+```diff
+@@ -144,7 +144,7 @@ enum Cmd {
+         #[command(subcommand)]
+         what: Box<ImportCmd>,
+     },
+-    /// Write a shareable report (markdown + SVG card)
++    /// Write a shareable report (markdown + SVG card; the card needs a saved bench)
+     Report {
+         /// Require on-device (ART) evidence from fast-anything import (it's included whenever there is some)
+         #[arg(long)]
+```
+
+**File**: `src/mcp.rs` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@ use std::path::PathBuf;
+ const PROTOCOL: &str = "2025-06-18";
  
- /// Insert text right after the { of each function (same line: no line numbers move).
--fn insert_at(text: &str, mut at: Vec<(usize, String)>) -> String {
-+/// Offsets are byte indexes into the original file (PHP's tokenizer is byte-based).
-+fn insert_at(text: &[u8], mut at: Vec<(usize, String)>) -> Vec<u8> {
-     at.sort_by_key(|a| std::cmp::Reverse(a.0));
--    let mut out = text.to_string();
-+    let mut out = text.to_vec();
-     for (offset, piece) in at {
--        out.insert_str(offset, &piece);
-+        out.splice(offset..offset, piece.into_bytes());
-     }
-     out
- }
-@@ -202,8 +203,8 @@ pub fn profile(ctx: &Ctx, php: &str, args: &[String], duration: Option<f64>) ->
-     let _ = fs::remove_file(&out);
-     let mut patches = Patches::new(ctx)?;
-     for (path, at) in by_file {
--        let text = fs::read_to_string(path)?;
--        patches.write(path, &insert_at(&text, at))?;
-+        let text = fs::read(path).with_context(|| format!("reading {}", path.display()))?;
-+        patches.write_bytes(path, &insert_at(&text, at))?;
-     }
-     let run = run_php_for(ctx, php, &prof, args, &[("FAST_ANYTHING_PROF_OUT", &out)], duration);
-     patches.restore()?;
-@@ -250,13 +251,13 @@ pub fn record(ctx: &Ctx, php: &str, args: &[String], hs: &Hotspot, out: &Path, l
-         " if (!\\FastAnythingRec::$inside) return \\FastAnythingRec::record({}, func_get_args(), static fn(...$__faA) => {call}(...$__faA));",
-         name_const(hs)
+ const INSTRUCTIONS: &str = "fast-anything speeds up Python, Node.js, Ruby, Java, Go, PHP, C, C++ and C# apps by porting their hottest pure functions to Rust (PyO3 / napi-rs / a C ABI bridge) \
+-and proving the port gives the same results on real recorded calls. Loop: fast_scan -> fast_port -> write src/lib.rs \
++and proving the port gives the same results on real recorded calls. Loop: fast_scan -> fast_port -> write the editable file TASK.md names \
+ following the returned task -> fast_verify (repeat until it passes) -> fast_enable -> fast_bench -> fast_report.";
+ 
+ fn tools() -> Value {
+@@ -28,7 +28,7 @@ fn tools() -> Value {
+         ),
+         tool(
+             "fast_port",
+-            "Record real calls to a hot function and create its Rust crate. Returns the task: write src/lib.rs, then call fast_verify.",
++            "Record real calls to a hot function and create its Rust crate. Returns the task, which can include real argument and return values from the workload: write the editable file TASK.md names, then call fast_verify.",
+             json!({ "id": id, "samples": { "type": "integer", "default": 500 }, "path": path }),
+             json!([])
+         ),
+@@ -58,7 +58,7 @@ fn tools() -> Value {
+         ),
+         tool(
+             "fast_report",
+-            "Write .fast/report.md and a shareable .fast/report.svg card.",
++            "Write .fast/report.md and, when a bench was saved, a shareable .fast/report.svg card.",
+             json!({ "path": path }),
+             json!([])
+         ),
+```
+
+**File**: `src/r.rs` (modified, +1/-1)
+```diff
+@@ -609,7 +609,7 @@ pub fn shim(port: &Port, lib_rel: &str, lib_abs: &str) -> String {
+         format!("# Undo with:  fast-anything disable {}", port.id),
+         format!("if (!nzchar(Sys.getenv(\"FAST_ANYTHING_DISABLE\"))) {f} <- local({{"),
+         "  from <- c(tryCatch(dirname(normalizePath(sys.frame(1)$ofile)), error = function(e) NULL),".to_string(),
+-        "            tryCatch(dirname(normalizePath(sub(\"^--file=\", \"\", grep(\"^--file=\", commandArgs(FALSE), value = TRUE)[1]))), error = function(e) NULL))".to_string(),
++        "            tryCatch({ a <- grep(\"^--file=\", commandArgs(FALSE), value = TRUE); if (length(a)) dirname(normalizePath(sub(\"^--file=\", \"\", a[1]))) else NULL }, error = function(e) NULL))".to_string(),
+         format!("  libs <- c(file.path(from, {}), {})", r_string(lib_rel), r_string(lib_abs)),
+         "  lib <- libs[file.exists(libs)][1]".to_string(),
+         format!("  if (is.na(lib)) {f} else tryCatch({{"),
+```
+
+**File**: `src/report.rs` (modified, +20/-5)
+```diff
+@@ -130,17 +130,19 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
+         secs(s.wall)
      );
--    let text = fs::read_to_string(&file)?;
-+    let text = fs::read(&file).with_context(|| format!("reading {}", file.display()))?;
-     let rec = ctx.fast.join("rec.php");
-     fs::write(&rec, REC)?;
-     let meta = out.with_extension("meta.json");
-     let _ = fs::remove_file(&meta);
-     let mut patches = Patches::new(ctx)?;
--    patches.write(&file, &insert_at(&text, vec![(f.body_offset, line)]))?;
-+    patches.write_bytes(&file, &insert_at(&text, vec![(f.body_offset, line)]))?;
-     let run = run_php(ctx, php, &rec, args, &[("FAST_ANYTHING_RECORD_OUT", out), ("FAST_ANYTHING_RECORD_META", &meta)]);
-     patches.restore()?;
-     let run = run?;
-@@ -597,6 +598,66 @@ mod tests {
-         assert_eq!(default_json("NULL").as_deref(), Some("null"));
-         assert_eq!(default_json("array()").as_deref(), Some("[]"));
-         assert_eq!(rust_type("?int").as_deref(), Some("Option<i64>"));
--        assert_eq!(insert_at("function f() {\n}", vec![(14, " X;".into())]), "function f() { X;\n}");
-+        assert_eq!(insert_at(b"function f() {\n}", vec![(14, " X;".into())]), b"function f() { X;\n}");
-+        // Latin-1 0xe9 is not UTF-8; insert still works at a byte offset
-+        let latin1 = b"function f() {\n // caf\xe9\n}";
-+        let patched = insert_at(latin1, vec![(14, " X;".into())]);
-+        assert_eq!(&patched[..17], b"function f() { X;");
-+        assert!(patched.contains(&0xe9), "{patched:?}");
-+    }
-+
-+    #[test]
-+    fn describes_trailing_comma_and_empty_params() {
-+        if !Command::new("php").arg("-v").output().is_ok_and(|o| o.status.success()) {
-+            eprintln!("no php on PATH, skipping");
-+            return;
-+        }
-+        let dir = std::env::temp_dir().join(format!("fa-php-params-test-{}", std::process::id()));
-+        fs::create_dir_all(&dir).unwrap();
-+        let app = "<?php\nfunction add(\n    int $a,\n    int $b,\n): int\n{\n    return $a + $b;\n}\nfinal class Greeter\n{\n    public function __construct(\n    ) {\n    }\n    public static function hi(string $n): string\n    {\n        return \"hi $n\";\n    }\n}\n$t = 0; for ($i = 0; $i < 1000; $i++) $t += add($i, 1);\necho Greeter::hi('x'), $t, \"\\n\";\n";
-+        fs::write(dir.join("app.php"), app).unwrap();
-+        let ctx = Ctx::open(&dir).unwrap();
-+        let found = describe(&ctx, "php", &[dir.join("app.php")]).unwrap();
-+        let _ = fs::remove_dir_all(&dir);
-+        let add = found.iter().find(|f| f.name == "add").unwrap();
-+        assert_eq!(add.params.len(), 2, "{:?}", add.params);
-+        assert_eq!(add.params[0].name, "a");
-+        assert_eq!(add.params[1].name, "b");
-+        let ctor = found.iter().find(|f| f.name == "__construct").unwrap();
-+        assert!(ctor.params.is_empty(), "{:?}", ctor.params);
-+        let hi = found.iter().find(|f| f.name == "hi").unwrap();
-+        assert_eq!(hi.params.len(), 1);
-+        assert_eq!(hi.params[0].name, "n");
-+    }
-+
-+    #[test]
-+    fn profiles_latin1_source_comments() {
-+        if !Command::new("php").arg("-v").output().is_ok_and(|o| o.status.success()) {
-+            eprintln!("no php on PATH, skipping");
-+            return;
-+        }
-+        let dir = std::env::temp_dir().join(format!("fa-php-latin1-test-{}", std::process::id()));
-+        fs::create_dir_all(&dir).unwrap();
-+        fs::write(
-+            dir.join("app.php"),
-+            b"<?php\nrequire __DIR__.'/lib.php';\n$t = 0; for ($i = 0; $i < 100000; $i
+     let (wall, original) = (s.wall, s.unprofiled.filter(|&u| u > 0.0).unwrap_or(b.before.median));
+-    let baseline =
+-        if s.unprofiled.is_some_and(|u| u > 0.0) { "timed by scan --calibrate" } else { "the original's median above" };
++    let calibrated = s.unprofiled.is_some_and(|u| u > 0.0);
++    let baseline = if calibrated { "timed by scan --calibrate" } else { "the original's median above" };
+     if wall > 0.0 && original > 0.0 {
+         md.push_str(&if wall >= original {
+             format!(
+                 " against **{}** without it ({baseline}): profiling made it run {} as long",
+                 secs(original),
+                 times(wall / original)
+             )
+-        } else {
++        } else if calibrated && wall < original * 0.8 {
+             format!(", less than the **{}** without it ({baseline}): the scan was likely stopped early", secs(original))
++        } else {
++            String::new()
+         });
+     }
+     md.push_str(
+@@ -222,7 +224,14 @@ pub fn markdown(project: &str, b: &BenchResult, s: &State, on_device: &[Evidence
+             .micro
+             .map(|m| format!("**{}** ({} → {})", times(m.speedup), nanos(m.original_ns), nanos(m.rust_ns)))
+             .unwrap_or_else(|| "n/a".into());
+-        md.push_str(&format!("| `{}` | {per_call} | {}/{} recorded real calls |\n", p.id, v.passed, v.total));
++        let recorded = v.total - v.derived;
++        md.push_str(&format!(
++            "| `{}` | {per_call} | {}/{} replay cases, {recorded} recorded real call{} |\n",
++            p.id,
++            v.passed,
++            v.total,
++            if recorded == 1 { "" } else { "s" }
++        ));
+     }
+     md.push_str(&scan_section(s, b));
+     if on.is_empty() {
+@@ -499,8 +508,14 @@ mod tests {
+ 
+         let stopped_early = State { wall: 2.0, ..s.clone() };
+         let md = markdown("app", &b, &stopped_early, &[]);
++        // without calibration a shorter run is within noise: no claim either way
++        assert!(!md.contains("stopped early") && !md.contains("as long"), "{md}");
++        let calibrated_early = State { wall: 2.0, unprofiled: Some(3.1), ..s.clone() };
++        let md = markdown("app", &b, &calibrated_early, &[]);
+         assert!(
+-            md.contains("less than the **4.00s** without it (the original's median above)") && !md.contains("as long"),
++            md.contains(
++                "less than the **3.10s** without it (timed by scan --calibrate): the scan was likely stopped early"
++            ),
+             "{md}"
+         );
+ 
 ```
 
-**File**: `src/php/describe.php` (modified, +2/-0)
+**File**: `src/show.rs` (modified, +6/-3)
 ```diff
-@@ -132,6 +132,8 @@ function describe_file(string $path): array {
-                 $type .= text($t);
-             }
-             $type = trim($type);
-+            // trailing comma, or whitespace-only between ( and ): no parameter
-+            if ($var === null) { $cur = []; return; }
-             if ($type !== '' && !in_array(strtolower($type), SCALARS, true)) $blockers[] = "takes a $type";
-             $params[] = ['name' => $var, 'annotation' => $type === '' ? null : $type, 'default' => $default === null ? null : trim($default)];
-             $cur = [];
+@@ -93,7 +93,9 @@ pub fn scan(s: &ScanOut) {
+         Some(h) => next(&format!("fast-anything port {}", h.id)),
+         None => {
+             let top = s.hotspots.iter().map(|h| h.share).fold(0.0_f64, f64::max);
+-            ui::line("  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.");
++            ui::line(
++                "  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.",
++            );
+             ui::line(format!("  {}", dim(crate::pipeline::no_candidate_hint(top))));
+         }
+     }
+@@ -325,8 +327,9 @@ pub fn bench(b: &BenchResult) {
+ 
+ pub fn report(r: &ReportOut) {
+     ui::ok(format!("report: {}", r.markdown.display()));
+-    if let Some(svg) = &r.svg {
+-        ui::ok(format!("share card: {}", svg.display()));
++    match &r.svg {
++        Some(svg) => ui::ok(format!("share card: {}", svg.display())),
++        None => ui::line(format!("  {}", dim("no share card: it needs a saved bench (fast-anything bench)"))),
+     }
+     if !r.android.is_empty() {
+         ui::ok(format!(
+```
+
+---
+
+### Incident Patch 2: `54a4d455` (2026-11-30)
+**Commit Message**: fix: coygeek's open issues (report, Android jank, R shim, docs, agent guidance)
+
+Fixes #182, #183, #184, #185, #186, #187, #188. Refs #189 (R shim fix not run: no Rscript here).
+
+Co-Authored-By: Claude Haiku 5.5 <[REDACTED_EMAIL]>
+
+**File**: `README.md` (modified, +1/-1)
+```diff
+@@ -50,7 +50,7 @@ Step by step:
+ | `report` | markdown + SVG card for your PR |
+ | `status` / `doctor` | where things stand / what's installed |
+ 
+-Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Every command takes `--json`.
++Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
+ 
+ ## Proof, not vibes
+ 
+```
+
+**File**: `skills/fast-anything/SKILL.md` (modified, +4/-2)
+```diff
+@@ -14,8 +14,10 @@ The `fast-anything` CLI measures, records, builds, checks and swaps. You write t
+    (a representative workload, not the test suite). Pick the top function marked "port it".
+    Skip anything under 2% of the run: porting it can't make a visible difference.
+ 2. **Port**: `fast-anything port <id>`. It re-runs the app, records up to 500 real calls, and creates
+-   `.fast/ports/<id>/` with a stub `src/lib.rs` and a `TASK.md`. Read TASK.md fully.
+-3. **Write the Rust** in `src/lib.rs` (Ruby, Java, Go, PHP, C, C++, C#: `src/port.rs`; `src/lib.rs` there is generated glue):
++   `.fast/ports/<id>/` with a stub and a `TASK.md`. Read TASK.md fully: it names the editable file and can
++   contain real argument and return values from the workload. If the workload has sensitive data, record with a
++   representative workload using synthetic or sanitized values.
++3. **Write the Rust** in the editable file TASK.md names (`src/lib.rs`, or `src/port.rs` for Ruby, Java, Kotlin, Go, PHP, C, C++, C#, R; the other file is generated glue):
+    - Same semantics: Unicode code points (`.chars()`; JavaScript compares UTF-16 units), integer ranges, float operation order, error cases.
+    - Fast: borrow, no needless allocation, ASCII fast paths, `with_capacity`.
+    - Keep the function and module names. Run `cargo check` in the crate.
+```
+
+**File**: `src/android.rs` (modified, +4/-2)
+```diff
+@@ -488,8 +488,10 @@ pub fn samples_line(doc: &Value) -> String {
+         return format!("{frames} frame{s}{runs}: insufficient for a jank percentage ({why})");
+     }
+     let mut parts = vec![format!("**{frames}** frame{s}{runs}")];
+-    if let (Some(j), Some(p)) = (n("janky_frames"), n("janky_percent")) {
+-        parts.push(format!("**{p:.2}%** janky ({j})"));
++    match (n("janky_frames"), n("janky_percent")) {
++        (Some(j), Some(p)) => parts.push(format!("**{p:.2}%** janky ({j})")),
++        (None, Some(p)) => parts.push(format!("**{p:.2}%** janky")),
++        _ => {}
+     }
+     let pct: Vec<String> = ["p50", "p90", "p95", "p99"]
+         .iter()
+```
+
+**File**: `src/main.rs` (modified, +1/-1)
+```diff
+@@ -144,7 +144,7 @@ enum Cmd {
+         #[command(subcommand)]
+         what: Box<ImportCmd>,
+     },
+-    /// Write a shareable report (markdown + SVG card)
++    /// Write a shareable report (markdown + SVG card; the card needs a saved bench)
+     Report {
+         /// Require on-device (ART) evidence from fast-anything import (it's included whenever there is some)
+         #[arg(long)]
+```
+
+**File**: `src/mcp.rs` (modified, +3/-3)
+```diff
+@@ -9,7 +9,7 @@ use std::path::PathBuf;
+ const PROTOCOL: &str = "2025-06-18";
+ 
+ const INSTRUCTIONS: &str = "fast-anything speeds up Python, Node.js, Ruby, Java, Go, PHP, C, C++ and C# apps by porting their hottest pure functions to Rust (PyO3 / napi-rs / a C ABI bridge) \
+-and proving the port gives the same results on real recorded calls. Loop: fast_scan -> fast_port -> write src/lib.rs \
++and proving the port gives the same results on real recorded calls. Loop: fast_scan -> fast_port -> write the editable file TASK.md names \
+ following the returned task -> fast_verify (repeat until it passes) -> fast_enable -> fast_bench -> fast_report.";
+ 
+ fn tools() -> Value {
+@@ -28,7 +28,7 @@ fn tools() -> Value {
+         ),
+         tool(
+             "fast_port",
+-            "Record real calls to a hot function and create its Rust crate. Returns the task: write src/lib.rs, then call fast_verify.",
++            "Record real calls to a hot function and create its Rust crate. Returns the task, which can include real argument and return values from the workload: write the editable file TASK.md names, then call fast_verify.",
+             json!({ "id": id, "samples": { "type": "integer", "default": 500 }, "path": path }),
+             json!([])
+         ),
+@@ -58,7 +58,7 @@ fn tools() -> Value {
+         ),
+         tool(
+             "fast_report",
+-            "Write .fast/report.md and a shareable .fast/report.svg card.",
++            "Write .fast/report.md and, when a bench was saved, a shareable .fast/report.svg card.",
+             json!({ "path": path }),
+             json!([])
+         ),
+```
+
+**File**: `src/r.rs` (modified, +1/-1)
+```diff
+@@ -609,7 +609,7 @@ pub fn shim(port: &Port, lib_rel: &str, lib_abs: &str) -> String {
+         format!("# Undo with:  fast-anything disable {}", port.id),
+         format!("if (!nzchar(Sys.getenv(\"FAST_ANYTHING_DISABLE\"))) {f} <- local({{"),
+         "  from <- c(tryCatch(dirname(normalizePath(sys.frame(1)$ofile)), error = function(e) NULL),".to_string(),
+-        "            tryCatch(dirname(normalizePath(sub(\"^--file=\", \"\", grep(\"^--file=\", commandArgs(FALSE), value = TRUE)[1]))), error = function(e) NULL))".to_string(),
++        "            tryCatch({ a <- grep(\"^--file=\", commandArgs(FALSE), value = TRUE); if (length(a)) dirname(normalizePath(sub(\"^--file=\", \"\", a[1]))) else NULL }, error = function(e) NULL))".to_string(),
+         format!("  libs <- c(file.path(from, {}), {})", r_string(lib_rel), r_string(lib_abs)),
+         "  lib <- libs[file.exists(libs)][1]".to_string(),
+         format!("  if (is.na(lib)) {f} else tryCatch({{"),
+```
+
+**File**: `src/report.rs` (modified, +20/-5)
+```diff
+@@ -130,17 +130,19 @@ fn scan_section(s: &State, b: &BenchResult) -> String {
+         secs(s.wall)
+     );
+     let (wall, original) = (s.wall, s.unprofiled.filter(|&u| u > 0.0).unwrap_or(b.before.median));
+-    let baseline =
+-        if s.unprofiled.is_some_and(|u| u > 0.0) { "timed by scan --calibrate" } else { "the original's median above" };
++    let calibrated = s.unprofiled.is_some_and(|u| u > 0.0);
++    let baseline = if calibrated { "timed by scan --calibrate" } else { "the original's median above" };
+     if wall > 0.0 && original > 0.0 {
+         md.push_str(&if wall >= original {
+             format!(
+                 " against **{}** without it ({baseline}): profiling made it run {} as long",
+                 secs(original),
+                 times(wall / original)
+             )
+-        } else {
++        } else if calibrated && wall < original * 0.8 {
+             format!(", less than the **{}** without it ({baseline}): the scan was likely stopped early", secs(original))
++        } else {
++            String::new()
+         });
+     }
+     md.push_str(
+@@ -222,7 +224,14 @@ pub fn markdown(project: &str, b: &BenchResult, s: &State, on_device: &[Evidence
+             .micro
+             .map(|m| format!("**{}** ({} → {})", times(m.speedup), nanos(m.original_ns), nanos(m.rust_ns)))
+             .unwrap_or_else(|| "n/a".into());
+-        md.push_str(&format!("| `{}` | {per_call} | {}/{} recorded real calls |\n", p.id, v.passed, v.total));
++        let recorded = v.total - v.derived;
++        md.push_str(&format!(
++            "| `{}` | {per_call} | {}/{} replay cases, {recorded} recorded real call{} |\n",
++            p.id,
++            v.passed,
++            v.total,
++            if recorded == 1 { "" } else { "s" }
++        ));
+     }
+     md.push_str(&scan_section(s, b));
+     if on.is_empty() {
+@@ -499,8 +508,14 @@ mod tests {
+ 
+         let stopped_early = State { wall: 2.0, ..s.clone() };
+         let md = markdown("app", &b, &stopped_early, &[]);
++        // without calibration a shorter run is within noise: no claim either way
++        assert!(!md.contains("stopped early") && !md.contains("as long"), "{md}");
++        let calibrated_early = State { wall: 2.0, unprofiled: Some(3.1), ..s.clone() };
++        let md = markdown("app", &b, &calibrated_early, &[]);
+         assert!(
+-            md.contains("less than the **4.00s** without it (the original's median above)") && !md.contains("as long"),
++            md.contains(
++                "less than the **3.10s** without it (timed by scan --calibrate): the scan was likely stopped early"
++            ),
+             "{md}"
+         );
+ 
+```
+
+**File**: `src/show.rs` (modified, +6/-3)
+```diff
+@@ -93,7 +93,9 @@ pub fn scan(s: &ScanOut) {
+         Some(h) => next(&format!("fast-anything port {}", h.id)),
+         None => {
+             let top = s.hotspots.iter().map(|h| h.share).fold(0.0_f64, f64::max);
+-            ui::line("  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.");
++            ui::line(
++                "  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.",
++            );
+             ui::line(format!("  {}", dim(crate::pipeline::no_candidate_hint(top))));
+         }
+     }
+@@ -325,8 +327,9 @@ pub fn bench(b: &BenchResult) {
+ 
+ pub fn report(r: &ReportOut) {
+     ui::ok(format!("report: {}", r.markdown.display()));
+-    if let Some(svg) = &r.svg {
+-        ui::ok(format!("share card: {}", svg.display()));
++    match &r.svg {
++        Some(svg) => ui::ok(format!("share card: {}", svg.display())),
++        None => ui::line(format!("  {}", dim("no share card: it needs a saved bench (fast-anything bench)"))),
+     }
+     if !r.android.is_empty() {
+         ui::ok(format!(
+```
+
+---
+
+### Incident Patch 3: `57d18fe1` (2026-11-30)
+**Commit Message**: Merge pull request #181 from 1985epma/improve-scan-guidance-and-verify-coverage
+
+Explain I/O-bound scans and warn on no-holdout verifies
+
+**File**: `src/pipeline.rs` (modified, +43/-0)
+```diff
+@@ -357,6 +357,33 @@ pub fn stale_hint(id: &str) -> String {
+     )
+ }
+ 
++/// When a scan finds nothing worth porting, explain why in plain terms and point
++/// at the wins a Rust port cannot give. A tiny top share means the run's time is
++/// outside the user's own CPU code — I/O, waiting, or libraries — where a port
++/// does nothing. `top_share` is the largest hotspot share (0.0 when none showed up).
++pub fn no_candidate_hint(top_share: f64) -> &'static str {
++    if top_share < 0.10 {
++        "This usually means the app is I/O-bound (waiting on the network, disk or a database) or spends its time inside libraries — a Rust port can't speed that up. Look instead at query and index tuning, caching, batching, and cutting round-trips."
++    } else {
++        "The hottest functions are either too small to matter or not portable yet (see the ✗ reasons). Nothing here is worth porting right now."
++    }
++}
++
++/// Warn when verify had no held-out calls to cross-check against. Fewer than 5
++/// recorded (non-derived) calls means `backend::hold_out` keeps none back, so
++/// verify only replays calls the port's author already saw — a port that merely
++/// special-cases those calls would still pass. `recorded` is the non-derived
++/// recorded call count; `held_out` is how many verify held back.
++pub fn no_holdout_warning(recorded: usize, held_out: usize) -> Option<&'static str> {
++    if held_out == 0 && (1..5).contains(&recorded) {
++        Some(
++            "fewer than 5 recorded calls, so none were held out: verify only replays calls the Rust port already saw. Record more calls (re-run  fast-anything port ) for real cross-validation.",
++        )
++    } else {
++        None
++    }
++}
++
+ /// What to do about a port that's right but slower than the original.
+ pub fn slower_hint() -> &'static str {
+     "calling into Rust costs more than this function's work, so it won't be switched on. Port its caller instead (fewer, bigger calls), or  enable --force"
+@@ -1030,4 +1057,20 @@ mod tests {
+ 
+         let _ = fs::remove_dir_all(root);
+     }
++
++    #[test]
++    fn no_candidate_hint_flags_io_bound_when_top_share_is_tiny() {
++        assert!(no_candidate_hint(0.0).contains("I/O-bound"));
++        assert!(no_candidate_hint(0.05).contains("I/O-bound"));
++        assert!(!no_candidate_hint(0.40).contains("I/O-bound"));
++    }
++
++    #[test]
++    fn no_holdout_warning_only_fires_under_five_calls_without_holdout() {
++        assert!(no_holdout_warning(1, 0).is_some());
++        assert!(no_holdout_warning(4, 0).is_some());
++        assert!(no_holdout_warning(5, 0).is_none(), "5+ calls hold some out");
++        assert!(no_holdout_warning(3, 1).is_none(), "a hold-out happened");
++        assert!(no_holdout_warning(0, 0).is_none(), "nothing recorded");
++    }
+ }
+```
+
+**File**: `src/show.rs` (modified, +7/-1)
+```diff
+@@ -50,6 +50,7 @@ pub fn scan(s: &ScanOut) {
+         for n in &s.notes {
+             ui::line(format!("  {}", yellow(format!("! {n}"))));
+         }
++        ui::line(format!("  {}", dim(crate::pipeline::no_candidate_hint(0.0))));
+         app_output(s);
+         return;
+     }
+@@ -91,7 +92,9 @@ pub fn scan(s: &ScanOut) {
+     match s.hotspots.iter().find(|h| h.worth_it()) {
+         Some(h) => next(&format!("fast-anything port {}", h.id)),
+         None => {
+-            ui::line("  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.")
++            let top = s.hotspots.iter().map(|h| h.share).fold(0.0_f64, f64::max);
++            ui::line("  Nothing portable takes a real share of the run yet. The ✗ reasons above say what's in the way.");
++            ui::line(format!("  {}", dim(crate::pipeline::no_candidate_hint(top))));
+         }
+     }
+ }
+@@ -241,6 +244,9 @@ pub fn verify(id: &str, v: &Verify) {
+         } else {
+             ui::ok(format!("{}/{} recorded calls give the same result", v.passed, v.total));
+         }
++        if let Some(w) = crate::pipeline::no_holdout_warning(v.total - v.derived, v.held_out) {
++            ui::warn(w);
++        }
+         if v.too_cheap() {
+             ui::warn(crate::pipeline::too_cheap_hint(&bold(id), v));
+         } else if let Some(m) = v.micro {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #191** (2026-11-30): fix: coygeek's open issues (report, Android jank, R shim, docs, agent guidance) (@EL4CTEO)
+- **PR #190** (2026-11-30): docs: credit contributors of #181 and open issues (@EL4CTEO)
+- **PR #181** (2026-11-30): Explain I/O-bound scans and warn on no-holdout verifies (@1985epma)
+- **PR #180** (2026-11-30): Prepare 0.9.2 (@EL4CTEO)
+- **PR #179** (2026-11-30): Allow scan to accept an app command without an explicit separator (@nickfast2025)
 - **PR #173** (2026-11-29): fix(php): scan tolerates Latin-1 sources and trailing commas (#171, #172) (@leodalaqua)
-- **PR #170** (2026-11-29): Docs: add reproduction note to Results (thread scaling + independent 337× measurement) (@dgtlchika)
-- **PR #167** (2026-11-29): hotspot: mark helpers blocked only by location or signature as covered by their portable caller (@brixtonpham)
-- **PR #166** (2026-11-27): report, mcp: use calibrated scan baseline in report and status_json in fast_status (@brixtonpham)
-- **PR #165** (2026-11-27): Android evidence import, doctor and scan notes (#136, #142, #143) (@EL4CTEO)
-- **PR #164** (2026-11-27): node: warn when a scan attributes less than half the run to project functions (@brixtonpham)
 
 ---
 
@@ -1279,46 +1599,31 @@ Co-authored-by: Cursor <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. php): scan tolerates Latin-1 sources and trailing commas in params
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `src/native.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EL4CTEO/fast-anything. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `f7d3e167`: php): scan tolerates Latin-1 sources and trailing commas in params. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `53161c9c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/native.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    files: Vec<(PathBuf, Option<Vec<u8>>)>,
-        // bytes: source may not be UTF-8 (PHP Latin-1 comments, etc.)
-            Some(fs::read(path).with_context(|| format!("reading {}", path.display()))?)
-        if let Some(bytes) = &original {
-            fs::write(self.dir.join(format!("{n}.orig")), bytes)?;
-        self.write_bytes(path, text.as_bytes())
-    }
-
-    pub fn write_bytes(&mut self, path: &Path, bytes: &[u8]) -> Result<()> {
-        fs::write(path, bytes).with_context(|| format!("writing {}", path.display()))
-                Some(bytes) => fs::write(&path, bytes),
+Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Commands with `--json`: scan, port, verify, enable, disable, bench, import, report, status, doctor.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    files: Vec<(PathBuf, Option<String>)>,
-            Some(fs::read_to_string(path).with_context(|| format!("reading {}", path.display()))?)
-        if let Some(text) = &original {
-            fs::write(self.dir.join(format!("{n}.orig")), text)?;
-        fs::write(path, text).with_context(|| format!("writing {}", path.display()))
-                Some(text) => fs::write(&path, text),
+Useful `scan` flags: `--duration 30` for servers and GUIs, `--calibrate` to measure the profiler's overhead, `--explain` to check the setup without running. Every command takes `--json`.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `f7d3e167` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `53161c9c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

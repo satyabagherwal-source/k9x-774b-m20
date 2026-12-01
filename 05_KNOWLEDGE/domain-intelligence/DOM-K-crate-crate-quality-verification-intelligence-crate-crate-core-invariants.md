@@ -4,24 +4,24 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "364278b1",
+  "source_version": "08f06b74",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-25T00:26:52.895Z",
+  "timestamp": "2026-12-01T02:30:51.447Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `364278b1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-25T00:26:52.895Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `08f06b74`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:30:51.447Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from crate/crate:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T00:26:51.172Z  
+> **Harvest Timestamp**: 2026-12-01T02:30:49.750Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: CrateDB is a distributed and scalable SQL database for storing and analyzing massive amounts of data in near real-time, even with complex queries. It is PostgreSQL-compatible, and based on Lucene.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: N/A
-- **Stars / Engagement**: 4456 stars
+- **Stars / Engagement**: 4459 stars
 
 ---
 
@@ -548,11 +548,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #20651** (2026-11-24): **Rows with a null-only nested array become unreadable after a typed nested array is added (`EOFException`)**
-  *Symptoms*: ### CrateDB version  master commit `c728540efefb31b6cc0d889890547609f46e7ffb`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  ### Problem description  A dynamic `OBJECT` child first written as `[[null]]` is mapped as `undefined_array_array`. A later `[[1]]` changes its type to `integer_array_array`. After that, any read of the first row's object fails with `java.io.EOFException`; the second row is still readable.  ### Steps to Reproduce  ```sql CREATE TABLE t (id INT, o OBJECT(DYNAMIC)) WITH (number_of_replicas = 0); INSERT INTO t (id, o) VALUES (1, '{"a": [[null]]}'); INSERT INTO t (id, o) VALUES (2, '{"a": [[1]]}'); REFRESH TABLE t; SELECT id FROM t ORDER BY id; SELECT id, o FROM t WHERE id = 2; SELECT id, o FROM t WHERE id = 1; ```    ### Actual Result  ### Actual Result  | Query | Result | | --- | --- | | `SELECT id FROM t` | 1, 2 | | `SELECT id, o FROM t WHERE id = 2` | `{"a":[[1]]}` | | `SELECT id, o FROM t WHERE id = 1` | Error below |  ```text ERROR:  java.io.EOFException ```    ### Expected Result  ### Expected Result  Both inserted documents should stay readable.  | Query | Result | | --- | --- | | `SELECT id FROM t` | 1, 2 | | `SELECT id, o FROM t WHERE id = 2` | `{"a":[[1]]}` | | `SELECT id, o FROM t WHERE id = 1` | `{"a":[[null]]}` | 
+- **Issue #20721** (2026-11-30): **Array of scalar `OBJECT(IGNORED)` child values over the PostgreSQL protocol raises `ClassCastException` or returns elements that are not JSON**
+  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  An array built from children of an `OBJECT(IGNORED)` column, such as `[o['i']]`, has the type `ARRAY(UNDEFINED)`. CrateDB announces it as `json[]` (OID 199) and encodes every element as a JSON object. An integer element makes the query fail with `ClassCastException` (`Integer` cannot be cast to `Map`). A string element is sent as its raw text `t`, which is not a valid `json` value. An object element works, and so does the same integer array cast to `ARRAY(TEXT)`.  ### Steps to Reproduce  ```sql CREATE TABLE t (id INT, o OBJECT(IGNORED)); INSERT INTO t (id, o) VALUES (1, {i=5, s='t', m={z=1}}); REFRESH TABLE t; SELECT [o['m']] AS m, [o['i']]::ARRAY(TEXT) AS i_text FROM t; SELECT [o['s']] AS s FROM t; SELECT [o['i']] AS i FROM t; ```  ### Actual Result  | m | i_text | | --- | --- | | `{"{\"z\":1}"}` | `{"5"}` |  | s | | --- | | `{"t"}` |  `SELECT [o['i']] AS i FROM t`:  ```text ERROR:  class java.lang.Integer cannot be cast to class java.util.Map (java.lang.Integer and java.util.Map are in module java.base of loader 'bootstrap') io.crate.protocols.postgres.types.JsonType.encodeAsUTF8Text(JsonType.java:99) io.crate.protocols.postgres.types.PGArray.encodeAsUTF8Text(PGArray.java:214) ```  ### Expected Result  The third query should return the arra
 
-- **Issue #20640** (2026-11-23): **Updating a nested object array with a JSON null raises `NullPointerException`**
-  *Symptoms*: ### CrateDB version  6.6.0-SNAPSHOT, commit `39117a4b9f23692cbb4085b873867c6de32b5322`.  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  INSERT accepts a nested object array containing a JSON-null element. Updating an existing row to an array of the same shape raises a NullPointerException, while the update without the null element succeeds.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS crate_json_nested_update_repro; CREATE TABLE crate_json_nested_update_repro (     id INTEGER PRIMARY KEY,     doc OBJECT AS (         groups ARRAY(OBJECT AS (             entries ARRAY(OBJECT AS (v INTEGER))         ))     ) ) WITH (number_of_replicas = 0); INSERT INTO crate_json_nested_update_repro VALUES     (1, '{"groups":[{"entries":[{"v":1}]}]}'),     (2, '{"groups":[{"entries":[{"v":2},null]}]}'); REFRESH TABLE crate_json_nested_update_repro; SELECT id, doc FROM crate_json_nested_update_repro ORDER BY id; UPDATE crate_json_nested_update_repro SET doc['groups'][1] = '{"entries":[{"v":3}]}'::OBJECT WHERE id = 1 RETURNING doc; UPDATE crate_json_nested_update_repro SET doc['groups'][1] = '{"entries":[{"v":4},null]}'::OBJECT WHERE id = 1 RETURNING doc; REFRESH TABLE crate_json_nested_update_repro; SELECT id, doc FROM crate_json_nested_update_repro ORDER BY id; ```  ### Actual Result  The initial insert stores the JSON null, and the update without null succeeds. The next update
+- **Issue #20719** (2026-11-30): **Setting an `OBJECT` with a NOT NULL child to NULL raises `NullPointerException`**
+  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information  Single-node cluster.  ### Problem description and reproduction steps  `o` is an `OBJECT` column holding JSON documents (written here as JSON text, `'{"a": 1}'`), and its child `o['a']` is `NOT NULL`. `UPDATE ... SET o = '{}'` is rejected with `"o['a']" must not be null`, and `INSERT ... VALUES (2, NULL)` is rejected the same way. `UPDATE ... SET o = NULL` instead fails with a `NullPointerException` in `ConstraintsValidator.validateNotNullOnChildren`. The same exception occurs for a nested NOT NULL child (`SET o['n'] = NULL`) and for `OBJECT(IGNORED) AS (a INTEGER NOT NULL)`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj036; CREATE TABLE cj036 (id INTEGER PRIMARY KEY, o OBJECT AS (a INTEGER NOT NULL)) WITH (number_of_replicas = 0); INSERT INTO cj036 (id, o) VALUES (1, '{"a": 1}'); REFRESH TABLE cj036; UPDATE cj036 SET o = NULL WHERE id = 1; ```  ### Actual Result  ```text ERROR:  Cannot invoke "java.util.Map.get(Object)" because "map" is null CONTEXT:  io.crate.common.collections.Maps.get(Maps.java:84) io.crate.analyze.ConstraintsValidator.validateNotNullOnChildren(ConstraintsValidator.java:55) io.crate.analyze.ConstraintsValidator.validate(ConstraintsValidator.java:42) io.crate.expression.symbol.Assignments.bindSources(Assignments.java:103) ```   ### Expected Result  The update is rejected with the constraint error, as for `SET o = {}`:  ```text ERROR:  "o['
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -569,298 +569,553 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `77887ead` (2026-11-23)
-**Commit Message**: Fix SHOW CREATE TABLE output for geo_point literals
+### Incident Patch 1: `56a992c6` (2026-11-25)
+**Commit Message**: Fail on overflow of interval literals
 
-LiteralValueFormatter printed points as 'Pt(x=..,y=..)', which can't be
-cast back to geo_point. SHOW CREATE TABLE output with a geo_point
-default or generated expression failed when run again. Format points as
-WKT instead.
+Closes https://github.com/crate/crate/issues/20684
 
-This showed up in
-`NotPredicateTest.test_neq_on_array_types_with_non_empty_array_does_not_filter_empty_array`:
-
-```
-io.crate.exceptions.ConversionException: Cannot cast object element `x` with value `Pt(x=-87.80467239193526,y=89.99999999999993)` to type `geo_point`
-	at __randomizedtesting.SeedInfo.seed([7CD48C4F5F584031:AA6ACC2804F79164]:0)
-	at io.crate.exceptions.ConversionException.forObjectChild(ConversionException.java:61)
-	at io.crate.types.ObjectType.convert(ObjectType.java:281)
-	at io.crate.types.ObjectType.implicitCast(ObjectType.java:230)
-	at io.crate.types.ObjectType.implicitCast(ObjectType.java:75)
-	at io.crate.expression.scalar.cast.ImplicitCastFunction.normalizeSymbol(ImplicitCastFunction.java:109)
-	at io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.normalizeFunction(EvaluatingNormalizer.java:208)
-	at io.crate.expression.eval.EvaluatingNormalizer$BaseVisitor.visitFunction(EvaluatingNorma
-
-**File**: `docs/appendices/release-notes/6.5.2.rst` (modified, +5/-0)
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
 ```diff
-@@ -46,6 +46,11 @@ series.
+@@ -46,6 +46,9 @@ series.
  Fixes
  =====
  
-+- Fixed an issue where :ref:`SHOW CREATE TABLE <ref-show-create-table>`
-+  printed ``GEO_POINT`` default values and generated expressions in a format
-+  that could not be used to recreate the table, for example
-+  ``DEFAULT 'Pt(x=3.0,y=4.0)'``.
++- Added overflow handling for interval literals where any of the units exceeds
++  the integer range.
 +
- - Fixed an issue that caused ``EOFException`` to be thrown, when reading rows
-   from a dynamic column, which was first written with a nested array of only
-   ``null`` values, e.g.: ``[[null]]``, and later with a nested array of a
+ - Added bound checks when indexing literal values exceeding the ``long`` or
+   ``int`` range to corresponding columns to avoid silent truncation.
+ 
 ```
 
-**File**: `server/src/main/java/io/crate/expression/symbol/LiteralValueFormatter.java` (modified, +4/-1)
+**File**: `server/src/main/java/io/crate/interval/IntervalParser.java` (modified, +14/-3)
 ```diff
-@@ -44,8 +44,11 @@ public static void format(Object value, StringBuilder builder) {
-             formatIterable(iterable, builder);
-         } else if (value.getClass().isArray()) {
-             formatArray(value, builder);
--        } else if (value instanceof String || value instanceof Point) {
-+        } else if (value instanceof String) {
-             builder.append(Literals.quoteStringLiteral(value.toString()));
-+        } else if (value instanceof Point point) {
-+            // WKT, so that the formatted literal can be cast back to geo_point
-+            builder.append(Literals.quoteStringLiteral("POINT (" + point.getX() + " " + point.getY() + ")"));
-         } else if (value instanceof Period) {
-             builder.append(Literals.quoteStringLiteral(value.toString()));
-             builder.append("::interval");
-```
-
-**File**: `server/src/test/java/io/crate/analyze/TableInfoToASTTest.java` (modified, +11/-6)
-```diff
-@@ -323,7 +323,8 @@ public void testBuildCreateTableColumnDefaultClause() throws Exception {
-                       "   col1 TEXT," +
-                       "   col2 INTEGER DEFAULT 1 + 1," +
-                       "   col3 TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP(3)," +
--                      "   col4 TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP(3)" +
-+                      "   col4 TIMESTAMP WITHOUT TIME ZONE DEFAULT CURRENT_TIMESTAMP(3)," +
-+                      "   col5 GEO_POINT DEFAULT 'POINT (3 4)'::GEO_POINT" +
-                       ") with (" +
-                       " \"merge.scheduler.max_thread_count\" = 1" +
-                       ")");
-@@ -334,7 +335,8 @@ public void testBuildCreateTableColumnDefaultClause() throws Exception {
-                "col1" TEXT,
-                "col2" INTEGER DEFAULT 2,
-                "col3" TIMESTAMP WITH TIME ZONE DEFAULT current_timestamp(3),
--               "col4" TIMESTAMP WITHOUT TIME ZONE DEFAULT current_timestamp(3)
-+               "col4" TIMESTAMP WITHOUT TIME ZONE DEFAULT current_timestamp(3),
-+               "col5" GEO_POINT DEFAULT 'POINT (3.0 4.0)'
-             )
-             CLUSTERED INTO 4 SHARDS
-             WITH (
-@@ -363,13 +365,16 @@ public void test_bit_string_length_is_shown_in_show_create_table_output() throws
-     }
+@@ -21,12 +21,12 @@
  
-     @Test
--    public void test_generated_expression_on_geo_shape_in_show_create_table_output() throws Exception {
-+    public void test_generated_expression_on_geo_point_and_shape_in_show_create_table_output() throws Exception {
-         SQLExecutor e = SQLExecutor.of(clusterService)
--            .addTable("create table t (g geo_shape generated always as 'POLYGON (( 5 5, 30 5, 30 30, 5 30, 5 5 ))')");
-+            .addTable("create table t (" +
-+                "g geo_shape generated always as 'POLYGON (( 5 5, 30 5, 30 30, 5 30, 5 5 ))', " +
-+                "p geo_point generated always as [5, 6]::geo_point)");
-         DocTableInfo table = e.resolveTableInfo("t");
-         var node = new TableInfoToAST(table).toStatement();
--        assertThat(SqlFormatter.formatSql(node)).contains(
--            "\"g\" GEO_SHAPE GENERATED ALWAYS AS 'POLYGON (( 5 5, 30 5, 30 30, 5 30, 5 5 ))");
-+        assertThat(SqlFormatter.formatSql(node))
-+            .contains("\"g\" GEO_SHAPE GENERATED ALWAYS AS 'POLYGON (( 5 5, 30 5, 30 30, 5 30, 5 5 ))")
-+            .contains("\"p\" GEO_POINT GENERATED ALWAYS AS 'POINT (5.0 6.0)'");
-     }
+ package io.crate.interval;
  
-     @Test
-```
-
-**File**: `server/src/test/java/io/crate/expression/symbol/LiteralValueFormatterTest.java` (modified, +16/-0)
-```diff
-@@ -23,8 +23,14 @@
- 
- import static org.assertj.core.api.Assertions.assertThat;
- 
-+import java.util.List;
-+import java.util.Map;
++import java.math.BigDecimal;
 +
  import org.joda.time.Period;
- import org.junit.Test;
-+import org.locationtech.spatial4j.shape.Point;
+ import org.joda.time.PeriodType;
+ import org.joda.time.format.ISOPeriodFormat;
+-
+ import org.jspecify.annotations.Nullable;
+-import java.math.BigDecimal;
+ 
+ public final class IntervalParser {
+ 
+@@ -157,8 +157,19 @@ static int parseMilliSeconds(String value) throws NumberFormatException {
+             .multiply(new BigDecimal(1000)).intValue();
+     }
+ 
++    /// Returns the value as integer with overflow protection.
++    /// Accepts floating point values, truncating them.
++    static int parseInteger(String value) {
++        BigDecimal bigDecimal = new BigDecimal(value);
++        long longValue = bigDecimal.longValue();
++        if (longValue != (int) longValue) {
++            throw new IllegalArgumentException("Value exceeds integer range: " + value);
++        }
++        return (int) longValue;
++    }
 +
-+import io.crate.types.DataTypes;
+     static int nullSafeIntGet(String value) {
+-        return (value == null) ? null : Integer.parseInt(value);
++        return (value == null) ? null : parseInteger(value);
+     }
  
- public class LiteralValueFormatterTest {
+ }
+```
+
+**File**: `server/src/main/java/io/crate/interval/PGIntervalParser.java` (modified, +1/-4)
+```diff
+@@ -22,10 +22,10 @@
+ package io.crate.interval;
  
-@@ -41,4 +47,14 @@ public void test_format_intervals() throws Exception {
-         LiteralValueFormatter.format(Period.seconds(1), sb);
-         assertThat(sb.toString()).isEqualTo("'PT1S'::interval");
+ import static io.crate.interval.IntervalParser.nullSafeIntGet;
++import static io.crate.interval.IntervalParser.parseInteger;
+ import static io.crate.interval.IntervalParser.parseMilliSeconds;
+ import static io.crate.interval.IntervalParser.roundToPrecision;
+ 
+-import java.math.BigDecimal;
+ import java.util.Locale;
+ import java.util.StringTokenizer;
+ 
+@@ -204,7 +204,4 @@ private static int firstCharacterInStr(String token) {
+         return -1;
+     }
+ 
+-    private static int parseInteger(String value) {
+-        return new BigDecimal(value).intValue();
+-    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/analyze/expressions/IntervalAnalysisTest.java` (modified, +15/-0)
+```diff
+@@ -221,4 +221,19 @@ public void test_psql_compact_format_from_string_with_start_end_hour_seconds() {
+         assertThat(symbol).isLiteral(new Period().withYears(6).withMonths(5).withDays(4).withHours(3).withMinutes(2).withSeconds(1)
+             .withPeriodType(PeriodType.yearMonthDayTime()));
      }
 +
 +    @Test
-+    public void test_format_geo_point_as_wkt_that_can_be_cast_back() throws Exception {
-+        Point point = DataTypes.GEO_POINT.implicitCast(List.of(9.7417, 47.4108));
-+        StringBuilder sb = new StringBuilder();
-+        LiteralValueFormatter.format(Map.of("p", point), sb);
-+        assertThat(sb.toString()).isEqualTo("{\"p\"='POINT (9.7417 47.4108)'}");
++    public void test_fails_on_overflow() throws Exception {
++        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 second'"))
++            .isExactlyInstanceOf(ConversionException.class)
++            .hasMessage("Cannot cast `'4294967297 second'` of type `text` to type `interval`");
 +
-+        assertThat(DataTypes.GEO_POINT.implicitCast("POINT (9.7417 47.4108)")).isEqualTo(point);
++        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 minute'"))
++            .isExactlyInstanceOf(ConversionException.class)
++            .hasMessage("Cannot cast `'4294967297 minute'` of type `text` to type `interval`");
++
++        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 hour'"))
++            .isExactlyInstanceOf(ConversionException.class)
++            .hasMessage("Cannot cast `'4294967297 hour'` of type `text` to type `interval`");
 +    }
  }
 ```
 
 ---
 
-### Incident Patch 2: `f7b6d99b` (2026-11-23)
-**Commit Message**: Fix EOFException reading nested array of nulls after upcast
+### Incident Patch 2: `08f06b74` (2026-11-30)
+**Commit Message**: Fix partition value of child column with DEFAULT on INSERT
 
-A nested array of nulls like `[[null]]`, stored before its column was
-upcast to a defined type, was previsouly read back as a 1-dim array.
+When a table is partitioned by a sub-column of an OBJECT column that
+has a DEFAULT expression, the partition value was previously computed
+from the DEFAULT, even if the inserted object explicitly provided a value
+for that sub-column. The row was then put into the partition of the
+default value, e.g.:
 
-Fixes #20651
+```
+    CREATE TABLE t (o OBJECT AS (k INT DEFAULT 7)) PARTITIONED BY (o['k']);
+    INSERT INTO t (o) VALUES ({k=5});  -- landed in partition k=7
+```
+If the root object is part of the insert target columns, resolve the
+child's value from the inserted object with a CASE that matches what
+the indexer does:
+ - a missing key at any level of the path -> DEFAULT
+ - an explicit NULL value or NULL parent  -> NULL
+ - otherwise                              -> the provided value
 
-**File**: `docs/appendices/release-notes/6.5.2.rst` (modified, +5/-0)
+Fixes: #20655
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +8/-0)
 ```diff
-@@ -46,6 +46,11 @@ series.
+@@ -46,6 +46,14 @@ series.
  Fixes
  =====
  
-+- Fixed an issue that caused ``EOFException`` to be thrown, when reading rows
-+  from a dynamic column, which was first written with a nested array of only
-+  ``null`` values, e.g.: ``[[null]]``, and later with a nested array of a
-+  defined type, e.g.: ``[[1]]``.
-+ 
- - Fixed a ``NullPointerException`` that occurred when updating a column of
-   type ``ARRAY(OBJECT)``, or an object containing one, with an array that
-   contains a ``null`` element. The ``null`` element is now stored, matching the
++- Fixed an issue where inserting into a table that is partitioned by a
++  sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
++  put the row into the partition of the default value instead of the partition
++  of the value explicitly provided within the object, e.g.::
++
++      CREATE TABLE t (o OBJECT AS (k INTEGER DEFAULT 7)) PARTITIONED BY (o['k']);
++      INSERT INTO t (o) VALUES ({k=5});
++
+ - Fixed a ``ClassCastException`` that could happen trying to encode values as
+   ``json`` to PostgreSQL clients.
+ 
 ```
 
-**File**: `server/src/main/java/io/crate/types/ArrayType.java` (modified, +16/-12)
+**File**: `server/src/main/java/io/crate/analyze/AnalyzedInsertStatement.java` (modified, +68/-6)
 ```diff
-@@ -139,12 +139,7 @@ public List<T> decode(ColumnIdent column, SourceParser sourceParser, Version tab
-                         return (List<T>) map.values().iterator().next();
-                     } catch (NotXContentException e) {
-                         // may be an array of nulls inserted before the field was upcast to an array of objects
--                        try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
--                            in.setVersion(tableVersion);
--                            return (List<T>) ArrayType.ARRAY_OF_UNDEFINED.streamer().readValueFrom(in);
--                        } catch (IOException io) {
--                            throw new UncheckedIOException(io);
--                        }
-+                        return (List<T>) readArrayOfNulls(bytes, tableVersion, dimensions(ArrayType.this));
-                     }
-                 }
+@@ -34,16 +34,23 @@
  
-@@ -187,12 +182,7 @@ public List<T> decode(ColumnIdent column, SourceParser sourceParser, Version tab
-                     } catch (Exception e) {
-                         // Might be an array of nulls inserted before the column was upcast to an
-                         // array of defined type
--                        try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
--                            in.setVersion(tableVersion);
--                            return (List<T>) ArrayType.ARRAY_OF_UNDEFINED.streamer().readValueFrom(in);
--                        } catch (IOException ee) {
--                            throw new UncheckedIOException(ee);
--                        }
-+                        return (List<T>) readArrayOfNulls(bytes, tableVersion, dimensions(ArrayType.this));
-                     }
-                 }
+ import org.jspecify.annotations.Nullable;
  
-@@ -491,6 +481,20 @@ public static int dimensions(DataType<?> type) {
-         return dimensions;
++import io.crate.analyze.expressions.ExpressionAnalysisContext;
++import io.crate.analyze.expressions.ExpressionAnalyzer;
+ import io.crate.analyze.relations.AnalyzedRelation;
+ import io.crate.common.collections.Maps;
+ import io.crate.execution.dsl.projection.builder.InputColumns;
++import io.crate.expression.operator.all.AllNeqOperator;
++import io.crate.expression.scalar.SubscriptFunctions;
++import io.crate.expression.scalar.conditional.CaseFunction;
+ import io.crate.expression.symbol.InputColumn;
+ import io.crate.expression.symbol.Literal;
+ import io.crate.expression.symbol.Symbol;
+ import io.crate.metadata.ColumnIdent;
+ import io.crate.metadata.DocTableInfo;
+ import io.crate.metadata.GeneratedReference;
++import io.crate.metadata.NodeContext;
+ import io.crate.metadata.Reference;
++import io.crate.metadata.TransactionContext;
+ 
+ 
+ public class AnalyzedInsertStatement implements AnalyzedStatement {
+@@ -69,7 +76,9 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
+                             List<Reference> targetColumns,
+                             boolean ignoreDuplicateKeys,
+                             Map<Reference, Symbol> onDuplicateKeyAssignments,
+-                            @Nullable List<Symbol> returnValues) {
++                            @Nullable List<Symbol> returnValues,
++                            TransactionContext txnCtx,
++                            NodeContext nodeCtx) {
+         this.targetTable = tableInfo;
+         this.subQueryRelation = subQueryRelation;
+         this.ignoreDuplicateKeys = ignoreDuplicateKeys;
+@@ -92,7 +101,9 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
+                 List.of(clusteredBy),
+                 generatedColumns,
+                 defaultExpressionColumns,
+-                false
++                false,
++                txnCtx,
++                nodeCtx
+             );
+             Symbol clusteredBySymbol = clusteredBySymbols.isEmpty() ? null : clusteredBySymbols.getFirst();
+             this.clusteredBySymbol = clusteredBySymbol == Literal.NULL ? null : clusteredBySymbol;
+@@ -107,15 +118,19 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
+                 tableInfo.primaryKey(),
+                 generatedColumns,
+                 defaultExpressionColumns,
+-                true);
++                true,
++                txnCtx,
++                nodeCtx);
+         }
+         this.partitionedBySymbols = symbolsFromTargetColumnPositionOrGeneratedExpression(
+             columnPositions,
+             targetColumns,
+             tableInfo.partitionedBy(),
+             generatedColumns,
+             defaultExpressionColumns,
+-            false);
++            false,
++            txnCtx,
++            nodeCtx);
+         this.returnValues = returnValues;
      }
  
-+    /// Reads an array of nulls, like `[null]` or `[[null]]`, that was stored before its
-+    /// column was upcast to an array of a defined type. It must be read with an array of
-+    /// undefined of the same dimensions, as each nested level was written with its own size.
-+    @SuppressWarnings("unchecked")
-+    private static List<?> readArrayOfNulls(byte[] bytes, Version tableVersion, int dimensions) {
-+        Streamer<List<?>> streamer = (Streamer<List<?>>) makeArray(UndefinedType.INSTANCE, dimensions).streamer();
-+        try (StreamInput in = new ByteBufferStreamInput(ByteBuffer.wrap(bytes))) {
-+            in.setVersion(tableVersion);
-+            return streamer.readValueFrom(in);
-+        } catch (IOException e) {
-+            throw new UncheckedIOException(e);
-+        }
+@@ -136,7 +151,9 @@ private List<Symbol> symbolsFromTargetColumnPositionOrGeneratedExpression(Map<Co
+                                                                               List<ColumnIdent> columns,
+                                                                               Map<ColumnIdent, GeneratedReference> generatedColumns,
+                                                                               Map<ColumnIdent, Reference> defaultExpressionColumns,
+-                                                                              boolean alwaysRequireColumn) {
++                                                                              boolean alwaysRequireColumn,
++                                                                              TransactionContext txnCtx,
++                                                                              NodeContext nodeCtx) {
+         if (columns.isEmpty()) {
+             return Collections.emptyList();
+         }
+@@ -148,11 +165,18 @@ private List<Symbol> symbolsFromTargetColumnPositionOrGeneratedExpression(Map<Co
+                 final Symbol symbol;
+                 var reference = defaultExpressionColumns.get(column);
+                 if (reference != null) {
+-                    symbol = InputColumns.create(
++                    Symbol defaultValue = InputColumns.create(
+                         requireNonNull(
+                             reference.defaultExpression(),
+                             "Column " + column + " must contain a default expression"),
+                         sourceSymbols);
++                    Integer rootPosition = column.isRoot() ? null : targetColumnMap.get(column.getRoot());
++                    if (rootPosition == null) {
++                        symbol = defaultValue;
++                    } else {
++                        InputColumn root = new InputColumn(rootPosition, targetColumns.get(rootPosition).valueType());
++                        symbol = childValueOrDefault(root, column.path(), defaultValue, txnCtx, nodeCtx);
++                    }
+                 } else {
+           
+```
+
+**File**: `server/src/main/java/io/crate/analyze/InsertAnalyzer.java` (modified, +3/-1)
+```diff
+@@ -186,7 +186,9 @@ public AnalyzedInsertStatement analyze(Insert<Expression> insert, ParamTypeHints
+             targetColumns,
+             ignoreDuplicateKeys,
+             onDuplicateKeyAssignments,
+-            returnValues
++            returnValues,
++            txnCtx,
++            nodeCtx
+         );
+     }
+ 
+```
+
+**File**: `server/src/test/java/io/crate/analyze/InsertAnalyzerTest.java` (modified, +56/-1)
+```diff
+@@ -28,29 +28,36 @@
+ import static io.crate.testing.Asserts.isLiteral;
+ import static io.crate.testing.Asserts.isReference;
+ import static io.crate.testing.Asserts.toCondition;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ 
+ import java.io.IOException;
++import java.util.Collections;
+ import java.util.List;
+ import java.util.Map;
+ 
+ import org.junit.Before;
+ import org.junit.Test;
+ 
+ import io.crate.analyze.relations.TableFunctionRelation;
++import io.crate.data.Input;
++import io.crate.data.Row;
++import io.crate.data.RowN;
+ import io.crate.exceptions.ColumnUnknownException;
+ import io.crate.exceptions.ColumnValidationException;
++import io.crate.execution.engine.collect.CollectExpression;
++import io.crate.expression.InputFactory;
+ import io.crate.expression.scalar.CurrentDateFunction;
+ import io.crate.expression.scalar.SubstrFunction;
+ import io.crate.expression.scalar.arithmetic.ArrayFunction;
+ import io.crate.expression.scalar.cast.ImplicitCastFunction;
++import io.crate.expression.scalar.conditional.CaseFunction;
+ import io.crate.expression.scalar.timestamp.NowFunction;
+ import io.crate.expression.symbol.Function;
+ import io.crate.expression.symbol.InputColumn;
+ import io.crate.expression.symbol.ParameterSymbol;
+ import io.crate.expression.symbol.Symbol;
+ import io.crate.expression.tablefunctions.ValuesFunction;
++import io.crate.metadata.CoordinatorTxnCtx;
+ import io.crate.metadata.Reference;
+ import io.crate.sql.parser.ParsingException;
+ import io.crate.test.integration.CrateDummyClusterServiceUnitTest;
+@@ -109,6 +116,18 @@ col4 int generated always as ((col2 + col3) * col1 - 2) primary key)
+                 "  b text default 'hello'," +
+                 "  c int" +
+                 ")"
++            )
++            .addTable(
++                "create table doc.parted_obj_default (" +
++                "  id int," +
++                "  o object as (k int default 7)" +
++                ") partitioned by (o['k'])"
++            )
++            .addTable(
++                "create table doc.parted_nested_obj_default (" +
++                "  id int," +
++                "  o object as (a object as (b int default 7))" +
++                ") partitioned by (o['a']['b'])"
+             );
+     }
+ 
+@@ -610,4 +629,40 @@ public void test_mixed_values_in_values_causes_failures() throws Exception {
+             .hasMessage(
+                 "Cannot convert VALUES element in row 2 of type `text_array` to `text` for `name`");
+     }
++
++    @Test
++    public void test_partitioned_by_child_with_default_uses_default_if_root_is_not_inserted() {
++        AnalyzedInsertStatement stmt = e.analyze("insert into doc.parted_obj_default (id) values (1)");
++        assertThat(stmt.partitionedBySymbols()).satisfiesExactly(isLiteral(7));
 +    }
 +
-     static class ArrayStreamer<T> implements Streamer<List<T>> {
- 
-         private final DataType<T> innerType;
++    @Test
++    public void test_partitioned_by_nested_child_with_default_uses_value_from_object_if_present() {
++        AnalyzedInsertStatement stmt = e.analyze(
++            "insert into doc.parted_nested_obj_default (id, o) values (1, {a={b=5}})");
++        assertThat(stmt.partitionedBySymbols()).satisfiesExactly(
++            s -> assertThat(s).isFunction(CaseFunction.NAME));
++        Symbol partitionSymbol = stmt.partitionedBySymbols().getFirst();
++
++        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Map.of("b", 5)))).isEqualTo(5);
++        // missing key on any level -> default
++        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Map.of()))).isEqualTo(7);
++        assertThat(evaluate(partitionSymbol, 1, Map.of())).isEqualTo(7);
++        // explicit null on any level -> null
++        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Collections.singletonMap("b", null)))).isNull();
++        assertThat(evaluate(partitionSymbol, 1, Collections.singletonMap("a", null))).isNull();
++        assertThat(evaluate(partitionSymbol, 1, null)).isNull();
++    }
++
++    private Object evaluate(Symbol symbol, Object... rowValues) {
++        InputFactory inputFactory = new InputFactory(e.nodeCtx);
++        InputFactory.Context<CollectExpression<Row, ?>> ctx =
++            inputFactory.ctxForInputColumns(CoordinatorTxnCtx.systemTransactionContext());
++        Input<?> input = ctx.add(symbol);
++        Row row = new RowN(rowValues);
++        for (CollectExpression<Row, ?> expression : ctx.expressions()) {
++            expression.setNextRow(row);
++        }
++        return input.value();
++    }
+ }
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/SQLTypeMappingTest.java` (modified, +23/-12)
+**File**: `server/src/test/java/io/crate/integrationtests/InsertIntoIntegrationTest.java` (modified, +25/-6)
 ```diff
-@@ -244,7 +244,7 @@ public void testSetUpdate() throws Exception {
-     /**
-      * We must fix this test to run ALL statements via JDBC or not because object/map values are NOT preserving exact
-      * its elements numeric types (e.g. Long(0) becomes Integer(0)). This is caused by the usage of JSON for psql text
--     * serialization. See e.g. {@link org.codehaus.jackson.io.NumberOutput#outputLong(long, byte[], int)}.
-+     * serialization. See e.g. {@link com.fasterxml.jackson.core.io.NumberOutput#outputLong(long, byte[], int)}.
-      */
-     @UseJdbc(0)
-     @Test
-@@ -472,14 +472,23 @@ public void test_dynamic_null_array_within_objects() {
- 
-     @Test
-     public void test_dynamic_nested_array_of_null_upcast() {
--        execute("create table t (a int) with (column_policy= 'dynamic')");
--        execute("insert into t(a, b) values (1, [[]])");
--        execute("insert into t(a, b) values (2, [[1, 2], [3, 4]])");
-+        execute("create table t (a int, o object(dynamic)) with (column_policy= 'dynamic')");
-+        // https://github.com/crate/crate/issues/20651: [[null]] must stay readable after the upcast
-+        execute("insert into t(a, b, c, o) values (1, [[]], [[null]], {n=[[null]]})");
-+        execute("insert into t(a, b, c, o) values (2, [[1, 2], [3, 4]], [[1]], {n=[[1]]})");
-         execute("refresh table t");
--        execute("select data_type from information_schema.columns as tt where tt.table_name = 't' and tt.column_name = 'b'");
--        assertThat(response).hasRows("integer_array_array");
--        execute("select b from t");
--        assertThat(response).hasRowsInAnyOrder("[[]]", "[[1, 2], [3, 4]]");
-+        execute("select column_name, data_type from information_schema.columns as tt " +
-+                "where tt.table_name = 't' and tt.column_name in ('b', 'c', 'o[''n'']') order by 1");
-+        assertThat(response).hasRows(
-+            "b| integer_array_array",
-+            "c| integer_array_array",
-+            "o['n']| integer_array_array"
-+        );
-+        execute("select b, c, o from t order by a");
-+        assertThat(response).hasRows(
-+            "[[]]| [[NULL]]| {n=[[NULL]]}",
-+            "[[1, 2], [3, 4]]| [[1]]| {n=[[1]]}"
-+        );
+@@ -31,7 +31,6 @@
+ import static io.crate.testing.TestingHelpers.printedTable;
+ import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
+ import static io.netty.handler.codec.http.HttpResponseStatus.CONFLICT;
+-import static org.assertj.core.api.Assertions.assertThat;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
+ import static org.assertj.core.api.Fail.fail;
+ import static org.assertj.core.data.Offset.offset;
+@@ -1416,6 +1415,26 @@ public void testInsertIntoTableWithNestedPartitionedByFromQuery() throws Excepti
+         assertThat(execute("insert into t (o) (select {x=10} from sys.cluster)").rowCount()).isEqualTo(1L);
      }
  
-     @Test
-@@ -498,21 +507,23 @@ public void test_array_of_null_use_in_selects() {
-     @Test
-     public void test_array_of_null_upcasts_to_array_of_object() throws Exception {
-         execute("create table t (a int) with (column_policy ='dynamic')");
--        execute("insert into t (a, x) values (1, [])");
--        execute("insert into t (a, x) values (2, [{y=1},{y=2}])");
-+        execute("insert into t (a, x, z) values (1, [], [[null]])");
-+        execute("insert into t (a, x, z) values (2, [{y=1},{y=2}], [[{y=1}]])");
-         execute("refresh table t");
- 
-         // Ensure correct type is stored into the table's metadata
-         execute("SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 't' ORDER BY ordinal_position");
-         assertThat(response).hasRows(
-             "a| integer",
-             "x| object_array",
--            "x['y']| bigint"
-+            "z| object_array_array",
-+            "x['y']| bigint",
-+            "z['y']| bigint"
++    @Test
++    public void test_insert_explicit_value_into_partitioned_by_nested_child_column_with_default() throws Exception {
++        execute("create table t (id int, o object as (a object as (b int default 7))) partitioned by (o['a']['b'])");
++        execute("insert into t (id, o) values (1, {a={b=5}}), (2, {a={}}), (3, {a=null}), (4, {}), (5, null), (6, {a={b=null}})");
++        execute("insert into t (id, o) (select 7, {a={b=6}})");
++        execute("insert into t (id) values (8)");
++        execute("refresh table t");
++        execute("select id, o['a']['b'] from t order by id");
++        assertThat(response).hasRows(
++            "1| 5",
++            "2| 7",
++            "3| NULL",
++            "4| 7",
++            "5| NULL",
++            "6| NULL",
++            "7| 6",
++            "8| 7"
++        );
++    }
++
+     /**
+      * Test that when an error happens on the primary, the record should never be inserted on the replica.
+      * Since we cannot force a select statement to be executed on a replica, we repeat this test to increase the chance.
+@@ -1841,7 +1860,7 @@ PRIMARY KEY (col1, "month", ts)
+         execute("refresh table tbl");
+         execute("""
+             INSERT INTO tbl (col1, ts, v) VALUES ('A', '2023-05-29 19:00'::TIMESTAMP, 2)
+-            ON CONFLICT (col1, \"month\", ts) DO UPDATE SET v = excluded.v
++            ON CONFLICT (col1, "month", ts) DO UPDATE SET v = excluded.v
+             """
          );
+         execute("refresh table tbl");
+@@ -1981,8 +2000,8 @@ PRIMARY KEY ("real_id", "date", "year")
+             )
+             """);
+         execute("""
+-            INSERT INTO tbl (real_id, \"date\", value) VALUES (6, '2030-11-15 12:13:13', 99999)
+-            ON CONFLICT (real_id, \"date\", year)
++            INSERT INTO tbl (real_id, "date", value) VALUES (6, '2030-11-15 12:13:13', 99999)
++            ON CONFLICT (real_id, "date", year)
+             DO UPDATE SET value = excluded.value
+             """);
+         execute("refresh table tbl");
+@@ -1991,8 +2010,8 @@ ON CONFLICT (real_id, \"date\", year)
+             "2030| 99999.0"
+         );
+         execute("""
+-            INSERT INTO tbl (real_id, \"date\", value) VALUES (6, '2030-11-15 12:13:13', 99998)
+-            ON CONFLICT (real_id, \"date\", year)
++            INSERT INTO tbl (real_id, "date", value) VALUES (6, '2030-11-15 12:13:13', 99998)
++            ON CONFLICT (real_id, "date", year)
+             DO UPDATE SET value = excluded.value
+             """);
+         execute("refresh table tbl");
+```
+
+---
+
+### Incident Patch 3: `70a75252` (2026-11-30)
+**Commit Message**: Fix JSON encoding to pg clients for non-maps or list of scalar values
+
+Closes https://github.com/crate/crate/issues/20721
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
+```diff
+@@ -46,6 +46,9 @@ series.
+ Fixes
+ =====
  
-         assertBusy(() -> {
-             execute("select * from t order by a");
--            assertThat(response).hasRows("1| []", "2| [{y=1}, {y=2}]");
-+            assertThat(response).hasRows("1| []| [[NULL]]", "2| [{y=1}, {y=2}]| [[{y=1}]]");
-         });
-         execute("select x['y'] from t order by a");
-         assertThat(response).hasRows("[]", "[1, 2]");
++- Fixed a ``ClassCastException`` that could happen trying to encode values as
++  ``json`` to PostgreSQL clients.
++
+ - Added overflow handling for interval literals where any of the units exceeds
+   the integer range.
+ 
+```
+
+**File**: `server/src/main/java/io/crate/protocols/postgres/types/JsonType.java` (modified, +1/-11)
+```diff
+@@ -23,8 +23,6 @@
+ 
+ import java.io.IOException;
+ import java.nio.charset.StandardCharsets;
+-import java.util.List;
+-import java.util.Map;
+ 
+ import org.elasticsearch.common.bytes.BytesReference;
+ import org.elasticsearch.common.xcontent.DeprecationHandler;
+@@ -89,15 +87,7 @@ protected byte[] encodeAsUTF8Text(Object value) {
+         }
+         try {
+             XContentBuilder builder = JsonXContent.builder();
+-            if (value instanceof List<?> values) {
+-                builder.startArray();
+-                for (Object o : values) {
+-                    builder.value(o);
+-                }
+-                builder.endArray();
+-            } else {
+-                builder.map((Map) value);
+-            }
++            builder.value(value);
+             builder.close();
+             return BytesReference.toBytes(BytesReference.bytes(builder));
+         } catch (IOException e) {
+```
+
+**File**: `server/src/test/java/io/crate/protocols/postgres/types/JsonTypeTest.java` (modified, +29/-0)
+```diff
+@@ -21,11 +21,18 @@
+ 
+ package io.crate.protocols.postgres.types;
+ 
++import static org.assertj.core.api.Assertions.assertThat;
++
++import java.nio.charset.StandardCharsets;
++import java.util.List;
+ import java.util.Map;
+ 
++import org.jspecify.annotations.Nullable;
+ import org.junit.Test;
+ 
+ import io.crate.common.collections.MapBuilder;
++import io.crate.metadata.RelationLookup;
++import io.crate.metadata.RelationName;
+ 
+ public class JsonTypeTest extends BasePGTypeTest<Object> {
+ 
+@@ -53,4 +60,26 @@ public void testReadValue() throws Exception {
+         };
+         assertBytesReadBinary(bytes, map, 20);
+     }
++
++    @Test
++    public void test_can_encode_list_of_scalar_values_nested_maps_and_lists() throws Exception {
++        RelationLookup relationLookup = new RelationLookup() {
++
++            @Override
++            public int getDisplayRelationOid(RelationName relationName) {
++                return 0;
++            }
++
++            @Override
++            public @Nullable RelationName getRelationName(int displayOid) {
++                return null;
++            }
++        };
++        List<Object> value = List.of(10, "foo", Map.of("x", 1), List.of(4, 2));
++        byte[] encodedJSON = JsonType.INSTANCE.encodeAsUTF8Text(value);
++        Object roundtripValue = JsonType.INSTANCE.decodeUTF8Text(encodedJSON, relationLookup);
++        assertThat(roundtripValue).isEqualTo(value);
++        String string = new String(encodedJSON, StandardCharsets.UTF_8);
++        assertThat(string).isEqualTo("[10,\"foo\",{\"x\":1},[4,2]]");
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20679** (2026-11-24): Reflect 6.2.12, 6.3.8, 6.4.8 and 6.5.2 (@BaurzhanSakhariev)
-- **PR #20678** (2026-11-24): Bump version to 6.5.3-SNAPSHOT (@BaurzhanSakhariev)
-- **PR #20677** (2026-11-24): Update JDK to 27.0.1.1+4 (@BaurzhanSakhariev)
-- **PR #20676** (2026-11-24): Release 6.5.2 (@BaurzhanSakhariev)
-- **PR #20675** (2026-11-24): Release 6.4.8 (@BaurzhanSakhariev)
-- **PR #20674** (2026-11-24): Release 6.3.8 (@BaurzhanSakhariev)
+- **PR #20739** (2026-11-30): Fix JSON encoding to pg clients for non-maps or list of scalar values (backport #20737) (@mergify[bot])
+- **PR #20738** (2026-11-30): Fix partition value of child column with DEFAULT on INSERT (backport #20734) (@mergify[bot])
+- **PR #20737** (2026-11-30): Fix JSON encoding to pg clients for non-maps or list of scalar values (@mfussenegger)
+- **PR #20736** (2026-11-30): Fail on overflow of interval literals (backport #20691) (@mergify[bot])
+- **PR #20735** (closed):  Add options to CREATE PUBLICATION to exclude deletes  (@hariso)
+- **PR #20734** (2026-11-30): Fix partition value of child column with DEFAULT on INSERT (@matriv)
 
 ---
 
@@ -880,24 +1135,22 @@ Fixes #20651
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. SHOW CREATE TABLE output for geo_point literals
+## X. Fail on overflow of interval literals
 
 **RULE**:
-When implementing operations in `docs/appendices/release-notes/6.5.2.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `77887ead`: SHOW CREATE TABLE output for geo_point literals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56a992c6`: Fail on overflow of interval literals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.2.rst`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Fixed an issue where :ref:`SHOW CREATE TABLE <ref-show-create-table>`
-  printed ``GEO_POINT`` default values and generated expressions in a format
-  that could not be used to recreate the table, for example
-  ``DEFAULT 'Pt(x=3.0,y=4.0)'``.
+- Added overflow handling for interval literals where any of the units exceeds
+  the integer range.
 
 ```
 
@@ -908,7 +1161,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `77887ead` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56a992c6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

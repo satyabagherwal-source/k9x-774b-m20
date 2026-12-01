@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:21:33.201Z",
-    "lastVerified": "2026-12-01T02:21:33.201Z",
+    "lastChecked": "2026-12-01T02:30:54.716Z",
+    "lastVerified": "2026-12-01T02:30:54.716Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,8 +103,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T01:52:52.449Z",
-    "lastVerified": "2026-12-01T01:52:52.449Z",
+    "lastChecked": "2026-12-01T02:30:48.673Z",
+    "lastVerified": "2026-12-01T02:30:48.673Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -761,9 +761,9 @@
   "bee-san-ciphey": {
     "name": "Ciphey",
     "officialUrl": "https://github.com/bee-san/Ciphey",
-    "lastChecked": "2026-11-30T22:05:00.369Z",
+    "lastChecked": "2026-12-01T02:30:43.685Z",
     "revisionIdentifier": "c500baff",
-    "lastVerified": "2026-11-30T22:05:00.369Z"
+    "lastVerified": "2026-12-01T02:30:43.685Z"
   },
   "weaviate-weaviate": {
     "name": "weaviate/weaviate",
@@ -2203,11 +2203,21 @@
     "lastVerified": "2026-12-01T01:13:51.500Z"
   },
   "crate-crate": {
-    "name": "crate",
+    "name": "crate/crate",
     "officialUrl": "https://github.com/crate/crate",
-    "lastChecked": "2026-11-30T06:00:12.958Z",
-    "revisionIdentifier": "f5942749",
-    "lastVerified": "2026-11-30T06:00:12.958Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-01T02:30:49.750Z",
+    "lastVerified": "2026-12-01T02:30:49.750Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "rigellute-spotify-tui": {
     "name": "spotify-tui",
@@ -2649,9 +2659,9 @@
   "sorintlab-stolon": {
     "name": "stolon",
     "officialUrl": "https://github.com/sorintlab/stolon",
-    "lastChecked": "2026-11-30T07:16:28.598Z",
+    "lastChecked": "2026-12-01T02:30:41.460Z",
     "revisionIdentifier": "bcea7a75",
-    "lastVerified": "2026-11-30T07:16:28.598Z"
+    "lastVerified": "2026-12-01T02:30:41.460Z"
   },
   "milvus-io-bootcamp": {
     "name": "bootcamp",
@@ -7994,5 +8004,36 @@
     "lastChecked": "2026-12-01T02:21:23.336Z",
     "revisionIdentifier": "9eca97b8",
     "lastVerified": "2026-12-01T02:21:23.336Z"
+  },
+  "el4cteo-fast-anything": {
+    "name": "EL4CTEO/fast-anything",
+    "officialUrl": "https://github.com/EL4CTEO/fast-anything",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:30:38.598Z",
+    "lastVerified": "2026-12-01T02:30:38.598Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "9b4aec30605c2e03cdb7f1d9d9bb4eb96bce204f19730414f55ddea9a30e15c2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "addy0-com-free-open-technical-seo-crawler": {
+    "name": "free-open-technical-SEO-crawler",
+    "officialUrl": "https://github.com/Addy0-com/free-open-technical-SEO-crawler",
+    "lastChecked": "2026-12-01T02:30:36.201Z",
+    "revisionIdentifier": "7e5d3c5",
+    "lastVerified": "2026-12-01T02:30:36.201Z"
+  },
+  "siteline-swiftui-introspect": {
+    "name": "swiftui-introspect",
+    "officialUrl": "https://github.com/siteline/swiftui-introspect",
+    "lastChecked": "2026-12-01T02:30:38.701Z",
+    "revisionIdentifier": "ddf68494",
+    "lastVerified": "2026-12-01T02:30:38.701Z"
   }
 }

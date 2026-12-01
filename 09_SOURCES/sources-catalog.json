@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "f5942749",
+    "sourceVersion": "08f06b74",
     "license": "Apache-2.0",
-    "contentHash": "5950376ea3e4435a9528ff1887d1cf568b5402bc4b620a93d4127262c812ece4",
-    "lastHarvestedAt": "2026-11-27T15:36:46.789Z",
+    "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
+    "lastHarvestedAt": "2026-12-01T02:30:51.150Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {
@@ -13233,10 +13233,10 @@
     "repository": "EL4CTEO/fast-anything",
     "platform": "github",
     "sourceUrl": "https://github.com/EL4CTEO/fast-anything",
-    "sourceVersion": "c3e3dc5b",
+    "sourceVersion": "53161c9c",
     "license": "MIT",
-    "contentHash": "8634e2a047e83e38158b92525e6fdbe3021021e3c0024d0cf850d626f5794671",
-    "lastHarvestedAt": "2026-11-29T02:40:32.259Z",
+    "contentHash": "9b4aec30605c2e03cdb7f1d9d9bb4eb96bce204f19730414f55ddea9a30e15c2",
+    "lastHarvestedAt": "2026-12-01T02:30:39.902Z",
     "learningId": "learn-github-el4cteo-fast-anything"
   },
   "daveebbelaar-bama": {

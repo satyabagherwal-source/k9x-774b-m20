@@ -14859,3 +14859,5 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T02:12:03.566Z` | `momenbasel-puremac` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-C3063963` [Domain D] | Yes (`ee035146...`) |
 | `CYCLE-20261201-M33K` | `2026-12-01T02:21:21.584Z` | `tencent/Hy-Memory-30B-A3B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md` | Yes (`d996b1dd...`) |
 | `CYCLE-20261201-M4ZF` | `2026-12-01T02:21:24.027Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11490` | Yes (`24a5c434...`) |
+| `CYCLE-20261201-Y1W9` | `2026-12-01T02:30:39.897Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`9b4aec30...`) |
+| `CYCLE-20261201-YAKQ` | `2026-12-01T02:30:51.146Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11491` | Yes (`76c48796...`) |

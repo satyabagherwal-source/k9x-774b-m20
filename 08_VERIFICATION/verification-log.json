@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-0LRD",
-    "timestamp": "2026-11-29T14:37:08.521Z",
-    "repository": "LoyalAI/Underdog-Woof",
-    "learningId": "learn-huggingface-conwayresearch-underdog-woof",
-    "contentHash": "e26654309709366e6a170094e96492c6d566a9c64197e092a272aa886e1d691f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-0P4J",
-    "timestamp": "2026-11-29T14:37:12.883Z",
-    "repository": "xevrion/hatchzip",
-    "learningId": "learn-github-xevrion-hatchzip",
-    "contentHash": "a6f5e0edc2bcd252f8c6950c2d9f76035e3042793e659e9ee8d77c86870b0ed9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-0YY8",
     "timestamp": "2026-11-29T14:37:25.616Z",
     "repository": "lioensky/VCPToolBox",
@@ -7490,6 +7460,36 @@
     "repository": "apache/maka",
     "learningId": "learn-github-apache-maka",
     "contentHash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-Y1W9",
+    "timestamp": "2026-12-01T02:30:39.897Z",
+    "repository": "EL4CTEO/fast-anything",
+    "learningId": "learn-github-el4cteo-fast-anything",
+    "contentHash": "9b4aec30605c2e03cdb7f1d9d9bb4eb96bce204f19730414f55ddea9a30e15c2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-YAKQ",
+    "timestamp": "2026-12-01T02:30:51.146Z",
+    "repository": "crate/crate",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {
