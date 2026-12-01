@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T03:14:15.095Z",
+  "last_updated": "2026-12-01T03:23:27.282Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-YFWR",
+      "id": "CD-TWZ4",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YFWR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TWZ4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -82548,11 +82548,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-AINN",
+      "id": "CD-TXV5",
       "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-AINN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-TXV5-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -87200,6 +87200,46 @@
       "source_repo": "skyhook-io-radar",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-E45779-a-flaky-sse-reader-test-and-name-the-sel.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-TSNV",
+      "directive_title": "add an unattended mode to fix-cves",
+      "source_repo": "okteto/okteto",
+      "source_commit": "f407f2bf",
+      "staged_file": "11_INBOX/candidate-directives/CD-TSNV-add-an-unattended-mode-to-fix-cves.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-TW72",
+      "directive_title": "skills): add an unattended mode to fix-cves",
+      "source_repo": "okteto-okteto-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-TW72-skills-add-an-unattended-mode-to-fix-cves.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-E79794",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E79794-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-BBA31E",
+      "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BBA31E-calls-set-timeout-for-all-failed-to-crea.md",
       "staged_date": "2026-12-01"
     }
   ]

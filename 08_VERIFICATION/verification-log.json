@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-H8JN",
-    "timestamp": "2026-11-29T15:46:03.779Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "54da34fc3da5ae806b3a5c12f9c5152dae877bde121d6668b474b9d277085ca4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-NAE9",
     "timestamp": "2026-11-29T15:50:46.113Z",
     "repository": "facebook/sam-3d-body-dinov3",
@@ -7492,6 +7477,21 @@
     "contentHash": "87e20d2d2f5edff7fa98821718d4bf94bdfe29d0e9ee5b42b3a2010f02afe2ea",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-TSF5",
+    "timestamp": "2026-12-01T03:23:20.225Z",
+    "repository": "okteto/okteto",
+    "learningId": "learn-github-okteto-okteto",
+    "contentHash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T03:14:15.386Z",
+  "last_updated": "2026-12-01T03:23:27.519Z",
   "total_records": 3056,
   "domains": {
     "A": {
@@ -8871,8 +8871,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "938338ca7a3dfcd45d585479419b98a834d2bf2a6c8d7cbf0350debe669cb46b",
-      "created_at": "2026-12-01T02:40:21.808Z"
+      "content_hash": "a02ed37dcc9e58013efcd12df1e5bcdf85fb32a56636469b3b2006fe88b2edb4",
+      "created_at": "2026-12-01T03:23:27.519Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9789,8 +9789,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "e0e3c7965add7d4ad82431b566b4c1e1925fa299be6529508149b3cec584fce5",
-      "created_at": "2026-12-01T02:30:58.366Z"
+      "content_hash": "8e4467e65ad60b457fd347328bff8d17499055786a038052c0526c4fc8988bda",
+      "created_at": "2026-12-01T03:23:26.358Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16117,8 +16117,8 @@
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "repository": "okteto/okteto",
-      "content_hash": "6f494585e714f0b44ba59c3a9a899edcfe6f311ab77e5c359b570de17d386d2d",
-      "created_at": "2026-11-28T01:35:31.928Z"
+      "content_hash": "0662bafd68ae35737516eb454952f1ac25bfc4446c21b2131ae9903760411ad2",
+      "created_at": "2026-12-01T03:23:20.758Z"
     },
     "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-slatedb-slatedb-core-invariants",
@@ -16204,8 +16204,8 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-learnings-content-information-intelligence-okteto-okteto-learnings.md",
       "repository": "okteto-okteto-learnings",
-      "content_hash": "8ea80ffcd8439b3ea23f0e731c2f3047ece8f71d28871b4b6c66d42363ea52d9",
-      "created_at": "2026-11-28T01:35:46.699Z"
+      "content_hash": "4c8fb7962c1e3ed8f979b6f3a871edc8342b7f5a4a3a859ab74cf9511853a623",
+      "created_at": "2026-12-01T03:23:25.348Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nomic-ai-nomic-embed-text-v1-5-core-invariants",

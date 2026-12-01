@@ -3463,10 +3463,10 @@
     "repository": "okteto/okteto",
     "platform": "github",
     "sourceUrl": "https://github.com/okteto/okteto",
-    "sourceVersion": "24b444d1",
+    "sourceVersion": "f407f2bf",
     "license": "Apache-2.0",
-    "contentHash": "66dc107f7f371658601f13568e8e10163cf50cfb2cf4ea35299a9b6eb4c8a20b",
-    "lastHarvestedAt": "2026-11-28T01:35:31.459Z",
+    "contentHash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
+    "lastHarvestedAt": "2026-12-01T03:23:20.229Z",
     "learningId": "learn-github-okteto-okteto"
   },
   "supervc-stack-vectorchord": {

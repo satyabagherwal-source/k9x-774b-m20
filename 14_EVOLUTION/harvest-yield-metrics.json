@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T03:14:07.234Z",
-  "total_cycles_completed": 14099,
-  "total_learnings_persisted": 14099,
+  "last_updated": "2026-12-01T03:23:20.283Z",
+  "total_cycles_completed": 14100,
+  "total_learnings_persisted": 14100,
   "total_rules_promoted": 12457,
   "history": [
-    {
-      "timestamp": "2026-11-30T15:44:17.789Z",
-      "repository": "trinodb/trino",
-      "learningId": "learn-github-trinodb-trino",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T15:53:35.385Z",
       "repository": "sentence-transformers/all-mpnet-base-v2",
@@ -1403,6 +1396,13 @@
       "repository": "freenet/freenet-core",
       "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T03:23:20.283Z",
+      "repository": "okteto/okteto",
+      "learningId": "learn-github-okteto-okteto",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

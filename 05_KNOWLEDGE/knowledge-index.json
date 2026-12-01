@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T03:14:15.949Z",
+  "last_updated": "2026-12-01T03:23:27.737Z",
   "total_verified_learnings": 9169,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28272,
+  "total_items": 28274,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "938338ca7a3dfcd45d585479419b98a834d2bf2a6c8d7cbf0350debe669cb46b",
+      "content_hash": "a02ed37dcc9e58013efcd12df1e5bcdf85fb32a56636469b3b2006fe88b2edb4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T02:40:21.808Z"
+      "persisted_at": "2026-12-01T03:23:27.519Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "8be5958e7245924ddd8995bd871ca52aaf3214f658f782b3a48fe3a8bedaaba1",
+      "content_hash": "992d15c44781d30320262b258ce2d0f7a57bb01e41c453fef92a391dac317a8a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:40:22.047Z"
+      "persisted_at": "2026-12-01T03:23:27.737Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0e3c7965add7d4ad82431b566b4c1e1925fa299be6529508149b3cec584fce5",
+      "content_hash": "8e4467e65ad60b457fd347328bff8d17499055786a038052c0526c4fc8988bda",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T02:30:58.366Z"
+      "persisted_at": "2026-12-01T03:23:26.358Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "be307de3994e370d22ffffd83a93dd1cdab9fb58cef6eab65150d57277b24dda",
+      "content_hash": "167893097fcf75fba38c92a2d2147909581ec7fe520583ebf8b5aa0411361cd8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:30:58.618Z"
+      "persisted_at": "2026-12-01T03:23:26.573Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232060,8 +232060,8 @@
       "slug": "okteto-okteto",
       "platform": "github",
       "source_url": "https://github.com/okteto/okteto",
-      "source_version": "24b444d1",
-      "content_hash": "66dc107f7f371658601f13568e8e10163cf50cfb2cf4ea35299a9b6eb4c8a20b",
+      "source_version": "f407f2bf",
+      "content_hash": "2a213be51a12dc06dcd1e72499b5467a1b11628c01f54dbe3ce53a40a35c8363",
       "dossier_path": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/okteto-okteto-learnings.md",
       "promoted_rules": [
@@ -232126,7 +232126,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T01:35:31.183Z",
+      "verified_at": "2026-12-01T03:23:19.958Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232168,10 +232168,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-okteto-okteto-content-information-intelligence-okteto-okteto-core-invariants.md",
       "title": "Content & Information Intelligence: okteto/okteto Core Invariants",
       "repository": "okteto/okteto",
-      "source_version": "24b444d1",
-      "content_hash": "6f494585e714f0b44ba59c3a9a899edcfe6f311ab77e5c359b570de17d386d2d",
+      "source_version": "f407f2bf",
+      "content_hash": "0662bafd68ae35737516eb454952f1ac25bfc4446c21b2131ae9903760411ad2",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T01:35:31.928Z"
+      "persisted_at": "2026-12-01T03:23:20.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto",
@@ -232180,10 +232180,10 @@
       "relative_path": "08_VERIFICATION/okteto-okteto-verification-protocol-empirical-defect-shield-for-okteto-okteto.md",
       "title": "Verification Protocol: Empirical Defect Shield for okteto/okteto",
       "repository": "okteto/okteto",
-      "source_version": "24b444d1",
-      "content_hash": "bb407acc2b42863f81b4456ff87009a08ca472dabe120fcaf2e7d7fb4841262d",
+      "source_version": "f407f2bf",
+      "content_hash": "87c6796d0b66db720dae0810439c8dd701a16a028a7ab9f84e719c8904b64133",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:35:32.137Z"
+      "persisted_at": "2026-12-01T03:23:20.992Z"
     },
     "learn-github-slatedb-slatedb": {
       "learning_id": "learn-github-slatedb-slatedb",
@@ -232885,9 +232885,9 @@
       "title": "Content & Information Intelligence: okteto-okteto-learnings Core Invariants",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "8ea80ffcd8439b3ea23f0e731c2f3047ece8f71d28871b4b6c66d42363ea52d9",
+      "content_hash": "4c8fb7962c1e3ed8f979b6f3a871edc8342b7f5a4a3a859ab74cf9511853a623",
       "domain_letter": "I",
-      "persisted_at": "2026-11-28T01:35:46.699Z"
+      "persisted_at": "2026-12-01T03:23:25.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-okteto-okteto-learnings",
@@ -232897,9 +232897,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for okteto-okteto-learnings",
       "repository": "okteto-okteto-learnings",
       "source_version": "HEAD",
-      "content_hash": "b042d2fb39d68714efc8b8c1f727c04bf66439d0eb324e22a2b887de2b558cf3",
+      "content_hash": "bdca60378b1a1dd772f08de4b08caf49a5b2cc5f0adc74307d844bea7abb207b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T01:35:46.911Z"
+      "persisted_at": "2026-12-01T03:23:25.565Z"
     },
     "learn-huggingface-nomic-ai-nomic-embed-text-v1-5": {
       "learning_id": "learn-huggingface-nomic-ai-nomic-embed-text-v1-5",
@@ -364117,13 +364117,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YFWR-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TWZ4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f08b6d6fbd96d8a5f86f6ccec8598bb4631fc80f172b3f45656ce0400fa61874",
+      "content_hash": "588855ad6d0ab30d37b9dca3994aa39be0e3f528d7f60a7cb3a9377288abf8cc",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T02:30:58.064Z"
+      "persisted_at": "2026-12-01T03:23:26.131Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -383141,13 +383141,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-AINN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-TXV5-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a46e82314bf61cf43fecc414e12bd5e1e8a6fbcce62f3ab637e92bc62a1e5c9",
+      "content_hash": "74e514d07158570cef72a26e462e64396a3f73a8600e826752f930ed5c10ce17",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T02:40:21.492Z"
+      "persisted_at": "2026-12-01T03:23:27.282Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -389792,6 +389792,30 @@
       "content_hash": "e6e87928c4c520d94457a67c4d619bbe8b3e670473fd93a125c1d3402d33c450",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T03:14:07.593Z"
+    },
+    "candidate_directive-add-an-unattended-mode-to-fix-cves": {
+      "item_id": "candidate_directive-add-an-unattended-mode-to-fix-cves",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TSNV-add-an-unattended-mode-to-fix-cves.md",
+      "title": "add an unattended mode to fix-cves",
+      "repository": "okteto/okteto",
+      "source_version": "f407f2bf",
+      "content_hash": "b1bdf03d3ec3daf54ac0ecb2405e3eea4a7c590777654a639824672f94023db0",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T03:23:20.540Z"
+    },
+    "candidate_directive-skills-add-an-unattended-mode-to-fix-cves": {
+      "item_id": "candidate_directive-skills-add-an-unattended-mode-to-fix-cves",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TW72-skills-add-an-unattended-mode-to-fix-cves.md",
+      "title": "skills): add an unattended mode to fix-cves",
+      "repository": "okteto-okteto-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6da49121130a1a191e895a92c96bd4bcc15e3f6023ca4dcc6cf99e78a3190f25",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T03:23:25.124Z"
     }
   },
   "ai-builder-brain": {
