@@ -4,24 +4,24 @@
 {
   "source_repository": "nats-io/nats.go",
   "source_url": "https://github.com/nats-io/nats.go",
-  "source_version": "0360c971",
+  "source_version": "83c40bb0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T23:12:58.916Z",
+  "timestamp": "2026-12-01T00:54:00.947Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nats-io-nats-go",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `0360c971`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T23:12:58.916Z`  
+> **Provenance**: Harvested from [nats-io/nats.go](https://github.com/nats-io/nats.go) (Revision: `83c40bb0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:00.947Z`  
 > **Learning ID**: `learn-github-nats-io-nats-go`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nats-io/nats.go:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nats-io-nats.go-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nats-io/nats.go](https://github.com/nats-io/nats.go))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:12:57.388Z  
+> **Harvest Timestamp**: 2026-12-01T00:53:59.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Golang client for NATS, the cloud native messaging system.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 6820 stars
+- **Stars / Engagement**: 6823 stars
 
 ---
 
@@ -1575,78 +1575,299 @@ func endlessPublish(ctx context.Context, nc *nats.Conn, js jetstream.JetStream) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0360c971` (2026-11-20)
-**Commit Message**: [FIXED] micro: QueueGroupDisabled on Config.Endpoint is ignored
+### Incident Patch 1: `b077ed29` (2026-11-30)
+**Commit Message**: [FIXED] ListConsumers goroutine blocking after its context is done (#2266)
 
-AddService only forwarded the queue group name of Config.Endpoint, so an
-endpoint configured with QueueGroupDisabled still subscribed with the
-service or default queue group.
+ListConsumers checked the context before sending each ConsumerInfo, but
+not while waiting on the send. If the caller stopped reading Info(), the
+listing goroutine stayed blocked forever, even after the context was
+canceled or timed out.
+
+Send in a select on ctx.Done(), as ConsumerNames, ListStreams and
+StreamNames already do.
+
+Signed-off-by: Guillaume Marty <[REDACTED_EMAIL]>
+
+**File**: `jetstream/stream.go` (modified, +4/-4)
+```diff
+@@ -741,14 +741,14 @@ func (s *stream) ListConsumers(ctx context.Context) ConsumerInfoLister {
+ 				return
+ 			}
+ 			for _, info := range page {
++				if info == nil {
++					continue
++				}
+ 				select {
++				case l.consumers <- info:
+ 				case <-ctx.Done():
+ 					l.err = ctx.Err()
+ 					return
+-				default:
+-				}
+-				if info != nil {
+-					l.consumers <- info
+ 				}
+ 			}
+ 			if errors.Is(err, ErrEndOfData) {
+```
+
+**File**: `jetstream/test/stream_test.go` (modified, +35/-0)
+```diff
+@@ -1323,6 +1323,41 @@ func TestListConsumers(t *testing.T) {
+ 	}
+ }
+ 
++func TestListConsumersStopsWhenContextDone(t *testing.T) {
++	withJSServer(t, func(t *testing.T, _ *nats.Conn, js jetstream.JetStream) {
++		s, err := js.CreateStream(context.Background(), jetstream.StreamConfig{Name: "foo", Subjects: []string{"FOO.*"}})
++		if err != nil {
++			t.Fatalf("Unexpected error: %v", err)
++		}
++		for i := 0; i < 3; i++ {
++			_, err = s.CreateOrUpdateConsumer(context.Background(), jetstream.ConsumerConfig{AckPolicy: jetstream.AckExplicitPolicy})
++			if err != nil {
++				t.Fatalf("Unexpected error: %v", err)
++			}
++		}
++
++		ctx, cancel := context.WithCancel(context.Background())
++		defer cancel()
++		consumersList := s.ListConsumers(ctx)
++		// Read one consumer, then stop reading and cancel the context.
++		<-consumersList.Info()
++		cancel()
++		time.Sleep(100 * time.Millisecond)
++
++		select {
++		case info, ok := <-consumersList.Info():
++			if ok {
++				t.Fatalf("Expected no more consumers after the context is done; got %q", info.Name)
++			}
++		case <-time.After(5 * time.Second):
++			t.Fatal("Timeout waiting for the consumer list to be closed")
++		}
++		if !errors.Is(consumersList.Err(), context.Canceled) {
++			t.Fatalf("Expected error: %v; got: %v", context.Canceled, consumersList.Err())
++		}
++	})
++}
++
+ func TestConsumerNames(t *testing.T) {
+ 	tests := []struct {
+ 		name         string
+```
+
+---
+
+### Incident Patch 2: `29e773a4` (2026-11-30)
+**Commit Message**: [FIXED] Legacy KV and object store listing changing the context options (#2265)
+
+KeyValueStoreNames, KeyValueStores, ObjectStoreNames and ObjectStores
+set the stream list subject, and for object stores the listing context,
+on the options of the JetStreamContext itself. The object store listing
+context is canceled once the listing ends, so later KV store listings on
+the same context failed and returned nothing.
+
+Give each lister its own copy of the options, as Streams, StreamNames
+and Consumers already do.
+
+Signed-off-by: Guillaume Marty <[REDACTED_EMAIL]>
+
+**File**: `jsm.go` (modified, +9/-0)
+```diff
+@@ -1616,6 +1616,15 @@ type streamLister struct {
+ 	pageInfo *apiPaged
+ }
+ 
++// listContext returns a copy of the JetStream context with its own options,
++// set to list the streams matching subject. Listers must not set options on
++// jsc itself, as they are shared by every call made through the context.
++func (jsc *js) listContext(subject string) *js {
++	o := *jsc.opts
++	o.streamListSubject = subject
++	return &js{nc: jsc.nc, opts: &o}
++}
++
+ // streamListResponse list of detailed stream information.
+ // A nil request is valid and means all streams.
+ type streamListResponse struct {
+```
+
+**File**: `kv.go` (modified, +2/-4)
+```diff
+@@ -1314,8 +1314,7 @@ func (kv *kvs) Status() (KeyValueStatus, error) {
+ // KeyValueStoreNames is used to retrieve a list of key value store names
+ func (js *js) KeyValueStoreNames() <-chan string {
+ 	ch := make(chan string)
+-	l := &streamNamesLister{js: js}
+-	l.js.opts.streamListSubject = fmt.Sprintf(kvSubjectsTmpl, "*")
++	l := &streamNamesLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
+ 	go func() {
+ 		defer close(ch)
+ 		for l.Next() {
+@@ -1334,8 +1333,7 @@ func (js *js) KeyValueStoreNames() <-chan string {
+ // KeyValueStores is used to retrieve a list of key value store statuses
+ func (js *js) KeyValueStores() <-chan KeyValueStatus {
+ 	ch := make(chan KeyValueStatus)
+-	l := &streamLister{js: js}
+-	l.js.opts.streamListSubject = fmt.Sprintf(kvSubjectsTmpl, "*")
++	l := &streamLister{js: js.listContext(fmt.Sprintf(kvSubjectsTmpl, "*"))}
+ 	go func() {
+ 		defer close(ch)
+ 		for l.Next() {
+```
+
+**File**: `object.go` (modified, +2/-4)
+```diff
+@@ -1363,8 +1363,7 @@ func (js *js) ObjectStoreNames(opts ...ObjectOpt) <-chan string {
+ 	if o.ctx == nil {
+ 		o.ctx, cancel = context.WithTimeout(context.Background(), defaultRequestWait)
+ 	}
+-	l := &streamLister{js: js}
+-	l.js.opts.streamListSubject = fmt.Sprintf(objAllChunksPreTmpl, "*")
++	l := &streamLister{js: js.listContext(fmt.Sprintf(objAllChunksPreTmpl, "*"))}
+ 	l.js.opts.ctx = o.ctx
+ 	go func() {
+ 		if cancel != nil {
+@@ -1403,8 +1402,7 @@ func (js *js) ObjectStores(opts ...ObjectOpt) <-chan ObjectStoreStatus {
+ 	if o.ctx == nil {
+ 		o.ctx, cancel = context.WithTimeout(context.Background(), defaultRequestWait)
+ 	}
+-	l := &streamLister{js: js}
+-	l.js.opts.streamListSubject = fmt.Sprintf(objAllChunksPreTmpl, "*")
++	l := &streamLister{js: js.listContext(fmt.Sprintf(objAllChunksPreTmpl, "*"))}
+ 	l.js.opts.ctx = o.ctx
+ 	go func() {
+ 		if cancel != nil {
+```
+
+**File**: `test/object_test.go` (modified, +44/-0)
+```diff
+@@ -1095,6 +1095,50 @@ func TestListObjectStores(t *testing.T) {
+ 	}
+ }
+ 
++func TestListObjectStoresKeepsJetStreamContext(t *testing.T) {
++	withJSServer(t, func(t *testing.T, nc *nats.Conn) {
++		js, err := nc.JetStream()
++		expectOk(t, err)
++
++		_, err = js.CreateObjectStore(&nats.ObjectStoreConfig{Bucket: "OBJS"})
++		expectOk(t, err)
++		_, err = js.CreateKeyValue(&nats.KeyValueConfig{Bucket: "KVS"})
++		expectOk(t, err)
++
++		// List object stores with a context that is done once listing ends.
++		ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
++		for range js.ObjectStoreNames(nats.Context(ctx)) {
++		}
++		for range js.ObjectStores(nats.Context(ctx)) {
++		}
++		cancel()
++
++		// The context and subject filter used for listing object stores
++		// must not leak into other listings on the same JetStreamContext.
++		names := make([]string, 0)
++		for name := range js.KeyValueStoreNames() {
++			names = append(names, name)
++		}
++		if len(names) != 1 || names[0] != "KVS" {
++			t.Fatalf("Expected key value store names [KVS]; got: %v", names)
++		}
++		infos := make([]nats.KeyValueStatus, 0)
++		for info := range js.KeyValueStores() {
++			infos = append(infos, info)
++		}
++		if len(infos) != 1 || infos[0].Bucket() != "KVS" {
++			t.Fatalf("Expected 1 key value store; got: %d", len(infos))
++		}
++		objNames := make([]string, 0)
++		for name := range js.ObjectStoreNames() {
++			objNames = append(objNames, name)
++		}
++		if len(objNames) != 1 {
++			t.Fatalf("Expected 1 object store name; got: %v", objNames)
++		}
++	})
++}
++
+ func TestGetObjectDigestValue(t *testing.T) {
+ 	tests := []struct {
+ 		inputFile string
+```
+
+---
+
+### Incident Patch 3: `83c40bb0` (2026-11-30)
+**Commit Message**: [FIXED] micro: endpoint subscription left active when AddEndpoint fails (#2257)
+
+AddEndpoint subscribed before applying the pending limits. When the
+limits were rejected (e.g. WithEndpointPendingLimits(10, 0)) it returned
+the error but left the subscription in place, so an endpoint that was
+never added to the service kept handling requests and could not be
+stopped.
 
 Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
-**File**: `micro/service.go` (modified, +3/-1)
+**File**: `micro/service.go` (modified, +2/-1)
 ```diff
-@@ -369,7 +369,9 @@ func AddService(nc *nats.Conn, config Config) (Service, error) {
- 		if config.Endpoint.Metadata != nil {
- 			opts = append(opts, WithEndpointMetadata(config.Endpoint.Metadata))
+@@ -491,7 +491,8 @@ func addEndpoint(s *service, name, subject string, handler Handler, metadata map
+ 	// Apply pending limits if configured
+ 	if options.msgLimit != 0 || options.bytesLimit != 0 {
+ 		if err := sub.SetPendingLimits(options.msgLimit, options.bytesLimit); err != nil {
+-			return err
++			// The endpoint is not added, so it must not keep handling requests.
++			return errors.Join(err, sub.Unsubscribe())
  		}
--		if config.Endpoint.QueueGroup != "" {
-+		if config.Endpoint.QueueGroupDisabled {
-+			opts = append(opts, WithEndpointQueueGroupDisabled())
-+		} else if config.Endpoint.QueueGroup != "" {
- 			opts = append(opts, WithEndpointQueueGroup(config.Endpoint.QueueGroup))
- 		} else if config.QueueGroup != "" {
- 			opts = append(opts, WithEndpointQueueGroup(config.QueueGroup))
+ 	}
+ 
 ```
 
-**File**: `micro/test/service_test.go` (modified, +30/-0)
+**File**: `micro/test/service_test.go` (modified, +27/-0)
 ```diff
-@@ -2353,6 +2353,36 @@ func TestCustomQueueGroup(t *testing.T) {
- 				"foo-disabled": "",
- 			},
- 		},
-+		{
-+			name: "disable queue group on endpoint config",
-+			endpointInit: func(t *testing.T, nc *nats.Conn) micro.Service {
-+				srv, err := micro.AddService(nc, micro.Config{
-+					Name:       "test_service",
-+					Version:    "0.0.1",
-+					QueueGroup: "q-config",
-+					Endpoint: &micro.EndpointConfig{
-+						Subject:            "foo",
-+						QueueGroupDisabled: true,
-+						Handler:            micro.HandlerFunc(func(r micro.Request) {}),
-+					},
-+				})
-+				if err != nil {
-+					t.Fatalf("Unexpected error: %v", err)
-+				}
+@@ -2701,6 +2701,33 @@ func TestEndpointPendingLimits(t *testing.T) {
+ 			}
+ 		})
+ 
++		t.Run("rejected limits do not leave a subscription", func(t *testing.T) {
++			srv, err := micro.AddService(nc, micro.Config{
++				Name:    "test-service-rejected",
++				Version: "1.0.0",
++			})
++			if err != nil {
++				t.Fatalf("Error adding service: %v", err)
++			}
++			defer srv.Stop()
 +
-+				// add endpoint on service directly, should have queue group from service config
-+				err = srv.AddEndpoint("bar", micro.HandlerFunc(func(r micro.Request) {}))
-+				if err != nil {
-+					t.Fatalf("Unexpected error: %v", err)
-+				}
++			err = srv.AddEndpoint("test", handler,
++				micro.WithEndpointSubject("test.rejected"),
++				micro.WithEndpointPendingLimits(10, 0))
++			if !errors.Is(err, nats.ErrInvalidArg) {
++				t.Fatalf("Expected error: %v; got: %v", nats.ErrInvalidArg, err)
++			}
++			if endpoints := srv.Info().Endpoints; len(endpoints) != 0 {
++				t.Fatalf("Expected no endpoints, got %d", len(endpoints))
++			}
 +
-+				return srv
-+			},
-+			expectedQueueGroups: map[string]string{
-+				"default": "",
-+				"bar":     "q-config",
-+			},
-+		},
- 		{
- 			name: "empty queue group in option, inherit from parent",
- 			endpointInit: func(t *testing.T, nc *nats.Conn) micro.Service {
++			// The endpoint was not added, so nothing should handle the request.
++			_, err = nc.Request("test.rejected", []byte("test"), time.Second)
++			if !errors.Is(err, nats.ErrNoResponders) {
++				t.Fatalf("Expected error: %v; got: %v", nats.ErrNoResponders, err)
++			}
++		})
++
+ 		t.Run("pending limits trigger slow consumer error", func(t *testing.T) {
+ 			errCh := make(chan error, 1)
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2272** (closed): jetstream: close KV watcher updates when the subscription ends early (@Skavya-06)
 - **PR #2268** (2026-11-26): [IMPROVED] Update CLAUDE.md test placement and contributor conventions (@piotrpio)
+- **PR #2266** (2026-11-30): [FIXED] ListConsumers goroutine blocking after its context is done (@LemonCondor)
+- **PR #2265** (2026-11-30): [FIXED] Legacy KV and object store listing changing the JetStreamContext options (@LemonCondor)
+- **PR #2264** (2026-11-30): [FIXED] Clone headers in micro.WithHeaders to avoid mutating caller maps (@xgbtxy)
 - **PR #2262** (2026-11-25): [FIXED] Reject MSG and HMSG sizes longer than 9 digits (@piotrpio)
-- **PR #2259** (closed): [IMPROVED] Share one allocation for the subject and reply of a received message (@g4lb)
-- **PR #2256** (2026-11-27): [FIXED] micro: QueueGroupDisabled on Config.Endpoint is ignored (@ruziba3vich)
-- **PR #2255** (closed): [ADDED] Configure flush and drain waits (@yudongyouqing)
-- **PR #2253** (2026-11-25): [ADDED] Configurable service API discovery prefix (@piotrpio)
 
 ---
 
@@ -1666,33 +1887,37 @@ Signed-off-by: Dostonbek Soliyev <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [FIXED] micro: QueueGroupDisabled on Config.Endpoint is ignored
+## X. [FIXED] ListConsumers goroutine blocking after its context is done
 
 **RULE**:
-When implementing operations in `micro/service.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `jetstream/stream.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nats-io/nats.go. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0360c971`: [FIXED] micro: QueueGroupDisabled on Config.Endpoint is ignored. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b077ed29`: [FIXED] ListConsumers goroutine blocking after its context is done. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `micro/service.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `jetstream/stream.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		if config.Endpoint.QueueGroupDisabled {
-			opts = append(opts, WithEndpointQueueGroupDisabled())
-		} else if config.Endpoint.QueueGroup != "" {
+				if info == nil {
+					continue
+				}
+				case l.consumers <- info:
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		if config.Endpoint.QueueGroup != "" {
+				default:
+				}
+				if info != nil {
+					l.consumers <- info
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0360c971` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b077ed29` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

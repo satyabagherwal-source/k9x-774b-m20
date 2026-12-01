@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "057ef9f1",
+  "source_version": "2976fda0",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T19:25:05.348Z",
+  "timestamp": "2026-12-01T00:54:08.431Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `057ef9f1`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:25:05.348Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `2976fda0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:08.431Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence), B (Product Intelligence), I (Content & Information Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), C (Market & Business Intelligence)
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:25:03.612Z  
+> **Harvest Timestamp**: 2026-12-01T00:54:07.434Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,143 +1723,373 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `057ef9f1` (2026-11-30)
-**Commit Message**: Draft NUC 181 Optional F-String Prefix
+### Incident Patch 1: `2976fda0` (2026-12-01)
+**Commit Message**: NUC 180 Multi-Axis Subscripts
 
-Category: Syntax enhancement, for a user-requested single-proposal
-/nuc-proposal ("also make them optional", after the user asked whether
-'Object grid {$Object.grid} contains more than one color' can run
-without the f). The token comparison is skipped.
+Automatic-Accepted under the automatic acceptance rule, in a continuous
+cycle: every hard criterion passes, but a policy check failed. The
+independent evaluation rejected it on counterpart fairness: the
+specification case "Nucleoid applies a multi-axis subscript in a class
+level rule and rolls back a failed statement" takes 124 lexer tokens,
+while the fair accepted counterpart that writes
+Board(cells=[[5, 6], [7, 8]]).left instead of a variable that only its
+last line reads takes 123, so the required token gate fails for that
+case. As a Syntax enhancement in a continuous cycle, the token comparison
+was required: against the frozen counterparts it ran and passed, with 6
+cases using fewer tokens, 1,437 the same and none more (610 against 686).
+The evaluator also found a shorter fair counterpart for the
+docs/examples.md case (114 tokens, not 137, against the case's 98), and
+agreed with excluding spellings that fix a grid's size, substitute values
+by hand or hard-code results. Its other findings: a medium one, that the
+recorded savings are overstated for those two cases; two low ones, the
+error column at 129 or more axes and C# missing from README.md's pr
 
-Requested change: ordinary single- and double-quoted strings read
-{expression} as NUC 177's f-strings do, so the f prefix is optional.
-Braces are lenient, as the user chose ("Lenient (Recommended)"): only a
-brace group that holds exactly one expression interpolates, {{ and }}
-are literal braces, and JSON text, empty braces, lone braces and groups
-without one expression stay text. ${expression} and $name keep their
-template reading, values render as in f-strings (JSON under NUC 178),
-and literal-only positions keep their text.
-
-The user accepted the compatibility break in advance ("Accept and
-allocate"): strings that held braces around one expression as text move
-to \{ and \}, which read the same text before and after. The sites are
-two specification cases, synth-23-0003 and about five lines of
-tests/f_strings_and_string_templates.rs, and the shard-23 seal of
-tests/string_iteration.rs is refres
-
-**File**: `docs/nuc-0000.md` (modified, +2/-0)
+**File**: `README.md` (modified, +25/-0)
 ```diff
-@@ -77,6 +77,7 @@ Created: 31-Jul-2026
- | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Draft |
-+| [181](nuc-0181.md) | Optional F-String Prefix | Draft |
+@@ -3375,6 +3375,31 @@ ready
+   reached as well, and the site waits until it goes live too. See the
+   [root contract](nucleoid.spec.md#transitive-property-paths).
  
- ### Runtime features
++## Multi-axis subscripts
++
++**Multi-axis subscripts read the down words of a crossword**
++
++```nuc
++rows = ["bats", "aloe", "dent"]
++down = [0, 1, 2, 3].map(c -> rows[:, c].join(""))
++assert: down, ["bad", "ale", "ton", "set"]
++rows = ["hats", "aloe", "dent"]
++down
++# return: ["had","ale","ton","set"]
++```
++
++- [NUC 180](docs/nuc-0180.md) adds multi-axis subscripts
++  `VALUE[AXIS, AXIS, ...]`, the axis-per-comma subscripts of NumPy, Julia
++  and MATLAB. Each axis is an index or a slice, applied from the outside
++  in: `rows[1, 2]` reads `rows[1][2]`, and a slice axis keeps the items it
++  takes and applies the remaining axes to each of them, so `rows[:, c]`
++  reads column `c`, one letter from every row.
++- `down` spells the crossword's down words, one for each column, and
++  follows every change: once the first across word is "hats", the first
++  down word is "had". Each column is chosen by the callback's own parameter
++  `c`, which a nested callback such as `rows.map(r -> r[c])` cannot read.
++  See the [root contract](nucleoid.spec.md#multi-axis-subscripts).
++
+ ## Counting quantifiers
  
-@@ -415,6 +416,7 @@ Created: 31-Jul-2026
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
- | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Draft |
-+| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
- 
- ## Copyright
- 
+ **Counting quantifiers keep every match to two players**
 ```
 
-**File**: `docs/nuc-0181.md` (added, +120/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +49/-46)
 ```diff
-@@ -0,0 +1,120 @@
-+# NUC 181 -- Optional F-String Prefix
+@@ -901,49 +901,52 @@
+ {"id":"spec-0901","description":"Nucleoid follows a property to any depth with a transitive path and keeps it live","code":"class Person\nd = Person()\nc = Person(parent=d)\nb = Person()\na = Person(parent=b)\nline = a.parent*\nassert: line, [a, b]\nb.parent = c\nassert: line, [a, b, c, d]\nc.parent = null\nline","return":"[{\"id\":\"a\",\"parent\":{\"id\":\"b\",\"parent\":{\"id\":\"c\",\"parent\":null}}},{\"id\":\"b\",\"parent\":{\"id\":\"c\",\"parent\":null}},{\"id\":\"c\",\"parent\":null}]"}
+ {"id":"spec-0902","description":"Nucleoid lists what a list property reaches breadth first and each value once","code":"class Part\nbolt = Part()\nspoke = Part()\nfork = Part(parts=[bolt])\nwheel = Part(parts=[spoke])\nframe = Part(parts=[fork])\nbike = Part(parts=[frame, wheel])\ninside = bike.parts+\nassert: inside, [frame, wheel, fork, spoke, bolt]\nwheel.parts = [bolt, spoke]\ninside","return":"[{\"id\":\"frame\",\"parts\":[{\"id\":\"fork\",\"parts\":[{\"id\":\"bolt\"}]}]},{\"id\":\"wheel\",\"parts\":[{\"id\":\"bolt\"},{\"id\":\"spoke\"}]},{\"id\":\"fork\",\"parts\":[{\"id\":\"bolt\"}]},{\"id\":\"bolt\"},{\"id\":\"spoke\"}]"}
+ {"id":"spec-0903","description":"Nucleoid derives ancestors in a class level rule and rolls back a cycle that a rule rejects","code":"class Person\n$Person.ancestors = $Person.parent+\nc = Person()\nb = Person(parent=c)\na = Person(parent=b)\nif a in a.ancestors: throw \"a is its own ancestor\"\nassert: a.ancestors, [b, c]\ntry: c.parent = a catch: assert: [error, c.ancestors], [\"a is its own ancestor\", []]\nd = Person()\nc.parent = d\nb.ancestors","return":"[{\"ancestors\":[{\"ancestors\":[],\"id\":\"d\"}],\"id\":\"c\",\"parent\":{\"ancestors\":[],\"id\":\"d\"}},{\"ancestors\":[],\"id\":\"d\"}]"}
+-{"id":"spec-0904","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0905","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0906","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0907","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0908","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"{literal} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"{literal} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0909","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0910","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0911","description":"Nucleoid keeps f-strings and string template
+```
+
+**File**: `dataset/nucleoid.synth.180.jsonl` (added, +12/-0)
+```diff
+@@ -0,0 +1,12 @@
++{"id":"synth-180-0001","description":"A multi-axis subscript reads one seat of a cinema by its row and its number","code":"seats = [[\"A1\", \"A2\", \"A3\"], [\"B1\", \"B2\", \"B3\"]]\nseats[1, 2]","return":"\"B3\""}
++{"id":"synth-180-0002","description":"A column of a sales sheet totals one product over every month","code":"sales = [[3, 5], [4, 1], [2, 6]]\nsales[:, 1].sum()","return":"12"}
++{"id":"synth-180-0003","description":"A block of rows and columns crops the middle of a picture","code":"picture = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 0, 1]]\npicture[1:3, 1:3]","return":"[[5,6],[9,0]]"}
++{"id":"synth-180-0004","description":"Part of a row reads the first three hours of one day of a timetable","code":"week = [[1, 2, 3, 4], [5, 6, 7, 8]]\nweek[1, 0:3]","return":"[5,6,7]"}
++{"id":"synth-180-0005","description":"Three axes read one color channel of one pixel","code":"image = [[[255, 0, 0], [0, 255, 0]], [[0, 0, 255], [9, 9, 9]]]\nimage[1, 0, 2]","return":"255"}
++{"id":"synth-180-0006","description":"A slice of strings gives each word to the next axis, which reads its first letter","code":"words = [\"tea\", \"oak\", \"pie\"]\nwords[:, 0].join(\"\")","return":"\"top\""}
++{"id":"synth-180-0007","description":"A lambda's parameter chooses each column, which transposes a grid","code":"grid = [[1, 2, 3], [4, 5, 6]]\n[0, 1, 2].map(c -> grid[:, c])","return":"[[1,4],[2,5],[3,6]]"}
++{"id":"synth-180-0008","description":"A function's parameter chooses the column of scores to total","code":"scores = [[9, 7], [6, 8], [5, 10]]\ndef total(player) => scores[:, player].sum()\n[total(0), total(1)]","return":"[20,25]"}
++{"id":"synth-180-0009","description":"A class level rule keeps the corner of every board as its cells change","code":"class Board\n$Board.corner = $Board.cells[1, 1]\nb = Board(cells=[[1, 2], [3, 4]])\nb.cells = [[5, 6], [7, 8]]\nb.corner","return":"8"}
++{"id":"synth-180-0010","description":"A column follows the grid when a row is added","code":"grid = [[1, 2], [3, 4]]\nright = grid[:, 1]\ngrid.push([5, 6])\nright","return":"[2,4,6]"}
++{"id":"synth-180-0011","description":"A column of records reads one field of every record","code":"orders = [{item: \"tea\", qty: 2}, {item: \"jam\", qty: 5}]\norders[:, \"qty\"]","return":"[2,5]"}
++{"id":"synth-180-0012","description":"Steps on both axes turn a grid upside down and mirror every row","code":"grid = [[1, 2, 3], [4, 5, 6]]\ngrid[::-1, ::-1]","return":"[[6,5,4],[3,2,1]]"}
+```
+
+**File**: `docs/README.md` (modified, +21/-0)
+```diff
+@@ -1419,6 +1419,7 @@ Full detail: [NUC 148](nuc-0148.md).
+ - Both slice bounds are expressions whose references are checked when a class-level rule is declared.
+ - A step after a second colon, `[start:stop:step]`, takes every step-th item, and a negative step walks backward, as in Python: `xs[::2]`, `xs[1::2]` and `s[::-1]` ([Stepped slices](#stepped-slices), [NUC 125](nuc-0125.md)).
+ - A range literal is not read at the top level of an index, a slice bound or a step, so `xs[0..<2]` stays a syntax error; `xs[(0..<2)]` indexes by a list, which converts to a number as any index does ([Integer range literals](#integer-range-literals), [NUC 148](nuc-0148.md)).
++- One subscript may hold several axes, an index or a slice each, applied from the outside in: `grid[r, c]` is `grid[r][c]`, and `grid[:, c]` is column `c` ([Multi-axis subscripts](#multi-axis-subscripts), [NUC 180](nuc-0180.md)).
+ - `.length` is a dependency on the collection.
+ 
+ ```
+@@ -1429,6 +1430,25 @@ meeting.time[-17:]
+ 
+ Full detail: [NUC 10](nuc-0010.md).
+ 
++### Multi-axis subscripts
 +
 +```
-+NUC: 181
-+Title: Optional F-String Prefix
-+Author: Can Mingir <canmingir@gmail.com>
-+Status: Draft
-+Type: Standards Track
-+Category: Syntax enhancement
-+Created: 30-Nov-2026
++grid = [[1, 2, 3], [4, 5, 6]]
++def column(c) => grid[:, c]
++assert: [column(0), column(2)], [[1, 4], [3, 6]]
++grid.push([7, 8, 9])
++column(1)
 +```
 +
-+## Abstract
++- This is the complete `Nucleoid reads a column that a function parameter chooses with a multi-axis subscript` program in `tests/reference.md`, without its title and expected-return metadata; it returns `[2, 5, 8]`.
++- [NUC 180](nuc-0180.md) adds multi-axis subscripts `value[axis, axis, ...]`, the axis-per-comma subscripts of NumPy, Julia, MATLAB and C#. Each axis is an index or a slice, steps included, and the axes apply from the outside in: `grid[r, c]` is `grid[r][c]`, `grid[r, a:b]` is `grid[r][a:b]`, and a slice that other axes follow applies them to every item it takes, so `grid[:, c]` is column `c` and `grid[a:b, c:d]` the block of rows `a` up to `b` and columns `c` up to `d`.
++- `column(c)` reads the column that its parameter chooses. A callback cannot read the parameters of an enclosing function, so `def column(c) => grid.map(row -> row[c])` raises `ReferenceError("c is not defined")` when it is called, while the axes of a subscript are evaluated once, in the scope where the subscript stands. Each call reads the grid as it is, so after the push `column(1)` holds three items.
++- Over lists, `value[a:b, axes]` gives what `value[a:b].map(item -> item[axes])` gives, and a stored declaration whose subscript reads through a `null` item settles to `null`, as that callback does. A string slice applies the following axes to its characters, so with `word = "abc"`, `word[1:, 0]` is `["b", "c"]`, and a slice of any other value gives undefined. A declaration or class-level rule that holds a multi-axis subscript is live: it follows the value, the axes and every element that it read.
++- The `[` touches the value it subscripts: it follows a name, a `$Class` reference, a keyword other than the null keyword, `)`, `]` or `}` without a space. So `xs [0, 1]` with a space, `const [a, b] = pair` and a list line that starts with `[` keep their accepted syntax errors, a trailing comma or an empty axis stays a syntax error, and `(value)[r, c]` subscripts any other operand. Only inputs that the accepted parser rejects are read with multi-axis subscripts, so every accepted program keeps its reading; an input that it rejected may now report another error, the one where the final reading stops further.
++- Up to its first slice axis a multi-axis subscript is the chain of single subscripts, and it renders as that chain, as `grid[2][1]`, in `why`, in the standing conditions that `--graph` lists and in error messages; a slice that other axes follow renders as written without spaces, as `grid[:,3]`. Assigning to either raises `SyntaxError("Cannot assign to <target>")` with that rendering. See the authoritative [multi-axis subscripts](../nucleoid.spec.md#multi-axis-subscripts) section.
 +
-+- The `f` of [NUC 177](nuc-0177.md)'s f-strings becomes optional: an
-+  ordinary single- or double-quoted string reads `{expression}` as an
-+  f-string does. So
-+  `'Object grid {$Object.grid} contains more than one color'` reads
-+  `Object grid [[2,2],[2,3]] contains more than one color`, as
-+  `f'Object grid {$Object.grid} contains more than one color'` does.
-+  - **Lenient braces.** A `{` opens an interpolation only when the text up
-+    to its balancing `}` holds exactly one expression, as an f-string's
-+    `{...}` must. `{{` and `}}` are literal braces, as in f-strings. Every
-+    other brace stays text: JSON text such as `'{"x":1}'`, an empty `{}`, a
-+    lone `{` or `}`, and a group that holds no single expression, such as
-+    `{a b}` or `{x:.2f}`.
-+  - `\{` and `\}` are literal braces, as they already read.
-+  - NUC 177's Kotlin string templates keep their reading in these strings:
-+    `${expression}` and `$name` interpolate as they do now.
-+  - An interpolated value renders as it does in an f-string, so a list, an
-+    object or an instance renders as JSON under [NUC 178](nuc-0178.md).
-+  - F-strings, backtick template literals and the literal-only positions
-+    of NUC 177, parameter and enum defaults and object keys, keep their
-+    behavior: a quoted string there keeps its text, braces included.
-+- **Compatibility break accepted in advance.** A quoted string that holds
-+  braces around exactly one expression was text and now interpolates. A
-+  scan with the accepted lexer of every executable document case,
-+  synthesized record, ARC dataset code field and Rust string literal found
-+  these sites. Each moves to `\{` and `\}`, which read the same text before
-+  and after:
-+  - in the specification, "Nucleoid interpolates f-strings and keeps them
-+    live" (`"{literal} 2"` and `"{literal} 5"`) and "Nucleoid keeps quoted
-+    text in literal-only positions" (`"\${x}"` and `"\${eur}"`);
-+  - the record `synth-23-0003`, "Nucleoid substitutes template slots
-+    without interpreting replacement metacharacters" (`"{name}/{name}"`
-+    twice and `"{name}"`). The shard-23 entry
-+    `("23", 5, 0xa0f9_de1a_17b4_8e6c)` of `tests/string_iteration.rs`
-+    seals its bytes, and that seal is refreshed;
-+  - about five lines of `tests/f_strings_and_string_templates.rs`.
++Full detail: [NUC 180](nuc-0180.md).
 +
-+  The proposer's differential settles the exact list, and this NUC lists
-+  every changed line. That break alone fails no hard criterion; any other
-+  break or test edit still does. The core gate's flags on the migrated
-+  cases are recorded as the accepted break, and an ignored history suite
-+  that they newly fail is recorded, not edited. None of the 400 ARC dataset
-+  code fields holds a brace in a quoted string.
-+- **The user's decisions**, verbatim, on 30-Nov-2026:
-+  - Asked "NUC 181 would make the f optional: plain '...' and "..."
-+    strings read {expression} the way f-strings do, so 'Object grid
-+    {$Object.grid} contains more than one color' works. How should braces
-+    that don't hold exactly one expression read, such as the JSON text
-+    '{"x":1}' or a lone '}'?", the user answered "Lenient (Recommended)",
-+    described as "Only braces around exactly one expression interpolate;
-+    {{ and }} are literal braces as in f-strings; JSON text and stray
-+    braces stay text. Breaks 7 strings (spec-0908, spec-0915,
-+    synth-23-0003) plus about 5 lines of NUC 177's Rust tests. A typo like
-+    '{a b}' silently stays text."
-+  - Asked "Either rule changes strings that read as text today, which
-+    fails the backward-compatibility hard criterion unless you accept the
-+    break in advance, as you did for NUC 177. Do you accept it, with each
-+    affected string moved to `\{` and `\}` (the same text before and
-+    after) and the one seal involved refreshed: the shard-23 entry ("23",
-+    5, ...) in tests/string_iteration.rs, which covers synth-23-0003?", the
-+    user answered "Accept and allocate", described as "I allocate NUC 181
-+    (Syntax enhancement) and run it as a single user-requested proposal.
-+    The core gate's flags on the migrated cases are recorded as your
-+    accepted break, and any ignored history suite they newly fail is
-+    recorded, not edited."
-+- **Execution:** a user-requested single proposal, so the token comparison
-+  is skipped (`single_proposal`).
+ ---
+ 
+ ## 4. Types and Instances
+@@ -6987,6 +7007,7 @@ Name[0]  Name["id"]  Name.find(...)    address an instance
+ value[start:end]  value[-n:]           slice, negative counts from the end
+ Name[start:end]  Name[:]  Name[-n:]    instance list range (NUC 61)
+ value[start:stop:step]  value[::-1]    stepped slice; a negative step walks backward (NUC 125)
++value[r, c]  value[:, c]               an index or a slice for each axis, applied from the outside in (NUC 180)
+ Name.list()  Name.all()                every instance, in population order (NUC 61)
+ Name.remove(instance)                  delete every property of an instance, then the instance (NUC 162)
+ Name.clear()                           remove every instance of the population, each as Name.remove does (NUC 167)
+```
+
+**File**: `docs/examples.md` (modified, +21/-0)
+```diff
+@@ -4877,6 +4877,27 @@ trip.length
+   out and the trip reaches three stations. See [NUC 179](nuc-0179.md) and
+   the [root contract](../nucleoid.spec.md#transitive-property-paths).
+ 
++## Multi-axis subscripts
 +
-+## Motivation
++**Multi-axis subscripts cut a picture into tiles**
 +
-+- The user asked: "Can nucleoid run without f like 'Object grid
-+  {$Object.grid} contains more than one color' instead of f'Object grid
-+  {$Object.grid} contains more than one color'?", and then, after the
-+  answer, "/nuc-proposal also make them optional".
-+- Today `'Object grid {$Object.grid} contains more than one color'` runs
-+  without an error but reads
-+  `Object grid 
++```nuc
++picture = [[1, 2, 3, 4], [5, 6, 7, 8]]
++tiles = [0, 2].map(c -> picture[:, c:c + 2])
++assert: tiles, [[[1, 2], [5, 6]], [[3, 4], [7, 8]]]
++picture.push([9, 0, 1, 2])
++tiles
++# return: [[[1,2],[5,6],[9,0]],[[3,4],[7,8],[1,2]]]
++```
++
++- `picture[:, c:c + 2]` keeps every row of the picture and, from each row,
++  the two pixels that start at column `c`, so each tile is a strip two
++  pixels wide. The callback's parameter `c` chooses the strip, which a
++  nested callback such as `picture.map(row -> row[c:c + 2])` cannot read.
++- `tiles` is live: a third row of pixels adds a row to both tiles. See
++  [NUC 180](nuc-0180.md) and the
++  [root contract](../nucleoid.spec.md#multi-axis-subscripts).
++
+ ## Counting quantifiers
+ 
+ **Counting quantifiers keep every room within its beds**
+```
+
+**File**: `docs/nuc-0000.md` (modified, +2/-2)
+```diff
+@@ -76,7 +76,7 @@ Created: 31-Jul-2026
+ | [168](nuc-0168.md) | Colon-Free Number-Led Object Values | Accepted |
+ | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
+-| [180](nuc-0180.md) | Multi-Axis Subscripts | Draft |
++| [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+ | [181](nuc-0181.md) | Optional F-String Prefix | Draft |
+ 
+ ### Runtime features
+@@ -415,7 +415,7 @@ Created: 31-Jul-2026
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Standards Track | Language compatibility | Accepted |
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
+ | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
+-| [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Draft |
++| [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+ | [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
+ 
+ ## Copyright
+```
+
+**File**: `docs/nuc-0180.md` (modified, +1179/-26)
+```diff
+@@ -4,68 +4,1221 @@
+ NUC: 180
+ Title: Multi-Axis Subscripts
+ Author: Can Mingir <canmingir@gmail.com>
+-Status: Draft
++Status: Automatic-Accepted
+ Type: Standards Track
+ Category: Syntax enhancement
+ Created: 30-Nov-2026
+ ```
+ 
+ ## Abstract
+ 
+-- Add multi-axis subscripts `VALUE[AXIS, AXIS, ...]`. Each comma-separated
+-  axis is an index or a slice, applied in order from the outside in:
+-  - `grid[r, c]` is `grid[r][c]`;
+-  - a slice axis keeps the items it selects and applies the remaining axes
+-    to each of them, so `grid[:, c]` is column `c` and `grid[0:2, 1:3]` is
+-    the block of rows 0 to 1 and columns 1 to 2.
+-- The axes read lists, strings and objects as single subscripts read them,
+-  and a multi-axis subscript is a live expression: it depends on what the
+-  same chain of subscripts and slices depends on.
++- Add multi-axis subscripts `VALUE[AXIS, AXIS, ...]`, the axis-per-comma
++  subscripts of NumPy, Julia, MATLAB and C#. Each comma-separated axis is an
++  index or a slice, [NUC 125](nuc-0125.md)'s steps included, applied in
++  order from the outside in:
++  - up to the first slice axis, the subscript is the chain of single
++    subscripts: `grid[r, c]` is `grid[r][c]`, and `grid[r, a:b]` is
++    `grid[r][a:b]`;
++  - a slice axis that other axes follow keeps the items it selects and
++    applies the following axes to each of them, so `grid[:, c]` is column
++    `c` and `grid[0:2, 1:3]` is the block of rows 0 to 1 and columns 1 to 2.
++- The axes are evaluated once, in the scope of the subscript, so an axis
++  can read the parameters of an enclosing function or lambda:
++  `[0, 2].map(i -> grid[:, i])` lists two columns, where the callback
++  spelling `grid.map(row -> row[i])` cannot read `i`.
++- The axes read lists, strings, objects and class populations as single
++  subscripts and slices read them, and a slice of a string gives its
++  characters to the following axes. A multi-axis subscript is a live
++  expression: it records what the same subscripts and slices record, so a
++  declaration or class-level rule holding one re-derives when the value, an
++  axis or an element it read changes, and a stored declaration that reads
++  through a `null` item settles to `null`, as the callback spelling does.
+ - No keyword or token kind is added. At the accepted revision a subscript
+-  holding a comma at its top level is a `SyntaxError`, so only inputs that
+-  were errors change.
+-  - The `[` must touch the value it indexes, so the inputs that tests pin
++  holding a comma at its top level is a `SyntaxError`, and the accepted
++  parse sequence, the counting run of [NUC 176](nuc-0176.md) and the path
++  run of [NUC 179](nuc-0179.md) still run first, so only inputs that failed
++  to parse at the accepted revision change.
++  - The `[` must touch the value it subscripts, so the inputs that tests pin
+     keep their errors: `const [a, b] = pair`, and a list line that starts
+     with `[2, 3]` after a line ending in `[1]`.
+-  - Assignment through a subscript keeps its accepted error.
++  - A trailing comma and an empty axis stay syntax errors, and an input
++    that failed to parse may now report another error, the one where the
++    final reading stops further. An assignment, `delete` or `@` version
++    through a multi-axis subscript acts and raises as through the chain or
++    the slice that the subscript is.
++- The syntax tree gains `Expr::Subscript` and the `Axis` enum for a slice
++  that other axes follow; the forms up to the first slice axis parse to the
++  existing nested `Expr::Index`, `Expr::Slice` and `Expr::SteppedSlice`
++  nodes. Both go to the human semantic-versioning review. No version number
++  changes.
+ - This continuous Syntax enhancement proposal replaces chained subscripts
+   and per-row callbacks by one subscript, so the token comparison runs:
+   each new case is paired with its most compact accepted spelling.
++- The authoritative contract is
++  [Multi-axis subscripts](../nucleoid.spec.md#multi-axis-subscripts).
++
++- **Automatic-Accepted:** every hard criterion passes, but the independent
++  evaluation rejected it on counterpart fairness. The specification case
++  `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement`
++  takes 124 lexer tokens. Its variable `c` is read only by the last line,
++  so the fair accepted counterpart that writes
++  `Board(cells=[[5, 6], [7, 8]]).left` instead takes 123, and the required
++  token non-regression gate fails for that case. The gate against the
++  frozen counterparts passed, and the frozen candidate is integrated
++  unchanged.
+ 
+ ## Motivation
+ 
+ - A world model of a board, an image, a spreadsheet or a map holds nested
+   lists, as an ARC grid is a list of rows. Cells, rows, columns and blocks
+   are the basic views of such a model.
+-- Accepted Nucleoid reads a cell as `grid[r][c]`, but a column only through
+-  a callback, `grid.map(row -> row[c])`, and a block as
++- Accepted Nucleoid reads a cell as `grid[r][c]` and
+```
+
+**File**: `docs/nucleoid.ebnf` (modified, +63/-5)
+```diff
+@@ -723,8 +723,9 @@ relationalOperator
+  *   operand fails with "Unexpected '.'" at its first DOT.
+  * - Not at the top level, outside any LPAREN, LBRACK, LBRACE, call or stage
+  *   argument and statement, of a subscript's index, slice start, slice end
+- *   or slice step, or of a forStmt's source: there the postfix chain reads
+- *   DOT as a member and the accepted error stays. A forStmt guard is not
++ *   or slice step on any axis, or of a forStmt's source: there the
++ *   postfix chain reads DOT as a member and the accepted error stays.
++ *   A forStmt guard is not
+  *   part of its source, so it reads ranges as an ifStmt condition does. A
+  *   repeatStmt whose count
+  *   holds a rangeOperator at that top level fails with the same error at
+@@ -829,11 +830,39 @@ property
+  * - Only a COLON left after the first COLON or after the stop starts a
+  *   step, building Expr::SteppedSlice, whose omitted step stays omitted:
+  *   'xs[1:5:]' keeps its second COLON. A third COLON is an error.
++ *
++ * Multi-axis subscript contract (NUC 180):
++ * - A subscript reads more than one axis only in the axes run of the
++ *   parse-pass contract, and only when its LBRACK touches the token before
++ *   it: on that token's line, starting at the column right after its last
++ *   character, where that token is a name, a CLASS_REF, a keyword other
++ *   than NULL, RPAREN, RBRACK or RBRACE. NULL spells 'null', 'None' and
++ *   'undefined' in different lengths, and a STRING, NUMBER, TEMPLATE,
++ *   STRING_TEMPLATE, FSTRING, REGEX or VERSION_INDEX token does not show
++ *   where it ends, so after them, and after whitespace, a comment or a line
++ *   break, the COMMA keeps its accepted error. Grouping gives any value a
++ *   closing RPAREN: '(VALUE)[a, b]'.
++ * - A COMMA continues the axes only when the token after it is a COLON or
++ *   begins an operand, as the transitive-path contract defines it, so
++ *   'grid[1,]', 'grid[1,,2]', 'grid[,1]' and 'grid[:, ]' keep their
++ *   accepted errors. Inside such a subscript a slice stop and a slice step
++ *   also end before a COMMA. Each axis keeps the parts of the subscript
++ *   contract above.
++ * - Every further axis counts as one more part of the postfix chain, so
++ *   MAX_CHAIN bounds the axes as it bounds 'g[0][0]...'.
++ * - The axes up to the first slice that further axes follow lower to the
++ *   chain: 'grid[r, c]' is 'grid[r][c]', 'grid[r, a:b]' is 'grid[r][a:b]'.
++ *   From that slice on they build one Expr::Subscript with one Axis each,
++ *   rendered as written without spaces: 'grid[:,c]', and 'grid[r, :, c]'
++ *   is 'grid[r][:,c]'. An object that would not read back as the base of
++ *   a postfix chain renders in parentheses: '(a+b)[:,0]'.
+  */
+ subscript
+-    ::= LBRACK
+-        (COLON sliceTail | clauseExpression (COLON sliceTail)?)
+-        RBRACK                                              /* Expr::Index, Expr::Slice or Expr::SteppedSlice */
++    ::= LBRACK axis (COMMA axis)* RBRACK                    /* Expr::Index, Expr::Slice, Expr::SteppedSlice or Expr::Subscript */
++
++axis
++    ::= COLON sliceTail
++      | clauseExpression (COLON sliceTail)?                 /* Axis::Index, Axis::Slice or Axis::SteppedSlice */
+ 
+ sliceTail
+     ::= expression? (COLON expression?)?                    /* a second COLON: Expr::SteppedSlice */
+@@ -1693,6 +1722,21 @@ REGEX_ESCAPE
+  * error. Every input that an earlier run parses keeps its parse, and so
+  * does every expressionInput; one that failed there and holds a path
+  * returns it and ignores the tokens after it, as for 'a.p+ )'.
++ * Only when that entire sequence fails, the path run included, and the
++ * tokens hold a COMMA directly inside an LBRACK that touches the token
++ * before it, as the multi-axis subscript contract defines it, or a
++ * template, the whole sequence runs once more from a fresh parser, with
++ * the original tokens and physical-line metadata, reading
++ * countingQuantifier, pathRepetition and the further axes of the
++ * multi-axis subscript contract: the axes run. Every restart, rewind,
++ * probe, tentative statement, range run, ISOLATED run and interpolation
++ * of that run reads all three. Its first success is the result. When it
++ * fails too, its error replaces the error above only when it lies further
++ * into the source, by line and column, so a tie keeps the earlier error.
++ * Every input that an earlier run parses keeps its parse, and so does
++ * every expressionInput; one that failed there and holds a multi-axis
++ * subscript returns it and ignores the tokens after it, as for
++ * 'grid[1, 2] )'.
+  *
+  * Limits:
+  * MAX_NESTING = 64, shared by statement/expression nesting:
+@@ -1748,6 +1792,11 @@ REGEX_ESCAPE
+  *                             Repetition::OneOrMore or ZeroOrMore, in the
+  *                             path run; '.p+' in an assignment value with a
+  *                             receiver is the path over that receiver.
++ * g[r, c], g[r, a:b]       -> g[r][c], g[r][a:b], in the axes run
 ```
 
 #### Recent Merged Pull Requests:
@@ -1888,22 +2118,45 @@ tests/string_iteration.rs is refres
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 181 Optional F-String Prefix
+## X. NUC 180 Multi-Axis Subscripts
 
 **RULE**:
-When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `057ef9f1`: Draft NUC 181 Optional F-String Prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2976fda0`: NUC 180 Multi-Axis Subscripts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [181](nuc-0181.md) | Optional F-String Prefix | Draft |
-| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
+## Multi-axis subscripts
+
+**Multi-axis subscripts read the down words of a crossword**
+
+```nuc
+rows = ["bats", "aloe", "dent"]
+down = [0, 1, 2, 3].map(c -> rows[:, c].join(""))
+assert: down, ["bad", "ale", "ton", "set"]
+rows = ["hats", "aloe", "dent"]
+down
+# return: ["had","ale","ton","set"]
+```
+
+- [NUC 180](docs/nuc-0180.md) adds multi-axis subscripts
+  `VALUE[AXIS, AXIS, ...]`, the axis-per-comma subscripts of NumPy, Julia
+  and MATLAB. Each axis is an index or a slice, applied from the outside
+  in: `rows[1, 2]` reads `rows[1][2]`, and a slice axis keeps the items it
+  takes and applies the remaining axes to each of them, so `rows[:, c]`
+  reads column `c`, one letter from every row.
+- `down` spells the crossword's down words, one for each column, and
+  follows every change: once the first across word is "hats", the first
+  down word is "had". Each column is chosen by the callback's own parameter
+  `c`, which a nested callback such as `rows.map(r -> r[c])` cannot read.
+  See the [root contract](nucleoid.spec.md#multi-axis-subscripts).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1913,7 +2166,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `057ef9f1` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2976fda0` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T00:44:53.238Z",
-    "lastVerified": "2026-12-01T00:44:53.238Z",
+    "lastChecked": "2026-12-01T00:54:11.603Z",
+    "lastVerified": "2026-12-01T00:54:11.603Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -258,22 +258,21 @@
     "lastVerified": "2026-11-30T21:45:33.770Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T00:15:15.322Z",
-    "lastVerified": "2026-12-01T00:15:15.322Z",
+    "lastChecked": "2026-12-01T00:54:07.434Z",
+    "lastVerified": "2026-12-01T00:54:07.434Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7372cbf2302507dd5b79b9d44390cac03d8dba995c7b3c7fc031f71548080e64",
-    "promotedRulesCount": 1,
-    "recentFixesCount": 1,
+    "contentHash": "06932174f9ddb1d9ca29395b9d8a36510364f58e61031c9070c4701098382a54",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "057ef9f1"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "lapce-lapce": {
     "name": "lapce",
@@ -1547,11 +1546,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "langchain4j-langchain4j": {
-    "name": "langchain4j",
+    "name": "langchain4j/langchain4j",
     "officialUrl": "https://github.com/langchain4j/langchain4j",
-    "lastChecked": "2026-11-30T04:16:47.636Z",
-    "revisionIdentifier": "112bb70b",
-    "lastVerified": "2026-11-30T04:16:47.636Z"
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-01T00:54:04.020Z",
+    "lastVerified": "2026-12-01T00:54:04.020Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-langchain4j-langchain4j",
+    "contentHash": "aeb9b5c4fd3a99a5749ad42ee5cfacefb4c0de86f39869a3b6be0303bda502e4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "unhappychoice-gitlogue": {
     "name": "gitlogue",
@@ -1933,22 +1942,21 @@
     "lastVerified": "2026-12-01T00:34:34.092Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T20:24:39.801Z",
-    "lastVerified": "2026-11-30T20:24:39.801Z",
+    "lastChecked": "2026-12-01T00:54:01.546Z",
+    "lastVerified": "2026-12-01T00:54:01.546Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "9d323795a6baefba629c1a224966073051601f39c81d9864bcb893c81ed67352",
+    "contentHash": "743b02c69f56e6ece2038fe0f2fa8e0f22b34c0dad3f7a5ec7b24779b8fca96e",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "a01f35f3"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb",
@@ -2044,11 +2052,21 @@
     "lastVerified": "2026-11-30T05:35:11.833Z"
   },
   "nats-io-nats.go": {
-    "name": "nats.go",
+    "name": "nats-io/nats.go",
     "officialUrl": "https://github.com/nats-io/nats.go",
-    "lastChecked": "2026-11-30T05:35:14.181Z",
-    "revisionIdentifier": "0360c971",
-    "lastVerified": "2026-11-30T05:35:14.181Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T00:53:59.281Z",
+    "lastVerified": "2026-12-01T00:53:59.281Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-nats-io-nats-go",
+    "contentHash": "70dba5f05f9d2bfe14f016f84dd08fb009d441223928ac4201dd9fd7cf0c0567",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "infiniflow-infinity": {
     "name": "infiniflow/infinity",
@@ -7551,5 +7569,46 @@
     "lastChecked": "2026-12-01T00:44:43.431Z",
     "revisionIdentifier": "3231e33a",
     "lastVerified": "2026-12-01T00:44:43.431Z"
+  },
+  "tw93-pake": {
+    "name": "tw93/Pake",
+    "officialUrl": "https://github.com/tw93/Pake",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T00:53:51.247Z",
+    "lastVerified": "2026-12-01T00:53:51.247Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-tw93-pake",
+    "contentHash": "6de63b345fb88f019a305de68ce5fce5b3b847cf015f08249be8149044b9e65e",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 8,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-pyannote-speaker-diarization-community-1": {
+    "name": "pyannote/speaker-diarization-community-1",
+    "officialUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T00:53:49.704Z",
+    "lastVerified": "2026-12-01T00:53:49.704Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
+    "contentHash": "62f7857e8357ecd877c8890f3b708f04c566ac0ad7cadcfb87263d07f2044538",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sindresorhus-gifski": {
+    "name": "Gifski",
+    "officialUrl": "https://github.com/sindresorhus/Gifski",
+    "lastChecked": "2026-12-01T00:53:51.993Z",
+    "revisionIdentifier": "e184b284",
+    "lastVerified": "2026-12-01T00:53:51.993Z"
   }
 }

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T00:44:56.451Z",
+  "last_updated": "2026-12-01T00:54:14.333Z",
   "total_records": 3046,
   "domains": {
     "A": {
@@ -9150,10 +9150,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "10bab5a71eeb72598b244e32fdafce06db38959e9204ad010ce714b75779aad8",
-      "created_at": "2026-11-30T22:35:22.735Z"
+      "content_hash": "8225352b20014e10597e19b519d1c8a80646d163114e6227705aca881fa894f1",
+      "created_at": "2026-12-01T00:54:03.072Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -11507,8 +11507,8 @@
       "title": "Technical Construction Intelligence: langchain4j/langchain4j Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-langchain4j-langchain4j-technical-construction-intelligence-langchain4j-langchai.md",
       "repository": "langchain4j/langchain4j",
-      "content_hash": "a9fb0185e6454cb4df846b2a7b153dde36fdb9a521fdc69b02d1a3cccf40cf30",
-      "created_at": "2026-11-28T07:58:24.799Z"
+      "content_hash": "16104994da004598b693799d14812a76df47dbcca9e4b5c5b0cb61415eced56c",
+      "created_at": "2026-12-01T00:54:05.860Z"
     },
     "DOM-D-9936936B": {
       "record_id": "DOM-D-9936936B",
@@ -16125,8 +16125,8 @@
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "repository": "NucleoidAI/Nucleoid",
-      "content_hash": "63853af18b09bf4248d5b4c74df40d2a7f09ae6aeb68ae580608e328bde41b64",
-      "created_at": "2026-11-30T19:25:05.588Z"
+      "content_hash": "bf9e25635400b4521bc51dc857280bbae2255246bdb1ede6f58406b9345756a4",
+      "created_at": "2026-12-01T00:54:08.657Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -18399,8 +18399,8 @@
       "title": "Technical Construction Intelligence: tw93/Pake Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-technical-construction-intelligence-tw93-pake-core-invariants.md",
       "repository": "tw93/Pake",
-      "content_hash": "a3f5777c703ed85be6819866a6baa372af6de1c647a5488ef01339735406307b",
-      "created_at": "2026-11-29T19:20:48.048Z"
+      "content_hash": "a68906c000c79a8678f5251b05bb6bf07ba5b06506e8b3dddbb2f25c35d89aaf",
+      "created_at": "2026-12-01T00:53:53.088Z"
     },
     "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-aquasecurity-trivy-core-invariants",
@@ -18417,8 +18417,8 @@
       "title": "Technical Construction Intelligence: tw93-pake-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tw93-pake-learnings-technical-construction-intelligence-tw93-pake-learnings-core.md",
       "repository": "tw93-pake-learnings",
-      "content_hash": "75ee7a9fbbf678ed1169570479438211ed642f125cdc5ca997812a958ea5c131",
-      "created_at": "2026-11-29T19:21:04.207Z"
+      "content_hash": "5eafc8e9b875ca3cf912944c8bd580bcf6d89404af2f22589919bd8a837d8093",
+      "created_at": "2026-12-01T00:54:12.712Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-orcarouter-qwen3-8-flash-next-uncensored-gguf",
@@ -20305,8 +20305,8 @@
       "title": "Research & Knowledge Intelligence: pyannote/speaker-diarization-community-1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-research-knowledge-intelligence-pyan.md",
       "repository": "pyannote/speaker-diarization-community-1",
-      "content_hash": "872e0f9ec13d1bdb356fbf18dcd12c800fe0489f61deb52de565c11e0efcfe55",
-      "created_at": "2026-11-27T08:46:40.366Z"
+      "content_hash": "79b94b8a9cb8c0f9096d1b19f110ce9dba1646e6542d11e64fd1b7aa3444bec1",
+      "created_at": "2026-12-01T00:53:50.717Z"
     },
     "domain_intelligence-architecture-intelligence-flox-flox-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flox-flox-core-invariants",
@@ -20374,8 +20374,8 @@
       "title": "Research & Knowledge Intelligence: hf-pyannote-speaker-diarization-community-1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-pyannote-speaker-diarization-community-1-learnings-research-knowledge-intelli.md",
       "repository": "hf-pyannote-speaker-diarization-community-1-learnings",
-      "content_hash": "62d171709e4ec291c947ea8211151baf72e7bac4831727b00b708cd33dc880cf",
-      "created_at": "2026-11-27T08:46:48.864Z"
+      "content_hash": "d307e4a3ff99f1ac5abddae9b9c74f0965325bf38c75403c989fcaad973c110d",
+      "created_at": "2026-12-01T00:54:13.431Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-models-muse-spark-open-816b-a42b-core-invar",
@@ -22694,8 +22694,8 @@
       "title": "Technical Construction Intelligence: nats-io/nats.go Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-technical-construction-intelligence-nats-io-nats-go-core-invaria.md",
       "repository": "nats-io/nats.go",
-      "content_hash": "9328c9d6307de85e7e97b38cda8617dc9c125c0aeeaa1c716d00f3ec8b0f8073",
-      "created_at": "2026-11-27T23:12:59.121Z"
+      "content_hash": "7ebea86e718508d37fcbf28e2570d554a5dce04be308538a1ca86b43f28893a1",
+      "created_at": "2026-12-01T00:54:01.177Z"
     },
     "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nats-io-nats-go-learnings-core-invariants",
@@ -22703,8 +22703,8 @@
       "title": "Technical Construction Intelligence: nats-io-nats.go-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nats-io-nats-go-learnings-technical-construction-intelligence-nats-io-nats-go-le.md",
       "repository": "nats-io-nats.go-learnings",
-      "content_hash": "61ad4269c499f5ba7583186599e23e2bd1ded91984d9d72a48d46f8aae7d99d8",
-      "created_at": "2026-11-27T23:13:04.277Z"
+      "content_hash": "904460694b05d994dba569c3e5c26bee47f687f05d2bfec2f65ec86f3a756f56",
+      "created_at": "2026-12-01T00:54:14.333Z"
     },
     "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i": {
       "record_id": "domain_intelligence-technical-construction-intelligence-doobidoo-mcp-memory-service-learnings-core-i",

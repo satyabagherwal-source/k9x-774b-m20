@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source**: github ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
-> **Source Version**: `85565e9b`  
+> **Source Version**: `349e1f73`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T19:20:46.009Z  
+> **Timestamp**: 2026-12-01T00:53:51.252Z  
 > **Learning ID**: `learn-github-tw93-pake`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tw93-pake-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tw93/Pake](https://github.com/tw93/Pake))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T19:20:46.003Z  
+> **Harvest Timestamp**: 2026-12-01T00:53:51.247Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 64124 stars
+- **Stars / Engagement**: 64136 stars
 
 ---
 
@@ -934,198 +934,237 @@ export function getDefaultLinuxTargets(): string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `85565e9b` (2026-11-28)
-**Commit Message**: docs: say the desktop app has more features and is easier to use
+### Incident Patch 1: `e26d35e2` (2026-11-30)
+**Commit Message**: chore(filters): refresh the built-in blocking lists for the release
 
-Maintainer asked the readme note to tell CLI readers why the desktop app is worth a look. Verified with prettier --check.
+Lists fetched 2026-11-30 (EasyList 202611301540, EasyPrivacy 202611301538, AdGuard cookies 2.1.0.79), a week newer than the 11-23 copies. Verified: node tests/blocking/run.mjs, 59 of 59 pages covered, 0 failed.
 
-**File**: `README.md` (modified, +1/-1)
+**File**: `filters/sources.json` (modified, +11/-11)
 ```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
-+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
- 
- ## Features
- 
-```
-
-**File**: `README_CN.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，现在黑五 8 折。
-+> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，功能更多也更易用，现在黑五 8 折。
- 
- ## 特性
- 
-```
-
-**File**: `README_DE.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (gerade zum Black Friday 20 % günstiger).
-+> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) hat mehr Funktionen, ist einfacher zu bedienen und separat erhältlich (gerade zum Black Friday 20 % günstiger).
- 
- ## Funktionen
- 
-```
-
-**File**: `README_FR.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % en ce moment pour le Black Friday).
-+> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) offre plus de fonctions et une prise en main plus simple, et se télécharge séparément (-20 % en ce moment pour le Black Friday).
- 
- ## Fonctionnalités
- 
-```
-
-**File**: `README_JA.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、現在ブラックフライデーで 20% オフです。
-+> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、機能が多くより使いやすく、現在ブラックフライデーで 20% オフです。
- 
- ## 特徴
- 
-```
-
-**File**: `README_KR.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 지금 블랙 프라이데이로 20% 할인 중입니다.
-+> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 기능이 더 많고 사용하기도 더 쉬우며, 지금 블랙 프라이데이로 20% 할인 중입니다.
- 
- ## 특징
- 
-```
-
-**File**: `README_TW.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，現在黑五 8 折。
-+> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，功能更多也更易用，現在黑五 8 折。
- 
- ## 特性
- 
+@@ -1,45 +1,45 @@
+ {
+-  "fetched": "2026-11-23",
++  "fetched": "2026-11-30",
+   "lists": [
+     {
+       "group": "ads",
+       "title": "EasyList",
+-      "version": "202611230312",
++      "version": "202611301540",
+       "url": "https://easylist.to/easylist/easylist.txt",
+       "license": "https://easylist.to/pages/licence.html",
+-      "lines": 79542
++      "lines": 79282
+     },
+     {
+       "group": "trackers",
+       "title": "EasyPrivacy",
+-      "version": "202611230319",
++      "version": "202611301538",
+       "url": "https://easylist.to/easylist/easyprivacy.txt",
+       "license": "https://easylist.to/pages/licence.html",
+-      "lines": 57596
++      "lines": 57688
+     },
+     {
+       "group": "cookies",
+       "title": "AdGuard Cookie Notices filter",
+-      "version": "2.1.0.16",
++      "version": "2.1.0.79",
+       "url": "https://filters.adtidy.org/extension/ublock/filters/18.txt",
+       "license": "https://github.com/AdguardTeam/AdguardFilters/blob/master/LICENSE",
+-      "lines": 23955
++      "lines": 24038
+     },
+     {
+       "group": "china",
+       "title": "EasyList China",
+-      "version": "202611230312",
++      "version": "202611301535",
+       "url": "https://easylist-downloads.adblockplus.org/easylistchina.txt",
+       "license": "https://easylist.to/pages/licence.html",
+-      "lines": 17723
++      "lines": 17804
+     },
+     {
+       "group": "unbreak",
+       "title": "uBlock filters – Unbreak",
+-      "version": "Sat, 21 Nov 2026 14:22:06 +0000",
++      "version": "Sun, 29 Nov 2026 14:20:31 +0000",
+       "url": "https://ublockorigin.github.io/uAssets/filters/unbreak.txt",
+       "license": "https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE",
+-      "lines": 6093
++      "lines": 6097
+     }
+   ]
+ }
 ```
 
 ---
 
-### Incident Patch 2: `28b22476` (2026-11-28)
-**Commit Message**: docs: say black friday is on now instead of giving an end date
+### Incident Patch 2: `ed2a2d49` (2026-11-30)
+**Commit Message**: fix(macos): keep sampling the title bar color while the page is hidden
 
-Maintainer asked for the note to say the sale is running rather than naming November 30. Drop the clause when the sale ends. Verified with prettier --check.
+a3439c55 skipped every sample after the first while document.hidden,
+which the runtime rules forbid: a window built hidden and revealed after
+its page loaded (startup reveal, Cmd+N clones) depended on WebKit firing
+visibilitychange on reveal to get its color, and only a mock showed it.
+Page events (load, mutations, resize, route changes) sample again while
+hidden; only the 1.5 s poll rests, and it resumes by itself once the
+page shows, with or without a visibilitychange event.
 
-**File**: `README.md` (modified, +1/-1)
+Verified: the new title-bar-color test fails on the previous
+title_bar.js (1 call instead of 2) and passes now; the rule in
+.claude/rules/tauri-runtime.md says how the poll rests.
+
+**File**: `.claude/rules/tauri-runtime.md` (modified, +1/-1)
 ```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (20% off for Black Friday through Nov 30).
-+> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
- 
- ## Features
- 
+@@ -12,7 +12,7 @@ paths:
+ - A page's `alert()`, `confirm()` and `prompt()` show nothing in a WKWebView unless its UI delegate implements the three `runJavaScript…Panel` methods, and Wry's does not (through 0.57.2): `alert` returned at once, `confirm` returned false and `prompt` null in a millisecond, so a site that confirms before logging out did nothing (a user's report, 2026-11-17; WebView2 and WebKitGTK show their own). `src-tauri/src/app/script_dialogs.rs` adds the three methods to the delegate's class where it lacks them, for every webview from `build_window`, and then sets the same delegate on the webview again: WebKit records which methods a delegate answers when it is set, and without the reset the added methods are never called. Each panel is an NSAlert sheet on the page's window whose completion calls WebKit's handler exactly once (WebKit raises on zero or two calls), which keeps the script waiting as a browser does. The sheet goes on the window even when it is hidden, as a closed window is with hide-on-close: AppKit then shows the window with its sheet (measured: a window hidden with Cmd+W came back on screen when its page called `confirm()`), where an app-modal panel would float over whatever else the user is doing; only a webview with no window falls back to `runModal`. Cancel carries an explicit Escape key equivalent, because AppKit gives Escape only to a button titled Cancel and the Chinese title is 取消. Verify on a real bundle with a page that calls all three and writes what it got back: OK gives `true`, Cancel `false`, a prompt its field's text or `null`, and each wait is seconds, not a millisecond. Send the keys with a CGEvent tool of your own: Escape must give `false` and `null`, Return `true`. Cover it with `tests/unit/macos-script-dialogs.test.ts` and the `script_panel_encodings_match_their_selectors` Rust test, which keeps each selector's colons and its type encoding in step.
+ - Passkeys on macOS (2026-11-19): WKWebView refuses WebAuthn in an app that neither lists the site under `webcredentials` nor holds Apple's browser entitlement, which an ad hoc signed app never can, so `create` and `get` failed in 30 ms with `NotAllowedError`. `src-tauri/src/inject/passkey.js` (main frame; not incognito, nor with `ignore_certificate_errors`, where a stand-in on the network would get a signature for the real origin; `passkey::enabled`) hands a `publicKey` request to the `pakePasskey` `WKScriptMessageHandlerWithReply` in `src-tauri/src/app/passkey/macos.rs`, which takes the origin from WebKit's `WKFrameInfo` (main frames only, never from the page), checks the rpId against the public suffix list (`resolve_rp_id`), makes a non-permanent Secure Enclave P-256 key gated by `userPresence` (Touch ID, or the login password), keeps its token (`toid`) in `<app data>/passkeys.json`, and writes `none` attestation itself; no keychain entitlement is needed. The passkeys stay in that app on that Mac, outside iCloud Keychain; a sign-in with none shows a sheet saying so. Any process of the same user can read the store and sign after a prompt that names that process, as with Chrome's profile authenticator. Only the key window of the active app may start a ceremony, and a Mac without an enclave refuses without a sheet. One ceremony runs at a time under a token (`OWNER`); leaving the page (`pagehide`) cancels it like an abort; the page's abort or timeout (5 minutes when the site gives none) sends `cancel`, which counts only from the webview that started it, frees it at once, invalidates the LAContext and ends the sheet; a key made after that is not saved; a sheet left on a closed or close-hidden window (not a minimized one, nor while the app is hidden) gives way to the next request, since the sheet keeps its `Reply` alive. The credential object must read as a browser's: its fields are enumerable getters with no setter and its methods writable, one prototype step up (`shaped`), so `Object.keys` is empty, `for...in` lists the fields (FIDO's webauthn-demo serialises that way) and a page may replace a method, because GitHub's webauthn-json assigns `credential.toJSON = ...` in strict mode and a read-only property made every registration fail after the key was saved (found on github.com with a probe that reported `unhandledrejection`; GitHub's error said only "Passkey registration failed"). Verify on a real bundle: a localhost page backed by py_webauthn for register, sign-in with and without `allowCredentials`, the account picker, cancel then retry; then add and use a passkey on github.com. Cover it with the `app::passkey` Rust tests and `tests/unit/passkey-bridge.test.js`.
+ - `navigation_buttons` is a runtime-only macOS window field (no CLI flag; the paid apps set it, off by default): `src-tauri/src/app/nav_buttons.rs` adds Back and Forward to the title bar in a leading accessory beside the traffic lights, for people with a plain mouse who have neither the swipe nor Cmd-[. The buttons call `history_step`, the native step th
 ```
 
-**File**: `README_CN.md` (modified, +1/-1)
+**File**: `src-tauri/src/inject/title_bar.js` (modified, +3/-5)
 ```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
+@@ -8,7 +8,6 @@
+   let lastSent = "";
+   let pending = 0;
+   let warned = false;
+-  let hasSampled = false;
  
--> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，黑五 8 折到 11 月 30 日。
-+> 这个仓库是免费开源的 Pake CLI，`pnpm install -g pake-cli` 只会安装它，想用图形界面可以单独下载 [Pake 桌面版](https://pake.run/zh)，现在黑五 8 折。
+   // A 1x1 canvas resolves any CSS color the engine supports (rgb, oklch,
+   // color(), named) into sRGB bytes, so modern color syntax is not missed.
+@@ -72,9 +71,7 @@
  
- ## 特性
+   function update() {
+     pending = 0;
+-    if (hasSampled && document.hidden) return;
+     const color = pageTopColor() || themeColor();
+-    hasSampled = true;
+     if (!color) return;
+     const key = `${color.red},${color.green},${color.blue}`;
+     if (key === lastSent) return;
+@@ -91,7 +88,6 @@
+   }
  
+   function schedule() {
+-    if (hasSampled && document.hidden) return;
+     if (!pending) pending = setTimeout(update, 150);
+   }
+ 
+@@ -115,8 +111,10 @@
+       .matchMedia?.("(prefers-color-scheme: dark)")
+       ?.addEventListener?.("change", schedule);
+     // Single-page apps repaint their header without touching html or body.
++    // Only this poll rests while the page is hidden; events still sample, so a
++    // window revealed after load is colored.
+     setInterval(() => {
+-      if (hasSampled && document.hidden) return;
++      if (document.hidden) return;
+       schedule();
+     }, 1500);
+   }
 ```
 
-**File**: `README_DE.md` (modified, +1/-1)
+**File**: `tests/unit/title-bar-color.test.js` (modified, +25/-0)
 ```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (zum Black Friday bis 30. November 20 % günstiger).
-+> Dieses Repository ist die kostenlose Open-Source-Pake-CLI, und `pnpm install -g pake-cli` installiert nur die CLI. Die [Pake-Desktop-App](https://pake.run/) gibt es separat (gerade zum Black Friday 20 % günstiger).
- 
- ## Funktionen
- 
+@@ -129,6 +129,9 @@ function loadTitleBar({
+       for (const fn of docListeners.visibilitychange || []) fn();
+       flushTimer();
+     },
++    setHiddenQuietly(nextHidden) {
++      context.document.hidden = nextHidden;
++    },
+     fireWindowEvent(type, next) {
+       if (next) current = next;
+       for (const fn of winListeners[type] || []) fn();
+@@ -231,4 +234,26 @@ describe("macOS transparent title bar color", () => {
+     expect(calls).toHaveLength(3);
+     expect(calls[2].args).toEqual({ red: 12, green: 24, blue: 48 });
+   });
++
++  it("keeps sampling on page events while hidden, so a window revealed after load is colored", () => {
++    const white = element("255,255,255,255");
++    const dark = element("24,24,28,255");
++    const navy = element("12,24,48,255");
++    const { calls, repaint, fireWindowEvent, tickInterval, setHiddenQuietly } =
++      loadTitleBar({ columns: [white, white, white], hidden: true });
++    expect(calls).toHaveLength(1);
++
++    // The page finishes loading and repaints while its window is still hidden.
++    fireWindowEvent("load", [dark, dark, dark]);
++    expect(calls).toHaveLength(2);
++    expect(calls[1].args).toEqual({ red: 24, green: 24, blue: 28 });
++    repaint([navy, navy, navy]);
++    expect(calls).toHaveLength(3);
++
++    // Revealed without a visibilitychange event: the poll resumes on its own.
++    setHiddenQuietly(false);
++    tickInterval([white, white, white]);
++    expect(calls).toHaveLength(4);
++    expect(calls[3].args).toEqual({ red: 255, green: 255, blue: 255 });
++  });
+ });
 ```
 
-**File**: `README_FR.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % pour le Black Friday jusqu'au 30 novembre).
-+> Ce dépôt est la CLI Pake, open source et gratuite, et `pnpm install -g pake-cli` n'installe que la CLI. L'[application de bureau Pake](https://pake.run/) se télécharge séparément (-20 % en ce moment pour le Black Friday).
- 
- ## Fonctionnalités
- 
-```
+---
 
-**File**: `README_JA.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、ブラックフライデーは 11 月 30 日まで 20% オフです。
-+> このリポジトリは無料のオープンソース Pake CLI で、`pnpm install -g pake-cli` でインストールされるのは CLI だけです。GUI で使いたい場合は [Pake デスクトップ版](https://pake.run/) を別途ダウンロードでき、現在ブラックフライデーで 20% オフです。
- 
- ## 特徴
- 
-```
+### Incident Patch 3: `bf472da1` (2026-11-30)
+**Commit Message**: fix(runtime): download directly when the configured proxy is unusable
 
-**File**: `README_KR.md` (modified, +1/-1)
-```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
- 
--> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 블랙 프라이데이에는 11월 30일까지 20% 할인됩니다.
-+> 이 저장소는 무료 오픈소스 Pake CLI이며 `pnpm install -g pake-cli`는 CLI만 설치합니다. 그래픽 앱은 [Pake 데스크톱 앱](https://pake.run/)으로 따로 받을 수 있고, 지금 블랙 프라이데이로 20% 할인 중입니다.
- 
- ## 특징
- 
-```
+a3439c55 sends IPC downloads through pake.proxy_url. The webview ignores
+an address it cannot parse or use (127.0.0.1:7890 with no scheme, ftp://),
+so the page loads directly, but download_file returned the proxy error
+and every download failed. Downloads now log the reason and go direct,
+as the page does; a valid http, https or socks5 proxy is still used.
 
-**File**: `README_TW.md` (modified, +1/-1)
+Verified: an_unusable_proxy_leaves_downloads_direct_like_the_page fails
+without the fallback and passes now; cargo test --lib passes.
+
+**File**: `src-tauri/src/app/invoke.rs` (modified, +19/-1)
 ```diff
-@@ -10,7 +10,7 @@
-   <a href="https://github.com/tw93/Pake/issues?q=is%3Aissue+is%3Aclosed" target="_blank"><img alt="GitHub closed issues" src="https://img.shields.io/github/issues-closed/tw93/Pake.svg?style=flat-square"></a>
- </div>
+@@ -587,6 +587,16 @@ fn download_client_for_proxy(proxy_url: Option<&str>) -> Result<Client, String>
+     Ok(client)
+ }
  
--> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，黑五 8 折到 11 月 30 日。
-+> 這個倉庫是免費開源的 Pake CLI，`pnpm install -g pake-cli` 只會安裝它，想用圖形介面可以另外下載 [Pake 桌面版](https://pake.run/zh)，現在黑五 8 折。
++/// The client for the app's configured proxy. A proxy address the webview
++/// cannot use either (no scheme, an unsupported one) leaves the page loading
++/// directly, so downloads go direct too instead of every one failing.
++fn download_client_for_config(proxy_url: Option<&str>) -> Result<Client, String> {
++    download_client_for_proxy(proxy_url).or_else(|error| {
++        eprintln!("[Pake] Ignoring the proxy for downloads: {error}");
++        download_client_for_proxy(None)
++    })
++}
++
+ #[cfg(test)]
+ fn download_client() -> Result<Client, String> {
+     download_client_for_proxy(None)
+@@ -991,7 +1001,7 @@ pub async fn download_file(
+         .try_state::<crate::app::window::MultiWindowState>()
+         .map(|state| state.pake_config.proxy_url.clone());
  
- ## 特性
+-    let response = match download_client_for_proxy(configured_proxy.as_deref()) {
++    let response = match download_client_for_config(configured_proxy.as_deref()) {
+         Ok(client) => {
+             download_response(
+                 &client,
+@@ -1805,6 +1815,14 @@ mod tests {
+         assert!(download_client_for_proxy(Some("not a url")).is_err());
+     }
  
++    #[test]
++    fn an_unusable_proxy_leaves_downloads_direct_like_the_page() {
++        for proxy in ["127.0.0.1:7890", "localhost:7890", "ftp://127.0.0.1:21"] {
++            assert!(download_client_for_proxy(Some(proxy)).is_err(), "{proxy}");
++            assert!(download_client_for_config(Some(proxy)).is_ok(), "{proxy}");
++        }
++    }
++
+     #[test]
+     fn parse_title_unread_count_extracts_leading_counts_without_false_positives() {
+         assert_eq!(parse_title_unread_count("(3) Inbox"), Some(3));
 ```
 
 #### Recent Merged Pull Requests:
@@ -1154,28 +1193,48 @@ Maintainer asked for the note to say the sale is running rather than naming Nove
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: say the desktop app has more features and is easier to use
+## X. filters): refresh the built-in blocking lists for the release
 
 **RULE**:
-When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `filters/sources.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tw93/Pake. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `85565e9b`: docs: say the desktop app has more features and is easier to use. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e26d35e2`: filters): refresh the built-in blocking lists for the release. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `filters/sources.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) has more features, is easier to use, and is a separate download (now 20% off for Black Friday).
+  "fetched": "2026-11-30",
+      "version": "202611301540",
+      "lines": 79282
+      "version": "202611301538",
+      "lines": 57688
+      "version": "2.1.0.79",
+      "lines": 24038
+      "version": "202611301535",
+      "lines": 17804
+      "version": "Sun, 29 Nov 2026 14:20:31 +0000",
+      "lines": 6097
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-> This repo is the free open-source Pake CLI, and `pnpm install -g pake-cli` installs only the CLI. The [Pake desktop app](https://pake.run/) is a separate download (now 20% off for Black Friday).
+  "fetched": "2026-11-23",
+      "version": "202611230312",
+      "lines": 79542
+      "version": "202611230319",
+      "lines": 57596
+      "version": "2.1.0.16",
+      "lines": 23955
+      "version": "202611230312",
+      "lines": 17723
+      "version": "Sat, 21 Nov 2026 14:22:06 +0000",
+      "lines": 6093
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `85565e9b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e26d35e2` are properly handled with clean fallback behavior.

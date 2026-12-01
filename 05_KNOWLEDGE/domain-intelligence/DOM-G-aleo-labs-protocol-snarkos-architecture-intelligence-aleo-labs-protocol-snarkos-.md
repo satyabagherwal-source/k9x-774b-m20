@@ -4,24 +4,24 @@
 {
   "source_repository": "aleo-labs-protocol/snarkOS",
   "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-  "source_version": "a01f35f3",
+  "source_version": "83304ade",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T15:44:13.662Z",
+  "timestamp": "2026-12-01T00:54:02.845Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-aleo-labs-protocol-snarkos",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `a01f35f3`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T15:44:13.662Z`  
+> **Provenance**: Harvested from [aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS) (Revision: `83304ade`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:54:02.845Z`  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 71%
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from aleo-labs-protocol/snarkOS:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T15:44:11.987Z  
+> **Harvest Timestamp**: 2026-12-01T00:54:01.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -951,6 +951,7 @@ mod tests {
 
 use crate::locks::parking_lot::{RwLock, RwLockReadGuard};
 use anyhow::{Result, bail};
+use std::sync::{Arc, Weak};
 
 /// Helper struct to hold a reference to a callback struct.
 pub struct CallbackHandle<C: Clone + Send + Sync> {
@@ -991,9 +992,16 @@ impl<C: Send + Sync + Clone> CallbackHandle<C> {
     }
 
     /// Remove the callback.
-    /// Used during shutdown to resolve circular dependencies between types.
+    /// Used during shutdown, after which the callback is no longer invoked.
     pub fn clear(&self) {
         let _ = self.callback.write().take();
+    }
+}
+
+impl<T: ?Sized + Send + Sync> CallbackHandle<Weak<T>> {
+    /// Get the callback, if it is set and still alive.
+    pub fn upgrade(&self) -> Option<Arc<T>> {
+        self.callback.read().as_ref().and_then(Weak::upgrade)
     }
 }
 
@@ -1048,9 +1056,22 @@ mod tests {
         handle.clear();
         assert!(handle.get().is_none());
 
-        // This is what lets shutdown break the circular references and then rebuild them.
+        // A cleared handle can be set again.
         assert!(handle.set("second".to_string()).is_ok());
         assert_eq!(handle.get(), Some("second".to_string()));
+    }
+
+    #[test]
+    fn a_weak_callback_upgrades_while_its_owner_is_alive() {
+        let handle = CallbackHandle::<Weak<String>>::default();
+        assert!(handle.upgrade().is_none());
+
+        let owner = Arc::new("callback".to_string());
+        handle.set(Arc::downgrade(&owner)).unwrap();
+        assert!(handle.upgrade().is_some_and(|callback| Arc::ptr_eq(&callback, &owner)));
+
+        drop(owner);
+        assert!(handle.upgrade().is_none());
     }
 
     #[test]
@@ -1887,95 +1908,381 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1fa08d4` (2026-11-30)
-**Commit Message**: Bump built from 0.8.1 to 0.9.0
+### Incident Patch 1: `83304ade` (2026-11-30)
+**Commit Message**: Merge pull request #4807 from aleo-labs-protocol/agent/bft-weak-callbacks
 
-Bumps [built](https://github.com/lukaslueg/built) from 0.8.1 to 0.9.0.
-- [Changelog](https://github.com/lukaslueg/built/blob/master/CHANGELOG.md)
-- [Commits](https://github.com/lukaslueg/built/compare/0.8.1...0.9.0)
+Drop the ledger when a validator exits without shut_down
+
+**File**: `node/bft/src/bft.rs` (modified, +13/-4)
+```diff
+@@ -47,6 +47,8 @@ use std::{
+     net::SocketAddr,
+     sync::{
+         Arc,
++        OnceLock,
++        Weak,
+         atomic::{AtomicI64, Ordering},
+     },
+ };
+@@ -70,6 +72,9 @@ pub struct BFT<N: Network> {
+     /// callback for a prior commit is still in-flight would re-walk already-committed rounds
+     /// (because `last_committed_round` hasn't been updated yet), causing duplicate subdag commits.
+     commit_lock: Arc<Mutex<()>>,
++    /// The instance that the primary and the sync module call back into, set by [`Self::run`].
++    /// They hold it weakly (it owns clones of both), so the BFT handles own it here.
++    callback_target: Arc<OnceLock<Arc<Self>>>,
+ }
+ 
+ impl<N: Network> BFT<N> {
+@@ -105,6 +110,7 @@ impl<N: Network> BFT<N> {
+             leader_certificate_timer: Default::default(),
+             consensus_sender: Default::default(),
+             commit_lock: Default::default(),
++            callback_target: Default::default(),
+         })
+     }
+ 
+@@ -120,10 +126,13 @@ impl<N: Network> BFT<N> {
+         primary_receiver: PrimaryReceiver<N>,
+     ) -> Result<()> {
+         info!("Starting the BFT instance...");
+-        // Set up callbacks.
+-        let primary_callback = Some(Arc::new(self.clone()) as Arc<dyn PrimaryCallback<N>>);
+-
+-        let sync_callback = Some(Arc::new(self.clone()) as Arc<dyn SyncCallback<N>>);
++        // Set up callbacks. The target gets an empty `callback_target`, so that it does not own itself.
++        let callback_target = Arc::new(Self { callback_target: Default::default(), ..self.clone() });
++        if self.callback_target.set(callback_target.clone()).is_err() {
++            bail!("`BFT::run` cannot be called more than once.");
++        }
++        let primary_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn PrimaryCallback<N>>);
++        let sync_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn SyncCallback<N>>);
+ 
+         // Next, run the primary instance.
+         self.primary.run(ping, primary_callback, sync_callback, primary_sender, primary_receiver).await?;
+```
+
+**File**: `node/bft/src/primary.rs` (modified, +128/-11)
+```diff
+@@ -88,7 +88,7 @@ use std::{
+     future::Future,
+     net::SocketAddr,
+     pin::Pin,
+-    sync::{Arc, OnceLock},
++    sync::{Arc, OnceLock, Weak},
+     time::Instant,
+ };
+ use tokio::{sync::Notify, task::JoinHandle};
+@@ -163,7 +163,8 @@ pub struct Primary<N: Network> {
+     workers: Arc<OnceLock<Vec<Worker<N>>>>,
+ 
+     /// The primary callback (used by [`BFT`]).
+-    primary_callback: Arc<CallbackHandle<Arc<dyn PrimaryCallback<N>>>>,
++    /// Held weakly, as the callback owns a clone of this primary.
++    primary_callback: Arc<CallbackHandle<Weak<dyn PrimaryCallback<N>>>>,
+ 
+     /// The batch proposal, if the primary is currently proposing a batch.
+     proposed_batch: Arc<ProposedBatch<N>>,
+@@ -309,8 +310,8 @@ impl<N: Network> Primary<N> {
+     pub async fn run(
+         &self,
+         ping: Option<Arc<Ping<N>>>,
+-        primary_callback: Option<Arc<dyn PrimaryCallback<N>>>,
+-        sync_callback: Option<Arc<dyn SyncCallback<N>>>,
++        primary_callback: Option<Weak<dyn PrimaryCallback<N>>>,
++        sync_callback: Option<Weak<dyn SyncCallback<N>>>,
+         primary_sender: PrimarySender<N>,
+         primary_receiver: PrimaryReceiver<N>,
+     ) -> Result<()> {
+@@ -604,7 +605,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
+         // Ensure the primary has not proposed a batch for this round before.
+         if self.storage.contains_certificate_in_round_from(round, self.gateway.account().address()) {
+             // If a BFT sender was provided, attempt to advance the current round.
+-            if let Some(cb) = &*self.primary_callback.get_ref() {
++            if let Some(cb) = self.primary_callback.upgrade() {
+                 match cb.try_advance_to_next_round(self.current_round()) {
+                     true => (), // continue,
+                     false => return Ok(false),
+@@ -1763,6 +1764,14 @@ impl<N: Network> Primary<N> {
+ 
+     /// Increments to the next round.
+     async fn try_increment_to_the_next_round(&self, next_round: u64) -> Result<()> {
++        let callback = match self.primary_callback.get().map(|cb| cb.upgrade()) {
++            // No BFT callback was set (the Narwhal case).
++            None => None,
++            // A BFT callback was set and the BFT is gone, so the node is exiting: do nothing.
++            Some(None) => return Ok(()),
++            Some(callback) => callback,
++        };
++
+         // If the next round is within GC range, then iterate to the penultimate round.
+         if self.current_round() + self.storage.max_gc_rounds() >= next_round {
+             let mut fast_forward_round = self.current_round();
+@@ -1785,7 +1794,7 @@ impl<N: Network> Primary<N> {
+         // Attempt to advance to the next round.
+         if current_round < next_round {
+             // If a BFT sender was provided, send the current round to the BFT.
+-            let is_ready = if let Some(cb) = self.primary_callback.get() {
++            let is_ready = if let Some(cb) = callback {
+                 cb.try_advance_to_next_round(current_round)
+             }
+             // Otherwise, handle the Narwhal case.
+@@ -1909,7 +1918,7 @@ impl<N: Network> Primary<N> {
+         self.gateway.broadcast(Event::BatchCertified(certificate.clone().into()));
+ 
+         // If a BFT sender was provided, send the certificate to the BFT.
+-        if let Some(cb) = self.primary_callback.get() {
++        if let Some(cb) = self.primary_callback.upgrade() {
+             // Await the callback to continue.
+             cb.add_new_certificate(certificate).await.with_context(|| {
+                 format!("Failed to insert our newly certified batch for round {round} into the DAG")
+@@ -2007,7 +2016,7 @@ impl<N: Network> Primary<N> {
+ 
+         debug!("Stored a batch certificate for round {batch_round} from '{peer_ip}'");
+         // If a BFT sender was provided, send the round and certificate to the BFT.
+-        if let Some(cb) = self.primary_callback.get() {
++        if let Some(cb) = self.primary_callback.upgrade() {
+             cb.add_new_certificate(certificate).await.with_context(|| "Failed to update the DAG from sync")?;
+         }
+         // Wake the round-increment task to re-check quorum.
+@@ -2238,6 +2247,10 @@ impl<N: Network> Primary<N> {
+ 
+     /// Shuts down the primary.
+     pub async fn shut_down(&self) {
++        // A primary that never ran (no workers) has nothing to stop or persist.
++        if self.workers.get().is_none() {
++            return;
++        }
+         info!("Shutting down the primary...");
+         // Remove the callback.
+         self.primary_callback.clear();
+@@ -2275,13 +2288,22 @@ impl<N: Network> Primary<N> {
+ #[cfg(test)]
+ mod tests {
+     use super::{proposal_task::BatchPropose as _, *};
+-    use crate::test_helpers::sample_transaction;
++    use crate::{
++        BFT,
++        helpers::init_primary_channels,
++        test_helpers::{sample_genesis_block, sample_transaction},
++    };
+ 
+-    use snarkos_node_bft_ledger_service::MockLedgerService;
++    use snarkos
+```
+
+**File**: `node/bft/src/primary/proposal_task.rs` (modified, +6/-0)
+```diff
+@@ -80,6 +80,12 @@ impl<N: Network> ProposalTask<N> {
+         self.inner.ready.send_replace(true);
+     }
+ 
++    /// Returns a receiver that observes [`Self::signal`] (only used in unit tests).
++    #[cfg(test)]
++    pub(super) fn subscribe(&self) -> watch::Receiver<bool> {
++        self.inner.ready.subscribe()
++    }
++
+     /// Runs the batch proposal loop. This is intended to be spawned as a long-running task.
+     ///
+     /// Each iteration covers one full round (wait → propose → wait for signatures).
+```
+
+**File**: `node/bft/src/sync/mod.rs` (modified, +24/-11)
+```diff
+@@ -45,7 +45,7 @@ use std::{
+     future::Future,
+     net::SocketAddr,
+     ops::Deref,
+-    sync::Arc,
++    sync::{Arc, Weak},
+     time::{Duration, Instant},
+ };
+ use tokio::{sync::oneshot, task::JoinHandle};
+@@ -86,7 +86,8 @@ pub struct Sync<N: Network> {
+     /// The pending certificates queue.
+     pending: Arc<Pending<Field<N>, BatchCertificate<N>>>,
+     /// The sync callback (used by [`BFT`]).
+-    sync_callback: Arc<CallbackHandle<Arc<dyn SyncCallback<N>>>>,
++    /// Held weakly, as the callback owns a clone of this sync module.
++    sync_callback: Arc<CallbackHandle<Weak<dyn SyncCallback<N>>>>,
+     /// Handles to the spawned background tasks.
+     handles: Arc<Mutex<Vec<JoinHandle<()>>>>,
+     /// The response lock.
+@@ -131,8 +132,14 @@ impl<N: Network> Sync<N> {
+         }
+     }
+ 
++    /// Returns `true` if the sync callback is set and its target is alive (only used in unit tests).
++    #[cfg(test)]
++    pub(crate) fn has_live_callback(&self) -> bool {
++        self.sync_callback.upgrade().is_some()
++    }
++
+     /// Initializes the sync module and sync the storage with the ledger at bootup.
+-    pub fn initialize(&self, sync_callback: Option<Arc<dyn SyncCallback<N>>>) -> Result<()> {
++    pub fn initialize(&self, sync_callback: Option<Weak<dyn SyncCallback<N>>>) -> Result<()> {
+         // If a callback was provided, set it.
+         if let Some(callback) = sync_callback {
+             self.sync_callback.set(callback).with_context(|| "Failed to set sync callback")?;
+@@ -432,7 +439,7 @@ impl<N: Network> Sync<N> {
+         }
+ 
+         // Add all certificates to the BFT DAG, and update the committed round.
+-        if let Some(cb) = self.sync_callback.get() {
++        if let Some(cb) = self.sync_callback.upgrade() {
+             for block in ledger_blocks.into_iter() {
+                 if let Authority::Quorum(subdag) = block.authority() {
+                     for round in subdag.values() {
+@@ -710,7 +717,7 @@ impl<N: Network> Sync<N> {
+         }
+ 
+         // Sync the BFT DAG with the block's certificates.
+-        if let Some(cb) = self.sync_callback.get() {
++        if let Some(cb) = self.sync_callback.upgrade() {
+             for round in subdag.values() {
+                 for certificate in round {
+                     cb.add_certificate_from_sync(certificate.clone());
+@@ -989,7 +996,7 @@ impl<N: Network> Sync<N> {
+             storage.sync_round_with_block(block.round());
+ 
+             if within_gc_range
+-                && let Some(cb) = self.sync_callback.get()
++                && let Some(cb) = self.sync_callback.upgrade()
+                 && let Authority::Quorum(subdag) = block.authority()
+             {
+                 for round in subdag.values() {
+@@ -1458,7 +1465,9 @@ mod tests {
+         )
+         .unwrap();
+ 
+-        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
++        // The sync module holds its callback weakly, so keep it alive for the test.
++        let callback = Arc::new(syncing_bft.clone());
++        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
+ 
+         // -- Run test -- //
+ 
+@@ -1528,7 +1537,8 @@ mod tests {
+         )
+         .unwrap();
+ 
+-        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
++        let callback = Arc::new(syncing_bft.clone());
++        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
+ 
+         // Sync all blocks in order.
+         for block in &blocks {
+@@ -1620,7 +1630,8 @@ mod tests {
+         )
+         .unwrap();
+ 
+-        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
++        let callback = Arc::new(syncing_bft.clone());
++        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
+ 
+         // -- Run test -- //
+         let last_block = blocks.pop().unwrap();
+@@ -1706,7 +1717,8 @@ mod tests {
+         )
+         .unwrap();
+ 
+-        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
++        let callback = Arc::new(syncing_bft.clone());
++        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
+ 
+         // -- Run test -- //
+         let last_block = blocks.pop().unwrap();
+@@ -1789,7 +1801,8 @@ mod tests {
+         )
+         .unwrap();
+ 
+-        sync.initialize(Some(Arc::new(syncing_bft.clone()))).unwrap();
++        let callback = Arc::new(syncing_bft.clone());
++        sync.initialize(Some(Arc::downgrade(&callback) as _)).unwrap();
+ 
+         // -- Run test -- //
+         let last_block = blocks.pop().unwrap();
+```
+
+**File**: `utilities/src/callback_handle.rs` (modified, +23/-2)
+```diff
+@@ -15,6 +15,7 @@
+ 
+ use crate::locks::parking_lot::{RwLock, RwLockReadGuard};
+ use anyhow::{Result, bail};
++use std::sync::{Arc, Weak};
+ 
+ /// Helper struct to hold a reference to a callback struct.
+ pub struct CallbackHandle<C: Clone + Send + Sync> {
+@@ -55,12 +56,19 @@ impl<C: Send + Sync + Clone> CallbackHandle<C> {
+     }
+ 
+     /// Remove the callback.
+-    /// Used during shutdown to resolve circular dependencies between types.
++    /// Used during shutdown, after which the callback is no longer invoked.
+     pub fn clear(&self) {
+         let _ = self.callback.write().take();
+     }
+ }
+ 
++impl<T: ?Sized + Send + Sync> CallbackHandle<Weak<T>> {
++    /// Get the callback, if it is set and still alive.
++    pub fn upgrade(&self) -> Option<Arc<T>> {
++        self.callback.read().as_ref().and_then(Weak::upgrade)
++    }
++}
++
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+@@ -112,11 +120,24 @@ mod tests {
+         handle.clear();
+         assert!(handle.get().is_none());
+ 
+-        // This is what lets shutdown break the circular references and then rebuild them.
++        // A cleared handle can be set again.
+         assert!(handle.set("second".to_string()).is_ok());
+         assert_eq!(handle.get(), Some("second".to_string()));
+     }
+ 
++    #[test]
++    fn a_weak_callback_upgrades_while_its_owner_is_alive() {
++        let handle = CallbackHandle::<Weak<String>>::default();
++        assert!(handle.upgrade().is_none());
++
++        let owner = Arc::new("callback".to_string());
++        handle.set(Arc::downgrade(&owner)).unwrap();
++        assert!(handle.upgrade().is_some_and(|callback| Arc::ptr_eq(&callback, &owner)));
++
++        drop(owner);
++        assert!(handle.upgrade().is_none());
++    }
++
+     #[test]
+     fn clearing_an_empty_handle_is_a_no_op() {
+         let handle = CallbackHandle::<u8>::default();
+```
 
 ---
-updated-dependencies:
-- dependency-name: built
-  dependency-version: 0.9.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
 
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+### Incident Patch 2: `41bc4551` (2026-11-30)
+**Commit Message**: Upgrade the primary callback through the handle in propose_batch
 
-**File**: `Cargo.lock` (modified, +3/-3)
+Like the other call sites. The read lock on the handle is no longer
+held while try_advance_to_next_round runs.
+
+**File**: `node/bft/src/primary.rs` (modified, +1/-1)
 ```diff
-@@ -567,9 +567,9 @@ dependencies = [
- 
- [[package]]
- name = "built"
--version = "0.8.1"
-+version = "0.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
-+checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
- dependencies = [
-  "git2",
- ]
-@@ -1496,7 +1496,7 @@ dependencies = [
-  "libc",
-  "option-ext",
-  "redox_users",
-- "windows-sys 0.59.0",
-+ "windows-sys 0.61.2",
- ]
- 
- [[package]]
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ version = "0.23"
- version = "1"
- 
- [workspace.dependencies.built]
--version = "0.8"
-+version = "0.9"
- features = ["git2"]
- 
- [workspace.dependencies.bytes]
-```
-
----
-
-### Incident Patch 2: `8dd724fe` (2026-11-30)
-**Commit Message**: Merge pull request #4813 from aleo-labs-protocol/dependabot/cargo/staging/built-0.9.0
-
-Bump built from 0.8.1 to 0.9.0
-
-**File**: `Cargo.lock` (modified, +2/-2)
-```diff
-@@ -567,9 +567,9 @@ dependencies = [
- 
- [[package]]
- name = "built"
--version = "0.8.1"
-+version = "0.9.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
-+checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
- dependencies = [
-  "git2",
- ]
-```
-
-**File**: `Cargo.toml` (modified, +1/-1)
-```diff
-@@ -68,7 +68,7 @@ version = "0.23"
- version = "1"
- 
- [workspace.dependencies.built]
--version = "0.8"
-+version = "0.9"
- features = ["git2"]
- 
- [workspace.dependencies.bytes]
+@@ -605,7 +605,7 @@ impl<N: Network> proposal_task::BatchPropose for Primary<N> {
+         // Ensure the primary has not proposed a batch for this round before.
+         if self.storage.contains_certificate_in_round_from(round, self.gateway.account().address()) {
+             // If a BFT sender was provided, attempt to advance the current round.
+-            if let Some(cb) = self.primary_callback.get_ref().as_ref().and_then(Weak::upgrade) {
++            if let Some(cb) = self.primary_callback.upgrade() {
+                 match cb.try_advance_to_next_round(self.current_round()) {
+                     true => (), // continue,
+                     false => return Ok(false),
 ```
 
 #### Recent Merged Pull Requests:
@@ -1983,8 +2290,8 @@ Bump built from 0.8.1 to 0.9.0
 - **PR #4812** (2026-11-30): Bump rlimit from 0.11.0 to 0.12.0 (@dependabot[bot])
 - **PR #4811** (2026-11-30): Bump taiki-e/install-action from 2.90.6 to 2.90.11 in the github-actions group (@dependabot[bot])
 - **PR #4810** (2026-11-30): Bump snarkVM to aleo-labs-protocol/snarkVM@e289eee60 (@aleo-labs-merge-bot[bot])
+- **PR #4807** (2026-11-30): Drop the ledger when a validator exits without shut_down (@eranrund)
 - **PR #4806** (2026-11-27): ci: resolve workspace version bumps in the merge bot's Cargo.lock (@cbeck88)
-- **PR #4803** (2026-11-26): Remove the ci-ok job (@cbeck88)
 
 ---
 
@@ -2004,35 +2311,46 @@ Bump built from 0.8.1 to 0.9.0
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Bump built from 0.8.1 to 0.9.0
+## X. Empirical Invariant Guard in bft.rs
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `node/bft/src/bft.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1fa08d4`: Bump built from 0.8.1 to 0.9.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `83304ade`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `node/bft/src/bft.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.9.0"
-checksum = "6192709ebc97997197804bcbb092ef897b5a6a2f33e2c77779f694dbe90fec1e"
- "windows-sys 0.61.2",
+        OnceLock,
+        Weak,
+    /// The instance that the primary and the sync module call back into, set by [`Self::run`].
+    /// They hold it weakly (it owns clones of both), so the BFT handles own it here.
+    callback_target: Arc<OnceLock<Arc<Self>>>,
+            callback_target: Default::default(),
+        // Set up callbacks. The target gets an empty `callback_target`, so that it does not own itself.
+        let callback_target = Arc::new(Self { callback_target: Default::default(), ..self.clone() });
+        if self.callback_target.set(callback_target.clone()).is_err() {
+            bail!("`BFT::run` cannot be called more than once.");
+        }
+        let primary_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn PrimaryCallback<N>>);
+        let sync_callback = Some(Arc::downgrade(&callback_target) as Weak<dyn SyncCallback<N>>);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.8.1"
-checksum = "5c0e531d93d39c34eef561e929e8a7f86d77a5af08aac4f6d6e39976c51858e9"
- "windows-sys 0.59.0",
+        // Set up callbacks.
+        let primary_callback = Some(Arc::new(self.clone()) as Arc<dyn PrimaryCallback<N>>);
+
+        let sync_callback = Some(Arc::new(self.clone()) as Arc<dyn SyncCallback<N>>);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1fa08d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `83304ade` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

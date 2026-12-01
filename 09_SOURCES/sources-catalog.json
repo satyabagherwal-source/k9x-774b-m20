@@ -1555,8 +1555,8 @@
     "sourceUrl": "https://huggingface.co/pyannote/speaker-diarization-community-1",
     "sourceVersion": "hf-pyannote-speaker-diarization-community-1",
     "license": "Open-Source",
-    "contentHash": "282d190844df703aae0158419de7b25586ed036b0d33f1e0d1db58d2c24aa8a1",
-    "lastHarvestedAt": "2026-11-27T08:46:40.141Z",
+    "contentHash": "62f7857e8357ecd877c8890f3b708f04c566ac0ad7cadcfb87263d07f2044538",
+    "lastHarvestedAt": "2026-12-01T00:53:50.464Z",
     "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1"
   },
   "hf-meta-models-muse-spark-open-816b-a42b": {
@@ -1593,10 +1593,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "sourceVersion": "a01f35f3",
+    "sourceVersion": "83304ade",
     "license": "Apache-2.0",
-    "contentHash": "9d323795a6baefba629c1a224966073051601f39c81d9864bcb893c81ed67352",
-    "lastHarvestedAt": "2026-11-30T15:44:13.353Z",
+    "contentHash": "743b02c69f56e6ece2038fe0f2fa8e0f22b34c0dad3f7a5ec7b24779b8fca96e",
+    "lastHarvestedAt": "2026-12-01T00:54:02.571Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "volcengine-openviking": {
@@ -1703,10 +1703,10 @@
     "repository": "tw93/Pake",
     "platform": "github",
     "sourceUrl": "https://github.com/tw93/Pake",
-    "sourceVersion": "85565e9b",
+    "sourceVersion": "349e1f73",
     "license": "GPL-3.0",
-    "contentHash": "6ae9632a8e10a4e2313fed62523f9df0200d82474dc00aaf952657e9d844cbef",
-    "lastHarvestedAt": "2026-11-29T19:20:47.471Z",
+    "contentHash": "6de63b345fb88f019a305de68ce5fce5b3b847cf015f08249be8149044b9e65e",
+    "lastHarvestedAt": "2026-12-01T00:53:52.596Z",
     "learningId": "learn-github-tw93-pake"
   },
   "hf-datalab-to-indra-ocr": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "057ef9f1",
+    "sourceVersion": "2976fda0",
     "license": "Apache-2.0",
-    "contentHash": "7372cbf2302507dd5b79b9d44390cac03d8dba995c7b3c7fc031f71548080e64",
-    "lastHarvestedAt": "2026-11-30T19:25:05.065Z",
+    "contentHash": "06932174f9ddb1d9ca29395b9d8a36510364f58e61031c9070c4701098382a54",
+    "lastHarvestedAt": "2026-12-01T00:54:08.106Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -2563,10 +2563,10 @@
     "repository": "nats-io/nats.go",
     "platform": "github",
     "sourceUrl": "https://github.com/nats-io/nats.go",
-    "sourceVersion": "0360c971",
+    "sourceVersion": "83c40bb0",
     "license": "Apache-2.0",
-    "contentHash": "f5c2a3f152da3a3e2dbe59cf8d1ef389a892c9887440c6657eadff94114c5a54",
-    "lastHarvestedAt": "2026-11-27T23:12:58.666Z",
+    "contentHash": "70dba5f05f9d2bfe14f016f84dd08fb009d441223928ac4201dd9fd7cf0c0567",
+    "lastHarvestedAt": "2026-12-01T00:54:00.669Z",
     "learningId": "learn-github-nats-io-nats-go"
   },
   "chrispybacon-dev-dockflare": {
@@ -7353,10 +7353,10 @@
     "repository": "langchain4j/langchain4j",
     "platform": "github",
     "sourceUrl": "https://github.com/langchain4j/langchain4j",
-    "sourceVersion": "112bb70b",
+    "sourceVersion": "e8e608f8",
     "license": "Apache-2.0",
-    "contentHash": "60b5294e54873f262d74fa6b12f4a527ca2785edfec2e4797b7da7455b0d8814",
-    "lastHarvestedAt": "2026-11-28T07:58:24.366Z",
+    "contentHash": "aeb9b5c4fd3a99a5749ad42ee5cfacefb4c0de86f39869a3b6be0303bda502e4",
+    "lastHarvestedAt": "2026-12-01T00:54:05.341Z",
     "learningId": "learn-github-langchain4j-langchain4j"
   },
   "railwayapp-nixpacks": {

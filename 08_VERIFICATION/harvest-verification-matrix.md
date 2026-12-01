@@ -14827,3 +14827,9 @@
 | `CYCLE-20261201-SP56` | `2026-12-01T00:34:31.626Z` | `google/tcmalloc` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11473` | Yes (`c65b7700...`) |
 | `CYCLE-20261201-SWHE` | `2026-12-01T00:34:41.138Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11474` | Yes (`b400cce3...`) |
 | `CYCLE-20261201-5RVW` | `2026-12-01T00:44:41.708Z` | `black-forest-labs/flux-3-image-klein` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-learnings.md` | Yes (`1312f6ea...`) |
+| `CYCLE-20261201-HJAY` | `2026-12-01T00:53:50.458Z` | `pyannote/speaker-diarization-community-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-pyannote-speaker-diarization-community-1-learnings.md` | Yes (`62f7857e...`) |
+| `CYCLE-20261201-HKY7` | `2026-12-01T00:53:52.591Z` | `tw93/Pake` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11475` | Yes (`6de63b34...`) |
+| `CYCLE-20261201-HR6F` | `2026-12-01T00:54:00.663Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11476` | Yes (`70dba5f0...`) |
+| `CYCLE-20261201-HSNA` | `2026-12-01T00:54:02.566Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11452` | Yes (`743b02c6...`) |
+| `CYCLE-20261201-HUS8` | `2026-12-01T00:54:05.336Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11477` | Yes (`aeb9b5c4...`) |
+| `CYCLE-20261201-HWX1` | `2026-12-01T00:54:08.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`06932174...`) |

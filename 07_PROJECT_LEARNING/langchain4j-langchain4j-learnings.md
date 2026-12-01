@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source**: github ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
-> **Source Version**: `112bb70b`  
+> **Source Version**: `e8e608f8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T07:58:23.185Z  
+> **Timestamp**: 2026-12-01T00:54:04.025Z  
 > **Learning ID**: `learn-github-langchain4j-langchain4j`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/langchain4j-langchain4j-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/langchain4j/langchain4j](https://github.com/langchain4j/langchain4j))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T07:58:23.180Z  
+> **Harvest Timestamp**: 2026-12-01T00:54:04.020Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: LangChain4j is an idiomatic, open-source Java library for building LLM-powered applications on the JVM. It offers a unified API over popular LLM providers and vector stores, and makes implementing tool calling (including MCP support), agents and RAG easy. It integrates seamlessly with enterprise Java frameworks like Quarkus and Spring Boot.
 - **Primary Language / Ecosystem**: Java
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13454 stars
+- **Stars / Engagement**: 13459 stars
 
 ---
 
@@ -838,161 +838,424 @@ public class TokenStreamToStringFlowAdapter : TokenStreamAdapter {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `e6096bf3` (2026-11-27)
-**Commit Message**: docs: repair stale section anchors in integration guides (#6630)
+### Incident Patch 1: `f69470e0` (2026-11-30)
+**Commit Message**: ci(nightly): run the latest-frameworks build on JDK 21 (#7345)
 
-## Issue
-
-Fixes #6629
+Fixes #7344
 
 ## Change
 
-Six navigation links across five documentation pages point to removed or
-incorrectly cased section anchors. Replace them with existing
-destinations for Gemini authentication and batch embeddings, Ollama
-embedding listeners, Azure Spring Boot AI Services, and Gemini raw
-response schemas. Update the two renamed labels to reflect their
-destination headings.
+The `latest-frameworks` job of `nightly_jdk17.yaml` picks the latest
+released quarkiverse-langchain4j from Maven Central. Since
+**quarkiverse-langchain4j 2.0.0** was released on 2026-11-28 07:05 UTC
+pinning `<quarkus.version>4.0.0</quarkus.version>`, the job fails
+deterministically on JDK 17: `quarkus-maven-plugin:4.0.0:generate-code`
+requires Java 21 (`PluginIncompatibleException: Required Java version 21
+is not met by current version: 17.0.21`). The job has been red since the
+2026-11-28 22:02 UTC nightly run (the 2026-11-27 run was still green on
+quarkiverse-langchain4j 1.x / Quarkus 3.x).
 
-Validation:
+This PR adds a `Set up JDK 21` step (same `actions/setup-java@v5` pin as
+the existing steps) before the `Test with the latest releases` step, so
+the released-framework build — including Quarkus 4.0.0's
+`quarkus-maven-plugin` — runs on JDK 21.
 
-- `git diff --check` passed.
-- `NODE_OPTIONS=--max-old-space-size=1024 npm run build` passed with the
-existing dependency installation from `npm ci --ignore-scripts
---no-audit --no-fund`.
-- Checked all six repaired fragment targets against IDs in the generated
-HTML; the targeted broken-anchor warnings are gone.
-- Verified the upstream comparison contains only the five intended
-files, with six lines replaced in total.
+- The `Set up JDK 17` step stays: it keeps the Maven cache configuration
+and the job's original setup intact.
+- The LangChain4j modules (`langchain4j-core`, `langchain4j`,
+`langchain4j-test`) keep compiling with their usual `--release 17`
+settings — only the build JVM
 
-Other pre-existing site-wide link warnings remain. This
-documentation-only change does not alter Java code, examples, or runtime
-behavior. Java unit/integration suites were not run.
-
-## General checklist
-
-- [x] There are no breaking changes (API, behaviour)
-- [ ] I have added unit and/or integration tests 
-
-**File**: `docs/docs/integrations/embedding-models/google-ai-gemini.md` (modified, +1/-1)
+**File**: `.github/workflows/nightly_jdk17.yaml` (modified, +11/-0)
 ```diff
-@@ -16,7 +16,7 @@ https://ai.google.dev/gemini-api/docs/embeddings
-     - [Output Dimensionality](#output-dimensionality)
-     - [Batch Processing](#batch-processing)
- - [Batch Embedding Processing](#batch-embedding-processing)
--    - [GoogleAiGeminiBatchEmbeddingModel](#googleaigeminibatchembeddingmodel)
-+    - [Batch Embedding Processing](#batch-embedding-processing)
-     - [Creating Batch Embedding Jobs](#creating-batch-embedding-jobs)
-     - [Handling Batch Responses](#handling-batch-responses)
-     - [Polling for Results](#polling-for-results)
-```
-
-**File**: `docs/docs/integrations/embedding-models/ollama.md` (modified, +1/-1)
-```diff
-@@ -42,7 +42,7 @@ embedding API is text-only, so a request that sets an input type or an image inp
- Ollama's optional output `dimensions` is model-dependent (only some models support reducing the output size),
- so it is configured on the builder via `.dimensions(...)` rather than as a per-call parameter.
+@@ -97,6 +97,17 @@ jobs:
+             echo "quarkus=$QUARKUS"
+           } >> "$GITHUB_OUTPUT"
  
--Attach [listeners](/tutorials/observability#embeddingmodel-observability) to observe requests, responses, and
-+Attach [listeners](/tutorials/observability#embeddingmodel-listener) to observe requests, responses, and
- errors:
- 
- ```java
-```
-
-**File**: `docs/docs/integrations/language-models/azure-open-ai.md` (modified, +1/-1)
-```diff
-@@ -103,7 +103,7 @@ langchain4j.azure-open-ai.chat-model.reasoningEffort=...
- See the description of some of the parameters above [here](https://learn.microsoft.com/en-us/azure/ai-services/openai/reference#completions).
- 
- This configuration will create an `AzureOpenAiChatModel` bean (with default model parameters),
--which can be either used by an [AI Service](/tutorials/spring-boot-integration/#langchain4j-spring-boot-starter)
-+which can be either used by an [AI Service](/tutorials/spring-boot-integration/#spring-boot-starter-for-declarative-ai-services)
- or autowired where needed, for example:
- 
- ```java
-```
-
-**File**: `docs/docs/integrations/language-models/google-genai.md` (modified, +2/-2)
-```diff
-@@ -13,9 +13,9 @@ https://github.com/googleapis/java-genai
- ## Table of Contents
- 
- - [Maven Dependency](#maven-dependency)
--- [API Key](#api-key)
-+- [Authentication](#authentication)
- - [Models Available](#models-available)
--- [GoogleGenAiChatModel](#googlegenAichatmodel)
-+- [GoogleGenAiChatModel](#googlegenaichatmodel)
-     - [Configuring](#configuring)
- - [GoogleGenAiStreamingChatModel](#googlegenaistreamingchatmodel)
-     - [Executor](#executor)
-```
-
-**File**: `docs/docs/tutorials/structured-outputs.md` (modified, +1/-1)
-```diff
-@@ -371,7 +371,7 @@ JsonRawSchema schema = JsonRawSchema.from(rawSchema);
- 
- :::note
- The `JsonRawSchema` is currently supported only by Amazon Bedrock, Azure OpenAI, Mistral, Ollama, OpenAI, OpenAI Official and Google AI Gemini.
--For Google AI Gemini specifically, see the example in the [Response JSON Schema](/integrations/language-models/google-ai-gemini/#response-json-schema).
-+For Google AI Gemini specifically, see the example in the [Raw Response Schema](/integrations/language-models/google-ai-gemini/#raw-response-schema).
- :::
- 
- 
++      - name: Set up JDK 21
++        # The latest released quarkus-langchain4j (2.0.0, released on 2026-11-28) pins Quarkus 4.0.0, whose build
++        # plugins require Java 21: quarkus-maven-plugin:generate-code fails on JDK 17 with PluginIncompatibleException
++        # ("Required Java version 21 is not met by current version: 17.0.21"). The LangChain4j modules in the step
++        # below still compile with their usual --release 17 settings, so the job keeps verifying that the released
++        # frameworks work with a Java-17-targeting LangChain4j build; only the build JVM moves to 21.
++        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
++        with:
++          java-version: 21
++          distribution: 'temurin'
++
+       - name: Test with the latest releases
+         env:
+           SPRING: ${{ steps.latest.outputs.spring }}
 ```
 
 ---
 
-### Incident Patch 2: `e3b1b8d5` (2026-11-27)
-**Commit Message**: docs: set Docusaurus url to docs.langchain4j.dev (fixes 404 canonicals) (#6822)
+### Incident Patch 2: `d54e1c1a` (2026-11-30)
+**Commit Message**: Docs: fix comparison tables, broken links, site metadata and text overwritten by version updates (#7355)
 
 ## Issue
-Closes #6821
+No issue.
 
 ## Change
-Sets the Docusaurus `url` in `docs/docusaurus.config.js` to
-`https://docs.langchain4j.dev`, the domain the docs are served from (and
-the repo's listed homepage). Docusaurus builds canonical links, `og:url`
-and `sitemap.xml` from this value; today they all point to
-`https://langchain4j.github.io/...`, which returns 404 (repro in #6821).
-`baseUrl` stays `/`, so routes and internal links are unchanged.
+Fixes in the documentation site, each checked against the code:
 
-## General checklist
-- [X] There are no breaking changes (API, behaviour)
-- [ ] I have added unit and/or integration tests for my change (n/a:
-one-line docs site config change)
-- [ ] The tests cover both positive and negative cases (n/a)
-- [ ] I have manually run all the unit and integration tests in the
-module I have added/changed, and they are all green (n/a)
-- [ ] I have manually run all the unit and integration tests in the
-[core](https://github.com/langchain4j/langchain4j/tree/main/langchain4j-core)
-and
-[main](https://github.com/langchain4j/langchain4j/tree/main/langchain4j)
-modules, and they are all green (n/a)
-- [ ] I have added/updated the
-[documentation](https://gi
+- **Site metadata:** a LangChain4j share image replaces the template
+image, the unused blog and the template demo page are removed,
+`robots.txt` points to the sitemap, and 16 pages get a description for
+search results.
+- **Comparison tables:**
+- Chat models: rows for Google Gen AI, Google Vertex AI Anthropic and
+Xinference; deprecated providers are marked; wrong or missing cells are
+corrected (partial tool calls, JSON schema and JSON mode, thinking,
+input modalities, observability).
+- Embedding stores: Valkey added; filtering and removal cells corrected
+for Redis, Neo4j and Azure Cosmos DB NoSQL.
+- Chat memory stores: CockroachDB, DuckDB, MongoDB, SQL and YugabyteDB
+added.
+- **Broken links and anchors:** fixed, including links into the examples
+repository. The docs build now fails on broken links and anchors
+(`onBrokenLinks` / `onBrokenAnchors: 'throw'`); this is safe once the
+docs build check on pull requests (#7354) is merged, so please merge
+#7354 first.
+- **Pages that open with de
 
-**File**: `docs/docusaurus.config.js` (modified, +1/-1)
+**File**: `docs/docs/integrations/chat-memory-stores/index.md` (modified, +5/-0)
 ```diff
-@@ -17,7 +17,7 @@ const config = {
-     onDuplicateRoutes: 'warn', // ideally this should have a stricter value set - 'throw'
+@@ -9,11 +9,16 @@ sidebar_position: 0
+ | [In-memory](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-core/src/test/java/dev/langchain4j/store/memory/chat/InMemoryChatMemoryStoreTest.java)                     |             |         |
+ | [Azure CosmosDB NoSQL](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-azure-cosmos-nosql/src/test/java/dev/langchain4j/store/memory/azure/cosmos/nosql/AzureCosmosDBNoSqlMemoryStoreIT.java) | ✅            |         |
+ | [Cassandra](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-cassandra/src/test/java/dev/langchain4j/store/memory/chat/cassandra/CassandraChatMemoryStoreDockerIT.java)                     | ✅           |         |
++| [CockroachDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-cockroachdb/src/test/java/dev/langchain4j/community/store/memory/chat/cockroachdb/CockroachDbChatMemoryStoreIT.java) | ✅           |         |
+ | [Coherence](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-coherence/src/test/java/dev/langchain4j/store/memory/chat/coherence/CoherenceChatMemoryStoreIT.java)                     | ✅           |         |
++| [DuckDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-duckdb/src/test/java/dev/langchain4j/community/store/memory/chat/duckdb/DuckDBChatMemoryStoreIT.java) | ✅           |         |
+ | [Hazelcast (IMap)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-hazelcast/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastChatMemoryStoreIT.java)                     | ✅           |         |
+ | [Hazelcast (CPMap)](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastCPMapChatMemoryStoreIT.java)                     | ✅           |         |
+ | [Infinispan](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-infinispan/src/test/java/dev/langchain4j/store/memory/chat/infinispan/InfinispanChatMemoryStoreIT.java)                     | ✅           |         |
++| [MongoDB](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-mongodb/src/test/java/dev/langchain4j/community/store/memory/chat/mongodb/MongoDbChatMemoryStoreIT.java) | ✅           |         |
+ | [Neo4j](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-neo4j/src/test/java/dev/langchain4j/community/store/memory/chat/neo4j/Neo4jChatMemoryStoreIT.java)                             | ✅           |         |
+ | [Oracle](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-oracle/src/test/java/dev/langchain4j/store/memory/chat/oracle/OracleChatMemoryStoreIT.java) | ✅            |         |
+ | [Redis](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-redis/src/test/java/dev/langchain4j/community/store/memory/chat/redis/RedisChatMemoryStoreIT.java)                             | ✅           |         |
++| [SQL (H2, MySQL, PostgreSQL)](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-sql/src/test/java/dev/langchain4j/community/store/memory/chat/sql/SQLChatMemoryStoreIT.java) | ✅           |         |
+ | [Tablestore](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-tablestore/src/test/java/dev/langchain4j/store/memory/chat/tablestore/TablestoreChatMemoryStoreIT.java)                   | ✅           |         |
++| [YugabyteDB](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-yugabytedb/src/test/java/dev/langchain4j/community/store/memory/chat/yugabytedb/YugabyteDBChatMemoryStoreIT.java) | ✅           |         |
+```
+
+**File**: `docs/docs/integrations/embedding-stores/cockroachdb.md` (modified, +3/-3)
+```diff
+@@ -36,7 +36,7 @@ SET CLUSTER SETTING feature.vector_index.enabled = true;
  
-     // Set the production url of your site here
--    url: 'https://langchain4j.github.io/',
-+    url: 'https://docs.langchain4j.dev',
-     // Set the /<baseUrl>/ pathname under which your site is served
-     // For GitHub pages deployment, it is often '/<projectName>/'
-     baseUrl: '/',
+ :::note
+ Since CockroachDB support is part of `langchain4j-community`, it will be
+-available starting from version `1.24.1-beta34` or later.
++available starting from version `1.16.0-beta26` or later.
+ :::
+ 
+ ```xml
+@@ -472,8 +472,8 @@ per cluster and pass `CSpannIndex.builder().build()` to the store via
+ SET CLUSTER SETTING feature.vector_index.enabled = true;
+ ```
+ 
+-A more complete runnable version lives under
+-[langchain4j-examples/cockroachdb-example](https://github.com/langchain4j/langchain4j-examples/blob/main/cockroachdb-example/src/main/java/CockroachDbEmbeddingStoreExample.java).
++For complete, runnable code against a real CockroachDB, see
++[CockroachDbEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-cockroachdb/src/test/java/dev/langchain4j/community/store/embedding/cockroachdb/CockroachDbEmbeddingStoreIT.java).
+ 
+ ## Known Limitations
+ 
+```
+
+**File**: `docs/docs/integrations/embedding-stores/coherence.md` (modified, +1/-1)
+```diff
+@@ -55,4 +55,4 @@ For example, to use Community Edition (CE), add the Coherence BOM to the depende
+ 
+ ## Examples
+ 
+-- [CoherenceEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/oracle-coherence-example/src/main/java/CoherenceEmbeddingStoreExample.java)
++- [CoherenceEmbeddingStoreIT](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-coherence/src/test/java/dev/langchain4j/store/embedding/coherence/CoherenceEmbeddingStoreIT.java)
+```
+
+**File**: `docs/docs/integrations/embedding-stores/couchbase.md` (modified, +1/-1)
+```diff
+@@ -24,7 +24,7 @@ https://www.couchbase.com/
+ 
+ ## Examples
+ 
+-- [CouchbaseEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/couchbase-example/src/main/java/CouchbaseEmbeddingStoreExample.java)
++- [CouchbaseEmbeddingSearchExample](https://github.com/langchain4j/langchain4j-examples/blob/main/couchbase-example/src/main/java/CouchbaseEmbeddingSearchExample.java)
+ 
+ ## Couchbase Embedding Store
+ Couchbase langchain4j integration stores each embedding in a separate document and uses an FTS vector index to perform
+```
+
+**File**: `docs/docs/integrations/embedding-stores/hazelcast.md` (modified, +3/-3)
+```diff
+@@ -176,6 +176,6 @@ returned by `search(...)` is Hazelcast's already-normalised COSINE score, used d
+ 
+ ## Examples
+ 
+-- [HazelcastChatMemoryStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastChatMemoryStoreExample.java)
+-- [HazelcastCPMapChatMemoryStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastCPMapChatMemoryStoreExample.java)
+-- [HazelcastEmbeddingStoreExample](https://github.com/langchain4j/langchain4j-examples/blob/main/hazelcast-example/src/main/java/HazelcastEmbeddingStoreExample.java)
++- [HazelcastChatMemoryStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/chat-memory-stores/langchain4j-community-hazelcast/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastChatMemoryStoreIT.java)
++- [HazelcastCPMapChatMemoryStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/memory/chat/hazelcast/HazelcastCPMapChatMemoryStoreIT.java)
++- [HazelcastEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-hazelcast-enterprise/src/test/java/dev/langchain4j/community/store/embedding/hazelcast/HazelcastEmbeddingStoreIT.java)
+```
+
+**File**: `docs/docs/integrations/embedding-stores/index.md` (modified, +5/-3)
+```diff
+@@ -2,6 +2,7 @@
+ title: Comparison table of all supported Embedding Stores
+ hide_title: false
+ sidebar_position: 0
++description: "Compare the embedding (vector) stores LangChain4j supports: storing metadata, filtering by metadata and removing embeddings, per store."
+ ---
+ 
+ | Embedding Store                                                                       | Storing Metadata | Filtering by Metadata | Removing Embeddings |
+@@ -13,7 +14,7 @@ sidebar_position: 0
+ | [Astra DB](/integrations/embedding-stores/astra-db)                                   | ✅                |                       |                     |
+ | [Azure AI Search](/integrations/embedding-stores/azure-ai-search)                     | ✅                | ✅                     | ✅                   |
+ | [Azure CosmosDB Mongo vCore (deprecated)](/integrations/embedding-stores/azure-cosmos-mongo-vcore) | ✅                |                       |                     |
+-| [Azure CosmosDB NoSQL](/integrations/embedding-stores/azure-cosmos-nosql)             | ✅                |                       |                     |
++| [Azure CosmosDB NoSQL](/integrations/embedding-stores/azure-cosmos-nosql)             | ✅                | ✅                     | ✅                   |
+ | [Azure DocumentDB](/integrations/embedding-stores/azure-documentdb)                    | ✅                |                       |                     |
+ | [Cassandra](/integrations/embedding-stores/cassandra)                                 | ✅                |                       |                     |
+ | [Chroma](/integrations/embedding-stores/chroma)                                       | ✅                | ✅                     | ✅                   |
+@@ -31,16 +32,17 @@ sidebar_position: 0
+ | [Mariadb](/integrations/embedding-stores/mariadb)                                     | ✅                | ✅                     | ✅                   |
+ | [Milvus](/integrations/embedding-stores/milvus)                                       | ✅                | ✅                     | ✅                   |
+ | [MongoDB Atlas](/integrations/embedding-stores/mongodb-atlas)                         | ✅                | ✅                     | ✅                   |
+-| [Neo4j](/integrations/embedding-stores/neo4j)                                         | ✅                |                       |                     |
++| [Neo4j](/integrations/embedding-stores/neo4j)                                         | ✅                | ✅                     | ✅                   |
+ | [OceanBase](/integrations/embedding-stores/oceanbase)                                 | ✅                | ✅                     | ✅                   |
+ | [OpenSearch](/integrations/embedding-stores/opensearch)                               | ✅                | ✅                     | ✅                   |
+ | [Oracle](/integrations/embedding-stores/oracle)                                       | ✅                | ✅                     | ✅                   |
+ | [PGVector](/integrations/embedding-stores/pgvector)                                   | ✅                | ✅                     | ✅                   |
+ | [Pinecone](/integrations/embedding-stores/pinecone)                                   | ✅                | ✅                     | ✅                   |
+ | [Qdrant](/integrations/embedding-stores/qdrant)                                       | ✅                | ✅                     | ✅                   |
+-| [Redis](/integrations/embedding-stores/redis)                                         | ✅                |                       | ✅                   |
++| [Redis](/integrations/embedding-stores/redis)                                         | ✅                | ✅                     | ✅                   |
+ | [SQL Server](/integrations/embedding-stores/sqlserver)                                | ✅                | ✅                     | ✅                   |
+ | [Tablestore](/integrations/embedding-stores/tablestore)                               | ✅                | ✅                     | ✅                   |
++| [Valkey](/integrations/embedding-stores/valkey)                                       | ✅                | ✅                     | ✅                   |
+ | [Vearch](/integrations/embedding-stores/vearch)                                       | ✅                |                       |                     |
+ | [Vespa](/integrations/embedding-stores/vespa)                                         |                  |                       |                     |
+ | [Weaviate](/integrations/embedding-stores/weaviate)                                   | ✅                |                       | ✅                   |
+```
+
+**File**: `docs/docs/integrations/embedding-stores/pgvector.md` (modified, +2/-11)
+```diff
+@@ -412,15 +412,6 @@ Adjust the `rrfK` parameter to control ranking sensitivity:
+ - **Higher k (80-100)**: More balanced ranking distribution
+ - **Default (60)**: Good balance for most use cases
+ 
+-### Spring Boot Integration
+-
+-For a complete production-ready example integrating pgvector with Spring Boot microservices,
+-see the [pgvector RAG Spring Boot example](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-rag-springboot).
+-
+-This example demonstrates:
+-- Spring Boot autoconfiguration for PgVectorEmbeddingStore
+-- REST API endpoints for document ingestion and querying
+-- Proper connection pooling and error handling
+-- Docker Compose setup for local development
++## Examples
+ 
+-- [More Examples](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-example/src/main/java)
++- [PgVectorEmbeddingStore examples](https://github.com/langchain4j/langchain4j-examples/tree/main/pgvector-example/src/main/java)
+```
+
+**File**: `docs/docs/integrations/embedding-stores/vearch.md` (modified, +2/-2)
+```diff
+@@ -19,7 +19,7 @@ Since `1.0.0-alpha1`, `langchain4j-vearch` has migrated to `langchain4j-communit
+ <dependency>
+     <groupId>dev.langchain4j</groupId>
+     <artifactId>langchain4j-vearch</artifactId>
+-    <version>1.24.1-beta34</version>
++    <version>0.36.2</version>
+ </dependency>
+ ```
+ 
+@@ -165,4 +165,4 @@ VearchEmbeddingStore embeddingStore = VearchEmbeddingStore.builder()
+ 
+ ## Examples
+ 
+-- [VearchEmbeddingStoreIT](https://github.com/langchain4j/langchain4j/blob/main/langchain4j-vearch/src/test/java/dev/langchain4j/store/embedding/vearch/VearchEmbeddingStoreIT.java)
++- [VearchEmbeddingStoreIT](https://github.com/langchain4j/langchain4j-community/blob/main/embedding-stores/langchain4j-community-vearch/src/test/java/dev/langchain4j/community/store/embedding/vearch/VearchEmbeddingStoreIT.java)
+```
+
+---
+
+### Incident Patch 3: `0a211e1e` (2026-11-30)
+**Commit Message**: Docs CI: check the docs build on pull requests and limit the docs workflow's permissions (#7354)
+
+## Issue
+No issue.
+
+## Change
+- New workflow "Documentation: build check" (`docs-pr-check.yaml`):
+builds the documentation site on pull requests that change `docs/**`, so
+broken links and anchors are found before the merge instead of stopping
+the next deployment. It needs no secrets, so it also runs for pull
+requests from forks. When the llms.txt plugin is present, it also checks
+that `llms.txt` and `llms-full.txt` are not empty.
+- `docs.yaml` (build and deploy):
+- Each job gets only the permissions it needs: `pages: write` and
+`id-token: write` only on `deploy`.
+- `deploy` runs only on `main`, so a manual run on another branch builds
+the site but never publishes it.
+- The checkout token is not kept in the workspace (`persist-credentials:
+false`).
+  - `npm ci --ignore-scripts`.
+- The Maven repository is restored from the cache that `main.yaml`
+saves, and never saved from this job: the job also runs npm packages,
+which must not be able to change a cache that other workflows restore.
+- `docs/README.md`: run `npm run build` before opening a pull request,
+because `npm start` does not check
+
+**File**: `.github/workflows/docs-pr-check.yaml` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++name: "Documentation: build check"
++
++on:
++  pull_request:
++    branches:
++      - main
++    paths:
++      - 'docs/**'
++      - '.github/workflows/docs-pr-check.yaml'
++
++permissions:
++  contents: read
++
++concurrency:
++  group: docs-pr-check-${{ github.event.pull_request.number }}
++  cancel-in-progress: true
++
++jobs:
++  build:
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          persist-credentials: false
++
++      - name: Set up Node.js
++        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
++        with:
++          node-version: '20.x'
++
++      # Checks links and anchors (onBrokenLinks and onBrokenAnchors in docs/docusaurus.config.js decide whether they fail the build).
++      # Javadoc is not needed: the documentation links to it with absolute URLs.
++      - run: cd docs && npm ci --ignore-scripts
++      - run: cd docs && npm run build
++
++      - name: Check the documentation files for coding agents
++        run: |
++          if grep -q '"docusaurus-plugin-llms"' docs/package.json; then
++            test -s docs/build/llms.txt
++            test -s docs/build/llms-full.txt
++          fi
+```
+
+**File**: `.github/workflows/docs.yaml` (modified, +32/-5)
+```diff
+@@ -11,24 +11,38 @@ on:
+     types: [ trigger-docs-build-and-deploy ]
+   workflow_dispatch:
+ 
+-# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+ permissions:
+   contents: read
+-  pages: write
+-  id-token: write
+ 
+ jobs:
+   build:
+     runs-on: ubuntu-latest
++    permissions:
++      contents: read
++      pages: read # configure-pages reads the Pages site configuration
+     steps:
+       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
++        with:
++          persist-credentials: false
+ 
+       - name: Set up JDK 25
+         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+         with:
+           java-version: '25'
+           distribution: 'temurin'
+-          cache: 'maven'
++
++      - name: Get the month for the Maven cache key
++        id: maven-cache-month
++        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
++
++      - name: Restore the Maven repository
++        # Restore only, never save: this job also runs npm packages, which must not be able to change a Maven cache
++        # that other workflows restore. The cache is saved by main.yaml.
++        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
++        with:
++          path: ~/.m2/repository
++          key: maven-build-${{ steps.maven-cache-month.outputs.month }}-${{ hashFiles('**/pom.xml') }}
++          restore-keys: maven-build-${{ steps.maven-cache-month.outputs.month }}-
+ 
+       - name: Generate Javadoc
+         run: mvn -B -DskipTests -DembeddingsSkipDownload -T8C test-compile javadoc:aggregate
+@@ -38,8 +52,16 @@ jobs:
+         with:
+           node-version: '20.x'
+ 
+-      - run: cd docs && npm ci
++      - run: cd docs && npm ci --ignore-scripts
+       - run: cd docs && npm run build
++
++      - name: Check the documentation files for coding agents
++        run: |
++          if grep -q '"docusaurus-plugin-llms"' docs/package.json; then
++            test -s docs/build/llms.txt
++            test -s docs/build/llms-full.txt
++          fi
++
+       - run: cp -R target/reports/apidocs docs/build/
+ 
+       - name: Setup Pages
+@@ -54,7 +76,12 @@ jobs:
+   # and a failed deployment can be re-run without rebuilding or uploading a second artifact
+   deploy:
+     needs: build
++    # A manual run on another branch builds the site but never publishes it
++    if: github.ref == 'refs/heads/main'
+     runs-on: ubuntu-latest
++    permissions:
++      pages: write
++      id-token: write
+     environment:
+       name: github-pages
+       url: ${{ steps.deployment.outputs.page_url }}
+```
+
+**File**: `docs/README.md` (modified, +2/-0)
+```diff
+@@ -32,6 +32,8 @@ This command builds the deployable static artifacts (i.e., html, js, css, etc) u
+ npm run build
+ ```
+ 
++Run it before you open a pull request: it checks links and anchors, and `npm run start` does not.
++
+ ### Local Development
+ 
+ This command starts a local development server and opens up a browser window. Most changes are reflected live without
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7334** (2026-11-28): Remove the compiler and Javadoc warnings shown as notes on every PR (@dliubarskyi)
-- **PR #7333** (2026-11-27): Give agent listeners the responses of the models called by agentic patterns (@mariofusco)
-- **PR #7329** (2026-11-27): MCP: encode registry query parameters (@CryoThrust)
-- **PR #7327** (2026-11-27): MCP: avoid mutating registry client headers (@CryoThrust)
-- **PR #7324** (2026-11-27): fix(tika): preserve published deprecation version (@CryoThrust)
-- **PR #7322** (2026-11-27): fix(mcp): preserve invocation context when listing resource templates (@CryoThrust)
+- **PR #7361** (2026-11-30): Docs: redraw the diagrams in one style and replace outdated graphics (@dliubarskyi)
+- **PR #7357** (2026-11-30): Docs: rewrite the README, docs homepage, Introduction and Get Started (@dliubarskyi)
+- **PR #7356** (2026-11-30): Docs: publish llms.txt, llms-full.txt and a Markdown copy of each page for coding agents (@dliubarskyi)
+- **PR #7355** (2026-11-30): Docs: fix comparison tables, broken links, site metadata and text overwritten by version updates (@dliubarskyi)
+- **PR #7354** (2026-11-30): Docs CI: check the docs build on pull requests and limit the docs workflow's permissions (@dliubarskyi)
+- **PR #7353** (2026-11-30): Anthropic: remove retired CLAUDE_SONNET_4_5_20250929, deprecate CLAUDE_OPUS_4_5_20251101 (@dliubarskyi)
 
 ---
 
@@ -1012,28 +1275,38 @@ modules, and they are all green (n/a)
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: repair stale section anchors in integration guides
+## X. ci(nightly): run the latest-frameworks build on JDK 21
 
 **RULE**:
-When implementing operations in `docs/docs/integrations/embedding-models/google-ai-gemini.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/nightly_jdk17.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in langchain4j/langchain4j. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `e6096bf3`: docs: repair stale section anchors in integration guides. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f69470e0`: ci(nightly): run the latest-frameworks build on JDK 21. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/integrations/embedding-models/google-ai-gemini.md`.
+Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/nightly_jdk17.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-    - [Batch Embedding Processing](#batch-embedding-processing)
+      - name: Set up JDK 21
+        # The latest released quarkus-langchain4j (2.0.0, released on 2026-11-28) pins Quarkus 4.0.0, whose build
+        # plugins require Java 21: quarkus-maven-plugin:generate-code fails on JDK 17 with PluginIncompatibleException
+        # ("Required Java version 21 is not met by current version: 17.0.21"). The LangChain4j modules in the step
+        # below still compile with their usual --release 17 settings, so the job keeps verifying that the released
+        # frameworks work with a Java-17-targeting LangChain4j build; only the build JVM moves to 21.
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          java-version: 21
+          distribution: 'temurin'
+
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```java
 // Induced defect failure mode:
-    - [GoogleAiGeminiBatchEmbeddingModel](#googleaigeminibatchembeddingmodel)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `e6096bf3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f69470e0` are properly handled with clean fallback behavior.

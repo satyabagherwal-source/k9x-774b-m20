@@ -14860,3 +14860,9 @@ Every entry in this ledger must capture:
 | `learn-github-google-tcmalloc` | `https://github.com/google/tcmalloc` | `58c01ab9` | Multi-dimensional audit evidence | 2026-12-01T00:34:31.631Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `65114d4e` | Multi-dimensional audit evidence | 2026-12-01T00:34:41.142Z |
 | `learn-huggingface-black-forest-labs-flux-3-image-klein` | `https://huggingface.co/black-forest-labs/flux-3-image-klein` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T00:44:41.714Z |
+| `learn-huggingface-pyannote-speaker-diarization-community-1` | `https://huggingface.co/pyannote/speaker-diarization-community-1` | `hf-pyannot` | Multi-dimensional audit evidence | 2026-12-01T00:53:50.464Z |
+| `learn-github-tw93-pake` | `https://github.com/tw93/Pake` | `349e1f73` | Multi-dimensional audit evidence | 2026-12-01T00:53:52.596Z |
+| `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `83c40bb0` | Multi-dimensional audit evidence | 2026-12-01T00:54:00.669Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `83304ade` | Multi-dimensional audit evidence | 2026-12-01T00:54:02.571Z |
+| `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `e8e608f8` | Multi-dimensional audit evidence | 2026-12-01T00:54:05.341Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2976fda0` | Multi-dimensional audit evidence | 2026-12-01T00:54:08.106Z |
