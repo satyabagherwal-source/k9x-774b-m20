@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source**: github ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
-> **Source Version**: `32611bb1`  
+> **Source Version**: `412e625e`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:26:11.504Z  
+> **Timestamp**: 2026-12-01T20:09:50.536Z  
 > **Learning ID**: `learn-github-risingwavelabs-risingwave`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/risingwavelabs-risingwave-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/risingwavelabs/risingwave](https://github.com/risingwavelabs/risingwave))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:26:11.499Z  
+> **Harvest Timestamp**: 2026-12-01T20:09:50.531Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Event streaming platform for agentic AI. Continuously ingest, transform, and serve event streams in real time, at scale.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9435 stars
+- **Stars / Engagement**: 9436 stars
 
 ---
 
@@ -1077,1275 +1077,746 @@ pub(crate) use def_path_lookup;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2eb7dc3c` (2026-11-30)
-**Commit Message**: fix(pgwire): reject malformed frontend requests without panicking (#28032)
+### Incident Patch 1: `412e625e` (2026-12-01)
+**Commit Message**: fix(cdc): enforce cross-system ordering for CDC keys (#26444)
 
-**File**: `src/utils/pgwire/src/pg_message.rs` (modified, +374/-45)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -28,6 +28,9 @@ use crate::pg_field_descriptor::PgFieldDescriptor;
- use crate::pg_response::StatementType;
- use crate::types::{Format, Row};
+@@ -13589,6 +13589,7 @@ dependencies = [
+  "moka",
+  "mongodb",
+  "mysql_async",
++ "mysql_common",
+  "nexmark",
+  "num-bigint 0.4.6",
+  "opendal",
+```
+
+**File**: `docs/dev/src/connector/intro.md` (modified, +34/-1)
+```diff
+@@ -279,4 +279,37 @@ and [#16514](https://github.com/risingwavelabs/risingwave/pull/16514) (Docker ba
+ 3. Add environment variables you want to use in the `slt` tests in `src/risedevtool/src/risedev_env.rs`.
+ 4. Write tests according to the style explained in the previous section.
  
-+// Maximum startup packet size excluding the length word, matching PostgreSQL.
-+const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
+-<!-- That's all?? -->
++### CDC primary-key ordering validation
 +
- /// Messages that can be sent from pg client to server. Implement `read`.
- #[derive(Debug)]
- pub enum FeMessage {
-@@ -151,7 +154,7 @@ pub struct FeCancelMessage {
- 
- impl FeCancelMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        if buf.remaining() < 8 {
-+        if buf.remaining() != 8 {
-             return Err(Error::new(
-                 ErrorKind::InvalidInput,
-                 format!(
-@@ -171,8 +174,9 @@ impl FeCancelMessage {
- 
- impl FeDescribeMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        let kind = buf.get_u8();
-+        let kind = buf.try_get_u8()?;
-         let name = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Describe(FeDescribeMessage { kind, name }))
-     }
-@@ -200,24 +204,38 @@ impl FeBindMessage {
-         let portal_name = read_null_terminated(&mut buf)?;
-         let statement_name = read_null_terminated(&mut buf)?;
- 
--        let len = buf.get_i16();
--        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-+        let len = read_count(&mut buf, 2)?;
-+        let param_format_codes = (0..len)
-+            .map(|_| buf.try_get_i16())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
- 
-         // Read Params
--        let len = buf.get_i16();
-+        let len = read_count(&mut buf, 4)?;
-         let params = (0..len)
-             .map(|_| {
--                let val_len = buf.get_i32();
-+                let val_len = buf.try_get_i32()?;
-                 if val_len == -1 {
--                    None
-+                    Ok(None)
-                 } else {
--                    Some(buf.copy_to_bytes(val_len as usize))
-+                    let val_len = usize::try_from(val_len).map_err(|_| {
-+                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
-+                    })?;
-+                    if val_len > buf.remaining() {
-+                        return Err(Error::new(
-+                            ErrorKind::InvalidInput,
-+                            "parameter length exceeds remaining payload",
-+                        ));
-+                    }
-+                    Ok(Some(buf.copy_to_bytes(val_len)))
-                 }
-             })
--            .collect();
-+            .collect::<Result<Vec<_>>>()?;
- 
--        let len = buf.get_i16();
--        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-+        let len = read_count(&mut buf, 2)?;
-+        let result_format_codes = (0..len)
-+            .map(|_| buf.try_get_i16())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Bind(FeBindMessage {
-             param_format_codes,
-@@ -232,7 +250,8 @@ impl FeBindMessage {
- impl FeExecuteMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let portal_name = read_null_terminated(&mut buf)?;
--        let max_rows = buf.get_i32();
-+        let max_rows = buf.try_get_i32()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Execute(FeExecuteMessage {
-             portal_name,
-@@ -245,9 +264,12 @@ impl FeParseMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let statement_name = read_null_terminated(&mut buf)?;
-         let sql_bytes = read_null_terminated(&mut buf)?;
--        let nparams = buf.get_i16();
-+        let nparams = read_count(&mut buf, 4)?;
- 
--        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
-+        let type_ids = (0..nparams)
-+            .map(|_| buf.try_get_i32())
-+            .collect::<std::result::Result<Vec<_>, _>>()?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Parse(FeParseMessage {
-             statement_name,
-@@ -260,6 +282,7 @@ impl FeParseMessage {
- impl FePasswordMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
-         let password = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
- 
-         Ok(FeMessage::Password(FePasswordMessage { password }))
-     }
-@@ -294,16 +317,17 @@ fn get_sql_from_bytes(sql_bytes: &[u8]) -> Result<&str> {
- 
- impl FeCloseMessage {
-     pub fn parse(mut buf: Bytes) -> Result<FeMessage> {
--        let kind = buf.get_u8();
-+        let kind = buf.try_get_u8()?;
-         let name = read_null_terminated(&mut buf)?;
-+        ensure_empty(&buf)?;
-         Ok(FeMessage::Close(FeCloseMessage { kind, name }))
-     }
- }
- 
- #[derive(Clone)]
- pub struct FeMessageHeader {
-     pub tag: u8,
--    pub payload_len: i32,
-+    pub payload_len: usize,
- }
- 
- impl FeMessage {
-@@ -312,7 +336,13 @@ impl FeMessage {
-         let tag = stream.read_u8().await?;
-         let len = stream.read_i32().await?;
- 
--        let payload_len = len - 4
-```
-
-**File**: `src/utils/pgwire/src/pg_protocol.rs` (modified, +195/-18)
-```diff
-@@ -17,7 +17,6 @@ use std::collections::HashMap;
- use std::io::ErrorKind;
- use std::panic::AssertUnwindSafe;
- use std::pin::Pin;
--use std::str::Utf8Error;
- use std::sync::{Arc, LazyLock, Weak};
- use std::time::{Duration, Instant};
- use std::{io, str};
-@@ -198,13 +197,18 @@ struct PortalData<P> {
- /// Truncate 0 from C string in Bytes and stringify it (returns slice, no allocations).
- ///
- /// PG protocol strings are always C strings.
--pub fn cstr_to_str(b: &Bytes) -> Result<&str, Utf8Error> {
-+pub fn cstr_to_str(b: &Bytes) -> PsqlResult<&str> {
-     let without_null = if b.last() == Some(&0) {
-         &b[..b.len() - 1]
-     } else {
-         &b[..]
-     };
--    std::str::from_utf8(without_null)
-+    std::str::from_utf8(without_null).map_err(|err| {
-+        PsqlError::protocol_error(format!(
-+            "invalid UTF-8 in protocol string: {}",
-+            err.as_report()
-+        ))
-+    })
- }
- 
- fn get_redacted_and_truncated_sql(
-@@ -681,7 +685,7 @@ where
-             PgProtocolState::Authentication | PgProtocolState::Regular => {
-                 self.stream.read_header().await?;
-                 let guard = if let Some(ref header) = self.stream.read_header {
--                    let payload_len = std::cmp::max(header.payload_len, 0) as u64;
-+                    let payload_len = header.payload_len as u64;
-                     let (reason, guard) = self.message_memory_manager.add(payload_len);
-                     if let Some(reason) = reason {
-                         // Release the memory ASAP.
-@@ -716,6 +720,9 @@ where
-     }
- 
-     async fn process_ssl_msg(&mut self) -> PsqlResult<()> {
-+        if self.stream.is_ssl_connection().await {
-+            return Err(PsqlError::protocol_error("SSL is already established"));
-+        }
-         if let Some(context) = self.tls_context.as_ref() {
-             // If got and ssl context, say yes for ssl connection.
-             // Construct ssl stream and replace with current one.
-@@ -1002,9 +1009,9 @@ where
-     }
- 
-     async fn process_parse_msg(&mut self, mut msg: FeParseMessage) -> PsqlResult<()> {
--        let sql = Arc::from(cstr_to_str(&msg.sql_bytes).unwrap());
-+        let sql = Arc::from(cstr_to_str(&msg.sql_bytes)?);
-         let session = self.session.clone().unwrap();
--        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
-+        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
-         let type_ids = std::mem::take(&mut msg.type_ids);
-         // The inner_process_parse_msg can be slow. Release potential large FeParseMessage early.
-         drop(msg);
-@@ -1083,8 +1090,8 @@ where
-     }
- 
-     fn process_bind_msg(&mut self, msg: FeBindMessage) -> PsqlResult<()> {
--        let statement_name = cstr_to_str(&msg.statement_name).unwrap().to_owned();
--        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
-+        let statement_name = cstr_to_str(&msg.statement_name)?.to_owned();
-+        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
-         let session = self.session.clone().unwrap();
- 
-         if self.portal_store.contains_key(&portal_name) {
-@@ -1138,7 +1145,7 @@ where
-     }
- 
-     async fn process_execute_msg(&mut self, msg: FeExecuteMessage) -> PsqlResult<()> {
--        let portal_name = cstr_to_str(&msg.portal_name).unwrap().to_owned();
-+        let portal_name = cstr_to_str(&msg.portal_name)?.to_owned();
-         let row_max = msg.max_rows as usize;
-         drop(msg);
-         let session = self.session.clone().unwrap();
-@@ -1180,12 +1187,14 @@ where
-     }
- 
-     fn process_describe_msg(&mut self, msg: FeDescribeMessage) -> PsqlResult<()> {
--        let name = cstr_to_str(&msg.name).unwrap().to_owned();
-+        let name = cstr_to_str(&msg.name)?.to_owned();
-         let session = self.session.clone().unwrap();
-         //  b'S' => Statement
-         //  b'P' => Portal
- 
--        assert!(msg.kind == b'S' || msg.kind == b'P');
-+        if !matches!(msg.kind, b'S' | b'P') {
-+            return Err(PsqlError::protocol_error("invalid Describe message kind"));
-+        }
-         if msg.kind == b'S' {
-             let prepare_statement = self.get_statement(&name)?;
- 
-@@ -1227,8 +1236,10 @@ where
-     }
- 
-     fn process_close_msg(&mut self, msg: FeCloseMessage) -> PsqlResult<()> {
--        let name = cstr_to_str(&msg.name).unwrap().to_owned();
--        assert!(msg.kind == b'S' || msg.kind == b'P');
-+        let name = cstr_to_str(&msg.name)?.to_owned();
-+        if !matches!(msg.kind, b'S' | b'P') {
-+            return Err(PsqlError::protocol_error("invalid Close message kind"));
-+        }
-         if msg.kind == b'S' {
-             if name.is_empty() {
-                 self.unnamed_prepare_statement = None;
-@@ -1504,11 +1515,14 @@ where
-     async fn upgrade_to_ssl(&mut self, ssl_ctx: &SslContextRef) -> PsqlResult<()> {
-         let mut stream = self.stream.lock().await;
- 
-+        if matches!(&*stream, PgStreamInner::Ssl(_)) {
-+            return Err(PsqlErr
-```
-
-**File**: `src/utils/pgwire/src/pg_server.rs` (modified, +87/-5)
-```diff
-@@ -438,33 +438,36 @@ pub async fn handle_connection<S, SM>(
-         .await;
- }
- #[cfg(test)]
--mod tests {
-+pub(crate) mod tests {
-     use std::sync::{Arc, Mutex};
-     use std::time::{Duration, Instant};
- 
--    use bytes::Bytes;
-+    use bytes::{BufMut, Bytes, BytesMut};
-     use futures::StreamExt;
-     use futures::stream::BoxStream;
-     use risingwave_common::id::DatabaseId;
-     use risingwave_common::types::DataType;
-     use risingwave_common::util::tokio_util::sync::CancellationToken;
-     use risingwave_sqlparser::ast::Statement;
-+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
-+    use tokio::net::{TcpListener, TcpStream};
-     use tokio_postgres::NoTls;
- 
-     use crate::error::PsqlResult;
-     use crate::memory_manager::MessageMemoryManager;
-+    use crate::net::Address;
-     use crate::pg_field_descriptor::PgFieldDescriptor;
-     use crate::pg_message::TransactionStatus;
-     use crate::pg_protocol::ConnectionContext;
-     use crate::pg_response::{PgResponse, RowSetResult, StatementType};
-     use crate::pg_server::{
-         BoxedError, ExecContext, ExecContextGuard, Session, SessionId, SessionManager,
--        UserAuthenticator, pg_serve,
-+        UserAuthenticator, handle_connection, pg_serve,
-     };
-     use crate::types;
-     use crate::types::Row;
- 
--    struct MockSessionManager {
-+    pub(crate) struct MockSessionManager {
-         authenticator: UserAuthenticator,
-         session_id: SessionId,
-         cancelled: Arc<Mutex<Vec<SessionId>>>,
-@@ -480,7 +483,7 @@ mod tests {
-         }
-     }
- 
--    struct MockSession {
-+    pub(crate) struct MockSession {
-         authenticator: UserAuthenticator,
-         id: SessionId,
-     }
-@@ -770,6 +773,85 @@ mod tests {
-         do_test_query("127.0.0.1:10000", "host=localhost port=10000").await;
-     }
- 
-+    #[tokio::test]
-+    async fn test_malformed_startup_requests_keep_server_accepting_connections() {
-+        tokio::time::timeout(Duration::from_secs(10), async {
-+            let mut packets = Vec::new();
-+            for len in [8, 12, 17] {
-+                let mut packet = BytesMut::new();
-+                packet.put_i32(len);
-+                packet.put_i32(80877102);
-+                packet.resize(len as usize, 0);
-+                packets.push(packet.freeze());
-+            }
-+            for len in [i32::MIN, -1, 0, 7, i32::MAX] {
-+                packets.push(Bytes::copy_from_slice(&len.to_be_bytes()));
-+            }
-+            for code in [80877103, 80877104, 0] {
-+                let mut packet = BytesMut::new();
-+                packet.put_i32(9);
-+                packet.put_i32(code);
-+                packet.put_u8(0);
-+                packets.push(packet.freeze());
-+            }
-+            let connections = packets.len() + 1;
-+            let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-+            let addr = listener.local_addr().unwrap();
-+            let server = tokio::spawn(async move {
-+                let session_mgr = Arc::new(MockSessionManager::default());
-+                // Handle malformed requests followed by a normal query connection.
-+                for _ in 0..connections {
-+                    let (stream, peer_addr) = listener.accept().await.unwrap();
-+                    handle_connection(
-+                        stream,
-+                        session_mgr.clone(),
-+                        Arc::new(Address::Tcp(peer_addr)),
-+                        ConnectionContext {
-+                            tls_config: None,
-+                            sql_option_redaction: None,
-+                            message_memory_manager: MessageMemoryManager::new(
-+                                u64::MAX,
-+                                u64::MAX,
-+                                u64::MAX,
-+                            )
-+                            .into(),
-+                            stream_flush_threshold_bytes: 64 * 1024,
-+                        },
-+                    )
-+                    .await;
-+                }
-+            });
++CDC snapshot/stream merging compares primary keys in RisingWave, so upstream snapshot
++ordering must agree with RisingWave ordering. PostgreSQL, MySQL, and SQL Server readers
++reject known incompatible key types or text collations. Unknown types are not rejected
++solely because ordering equivalence has not been established; existing schema and type
++decoding restrictions still apply.
 +
-+            for packet in packets {
-+                let mut stream = TcpStream::connect(addr).await.unwrap();
-+                stream.write_all(&packet).await.unwrap();
-+                stream.flush().await.unwrap();
-+                // The complete malformed frame must be rejected while the client stays open.
-+                match stream.read(&mut [0]).await {
-+                    Ok(0) => {}
-+                    // Rejecting a header before reading its body can reset the connection.
-+                    Err(err) if err.kind() == std::io::ErrorKind::ConnectionReset => {}
-+                    result => panic!("expected connection closure, got {result:?}"),
-+                }
-+            }
++SQL Server alias types are checked using their underlying system type and the column's
++collation. Column names are resolved by SQL Server's catalog collation, so identifier
++case/accent handling agrees with the snapshot query. PostgreSQL matching B-tree indexes
++must provide `ASC NULLS LAST` for every leading primary-key column, either by a forward
++scan of `ASC NULLS LAST` keys or a backward scan of `DESC NULLS FIRST` keys.
 +
-+            let (client, connection) = tokio_postgres::connect(
-+                &format!("host=127.0.0.1 port={} user=mock", addr.port()),
-+                NoTls,
-+            )
-+            .await
-+            .unwrap();
-+            let connection = tokio::spa
++For PostgreSQL TEXT/VARCHAR keys, collation identity must match between the query and
++the index, even when different collations have identical sorting behavior. Native libc
++C/POSIX columns keep their collation, so an ordinary primary-key index in a default-C
++database is sufficient. Columns with other locale rules still require explicit C
++ordering and a matching index. Selection is per column, including composite keys;
++existing explicit-C secondary indexes remain usable. The database provider is checked
++before treating its default locale as bytewise (an ICU database's libc locale is not
++its actual ordering).
++
++A CDC table can opt out with `WITH (bypass_pk_order_validation = 'true')` (default:
++`false`). This bypasses primary-key ordering checks, including PostgreSQL's encoding
++and matching-index checks, and logs a warning. PostgreSQL TEXT/VARCHAR snapshot
++expressions still use bytewise ordering: native libc C/POSIX column collations (including
++a database default with those semantics), or explicit `COLLATE pg_catalog."C"` otherwise.
++Connection, schema, and value decoding errors remain errors. The option applies to both serial snapshot readers and
++parallel snapshot split generation/readers.
++
++Bypassing validation does not make incompatible orders equivalent: snapshot/CDC merging
++can produce incorrect results if the upstream key order differs. It also does not make
++previously persisted snapshot positions compatible with a changed ordering contract.
 ```
 
----
-
-### Incident Patch 2: `55b97ed5` (2026-12-01)
-**Commit Message**: feat(meta): remove manual subscription requirement for cross-database MVs (#27195)
-
-**File**: `e2e_test/backfill/cross_db/cross_db_mv.slt` (modified, +0/-24)
+**File**: `e2e_test/source_inline/cdc/sql_server/sql_server_cdc.slt.serial` (modified, +5/-1)
 ```diff
-@@ -28,18 +28,6 @@ select distinct on (k) k, v
- from t_order
- order by k, ts desc, id desc;
- 
--statement ok
--set database to d2;
--
--statement ok
--set database to d1;
--
--statement ok
--create subscription sub from t1 with(retention = '1D');
--
--statement ok
--create subscription sub_order from mv_order_src with(retention = '1D');
--
+@@ -244,12 +244,16 @@ sleep 5s
  statement ok
- insert into t_order values (2, 1, 20, '2026-01-02 00:00:00');
+ DROP table shared_sqlserver_all_data_types;
  
-@@ -104,9 +92,6 @@ set database to d1;
++# SQL Server uniqueidentifier ordering differs from RisingWave's string ordering.
++# This static UUID fixture tests decoding and snapshot ingestion without concurrent writes;
++# explicitly bypass ordering validation to retain this compatibility coverage.
  statement ok
- create table t_rate_limit(v1 int);
+ CREATE TABLE test_pk_uuid (
+     "id" CHARACTER VARYING,
+     "NAME" CHARACTER VARYING,
+     PRIMARY KEY ("id")
+-) from mssql_source table 'mydb.dbo.test_pk_uuid';
++) with (bypass_pk_order_validation = 'true')
++from mssql_source table 'mydb.dbo.test_pk_uuid';
  
--statement ok
--create subscription sub_rate_limit from t_rate_limit with(retention = '1D');
--
+ 
  statement ok
- set database to d2;
- 
-@@ -164,15 +149,6 @@ drop materialized view mv_order_dst;
- statement ok
- set database to d1;
- 
--statement ok
--drop subscription sub_order;
--
--statement ok
--drop subscription sub_rate_limit;
--
--statement ok
--drop subscription sub;
--
- statement ok
- drop materialized view mv_order_src;
- 
 ```
 
-**File**: `e2e_test/streaming/cross_db_mv.slt` (modified, +7/-26)
+**File**: `e2e_test/source_legacy/cdc/cdc.share_stream.slt` (modified, +61/-0)
 ```diff
-@@ -19,21 +19,8 @@ insert into t1 select * from generate_series(1, 10000);
- statement ok
- set database to d2;
- 
--# requires log store to support cross-db mv
--statement error
--create materialized view mv1 as select * from d1.public.t1;
--
--statement ok
--set database to d1;
--
--statement ok
--create subscription sub from t1 with(retention = '1D');
--
- statement ok
--create subscription sub2 from t1 with(retention = '1D');
--
--statement ok
--set database to d2;
-+create schema s2;
- 
- query ok
- select count(*) from d1.public.t1;
-@@ -49,16 +36,17 @@ select count(*) from mv1;
- 10000
+@@ -389,6 +389,20 @@ psql -c "
+ CREATE SCHEMA parallelized_cdc;
+ CREATE TABLE parallelized_cdc.parallelized_cdc_backfill_test (id INT PRIMARY KEY, name VARCHAR);
+ insert into parallelized_cdc.parallelized_cdc_backfill_test values (1,11),(2,22),(3,33),(4,44),(5,55),(6,66),(7,77),(8,88),(9,99),(10,1010),(11,1111),(15,1515);
++CREATE TABLE parallelized_cdc.text_pk_binary_ordering_test (
++    id TEXT COLLATE \"en-x-icu\",
++    seq INT,
++    payload TEXT,
++    PRIMARY KEY (id, seq)
++);
++CREATE INDEX ON parallelized_cdc.text_pk_binary_ordering_test
++    (id COLLATE \"C\", seq);
++INSERT INTO parallelized_cdc.text_pk_binary_ordering_test VALUES
++    ('B', 1, 'uppercase'),
++    ('a', 2, 'lowercase'),
++    ('z', 3, 'ascii'),
++    ('é', 4, 'precomposed'),
++    ('中', 5, 'cjk');
+ "
  
  statement ok
--create table t2(v2 int);
-+create table s2.t2(v2 int);
- 
- statement ok
--insert into t2 select * from generate_series(1, 100);
-+insert into s2.t2 select * from generate_series(1, 100);
- 
- statement ok
--create materialized view mv2 as select t2.v2 from d1.public.t1 join t2 on t1.v1 = t2.v2;
-+create materialized view s2.mv2 as
-+select t2.v2 from d1.public.t1 join s2.t2 on t1.v1 = t2.v2;
- 
- query ok
--select count(*) from mv2;
-+select count(*) from s2.mv2;
+@@ -442,6 +456,53 @@ SELECT COUNT(*) FROM pg_parallelized_cdc_backfill_test_table_2
  ----
- 100
+ 23
  
-@@ -69,21 +57,14 @@ set database to d1;
- statement error
- drop table t1 cascade;
- 
--statement ok
--drop subscription sub2;
--
--# requires at least one active subscription to maintain log store.
--statement error
--drop subscription sub;
--
- statement ok
- set database to d2;
- 
- statement ok
- drop materialized view mv1;
- 
- statement ok
--drop materialized view mv2;
-+drop schema s2 cascade;
- 
- statement ok
- set database to d1;
-```
-
-**File**: `proto/catalog.proto` (modified, +5/-1)
-```diff
-@@ -248,7 +248,7 @@ message Subscription {
-   uint32 id = 1;
-   string name = 2;
-   string definition = 3;
--  uint64 retention_seconds = 6;
-+  optional uint64 retention_seconds = 6;
-   uint32 database_id = 8;
-   uint32 schema_id = 9;
-   uint32 dependent_table_id = 10;
-@@ -259,6 +259,10 @@ message Subscription {
-   optional string created_at_cluster_version = 16;
- 
-   SubscriptionState subscription_state = 19;
++# A locale-aware PostgreSQL PK order differs from RisingWave's UTF-8 byte order.
++# Serial pagination and parallel split generation/scans must nevertheless use the
++# explicit C/binary contract.
++statement ok
++CREATE TABLE pg_text_pk_binary_ordering_serial (
++    id TEXT,
++    seq INT,
++    payload TEXT,
++    PRIMARY KEY (id, seq)
++)
++WITH (
++    snapshot.batch_size='2'
++)
++FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
 +
-+  // Set only for the internal subscription that keeps an upstream cross-database
-+  // materialized view's change log alive for a downstream streaming job.
-+  optional uint32 cross_db_downstream_job_id = 20;
- }
- 
- message ConnectionParams {
-```
-
-**File**: `src/frontend/src/catalog/subscription_catalog.rs` (modified, +7/-14)
-```diff
-@@ -14,15 +14,12 @@
- 
- use risingwave_common::catalog::{TableId, UserId};
- pub use risingwave_common::id::SubscriptionId;
--use risingwave_common::id::{DatabaseId, SchemaId};
-+use risingwave_common::id::{DatabaseId, JobId, SchemaId};
- use risingwave_common::util::epoch::Epoch;
- use risingwave_pb::catalog::PbSubscription;
- use risingwave_pb::catalog::subscription::PbSubscriptionState;
- 
- use super::OwnedByUserCatalog;
--use crate::WithOptions;
--use crate::error::{ErrorCode, Result};
--use crate::handler::util::convert_interval_to_u64_seconds;
- 
- #[derive(Clone, Debug, PartialEq, Eq, Hash)]
- #[cfg_attr(test, derive(Default))]
-@@ -37,7 +34,10 @@ pub struct SubscriptionCatalog {
-     pub definition: String,
- 
-     /// The retention seconds of the subscription.
--    pub retention_seconds: u64,
-+    pub retention_seconds: Option<u64>,
++statement ok
++CREATE TABLE pg_text_pk_binary_ordering_parallel (
++    id TEXT,
++    seq INT,
++    payload TEXT,
++    PRIMARY KEY (id, seq)
++)
++WITH (
++    backfill.num_rows_per_split='2',
++    backfill.parallelism='3',
++    backfill.as_even_splits='false'
++)
++FROM pg_source TABLE 'parallelized_cdc.text_pk_binary_ordering_test';
 +
-+    /// The downstream job owning an internal cross-database subscription.
-+    pub cross_db_downstream_job_id: Option<JobId>,
- 
-     /// The database id
-     pub database_id: DatabaseId,
-@@ -68,15 +68,6 @@ pub enum SubscriptionState {
- }
- 
- impl SubscriptionCatalog {
--    pub fn set_retention_seconds(&mut self, properties: &WithOptions) -> Result<()> {
--        let retention_seconds_str = properties.get("retention").ok_or_else(|| {
--            ErrorCode::InternalError("Subscription retention time not set.".to_owned())
--        })?;
--        let retention_seconds = convert_interval_to_u64_seconds(retention_seconds_str)?;
--        self.retention_seconds = retention_seconds;
--        Ok(())
--    }
--
-     pub fn create_sql(&self) -> String {
-         self.definition.clone()
-     }
-@@ -99,6 +90,7 @@ impl SubscriptionCatalog {
-                 SubscriptionState::Init => PbSubscriptionState::Init.into(),
-                 SubscriptionState::Created => PbSubscriptionState::Created.into(),
-             },
-+            cross_db_downstream_job_id: self.cross_db_downstream_job_id,
-         }
-     }
- }
-@@ -110,6 +102,7 @@ impl From<&PbSubscription> for SubscriptionCatalog {
-             name: prost.name.clone(),
-             definition: prost.definition.clone(),
-             retention_seconds: prost.retention_seconds,
-+            cross_db_downstream_job_id: prost.cross_db_downstream_job_id,
-             database_id: prost.database_id,
-             schema_id: prost.schema_id,
-             dependent_table_id: prost.dependent_table_id,
++query TIT retry 15 backoff 1s
++SELECT id, seq, payload FROM pg_text_pk_binary_ordering_serial ORDER BY id, seq;
++----
++B 1 uppercase
++a 2 lowercase
++z 3 ascii
++é 4 precomposed
++中 5 cjk
++
++query TIT retry 15 backoff 1s
++SELECT id, seq, payload FROM pg_text_pk_binary_ordering_parallel ORDER BY id, seq;
++----
++B 1 uppercase
++a 2 lowercase
++z 3 ascii
++é 4 precomposed
++中 5 cjk
++
+ # test postgres backfill data types
+ statement ok
+ CREATE TABLE IF NOT EXISTS postgres_all_types(
 ```
 
-**File**: `src/frontend/src/catalog/system_catalog/rw_catalog/rw_subscriptions.rs` (modified, +3/-2)
+**File**: `src/common/src/util/sort_util.rs` (modified, +30/-1)
 ```diff
-@@ -28,7 +28,7 @@ struct RwSubscription {
-     schema_name: String,
-     owner: UserId,
-     definition: String,
--    retention_seconds: i64,
-+    retention_seconds: Option<i64>,
-     acl: Vec<String>,
-     initialized_at: Option<Timestamptz>,
-     created_at: Option<Timestamptz>,
-@@ -51,14 +51,15 @@ fn read_rw_subscriptions_info(reader: &SysCatalogReaderImpl) -> Result<Vec<RwSub
-         .flat_map(|schema| {
-             schema
-                 .iter_subscription_with_acl(current_user)
-+                .filter(|subscription| subscription.cross_db_downstream_job_id.is_none())
-                 .map(|subscription| RwSubscription {
-                     id: subscription.id,
-                     name: subscription.name.clone(),
-                     schema_id: schema.id(),
-                     schema_name: schema.name(),
-                     owner: subscription.owner,
-                     definition: subscription.definition.clone(),
--                    retention_seconds: subscription.retention_seconds as i64,
-+                    retention_seconds: subscription.retention_seconds.map(|v| v as i64),
-                     acl: get_acl_items(subscription.id, false, &users, username_map),
-                     initialized_at: subscription
-                         .initialized_at_epoch
-```
-
-**File**: `src/frontend/src/handler/create_subscription.rs` (modified, +9/-6)
-```diff
-@@ -22,8 +22,8 @@ use super::{HandlerArgs, RwPgResponse};
- use crate::catalog::subscription_catalog::{
-     SubscriptionCatalog, SubscriptionId, SubscriptionState,
- };
--use crate::error::Result;
--use crate::handler::util::reject_internal_table_dependency;
-+use crate::error::{ErrorCode, Result};
-+use crate::handler::util::{convert_interval_to_u64_seconds, reject_internal_table_dependency};
- use crate::scheduler::streaming_manager::CreatingStreamingJobInfo;
- use crate::session::SessionImpl;
- use crate::{Binder, OptimizerContext, OptimizerContextRef};
-@@ -50,12 +50,17 @@ pub fn create_subscription_catalog(
-     )?;
-     reject_internal_table_dependency(dependent_table.as_ref(), "CREATE SUBSCRIPTION")?;
-     let dependent_table_id = dependent_table.id;
-+    let retention = context.with_options().get("retention").ok_or_else(|| {
-+        ErrorCode::InternalError("Subscription retention time not set.".to_owned())
-+    })?;
-+    let retention_seconds = convert_interval_to_u64_seconds(retention)?;
- 
--    let mut subscription_catalog = SubscriptionCatalog {
-+    let subscription_catalog = SubscriptionCatalog {
-         id: SubscriptionId::placeholder(),
-         name: subscription_name,
-         definition,
--        retention_seconds: 0,
-+        retention_seconds: Some(retention_seconds),
-+        cross_db_downstream_job_id: None,
-         database_id: subscription_database_id,
-         schema_id: subscription_schema_id,
-         dependent_table_id,
-@@ -67,8 +72,6 @@ pub fn create_subscription_catalog(
-         subscription_state: SubscriptionState::Init,
-     };
- 
--    subscription_catalog.set_retention_seconds(context.with_options())?;
--
-     Ok(subscription_catalog)
- }
- 
-```
-
-**File**: `src/frontend/src/handler/declare_cursor.rs` (modified, +25/-4)
-```diff
-@@ -66,30 +66,51 @@ pub async fn handle_declare_subscription_cursor(
-             Binder::resolve_schema_qualified_name(db_name, &sub_name)?;
-         session.get_subscription_by_name(sub_schema_name, &sub_name)?
-     };
-+    let retention_seconds = match (
-+        subscription.cross_db_downstream_job_id,
-+        subscription.retention_seconds,
-+    ) {
-+        (Some(_), _) => {
-+            return Err(ErrorCode::InvalidInputSyntax(
-+                "internal cross-database subscriptions cannot be used by cursors".to_owned(),
-+            )
-+            .into());
+@@ -625,7 +625,36 @@ mod tests {
+     use super::*;
+     use crate::array::{ListValue, StructValue};
+     use crate::row::OwnedRow;
+-    use crate::types::{DataType, Datum, ScalarImpl, StructType};
++    use crate::types::{DataType, Datum, ScalarImpl, ScalarRefImpl, StructType};
++
++    #[test]
++    fn test_varchar_comparison_is_utf8_binary() {
++        let values = ["", "A", "a", "aa", "z", "é", "中", "😀"];
++        for pair in values.windows(2) {
++            let lhs = Some(ScalarRefImpl::Utf8(pair[0]));
++            let rhs = Some(ScalarRefImpl::Utf8(pair[1]));
++            assert_eq!(
++                cmp_datum(lhs, rhs, OrderType::ascending()),
++                pair[0].as_bytes().cmp(pair[1].as_bytes())
++            );
++            assert_eq!(
++                cmp_datum(lhs, rhs, OrderType::descending()),
++                pair[0].as_bytes().cmp(pair[1].as_bytes()).reverse()
++            );
 +        }
-+        (None, Some(retention_seconds)) => retention_seconds,
-+        (None, None) => {
-+            return Err(ErrorCode::InternalError(
-+                "user subscription has no retention time".to_owned(),
-+            )
-+            .into());
-+        }
-+    };
-     // Start the first query of cursor, which includes querying the table and querying the subscription's logstore
-     let start_rw_timestamp = match rw_timestamp {
-         risingwave_sqlparser::ast::Since::TimestampMsNum(start_rw_timestamp) => {
--            check_cursor_unix_millis(start_rw_timestamp, subscription.retention_seconds)?;
-+            check_cursor_unix_millis(start_rw_timestamp, retention_seconds)?;
-             Some(convert_unix_millis_to_logstore_u64(start_rw_timestamp))
-         }
-         risingwave_sqlparser::ast::Since::ProcessTime => Some(Epoch::now().0),
-         risingwave_sqlparser::ast::Since::Begin => {
--            let min_unix_millis =
--                Epoch::now().as_unix_millis() - subscription.retention_seconds * 1000;
-+            let min_unix_millis = Epoch::now().as_unix_millis() - retention_seconds * 1000;
-             let subscription_build_millis = subscription.created_at_epoch.unwrap().as_unix_millis();
-             let min_unix_millis = std::cmp::max(min_unix_millis, subscription_build_millis);
-             Some(convert_unix_millis_to_logstore_u64(min_unix_millis))
-         }
-         risingwave_sqlparser::ast::Since::Full => None,
-     };
-+    let subscription_schema_id = subscription.schema_id;
-+    let subscription_name = subscription.name.clone();
-     // Create cursor based on the response
-     if let Err(e) = session
-         .get_cursor_manager()
-         .add_subscription_cursor(
-             cursor_name.real_value(),
-             start_rw_timestamp,
-             subscription.dependent_table_id,
--            subscription,
-+            retention_seconds,
-+            subscription_schema_id,
-+            subscription_name,
-             &handler_args,
-         )
-         .await
++
++        // Canonically equivalent Unicode strings remain distinct under the C/binary contract.
++        let decomposed = "e\u{301}";
++        let precomposed = "é";
++        assert_eq!(
++            cmp_datum(
++                Some(ScalarRefImpl::Utf8(decomposed)),
++                Some(ScalarRefImpl::Utf8(precomposed)),
++                OrderType::ascending(),
++            ),
++            decomposed.as_bytes().cmp(precomposed.as_bytes())
++        );
++    }
+ 
+     #[test]
+     fn test_order_type() {
 ```
 
-**File**: `src/frontend/src/handler/show.rs` (modified, +2/-2)
+**File**: `src/connector/Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -442,7 +442,7 @@ struct ShowCreateObjectRow {
- #[fields(style = "Title Case")]
- struct ShowSubscriptionRow {
-     name: ObjectNameField,
--    retention_seconds: i64,
-+    retention_seconds: Option<i64>,
+@@ -231,6 +231,7 @@ lance = { workspace = true }
+ lance-table = { workspace = true }
+ lancedb = { workspace = true }
+ mysql_async = { workspace = true, features = ["binlog"] }
++mysql_common = { version = "0.37", default-features = false }
+ paste = "1"
+ pretty_assertions = "1"
+ proc-macro2 = "1.0"
+```
+
+**File**: `src/connector/src/source/cdc/external/mod.rs` (modified, +34/-0)
+```diff
+@@ -310,6 +310,11 @@ pub enum ExternalTableReaderImpl {
+ pub struct ExternalTableConfig {
+     pub connector: String,
+ 
++    /// Skip CDC primary-key ordering validation, accepting possible snapshot/CDC inconsistencies.
++    /// This does not change snapshot ordering expressions or relax type decoding.
++    #[serde(default, deserialize_with = "crate::deserialize_bool_from_string")]
++    pub bypass_pk_order_validation: bool,
++
+     #[serde(rename = "hostname")]
+     pub host: String,
+     pub port: String,
+@@ -360,6 +365,10 @@ impl ExternalTableConfig {
+             LocalSecretManager::global().fill_secrets(connect_properties, secret_refs)?;
+         let json_value = serde_json::to_value(options_with_secret)?;
+         let config = serde_json::from_value::<ExternalTableConfig>(json_value)?;
++        if config.bypass_pk_order_validation {
++            tracing::warn!(connector = %config.connector, table = %config.table,
++                "CDC primary-key ordering validation is bypassed; snapshot/CDC ordering may be inconsistent");
++        }
+         Ok(config)
+     }
+ 
+@@ -655,4 +664,29 @@ mod tests {
+         assert_eq!(serde_json::to_string(&offset).unwrap(), json);
+         assert_eq!(serde_json::from_str::<CdcOffset>(json).unwrap(), offset);
+     }
++
++    #[test]
++    fn test_bypass_pk_order_validation_config() {
++        // Connection properties arrive from persisted CDC table descriptors as strings.
++        let mut properties = serde_json::json!({
++            "connector": "postgres-cdc", "hostname": "localhost", "port": "5432",
++            "username": "user", "password": "", "database.name": "db", "table.name": "t"
++        });
++        assert!(
++            !serde_json::from_value::<ExternalTableConfig>(properties.clone())
++                .unwrap()
++                .bypass_pk_order_validation
++        );
++        for (value, expected) in [("true", true), ("false", false), ("TRUE", true)] {
++            properties["bypass_pk_order_validation"] = value.into();
++            assert_eq!(
++                serde_json::from_value::<ExternalTableConfig>(properties.clone())
++                    .unwrap()
++                    .bypass_pk_order_validation,
++                expected
++            );
++        }
++        properties["bypass_pk_order_validation"] = "typo".into();
++        assert!(serde_json::from_value::<ExternalTableConfig>(properties).is_err());
++    }
+ }
+```
+
+**File**: `src/connector/src/source/cdc/external/mysql.rs` (modified, +301/-23)
+```diff
+@@ -498,17 +498,17 @@ fn mysql_type_is_unsigned_bigint(col_type: &ColumnType) -> bool {
  }
  
- #[derive(Fields)]
-@@ -619,7 +619,7 @@ pub async fn handle_show_object(
-                     .iter_subscription_with_acl(&current_user)
-                     .map(|t| ShowSubscriptionRow {
-                         name: with_schema_name(&schema.name, &t.name),
--                        retention_seconds: t.retention_seconds as i64,
-+                        retention_seconds: t.retention_seconds.map(|v| v as i64),
-                     })
-                     .collect()
-             });
+ fn pk_column_comparisons_from_infos(
+-    pk_infos: &[(String, ColumnType)],
++    pk_infos: &[MySqlPkInfo],
+     pk_names: &[String],
+ ) -> ConnectorResult<Vec<CdcKeyComparison>> {
+     pk_names
+         .iter()
+         .map(|pk_name| {
+             pk_infos
+                 .iter()
+-                .find(|(name, _)| name.eq_ignore_ascii_case(pk_name))
+-                .map(|(_, col_type)| {
+-                    if mysql_type_is_unsigned_bigint(col_type) {
++                .find(|info| info.column_name.eq_ignore_ascii_case(pk_name))
++                .map(|info| {
++                    if mysql_type_is_unsigned_bigint(&info.column_type) {
+                         CdcKeyComparison::UnsignedInt64
+                     } else {
+                         CdcKeyComparison::Native
+@@ -624,11 +624,24 @@ pub struct MysqlExternalTableReader {
+     pk_indices: Vec<usize>,
+     field_names: String,
+     pool: mysql_async::Pool,
+-    upstream_mysql_pk_infos: Vec<(String, ColumnType)>, // (column_name, column_type)
++    upstream_mysql_pk_infos: Vec<MySqlPkInfo>,
+     mysql_version: (u8, u8),
+     is_mariadb: bool,
+ }
+ 
++#[derive(Debug)]
++struct MySqlPkInfo {
++    column_name: String,
++    column_type: ColumnType,
++    text_ordering: Option<MySqlTextOrdering>,
++}
++
++#[derive(Debug)]
++struct MySqlTextOrdering {
++    character_set_name: String,
++    collation_name: String,
++}
++
+ impl ExternalTableReader for MysqlExternalTableReader {
+     async fn current_cdc_offset(&self) -> ConnectorResult<CdcOffset> {
+         let mut conn = self.pool.get_conn().await?;
+@@ -741,6 +754,9 @@ impl MysqlExternalTableReader {
+         Self::validate_upstream_pk_columns(&upstream_mysql_pk_infos, &rw_schema, &pk_indices)?;
+         // Get MySQL version
+         let (major_version, minor_version, is_mariadb) = Self::get_mysql_version(&pool).await?;
++        if !config.bypass_pk_order_validation {
++            Self::validate_pk_ordering(&upstream_mysql_pk_infos, is_mariadb)?;
++        }
+         let mysql_version = (major_version, minor_version);
+         tracing::info!(
+             "MySQL version detected: {}.{} (is_mariadb={})",
+@@ -782,11 +798,11 @@ impl MysqlExternalTableReader {
+         pool: &mysql_async::Pool,
+         database: &str,
+         table: &str,
+-    ) -> ConnectorResult<Vec<(String, ColumnType)>> {
++    ) -> ConnectorResult<Vec<MySqlPkInfo>> {
+         let mut conn = pool.get_conn().await?;
+ 
+         // Query primary key columns and their data types.
+-        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE
++        let sql = "SELECT s.COLUMN_NAME, c.COLUMN_TYPE, c.CHARACTER_SET_NAME, c.COLLATION_NAME
+             FROM INFORMATION_SCHEMA.STATISTICS AS s
+             JOIN INFORMATION_SCHEMA.COLUMNS AS c
+               ON c.TABLE_SCHEMA = s.TABLE_SCHEMA
+@@ -799,22 +815,18 @@ impl MysqlExternalTableReader {
+ 
+         let rs: Vec<mysql_async::Row> = conn.exec(sql, (database, table)).await?;
+ 
+-        let mut column_infos = Vec::new();
+-        for row in &rs {
+-            let column_name: String = row.get(0).unwrap();
+-            let column_type: String = row.get(1).unwrap();
+-            let column_type =
+-                type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
+-            column_infos.push((column_name, column_type));
+-        }
++        let column_infos = rs
++            .into_iter()
++            .map(Self::decode_pk_info)
++            .collect::<ConnectorResult<Vec<_>>>()?;
+ 
+         drop(conn);
+ 
+         Ok(column_infos)
+     }
+ 
+     fn validate_upstream_pk_columns(
+-        upstream_pk_infos: &[(String, ColumnType)],
++        upstream_pk_infos: &[MySqlPkInfo],
+         rw_schema: &Schema,
+         pk_indices: &[usize],
+     ) -> ConnectorResult<()> {
+@@ -824,7 +836,7 @@ impl MysqlExternalTableReader {
+             .collect_vec();
+         let upstream_pk_names = upstream_pk_infos
+             .iter()
+-            .map(|(name, _)| name.as_str())
++            .map(|info| info.column_name.as_str())
+             .collect_vec();
+ 
+         if upstream_pk_names.is_empty() {
+@@ -852,6 +864,119 @@ impl MysqlExternalTableReader {
+         Ok(())
+     }
+ 
++    fn decode_pk_info(row: mysql_async::Row) -> ConnectorResult<MySqlPkInfo> {
++        // The catalog returns SQL NULL for charset/collation on non-character keys.
++        // Row::get::<String> panics on SQL NULL; its outer Option only means a missing cell.
++        let (column_name, column_type, character_set_name, collation_name): (
++            String,
++            String,
++            Option<String>,
++            Option<String>,
++        ) = mysql_async::from_row_opt(row)
++            .context("failed to decode MySQL primary-key catalog metadata")?;
++        let column_type =
++            type_name_to_mysql_type(&column_type).unwrap_or(ColumnType::Unknown(column_type));
++        let text_ordering = match (character_set_name, collation_n
 ```
 
 ---
 
-### Incident Patch 3: `f17dbbbb` (2026-11-30)
-**Commit Message**: fix(frontend): preserve snapshot scan keys through predicate pull-up (#28068)
+### Incident Patch 2: `a5e11642` (2026-12-01)
+**Commit Message**: fix(dev-tools): make cargo dylint and cargo hakari work again (#28205)
 
-**File**: `ci/scripts/run-backfill-tests.sh` (modified, +2/-0)
+**File**: `.config/hakari.toml` (modified, +3/-3)
 ```diff
-@@ -335,6 +335,8 @@ test_snapshot_backfill() {
+@@ -35,11 +35,11 @@ workspace-members = [
+ third-party = [
+     { name = "opendal" },
+     # For some reasons, tikv-jemalloc-sys would be compiled twice if being added into `workspace-hack`
+-    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
+-    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d9" },
++    { name = "tikv-jemalloc-sys", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
++    { name = "tikv-jemallocator", git = "https://github.com/risingwavelabs/jemallocator.git", rev = "64a2d988d687a94cd859855e19241cd8b0705466" },
+     # These are solely dev-dependencies. Unifying them may slow down build.
+     { name = "criterion" },
+     { name = "console" },
+     { name = "similar" },
+-    { name = "deltalake", git = "https://github.com/risingwavelabs/delta-rs", rev = "5c2dccd4640490202ffe98adbd13b09cef8e007b" },
++    { name = "deltalake" },
+ ]
+```
+
+**File**: `lints/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -4,6 +4,9 @@ version = "0.1.0"
+ edition = "2024"
+ publish = false
  
-   sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/distinct_on_join_double_insert.slt'
- 
-+  sqllogictest -p 4566 -d dev 'e2e_test/backfill/snapshot_backfill/filtered_union.slt'
++# Keep the lint crate independent, including in worktrees nested in another checkout.
++[workspace]
 +
-   kill_cluster
+ [package.metadata.rust-analyzer]
+ rustc_private = true
+ 
+```
+
+---
+
+### Incident Patch 3: `8573cb8c` (2026-12-01)
+**Commit Message**: fix(meta): register heartbeats before publishing compaction assignments (#27745)
+
+**File**: `src/meta/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -10,6 +10,7 @@ repository = { workspace = true }
+ [features]
+ test = ["risingwave_hummock_sdk/test"]
+ failpoints = ["fail/failpoints"]
++sync_point = ["sync-point/sync_point"]
+ 
+ [dependencies]
+ anyhow = "1"
+```
+
+**File**: `src/meta/src/hummock/manager/compaction/mod.rs` (modified, +7/-4)
+```diff
+@@ -618,8 +618,15 @@ impl HummockManager {
+                 compact_task_assignment
+             )?;
+         }
++        // Publish heartbeat tracking before cancellation can observe the committed assignments.
++        // Register only after commit succeeds, using the same lock order as task reporting.
++        for compact_task in &pick_tasks {
++            self.compactor_manager
++                .initiate_task_heartbeat(compact_task.clone());
++        }
+         drop(compaction_guard);
+         if !pick_tasks.is_empty() {
++            sync_point::sync_point!("COMPACTION_ASSIGNMENT_PUBLISHED");
+             self.metrics
+                 .compact_task_batch_count
+                 .with_label_values(&["batch_get_compact_task"])
+@@ -629,10 +636,6 @@ impl HummockManager {
+         for compact_task in &mut pick_tasks {
+             let compaction_group_id = compact_task.compaction_group_id;
+ 
+-            // Initiate heartbeat for the task to track its progress.
+-            self.compactor_manager
+-                .initiate_task_heartbeat(compact_task.clone());
+-
+             // this task has been finished.
+             compact_task.task_status = TaskStatus::Pending;
+             let compact_task_statistics = statistics_compact_task(compact_task);
+```
+
+**File**: `src/meta/src/hummock/manager/tests.rs` (modified, +69/-0)
+```diff
+@@ -1461,6 +1461,75 @@ async fn test_manual_l0_compaction_rejects_pending_middle_sublevel() {
+     }
  }
  
++#[cfg(feature = "sync_point")]
++#[tokio::test]
++async fn test_cancel_compaction_between_assignment_and_heartbeat() {
++    let (_, manager, _, worker_id) = setup_compute_env(80).await;
++    let client = MockHummockMetaClient::new(manager.clone(), worker_id as _);
++    let group_id = StaticCompactionGroupId::StateDefault;
++    register_table_ids_to_compaction_group(&manager, &[1], group_id).await;
++
++    let sst_id = get_sst_ids(&manager, 1).await[0];
++    let epoch = test_epoch(1);
++    let sst = SstableInfoInner {
++        min_epoch: epoch,
++        max_epoch: epoch,
++        ..gen_sstable_info_impl(sst_id, vec![1], epoch)
++    };
++    client
++        .commit_epoch(
++            epoch,
++            SyncResult {
++                uncommitted_ssts: vec![LocalSstableInfo::for_test(sst.into())],
++                ..Default::default()
++            },
++        )
++        .await
++        .unwrap();
++
++    let (pause, reached, resume) = sync_point::Pause::at("COMPACTION_ASSIGNMENT_PUBLISHED");
++    let select = pause.scope(manager.manual_get_compact_task(
++        worker_id,
++        group_id,
++        ManualCompactionOption {
++            level: 0,
++            sst_ids: vec![sst_id.into()],
++            ..Default::default()
++        },
++    ));
++    let cancel = async {
++        reached
++            .await
++            .expect("selection did not publish an assignment");
++        let (_, assignments) = manager.list_compaction_status().await;
++        let [assignment] = assignments.as_slice() else {
++            panic!("expected one published assignment");
++        };
++        let task_id = assignment.compact_task.as_ref().unwrap().task_id;
++        assert!(
++            manager
++                .cancel_compact_task(task_id, TaskStatus::ManualCanceled)
++                .await
++                .unwrap()
++        );
++        resume.send(()).unwrap();
++        task_id
++    };
++
++    let (selected, cancelled_task_id) =
++        Box::pin(tokio::time::timeout(Duration::from_secs(10), async {
++            tokio::join!(select, cancel)
++        }))
++        .await
++        .expect("selection and cancellation did not finish");
++    assert_eq!(selected.unwrap().unwrap().task_id, cancelled_task_id);
++    assert_eq!(manager.get_assigned_compact_task_num().await, 0);
++    assert!(
++        manager.compactor_manager.get_progress().is_empty(),
++        "cancelled task regained a heartbeat"
++    );
++}
++
+ #[tokio::test]
+ async fn test_trigger_manual_compaction() {
+     let (_, hummock_manager, _, worker_id) = setup_compute_env(80).await;
 ```
 
-**File**: `e2e_test/backfill/snapshot_backfill/filtered_union.slt` (added, +162/-0)
+**File**: `src/utils/sync-point/src/lib.rs` (modified, +10/-0)
 ```diff
-@@ -0,0 +1,162 @@
-+# Preserve the physical scan key through predicate pull-up under UNION ALL.
-+statement ok
-+SET RW_IMPLICIT_FLUSH = true;
-+
-+statement ok
-+SET streaming_parallelism = 2;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = true;
-+
-+statement ok
-+CREATE TABLE union_input (id int PRIMARY KEY, k int, v int);
-+
-+statement ok
-+INSERT INTO union_input VALUES (1, 1, 10), (2, -1, 20), (3, 2, -30);
-+
-+# Storage PK is (v, id), while the logical stream key is id.
-+statement ok
-+CREATE MATERIALIZED VIEW union_ordered AS SELECT * FROM union_input ORDER BY v;
-+
-+statement ok
-+CREATE MATERIALIZED VIEW union_plain AS SELECT * FROM union_input;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = false;
-+
-+statement ok
-+CREATE MATERIALIZED VIEW union_arrangement AS
-+SELECT id, k FROM union_ordered WHERE k > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+statement ok
-+SET streaming_use_snapshot_backfill = true;
-+
-+statement ok
-+SET BACKGROUND_DDL = true;
-+
-+# k is not a PK column, so this exercises the residual predicate path.
-+# v is hidden in the union output but must remain part of the scan key.
-+statement ok
-+CREATE MATERIALIZED VIEW union_snapshot WITH (backfill_rate_limit = 0) AS
-+SELECT id, k FROM union_ordered WHERE k > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+query T retry 4 backoff 1s
-+SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
-+----
-+SNAPSHOT_BACKFILL
-+
-+# Change both predicate membership and the physical row identity during backfill.
-+statement ok
-+UPDATE union_input SET k = -1, v = 40 WHERE id = 1;
-+
-+statement ok
-+UPDATE union_input SET k = 2, v = -50 WHERE id = 2;
-+
-+statement ok
-+DELETE FROM union_input WHERE id = 3;
-+
-+statement ok
-+INSERT INTO union_input VALUES (4, 3, 60);
-+
-+statement ok
-+ALTER MATERIALIZED VIEW union_snapshot SET backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+query II rowsort
-+SELECT * FROM union_snapshot;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+query II rowsort
-+SELECT * FROM union_arrangement;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+# The leading physical PK predicate exercises the direct scan-range path.
-+statement ok
-+CREATE MATERIALIZED VIEW union_range WITH (backfill_rate_limit = 0) AS
-+SELECT id, k FROM union_ordered WHERE v > 0
-+UNION ALL
-+SELECT id, k FROM union_plain;
-+
-+query T retry 4 backoff 1s
-+SELECT backfill_type FROM rw_catalog.rw_ddl_progress;
-+----
-+SNAPSHOT_BACKFILL
-+
-+statement ok
-+UPDATE union_input SET v = -40 WHERE id = 1;
-+
-+statement ok
-+UPDATE union_input SET v = 50 WHERE id = 2;
-+
-+statement ok
-+ALTER MATERIALIZED VIEW union_range SET backfill_rate_limit = default;
-+
-+statement ok
-+wait;
-+
-+query II rowsort
-+SELECT * FROM union_range;
-+----
-+1 -1
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+# Verify subsequent streaming updates still use the right row identity.
-+statement ok
-+UPDATE union_input SET k = 5, v = 80 WHERE id = 1;
-+
-+query II rowsort
-+SELECT * FROM union_snapshot;
-+----
-+1 5
-+1 5
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+query II rowsort
-+SELECT * FROM union_range;
-+----
-+1 5
-+1 5
-+2 2
-+2 2
-+4 3
-+4 3
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_range;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_snapshot;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_arrangement;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_plain;
-+
-+statement ok
-+DROP MATERIALIZED VIEW union_ordered;
-+
-+statement ok
-+DROP TABLE union_input;
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/snapshot_scan_key.yaml` (added, +52/-0)
-```diff
-@@ -0,0 +1,52 @@
-+# ORDER BY v puts v before the logical stream key id in the storage primary key.
-+- id: setup
-+  sql: |
-+    create table t (id int primary key, k int, v int);
-+    create materialized view ordered_mv as select * from t order by v;
-+    create materialized view plain_mv as select * from t;
-+  expected_outputs: []
-+
-+- name: snapshot backfill preserves expanded key when pulling up a residual predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    explain (verbose) create materialized view downstream as
-+    select id from ordered_mv where k > 0
-+    union all
-+    select id from plain_mv;
-+  expected_outputs:
-+    - explain_output
-+
-+- name: snapshot backfill preserves expanded key when pushing down a scan range
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-+
-+- name: arrangement backfill keeps the logical key when pulling up a residual predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where k > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-+
-+- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
-+  before:
-+    - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  expected_outputs:
-+    - stream_plan
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/input/vector_search.yaml` (modified, +7/-0)
-```diff
-@@ -62,6 +62,13 @@
-     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
-     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
-   expected_outputs: []
-+- before:
-+    - create_table_and_index
-+  name: a vector index cannot be consumed by an ordinary streaming scan
-+  sql: |
-+    SELECT * FROM vector_index;
-+  expected_outputs:
-+    - stream_error
- - before:
-     - create_table_and_index
-   sql: |
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/snapshot_scan_key.yaml` (added, +79/-0)
-```diff
-@@ -0,0 +1,79 @@
-+# This file is automatically generated. See `src/frontend/planner_test/README.md` for more information.
-+- id: setup
-+  sql: |
-+    create table t (id int primary key, k int, v int);
-+    create materialized view ordered_mv as select * from t order by v;
-+    create materialized view plain_mv as select * from t;
-+- name: snapshot backfill preserves expanded key when pulling up a residual predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    explain (verbose) create materialized view downstream as
-+    select id from ordered_mv where k > 0
-+    union all
-+    select id from plain_mv;
-+  explain_output: |
-+    StreamMaterialize { columns: [id, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.id, ordered_mv.v, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.v, ordered_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.id, null:Int32, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: snapshot backfill preserves expanded key when pushing down a scan range
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = true;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, ordered_mv.id(hidden), ordered_mv.v(hidden), $src(hidden)], stream_key: [ordered_mv.id, ordered_mv.v, $src], pk_columns: [ordered_mv.id, ordered_mv.v, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, ordered_mv.v, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, ordered_mv.id, ordered_mv.v, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.v > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], pk_scan_range: v > Some(Int32(0)), stream_scan_type: SnapshotBackfill, stream_key: [ordered_mv.id, ordered_mv.v], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, null:Int32, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, plain_mv.id, null:Int32, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: SnapshotBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: arrangement backfill keeps the logical key when pulling up a residual predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where k > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
-+      │   └─StreamFilter { predicate: (ordered_mv.k > 0:Int32) }
-+      │     └─StreamTableScan { table: ordered_mv, columns: [ordered_mv.id, ordered_mv.k, ordered_mv.v], stream_scan_type: ArrangementBackfill, stream_key: [ordered_mv.id], pk: [v, id], dist: UpstreamHashShard(ordered_mv.id) }
-+      └─StreamExchange { dist: HashShard(plain_mv.id, 1:Int32) }
-+        └─StreamProject { exprs: [plain_mv.id, plain_mv.k, 1:Int32] }
-+          └─StreamTableScan { table: plain_mv, columns: [plain_mv.id, plain_mv.k], stream_scan_type: ArrangementBackfill, stream_key: [plain_mv.id], pk: [id], dist: UpstreamHashShard(plain_mv.id) }
-+- name: arrangement backfill keeps the logical key when pulling up a primary key predicate
-+  before:
-+  - setup
-+  sql: |
-+    set streaming_use_snapshot_backfill = false;
-+    select id, k from ordered_mv where v > 0
-+    union all
-+    select id, k from plain_mv;
-+  stream_plan: |-
-+    StreamMaterialize { columns: [id, k, $src(hidden)], stream_key: [id, $src], pk_columns: [id, $src], pk_conflict: NoCheck }
-+    └─StreamUnion { all: true }
-+      ├─StreamExchange { dist: HashShard(ordered_mv.id, 0:Int32) }
-+      │ └─StreamProject { exprs: [ordered_mv.id, ordered_mv.k, 0:Int32] }
-+      │   └─Stre
-```
-
-**File**: `src/frontend/planner_test/tests/testdata/output/vector_search.yaml` (modified, +8/-0)
-```diff
-@@ -142,6 +142,14 @@
-   sql: |
-     create table items (id int primary key, unindexed timestamptz, name string, embedding vector(3)) append only;
-     create index vector_index on items using flat (embedding) include (name) with (distance_type = 'inner_product');
-+- name: a vector index cannot be consumed by an ordinary streaming scan
-+  before:
-+  - create_table_and_index
-+  sql: |
-+    SELECT * FROM vector_index;
-+  stream_error: |-
-+    Not supported: table "vector_index" cannot be read by a streaming scan
-+    HINT: Read from the upstream table or materialized view instead.
- - before:
-   - create_table_and_index
-   sql: |
-```
-
-**File**: `src/frontend/src/catalog/table_catalog.rs` (modified, +10/-0)
-```diff
-@@ -388,6 +388,16 @@ impl TableCatalog {
-         self.table_type == TableType::Internal
-     }
+@@ -19,6 +19,12 @@ use std::time::Duration;
  
-+    /// Whether an ordinary streaming table scan can consume this relation.
-+    /// Executor state tables are not exposed as upstream streaming relations, and
-+    /// vector indexes use specialized storage and search operators instead of table scans.
-+    pub fn supports_streaming_scan(&self) -> bool {
-+        matches!(
-+            self.table_type,
-+            TableType::Table | TableType::MaterializedView | TableType::Index
+ use futures_util::future::{BoxFuture, FutureExt};
+ 
++#[cfg(feature = "sync_point")]
++mod pause;
++
++#[cfg(feature = "sync_point")]
++pub use pause::Pause;
++
+ #[derive(thiserror::Error, Debug)]
+ pub enum Error {
+     #[error("Wait for signal {0} timeout")]
+@@ -108,6 +114,10 @@ pub fn remove_action(sync_point: SyncPoint) {
+ 
+ /// Mark a sync point.
+ pub async fn on(sync_point: SyncPoint) {
++    #[cfg(feature = "sync_point")]
++    if pause::on(sync_point).await {
++        return;
++    }
+     if let Some(sync_facility) = SYNC_FACILITY.get() {
+         sync_facility.on(sync_point).await;
+     }
+```
+
+**File**: `src/utils/sync-point/src/pause.rs` (added, +134/-0)
+```diff
+@@ -0,0 +1,134 @@
++// Copyright 2026 RisingWave Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use std::cell::RefCell;
++use std::future::Future;
++
++use tokio::sync::oneshot;
++
++use crate::SyncPoint;
++
++tokio::task_local! {
++    static PAUSE: RefCell<Option<Pause>>;
++}
++
++/// Pauses a scoped future once at the named sync point.
++pub struct Pause {
++    point: SyncPoint,
++    reached: oneshot::Sender<()>,
++    resume: oneshot::Receiver<()>,
++}
++
++impl Pause {
++    /// Returns the pause and the handles used to wait for its arrival and resume it.
++    /// Dropping the resume sender also releases the pause.
++    pub fn at(point: SyncPoint) -> (Self, oneshot::Receiver<()>, oneshot::Sender<()>) {
++        let (reached, wait_reached) = oneshot::channel();
++        let (release, resume) = oneshot::channel();
++        (
++            Self {
++                point,
++                reached,
++                resume,
++            },
++            wait_reached,
++            release,
 +        )
 +    }
 +
-     pub fn is_mview(&self) -> bool {
-         self.table_type == TableType::MaterializedView
-     }
-```
-
-**File**: `src/frontend/src/optimizer/plan_node/generic/table_scan.rs` (modified, +70/-8)
-```diff
-@@ -27,7 +27,6 @@ use super::GenericPlanNode;
- use crate::TableCatalog;
- use crate::catalog::ColumnId;
- use crate::catalog::index_catalog::{TableIndex, VectorIndex};
--use crate::catalog::table_catalog::TableType;
- use crate::expr::{Expr, ExprImpl, ExprRewriter, ExprVisitor, FunctionCall, InputRef};
- use crate::optimizer::optimizer_context::OptimizerContextRef;
- use crate::optimizer::property::{FunctionalDependencySet, Order, WatermarkColumns};
-@@ -52,6 +51,7 @@ pub struct TableScan {
-     pub table_indexes: Vec<Arc<TableIndex>>,
-     pub vector_indexes: Vec<Arc<VectorIndex>>,
-     /// Table column indices used as the stream key of this scan operator.
-+    /// `None` means no known key; `Some(vec![])` means at most one row.
-     table_scan_stream_key: Option<Vec<usize>>,
-     /// The pushed down predicates. It refers to column indexes of the table.
-     pub predicate: Condition,
-@@ -282,6 +282,7 @@ impl TableScan {
-         };
- 
-         let new_predicate = self.predicate.clone().rewrite_expr(&mut rewriter);
-+        let table_scan_stream_key = Some(index_table_catalog.stream_key());
- 
-         Self::new(
-             new_output_col_idx,
-@@ -291,23 +292,29 @@ impl TableScan {
-             self.ctx.clone(),
-             new_predicate,
-             self.as_of.clone(),
-+            table_scan_stream_key,
-         )
-     }
- 
--    /// Create a `LogicalScan` node. Used internally by optimizer.
-+    /// Create a fresh batch scan, retaining keys for logical uniqueness inference.
-+    /// Do not use this to rebuild a scan after stream rewriting; preserve its key instead.
-     #[allow(clippy::too_many_arguments)]
--    pub(crate) fn new(
--        output_col_idx: Vec<usize>, // the column index in the table
-+    pub(crate) fn new_for_batch(
-+        output_col_idx: Vec<usize>,
-         table_catalog: Arc<TableCatalog>,
-         table_indexes: Vec<Arc<TableIndex>>,
-         vector_indexes: Vec<Arc<VectorIndex>>,
-         ctx: OptimizerContextRef,
--        predicate: Condition, // refers to column indexes of the table
-+        predicate: Condition,
-         as_of: Option<AsOf>,
-     ) -> Self {
--        let table_scan_stream_key = (!matches!(table_catalog.table_type, TableType::Internal))
-+        // Internal catalogs do not declare a logical row key: an empty catalog key
-+        // or the distribution columns alone must not imply uniqueness. Vector
-+        // indexes likewise do not expose rows through an ordinary streaming scan.
-+        let table_scan_stream_key = table_catalog
-+            .supports_streaming_scan()
-             .then(|| table_catalog.stream_key());
--        Self::new_inner(
-+        Self::new(
-             output_col_idx,
-             table_catalog,
-             table_indexes,
-@@ -319,7 +326,11 @@ impl TableScan {
-         )
-     }
- 
--    pub(crate) fn new_inner(
-+    /// Create a scan with an explicit stream key in table-column coordinates.
-+    /// Pass `None` for internal-table scans without a known logical stream key.
-+    /// When rebuilding a scan of the same table, preserve its existing key.
-+    #[allow(clippy::too_many_arguments)]
-+    pub(crate) fn new(
-         output_col_idx: Vec<usize>, // the column index in the table
-         table_catalog: Arc<TableCatalog>,
-         table_indexes: Vec<Arc<TableIndex>>,
-@@ -452,3 +463,54 @@ impl TableScan {
-         ColumnDesc::get_id_to_op_idx_mapping(&table_catalog.columns, Some(output_col_idx))
-     }
- }
++    /// Uses this pause in place of the global registry while polling the future.
++    /// Independently spawned tasks require their own scope.
++    pub async fn scope<F: Future>(self, future: F) -> F::Output {
++        PAUSE.scope(RefCell::new(Some(self)), future).await
++    }
++}
++
++/// Returns whether the point was reached within a pause scope.
++pub(super) async fn on(point: SyncPoint) -> bool {
++    let Ok(pause) = PAUSE.try_with(|slot| {
++        let mut slot = slot.borrow_mut();
++        if slot.as_ref().is_some_and(|pause| pause.point == point) {
++            slot.take()
++        } else {
++            None
++        }
++    }) else {
++        return false;
++    };
++
++    if let Some(Pause {
++        reached, resume, ..
++    }) = pause
++    {
++        let _ = reached.send(());
++        let _ = resume.await;
++    }
++    true
++}
 +
 +#[cfg(test)]
 +mod tests {
-+    use risingwave_common::types::DataType;
++    use std::sync::Arc;
++    use std::sync::atomic::{AtomicBool, Ordering};
++    use std::time::Duration;
 +
-+    use super::*;
-+    use crate::catalog::table_catalog::TableType;
-+    use crate::optimizer::optimizer_context::OptimizerContext;
-+    use crate::optimizer::plan_node::utils::TableCatalogBuilder;
++    use tokio::time::timeout;
++
++    use super::Pause;
 +
 +    #[tokio::test]
-+    async fn test_batch_scan_key_functional_dependency() {
-+        let mut builder = TableCatalogBuilder::default();
-+        builder.add_column(&Field::with_name(DataType::Int32, "v"));
-+        builder.add_column(&Field::with_name(DataType::Int32, "w"));
-+        let mut table = builder.build(vec![], 0);
++    async fn scoped_pauses_are_isolated_and_release_on_drop() {
++        const POINT: &str = "PAUSE_SCOPE_TEST";
++        let legacy_called = Arc::new(AtomicBool::new(false));
++        crate::reset();
++        crate::hook(POINT, {
++            let legacy_called = legacy_called.clone();
++            move || {
++                assert!(!legacy_called.swap(true, Ordering::Relaxed));
++                async {}
++            }
++        });
 +
-+        for (table_type, distribution_key, expected_key) in [
-+            (TableType::Internal, vec![], None),
-+            (TableType::Internal, vec![0], None),
-+            (TableType::MaterializedView, vec![], Some(vec![])),
-+            (TableType::Table, vec![0], Some(vec![0])),
-+            (TableType::Index, vec![0], Some(vec![0])),
-+            (TableType::VectorIndex, vec![0], None),
-+        ] {
-+            table.table_type = table_type;
-+            table.distribution_key = distribution_key;
-+            let scan = TableScan::new_for_batch(
-+                vec![0, 1],
-+                Arc::new(table.clone()),
-+                vec![],
-+                vec![],
-+                OptimizerContext::mock(),
-+                Condition::true_cond(),
-+                None,
++        let (first, first_reached, resume_first) = Pause::at(POINT);
++        let (second, second_reached, resume_second) = Pause::at(POINT);
++        let first_task = tokio::spawn(first.scope(async {
++            tokio::spawn(crate::on(POINT)).await.unwrap();
++            let mut other = std::pin::pin!(crate::on("OTHER_POINT"));
++            assert!(
++                futures_util::poll!(other.as_mut()).is_ready(),
++                "paused at a different sync point"
 +            );
++            crate::on(POINT).await;
++            crate::on(POINT).await;
++        }));
++        let second_task = tokio::spawn(second.scope(crate::on(POINT)));
 +
-+            assert_eq!(scan.stream_key(), expected_key);
-+            // Only an explicit empty key (e.g. a global aggregate MV) implies at most
-+        
++        timeout(Duration::from_secs(10), async {
++            first_reached.await.unwrap();
++            second_reached.await.unwrap();
++            assert!(legacy_called.load(Ordering::Relaxed));
++
++            resume_first.send(()).unwrap();
++            first_task.await.unwrap();
++            assert!(!second_task.is_finished());
++
++            drop(resume_second);
++            second_task.await.unwrap();
++        })
++        .await
++        .unwrap();
++
++        crate::remove_action(POINT);
++    }
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #28205** (2026-12-01): fix(dev-tools): make cargo dylint and cargo hakari work again (@silver-ymz)
 - **PR #28204** (2026-12-01): chore: bump main branch version to 3.3.0-alpha (@risingwave-ci)
+- **PR #28199** (2026-12-01): chore(deps): update jiff from 0.2.35 to 0.2.46 (@dependabot[bot])
 - **PR #28189** (closed): chore(deps): Bump zstd from 0.13.3 to 0.14.4 (@dependabot[bot])
 - **PR #28186** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
 - **PR #28185** (2026-11-26): chore(deps): Bump simd-json from 0.17.0 to 0.18.1 (#27292) (@risingwave-ci)
-- **PR #28181** (2026-11-26): chore(deps): Bump axum-server from 0.8.0 to 0.9.2 (@dependabot[bot])
-- **PR #28180** (closed): chore(deps): Bump jiff from 0.2.35 to 0.2.43 (@dependabot[bot])
 
 ---
 
@@ -2365,70 +1836,28 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pgwire): reject malformed frontend requests without panicking
+## X. cdc): enforce cross-system ordering for CDC keys
 
 **RULE**:
-When implementing operations in `src/utils/pgwire/src/pg_message.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in risingwavelabs/risingwave. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2eb7dc3c`: pgwire): reject malformed frontend requests without panicking. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `412e625e`: cdc): enforce cross-system ordering for CDC keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/utils/pgwire/src/pg_message.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-// Maximum startup packet size excluding the length word, matching PostgreSQL.
-const MAX_STARTUP_PACKET_LENGTH: i32 = 10000;
-
-        if buf.remaining() != 8 {
-        let kind = buf.try_get_u8()?;
-        ensure_empty(&buf)?;
-        let len = read_count(&mut buf, 2)?;
-        let param_format_codes = (0..len)
-            .map(|_| buf.try_get_i16())
-            .collect::<std::result::Result<Vec<_>, _>>()?;
-        let len = read_count(&mut buf, 4)?;
-                let val_len = buf.try_get_i32()?;
-                    Ok(None)
-                    let val_len = usize::try_from(val_len).map_err(|_| {
-                        Error::new(ErrorKind::InvalidInput, "invalid parameter length")
-                    })?;
-                    if val_len > buf.remaining() {
-                        return Err(Error::new(
-                            ErrorKind::InvalidInput,
-                            "parameter length exceeds remaining payload",
-                        ));
-                    }
-                    Ok(Some(buf.copy_to_bytes(val_len)))
-            .collect::<Result<Vec<_>>>()?;
-        let len = read_count(&mut buf, 2)?;
-        let result_format_codes = (0..len)
-            .map(
+ "mysql_common",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        if buf.remaining() < 8 {
-        let kind = buf.get_u8();
-        let len = buf.get_i16();
-        let param_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-        let len = buf.get_i16();
-                let val_len = buf.get_i32();
-                    None
-                    Some(buf.copy_to_bytes(val_len as usize))
-            .collect();
-        let len = buf.get_i16();
-        let result_format_codes = (0..len).map(|_| buf.get_i16()).collect();
-        let max_rows = buf.get_i32();
-        let nparams = buf.get_i16();
-        let type_ids: Vec<i32> = (0..nparams).map(|_| buf.get_i32()).collect();
-        let kind = buf.get_u8();
-    pub payload_len: i32,
-        let payload_len = len - 4
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2eb7dc3c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `412e625e` are properly handled with clean fallback behavior.

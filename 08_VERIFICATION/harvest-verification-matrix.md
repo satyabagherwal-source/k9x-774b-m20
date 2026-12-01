@@ -15104,3 +15104,6 @@
 | `CYCLE-20261201-FTOR` | `2026-12-01T20:00:14.859Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`3f6b1620...`) |
 | `CYCLE-20261201-FWZA` | `2026-12-01T20:00:19.126Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11634` | Yes (`e65a456a...`) |
 | `CYCLE-20261201-FYG0` | `2026-12-01T20:00:21.024Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11635` | Yes (`2ba6b706...`) |
+| `CYCLE-20261201-RV36` | `2026-12-01T20:09:36.546Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`e0d69bd7...`) |
+| `CYCLE-20261201-S6WX` | `2026-12-01T20:09:51.873Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11636` | Yes (`b80653b6...`) |
+| `CYCLE-20261201-S8H6` | `2026-12-01T20:09:53.898Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11637` | Yes (`3539e7de...`) |

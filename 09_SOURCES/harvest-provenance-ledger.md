@@ -15137,3 +15137,6 @@ Every entry in this ledger must capture:
 | `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `c7ad5ee1` | Multi-dimensional audit evidence | 2026-12-01T20:00:14.863Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d44d0f6c` | Multi-dimensional audit evidence | 2026-12-01T20:00:19.130Z |
 | `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b7ab4c84` | Multi-dimensional audit evidence | 2026-12-01T20:00:21.027Z |
+| `learn-huggingface-compvis-stable-diffusion-v1-4` | `https://huggingface.co/CompVis/stable-diffusion-v1-4` | `hf-compvis` | Multi-dimensional audit evidence | 2026-12-01T20:09:36.550Z |
+| `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `412e625e` | Multi-dimensional audit evidence | 2026-12-01T20:09:51.879Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0f8cf890` | Multi-dimensional audit evidence | 2026-12-01T20:09:53.904Z |

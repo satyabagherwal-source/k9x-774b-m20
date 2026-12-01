@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T20:00:24.613Z",
-    "lastVerified": "2026-12-01T20:00:24.613Z",
+    "lastChecked": "2026-12-01T20:09:57.372Z",
+    "lastVerified": "2026-12-01T20:09:57.372Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-01T15:36:32.486Z",
+    "lastChecked": "2026-12-01T20:09:43.307Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-01T15:36:32.486Z"
+    "lastVerified": "2026-12-01T20:09:43.307Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -267,22 +267,21 @@
     "lastVerified": "2026-12-01T11:07:00.548Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "Nucleoid",
+    "name": "NucleoidAI/Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T19:29:54.747Z",
-    "lastVerified": "2026-12-01T19:29:54.747Z",
+    "lastChecked": "2026-12-01T20:09:52.546Z",
+    "lastVerified": "2026-12-01T20:09:52.546Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "7bc0e3ad834d8ac31921056fd9c679589ca19d42b8360f9b5828a1e645c385a5",
+    "contentHash": "3539e7deb17fbfcc3d89c334a22a0f5e690919512c9e424568164b3f7ec4ff38",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT",
-    "revisionIdentifier": "c369faef"
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -3585,6 +3584,61 @@
     "contentHash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
     "promotedRulesCount": 1,
     "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "mufeedvh-code2prompt": {
+    "name": "code2prompt",
+    "officialUrl": "https://github.com/mufeedvh/code2prompt",
+    "lastChecked": "2026-12-01T20:09:33.277Z",
+    "revisionIdentifier": "d762d9bb",
+    "lastVerified": "2026-12-01T20:09:33.277Z"
+  },
+  "hf-compvis-stable-diffusion-v1-4": {
+    "name": "CompVis/stable-diffusion-v1-4",
+    "officialUrl": "https://huggingface.co/CompVis/stable-diffusion-v1-4",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T20:09:35.769Z",
+    "lastVerified": "2026-12-01T20:09:35.769Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-compvis-stable-diffusion-v1-4",
+    "contentHash": "e0d69bd7b04239d3fce6899939a9bda58f93e21de437186db3bc8f7f76d6c290",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dylanvann-react-native-fast-image": {
+    "name": "react-native-fast-image",
+    "officialUrl": "https://github.com/DylanVann/react-native-fast-image",
+    "lastChecked": "2026-12-01T20:09:38.419Z",
+    "revisionIdentifier": "d86d925a",
+    "lastVerified": "2026-12-01T20:09:38.419Z"
+  },
+  "apptainer-singularity": {
+    "name": "singularity",
+    "officialUrl": "https://github.com/apptainer/singularity",
+    "lastChecked": "2026-12-01T20:09:40.846Z",
+    "revisionIdentifier": "9dceb424",
+    "lastVerified": "2026-12-01T20:09:40.846Z"
+  },
+  "risingwavelabs-risingwave": {
+    "name": "risingwavelabs/risingwave",
+    "officialUrl": "https://github.com/risingwavelabs/risingwave",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T20:09:50.531Z",
+    "lastVerified": "2026-12-01T20:09:50.531Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-risingwavelabs-risingwave",
+    "contentHash": "b80653b68e1fc58787d78265ff292016ba3d32f3c9e7c7d3f62e726cf3ebfb7a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

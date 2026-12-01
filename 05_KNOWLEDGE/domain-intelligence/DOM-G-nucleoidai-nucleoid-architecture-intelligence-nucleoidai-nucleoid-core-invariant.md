@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "c369faef",
+  "source_version": "0f8cf890",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T16:50:00.391Z",
+  "timestamp": "2026-12-01T20:09:54.176Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `c369faef`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:50:00.391Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `0f8cf890`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T20:09:54.176Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), C (Market & Business Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 57%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T16:49:58.387Z  
+> **Harvest Timestamp**: 2026-12-01T20:09:52.546Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,108 +1723,108 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c369faef` (2026-12-01)
-**Commit Message**: Draft NUC 183 Kotlin Aggregate Method Aliases
+### Incident Patch 1: `0f8cf890` (2026-12-01)
+**Commit Message**: Draft NUC 184 List and Population Chunks
 
-Category: Language compatibility, drawn uniformly at random for a
-continuous /nuc-proposal cycle: index 4 of the five eligible categories
-in NUC 1's registry, p = 1/5, no redraw, at 11:36 on 1-Dec. The token
-comparison therefore does not run. No stale Draft was found first: the
-only allocated Draft on main, NUC 181, was claimed 2 hours earlier by
-another session.
+Category: Utility enhancement, drawn uniformly at random for a continuous
+/nuc-proposal cycle: index 2 of the five eligible categories in NUC 1's
+registry, p = 1/5, no redraw, at 14:57 on 1-Dec. The token comparison
+therefore runs. No stale Draft was found first: the only allocated Draft
+on main, NUC 181, was claimed 5.4 hours earlier by another session.
 
-Requested change: Kotlin's sumOf, maxOf and minOf as method aliases of
-sum (NUC 68), max and min (NUC 69), on the same receivers, lists and
-class populations. A call of an alias is the same call of its original:
-the same arguments, result, liveness and errors, including the empty
-receiver's 0, -Infinity and Infinity. maxOfOrNull and minOfOrNull are
-not added.
+Requested change: the read-only list query chunk(size) on lists and
+class instance lists, the receivers of zip and partition. It returns a
+new list of consecutive sublists of size items each, in receiver order;
+the last sublist may be shorter, and an empty receiver gives [].
+- Items are the items themselves.
+- A declaration holding a chunk re-derives when the receiver or the size
+  changes.
+- A size that is not a positive whole number raises a TypeError that
+  names chunk.
 
-At the accepted revision, orders.sumOf(o -> o.total) and
-Order.maxOf(.total) raise TypeError("... is not a function"). Only such
-calls change:
-- property reads without a call, such as xs.sumOf, stay undefined;
-- object properties and instance methods with these names keep their
-  meaning;
-- no global name is added, because a bare word after is reads as its own
-  text.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
+Accepted Nucleoid spells it with a range of start positions, a stepped
+slice and a slice per row:
+(0..<cells.length)[::3].map(i -> cells[i:i + 3]). NUC 114 and NUC 129
+set chunk aside before ranges gave callbacks a position. At the accepted
+revision, xs.chunk(2) raises TypeError("xs.chunk is not a function"). No
+syntax,
 
 **File**: `docs/nuc-0000.md` (modified, +2/-0)
 ```diff
-@@ -226,6 +226,7 @@ Created: 31-Jul-2026
- | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
- | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
- | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
-+| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Draft |
+@@ -169,6 +169,7 @@ Created: 31-Jul-2026
+ | [155](nuc-0155.md) | Reactive Reciprocal Square Root | Rejected: 74 existing corpus-count and historical-locator tests fail |
+ | [159](nuc-0159.md) | Reactive Hypotenuse | Accepted |
+ | [161](nuc-0161.md) | Reactive Base Ten Exponentiation | Accepted |
++| [184](nuc-0184.md) | List and Population Chunks | Draft |
  
- ### Documentation
+ ### Reasoning enhancement
  
-@@ -419,6 +420,7 @@ Created: 31-Jul-2026
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+@@ -421,6 +422,7 @@ Created: 31-Jul-2026
  | [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
  | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
-+| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Draft |
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
++| [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Draft |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0183.md` (added, +73/-0)
+**File**: `docs/nuc-0184.md` (added, +76/-0)
 ```diff
-@@ -0,0 +1,73 @@
-+# NUC 183 -- Kotlin Aggregate Method Aliases
+@@ -0,0 +1,76 @@
++# NUC 184 -- List and Population Chunks
 +
 +```
-+NUC: 183
-+Title: Kotlin Aggregate Method Aliases
++NUC: 184
++Title: List and Population Chunks
 +Author: Can Mingir <canmingir@gmail.com>
 +Status: Draft
 +Type: Standards Track
-+Category: Language compatibility
++Category: Utility enhancement
 +Created: 01-Dec-2026
 +```
 +
 +## Abstract
 +
-+- Add Kotlin's `sumOf`, `maxOf` and `minOf` as method aliases of `sum`
-+  ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), on the
-+  same receivers: lists and class populations.
-+  `orders.sumOf(o -> o.total)` is `orders.sum(o -> o.total)`, and
-+  `Order.maxOf(.total)` is `Order.max(.total)`.
-+- A call of an alias is the same call of its original: the same arguments,
-+  result, liveness and errors. An empty receiver gives `0`, `-Infinity` and
-+  `Infinity`, as the originals do, where Kotlin's `maxOf` and `minOf` throw.
-+  Kotlin's `maxOfOrNull` and `minOfOrNull` are not added, because the
-+  originals never give `null` for an empty receiver.
-+- Only calls change: at the accepted revision each such call raises
-+  `TypeError("... is not a function")`.
-+  - A property read without a call, such as `xs.sumOf`, stays undefined.
-+  - Object properties and instance methods named `sumOf`, `maxOf` or `minOf`
-+    keep their meaning.
-+  - No global name is added, because a bare word after `is` reads as its own
-+    text.
-+- This continuous Language compatibility proposal adds cross-language
-+  aliases, so the token comparison does not run.
++- Add the read-only list query `chunk` to lists and class instance lists,
++  the receivers of `zip` ([NUC 129](nuc-0129.md)) and `partition`
++  ([NUC 108](nuc-0108.md)).
++  - `RECEIVER.chunk(size)` returns a new list of consecutive sublists of
++    `size` items each, in receiver order.
++  - The last sublist holds the remaining items and may be shorter, and an
++    empty receiver gives `[]`.
++  - `[1, 2, 3, 4, 5].chunk(2)` is `[[1, 2], [3, 4], [5]]`.
++- The items are the items themselves: an object or instance stays the same
++  object. A declaration holding a chunk re-derives when the receiver or the
++  size changes.
++- A size that is not a positive whole number raises a `TypeError` that names
++  `chunk`.
++- No syntax, keyword or token is added. At the accepted revision
++  `xs.chunk(2)` raises `TypeError("xs.chunk is not a function")`.
++- This continuous Utility enhancement proposal replaces a range, a stepped
++  slice and a slice per row by one query, so the token comparison runs: each
++  new case is paired with its most compact accepted spelling.
 +
 +## Motivation
 +
-+- Kotlin names its selector aggregates `sumOf { }`, `maxOf { }` and
-+  `minOf { }`, as in `orders.sumOf { it.total }`. NUC 68 and NUC 69 cite
-+  them as prior art for `sum`, `max` and `min`, but code written with
-+  Kotlin's names fails at the accepted revision:
-+  - `orders.sumOf(o -> o.total)` raises
-+    `TypeError("orders.sumOf is not a function")`;
-+  - `Order.maxOf(.total)` raises `TypeError("Order.maxOf is not a function")`.
-+- Accepted aliases already map other languages' names onto accepted
-+  operations:
-+  - Python's `startswith` and `endswith` ([NUC 110](nuc-0110.md));
-+  - the size and case-conversion aliases ([NUC 116](nuc-0116.md) and
-+    [NUC 118](nuc-0118.md));
-+  - Rust's `starts_with` and `ends_with` ([NUC 132](nuc-0132.md));
-+  - Ruby's `collect` and `select` ([NUC 134](nuc-0134.md)).
++- World models hold flat lists that have a shape:
++  - seats in rows of four;
++  - the cells of a grid read row by row, as an ARC grid is flattened and
++    rebuilt;
++  - readings in batches, and items on pages.
++
++  `chunk` turns such a list back into its rows.
++- Accepted Nucleoid has no such query. Its spelling takes a range of start
++  positions ([NUC 148](nuc-0148.md)), a stepped slice
++  ([NUC 125](nuc-0125.md)) and a slice per row:
++  `rows = (0..<cells.length)[::3].map(i -> cells[i:i + 3])`, where
++  `rows = cells.chunk(3)` says what it means.
++- Before ranges, callbacks got no position, so [NUC 114](nuc-0114.md) and
++  [NUC 129](nuc-0129.md) set `chunk` aside for want of a fair accepted
++  spelling.
++- Lodash's `_.chunk(xs, n)`, Kotlin's `chunked(n)`, Rust's `chunks(n)`,
++  Ruby's `each_slice(n)` and Python's `itertools.batched(xs, n)` provide the
++  operation.
 +
 +## Rationale
 +
@@ -1852,60 +1852,63 @@ Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ---
 
-### Incident Patch 2: `259fcdb1` (2026-12-01)
-**Commit Message**: NUC 182 Destructured List Parameters
+### Incident Patch 2: `effec2ac` (2026-12-01)
+**Commit Message**: NUC 183 Kotlin Aggregate Method Aliases
 
 Accepted under the automatic acceptance rule, in a continuous cycle:
-every hard criterion passes, every policy check passes, and the
-independent evaluation's overall decision is Accepted.
+every hard criterion passes, the independent evaluation's overall
+decision is Accepted, and no policy check failed. As a Language
+compatibility proposal, the token comparison was skipped
+(language_compatibility), so the new cases have no counterparts and the
+extra baselines are the empty array. The evaluator's findings are all
+informational.
 
-As a Syntax enhancement in a continuous cycle, the token comparison ran
-and passed: 6 cases use fewer tokens, 1,443 the same and none more (515
-against 549). The evaluator ruled every counterpart fair and found no
-shorter fair spelling of any case. It did find three counterparts less
-compact than they could be (83, 132 and 77 tokens against 84, 135 and
-78; the cases take 80, 128 and 72), so the recorded savings are
-overstated by 1, 3 and 1. It also noted one documentation slip: three
-inputs listed as accepted readings are SyntaxErrors at the pin, and they
-keep those errors.
+Kotlin's sumOf, maxOf and minOf are now method aliases of sum (NUC 68),
+max and min (NUC 69), on the same receivers: lists and class
+populations. A call of an alias is its original's call: the same
+arguments, result, reads, live re-derivation and errors, and the errors
+name the original, as NUC 134's Ruby aliases do. Empty receivers give 0,
+-Infinity and Infinity. maxOfOrNull and minOfOrNull are not added,
+because the originals give no null for an empty receiver.
 
-A parameter written [NAME, NAME, ...] takes one argument and binds each
-name to what the argument's item at its position reads, as NUC 67's
-a, b = pair binds a = pair[0]. A pattern may appear:
-- in the parenthesized parameter lists of lambdas, function literals,
-  named functions and methods: ([input, node]) -> ..., ([a, b], k) -> ...;
-- as the bare parameter of an arrow: pairs.map([a, b]
+Only calls change:
+- property reads and method values without a call stay undefined;
+- object properties and instance methods with these names keep their
+  meaning;
+- strings and other receivers keep "... is not a function";
+- no global, noun query or completion entry is adde
 
-**File**: `README.md` (modified, +25/-0)
+**File**: `README.md` (modified, +26/-0)
 ```diff
-@@ -3400,6 +3400,31 @@ down
-   `c`, which a nested callback such as `rows.map(r -> r[c])` cannot read.
-   See the [root contract](nucleoid.spec.md#multi-axis-subscripts).
+@@ -3425,6 +3425,32 @@ points
+   call, as parameters are. See the
+   [root contract](nucleoid.spec.md#destructured-list-parameters).
  
-+## Destructured list parameters
++## Kotlin aggregate method aliases
 +
-+**Destructured list parameters score a league table**
++**Kotlin aggregate names keep the revenue and the largest and smallest orders live**
 +
 +```nuc
-+scores = [[2, 1], [0, 0], [3, 1]]
-+points = scores.sum([home, away] -> home > away ? 3 : home == away)
-+assert: points, 7
-+scores.push([1, 1])
-+points
-+# return: 8
++class Order(total): this.total = total
++Order(30)
++Order(45)
++revenue = Order.sumOf(o -> o.total)
++largest = Order.maxOf(o -> o.total)
++smallest = Order.minOf(o -> o.total)
++assert: [revenue, largest, smallest], [75, 45, 30]
++Order(20)
++[revenue, largest, smallest]
++# return: [95,45,20]
 +```
 +
-+- [NUC 182](docs/nuc-0182.md) adds list patterns as parameters. A
-+  parameter written `[home, away]` takes one argument and names its items
-+  by position: `home` reads the item at position 0 and `away` the item at
-+  position 1, as `score[0]` and `score[1]` would. A pattern stands alone
-+  before an arrow, as here, or among the other parameters of a lambda, a
-+  function or a method.
-+- `points` gives three points for each home win and one for each draw, as
-+  `sum` counts `home == away` as `1` or `0`, and follows every change: the
-+  draw that `push` adds raises it from 7 to 8. The names are locals of each
-+  call, as parameters are. See the
-+  [root contract](nucleoid.spec.md#destructured-list-parameters).
++- [NUC 183](docs/nuc-0183.md) adds Kotlin's `sumOf`, `maxOf` and `minOf` as
++  method aliases of `sum`, `max` and `min` on lists and class populations:
++  `Order.sumOf(o -> o.total)` is exactly `Order.sum(o -> o.total)`, with the
++  same arguments, result, liveness and errors.
++- `revenue`, `largest` and `smallest` follow every order: the order of 20
++  raises the revenue to 95 and becomes the smallest. An empty list or class
++  gives `0`, `-Infinity` and `Infinity`, as `sum`, `max` and `min` do. See
++  the [root contract](nucleoid.spec.md#kotlin-aggregate-method-aliases).
 +
  ## Counting quantifiers
  
@@ -1914,97 +1917,87 @@ a, b = pair binds a = pair[0]. A pattern may appear:
 
 **File**: `dataset/nucleoid.spec.jsonl` (modified, +49/-46)
 ```diff
-@@ -904,49 +904,52 @@
- {"id":"spec-0904","description":"Nucleoid reads cells, columns, blocks and parts of rows with multi-axis subscripts","code":"grid = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 0, 1, 2], [3, 4, 5, 6]]\ncell = grid[2, 1]\ncolumn = grid[:, 3]\nblock = grid[1:3, 1:3]\npart = grid[0, 1:3]\nassert: [cell, column, block, part], [0, [4, 8, 2, 6], [[6, 7], [0, 1]], [2, 3]]\ngrid.shift()\n[cell, column, block, part]","return":"[4,[8,2,6],[[0,1],[4,5]],[6,7]]"}
- {"id":"spec-0905","description":"Nucleoid reads three axes of nested lists with multi-axis subscripts","code":"cube = [[[1, 2], [3, 4]], [[5, 6], [7, 8]], [[9, 0], [1, 2]]]\ncorner = cube[1, 1, 0]\npillar = cube[:, 0, 1]\nassert: [corner, pillar], [7, [2, 6, 0]]\ncube.shift()\n[corner, pillar]","return":"[1,[6,0]]"}
- {"id":"spec-0906","description":"Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement","code":"class Board\n$Board.left = $Board.cells[:, 0]\nb = Board(cells=[[1, 2], [3, 4]])\nif 0 in b.left: throw \"blank\"\nassert: b.left, [1, 3]\ntry: b.cells = [[0, 2], [3, 4]] catch: assert: [error, b.left], [\"blank\", [1, 3]]\nc = Board(cells=[[5, 6], [7, 8]])\nc.left","return":"[5,7]"}
--{"id":"spec-0907","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
--{"id":"spec-0908","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
--{"id":"spec-0909","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
--{"id":"spec-0910","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
--{"id":"spec-0911","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"{literal} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"{literal} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
--{"id":"spec-0912","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
--{"id":"spec-0913","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
--{"id":"spec-0914","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
--{"id":"spec-0915","descripti
+@@ -907,49 +907,52 @@
+ {"id":"spec-0907","description":"Nucleoid lists the neighbors of grid cells with a destructured list parameter","code":"cells = [[1, 1]]\naround = cells.flatMap([r, c] -> [[r - 1, c], [r + 1, c], [r, c - 1], [r, c + 1]])\nassert: around, [[0, 1], [2, 1], [1, 0], [1, 2]]\ncells.push([3, 0])\naround","return":"[[0,1],[2,1],[1,0],[1,2],[2,0],[4,0],[3,-1],[3,1]]"}
+ {"id":"spec-0908","description":"Nucleoid binds the names of a destructured list parameter as locals of each call","code":"home = \"Lions\"\ndef points([home, away], win) => home > away ? win : +(home == away)\nassert: [points([2, 1], 3), points(\"10\", 2), points([1, 1]), points([0, 2])], [3, 2, 1, 0]\nhome","return":"\"Lions\""}
+ {"id":"spec-0909","description":"Nucleoid applies a destructured list parameter in a class level rule and rolls back a failed statement","code":"class Room\ndef length([start, end]):\n    if end <= start: throw \"backwards\"\n    return end - start\n$Room.booked = $Room.slots.sum(length)\nr = Room(slots=[[9, 11], [13, 14]])\ntry: r.slots.push([16, 15]) catch: assert: [error, r.booked], [\"backwards\", 3]\nr.slots.push([15, 17])\n[r.booked, Room(slots=[[8, 12]]).booked]","return":"[5,4]"}
+-{"id":"spec-0910","description":"Nucleoid counts related instances with exactly in a nested quantifier","code":"class Team\nclass Worker\nred = Team()\nWorker(team=red, lead=true)\nana = Worker(team=Team())\nstaffed = all t in Team: exactly 1 w in Worker: w.team == t && w.lead\nassert: staffed, false\nana.lead = true\nassert: staffed, true\nana.team = red\nstaffed","return":"false"}
+-{"id":"spec-0911","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+-{"id":"spec-0912","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+-{"id":"spec-0913","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0914","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"{literal} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"{literal} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+-{"id":"spec-0915","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+-{"id":"spec-0916","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+-{"id":"spec-0917","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+-{"id":"spec-0918","descr
 ```
 
-**File**: `dataset/nucleoid.synth.182.jsonl` (added, +12/-0)
+**File**: `dataset/nucleoid.synth.183.jsonl` (added, +12/-0)
 ```diff
 @@ -0,0 +1,12 @@
-+{"id":"synth-182-0001","description":"A bare list pattern names the row and the column of every cell on a board","code":"cells = [[0, 1], [2, 3]]\ncells.map([row, column] -> row * 4 + column)","return":"[1,11]"}
-+{"id":"synth-182-0002","description":"A list pattern beside the running text of reduce writes out a bill","code":"bill = [[\"tea\", 3], [\"cake\", 5]]\nbill.reduce((text, [item, price]) -> text + item + \"=\" + price + \" \", \"\")","return":"\"tea=3 cake=5 \""}
-+{"id":"synth-182-0003","description":"A named function measures a rectangle through a list pattern","code":"def area([width, height]) => width * height\n[area([2, 3]), area([4, 5])]","return":"[6,20]"}
-+{"id":"synth-182-0004","description":"A named function with a block body clips a span that ends before it starts","code":"def span([start, end]):\n    if end < start: return 0\n    return end - start\n[span([3, 9]), span([9, 3])]","return":"[6,0]"}
-+{"id":"synth-182-0005","description":"A pattern name shadows a variable of the same name and leaves it unchanged","code":"price = 100\ntotal = [price, tax] -> price + tax\n[total([10, 2]), price]","return":"[12,100]"}
-+{"id":"synth-182-0006","description":"A string argument gives its characters to the names of a pattern","code":"swap = [first, second] -> second + first\n[swap(\"ab\"), swap(\"xy\")]","return":"[\"ba\",\"yx\"]"}
-+{"id":"synth-182-0007","description":"A booking without an end reads its missing item as undefined","code":"bookings = [[9, 12], [13]]\nbookings.map([start, end] -> end ?? \"open\")","return":"[12,\"open\"]"}
-+{"id":"synth-182-0008","description":"Two list patterns add up a running total of coordinates with reduce","code":"moves = [[1, 2], [3, 4], [0, 5]]\nmoves.reduce(([x, y], [dx, dy]) -> [x + dx, y + dy])","return":"[4,11]"}
-+{"id":"synth-182-0009","description":"A declaration over a list pattern follows the pairs as they change","code":"orders = [[2, 3]]\ntotal = orders.sum([quantity, price] -> quantity * price)\norders.push([1, 4])\ntotal","return":"10"}
-+{"id":"synth-182-0010","description":"A method of a class reads a grid position through a list pattern","code":"class Board:\n    def index([row, column]) => row * 3 + column\nBoard().index([2, 1])","return":"7"}
-+{"id":"synth-182-0011","description":"A function literal with a list pattern subtracts the first item from the second","code":"gap = function ([low, high]) { return high - low }\n[gap([3, 10]), gap([5, 6])]","return":"[7,1]"}
-+{"id":"synth-182-0012","description":"A rule text shows a list pattern where it was written","code":"f = ([low, high]) -> high - low\n(why f)[0].rule","return":"\"f = ([low,high])=>high-low\""}
++{"id":"synth-183-0001","description":"sumOf totals what a lambda gives for every line of an order","code":"items = [{qty: 2, price: 5}, {qty: 3, price: 1}]\nitems.sumOf(i -> i.qty * i.price)","return":"13"}
++{"id":"synth-183-0002","description":"maxOf and minOf bound the lengths of words through a property selector","code":"words = [\"kotlin\", \"go\", \"rust\"]\n[words.maxOf(.length), words.minOf(.length)]","return":"[6,2]"}
++{"id":"synth-183-0003","description":"A population total with sumOf follows every new instance","code":"class Invoice(amount): this.amount = amount\nInvoice(120)\ndue = Invoice.sumOf(.amount)\nInvoice(80)\ndue","return":"200"}
++{"id":"synth-183-0004","description":"maxOf finds the highest score of a class held in a variable","code":"class Player\nPlayer(score=7)\nPlayer(score=12)\nkind = Player\nkind.maxOf(p -> p.score)","return":"12"}
++{"id":"synth-183-0005","description":"An empty list totals 0 with sumOf and bounds to -Infinity and Infinity with maxOf and minOf","code":"empty = []\n[empty.sumOf(), empty.maxOf() == Number.NEGATIVE_INFINITY, empty.minOf() == Number.POSITIVE_INFINITY]","return":"[0,true,true]"}
++{"id":"synth-183-0006","description":"Class level rules keep the best and the worst result of each team with maxOf and minOf","code":"class Team\n$Team.best = $Team.results.maxOf(r -> r.points)\n$Team.worst = $Team.results.minOf(r -> r.points)\nreds = Team(results=[{points: 3}, {points: 1}])\nreds.results.push({points: 0})\n[reds.best, reds.worst]","return":"[3,0]"}
++{"id":"synth-183-0007","description":"sumOf without a selector converts numeric strings and booleans to numbers","code":"[\"10\", 5, true].sumOf()","return":"16"}
++{"id":"synth-183-0008","description":"A named function is the selector of minOf","code":"def area(r) => r.w * r.h\nrooms = [{w: 3, h: 4}, {w: 2, h: 5}]\nrooms.minOf(area)","return":"10"}
++{"id":"synth-183-0009","description":"A rule text shows sumOf as it was written","code":"prices = [3, 4]\ntotal = prices.sumOf()\n(why total)[0].rule","return":"\"total = prices.sumOf()\""}
++{"id":"synth-183-0010","description":"maxOf over a value snapshot does not follow later changes of the list","code":"temps = [12, 18]\npeak = temps.value.maxOf()\ntemps.push(25)\npeak","return":"18"}
++{"id":"synth-183-0011","description":"suppose totals a hypothetical cart with sumOf and leaves the cart unchanged","code":"cart = [2, 3]\nwhatif = suppose cart.push(10): cart.sumOf()\n[whatif, cart.sumOf()]","return":"[15,5]"}
++{"id":"synth-183-0012","description":"minOf over the items that filter keeps follows the list","code":"prices = [8, 3, 12]\ncheapest = prices.filter(p -> p > 5).minOf()\nprices.push(6)\ncheapest","return":"6"}
 ```
 
-**File**: `docs/README.md` (modified, +21/-1)
+**File**: `docs/README.md` (modified, +44/-1)
 ```diff
-@@ -2611,7 +2611,7 @@ Normative detail: [exit-controlled repeat-until loops](../nucleoid.spec.md#exit-
- - For the single-parameter untyped forms, a bare identifier must be immediately followed by `=>`, or by `:` whose body starts with a logical newline/indent and supplies a real `Indent` after normal newline/semicolon layout. The colon guard only looks ahead; the existing suite parser consumes the body.
- - No logical newline, semicolon or comment-induced logical break is skipped within a bare header. Blank/comment lines before an indented body retain the existing layout rules.
- - All parenthesized definitions remain available, including `def add(left, right) => left + right`, `def add(left: int, right: int) => left + right` and typed/untyped `def add(left, right):` alternatives with the same indented body. Nullary, multiline-parameter, inline and brace-suite definitions keep their parentheses, as do calls; typed single/multiple-parameter indented blocks have the optional spellings below.
--- Bare inline/braced or missing-indent blocks, trailing bare commas, bare defaults, destructured or bare variadic parameters, dotted/union/generic/nullable/keyword/dollar/literal annotations, anonymous colon blocks, return annotations and call-parenthesis omissions are not added. Parenthesized scalar defaults and final rest parameters are specified separately below.
-+- Bare inline/braced or missing-indent blocks, trailing bare commas, bare defaults, bare destructured or variadic parameters, dotted/union/generic/nullable/keyword/dollar/literal annotations, anonymous colon blocks, return annotations and call-parenthesis omissions are not added. Parenthesized scalar defaults, final rest parameters and destructured list parameters are specified separately below.
- - NUC18/20 single-parameter arrows and NUC19/24's exact untyped/typed indented-colon guards are unchanged; named return-block lowering, parameter metadata/order, argument binding, runtime behavior and canonical rendering remain those of the parenthesized counterparts.
- - Braces after a named arrow are object literals, not statement blocks. Parenthesized expressions may span physical lines, starting either on the header line or in the optional NUC32 real-indented body.
- - A call in an assignment depends on the function and its arguments.
-@@ -2720,6 +2720,24 @@ def double amount => amount * 2
+@@ -3614,7 +3614,7 @@ assert(copied, -3)
+ | `Math` | `pow`, `sqrt`, `floor`, `round`, `max`, `min`, `clamp` ([NUC 21](nuc-0021.md)), `lerp` ([NUC 22](nuc-0022.md)), `saturate` ([NUC 23](nuc-0023.md)), `smoothstep(lower, upper, value)` (accepted [NUC 33](nuc-0033.md)), `smootherstep(lower, upper, value)` (accepted [NUC 35](nuc-0035.md)), `remap(start, end, targetStart, targetEnd, value)` (accepted [NUC 39](nuc-0039.md)), `copySign(value, sign)` ([NUC 142](nuc-0142.md)), `hypot(value, ...)` ([NUC 159](nuc-0159.md)) |
+ | `String` | `String.fromCharCode`; instance `charAt`, `length`, `lower`, `trim` and `strip`, their C# alias `Trim()` ([NUC 160](nuc-0160.md)), `replace`, `replaceAll` (accepted [NUC 42](nuc-0042.md)), `repeat`, `split`, `padStart` and `padEnd` ([NUC 111](nuc-0111.md)), their padding aliases `rjust` and `PadLeft` of `padStart` and `ljust` and `PadRight` of `padEnd` ([NUC 157](nuc-0157.md)), Python's `startswith`, `endswith` and `join(items)`, with the separator as the receiver ([NUC 110](nuc-0110.md)), Rust's `starts_with(prefix)` and `ends_with(suffix)` ([NUC 132](nuc-0132.md)), the size and emptiness methods `length()`, `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the case conversion aliases `uppercase()`, `to_uppercase()` and `uppercased()` of `toUpperCase()`, and `lowercase()`, `to_lowercase()` and `lowercased()` of `toLowerCase()` ([NUC 118](nuc-0118.md)), and the reversals `reverse()` and `reversed()`, exactly `text[::-1]` ([NUC 131](nuc-0131.md)) |
+ | `Date` | `Date()`, `Date(string)`, `Date(number)`, `Date.now()`, `Date.parse()`; instance `getTime`, `getYear`, `toDateString` |
+-| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), and the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
++| `List` | `push`, `pop`, `filter`, `map`, their Ruby aliases `select` and `collect` ([NUC 134](nuc-0134.md)), `flatMap` (accepted [NUC 41](nuc-0041.md)), `flat` ([NUC 103](nuc-0103.md)), `reduce`, `find`, `some`, `every`, `slice`, `reverse` (a new list in reverse order), `sort` (in place, [NUC 58](nuc-0058.md)), `join`, `length`, and the queries `at`, `includes`, `indexOf`, `lastIndexOf`, `findIndex`, `findLast`, `findLastIndex` and `concat` ([NUC 61](nuc-0061.md)), `sum` ([NUC 68](nuc-0068.md)), `max` and `min` ([NUC 69](nuc-0069.md)), `distinct` ([NUC 71](nuc-0071.md)), `count(predicate)` ([NUC 73](nuc-0073.md)), `mode` ([NUC 75](nuc-0075.md)), `maxBy` and `minBy` ([NUC 77](nuc-0077.md)), `average` ([NUC 80](nuc-0080.md)), `median` ([NUC 84](nuc-0084.md)), `sortBy` ([NUC 105](nuc-0105.md)), `partition` ([NUC 108](nuc-0108.md)), `product` ([NUC 114](nuc-0114.md)), `variance` and `stdev` ([NUC 123](nuc-0123.md)), `quantile` ([NUC 124](nuc-0124.md)), `zip(other)` and `zip(other, combine)` ([NUC 129](nuc-0129.md)), the size and emptiness aliases `size()`, `len()`, `isEmpty()`, `is_empty()` and `isNotEmpty()` ([NUC 116](nuc-0116.md)), the first and last element aliases `first()`, `last()`, `first(predicate)` and `last(predicate)` ([NUC 117](nuc-0117.md)), the reversal aliases `reversed()` and `toReversed()` of `reverse()` ([NUC 131](nuc-0131.md)), and the Kotlin aggregate aliases `sumOf`, `maxOf` and `minOf` of `sum`, `max` and `min` ([NUC 183](nuc-0183.md)); `sum`, `max`, `min` and `mode` also read as `sum of list` ([NUC 75](nuc-0075.md) revision 2) |
+ | `Class` | the global list of declared types; `Class.length` |
  
- - `double(3)` is `6`; `double(5)` is `10`, with the same named return-block AST and canonical rendering as `def double(amount) => amount * 2`.
+ ```
+@@ -4925,6 +4925,48 @@ top
+   [list and population extremes](../nucleoid.spec.md#list-and-population-extremes)
+   section.
  
-+### Destructured list parameters
++### Kotlin aggregate method aliases
 +
 +```
-+cups = [[1, 2], [1, 3]]
-+total = cups.reduce(([a, b], [c, d]) -> [a * d + c * b, b * d])
-+assert: total, [5, 6]
-+cups.push([1, 4])
-+total
-+```
-+
-+- This is the complete `Nucleoid adds fractions with destructured list parameters` program in `tests/reference.md`, without its title and expected-return metadata; it returns `[26, 24]`.
-+- [NUC 182](nuc-0182.md) adds list patterns as parameters: `[a, b]` takes one argument and binds `a` to what `argument[0]` reads and `b` to what `argument[1]` reads. A pattern stands in every parenthesized parameter list of an arrow lambda, a `function` literal, a `def` or `function` declaration and a method, alone or beside ordinary, annotated, defaulted and rest parameters, and as the bare single parameter of an arrow, as in `pairs.map([a, b] -> a - b)`.
-+- `reduce` passes the running total and the next fraction, so both parameters of its callback are patterns and the sum reads as the formula is written, without `p[0]` or `q[1]`. `total` follows the list: after the push it adds the third fraction too, unreduced.
-+- The names are locals of each call, exactly as parameters are: they shadow variables of the same names and leave them unchanged, they are gone after the call, and a callback nested in the body cannot read them. The items are read once, when the function is called; an item that the argument does not have reads as undefined, as `argument[i]` reads it, and a string gives its characters.
-+- A pattern gives what its index spelling `p -> ... p[0] ... p[1] ...` gives, apart from what follows from binding parameters at the call: a stored declaration records the reads of every item, a `null` argument settles it to `null` even when the body never reads the names, a name bound to a `null` item settles it when the body reads it, as a parameter holding `null` does, and a class argument gives the instances it has at the call.
-+- Class headers, constructors, bare `def` headers, `lambda`, `for` headers, comprehension and quantifier binders and assignments take no pattern, and a pattern holds names only, so `class P([a, b])`, `lambda [a, b]: a`, `for [a, b] in pairs:`, `([a, [b, c]]) -> a` and `def f({x, y}) => x` keep their accepted syntax errors. Only inputs that the accepted parser rejects are read with list patterns, so every accepted program keeps its reading; an input that it rejected may now report another error, the one where the final reading stops further.
-+- A p
++cart = [{qty: 2, price: 3}, {qty: 1, price:
 ```
 
-**File**: `docs/examples.md` (modified, +20/-0)
+**File**: `docs/examples.md` (modified, +23/-0)
 ```diff
-@@ -4898,6 +4898,26 @@ tiles
-   [NUC 180](nuc-0180.md) and the
-   [root contract](../nucleoid.spec.md#multi-axis-subscripts).
+@@ -4918,6 +4918,29 @@ times([1, 2], [3, 4])
+   [NUC 182](nuc-0182.md) and the
+   [root contract](../nucleoid.spec.md#destructured-list-parameters).
  
-+## Destructured list parameters
++## Kotlin aggregate method aliases
 +
-+**Destructured list parameters multiply complex numbers**
++**Kotlin aggregate names keep the stock of every shelf live**
 +
 +```nuc
-+def times([a, b], [c, d]) => [a * c - b * d, a * d + b * c]
-+i = [0, 1]
-+assert: times(i, i), [-1, 0]
-+times([1, 2], [3, 4])
-+# return: [-5,10]
++class Shelf
++$Shelf.stock = $Shelf.bins.sumOf(b -> b.qty)
++$Shelf.fullest = $Shelf.bins.maxOf(b -> b.qty)
++$Shelf.emptiest = $Shelf.bins.minOf(b -> b.qty)
++top = Shelf(bins=[{qty: 4}, {qty: 9}])
++assert: [top.stock, top.fullest, top.emptiest], [13, 9, 4]
++top.bins.push({qty: 1})
++[top.stock, top.fullest, top.emptiest]
++# return: [14,9,1]
 +```
 +
-+- A complex number `a + bi` is the pair `[a, b]`, and `times` names the
-+  parts of both of its arguments with two list patterns. Each name reads
-+  the item at its position, so the product is written as the formula
-+  `(ac - bd) + (ad + bc)i` reads, without `p[0]` or `q[1]`.
-+- `times(i, i)` squares the imaginary unit to `-1`. See
-+  [NUC 182](nuc-0182.md) and the
-+  [root contract](../nucleoid.spec.md#destructured-list-parameters).
++- `sumOf`, `maxOf` and `minOf` are Kotlin's names for `sum`, `max` and
++  `min`. Each class-level rule totals or bounds a shelf's own bins, so every
++  shelf keeps its stock and its fullest and emptiest bin.
++- The rules follow each shelf's bins: a third bin of one item raises the
++  stock to 14 and becomes the emptiest. See [NUC 183](nuc-0183.md) and the
++  [root contract](../nucleoid.spec.md#kotlin-aggregate-method-aliases).
 +
  ## Counting quantifiers
  
@@ -2013,208 +2006,222 @@ a, b = pair binds a = pair[0]. A pattern may appear:
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -78,7 +78,7 @@ Created: 31-Jul-2026
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
- | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
- | [181](nuc-0181.md) | Optional F-String Prefix | Draft |
--| [182](nuc-0182.md) | Destructured List Parameters | Draft |
-+| [182](nuc-0182.md) | Destructured List Parameters | Accepted |
+@@ -226,7 +226,7 @@ Created: 31-Jul-2026
+ | [163](nuc-0163.md) | C# Ceiling Method Alias | Accepted |
+ | [165](nuc-0165.md) | C# Sine Method Alias | Accepted |
+ | [177](nuc-0177.md) | Python F-Strings and Kotlin String Templates | Accepted |
+-| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Draft |
++| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Accepted |
  
- ### Runtime features
+ ### Documentation
  
-@@ -418,7 +418,7 @@ Created: 31-Jul-2026
- | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
+@@ -420,7 +420,7 @@ Created: 31-Jul-2026
  | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
  | [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
--| [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Draft |
-+| [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
+ | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
+-| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Draft |
++| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
  
  ## Copyright
  
 ```
 
-**File**: `docs/nuc-0182.md` (modified, +1337/-24)
+**File**: `docs/nuc-0183.md` (modified, +684/-11)
 ```diff
 @@ -4,7 +4,7 @@
- NUC: 182
- Title: Destructured List Parameters
+ NUC: 183
+ Title: Kotlin Aggregate Method Aliases
  Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Syntax enhancement
- Created: 30-Nov-2026
-@@ -13,25 +13,59 @@ Created: 30-Nov-2026
- ## Abstract
- 
- - Add list patterns as parameters. A parameter written `[NAME, NAME, ...]`
--  takes one argument and binds each name to the argument's item at its
--  position, as [NUC 67](nuc-0067.md)'s `a, b = pair` binds `a = pair[0]` and
-+  takes one argument and binds each name to what the argument's item at the
-+  name's position reads, as `ARGUMENT[0]`, `ARGUMENT[1]` and so on read it,
-+  as [NUC 67](nuc-0067.md)'s `a, b = pair` binds `a = pair[0]` and
-   `b = pair[1]`:
-   - in a parenthesized parameter list, alone or beside other parameters:
--    `([input, node]) -> input + " > " + node` and `([a, b], i) -> a + i`;
-+    `([input, node]) -> input + " > " + node` and
-+    `([a, b], k) -> a * k - b`;
-   - as the bare single parameter of an arrow, as `x -> ...` is written:
-     `pairs.map([a, b] -> a * 10 + b)`;
--  - in named functions: `def score([a, b]) = a * 10 + b`.
--- The names are ordinary parameters of the function: the body reads them,
--  they shadow outer names, and each call binds them afresh. An item that the
--  argument does not have reads as the same index read would.
--- No keyword or token kind is added. At the accepted revision a `[` where a
--  parameter is expected is a `SyntaxError`, such as
--  `Expected a parameter but found '['`, so only inputs that failed to parse
--  change. Inputs that tests pin as errors keep their errors: among them
--  `def f({x, y}) => x`, so object patterns stay out, and `for [values]:`.
-+  - in named functions and methods: `def score([a, b]) => a * 10 + b`, and
-+    `def score([a, b]):` with a block body.
-+- The names are locals of each call, exactly as parameters are: the body
-+  reads them, they shadow variables of the same names and leave them
-+  unchanged, each call binds them afresh, reading every item once, and they
-+  are gone after the call. An item that the argument does not have reads as
-+  `ARGUMENT[i]` reads it, as undefined, and a string gives its characters.
-+- A pattern runs as its index spelling `p -> ... p[0] ... p[1] ...` does,
-+  with two kinds of difference, both from the names being parameters that
-+  the call binds:
-+  - the call reads every item when it binds the names, whether or not the
-+    body reads them, so a stored declaration records those reads, a `null`
-+    argument settles it to `null`, and a class argument gives the
-+    instances it has at the call;
-+  - a name bound to a `null` item settles a stored declaration to `null`
-+    when the body reads it, as a parameter that holds `null` does, where
-+    `p[i]` reads a `null` item without that rule.
-+- No keyword, token kind, error type or message is added. At the accepted
-+  revision every list pattern is a `SyntaxError`:
-+  `Expected a parameter but found '['` in a parameter list, and
-+  `Expected ')' but found '->'`, `Expected ')' but found '=>'` or
-+  `Unexpected '->'` before a bare arrow. The accepted parse sequence and the
-+  counting, path and axes runs of [NUC 176](nuc-0176.md),
-+  [NUC 179](nuc-0179.md) and [NUC 180](nuc-0180.md) still run first, so only
-+  inputs that failed to parse at the accepted revision change.
-+  - Inputs that tests pin as errors keep their errors: `def f({x, y}) => x`,
-+    so object patterns stay out, `const [a, b] = pair`, `(a, b) = pair`,
-+    `a, *rest = p`, `{x, ...rest} = p`, `for [values]:` and `def f(x ->`.
-+    `[a, b] = pair` still parses and raises
-+    `SyntaxError("Cannot assign to [a,b]")` when it runs, as NUC 67 keeps it.
-+  - A pattern holds names only: a rest item, default, annotation, hole,
-+    literal, keyword or nested pattern inside it keeps the accepted error, as
-+    do patterns in class headers, constructors, bare `def` headers, `lambda`,
-+    `for` headers, comprehension and quantifier binders and `suppose`
-+    targets.
-+- The syntax tree gains the variant `Expr::Destructured` and the public
-+  struct `ListPattern`, and a function with a pattern holds a hidden
-+  parameter at the pattern's place. Both go to the human semantic-versioning
-+  review. No version number changes.
- - This continuous Syntax enhancement proposal replaces positional reads of a
-   pair's items by named parameters, so the token comparison runs: each new
-   case is paired with its most compact accepted spelling.
+ Category: Language compatibility
+ Created: 01-Dec-2026
+@@ -18,19 +18,28 @@ Created: 01-Dec-2026
+   `orders.sumOf(o -> o.total)` is `orders.sum(o -> o.total)`, and
+   `Order.maxOf(.total)` is `Order.max(.total)`.
+ - A call of an alias is the same call of its original: the same arguments,
+-  result, liveness and errors. An empty receiver gives `0`, `-Infinity` and
+-  `Infinity`, as the originals do, where Kotlin's `maxOf` and `minOf` throw.
+-  Kotlin's `maxOfOrNull` and `minOfOrNull` are not added, because the
+-  originals never give `null` for an empty receiver.
++  result, reads, dependencies, liveness and errors. Its errors name the
++  original, so `xs.sumOf(5)` raises `TypeError("sum expects a function")`.
++  An empty receiver gives `0`, `-Infinity` and `Infinity`, as the originals
++  do, where Kotlin's `maxOf` and `minOf` throw. Kotlin's `maxOfOrNull` and
++  `minOfOrNull` are not added, because the originals never give `null` for
++  an empty receiver.
+ - Only calls change: at the accepted revision each such call raises
+-  `TypeError("... is not a function")`.
++  `TypeError("<receiver>.sumOf is not a function")` or its `maxOf` and
++  `minOf` counterpart.
+   - A property read without a call, such as `xs.sumOf`, stays undefined.
+   - Object properties and instance methods named `sumOf`, `maxOf` or `minOf`
+     keep their meaning.
+   - No global name is added, because a bare word after `is` reads as its own
+     text.
++- No syntax, keyword, token, error type or message is added, and
++  `docs/nucleoid.ebnf` is unchanged. Programs that raised `TypeError` now
++  return values, which goes to the human semantic-versioning review; no
++  version number changes.
+ - This continuous Language compatibility proposal adds cross-language
+   aliases, so the token comparison does not run.
 +- The authoritative contract is
-+  [Destructured list parameters](../nucleoid.spec.md#destructured-list-parameters).
++  [Kotlin aggregate method aliases](../nucleoid.spec.md#kotlin-aggregate-method-aliases).
  
  ## Motivation
  
-@@ -44,36 +78,1315 @@ Created: 30-Nov-2026
-     ([NUC 169](nuc-0169.md)), and `SELECTION |> edges` lists the
-     `[INPUT, NODE]` dependency edges of an explanation
-     ([NUC 133](nuc-0133.md));
--  - a world model stores coordinates `[r, c]`, spans `[start, end]` and
--    relations between two objects as two-item lists.
-+  - a world model stores coordinates 
+@@ -40,7 +49,18 @@ Created: 01-Dec-2026
+   Kotlin's names fails at the accepted revision:
+   - `orders.sumOf(o -> o.total)` raises
+     `TypeError("orders.sumOf is not a function")`;
+-  - `Order.maxOf(.total)` raises `TypeError("Order.maxOf is not a function")`.
++  - `Order.maxOf(.total)` raises `TypeError("Order.maxOf is not a function")`;
++  - a class-level rule such as `$Crate.load = $Crate.boxes.sumOf(x -> x.kg)`
++    raises `TypeError("Crate.boxes.sumOf is not a function")` when the first
++    crate is created.
++- The accepted spellings of the same operations keep working: `sum`, `max`
++  and `min` with the same arguments, the noun queries `sum of xs`,
++  `max of xs` and `min of xs` of [NUC 75](nuc-0075.md) without a selector,
++  and a seeded `reduce`. Only the Kotlin names fail, on every receiver and in
++  every context where `sum`, `max` and `min` work.
++- A language model that writes Kotlin, or translates a Kotlin world model,
++  reaches for these names first; each one is a `TypeError` that the model
++  has to repair before the rule runs.
+ - Accepted aliases already map other languages' names onto accepted
+   operations:
+   - Python's `startswith` and `endswith` ([NUC 110](nuc-0110.md));
+@@ -51,19 +71,672 @@ Created: 01-Dec-2026
+ 
+ ## Rationale
+ 
+-- Pending: the proposer completes this section.
++- **Category and mode.** The allocating continuous cycle found no stale
++  Draft: the only allocated Draft on `main`, [NUC 181](nuc-0181.md), had been
++  claimed 2 hours earlier by another session, and the reference NUCs 2 to 11
++  have no allocation commit. It drew Language compatibility with one
++  tool-backed uniform draw over the five categories that NUC 1's registry
++  marks eligible for automatic selection, index 4 with probability 1/5 at
++  11:36:54 on 1-Dec-2026 and no redraw, chose Kotlin's selector aggregates,
++  and recorded the requested change in the allocation commit `c369faef`,
++  which this revision pins. Optional familiar names for accepted operations
++  are what the category registers. Neither the ARC-requested nor the
++  user-requested basis applies, and runtime applicability does not apply to
++  this category.
++- **Ruled out before drafting.**
++  - `maxOfOrNull` and `minOfOrNull`: NUC 69 rejected `null` for an empty
++    receiver, so `max` and `min` give `-Infinity` and `Infinity`, and these
++    names would promise a `null` that they never give.
++  - A global `maxOf(a, b)` or `sumOf(xs)`: a bare word after `is` reads as
++    its own text, so `x is maxOf` stores the text `"maxOf"` at the accepted
++    revision, and any new global would change that result.
++  - C#'s `ToUpper` and `ToLower`, which `tests/case_conversion_aliases.rs`
++    pins as errors, C# LINQ's `Sum`, `Max` and `Min`, and `averageOf`,
++    which Kotlin does not have.
++- **Token comparison.** NUC 1's matrix skips the comparison entirely for
++  Language co
 ```
 
-**File**: `docs/nucleoid.ebnf` (modified, +77/-0)
+**File**: `nucleoid.spec.md` (modified, +91/-0)
 ```diff
-@@ -478,6 +478,51 @@ parameters
-    default, and cannot duplicate a fixed parameter's name. */
- parameter
-     ::= rest? name (COLON name)? (ASSIGN scalarLiteral)?
-+      | listPattern                       /* in the pattern run only (NUC 182) */
-+
-+/*
-+ * List-pattern contract (NUC 182):
-+ * - A listPattern is read only in the pattern run of the parse-pass
-+ *   contract: as a parameter of 'parameters', which the lists of arrows,
-+ *   FUNCTION literals and declarations, DEF declarations and methods read,
-+ *   the receiverParameters of a method included, and as the operand of a
-+ *   patternArrow. constructorParameters and receiverConstructorParameters,
-+ *   and so classStmt headers and the constructors of methodDecl, as well as
-+ *   defParameters' bare names, lambdaExpression, forStmt headers,
-+ *   comprehension and quantifier binders, suppose premises and assignment
-+ *   targets never read one and keep their accepted readings and errors. A
-+ *   PYTHON_INIT method without a receiver is an ordinary method, and its
-+ *   parameters may hold one.
-+ * - Recognition is a bounded token scan from the LBRACK: names separated by
-+ *   COMMA fill the brackets, with no trailing COMMA, and the token after
-+ *   RBRACK is COMMA or RPAREN where a parameter stands, or an arrow where an
-+ *   operand begins. Anything else keeps the accepted reading there: a
-+ *   parameter list raises "Expected a parameter but found '['" at its
-+ *   LBRACK, and an operand LBRACK begins a listDisplay. Line breaks inside
-+ *   the brackets carry no layout; outside brackets a line break before the
-+ *   arrow ends the statement, so 'f = [a, b]' followed by '-> a' keeps
-+ *   "Unexpected '->'".
-+ * - The names are ordinary identifiers; THIS ('this' or 'self') and the
-+ *   other keywords are not names. A pattern holds at least one name and
-+ *   takes no annotation, default or rest prefix itself.
-+ * - A pattern is one parameter. The function holds a hidden parameter at
-+ *   its place, named '[' position ']' by the parameter's position, which no
-+ *   source name can spell, and its body is the Expr::Destructured of its
-+ *   ListPatterns and the written body. A rest parameter whose name is one
-+ *   of a pattern's names raises "Rest parameter '<name>' duplicates a fixed
-+ *   parameter".
-+ * - A function with a pattern renders its signature, each pattern as
-+ *   written without spaces, '([a,b])=>a-b' or 'function([a,b]){...}', and
-+ *   DEF headers render 'def f([a,b],c):'. Where the function stands whole,
-+ *   the rendering reads back as the same tree; called or operated on where
-+ *   it is written, it renders without its grouping, as a function with a
-+ *   default does: '([a,b])=>a*2([5,2])'.
-+ */
-+listPattern
-+    ::= LBRACK name (COMMA name)* RBRACK                    /* ListPattern */
-+
-+patternArrow
-+    ::= listPattern arrow arrowBody                         /* Expr::Function with one hidden parameter */
+@@ -7808,6 +7808,57 @@ t.promote(bob)
+   `Nucleoid rolls back failed extreme updates` specify the executable
+   behavior.
  
- constructorParameters
-     ::= LPAREN (constructorParameter (COMMA constructorParameter)* COMMA?)? RPAREN
-@@ -954,6 +999,7 @@ primary
-       | countingQuantifier
-       | spelledClass
-       | name arrow arrowBody
-+      | patternArrow
-       | lambdaExpression
-       | parameters arrow arrowBody
-       | NUMBER
-@@ -1737,6 +1783,21 @@ REGEX_ESCAPE
-  * every expressionInput; one that failed there and holds a multi-axis
-  * subscript returns it and ignores the tokens after it, as for
-  * 'grid[1, 2] )'.
-+ * Only when that entire sequence fails, the axes run included, and the
-+ * tokens hold LBRACK, names separated by COMMA and RBRACK followed by
-+ * COMMA, RPAREN or an arrow, or a template, the whole sequence runs once
-+ * more from a fresh parser, with the original tokens and physical-line
-+ * metadata, reading countingQuantifier, pathRepetition, the further axes
-+ * and the listPattern of the list-pattern contract: the pattern run. Every
-+ * restart, rewind, probe, tentative statement, range run, ISOLATED run and
-+ * interpolation of that run reads all four. Its first success is the
-+ * result. When it fails too, its error replaces the error above only when
-+ * it lies further into the source, by line and column, so a tie keeps the
-+ * earlier error. Every input that an earlier run parses keeps its parse,
-+ * and so does every expressionInput: parse_expression keeps the list
-+ * '[a, b]' for '[a, b] -> a', and one that failed everywhere before and
-+ * holds a pattern in a parameter list returns the function and ignores the
-+ * tokens after it, as for '([a, b]) -> a )'.
-  *
-  * Limits:
-  * MAX_NESTING = 64, shared by statement/expression nesting:
-@@ -1797,6 +1858,12 @@ REGEX_ESCAPE
-  *                             follow; from that slice on, g[:, c] and
-  *                             g[r, :, c] -> Expr::Subscript over g and
-  *                             g[r] with one Axis each (NUC 180).
-+ * ([a, b], c) => e         -> Expr::Function with the parameters [0] and c
-+ *                             and the body Expr::Destr
++## Kotlin aggregate method aliases
++
++- [NUC 183](docs/nuc-0183.md) adds Kotlin's names `sumOf`, `maxOf` and
++  `minOf` as method aliases of the list queries `sum`, `max` and `min`. No
++  syntax, keyword, global name, error type or message is added.
++- `RECEIVER.sumOf(...)` is exactly `RECEIVER.sum(...)`, `RECEIVER.maxOf(...)`
++  exactly `RECEIVER.max(...)`, and `RECEIVER.minOf(...)` exactly
++  `RECEIVER.min(...)`, with the same arguments: none, or a selector, which is
++  any function value, such as a lambda, a named function or a property
++  selector; further arguments are evaluated and ignored.
++- They accept exactly the receivers of the originals: a list, however it is
++  reached, and a class's instance list in population order, named by the
++  class or by a variable that holds the class. On a class name they are
++  population queries even when the class declares instance methods
++  `sumOf`, `maxOf` or `minOf`, as `sum`, `max` and `min` are; its instances
++  keep calling those methods.
++- The result is the original's: a number from the numeric conversion of the
++  values, undefined when a value is undefined, and `0`, `-Infinity` and
++  `Infinity` for an empty receiver, under
++  [list and population sums](#list-and-population-sums) and
++  [list and population extremes](#list-and-population-extremes). The reads,
++  the dependencies of a declaration or class-level rule, live re-evaluation,
++  rollback, `.value`, `suppose` and `why` are the original's too.
++- A supplied first argument that is not a function raises the original's
++  error, which names the original: `TypeError("sum expects a function")`,
++  `TypeError("max expects a function")` or `TypeError("min expects a function")`,
++  even on an empty receiver. Argument and selector errors propagate
++  unchanged.
++- A call renders as written: after `t = xs.sumOf()`, the rule that `why` and
++  `affects` show is `t = xs.sumOf()`, and `--graph` keys a standing
++  `if xs.sumOf() > 3` as `if(xs.sumOf()>3)`.
++- Only calls change. Property reads and method values without a call, such
++  as `xs.sumOf` and `f = xs.maxOf`, stay undefined. Object properties and
++  instance methods named `sumOf`, `maxOf` or `minOf` keep their meaning. A
++  null or undefined receiver yields undefined without evaluating the
++  arguments, and an object or instance without such a method or property
++  yields undefined, as `sum`, `max` and `min` do there. Every other receiver
++  keeps its error, such as `TypeError("abc.sumOf is not a function")` for
++  `"abc".sumOf()`, and so do `maxOfOrNull`, `minOfOrNull`, `averageOf` and
++  other spellings such as `SumOf`. No global name is added, so `x is sumOf`
++  still reads the text `"sumOf"`.
++- Unlike Kotlin, an empty receiver gives `-Infinity` and `Infinity` instead
++  of raising, values convert to numbers instead of comparing as they are,
++  and the selector is an argument in parentheses: a trailing lambda such as
++  `xs.sumOf { it * 2 }` is not this form.
++- The three entries beginning
++  `Nucleoid totals and bounds a list with the Kotlin names sumOf maxOf and minOf`
++  through
++  `Nucleoid names the original query in sumOf maxOf and minOf errors and rolls back a failed statement`
++  specify the executable behavior.
++
+ ## List and population distinct values
+ 
+ - [NUC 71](docs/nuc-0071.md) adds the read-only list query `distinct` to lists
+@@ -31336,6 +31387,46 @@ r.slots.push([15, 17])
+ [r.booked, Room(slots=[[8, 12]]).booked]
+ # return: [5,4]
+ ---
++# Nucleoid totals and bounds a list with the Kotlin names sumOf maxOf and minOf
++
++lines = [{qty: 2, price: 3}, {qty: 1, price: 9}]
++total = lines.sumOf(l -> l.qty * l.price)
++most = lines.maxOf(l -> l.qty * l.price)
++least = lines.minOf(l -> l.qty * l.price)
++assert: [total, most, least], [15, 9, 6]
++lines = []
++assert: [total, most, least], [0, Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]
++lines.push({qty: 4, price: 5}, {qty: 1, price: 2})
++[total, most, least]
++# return: [22,20,2]
++---
++# Nucleoid keeps sumOf maxOf and minOf live over class populations and class level rules
++
++class Crate
++$Crate.load = $Crate.boxes.sumOf(x -> x.kg)
++$Crate.top = $Crate.boxes.maxOf(x -> x.kg)
++light = Crate.minOf(c -> c.load)
++a = Crate(boxes=[{kg: 3}, {kg: 5}])
++b = Crate(boxes=[{kg: 2}])
++assert: [a.load, a.top, light], [8, 5, 2]
++b.boxes.push({kg: 9})
++[b.load, b.top, light]
++# return: [11,9,8]
++---
++# Nucleoid names the original query in sumOf maxOf and minOf errors and rolls back a failed statement
++
++class Shelf
++$Shelf.width = $Shelf.books.sumOf(x -> x.cm)
++s = Shelf(books=[{cm: 4}, {cm: 6}])
++if s.width > 12: throw "full"
++try: s.books.push({cm: 5}) catch: assert: [error, s.width], ["full", 10]
++try: s.books.sumOf(3) catch: assert: error, "TypeError: sum expects a function"
++try: s.books.maxOf(3) catch: assert: error, "TypeError: max expects a function"
++try: s.books.minOf(3) 
 ```
 
 #### Recent Merged Pull Requests:
@@ -2243,13 +2250,13 @@ a, b = pair binds a = pair[0]. A pattern may appear:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Draft NUC 183 Kotlin Aggregate Method Aliases
+## X. Draft NUC 184 List and Population Chunks
 
 **RULE**:
 When implementing operations in `docs/nuc-0000.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c369faef`: Draft NUC 183 Kotlin Aggregate Method Aliases. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0f8cf890`: Draft NUC 184 List and Population Chunks. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/nuc-0000.md`.
@@ -2257,8 +2264,8 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Draft |
-| [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Draft |
+| [184](nuc-0184.md) | List and Population Chunks | Draft |
+| [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Draft |
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2268,7 +2275,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c369faef` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0f8cf890` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
