@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T20:44:36.729Z",
-  "total_records": 3107,
+  "last_updated": "2026-12-01T20:54:56.166Z",
+  "total_records": 3108,
   "domains": {
     "A": {
       "total": 29,
@@ -2910,7 +2910,7 @@
       ]
     },
     "K": {
-      "total": 217,
+      "total": 218,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3128,7 +3128,8 @@
         "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
         "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-lancedb-lancedb-core-invariants",
-        "DOM-K-6CD72FC1"
+        "DOM-K-6CD72FC1",
+        "DOM-K-AFB7E808"
       ]
     },
     "L": {
@@ -9840,8 +9841,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "80d7d1cd6984b278616f0372deba4077b46d6e38ba8519b5501cbdc2a2020a47",
-      "created_at": "2026-12-01T20:33:55.919Z"
+      "content_hash": "f97e321c0fdc0b4b57d737c85b736c5deba19b35c7c7612473a2eecd9fde4f26",
+      "created_at": "2026-12-01T20:54:56.166Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13008,8 +13009,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-schnell Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-research-knowledge-intelligence-black-forest.md",
       "repository": "black-forest-labs/FLUX.1-schnell",
-      "content_hash": "cc17f240a85108cef146c78b591912303c54ff226f0aa239f31f0c4924f8a91f",
-      "created_at": "2026-11-30T11:42:00.328Z"
+      "content_hash": "13da3c2a3c9be8b45a117af9433789209e00605e989efe56f505802667002782",
+      "created_at": "2026-12-01T20:53:58.001Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-core-invariants",
@@ -13068,8 +13069,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-schnell-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-schnell-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-black-forest-labs-flux.1-schnell-learnings",
-      "content_hash": "b7bff0e3d3b2ec7b46ef0957559007fec375e942ace93a51f9ab598aec3271ab",
-      "created_at": "2026-11-30T11:42:20.158Z"
+      "content_hash": "10229ad88b35e62edb160e83fb07c93961f89299991cf8902ad7d97f7341c7f1",
+      "created_at": "2026-12-01T20:54:18.556Z"
     },
     "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-flux-iac-tofu-controller-learnings-core-invariants",
@@ -15343,8 +15344,8 @@
       "title": "Architecture Intelligence: HelixDB/helix-db Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-architecture-intelligence-helixdb-helix-db-core-invariants.md",
       "repository": "HelixDB/helix-db",
-      "content_hash": "40ba4756d70c6810bb169dd2cb7373f189c6f5c2ff91e735bbf8d77af0d7c9c7",
-      "created_at": "2026-12-01T07:06:00.106Z"
+      "content_hash": "bdf4f9970ff11a6f7e116b61de81dbbf8d5878e4949e2f034d72a567de426a7f",
+      "created_at": "2026-12-01T20:54:15.000Z"
     },
     "DOM-D-C8957CC0": {
       "record_id": "DOM-D-C8957CC0",
@@ -15403,8 +15404,8 @@
       "title": "Architecture Intelligence: helixdb-helix-db-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-helixdb-helix-db-learnings-architecture-intelligence-helixdb-helix-db-learnings-.md",
       "repository": "helixdb-helix-db-learnings",
-      "content_hash": "8aac5fea7c0c7c2f0e983d9add9d297cf737ad830870972099723a25fe07b4aa",
-      "created_at": "2026-12-01T07:06:33.543Z"
+      "content_hash": "014fb8b1dfa2cb82a2b75a1cc6f5057a87b5f00cadbe3b5b6168501542617a99",
+      "created_at": "2026-12-01T20:54:54.622Z"
     },
     "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lingyired-status-trio-core-invariants",
@@ -53418,6 +53419,54 @@
       "confidence": 0.81,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T19:12:13.345Z"
+    },
+    "DOM-K-AFB7E808": {
+      "record_id": "DOM-K-AFB7E808",
+      "domain_letter": "K",
+      "domain_id": "quality_verification",
+      "domain_name": "Quality & Verification Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "H",
+          "id": "technical_construction",
+          "name": "Technical Construction Intelligence"
+        }
+      ],
+      "title": "test(ts-sdk): fix the typed datetime parameter test on main",
+      "content": "When implementing operations in `sdks/typescript/test/basic.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "1660e7ad63e243c0b43ac286388d7b56afb5cfe8975ccca8c287746db55e36ef",
+      "summary": "Prevents defects observed in production commit `a06c101f`: test(ts-sdk): fix the typed datetime parameter test on main. Unvalidated executio -> When implementing operations in `sdks/typescript/test/basic.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transi",
+      "provenance": {
+        "source_uri": "project://helixdb-helix-db/helixdb-helix-db-learnings.md",
+        "source_version": "fd063b15",
+        "observed_at": "2026-12-01T20:54:12.812Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (helixdb-helix-db)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of helixdb-helix-db"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "H"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T20:54:53.793Z"
     }
   }
 }

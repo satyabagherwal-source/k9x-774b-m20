@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-L531",
-    "timestamp": "2026-11-30T09:32:51.325Z",
-    "repository": "XingChen-AGI/Xing4.1-Preview-NVFP4",
-    "learningId": "learn-huggingface-xingchen-agi-xing4-1-preview-nvfp4",
-    "contentHash": "a8a4475e91fd63db90f5b3542512d9758f644a318b388ff9a4c8600823fa3592",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-LXI4",
-    "timestamp": "2026-11-30T09:33:28.156Z",
-    "repository": "BAAI/bge-m3",
-    "learningId": "learn-huggingface-baai-bge-m3",
-    "contentHash": "eb5eb7feb04bbb0fba2fb88c04ac566e9834f03579789111381d7a6b229864b1",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-QN7Z",
     "timestamp": "2026-11-30T09:37:08.111Z",
     "repository": "cilium/cilium",
@@ -7490,6 +7460,36 @@
     "repository": "MaterializeInc/materialize",
     "learningId": "learn-github-materializeinc-materialize",
     "contentHash": "86d79b146a1ddcfb9e5e4754fd4d3bc79b595b510f0598dc45f264cf9663cc75",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-CWE8",
+    "timestamp": "2026-12-01T20:53:57.632Z",
+    "repository": "black-forest-labs/FLUX.1-schnell",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+    "contentHash": "0a1e7577145bf59965ae39a268d38f9092ee0f2651f2a3165a1f1dfe3053f3e8",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-D99P",
+    "timestamp": "2026-12-01T20:54:14.317Z",
+    "repository": "HelixDB/helix-db",
+    "learningId": "learn-github-helixdb-helix-db",
+    "contentHash": "7cd3820311ac65687ad9a3fcfcd22cad22caf305aaee516a1dbbffb1b3fcbf56",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

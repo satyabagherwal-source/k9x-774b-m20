@@ -15144,3 +15144,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T20:33:41.167Z |
 | `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-01T20:44:12.357Z |
 | `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `382220fb` | Multi-dimensional audit evidence | 2026-12-01T20:44:27.767Z |
+| `learn-huggingface-black-forest-labs-flux-1-schnell` | `https://huggingface.co/black-forest-labs/FLUX.1-schnell` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T20:53:57.693Z |
+| `learn-github-helixdb-helix-db` | `https://github.com/HelixDB/helix-db` | `fd063b15` | Multi-dimensional audit evidence | 2026-12-01T20:54:14.322Z |
+| `learn-dom-k-afb7e808` | `project://helixdb-helix-db` | `fd063b15` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-01T20:54:53.834Z |

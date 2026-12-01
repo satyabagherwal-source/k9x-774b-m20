@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source**: github ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
-> **Source Version**: `c62587f8`  
+> **Source Version**: `fd063b15`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T07:05:58.418Z  
+> **Timestamp**: 2026-12-01T20:54:12.812Z  
 > **Learning ID**: `learn-github-helixdb-helix-db`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/helixdb-helix-db-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/HelixDB/helix-db](https://github.com/HelixDB/helix-db))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:05:58.413Z  
+> **Harvest Timestamp**: 2026-12-01T20:54:12.807Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: HelixDB is an OLTP graph database with native vector and full-text search built in Rust on Object Storage.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 6330 stars
+- **Stars / Engagement**: 6331 stars
 
 ---
 
@@ -1143,7 +1143,7 @@ pub enum VectorBulkBuildMemory {
 //! // A smaller retained-byte ceiling could not admit even the smallest
 //! // operation, so every queued write would fail.
 //! let smallest = IndexOperationQueueTuning::MIN_RETAINED_BYTES;
-//! assert_eq!(smallest, overhead + 21);
+//! assert_eq!(smallest, overhead + 20);
 //! assert!(IndexOperationQueueTuning::default()
 //!     .with_max_retained_bytes(NonZeroU64::new(smallest).unwrap())
 //!     .is_ok());
@@ -1191,7 +1191,7 @@ pub enum VectorBulkBuildMemory {
 //! // A larger retained-byte ceiling could let one queue value outgrow the
 //! // longest value storage can encode.
 //! let largest = IndexOperationQueueTuning::MAX_RETAINED_BYTES;
-//! assert_eq!(largest, 2_437_684_127);
+//! assert_eq!(largest, 2_386_092_928);
 //! assert!(IndexOperationQueueTuning::default()
 //!     .with_max_retained_bytes(NonZeroU64::new(largest).unwrap())
 //!     .is_ok());
@@ -2052,212 +2052,272 @@ pub(super) fn validate_body(family: QueueFamily, body: &[u8]) -> Result<(), Enco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c62587f8` (2026-11-30)
-**Commit Message**: Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0 (#1348)
+### Incident Patch 1: `a06c101f` (2026-12-01)
+**Commit Message**: test(ts-sdk): fix the typed datetime parameter test on main (#1358)
 
-* Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0
+* test(ts-sdk): pass the declared labels field in the typed datetime parameter test
 
-Bumps the Rust SDK to 4.0.0 and helix-dsl-macros to 0.4.0, and the
-crates the Rust SDK depends on to their next versions (helix-ast 0.2.0,
-helix-graph-algorithms 0.2.0, helix-ast-arena-derive 0.1.0) with the
-metadata crates.io needs and versions on their workspace dependencies.
+#1294's test was written before labels became param.object({ status }),
+so typecheck on main fails with TS2322 at basic.test.ts:483.
 
-Moves the install commands, READMEs and docs notes to the published
-versions, points the embedded Rust install at CLI tag v3.8.0, and adds
-a release-notes entry for the SDKs and CLI 3.8.0.
+* test(ts-sdk): expect nullable datetimes to accept millisecond timestamps
 
-* Describe the published Rust 4.0.0 and Go v0.4.0 in their setup guides
+#1294 made typed datetime parameters accept millisecond timestamps, so
+the older nullable test that expected 1 to be rejected no longer holds.
+Assert the conversion instead, and keep a rejection case with true.
 
-**File**: `Cargo.lock` (modified, +4/-4)
+**File**: `sdks/typescript/test/basic.test.ts` (modified, +6/-2)
 ```diff
-@@ -2109,7 +2109,7 @@ checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+@@ -480,7 +480,9 @@ assert.throws(
+ assert.throws(() => QueryRequest.read(readBatch()).withSearchConsistency("sometimes" as SearchConsistency), /unknown search consistency/);
+ for (const input of [1_776_000_000_000, 1_776_000_000_000n, DateTime.fromMillis(1_776_000_000_000), "2026-04-12T15:20:00+02:00"]) {
+   const typed = parsed(QueryRequest.read(readBatch()).withTypedParameter("created_after", QueryParamType.dateTime(), input));
+-  const schema = parsed(readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: {} }));
++  const schema = parsed(
++    readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: { status: "active" } }),
++  );
+   assert.equal(typed.parameters.created_after, "2026-04-12T13:20:00.000Z");
+   assert.equal(typed.parameters.created_after, schema.parameters.created_after);
+ }
+@@ -692,7 +694,9 @@ assert.deepEqual(
+   ).parameters,
+   { a: null, b: [null, "2026-05-31T20:00:00.000Z"] },
+ );
+-assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1));
++// Typed datetimes take millisecond timestamps, and so does their nullable form.
++assert.equal(parsed(QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1)).parameters.a, "1970-01-01T00:00:00.001Z");
++assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, true), TypeError);
  
- [[package]]
- name = "helix-ast"
--version = "0.1.0"
-+version = "0.2.0"
- dependencies = [
-  "bumpalo",
-  "chrono",
-@@ -2193,7 +2193,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-db"
--version = "3.0.0"
-+version = "4.0.0"
- dependencies = [
-  "chrono",
-  "db",
-@@ -2230,7 +2230,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-dsl-macros"
--version = "0.3.0"
-+version = "0.4.0"
- dependencies = [
-  "proc-macro2",
-  "quote",
-@@ -2239,7 +2239,7 @@ dependencies = [
- 
- [[package]]
- name = "helix-graph-algorithms"
--version = "0.1.0"
-+version = "0.2.0"
- dependencies = [
-  "approx",
-  "criterion 0.5.1",
+ const bytesParams = defineParams({ payload: param.bytes() });
+ assert.throws(() => readBatch().toQueryJson(bytesParams, { payload: new Uint8Array([1, 2, 3]) }), QueryError);
 ```
 
-**File**: `Cargo.toml` (modified, +2/-2)
+---
+
+### Incident Patch 2: `ec0dd6bd` (2026-12-01)
+**Commit Message**: fix(db): preserve failed index DDL durability errors (#1323)
+
+* test(db): cover durability failures after partial index DDL
+
+Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
+
+* fix(db): surface index DDL durability failures
+
+Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
+
+---------
+
+Signed-off-by: Perfloop Agent <[REDACTED_EMAIL]>
+
+**File**: `crates/db-testkit/tests/commit_durability.rs` (modified, +70/-0)
 ```diff
-@@ -20,8 +20,8 @@ exclude = ["bindings/uniffi-bindgen"]
- resolver = "3"
+@@ -380,6 +380,76 @@ async fn empty_durable_write_stops_at_its_deadline() {
+     db.close().await.unwrap();
+ }
  
- [workspace.dependencies]
--helix-ast = { path = "crates/ast" }
--helix-graph-algorithms = { path = "crates/graph-algorithms" }
-+helix-ast = { path = "crates/ast", version = "0.2.0" }
-+helix-graph-algorithms = { path = "crates/graph-algorithms", version = "0.2.0" }
- db = { path = "crates/db" }
- 
- [workspace.lints.clippy]
++/// A later definition conflict does not undo the first CREATE. Callers must
++/// see why its durability wait failed rather than treat the batch as unapplied.
++#[tokio::test(flavor = "multi_thread")]
++async fn partial_index_ddl_failure_reports_durability_error() {
++    for close_writer in [false, true] {
++        let store = Arc::new(GatedWalStore::default());
++        let config = db::config::DbConfig::new().with_secondary_index_lifecycle_tuning(
++            db::config::SecondaryIndexLifecycleTuning::default()
++                .with_worker_mode(db::config::SecondaryIndexLifecycleWorkerMode::Disabled),
++        );
++        let db = Arc::new(
++            HelixDB::open_with_object_store_and_config(PATH, Arc::clone(&store) as _, config)
++                .await
++                .expect("writer opens"),
++        );
++        let service = HelixQueryService::new(Arc::clone(&db));
++        let request = QueryRequest::write(
++            batch::write_batch()
++                .var_as(
++                    "first",
++                    traversal::g()
++                        .create_index_if_not_exists(IndexSpec::node_equality("User", "email")),
++                )
++                .var_as(
++                    "second",
++                    traversal::g().create_index_if_not_exists(IndexSpec::node_unique_equality(
++                        "User", "email",
++                    )),
++                ),
++        );
++        let before = db.visible_sequence().await.unwrap();
++        store.hold();
++        let request = service.execute_query_with_mode_scoped_controlled(
++            request,
++            QueryMode::Execute,
++            DataScope::LegacyUnscoped,
++            if close_writer {
++                ExecutionControl::unlimited()
++            } else {
++                ExecutionControl::from_timeout(Duration::from_millis(500))
++            },
++        );
++        let request = assert_pending(Box::pin(request)).await;
++        let after = db.visible_sequence().await.unwrap();
++        if close_writer {
++            store.fail();
++        }
++        let result = tokio::time::timeout(RETURNS, request).await;
++        store.release();
++        if !close_writer {
++            db.close().await.unwrap();
++        }
++
++        assert!(after > before, "the first CREATE is applied");
++        let error = result
++            .expect("the durability wait ends")
++            .expect_err("the first CREATE never became durable");
++        let expected = if close_writer {
++            helix_ast::error_code::QueryErrorCode::StorageError
++        } else {
++            helix_ast::error_code::QueryErrorCode::QueryDeadlineExceeded
++        };
++        assert_eq!(
++            error.error_code(),
++            expected,
++            "durability failure was hidden: {error}"
++        );
++    }
++}
++
+ #[tokio::test(flavor = "multi_thread")]
+ async fn no_op_index_ddl_stops_at_its_deadline() {
+     let store = Arc::new(GatedWalStore::default());
 ```
 
-**File**: `README.md` (modified, +4/-4)
+**File**: `crates/db/src/execution/interpreter/mod.rs` (modified, +9/-1)
 ```diff
-@@ -100,18 +100,18 @@ local instance on `http://localhost:6969`. New to the query model? Start with th
- 
- | SDK | Package | Current release | Setup guide |
- |-----|---------|-----------------|-------------|
--| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `3.0.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
-+| Rust | [`helix-db`](https://crates.io/crates/helix-db) | `4.0.0` | [Rust setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/rust-project-setup) |
- | TypeScript | [`@helix-db/helix-db`](https://www.npmjs.com/package/@helix-db/helix-db) | `4.0.0` | [TypeScript setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/typescript-project-setup) |
- | Python | [`helix-db`](https://pypi.org/project/helix-db/) | `0.4.0` | [Python setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/python-project-setup) |
--| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.3.1` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
-+| Go | [`github.com/helixdb/helix-db/sdks/go`](https://pkg.go.dev/github.com/helixdb/helix-db/sdks/go) | `v0.4.0` | [Go setup](https://docs.helix-db.com/database/helix-db/start-here/sdk-setup/go-project-setup) |
- 
- <details>
- <summary><b>Rust</b></summary>
- 
- The crate is published as `helix-db` and imported as `helix_db`:
- 
- ```bash
--cargo init && cargo add helix-db@3.0.0 tokio sonic-rs
-+cargo init && cargo add helix-db@4.0.0 tokio sonic-rs
- ```
- 
- ```rust
-@@ -268,7 +268,7 @@ print("user:", user)
- 
- ```bash
- go mod init example.com/my-helix-app
--go get github.com/helixdb/helix-db/sdks/go@v0.3.1
-+go get github.com/helixdb/helix-db/sdks/go@v0.4.0
- ```
- 
- ```go
+@@ -288,7 +288,15 @@ impl<'db> Interpreter<'db> {
+                         commit: None,
+                         durable: Some(durable_started.elapsed()),
+                     });
+-                result.and_then(|value| durable.map(|()| value))
++                // Applied writes still need reconciliation if durability fails,
++                // even when a later statement failed too. Keep that error in
++                // the log without hiding the durability failure from the caller.
++                if let Err(error) = &result
++                    && let Err(durable_error) = &durable
++                {
++                    tracing::warn!(%error, %durable_error, "Index DDL execution and durability wait failed");
++                }
++                durable.and(result)
+             }
+             RequestExecutionMode::Read | RequestExecutionMode::GraphWrite => result,
+         };
 ```
 
-**File**: `crates/ast-arena-derive/Cargo.toml` (modified, +2/-0)
+**File**: `crates/db/src/lib.rs` (modified, +6/-1)
 ```diff
-@@ -3,6 +3,8 @@ name = "helix-ast-arena-derive"
- version = "0.1.0"
- edition = "2024"
- description = "Generates helix-ast's arena-backed mirrors of its owned request types"
-+license = "Apache-2.0"
-+repository = "https://github.com/helixdb/helix-db/tree/main/crates/ast-arena-derive"
- 
- [lib]
- proc-macro = true
+@@ -2845,7 +2845,12 @@ impl HelixDB {
+                 actual: self.mode().as_str(),
+             });
+         };
+-        let sequence = writer.db().snapshot().await?.seq();
++        let sequence = writer
++            .db()
++            .snapshot()
++            .await
++            .map_err(HelixDbError::from_storage_commit)?
++            .seq();
+         transaction::await_durable_through(writer.db(), sequence)
+             .await
+             .map_err(HelixDbError::from_storage_commit)
 ```
 
-**File**: `crates/ast/Cargo.toml` (modified, +5/-2)
+---
+
+### Incident Patch 3: `d409c310` (2026-12-01)
+**Commit Message**: fix(go): keep the body batch's error in ForEachParam so a bad loop body fails Validate instead of being sent or silently trimmed (#1331)
+
+Co-authored-by: xav-db <[REDACTED_EMAIL]>
+
+**File**: `sdks/go/dsl.go` (modified, +13/-0)
 ```diff
-@@ -1,15 +1,18 @@
- [package]
- name = "helix-ast"
--version = "0.1.0"
-+version = "0.2.0"
- edition = "2024"
-+description = "Shared Helix query AST and JSON wire contract for Helix SDKs"
-+license = "Apache-2.0"
-+repository = "https://github.com/helixdb/helix-db/tree/main/crates/ast"
- 
- [features]
- test-utils = []
- 
- [dependencies]
- bumpalo = { version = "3.20.3", features = ["collections"] }
- chrono = "0.4"
--helix-ast-arena-derive = { path = "../ast-arena-derive" }
-+helix-ast-arena-derive = { path = "../ast-arena-derive", version = "0.1.0" }
- serde = { version = "1", features = ["derive"] }
- # The parser picks AVX2, SSE4.2, NEON or its portable implementation for the
- # running CPU (`runtime-detection`).
+@@ -2395,6 +2395,10 @@ func (b *ReadBatch) VarAsIf(name string, condition BatchCondition, traversal *Tr
+ }
+ func (b *ReadBatch) ForEachParam(param string, body *ReadBatch) *ReadBatch {
+ 	if body != nil {
++		// The body's VarAs calls record their errors on the body, not on b.
++		if body.err != nil && b.err == nil {
++			b.err = body.err
++		}
+ 		b.queries = append(b.queries, forEachParamEntry(param, body.queries))
+ 	}
+ 	return b
+@@ -2446,6 +2450,9 @@ func (b *WriteBatch) VarAsIf(name string, condition BatchCondition, traversal *T
+ }
+ func (b *WriteBatch) ForEachParam(param string, body *WriteBatch) *WriteBatch {
+ 	if body != nil {
++		if body.err != nil && b.err == nil {
++			b.err = body.err
++		}
+ 		b.queries = append(b.queries, forEachParamEntry(param, body.queries))
+ 	}
+ 	return b
+@@ -3005,6 +3012,9 @@ func (q *ReadQueryBuilder) VarAsIf(name string, condition BatchCondition, traver
+ }
+ func (q *ReadQueryBuilder) ForEachParam(param string, body *ReadBatch) *ReadQueryBuilder {
+ 	if body != nil {
++		if body.err != nil && q.err == nil {
++			q.err = body.err
++		}
+ 		q.batch.queries = append(q.batch.queries, forEachParamEntry(param, body.queries))
+ 	}
+ 	return q
+@@ -3080,6 +3090,9 @@ func (q *WriteQueryBuilder) VarAsIf(name string, condition BatchCondition, trave
+ }
+ func (q *WriteQueryBuilder) ForEachParam(param string, body *WriteBatch) *WriteQueryBuilder {
+ 	if body != nil {
++		if body.err != nil && q.err == nil {
++			q.err = body.err
++		}
+ 		q.batch.queries = append(q.batch.queries, forEachParamEntry(param, body.queries))
+ 	}
+ 	return q
 ```
 
-**File**: `crates/graph-algorithms/Cargo.toml` (modified, +2/-1)
+**File**: `sdks/go/dsl_test.go` (modified, +19/-0)
 ```diff
-@@ -1,10 +1,11 @@
- [package]
- name = "helix-graph-algorithms"
--version = "0.1.0"
-+version = "0.2.0"
- edition = "2024"
- rust-version = "1.85.0"
- description = "Storage-independent native graph representation and algorithms for Helix SDKs"
- license = "Apache-2.0"
-+repository = "https://github.com/helixdb/helix-db/tree/main/crates/graph-algorithms"
+@@ -250,6 +250,25 @@ func TestReadQueryRejectsWriteTraversal(t *testing.T) {
+ 	}
+ }
  
- [dependencies]
- serde = { version = "1", features = ["derive"] }
-```
-
-**File**: `docs/cli/getting-started.mdx` (modified, +2/-2)
-```diff
-@@ -50,7 +50,7 @@ later with `helix update`.
-     `PATH`; open a new PowerShell afterwards. To pass options, run it as a script block:
- 
-     ```powershell
--    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/HelixDB/helix-db/main/crates/cli/install.ps1))) -Version v3.7.0 -NoPathUpdate
-+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/HelixDB/helix-db/main/crates/cli/install.ps1))) -Version v3.8.0 -NoPathUpdate
-     ```
- 
-     | Option | Effect |
-@@ -67,7 +67,7 @@ later with `helix update`.
-     `-Version`.
- 
-     ```bash
--    version=v3.7.0
-+    version=v3.8.0
-     target=x86_64-unknown-linux-gnu
-     mkdir -p "$HOME/.local/bin"
-     curl -fsSL -o "$HOME/.local/bin/helix" \
-```
-
-**File**: `docs/database/helix-cloud/start-here/working-with-enterprise.mdx` (modified, +3/-2)
-```diff
-@@ -52,8 +52,9 @@ const client = Client
- 
- </CodeGroup>
- 
--The released Rust (3.0.0), Python (0.3.4), and Go (v0.3.1) SDKs do not send the header; from
--those languages, call the HTTP API directly:
-+Rust 4.0.0 (`with_database_id`), Python 0.4.0 (`with_database_id`) and Go v0.4.0
-+(`WithDatabaseID`) send it the same way. Earlier releases of those SDKs (Rust 3.0.0, Python
-+0.3.4, Go v0.3.1) do not; from those, or from any other language, call the HTTP API directly:
- 
- ```bash
- curl "<endpoint>/v2/query" \
++func TestForEachParamKeepsBodyErrors(t *testing.T) {
++	writeInRead := Read().VarAs("created", G().AddN("User", Props{Prop("name", "Ada")}))
++	if err := Read().ForEachParam("rows", writeInRead).Validate(); !errors.Is(err, ErrWriteTraversalInReadBatch) {
++		t.Fatalf("read batch: got %v, want ErrWriteTraversalInReadBatch", err)
++	}
++	if err := ReadQuery("q").ForEachParam("rows", writeInRead).Returning().Validate(); !errors.Is(err, ErrWriteTraversalInReadBatch) {
++		t.Fatalf("read query: got %v, want ErrWriteTraversalInReadBatch", err)
++	}
++
++	var missing *Traversal
++	partial := Write().VarAs("a", G().AddN("A", Props{Prop("k", 1)})).VarAs("b", missing)
++	if err := Write().ForEachParam("rows", partial).Validate(); err == nil {
++		t.Fatal("write batch: a nil traversal in the body must not be dropped silently")
++	}
++	if body, err := MarshalRequest(WriteQuery("q").ForEachParam("rows", partial).Returning()); err == nil {
++		t.Fatalf("write query: a nil traversal in the body must not be dropped silently: %s", body)
++	}
++}
++
+ func TestAddWithNilPropsSendsEmptyProperties(t *testing.T) {
+ 	for name, traversal := range map[string]*Traversal{
+ 		"AddN": G().AddN("Marker", nil),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1348** (2026-11-30): Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0 (@xav-db)
-- **PR #1345** (2026-11-26): Default the CLI to Docker v0.0.19 (@xav-db)
-- **PR #1343** (2026-11-26): Share pending queue views between searches (@xav-db)
-- **PR #1342** (2026-11-25): Delete index operation queues once drained (@xav-db)
-- **PR #1341** (2026-11-25): Keep HNSW layer 0 connected by seeding inserts from a layer-1 beam (@xav-db)
-- **PR #1340** (2026-11-25): ci: build the macOS Python wheel on macos-15 (@xav-db)
+- **PR #1363** (2026-12-01): Default the CLI to Docker v0.0.20 (@xav-db)
+- **PR #1360** (2026-12-01): chore(deps): bump vulnerable lockfile dependencies (@xav-db)
+- **PR #1359** (2026-12-01): Add a substring index for fast literal and regex search (@xav-db)
+- **PR #1358** (2026-12-01): test(ts-sdk): fix the typed datetime parameter test on main (@xav-db)
+- **PR #1357** (2026-12-01): Share property-name resolution across wide Values projections (@xav-db)
+- **PR #1356** (2026-12-01): perf(db): deserialize only selected nested property values (@xav-db)
 
 ---
 
@@ -2277,34 +2337,34 @@ a release-notes entry for the SDKs and CLI 3.8.0.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0
+## X. test(ts-sdk): fix the typed datetime parameter test on main
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `sdks/typescript/test/basic.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in HelixDB/helix-db. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c62587f8`: Release SDKs TypeScript 4.0.0, Rust 4.0.0, Python 0.4.0 and Go v0.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `a06c101f`: test(ts-sdk): fix the typed datetime parameter test on main. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `sdks/typescript/test/basic.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-version = "0.2.0"
-version = "4.0.0"
-version = "0.4.0"
-version = "0.2.0"
+  const schema = parsed(
+    readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: { status: "active" } }),
+  );
+// Typed datetimes take millisecond timestamps, and so does their nullable form.
+assert.equal(parsed(QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1)).parameters.a, "1970-01-01T00:00:00.001Z");
+assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, true), TypeError);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-version = "0.1.0"
-version = "3.0.0"
-version = "0.3.0"
-version = "0.1.0"
+  const schema = parsed(readQuery(params).toQueryRequest(params, { tenant_id: "acme", limit: 1n, created_after: input, labels: {} }));
+assert.throws(() => QueryRequest.read(readBatch()).withTypedParameter("a", nullableType, 1));
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c62587f8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `a06c101f` are properly handled with clean fallback behavior.

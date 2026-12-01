@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T20:44:27.774Z",
-  "total_cycles_completed": 14320,
-  "total_learnings_persisted": 14320,
-  "total_rules_promoted": 12609,
+  "last_updated": "2026-12-01T20:54:14.328Z",
+  "total_cycles_completed": 14322,
+  "total_learnings_persisted": 14322,
+  "total_rules_promoted": 12610,
   "history": [
-    {
-      "timestamp": "2026-12-01T05:36:59.530Z",
-      "repository": "ajeetdsouza/zoxide",
-      "learningId": "learn-github-ajeetdsouza-zoxide",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T05:56:15.497Z",
-      "repository": "harness-hub/Inkling-2-Mini-pi-adapted",
-      "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T05:56:25.029Z",
       "repository": "maziyarpanahi/openmed",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T20:44:27.774Z",
       "repository": "MaterializeInc/materialize",
       "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T20:53:57.699Z",
+      "repository": "black-forest-labs/FLUX.1-schnell",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-schnell",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T20:54:14.328Z",
+      "repository": "HelixDB/helix-db",
+      "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
