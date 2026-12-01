@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T02:11:25.751Z",
-  "total_cycles_completed": 14084,
-  "total_learnings_persisted": 14084,
-  "total_rules_promoted": 12444,
+  "last_updated": "2026-12-01T02:21:24.038Z",
+  "total_cycles_completed": 14086,
+  "total_learnings_persisted": 14086,
+  "total_rules_promoted": 12445,
   "history": [
-    {
-      "timestamp": "2026-11-30T14:59:14.430Z",
-      "repository": "gocd/gocd",
-      "learningId": "learn-github-gocd-gocd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T14:59:18.698Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T14:59:20.672Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T02:11:25.751Z",
       "repository": "infiniflow/infinity",
       "learningId": "learn-github-infiniflow-infinity",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:21:21.595Z",
+      "repository": "tencent/Hy-Memory-30B-A3B",
+      "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:21:24.038Z",
+      "repository": "apache/maka",
+      "learningId": "learn-github-apache-maka",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

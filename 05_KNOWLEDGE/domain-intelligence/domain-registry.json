@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T02:12:03.987Z",
+  "last_updated": "2026-12-01T02:21:35.961Z",
   "total_records": 3052,
   "domains": {
     "A": {
@@ -9785,8 +9785,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "621692df6cf352f629968df79fd4bd96fc3cad02b46dd100d23e69cbc1a56bb7",
-      "created_at": "2026-12-01T00:44:56.451Z"
+      "content_hash": "c08c0f3513e65519bba9be2f03b90a5b62f24d9b90670f4ec0033f233e36ecf8",
+      "created_at": "2026-12-01T02:21:35.961Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -21148,8 +21148,8 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-research-knowledge-intelligence-tencent-hy-memory-3.md",
       "repository": "tencent/Hy-Memory-30B-A3B",
-      "content_hash": "3efb80af90be6effdcf99e89b9ce36db4585d63683c1d2bf6261f9957316e839",
-      "created_at": "2026-11-27T10:34:22.640Z"
+      "content_hash": "0c612bc7a125b7c00d5c527dc339034efb14ea75ceecd9982dd717ffd675de6a",
+      "created_at": "2026-12-01T02:21:21.888Z"
     },
     "DOM-H-8C16206C": {
       "record_id": "DOM-H-8C16206C",
@@ -21205,8 +21205,8 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-tencent-hy-memory-30b-a3b-learnings-research-knowledge-intelligence-hf-tencen.md",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
-      "content_hash": "a6f5c1d10237afdb4840ff551f5c5276f7b6a6d112ac245b58d55a15401723cc",
-      "created_at": "2026-11-27T10:34:28.620Z"
+      "content_hash": "5de0ec50ce42a4f1a2ef24db5e62c06b5dc68aae41f0c4ef570eb5f1b8d646eb",
+      "created_at": "2026-12-01T02:21:34.930Z"
     },
     "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-clementtsang-bottom-core-invariants",
@@ -40093,8 +40093,8 @@
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "repository": "apache/maka",
-      "content_hash": "bada2690c4b35f56d51c67ceb26469e7ba8cb9aba53fa75d0716d460edab7cd4",
-      "created_at": "2026-11-28T04:38:40.373Z"
+      "content_hash": "8f104722a17f88aacd57a9ec106372c7e78253472b6c57d24b48e551f025006f",
+      "created_at": "2026-12-01T02:21:24.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -40102,8 +40102,8 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-learnings-technical-construction-intelligence-apache-maka-learnings-.md",
       "repository": "apache-maka-learnings",
-      "content_hash": "5d9d0609ce8535e52460ec64608f545920c210bc8f24c98ed1bfb768a4937fa2",
-      "created_at": "2026-11-28T04:39:21.812Z"
+      "content_hash": "eb8c069d8eb656e5401e96d547a52a41b89e92b2db747140e2dab71db7636062",
+      "created_at": "2026-12-01T02:21:34.091Z"
     },
     "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-meshery-meshery-core-invariants",

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T02:12:03.987Z",
+  "last_updated": "2026-12-01T02:21:36.229Z",
   "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28240,
+  "total_items": 28243,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "621692df6cf352f629968df79fd4bd96fc3cad02b46dd100d23e69cbc1a56bb7",
+      "content_hash": "c08c0f3513e65519bba9be2f03b90a5b62f24d9b90670f4ec0033f233e36ecf8",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:44:56.451Z"
+      "persisted_at": "2026-12-01T02:21:35.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "20fb0dc69bcfd12791f285bce4c7807035b8554c4cb978fc3d466d3c88af24f2",
+      "content_hash": "fe2c12cb425be7eea3af326cdeba7528af58daba7d01c74d0afb728ea83d5f57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T00:44:56.742Z"
+      "persisted_at": "2026-12-01T02:21:36.229Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -249757,7 +249757,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "740a11057ed108007336bb6f5c4a5ffd26bb4c89f49daa80e718c9db20fad442",
+      "content_hash": "d996b1dd317a1835963d353d12766f2b4365870ff9aaf14d171dc6a959b6c160",
       "dossier_path": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-tencent-hy-memory-30b-a3b-learnings.md",
       "promoted_rules": [],
@@ -249766,7 +249766,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T10:34:22.214Z",
+      "verified_at": "2026-12-01T02:21:21.258Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249783,9 +249783,9 @@
       "title": "Research & Knowledge Intelligence: tencent/Hy-Memory-30B-A3B Core Invariants",
       "repository": "tencent/Hy-Memory-30B-A3B",
       "source_version": "hf-tencent-hy-memory-30b-a3b",
-      "content_hash": "3efb80af90be6effdcf99e89b9ce36db4585d63683c1d2bf6261f9957316e839",
+      "content_hash": "0c612bc7a125b7c00d5c527dc339034efb14ea75ceecd9982dd717ffd675de6a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T10:34:22.640Z"
+      "persisted_at": "2026-12-01T02:21:21.888Z"
     },
     "rule-8585": {
       "learning_id": "rule-8585",
@@ -249821,9 +249821,9 @@
       "title": "Research & Knowledge Intelligence: hf-tencent-hy-memory-30b-a3b-learnings Core Invariants",
       "repository": "hf-tencent-hy-memory-30b-a3b-learnings",
       "source_version": "HEAD",
-      "content_hash": "a6f5c1d10237afdb4840ff551f5c5276f7b6a6d112ac245b58d55a15401723cc",
+      "content_hash": "5de0ec50ce42a4f1a2ef24db5e62c06b5dc68aae41f0c4ef570eb5f1b8d646eb",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T10:34:28.620Z"
+      "persisted_at": "2026-12-01T02:21:34.930Z"
     },
     "learn-github-clementtsang-bottom": {
       "learning_id": "learn-github-clementtsang-bottom",
@@ -327023,8 +327023,8 @@
       "slug": "apache-maka",
       "platform": "github",
       "source_url": "https://github.com/apache/maka",
-      "source_version": "0c53b2a5",
-      "content_hash": "f57973e2e9b21f6caef99950ef6aadad3ee98de9fc38da1e2f4bc13e739b6136",
+      "source_version": "974a11d8",
+      "content_hash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
       "dossier_path": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/apache-maka-learnings.md",
       "promoted_rules": [
@@ -327067,6 +327067,11 @@
           "number": 11225,
           "title": "Fail-Safe Thread Parking on Unconfirmed Physical Resource Settlement",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11490,
+          "title": "resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -327074,7 +327079,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T08:30:18.713Z",
+      "verified_at": "2026-12-01T02:21:23.682Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -327116,10 +327121,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-apache-maka-technical-construction-intelligence-apache-maka-core-invariants.md",
       "title": "Technical Construction Intelligence: apache/maka Core Invariants",
       "repository": "apache/maka",
-      "source_version": "9c051de3",
-      "content_hash": "bada2690c4b35f56d51c67ceb26469e7ba8cb9aba53fa75d0716d460edab7cd4",
+      "source_version": "974a11d8",
+      "content_hash": "8f104722a17f88aacd57a9ec106372c7e78253472b6c57d24b48e551f025006f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T04:38:40.373Z"
+      "persisted_at": "2026-12-01T02:21:24.682Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka",
@@ -327128,10 +327133,10 @@
       "relative_path": "08_VERIFICATION/apache-maka-verification-protocol-empirical-defect-shield-for-apache-maka.md",
       "title": "Verification Protocol: Empirical Defect Shield for apache/maka",
       "repository": "apache/maka",
-      "source_version": "0c53b2a5",
-      "content_hash": "a100b04b88914b3411c2c221806948207d91c2055fc79e2edf1579789c8f979e",
+      "source_version": "974a11d8",
+      "content_hash": "2fa4ee3fdd8d3308d0849e21821dd00f5fbf2cbb32b846d3ab9c8cf432efecd2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T08:30:20.319Z"
+      "persisted_at": "2026-12-01T02:21:24.924Z"
     },
     "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-apache-maka-learnings-core-invariants",
@@ -327141,9 +327146,9 @@
       "title": "Technical Construction Intelligence: apache-maka-learnings Core Invariants",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "5d9d0609ce8535e52460ec64608f545920c210bc8f24c98ed1bfb768a4937fa2",
+      "content_hash": "eb8c069d8eb656e5401e96d547a52a41b89e92b2db747140e2dab71db7636062",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T04:39:21.812Z"
+      "persisted_at": "2026-12-01T02:21:34.091Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-apache-maka-learnings",
@@ -327153,9 +327158,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for apache-maka-learnings",
       "repository": "apache-maka-learnings",
       "source_version": "HEAD",
-      "content_hash": "a56b4b7a12a87a406bf797d50cf8d9b81a369a700fd511bbe871cd9da7da5737",
+      "content_hash": "55aa4819fc3d5694dbd0ab9ded85a025f94d79ad2000364f6edbb9bddd3e5a7d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T08:30:55.926Z"
+      "persisted_at": "2026-12-01T02:21:34.380Z"
     },
     "rule-9904": {
       "learning_id": "rule-9904",
@@ -364052,13 +364057,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-630L-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-MDYT-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8da0d0048e4f161942d7224d71c8dcb57343c8d25ea892b8a3501f050b6d3b0e",
+      "content_hash": "eff69a0a69f64cbd8000e1d9dd964bef47d799889eda3e9578afa79a7df5a351",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T00:44:56.139Z"
+      "persisted_at": "2026-12-01T02:21:35.675Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -389306,6 +389311,44 @@
       "content_hash": "2d9ef56b13cf88fbae3f47e5695e0bea6ce9d5c257ad517e4f97451ecb0d6f30",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T02:12:03.987Z"
+    },
+    "rule-11490": {
+      "learning_id": "rule-11490",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11490,
+      "title": "resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr",
+      "source_url": "https://github.com/apache/maka",
+      "source_version": "974a11d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T02:21:23.682Z"
+    },
+    "candidate_directive-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr": {
+      "item_id": "candidate_directive-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-M585-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr.md",
+      "title": "resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr",
+      "repository": "apache/maka",
+      "source_version": "974a11d8",
+      "content_hash": "b2a277e86cf5213ad8b50cbcb5370466ab73ede1203d68bffab1858de2fe68e7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T02:21:24.347Z"
+    },
+    "candidate_directive-agent-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr": {
+      "item_id": "candidate_directive-agent-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-MCIK-agent-resolve-sqlite_full-subjournal-bug-enable-responses-ws-delta-multi-pr.md",
+      "title": "agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr",
+      "repository": "apache-maka-learnings",
+      "source_version": "HEAD",
+      "content_hash": "685f22b7914012dfc6c859b24f560354977ade4ba73efe3523ae745747506044",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T02:21:33.794Z"
     }
   },
   "ai-builder-brain": {

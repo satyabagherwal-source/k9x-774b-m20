@@ -1745,8 +1745,8 @@
     "sourceUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
     "sourceVersion": "hf-tencent-hy-memory-30b-a3b",
     "license": "Open-Source",
-    "contentHash": "740a11057ed108007336bb6f5c4a5ffd26bb4c89f49daa80e718c9db20fad442",
-    "lastHarvestedAt": "2026-11-27T10:34:22.416Z",
+    "contentHash": "d996b1dd317a1835963d353d12766f2b4365870ff9aaf14d171dc6a959b6c160",
+    "lastHarvestedAt": "2026-12-01T02:21:21.589Z",
     "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b"
   },
   "addy0-com-free-open-technical-seo-crawler": {
@@ -13163,10 +13163,10 @@
     "repository": "apache/maka",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/maka",
-    "sourceVersion": "0c53b2a5",
+    "sourceVersion": "974a11d8",
     "license": "Apache-2.0",
-    "contentHash": "f57973e2e9b21f6caef99950ef6aadad3ee98de9fc38da1e2f4bc13e739b6136",
-    "lastHarvestedAt": "2026-11-29T08:30:18.987Z",
+    "contentHash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
+    "lastHarvestedAt": "2026-12-01T02:21:24.031Z",
     "learningId": "learn-github-apache-maka"
   },
   "hf-lakonik-pi-h3": {

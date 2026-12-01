@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T01:42:59.510Z",
+    "lastChecked": "2026-12-01T02:21:33.192Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T01:42:59.510Z"
+    "lastVerified": "2026-12-01T02:21:33.192Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:11:29.215Z",
-    "lastVerified": "2026-12-01T02:11:29.215Z",
+    "lastChecked": "2026-12-01T02:21:33.201Z",
+    "lastVerified": "2026-12-01T02:21:33.201Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -709,9 +709,9 @@
   "chrispybacon-dev-dockflare": {
     "name": "DockFlare",
     "officialUrl": "https://github.com/ChrispyBacon-dev/DockFlare",
-    "lastChecked": "2026-11-30T21:54:47.489Z",
+    "lastChecked": "2026-12-01T02:21:28.181Z",
     "revisionIdentifier": "9c7bed82",
-    "lastVerified": "2026-11-30T21:54:47.489Z"
+    "lastVerified": "2026-12-01T02:21:28.181Z"
   },
   "nirdiamant-rag_techniques": {
     "name": "RAG_Techniques",
@@ -2150,9 +2150,9 @@
   "caviraoss-longmemory": {
     "name": "LongMemory",
     "officialUrl": "https://github.com/CaviraOSS/LongMemory",
-    "lastChecked": "2026-11-30T05:49:48.090Z",
+    "lastChecked": "2026-12-01T02:21:30.727Z",
     "revisionIdentifier": "9d1deee0",
-    "lastVerified": "2026-11-30T05:49:48.090Z"
+    "lastVerified": "2026-12-01T02:21:30.727Z"
   },
   "1jehuang-jcode": {
     "name": "1jehuang/jcode",
@@ -2594,9 +2594,9 @@
   "taubyte-tau": {
     "name": "tau",
     "officialUrl": "https://github.com/taubyte/tau",
-    "lastChecked": "2026-11-30T07:07:14.529Z",
+    "lastChecked": "2026-12-01T02:21:25.819Z",
     "revisionIdentifier": "59816f6f",
-    "lastVerified": "2026-11-30T07:07:14.529Z"
+    "lastVerified": "2026-12-01T02:21:25.819Z"
   },
   "xerj-org-xerj": {
     "name": "xerj",
@@ -7953,5 +7953,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-maka": {
+    "name": "apache/maka",
+    "officialUrl": "https://github.com/apache/maka",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:21:22.600Z",
+    "lastVerified": "2026-12-01T02:21:22.600Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-maka",
+    "contentHash": "24a5c434cc1febd6cd66d4b62facb1a34ea7ceefcc38680b81f9dd851c8766d8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-tencent-hy-memory-30b-a3b": {
+    "name": "tencent/Hy-Memory-30B-A3B",
+    "officialUrl": "https://huggingface.co/tencent/Hy-Memory-30B-A3B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T02:21:20.764Z",
+    "lastVerified": "2026-12-01T02:21:20.764Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-tencent-hy-memory-30b-a3b",
+    "contentHash": "d996b1dd317a1835963d353d12766f2b4365870ff9aaf14d171dc6a959b6c160",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "nalexn-clean-architecture-swiftui": {
+    "name": "clean-architecture-swiftui",
+    "officialUrl": "https://github.com/nalexn/clean-architecture-swiftui",
+    "lastChecked": "2026-12-01T02:21:23.336Z",
+    "revisionIdentifier": "9eca97b8",
+    "lastVerified": "2026-12-01T02:21:23.336Z"
   }
 }

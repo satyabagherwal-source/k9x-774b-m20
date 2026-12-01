@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T04:39:21.639Z",
+  "timestamp": "2026-12-01T02:21:33.643Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-apache-maka-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [apache-maka-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T04:39:21.639Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T02:21:33.643Z`  
 > **Learning ID**: `LEARN-EVO-apache-maka-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 74%
+- **Secondary Corroborating Domains**: B (Product Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from apache-maka-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source**: github ([https://github.com/apache/maka](https://github.com/apache/maka))  
-> **Source Version**: `9c051de3`  
+> **Source Version**: `974a11d8`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T04:38:39.494Z  
+> **Timestamp**: 2026-12-01T02:21:22.606Z  
 > **Learning ID**: `learn-github-apache-maka`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/apache-maka-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/apache/maka](https://github.com/apache/maka))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T04:38:39.358Z  
+> **Harvest Timestamp**: 2026-12-01T02:21:22.600Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Apache Maka (Incubating) is a high-performance agent workspace that keeps a complete record of everything it did.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 6015 stars
+- **Stars / Engagement**: 6026 stars
 
 ---
 
@@ -1624,7 +1624,7 @@ use std::{
 
 #[derive(Clone, Copy)]
 pub(crate) enum MacRole {
-    PermissionStatus,
+    PermissionStatus(Option<SystemPermissionGrant>),
     PermissionRequest(SystemPermissionGrant),
     ListApps,
     ListWindows { pid: Option<u32> },
@@ -1633,7 +1633,13 @@ pub(crate) enum MacRole {
 impl MacRole {
     fn arguments(self) -> Vec<OsString> {
         let arguments = match self {
-            Self::PermissionStatus => vec!["--macos-permission-status"],
+            Self::PermissionStatus(None) => vec!["--macos-permission-status"],
+            Self::PermissionStatus(Some(SystemPermissionGrant::Accessibility)) => {
+                vec!["--macos-permission-status", "accessibility"]
+            }
+            Self::PermissionStatus(Some(SystemPermissionGrant::ScreenRecording)) => {
+                vec!["--macos-permission-status", "screen_recording"]
+            }
             Self::PermissionRequest(SystemPermissionGrant::Accessibility) => {
                 vec!["--macos-permission-request", "accessibility"]
             }
@@ -1653,7 +1659,14 @@ impl MacRole {
     fn parse(arguments: &[OsString]) -> Option<Result<Self, String>> {
         let first = arguments.first()?.to_str()?;
         let role = match first {
-            "--macos-permission-status" if arguments.len() == 1 => Self::PermissionStatus,
+            "--macos-permission-status" if arguments.len() == 1 => Self::PermissionStatus(None),
+            "--macos-permission-status" if arguments.len() == 2 => {
+                Self::PermissionStatus(Some(match arguments[1].to_str() {
+                    Some("accessibility") => SystemPermissionGrant::Accessibility,
+                    Some("screen_recording") => SystemPermissionGrant::ScreenRecording,
+                    _ => return Some(Err("Unsupported status grant".into())),
+                }))
+            }
             "--macos-list-apps" if arguments.len() == 1 => Self::ListApps,
             "--macos-list-windows" if arguments.len() == 1 => Self::ListWindows { pid: None },
             "--macos-list-windows" if arguments.len() == 2 => {
@@ -1803,7 +1816,7 @@ fn read_output(mut input: impl Read, limit: usize) -> io::Result<Vec<u8>> {
 pub(super) fn bootstrap(arguments: &[OsString]) -> Option<ExitCode> {
     let role = MacRole::parse(arguments)?;
     let result = role.and_then(|role| match role {
-        MacRole::PermissionStatus => crate::system_permission::process::finite_status(),
+        MacRole::PermissionStatus(only) => crate::system_permission::process::finite_status(only),
         MacRole::PermissionRequest(grant) => {
             watch_request_owner()?;
             crate::system_permission::process::finite_request(grant)
@@ -1824,29 +1837,7 @@ pub(super) fn bootstrap(arguments: &[OsString]) -> Option<ExitCode> {
     let mut output = output.lock();
     let written = serde_json::to_writer(&mut output, &response)
         .map_err(io::Error::other)
-        .and_then(|_| output.flush());
-    Some(match written {
-        Ok(()) => ExitCode::SUCCESS,
-        Err(error) => {
-            eprintln!("Maka finite macOS worker: {error}");
-            ExitCode::FAILURE
-        }
-    })
-}
-
-fn watch_request_owner() -> Result<(), String> {
-    std::thread::Builder::new()
-        .name("maka-permission-owner".into())
-        .spawn(|| {
-            // No commands are accepted. EOF, I/O failure or unexpected data all
-            // end this child, even when its main thread is inside an OS modal.
-            let _ = std::io::stdin().lock().read(&mut [0]);
-            // SAFETY: this single-purpose child owns no parent resources. Avoid
-            // exit handlers that could wait on the blocked native main thread.
-            unsafe { libc::_exit(1) }
-        })
-        .map(|_| ())
-      
+        .and_then(|_| outp
 ```
 
 ### Core Architecture Module: `platform/computer-use/src/desktop/worker/native_owner.rs`
@@ -2926,1402 +2917,1140 @@ impl Lifecycle {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3dd8e9f8` (2026-11-28)
-**Commit Message**: fix(external): isolate Antigravity ACP supervisor per Run (#7379)
+### Incident Patch 1: `e8c3b65b` (2026-11-30)
+**Commit Message**: fix(agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-protocol wire prefix, and clean up hard limits (#7456)
 
-Previously all concurrent Antigravity sessions shared a single
---maka-agy-acp-front supervisor process. When one session's
-session/resume or session/close stalled, the shared router marked that
-route expired and waited until every other route on the same front
-drained before terminating agy and sealing closure.json. Any long-running
-peer session held the stalled session indefinitely in wait_for_close,
-blocking timeout errors, Stop requests, and queued follow-ups.
+Remove SQLITE_STMTJRNL_SPILL=4194304 from .cargo/config.toml to fix SQLite 3.54.1 4 MiB statement-journal spills hitting Unix 17-bit write masking (SQLITE_FULL), and preserve original driver errors when driver.finish() cleanup is unconfirmed.
 
-Give each Antigravity Run its own dedicated stdio supervisor and agy
-process group with explicit Opening/Open/Closing state:
-- Remove the shared Fronts pool, LocalListener socket multiplexing, and
-  draining/retiring state machine in agy_front.rs / agy_front/router.rs.
-- On Host disconnect (normal end, timeout, Stop, or Host crash), close
-  immediately if no session opened yet, or wait up to 2s for
-  session/close before terminating only this Run's agy process group and
-  sealing closure.json.
-- Replace &mut Option<TaskOwner> with explicit agy_front::OpenError
-  states (BeforeLaunch / Closed / Unconfirmed) and honor cancellation
-  and retirement during sup
+Enable Responses WebSocket previous_response_id delta continuations (with live confirmation guard, mixed provider/local tool handling, and reverse tail pagination), generalize incremental ChatWirePrefix to Responses and Anthropic (rejecting programmatic callers, detaching TextSource handles, and providing Cursor work budgets), and coalesce immediately-ready small WebSocket text chunks up to 16 KiB.
 
-**File**: `plugins/agent/native/src/executor/external.rs` (modified, +0/-4)
+Move replay caches into evictable ResidentCache entries with exact heap accounting and delta-charged updates (retain_idle_with_permit, try_reserve_idle, close-safe commit), offload >32 KiB CaptureArena prefix snapshot/append copies off async executor threads, replace Responses cache semaphores and cross-conversation cooldowns with canonical properties digests, bound HTTP error-body streaming with FIFO without_us
+
+**File**: `.cargo/config.toml` (modified, +1/-1)
 ```diff
-@@ -171,7 +171,6 @@ async fn await_closed_task(
- }
+@@ -38,7 +38,7 @@ rustc-wrapper = ""
+ # concurrent WAL readers and the writer do not serialize on sqlite3Malloc
+ # without relying on a racy runtime sqlite3_config() call.
+ [env]
+-LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_STMTJRNL_SPILL=4194304 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
++LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
  
- pub(crate) struct External {
--    agy_fronts: agy_front::Fronts,
-     commands: BTreeMap<NativeRuntime, NativeCommand>,
-     queries: Arc<maka_plugin_core::work::resources::Resources>,
-     catalog: tokio::sync::Mutex<Catalog>,
-@@ -245,7 +244,6 @@ impl External {
-             .map_err(|error| error.to_string())?,
-         );
-         Ok(Arc::new(Self {
--            agy_fronts: Default::default(),
-             commands,
-             sessions,
-             queries: Arc::default(),
-@@ -776,10 +774,8 @@ impl External {
-             .map(|(key, endpoint)| (key.clone(), endpoint.clone()))
-             .collect();
-         let endpoints = self.finish_endpoints(selected).await;
--        let fronts = self.agy_fronts.finish().await;
-         let queries = self.queries.finish().await.map_err(|e| e.to_string());
-         let sessions = self.sessions.finish().await;
--        fronts?;
-         queries?;
-         endpoints?;
-         sessions
+ # MXC's release build otherwise enables Required ETW diagnostics independently
+ # of the per-request telemetry preference. Use the SDK's unrouted build.
 ```
 
-**File**: `plugins/agent/native/src/executor/external/agy_acp.rs` (modified, +61/-27)
+**File**: `platform/capabilities/src/model_preparation.rs` (modified, +200/-13)
 ```diff
-@@ -35,7 +35,6 @@ const HOST_SERVER: &str = "maka";
-     reason = "one invocation owns the original process, protocol and Host bridge"
- )]
- pub(super) async fn execute(
--    fronts: &agy_front::Fronts,
-     config: &NativeCommand,
-     cwd: &str,
-     request: &Value,
-@@ -47,36 +46,63 @@ pub(super) async fn execute(
- ) -> Result<Outcome, Error> {
-     let observation = journal.observation();
-     let descriptor = owner.descriptor();
--    let mut owner = Some(owner);
--    let (lease, ticket) = match fronts.open(config, cwd, &mut owner).await {
--        Ok(lease) => {
--            let mut ticket = observation
--                .resources
--                .reserve()
--                .map_err(|_| Error::ObservationRetired)?;
--            ticket.start();
--            (lease, ticket)
--        }
--        Err(error) => {
--            if let Some(owner) = owner {
-+    let (session, ticket) =
-+        match agy_front::open(config, cwd, owner, &cancellation, &observation.retired).await {
-+            Ok(session) => {
-+                let mut ticket = observation
-+                    .resources
-+                    .reserve()
-+                    .map_err(|_| Error::ObservationRetired)?;
-+                ticket.start();
-+                (session, ticket)
+@@ -147,22 +147,71 @@ impl ModelPreparationResources {
+         value: T,
+         heap_bytes: usize,
+     ) -> Option<ResidentCache<T>> {
+-        // An idle entry may occupy a sparse BTreeMap node on its own.
+-        const IDLE_NODE_BYTES: usize = 12
+-            * (size_of::<u64>() + size_of::<IdleEntry>() + size_of::<usize>())
+-            + 4 * size_of::<usize>();
+-        let bytes = heap_bytes
+-            .checked_add(size_of::<T>() + IDLE_NODE_BYTES + size_of::<ResidentCache<T>>())?;
++        self.retain_idle_with_permit(value, heap_bytes, None)
++    }
++
++    /// Republish an updated idle owner while keeping its prior charge live until
++    /// either the merged charge is published or `value` has been dropped.
++    pub fn retain_idle_with_permit<T: Send + 'static>(
++        &self,
++        value: T,
++        heap_bytes: usize,
++        existing: Option<OwnedSemaphorePermit>,
++    ) -> Option<ResidentCache<T>> {
++        if let Some(permit) = &existing {
++            assert!(
++                Arc::ptr_eq(permit.semaphore(), &self.resident.permits),
++                "idle cache permit belongs to a different resident pool"
++            );
++        }
++        let Some(needed) = idle_charge_bytes::<T>(heap_bytes) else {
++            drop(value);
++            drop(existing);
++            return None;
++        };
+         let mut idle = self.resident.idle.lock().unwrap();
+-        if self.resident.waiting.load(Ordering::Acquire) != 0 {
++        if self.resident.permits.is_closed() || self.resident.waiting.load(Ordering::Acquire) != 0 {
++            drop(idle);
++            drop(value);
++            drop(existing);
+             return None;
+         }
+-        let permit = self
+-            .resident
+-            .permits
+-            .clone()
+-            .try_acquire_many_owned(u32::try_from(bytes).ok()?)
+-            .ok()?;
++        let have = existing
++            .as_ref()
++            .map_or(0, OwnedSemaphorePermit::num_permits);
++        let permit = if needed <= have {
++            let mut permit = existing.expect("non-zero existing permit");
++            if let Some(surplus) = have.checked_sub(needed).filter(|&extra| extra > 0) {
++                drop(permit.split(surplus));
 +            }
-+            Err(agy_front::OpenError::BeforeLaunch(owner, error)) => {
-                 let error = if cancellation.is_cancelled() {
-                     Error::Cancelled
-+                } else if observation.retired.is_cancelled() {
-+                    Error::ObservationRetired
-                 } else {
-                     error
-                 };
--                return runtime::fail_without_launch(&observation, owner, error).await;
-+                return runtime::fail_without_launch(&observation, *owner, error).await;
-             }
--            let mut ticket = observation
--                .resources
--                .reserve()
--                .map_err(|_| Error::ObservationRetired)?;
--            ticket.start();
--            ticket.unconfirmed(error.to_string(), descriptor);
--            return Err(error);
--        }
--    };
-+            Err(agy_front::OpenError::Closed(error)) => {
-+                let mut ticket = observation
-+                    .resources
-+                    .reserve()
-+                    .map_err(|_| Error::ObservationRetired)?;
-+                ticket.start();
-+                ticket.complete(Ok(()));
-+                observation
-+                    .binding
-+                    .cleanup(OperationCleanup::Confirmed)
-+                    .await?;
-+                return if cancellation.is_cancelled() {
-+                    Err(Error::Cancelled)
-+                } else if observation.retired.is_cancelled() {
-+                    Err(Error::ObservationRetired)
-+                } else {
-+                    runtime::preparation_failure(error)
-+                };
-+            }
-+            Err(agy_front::OpenError::Unconfirmed(error)) => {
-+                let mut ticket = observation
-+                    .resources
-+                    .reserve()
-+                    .map_err(|_| Error::ObservationRetired)?;
-+                ticket.start();
-+                ticket.unconfirmed(error.to_string(), descriptor);
-+                return Err(Error::CleanupUnconfirmed);
++            permit
++        } else {
++            let delta = needed - have;
++            let Ok(delta_u32) = u32::try_from(delta) else {
++                drop(idle);
++                drop(value);
++                drop(existing);
++                return None;
++            };
++            let Ok(extra) = self
++                .resident
++                .permits
++                .clone()
++                .try_acquire_many_owned(delta_u32)
++            else {
++                drop(idle);
++                drop(value);
++                drop(existing);
++                return None;
++            };
++            match existing {
++                Some(mut permit) => {
++                    permit.merge(extra);
++                    permit
++                }
++                None => extra,
 +            }
 +        };
-+    let agy_front::Session {
-+        stdin,
-+        stdout,
-+        child,
-+    } = session;
-     let mut io = Pipe::session(
--        lease.socket,
-+        stdin,
-+        stdout,
-         observation.clone(),
-         cancellation,
-         bridge.failed.clone(),
-@@ -99,9 +125,9 @@ pub(super) async fn execute(
-         }
-     };
-     bridge.close_admission();
--    drop(io); // EOF asks the supervisor to close just this session.
-+    drop(io); // EOF asks this Run's supervisor to close and reap its agy process tree.
-     let (closed, bridge_closed) = tokio::join!(
--        agy_front::wait_for_close(&descriptor, lease.exited),
-+        agy_front::wait_for_close(&descriptor, child),
-         bridge.close()
-     );
-     bridge.clone().original_root_cleanup_signal().await;
-@@ -206,6 +232,14 @@ impl Protocol<'_> {
-         io: &mut Pipe,
-     ) -> Result<(String, Vec<Value>, Option<String>, bool), Error> {
-         let initialized = io.request("initialize", initialize_params()).await?;
-+        if initialized["protocolVersion"] != 1
-+            || initialized.pointer("/agentCapabilities/mcpCapabilities/http")
-+                != Some(&Value::Bool(true))
-+        {
-+            return Err(Error::Invalid(
-+                "agy must support ACP 1 with HTTP MCP".into(),
-+            ));
-+        }
-         let system_prompt_append = supports_system_prompt_append(&initialized);
-         let system_prompt = system_prompt_append
-             .then(|| {
-@@ -284,7 +318,7 @@ fn open_params(
-     (method, params)
- }
- 
--pub(super) fn initialize_params() -> Value {
-+fn initialize_params() -> Value {
-     json!({"protocolVersion":1,"clientCapabilit
-```
-
-**File**: `plugins/agent/native/src/executor/external/agy_front.rs` (modified, +421/-211)
-```diff
-@@ -17,153 +17,154 @@
-  * under the License.
-  */
- 
--//! One stdio ACP front per resolved command in this activation. A private
--//! supervisor owns its group and the original transcripts across Host loss.
- use super::*;
--use maka_host_runtime::ipc::{LocalListener, LocalStream};
--use maka_process::isolated::{Descriptor, TaskOwner};
--use std::{io, path::Path, process::Stdio};
--use tokio::{
--    io::{AsyncBufReadExt, AsyncWriteExt, BufReader},
--    process::ChildStdin,
--    sync::Mutex,
--    task::JoinSet,
--};
--mod router;
--pub use router::serve_front;
-+use futures_util::StreamExt;
-+use maka_process::isolated::{Descriptor, SessionSpool, TaskOwner};
-+use serde::{Deserialize, Serialize};
-+use serde_json::json;
-+use std::collections::BTreeMap;
-+use std::io;
-+use std::path::PathBuf;
-+use std::process::Stdio;
-+use std::time::Duration;
-+use tokio::io::{AsyncBufReadExt, AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt, BufReader};
-+use tokio::process::{Child, ChildStdin};
-+use tokio::sync::watch;
-+use tokio_util::codec::{FramedRead, LinesCodec};
-+
-+/// Private helper mode for a single isolated Antigravity ACP Run.
- pub const FRONT_HELPER: &str = "--maka-agy-acp-front";
- 
-+const CLOSE_TIMEOUT: Duration = Duration::from_secs(2);
-+
- #[derive(Serialize, Deserialize)]
- struct Launch {
-     executable: PathBuf,
-     args: Vec<String>,
-     env: BTreeMap<String, String>,
-+    resource: Descriptor,
- }
- 
--#[derive(Serialize, Deserialize)]
--struct Connect {
--    socket: PathBuf,
--    resource: Descriptor,
-+pub(super) struct Session {
-+    pub stdin: ChildStdin,
-+    pub stdout: BufReader<Box<dyn AsyncRead + Unpin + Send>>,
-+    pub child: Child,
- }
- 
--#[derive(Default)]
--pub(super) struct Fronts(Mutex<Pool>);
--#[derive(Default)]
--struct Pool {
--    fronts: BTreeMap<PathBuf, Front>,
--    supervisors: JoinSet<io::Result<()>>,
-+pub(super) enum OpenError {
-+    BeforeLaunch(Box<TaskOwner>, Error),
-+    Closed(Error),
-+    Unconfirmed(Error),
- }
--#[derive(Clone)]
--struct Front {
-+
-+pub(super) async fn open(
-+    config: &NativeCommand,
-+    cwd: &str,
-+    owner: TaskOwner,
-+    cancellation: &CancellationToken,
-+    retired: &CancellationToken,
-+) -> Result<Session, OpenError> {
-+    let resolved = match runtime::resolve(config, cwd).await.require() {
-+        Ok(resolved) => resolved.executable,
-+        Err(error) => return Err(OpenError::BeforeLaunch(Box::new(owner), error)),
-+    };
-+    let resource = match owner.prepare_session(resolved.clone()).await {
-+        Ok(resource) => resource,
-+        Err(error) => return Err(OpenError::BeforeLaunch(Box::new(owner), provider(error))),
-+    };
-+    let start = match serde_json::to_vec(&Launch {
-+        executable: resolved,
-+        args: config.args.clone(),
-+        env: config.env.clone(),
-+        resource: resource.clone(),
-+    }) {
-+        Ok(start) => start,
-+        Err(error) => return Err(OpenError::BeforeLaunch(Box::new(owner), provider(error))),
-+    };
-+
-+    let mut command = tokio::process::Command::new(owner.helper_executable());
-     #[cfg(windows)]
--    pid: u32,
--    ready: futures_util::future::Shared<BoxFuture<'static, Result<(), String>>>,
--    registrations: tokio::sync::mpsc::UnboundedSender<Vec<u8>>,
--    retire: CancellationToken,
--    exited: CancellationToken,
--}
--pub(super) struct Lease {
--    pub socket: LocalStream,
--    pub exited: CancellationToken,
--}
--impl Fronts {
--    pub(super) async fn open(
--        &self,
--        config: &NativeCommand,
--        cwd: &str,
--        owner: &mut Option<TaskOwner>,
--    ) -> Result<Lease, Error> {
--        let resolved = runtime::resolve(config, cwd).await.require()?.executable;
--        let task = owner.as_ref().expect("unregistered Run");
--        #[cfg(unix)]
--        let dir = tempfile::Builder::new()
--            .prefix("maka-acp-")
--            .permissions(std::os::unix::fs::PermissionsExt::from_mode(0o700))
--            .tempdir_in("/tmp")
--            .map_err(provider)?;
--        #[cfg(unix)]
--        let socket = dir.path().join("run");
--        #[cfg(windows)]
--        let socket = PathBuf::from(format!(r"\\.\pipe\maka-agy-{}", uuid::Uuid::new_v4()));
--        let mut listener = LocalListener::bind(&socket).map_err(provider)?;
--        let front = {
--            let mut pool = self.0.lock().await;
--            while let Some(result) = pool.supervisors.try_join_next() {
--                if let Err(error) = result.map_err(io::Error::other).and_then(|r| r) {
--                    tracing::warn!(%error,"agy ACP supervisor exited");
--                }
--            }
--            if pool
--                .fronts
--                .get(&resolved)
--                .is_none_or(|f| f.retire.is_cancelled() || f.exited.is_cancelled())
--            {
--                let launch = Launch {
--                    executable: resolved.clone(),
--                    args: config.args.clone(),
--                    env: config.env.clone(),
--                };
--                let front = Front::start(task.helper_e
-```
-
-**File**: `plugins/agent/native/src/executor/external/agy_front/router.rs` (removed, +0/-452)
-```diff
-@@ -1,452 +0,0 @@
--/*
-- * Licensed to the Apache Software Foundation (ASF) under one
-- * or more contributor license agreements.  See the NOTICE file
-- * distributed with this work for additional information
-- * regarding copyright ownership.  The ASF licenses this file
-- * to you under the Apache License, Version 2.0 (the
-- * "License"); you may not use this file except in compliance
-- * with the License.  You may obtain a copy of the License at
-- *
-- *     http://www.apache.org/licenses/LICENSE-2.0
-- *
-- * Unless required by applicable law or agreed to in writing,
-- * software distributed under the License is distributed on an
-- * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-- * KIND, either express or implied.  See the License for the
-- * specific language governing permissions and limitations
-- * under the License.
-- */
--
--use super::*;
--use futures_util::StreamExt;
--use maka_process::isolated::SessionSpool;
--use serde_json::json;
--use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
--use tokio::sync::{mpsc, watch};
--use tokio_util::codec::{FramedRead, LinesCodec};
--
--type Run = u64;
--enum Event {
--    Frame(Run, String),
--    Detached(Run),
--    CloseExpired(Run),
--}
--
--struct Route {
--    spool: SessionSpool,
--    written: watch::Sender<u64>,
--    session: Option<String>,
--    detached: bool,
--    expired: bool,
--}
--impl Route {
--    async fn emit(&mut self, frame: &Value) -> io::Result<()> {
--        let bytes = line(frame)?;
--        self.spool.output.write_all(&bytes).await?;
--        self.spool.output.flush().await?;
--        self.written.send_modify(|n| *n += bytes.len() as u64);
--        Ok(())
--    }
--}
--fn line(value: &Value) -> io::Result<Vec<u8>> {
--    let mut bytes = serde_json::to_vec(value)?;
--    bytes.push(b'\n');
--    Ok(bytes)
--}
--fn frames(read: impl AsyncRead) -> FramedRead<impl AsyncRead, LinesCodec> {
--    FramedRead::new(
--        read,
--        LinesCodec::new_with_max_length(runtime::MAX_MESSAGE_BYTES),
--    )
--}
--async fn copy_committed(
--    mut file: tokio::fs::File,
--    mut destination: impl AsyncWrite + Unpin,
--    mut committed: watch::Receiver<u64>,
--) -> io::Result<()> {
--    let mut offset = 0;
--    loop {
--        let end = *committed.borrow_and_update();
--        if end > offset {
--            let copied =
--                tokio::io::copy(&mut (&mut file).take(end - offset), &mut destination).await?;
--            if copied != end - offset {
--                return Err(io::Error::other("short ACP session transcript"));
--            }
--            offset = end;
--        }
--        if committed.changed().await.is_err() {
--            return Ok(());
--        }
--    }
--}
--
--struct Pending {
--    run: Run,
--    local: Option<u64>,
--    method: String,
--    resume: Option<String>,
--}
--
--struct Router {
--    routes: BTreeMap<Run, Route>,
--    sessions: BTreeMap<String, Run>,
--    pending: BTreeMap<u64, Pending>,
--    next_id: u64,
--    next_run: u64,
--    events: mpsc::Sender<Event>,
--    initialized: Value,
--    writer: maka_process::pipe::Input,
--    clients: JoinSet<()>,
--}
--impl Router {
--    async fn connect(&mut self, spec: Connect) -> io::Result<()> {
--        let path = spec.resource.resource_ref.join("owner/stdout.bin");
--        let spool = SessionSpool::open(spec.resource).await?;
--        let socket = match maka_host_runtime::ipc::connect(&spec.socket).await {
--            Ok(socket) => socket,
--            Err(_) => return spool.seal().await,
--        };
--        let (read, write) = tokio::io::split(socket);
--        let run = self.next_run;
--        self.next_run += 1;
--        let (written, committed) = watch::channel(0);
--        let file = tokio::fs::File::open(path).await?;
--        let tx = self.events.clone();
--        self.clients.spawn(async move {
--            let mut input = frames(read);
--            while let Some(Ok(line)) = input.next().await {
--                if tx.send(Event::Frame(run, line)).await.is_err() {
--                    return;
--                }
--            }
--            let _ = tx.send(Event::Detached(run)).await;
--        });
--        self.clients.spawn(async move {
--            // A slow or disconnected observer cannot block another session's replies.
--            if let Err(error) = copy_committed(file, write, committed).await
--                && !matches!(
--                    error.kind(),
--                    io::ErrorKind::BrokenPipe | io::ErrorKind::ConnectionReset
--                )
--            {
--                eprintln!("agy ACP session output: {error}");
--            }
--        });
--        self.routes.insert(
--            run,
--            Route {
--                spool,
--                written,
--                session: None,
--                detached: false,
--                expired: false,
--            },
--        );
--        Ok(())
--    }
--    async fn request(
--        &mut self,
--        run: Run,
--        local: Option<u64>,
--        method: &str,
--        mut message: Value,
--  
-```
-
-**File**: `plugins/agent/native/src/executor/external/runtime.rs` (modified, +4/-5)
-```diff
-@@ -500,7 +500,6 @@ async fn execute_observed(
-         }
-         NativeRuntime::Antigravity => {
-             agy_acp::execute(
--                &external.agy_fronts,
-                 config,
-                 cwd,
-                 &request,
-@@ -740,16 +739,16 @@ pub(super) struct Pipe {
- }
- impl Pipe {
-     pub(super) fn session(
--        socket: maka_host_runtime::ipc::LocalStream,
-+        stdin: tokio::process::ChildStdin,
-+        stdout: BufReader<Box<dyn tokio::io::AsyncRead + Unpin + Send>>,
-         observation: Observation,
-         stop: CancellationToken,
-         failed: CancellationToken,
-     ) -> Self {
--        let (read, write) = tokio::io::split(socket);
-         Self {
-             wire: Wire::Lines {
--                input: Box::new(write),
--                reader: BufReader::new(Box::new(read)),
-+                input: Box::new(stdin),
-+                reader: stdout,
-                 buffer: Vec::new(),
+         let key = idle.next;
+         idle.next = key.checked_add(1).expect("resident cache key exhausted");
+         idle.entries.insert(
+@@ -172,13 +221,37 @@ impl ModelPreparationResources {
+                 permit,
              },
-             next_id: 0,
+         );
++        drop(idle);
+         Some(ResidentCache {
+             resident: self.resident.clone(),
+             key,
+             kind: PhantomData,
+         })
+     }
+ 
++    /// Reserve resident budget before allocating or copying a large idle cache payload.
++    pub fn try_reserve_idle<T: Send + 'static>(
++        &self,
++        heap_bytes: usize,
++    ) -> Option<IdleReservation<T>> {
++        let bytes = idle_charge_bytes::<T>(heap_bytes)?;
++        let _idle = self.resident.idle.lock().unwrap();
++        if self.resident.permits.is_closed() || self.resident.waiting.load(Ordering::Acquire) != 0 {
++            return None;
++        }
++        let permit = self
++            .resident
++            .permits
++            .clone()
++            .try_acquire_many_owned(u32::try_from(bytes).ok()?)
++            .ok()?;
++        Some(IdleReservation {
++            resident: self.resident.clone(),
++            permit,
++            kind: PhantomData,
++        })
++    }
++
+     pub fn try_acquire_work(&self) -> io::Result<Option<WorkLease>> {
+         let capacity = self.policy.work_bytes;
+         match self
+@@ -261,6 +334,49 @@ pub struct ResidentCache<T> {
+     kind: PhantomData<T>,
+ }
+ 
++#[derive(Debug)]
++pub struct IdleReservation<T> {
++    resident: Arc<Resident>,
++    permit: OwnedSemaphorePermit,
++    kind: PhantomData<T>,
++}
++
++fn idle_charge_bytes<T>(heap_bytes: usize) -> Option<usize> {
++    // An idle entry may occupy a sparse BTreeMap node on its own.
++    const IDLE_NODE_BYTES: usize = 12
++        * (size_of::<u64>() + size_of::<IdleEntry>() + size_of::<usize>())
++        + 4 * size_of::<usize>();
++    heap_bytes.checked_add(size_of::<T>() + IDLE_NODE_BYTES + siz
 ```
 
-**File**: `products/maka/cli/tests/external_jobs.rs` (modified, +221/-25)
+**File**: `platform/event-log/src/schema.rs` (modified, +41/-0)
 ```diff
-@@ -507,6 +507,61 @@ impl Rig {
-         {
-             return self.controller.resource(pid);
-         }
-+        if let Some(pending) = events
-+            .iter()
-+            .find(|e| e["kind"] == "resume_pending" && e["pid"] == pid)
-+            && !events
-+                .iter()
-+                .any(|e| e["kind"] == "ready" && e["pid"] == pid)
-+        {
-+            let thread = pending["thread"].as_str().unwrap().to_owned();
-+            let path = self.sandbox.root.join("runtime-rust.sqlite");
-+            return phase("locate pre-bind ACP resource", async {
-+                let mut tick = tokio::time::interval(Duration::from_millis(20));
-+                loop {
-+                    tick.tick().await;
-+                    let path = path.clone();
-+                    let thread = thread.clone();
-+                    let resource = tokio::task::spawn_blocking(move || {
-+                        let db = rusqlite::Connection::open_with_flags(
-+                            path,
-+                            rusqlite::OpenFlags::SQLITE_OPEN_READ_ONLY,
-+                        )?;
-+                        maka_event_log::content::register_sql_functions(&db)
-+                            .map_err(|e| rusqlite::Error::ToSqlConversionFailure(Box::new(e)))?;
-+                        let mut stmt = db.prepare(
-+                            "SELECT json_extract(maka_content_text(c.payload, c.encoding), '$.payload.privateResource.resourceRef')
-+                               FROM agent_runs r JOIN contents c
-+                                 ON c.content_sha256 = json_extract(r.external, '$.descriptor.digest')
-+                              WHERE json_extract(r.external, '$.binding') IS NULL
-+                              ORDER BY r.rowid DESC",
-+                        )?;
-+                        let rows = stmt.query_map([], |row| row.get::<_, Option<String>>(0))?;
-+                        for row in rows {
-+                            if let Some(resource_ref) = row? {
-+                                let stdin = PathBuf::from(&resource_ref).join("owner/stdin.bin");
-+                                if let Ok(body) = std::fs::read_to_string(&stdin)
-+                                    && body.contains("\"session/resume\"")
-+                                    && body.contains(&thread)
-+                                {
-+                                    return Ok(Some(resource_ref));
-+                                }
-+                            }
-+                        }
-+                        Ok::<_, rusqlite::Error>(None)
-+                    })
-+                    .await
-+                    .map_err(|error| error.to_string())?
-+                    .map_err(|error| error.to_string())?;
-+                    if let Some(resource) = resource {
-+                        return Ok(Descriptor {
-+                            resource_ref: resource.into(),
-+                        });
-+                    }
-+                }
-+            })
-+            .await;
-+        }
-         let ready = events
-             .iter()
-             .find(|e| e["kind"] == "ready" && e["pid"] == pid)
-@@ -1797,41 +1852,182 @@ async fn antigravity_keeps_the_peer_alive_while_a_worker_fails_to_close() {
-         )
-         .await?;
-         let peer = phase("B is live", rig.controller.event("ACP-peer", "ready")).await?;
--        assert_eq!(first["front"], peer["front"]);
-+        assert_ne!(first["front"], peer["front"]);
-         assert_ne!(first["pid"], peer["pid"]);
- 
--        let stop = mutate(&sdk, "agent", "stop", json!({"sessionId":a,"runId":run_a}));
--        let check = async {
--            phase(
--                "A's close is outstanding",
--                rig.controller.event("ACP-stuck-close", "close_pending"),
--            )
--            .await?;
--            let original = rig.resource(first["pid"].as_u64().unwrap()).await?;
--            assert!(
--                isolated::cleanup_evidence(&original)
--                    .await
--                    .map_err(|e| e.to_string())?
--                    .is_none()
--            );
--            rig.controller.send(
--                peer["pid"].as_u64().unwrap(),
--                json!({"action":"complete","promptId":peer["promptId"]}),
--            )?;
--            phase("B completes", terminal_state(&sdk, &b, &run_b, "completed")).await?;
--            phase("A has original closure evidence", sealed(original)).await?;
--            Ok::<_, String>(())
--        };
--        let (stopped, ()) = tokio::try_join!(stop, check)?;
-+        let original_a = rig.resource(first["pid"].as_u64().unwrap()).await?;
-+        let original_b = rig.resource(peer["pid"].as_u64().unwrap()).await?;
+@@ -130,3 +130,44 @@ pub(crate) fn initialize_connection(
+     )?;
+     Ok(())
+ }
 +
-+        let stopped = phase(
-+            "stop A while B stays active",
-+            mutate(&sdk, "agent", "stop", json!({"sessionId":a,"runId":run_a})),
++#[cfg(test)]
++mod tests {
++    use rusqlite::Connection;
++
++    /// Regression test for SQLITE_STMTJRNL_SPILL=4194304 causing SQLITE_FULL (13)
++    /// when a SAVEPOINT statement journal spills past 4 MiB on Unix (4194304 & 0x1ffff == 0).
++    #[test]
++    fn savepoint_subjournal_exceeding_4mib_commits_without_sqlite_full() {
++        let dir = tempfile::tempdir().expect("tempdir");
++        let path = dir.path().join("subjournal.db");
++        let conn = Connection::open(&path).expect("open sqlite db");
++        conn.execute_batch(
++            "PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA temp_store = FILE;",
 +        )
-+        .await?;
-         assert_eq!(stopped["requested"], true);
-         phase(
--            "A is cancelled",
-+            "A's
++        .expect("pragmas");
++        conn.execute_batch("CREATE TABLE bulk(id INTEGER PRIMARY KEY, payload BLOB NOT NULL);")
++            .expect("create table");
++        let payload = vec![b'a'; 3072];
++        conn.execute_batch("BEGIN IMMEDIATE;").expect("begin seed");
++        {
++            let mut stmt = conn
++                .prepare("INSERT INTO bulk(id, payload) VALUES (?1, ?2)")
++                .expect("prepare seed");
++            for i in 1..=1600i64 {
++                stmt.execute(rusqlite::params![i, &payload])
++                    .expect("insert seed row");
++            }
++        }
++        conn.execute_batch("COMMIT;").expect("commit seed");
++
++        // Update 1,600 ~3 KiB rows (~1,600 4 KiB pages > 4 MiB subjournal) inside a SAVEPOINT.
++        let updated = vec![b'b'; 3072];
++        conn.execute_batch("BEGIN IMMEDIATE; SAVEPOINT durable_request;")
++            .expect("begin savepoint");
++        conn.execute("UPDATE bulk SET payload = ?1", rusqlite::params![&updated])
++            .expect("bulk update inside savepoint must spill subjournal without SQLITE_FULL");
++        conn.execute_batch("RELEASE SAVEPOINT durable_request; COMMIT;")
++            .expect("release and commit");
++    }
++}
+```
+
+**File**: `plugins/agent/engine/src/history/canonical_prompt.rs` (modified, +10/-0)
+```diff
+@@ -606,6 +606,16 @@ impl Builder {
+     pub fn has_media(&self) -> bool {
+         self.breakdown.counts.media != 0
+     }
++    pub async fn prefix_snapshot_bytes(&self) -> Option<usize> {
++        if self.has_media() || !matches!(self.store.media, MediaBacking::None) || self.count == 0 {
++            return None;
++        }
++        self.store
++            .arena
++            .resident_len()
++            .await?
++            .checked_add(std::mem::size_of::<PromptPrefixState>())
++    }
+     pub async fn snapshot_prefix(&self) -> io::Result<Option<PromptPrefixState>> {
+         if self.has_media() || !matches!(self.store.media, MediaBacking::None) || self.count == 0 {
+             return Ok(None);
+```
+
+**File**: `plugins/agent/engine/src/history/capture_arena.rs` (modified, +44/-23)
+```diff
+@@ -33,9 +33,9 @@ use tokio_util::sync::CancellationToken;
+ 
+ #[derive(Clone)]
+ pub(crate) struct CaptureArena(Arc<Inner>);
+-// The optional prefix follows the request's own staging and active envelopes.
++// Initial resident prefix target; larger prefixes scale against the request's
++// own staging and resident budgets rather than a separate hard byte wall.
+ const RESIDENT_PREFIX_BYTES: usize = 1024 * 1024;
+-const EXTENDED_RESIDENT_PREFIX_BYTES: usize = 4 * 1024 * 1024;
+ const INLINE_COPY_BYTES: usize = 32 * 1024;
+ 
+ pub(crate) struct ArenaAppend {
+@@ -108,10 +108,8 @@ impl CaptureArena {
+         if min_bytes <= RESIDENT_PREFIX_BYTES {
+             Self::reserve_prefix(preparation, resources)
+         } else {
+-            let target = min_bytes
+-                .next_power_of_two()
+-                .min(EXTENDED_RESIDENT_PREFIX_BYTES);
+-            Self::reserve_prefix_for(preparation, resources, target, 8)
++            let target = min_bytes.checked_next_power_of_two().unwrap_or(min_bytes);
++            Self::reserve_prefix_for(preparation, resources, target, 4)
+         }
+     }
+ 
+@@ -124,27 +122,49 @@ impl CaptureArena {
+         let policy = resources.policy();
+         let capacity = target
+             .min(policy.staging_bytes / staging_divisor)
+-            .min(policy.resident_bytes / 32);
++            .min(policy.resident_bytes / 4);
+         if capacity == 0 {
+             return Ok(None);
+         }
+         preparation.try_plan_optional_directory(capacity, policy.staging_bytes / 4)
+     }
+ 
+-    pub(crate) async fn snapshot_resident(&self) -> io::Result<Option<Arc<Vec<u8>>>> {
++    pub(crate) async fn resident_len(&self) -> Option<usize> {
+         let _serial = self.0.serial.lock().await;
+         let _access = self.0.access.lock().await;
+         let guard = self.0.builder.lock().expect("capture arena lock poisoned");
+-        let Some(builder) = guard.as_ref() else {
+-            return Ok(None);
+-        };
+-        let Some(slice) = builder.resident_slice() else {
+-            return Ok(None);
+-        };
+-        if slice.len() > EXTENDED_RESIDENT_PREFIX_BYTES {
+-            return Ok(None);
++        guard
++            .as_ref()
++            .and_then(|builder| builder.resident_slice().map(<[u8]>::len))
++    }
++
++    pub(crate) async fn snapshot_resident(&self) -> io::Result<Option<Arc<Vec<u8>>>> {
++        let _serial = self.0.serial.lock().await;
++        let access = self.0.access.clone().lock_owned().await;
++        {
++            let guard = self.0.builder.lock().expect("capture arena lock poisoned");
++            let Some(builder) = guard.as_ref() else {
++                return Ok(None);
++            };
++            let Some(slice) = builder.resident_slice() else {
++                return Ok(None);
++            };
++            if slice.len() <= INLINE_COPY_BYTES {
++                return Ok(Some(Arc::new(slice.to_vec())));
++            }
+         }
+-        Ok(Some(Arc::new(slice.to_vec())))
++        let arena = self.clone();
++        self.0
++            .io
++            .with_local_io(move || {
++                let _access = access;
++                arena.with_writer_sync(|builder| {
++                    Ok(builder
++                        .resident_slice()
++                        .map(|slice| Arc::new(slice.to_vec())))
++                })
++            })
++            .await
+     }
+ 
+     pub(crate) async fn append_prefix_bytes(&self, bytes: Arc<Vec<u8>>) -> io::Result<()> {
+@@ -154,12 +174,13 @@ impl CaptureArena {
+         }
+         let _serial = self.0.serial.lock().await;
+         let access = self.0.access.clone().lock_owned().await;
+-        if let Some(builder) = self
+-            .0
+-            .builder
+-            .lock()
+-            .expect("capture arena lock poisoned")
+-            .as_mut()
++        if len <= INLINE_COPY_BYTES
++            && let Some(builder) = self
++                .0
++                .builder
++                .lock()
++                .expect("capture arena lock poisoned")
++                .as_mut()
+             && builder.fits_resident(len)
+         {
+             builder.append_bytes(&bytes)?;
+```
+
+**File**: `plugins/agent/engine/src/preparation.rs` (modified, +3/-0)
+```diff
+@@ -159,6 +159,9 @@ impl PromptBuilder {
+             preparation,
+         }))
+     }
++    pub async fn prefix_snapshot_bytes(&self) -> Option<usize> {
++        self.builder.prefix_snapshot_bytes().await
++    }
+     pub async fn snapshot_prefix(&self) -> Result<Option<PromptPrefixState>, RunError> {
+         Ok(self.builder.snapshot_prefix().await?)
+     }
+```
+
+**File**: `plugins/agent/model/src/adapters/http.rs` (modified, +64/-20)
+```diff
+@@ -27,7 +27,7 @@ use maka_provider_protocol::{
+     anthropic as protocol_anthropic, chat_completions as chat, output::Event,
+ };
+ use std::{
+-    collections::HashSet,
++    collections::{HashSet, VecDeque},
+     sync::{Arc, Mutex},
+ };
+ use tokio::sync::Semaphore;
+@@ -38,9 +38,36 @@ use tokio_util::sync::CancellationToken;
+ // deltas share it by bytes. Active streams retain no artificial admission lease.
+ const OUTPUT_WINDOW: u32 = 32 * 1024 * 1024;
+ const RESPONSE_LIMIT: usize = 8 * 1024 * 1024;
++const WITHOUT_USAGE_CAPACITY: usize = 1024;
++
++#[derive(Default)]
++struct BoundedRouteSet {
++    entries: HashSet<(u64, String)>,
++    order: VecDeque<(u64, String)>,
++}
++
++impl BoundedRouteSet {
++    fn contains(&self, route: &(u64, String)) -> bool {
++        self.entries.contains(route)
++    }
++
++    fn insert(&mut self, route: (u64, String)) {
++        if self.entries.contains(&route) {
++            return;
++        }
++        if self.entries.len() >= WITHOUT_USAGE_CAPACITY
++            && let Some(oldest) = self.order.pop_front()
++        {
++            self.entries.remove(&oldest);
++        }
++        self.entries.insert(route.clone());
++        self.order.push_back(route);
++    }
++}
++
+ struct Shared {
+     output: Arc<Semaphore>,
+-    without_usage: Mutex<HashSet<(u64, String)>>,
++    without_usage: Mutex<BoundedRouteSet>,
+ }
+ impl Default for Shared {
+     fn default() -> Self {
+@@ -375,9 +402,9 @@ async fn run_inner(
+         let retry_after = super::retry::at(&response.head);
+         events.evidence.retry_at_unix_ms = retry_after;
+         if !(200..300).contains(&status) || !sse {
+-            let read = read_body(&body.0, &response.head, context).await;
+-            let bytes = match read {
+-                Ok(bytes) => bytes,
++            let read = read_body(&body.0, context).await;
++            let (mut bytes, truncated) = match read {
++                Ok(result) => result,
+                 Err(error)
+                     if !(200..300).contains(&status)
+                         && (matches!(error, ModelError::TimedOut)
+@@ -395,9 +422,6 @@ async fn run_inner(
+                 if text.contains("stream_options") || text.contains("include_usage") {
+                     {
+                         let mut cache = shared.without_usage.lock().expect("usage cache");
+-                        if cache.len() >= 1024 {
+-                            cache.clear();
+-                        }
+                         cache.insert(route.clone());
+                     }
+                     encoded_header = tokio::select! {
+@@ -410,6 +434,9 @@ async fn run_inner(
+                     continue;
+                 }
+             }
++            if truncated {
++                bytes.extend_from_slice(b" [response body truncated]");
++            }
+             return Err(events
+                 .evidence
+                 .provider(error::http_error(status, &bytes), retry_after));
+@@ -573,17 +600,10 @@ fn header<'a>(head: &'a http::Head, name: &str) -> Option<&'a str> {
+ }
+ async fn read_body(
+     body: &Arc<dyn http::Body>,
+-    head: &http::Head,
+     context: &Context,
+-) -> Result<Vec<u8>, ModelError> {
+-    let limit = || ModelError::Adapter("provider response body exceeds 8 MiB".into());
+-    if header(head, "content-length")
+-        .and_then(|n| n.parse::<usize>().ok())
+-        .is_some_and(|n| n > RESPONSE_LIMIT)
+-    {
+-        return Err(limit());
+-    }
++) -> Result<(Vec<u8>, bool), ModelError> {
+     let mut bytes = Vec::new();
++    let mut truncated = false;
+     while let Some(chunk) = tokio::time::timeout(context.idle_timeout, body.next())
+         .await
+         .map_err(|_| ModelError::TimedOut)?
+@@ -600,10 +620,34 @@ async fn read_body(
+         })?
+     {
+         context.events.progress();
+-        if chunk.len() > RESPONSE_LIMIT - bytes.len() {
+-            return Err(limit());
++        let remaining = RESPONSE_LIMIT.saturating_sub(bytes.len());
++        if chunk.len() > remaining {
++            bytes.extend_from_slice(&chunk[..remaining]);
++            truncated = true;
++            break;
+         }
+         bytes.extend_from_slice(&chunk);
+     }
+-    Ok(bytes)
++    Ok((bytes, truncated))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn without_usage_route_cache_evicts_oldest_without_full_clear() {
++        let mut cache = BoundedRouteSet::default();
++        for i in 0..WITHOUT_USAGE_CAPACITY {
++            cache.insert((i as u64, format!("model-{i}")));
++        }
++        assert!(cache.contains(&(0, "model-0".into())));
++        assert!(cache.contains(&(1, "model-1".into())));
++
++        cache.insert((9999, "model-new".into()));
++        assert!(!cache.contains(&(0, "model-0".into())));
++        assert!(cache.contains(&(1, "model-1".into())));
++        assert!(cache.contains(&(9999, "model-new".into())));
++        assert_eq!(cache.entries.len(), WITHOUT_USAGE_CAPACITY);
++    }
+ }
+```
+
+**File**: `plugins/agent/model/src/adapters/responses.rs` (modified, +0/-1)
+```diff
+@@ -20,7 +20,6 @@
+ //! Responses execution, canonical projection, and disposable connection state.
+ mod adapter;
+ pub(super) mod body;
+-mod budget;
+ mod decode;
+ mod lane;
+ pub(super) mod request;
 ```
 
 ---
 
-### Incident Patch 2: `5b0c2861` (2026-11-27)
-**Commit Message**: fix(agent-state): avoid reading contents.encoding during v54 queue migration and fix clippy lints (#7375)
+### Incident Patch 2: `2b87d584` (2026-11-30)
+**Commit Message**: perf(agent): preserve prompt and wire prefix reuse across proactive summaries and compaction (#7479)
 
-Cold upgrades from pre-v54 databases (caught by Upgrade Compatibility replay of
-capsule-first-nightly.tar.gz at schema v52) run migration 54
-(queue::rebuild_queue_projections) before migration 63 adds contents.encoding
-and contents.logical_bytes. While the outer queue event scan checked
-has_encoding_column, project() still called content::read, pin, run_head, and
-artifacts::pin_request -> read::lookup -> tool::content_id which queried
-contents.encoding / contents.logical_bytes unconditionally.
+* perf(agent): keep prompt and wire prefix reuse across proactive summaries and compaction
 
-- Thread has_encoding_column once through replay_queue_events -> project ->
-  exact_content / pin / run_head / artifacts::pin_request_with_encoding so
-  pre-v63 cold upgrades use raw contents.payload / length(payload) with zero
-  extra runtime probes on live paths.
-- Add cold_v53_upgrade_rebuilds_queue_projections_before_contents_encoding
-  regression test covering queued session artifact attachments and completion
-  caller run_head lookup across a real v53 -> v66 cold upgrade.
-- Clean up Rust 1.100 clippy warnings across maka-agent-state, maka-agent-engine,
-  maka-agent-native, maka-i1
+Do not permanently disable incremental prompt prefix and frozen wire prefix reuse once a run triggers a background proactive summary or adopts a compaction checkpoint.
 
-**File**: `platform/i18n/build.rs` (modified, +3/-6)
+Bind StepPromptPrefix and wire_prefix::Scope to the active compaction baseline and covered revision, isolate background Preparation::Summary from main-line replay caches, allow settled sparse-frontier/interrupted attempts when re-seeding prompt prefixes, and account for ProactiveSummaryPrepared/ContextCompacted/ModelInterrupted in HistoryPrefix caching.
+
+* perf(agent): seed prefixes on AdoptCompaction, isolate Summary launch, and remove over-broad risk gate
+
+Address review findings on prefix reuse across compaction and proactive summaries:
+
+- Seed detached prompt and wire prefixes directly from prepare_compacted_main (Preparation::AdoptCompaction / AfterCompaction) bound to the adopted baseline, checkpoint fact, and published step so the very first ToolContinuation hits both prefixes without a cold project_history pass.
+- Res
+
+**File**: `plugins/agent/engine/src/preparation.rs` (modified, +29/-0)
 ```diff
-@@ -128,12 +128,9 @@ fn main() {
-     code.push_str("        }\n    }\n\n");
+@@ -96,6 +96,35 @@ impl PromptBuilder {
+     ) -> Result<Self, RunError> {
+         let metadata = Self::initial_staging_bytes();
+         let staged = tokio::select! {biased;_=cancellation.cancelled()=>return Err(RunError::Cancelled),staged=resources.reserve_staging(metadata)=>staged?};
++        Self::from_staged(io, resources, cancellation, staged).await
++    }
++
++    /// Try to allocate a prompt builder without blocking on staging admission.
++    /// Optional prefix-seeding paths use this so tight staging budgets never block
++    /// or self-deadlock primary request preparation.
++    pub async fn try_new(
++        io: PreparationIo,
++        resources: maka_model::ModelPreparationResources,
++        cancellation: &CancellationToken,
++    ) -> Result<Option<Self>, RunError> {
++        if cancellation.is_cancelled() {
++            return Err(RunError::Cancelled);
++        }
++        let metadata = Self::initial_staging_bytes();
++        let Some(staged) = resources.try_reserve_staging(metadata)? else {
++            return Ok(None);
++        };
++        Ok(Some(
++            Self::from_staged(io, resources, cancellation, staged).await?,
++        ))
++    }
++
++    async fn from_staged(
++        io: PreparationIo,
++        resources: maka_model::ModelPreparationResources,
++        cancellation: &CancellationToken,
++        staged: maka_model::StagedPreparation,
++    ) -> Result<Self, RunError> {
+         let preparation = crate::history::preparation::RequestPreparation::new(staged);
+         use crate::history::capture_arena::CaptureArena;
+         let resident = CaptureArena::reserve_prefix(&preparation, &resources)?;
+```
+
+**File**: `plugins/agent/native/src/owner/driver_model.rs` (modified, +855/-486)
+```diff
+@@ -111,14 +111,54 @@ struct ReplayedTail {
+     compaction_request: Option<ToolKey>,
+     last_emitted_attempt: Option<ModelAttemptId>,
+ }
++struct RestoredPromptPrefix {
++    builder: preparation::PromptBuilder,
++    system: Option<SystemPrompt>,
++    previous_checkpoint_id: Option<String>,
++    covered_through: u64,
++    prev_revision: u64,
++    recorded: recovered::RecordedInputs,
++    last_emitted_attempt: Option<ModelAttemptId>,
++    allowed_attempts: std::collections::BTreeSet<ModelAttemptId>,
++}
++
++struct CompactedTailState {
++    baseline: ContentRef,
++    covered_through: u64,
++    revision: u64,
++    recorded: recovered::RecordedInputs,
++    allowed_attempts: std::collections::BTreeSet<ModelAttemptId>,
++}
+ type LastMcpTools = Option<std::collections::BTreeSet<String>>;
+-type ProjectedHistory = (Option<String>, ReplayedTail, LastMcpTools);
++type ProjectedHistory = (
++    Option<String>,
++    ReplayedTail,
++    LastMcpTools,
++    Option<CompactedTailState>,
++);
+ type TailReplayOutcome = (
+     ReplayedTail,
+     recovered::RecordedInputs,
+     std::collections::BTreeSet<ModelAttemptId>,
+ );
  
-     code.push_str("    pub fn from_exact_tag(tag: &str) -> Option<Self> {\n");
--    code.push_str("        for locale in Self::ALL {\n");
--    code.push_str("            if locale.tag().eq_ignore_ascii_case(tag) {\n");
--    code.push_str("                return Some(locale);\n");
--    code.push_str("            }\n");
--    code.push_str("        }\n");
--    code.push_str("        None\n");
-+    code.push_str(
-+        "        Self::ALL.into_iter().find(|&locale| locale.tag().eq_ignore_ascii_case(tag))\n",
-+    );
-     code.push_str("    }\n");
-     code.push_str("}\n");
++fn dynamic_context_section(view: &RunView) -> String {
++    format!(
++        "{}\n{}",
++        maka_agent_facts::i18n::session::context_data_heading(view.spec.language),
++        json!({"cwd": view.spec.workspace, "sessionId": view.spec.session_id})
++    )
++}
++
++fn render_system_text(system: Option<&str>, view: &RunView) -> String {
++    let mut rendered = system.unwrap_or_default().to_owned();
++    if !rendered.is_empty() {
++        rendered.push_str("\n\n");
++    }
++    rendered.push_str(&dynamic_context_section(view));
++    rendered
++}
++
+ fn native_compaction(
+     options: &CompactionOptions,
+     model: &maka_agent_engine::PreparedModel,
+@@ -607,6 +647,32 @@ impl DriverModel {
+             .is_some_and(maka_capabilities::model_preparation::ResidentCache::is_retained)
+     }
  
-```
-
-**File**: `platform/i18n/src/lib.rs` (modified, +11/-12)
-```diff
-@@ -271,19 +271,18 @@ pub fn resolve_translation<'a>(
-                 }
-             }
-         }
--        if let Some((lang, _)) = normalized.split_once('-') {
--            if !lang.eq_ignore_ascii_case("zh") && !lang.eq_ignore_ascii_case("yue") {
--                if let Some(found) = lookup_ci(translations, lang) {
--                    return found;
--                }
--            }
-+        if let Some((lang, _)) = normalized.split_once('-')
-+            && !lang.eq_ignore_ascii_case("zh")
-+            && !lang.eq_ignore_ascii_case("yue")
-+            && let Some(found) = lookup_ci(translations, lang)
-+        {
-+            return found;
-         }
--        if let Some(b) = builtin {
--            if b.fallbacks().contains(&BuiltinLocale::En) {
--                if let Some(found) = lookup_ci(translations, BuiltinLocale::En.tag()) {
--                    return found;
--                }
--            }
-+        if let Some(b) = builtin
-+            && b.fallbacks().contains(&BuiltinLocale::En)
-+            && let Some(found) = lookup_ci(translations, BuiltinLocale::En.tag())
-+        {
-+            return found;
-         }
-     }
-     fallback
-```
-
-**File**: `platform/i18n/src/plural.rs` (modified, +2/-2)
-```diff
-@@ -49,7 +49,7 @@ pub const fn plural_category(locale: BuiltinLocale, n: i64) -> PluralCategory {
-         BuiltinLocale::Es | BuiltinLocale::It => {
-             if abs == 1 {
-                 PluralCategory::One
--            } else if abs != 0 && abs % 1_000_000 == 0 {
-+            } else if abs != 0 && abs.is_multiple_of(1_000_000) {
-                 PluralCategory::Many
-             } else {
-                 PluralCategory::Other
-@@ -58,7 +58,7 @@ pub const fn plural_category(locale: BuiltinLocale, n: i64) -> PluralCategory {
-         BuiltinLocale::Fr | BuiltinLocale::PtBr => {
-             if abs == 0 || abs == 1 {
-                 PluralCategory::One
--            } else if abs != 0 && abs % 1_000_000 == 0 {
-+            } else if abs != 0 && abs.is_multiple_of(1_000_000) {
-                 PluralCategory::Many
-             } else {
-                 PluralCategory::Other
-```
-
-**File**: `plugins/agent/engine/src/context_input.rs` (modified, +1/-4)
-```diff
-@@ -187,10 +187,7 @@ async fn fit_generated_summary(
-         } else {
-             format!(
-                 "{notice}{}",
--                maka_agent_facts::i18n::summary::media_omitted(
--                    language,
--                    i64::try_from(omitted).unwrap_or(i64::MAX),
--                )
-+                maka_agent_facts::i18n::summary::media_omitted(language, i64::from(omitted),)
-             )
-         };
-         let omission = if omitted == 0 {
-```
-
-**File**: `plugins/agent/engine/src/history/canonical_prompt.rs` (modified, +82/-112)
-```diff
-@@ -758,91 +758,93 @@ pub(crate) async fn validate_external_media_directory(
-     if !valid_version {
-         return Err(invalid());
-     }
--    let owner: Arc<dyn Send + Sync> = Arc::new(());
--    async fn read_record(
--        arena: &CaptureArena,
--        offset: u64,
-+    struct MediaCheckCtx<'a> {
-+        arena: &'a CaptureArena,
-         byte_len: u64,
--        owner: &Arc<dyn Send + Sync>,
--    ) -> io::Result<Record> {
--        if offset
--            .checked_add(RECORD_BYTES as u64)
--            .is_none_or(|end| end > byte_len)
++    #[cfg(test)]
++    pub(super) fn has_prompt_prefix(&self) -> bool {
++        self.replay_cache
++            .prompt_prefix
++            .lock()
++            .unwrap()
++            .as_ref()
++            .is_some_and(maka_capabilities::model_preparation::ResidentCache::is_retained)
++    }
++
++    #[cfg(test)]
++    pub(super) fn has_launch_cache(&self) -> bool {
++        self.replay_cache.launch.lock().unwrap().is_some()
++    }
++
++    #[cfg(test)]
++    pub(super) fn prefix_reuse_stats(&self) -> replay_cache::PrefixReuseStats {
++        self.replay_cache.prefix_stats.lock().unwrap().clone()
++    }
++
++    #[cfg(test)]
++    pub(super) fn clear_prefix_caches(&self) {
++        *self.replay_cache.prompt_prefix.lock().unwrap() = None;
++        *self.replay_cache.wire.lock().unwrap() = None;
++    }
++
+     async fn cached_run_input(&self, view: &RunView) -> Result<Arc<RunInput>, RunError> {
+         if view.run == self.execution.run_id
+             && let Some((reference, input)) = self.replay_cache.spec_input.lock().unwrap().as_ref()
+@@ -645,19 +711,6 @@ impl DriverModel {
+         driver: &super::driver::NativeDriver,
+         target: PrepareStepFor,
+     ) -> Result<PreparedStep, RunError> {
+-        if view.run == self.execution.run_id
+-            && let Some((prev_step, digests)) =
+-                self.replay_cache.pending_chunks.lock().unwrap().take()
+-            && view.steps.contains_key(&prev_step)
 -        {
--            return Err(invalid());
+-            let mut committed = self.replay_cache.committed_chunks.lock().unwrap();
+-            for key in digests {
+-                if committed.len() >= 2048 {
+-                    break;
+-                }
+-                committed.insert(key);
+-            }
 -        }
--        let bytes = arena
--            .read_control_owned::<RECORD_BYTES>(offset, owner.clone())
--            .await?;
--        Ok(std::array::from_fn(|i| {
--            u64::from_le_bytes(bytes[i * 8..i * 8 + 8].try_into().unwrap())
--        }))
-+        version: u32,
-+        expected_media: &'a [([u8; 32], u64)],
-+        owner: Arc<dyn Send + Sync>,
-+        cancellation: &'a CancellationToken,
-     }
--    async fn read_list_item(
--        arena: &CaptureArena,
--        list: List,
--        index: usize,
--        byte_len: u64,
--        owner: &Arc<dyn Send + Sync>,
--    ) -> io::Result<Record> {
--        let entry_offset = list
--            .offset
--            .checked_add((index as u64).checked_mul(8).ok_or_else(overflow)?)
--            .ok_or_else(overflow)?;
--        if entry_offset.checked_add(8).is_none_or(|end| end > byte_len) {
--            return Err(invalid());
-+    impl MediaCheckCtx<'_> {
-+        async fn read_record(&self, offset: u64) -> io::Result<Record> {
-+            if offset
-+                .checked_add(RECORD_BYTES as u64)
-+                .is_none_or(|end| end > self.byte_len)
-+            {
-+                return Err(invalid());
+         let input = self.cached_run_input(view).await?;
+         if matches!(input.as_ref(), RunInput::HistorySource { .. }) {
+             return Err(unsupported("history-source-is-not-a-model-request"));
+@@ -674,6 +727,20 @@ impl DriverModel {
+         };
+         let switch = self.switch_plan(view, &mode, &model).await?;
+         summary |= switch.is_some();
++        if !summary
++            && view.run == self.execution.run_id
++            && let Some((prev_step, digests)) =
++                self.replay_cache.pending_chunks.lock().unwrap().take()
++            && view.steps.contains_key(&prev_step)
++        {
++            let mut committed = self.replay_cache.committed_chunks.lock().unwrap();
++            for key in digests {
++                if committed.len() >= 2048 {
++                    break;
++                }
++                committed.insert(key);
 +            }
-+            let bytes = self
-+                .arena
-+                .read_control_owned::<RECORD_BYTES>(offset, self.owner.clone())
-+                .await?;
-+            Ok(std::array::from_fn(|i| {
-+                u64::from_le_bytes(bytes[i * 8..i * 8 + 8].try_into().unwrap())
-+            }))
-         }
--        let bytes = arena
--            .read_control_owned::<8>(entry_offset, owner.clone())
--            .await?;
--        read_record(arena, u64::from_le_bytes(bytes), byte_len, owner).await
--    }
--    async fn check_content_list(
--        arena: &CaptureArena,
--        list: List,
--        byte_len: u64,
--        version: u32,
--        expected_media: &[([u8; 32], u64)],
--        referenced: &mut [bool],
--        owner: &Arc<dyn Send + Sync>,
--        cancellation: &CancellationToken,
--    ) -> io::Result<()> {
--        if list
--            .offset
--            .checked_add((list.len as u64).checked_mul(8).ok_or_else(overflow)?)
--            .is_none_or(|end| end > byte_len)
--        {
--            return Err(invalid());
-+        async fn read_list_item(&self, list: List, index: usize) -> io::Result<Record> {
-+            let entry_offset = list
-+                .offset
-+                .checked_add((index as u64).checked_mul(8).ok_or_else(overflow)?)
-+                .ok_or_else(overflow)?;
-+            if entry_offset
-+                .checked_add(8)
-+                .is_none_or(|end| end > self.byte_len)
-+            {
-+                return Err(invalid());
-+            }
-+            let bytes = self
-+                .arena
-+                .read_control_owned::<8>(entry_offset, self.owner.clone())
-+                .await?;
-+            self.read_record(u64::from_le_bytes(bytes)).await
-         }
--        for i in 0..list.len {
--            if cancellation.is_cancelled() {
--                return Err(crate::preparation_cancelled(
--                    "frozen prompt restore cancelled",
--                ));
-+        async fn check_content_list(&self, list: List, referenced: &mut [bool]) -> io::Result<()> {
-+            if list
-+                .offset
-+                .checked_add((list.len as u64).checked_mul(8).ok_or_else(overflow)?)
-+                .is_none_or(|end| end > self.byte_len)
-+            {
-+                return Err(invalid());
-             }
--            let r = read_list_item(arena, list, i, byte_len, owner).await?;
--            match r[0] {
--                1 | 2 => {}
--                3 => {
--                    if version != 3 {
--                        return Err(invalid());
--                    }
--                    let slot = usize::try_from(r[1]).map_err(|_| invalid())?;
--                    let expected_bytes = r[2];
--                    let expected_digest = digest(&r[6..10]);
--                    let (actual_digest, actual_bytes) =
--                        expected_media.get(slot).ok_or_else(invalid)?;
--                    if *actual_digest != expected_digest || *actual_bytes != expected_bytes {
--                        return Err(invalid());
-+            for i in 0..list.len {
-+                if self.cancellation.is_cancelled() {
-+                    return Err(crate::preparation_cancelled(
-+     
++        }
+         let previous = switch.as_ref().and_then(|plan| plan.previous.as_ref());
+         let source = previous.map_or(self.source.as_ref(), |(source, _)| source);
+         let model = previous.map_or(&model, |(_, model)| model);
+@@ -690,15 +757,13 @@ impl DriverModel {
+             if !summary
+                 && view.run == self.execution.run_id
+                 && !matches!(input.as_ref(), RunInput::Continuation { .. })
+-                && view.baseline.is_none()
+  
 ```
 
-**File**: `plugins/agent/engine/src/preparation/snapshot.rs` (modified, +1/-2)
+**File**: `plugins/agent/native/src/owner/driver_model/compacted.rs` (modified, +346/-11)
 ```diff
-@@ -940,7 +940,7 @@ mod tests {
-                         Box::pin(async move { Ok(item) })
+@@ -244,9 +244,10 @@ impl DriverModel {
+             .current_step
+             .ok_or_else(|| RunError::InvalidInput("adoption lost its pending request".into()))?;
+         let current_request = reader.request(view.run, current).await?;
++        let current_purpose = current_request.accounting.purpose;
+         // An adopted background candidate leaves the overflowed Main current;
+         // the overflow's own Summary names it in its recovery link.
+-        let overflowed = if current_request.accounting.purpose == ModelPurpose::Main {
++        let overflowed = if current_purpose == ModelPurpose::Main {
+             view.current_attempt
+         } else {
+             summary_request
+@@ -373,31 +374,100 @@ impl DriverModel {
+             let directory=original.recipes().ok_or_else(||unsupported("pending-main-directory"))?;
+             let mut provenance:Value=reader.decode(view.run,&request.provenance).await?;
+             let context = current_context(&mut provenance, &model, frozen.operation)?;
+-            let settings=PromptSettings{operation:frozen.operation,codex:context.as_ref().and_then(|context|context.codex.as_ref()),language:frozen.language,provider:&model.provider,options:request.composition.provider_options.as_ref().ok_or_else(||unsupported("frozen-main-options"))?,context_window:context.as_ref().and_then(|context|context.model_context_window),tool_choice:frozen.tool_choice};
++            let provider_options = request
++                .composition
++                .provider_options
++                .clone()
++                .ok_or_else(|| unsupported("frozen-main-options"))?;
++            let settings=PromptSettings{operation:frozen.operation,codex:context.as_ref().and_then(|context|context.codex.as_ref()),language:frozen.language,provider:&model.provider,options:&provider_options,context_window:context.as_ref().and_then(|context|context.model_context_window),tool_choice:frozen.tool_choice};
+             let definitions:Vec<_>=bound.definitions.into_iter().map(Arc::new).collect();
++            let no_notifications = frozen.notifications.is_empty();
++            let no_compaction_request = provenance
++                .get("compactionRequest")
++                .is_none_or(Value::is_null);
++            let rendered_dispatch = if let Some(instructions) = &frozen.instructions {
++                Some(Arc::new(instructions.clone()))
++            } else {
++                extract_single_system_text(&directory, &self.resources).await?
++            };
++            let use_dispatch = rendered_dispatch.is_some()
++                && frozen.operation == ModelOperation::Inference
++                && matches!(
++                    model.provider.kind,
++                    maka_model::ProviderKind::OpenaiChatCompletions
++                        | maka_model::ProviderKind::OpenaiCompatible { .. }
++                        | maka_model::ProviderKind::OpenaiResponses
++                        | maka_model::ProviderKind::OpenResponses(_)
++                        | maka_model::ProviderKind::Anthropic
++                );
++            let target = ReplayTarget::new(&model, frozen.operation);
+             let mut builder=preparation::PromptBuilder::new(self.preparation_io()?,self.resources.clone(),&self.cancellation).await?;
+             let built=async{
+-                if frozen.instructions.is_none(){
++                if !use_dispatch && frozen.instructions.is_none(){
+                     let mut system=directory.open(0);
+                     while let Some(recipe)=system.next().await?{if matches!(recipe,MessageRecipe::System{..}){builder.append_recipe(&recipe).await?;}}
+                 }
+                 self.append_pinned(&mut builder).await?;
+-                self.append_compacted_material(&reader,view.run,compacted,ReplayTarget::new(&model, frozen.operation),frozen.language,&mut builder).await?;
++                let summary_capture = self.append_compacted_material(&reader,view.run,compacted,target,frozen.language,&mut builder).await?;
+                 let mut tail=directory.open(start);
+                 while let Some(recipe) = tail.next().await? {
+                     if recipe.is_pinned_memory() || matches!(recipe, MessageRecipe::System { .. }) {
+                         continue;
+                     }
+-                    if let Some(recipe) = ReplayTarget::new(&model, frozen.operation).recipe(recipe).await? {
++                    if let Some(recipe) = target.recipe(recipe).await? {
+                         builder.append_recipe(&recipe).await?;
                      }
                  }
--                Box::new(VecCursor(self.0[start..].to_vec().into_iter()))
-+                Box::new(VecCursor(Vec::from(&self.0[start..]).into_iter()))
-             }
-         }
+                 if cut_off{builder.append(maka_model::prompt::Message::user(cut_off_note(frozen.language))).await?;}
+-                Ok::<(),RunError>(())
++                Ok::<RequestSource,RunError>(summary_capture)
+             }.await;
+-            if let Err(error)=built{return Err(match builder.close().await{Ok(())=>error,Err(close)=>preparation::preparation_cleanup_error(error,close)});}
+-            let mut prompt=
+```
+
+**File**: `plugins/agent/native/src/owner/driver_model/replay_cache.rs` (modified, +21/-0)
+```diff
+@@ -38,6 +38,8 @@ pub(super) struct StepPromptPrefix {
+     pub control_version: u64,
+     pub source: maka_agent_engine::preparation::RequestSource,
+     pub input_ref: ContentRef,
++    pub baseline: Option<ContentRef>,
++    pub covered_through: u64,
+     pub target_digest: String,
+     pub supports_vision: bool,
+     pub language: maka_agent_facts::language::Language,
+@@ -55,6 +57,7 @@ impl StepPromptPrefix {
+         prompt_bytes: usize,
+         source: &maka_agent_engine::preparation::RequestSource,
+         input_ref: &ContentRef,
++        baseline: Option<&ContentRef>,
+         target_digest: &str,
+         system: Option<&maka_agent_facts::execution::SystemPrompt>,
+         previous_checkpoint_id: Option<&str>,
+@@ -76,6 +79,7 @@ impl StepPromptPrefix {
+             .saturating_add(cut_bytes(&source.cut))
+             .saturating_add(cut_bytes(&source.current))
+             .saturating_add(input_ref.digest.capacity())
++            .saturating_add(baseline.map_or(0, |b| b.digest.capacity()))
+             .saturating_add(target_digest.len())
+             .saturating_add(system_bytes)
+             .saturating_add(previous_checkpoint_id.map_or(0, str::len))
+@@ -133,6 +137,20 @@ pub(in crate::owner) struct ReplayCache {
+     pub(super) committed_chunks: Mutex<std::collections::HashSet<ChunkKey>>,
+     pub(super) launch: Mutex<Option<Box<super::PreparedStepLaunch>>>,
+     pub(super) responses_confirm: Mutex<Option<(StepId, String, Vec<String>)>>,
++    #[cfg(test)]
++    pub(super) prefix_stats: Mutex<PrefixReuseStats>,
++}
++
++#[cfg(test)]
++#[derive(Clone, Debug, Default, PartialEq, Eq)]
++pub(in crate::owner) struct PrefixReuseStats {
++    pub prompt_hits: usize,
++    pub prompt_misses: usize,
++    pub wire_hits: usize,
++    pub wire_misses: usize,
++    pub last_prompt_start_after: Option<u64>,
++    pub last_prompt_covered_through: Option<u64>,
++    pub fast_launch_hits: usize,
+ }
  
-@@ -1021,7 +1021,6 @@ mod tests {
-             resident_bytes: base_meta + 64 * 1024,
-             work_bytes: 64 * 1024,
-             progress_bytes: 128 * 1024,
--            ..PreparationPolicy::default()
+ #[derive(Default)]
+@@ -201,6 +219,9 @@ fn fact_cache_bytes(fact: &RecordedFact) -> Option<usize> {
+             request.digest.capacity()
+                 + adjudications.capacity() * size_of::<maka_agent_facts::durable::BlockerId>()
+         }
++        Fact::ProactiveSummaryPrepared { request, .. } => request.digest.capacity(),
++        Fact::ContextCompacted { baseline } => baseline.digest.capacity(),
++        Fact::ModelInterrupted { diagnostic, .. } => diagnostic.capacity(),
+         Fact::ModelAttemptAdmitted { upstream, .. } => json_heap_bytes(upstream)?,
+         Fact::ModelClosed {
+             diagnostic,
+```
+
+**File**: `plugins/agent/native/src/owner/driver_model/wire_prefix.rs` (modified, +8/-0)
+```diff
+@@ -36,6 +36,7 @@ pub(super) struct Scope {
+     surface: ContentRef,
+     tools: Option<ContentRef>,
+     provider: String,
++    baseline: Option<ContentRef>,
+     checkpoint: Option<String>,
+ }
+ 
+@@ -45,6 +46,7 @@ impl Scope {
+         source: &RequestSource,
+         surface: &ContentRef,
+         tools: Option<&ContentRef>,
++        baseline: Option<&ContentRef>,
+         checkpoint: Option<&str>,
+         model: &maka_agent_engine::PreparedModel,
+     ) -> Result<Self, RunError> {
+@@ -61,6 +63,7 @@ impl Scope {
+                 model.main_output_limit,
+                 view.spec.language,
+             ))?,
++            baseline: baseline.cloned(),
+             checkpoint: checkpoint.map(str::to_owned),
          })
-         .unwrap();
-         let many_parts: Vec<_> = (0u8..20)
-```
-
-**File**: `plugins/agent/native/src/executor/external/agy_front.rs` (modified, +1/-0)
-```diff
-@@ -117,6 +117,7 @@ impl Fronts {
-             .send(registration)
-             .map_err(|_| Error::Provider("agy ACP supervisor exited before admission".into()))?;
-         owner.take();
-+        #[cfg_attr(not(windows), allow(clippy::never_loop))]
-         let socket = loop {
-             let socket = tokio::select! {
-                 connection = listener.accept() => connection.map_err(provider)?,
-```
-
-**File**: `plugins/agent/native/src/owner/completions.rs` (modified, +2/-4)
-```diff
-@@ -658,10 +658,8 @@ impl Owner {
-         entries: Vec<Completion>,
-         now: u64,
-     ) -> Result<(), String> {
--        let mut groups: BTreeMap<
--            (String, String),
--            Vec<(Completion, CompletionRequest, MessageResolution)>,
--        > = BTreeMap::new();
-+        type CompletionGroup = Vec<(Completion, CompletionRequest, MessageResolution)>;
-+        let mut groups: BTreeMap<(String, String), CompletionGroup> = BTreeMap::new();
-         let mut runs = BTreeSet::new();
-         for entry in entries {
-             let prepare = async {
+     }
+@@ -103,6 +106,11 @@ impl StepWirePrefix {
+             + cut_bytes(&self.source.cut)
+             + cut_bytes(&self.source.current)
+             + self.scope.provider.capacity()
++            + self
++                .scope
++                .baseline
++                .as_ref()
++                .map_or(0, |baseline| baseline.digest.capacity())
+             + self.scope.checkpoint.as_ref().map_or(0, String::capacity)
+             + self.scope.surface.digest.capacity()
+             + self
 ```
 
 ---
 
-### Incident Patch 3: `2df4f5c4` (2026-11-27)
-**Commit Message**: fix(agent,memory): drop session visibility taint tracking and simplify memory replay (#7361)
+### Incident Patch 3: `b0f21fa9` (2026-12-01)
+**Commit Message**: refactor(agent): remove memory read-wall masking, taint tracking, and replay revocation (#7484)
 
-* fix(agent,memory): drop session visibility taint tracking and simplify memory replay
+Drop the derived memory read-wall schema (14 tables, 28 views, 19 triggers + simplified agent_memory_run_insert, 1 index) via forward migration 0071_remove_memory_read_walls.sql and remove the corresponding history span masking, archive/attachment restriction gates, cross-run memory taint/replay revocation, and external executor read blocks across maka-agent-facts, maka-agent-state, maka-agent-engine, maka-agent-native, and maka-files-native.
 
-Migration 0058 removes the session/history read taint tables, recursive CTE visibility-propagation triggers, external conversation epoch rotation, and session-recap visibility wrapper introduced in #7184, while keeping pinned memory admission/freezing, hidden_spans evidence masking, and agent_memory_tool_inputs tracking.
+Preserve core memory CRUD, versioning, evidence, scopes, FTS recall, suppressed/corrected exclusion from SearchFacts and pinned MemoryProjection, legitimate session visibility (archived/incognito/retired), and forward upgrade compatibility for historical time capsules.
 
-- Scope HasReads and CheckReads to agent_memory_tool_inputs joined directly against current active memory versions (removing the derived revoked column and trigger).
-- Evaluate cross-run replay and Recall checkpoint sharing directly against producer agent_memory_tool_inputs so normal runs (including legacy MemoryReplay::Run checkpoints from #7184) reuse compaction checkpoints across turns without re-compacting, and archiving a read source session no longer kills in-flight runs.
-- Restore external executor conversation keys to session_id and unwrap session-recap receipts in migration 0058.
-- Replace the regression-locking test with behavioral coverage verifying archive survival and cros
-
-**File**: `plugins/agent/native/src/owner/access/model.rs` (modified, +1/-5)
+**File**: `plugins/agent/engine/src/driver/compaction.rs` (modified, +0/-1)
 ```diff
-@@ -133,11 +133,7 @@ impl RunAccess {
+@@ -723,7 +723,6 @@ impl Engine {
+             }
+         };
+         let compacted = CompactedContext {
+-            memory_replay: request.memory_replay,
+             summary_origin: (origin.run != view.run).then_some(origin),
+             source_capture: request.source_capture,
+             checkpoint: ContextCheckpoint {
+```
+
+**File**: `plugins/agent/engine/src/reconcile/tests.rs` (modified, +0/-2)
+```diff
+@@ -289,7 +289,6 @@ pub(crate) fn model_closure(
+         _ => unreachable!(),
+     };
+     let request = RequestSpec {
+-        memory_replay: maka_agent_facts::memory::MemoryReplay::Shared,
+         schema_version: SCHEMA_VERSION,
+         step,
+         composition: maka_agent_facts::composition::RequestComposition {
+@@ -1545,7 +1544,6 @@ fn fallback_model_level(step: StepId, request: &ContentRef) -> ModelLevel {
+             source: request.clone(),
+         },
+         request: Some(RequestSpec {
+-            memory_replay: maka_agent_facts::memory::MemoryReplay::Shared,
+             schema_version: SCHEMA_VERSION,
+             step,
+             composition: RequestComposition {
+```
+
+**File**: `plugins/agent/facts/src/context.rs` (modified, +2/-6)
+```diff
+@@ -209,14 +209,10 @@ pub struct ContextCheckpoint {
+ 
+ /// Complete semantic compaction material. The capture reference addresses the
+ /// original immutable source descriptor, not today's mutable history projection.
++// Unknown fields are ignored so persisted blobs with retired memoryReplay still deserialize.
+ #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+-#[serde(rename_all = "camelCase", deny_unknown_fields)]
++#[serde(rename_all = "camelCase")]
+ pub struct CompactedContext {
+-    #[serde(
+-        default,
+-        skip_serializing_if = "crate::memory::MemoryReplay::is_unrecorded"
+-    )]
+-    pub memory_replay: crate::memory::MemoryReplay,
+     pub source_capture: crate::durable::ContentRef,
+     pub checkpoint: ContextCheckpoint,
+     pub native: Option<NativeCheckpoint>,
+```
+
+**File**: `plugins/agent/facts/src/durable.rs` (modified, +2/-7)
+```diff
+@@ -201,15 +201,10 @@ pub struct AdjudicationBasis {
+     pub evidence: ContentRef,
+ }
+ 
++// Unknown fields are ignored so persisted blobs with retired memoryReplay still deserialize.
+ #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+-#[serde(rename_all = "camelCase", deny_unknown_fields)]
++#[serde(rename_all = "camelCase")]
+ pub struct RequestSpec {
+-    /// Frozen tool data in this request is authorized only by its original Run.
+-    #[serde(
+-        default,
+-        skip_serializing_if = "crate::memory::MemoryReplay::is_unrecorded"
+-    )]
+-    pub memory_replay: crate::memory::MemoryReplay,
+     pub schema_version: u32,
+     pub step: StepId,
+     pub composition: RequestComposition,
+```
+
+**File**: `plugins/agent/facts/src/memory.rs` (modified, +0/-24)
+```diff
+@@ -310,14 +310,6 @@ pub enum RecallFactSource {
+     },
+ }
+ 
+-/// Archived output from these tools requires a fresh, authorized read.
+-pub fn is_recall_output(tool_name: &str) -> bool {
+-    matches!(
+-        tool_name,
+-        "Recall" | "RecallMore" | "RecallMaterial" | "SessionRead"
+-    )
+-}
+-
+ /// The exact assertion and management revision admitted to a Run, in projection order.
+ #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+ #[serde(rename_all = "camelCase", deny_unknown_fields)]
+@@ -412,19 +404,3 @@ impl MemoryAdmission {
+         matches!(self, Self::Unknown)
+     }
+ }
+-
+-/// Authority carried by frozen requests and by the checkpoints derived from them.
+-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize, JsonSchema)]
+-#[serde(rename_all = "snake_case")]
+-pub enum MemoryReplay {
+-    #[default]
+-    Unrecorded,
+-    Shared,
+-    Run(crate::durable::RunId),
+-}
+-
+-impl MemoryReplay {
+-    pub fn is_unrecorded(&self) -> bool {
+-        matches!(self, Self::Unrecorded)
+-    }
+-}
+```
+
+**File**: `plugins/agent/native/Cargo.toml` (modified, +1/-1)
+```diff
+@@ -41,7 +41,6 @@ maka-agent-ports.workspace = true
+ maka-external-agent.workspace = true
+ maka-tool-catalog.workspace = true
+ maka-capabilities.workspace = true
+-maka-files-native.workspace = true
+ maka-workspace-api.workspace = true
+ maka-workspace-support.workspace = true
+ maka-skills-api.workspace = true
+@@ -98,6 +97,7 @@ maka-mock-ai.workspace = true
+ image = { version = "0.25.10", default-features = false, features = ["png"] }
+ tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt"] }
+ maka-packages.workspace = true
++maka-files-native.workspace = true
+ maka-processes-native.workspace = true
+ rusqlite = { workspace = true, features = ["functions"] }
+ maka-settings-native.workspace = true
+```
+
+**File**: `plugins/agent/native/src/owner/access.rs` (modified, +2/-5)
+```diff
+@@ -406,7 +406,6 @@ impl RunAccess {
+         &self,
+         allow_stopped: bool,
+         provider_tool: Option<maka_agent_state::ProviderToolLookup>,
+-        check_memory_reads: bool,
+         verify_owned: Option<ContentRef>,
+     ) -> Result<
+         (
+@@ -443,7 +442,6 @@ impl RunAccess {
+                 self.spec_ref.get().cloned(),
+                 self.execution.session_id.clone(),
+                 provider_tool,
+-                check_memory_reads,
+                 verify_owned,
+             )
              .await
-             .map_err(memory_read_failure)?;
+@@ -501,7 +499,7 @@ impl RunAccess {
+     pub(super) async fn observation_configuration(
+         &self,
+     ) -> Result<ResolvedConfiguration, ToolError> {
+-        self.live_authority_fast(true, None, false, None)
++        self.live_authority_fast(true, None, None)
+             .await
+             .map(|(current, _)| current)
+     }
+@@ -617,7 +615,6 @@ impl RunAccess {
+                         attempt: link.attempt,
+                         call_id: context.call.tool_call_id.clone(),
+                     }),
+-                    false,
+                     None,
+                 )
+                 .await?;
+@@ -1226,7 +1223,7 @@ impl Access for RunAccess {
+     }
+     fn live_configuration(&self) -> BoxFuture<'_, Result<ResolvedConfiguration, ToolError>> {
+         Box::pin(async move {
+-            self.live_authority_fast(false, None, false, None)
++            self.live_authority_fast(false, None, None)
+                 .await
+                 .map(|(current, _)| current)
+         })
+```
+
+**File**: `plugins/agent/native/src/owner/access/model.rs` (modified, +3/-9)
+```diff
+@@ -143,13 +143,12 @@ impl RunAccess {
+         Ok(())
+     }
+ 
+-    pub(in crate::owner) async fn authorize_request_memory_with_reads(
++    pub(in crate::owner) async fn authorize_request_memory(
+         &self,
+         request: &RequestSpec,
+         model: &PreparedModel,
+         budget: &maka_agent_facts::context::PreparedContextBreakdown,
+         memory: Option<&MemoryProjection>,
+-        reads: Result<maka_agent_state::memory::reads::ReadAuthority, String>,
+     ) -> Result<(), RunError> {
+         use maka_agent_state::memory::pinned::Authorize;
+ 
+@@ -162,12 +161,10 @@ impl RunAccess {
+             }
+         }
+ 
+-        let reads = reads.map_err(RunError::FrozenMemoryDenied)?;
          let spec = self.spec();
--        if spec.memory_projection.is_none()
--            && !reads.facts
--            && !(reads.history
--                && spec.memory_admission == maka_agent_facts::memory::MemoryAdmission::Enabled)
--        {
-+        if spec.memory_projection.is_none() && !reads.facts {
+-        if spec.memory_projection.is_none() && !reads.facts {
++        if spec.memory_projection.is_none() {
              return Ok(());
          }
+-        let run = self.execution.run_id;
+         let data = self.data_writer().map_err(source_authority_changed)?;
  
-```
-
-**File**: `plugins/agent/native/src/owner/auxiliary.rs` (modified, +12/-28)
-```diff
-@@ -77,7 +77,6 @@ pub(super) enum Admission {
-         execution: Execution,
-     },
-     Operation {
--        history_visibility: Option<u64>,
-         reference: Box<maka_plugin_core::operation::RecoveryRef>,
-         attempt: Option<std::num::NonZeroU32>,
-         scope: Box<maka_event_log::applications::operations::OperationDispatchScope>,
-@@ -125,7 +124,6 @@ impl Auxiliary {
-         }
-         let (source, binding, purpose, execution, session, operation) = match admission {
-             Admission::Operation {
--                history_visibility,
-                 reference,
-                 attempt,
-                 scope,
-@@ -147,7 +145,7 @@ impl Auxiliary {
-                     purpose,
-                     execution,
-                     session_id,
--                    Some((reference, scope, history_visibility)),
-+                    Some((reference, scope)),
-                 )
+         let owner = self.owner().map_err(RunError::InvalidInput)?;
+@@ -211,9 +208,7 @@ impl RunAccess {
+                     .collect();
              }
-             Admission::Source {
-@@ -195,10 +193,6 @@ impl Auxiliary {
-         let data = log
-             .data_writer_for_work(custody.as_ref(), &session)
-             .map_err(admission_error)?;
--        let guard = operation
--            .as_ref()
--            .and_then(|(_, _, visibility)| *visibility)
--            .map(|revision| (data.clone(), revision, session.clone()));
-         let (journal, write) = UsageStore::new(data)
-             .auxiliary(
-                 AuxiliarySpec {
-@@ -222,7 +216,7 @@ impl Auxiliary {
-                 .map_err(admission_error)?,
-         ));
-         let lease = pending.0.take().expect("auxiliary lease");
--        let physical = if let Some((reference, dispatch, _)) = operation {
-+        let physical = if let Some((reference, dispatch)) = operation {
-             // The pending owner releases an unstarted lease if lookup fails.
-             let mut pending = IdleLease(Some(lease));
-             let operation = log.operation(&reference).map_err(admission_error)?;
-@@ -252,26 +246,16 @@ impl Auxiliary {
-         let id = custody.journal().id();
-         let model_id = request.provider.model.clone();
-         let result = async {
--            let stream = match guard {
--                Some((data, revision, session)) => {
--                    super::recap::stream(
--                        &self.models,
--                        request,
--                        cancellation.clone(),
--                        data,
--                        revision,
--                        session,
--                    )
--                    .await
--                }
--                None => self.models.stream(request, cancellation.clone()).await,
--            }
--            .map_err(|error| {
--                if error.cleanup_unconfirmed() {
--                    custody.phase = ProviderPhase::Active;
--                }
--                Error::Model(error)
--            })?;
-+            let stream = self
-+                .models
-+                .stream(request, cancellation.clone())
-+                .await
-+                .map_err(|error| {
-+                    if error.cleanup_unconfirmed() {
-+                        custody.phase = ProviderPhase::Active;
-+                    }
-+                    Error::Model(error)
-+                })?;
-             custody.phase = ProviderPhase::Active;
-             let generation = receive(stream, &mut custody, model_id, delta).await?;
-             if generation.finish_reason == ModelFinishReason::ToolCalls {
-```
-
-**File**: `plugins/agent/native/src/owner/compaction.rs` (modified, +7/-15)
-```diff
-@@ -326,21 +326,13 @@ impl super::driver::NativeDriver {
-         let user_run = writer
-             .query(maka_agent_state::memory::reads::OriginalUserRun(view.run))
-             .await?;
--        let (mut admission_kind, memory) = owner
--            .admit_memory(
--                session,
--                &metadata.configuration,
--                user_run.unwrap_or(true),
--                &policy,
--            )
--            .await
--            .map_err(RunError::InvalidInput)?;
--        if user_run.is_none() {
--            if memory.is_some() {
--                return Err(RunError::InvalidInput("original memory admission unavailable; start a new user Run to load pinned memory".into()));
--            }
--            admission_kind = maka_agent_facts::memory::MemoryAdmission::Unknown;
--        }
-+        let (admission_kind, memory) = match user_run {
-+            Some(user_run) => owner
-+                .admit_memory(session, &metadata.configuration, user_run, &policy)
-+                .await
-+                .map_err(RunError::InvalidInput)?,
-+            None => (maka_agent_facts::memory::MemoryAdmission::Unknown, None),
-+        };
-         if let Some(memory) = &memory {
-             let system: Option<SystemPrompt> = owner
-                 .run_content(view.run, &view.spec.system_prompt)
-```
-
-**File**: `plugins/agent/native/src/owner/driver/tests/model_recovery/preset_acceptance/pinned_memory.rs` (modified, +51/-24)
-```diff
-@@ -781,7 +781,8 @@ async fn expect_revoked(
- }
  
- #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
--async fn recall_without_memory_only_revokes_a_returned_source() -> TestResult<()> {
-+async fn archiving_read_source_preserves_run_and_reuses_compaction_checkpoint_across_runs()
-+-> TestResult<()> {
-     let mut rig = Rig::new()?;
-     let mut provider = Provider::start().await?;
-     let base = rig.directory.path().to_owned();
-@@ -811,7 +812,6 @@ async fn recall_without_memory_only_revokes_a_returned_source() -> TestResult<()
-     .await?;
-     let source = create(client, &base, &model, None).await?;
-     let reader = create(client, &base, &model, None).await?;
--    let unrelated = create(client, &base, &model, None).await?;
-     let source = source["id"].as_str().unwrap();
-     let reader = reader["id"].as_str().unwrap();
-     let marker = "Clementine field notes";
-@@ -825,44 +825,71 @@ async fn recall_without_memory_only_revokes_a_returned_source() -> TestResult<()
-     let (_, reply) = provider.next().await?;
-     reply.reply_text("Filed.");
-     quiescent_message(client, source, &sent["messageId"]).await?;
-+
-+    // Run 1 reads another session via Recall, then that source session is archived mid-Run.
-+    // Archiving must not kill Run 1, and Run 1's compaction checkpoint must remain reusable by Run 2.
-     let sent = call(
-         client,
-         "agent",
-         "send",
--        json!({"sessionId":reader,"message":"Find the field notes"}),
-+        json!({"sessionId":reader,"message":"Find the field notes and compact"}),
-     )
-     .await?;
-     let (_, reply) = provider.next().await?;
-     reply.send_plan(tool_response("Recall", json!({"terms":["clementine"]})));
-     let (wire, reply) = provider.next().await?;
-     assert!(wire["messages"].to_string().contains(marker), "{wire}");
--    let archived=call(client,"agent","changeSession",json!({
--        "sessionId":unrelated["id"], "expectedRevision":unrelated["revision"], "action":"archive"
--    })).await?;
--    assert_eq!(archived["kind"], "changed", "{archived}");
--    reply.send_plan(TurnPlan::http_error(
--        HttpErrorSpec::plain(429, "rate limited").with_header("retry-after", "0"),
--    ));
--    let (retry, reply) = provider.next().await?;
--    assert_eq!(retry["messages"], wire["messages"]);
-     let owner = rig.captured.lock().unwrap().clone().unwrap();
--    let archived=call(client,"agent","changeSession",json!({
--        "sessionId":source, "expectedRevision":owner.session(source).await?.revision, "action":"archive"
--    })).await?;
-+    let archived = call(
-+        client,
-+        "agent",
-+        "changeSession",
-+        json!({
-+            "sessionId":source,
-+            "expectedRevision":owner.session(source).await?.revision,
-+            "action":"archive"
-+        }),
-+    )
-+    .await?;
-     assert_eq!(archived["kind"], "changed", "{archived}");
--    reply.reply_tool_call(
--        "lookup-again",
--        "Recall",
--        json!({"terms":["unmatchedsecondlookup"]}),
-+
-+    // Continue Run 1 with CompactContext; Run 1 must survive the archive and finish cleanly.
-+    reply.send_plan(tool_response("CompactContext", json!({})));
-+    let (_, summary_reply) = provider.next().await?;
-+    let summary_text = "Compacted checkpoint after reading field notes.";
-+    summary_reply.reply_text(summary_text);
-+    let (post_compact_wire, post_compact_reply) = provider.next().await?;
-+    assert!(
-+        post_compact_wire["messages"]
-+            .to_string()
-+            .contains(summary_text),
-+        "{post_compact_wire}"
-     );
--    expect_revoked(
-+    post_compact_reply.reply_text("Run 1 finished after compaction.");
-+    quiescent_message(client, reader, &sent["messageId"]).await?;
-+
-+    // Run 2 sends a short follow-up: it must reuse Run 1's compacted checkpoint directly
-+    // instead of discarding it and replaying raw pre-compaction history.
-+    let followup = call(
-         client,
--        &mut provider,
--        reader,
--        &sent["messageId"],
--        "memory tool input revoked",
-+        "agent",
-+        "send",
-+        json!({"sessionId":reader,"message":"Continue"}),
-     )
-     .await?;
-+    let (run2_wire, run2_reply) = provider.next().await?;
-+    let run2_body = run2_wire["messages"].to_string();
-+    assert!(
-+        run2_body.contains(summary_text),
-+        "Run 2 dropped Run 1's compaction checkpoint: {run2_wire}"
-+    );
-+    assert!(
-+        !run2_body.contains(marker),
-+        "Run 2 replayed pre-compaction raw history instead of checkpoint: {run2_wire}"
-+    );
-+    run2_reply.reply_text("Continued from checkpoint.");
-+    quiescent_message(client, reader, &followup["messageId"]).await?;
-+    assert!(provider.requests.try_recv().is_err());
-     assert!(rig.finish().await.is_empty());
-     Ok(())
- }
-```
-
-**File**: `plugins/agent/native/src/owner/driver/tests/tool_history.rs` (modified, +0/-23)
-```diff
-@@ -357,16 +357,6 @@ async fn assert_partial_result_pages(
-         );
-         input = json!({"sessionId":session,"cursor":page["transcript"]["afterCursor"]});
-     }
--    let fenced = driver
--        .access
--        .data_writer()?
--        .query(maka_agent_state::memory::reads::CheckReads(
--            driver.access.execution().run_id,
--        ))
--        .await;
--    assert!(
--        matches!(fenced, Err(maka_event_log::StoreError::InvalidTransition(reason)) if reason.contains("memory tool input revoked"))
--    );
-     reader.finish().await?;
-     Ok(())
- }
-@@ -465,19 +455,6 @@ async fn external_return_keeps_the_name_of_its_original_call() -> TestResult<()>
-         session_id: session.clone(),
-         turn_id: external.spec.turn_id,
-     };
--    let external_reader = driver.owner.services.request_with_work(
--        maka_capabilities::call::Identity::Agent {
--            execution: execution.clone(),
--            operation_id: None,
--        },
--        CancellationToken::new(),
--        driver.access.custody().clone(),
--    )?;
--    driver
--        .owner
--        .record_history_read(external_reader.scope(), &session, None)
--        .await?;
--    external_reader.finish().await?;
-     let task = ExternalTaskId::new();
-     let key = ExternalEffectKey {
-         task,
-```
-
-**File**: `plugins/agent/native/src/owner/driver_executor.rs` (modified, +1/-21)
-```diff
-@@ -680,19 +680,6 @@ impl DriverExecutor {
-         request: &Request,
-         cancellation: &CancellationToken,
-     ) -> Result<maka_sandbox::Sandbox, RunError> {
--        let current = self
--            .access
--            .data_writer()
--            .map_err(RunError::Internal)?
--            .query(maka_agent_state::memory::reads::ExternalConversation(
--                request.execution.session_id.clone(),
--            ))
--            .await?;
--        if current != request.conversation_key {
--            return Err(RunError::FrozenMemoryDenied(
--                "external conversation input revoked; start a new Run".into(),
--            ));
--        }
-         let configuration = self.access.live_configuration().await?;
-         self.authority_floor(request, cancellation, configuration)
-             .await
-@@ -1041,14 +1028,7 @@ impl ExternalPorts for DriverExecutor {
-                 task_id: task,
-                 language: view.spec.language,
-                 execution: self.access.execution().clone(),
--                conversation_key: self
--                    .access
--                    .data_writer()
--                    .map_err(RunError::InvalidInput)?
--                    .query(maka_agent_state::memory::reads::ExternalConversation(
--                        view.spec.session_id.clone(),
--                    ))
--                    .await?,
-+                conversation_key: view.spec.session_id.clone(),
-                 content,
-                 cwd: view.spec.workspace.clone(),
-                 instructions,
-```
-
-**File**: `plugins/agent/native/src/owner/execution.rs` (modified, +0/-22)
-```diff
-@@ -91,21 +91,11 @@ impl Owner {
-                     ),
-             } = &mut execution.state
-         {
--            let before = self.history_read_start(scope).await?;
-             *diagnostic = crate::service::history::scoped_state(self, scope)?
-                 .session_history(view.spec.owner.clone(), view.spec.session_id.clone())
-                 .mask_terminal_diagnostic(view.run, std::mem::take(diagnostic))
-                 .await
-                 .map_err(|error| error.to_string())?;
--            self.record_history_sources(
--                scope,
--                maka_agent_state::memory::reads::HistorySources::Producer {
--                    session: view.spec.session_id.clone(),
--                    run: view.run,
--                },
--                before,
--            )
--            .await?;
-         }
-         Ok(execution)
-     }
-@@ -193,7 +183,6 @@ impl Owner {
-     ) -> Result<Work, String> {
-         use maka_agent_state::queue::MessageResolution;
-         self.scoped_session(scope, &input.session_id).await?;
--        let before = self.history_read_start(scope).await?;
-         let state = crate::service::history::scoped_state(self, scope)?;
-         let model_read = scope.identity.agent().is_some();
-         let cursor = input.cursor.map(|cursor| (cursor.run_id, cursor.offset));
-@@ -262,17 +251,6 @@ impl Owner {
+-            let scope = if reads.project.is_some()
+-                || dependencies.iter().any(|entry| entry.scope != "personal")
+-            {
++            let scope = if dependencies.iter().any(|entry| entry.scope != "personal") {
+                 owner
+                     .project_memory_scope(&self.execution.session_id, &current)
+                     .await
+@@ -230,7 +225,6 @@ impl RunAccess {
+                 scope
+             };
+             data.query(Authorize {
+-                run,
+                 scope,
+                 dependencies,
              })
-         };
-         let execution = self.execution_for_reader(&observed.view, scope).await?;
--        if answer.is_some() {
--            self.record_history_sources(
--                scope,
--                maka_agent_state::memory::reads::HistorySources::Producer {
--                    session: input.session_id,
--                    run,
--                },
--                before,
--            )
--            .await?;
--        }
-         Ok(Work::Delivered {
-             shared,
-             execution,
-```
-
-**File**: `plugins/agent/native/src/owner/memory.rs` (modified, +1/-44)
-```diff
-@@ -365,50 +365,7 @@ impl Owner {
-         }
-         management(scope)
-     }
--    pub(crate) async fn history_read_start(&self, call: &Scope) -> Result<Option<u64>, String> {
--        if call.identity.agent().is_none() {
--            return Ok(None);
--        }
--        self.memory_data(call)?
--            .query(stored::reads::SearchVisibility)
--            .await
--            .map(Some)
--            .map_err(|e| e.to_string())
--    }
--    pub(crate) async fn record_history_read(
--        &self,
--        call: &Scope,
--        session: &str,
--        before: Option<u64>,
--    ) -> Result<Option<u64>, String> {
--        self.record_history_sources(
--            call,
--            stored::reads::HistorySources::session(session),
--            before,
--        )
--        .await
--    }
--    pub(crate) async fn record_history_sources(
--        &self,
--        call: &Scope,
--        sources: stored::reads::HistorySources,
--        before: Option<u64>,
--    ) -> Result<Option<u64>, String> {
--        if let Some(execution) = call.identity.agent() {
--            return self
--                .memory_data(call)?
--                .write(stored::reads::RecordHistory {
--                    sources,
--                    before,
--                    owner: self.run_owner(),
--                    execution: execution.clone(),
--                })
--                .await
--                .map(Some)
--                .map_err(|e| e.to_string());
--        }
--        Ok(None)
--    }
-+
-     pub(super) async fn record_memory_reads(
-         &self,
-         call: &Scope,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7380** (2026-11-27): fix(release): avoid shadowing bundled static C libs in Linux zigbuild (@M4n5ter)
-- **PR #7379** (2026-11-28): fix(external): isolate Antigravity ACP supervisor per Run (@M4n5ter)
-- **PR #7375** (2026-11-27): fix(agent-state): fix v54 cold queue migration before contents.encoding and clean clippy lints (@M4n5ter)
-- **PR #7373** (closed): fix(ios): polish offline copy/quote, non-drag top paging, and turn keys (@me2seeks)
-- **PR #7367** (2026-11-27): fix(nsh): retain virtual list rows and layout across scope replacement (@me2seeks)
-- **PR #7363** (2026-11-27): feat(ios): paginate chat lists and complete history turns on scroll (@me2seeks)
+- **PR #7487** (2026-12-01): perf(event-log): optimistic no-SAVEPOINT group commit via borrowed Statement::execute (@M4n5ter)
+- **PR #7484** (2026-12-01): refactor(agent): remove memory read-wall masking, taint tracking, and replay revocation (@M4n5ter)
+- **PR #7480** (2026-12-01): perf(agent,event-log): reuse multi-run prompt prefix and cache single-frame content decode (@M4n5ter)
+- **PR #7479** (2026-11-30): perf(agent): preserve prompt and wire prefix reuse across proactive summaries and compaction (@M4n5ter)
+- **PR #7468** (2026-11-30): fix(ios): dispatch local chat commands on Command-Return (@M4n5ter)
+- **PR #7467** (2026-11-30): perf(agent): defer failing proactive compaction, remove Cell admission CAS contention, and batch Direct Mode tool admission (@M4n5ter)
 
 ---
 
@@ -4335,6 +4064,37 @@ Migration 0058 removes the session/history read taint tables, recursive CTE visi
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-pr
+
+**RULE**:
+When implementing operations in `.cargo/config.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in apache/maka. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `e8c3b65b`: agent): resolve SQLITE_FULL subjournal bug, enable Responses WS delta & multi-protocol wire prefix, and clean up hard limits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.cargo/config.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+LIBSQLITE3_FLAGS = "SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_STMTJRNL_SPILL=4194304 SQLITE_DISABLE_PAGECACHE_OVERFLOW_STATS"
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `e8c3b65b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
