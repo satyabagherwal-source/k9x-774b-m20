@@ -275,8 +275,8 @@
     "sourceUrl": "https://huggingface.co/moonshotai/Kimi-K3",
     "sourceVersion": "hf-moonshotai-kimi-k3",
     "license": "Open-Source",
-    "contentHash": "6851861b63d565685dd94e4004ff8bbabf43fe72e1a14aacdd0358d99cef6ae7",
-    "lastHarvestedAt": "2026-11-30T02:16:05.311Z",
+    "contentHash": "321a03c69703c002e164bc50f0c9d100231eadef5f01f1c31439d9a380a25318",
+    "lastHarvestedAt": "2026-12-01T12:23:51.513Z",
     "learningId": "learn-huggingface-moonshotai-kimi-k3"
   },
   "hf-stabilityai-stable-diffusion-xl-base-1.0": {
@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "50077742",
+    "sourceVersion": "00913fa6",
     "license": "Apache-2.0",
-    "contentHash": "5bf3f2e72cc4617a928a7f838a029b7ce8a4bf06241b5bf492ff91a5aa62c656",
-    "lastHarvestedAt": "2026-12-01T04:30:21.850Z",
+    "contentHash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
+    "lastHarvestedAt": "2026-12-01T12:23:53.121Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -6853,10 +6853,10 @@
     "repository": "weaviate/weaviate",
     "platform": "github",
     "sourceUrl": "https://github.com/weaviate/weaviate",
-    "sourceVersion": "5b239766",
+    "sourceVersion": "488ea1d6",
     "license": "NOASSERTION",
-    "contentHash": "d4d6529c1ab3940c510ecb0a12b5af4d5aa8d0152e3dde981df1c3db2aace408",
-    "lastHarvestedAt": "2026-11-30T23:04:42.601Z",
+    "contentHash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
+    "lastHarvestedAt": "2026-12-01T12:24:05.655Z",
     "learningId": "learn-github-weaviate-weaviate"
   },
   "topgrade-rs-topgrade": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T12:14:23.226Z",
-    "lastVerified": "2026-12-01T12:14:23.226Z",
+    "lastChecked": "2026-12-01T12:24:09.078Z",
+    "lastVerified": "2026-12-01T12:24:09.078Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T11:42:55.089Z",
+    "lastChecked": "2026-12-01T12:24:03.179Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T11:42:55.089Z"
+    "lastVerified": "2026-12-01T12:24:03.179Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -704,5 +704,77 @@
     "lastChecked": "2026-12-01T12:14:19.599Z",
     "revisionIdentifier": "2fd7bd0f",
     "lastVerified": "2026-12-01T12:14:19.599Z"
+  },
+  "max-sixty-worktrunk": {
+    "name": "max-sixty/worktrunk",
+    "officialUrl": "https://github.com/max-sixty/worktrunk",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T12:23:51.762Z",
+    "lastVerified": "2026-12-01T12:23:51.762Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "e432f14da831d2741aa5c89c8d5dbaefb5e431f2ba523c339ac3a5adac11a3d4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-moonshotai-kimi-k3": {
+    "name": "moonshotai/Kimi-K3",
+    "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T12:23:50.741Z",
+    "lastVerified": "2026-12-01T12:23:50.741Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-moonshotai-kimi-k3",
+    "contentHash": "321a03c69703c002e164bc50f0c9d100231eadef5f01f1c31439d9a380a25318",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sudheerj-reactjs-interview-questions": {
+    "name": "reactjs-interview-questions",
+    "officialUrl": "https://github.com/sudheerj/reactjs-interview-questions",
+    "lastChecked": "2026-12-01T12:23:53.429Z",
+    "revisionIdentifier": "55b7d491",
+    "lastVerified": "2026-12-01T12:23:53.429Z"
+  },
+  "devspace-sh-devspace": {
+    "name": "devspace",
+    "officialUrl": "https://github.com/devspace-sh/devspace",
+    "lastChecked": "2026-12-01T12:23:55.733Z",
+    "revisionIdentifier": "8ff62607",
+    "lastVerified": "2026-12-01T12:23:55.733Z"
+  },
+  "bee-san-ciphey": {
+    "name": "Ciphey",
+    "officialUrl": "https://github.com/bee-san/Ciphey",
+    "lastChecked": "2026-12-01T12:23:58.132Z",
+    "revisionIdentifier": "c500baff",
+    "lastVerified": "2026-12-01T12:23:58.132Z"
+  },
+  "weaviate-weaviate": {
+    "name": "weaviate/weaviate",
+    "officialUrl": "https://github.com/weaviate/weaviate",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T12:24:04.342Z",
+    "lastVerified": "2026-12-01T12:24:04.342Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-weaviate-weaviate",
+    "contentHash": "bb5b2eda191704f002ec5329188363cb0338dded647d9bbadbe8ddc96b1a88b8",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

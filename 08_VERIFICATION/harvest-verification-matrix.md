@@ -14965,3 +14965,6 @@
 | `CYCLE-20261201-SG6J` | `2026-12-01T12:14:10.411Z` | `deepseek-ai/DeepSeek-R1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-r1-learnings.md` | Yes (`c3fa51e8...`) |
 | `CYCLE-20261201-SHF3` | `2026-12-01T12:14:12.015Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11565` | Yes (`04245ba1...`) |
 | `CYCLE-20261201-SNGC` | `2026-12-01T12:14:19.836Z` | `gardener/gardener` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11566` | Yes (`1df547a7...`) |
+| `CYCLE-20261201-4WK4` | `2026-12-01T12:23:51.508Z` | `moonshotai/Kimi-K3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-moonshotai-kimi-k3-learnings.md` | Yes (`321a03c6...`) |
+| `CYCLE-20261201-4XSS` | `2026-12-01T12:23:53.116Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11567` | Yes (`e432f14d...`) |
+| `CYCLE-20261201-57GY` | `2026-12-01T12:24:05.650Z` | `weaviate/weaviate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11568` | Yes (`bb5b2eda...`) |

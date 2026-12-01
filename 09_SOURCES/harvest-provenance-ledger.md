@@ -14998,3 +14998,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-deepseek-ai-deepseek-r1` | `https://huggingface.co/deepseek-ai/DeepSeek-R1` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T12:14:10.416Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `d556d714` | Multi-dimensional audit evidence | 2026-12-01T12:14:12.019Z |
 | `learn-github-gardener-gardener` | `https://github.com/gardener/gardener` | `e5bfd9a8` | Multi-dimensional audit evidence | 2026-12-01T12:14:19.841Z |
+| `learn-huggingface-moonshotai-kimi-k3` | `https://huggingface.co/moonshotai/Kimi-K3` | `hf-moonsho` | Multi-dimensional audit evidence | 2026-12-01T12:23:51.513Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `00913fa6` | Multi-dimensional audit evidence | 2026-12-01T12:23:53.121Z |
+| `learn-github-weaviate-weaviate` | `https://github.com/weaviate/weaviate` | `488ea1d6` | Multi-dimensional audit evidence | 2026-12-01T12:24:05.655Z |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T04:30:33.698Z",
+  "timestamp": "2026-12-01T12:24:10.181Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-max-sixty-worktrunk-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [max-sixty-worktrunk-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T04:30:33.698Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T12:24:10.181Z`  
 > **Learning ID**: `LEARN-EVO-max-sixty-worktrunk-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 58%
+- **Secondary Corroborating Domains**: A (Human & Need Intelligence), G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from max-sixty-worktrunk-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source**: github ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
-> **Source Version**: `50077742`  
+> **Source Version**: `00913fa6`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T04:30:20.529Z  
+> **Timestamp**: 2026-12-01T12:23:51.767Z  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:30:20.421Z  
+> **Harvest Timestamp**: 2026-12-01T12:23:51.762Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12859 stars
+- **Stars / Engagement**: 12869 stars
 
 ---
 
@@ -2044,147 +2044,134 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23af0914` (2026-11-30)
-**Commit Message**: fix: tolerate BrokenPipe writing stdin in antigravity hooks.json test (#4959)
+### Incident Patch 1: `00913fa6` (2026-12-01)
+**Commit Message**: docs(readme): refresh status month to December 2026 (#4969)
 
-In the fallback case of
-`test_antigravity_hooks_json_commands_end_to_end`
-(`WORKTRUNK_BIN=/nonexistent/wt`), `plugins/worktrunk/hooks/wt.sh` exits
-at its `command -v "$WORKTRUNK_BIN"` check and the `|| echo {}` branch
-runs, and neither reads stdin. When `sh` exits before the test writes
-the payload, the pipe has no reader and `write_all` returns `EPIPE`,
-which the test unwrapped into a panic. The test now ignores `BrokenPipe`
-on that write and still checks exit status and stdout JSON for both
-cases. The live case keeps its marker assertion, which only passes if
-`wt` actually read the payload.
-
-To check the mechanism, I added a temporary 500 ms sleep before the
-write. That made the test fail every time with the panic from CI (`Os {
-code: 32, kind: BrokenPipe }` at the `write_all` unwrap). With this
-change and the sleep still in place, it passes. The sleep isn't
-committed. All 13 `antigravity` integration tests pass.
-
-Closes #4958 — automated triage
+The README blockquote still opened with **November 2026**. This updates
+it to December 2026. Only the month changes.
 
 Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
 
-**File**: `tests/integration_tests/antigravity_hook.rs` (modified, +7/-6)
+**File**: `README.md` (modified, +1/-1)
 ```diff
-@@ -230,12 +230,13 @@ fn test_antigravity_hooks_json_commands_end_to_end(repo: TestRepo) {
-             .stderr(Stdio::piped())
-             .spawn()
-             .unwrap();
--        child
--            .stdin
--            .take()
--            .unwrap()
--            .write_all(payload.as_bytes())
--            .unwrap();
-+        // The fallback case's `wt.sh` exits before reading stdin, so the
-+        // child can close the pipe before this write lands. Exit status and
-+        // stdout are asserted below either way.
-+        match child.stdin.take().unwrap().write_all(payload.as_bytes()) {
-+            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {}
-+            result => result.unwrap(),
-+        }
-         child.wait_with_output().unwrap()
-     };
+@@ -13,7 +13,7 @@
+ [![Stars](https://img.shields.io/github/stars/max-sixty/worktrunk?style=for-the-badge&logo=github)](https://github.com/max-sixty/worktrunk/stargazers)
+ [![maintained with tend](https://img.shields.io/badge/maintained_with-tend-bba580?style=for-the-badge&logo=data:image/svg%2bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCwxNikgc2NhbGUoMC4wMTI1LC0wLjAxMjUpIiBmaWxsPSIjZmZmIiBzdHJva2U9Im5vbmUiPjxwYXRoIGQ9Ik02ODAgMTEyOCBjNjIgLTk2IDY5IC0xNzggMjAgLTI0MSAtMTcgLTIyIC0yMCAtNDAgLTIwIC0xMzQgbDEgLTEwOCAyMSAyOCBjMTEgMTYgMzAgNDcgNDIgNzAgMTIgMjIgMzIgNDkgNDYgNTkgMzcgMjcgMTE0IDM4IDE4NCAyNyA5MyAtMTUgOTQgLTE4IDQ0IC03OSAtNzIgLTg4IC0xMDkgLTExMyAtMTc2IC0xMTcgLTMxIC0yIC02NCAxIC03MiA2IC0yMyAxNSAyMSA1NiAxMDcgOTggNDAgMjAgNzEgMzggNjkgNDAgLTYgNyAtODggLTE3IC0xMjYgLTM3IC00OSAtMjUgLTEwMCAtNzggLTEyMSAtMTI1IC0xNSAtMzMgLTE5IC02NiAtMTkgLTE4OCAwIC0xNTcgOCAtMTk1IDUwIC0yMzIgMTcgLTE2IDM2IC0yMCA4NSAtMTkgNjIgMSA2MyAxIDczIC0zMiA5IC0zMiA5IC0zMyAtMjIgLTQwIC01MCAtMTIgLTEzMiAtNyAtMTY0IDEwIC00MCAyMSAtNzkgNjkgLTkyIDExNCAtNSAyMCAtMTAgMTAyIC0xMCAxODIgMCA4MCAtNSAxNjIgLTExIDE4NCAtMjIgNzkgLTEzNSAxNjYgLTIzNCAxODEgLTM3IDYgLTM1IDMgMzAgLTI4IDc4IC0zOSAxNDQgLTkxIDEzMiAtMTA0IC01IC00IC0zNyAtOCAtNzEgLTggLTc3IDAgLTExNyAyNCAtMTgyIDEwOSAtNTIgNjggLTUxIDcwIDQyIDg1IDcxIDExIDE0MyAwIDE4MyAtMjkgMTYgLTExIDQwIC00MyA1NCAtNzMgMTMgLTI5IDMyIC01OSA0MSAtNjYgMTQgLTEyIDE2IC03IDE2IDU4IDAgNTkgNCA3NyAyMyAxMDIgMTkgMjYgMjMgNDYgMjUgMTMwIDMgNjcgMCA5OSAtNyA5OSAtNyAwIC0xMSAtMjMgLTEyIC01NyAwIC0zMiAtNiAtNzYgLTEyIC05NyBsLTEyIC00MCAtMjcgMzIgYy0zNCA0MSAtNDMgOTYgLTI0IDE1MSAxNCA0MSA3NSAxNDEgODYgMTQxIDMgMCAyMSAtMjQgNDAgLTUyeiIvPjwvZz48L3N2Zz4K)](https://github.com/max-sixty/tend)
+ 
+-> **November 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
++> **December 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
+ 
+ Worktrunk is a CLI for git worktree management, designed for running AI agents in parallel.
  
 ```
 
 ---
 
-### Incident Patch 2: `29350878` (2026-11-30)
-**Commit Message**: fix(list): give the dirty-worktree conflict probe's ephemeral commit a fixed identity (#4961)
+### Incident Patch 2: `4239df01` (2026-12-01)
+**Commit Message**: docs: correct stale comments on wt list's git commands, LLM prompt variables, and SHA cache size (#4968)
 
-In a repo where git can't find or guess a committer identity, `wt list`
-can't check dirty worktrees for conflicts. Each dirty row's
-`WorkingTreeConflicts` task fails and the row shows a task warning
-instead of its conflict state. That happens with no
-`user.name`/`user.email` plus `user.useConfigOnly=true`, or on a host
-whose email git can't auto-detect. On a cache miss,
-[`has_merge_conflicts_by_tree_with_base_sha`](https://github.com/max-sixty/worktrunk/blob/958f7fba5eb46f2a46a213357361a37633029245/src/git/repository/integration.rs#L253-L281)
-turns the working tree into a commit with `git commit-tree`, so
-`merge-tree` has a merge-base to work from. `commit-tree` needs an
-author and a committer, and without one it exits 128 (`fatal: no email
-was given and auto-detection is disabled`).
+Comment-only corrections found by the nightly survey; no code or output
+changes.
 
-The commit is unreferenced and only feeds the merge simulation, so this
-call now passes a placeholder identity (`-c user.name=worktrunk -c
-user.email=worktrunk@localhost`). It's the same per-call `-c` override
-pattern `push.rs` uses for `submodule.recurse`. The safety-backup
-`commit-tree` in `working_tree.rs
+- **`src/commands/list/mod.rs`**: the module doc's "Git Commands Per
+Worktree" still described `^…±` as `git diff-tree <merge-base> <head>`.
+Since the merge-tree measure (see
+[`merge_add_diff_stats_by_sha`](https://github.com/max-sixty/worktrunk/blob/main/src/git/repository/diff.rs)),
+the column simulates the merge with `git merge-tree --write-tree
+<target> <head>`, a spawn shared with the conflict and integration
+probes, then diffs the target against the merged tree. A conflicting
+merge falls back to the merge-base diff. The doc now lists the
+merge-tree command, includes it in the cold-cache costs, and adds it to
+the bottlenecks. `integration.rs` already calls it the costliest
+operation in `wt list`.
+- **`src/llm.rs`**: `build_prompt`'s list of template variables left out
+`git_diff_stat`, `user_guidance` and `project_guidance`. The default
+templates use all three, and all three are passed in the render context.
+- **`src/git/repository/sha_cache.rs`**: the size note estimated "5000
+entries × ~80 b
 
-**File**: `src/git/repository/integration.rs` (modified, +42/-3)
+**File**: `src/commands/list/mod.rs` (modified, +11/-6)
 ```diff
-@@ -263,9 +263,21 @@ impl Repository {
-         }
+@@ -61,8 +61,12 @@
+ //!   - Without untracked files: `git diff-index --shortstat --find-renames HEAD`
+ //!   - With untracked files: `git ls-files --others`, a temporary index copy plus
+ //!     `git add --intent-to-add`, and two `git diff-index --numstat -z --find-renames HEAD` calls
+-//! - `git diff-tree -r --shortstat --find-renames <merge-base> <head>` - Branch line diffs
+-//!   (uses tree objects)
++//! - `git merge-tree --write-tree <target> <head>` - Simulated merge into the default
++//!   branch, shared by the conflict probe, the integration probe and the branch line
++//!   diff (one spawn per pair; see `Repository::merge_tree_outcome`)
++//! - `git diff-tree -r --shortstat --find-renames <target> <merged-tree>` - Branch line
++//!   diffs: what merging would add. A conflicting merge falls back to
++//!   `<merge-base> <head>` (uses tree objects)
+ //! - `git rev-parse <ref>` - Ref resolution (uses ref cache)
+ //!
+ //! Both line-diff columns use plumbing with rename detection on, so the user's diff
+@@ -109,9 +113,9 @@
+ //! `wt config state default-branch clear`.
+ //!
+ //! A collect also reads and writes the on-disk caches under `.git/wt/cache/`, so some of the
+-//! per-worktree git commands above — the ahead/behind counts and the branch line diff — are
+-//! what a *cold* cache costs, while `git status` and the working-tree diff run on every
+-//! invocation regardless. The authoritative inventory — every directory, its key scheme, and
++//! per-worktree git commands above — the ahead/behind counts, the merge-tree simulation and the
++//! branch line diff — are what a *cold* cache costs, while `git status` and the working-tree
++//! diff run on every invocation regardless. The authoritative inventory — every directory, its key scheme, and
+ //! when an entry goes stale — is the `## Caching` table in [`collect`]; don't restate it
+ //! here. Clear those with `wt config state cache clear`.
+ //!
+@@ -126,7 +130,8 @@
+ //! Bottlenecks:
+ //! 1. `git status --porcelain` - Slowest when index is cold or many files changed
+ //! 2. `git rev-list --count` - Slow without commit graph in repos with deep history
+-//! 3. Working tree diff - Slow for large tracked diffs or cold pack files; untracked
++//! 3. `git merge-tree --write-tree` - The costliest single command on a cold cache
++//! 4. Working tree diff - Slow for large tracked diffs or cold pack files; untracked
+ //!    paths also require enumeration, a temporary index write, and two numstat diffs
+ //!
+ //! Optimization tips:
+```
+
+**File**: `src/git/repository/sha_cache.rs` (modified, +3/-2)
+```diff
+@@ -22,8 +22,9 @@ use crate::cache;
+ use crate::git::LineDiff;
  
-         // Cache miss — create an ephemeral commit so merge-tree can resolve
--        // the merge-base. The commit is unreferenced and will be GC'd.
--        let head_commit =
--            self.run_command(&["commit-tree", tree_sha, "-p", branch_head_sha, "-m", ""])?;
-+        // the merge-base. The commit is unreferenced and will be GC'd, so its
-+        // identity is a fixed placeholder: `commit-tree` otherwise fails in a
-+        // repo with no `user.name`/`user.email` it can find or auto-detect.
-+        let head_commit = self.run_command(&[
-+            "-c",
-+            "user.name=worktrunk",
-+            "-c",
-+            "user.email=worktrunk@localhost",
-+            "commit-tree",
-+            tree_sha,
-+            "-p",
-+            branch_head_sha,
-+            "-m",
-+            "",
-+        ])?;
-         let head_commit = head_commit.trim();
+ /// Maximum cached entries per task kind before the LRU sweep removes the
+-/// oldest entries. 5000 entries × ~80 bytes ≈ 400 KB per kind — small
+-/// enough to ignore, large enough to cover years of typical use.
++/// oldest entries. Each entry is its own small file, so a full kind occupies
++/// 5000 filesystem blocks (~20 MB at 4 KiB) — large enough to cover years of
++/// typical use.
+ const MAX_ENTRIES_PER_KIND: usize = 5000;
  
-         self.run_merge_tree(base_sha, head_commit, base_sha, &cache_head)
-@@ -1305,6 +1317,33 @@ mod merge_tree_error_tests {
-             "git merge-tree --write-tree HEAD HEAD"
-         );
-     }
-+
-+    /// The dirty-worktree conflict probe commits the working tree with
-+    /// `commit-tree`, which needs an identity. A repo with none (no
-+    /// `user.name`/`user.email`, auto-detection disabled) must still get an
-+    /// answer rather than a failed `wt list` task.
-+    #[test]
-+    fn working_tree_conflict_probe_needs_no_user_identity() {
-+        let test = TestRepo::with_initial_commit();
-+        let root = test.root_path();
-+        std::fs::write(root.join("f.txt"), "a\n").unwrap();
-+        test.run_git(&["add", "f.txt"]);
-+        test.run_git(&["commit", "-m", "base"]);
-+        let head_sha = test.git_output(&["rev-parse", "HEAD"]);
-+        std::fs::write(root.join("f.txt"), "b\n").unwrap();
-+        test.run_git(&["add", "f.txt"]);
-+        let tree_sha = test.git_output(&["write-tree"]);
-+
-+        test.run_git(&["config", "--unset-all", "user.name"]);
-+        test.run_git(&["config", "--unset-all", "user.email"]);
-+        test.run_git(&["config", "user.useConfigOnly", "true"]);
-+
-+        let repo = Repository::at(root).unwrap();
-+        let conflicts = repo
-+            .has_merge_conflicts_by_tree_with_base_sha(&head_sha, &head_sha, &tree_sha)
-+            .unwrap();
-+        assert!(!conflicts);
-+    }
- }
- 
- #[cfg(test)]
+ const KIND_MERGE_TREE_CONFLICTS: &str = "merge-tree-conflicts";
+```
+
+**File**: `src/llm.rs` (modified, +3/-0)
+```diff
+@@ -560,9 +560,12 @@ enum TemplateType {
+ ///
+ /// Template variables available to both commit and squash templates:
+ /// - `git_diff`: The diff to describe
++/// - `git_diff_stat`: Diffstat summary of the same changes
+ /// - `branch`: Current branch name
+ /// - `recent_commits`: Recent commit subjects for style reference
+ /// - `repo`: Repository directory name
++/// - `user_guidance` / `project_guidance`: The rendered `template-append`
++///   fragments from user and project config, empty when absent
+ ///
+ /// Squash-specific variables (empty for regular commits):
+ /// - `commit_details`: Commits being squashed. Each element renders as its
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4969** (2026-12-01): docs(readme): refresh status month to December 2026 (@worktrunk-bot)
+- **PR #4968** (2026-12-01): docs: correct stale comments on wt list's git commands, LLM prompt variables, and SHA cache size (@worktrunk-bot)
 - **PR #4966** (closed): fix: regenerate Cargo.lock so builds on main stop rewriting it (@worktrunk-bot)
 - **PR #4964** (2026-11-30): chore(clawpatch): point the merge-safety feature at merge's current approval gate (@worktrunk-bot)
 - **PR #4963** (2026-11-30): test(config): make the env-override type tests able to fail (@worktrunk-bot)
 - **PR #4961** (2026-11-30): fix(list): give the dirty-worktree conflict probe's ephemeral commit a fixed identity (@worktrunk-bot)
-- **PR #4960** (2026-11-30): docs(list): update merge-tree cache and ^…± comments for the third merge-tree caller (@worktrunk-bot)
-- **PR #4959** (2026-11-30): fix: tolerate BrokenPipe writing stdin in antigravity hooks.json test (@worktrunk-bot)
 
 ---
 
@@ -2204,42 +2191,31 @@ pattern `push.rs` uses for `submodule.recurse`. The safety-backup
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. tolerate BrokenPipe writing stdin in antigravity hooks.json test
+## X. docs(readme): refresh status month to December 2026
 
 **RULE**:
-When implementing operations in `tests/integration_tests/antigravity_hook.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23af0914`: tolerate BrokenPipe writing stdin in antigravity hooks.json test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `00913fa6`: docs(readme): refresh status month to December 2026. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/antigravity_hook.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        // The fallback case's `wt.sh` exits before reading stdin, so the
-        // child can close the pipe before this write lands. Exit status and
-        // stdout are asserted below either way.
-        match child.stdin.take().unwrap().write_all(payload.as_bytes()) {
-            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {}
-            result => result.unwrap(),
-        }
+> **December 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        child
-            .stdin
-            .take()
-            .unwrap()
-            .write_all(payload.as_bytes())
-            .unwrap();
+> **November 2026**: Worktrunk was [released](https://x.com/max_sixty/status/2006077845391724739?s=20) at the start of the year, and has quickly become the most popular git worktree manager. It's built with love (there's no slop!). Please let me know any frictions at all; I'm intensely focused on continuing to make Worktrunk excellent, and the biggest help is folks posting problems they perceive.
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23af0914` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `00913fa6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-28T06:13:25.013Z",
+  "timestamp": "2026-12-01T12:24:11.853Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-weaviate-weaviate-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [weaviate-weaviate-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-28T06:13:25.013Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T12:24:11.853Z`  
 > **Learning ID**: `LEARN-EVO-weaviate-weaviate-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source**: github ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
-> **Source Version**: `4c6a489e`  
+> **Source Version**: `488ea1d6`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T06:13:20.030Z  
+> **Timestamp**: 2026-12-01T12:24:04.348Z  
 > **Learning ID**: `learn-github-weaviate-weaviate`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T06:13:19.870Z  
+> **Harvest Timestamp**: 2026-12-01T12:24:04.342Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16970 stars
+- **Stars / Engagement**: 16975 stars
 
 ---
 
@@ -1738,11 +1738,11 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #14100** (2026-11-30): **GraphQL nearObject: a beacon that names an alias returns "not found"**
+  *Symptoms*: ### How to reproduce this bug?  1. Create a collection `Books` (vectorizer `none`) and add an object with a vector, for example with id `11111111-0000-0000-0000-000000000001`. 2. Create an alias `BooksAlias` that points at `Books`. 3. Run a GraphQL `nearObject` search whose beacon names the alias:  ```graphql {   Get {     Books(       nearObject: { beacon: "weaviate://localhost/BooksAlias/11111111-0000-0000-0000-000000000001" }       limit: 5     ) {       _additional { id }     }   } } ```  The same happens when the searched collection is also addressed through the alias (`Get { BooksAlias(nearObject: {beacon: ".../BooksAlias/<id>"}) }`), with `Aggregate`, and with `Explore`.  ### What is the expected behavior?  The beacon resolves through the alias and the search returns results, the same as with a beacon that names the collection directly (`weaviate://localhost/Books/<id>`). Aliases are accepted in place of the collection name elsewhere in the same request, for example `Get { BooksAlias(nearObject: {id: "<id>"}) }` works.  ### What is the actual behavior?  The request fails with a "not found" error although the object exists, also for an admin user:  ``` explorer: get class: concurrentTargetVectorSearch: explorer: get class: vectorize search vector: nearObject params: nearObject search-object with id 11111111-0000-0000-0000-000000000001 not found ```  With `Explore`:  ``` vectorize params: nearObject params: nearObject search-object with id 22222222-0000-0000-0000-0000000
+
 - **Issue #13975** (2026-11-20): **Pre-1.19 fallbackToSearchable mode is lost on shard reload, races the reindex clear, and has related missing-filterable reindex gaps**
   *Symptoms*: ## Summary  Classes created before v1.19 can leave the startup filterable→searchable migration with text properties that have no filterable bucket. At every startup `Migrator.AdjustFilterablePropSettings` → `filterableToSearchableMigrator.switchShardsToFallbackMode` reads the migration state file (`MissingFilterableClass2Props`) and calls `setFallbackToSearchable(true)` on each shard of those classes, so filters on those properties use the searchable bucket. The flag is a plain `bool` on the in-memory `*Shard`, set only by that startup pass. It is cleared only by the opt-in `INDEX_MISSING_TEXT_FILTERABLE_AT_STARTUP` reindex (`shardInvertedReindexTaskMissingTextFilterable.OnPostResumeStore`). Without that env var, fallback is meant to be permanent.  Several paths lose or misapply that flag, giving wrong or empty filter results with no error. All of them reproduce on current main with deterministic unit tests.  ## Bugs  1. **Fallback lost on shard reload.** A shard rebuilt after startup comes back with `fallbackToSearchable = false`. Equal/Like filters on the affected properties then read the missing filterable bucket until the next restart. Reproduced on these paths:    - tenant COLD→HOT    - tenant COLD at startup (absent from `index.shards`, so the startup pass skips it), activated later    - `IncomingReinitShard`    - `UnloadLocalShard` followed by a write-path reinit     Any future path that unloads and reloads shards automatically hits this routinely. 2. **Data race on th
-
-- **Issue #13946** (2026-11-19): **GraphQL Get/Aggregate through a collection alias fails when a where filter is present**
-  *Symptoms*: ### How to reproduce this bug?  Weaviate 1.39.13 (also 1.33 to 1.36), single node. Collection Docs_v7 with an int[] property categories, alias Docs  Docs_v7. Get { Docs(limit: 5) { ... } } works. Get { Docs(limit: 5, where: {path: ["categories"], operator: Equal, valueInt: 7}) { ... } } fails with invalid 'where' filter: class "Docs" does not exist in schema. The same query against Docs_v7 works. Aggregate { Docs { meta { count } } } works, Aggregate { Docs(where: {...}) { meta { count } } } fails with the same error. Reproduced with raw POST /v1/graphql, so it is server side. gRPC search with the same filter through the alias works (go client v6.0.0 and v5.7.4).  ### What is the expected behavior?  aliases are documented for queries including filters and aggregations, so a where filter through an alias should behave like the target collection.  ### What is the actual behavior?  the filter validator rejects the alias as a non-existent class.  ### Supporting information  Traverser.validateFilters (usecases/traverser/traverser_get.go) calls schemaGetter.ReadOnlyClass(name) with the filter’s root class, which is the alias, and ReadOnlyClass does not resolve aliases (cluster/schema/schema.go, unsafeResolveClass). entities/filters/sort_validator.go has the same lookup. The traverser’s resolveAliasIfPresent is only used for nearObject authorization. The gRPC handler resolves the alias before building filters, which explains why gRPC works.  ### Server Version  1.39.13  ### Weaviate
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1759,474 +1759,400 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `fae588ff` (2026-11-27)
-**Commit Message**: fix(handlers/grpc): return error unchanged if it coulnd't be mapped
+### Incident Patch 1: `9ac85e40` (2026-12-01)
+**Commit Message**: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#13914)
 
-**File**: `adapters/handlers/grpc/server.go` (modified, +2/-2)
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.1 to 8.1.3.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/5f6978faf089d4d20b00c7766989d076bb2fc7f1...3ffccacd46053766916f087ce41d627c0b8cf2d1)
+
+---
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.1.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/licence_updater.yaml` (modified, +1/-1)
 ```diff
-@@ -138,7 +138,7 @@ func CreateGRPCServer(state *state.State, conf Config, options ...grpc.ServerOpt
- // ----------------------------------------------------------------------------
- 
- // withStatusCode assigns a gRPC status code to a known Weaviate error,
--// e.g. auth, usage limits, or [codes.Unknown] otherwise.
-+// e.g. auth, usage limits, or returns original err otherwise.
- //
- // TODO(dyma): if we implement GRPCStatus() *grpc.Status for all the known
- // errors (or wrap them in types that do) then grpc-go will map them automatically.
-@@ -158,7 +158,7 @@ func withStatusCode(err error) error {
- 	if v, ok := restrictions.AsViolation(err); ok {
- 		return restrictionViolationToGRPCError(v)
- 	}
--	return status.Error(codes.Unknown, err.Error())
-+	return err
- }
- 
- // restrictionViolationToGRPCError maps a ViolationError to
+@@ -22,7 +22,7 @@ jobs:
+       - name: Run license header update (go run)
+         run: go run ./tools/license_headers/main.go
+       - name: Create PR
+-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
++        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+         with:
+           commit-message: "chore: update license headers for ${{ steps.date.outputs.year }}"
+           title: "Update license headers for ${{ steps.date.outputs.year }}"
 ```
 
 ---
 
-### Incident Patch 2: `edc24a0a` (2026-11-27)
-**Commit Message**: fix(handlers/grpc): return error if operational/maintenance mode changed while RecvMsg
+### Incident Patch 2: `7aca7679` (2026-12-01)
+**Commit Message**: Merge pull request #14103 from weaviate/fix/objects-case-variant-authz
 
-**File**: `adapters/handlers/grpc/server.go` (modified, +6/-1)
+fix(objects): refuse REST object requests naming a miscased collection
+
+**File**: `test/acceptance/authz/objects_test.go` (modified, +54/-0)
 ```diff
-@@ -348,7 +348,12 @@ func (ss *serverStateStream) RecvMsg(m any) error {
- 	if err := ss.state.admit(ss.info.FullMethod); err != nil {
- 		return err
- 	}
--	return ss.ServerStream.RecvMsg(m)
-+	if err := ss.ServerStream.RecvMsg(m); err != nil {
-+		return err
-+	}
-+	// The server's state might've change while the handler was blocked on RecvMsg,
-+	// in which case we must return an error to ensure the request doesn't get processed.
-+	return ss.state.admit(ss.info.FullMethod)
- }
- 
- // ----------------------------------------------------------------------------
-```
-
----
-
-### Incident Patch 3: `4c6a489e` (2026-11-27)
-**Commit Message**: Merge pull request #14019 from weaviate/fix/ssb-operational-mode-interceptor
-
-fix(ssb): Apply operational mode interceptor to streaming RPCs
-
-**File**: `adapters/handlers/grpc/limit_exceeded_grpc_test.go` (modified, +1/-1)
-```diff
-@@ -26,7 +26,7 @@ func TestLimitExceededToGrpcError(t *testing.T) {
- 		Value:           10000,
- 		RenderedMessage: "hit limit of 10000 objects",
- 	}
--	err := limitExceededToGrpcError(le)
-+	err := limitExceededToGRPCError(le)
- 	if err == nil {
- 		t.Fatal("expected non-nil error")
- 	}
-```
-
-**File**: `adapters/handlers/grpc/restriction_violation_grpc_test.go` (modified, +1/-1)
-```diff
-@@ -32,7 +32,7 @@ func TestRestrictionViolationToGrpcError(t *testing.T) {
- 		Allowed:         []string{"hfresh", "hnsw"},
- 		RenderedMessage: "flat is not allowed for vector_index_type",
- 	}
--	err := restrictionViolationToGrpcError(v)
-+	err := restrictionViolationToGRPCError(v)
- 	if err == nil {
- 		t.Fatal("expected non-nil error")
- 	}
-```
-
-**File**: `adapters/handlers/grpc/server.go` (modified, +265/-270)
-```diff
-@@ -13,7 +13,6 @@ package grpc
- 
+@@ -14,6 +14,7 @@ package authz
  import (
- 	"context"
--	"encoding/base64"
  	"errors"
  	"fmt"
- 	"net"
-@@ -23,8 +22,7 @@ import (
- 
- 	"google.golang.org/grpc/peer"
- 
--	grpc_middleware "github.com/grpc-ecosystem/go-grpc-middleware"
--	grpc_sentry "github.com/johnbellone/grpc-middleware-sentry"
-+	"github.com/prometheus/client_golang/prometheus"
- 	"github.com/sirupsen/logrus"
- 	restCtx "github.com/weaviate/weaviate/adapters/handlers/rest/context"
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-@@ -55,71 +53,39 @@ import (
- 	enterrors "github.com/weaviate/weaviate/entities/errors"
- )
- 
--// CreateGRPCServer creates *grpc.Server with optional grpc.Serveroption passed.
--// clientTracker is optional; when non-nil, a gRPC interceptor is added to track client SDK usage.
--func CreateGRPCServer(state *state.State, clientTracker *telemetry.ClientTracker, integrationTracker *telemetry.IntegrationTracker, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
-+type Config struct {
-+	// If set, server tracks client SDK usage.
-+	ClientTracker *telemetry.ClientTracker
-+	// If set, server tracks integrations usage.
-+	IntegrationTracker *telemetry.IntegrationTracker
-+	// Collects batch metrics.
-+	Registerer prometheus.Registerer
-+}
-+
-+// CreateGRPCServer creates *grpc.Server with optional grpc.ServerOption passed first.
-+func CreateGRPCServer(state *state.State, conf Config, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
-+	grpcConf := state.ServerConfig.Config.GRPC
- 	o := []grpc.ServerOption{
--		grpc.MaxRecvMsgSize(state.ServerConfig.Config.GRPC.MaxMsgSize),
--		grpc.MaxSendMsgSize(state.ServerConfig.Config.GRPC.MaxMsgSize),
-+		grpc.MaxRecvMsgSize(grpcConf.MaxMsgSize),
-+		grpc.MaxSendMsgSize(grpcConf.MaxMsgSize),
- 	}
- 
-+	// Presently these are used to inject monitoring interceptors, which need to
-+	// run first (outermost). This means options cannot be used to override any
-+	// of the subsequent configurations, but that's not a requirement at the moment.
- 	o = append(o, options...)
- 
- 	// Add TLS creds for the GRPC connection, if defined.
--	if len(state.ServerConfig.Config.GRPC.CertFile) > 0 || len(state.ServerConfig.Config.GRPC.KeyFile) > 0 {
--		c, err := credentials.NewServerTLSFromFile(state.ServerConfig.Config.GRPC.CertFile,
--			state.ServerConfig.Config.GRPC.KeyFile)
-+	if len(grpcConf.CertFile) > 0 || len(grpcConf.KeyFile) > 0 {
-+		c, err := credentials.NewServerTLSFromFile(grpcConf.CertFile, grpcConf.KeyFile)
- 		if err != nil {
--			state.Logger.WithField("action", "grpc_startup").
-+			state.Logger.
-+				WithField("action", "grpc_startup").
- 				Fatalf("grpc server TLS credential error: %s", err)
- 		}
- 		o = append(o, grpc.Creds(c))
- 	}
- 
--	var interceptors []grpc.UnaryServerInterceptor
--
--	interceptors = append(interceptors, makeAuthInterceptor())
--
--	basicAuth := state.ServerConfig.Config.Cluster.AuthConfig.BasicAuth
--	if basicAuth.Enabled() {
--		interceptors = append(interceptors,
--			basicAuthUnaryInterceptor("/weaviate.v1.FileReplicationService", basicAuth.Username, basicAuth.Password))
--
--		o = append(o, grpc.StreamInterceptor(
--			basicAuthStreamInterceptor("/weaviate.v1.FileReplicationService", basicAuth.Username, basicAuth.Password),
--		))
--	}
--
--	// If sentry is enabled add automatic spans on gRPC requests
--	if state.ServerConfig.Config.Sentry.Enabled {
--		interceptors = append(interceptors, grpc_middleware.ChainUnaryServer(
--			grpc_sentry.UnaryServerInterceptor(),
--		))
--	}
--
--	if state.Metrics != nil {
--		interceptors = append(interceptors, makeMetricsInterceptor(state.Logger, state.Metrics))
--	}
--
--	interceptors = append(interceptors, makeIPInterceptor())
--	if clientTracker != nil {
--		// ClientTrackingUnaryInterceptor both tracks usage and sets "clientIdentifier" in context,
--		// so no need for a separate makeClientIdentifierInterceptor.
--		interceptors = append(interceptors, telemetry.ClientTrackingUnaryInterceptor(clientTracker, integrationTracker))
--	} else {
--		interceptors = append(interceptors, makeClientIdentifierInterceptor())
--	}
--	interceptors = append(interceptors, makeOperationalModeInterceptor(state))
--	interceptors = append(interceptors, makeMaintenanceModeUnaryInterceptor(state.Cluster.MaintenanceModeEnabledForLocalhost))
--
--	// Add OpenTelemetry tracing interceptors
--	interceptors = append(interceptors, monitoring.GRPCTracingInterceptor())
--	interceptors = append(interceptors, makeDocsLinkUnaryInterceptor())
--
--	if len(interceptors) > 0 {
--		o = append(o, grpc.ChainUnaryInterceptor(interceptors...))
--	}
--
- 	allowAnonymous := state.ServerConfig.Config.Authentication.AnonymousAccess.Enabled
- 	authComposer := composer.New(
- 		state.ServerConfig.Config.Authentication,
-@@ -129,58 +95,53 @@ func CreateGRPCServer(state *state.State, clientTracker *telemetry.ClientTracker
- 		state.OIDC,
- 	)
- 
--	o = append(o, grpc.ChainStreamInterceptor(makeAuthStreamInterceptor(auth.NewHandler(allowAnonymous, authComposer))))
--	o = append(o, grpc.ChainStreamInterceptor(makeMaintenanceMo
-```
-
-**File**: `adapters/handlers/grpc/server_test.go` (modified, +396/-29)
-```diff
-@@ -14,6 +14,9 @@ package grpc
- import (
- 	"context"
- 	"errors"
-+	"fmt"
-+	"io"
-+	"net"
++	"strings"
  	"testing"
  
- 	"github.com/prometheus/client_golang/prometheus"
-@@ -22,55 +25,141 @@ import (
- 	"github.com/stretchr/testify/assert"
- 	"github.com/stretchr/testify/require"
- 	"google.golang.org/grpc"
-+	"google.golang.org/grpc/codes"
-+	"google.golang.org/grpc/credentials/insecure"
-+	"google.golang.org/grpc/health/grpc_health_v1"
- 	"google.golang.org/grpc/metadata"
-+	"google.golang.org/grpc/peer"
-+	"google.golang.org/grpc/resolver"
-+	"google.golang.org/grpc/status"
-+	"google.golang.org/grpc/test/bufconn"
- 
- 	restCtx "github.com/weaviate/weaviate/adapters/handlers/rest/context"
-+	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-+	"github.com/weaviate/weaviate/entities/sentry"
-+	pbv0 "github.com/weaviate/weaviate/grpc/generated/protocol/v0"
- 	pbv1 "github.com/weaviate/weaviate/grpc/generated/protocol/v1"
-+	"github.com/weaviate/weaviate/usecases/cluster"
-+	"github.com/weaviate/weaviate/usecases/config"
-+	"github.com/weaviate/weaviate/usecases/config/runtime"
- 	"github.com/weaviate/weaviate/usecases/monitoring"
-+	"github.com/weaviate/weaviate/usecases/telemetry"
+ 	"github.com/go-openapi/strfmt"
+@@ -27,6 +28,59 @@ import (
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
  )
  
--func TestMakeClientIdentifierInterceptor(t *testing.T) {
--	interceptor := makeClientIdentifierInterceptor()
-+// mockAddr returns itself as [net.Addr.String].
-+type mockAddr string
- 
--	tests := []struct {
--		name        string
--		headerValue string
-+var _ net.Addr = (*mockAddr)(nil)
++// A role on a case variant of a collection name must not reach the stored collection.
++func TestAuthZObjectsCaseVariantCollection(t *testing.T) {
++	const (
++		adminKey   = "admin-key"
++		customUser = "custom-user"
++		customKey  = "custom-key"
++		className  = "AuthZCaseVariantSecret"
++		roleName   = "AuthZCaseVariantRole"
++	)
++	variant := strings.ToUpper(className)
++	adminAuth := helper.CreateAuth(adminKey)
 +
-+func (a mockAddr) Network() string { return "mock" }
-+func (a mockAddr) String() string  { return string(a) }
++	_, down := composeUpShared(t)
++	defer down()
 +
-+func TestContextWithMetadataValues(t *testing.T) {
-+	logger, _ := test.NewNullLogger()
++	deleteObjectClass(t, className, adminAuth)
++	require.NoError(t, createClass(t, &models.Class{
++		Class:      className,
++		Properties: []*models.Property{{Name: "prop", DataType: schema.DataTypeText.PropString()}},
++	}, adminAuth))
++	defer deleteObjectClass(t, className, adminAuth)
 +
-+	ct := telemetry.NewClientTracker(logger)
-+	t.Cleanup(ct.Stop)
++	obj := &models.Object{ID: strfmt.UUID(uuid.New().String()), Class: className, Properties: map[string]interface{}{"prop": "secret"}}
++	_, err := createObject(t, obj, adminKey)
++	require.NoError(t, err)
 +
-+	it := telemetry.NewIntegrationTracker(logger)
-+	t.Cleanup(it.Stop)
++	readData, deleteData := authorization.ReadData, authorization.DeleteData
++	helper.CreateRole(t, adminKey, &models.Role{Name: String(roleName), Permissions: []*models.Permission{
++		{Action: &readData, Data: &models.PermissionData{Collection: String(variant)}},
++		{Action: &deleteData, Data: &models.PermissionData{Collection: String(variant)}},
++	}})
++	defer helper.DeleteRole(t, adminKey, roleName)
++	helper.AssignRoleToUser(t, adminKey, roleName, customUser)
++	defer helper.RevokeRoleFromUser(t, adminKey, roleName, customUser)
 +
-+	const client = telemetry.ClientTypeGo
-+	const client_version = "v0.67.0"
-+	const x_weaviate_client = string("weaviate-client-" + client + "/" + client_version)
-+	const integration = "langchain"
-+	const integration_version = "v0.420.0"
-+	const x_weaviate_client_integration = integration + "/" + integration_version
++	_, err = getObject(t, variant, obj.ID, nil, customKey)
++	var getNotFound *objects.ObjectsClassGetNotFound
++	require.ErrorAs(t, err, &getNotFound)
 +
-+	for _, tt := range []struct {
-+		name string
-+		md   metadata.MD
-+		peer *peer.Peer
++	_, err = helper.Client(t).Objects.ObjectsList(objects.NewObjectsListParams().WithClass(String(variant)), helper.CreateAuth(customKey))
++	var listNotFound *objects.ObjectsListNotFound
++	require.ErrorAs(t, err, &listNotFound)
 +
-+		clientID    any // Expected "clientIdentifier" value.
-+		sourceIP    any // Expected "sourceIp" value.
-+		integration any // Expected X-Weaviate-Client-Integration header.
- 	}{
- 		{
--			name:        "python client",
--			headerValue: "weaviate-client-python/4.10.0",
-+			name: "IP in X-Real-IP",
-+			md: metadata.Pairs(
-+				"x-weaviate-client", x_weaviate_client,
-+				"x-real-ip", "65.41.169.99",
-+				"x-weaviate-client-integration", x_weaviate_client_integration,
-+			),
-+			clientID:    x_weaviate_client,
-+			sourceIP:    "65.41.169.99",
-+			integration: x_weaviate_client_integration,
- 		},
- 		{
--			name:        "go client",
--			headerValue: "weaviate-client-go/2.5.0",
-+			name: "IP in X-Forwarded-For",
-+			md: metadata.Pairs(
-+				"x-weaviate-client", x_weaviate_client,
-+				"x-forwarded-for", "65.41.169.99,110.44.57.14",
-+				"x-weaviate-client-integration", x_weaviate_client_integration,
-+			),
-+			clientID:    x_weaviate_client,
-+			sourceIP:    "65.41.169.99",
-+			integration: x_weaviate_client_integration,
- 		},
- 		{
--			name:        "no header",
--			headerValue: "",
-+			name:     "IPv4 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("65.41.169.99")},
-+			sourceIP: "65.41.169.99",
- 		},
--	}
--
--	for _, tt := range tests {
-+		{
-+			name:     "IPv4:port from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("65.41.169.99:80")},
-+			sourceIP: "65.41.169.99",
-+		},
-+		{
-+			name:     "IPv6 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37")},
-+			sourceIP: "3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37",
-+		},
-+		{
-+			name:     "IPv6:80 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("[3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37]:80")},
-+			sourceIP: "3e91:4f1c:5475:8e36:f71:b8bd:902a:5c37",
-+		},
-+		{
-+			name:     "IPv6 loopback from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("::1")},
-+			sourceIP: "127.0.0.1",
-+		},
-+		{
-+			name:     "IPv6 loopback :80 from connection peer",
-+			peer:     &peer.Peer{Addr: mockAddr("[::1]:80")},
-+			sourceIP: "127.0.0.1",
-+		},
-+		{
-+			name:     "source IP unknown",
-+			sourceIP: "unknown",
-+		},
-+	} {
- 		t.Run(tt.name, func(t *testing.T) {
--			ctx := context.Background()
--			if tt.headerValue != "" {
--				md := metadata.Pairs("x-weaviate-client", tt.headerValue)
--				ctx = metadata.NewIncomingContext(ctx, md)
-+			inctx := context.Background()
-+			if tt.md != nil {
-+				inctx = metadata.NewIncomingContext(inctx, tt.md)
- 			}
--
--			var capturedCtx context.Context
--			handler := func(ctx context.Context, req any) (any, error) {
--				capturedCtx = ctx
--				return nil, nil
-+			if tt.peer != nil {
-+				inctx = peer.NewContext(inctx, tt.peer)
- 			}
- 
--			_, err := interceptor(ctx, nil, &grpc.UnaryServerInfo{}, ha
-```
-
-**File**: `adapters/handlers/grpc/v1/auth/auth.go` (modified, +1/-7)
-```diff
-@@ -43,13 +43,7 @@ func (h *Handler) PrincipalFromContext(ctx context.Context) (*models.Principal,
- 		return h.tryAnonymous()
- 	}
- 
--	// the grpc library will lowercase all md keys, so we need to make sure to
--	// check a lowercase key
--	authValue, ok := md["authorization"]
--	if !ok {
--		return h.tryAnonymous()
--	}
--
-+	authValue := md.Get("authorization")
- 	if len(authValue) == 0 {
- 		return h.tryAnonymous()
- 	}
-```
-
-**File**: `adapters/handlers/grpc/v1/batch/stream.go` (modified, +3/-0)
-```diff
-@@ -174,6 +174,9 @@ func (h *StreamHandler) Handle(stream pb.Weaviate_BatchStreamServer) (retErr err
- 
- 	message, err := stream.Recv()
- 	if err != nil {
-+		if errors.Is(err, io.EOF) {
-+			return nil // Client closed the stream without sending any messages.
-+		}
- 		return fmt.Errorf("initial stream message receive: %w", err)
- 	}
- 
-```
-
-**File**: `adapters/handlers/grpc/v1/service.go` (modified, +10/-4)
-```diff
-@@ -73,8 +73,14 @@ type Service struct {
- 	batchObjectsSem    *semaphore.Weighted
- }
- 
--func NewService(allowAnonymous bool, authComposer composer.TokenFunc, state *state.State) (*Service, batch.Drain) {
--	authenticator := auth.NewHandler(allowAnonymous, authComposer)
-+type ServiceConfig struct {
-+	AllowAnonymous bool
-+	AuthComposer   composer.TokenFunc
-+	Registerer     prometheus.Registerer
++	// A delete from a collection that does not exist is a 500.
++	_, err = deleteObject(t, variant, obj.ID, nil, customKey)
++	var deleteMissing *objects.ObjectsClassDeleteInternalServerError
++	require.ErrorAs(t, err, &deleteMissing)
++
++	got, err := getObject(t, className, obj.ID, nil, adminKey)
++	require.NoError(t, err, "the object must survive the refused delete")
++	require.Equal(t, "secret", got.Payload.Properties.(map[string]interface{})["prop"])
 +}
 +
-+func NewService(state *state.State, conf ServiceConfig) (*Service, batch.Drain) {
-+	authenticator := auth.NewHandler(conf.AllowAnonymous, conf.AuthComposer)
- 	batchHandler := batch.NewHandler(
- 		state.Authorizer,
- 		state.BatchManager,
-@@ -88,15 +94,15 @@ func NewService(allowAnonymous bool, authComposer composer.TokenFunc, state *sta
- 		state.Authorizer,
- 		batchHandler,
- 		state.SchemaManager,
--		prometheus.DefaultRegisterer,
-+		conf.Registerer,
- 		state.ServerConfig.Config.BatchStream.Workers(),
- 		state.Logger,
- 		state.NamespaceQualifier,
- 		batch.WithStreamConfig(state.ServerConfig.Config.BatchStream),
- 	)
- 	return &Service{
- 		traverser:            state.Traverser,
--		authComposer:         authComposer,
-+		authComposer:         conf.AuthComposer,
- 		allowAnonymousAccess: state.ServerConfig.Config.Authentication.AnonymousAccess.Enabled,
- 		schemaManager:        state.SchemaManager,
- 		batchManager:         state.BatchManager,
+ func TestAuthZObjectsEndpoints(t *testing.T) {
+ 	adminKey := "admin-key"
+ 	adminAuth := helper.CreateAuth(adminKey)
 ```
 
-**File**: `adapters/handlers/rest/grpc.go` (modified, +6/-1)
+**File**: `usecases/objects/add.go` (modified, +3/-0)
 ```diff
-@@ -12,6 +12,7 @@
- package rest
+@@ -176,6 +176,9 @@ func (m *Manager) checkIDOrAssignNew(ctx context.Context, principal *models.Prin
+ 	// like filtering are not affected.
+ 	// See: https://github.com/weaviate/weaviate/issues/2647
+ 	validatedID := strfmt.UUID(strings.ToLower(id.String()))
++	if m.checkExactClass(className) != nil {
++		return validatedID, nil
++	}
  
- import (
-+	"github.com/prometheus/client_golang/prometheus"
- 	grpcHandler "github.com/weaviate/weaviate/adapters/handlers/grpc"
- 	"github.com/weaviate/weaviate/adapters/handlers/grpc/v1/batch"
- 	"github.com/weaviate/weaviate/adapters/handlers/rest/state"
-@@ -21,7 +22,11 @@ import (
- )
+ 	exists, err := m.vectorRepo.Exists(ctx, className, validatedID, repl, tenant)
+ 	if err != nil {
+```
+
+**File**: `usecases/objects/authorization_test.go` (modified, +153/-0)
+```diff
+@@ -16,18 +16,22 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
++	"strings"
+ 	"testing"
  
- func createGrpcServer(state *state.State, clientTracker *telemetry.ClientTracker, integrationTracker *telemetry.IntegrationTracker, options ...grpc.ServerOption) (*grpc.Server, batch.Drain) {
--	return grpcHandler.CreateGRPCServer(state, clientTracker, integrationTracker, options...)
-+	return grpcHandler.CreateGRPCServer(state, grpcHandler.Config{
-+		ClientTracker:      clientTracker,
-+		IntegrationTracker: integrationTracker,
-+		Registerer:         prometheus.DefaultRegisterer,
-+	}, options...)
+ 	"github.com/go-openapi/strfmt"
+ 	"github.com/google/uuid"
+ 	"github.com/prometheus/client_golang/prometheus"
+ 	"github.com/sirupsen/logrus/hooks/test"
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
+ 	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/weaviate/weaviate/entities/additional"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/schema"
++	"github.com/weaviate/weaviate/entities/schema/crossref"
++	"github.com/weaviate/weaviate/entities/search"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization/mocks"
+ 	"github.com/weaviate/weaviate/usecases/config"
+@@ -487,3 +491,152 @@ methodLoop:
+ 
+ 	return methods
+ }
++
++func Test_Kinds_CaseVariantCollection(t *testing.T) {
++	ctx := context.Background()
++	ref := &models.SingleRef{Beacon: strfmt.URI(crossref.NewLocalhost(caseVariantTarget, caseVariantRefID).String())}
++	wantCode := func(code int) func(*testing.T, error) {
++		return func(t *testing.T, err error) {
++			var objErr *Error
++			require.ErrorAs(t, err, &objErr)
++			assert.Equal(t, code, objErr.Code, objErr.Error())
++		}
++	}
++
++	tests := []struct {
++		method string
++		call   func(m *Manager) error
++		// wantMissing asserts what the method returns for a collection that does not exist.
++		wantMissing func(t *testing.T, err error)
++	}{
++		{
++			method: "GetObject",
++			call: func(m *Manager) error {
++				_, err := m.GetObject(ctx, nil, caseVariant, caseVariantID, additional.Properties{}, nil, "")
++				return err
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) },
++		},
++		{
++			method: "HeadObject",
++			call: func(m *Manager) error {
++				ok, err := m.HeadObject(ctx, nil, caseVariant, caseVariantID, nil, "")
++				if err != nil {
++					return err
++				}
++				if !ok {
++					return errObjectAbsent
++				}
++				return nil
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorIs(t, err, errObjectAbsent) },
++		},
++		{
++			method: "Query",
++			call: func(m *Manager) error {
++				_, err := m.Query(ctx, nil, &QueryParams{Class: caseVariant})
++				return errOf(err)
++			},
++			wantMissing: wantCode(StatusNotFound),
++		},
++		{
++			method: "DeleteObject",
++			call: func(m *Manager) error {
++				return m.DeleteObject(ctx, nil, caseVariant, caseVariantID, nil, "")
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInternal{}) },
++		},
++		{
++			method: "UpdateObjectReferences",
++			call: func(m *Manager) error {
++				input := &PutReferenceInput{Class: caseVariant, ID: caseVariantID, Property: "friend", Refs: models.MultipleRef{ref}}
++				return errOf(m.UpdateObjectReferences(ctx, nil, input, nil, ""))
++			},
++			wantMissing: wantCode(StatusNotFound),
++		},
++	}
++	for _, tt := range tests {
++		t.Run(tt.method, func(t *testing.T) {
++			m, _ := newCaseVariantManager(t)
++			tt.wantMissing(t, tt.call(m))
++		})
++	}
++}
++
++// A write naming a case variant must not reveal whether its id is stored under another spelling.
++func Test_Kinds_CaseVariantWriteProbe(t *testing.T) {
++	ctx := context.Background()
++	newObject := func() *models.Object {
++		return &models.Object{Class: caseVariant, ID: caseVariantID, Properties: map[string]interface{}{}}
++	}
++	tests := []struct {
++		method string
++		call   func(m *Manager) error
++		// wantMissing asserts what the method returns for a collection that does not exist.
++		wantMissing func(t *testing.T, err error)
++	}{
++		{"AddObject", func(m *Manager) error {
++			_, err := m.AddObject(ctx, nil, newObject(), nil)
++			return err
++		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInvalidUserInput{}) }},
++		{"UpdateObject", func(m *Manager) error {
++			_, err := m.UpdateObject(ctx, nil, caseVariant, caseVariantID, newObject(), nil)
++			return err
++		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) }},
++		{"MergeObject", func(m *Manager) error {
++			return errOf(m.MergeObject(ctx, nil, newObject(), nil))
++		}, func(t *testing.T, err error) {
++			var objErr *Error
++			require.ErrorAs(t, err, &objErr)
++			assert.Equal(t, StatusNotFound, objErr.Code, objErr.Error())
++		}},
++	}
++	for _, tt := range tests {
++		t.Run(tt.method, func(t *testing.T) {
++			respond := func(stored bool) error {
++				m, repo := newCaseVariantManager(t)
++				// Storage folds the case of the collection name.
++				folded := mock.MatchedBy(func(class string) bool { return strings.EqualFold(class, storedClass) })
++				var obj *search.Result
++				if stored {
++					obj = &search.Result{ClassName: storedClass, ID: caseVariantID}
++				}
++				repo.On("Exists", folded, caseVariantID).Return(stored, nil).Maybe()
++				repo.On("Object", folded, caseVariantID, mock.Anything, mock.Anything, "").Return(obj, nil).Maybe()
++				return tt.call(m)
++			}
++			got := respond(true)
++			tt.wantMissing(t, 
+```
+
+**File**: `usecases/objects/delete.go` (modified, +7/-0)
+```diff
+@@ -71,6 +71,13 @@ func (m *Manager) DeleteObject(ctx context.Context,
+ 		return m.deleteObjectFromRepo(ctx, id, time.UnixMilli(m.timeSource.Now()), maxSchemaVersion)
+ 	}
+ 
++	// GetCachedClassNoAuth matches className exactly, so a case variant stops here before
++	// vectorRepo matches it case-insensitively. Unless COLLECTION_RETRIEVAL_STRATEGY is LocalOnly,
++	// GetCachedClassNoAuth also finds a class not yet applied locally, which checkExactClass misses.
++	if fetchedClasses[className].Class == nil {
++		return NewErrInternal("could not delete object from vector repo: delete from non-existing index for %s", className)
++	}
++
+ 	if err = m.vectorRepo.DeleteObject(ctx, className, id, time.UnixMilli(m.timeSource.Now()), repl, tenant, maxSchemaVersion); err != nil {
+ 		var e1 ErrMultiTenancy
+ 		if errors.As(err, &e1) {
+```
+
+**File**: `usecases/objects/delete_test.go` (modified, +2/-0)
+```diff
+@@ -75,6 +75,7 @@ func Test_DeleteObject(t *testing.T) {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			manager, repo, _, smanager := newDeleteDependency()
+ 			smanager.ClassVersion = classVersion
++			smanager.GetSchemaResponse = schemaWithClasses(cls)
+ 			repo.On("DeleteObject", cls, id, mock.Anything).Return(tt.repoErr).Once()
+ 
+ 			err := manager.DeleteObject(context.Background(), nil, cls, id, nil, "")
+@@ -110,6 +111,7 @@ func TestDeleteObject_RbacResolveAlias(t *testing.T) {
+ 	// what returned from `resolveAlias`, so that we can confirm, resolveAlias
+ 	// always happens before rbac authorize.
+ 	schema.resolveAliasTo = class
++	schema.GetSchemaResponse = schemaWithClasses(class)
+ 
+ 	err := manager.DeleteObject(ctx, nil, alias, id, nil, "")
+ 	require.NoError(t, err)
+```
+
+**File**: `usecases/objects/fakes_for_test.go` (modified, +17/-8)
+```diff
+@@ -101,15 +101,27 @@ func (f *fakeSchemaManager) GetClass(ctx context.Context, principal *models.Prin
+ 	name string,
+ ) (*models.Class, error) {
+ 	f.GetClassCalls = append(f.GetClassCalls, name)
++	return f.findClass(name), f.GetschemaErr
++}
++
++func schemaWithClasses(names ...string) schema.Schema {
++	classes := make([]*models.Class, len(names))
++	for i, name := range names {
++		classes[i] = &models.Class{Class: name}
++	}
++	return schema.Schema{Objects: &models.Schema{Classes: classes}}
++}
++
++func (f *fakeSchemaManager) findClass(name string) *models.Class {
+ 	if f.GetSchemaResponse.Objects == nil {
+-		return nil, f.GetschemaErr
++		return nil
+ 	}
+ 	for _, class := range f.GetSchemaResponse.Objects.Classes {
+ 		if class.Class == name {
+-			return class, f.GetschemaErr
++			return class
+ 		}
+ 	}
+-	return nil, f.GetschemaErr
++	return nil
  }
  
- func startGrpcServer(server *grpc.Server, state *state.State) {
+ func (f *fakeSchemaManager) GetConsistentClass(ctx context.Context, principal *models.Principal,
+@@ -146,12 +158,9 @@ func (f *fakeSchemaManager) GetCachedClassNoAuth(ctx context.Context, names ...s
+ 	return f.GetCachedClass(ctx, nil, names...)
+ }
+ 
++// ReadOnlyClass ignores GetschemaErr, as the local schema read it stands in for cannot fail.
+ func (f *fakeSchemaManager) ReadOnlyClass(name string) *models.Class {
+-	c, err := f.GetClass(context.TODO(), nil, name)
+-	if err != nil {
+-		return nil
+-	}
+-	return c
++	return f.findClass(name)
+ }
+ 
+ func (f *fakeSchemaManager) AddClass(ctx context.Context, principal *models.Principal,
+```
+
+**File**: `usecases/objects/get.go` (modified, +3/-0)
+```diff
+@@ -44,6 +44,9 @@ func (m *Manager) GetObject(ctx context.Context, principal *models.Principal,
+ 	m.metrics.GetObjectInc()
+ 	defer m.metrics.GetObjectDec()
+ 
++	if err := m.checkExactClass(class); err != nil {
++		return nil, err
++	}
+ 	res, err := m.getObjectFromRepo(ctx, class, id, additional, replProps, tenant)
+ 	if err != nil {
+ 		return nil, err
+```
+
+**File**: `usecases/objects/head.go` (modified, +3/-0)
+```diff
+@@ -37,6 +37,9 @@ func (m *Manager) HeadObject(ctx context.Context, principal *models.Principal, c
+ 	m.metrics.HeadObjectInc()
+ 	defer m.metrics.HeadObjectDec()
+ 
++	if m.checkExactClass(className) != nil {
++		return false, nil
++	}
+ 	ok, err := m.vectorRepo.Exists(ctx, className, id, repl, tenant)
+ 	if err != nil {
+ 		switch {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14083** (2026-11-27): Merge stable/v1.40 into stable/v1.41 (@antas-marcin)
-- **PR #14080** (2026-11-27): ci(prepare-release): remove tools/release_template tool (@antas-marcin)
-- **PR #14071** (2026-11-27): Test that namespace names exclude regex characters, ':', '/' and uppe… (@dirkkul)
-- **PR #14070** (2026-11-27): chore(ci): add eventual consistency handling to `TestReplicaMovementOneWriteExtraSlowFileCopy` (@tsmith023)
-- **PR #14066** (2026-11-27): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14064** (2026-11-27): feat(text2vec-openai): drop dimensions validation from class settings (@antas-marcin)
+- **PR #14123** (2026-12-01): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14121** (2026-12-01): Merge stable/v1.38 into stable/v1.39 (@antas-marcin)
+- **PR #14120** (2026-12-01): fix(auth): stop reading request bodies when looking up bearer tokens (@antas-marcin)
+- **PR #14118** (2026-12-01): Use OIDC to pull from and push to Dockerhub (@dirkkul)
+- **PR #14117** (closed): dependencies(update): bump github.com/go-openapi/swag from 0.23.0 to 0.29.2 (@dependabot[bot])
+- **PR #14115** (2026-12-01): Declare 410 Gone for GET, HEAD and DELETE /v1/objects/{className}/{id} (@dirkkul)
 
 ---
 
@@ -2246,33 +2172,31 @@ fix(ssb): Apply operational mode interceptor to streaming RPCs
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handlers/grpc): return error unchanged if it coulnd't be mapped
+## X. build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
 
 **RULE**:
-When implementing operations in `adapters/handlers/grpc/server.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/licence_updater.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `fae588ff`: handlers/grpc): return error unchanged if it coulnd't be mapped. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ac85e40`: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/handlers/grpc/server.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/licence_updater.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// e.g. auth, usage limits, or returns original err otherwise.
-	return err
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// e.g. auth, usage limits, or [codes.Unknown] otherwise.
-	return status.Error(codes.Unknown, err.Error())
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `fae588ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ac85e40` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

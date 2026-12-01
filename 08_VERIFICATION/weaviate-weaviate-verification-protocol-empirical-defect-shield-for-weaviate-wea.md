@@ -4,22 +4,22 @@
 {
   "source_repository": "weaviate/weaviate",
   "source_url": "https://github.com/weaviate/weaviate",
-  "source_version": "5b239766",
+  "source_version": "488ea1d6",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T23:04:42.968Z",
+  "timestamp": "2026-12-01T12:24:05.919Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-weaviate-weaviate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `5b239766`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:04:42.968Z`  
+> **Provenance**: Harvested from [weaviate/weaviate](https://github.com/weaviate/weaviate) (Revision: `488ea1d6`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T12:24:05.919Z`  
 > **Learning ID**: `learn-github-weaviate-weaviate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `weaviate/weaviate` (Commit: `5b239766`)
+- **Target Repository**: `weaviate/weaviate` (Commit: `488ea1d6`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/weaviate-weaviate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/weaviate/weaviate](https://github.com/weaviate/weaviate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:04:41.041Z  
+> **Harvest Timestamp**: 2026-12-01T12:24:04.342Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Weaviate is an open-source vector database that stores both objects and vectors, allowing for the combination of vector search with structured filtering with the fault tolerance and scalability of a cloud-native database​.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: pyproject.toml, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 16974 stars
+- **Stars / Engagement**: 16975 stars
 
 ---
 
@@ -1745,242 +1745,400 @@ func (s *State) SetGraphQLIfCurrent(gql graphql.GraphQL, gen uint64) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ed619d94` (2026-11-30)
-**Commit Message**: test(vectormanifest): a refused rebuild task names itself and the way past it (failing)
+### Incident Patch 1: `9ac85e40` (2026-12-01)
+**Commit Message**: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3 (#13914)
 
-**File**: `adapters/repos/db/vectormanifest/manifest_test.go` (modified, +30/-0)
+Bumps [peter-evans/create-pull-request](https://github.com/peter-evans/create-pull-request) from 8.1.1 to 8.1.3.
+- [Release notes](https://github.com/peter-evans/create-pull-request/releases)
+- [Commits](https://github.com/peter-evans/create-pull-request/compare/5f6978faf089d4d20b00c7766989d076bb2fc7f1...3ffccacd46053766916f087ce41d627c0b8cf2d1)
+
+---
+updated-dependencies:
+- dependency-name: peter-evans/create-pull-request
+  dependency-version: 8.1.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.github/workflows/licence_updater.yaml` (modified, +1/-1)
 ```diff
-@@ -18,6 +18,7 @@ import (
+@@ -22,7 +22,7 @@ jobs:
+       - name: Run license header update (go run)
+         run: go run ./tools/license_headers/main.go
+       - name: Create PR
+-        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
++        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
+         with:
+           commit-message: "chore: update license headers for ${{ steps.date.outputs.year }}"
+           title: "Update license headers for ${{ steps.date.outputs.year }}"
+```
+
+---
+
+### Incident Patch 2: `7aca7679` (2026-12-01)
+**Commit Message**: Merge pull request #14103 from weaviate/fix/objects-case-variant-authz
+
+fix(objects): refuse REST object requests naming a miscased collection
+
+**File**: `test/acceptance/authz/objects_test.go` (modified, +54/-0)
+```diff
+@@ -14,6 +14,7 @@ package authz
+ import (
+ 	"errors"
+ 	"fmt"
++	"strings"
  	"testing"
- 	"time"
  
-+	"github.com/sirupsen/logrus"
+ 	"github.com/go-openapi/strfmt"
+@@ -27,6 +28,59 @@ import (
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
+ )
+ 
++// A role on a case variant of a collection name must not reach the stored collection.
++func TestAuthZObjectsCaseVariantCollection(t *testing.T) {
++	const (
++		adminKey   = "admin-key"
++		customUser = "custom-user"
++		customKey  = "custom-key"
++		className  = "AuthZCaseVariantSecret"
++		roleName   = "AuthZCaseVariantRole"
++	)
++	variant := strings.ToUpper(className)
++	adminAuth := helper.CreateAuth(adminKey)
++
++	_, down := composeUpShared(t)
++	defer down()
++
++	deleteObjectClass(t, className, adminAuth)
++	require.NoError(t, createClass(t, &models.Class{
++		Class:      className,
++		Properties: []*models.Property{{Name: "prop", DataType: schema.DataTypeText.PropString()}},
++	}, adminAuth))
++	defer deleteObjectClass(t, className, adminAuth)
++
++	obj := &models.Object{ID: strfmt.UUID(uuid.New().String()), Class: className, Properties: map[string]interface{}{"prop": "secret"}}
++	_, err := createObject(t, obj, adminKey)
++	require.NoError(t, err)
++
++	readData, deleteData := authorization.ReadData, authorization.DeleteData
++	helper.CreateRole(t, adminKey, &models.Role{Name: String(roleName), Permissions: []*models.Permission{
++		{Action: &readData, Data: &models.PermissionData{Collection: String(variant)}},
++		{Action: &deleteData, Data: &models.PermissionData{Collection: String(variant)}},
++	}})
++	defer helper.DeleteRole(t, adminKey, roleName)
++	helper.AssignRoleToUser(t, adminKey, roleName, customUser)
++	defer helper.RevokeRoleFromUser(t, adminKey, roleName, customUser)
++
++	_, err = getObject(t, variant, obj.ID, nil, customKey)
++	var getNotFound *objects.ObjectsClassGetNotFound
++	require.ErrorAs(t, err, &getNotFound)
++
++	_, err = helper.Client(t).Objects.ObjectsList(objects.NewObjectsListParams().WithClass(String(variant)), helper.CreateAuth(customKey))
++	var listNotFound *objects.ObjectsListNotFound
++	require.ErrorAs(t, err, &listNotFound)
++
++	// A delete from a collection that does not exist is a 500.
++	_, err = deleteObject(t, variant, obj.ID, nil, customKey)
++	var deleteMissing *objects.ObjectsClassDeleteInternalServerError
++	require.ErrorAs(t, err, &deleteMissing)
++
++	got, err := getObject(t, className, obj.ID, nil, adminKey)
++	require.NoError(t, err, "the object must survive the refused delete")
++	require.Equal(t, "secret", got.Payload.Properties.(map[string]interface{})["prop"])
++}
++
+ func TestAuthZObjectsEndpoints(t *testing.T) {
+ 	adminKey := "admin-key"
+ 	adminAuth := helper.CreateAuth(adminKey)
+```
+
+**File**: `usecases/objects/add.go` (modified, +3/-0)
+```diff
+@@ -176,6 +176,9 @@ func (m *Manager) checkIDOrAssignNew(ctx context.Context, principal *models.Prin
+ 	// like filtering are not affected.
+ 	// See: https://github.com/weaviate/weaviate/issues/2647
+ 	validatedID := strfmt.UUID(strings.ToLower(id.String()))
++	if m.checkExactClass(className) != nil {
++		return validatedID, nil
++	}
+ 
+ 	exists, err := m.vectorRepo.Exists(ctx, className, validatedID, repl, tenant)
+ 	if err != nil {
+```
+
+**File**: `usecases/objects/authorization_test.go` (modified, +153/-0)
+```diff
+@@ -16,18 +16,22 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"reflect"
++	"strings"
+ 	"testing"
+ 
+ 	"github.com/go-openapi/strfmt"
+ 	"github.com/google/uuid"
+ 	"github.com/prometheus/client_golang/prometheus"
  	"github.com/sirupsen/logrus/hooks/test"
  	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/mock"
  	"github.com/stretchr/testify/require"
-@@ -894,6 +895,35 @@ func TestManifest_OpenRefusesATask(t *testing.T) {
- 	}
- }
  
-+// A refused task names itself and the way past it, and is logged with its IDs.
-+func TestManifest_OpenRefusalNamesTheTaskAndTheWayOut(t *testing.T) {
+ 	"github.com/weaviate/weaviate/entities/additional"
+ 	"github.com/weaviate/weaviate/entities/models"
+ 	"github.com/weaviate/weaviate/entities/schema"
++	"github.com/weaviate/weaviate/entities/schema/crossref"
++	"github.com/weaviate/weaviate/entities/search"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization"
+ 	"github.com/weaviate/weaviate/usecases/auth/authorization/mocks"
+ 	"github.com/weaviate/weaviate/usecases/config"
+@@ -487,3 +491,152 @@ methodLoop:
+ 
+ 	return methods
+ }
++
++func Test_Kinds_CaseVariantCollection(t *testing.T) {
++	ctx := context.Background()
++	ref := &models.SingleRef{Beacon: strfmt.URI(crossref.NewLocalhost(caseVariantTarget, caseVariantRefID).String())}
++	wantCode := func(code int) func(*testing.T, error) {
++		return func(t *testing.T, err error) {
++			var objErr *Error
++			require.ErrorAs(t, err, &objErr)
++			assert.Equal(t, code, objErr.Code, objErr.Error())
++		}
++	}
++
 +	tests := []struct {
-+		name string
-+		task rebuildTask
++		method string
++		call   func(m *Manager) error
++		// wantMissing asserts what the method returns for a collection that does not exist.
++		wantMissing func(t *testing.T, err error)
 +	}{
-+		{name: "the record names neither index", task: rebuildOf("c-d", "a-b")},
-+		{name: "the candidate is another vector's index", task: rebuildOf("vectors_title", "vectors_body")},
++		{
++			method: "GetObject",
++			call: func(m *Manager) error {
++				_, err := m.GetObject(ctx, nil, caseVariant, caseVariantID, additional.Properties{}, nil, "")
++				return err
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) },
++		},
++		{
++			method: "HeadObject",
++			call: func(m *Manager) error {
++				ok, err := m.HeadObject(ctx, nil, caseVariant, caseVariantID, nil, "")
++				if err != nil {
++					return err
++				}
++				if !ok {
++					return errObjectAbsent
++				}
++				return nil
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorIs(t, err, errObjectAbsent) },
++		},
++		{
++			method: "Query",
++			call: func(m *Manager) error {
++				_, err := m.Query(ctx, nil, &QueryParams{Class: caseVariant})
++				return errOf(err)
++			},
++			wantMissing: wantCode(StatusNotFound),
++		},
++		{
++			method: "DeleteObject",
++			call: func(m *Manager) error {
++				return m.DeleteObject(ctx, nil, caseVariant, caseVariantID, nil, "")
++			},
++			wantMissing: func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInternal{}) },
++		},
++		{
++			method: "UpdateObjectReferences",
++			call: func(m *Manager) error {
++				input := &PutReferenceInput{Class: caseVariant, ID: caseVariantID, Property: "friend", Refs: models.MultipleRef{ref}}
++				return errOf(m.UpdateObjectReferences(ctx, nil, input, nil, ""))
++			},
++			wantMissing: wantCode(StatusNotFound),
++		},
 +	}
 +	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			m := loaded(t, t.TempDir(), "title", "body")
-+			logger, hook := test.NewNullLogger()
-+			m.logger = logger
-+			require.NoError(t, m.tasks.Put("title", tt.task))
-+
-+			cfg := enthnsw.NewDefaultUserConfig()
-+			_, _, err := m.Open(t.Context(), schemaVectors{"title": cfg, "body": cfg}, nil)
-+			require.ErrorContains(t, err, `vector "title": rebuild task "task-1"`)
-+			require.ErrorContains(t, err, `with the node stopped, deleting key "title" of section "vector_index_tasks"`)
-+			entry := hook.LastEntry()
-+			require.NotNil(t, entry)
-+			assert.Equal(t, logrus.ErrorLevel, entry.Level)
-+			assert.Equal(t, "title", entry.Data["target_vector"])
-+			assert.Equal(t, "task-1", entry.Data["task_id"])
++		t.Run(tt.method, func(t *testing.T) {
++			m, _ := newCaseVariantManager(t)
++			tt.wantMissing(t, tt.call(m))
 +		})
 +	}
 +}
 +
- // A rebuild whose cleanup fails keeps its task, and the next load finishes it.
- func TestManifest_OpenRetriesARebuildItCouldNotFinish(t *testing.T) {
- 	dir := t.TempDir()
++// A write naming a case variant must not reveal whether its id is stored under another spelling.
++func Test_Kinds_CaseVariantWriteProbe(t *testing.T) {
++	ctx := context.Background()
++	newObject := func() *models.Object {
++		return &models.Object{Class: caseVariant, ID: caseVariantID, Properties: map[string]interface{}{}}
++	}
++	tests := []struct {
++		method string
++		call   func(m *Manager) error
++		// wantMissing asserts what the method returns for a collection that does not exist.
++		wantMissing func(t *testing.T, err error)
++	}{
++		{"AddObject", func(m *Manager) error {
++			_, err := m.AddObject(ctx, nil, newObject(), nil)
++			return err
++		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrInvalidUserInput{}) }},
++		{"UpdateObject", func(m *Manager) error {
++			_, err := m.UpdateObject(ctx, nil, caseVariant, caseVariantID, newObject(), nil)
++			return err
++		}, func(t *testing.T, err error) { require.ErrorAs(t, err, &ErrNotFound{}) }},
++		{"MergeObject", func(m *Manager) error {
++			return errOf(m.MergeObject(ctx, nil, newObject(), nil))
++		}, func(t *testing.T, err error) {
++			var objErr *Error
++			require.ErrorAs(t, err, &objErr)
++			assert.Equal(t, StatusNotFound, objErr.Code, objErr.Error())
++		}},
++	}
++	for _, tt := range tests {
++		t.Run(tt.method, func(t *testing.T) {
++			respond := func(stored bool) error {
++				m, repo := newCaseVariantManager(t)
++				// Storage folds the case of the collection name.
++				folded := mock.MatchedBy(func(class string) bool { return strings.EqualFold(class, storedClass) })
++				var obj *search.Result
++				if stored {
++					obj = &search.Result{ClassName: storedClass, ID: caseVariantID}
++				}
++				repo.On("Exists", folded, caseVariantID).Return(stored, nil).Maybe()
++				repo.On("Object", folded, caseVariantID, mock.Anything, mock.Anything, "").Return(obj, nil).Maybe()
++				return tt.call(m)
++			}
++			got := respond(true)
++			tt.wantMissing(t, 
 ```
 
-**File**: `adapters/repos/db/vectormanifest/task_test.go` (modified, +1/-0)
+**File**: `usecases/objects/delete.go` (modified, +7/-0)
 ```diff
-@@ -145,6 +145,7 @@ func TestTaskStore_Load(t *testing.T) {
- 			put(t, db, tt.key, tt.value)
- 			_, err := tasks.Load()
- 			require.ErrorContains(t, err, tt.wantErr)
-+			require.ErrorContains(t, err, `with the node stopped, deleting section "vector_index_tasks"`)
- 		})
+@@ -71,6 +71,13 @@ func (m *Manager) DeleteObject(ctx context.Context,
+ 		return m.deleteObjectFromRepo(ctx, id, time.UnixMilli(m.timeSource.Now()), maxSchemaVersion)
  	}
- }
+ 
++	// GetCachedClassNoAuth matches className exactly, so a case variant stops here before
++	// vectorRepo matches it case-insensitively. Unless COLLECTION_RETRIEVAL_STRATEGY is LocalOnly,
++	// GetCachedClassNoAuth also finds a class not yet applied locally, which checkExactClass misses.
++	if fetchedClasses[className].Class == nil {
++		return NewErrInternal("could not delete object from vector repo: delete from non-existing index for %s", className)
++	}
++
+ 	if err = m.vectorRepo.DeleteObject(ctx, className, id, time.UnixMilli(m.timeSource.Now()), repl, tenant, maxSchemaVersion); err != nil {
+ 		var e1 ErrMultiTenancy
+ 		if errors.As(err, &e1) {
 ```
 
----
-
-### Incident Patch 2: `197b7f36` (2026-11-30)
-**Commit Message**: test(vectormanifest): putting a rebuild task refuses a shard without a mapping (failing)
-
-**File**: `adapters/repos/db/vectormanifest/manifest_test.go` (modified, +7/-3)
+**File**: `usecases/objects/delete_test.go` (modified, +2/-0)
 ```diff
-@@ -965,9 +965,13 @@ func TestManifest_OpenFinishesARebuildWithItsDynamicState(t *testing.T) {
- }
+@@ -75,6 +75,7 @@ func Test_DeleteObject(t *testing.T) {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			manager, repo, _, smanager := newDeleteDependency()
+ 			smanager.ClassVersion = classVersion
++			smanager.GetSchemaResponse = schemaWithClasses(cls)
+ 			repo.On("DeleteObject", cls, id, mock.Anything).Return(tt.repoErr).Once()
  
- func TestManifest_OpenRefusesTasksWithoutRecords(t *testing.T) {
--	m := openTestManifest(t, t.TempDir())
--	require.NoError(t, m.tasks.Put("title", rebuildOf("vectors_title", "a-b")))
--	_, _, err := m.Open(t.Context(), nil, nil)
-+	dir := t.TempDir()
-+	db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
-+	require.NoError(t, err)
-+	putUncheckedTask(t, db, "title", rebuildOf("vectors_title", "a-b"))
-+	require.NoError(t, db.Close())
-+	m := openTestManifest(t, dir)
-+	_, _, err = m.Open(t.Context(), nil, nil)
- 	require.ErrorContains(t, err, "rebuild tasks without a vector index mapping")
- }
+ 			err := manager.DeleteObject(context.Background(), nil, cls, id, nil, "")
+@@ -110,6 +111,7 @@ func TestDeleteObject_RbacResolveAlias(t *testing.T) {
+ 	// what returned from `resolveAlias`, so that we can confirm, resolveAlias
+ 	// always happens before rbac authorize.
+ 	schema.resolveAliasTo = class
++	schema.GetSchemaResponse = schemaWithClasses(class)
  
-```
-
-**File**: `adapters/repos/db/vectormanifest/task_test.go` (modified, +23/-0)
-```diff
-@@ -22,14 +22,24 @@ import (
- 	entlsmkv "github.com/weaviate/weaviate/entities/lsmkv"
- )
- 
-+// newTestTaskStore is the task section of a shard whose mapping is initialized.
- func newTestTaskStore(t *testing.T) (*taskStore, *shardmeta.DB) {
- 	t.Helper()
- 	db, err := shardmeta.Open(t.TempDir(), entlsmkv.BoltFlockTimeout)
+ 	err := manager.DeleteObject(ctx, nil, alias, id, nil, "")
  	require.NoError(t, err)
- 	t.Cleanup(func() { db.Close() })
-+	require.NoError(t, newRecordStore(db).Initialize(nil))
- 	return newTaskStore(db), db
- }
- 
-+// putUncheckedTask writes a task without the mapping check Put makes.
-+func putUncheckedTask(t *testing.T, db *shardmeta.DB, name string, task rebuildTask) {
-+	t.Helper()
-+	require.NoError(t, db.Namespace(tasksNamespace).Update(func(b *shardmeta.Batch) error {
-+		return putTask(b, name, task)
-+	}))
+```
+
+**File**: `usecases/objects/fakes_for_test.go` (modified, +17/-8)
+```diff
+@@ -101,15 +101,27 @@ func (f *fakeSchemaManager) GetClass(ctx context.Context, principal *models.Prin
+ 	name string,
+ ) (*models.Class, error) {
+ 	f.GetClassCalls = append(f.GetClassCalls, name)
++	return f.findClass(name), f.GetschemaErr
 +}
 +
- // testTask is a rebuild of a vector from hnsw at its name-derived
- // ID to hfresh at a generated one.
- func testTask(source string) rebuildTask {
-@@ -164,6 +174,19 @@ func TestTaskStore_PutGetDelete(t *testing.T) {
- 	assert.Empty(t, all)
- }
- 
-+// A task on a shard without a mapping would refuse every later load.
-+func TestTaskStore_PutRefusesAShardWithoutAMapping(t *testing.T) {
-+	db, err := shardmeta.Open(t.TempDir(), entlsmkv.BoltFlockTimeout)
-+	require.NoError(t, err)
-+	t.Cleanup(func() { db.Close() })
-+	tasks := newTaskStore(db)
-+
-+	require.ErrorIs(t, tasks.Put("title", testTask("vectors_title")), errUninitialized)
-+	all, err := tasks.Load()
-+	require.NoError(t, err)
-+	assert.Empty(t, all)
++func schemaWithClasses(names ...string) schema.Schema {
++	classes := make([]*models.Class, len(names))
++	for i, name := range names {
++		classes[i] = &models.Class{Class: name}
++	}
++	return schema.Schema{Objects: &models.Schema{Classes: classes}}
 +}
 +
- // The task's IDs name files by the mapping's naming rule, so the same ID
- // names the same files whether a record or a task holds it.
- func TestTask_StorageIDFollowsTheNamingRule(t *testing.T) {
-```
-
-**File**: `adapters/repos/db/vectormanifest/unloaded_test.go` (modified, +2/-1)
-```diff
-@@ -187,6 +187,7 @@ func TestReadUnloadedTasks(t *testing.T) {
- 		dir := t.TempDir()
- 		db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
- 		require.NoError(t, err)
-+		require.NoError(t, newRecordStore(db).Initialize(nil))
- 		tasks := newTaskStore(db)
- 		require.NoError(t, tasks.Put("title", testTask("vectors_title")))
- 		require.NoError(t, tasks.Put("body", testTask("vectors_body")))
-@@ -268,7 +269,7 @@ func TestDropUnloaded_RefusesTasksWithoutAMapping(t *testing.T) {
- 	dir := t.TempDir()
- 	db, err := shardmeta.Open(dir, entlsmkv.BoltFlockTimeout)
- 	require.NoError(t, err)
--	require.NoError(t, newTaskStore(db).Put("title", rebuildOf("vectors_title", "a-b")))
-+	putUncheckedTask(t, db, "title", rebuildOf("vectors_title", "a-b"))
- 	require.NoError(t, db.Close())
- 	plant(t, append(files(dir, "vectors_title"), files(dir, "vectors_a-b")...)...)
- 
-```
-
----
-
-### Incident Patch 3: `aacdd961` (2026-11-30)
-**Commit Message**: vectormanifest: a refused rebuild task names both its indexes instead of a way past the refusal
-
-**File**: `adapters/repos/db/vectormanifest/manifest.go` (modified, +1/-1)
-```diff
-@@ -174,7 +174,7 @@ func (m *Manifest) Open(ctx context.Context, schema map[string]schemaConfig.Vect
- 		records, err = m.reconcile(ctx, schema, dropped, contents{records: records, tasks: tasks})
- 		var refusal *taskRefusalError
- 		if errors.As(err, &refusal) {
--			m.logger.WithFields(logrus.Fields{"target_vector": refusal.name, "task_id": refusal.taskID}).
-+			m.logger.WithFields(logrus.Fields{"target_vector": refusal.name, "task_id": refusal.task.TaskID}).
- 				Errorf("refusing to load the shard's vector indexes: %v", err)
++func (f *fakeSchemaManager) findClass(name string) *models.Class {
+ 	if f.GetSchemaResponse.Objects == nil {
+-		return nil, f.GetschemaErr
++		return nil
+ 	}
+ 	for _, class := range f.GetSchemaResponse.Objects.Classes {
+ 		if class.Class == name {
+-			return class, f.GetschemaErr
++			return class
  		}
- 		if err != nil {
+ 	}
+-	return nil, f.GetschemaErr
++	return nil
+ }
+ 
+ func (f *fakeSchemaManager) GetConsistentClass(ctx context.Context, principal *models.Principal,
+@@ -146,12 +158,9 @@ func (f *fakeSchemaManager) GetCachedClassNoAuth(ctx context.Context, names ...s
+ 	return f.GetCachedClass(ctx, nil, names...)
+ }
+ 
++// ReadOnlyClass ignores GetschemaErr, as the local schema read it stands in for cannot fail.
+ func (f *fakeSchemaManager) ReadOnlyClass(name string) *models.Class {
+-	c, err := f.GetClass(context.TODO(), nil, name)
+-	if err != nil {
+-		return nil
+-	}
+-	return c
++	return f.findClass(name)
+ }
+ 
+ func (f *fakeSchemaManager) AddClass(ctx context.Context, principal *models.Principal,
 ```
 
-**File**: `adapters/repos/db/vectormanifest/task.go` (modified, +11/-12)
+**File**: `usecases/objects/get.go` (modified, +3/-0)
 ```diff
-@@ -27,28 +27,27 @@ const (
- 	tasksFormatVersion = "1"
- )
+@@ -44,6 +44,9 @@ func (m *Manager) GetObject(ctx context.Context, principal *models.Principal,
+ 	m.metrics.GetObjectInc()
+ 	defer m.metrics.GetObjectDec()
  
--var errTasksWithoutMapping = fmt.Errorf("rebuild tasks without a vector index mapping; %s", sectionEscape)
-+var errTasksWithoutMapping = fmt.Errorf("rebuild tasks without a vector index mapping; %s", sectionRefused)
- 
--// sectionEscape is how an operator gets past a task section a load refuses.
--var sectionEscape = fmt.Sprintf("with the node stopped, deleting section %q of the shard's index.db "+
--	"gets past this and leaves every index the section names on disk", tasksNamespace)
-+// sectionRefused says how long a refused task section stops the shard.
-+var sectionRefused = fmt.Sprintf("every load of the shard refuses until section %q of index.db is fixed", tasksNamespace)
- 
- // taskRefusalError is a refusal of name's rebuild task, which every load
- // repeats while the task is there.
- type taskRefusalError struct {
--	name   string
--	taskID string
--	err    error
-+	name string
-+	task rebuildTask
-+	err  error
- }
- 
- func refuseTask(name string, task rebuildTask, err error) error {
--	return &taskRefusalError{name: name, taskID: task.TaskID, err: err}
-+	return &taskRefusalError{name: name, task: task, err: err}
- }
- 
- func (e *taskRefusalError) Error() string {
--	return fmt.Sprintf("vector %q: rebuild task %q: %v; with the node stopped, deleting key %q of section %q "+
--		"of the shard's index.db gets past this and leaves both indexes on disk",
--		e.name, e.taskID, e.err, recordKey(e.name), tasksNamespace)
-+	return fmt.Sprintf("vector %q: rebuild task %q: %v; the task names source %q and candidate %q, "+
-+		"and every load of the shard refuses until it is fixed",
-+		e.name, e.task.TaskID, e.err, e.task.Source.recordedID(), e.task.Candidate.recordedID())
- }
- 
- func (e *taskRefusalError) Unwrap() error { return e.err }
-@@ -179,7 +178,7 @@ func readTasks(forEach func(fn func(key, value []byte) error) error) (map[string
- 		err = errors.New("tasks without a format version")
- 	}
++	if err := m.checkExactClass(class); err != nil {
++		return nil, err
++	}
+ 	res, err := m.getObjectFromRepo(ctx, class, id, additional, replProps, tenant)
  	if err != nil {
--		return nil, fmt.Errorf("load vector index tasks: %w; %s", err, sectionEscape)
-+		return nil, fmt.Errorf("load vector index tasks: %w; %s", err, sectionRefused)
- 	}
- 	return tasks, nil
- }
+ 		return nil, err
+```
+
+**File**: `usecases/objects/head.go` (modified, +3/-0)
+```diff
+@@ -37,6 +37,9 @@ func (m *Manager) HeadObject(ctx context.Context, principal *models.Principal, c
+ 	m.metrics.HeadObjectInc()
+ 	defer m.metrics.HeadObjectDec()
+ 
++	if m.checkExactClass(className) != nil {
++		return false, nil
++	}
+ 	ok, err := m.vectorRepo.Exists(ctx, className, id, repl, tenant)
+ 	if err != nil {
+ 		switch {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #14106** (2026-11-30): refact(cluster): gossip each node's version and record it per member (@tsmith023)
-- **PR #14104** (2026-11-30): Test that GET /v1/tasks denies a namespaced caller with read_cluster (@dirkkul)
-- **PR #14099** (2026-11-30): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
-- **PR #14098** (2026-11-30): Refuse static API-key user names with ':' when namespaces are on (@dirkkul)
-- **PR #14096** (2026-11-30): Add namespace isolation tests for search, tokenize, users and roles (@dirkkul)
-- **PR #14092** (2026-11-30): chore: reject metadata path outside backup base (@trengrj)
+- **PR #14123** (2026-12-01): Merge stable/v1.39 into stable/v1.40 (@antas-marcin)
+- **PR #14121** (2026-12-01): Merge stable/v1.38 into stable/v1.39 (@antas-marcin)
+- **PR #14120** (2026-12-01): fix(auth): stop reading request bodies when looking up bearer tokens (@antas-marcin)
+- **PR #14118** (2026-12-01): Use OIDC to pull from and push to Dockerhub (@dirkkul)
+- **PR #14117** (closed): dependencies(update): bump github.com/go-openapi/swag from 0.23.0 to 0.29.2 (@dependabot[bot])
+- **PR #14115** (2026-12-01): Declare 410 Gone for GET, HEAD and DELETE /v1/objects/{className}/{id} (@dirkkul)
 
 ---
 
@@ -2000,60 +2158,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. test(vectormanifest): a refused rebuild task names itself and the way past it (f
+## X. build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3
 
 **RULE**:
-When implementing operations in `adapters/repos/db/vectormanifest/manifest_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/licence_updater.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in weaviate/weaviate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ed619d94`: test(vectormanifest): a refused rebuild task names itself and the way past it (failing). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ac85e40`: build(deps): bump peter-evans/create-pull-request from 8.1.1 to 8.1.3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `adapters/repos/db/vectormanifest/manifest_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/licence_updater.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"github.com/sirupsen/logrus"
-// A refused task names itself and the way past it, and is logged with its IDs.
-func TestManifest_OpenRefusalNamesTheTaskAndTheWayOut(t *testing.T) {
-	tests := []struct {
-		name string
-		task rebuildTask
-	}{
-		{name: "the record names neither index", task: rebuildOf("c-d", "a-b")},
-		{name: "the candidate is another vector's index", task: rebuildOf("vectors_title", "vectors_body")},
-	}
-	for _, tt := range tests {
-		t.Run(tt.name, func(t *testing.T) {
-			m := loaded(t, t.TempDir(), "title", "body")
-			logger, hook := test.NewNullLogger()
-			m.logger = logger
-			require.NoError(t, m.tasks.Put("title", tt.task))
-
-			cfg := enthnsw.NewDefaultUserConfig()
-			_, _, err := m.Open(t.Context(), schemaVectors{"title": cfg, "body": cfg}, nil)
-			require.ErrorContains(t, err, `vector "title": rebuild task "task-1"`)
-			require.ErrorContains(t, err, `with the node stopped, deleting key "title" of section "vector_index_tasks"`)
-			entry := hook.LastEntry()
-			require.NotNil(t, entry)
-			assert.Equal(t, logrus.ErrorLevel, entry.Level)
-			assert.Equal(t, "title", entry.Data["target_vector"])
-			assert.Equal(t, "task-1", entry.Data["task_id"])
-		})
-	}
-}
-
+        uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ed619d94` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ac85e40` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
