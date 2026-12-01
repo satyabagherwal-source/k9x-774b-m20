@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source**: github ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
-> **Source Version**: `99a89e36`  
+> **Source Version**: `b327d5ad`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:43:00.648Z  
+> **Timestamp**: 2026-12-01T15:11:08.104Z  
 > **Learning ID**: `learn-github-databendlabs-databend`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/databendlabs-databend-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/databendlabs/databend](https://github.com/databendlabs/databend))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:43:00.642Z  
+> **Harvest Timestamp**: 2026-12-01T15:11:08.098Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Data Agent Ready Warehouse : One for  Analytics, Search, AI, Python Sandbox.  — rebuilt from scratch. Unified architecture on your S3.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9509 stars
+- **Stars / Engagement**: 9510 stars
 
 ---
 
@@ -1196,11 +1196,11 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #21270** (2026-12-01): **ci: build Dev CI binaries without ThinLTO**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  Dev (PR) CI builds with `--profile ci`, which inherits ThinLTO and `codegen-units = 1` from `release`. Every PR pays a ThinLTO link of ~12 min, even with a 97% sccache hit rate, because sccache cannot cache bin crates.  | Dev run | `cargo build` | `databend-binaries` → Finished (ThinLTO link) | |---|--:|--:| | [46397110630](https://github.com/databendlabs/databend/actions/runs/46397110630) (fuse change, sccache 97%) | 20m01s | 11m48s | | [46394026560](https://github.com/databendlabs/databend/actions/runs/46394026560) (expression change) | 35m11s | 12m15s |  Change: `[profile.ci]` sets `lto = false` and `codegen-units = 16`, and also overrides the inherited `databend-query` / `databend-binaries` package entries (package entries win over the profile-wide value). `opt-level`, `debug-assertions` and `overflow-checks` are unchanged. `cargo --unit-graph` confirms `ci` now resolves to `lto=false cgu=16` for every optimized crate; `release` is unchanged (`lto=thin`, `cgu=1`, `databend-query` 4).  Measured on one 16-core / 30 GB aarch64 host at f84c98d495, same 7 bins and features as Dev CI, no sccache:  | | `main` (`ci` = release + ThinLTO) | this PR | |---|--:|--:| | clean build | 38m11s | 7m23s | | rebuild after touching `storages/fuse` | 24m12s | 3m22s | | rebuild after touching `expression` | 36m41s | 5m48s | | build without swap | OOM-killed (two concurrent full-engine L
+- **Issue #21277** (2026-12-01): **ci: speed up release builds and post-release benchmarks**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  The weekly Release publishes at minute 59 and finishes at minute 100 ([run 46315813089](https://github.com/databendlabs/databend/actions/runs/46315813089)). Most of that is CI wiring. This PR fixes the wiring and does not change Cargo profiles or compiler flags.  | Problem | Fix | Gain | |---|---|---| | Main builds ARM64 at `opt-level = s`, Release at `3`, so Release's aarch64 sccache is always cold | Main uses `opt-level = 3` | aarch64 build 55.7m → ~28m | | x86 sets `RUSTFLAGS`, which drops mold from `.cargo/config.toml` | Pass `+sse4.2` via `CARGO_TARGET_<TRIPLE>_RUSTFLAGS` | x86 links use mold, −3 to −5m per job | | Each binary is built by a separate `cargo build` | One `cargo build` per job | x86 query job −6m | | `build_docker` builds `sqllogictests` that nothing downloads | Drop it | One fewer link | | Benchmarks run one by one, and `cloud` waits for `load` | Run them in parallel, one warehouse per cloud job | Benchmarks 40m → ~15m |  Expected: Release publishes at about minute 40 instead of 59, and finishes at about minute 55 instead of 100.  Verified on `ci-cloud` ([run 46608957284](https://github.com/databendlabs/databend/actions/runs/46608957284)): both arches ran a single `cargo build`; x86 `.comment` now shows `mold 2.40.4` and finished in 40.7m cold (vs 51.5m warm before); aarch64 finished in 24.4m (vs 61.6m before); Docker images and `explain / cloud` p
 
-- **Issue #21266** (2026-11-29): **docs: separate Harden review results from reviewer models**
-  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - Define a passing Harden review: no open P0 or P1 issues. - Move the model list to its own `Models:` field. Use `None` for a human-only review. - Docs only. Checked that the template and example match; no CI changes.  ## Tests  - [ ] Unit Test - [ ] Logic Test - [ ] Benchmark Test - [x] No Test - _Explain why_  ## Type of change  <!-- Select all that apply. --> - [ ] Bug fix - [ ] Feature or behavior change - [ ] Performance improvement - [ ] Refactor or cleanup - [ ] Tests, CI, or build - [ ] Dependency or tooling update - [x] Documentation - [ ] Other — describe in Summary  ## Compatibility  - [ ] Breaking change — describe the impact and migration in Summary  ## Harden Review  Before merge, review the PR using the [Harden skill](https://github.com/evotai/evot-skills/blob/main/skills/harden/SKILL.md). Record the result below.  - [x] Passed (no open P0 or P1 issues) - Models: <!-- List the models used, or None for a human-only review. -->  ## AI assistance  <!-- See AI_POLICY.md. Agent-opened PRs are welcome; a responsible human on the author side must own the change. The responsible human is NOT the reviewer — it is the submitter-side owner who has read the diff, can explain each change, and will answer questions during review. Write "None" for AI usage if no AI was involved. -->  - AI usage: Assisted with updating and checking the template and PR guide. - Responsi
+- **Issue #21275** (2026-12-01): **ci(query): test VARIANT timestamp text up to 9999-12-31**
+  *Symptoms*: I hereby agree to the terms of the CLA available at: https://docs.databend.com/dev/policies/cla/  ## Summary  - fixes: #21070 - A TIMESTAMP or TIMESTAMP_TZ inside a VARIANT later than `9999-12-30 22:00:00` UTC used to be rendered as that instant, in query results, `::STRING`, and NDJSON/CSV unloads. The fix is in jsonb (databendlabs/jsonb#107), which reached Databend with the jsonb 0.6.0 bump (#20924). This PR adds the regression tests on the Databend side; no code change. - Unit test: new "Timestamps to Variant" section in `cast_variant.txt`, with Timestamp values from `TIMESTAMP_MIN` to `TIMESTAMP_MAX` and TimestampTz values at `+0000`, `+0800` and `-0800`. - Logic test: `issue_21070.test` runs the issue's reproduction in a UTC session: query results, `::STRING`, nested values, NDJSON and CSV unload and reload, plus TIMESTAMP_TZ in `Asia/Shanghai` and `America/Los_Angeles` sessions.  The tests were also run against jsonb 0.6.0 with the old clamp put back, to check that they catch the bug:  | jsonb | `cast_variant` golden | `issue_21070.test` (http) | |---|---|---| | 0.6.0 (current) | pass | 39/39 pass | | 0.6.0 + old clamp | fail | 13 records fail |  NDJSON round trip of `'9999-12-31 23:59:59'::TIMESTAMP` in a VARIANT, as in the issue:  | | reloaded `valid_to` | rows with `valid_to >= '9999-12-31'` | |---|---|---| | main 057efa66e6 (before bump) | `9999-12-30 22:00:00` | 0 | | this PR | `9999-12-31 23:59:59` | all |  Not covered: plain TIMESTAMP text has no offset and is re
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1217,496 +1217,832 @@ unsafe impl<T: BitChunk> TrustedLen for BitChunks<'_, T> {}
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `99a89e36` (2026-12-01)
-**Commit Message**: ci: build Dev CI binaries without ThinLTO (#21270)
+### Incident Patch 1: `2a692d2e` (2026-12-01)
+**Commit Message**: fix(query): restore branch-free runtime bloom check on aarch64 (#21271)
 
-* ci: build Dev CI binaries without ThinLTO
+On targets other than x86_64, test all eight words of a block with
+portable SIMD instead of the word-by-word early exit, and return the
+batch result as a MutableBitmap packed 64 results per word instead of
+setting bits from a match callback. x86_64 keeps its AVX2 kernel and
+word-by-word fallback.
 
-* ci: keep profile.ci after the release package overrides it inherits
-
-**File**: `Cargo.toml` (modified, +17/-6)
+**File**: `src/query/catalog/src/sbbf.rs` (modified, +66/-23)
 ```diff
-@@ -580,12 +580,6 @@ codegen-units = 1          ## better performance see below comment
- ## select sum(number) from numbers_mt(10000000000); ~ 3x performance
- ## select max(number) from numbers_mt(10000000000); ~ 3x performance
+@@ -74,6 +74,8 @@
+ //! [bf-formulae]: http://tfk.mit.edu/pdf/bloom.pdf
  
--[profile.ci]
--inherits = "release"
--overflow-checks = true
--incremental = false
--debug-assertions = true
+ use core::simd::Simd;
++#[cfg(not(target_arch = "x86_64"))]
++use core::simd::cmp::SimdPartialEq;
+ #[cfg(target_arch = "x86_64")]
+ use std::arch::x86_64::__m256i;
+ #[cfg(target_arch = "x86_64")]
+@@ -92,6 +94,7 @@ use std::sync::atomic::AtomicU32;
+ use std::sync::atomic::Ordering;
+ 
+ use databend_common_base::runtime::Runtime;
++use databend_common_expression::types::MutableBitmap;
+ 
+ /// Salt values as defined in the [spec](https://github.com/apache/parquet-format/blob/master/BloomFilter.md#technical-approach).
+ const SALT: [u32; 8] = [
+@@ -151,6 +154,24 @@ impl Block {
+     }
+ 
+     /// Returns true when every bit that is set in the result of mask is also set in the block.
++    ///
++    /// Tests all eight words at once, with no data-dependent branch. On aarch64 this is several
++    /// times faster than testing the words one by one, whose early exit mispredicts at the word
++    /// fill of runtime filters (about half the bits set).
++    #[cfg(not(target_arch = "x86_64"))]
++    #[inline]
++    fn check(&self, hash: u32) -> bool {
++        let mask = Self::mask_simd(hash);
++        (U32x8::from_array(self.0) & mask)
++            .simd_ne(U32x8::splat(0))
++            .all()
++    }
++
++    /// Returns true when every bit that is set in the result of mask is also set in the block.
++    ///
++    /// x86_64 builds target SSE4.2, which has no per-lane variable shift, so the SIMD form
++    /// compiles to scalar lane code there. Batches use `check_hash_batch_avx2` when available.
++    #[cfg(target_arch = "x86_64")]
+     fn check(&self, hash: u32) -> bool {
+         for (slot, salt) in self.0.iter().zip(SALT) {
+             let bit_index = hash.wrapping_mul(salt) >> 27;
+@@ -307,22 +328,18 @@ impl Sbbf {
+         self.0[block_index].check(hash as u32)
+     }
+ 
+-    /// Check a batch of hashes. The callback is triggered for each matching hash index.
+-    pub fn check_hash_batch<F>(&self, hashes: &[u64], mut on_match: F)
+-    where F: FnMut(usize) {
++    /// Check a batch of hashes. Bit `i` of the result is set when `hashes[i]` may be in the filter.
++    pub fn check_hash_batch(&self, hashes: &[u64]) -> MutableBitmap {
+         #[cfg(target_arch = "x86_64")]
+         if std::arch::is_x86_feature_detected!("avx2") {
++            let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len());
+             // SAFETY: AVX2 support was checked before entering the target-feature function.
+-            unsafe { self.check_hash_batch_avx2(hashes, &mut on_match) };
+-            return;
++            unsafe { self.check_hash_batch_avx2(hashes, &mut |index| bitmap.set(index, true)) };
++            return bitmap;
+         }
+ 
+-        for (idx, &hash) in hashes.iter().enumerate() {
+-            let block_index = self.hash_to_block_index(hash);
+-            if self.0[block_index].check(hash as u32) {
+-                on_match(idx);
+-            }
+-        }
++        // Packs 64 results per word without a branch on the result.
++        MutableBitmap::from_trusted_len_iter(hashes.iter().map(|&hash| self.check_hash(hash)))
+     }
+ 
+     #[cfg(target_arch = "x86_64")]
+@@ -569,9 +586,28 @@ mod tests {
+         let mut sbbf = Sbbf(vec![Block::ZERO; 1_000]);
+         let hashes: Vec<u64> = (0..10_000).collect();
+         sbbf.insert_hash_batch(&hashes);
+-        let mut matched = 0;
+-        sbbf.check_hash_batch(&hashes, |_| matched += 1);
+-        assert_eq!(matched, hashes.len());
++        let bitmap = sbbf.check_hash_batch(&hashes);
++        assert_eq!(bitmap.len(), hashes.len());
++        assert_eq!(bitmap.null_count(), 0);
++    }
++
++    #[test]
++    fn test_block_check_tests_every_word() {
++        let mut populated = Block::ZERO;
++        for hash in (0..64).map(mix_hash) {
++            populated.insert(hash as u32);
++        }
++        // One word left empty: every hash must be rejected.
++        let mut one_empty_word = Block([u32::MAX; 8]);
++        one_empty_word[5] = 0;
++
++        for block in [Block::ZERO, Block([u32::MAX; 8]), populated, one_empty_word] {
++            for hash in (0..100_000).map(|i| mix_hash(i) as u32) {
++                let mask = Block::mask(hash);
++                let expected = (0..8).all(|i| block[i] & mask[i] != 0);
++                assert_eq!(block.check(hash), expected);
++            }
++        }
+     }
+ 
+     #[test]
+@@ -589,15 +625,22 @@ mod tests {
+                 }
+             })
+             .collect::<Vec<_>>();
+-        let expected = probes
+-            .iter()
+-            .enumerate()
+-            .filter_map(|(index, &hash)| sbbf.check_hash(hash).then_some(index))
+-            .collect::<Vec<_>>();
+-        let mut actual = Vec::new();
+-        sbbf.check_hash_batch(&probes, |index| actual.push(index));
 -
- # Service / entrypoint crates: no hot vectorized kernels live here (those stay at
- # codegen-units = 1 above). Single-unit codegen of databend-query (~19 min) and
- # the ThinLTO link of databend-binaries (~15 min) dominate release build time.
-@@ -603,6 +597,23 @@ tantivy-sstable = { opt-level = 3 }
- bitpacking = { opt-level = 3 }
- zstd-sys = { opt-level = 3 }
+-        assert_eq!(actual, expected);
++        // Lengths around the 64-row packing word.
++        for len in [0, 1, 7, 8, 63, 64, 65, 129, probes.len()] {
++            let probes = &probes[..len];
++            let e
+```
+
+**File**: `src/query/storages/fuse/benches/bench.rs` (modified, +2/-14)
+```diff
+@@ -241,13 +241,7 @@ mod runtime_bloom {
+     fn lookup_optimized(bencher: divan::Bencher, kind: NumberKind) {
+         bencher
+             .with_inputs(|| prepare_lookup(kind, REPRESENTATIVE))
+-            .bench_refs(|input| {
+-                let mut matches = 0;
+-                input
+-                    .filter
+-                    .check_hash_batch(&input.hashes, |_| matches += 1);
+-                black_box(matches)
+-            });
++            .bench_refs(|input| black_box(input.filter.check_hash_batch(&input.hashes)));
+     }
  
-+# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
-+# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
-+# suites run 3-8% slower. LTO-only issues surface in Main after merge.
-+[profile.ci]
-+inherits = "release"
-+overflow-checks = true
-+incremental = false
-+debug-assertions = true
-+lto = false
-+codegen-units = 16
-+
-+# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
-+# over the profile-wide value, so every `codegen-units` entry there needs one here.
-+[profile.ci.package]
-+databend-query = { codegen-units = 16 }
-+databend-binaries = { codegen-units = 16 }
-+
- [profile.dev]
- # Full debuginfo roughly doubles codegen and link time of the big crates and adds ~13GB to
- # target/. Line tables keep file:line in backtraces and profilers; for full variable/type info
+     #[divan::bench(args = [NumberKind::Int64, NumberKind::UInt64])]
+@@ -341,13 +335,7 @@ mod runtime_bloom {
+     fn lookup_scenarios_optimized(bencher: divan::Bencher, scenario: Scenario) {
+         bencher
+             .with_inputs(|| prepare_lookup(NumberKind::Int64, scenario))
+-            .bench_refs(|input| {
+-                let mut matches = 0;
+-                input
+-                    .filter
+-                    .check_hash_batch(&input.hashes, |_| matches += 1);
+-                black_box(matches)
+-            });
++            .bench_refs(|input| black_box(input.filter.check_hash_batch(&input.hashes)));
+     }
+ 
+     #[divan::bench(args = [
+```
+
+**File**: `src/query/storages/fuse/src/pruning/expr_bloom_filter.rs` (modified, +1/-4)
+```diff
+@@ -31,10 +31,7 @@ impl<'a> ExprBloomFilter<'a> {
+ 
+     pub fn apply(&self, column: Column) -> Result<MutableBitmap> {
+         let hashes = bloom_hashes(column.remove_nullable())?;
+-        let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len());
+-        self.filter
+-            .check_hash_batch(&hashes, |index| bitmap.set(index, true));
+-        Ok(bitmap)
++        Ok(self.filter.check_hash_batch(&hashes))
+     }
+ }
+ 
 ```
 
 ---
 
-### Incident Patch 2: `5863c23a` (2026-11-30)
-**Commit Message**: refactor(query): keep runtime filters when the hash join build side spills (#21139)
+### Incident Patch 2: `49058b8f` (2026-12-01)
+**Commit Message**: fix(query): list only visible sessions in system.processes (#21247)
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/grace/grace_join.rs` (modified, +0/-10)
+* fix(query): list only visible sessions in system.processes
+
+system.processes, and SHOW PROCESSLIST which reads it, listed every session
+of every node in the warehouse, with the full text of its current statement,
+to any user: the table is on the system table allow list, and it returned
+all sessions of the node unfiltered, across tenants too.
+
+Like KILL, a user now lists the sessions of its user in its tenant, and all
+sessions of its tenant with SUPER. The planning node decides, and sends the
+decision to the other nodes in the table's partition: they read their
+sessions with a worker context, not with the session that runs the query.
+
+* refactor(query): share session access between KILL and system.processes
+
+KILL and system.processes decide alike which sessions a user may reach: its
+own sessions in its tenant, or all sessions of its tenant with SUPER. Move
+KILL's `KillQueryAccess` to the catalog crate as `SessionAccess`, which
+system.processes can use, and build it in one place. The fields, and so the
+Flight RPC payload of KILL, are unchanged.
+
+**File**: `src/query/catalog/src/lib.rs` (modified, +1/-0)
 ```diff
-@@ -31,7 +31,6 @@ use databend_common_storages_parquet::ReadSettings;
- 
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::get_hashes;
- use crate::pipelines::processors::transforms::hash_join_table::hash_bits;
- use crate::pipelines::processors::transforms::new_hash_join::grace::grace_memory::GraceMemoryJoin;
-@@ -75,11 +74,6 @@ unsafe impl<T: GraceMemoryJoin> Send for GraceHashJoin<T> {}
- unsafe impl<T: GraceMemoryJoin> Sync for GraceHashJoin<T> {}
- 
- impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        // TODO: this is hacked to mark it as disabled, we may need look back latter
--        Ok(JoinRuntimeFilterPacket::disable_all(0))
--    }
--
-     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
-         let ready_partitions = match data {
-             None => self.finalize_build_data(),
-@@ -200,10 +194,6 @@ impl<T: GraceMemoryJoin> Join for GraceHashJoin<T> {
-             },
-         }
-     }
--
--    fn is_spill_happened(&self) -> bool {
--        true
--    }
- }
- 
- impl<T: GraceMemoryJoin> GraceHashJoin<T> {
+@@ -31,6 +31,7 @@ pub mod plan;
+ pub mod query_kind;
+ pub mod runtime_filter_info;
+ pub mod sbbf;
++pub mod session_access;
+ pub mod session_type;
+ pub mod statistics;
+ pub mod table;
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_join.rs` (modified, +0/-25)
+**File**: `src/query/catalog/src/session_access.rs` (added, +59/-0)
 ```diff
-@@ -28,7 +28,6 @@ use databend_common_sql::plans::JoinType;
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::GraceHashJoin;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::new_hash_join::grace::GraceMemoryJoin;
- use crate::pipelines::processors::transforms::new_hash_join::hybrid::hybrid_state::HybridHashJoinState;
- use crate::pipelines::processors::transforms::new_hash_join::join::Join;
-@@ -175,10 +174,6 @@ impl HybridHashJoin {
- 
- impl Join for HybridHashJoin {
-     fn add_block(&mut self, data: Option<DataBlock>) -> Result<()> {
--        if let Some(block) = data.as_ref() {
--            self.state.add_build_input_rows(block.num_rows());
--        }
--
-         // 1. Check if another processor has already triggered spill
-         if self.state.check_spilled() {
-             self.switch_to_grace_mode(false)?;
-@@ -226,26 +221,6 @@ impl Join for HybridHashJoin {
-         }
-     }
- 
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        match &self.mode {
--            HybridJoinMode::Memory(join) => join.add_runtime_filter_packet(packet),
--            HybridJoinMode::Grace(join) => join.add_runtime_filter_packet(packet),
--        }
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let mut packet = match &self.mode {
--            HybridJoinMode::Memory(join) => join.build_runtime_filter(),
--            HybridJoinMode::Grace(join) => join.build_runtime_filter(),
--        }?;
--        packet.build_rows = self.state.build_input_rows();
--        Ok(packet)
--    }
--
--    fn is_spill_happened(&self) -> bool {
--        self.state.has_spilled_once()
--    }
--
-     fn can_skip_probe(&self) -> bool {
-         matches!(
-             self.join_type,
+@@ -0,0 +1,59 @@
++// Copyright 2021 Datafuse Labs
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++use databend_common_exception::ErrorCode;
++use databend_common_exception::Result;
++use databend_common_meta_app::principal::GrantObject;
++use databend_common_meta_app::principal::UserIdentity;
++use databend_common_meta_app::principal::UserPrivilegeType;
++use serde::Deserialize;
++use serde::Serialize;
++
++use crate::table_context::TableContext;
++
++/// Which sessions a user may list in `system.processes` and kill: its own sessions in its
++/// tenant, or with SUPER all sessions of its tenant. It is captured from the session that runs
++/// the statement and sent to the other nodes, which only have worker sessions for it.
++#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
++pub struct SessionAccess {
++    pub tenant: String,
++    pub user: UserIdentity,
++    pub is_super: bool,
++}
++
++impl SessionAccess {
++    pub async fn of_current_user(ctx: &dyn TableContext) -> Result<Self> {
++        let is_super = match ctx
++            .validate_privilege(&GrantObject::Global, UserPrivilegeType::Super, false)
++            .await
++        {
++            Ok(()) => true,
++            Err(err) if err.code() == ErrorCode::PERMISSION_DENIED => false,
++            Err(err) => return Err(err),
++        };
++        Ok(SessionAccess {
++            tenant: ctx.get_tenant().tenant_name().to_string(),
++            user: ctx.get_current_user()?.identity(),
++            is_super,
++        })
++    }
++
++    /// Whether a session of `target_user` in `target_tenant` is accessible. A session without
++    /// a user yet is accessible only with SUPER.
++    pub fn can_access(&self, target_tenant: &str, target_user: Option<&UserIdentity>) -> bool {
++        !self.tenant.is_empty()
++            && self.tenant == target_tenant
++            && (self.is_super || target_user == Some(&self.user))
++    }
++}
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/hybrid/hybrid_state.rs` (modified, +0/-23)
+**File**: `src/query/catalog/src/table_context.rs` (modified, +2/-0)
 ```diff
-@@ -16,7 +16,6 @@ use std::sync::Arc;
- use std::sync::Mutex;
- use std::sync::PoisonError;
- use std::sync::atomic::AtomicBool;
--use std::sync::atomic::AtomicUsize;
- use std::sync::atomic::Ordering;
- 
- use concurrent_queue::ConcurrentQueue;
-@@ -57,13 +56,6 @@ pub struct HybridHashJoinState {
- 
-     // Flag indicating whether spill has been triggered (for multi-thread sync)
-     pub spilled: AtomicBool,
--    // Flag indicating whether spill has ever happened for this join instance.
--    // Once set, it should never be cleared, so runtime filters stay disabled
--    // for the lifetime of this join.
--    pub ever_spilled: AtomicBool,
--    // Count logical build input before spill repartitioning so the runtime-filter packet can
--    // globalize build-side emptiness without depending on in-memory state that spill resets.
--    build_input_rows: AtomicUsize,
- 
-     pub transition_queue: ConcurrentQueue<DataBlock>,
- 
-@@ -94,8 +86,6 @@ impl HybridHashJoinState {
-             max_level,
-             factory,
-             spilled: AtomicBool::new(false),
--            ever_spilled: AtomicBool::new(false),
--            build_input_rows: AtomicUsize::new(0),
-             transition_queue: ConcurrentQueue::unbounded(),
-             next_level: Mutex::new(None),
-         }))
-@@ -110,22 +100,9 @@ impl HybridHashJoinState {
-     }
- 
-     pub fn set_spilled(&self) -> bool {
--        self.ever_spilled.store(true, Ordering::Release);
-         !self.spilled.swap(true, Ordering::AcqRel)
-     }
- 
--    pub fn has_spilled_once(&self) -> bool {
--        self.ever_spilled.load(Ordering::Acquire)
--    }
--
--    pub fn add_build_input_rows(&self, rows: usize) {
--        self.build_input_rows.fetch_add(rows, Ordering::AcqRel);
--    }
--
--    pub fn build_input_rows(&self) -> usize {
--        self.build_input_rows.load(Ordering::Acquire)
--    }
--
-     /// Returns the next-level states, creating them on the first call after a reset.
-     pub fn next_level_states(&self) -> Result<NextLevelStates> {
-         let mut next_level = self
+@@ -119,6 +119,8 @@ pub struct ProcessInfo {
+     pub id: String,
+     pub typ: String,
+     pub state: ProcessInfoState,
++    /// The tenant of the session, which bounds who may see it in `system.processes`.
++    pub tenant: String,
+     pub database: String,
+     pub user: Option<UserInfo>,
+     pub settings: Arc<Settings>,
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/join.rs` (modified, +0/-14)
+**File**: `src/query/service/src/interpreters/interpreter_kill.rs` (modified, +8/-37)
 ```diff
-@@ -17,8 +17,6 @@ use databend_common_exception::ErrorCode;
- use databend_common_exception::Result;
- use databend_common_expression::DataBlock;
- 
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
--
- pub trait JoinStream: Send + Sync {
-     fn next(&mut self) -> Result<Option<DataBlock>>;
- }
-@@ -31,18 +29,6 @@ pub trait Join: Send + Sync + 'static {
-     /// returns its progress. Once all batches are consumed it returns `None` to signal completion.
-     fn final_build(&mut self) -> Result<Option<ProgressValues>>;
- 
--    fn add_runtime_filter_packet(&self, _packet: JoinRuntimeFilterPacket) {}
--
--    /// Generate runtime filter packet for the given filter description.
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        Ok(JoinRuntimeFilterPacket::default())
--    }
--
--    /// Whether spill has happened for this join.
--    fn is_spill_happened(&self) -> bool {
--        false
--    }
--
-     /// Whether probing can be skipped when the entire distributed build side is empty.
-     fn can_skip_probe(&self) -> bool {
-         false
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/basic_state.rs` (modified, +0/-3)
-```diff
-@@ -21,7 +21,6 @@ use databend_common_expression::DataBlock;
- use databend_common_expression::types::DataType;
- 
- use crate::pipelines::processors::transforms::HashJoinHashTable;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::new_hash_join::common::CStyleCell;
- 
- pub struct BasicHashJoinState {
-@@ -34,7 +33,6 @@ pub struct BasicHashJoinState {
- 
-     pub arenas: CStyleCell<Vec<Vec<u8>>>,
-     pub hash_table: CStyleCell<HashJoinHashTable>,
--    pub packets: CStyleCell<Vec<JoinRuntimeFilterPacket>>,
- 
-     pub scan_map: CStyleCell<Vec<Vec<u8>>>,
-     pub scan_queue: CStyleCell<VecDeque<usize>>,
-@@ -51,7 +49,6 @@ impl BasicHashJoinState {
-             build_queue: CStyleCell::new(VecDeque::new()),
-             arenas: CStyleCell::new(Vec::new()),
-             hash_table: CStyleCell::new(HashJoinHashTable::Null),
--            packets: CStyleCell::new(Vec::new()),
-             scan_map: CStyleCell::new(Vec::new()),
-             scan_queue: CStyleCell::new(VecDeque::new()),
-         }
-```
-
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/inner_join.rs` (modified, +0/-28)
-```diff
-@@ -14,7 +14,6 @@
- 
- use std::ops::Deref;
+@@ -91,14 +91,10 @@
+ use std::collections::HashMap;
  use std::sync::Arc;
--use std::sync::PoisonError;
  
- use databend_common_base::base::ProgressValues;
++use databend_common_catalog::session_access::SessionAccess;
  use databend_common_exception::ErrorCode;
-@@ -32,8 +31,6 @@ use super::basic::BasicHashJoin;
- use super::basic_state::BasicHashJoinState;
- use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -49,9 +46,6 @@ pub struct InnerHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
+ use databend_common_exception::Result;
+-use databend_common_meta_app::principal::GrantObject;
+-use databend_common_meta_app::principal::UserIdentity;
+-use databend_common_meta_app::principal::UserPrivilegeType;
+ use databend_common_sql::plans::KillPlan;
+-use serde::Deserialize;
+-use serde::Serialize;
+ 
+ use crate::clusters::ClusterHelper;
+ use crate::clusters::FlightParams;
+@@ -116,22 +112,6 @@ use crate::sessions::SessionManager;
+ use crate::sessions::TableContextCluster;
+ use crate::sessions::TableContextSettings;
+ 
+-/// Authorization captured on the requesting node and carried over authenticated Flight RPC.
+-#[derive(Clone, Serialize, Deserialize)]
+-pub struct KillQueryAccess {
+-    pub tenant: String,
+-    pub user: UserIdentity,
+-    pub is_super: bool,
+-}
+-
+-impl KillQueryAccess {
+-    pub fn can_kill(&self, target_tenant: &str, target_user: Option<&UserIdentity>) -> bool {
+-        !self.tenant.is_empty()
+-            && self.tenant == target_tenant
+-            && (self.is_super || target_user == Some(&self.user))
+-    }
+-}
+-
+ /// The internal session prefix selects lookup order, not a reserved namespace.
+ /// Numeric ids retain MySQL semantics and are never resolved as query ids.
+ enum KillTarget<'a> {
+@@ -156,7 +136,7 @@ pub struct KillInterpreter {
+     ctx: Arc<QueryContext>,
+     plan: KillPlan,
+     proxy_to_warehouse: bool,
+-    access: Option<KillQueryAccess>,
++    access: Option<SessionAccess>,
  }
  
- impl InnerHashJoin {
-@@ -63,9 +57,6 @@ impl InnerHashJoin {
-         state: Arc<BasicHashJoinState>,
+ impl KillInterpreter {
+@@ -172,7 +152,7 @@ impl KillInterpreter {
+     pub fn from_flight(
+         ctx: Arc<QueryContext>,
+         plan: KillPlan,
+-        access: KillQueryAccess,
++        access: SessionAccess,
      ) -> Result<Self> {
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
- 
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
- 
-@@ -83,9 +74,6 @@ impl InnerHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-         })
-     }
- }
-@@ -99,22 +87,6 @@ impl Join for InnerHashJoin {
-         self.basic_hash_join.final_build::<false>()
+         Ok(KillInterpreter {
+             ctx,
+@@ -183,7 +163,7 @@ impl KillInterpreter {
      }
  
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         if data.is_empty() || *self.basic_state.build_rows == 0 {
-             return Ok(Box::new(EmptyJoinStream));
+     #[async_backtrace::framed]
+-    async fn kill_warehouse_query(&self, access: &KillQueryAccess) -> Result<PipelineBuildResult> {
++    async fn kill_warehouse_query(&self, access: &SessionAccess) -> Result<PipelineBuildResult> {
+         let settings = self.ctx.get_settings();
+         let warehouse = self.ctx.get_warehouse_cluster().await?;
+ 
+@@ -241,16 +221,7 @@ impl KillInterpreter {
+     async fn execute_kill(&self) -> Result<PipelineBuildResult> {
+         let access = match &self.access {
+             Some(access) => access.clone(),
+-            None => {
+-                let session = self.ctx.get_current_session();
+-                KillQueryAccess {
+-                    tenant: session.get_current_tenant().tenant_name().to_string(),
+-                    user: session.get_current_user()?.identity(),
+-                    is_super: session
+-                        .has_privilege(&GrantObject::Global, UserPrivilegeType::Super, false)
+-                        .await?,
+-                }
+-            }
++            None => SessionAccess::of_current_user(self.ctx.as_ref()).await?,
+         };
+ 
+         if access.tenant.is_empty() {
+@@ -267,7 +238,7 @@ impl KillInterpreter {
+             let mut denied = None;
+             for session in manager.get_sessions_by_query_id(&access.tenant, id) {
+                 let user = session.get_current_user().ok().map(|user| user.identity());
+-                if access.can_kill(session.get_current_tenant().tenant_name(), user.as_ref()) {
++                if access.can_access(session.get_current_tenant().tenant_name(), user.as_ref()) {
+                     return Some(session);
+                 }
+                 // Keep a denied match so it cannot turn into sid/peer fallback.
+@@ -348,7 +319,7 @@ impl KillInterpreter {
+         Ok(PipelineBuildResult::create())
+     }
+ 
+-    fn check_access(&self, access: &KillQueryAccess, kill_session: &Session) -> Result<()> {
++    fn check_access(&self, access: &SessionAccess, kill_session: &Session) -> Result<()> {
+         let target_tenant = kill_session.get_current_tenant();
+         if access.tenant.is_empty() || access.tenant != target_tenant.tenant_name() {
+             return Err(self.unknown_session());
+@@ -357,7 +328,7 @@ impl KillInterpreter {
+             .get_current_user()
+             .ok()
+             .map(|user| user.identity());
+-        if !access.can_kill(target_tenant.tenant_name(), target_user.as_ref()) {
++        if !access.can_access(target_tenant.tenant_name(), target_user.as_ref()) {
+             return Err(ErrorCode::PermissionDenied(format!(
+                 "Permission denied: not owner of target {}; global SUPER privilege is required",
+                 self.plan.id
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/left_join_semi.rs` (modified, +0/-28)
+**File**: `src/query/service/src/interpreters/mod.rs` (modified, +0/-1)
 ```diff
-@@ -14,7 +14,6 @@
- 
- use std::ops::Deref;
- use std::sync::Arc;
--use std::sync::PoisonError;
- 
- use databend_common_base::base::ProgressValues;
- use databend_common_base::hints::assume;
-@@ -33,9 +32,7 @@ use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -52,9 +49,6 @@ pub struct SemiLeftHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
- }
- 
- impl SemiLeftHashJoin {
-@@ -67,9 +61,6 @@ impl SemiLeftHashJoin {
-     ) -> Result<Self> {
-         let settings = ctx.get_settings();
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
- 
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
- 
-@@ -87,9 +78,6 @@ impl SemiLeftHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-         })
-     }
- }
-@@ -103,22 +91,6 @@ impl Join for SemiLeftHashJoin {
-         self.basic_hash_join.final_build::<false>()
-     }
- 
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         if data.is_empty() || *self.basic_state.build_rows == 0 {
-             return Ok(Box::new(EmptyJoinStream));
+@@ -264,7 +264,6 @@ pub use interpreter_insert::InsertInterpreter;
+ pub use interpreter_insert::build_insert_select_physical_plan;
+ pub use interpreter_insert_multi_table::InsertMultiTableInterpreter;
+ pub use interpreter_kill::KillInterpreter;
+-pub use interpreter_kill::KillQueryAccess;
+ pub use interpreter_materialized_view_create::CreateMaterializedViewInterpreter;
+ pub use interpreter_materialized_view_drop::DropMaterializedViewInterpreter;
+ pub use interpreter_materialized_view_refresh::RefreshMaterializedViewInterpreter;
 ```
 
-**File**: `src/query/service/src/pipelines/processors/transforms/new_hash_join/memory/right_join.rs` (modified, +0/-28)
+**File**: `src/query/service/src/servers/flight/v1/actions/kill_query.rs` (modified, +4/-4)
 ```diff
-@@ -14,7 +14,6 @@
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
- use std::ops::Deref;
- use std::sync::Arc;
--use std::sync::PoisonError;
++use databend_common_catalog::session_access::SessionAccess;
+ use databend_common_config::GlobalConfig;
+ use databend_common_exception::ErrorCode;
+ use databend_common_exception::Result;
+@@ -22,7 +23,6 @@ use serde::Serialize;
  
- use databend_common_base::base::ProgressValues;
- use databend_common_base::hints::assume;
-@@ -32,12 +31,10 @@ use crate::pipelines::processors::HashJoinDesc;
- use crate::pipelines::processors::transforms::BasicHashJoinState;
- use crate::pipelines::processors::transforms::HashJoinHashTable;
- use crate::pipelines::processors::transforms::Join;
--use crate::pipelines::processors::transforms::JoinRuntimeFilterPacket;
- use crate::pipelines::processors::transforms::hash_join_table::RowPtr;
- use crate::pipelines::processors::transforms::memory::basic::BasicHashJoin;
- use crate::pipelines::processors::transforms::memory::left_join::final_result_block;
- use crate::pipelines::processors::transforms::memory::left_join::null_block;
--use crate::pipelines::processors::transforms::merge_join_runtime_filter_packets;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::ProbeData;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbeStream;
- use crate::pipelines::processors::transforms::new_hash_join::hashtable::basic::ProbedRows;
-@@ -54,9 +51,6 @@ pub struct OuterRightHashJoin {
-     pub(crate) function_ctx: FunctionContext,
-     pub(crate) basic_state: Arc<BasicHashJoinState>,
-     pub(crate) performance_context: PerformanceContext,
--    pub(crate) inlist_threshold: usize,
--    pub(crate) bloom_threshold: usize,
--    pub(crate) min_max_threshold: usize,
+ use crate::interpreters::Interpreter;
+ use crate::interpreters::KillInterpreter;
+-use crate::interpreters::KillQueryAccess;
+ use crate::servers::flight::v1::actions::create_session;
  
-     pub(crate) finished: bool,
+ pub static KILL_QUERY: &str = "/actions/kill_query";
+@@ -31,7 +31,7 @@ pub static KILL_QUERY_V2: &str = "/actions/kill_query_v2";
+ #[derive(Clone, Serialize, Deserialize)]
+ pub struct KillQueryRequest {
+     pub plan: KillPlan,
+-    pub access: KillQueryAccess,
++    pub access: SessionAccess,
  }
-@@ -71,9 +65,6 @@ impl OuterRightHashJoin {
-     ) -> Result<Self> {
-         let settings = ctx.get_settings();
-         let block_size = settings.get_max_block_size()? as usize;
--        let inlist_threshold = settings.get_inlist_runtime_filter_threshold()? as usize;
--        let bloom_threshold = settings.get_bloom_runtime_filter_threshold()? as usize;
--        let min_max_threshold = settings.get_min_max_runtime_filter_threshold()? as usize;
  
-         let context = PerformanceContext::create(block_size, desc.clone(), function_ctx.clone());
+ /// Old receivers deserialize only the flattened plan and ignore access. Old senders
+@@ -41,13 +41,13 @@ pub struct LegacyKillQueryRequest {
+     #[serde(flatten)]
+     pub plan: KillPlan,
+     #[serde(default, skip_serializing_if = "Option::is_none")]
+-    pub access: Option<KillQueryAccess>,
++    pub access: Option<SessionAccess>,
+ }
  
-@@ -91,9 +82,6 @@ impl OuterRightHashJoin {
-             function_ctx,
-             basic_state: state,
-             performance_context: context,
--            inlist_threshold,
--            bloom_threshold,
--            min_max_threshold,
-             finished: false,
-         })
-     }
-@@ -108,22 +96,6 @@ impl Join for OuterRightHashJoin {
-         self.basic_hash_join.final_build::<true>()
-     }
+ pub async fn kill_query(request: LegacyKillQueryRequest) -> Result<bool> {
+     // Old senders required SUPER but did not transmit a tenant. Bound this trusted
+     // compatibility path to the receiver's configured tenant, never a wildcard.
+-    let access = request.access.unwrap_or_else(|| KillQueryAccess {
++    let access = request.access.unwrap_or_else(|| SessionAccess {
+         tenant: GlobalConfig::instance()
+             .query
+             .tenant_id
+```
+
+**File**: `src/query/service/src/sessions/session_info.rs` (modified, +1/-0)
+```diff
+@@ -43,6 +43,7 @@ impl Session {
+             id: self.id.clone(),
+             typ: self.get_type().to_string(),
+             state: self.process_state(session_ctx),
++            tenant: self.get_current_tenant().tenant_name().to_string(),
+             database: session_ctx.get_current_database(),
+             user: session_ctx.get_current_user(),
+             settings: self.get_settings(),
+```
+
+**File**: `src/query/service/tests/it/servers/flight/kill_query.rs` (modified, +17/-17)
+```diff
+@@ -12,6 +12,7 @@
+ // See the License for the specific language governing permissions and
+ // limitations under the License.
  
--    fn add_runtime_filter_packet(&self, packet: JoinRuntimeFilterPacket) {
--        let locked = self.basic_state.mutex.lock();
--        let _locked = locked.unwrap_or_else(PoisonError::into_inner);
--        self.basic_state.packets.as_mut().push(packet);
--    }
--
--    fn build_runtime_filter(&self) -> Result<JoinRuntimeFilterPacket> {
--        let packets = std::mem::take(self.basic_state.packets.as_mut());
--        merge_join_runtime_filter_packets(
--            packets,
--            self.inlist_threshold,
--            self.bloom_threshold,
--            self.min_max_threshold,
--        )
--    }
--
-     fn probe_block(&mut self, data: DataBlock) -> Result<Box<dyn JoinStream + '_>> {
-         self.basic_hash_join.finalize_chunks();
++use databend_common_catalog::session_access::SessionAccess;
+ use databend_common_catalog::session_type::SessionType;
+ use databend_common_catalog::table_context::TableContextQueryIdentity;
+ use databend_common_catalog::table_context::TableContextQueryState;
+@@ -21,7 +22,6 @@ use databend_common_meta_app::principal::UserInfo;
+ use databend_common_meta_app::tenant::Tenant;
+ use databend_common_sql::plans::KillPlan;
+ use databend_common_version::BUILD_INFO;
+-use databend_query::interpreters::KillQueryAccess;
+ use databend_query::servers::flight::v1::actions::KILL_QUERY;
+ use databend_query::servers::flight::v1::actions::KILL_QUERY_V2;
+ use databend_query::servers::flight::v1::actions::KillQueryRequest;
+@@ -31,29 +31,29 @@ use databend_query::sessions::SessionManager;
+ use databend_query::test_kits::TestFixture;
  
+ #[test]
+-fn test_can_kill() {
+-    let mut access = KillQueryAccess {
++fn test_session_access() {
++    let mut access = SessionAccess {
+         tenant: "tenant1".to_string(),
+         user: UserIdentity::new("u1", "%"),
+         is_super: false,
+     };
+     let other = UserIdentity::new("u2", "%");
+     let other_host = UserIdentity::new("u1", "localhost");
+ 
+-    assert!(access.can_kill("tenant1", Some(&access.user)));
+-    assert!(!access.can_kill("tenant1", Some(&other)));
+-    assert!(!access.can_kill("tenant1", Some(&other_host)));
+-    assert!(!access.can_kill("tenant2", Some(&access.user)));
+-    assert!(!access.can_kill("tenant1", None));
++    assert!(access.can_access("tenant1", Some(&access.user)));
++    assert!(!access.can_access("tenant1", Some(&other)));
++    assert!(!access.can_access("tenant1", Some(&other_host)));
++    assert!(!access.can_access("tenant2", Some(&access.user)));
++    assert!(!access.can_access("tenant1", None));
+ 
+     access.is_super = true;
+-    assert!(access.can_kill("tenant1", Some(&other)));
+-    assert!(access.can_kill("tenant1", None));
+-    assert!(!access.can_kill("tenant2", Some(&access.user)));
+-    assert!(!access.can_kill("tenant2", None));
++    assert!(access.can_access("tenant1", Some(&other)));
++    assert!(access.can_access("tenant1", None));
++    assert!(!access.can_access("tenant2", Some(&access.user)));
++    assert!(!access.can_access("tenant2", None));
+     access.tenant.clear();
+-    assert!(!access.can_kill("tenant1", Some(&access.user)));
+-    assert!(!access.can_kill("", Some(&access.user)));
++    assert!(!access.can_access("tenant1", Some(&access.user)));
++    assert!(!access.can_access("", Some(&access.user)));
+ }
+ 
+ #[test]
+@@ -69,7 +69,7 @@ fn test_kill_wire_compatibility() -> anyhow::Result<()> {
+ 
+     let request = LegacyKillQueryRequest {
+         plan: plan.clone(),
+-        access: Some(KillQueryAccess {
++        access: Some(SessionAccess {
+             tenant: "tenant1".to_string(),
+             user: UserIdentity::new("u1", "%"),
+             is_super: true,
+@@ -135,7 +135,7 @@ async fn test_legacy_kill_respects_tenant() -> anyhow::Result<()> {
+                     },
+                     kill_connection,
+                 },
+-                access: requester_tenant.map(|tenant| KillQueryAccess {
++                access: requester_tenant.map(|tenant| SessionAccess {
+                     tenant: tenant.to_string(),
+                     user: UserIdentity::new("u2", "%"),
+                     is_super,
+@@ -233,7 +233,7 @@ async fn test_kill_v2_authorizes_target() -> anyhow::Result<()> {
+                     },
+                     kill_connection,
+                 },
+-                access: KillQueryAccess {
++                access: SessionAccess {
+                     tenant: tenant.to_string(),
+                     user: UserIdentity::new(user, "%"),
+                     is_super,
+```
+
+---
+
+### Incident Patch 3: `bce149c0` (2026-12-01)
+**Commit Message**: ci: speed up release builds and post-release benchmarks (#21277)
+
+* ci: speed up release builds and post-release benchmarks
+
+* ci: give parallel local benchmark failure artifacts distinct names
+
+**File**: `.github/actions/benchmark_cloud/action.yml` (modified, +8/-2)
+```diff
+@@ -26,6 +26,10 @@ inputs:
+     description: "Warehouse cache size"
+     required: false
+     default: "0"
++  warehouse:
++    description: "Warehouse name; defaults to benchmark-<run_id>. Jobs that run in parallel need distinct names."
++    required: false
++    default: ""
+   tries:
+     description: "Number of attempts per query (1-3)"
+     required: false
+@@ -71,6 +75,8 @@ runs:
+           fi
+         fi
+         echo "tries=$tries" >> $GITHUB_OUTPUT
++        warehouse="${{ inputs.warehouse }}"
++        echo "warehouse=${warehouse:-benchmark-${{ inputs.run_id }}}" >> $GITHUB_OUTPUT
+ 
+     - name: Run Benchmark
+       working-directory: benchmark
+@@ -88,7 +94,7 @@ runs:
+         CLOUD_USER: ${{ inputs.cloud_user }}
+         CLOUD_PASSWORD: ${{ inputs.cloud_password }}
+         CLOUD_GATEWAY: ${{ inputs.cloud_gateway }}
+-        CLOUD_WAREHOUSE: benchmark-${{ inputs.run_id }}
++        CLOUD_WAREHOUSE: ${{ steps.prepare.outputs.warehouse }}
+         RUSTFLAGS: ""
+         CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER: cc
+       shell: bash
+@@ -114,4 +120,4 @@ runs:
+       env:
+         BENDSQL_DSN: "databend://${{ inputs.cloud_user }}:${{ inputs.cloud_password }}@${{ inputs.cloud_gateway }}:443"
+       run: |
+-        echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql
++        echo "DROP WAREHOUSE IF EXISTS '${{ steps.prepare.outputs.warehouse }}';" | bendsql
+```
+
+**File**: `.github/actions/benchmark_local/action.yml` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@ runs:
+       if: failure()
+       uses: ./.github/actions/artifact_failure
+       with:
+-        name: benchmark_local
++        name: benchmark_local-${{ inputs.dataset }}
+ 
+     - name: Prepare Metadata
+       working-directory: benchmark
+```
+
+**File**: `.github/actions/build_linux/action.yml` (modified, +13/-4)
+```diff
+@@ -34,7 +34,7 @@ runs:
+       uses: ./.github/actions/setup_build_tool
+       with:
+         target: ${{ inputs.target }}
+-        bypass_env_vars: RUSTFLAGS,RUST_LOG,DATABEND_RELEASE_VERSION,DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY,DATABEND_ENTERPRISE_LICENSE_EMBEDDED,DATABEND_TELEMETRY_ENDPOINT,DATABEND_TELEMETRY_API_KEY,DATABEND_TELEMETRY_SOURCE,CARGO_PROFILE_RELEASE_OPT_LEVEL
++        bypass_env_vars: RUSTFLAGS,CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_RUSTFLAGS,CARGO_TARGET_X86_64_UNKNOWN_LINUX_MUSL_RUSTFLAGS,RUST_LOG,DATABEND_RELEASE_VERSION,DATABEND_ENTERPRISE_LICENSE_PUBLIC_KEY,DATABEND_ENTERPRISE_LICENSE_EMBEDDED,DATABEND_TELEMETRY_ENDPOINT,DATABEND_TELEMETRY_API_KEY,DATABEND_TELEMETRY_SOURCE,CARGO_PROFILE_RELEASE_OPT_LEVEL
+ 
+     - name: Cross setup
+       if: startsWith(inputs.target, 'aarch64-')
+@@ -62,8 +62,11 @@ runs:
+             flags=""
+             ;;
+         esac
++        # Per-target rustflags are joined with the `cfg(target_os = "linux")` rustflags in
++        # .cargo/config.toml (mold, -flto=thin). RUSTFLAGS would replace them instead.
+         if [[ ! -z "${flags}" ]]; then
+-          echo "RUSTFLAGS=${flags}" >> $GITHUB_ENV
++          target_env=$(echo "${{ inputs.target }}" | tr 'a-z-' 'A-Z_')
++          echo "CARGO_TARGET_${target_env}_RUSTFLAGS=${flags}" >> $GITHUB_ENV
+         fi
+         target=${{ inputs.target }}
+         echo "BUILD_ARCH=${target/-unknown-linux-*}" >> $GITHUB_ENV
+@@ -84,10 +87,16 @@ runs:
+       if: inputs.artifacts != 'all'
+       shell: bash
+       run: |
++        # One cargo invocation so the binaries compile and link in parallel. Each binary
++        # still gets the same features and profile as when built on its own.
+         artifacts="${{ inputs.artifacts }}"
++        binaries=""
++        for artifact in ${artifacts//,/ }; do
++          binaries="${binaries} --bin databend-$artifact"
++        done
++        echo "==> building${binaries} ..."
++        cargo build --target ${{ inputs.target }} --features ${{ inputs.features }} --profile ${{ env.BUILD_PROFILE }} ${binaries}
+         for artifact in ${artifacts//,/ }; do
+-          echo "==> building databend-$artifact ..."
+-          cargo build --target ${{ inputs.target }} --features ${{ inputs.features }} --profile ${{ env.BUILD_PROFILE }} --bin databend-$artifact
+           ls -lh ./target/${{ inputs.target }}/${{ env.BUILD_PROFILE }}/databend-$artifact
+         done
+ 
+```
+
+**File**: `.github/workflows/main.yml` (modified, +3/-0)
+```diff
+@@ -48,6 +48,9 @@ jobs:
+       runner_arch: ARM64
+       license_type: enterprise
+       telemetry_source: "ci-main"
++      # Same opt-level as the aarch64 build in release.yml, so every merge warms the
++      # sccache entries the weekly Release reads (keys include opt-level).
++      release_opt_level: "3"
+ 
+   # macOS safety net: PRs only run this for platform-sensitive paths, so
+   # every merge is checked here. Not a gate; failures surface as a red Main run.
+```
+
+**File**: `.github/workflows/release.yml` (modified, +2/-1)
+```diff
+@@ -245,7 +245,8 @@ jobs:
+         with:
+           sha: ${{ github.sha }}
+           target: ${{ matrix.target }}
+-          artifacts: sqllogictests,metactl,meta,query
++          # docker_service and the PR/release benchmarks download only these from `docker`.
++          artifacts: metactl,meta,query
+           features: python-udf
+           category: docker
+ 
+```
+
+**File**: `.github/workflows/reuse.benchmark.yml` (modified, +25/-12)
+```diff
+@@ -54,7 +54,6 @@ jobs:
+           # (default config, CLUSTER BY table) on a 16-vCPU runner.
+           - { dataset: hits, size: 16c, timeout: 60 }
+       fail-fast: true
+-      max-parallel: 1
+     env:
+       RUNNER_PROVIDER: aws
+     steps:
+@@ -134,23 +133,20 @@ jobs:
+         run: |
+           echo "DROP DATABASE IF EXISTS load_test_${{ inputs.run_id }};" | bendsql -o table
+           echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql -o table
+-          echo 'VACUUM TEMPORARY FILES;' | bendsql -o table
+-          echo 'VACUUM DROP TABLE;' | bendsql -o table
+ 
+   cloud:
+     runs-on: ubuntu-latest
+-    needs: load
+     strategy:
+       matrix:
+         include:
+           # The query suite completed before the previous 10m timeout. Allow another 10m
+           # for queued system-history collection and cleanup without changing benchmark code.
+-          - { dataset: tpch100, size: Small, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
+-          - { dataset: tpch100, size: Large, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
+-          - { dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 0, tries: 1 }
+-          - { dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 300, tries: 1 }
++          # Each entry runs in parallel on its own warehouse, named by `id`.
++          - { id: tpch100-small, dataset: tpch100, size: Small, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
++          - { id: tpch100-large, dataset: tpch100, size: Large, database: tpch_100, timeout: 20, cache_size: 0, tries: 3 }
++          - { id: tpch1000-large, dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 0, tries: 1 }
++          - { id: tpch1000-large-cache, dataset: tpch1000, size: Large, database: tpch_1000, timeout: 60, cache_size: 300, tries: 1 }
+       fail-fast: true
+-      max-parallel: 1
+     steps:
+       - uses: actions/checkout@v6
+         if: inputs.source == 'release'
+@@ -174,6 +170,7 @@ jobs:
+           source_id: ${{ inputs.source_id }}
+           size: ${{ matrix.size }}
+           cache_size: ${{ matrix.cache_size }}
++          warehouse: benchmark-${{ inputs.run_id }}-${{ matrix.id }}
+           tries: ${{ matrix.tries }}
+           version: ${{ inputs.version }}
+           cloud_user: ${{ secrets.BENCHMARK_CLOUD_USER }}
+@@ -186,10 +183,26 @@ jobs:
+         env:
+           BENDSQL_DSN: "databend://${{ secrets.BENCHMARK_CLOUD_USER }}:${{ secrets.BENCHMARK_CLOUD_PASSWORD }}@${{ secrets.BENCHMARK_CLOUD_GATEWAY }}:443/?warehouse=default"
+         run: |
+-          echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}';" | bendsql -o table
++          echo "DROP WAREHOUSE IF EXISTS 'benchmark-${{ inputs.run_id }}-${{ matrix.id }}';" | bendsql -o table
++
++  # Vacuum once after every cloud job finished, so it never purges files under a running query.
++  cleanup:
++    needs: [load, cloud]
++    if: always()
++    runs-on: ubuntu-latest
++    steps:
++      - uses: actions/checkout@v6
++      - uses: ./.github/actions/setup_bendsql
++      - name: Vacuum
++        continue-on-error: true
++        env:
++          BENDSQL_DSN: "databend://${{ secrets.BENCHMARK_CLOUD_USER }}:${{ secrets.BENCHMARK_CLOUD_PASSWORD }}@${{ secrets.BENCHMARK_CLOUD_GATEWAY }}:443/?warehouse=default"
++        run: |
++          echo 'VACUUM TEMPORARY FILES;' | bendsql -o table
++          echo 'VACUUM DROP TABLE;' | bendsql -o table
+ 
+   comment:
+-    needs: [cloud, local]
++    needs: [load, cloud, local]
+     if: inputs.source == 'pr'
+     runs-on: ubuntu-latest
+     steps:
+@@ -244,7 +257,7 @@ jobs:
+           number: ${{ inputs.source_id }}
+ 
+   archive:
+-    needs: [cloud, local]
++    needs: [load, cloud, local]
+     if: inputs.source == 'release'
+     runs-on: ubuntu-latest
+     strategy:
+```
+
+**File**: `.github/workflows/reuse.linux.yml` (modified, +8/-0)
+```diff
+@@ -28,6 +28,11 @@ on:
+         type: string
+         required: false
+         default: "pr-test"
++      release_opt_level:
++        description: "Override `opt-level` of the release profile; empty keeps Cargo.toml"
++        type: string
++        required: false
++        default: ""
+ 
+ env:
+   BUILD_PROFILE: ${{ inputs.build_profile }}
+@@ -82,6 +87,9 @@ jobs:
+         with:
+           # fetch all tags, metasrv and meta client need tag as its version.
+           fetch-depth: 0
++      - name: Set release opt-level
++        if: inputs.release_opt_level != ''
++        run: echo "CARGO_PROFILE_RELEASE_OPT_LEVEL=${{ inputs.release_opt_level }}" >> $GITHUB_ENV
+       - uses: ./.github/actions/build_linux
+         timeout-minutes: 90
+         env:
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #21277** (2026-12-01): ci: speed up release builds and post-release benchmarks (@bohutang)
+- **PR #21275** (2026-12-01): ci(query): test VARIANT timestamp text up to 9999-12-31 (@TCeason)
+- **PR #21272** (2026-12-01): chore(query): truncate large expression value error display (@b41sh)
+- **PR #21271** (2026-12-01): fix(query): restore branch-free runtime bloom check on aarch64 (@dqhl76)
 - **PR #21270** (2026-12-01): ci: build Dev CI binaries without ThinLTO (@bohutang)
-- **PR #21266** (2026-11-29): docs: separate Harden review results from reviewer models (@bohutang)
-- **PR #21265** (2026-11-29): docs: keep Harden instructions visible in pull requests (@bohutang)
-- **PR #21263** (2026-11-29): refactor(query): retire the global queries executor (@bohutang)
-- **PR #21262** (2026-11-29): docs: add harden review to the pull request template (@bohutang)
-- **PR #21260** (2026-11-29): fix(query): advance the aggregate cursor past the end of a page (@bohutang)
+- **PR #21269** (2026-12-01): feat(query): write recluster merge outputs in parallel (@zhang2014)
 
 ---
 
@@ -1726,49 +2062,73 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci: build Dev CI binaries without ThinLTO
+## X. query): restore branch-free runtime bloom check on aarch64
 
 **RULE**:
-When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/query/catalog/src/sbbf.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in databendlabs/databend. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `99a89e36`: ci: build Dev CI binaries without ThinLTO. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a692d2e`: query): restore branch-free runtime bloom check on aarch64. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/query/catalog/src/sbbf.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# Dev (PR) CI only. Main, nightly, release, PR images and benchmarks use `release`.
-# No ThinLTO and 16 codegen units: about 6x faster to build than `release`, and sqllogic
-# suites run 3-8% slower. LTO-only issues surface in Main after merge.
-[profile.ci]
-inherits = "release"
-overflow-checks = true
-incremental = false
-debug-assertions = true
-lto = false
-codegen-units = 16
+#[cfg(not(target_arch = "x86_64"))]
+use core::simd::cmp::SimdPartialEq;
+use databend_common_expression::types::MutableBitmap;
+    ///
+    /// Tests all eight words at once, with no data-dependent branch. On aarch64 this is several
+    /// times faster than testing the words one by one, whose early exit mispredicts at the word
+    /// fill of runtime filters (about half the bits set).
+    #[cfg(not(target_arch = "x86_64"))]
+    #[inline]
+    fn check(&self, hash: u32) -> bool {
+        let mask = Self::mask_simd(hash);
+        (U32x8::from_array(self.0) & mask)
+            .simd_ne(U32x8::splat(0))
+            .all()
+    }
 
-# `ci` inherits the `[profile.release.package]` entries above, and they take precedence
-# over the profile-wide value, so every `codegen-units` entry there needs one here.
-[profile.ci.package]
-databend-query = { codegen-units = 16 }
-databend-binaries = { codegen-units = 16 }
-
+    /// Returns true when every bit that is set in the result of mask is also set in the block.
+    ///
+    /// x86_64 builds target SSE4.2, which has no per-lane variable shift, so the SIMD form
+    /// compiles to scalar lane code there. Batches use `check_hash_batch_avx2` when available.
+    #[cfg(target_arch = "x86_64")]
+    /// Check a batch of hashes. Bit `i` of the result is set when `hashes[i]` may be in the filter.
+    pub fn check_hash_batch(&self, hashes: &[u64]) -> MutableBitmap {
+            let mut bitmap = MutableBitmap::from_len_zeroed(hashes.len(
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-[profile.ci]
-inherits = "release"
-overflow-checks = true
-incremental = false
-debug-assertions = true
+    /// Check a batch of hashes. The callback is triggered for each matching hash index.
+    pub fn check_hash_batch<F>(&self, hashes: &[u64], mut on_match: F)
+    where F: FnMut(usize) {
+            unsafe { self.check_hash_batch_avx2(hashes, &mut on_match) };
+            return;
+        for (idx, &hash) in hashes.iter().enumerate() {
+            let block_index = self.hash_to_block_index(hash);
+            if self.0[block_index].check(hash as u32) {
+                on_match(idx);
+            }
+        }
+        let mut matched = 0;
+        sbbf.check_hash_batch(&hashes, |_| matched += 1);
+        assert_eq!(matched, hashes.len());
+        let expected = probes
+            .iter()
+            .enumerate()
+            .filter_map(|(index, &hash)| sbbf.check_hash(hash).then_some(index))
+            .collect::<Vec<_>>();
+        let mut actual = Vec::new();
+        sbbf.check_hash_batch(&probes, |index| actual.push(index));
 
+        assert_eq!(actual, expected);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `99a89e36` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a692d2e` are properly handled with clean fallback behavior.

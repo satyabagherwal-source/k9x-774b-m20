@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T15:01:33.791Z",
+  "last_updated": "2026-12-01T15:11:45.250Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89928,6 +89928,28 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-77B815-add-ipv6-and-dual-stack-support-for-netw.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-423M",
+      "directive_title": "restore branch-free runtime bloom check on aarch64",
+      "source_repo": "databendlabs/databend",
+      "source_commit": "b327d5ad",
+      "staged_file": "11_INBOX/candidate-directives/CD-423M-restore-branch-free-runtime-bloom-check-on-aarch64.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-4THZ",
+      "directive_title": "query): restore branch-free runtime bloom check on aarch64",
+      "source_repo": "databendlabs-databend-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4THZ-query-restore-branch-free-runtime-bloom-check-on-aarch64.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
     }
   ]
 }

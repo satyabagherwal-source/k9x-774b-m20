@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T15:01:34.094Z",
-  "total_records": 3093,
+  "last_updated": "2026-12-01T15:11:45.500Z",
+  "total_records": 3096,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1126,
+      "total": 1129,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1208,7 +1208,10 @@
         "DOM-D-8631E2BD",
         "DOM-D-710F0A10",
         "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-core-invariants",
-        "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants"
+        "domain_intelligence-research-knowledge-intelligence-chaos-mesh-chaos-mesh-learnings-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-ashmotv-h3-style-transfer-lora-core-invariants",
+        "DOM-D-7CBB73C6",
+        "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core"
       ]
     },
     "E": {
@@ -9496,8 +9499,8 @@
       "title": "Research & Knowledge Intelligence: orcarouter/OrcaSAQ-2-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-research-knowledge-intelligence-orcarouter-orcasaq-2.md",
       "repository": "orcarouter/OrcaSAQ-2-27B",
-      "content_hash": "822f767eb0d50811774829c3d9f65c846fd61234cca67d127b796bd24a2f874e",
-      "created_at": "2026-11-30T05:05:31.395Z"
+      "content_hash": "f073aece0a6d205713fa45ee625cb91266d2adeabe1e9991191be0a14bf9d605",
+      "created_at": "2026-12-01T15:10:53.692Z"
     },
     "DOM-D-1FD73085": {
       "record_id": "DOM-D-1FD73085",
@@ -9547,8 +9550,8 @@
       "title": "Research & Knowledge Intelligence: hf-orcarouter-orcasaq-2-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-orcarouter-orcasaq-2-27b-learnings-research-knowledge-intelligence-hf-orcarou.md",
       "repository": "hf-orcarouter-orcasaq-2-27b-learnings",
-      "content_hash": "cac4b1afd0c612f093ea095548c03de57ae6fa2bc98fbee63f1c1964762e42cd",
-      "created_at": "2026-11-30T05:05:49.681Z"
+      "content_hash": "29e88371242611627827484d7792c2771c5fa6305472965497ef1d68427b0e3d",
+      "created_at": "2026-12-01T15:11:44.080Z"
     },
     "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gauthierpiarrette-highball-learnings-core-invariants",
@@ -12082,8 +12085,8 @@
       "title": "Technical Construction Intelligence: databendlabs/databend Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-technical-construction-intelligence-databendlabs-databend-.md",
       "repository": "databendlabs/databend",
-      "content_hash": "e4357cd6977859b409ce206d5fd73eeb51823d2f9d6c961e935e8595ab9a269c",
-      "created_at": "2026-11-29T08:29:05.736Z"
+      "content_hash": "41c269c4dbec327d4a6a1718854d4b7fa04c60ef8a36d7131f60db6bdee6e264",
+      "created_at": "2026-12-01T15:11:09.983Z"
     },
     "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-google-t5-t5-small-core-invariants",
@@ -21873,8 +21876,8 @@
       "title": "Technical Construction Intelligence: databendlabs-databend-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-databendlabs-databend-learnings-technical-construction-intelligence-databendlabs.md",
       "repository": "databendlabs-databend-learnings",
-      "content_hash": "d148eba3a1499ff6dff05aeca2a58971e2ebd9d8c941c33d26084badc61f9f54",
-      "created_at": "2026-11-24T23:41:59.450Z"
+      "content_hash": "d8a49d69faaadb762742d2768b9a7949a82c6fec75934b704ec06c6eccf3c094",
+      "created_at": "2026-12-01T15:11:45.500Z"
     },
     "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-abiray-minimax-h3-image-gguf-core-invariants",
@@ -53074,6 +53077,66 @@
       "repository": "chaos-mesh-chaos-mesh-learnings",
       "content_hash": "e9fedc132f8e5868677ef95d13ea730720be5c5c88e9b61430de9e890f18f15c",
       "created_at": "2026-12-01T15:01:34.094Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-ashmotv-h3-style-transfer-lora-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-ashmotv-h3-style-transfer-lora-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Ashmotv/H3-Style-Transfer-LoRA Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-research-knowledge-intelligence-ashmotv-h3-sty.md",
+      "repository": "Ashmotv/H3-Style-Transfer-LoRA",
+      "content_hash": "87263a4ecd457896e8e920d4cd1bf57b848688159a6439033f42ff7b5cf3e52d",
+      "created_at": "2026-12-01T15:10:51.349Z"
+    },
+    "DOM-D-7CBB73C6": {
+      "record_id": "DOM-D-7CBB73C6",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Ashmotv/H3-Style-Transfer-LoRA",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA](https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA))  \n> **Source Version**: `hf-ashmotv-h`  \n> **License**:",
+      "content_hash": "ce40a77250185653c9ca5b2abc2e9a33e2eb34570febd2c4ade425a9c8ccf017",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md`  \n> **Source**: huggingface ([https: -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md`  \n> **Source**: huggingface ([https:",
+      "provenance": {
+        "source_uri": "project://hf-ashmotv-h3-style-transfer-lora/hf-ashmotv-h3-style-transfer-lora-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T15:11:13.080Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-ashmotv-h3-style-transfer-lora)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-ashmotv-h3-style-transfer-lora"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T15:11:43.057Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-ashmotv-h3-style-transfer-lora-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ashmotv-h3-style-transfer-lora-learnings-research-knowledge-intelligence-hf-a.md",
+      "repository": "hf-ashmotv-h3-style-transfer-lora-learnings",
+      "content_hash": "9a307f3ee716ff62b6dfd2a85c6c2d0953d965d5f0a94d73d64fbc7653afc6cc",
+      "created_at": "2026-12-01T15:11:43.490Z"
     }
   }
 }

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T15:01:29.746Z",
-    "lastVerified": "2026-12-01T15:01:29.746Z",
+    "lastChecked": "2026-12-01T15:11:12.921Z",
+    "lastVerified": "2026-12-01T15:11:12.921Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T14:24:45.840Z",
+    "lastChecked": "2026-12-01T15:11:04.832Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T14:24:45.840Z"
+    "lastVerified": "2026-12-01T15:11:04.832Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -1886,5 +1886,77 @@
     "lastChecked": "2026-12-01T15:01:21.686Z",
     "revisionIdentifier": "d375c6d7",
     "lastVerified": "2026-12-01T15:01:21.686Z"
+  },
+  "hf-ashmotv-h3-style-transfer-lora": {
+    "name": "Ashmotv/H3-Style-Transfer-LoRA",
+    "officialUrl": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T15:10:50.042Z",
+    "lastVerified": "2026-12-01T15:10:50.042Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ashmotv-h3-style-transfer-lora",
+    "contentHash": "96ec2f121eeb5c6cd0e7666b3a016c6045ca1a5e6e42f1daec62516a9ac7cc55",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-orcarouter-orcasaq-2-27b": {
+    "name": "orcarouter/OrcaSAQ-2-27B",
+    "officialUrl": "https://huggingface.co/orcarouter/OrcaSAQ-2-27B",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T15:10:52.775Z",
+    "lastVerified": "2026-12-01T15:10:52.775Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-orcarouter-orcasaq-2-27b",
+    "contentHash": "02db314d7aa8d41725fdbfeeeac30d022af4e5864661633e88b0ece04e3e0a36",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "expo-create-react-native-app": {
+    "name": "create-react-native-app",
+    "officialUrl": "https://github.com/expo/create-react-native-app",
+    "lastChecked": "2026-12-01T15:10:55.181Z",
+    "revisionIdentifier": "3a7b11ee",
+    "lastVerified": "2026-12-01T15:10:55.181Z"
+  },
+  "kubeedge-kubeedge": {
+    "name": "kubeedge",
+    "officialUrl": "https://github.com/kubeedge/kubeedge",
+    "lastChecked": "2026-12-01T15:10:58.326Z",
+    "revisionIdentifier": "116fd32b",
+    "lastVerified": "2026-12-01T15:10:58.326Z"
+  },
+  "mitmproxy-mitmproxy": {
+    "name": "mitmproxy",
+    "officialUrl": "https://github.com/mitmproxy/mitmproxy",
+    "lastChecked": "2026-12-01T15:10:59.923Z",
+    "revisionIdentifier": "04661852",
+    "lastVerified": "2026-12-01T15:10:59.923Z"
+  },
+  "databendlabs-databend": {
+    "name": "databendlabs/databend",
+    "officialUrl": "https://github.com/databendlabs/databend",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T15:11:08.098Z",
+    "lastVerified": "2026-12-01T15:11:08.098Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-databendlabs-databend",
+    "contentHash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

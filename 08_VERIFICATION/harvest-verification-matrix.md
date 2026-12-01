@@ -15022,3 +15022,7 @@
 | `CYCLE-20261201-RBMN` | `2026-12-01T15:01:15.551Z` | `fallow-rs/fallow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11594` | Yes (`6667bc75...`) |
 | `CYCLE-20261201-RIN2` | `2026-12-01T15:01:24.638Z` | `chaos-mesh/chaos-mesh` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11595` | Yes (`fa946c9c...`) |
 | `CYCLE-20261201-RJM3` | `2026-12-01T15:01:25.899Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11596` | Yes (`27ee71b7...`) |
+| `CYCLE-20261201-3NPX` | `2026-12-01T15:10:51.093Z` | `Ashmotv/H3-Style-Transfer-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | Yes (`96ec2f12...`) |
+| `CYCLE-20261201-3PIR` | `2026-12-01T15:10:53.427Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`02db314d...`) |
+| `CYCLE-20261201-41W3` | `2026-12-01T15:11:09.459Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11597` | Yes (`09afa7cf...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T15:11:43.101Z` | `hf-ashmotv-h3-style-transfer-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7CBB73C6` [Domain D] | Yes (`ce40a772...`) |

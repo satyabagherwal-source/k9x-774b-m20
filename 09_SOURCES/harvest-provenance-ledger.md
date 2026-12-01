@@ -15055,3 +15055,7 @@ Every entry in this ledger must capture:
 | `learn-github-fallow-rs-fallow` | `https://github.com/fallow-rs/fallow` | `e95f838f` | Multi-dimensional audit evidence | 2026-12-01T15:01:15.557Z |
 | `learn-github-chaos-mesh-chaos-mesh` | `https://github.com/chaos-mesh/chaos-mesh` | `d15bc75b` | Multi-dimensional audit evidence | 2026-12-01T15:01:24.643Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `54a4feca` | Multi-dimensional audit evidence | 2026-12-01T15:01:25.905Z |
+| `learn-huggingface-ashmotv-h3-style-transfer-lora` | `https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA` | `hf-ashmotv` | Multi-dimensional audit evidence | 2026-12-01T15:10:51.098Z |
+| `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-01T15:10:53.432Z |
+| `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `b327d5ad` | Multi-dimensional audit evidence | 2026-12-01T15:11:09.465Z |
+| `learn-dom-d-7cbb73c6` | `project://hf-ashmotv-h3-style-transfer-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | 2026-12-01T15:11:43.101Z |
