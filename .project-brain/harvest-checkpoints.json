@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T22:01:45.013Z",
+  "last_updated": "2026-12-01T22:12:23.924Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1250,14 +1250,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
-      "content_hash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
-      "verified_at": "2026-11-30T13:15:29.103Z",
+      "content_hash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
+      "verified_at": "2026-12-01T22:12:07.819Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T13:15:29.103Z"
+      "last_updated": "2026-12-01T22:12:07.819Z"
     },
     "meta-llama/Llama-2-7b-chat-hf": {
       "repository": "meta-llama/Llama-2-7b-chat-hf",
@@ -2526,14 +2526,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aleo-labs-protocol-snarkos",
-      "content_hash": "e65a456a735cf98bdd2aa034bbe4e901d5caa95efea615ad6421b97617faa143",
-      "verified_at": "2026-12-01T20:00:19.142Z",
+      "content_hash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
+      "verified_at": "2026-12-01T22:12:23.923Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T20:00:19.142Z"
+      "last_updated": "2026-12-01T22:12:23.923Z"
     },
     "volcengine/OpenViking": {
       "repository": "volcengine/OpenViking",
@@ -7116,14 +7116,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-aquasecurity-trivy",
-      "content_hash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
-      "verified_at": "2026-12-01T07:05:56.266Z",
+      "content_hash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
+      "verified_at": "2026-12-01T22:12:17.782Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T07:05:56.266Z"
+      "last_updated": "2026-12-01T22:12:17.782Z"
     },
     "sfu-db/connector-x": {
       "repository": "sfu-db/connector-x",
@@ -8211,14 +8211,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-grpc-grpc-rust",
-      "content_hash": "d916cda6bde86a3c505fd1cc4bac969f8d77c9113616d962357f8cacf2b4fedf",
-      "verified_at": "2026-11-27T23:30:27.041Z",
+      "content_hash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
+      "verified_at": "2026-12-01T22:12:10.995Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T23:30:27.041Z"
+      "last_updated": "2026-12-01T22:12:10.995Z"
     },
     "crazycodeboy/react-native-splash-screen": {
       "repository": "crazycodeboy/react-native-splash-screen",

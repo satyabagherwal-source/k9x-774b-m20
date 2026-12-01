@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-KQCE",
-    "timestamp": "2026-11-30T10:56:31.070Z",
-    "repository": "risingwavelabs/risingwave",
-    "learningId": "learn-github-risingwavelabs-risingwave",
-    "contentHash": "3f684184a87b1a4a2b51ff615b328bf1f2604851bd33b7b5f3ae4f40824846e4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-KS71",
-    "timestamp": "2026-11-30T10:56:33.469Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "a988cfde7077a1c7abd91a68a180ceb8a346cd35dca047fef4f46498ff6f6d02",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-XJCF",
-    "timestamp": "2026-11-30T11:06:28.527Z",
-    "repository": "hexgrad/Kokoro-82M",
-    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
-    "contentHash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-XOM7",
-    "timestamp": "2026-11-30T11:06:35.359Z",
-    "repository": "nativewind/nativewind",
-    "learningId": "learn-github-nativewind-nativewind",
-    "contentHash": "91b0edda7e54b9ab79e1eba64f64a70240a5c692458c714577d35ed795d9a819",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-9JFF",
     "timestamp": "2026-11-30T11:15:48.507Z",
     "repository": "meta-llama/Meta-Llama-3-8B",
@@ -7490,6 +7430,66 @@
     "repository": "hashicorp/terraform",
     "learningId": "learn-github-hashicorp-terraform",
     "contentHash": "850356eb7e8ec2498bf8d2edbb0eccff307325d9f8bd4b70ec1459390c57441e",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5FCT",
+    "timestamp": "2026-12-01T22:12:07.805Z",
+    "repository": "openai/gpt-oss-20b",
+    "learningId": "learn-huggingface-openai-gpt-oss-20b",
+    "contentHash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5HT2",
+    "timestamp": "2026-12-01T22:12:10.982Z",
+    "repository": "grpc/grpc-rust",
+    "learningId": "learn-github-grpc-grpc-rust",
+    "contentHash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5N1K",
+    "timestamp": "2026-12-01T22:12:17.768Z",
+    "repository": "aquasecurity/trivy",
+    "learningId": "learn-github-aquasecurity-trivy",
+    "contentHash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5RS6",
+    "timestamp": "2026-12-01T22:12:23.910Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

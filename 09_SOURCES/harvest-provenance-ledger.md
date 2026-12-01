@@ -15160,3 +15160,7 @@ Every entry in this ledger must capture:
 | `learn-github-czy0729-bangumi` | `https://github.com/czy0729/Bangumi` | `efb779c5` | Multi-dimensional audit evidence | 2026-12-01T22:01:42.926Z |
 | `learn-github-hashicorp-terraform` | `https://github.com/hashicorp/terraform` | `443ebd73` | Multi-dimensional audit evidence | 2026-12-01T22:01:45.004Z |
 | `learn-dom-d-b9b5e9ba` | `project://czy0729-bangumi` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | 2026-12-01T22:02:20.378Z |
+| `learn-huggingface-openai-gpt-oss-20b` | `https://huggingface.co/openai/gpt-oss-20b` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-01T22:12:07.810Z |
+| `learn-github-grpc-grpc-rust` | `https://github.com/grpc/grpc-rust` | `cb8916a0` | Multi-dimensional audit evidence | 2026-12-01T22:12:10.986Z |
+| `learn-github-aquasecurity-trivy` | `https://github.com/aquasecurity/trivy` | `c0c0dd27` | Multi-dimensional audit evidence | 2026-12-01T22:12:17.773Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `16aba5e9` | Multi-dimensional audit evidence | 2026-12-01T22:12:23.915Z |

@@ -4,22 +4,22 @@
 {
   "source_repository": "grpc/grpc-rust",
   "source_url": "https://github.com/grpc/grpc-rust",
-  "source_version": "c7e68c59",
+  "source_version": "cb8916a0",
   "license": "MIT",
-  "timestamp": "2026-11-27T23:30:27.275Z",
+  "timestamp": "2026-12-01T22:12:11.304Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-grpc-grpc-rust",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `c7e68c59`).  
-> **License**: MIT | **Timestamp**: `2026-11-27T23:30:27.275Z`  
+> **Provenance**: Harvested from [grpc/grpc-rust](https://github.com/grpc/grpc-rust) (Revision: `cb8916a0`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T22:12:11.304Z`  
 > **Learning ID**: `learn-github-grpc-grpc-rust`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `grpc/grpc-rust` (Commit: `c7e68c59`)
+- **Target Repository**: `grpc/grpc-rust` (Commit: `cb8916a0`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/grpc/grpc-rust](https://github.com/grpc/grpc-rust))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:30:25.679Z  
+> **Harvest Timestamp**: 2026-12-01T22:12:09.526Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A native gRPC client & server implementation with async/await support.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12595 stars
+- **Stars / Engagement**: 12627 stars
 
 ---
 
@@ -2024,11 +2024,11 @@ enum SubscriptionMode {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3074** (2026-11-25): **grpc: Drop Eq bound for ResolverUpdateAttributes values**
-  *Symptoms*: Extract a generic internal RawAttributes<V> implementation parameterized over the stored trait object (dyn AnyAttribute vs dyn EqAttribute) so only Eq-capable attribute collections require stored values to implement Eq.  Keep Attributes as a wrapper around RawAttributes<dyn EqAttribute> for now for compatibility, but over time we'd expect the symbol to go away completely.  With the dropped Eq bound, the pointer-equality Eq in ConfigSelectorAttr can be removed.  -------  Note: This seems maximally "rust." I think an argument could be made to not share the code, but it seems like it'd consume more effort to discuss than just sharing the code.  CC @dfawley 
+- **Issue #3085** (2026-11-30): **chore(xds): bump crates to 0.1.0-alpha.6**
+  *Symptoms*: Bump xds-client, xds-client-opentelemetry and tonic-xds to 0.1.0-alpha.6, along with the version references between them and the xds-client references in grpc-xds (grpc-xds is publish = false, so its own version is unchanged).  Breaking changes in this release: - xds-client: Transport::new_stream now takes the gRPC method (#3009) - tonic-xds: XdsChannelGrpc / XdsTransportChannel alias XdsChannel instead of BoxCloneSyncService (#3070) - xds-client: a NACK or deletion of a cached resource is sent as AmbientError and the resource is kept (#3073)  Publish order after merge: xds-client, xds-client-opentelemetry, tonic-xds. 
 
-- **Issue #3073** (2026-11-24): **xds-client: keep cached resources on data errors per gRFC A88**
-  *Symptoms*: Contributes to: grpc/grpc-rust#2753  ## Motivation  Per gRFC A88, a NACK or deletion of a cached resource is an ambient error: watchers keep using the last good version. xds-client instead dropped the resource and sent `ResourceChanged(Err)`, telling watchers to stop using it. It also kept cache entries until their type had no watchers, so the cache grew with every name ever watched.  ## Solution  - A NACK or deletion keeps a cached resource and is sent as `AmbientError`. A new watcher gets the cached resource, then the error. - The resources gauge reports `nacked_but_cached` and `does_not_exist_but_cached`. - Like gRPC core, a resource no watcher subscribes to is evicted, its timer is cancelled, and the client skips it in later responses. A re-watch waits for the server to resend it, with a fresh timeout. - Docs describe the A88 contract.  ### Full A88 Support Plan  - **This PR (xds-client): keep cached resources on data errors.** A NACK or LDS/CDS deletion of a cached resource is sent as `AmbientError` and replayed to new watchers; resources no watcher subscribes to are evicted. - **tonic-xds: drop the per-layer cache and put ambient errors into `resolution_note`.** Remove the router's keep-last endpoints (`routing.rs:236`) so balancers follow the published `XdsConfig`, and give each cluster a note with the LDS/RDS errors plus its own CDS/EDS errors (or the xDS node ID), included in its RPC errors. - **Server features: `fail_on_data_errors` and `resource_timer_is_transient_
+- **Issue #3081** (2026-11-30): **tonic-xds: add pre-LB interceptor API**
+  *Symptoms*: ## Motivation  Similar to #2747, we'd like to support a limited pre-LB interceptor API so that users can provide custom LB overriding code (such as bypassing CDS & EDS in a pre-prod environment for integration tests) to the xDS channel. Again this is intentionally kept as a minimal replacement of the full A39 xDS HTTP filter feature, as we don't want to invest in a full design of HTTP filter in tonic yet.  `PreRouteInterceptor` runs once per call, before routing, so the interceptor gets the gRPC retry and deadline automatically.   ## Solution  ```text XdsRoutingLayer   pre-route interceptor, then routing   once per call RetryLayer        the route's retry policy XdsLbService      pre-LB interceptor, then cluster LB   each attempt ```  - **`PreLbInterceptor`:**   - Installed with `XdsChannelBuilder::with_pre_lb_interceptor`.   - Gets each retry attempt's request and its `RoutedCluster`.   - `PreLbAction::Continue` sends the request on to the cluster's LB.   - `Override` completes the attempt with the interceptor's own future. These largely mirrors the xDS HTTP filter design to provide a minimal feature parity.   - The retry layer handles both results alike. - `ClusterTlsConfig` now implements `Eq` to support interceptor detecting TLS changes. - The interceptor is kept **gRPC only** for now to simplify its signatures. non-gRPC transport channels get a `BuildError` when supplying an interceptor.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2045,189 +2045,314 @@ enum SubscriptionMode {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c7e68c59` (2026-11-27)
-**Commit Message**: fix(codec): don't end a cancelled request with END_STREAM (#2985)
-
-Related: #2930 and #2983
-
-Doesn't fix #2983, where poll_frame isn't called at all. Both come from
-the cancellation being checked only in poll_frame.
-
-<!--
-Thank you for your Pull Request. Please provide a description above and
-review
-the requirements below.
-
-If this change is intended for tonic `v0.14.x` please make this PR
-against that branch
-otherwise, it may not get included in a relase for a long time.
-
-Bug fixes and new features should include tests.
-
-Contributors guide:
-https://github.com/grpc/grpc-rust/blob/master/CONTRIBUTING.md
--->
+### Incident Patch 1: `e7a35156` (2026-11-30)
+**Commit Message**: fix: gate oversized prost codec test on 64-bit targets (#2901)
 
 ## Motivation
 
-<!--
-Explain the context and why you're making that change. What is the
-problem
-you're trying to solve? If a new feature is being added, describe the
-intended
-use case that feature fulfills.
--->
+Change the existing test's attribute to `#[cfg(all(not(target_family =
+"windows"), target_pointer_width = "64"))]` and explain in the adjacent
+comment that the allocation exceeds the addressable size on 32-bit
+targets, while Windows remains excluded for its existing CI allocation
+constraint. Use the correctly spelled `target_pointer_width`, correcting
+the commenter's suggested attribute typo. Keep the oversized allocation
+and its status-8/end-of-stream assertions on supported 64-bit
+non-Windows targets, and retain the ordinary encode/decode and
+configured-limit tests on 32-bit platforms.
 
-Bug: a cancelled request can still end with END_STREAM instead of
-RST_STREAM. `EncodeBody::poll_frame` checks the cancellation before it
-polls the request stream, so a cancellation that lands in between,
-followed by the stream ending, ends the body normally.
+Debian's 32-bit armel, armhf, and i386 builds panic in the
+oversized-message codec test because `u32::MAX as usize + 1` overflows
+`usize`. The report originally references tonic v0.10.2's
+`src/codec/prost.rs`; the same test now lives in
+`tonic-prost/src/codec.rs` as `codec::tests::encode_too_big`. Its
+existing conditional compilation excludes Windows but still enables
+32-bit Unix targets. The August 2026 comment identifies pointer width as
+the cause and proposes an architecture guard; the current clone confirms
+that dia
 
-This affects #2930: grpc's tonic transport cancels and then closes the
-request stream when a client send fails, an
-
-**File**: `tonic/src/codec/encode.rs` (modified, +88/-16)
+**File**: `tonic-prost/src/codec.rs` (modified, +3/-2)
 ```diff
-@@ -345,6 +345,25 @@ impl EncodeState {
+@@ -307,8 +307,9 @@ mod tests {
+         assert!(body.is_end_stream());
      }
- }
  
-+fn is_cancelled(
-+    cancellation_fut: Pin<&mut Option<WaitForCancellationFutureOwned>>,
-+    cx: &mut Context<'_>,
-+) -> bool {
-+    cancellation_fut
-+        .as_pin_mut()
-+        .is_some_and(|fut| fut.poll(cx).is_ready())
-+}
-+
-+fn cancelled_status() -> Status {
-+    #[cfg_attr(not(feature = "h2"), allow(unused_mut))]
-+    let mut status = Status::cancelled("client cancelled");
-+    // h2 inspects the error's source chain to determine the RST code, so we
-+    // set it here.
-+    #[cfg(feature = "h2")]
-+    status.set_source(std::sync::Arc::new(H2Error::from(H2Reason::CANCEL)));
-+    status
-+}
-+
- impl<T, U> Body for EncodeBody<T, U>
- where
-     T: Encoder<Error = Status>,
-@@ -361,23 +380,10 @@ where
-         self: Pin<&mut Self>,
-         cx: &mut Context<'_>,
-     ) -> Poll<Option<Result<Frame<Self::Data>, Self::Error>>> {
--        let self_proj = self.project();
--
--        if let Some(cancellation_fut) = self_proj.cancellation_fut.as_pin_mut()
--            && let Poll::Ready(()) = cancellation_fut.poll(cx)
--        {
--            #[cfg(feature = "h2")]
--            let status = {
--                let mut status = Status::cancelled("client cancelled");
--                // h2 inspects the error's source chain to determine the RST
--                // code, so we set it here.
--                status.set_source(std::sync::Arc::new(H2Error::from(H2Reason::CANCEL)));
--                status
--            };
-+        let mut self_proj = self.project();
+-    // skip on windows because CI stumbles over our 4GB allocation
+-    #[cfg(not(target_family = "windows"))]
++    // Skip on Windows because CI stumbles over our 4GB allocation, and on
++    // 32-bit targets because that allocation exceeds the addressable size.
++    #[cfg(all(not(target_family = "windows"), target_pointer_width = "64"))]
+     #[tokio::test]
+     async fn encode_too_big() {
+         let encoder = MockEncoder::default();
+```
+
+---
+
+### Incident Patch 2: `cf6f0299` (2026-12-01)
+**Commit Message**: grpc-rust/load_balancing: Fix pick_first panic during first pass in TF (#3044)
+
+## Motivation
+
+Fixes #3025. When a connection pass starts with every subchannel in
+`TRANSIENT_FAILURE`, there is nothing to attempt so the `pick_first`
+implementation reports TF right away with the most recent connection
+error recorded. However, if no such error is recored, it will panic.
+
+## Solution
+
+Ensure that when rebuilding subchannels new subchannel handles have
+their last connection errors recorded. Ensure if no error is recorded,
+pass a default error. If we decide to drop a connection, first record
+the error if they're in transient failure.
+
+In addition, if the first pass finds all the subchannels in TF, we enter
+steady state. Without this we get a spurious re-resolution when the
+first subchannel finishes its backoff.
+
+## Notes
+
+* `InitialStateController` is currently being added by several other PRs
+in order to assist with testing. These are identical and shouldn't
+conflict.
+* This error is also fixed in #2784.
+* This is stacked on #3052, which needs to merge first.
+
+---------
+
+Co-authored-by: Arjan Bal <[REDACTED_EMAIL]>
+
+**File**: `grpc/src/client/load_balancing/pick_first.rs` (modified, +250/-5)
+```diff
+@@ -181,6 +181,14 @@ impl PickFirstPolicy {
+                 // work method via our work scheduler.
+                 channel_controller.new_subchannel(&addr, self.work_scheduler.clone())
+             };
++            // A shared subchannel may already be failing. This may result in an
++            // error that is not the latest if multiple subchannels are failing,
++            // but any of these errors are valid.
++            if state.connectivity_state == ConnectivityState::TransientFailure
++                && let Some(err) = &state.last_connection_error
++            {
++                self.last_connection_error = Some(err.clone());
++            }
  
--            #[cfg(not(feature = "h2"))]
--            let status = Status::cancelled("client cancelled");
--            return Poll::Ready(Some(Err(status)));
-+        if is_cancelled(self_proj.cancellation_fut.as_mut(), cx) {
-+            return Poll::Ready(Some(Err(cancelled_status())));
+             // Track the best candidate for immediate activation:
+             // 1. Priority: The currently selected subchannel if still READY.
+@@ -276,10 +284,17 @@ impl PickFirstPolicy {
+             );
+         } else {
+             // Otherwise all addresses are in transient failure: update picker.
+-            // TODO: set the last connection error?  Is it correct to do so,
+-            // e.g. if the address it came from was removed from the address
+-            // list and a name resolver update triggered this connection pass?
+-            _ = self.set_transient_failure(channel_controller, None);
++
++            // Errors are recorded as they arrive. If none has been, report a
++            // generic one.
++            let error = self
++                .last_connection_error
++                .is_none()
++                .then(|| "all addresses in transient failure".to_string());
++            _ = self.set_transient_failure(channel_controller, error);
++            // Nothing is left to attempt, so the first pass is complete. Enter
++            // steady state.
++            self.steady_state = Some(SteadyState::new(self.subchannels.len()));
+         }
+     }
+ 
+@@ -527,7 +542,12 @@ impl PickFirstPolicy {
+             }
+             (true, _) => {
+                 // The selected subchannel has failed (is no longer READY);
+-                // drop the connection.
++                // record its connection error, if any, and drop the connection.
++                if state.connectivity_state == ConnectivityState::TransientFailure
++                    && let Some(err) = &state.last_connection_error
++                {
++                    self.last_connection_error = Some(err.clone());
++                }
+                 self.subchannel_drop(channel_controller);
+             }
+             (false, ConnectivityState::Ready) => {
+@@ -769,14 +789,49 @@ impl SteadyState {
+ 
+ #[cfg(test)]
+ mod test {
++    use std::collections::HashMap;
+     use std::time::Duration;
+ 
+     use super::*;
+     use crate::client::CallOptions;
+     use crate::client::load_balancing::test_utils;
++    use crate::client::load_balancing::test_utils::TestChannelController;
+     use crate::client::load_balancing::test_utils::TestEnv;
++    use crate::client::load_balancing::test_utils::TestEvent;
+     use crate::rt::test_runtime;
+ 
++    // A ChannelController wrapper that delegates to TestChannelController,
++    // overriding the initial SubchannelState returned by new_subchannel for
++    // configured addresses.
++    struct InitialStateController<'a> {
++        tcc: &'a mut TestChannelController,
++        initial_states: HashMap<&'a str, SubchannelState>,
++    }
++
++    impl ChannelController for InitialStateController<'_> {
++        fn new_subchannel(
++            &mut self,
++            address: &Address,
++            work_scheduler: Arc<dyn WorkScheduler>,
++        ) -> (Arc<dyn Subchannel>, SubchannelState) {
++            let (sc, state) = self.tcc.new_subchannel(address, work_scheduler);
++            let state = self
++                .initial_states
++                .get(&*address.address)
++                .cloned()
++                .unwrap_or(state);
++            (sc, state)
++        }
++
++        fn update_picker(&mut self, update: LbState) {
++            self.tcc.update_picker(update);
++        }
++
++        fn request_resolution(&mut self) {
++            self.tcc.request_resolution();
++        }
++    }
++
+     // Creates an endpoint containing `addrs`, in order.
+     fn endpoint(addrs: &[&str]) -> Endpoint {
+         Endpoint {
+@@ -880,6 +935,26 @@ mod test {
+                 .resolver_update(update, &PickFirstConfig::default(), &mut self.tcc)
          }
  
-         match ready!(self_proj.inner.poll_next(cx)) {
-@@ -389,6 +395,12 @@ where
-                     Some(Ok(Frame::trailers(status.to_header_map()?))).into()
-                 }
-             },
-+            // The request may have been cancelled after the check above and its
-+            // source then ended.  Ending the body here would end the stream
-+            // gracefully instead of resetting it.
-+            None if is_cancelled(self_proj.cancellation_fut.as_mut(), cx) => {
-+                Some(Err(cancelled_status())).into()
-+            }
-             None => self_proj
-                 .state
-                 .trailers()
-@@ -449,4 +461,64 @@ mod tests {
-             "Buffer must contain only initialized zero bytes."
-         );
++        // Sends a resolver update for `addrs` while overriding the initial
++        // SubchannelState returned by new_subchannel for entries in
++        // `initial_states`.
++        fn send_resolver_update_with_initial_states(
++            &mut self,
++            addrs: &[&str],
++            initial_states: &[(&str, SubchannelState)],
++        ) -> Result<(), String> {
++            let update = ResolverUpdate {
++                endpoints: Ok(create_endpoints(addrs)),
++                ..Default::default()
++            };
++            let mut controller = InitialStateController {
++                tcc: &mut self.tcc,
++                initi
+```
+
+---
+
+### Incident Patch 3: `225940ce` (2026-12-01)
+**Commit Message**: tonic: document Server::timeout semantics (#2718)
+
+## Summary
+- Expand `Server::timeout` rustdoc to answer the questions in #936:
+default behavior, client `grpc-timeout` precedence, error mapping,
+streaming caveat, and graceful shutdown interaction.
+- Cross-reference timeout behavior in `serve_with_incoming_shutdown`.
+
+## Test plan
+- [x] `cargo test -p tonic --doc`
+
+Fixes: #936
+
+---------
+
+Co-authored-by: Nathaniel Ford <[REDACTED_EMAIL]>
+
+**File**: `tonic/src/transport/server/mod.rs` (modified, +50/-2)
+```diff
+@@ -233,7 +233,42 @@ impl<L> Server<L> {
+         Server { load_shed, ..self }
      }
-+
-+    struct BytesEncoder;
-+
-+    impl Encoder for BytesEncoder {
-+        type Item = Bytes;
-+        type Error = Status;
-+
-+        fn encode(&mut self, item: Self::Item, dst: &mut EncodeBuf<'_>) -> Result<(), Self::Error> {
-+            dst.put(item);
-+            Ok(())
-+        }
-+    }
-+
-+    /// A request source that ends, first cancelling the request if `cancel` is
-+    /// set.  This is how a cancellation that races the end of the source looks
-+    /// to `poll_frame`: not cancelled when it checks, cancelled once the source
-+    /// has ended.
-+    struct EndingSource {
-+        cancel: Option<CancellationToken>,
-+    }
-+
-+    impl Stream for EndingSource {
-+        type Item = Result<Bytes, Status>;
-+
-+        fn poll_next(mut self: Pin<&mut Self>, _: &mut Context<'_>) -> Poll<Option<Self::Item>> {
-+            if let Some(token) = self.cancel.take() {
-+                token.cancel();
-+            }
-+            Poll::Ready(None)
-+        }
-+    }
-+
-+    fn poll_ending_body(cancel: bool) -> Poll<Option<Result<Frame<Bytes>, Status>>> {
-+        let token = CancellationToken::new();
-+        let source = EndingSource {
-+            cancel: cancel.then(|| token.clone()),
-+        };
-+        let mut body = std::pin::pin!(EncodeBody::new_client_with_cancellation(
-+            BytesEncoder,
-+            source,
-+            None,
-+            None,
-+            Some(token),
-+        ));
-+        body.as_mut()
-+            .poll_frame(&mut Context::from_waker(std::task::Waker::noop()))
-+    }
-+
-+    #[test]
-+    fn client_body_ends_when_source_ends() {
-+        assert!(matches!(poll_ending_body(false), Poll::Ready(None)));
-+    }
-+
-+    #[test]
-+    fn client_body_fails_when_cancelled_as_source_ends() {
-+        let Poll::Ready(Some(Err(status))) = poll_ending_body(true) else {
-+            panic!("expected the body to fail");
-+        };
-+        assert_eq!(status.code(), crate::Code::Cancelled);
-+    }
- }
+ 
+-    /// Set a timeout on for all request handlers.
++    /// Set a maximum duration for each request handler.
++    ///
++    /// If [`timeout`] is not called, the server does not impose a per-request deadline.
++    /// Clients may still send a [`grpc-timeout`][spec] metadata header (for example via
++    /// [`Request::set_timeout`]), which is enforced even when no server timeout is configured.
++    ///
++    /// # Precedence
++    ///
++    /// When both the server and the client set a deadline, the shorter duration is used.
++    ///
++    /// # Error behavior
++    ///
++    /// The timeout applies to the wall-clock time for the request handler future to
++    /// complete. If the handler does not finish within the budget, the request fails with
++    /// [`TimeoutExpired`], which surfaces to clients as a [`Status`] with code
++    /// [`Code::Cancelled`] and message `"Timeout expired"`.
++    ///
++    /// # Streaming note
++    ///
++    /// The deadline applies to the handler future returned by the service, not to
++    /// individual messages within a streaming RPC. Streaming timeouts may therefore differ
++    /// from per-message expectations.
++    ///
++    /// # Graceful shutdown
++    ///
++    /// When using [`Server::serve_with_shutdown`] or [`Server::serve_with_incoming_shutdown`],
++    /// completing the shutdown signal stops accepting new connections and begins draining
++    /// in-flight requests. Active unary handlers may continue until they finish or their
++    /// configured timeout elapses. Streaming connections are drained by hyper's graceful
++    /// shutdown and are not bounded by this timeout in the same way as unary requests.
++    ///
++    /// # Related APIs
++    ///
++    /// Prefer this method over wrapping the service with `tower::timeout::TimeoutLayer`
++    /// via [`Server::layer`]. `TimeoutLayer` can produce different error types than
++    /// [`TimeoutExpired`].
+     ///
+     /// # Example
+     ///
+@@ -244,6 +279,16 @@ impl<L> Server<L> {
+     /// # let builder = Server::builder();
+     /// builder.timeout(Duration::from_secs(30));
+     /// ```
++    ///
++    /// [`timeout`]: Server::timeout
++    /// [`Request::set_timeout`]: crate::Request::set_timeout
++    /// [`TimeoutExpired`]: crate::TimeoutExpired
++    /// [`Status`]: crate::Status
++    /// [`Code::Cancelled`]: crate::Code::Cancelled
++    /// [`Server::serve_with_shutdown`]: Server::serve_with_shutdown
++    /// [`Server::serve_with_incoming_shutdown`]: Server::serve_with_incoming_shutdown
++    /// [`Server::layer`]: Server::layer
++    /// [spec]: https://github.com/grpc/grpc/blob/master/doc/PROTOCOL-HTTP2.md
+     #[must_use]
+     pub fn timeout(self, timeout: Duration) -> Self {
+         Server {
+@@ -1129,11 +1174,14 @@ impl<L> Router<L> {
+     /// gracefully shutdown the server.
+     ///
+     /// When `signal` completes, `incoming` is dropped immediately (closing a
+-    /// TCP listener) and already-accepted connections are then drained.
++    /// TCP listener) and already-accepted connections are then drained. Active
++    /// unary handlers respect [`Server::timeout`] (if configured) while
++    /// connections close.
+     ///
+     /// This method discards any provided [`Server`] TCP configuration.
+     ///
+     /// [`Server`]: struct.Server.html
++    /// [`Server::timeout`]: Server::timeout
+     pub async fn serve_with_incoming_shutdown<I, IO, IE, F, ResBody>(
+         self,
+         incoming: I,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3085** (2026-11-30): chore(xds): bump crates to 0.1.0-alpha.6 (@YutaoMa)
+- **PR #3081** (2026-11-30): tonic-xds: add pre-LB interceptor API (@YutaoMa)
+- **PR #3076** (2026-11-30): tonic-xds: handle xDS data errors per gRFCs A74 and A88 (@YutaoMa)
+- **PR #3075** (2026-12-01): grpc: add wait-for-ready call option support (@dfawley)
 - **PR #3074** (2026-11-25): grpc: Drop Eq bound for ResolverUpdateAttributes values (@ejona86)
 - **PR #3073** (2026-11-24): xds-client: keep cached resources on data errors per gRFC A88 (@YutaoMa)
-- **PR #3071** (2026-11-24): grpc: move tokio runtime implementation to new grpc-tokio crate (@dfawley)
-- **PR #3070** (2026-11-24): tonic-xds: add XdsChannel::connect and a public XdsConfig view (@YutaoMa)
-- **PR #3068** (2026-11-24): grpc-rls: add RLS adaptive throttler (@arjan-bal)
-- **PR #3067** (2026-11-25): grpc-rls: vendor RLS protos and enable codegen (@arjan-bal)
 
 ---
 
@@ -2247,78 +2372,34 @@ request stream when a client send fails, an
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. codec): don't end a cancelled request with END_STREAM
+## X. gate oversized prost codec test on 64-bit targets
 
 **RULE**:
-When implementing operations in `tonic/src/codec/encode.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tonic-prost/src/codec.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in grpc/grpc-rust. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c7e68c59`: codec): don't end a cancelled request with END_STREAM. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e7a35156`: gate oversized prost codec test on 64-bit targets. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tonic/src/codec/encode.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tonic-prost/src/codec.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-fn is_cancelled(
-    cancellation_fut: Pin<&mut Option<WaitForCancellationFutureOwned>>,
-    cx: &mut Context<'_>,
-) -> bool {
-    cancellation_fut
-        .as_pin_mut()
-        .is_some_and(|fut| fut.poll(cx).is_ready())
-}
-
-fn cancelled_status() -> Status {
-    #[cfg_attr(not(feature = "h2"), allow(unused_mut))]
-    let mut status = Status::cancelled("client cancelled");
-    // h2 inspects the error's source chain to determine the RST code, so we
-    // set it here.
-    #[cfg(feature = "h2")]
-    status.set_source(std::sync::Arc::new(H2Error::from(H2Reason::CANCEL)));
-    status
-}
-
-        let mut self_proj = self.project();
-        if is_cancelled(self_proj.cancellation_fut.as_mut(), cx) {
-            return Poll::Ready(Some(Err(cancelled_status())));
-            // The request may have been cancelled after the check above and its
-            // source then ended.  Ending the body here would end the stream
-            // gracefully instead of resetting it.
-            None if is_cancelled(self_proj.cancellation_fut.as_mut(), cx) => {
-                Some(Err(cancelled_status())).into()
-            }
-
-    struct BytesEncoder;
-
-    impl Encoder for BytesEncoder {
-        type Item 
+    // Skip on Windows because CI stumbles over our 4GB allocation, and on
+    // 32-bit targets because that allocation exceeds the addressable size.
+    #[cfg(all(not(target_family = "windows"), target_pointer_width = "64"))]
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        let self_proj = self.project();
-
-        if let Some(cancellation_fut) = self_proj.cancellation_fut.as_pin_mut()
-            && let Poll::Ready(()) = cancellation_fut.poll(cx)
-        {
-            #[cfg(feature = "h2")]
-            let status = {
-                let mut status = Status::cancelled("client cancelled");
-                // h2 inspects the error's source chain to determine the RST
-                // code, so we set it here.
-                status.set_source(std::sync::Arc::new(H2Error::from(H2Reason::CANCEL)));
-                status
-            };
-            #[cfg(not(feature = "h2"))]
-            let status = Status::cancelled("client cancelled");
-            return Poll::Ready(Some(Err(status)));
+    // skip on windows because CI stumbles over our 4GB allocation
+    #[cfg(not(target_family = "windows"))]
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c7e68c59` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e7a35156` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

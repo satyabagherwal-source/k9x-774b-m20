@@ -15127,3 +15127,7 @@
 | `CYCLE-20261201-S16X` | `2026-12-01T22:01:42.921Z` | `czy0729/Bangumi` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/czy0729-bangumi-learnings.md` | Yes (`26e774f7...`) |
 | `CYCLE-20261201-S2SM` | `2026-12-01T22:01:44.998Z` | `hashicorp/terraform` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`850356eb...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T22:02:20.378Z` | `czy0729-bangumi` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-B9B5E9BA` [Domain D] | Yes (`0d5b119e...`) |
+| `CYCLE-20261201-5FCT` | `2026-12-01T22:12:07.805Z` | `openai/gpt-oss-20b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md` | Yes (`0f119518...`) |
+| `CYCLE-20261201-5HT2` | `2026-12-01T22:12:10.982Z` | `grpc/grpc-rust` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11643` | Yes (`e485aa08...`) |
+| `CYCLE-20261201-5N1K` | `2026-12-01T22:12:17.768Z` | `aquasecurity/trivy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11644` | Yes (`8df95ae6...`) |
+| `CYCLE-20261201-5RS6` | `2026-12-01T22:12:23.910Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11645` | Yes (`2757c307...`) |

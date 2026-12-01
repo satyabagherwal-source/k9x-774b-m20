@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T22:02:23.507Z",
+  "last_updated": "2026-12-01T22:12:35.479Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28678,
+  "total_items": 28684,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d44d0f6c",
-      "content_hash": "f602b30b16b8c5c348a200b135048fffa56afe6350ff99ff7279c914ade57439",
+      "source_version": "16aba5e9",
+      "content_hash": "8129f9360b79cee27c3d7c072aa1b30252057edee0e07ea23d50cf6ddc8fbdf6",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:00:19.611Z"
+      "persisted_at": "2026-12-01T22:12:24.518Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
+      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "d44d0f6c",
-      "content_hash": "906451271bea49007a626f389dfc23894b30ccf587e2851ed6cd1cfcda3f4d4b",
+      "source_version": "16aba5e9",
+      "content_hash": "a39aa105007a78de69c2ff7cabab5fa817df8dcec3849f03f661a88811ebf62c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:00:19.802Z"
+      "persisted_at": "2026-12-01T22:12:24.761Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -212619,8 +212619,8 @@
       "slug": "grpc-grpc-rust",
       "platform": "github",
       "source_url": "https://github.com/grpc/grpc-rust",
-      "source_version": "c7e68c59",
-      "content_hash": "d916cda6bde86a3c505fd1cc4bac969f8d77c9113616d962357f8cacf2b4fedf",
+      "source_version": "cb8916a0",
+      "content_hash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
       "dossier_path": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/grpc-grpc-rust-learnings.md",
       "promoted_rules": [
@@ -212658,6 +212658,11 @@
           "number": 10987,
           "title": "don't end a cancelled request with END_STREAM",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11643,
+          "title": "gate oversized prost codec test on 64-bit targets",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -212665,7 +212670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T23:30:26.775Z",
+      "verified_at": "2026-12-01T22:12:10.636Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -212707,10 +212712,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-grpc-grpc-rust-architecture-intelligence-grpc-grpc-rust-core-invariants.md",
       "title": "Architecture Intelligence: grpc/grpc-rust Core Invariants",
       "repository": "grpc/grpc-rust",
-      "source_version": "c7e68c59",
-      "content_hash": "ea371af7db9699bbeaebd3072889dc4d3902b06d5f8efb2354c58ae6528ead69",
+      "source_version": "cb8916a0",
+      "content_hash": "d1a387e8ae14bb2878758d7c8b7ca7e9d92c9a91fd60b632b48b584d6f35bd4f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:30:27.468Z"
+      "persisted_at": "2026-12-01T22:12:11.589Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust",
@@ -212719,10 +212724,10 @@
       "relative_path": "08_VERIFICATION/grpc-grpc-rust-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust.md",
       "title": "Verification Protocol: Empirical Defect Shield for grpc/grpc-rust",
       "repository": "grpc/grpc-rust",
-      "source_version": "c7e68c59",
-      "content_hash": "e1b7338051b59ce9d370593817ba1872d61281324657f9245669da2bb3a12118",
+      "source_version": "cb8916a0",
+      "content_hash": "775ebee2c0b71e4039e3556085ad8197d5cab9bd397ed29373029a4413aadf08",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:30:27.660Z"
+      "persisted_at": "2026-12-01T22:12:11.879Z"
     },
     "learn-github-mattermost-mattermost": {
       "learning_id": "learn-github-mattermost-mattermost",
@@ -213148,9 +213153,9 @@
       "title": "Architecture Intelligence: grpc-grpc-rust-learnings Core Invariants",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "fca6bc6a2ab45c562fa1d3590030623ca5c9733e7bd2f335611edec652fc62ca",
+      "content_hash": "0d20ec9f8390dec3459d6e1a8eeb214beda7d15c3bbc182deecbdad5202eb023",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T23:30:44.122Z"
+      "persisted_at": "2026-12-01T22:12:28.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-grpc-grpc-rust-learnings",
@@ -213160,9 +213165,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for grpc-grpc-rust-learnings",
       "repository": "grpc-grpc-rust-learnings",
       "source_version": "HEAD",
-      "content_hash": "c8f9b2197f96f535aed275c84fb853dc470e5bf67a74e7d932725f62c89770d9",
+      "content_hash": "44e111a07a0052f571287401f18d0b8e2130646357cf3cf39444b87d0a989f33",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T23:30:44.316Z"
+      "persisted_at": "2026-12-01T22:12:28.914Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-",
@@ -216598,13 +216603,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "aleo-labs-protocol-snarkos",
+      "slug": "provablehq-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
-      "source_version": "d44d0f6c",
-      "content_hash": "e65a456a735cf98bdd2aa034bbe4e901d5caa95efea615ad6421b97617faa143",
-      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "16aba5e9",
+      "content_hash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
+      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216755,6 +216760,11 @@
           "number": 11634,
           "title": "Empirical Invariant Guard in test_full_upgrade.sh",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11645,
+          "title": "Test the insertion races that the critical section closes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216762,7 +216772,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:00:18.842Z",
+      "verified_at": "2026-12-01T22:12:23.564Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -225123,7 +225133,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
+      "content_hash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
       "dossier_path": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openai-gpt-oss-20b-learnings.md",
       "promoted_rules": [
@@ -225148,7 +225158,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T13:15:28.726Z",
+      "verified_at": "2026-12-01T22:12:07.479Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240736,8 +240746,8 @@
       "slug": "aquasecurity-trivy",
       "platform": "github",
       "source_url": "https://github.com/aquasecurity/trivy",
-      "source_version": "3485811d",
-      "content_hash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
+      "source_version": "c0c0dd27",
+      "content_hash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
       "dossier_path": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/aquasecurity-trivy-learnings.md",
       "promoted_rules": [
@@ -240800,6 +240810,11 @@
           "number": 11525,
           "title": "resolve repositories from pom.xml, parent POMs and imported BOMs as Maven",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11644,
+          "title": "ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -240807,7 +240822,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:05:56.006Z",
+      "verified_at": "2026-12-01T22:12:17.476Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -240849,10 +240864,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-aquasecurity-trivy-technical-construction-intelligence-aquasecurity-trivy-core-i.md",
       "title": "Technical Construction Intelligence: aquasecurity/trivy Core Invariants",
       "repository": "aquasecurity/trivy",
-      "source_version": "3485811d",
-      "content_hash": "becb3194a2e05453bb28685696c3b691db250a58303c786f844e1b51709a8ec3",
+      "source_version": "c0c0dd27",
+      "content_hash": "d04659c24968991e4a76adb4436843249c525276ec2ffe3d2a81411f0dc37724",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:05:56.709Z"
+      "persisted_at": "2026-12-01T22:12:18.347Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy",
@@ -240861,10 +240876,10 @@
       "relative_path": "08_VERIFICATION/aquasecurity-trivy-verification-protocol-empirical-defect-shield-for-aquasecurit.md",
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity/trivy",
       "repository": "aquasecurity/trivy",
-      "source_version": "3485811d",
-      "content_hash": "62853b45209d1a80e10ecbe2776d9a883ec7498a8ce8de9bca77935308dee4f8",
+      "source_version": "c0c0dd27",
+      "content_hash": "89382d1e1481e9aea388431c8c0bd42e30ee4577596eb9333ec18493607c666e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:05:56.898Z"
+      "persisted_at": "2026-12-01T22:12:18.649Z"
     },
     "rule-8524": {
       "learning_id": "rule-8524",
@@ -240960,9 +240975,9 @@
       "title": "Technical Construction Intelligence: aquasecurity-trivy-learnings Core Invariants",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "63d5e5eedcde9288f7a3677d64a9b5390a1fe26504af5d63cbdf7eba15a32587",
+      "content_hash": "aa97a799b4510950cf6d1c92217fa811467cae3bee77fbd1e62b0087cf41b546",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:06:05.683Z"
+      "persisted_at": "2026-12-01T22:12:35.178Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aquasecurity-trivy-learnings",
@@ -240972,9 +240987,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aquasecurity-trivy-learnings",
       "repository": "aquasecurity-trivy-learnings",
       "source_version": "HEAD",
-      "content_hash": "1275d43a92685319b83cd133492eba4851d9099506fbb663d0b2463e819471b0",
+      "content_hash": "78aa13238646c2ff3ec4da2d6fa00c4d70b4c908b484b122fdeef727847a1796",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:06:05.869Z"
+      "persisted_at": "2026-12-01T22:12:35.479Z"
     },
     "learn-huggingface-autotrust-gev-26b-decide-nvfp4": {
       "learning_id": "learn-huggingface-autotrust-gev-26b-decide-nvfp4",
@@ -300651,9 +300666,9 @@
       "title": "Research & Knowledge Intelligence: openai/gpt-oss-20b Core Invariants",
       "repository": "openai/gpt-oss-20b",
       "source_version": "hf-openai-gpt-oss-20b",
-      "content_hash": "16ff07aac2270e2c5213f8d2428660e36ed1359d12cbd987e3b5fa47b92646ef",
+      "content_hash": "f8876d8200333b030d5a4902011872ec84a898cfd13d82abdb6e5a770d0d52c4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:15:29.430Z"
+      "persisted_at": "2026-12-01T22:12:08.112Z"
     },
     "rule-9283": {
       "learning_id": "rule-9283",
@@ -300689,9 +300704,9 @@
       "title": "Research & Knowledge Intelligence: hf-openai-gpt-oss-20b-learnings Core Invariants",
       "repository": "hf-openai-gpt-oss-20b-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bb448b5860d30169f031c2713579a7b63c7d2d5036b59ac977b0035ca4e53c1",
+      "content_hash": "11c2fb2b34b849374fe4735a71efedcd1b0b6bde0cc3e98da550ac974ade73a8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T13:15:41.172Z"
+      "persisted_at": "2026-12-01T22:12:29.564Z"
     },
     "rule-9284": {
       "learning_id": "rule-9284",
@@ -395808,6 +395823,84 @@
       "content_hash": "078c5a0615fe5cfe05be932629b4227136b13228fb4f3c33c9c64b87b0342d6c",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T22:02:23.007Z"
+    },
+    "rule-11643": {
+      "learning_id": "rule-11643",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11643,
+      "title": "gate oversized prost codec test on 64-bit targets",
+      "source_url": "https://github.com/grpc/grpc-rust",
+      "source_version": "cb8916a0",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T22:12:10.636Z"
+    },
+    "candidate_directive-gate-oversized-prost-codec-test-on-64-bit-targets": {
+      "item_id": "candidate_directive-gate-oversized-prost-codec-test-on-64-bit-targets",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5V5W-gate-oversized-prost-codec-test-on-64-bit-targets.md",
+      "title": "gate oversized prost codec test on 64-bit targets",
+      "repository": "grpc-grpc-rust-learnings",
+      "source_version": "HEAD",
+      "content_hash": "0ae2f4d443c8661770b997b41d3aa95fdbad0ee27cc9ab5b70c2bb6fc57ec79b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T22:12:28.299Z"
+    },
+    "rule-11644": {
+      "learning_id": "rule-11644",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11644,
+      "title": "ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0",
+      "source_url": "https://github.com/aquasecurity/trivy",
+      "source_version": "c0c0dd27",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T22:12:17.476Z"
+    },
+    "candidate_directive-ci-chart-bump-trivy-version-to-0-77-0-for-trivy-helm-chart-0-29-0": {
+      "item_id": "candidate_directive-ci-chart-bump-trivy-version-to-0-77-0-for-trivy-helm-chart-0-29-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-60A7-ci-chart-bump-trivy-version-to-0-77-0-for-trivy-helm-chart-0-29-0.md",
+      "title": "ci(chart): bump Trivy version to 0.77.0 for Trivy Helm Chart 0.29.0",
+      "repository": "aquasecurity-trivy-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4cb958eda2b8515c4ce5de51ad3de33a7ba8d507cf549bdbf502a00cda09f2ee",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T22:12:34.928Z"
+    },
+    "rule-11645": {
+      "learning_id": "rule-11645",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11645,
+      "title": "Test the insertion races that the critical section closes",
+      "source_url": "https://github.com/ProvableHQ/snarkOS",
+      "source_version": "16aba5e9",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T22:12:23.564Z"
+    },
+    "candidate_directive-test-the-insertion-races-that-the-critical-section-closes": {
+      "item_id": "candidate_directive-test-the-insertion-races-that-the-critical-section-closes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5S13-test-the-insertion-races-that-the-critical-section-closes.md",
+      "title": "Test the insertion races that the critical section closes",
+      "repository": "aleo-labs-protocol/snarkOS",
+      "source_version": "16aba5e9",
+      "content_hash": "e142482398c99eab75a9615245d56cc212adac95f53a41fef84cedff7d8e4f18",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T22:12:24.238Z"
     }
   },
   "ai-builder-brain": {

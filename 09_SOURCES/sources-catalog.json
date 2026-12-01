@@ -955,8 +955,8 @@
     "sourceUrl": "https://huggingface.co/openai/gpt-oss-20b",
     "sourceVersion": "hf-openai-gpt-oss-20b",
     "license": "Open-Source",
-    "contentHash": "10c2850e102055ce87cfd7d8448fb1adaddf8fa9ddfca6dc9ef063a44e245880",
-    "lastHarvestedAt": "2026-11-30T13:15:29.092Z",
+    "contentHash": "0f1195182ab181ceb98aa5a2b881b5882987e4e1d6a229cbdde04bf72011425a",
+    "lastHarvestedAt": "2026-12-01T22:12:07.810Z",
     "learningId": "learn-huggingface-openai-gpt-oss-20b"
   },
   "hf-meta-llama-llama-2-7b-chat-hf": {
@@ -2923,10 +2923,10 @@
     "repository": "aleo-labs-protocol/snarkOS",
     "platform": "github",
     "sourceUrl": "https://github.com/ProvableHQ/snarkOS",
-    "sourceVersion": "869b8d64",
+    "sourceVersion": "16aba5e9",
     "license": "Apache-2.0",
-    "contentHash": "4d675f34eaf8281b84e49e35787755475975333b2bf972db28869df15ca25046",
-    "lastHarvestedAt": "2026-12-01T17:41:24.609Z",
+    "contentHash": "2757c307adf6d6b41b26607b09b40e0e6973a012b2beedc4568c1849fbeaa9bf",
+    "lastHarvestedAt": "2026-12-01T22:12:23.915Z",
     "learningId": "learn-github-aleo-labs-protocol-snarkos"
   },
   "vasu-devs-justhireme": {
@@ -4663,10 +4663,10 @@
     "repository": "aquasecurity/trivy",
     "platform": "github",
     "sourceUrl": "https://github.com/aquasecurity/trivy",
-    "sourceVersion": "3485811d",
+    "sourceVersion": "c0c0dd27",
     "license": "Apache-2.0",
-    "contentHash": "65b3f3c61a49e483fb5e7fef45599003277a5084ad238430cc4194bd86dc67fc",
-    "lastHarvestedAt": "2026-12-01T07:05:56.258Z",
+    "contentHash": "8df95ae65d75bff89332db75c5cf2a36410666727bb5753208f95253b8679bff",
+    "lastHarvestedAt": "2026-12-01T22:12:17.773Z",
     "learningId": "learn-github-aquasecurity-trivy"
   },
   "sfu-db-connector-x": {
@@ -5393,10 +5393,10 @@
     "repository": "grpc/grpc-rust",
     "platform": "github",
     "sourceUrl": "https://github.com/grpc/grpc-rust",
-    "sourceVersion": "c7e68c59",
+    "sourceVersion": "cb8916a0",
     "license": "MIT",
-    "contentHash": "d916cda6bde86a3c505fd1cc4bac969f8d77c9113616d962357f8cacf2b4fedf",
-    "lastHarvestedAt": "2026-11-27T23:30:27.033Z",
+    "contentHash": "e485aa08168c0227668966a1424389c38a849d0ffe30f294eb3eca82091e1bec",
+    "lastHarvestedAt": "2026-12-01T22:12:10.986Z",
     "learningId": "learn-github-grpc-grpc-rust"
   },
   "crazycodeboy-react-native-splash-screen": {
