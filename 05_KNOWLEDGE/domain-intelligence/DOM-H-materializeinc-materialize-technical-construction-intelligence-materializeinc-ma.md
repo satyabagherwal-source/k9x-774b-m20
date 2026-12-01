@@ -4,24 +4,24 @@
 {
   "source_repository": "MaterializeInc/materialize",
   "source_url": "https://github.com/MaterializeInc/materialize",
-  "source_version": "65d0a67a",
+  "source_version": "382220fb",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T06:56:26.919Z",
+  "timestamp": "2026-12-01T20:44:28.138Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-materializeinc-materialize",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `65d0a67a`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T06:56:26.919Z`  
+> **Provenance**: Harvested from [MaterializeInc/materialize](https://github.com/MaterializeInc/materialize) (Revision: `382220fb`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T20:44:28.138Z`  
 > **Learning ID**: `learn-github-materializeinc-materialize`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), C (Market & Business Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from MaterializeInc/materialize:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/materializeinc-materialize-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/MaterializeInc/materialize](https://github.com/MaterializeInc/materialize))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:56:24.776Z  
+> **Harvest Timestamp**: 2026-12-01T20:44:26.122Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1095,11 +1095,11 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #41275** (2026-12-01): **Treat MZ_EAT_MY_DATA=0 as off in environmentd and clusterd images**
-  *Symptoms*: The environmentd and clusterd entrypoints enabled libeatmydata whenever `MZ_EAT_MY_DATA` was non-empty. So `MZ_EAT_MY_DATA=0`, `no` or `false`, the values someone would write to make sure it is off, actually disabled fsync. The `materialized` entrypoint already treats those values as off through `is_truthy`. This change gives both distroless entrypoints the same falsy set (`0`, `no`, `false`, empty, unset).  This matters beyond CI because the production base image (`misc/images/distroless-prod-base`) ships `libeatmydata.so`, and these entrypoints decide whether it is preloaded. Nothing in orchestratord sets the variable today, so no deployment is affected.  Verified on the `clusterd` and `environmentd` images of a recent main commit by mounting the patched entrypoint and running with `LD_DEBUG=libs`. The loader initializes `libeatmydata.so` as follows:  | `MZ_EAT_MY_DATA` | unset | `""` | `0` | `no` | `false` | `1` | `true` | `yes` | |---|---|---|---|---|---|---|---|---| | before | off | off | **on** | **on** | **on** | on | on | on | | after | off | off | off | off | off | on | on | on |  mzcompose sets `MZ_EAT_MY_DATA=1`, so CI behaviour is unchanged.  🤖 Generated with [Claude Code](https://claude.com/claude-code)  https://claude.ai/code/session_01Ca97tpUyv4ixdwkHJBrzTw 
+- **Issue #41294** (2026-12-01): **orchestrator: preserve UTF-8 tracing headers on replicas**
+  *Symptoms*: ASCII conversion panicked on non-ASCII headers accepted by the CLI. Decode the original UTF-8 bytes when building replica arguments.  Closes: [SQL-384](https://linear.app/materializeinc/issue/SQL-384)  Test run: https://buildkite.com/materialize/nightly/builds/18951
 
-- **Issue #41260** (2026-11-30): **ci: Nightly fixes (2026-11-30)**
-  *Symptoms*: See individual commits. dbt-materialize was caused by me bumping the version without running the dbt nightly, addressing in https://github.com/MaterializeInc/materialize/pull/41259  Test run: https://buildkite.com/materialize/nightly/builds/18894
+- **Issue #41288** (2026-12-01): **sql: Check for unsafe functions when describing statements**
+  *Symptoms*: Describing a statement can evaluate constant expressions, such as EXECUTE parameters and constant LIMITs, so `EXECUTE p(mz_unsafe.mz_panic('x'))` crashed environmentd before planning checked for mz_unsafe functions.  Closes: [SQL-927](https://linear.app/materializeinc/issue/SQL-927)
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1116,549 +1116,746 @@ export function splitWorkerCpuRows(rows: WorkerCpuRow[]) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `32c833c9` (2026-11-30)
-**Commit Message**: persist: halt, not panic, when a raw read finds its lease lost (#40865)
+### Incident Patch 1: `382220fb` (2026-12-01)
+**Commit Message**: CLO-477: frontegg-auth: reject tokens lacking a required permission (#41084)
 
-Problem:
+Linear:
+https://linear.app/materializeinc/issue/CLO-477/reject-frontegg-logins-to-materialize-that-lack
 
-fetch_leased_part which backs Listen/Subscribe and snapshot_and_stream,
-panicked on any missing blob. But if a reader misses heartbeats and gets
-expired out of state, GC is free to delete its blobs, and the next fetch
-panics.
+### Problem
+environmentd (pgwire, HTTP/WS) and balancerd accept any validly signed
+Frontegg token for the tenant, whatever permissions it carries. A
+Billing Admin, who has only billing permissions, can still run SQL with
+their console JWT or with an app password they created under an earlier
+role.
 
-Separately, StorageCollections::snapshot_and_stream dropped its
-ReadHandle as soon as it returned the stream. That expires the reader,
-so GC could delete parts the stream hadn't fetched yet
+### Solution
+`validate_access_token` now rejects any token whose `permissions` claim
+lacks `materialize.database.access`
+(`mz_frontegg_auth::REQUIRED_PERMISSION`), returning the new
+`Error::MissingPermission`. That error counts as a credential rejection,
+so balancerd does not record it as a server fault. The check is
+unconditional and covers every Frontegg path: pgwire, HTTP Basic/Bearer,
+WebSocket, MCP, balancerd, and the periodic session refresh. Admins get
+no bypass; they pass because the Admin role carries the permission.
 
-Solution:
+Superuser status now comes from the `materialize.database.superuser`
+permission (`SUPERUSER_PERMISSION`) instead of the
+`--frontegg-admin-role` role name.
+[CLO-478](https://linear.app/
 
-MissingBlobDiagnosis::exit to decide how the process ends, and both
-fetch_leased_part and shard_source use it.
-
-A lost lease halts with READER_LEASE_EXPIRED_EXIT_CODE (168) and bumps
-expired_live_read, while a tombstoned shard halts. A live lease or a
-state we can't diagnose still panics, since that points at a GC or lease
-bug.
-
-StorageCollections::snapshot_and_stream now moves the read handle into
-the stream, the same way SnapshotCursor does, so the reader lives as
-long as the stream.
-
-Testing:
-two txn-wal tests run a TxnsCache in a child process.
-
-- First expires the cache's reader with a test only hook to expire the
-lease. We expect a specific error code 168.
-- Second keeps th
-
-**File**: `Cargo.lock` (modified, +1/-0)
+**File**: `src/balancerd/src/bin/balancerd.rs` (modified, +9/-7)
 ```diff
-@@ -9389,6 +9389,7 @@ dependencies = [
-  "prost-build",
-  "rand 0.10.4",
-  "serde",
-+ "tempfile",
-  "timely",
-  "tokio",
-  "tracing",
+@@ -75,9 +75,10 @@ pub struct ServiceArgs {
+     static_resolver_addr: Option<String>,
+     /// Frontegg resolver address template. `{}` is replaced with the user's frontegg tenant id to
+     /// get a DNS address. The first IP that address resolves to is the proxy destinations.
+-    #[clap(long,
++    #[clap(
++        long,
+         value_name = "HOST.{}.NAME:PORT",
+-        requires_all = &["frontegg_api_token_url", "frontegg_admin_role"],
++        requires = "frontegg_api_token_url"
+     )]
+     frontegg_resolver_template: Option<String>,
+     /// HTTPS resolver address template. `{}` is replaced with the first subdomain of the HTTPS SNI
+@@ -124,13 +125,15 @@ pub struct ServiceArgs {
+         requires = "frontegg_resolver_template"
+     )]
+     frontegg_api_token_url: Option<String>,
+-    /// The name of the admin role in Frontegg.
++    /// Ignored. Superuser status comes from `mz_frontegg_auth::SUPERUSER_PERMISSION`.
++    // TODO: remove once cloud stops passing it. Until then, removing it fails startup.
+     #[clap(
+-        long,
++        long = "frontegg-admin-role",
+         env = "FRONTEGG_ADMIN_ROLE",
+-        requires = "frontegg_resolver_template"
++        requires = "frontegg_resolver_template",
++        hide = true
+     )]
+-    frontegg_admin_role: Option<String>,
++    _frontegg_admin_role: Option<String>,
+     /// An SDK key for LaunchDarkly.
+     ///
+     /// Setting this will enable synchronization of LaunchDarkly features.
+@@ -252,7 +255,6 @@ pub async fn run(
+                     },
+                     tenant_id: None,
+                     now: mz_ore::now::SYSTEM_TIME.clone(),
+-                    admin_role: args.frontegg_admin_role.expect("clap enforced"),
+                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+                 },
 ```
 
-**File**: `src/persist-client/src/fetch.rs` (modified, +44/-6)
+**File**: `src/balancerd/tests/server.rs` (modified, +1/-2)
 ```diff
-@@ -24,6 +24,9 @@ use itertools::EitherOrBoth;
- use mz_dyncfg::{Config, ConfigSet, ConfigValHandle, ParameterScope};
- use mz_ore::bytes::SegmentedBytes;
- use mz_ore::cast::CastFrom;
-+use mz_ore::halt;
-+use mz_ore::metrics::IntCounter;
-+use mz_ore::process::halt_with_code;
- use mz_ore::{soft_assert_or_log, soft_panic_no_log, soft_panic_or_log};
- use mz_persist::indexed::columnar::arrow::{realloc_any, realloc_array};
- use mz_persist::indexed::columnar::parquet::BlobTraceBatchPartReader;
-@@ -55,7 +58,7 @@ use crate::internal::paths::BlobKey;
- use crate::internal::state::{
-     BatchPart, HollowBatchPart, ProtoHollowBatchPart, ProtoInlineBatchPart,
- };
--use crate::read::LeasedReaderId;
-+use crate::read::{LeasedReaderId, READER_LEASE_EXPIRED_EXIT_CODE};
- use crate::schema::{PartMigration, SchemaCache};
- 
- pub(crate) const FETCH_SEMAPHORE_COST_ADJUSTMENT: Config<f64> = Config::new(
-@@ -354,6 +357,36 @@ pub enum MissingBlobDiagnosis {
-     },
- }
- 
-+/// How a fetch that found its part's blob missing should fail.
-+#[derive(Debug)]
-+pub(crate) enum MissingBlobExit {
-+    /// Halt with [READER_LEASE_EXPIRED_EXIT_CODE].
-+    LeaseExpired,
-+    /// Halt: the shard was tombstoned.
-+    Halt,
-+    /// Panic: a GC or lease bug, so it reaches Sentry.
-+    Panic,
-+}
-+
-+impl MissingBlobDiagnosis {
-+    /// Classifies this diagnosis. Counts a lost lease in `expired_live_read`.
-+    pub(crate) fn exit(&self, expired_live_read: &IntCounter) -> MissingBlobExit {
-+        match self {
-+            MissingBlobDiagnosis::LeaseExpired { .. } => {
-+                expired_live_read.inc();
-+                MissingBlobExit::LeaseExpired
-+            }
-+            MissingBlobDiagnosis::ShardTombstoned { .. } => MissingBlobExit::Halt,
-+            // `Unknown` means the state refresh timed out, for example because this
-+            // process is partitioned from consensus. That can also cost the lease,
-+            // but we can't confirm it here, so it is classed as a bug.
-+            MissingBlobDiagnosis::LeasePresent { .. } | MissingBlobDiagnosis::Unknown { .. } => {
-+                MissingBlobExit::Panic
-+            }
-+        }
-+    }
-+}
-+
- impl fmt::Display for MissingBlobDiagnosis {
-     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-         match self {
-@@ -537,12 +570,17 @@ where
-             // from being deleted by garbage collection, and all blob implementations are
-             // linearizable so there should be no possibility of stale reads.
-             //
--            // If we do have a bug and a reader does encounter a missing blob, the state
--            // cannot be recovered, and our best option is to panic and retry the whole
--            // process.
--            let diagnostics =
-+            // So a missing blob means a lost lease or a bug. Callers have no error channel, so exit.
-+            let diagnosis =
-                 missing_blob_diagnostics(schema_cache.applier(), reader_id.clone()).await;
--            panic!("could not fetch batch part {}: {}", blob_key, diagnostics)
-+            let message = format_args!("could not fetch batch part {blob_key}: {diagnosis}");
-+            match diagnosis.exit(&metrics.lease.expired_live_read) {
-+                MissingBlobExit::LeaseExpired => {
-+                    halt_with_code(READER_LEASE_EXPIRED_EXIT_CODE, message)
-+                }
-+                MissingBlobExit::Halt => halt!("{message}"),
-+                MissingBlobExit::Panic => panic!("{message}"),
-+            }
-         }
-     };
-     let part_cfg = BatchFetcherConfig::new(cfg);
+@@ -74,7 +74,7 @@ async fn test_balancer() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -119,7 +119,6 @@ async fn test_balancer() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
 ```
 
-**File**: `src/persist-client/src/internal/metrics.rs` (modified, +2/-2)
+**File**: `src/environmentd/src/http.rs` (modified, +11/-1)
 ```diff
-@@ -1096,8 +1096,8 @@ impl GcMetrics {
- #[derive(Debug)]
- pub struct LeaseMetrics {
-     pub(crate) timeout_read: IntCounter,
--    /// Counted where `shard_source` reports a lost lease. Only observable where
--    /// the error handler survives it (storage); compute halts right after.
-+    /// Counted by `MissingBlobDiagnosis::exit` on a lost lease. Every reader but
-+    /// storage's `shard_source` halts right after, so only storage exports it.
-     pub(crate) expired_live_read: IntCounter,
-     pub(crate) dropped_part: IntCounter,
- }
-```
-
-**File**: `src/persist-client/src/operators/shard_source.rs` (modified, +8/-7)
-```diff
-@@ -53,7 +53,9 @@ use crate::cfg::{
-     RetryParameters, SOURCE_FETCH_CONCURRENCY, SOURCE_HYDRATION_FRONTIER_COALESCE_BYTES,
-     USE_CRITICAL_SINCE_SOURCE,
- };
--use crate::fetch::{ExchangeableBatchPart, FetchedBlob, Lease, MissingBlobDiagnosis};
-+use crate::fetch::{
-+    ExchangeableBatchPart, FetchedBlob, Lease, MissingBlobDiagnosis, MissingBlobExit,
-+};
- use crate::internal::state::BatchPart;
- use crate::read::READER_LEASE_EXPIRED_EXIT_CODE;
- use crate::stats::{STATS_AUDIT_PERCENT, STATS_FILTER_ENABLED};
-@@ -161,12 +163,11 @@ fn missing_blob_error(
-         "batch fetcher could not fetch batch part {}: {}",
-         blob_key, diagnosis
-     );
--    match diagnosis {
--        MissingBlobDiagnosis::LeaseExpired { .. } => {
--            expired_live_read.inc();
--            anyhow::Error::new(ReaderLeaseExpired(message))
--        }
--        _ => anyhow!(message),
-+    // The `ErrorHandler` decides what the error does to the process, so only
-+    // a lost lease is tagged here. `Halt` and `Panic` are reported untagged.
-+    match diagnosis.exit(expired_live_read) {
-+        MissingBlobExit::LeaseExpired => anyhow::Error::new(ReaderLeaseExpired(message)),
-+        MissingBlobExit::Halt | MissingBlobExit::Panic => anyhow!(message),
-     }
- }
- 
-```
-
-**File**: `src/persist-client/src/read.rs` (modified, +8/-0)
-```diff
-@@ -199,6 +199,14 @@ where
-     pub async fn fetch_batch_part(&mut self, part: LeasedBatchPart<T>) -> FetchedPart<K, V, T, D> {
-         self.listen.fetch_batch_part(part).await
-     }
-+
-+    /// Expires this subscribe's reader out of state but keeps the handle, as a
-+    /// missed heartbeat would. Tests only: GC no longer protects its parts.
-+    #[doc(hidden)]
-+    pub async fn expire_lease_for_tests(&self) {
-+        let handle = &self.listen.handle;
-+        let _ = handle.machine.expire_leased_reader(&handle.reader_id).await;
-+    }
- }
- 
- impl<K, V, T, D> Subscribe<K, V, T, D>
-```
-
-**File**: `src/storage-client/src/storage_collections.rs` (modified, +92/-3)
-```diff
-@@ -1100,8 +1100,6 @@ impl StorageCollectionsImpl {
-         as_of: Timestamp,
-         txns_read: &TxnsRead<Timestamp>,
-     ) -> BoxFuture<'static, Result<SourceDataStream, StorageError>> {
--        use futures::stream::StreamExt;
--
-         let metadata = match self.collection_metadata(id) {
-             Ok(metadata) => metadata.clone(),
-             Err(e) => return async { Err(e.into()) }.boxed(),
-@@ -1111,6 +1109,18 @@ impl StorageCollectionsImpl {
-             txns_read.clone()
+@@ -86,7 +86,7 @@ use mz_auth::user::ExternalUserMetadata;
+ use mz_authenticator::Authenticator;
+ use mz_controller::ReplicaHttpLocator;
+ use mz_dyncfg::ConfigSet;
+-use mz_frontegg_auth::Error as FronteggError;
++use mz_frontegg_auth::{AuthSessionHandle, Error as FronteggError};
+ use mz_http_util::DynamicFilterTarget;
+ use mz_ore::cast::u64_to_usize;
+ use mz_ore::metrics::MetricsRegistry;
+@@ -820,6 +820,7 @@ async fn x_materialize_user_header_auth(mut req: Request, next: Next) -> impl In
+             authenticated: Authenticated,
+             authenticator_kind: mz_auth::AuthenticatorKind::None,
+             groups: None,
++            frontegg_session: None,
          });
-         let persist = Arc::clone(&self.persist);
-+        Self::snapshot_and_stream_inner(persist, metadata, id, as_of, txns_read)
-+    }
-+
-+    /// [Self::snapshot_and_stream] without `self`, so tests can call it.
-+    fn snapshot_and_stream_inner(
-+        persist: Arc<PersistClientCache>,
-+        metadata: CollectionMetadata,
-+        id: GlobalId,
-+        as_of: Timestamp,
-+        txns_read: Option<TxnsRead<Timestamp>>,
-+    ) -> BoxFuture<'static, Result<SourceDataStream, StorageError>> {
-+        use futures::stream::StreamExt;
- 
-         async move {
-             let mut read_handle = Self::read_handle_for_snapshot(persist, &metadata, id).await?;
-@@ -1135,7 +1145,19 @@ impl StorageCollectionsImpl {
-             };
- 
-             // Map our stream, unwrapping Persist internal errors.
--            let stream = stream.map(|((data, _v), t, d)| (data, t, d)).boxed();
-+            //
-+            // The stream fetches parts lazily, after this function returns, so it
-+            // must own `read_handle`. Dropping the handle expires the reader, which
-+            // releases its seqno hold, and GC can then delete parts the stream has
-+            // yet to fetch. That fetch finds the reader gone and halts as a lost
-+            // lease. The closure only references `read_handle` to move it into the
-+            // stream: don't remove it as unused.
-+            let stream = stream
-+                .map(move |((data, _v), t, d)| {
-+                    let _read_handle = &read_handle;
-+                    (data, t, d)
-+                })
-+                .boxed();
-             Ok(stream)
-         }
-         .boxed()
-@@ -3535,6 +3557,73 @@ mod tests {
-         drop(background_task);
      }
+     Ok(next.run(req).await)
+@@ -874,11 +875,14 @@ pub struct AuthedUser {
+     authenticator_kind: mz_auth::AuthenticatorKind,
+     /// Groups from JWT claims for OIDC group-to-role sync.
+     groups: Option<Vec<String>>,
++    /// The refreshing Frontegg session behind an app-password login.
++    frontegg_session: Option<AuthSessionHandle>,
+ }
  
-+    // The snapshot's reader must outlive the call, or GC can delete parts the
-+    // stream has yet to read.
-+    #[mz_ore::test(tokio::test)]
-+    #[cfg_attr(miri, ignore)] // unsupported operation: integer-to-pointer casts and `ptr::from_exposed_addr`
-+    async fn test_snapshot_and_stream_keeps_reader() {
-+        let persist_clients = Arc::new(PersistClientCache::new_no_metrics());
-+        let location = PersistLocation::new_in_mem();
-+        let persist = persist_clients.open(location.clone()).await.unwrap();
-+        let metadata = CollectionMetadata {
-+            persist_location: location,
-+            data_shard: ShardId::new(),
-+            relation_desc: RelationDesc::empty(),
-+            txns_shard: None,
-+        };
-+
-+        let mut write_handle = persist
-+            .open_writer::<SourceData, (), mz_repr::Timestamp, StorageDiff>(
-+                metadata.data_shard,
-+                Arc::new(metadata.relation_desc.clone()),
-+                Arc::new(UnitSchema),
-+                Diagnostics::for_tests(),
-+            )
-+            .await
-+            .unwrap();
-+        let data = ((SourceData(Ok(Row::default())), ()), Timestamp::MIN, 1i64);
-+        let () = write_handle
-+            .compare_and_append(
-+                &[data],
-+                Antichain::from_elem(0.into()),
-+                Antichain::from_elem(1.into()),
-+            )
-+            .await
-+            .unwrap()
-+            .unwrap();
-+
-+        let readers = || async {
-+            let state = persist
-+                .inspect_shard::<mz_repr::Timestamp>(&metadata.data_shard)
-+                .await
-+                .unwrap();
-+            let state = serde_json::to_value(state).unwrap();
-+            state["leased_readers"].as_object().unwrap().len()
-+        };
-+
-+        let stream = StorageCollectionsImpl::snapshot_and_stream_inner(
-+            Arc::clone(&persist_clients),
-+            metadata.clone(),
-+            GlobalId::User(1),
-+            0.into(),
-+            None,
-+        )
-+        .await
-+        .unwrap();
-+        // A dropped handle's reader would be gone by now.
-+        tokio::time::sleep(Duration::from_secs(1)).await;
-+        assert_eq!(readers().await, 1);
-+
-+        assert_eq!(stream.collect::<Vec<_>>().await.len(), 1);
-+        tokio::time::timeout(Duration::from_secs(30), async {
-+            while readers().await > 0 {
-+                tokio::time::sleep(Duration::from_millis(100)).await;
-+            }
-+        })
-+        .await
-+        .expect("reader expires with the stream");
-+    }
-+
-     async fn snapshot_stats(
-         cmds_tx: &mpsc::UnboundedSender<BackgroundCmd>,
-         id: GlobalId,
-```
-
-**File**: `src/txn-wal/Cargo.toml` (modified, +1/-0)
-```diff
-@@ -30,6 +30,7 @@ uuid = { workspace = true, features = ["v4"] }
- [dev-dependencies]
- crossbeam-channel.workspace = true
- rand.workspace = true
-+tempfile.workspace = true
+ pub struct AuthedClient {
+     pub client: SessionClient,
+     pub connection_guard: Option<ConnectionHandle>,
++    pub frontegg_session: Option<AuthSessionHandle>,
+ }
  
- [build-dependencies]
- mz-build-tools = { path = "../build-tools", default-features = false, features = ["protobuf-src"] }
-```
-
-**File**: `src/txn-wal/src/txn_cache.rs` (modified, +101/-1)
-```diff
-@@ -1124,8 +1124,11 @@ pub(crate) enum Unapplied<'a> {
- #[cfg(test)]
- mod tests {
-     use DataListenNext::*;
-+    use mz_dyncfg::{ConfigUpdates, ConfigVal};
-     use mz_ore::assert_err;
--    use mz_persist_client::PersistClient;
-+    use mz_persist_client::cache::PersistClientCache;
-+    use mz_persist_client::read::READER_LEASE_EXPIRED_EXIT_CODE;
-+    use mz_persist_client::{PersistClient, PersistLocation};
-     use mz_persist_types::codec_impls::{ShardIdSchema, VecU8Schema};
+ impl AuthedClient {
+@@ -895,6 +899,7 @@ impl AuthedClient {
+     where
+         F: FnOnce(&mut AdapterSession),
+     {
++        let frontegg_session = user.frontegg_session;
+         let conn_id = adapter_client.new_conn_id()?;
+         let mut session = adapter_client.new_session(
+             AdapterSessionConfig {
+@@ -932,6 +937,7 @@ impl AuthedClient {
+         Ok(AuthedClient {
+             client: adapter_client,
+             connection_guard,
++            frontegg_session,
+         })
+     }
+ }
+@@ -1517,6 +1523,7 @@ pub(crate) async fn ensure_session_unexpired(
+         authenticated: session_data.authenticated,
+         authenticator_kind: session_data.authenticator_kind,
+         groups: None,
++        frontegg_session: None,
+     })
+ }
  
-     use crate::operator::DataSubscribe;
-@@ -1504,4 +1507,101 @@ mod tests {
+@@ -1526,6 +1533,7 @@ async fn auth(
+     challenges: &WwwAuthenticateChallenges,
+     group_claim: Option<&str>,
+ ) -> Result<AuthedUser, AuthError> {
++    let mut frontegg_session = None;
+     let (name, external_metadata_rx, authenticated, groups) = match authenticator {
+         Authenticator::Frontegg(frontegg) => match creds {
+             Some(Credentials::Password { username, password }) => {
+@@ -1535,6 +1543,7 @@ async fn auth(
+                 let name = auth_session.user().into();
+                 let groups = auth_session.groups();
+                 let external_metadata_rx = Some(auth_session.external_metadata_rx());
++                frontegg_session = Some(auth_session);
+                 (name, external_metadata_rx, authenticated, groups)
              }
-         );
+             Some(Credentials::Token { token }) => {
+@@ -1613,6 +1622,7 @@ async fn auth(
+         authenticated,
+         authenticator_kind: authenticator.kind(),
+         groups,
++        frontegg_session,
+     })
+ }
+ 
+```
+
+**File**: `src/environmentd/src/http/sql.rs` (modified, +21/-0)
+```diff
+@@ -34,6 +34,7 @@ use mz_adapter::{
+ };
+ use mz_auth::password::Password;
+ use mz_catalog::memory::objects::{Cluster, ClusterReplica};
++use mz_frontegg_auth::AuthSessionHandle;
+ use mz_interchange::encode::TypedDatum;
+ use mz_interchange::json::{JsonNumberPolicy, ToJson};
+ use mz_ore::cast::CastFrom;
+@@ -415,6 +416,19 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
+                 let _ = send_ws_response(&mut ws, WebSocketResponse::Error(err.into())).await;
+                 return;
+             },
++            // A Frontegg session expires when a refresh fails, for example because the user lost
++            // database access. Without this the socket keeps running SQL with the privileges the
++            // last successful refresh granted.
++            _ = frontegg_session_expired(&mut client.frontegg_session) => {
++                client.client.terminate().await;
++                let _ = ws
++                    .send(Message::Close(Some(CloseFrame {
++                        code: CloseCode::Policy.into(),
++                        reason: "authentication expired".into(),
++                    })))
++                    .await;
++                return;
++            },
+             message = ws.recv() => message,
+         };
+ 
+@@ -480,6 +494,13 @@ async fn run_ws(state: WsState, user: Option<ExistingUser>, peer_addr: IpAddr, m
      }
-+
-+    /// The child's blob directory. Set only in the re-executed child.
-+    const LEASE_CHILD_BLOB_DIR: &str = "MZ_TXN_WAL_TEST_LEASE_CHILD_BLOB_DIR";
-+
-+    /// Re-runs `test_name` in a child, which runs `lose_txns_part`, and returns
-+    /// the child's exit code and output. Only a parent can observe a `halt!`.
-+    fn run_lease_child(test_name: &str, expire_lease: bool) -> (Option<i32>, String) {
-+        if let Some(dir) = std::env::var_os(LEASE_CHILD_BLOB_DIR) {
-+            let rt = tokio::runtime::Runtime::new().expect("runtime");
-+            rt.block_on(lose_txns_part(dir.as_ref(), expire_lease));
-+        }
-+        let blob_dir = tempfile::tempdir().expect("tempdir");
-+        let test_path = format!("txn_cache::tests::{test_name}");
-+        let output = std::process::Command::new(std::env::current_exe().expect("current exe"))
-+            .args(["--exact", &test_path, "--nocapture"])
-+            .env(LEASE_CHILD_BLOB_DIR, blob_dir.path())
-+            .output()
-+            .expect("spawn child");
-+        let log = format!(
-+            "{}{}",
-+            String::from_utf8_lossy(&output.stdout),
-+            String::from_utf8_lossy(&output.stderr)
-+        );
-+        (output.status.code(), log)
+ }
+ 
++async fn frontegg_session_expired(session: &mut Option<AuthSessionHandle>) {
++    match session {
++        Some(session) => session.expired().await,
++        None => std::future::pending().await,
 +    }
++}
 +
-+    /// PER-68: a `TxnsCache` fetches a txns part whose blob is gone, after
-+    /// losing its lease if `expire_lease`. Never returns normally.
-+    async fn lose_txns_part(blob_dir: &std::path::Path, expire_lease: bool) {
-+        let mut clients = PersistClientCache::new_no_metrics();
-+        // Compaction could rewrite the parts we delete into new blobs.
-+        clients.cfg.compaction_enabled = false;
-+        let mut updates = ConfigUpdates::default();
-+        // Inline parts have no blob to delete.
-+        updates.add_dynamic(
-+            "persist_inline_writes_single_max_bytes",
-+            ConfigVal::Usize(0),
-+        );
-+        // A cached blob would still be served after its file is deleted.
-+        updates.add_dynamic("persist_blob_cache_mem_limit_bytes", ConfigVal::Usize(0));
-+        updates.apply(clients.cfg());
-+        let location = PersistLocation {
-+            blob_uri: format!("file://{}", blob_dir.display())
-+                .parse()
-+                .expect("valid uri"),
-+            consensus_uri: "mem://".parse().expect("valid uri"),
-+        };
-+        let client = clients.open(location).await.expect("valid location");
+ async fn run_ws_request(
+     req: Result<SqlRequest, Error>,
+     client: &mut AuthedClient,
+```
+
+**File**: `src/environmentd/tests/auth.rs` (modified, +225/-35)
+```diff
+@@ -43,6 +43,7 @@ use mz_environmentd::{WebSocketAuth, WebSocketResponse};
+ use mz_frontegg_auth::{
+     Authenticator as FronteggAuthentication, AuthenticatorConfig as FronteggConfig, ClaimMetadata,
+     ClaimTokenType, Claims, DEFAULT_REFRESH_DROP_FACTOR, DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
++    REQUIRED_PERMISSION, SUPERUSER_PERMISSION,
+ };
+ use mz_frontegg_mock::{
+     FronteggMockServer, models::ApiToken, models::TenantApiTokenConfig, models::UserConfig,
+@@ -488,7 +489,7 @@ async fn test_auth_expiry() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -531,7 +532,6 @@ async fn test_auth_expiry() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -559,6 +559,29 @@ async fn test_auth_expiry() {
+         .await
+         .unwrap();
+ 
++    let ws_uri = Uri::builder()
++        .scheme("wss")
++        .authority(&*format!(
++            "{}:{}",
++            Ipv4Addr::LOCALHOST,
++            server.http_local_addr().port()
++        ))
++        .path_and_query("/api/experimental/sql")
++        .build()
++        .unwrap();
++    let ws_stream = make_ws_tls(&ws_uri, |b| Ok(b.set_verify(SslVerifyMode::NONE)));
++    let (mut ws, _resp) =
++        tungstenite::client(ClientRequestBuilder::new(ws_uri.clone()), ws_stream).unwrap();
++    let ws_auth = WebSocketAuth::Basic {
++        user: frontegg_user.to_string(),
++        password: Password(frontegg_password.to_string()),
++        options: BTreeMap::new(),
++    };
++    ws.send(Message::Text(
++        serde_json::to_string(&ws_auth).unwrap().into(),
++    ))
++    .unwrap();
 +
-+        let mut txns = TxnsHandle::expect_open(client.clone()).await;
-+        let log = txns.new_log();
-+        let d0 = txns.expect_register(1).await;
-+        txns.expect_commit_at(2, d0, &["a"], &log).await;
-+        let mut cache = TxnsCache::expect_open(2, &txns).await;
-+        // Parts past the cache's frontier, for its subscribe to fetch.
-+        for ts in 3..6 {
-+            txns.expect_commit_at(ts, d0, &["b"], &log).await;
+     assert_eq!(
+         pg_client
+             .query_one("SELECT current_user", &[])
+@@ -591,6 +614,12 @@ async fn test_auth_expiry() {
+             .await
+             .is_err()
+     );
++    let close = loop {
++        if let Message::Close(frame) = ws.read().unwrap() {
++            break frame;
++        }
++    };
++    assert_eq!(close.unwrap().reason, "authentication expired");
+ }
+ 
+ #[allow(clippy::unit_arg)]
+@@ -635,7 +664,7 @@ async fn test_auth_base_require_tls_frontegg() {
+                 password,
+                 tenant_id,
+                 initial_api_tokens,
+-                roles: Vec::new(),
++                roles: vec!["MaterializePlatform".to_string()],
+                 auth_provider: None,
+                 verified: None,
+                 metadata: None,
+@@ -649,7 +678,7 @@ async fn test_auth_base_require_tls_frontegg() {
+                 password: system_password,
+                 tenant_id,
+                 initial_api_tokens: system_initial_api_tokens,
+-                roles: Vec::new(),
++                roles: vec!["MaterializePlatform".to_string()],
+                 auth_provider: None,
+                 verified: None,
+                 metadata: None,
+@@ -666,7 +695,7 @@ async fn test_auth_base_require_tls_frontegg() {
+             },
+             TenantApiTokenConfig {
+                 tenant_id,
+-                roles: vec![],
++                roles: vec!["MaterializePlatform".to_string()],
+                 metadata: Some(ClaimMetadata {
+                     user: Some("svc".into()),
+                 }),
+@@ -684,7 +713,7 @@ async fn test_auth_base_require_tls_frontegg() {
+             },
+             TenantApiTokenConfig {
+                 tenant_id,
+-                roles: vec![],
++                roles: vec!["MaterializePlatform".to_string()],
+                 metadata: Some(ClaimMetadata {
+                     user: Some("mz_system".into()),
+                 }),
+@@ -711,7 +740,7 @@ async fn test_auth_base_require_tls_frontegg() {
+         user_id: None,
+         tenant_id,
+         roles: Vec::new(),
+-        permissions: Vec::new(),
++        permissions: vec![REQUIRED_PERMISSION.to_string()],
+         token_type: ClaimTokenType::UserToken,
+         metadata: None,
+         unknown_claims: Default::default(),
+@@ -818,7 +847,6 @@ async fn test_auth_base_require_tls_frontegg() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now,
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -2713,7 +2741,7 @@ async fn test_auth_admin_non_superuser() {
+     let admin_frontegg_user = "admin@_.com";
+     let created_at = Utc::now();
+ 
+-    let admin_role = "mzadmin";
++    let admin_role = "MaterializePlatformAdmin";
+ 
+```
+
+**File**: `src/environmentd/tests/server.rs` (modified, +11/-5)
+```diff
+@@ -2262,8 +2262,16 @@ async fn test_max_connections_limits() {
+     let metrics_registry = MetricsRegistry::new();
+ 
+     let tenant_id = Uuid::new_v4();
+-    let regular_user = UserConfig::generate(tenant_id.clone(), "user@_.com", Vec::new());
+-    let admin_user = UserConfig::generate(tenant_id.clone(), "admin@_.com", vec!["mzadmin".into()]);
++    let regular_user = UserConfig::generate(
++        tenant_id.clone(),
++        "user@_.com",
++        vec!["MaterializePlatform".into()],
++    );
++    let admin_user = UserConfig::generate(
++        tenant_id.clone(),
++        "admin@_.com",
++        vec!["MaterializePlatformAdmin".into()],
++    );
+     let users = BTreeMap::from([
+         (regular_user.email.clone(), regular_user.clone()),
+         (admin_user.email.clone(), admin_user.clone()),
+@@ -2296,7 +2304,6 @@ async fn test_max_connections_limits() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+@@ -5576,7 +5583,7 @@ async fn test_cert_reloading() {
+         description: None,
+         created_at: Utc::now(),
+     }];
+-    let roles = Vec::new();
++    let roles = vec!["MaterializePlatform".to_string()];
+     let users = BTreeMap::from([(
+         email.clone(),
+         UserConfig {
+@@ -5621,7 +5628,6 @@ async fn test_cert_reloading() {
+             decoding_key: DecodingKey::from_rsa_pem(&ca.pkey.public_key_to_pem().unwrap()).unwrap(),
+             tenant_id: Some(tenant_id),
+             now: SYSTEM_TIME.clone(),
+-            admin_role: "mzadmin".to_string(),
+             refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+             refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+         },
+```
+
+**File**: `src/frontegg-auth/src/auth.rs` (modified, +26/-15)
+```diff
+@@ -42,6 +42,13 @@ pub const DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE: NonZeroUsize =
+ /// assumption that a new instance of this session will be started soon.
+ pub const DEFAULT_REFRESH_DROP_FACTOR: f64 = 0.05;
+ 
++/// The Frontegg permission a token must carry to connect to Materialize. Roles without it, like
++/// billing-only roles, are rejected.
++pub const REQUIRED_PERMISSION: &str = "materialize.database.access";
++
++/// The Frontegg permission that makes a user a Materialize superuser.
++pub const SUPERUSER_PERMISSION: &str = "materialize.database.superuser";
++
+ /// The maximum length of a user name.
+ pub const MAX_USER_NAME_LENGTH: usize = 255;
+ 
+@@ -58,8 +65,6 @@ pub struct AuthenticatorConfig {
+     pub tenant_id: Option<Uuid>,
+     /// Function to provide system time to validate exp (expires at) field of JWTs.
+     pub now: NowFn,
+-    /// Name of admin role.
+-    pub admin_role: String,
+     /// How many [`AppPassword`]s we'll track the last dropped time for.
+     ///
+     /// TODO(parkmycar): Wire this up to LaunchDarkly.
+@@ -114,7 +119,6 @@ impl Authenticator {
+                 validation,
+                 decoding_key: config.decoding_key,
+                 tenant_id: config.tenant_id,
+-                admin_role: config.admin_role,
+                 now: config.now,
+                 active_sessions,
+                 dropped_sessions,
+@@ -129,15 +133,11 @@ impl Authenticator {
+         args: FronteggCliArgs,
+         registry: &MetricsRegistry,
+     ) -> Result<Option<Self>, Error> {
+-        let config = match (
+-            args.frontegg_tenant,
+-            args.frontegg_api_token_url,
+-            args.frontegg_admin_role,
+-        ) {
+-            (None, None, None) => {
++        let config = match (args.frontegg_tenant, args.frontegg_api_token_url) {
++            (None, None) => {
+                 return Ok(None);
+             }
+-            (Some(tenant_id), Some(admin_api_token_url), Some(admin_role)) => {
++            (Some(tenant_id), Some(admin_api_token_url)) => {
+                 let decoding_key = match (args.frontegg_jwk, args.frontegg_jwk_file) {
+                     (None, Some(path)) => {
+                         let jwk = std::fs::read(&path)
+@@ -157,7 +157,6 @@ impl Authenticator {
+                     decoding_key,
+                     tenant_id: Some(tenant_id),
+                     now: mz_ore::now::SYSTEM_TIME.clone(),
+-                    admin_role,
+                     refresh_drop_lru_size: DEFAULT_REFRESH_DROP_LRU_CACHE_SIZE,
+                     refresh_drop_factor: DEFAULT_REFRESH_DROP_FACTOR,
+                 }
+@@ -319,6 +318,8 @@ impl Authenticator {
+     ///
+     ///   * The tenant ID in the token matches the `Authentication`'s tenant ID.
+     ///
++    ///   * The token carries [`REQUIRED_PERMISSION`].
++    ///
+     /// If `expected_user` is provided, the token's user name is additionally
+     /// validated to match `expected_user`.
+     pub fn validate_access_token(
+@@ -415,7 +416,6 @@ struct AuthenticatorInner {
+     #[derivative(Debug = "ignore")]
+     decoding_key: DecodingKey,
+     tenant_id: Option<Uuid>,
+-    admin_role: String,
+     now: NowFn,
+     /// Session tracking.
+     active_sessions: Mutex<BTreeMap<AppPassword, AuthSession>>,
+@@ -616,6 +616,15 @@ impl AuthenticatorInner {
+             }
+         }
+ 
++        if !msg
++            .claims
++            .permissions
++            .iter()
++            .any(|p| p == REQUIRED_PERMISSION)
++        {
++            return Err(Error::MissingPermission);
 +        }
 +
-+        if expire_lease {
-+            cache.txns_subscribe.expire_lease_for_tests().await;
-+        }
-+        for entry in std::fs::read_dir(blob_dir).expect("read blob dir") {
-+            let path = entry.expect("dir entry").path();
-+            let name = path.file_name().expect("file name").to_string_lossy();
-+            // Batch part keys end in a `p<uuid>` part id, rollups in `r<uuid>`.
-+            let last = name
-+                .rsplit(|c: char| !c.is_ascii_alphanumeric() && c != '-')
-+                .next()
-+                .expect("non-empty");
-+            if last.starts_with('p') {
-+                std::fs::remove_file(&path).expect("delete part");
-+            }
-+        }
-+
-+        let _ = cache.update_gt(&5).await;
-+        panic!("fetched every txns part despite deleting their blobs");
-+    }
-+
-+    #[mz_ore::test]
-+    #[cfg_attr(miri, ignore)] // spawns a process
-+    fn txns_cache_lost_lease_halts() {
-+        let (code, log) = run_lease_child("txns_cache_lost_lease_halts", true);
-+        assert_eq!(code, Some(READER_LEASE_EXPIRED_EXIT_CODE), "{log}");
-+        assert!(log.contains("could not fetch batch part"), "{log}");
-+        assert!(log.contains("expired out of state"), "{log}");
-+    }
-+
-+    #[mz_ore::test]
-+    #[cfg_attr(miri, ignore)] // spawns a process
-+    fn txns_cache_missing_blob_with_live_lease_panics() {
-+        let (code, log) = run_lease_child("txns_cache_missing_blob_with_live_lease_panics", false);
-+        // libtest exits 101 when a test panics.
-+    
+         let user = msg.claims.user()?;
+ 
+         if let Some(expected_user) = expected_user {
+@@ -632,9 +641,11 @@ impl AuthenticatorInner {
+             user: user.to_string(),
+             user_id: msg.claims.user_id()?,
+             tenant_id: msg.claims.tenant_id,
+-            // The user is an administrator if they have the admin role that the
+-            // `Authenticator` has been configured with.
+-            is_admin: msg.claims.roles.contains(&self.admin_role),
++            is_admin: msg
++                .claims
++                .permissions
++                .iter()
++                .any(|p| p == SUPERUSER_PERMISSION),
+             groups,
+             _private: (),
+         })
+```
+
+**File**: `src/frontegg-auth/src/error.rs` (modified, +7/-2)
+```diff
+@@ -40,6 +40,8 @@ pub enum Error {
+     InvalidTenantApiTokenUser,
+     #[error("tenant access token does not declare a user")]
+     MissingTenantApiTokenUser,
++    #[error("access token lacks the permission required to connect")]
++    MissingPermission,
+     #[error("request timeout")]
+     Timeout(Arc<tokio::time::error::Elapsed>),
+     #[error("internal error")]
+@@ -48,7 +50,8 @@ pub enum Error {
+ 
+ impl Error {
+     /// Whether authentication failed because the client's credentials were rejected: Frontegg
+-    /// refused them, or they are malformed or belong to a different user or tenant.
++    /// refused them, they are malformed or belong to a different user or tenant, or the user
++    /// lacks the required permission.
+     ///
+     /// Every other failure is on the server side. That includes Frontegg throttling (`408`,
+     /// `429`) past the client's retries, and a token Frontegg issued for valid credentials that
+@@ -64,7 +67,8 @@ impl Error {
+             | Error::WrongUser
+             | Error::UserNameTooLong
+             | Error::InvalidTenantApiTokenUser
+-            | Error::MissingTenantApiTokenUser => true,
++            | Error::MissingTenantApiTokenUser
++            | Error::MissingPermission => true,
+             Error::InvalidTokenFormat(_)
+             | Error::MissingClaims
+             | Error::TokenExpired
+@@ -160,6 +164,7 @@ mod tests {
+         // Checks on what the client sent do not.
+         assert!(Error::WrongUser.is_credential_rejection());
+         assert!(Error::UserNameTooLong.is_credential_rejection());
++        assert!(Error::MissingPermission.is_credential_rejection());
+         // The user a tenant API token declares is set when the client creates it.
+         assert!(Error::MissingTenantApiTokenUser.is_credential_rejection());
+     }
 ```
 
 ---
 
-### Incident Patch 2: `3be8c8f6` (2026-11-30)
-**Commit Message**: ci: Nightly fixes (2026-11-30) (#41260)
+### Incident Patch 2: `ff2288fa` (2026-12-01)
+**Commit Message**: openssh-static: build AWS-LC from the FIPS 4.x release line (#41280)
 
-See individual commits. dbt-materialize was caused by me bumping the
-version without running the dbt nightly, addressing in
-https://github.com/MaterializeInc/materialize/pull/41259
+### Motivation
 
-Test run: https://buildkite.com/materialize/nightly/builds/18894
+The static `ssh` client in `openssh-static` already uses AWS-LC instead
+of OpenSSL, but it tracks mainline AWS-LC releases (currently
+`v5.15.0`). AWS-LC FIPS 4.0.0 is now certified (CMVP #5596), and that
+certificate is the first one with Ed25519 inside the module boundary.
+Materialize's SSH tunnel keys are Ed25519. Building from the FIPS 4.x
+release line keeps the image on the same code as a future FIPS build, so
+turning FIPS mode on later is one cmake flag.
 
----------
+Part of [SEC-236](https://linear.app/materializeinc/issue/SEC-236).
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+### Description
 
-**File**: `misc/dbt-materialize/CHANGELOG.md` (modified, +4/-0)
+- Build AWS-LC `v4.2.0`, a tag on the `fips-2025-09-12-lts` branch,
+instead of mainline `v5.15.0`.
+- Renovate tracks AWS-LC only on `v4.x` tags, since mainline releases
+are not FIPS-branch code. Moving to the 5.x FIPS line once it is
+certified means changing that pattern.
+- FIPS mode stays off. `-DFIPS=1` adds power-on self-tests that cost
+about 10 ms on every `ssh` start, against 0.5 ms without them, and every
+SSH tunnel connection starts `ssh`. The Dockerfile records this.
+- The image build checks that `ssh -V` reports the AWS-LC version it was
+built with.
+
+**File**: `misc/images/openssh-static/Dockerfile` (modified, +12/-7)
 ```diff
-@@ -2,6 +2,10 @@
+@@ -15,9 +15,11 @@
+ # OpenSSH natively supports AWS-LC as a crypto backend (no patches needed).
+ # See: https://github.com/openssh/openssh-portable/blob/master/INSTALL
+ #
+-# FIPS support is built separately; see the SEC-236 FIPS draft (it requires a
+-# FIPS-branch AWS-LC tag and OpenSSH >= 10.0, and is gated on AWS-LC-FIPS 3.x
+-# completing NIST CMVP validation).
++# AWS-LC comes from its FIPS 4.x release line, the line covered by CMVP
++# certificate #5596 (AWS-LC FIPS 4.0.0), but is built without FIPS mode.
++# `-DFIPS=1` adds power-on self-tests that cost about 10ms on every `ssh` start,
++# measured locally against 0.5ms without them, and every SSH tunnel connection
++# starts `ssh`.
+ #
+ # Usage:
+ #   bin/mzimage acquire openssh-static
+@@ -28,8 +30,11 @@
+ # debian-base fetches apt sources over HTTPS.
+ MZFROM debian-base AS builder
  
- ## Unreleased
+-# renovate: datasource=github-tags depName=aws/aws-lc extractVersion=^(?<version>v\d+\.\d+\.\d+)$
+-ARG AWS_LC_VERSION=v5.15.0
++# The v4.x tags are cut from the `fips-2025-09-12-lts` branch. Mainline AWS-LC
++# releases are tagged v5.x and are not FIPS-branch code, so Renovate is held to
++# v4.x. Move to the next FIPS line once NIST certifies it.
++# renovate: datasource=github-tags depName=aws/aws-lc extractVersion=^(?<version>v4\.\d+\.\d+)$
++ARG AWS_LC_VERSION=v4.2.0
+ # OpenSSH >= 10.0 is required: it natively stubs BN_set_flags() for AWS-LC,
+ # avoiding any need to hand-define the removed BN_FLG_CONSTTIME flag.
+ # renovate: datasource=github-tags depName=openssh/openssh-portable versioning=regex:^V_(?<major>\d+)_(?<minor>\d+)_P(?<patch>\d+)$
+@@ -81,9 +86,9 @@ RUN git clone --depth 1 --branch ${OPENSSH_VERSION} https://github.com/openssh/o
+     && make -j"$(nproc)" ssh \
+     && strip ssh
  
-+* Fix `deploy_init` for a cluster whose query policy name contains a double
-+  quote when dbt-adapters 1.24.6 or later is installed. The quote was escaped
-+  twice, so creating the deployment cluster failed with `unknown query policy`.
+-# Verify the binary is not dynamically linked and is functional.
++# Verify the binary is static and reports the AWS-LC version it was built with.
+ RUN ! ldd ssh 2>/dev/null \
+-    && ./ssh -V
++    && ./ssh -V 2>&1 | tee /dev/stderr | grep -qF "AWS-LC ${AWS_LC_VERSION#v}"
+ 
+ # Output stage: just the binary.
+ FROM scratch
+```
+
+**File**: `misc/images/openssh-static/mzbuild.yml` (modified, +1/-1)
+```diff
+@@ -8,4 +8,4 @@
+ # by the Apache License, Version 2.0.
+ 
+ name: openssh-static
+-description: Statically-linked OpenSSH ssh client built against AWS-LC (FIPS optional).
++description: Statically-linked OpenSSH ssh client built against AWS-LC from its FIPS release line.
+```
+
+---
+
+### Incident Patch 3: `6fa0c0b0` (2026-12-01)
+**Commit Message**: transform: Preserve nullability when folding outer CASE arms (#41013)
+
+Preserve the nullability of a CASE expression when folding an outer arm
+into a literal lookup. A downstream `IS NULL` filter could otherwise
+discard rows that match a NULL-producing arm.
+
+The sqllogictest additions check the inferred result type and the rows
+returned for both a new key and a duplicate key whose earlier arm takes
+precedence.
+
+Closes: [CPU-147](https://linear.app/materializeinc/issue/CPU-147)
+
+**File**: `src/transform/src/case_literal.rs` (modified, +9/-2)
+```diff
+@@ -148,7 +148,7 @@ impl CaseLiteralTransform {
+         column_types: &[ReprColumnType],
+     ) -> Result<(), TransformError> {
+         expr.try_visit_mut_post(&mut |node: &mut MirScalarExpr| {
+-            try_fold_into_case_literal(node);
++            try_fold_into_case_literal(node, column_types);
+             try_create_case_literal(node, column_types);
+             Ok(())
+         })
+@@ -162,7 +162,7 @@ impl CaseLiteralTransform {
+ /// Because we traverse bottom-up, the current If is an *earlier* arm than anything
+ /// already in the CaseLiteral. For duplicates, the outer/earlier arm wins per SQL
+ /// CASE semantics, so we overwrite the existing entry.
+-fn try_fold_into_case_literal(expr: &mut MirScalarExpr) {
++fn try_fold_into_case_literal(expr: &mut MirScalarExpr, column_types: &[ReprColumnType]) {
+     let MirScalarExpr::If { cond, then, els } = expr else {
+         return;
+     };
+@@ -182,6 +182,13 @@ fn try_fold_into_case_literal(expr: &mut MirScalarExpr) {
+         return;
+     }
+ 
++    // Widen `return_type` to the type of the replaced If, else a nullable `then` would leave the
++    // CaseLiteral typed as non-nullable.
++    let return_type = ReprColumnType::from(&cl.return_type)
++        .union(&then.typ(column_types))
++        .expect("incompatible branch types");
++    cl.return_type = SqlColumnType::from_repr(&return_type);
 +
- ## 1.9.14 - 2026-11-17
- 
- * Fix installing with pip 26.3 or later, which failed with `Distributions
+     if let Some(existing_idx) = cl.get(literal_row) {
+         // Duplicate literal: overwrite with the earlier arm's result (this If).
+         exprs[existing_idx] = then.take();
 ```
 
-**File**: `misc/dbt-materialize/dbt/adapters/materialize/impl.py` (modified, +5/-0)
+**File**: `test/sqllogictest/transform/case_literal.slt` (modified, +31/-0)
 ```diff
-@@ -135,6 +135,11 @@ class MaterializeAdapter(PostgresAdapter, SQLAdapter):
-     def is_cancelable(cls) -> bool:
-         return True
+@@ -241,6 +241,37 @@ FROM t WHERE y = 'null'
+ ----
+ 0
  
-+    @classmethod
-+    def quote(cls, identifier: str) -> str:
-+        # Workaround for dbt-adapters < 1.24.6, which doesn't double embedded quotes.
-+        return '"{}"'.format(str(identifier).replace('"', '""'))
++# Folding a nullable arm into the lookup must make its result nullable.
++query T multiline
++EXPLAIN OPTIMIZED PLAN WITH(humanized expressions, types) AS VERBOSE TEXT FOR
++SELECT CASE x WHEN 1 THEN NULL WHEN 2 THEN 2 WHEN 3 THEN 3 ELSE 0 END AS r FROM t
++----
++Explained Query:
++  Project (#3) // { types: "(r_int32?)" }
++    Map (case_lookup #0{x} when 1 then null when 2 then 2 when 3 then 3 else 0 end) // { types: "(r_int32?, r_string?, r_int32?, r_int32?)" }
++      ReadStorage materialize.public.t // { types: "(r_int32?, r_string?, r_int32?)" }
 +
-     def _link_cached_relations(self, manifest):
-         # NOTE(benesch): this *should* reimplement the parent class's method
-         # for Materialize, but presently none of our tests care if we just
-```
-
-**File**: `misc/dbt-materialize/dbt/include/materialize/macros/ci/create_cluster.sql` (modified, +1/-1)
-```diff
-@@ -73,7 +73,7 @@ This macro creates a cluster with the specified properties.
-             CREATE CLUSTER {{ adapter.quote(deploy_cluster) }} (
-                 SIZE = {{ dbt.string_literal(size) }}
-                 {% if query_policy is not none %}
--                    , QUERY POLICY = {{ adapter.quote(query_policy | replace('"', '""')) }}
-+                    , QUERY POLICY = {{ adapter.quote(query_policy) }}
-                 {% endif %}
-                 {% if replication_factor is not none and ( schedule_type == 'manual' or schedule_type is none ) %}
-                     , REPLICATION FACTOR = {{ replication_factor }}
-```
-
-**File**: `misc/dbt-materialize/dbt/include/materialize/macros/ci/create_unmanaged_cluster.sql` (modified, +1/-1)
-```diff
-@@ -97,7 +97,7 @@ cloned and produce a compiler error.
-                     {{ replica_clauses | join(",\n                    ") }}
-                 )
-                 {% if query_policy is not none %}
--                    , QUERY POLICY = {{ adapter.quote(query_policy | replace('"', '""')) }}
-+                    , QUERY POLICY = {{ adapter.quote(query_policy) }}
-                 {% endif %}
-             {% endset %}
-             {{ run_query(create_cluster_ddl) }}
-```
-
-**File**: `src/environmentd/tests/server.rs` (modified, +1/-1)
-```diff
-@@ -4219,7 +4219,7 @@ fn webhook_concurrency_limit() {
-         .execute(
-             "CREATE SOURCE webhook_text IN CLUSTER webhook_cluster FROM WEBHOOK \
-              BODY FORMAT TEXT \
--             CHECK ( WITH(BODY) body IS NOT NULL AND mz_unsafe.mz_sleep(5) IS NULL )",
-+             CHECK ( WITH(BODY) mz_unsafe.mz_sleep(length(body) * 5) IS NULL )",
-             &[],
-         )
-         .expect("failed to create source");
++Source materialize.public.t
++
++Target cluster: quickstart
++
++EOF
++
++query I
++SELECT x FROM (
++  SELECT x, CASE x WHEN 1 THEN NULL WHEN 2 THEN 2 WHEN 3 THEN 3 ELSE 0 END AS r FROM t
++) sub WHERE r IS NULL
++----
++1
++
++# An earlier arm with the same key takes precedence.
++query I
++SELECT x FROM (
++  SELECT x, CASE WHEN x = 1 THEN NULL WHEN x = 2 THEN 2 WHEN x = 1 THEN 1 ELSE 0 END AS r FROM t
++) sub WHERE r IS NULL
++----
++1
++
+ # Verify JSON serialization of a CaseLiteral plan succeeds.
+ # The global ID churns across runs, so replace it with a placeholder.
+ replace ("User": )\d+  ${1}<ID>
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #41275** (2026-12-01): Treat MZ_EAT_MY_DATA=0 as off in environmentd and clusterd images (@def-)
-- **PR #41260** (2026-11-30): ci: Nightly fixes (2026-11-30) (@def-)
-- **PR #41258** (closed): test/antithesis: Lengthen the fault windows (@def-)
-- **PR #41257** (2026-11-30): chore(deps): update nginx/nginx-unprivileged:alpine docker digest to 2f67b75 (@renovate[bot])
-- **PR #41252** (2026-11-30): chore(deps): update dependency @codemirror/view to v6.44.2 (@renovate[bot])
-- **PR #41251** (2026-11-30): chore(deps): update dependency tar to v7.5.24 (@renovate[bot])
+- **PR #41294** (2026-12-01): orchestrator: preserve UTF-8 tracing headers on replicas (@def-)
+- **PR #41288** (2026-12-01): sql: Check for unsafe functions when describing statements (@def-)
+- **PR #41286** (2026-12-01): test/terraform: unpin EKS cluster_version (@alex-hunt-materialize)
+- **PR #41285** (closed): ci: Try 4 vCPUs for four more test steps (on top of #41265) (@def-)
+- **PR #41284** (2026-12-01): adapter: speed up repeated catalog consistency checks (@def-)
+- **PR #41281** (2026-12-01): ci: Nightly fixes (2026-12-01) (@def-)
 
 ---
 
@@ -1678,31 +1875,45 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. persist: halt, not panic, when a raw read finds its lease lost
+## X. CLO-477: frontegg-auth: reject tokens lacking a required permission
 
 **RULE**:
-When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/balancerd/src/bin/balancerd.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in MaterializeInc/materialize. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `32c833c9`: persist: halt, not panic, when a raw read finds its lease lost. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `382220fb`: CLO-477: frontegg-auth: reject tokens lacking a required permission. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/balancerd/src/bin/balancerd.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "tempfile",
+    #[clap(
+        long,
+        requires = "frontegg_api_token_url"
+    /// Ignored. Superuser status comes from `mz_frontegg_auth::SUPERUSER_PERMISSION`.
+    // TODO: remove once cloud stops passing it. Until then, removing it fails startup.
+        long = "frontegg-admin-role",
+        requires = "frontegg_resolver_template",
+        hide = true
+    _frontegg_admin_role: Option<String>,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    #[clap(long,
+        requires_all = &["frontegg_api_token_url", "frontegg_admin_role"],
+    /// The name of the admin role in Frontegg.
+        long,
+        requires = "frontegg_resolver_template"
+    frontegg_admin_role: Option<String>,
+                    admin_role: args.frontegg_admin_role.expect("clap enforced"),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `32c833c9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `382220fb` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

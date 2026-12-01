@@ -15142,3 +15142,5 @@ Every entry in this ledger must capture:
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `0f8cf890` | Multi-dimensional audit evidence | 2026-12-01T20:09:53.904Z |
 | `learn-huggingface-hexgrad-kokoro-82m` | `https://huggingface.co/hexgrad/Kokoro-82M` | `hf-hexgrad` | Multi-dimensional audit evidence | 2026-12-01T20:20:20.446Z |
 | `learn-huggingface-meta-llama-meta-llama-3-8b` | `https://huggingface.co/meta-llama/Meta-Llama-3-8B` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T20:33:41.167Z |
+| `learn-huggingface-openai-whisper-large-v3` | `https://huggingface.co/openai/whisper-large-v3` | `hf-openai-` | Multi-dimensional audit evidence | 2026-12-01T20:44:12.357Z |
+| `learn-github-materializeinc-materialize` | `https://github.com/MaterializeInc/materialize` | `382220fb` | Multi-dimensional audit evidence | 2026-12-01T20:44:27.767Z |

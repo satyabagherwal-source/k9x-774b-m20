@@ -845,8 +845,8 @@
     "sourceUrl": "https://huggingface.co/openai/whisper-large-v3",
     "sourceVersion": "hf-openai-whisper-large-v3",
     "license": "Open-Source",
-    "contentHash": "113048754ca477aaac2bba17fa0d5cc3ea880eb32596368caefe6ecf063ac7db",
-    "lastHarvestedAt": "2026-11-30T11:30:47.744Z",
+    "contentHash": "3b28278928f85c48880b02a8df0bae468c3b2fada03672291024ef35cf1f322c",
+    "lastHarvestedAt": "2026-12-01T20:44:12.357Z",
     "learningId": "learn-huggingface-openai-whisper-large-v3"
   },
   "hf-black-forest-labs-flux.1-schnell": {
@@ -3923,10 +3923,10 @@
     "repository": "MaterializeInc/materialize",
     "platform": "github",
     "sourceUrl": "https://github.com/MaterializeInc/materialize",
-    "sourceVersion": "65d0a67a",
+    "sourceVersion": "382220fb",
     "license": "NOASSERTION",
-    "contentHash": "4bbe7038eeee6210ef6ff54d2497ece73a8a36c180dcc338301f446333af9826",
-    "lastHarvestedAt": "2026-12-01T06:56:26.558Z",
+    "contentHash": "86d79b146a1ddcfb9e5e4754fd4d3bc79b595b510f0598dc45f264cf9663cc75",
+    "lastHarvestedAt": "2026-12-01T20:44:27.767Z",
     "learningId": "learn-github-materializeinc-materialize"
   },
   "react-bootstrap-react-bootstrap": {

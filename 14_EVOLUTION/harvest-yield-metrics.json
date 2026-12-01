@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T20:33:41.174Z",
-  "total_cycles_completed": 14318,
-  "total_learnings_persisted": 14318,
-  "total_rules_promoted": 12608,
+  "last_updated": "2026-12-01T20:44:27.774Z",
+  "total_cycles_completed": 14320,
+  "total_learnings_persisted": 14320,
+  "total_rules_promoted": 12609,
   "history": [
-    {
-      "timestamp": "2026-12-01T05:28:34.982Z",
-      "repository": "codewhale-hq/Codewhale",
-      "learningId": "learn-github-codewhale-hq-codewhale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T05:28:37.395Z",
-      "repository": "modelcontextprotocol/kotlin-sdk",
-      "learningId": "learn-github-modelcontextprotocol-kotlin-sdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T05:36:59.530Z",
       "repository": "ajeetdsouza/zoxide",
@@ -1403,6 +1389,20 @@
       "repository": "meta-llama/Meta-Llama-3-8B",
       "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T20:44:12.364Z",
+      "repository": "openai/whisper-large-v3",
+      "learningId": "learn-huggingface-openai-whisper-large-v3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T20:44:27.774Z",
+      "repository": "MaterializeInc/materialize",
+      "learningId": "learn-github-materializeinc-materialize",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

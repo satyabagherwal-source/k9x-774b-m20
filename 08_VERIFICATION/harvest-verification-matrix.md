@@ -15109,3 +15109,5 @@
 | `CYCLE-20261201-S8H6` | `2026-12-01T20:09:53.898Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11637` | Yes (`3539e7de...`) |
 | `CYCLE-20261201-5NX4` | `2026-12-01T20:20:20.440Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`5147776c...`) |
 | `CYCLE-20261201-MTRE` | `2026-12-01T20:33:41.162Z` | `meta-llama/Meta-Llama-3-8B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-learnings.md` | Yes (`57ea90e4...`) |
+| `CYCLE-20261201-0CSG` | `2026-12-01T20:44:12.352Z` | `openai/whisper-large-v3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-whisper-large-v3-learnings.md` | Yes (`3b282789...`) |
+| `CYCLE-20261201-0OOI` | `2026-12-01T20:44:27.762Z` | `MaterializeInc/materialize` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11638` | Yes (`86d79b14...`) |
