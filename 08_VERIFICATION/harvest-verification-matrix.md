@@ -14920,3 +14920,6 @@
 | `CYCLE-20261201-405P` | `2026-12-01T07:43:13.357Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md` | Yes (`9e05f4f9...`) |
 | `CYCLE-20261201-ABK4` | `2026-12-01T08:16:07.684Z` | `ratatui/ratatui` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11531` | Yes (`80c343b9...`) |
 | `CYCLE-20261201-ARCI` | `2026-12-01T08:16:28.146Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11532` | Yes (`caee0472...`) |
+| `CYCLE-20261201-SKMP` | `2026-12-01T08:30:19.249Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11533` | Yes (`b62c63d0...`) |
+| `CYCLE-20261201-U5AD` | `2026-12-01T08:31:32.677Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11534, Rule 11535, Rule 11536` | Yes (`0b2a8231...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T08:32:07.398Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-8F2FE99E` [Domain I] | Yes (`37671fd1...`) |

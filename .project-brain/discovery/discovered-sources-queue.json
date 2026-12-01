@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T08:16:36.562Z",
+  "updated_at": "2026-12-01T08:31:37.316Z",
   "stats": {
-    "total_discovered": 12204,
+    "total_discovered": 12205,
     "approved_pending_harvest": 11580,
     "harvested_count": 0,
-    "rejected_count": 624,
+    "rejected_count": 625,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11610,
+      "COMMUNITY_AND_EXPERT": 11611,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -264149,6 +264149,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/meshery-meshery-learnings.md",
         "fileName": "meshery-meshery-learnings.md"
+      }
+    },
+    "SRC-CA907B54D501": {
+      "id": "SRC-CA907B54D501",
+      "url": "http://127.0.0.1:8787/",
+      "title": "http://127.0.0.1:8787/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T08:31:37.316Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
+        "fileName": "1jehuang-jcode-learnings.md"
       }
     }
   }

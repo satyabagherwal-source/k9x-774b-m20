@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T08:16:31.946Z",
-    "lastVerified": "2026-12-01T08:16:31.946Z",
+    "lastChecked": "2026-12-01T08:31:36.689Z",
+    "lastVerified": "2026-12-01T08:31:36.689Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -113,8 +113,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T07:43:22.567Z",
-    "lastVerified": "2026-12-01T07:43:22.567Z",
+    "lastChecked": "2026-12-01T08:30:25.478Z",
+    "lastVerified": "2026-12-01T08:30:25.478Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1492,9 +1492,9 @@
   "nexus-xyz-nexus-zkvm": {
     "name": "nexus-zkvm",
     "officialUrl": "https://github.com/nexus-xyz/nexus-zkvm",
-    "lastChecked": "2026-12-01T04:01:25.920Z",
+    "lastChecked": "2026-12-01T08:30:20.605Z",
     "revisionIdentifier": "f2ad1265",
-    "lastVerified": "2026-12-01T04:01:25.920Z"
+    "lastVerified": "2026-12-01T08:30:20.605Z"
   },
   "memvid-memvid": {
     "name": "memvid",
@@ -2293,14 +2293,14 @@
     "officialUrl": "https://github.com/1jehuang/jcode",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T06:00:05.552Z",
-    "lastVerified": "2026-11-30T06:00:05.552Z",
+    "lastChecked": "2026-12-01T08:30:15.518Z",
+    "lastVerified": "2026-12-01T08:30:15.518Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-1jehuang-jcode",
-    "contentHash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
+    "contentHash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
     "promotedRulesCount": 1,
-    "recentFixesCount": 18,
+    "recentFixesCount": 15,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4345,9 +4345,9 @@
   "amrdeveloper-gql": {
     "name": "GQL",
     "officialUrl": "https://github.com/AmrDeveloper/GQL",
-    "lastChecked": "2026-11-30T13:15:38.037Z",
+    "lastChecked": "2026-12-01T08:30:23.220Z",
     "revisionIdentifier": "3a76cfee",
-    "lastVerified": "2026-11-30T13:15:38.037Z"
+    "lastVerified": "2026-12-01T08:30:23.220Z"
   },
   "webrtc-rs-webrtc": {
     "name": "webrtc-rs/webrtc",
@@ -4777,11 +4777,21 @@
     "lastVerified": "2026-11-30T14:40:34.162Z"
   },
   "bridgecrewio-checkov": {
-    "name": "checkov",
+    "name": "bridgecrewio/checkov",
     "officialUrl": "https://github.com/bridgecrewio/checkov",
-    "lastChecked": "2026-11-30T14:40:36.657Z",
-    "revisionIdentifier": "a8ee1c49",
-    "lastVerified": "2026-11-30T14:40:36.657Z"
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-01T08:30:23.136Z",
+    "lastVerified": "2026-12-01T08:30:23.136Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-bridgecrewio-checkov",
+    "contentHash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "etcd-io-etcd": {
     "name": "etcd",
@@ -8927,5 +8937,19 @@
     "lastChecked": "2026-12-01T08:15:55.274Z",
     "revisionIdentifier": "25bb2b91",
     "lastVerified": "2026-12-01T08:15:55.274Z"
+  },
+  "melbahja-seo": {
+    "name": "seo",
+    "officialUrl": "https://github.com/melbahja/seo",
+    "lastChecked": "2026-12-01T08:30:12.915Z",
+    "revisionIdentifier": "cd4e4122",
+    "lastVerified": "2026-12-01T08:30:12.915Z"
+  },
+  "dimillian-redditos": {
+    "name": "RedditOS",
+    "officialUrl": "https://github.com/Dimillian/RedditOS",
+    "lastChecked": "2026-12-01T08:30:15.406Z",
+    "revisionIdentifier": "525cd241",
+    "lastVerified": "2026-12-01T08:30:15.406Z"
   }
 }

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T08:16:39.091Z",
+  "last_updated": "2026-12-01T08:32:10.877Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28383,
+  "total_items": 28392,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112965,10 +112965,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "repository": "bridgecrewio/checkov",
-      "source_version": "a8ee1c49",
-      "content_hash": "9730a00788e3f03449a928e86918c421ebe5b4c337939d650e7075f62feb1b46",
+      "source_version": "f77bbb86",
+      "content_hash": "b131236700756c55712227794267f79cb1a83e93fd1b15c194c6a0110611119f",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T02:09:43.793Z"
+      "persisted_at": "2026-12-01T08:31:33.572Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov",
@@ -112977,10 +112977,10 @@
       "relative_path": "03_SKILLS/bridgecrewio-checkov-skill-operational-integration-playbook-for-bridgecrewio-che.md",
       "title": "Skill: Operational & Integration Playbook for bridgecrewio/checkov",
       "repository": "bridgecrewio/checkov",
-      "source_version": "a8ee1c49",
-      "content_hash": "5a0c3c4d3d5b1b1aafe2b257b089170161e60ac83b5945ba35c76339979dd2ca",
+      "source_version": "f77bbb86",
+      "content_hash": "2d21264cd2e376fe5b37705c8f1a282abe47aaad18c9a8192c123d991d9bbac2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T02:09:43.975Z"
+      "persisted_at": "2026-12-01T08:31:33.778Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov",
@@ -112989,10 +112989,10 @@
       "relative_path": "08_VERIFICATION/bridgecrewio-checkov-verification-protocol-empirical-defect-shield-for-bridgecre.md",
       "title": "Verification Protocol: Empirical Defect Shield for bridgecrewio/checkov",
       "repository": "bridgecrewio/checkov",
-      "source_version": "a8ee1c49",
-      "content_hash": "ad41d599b4c73a06da29aeb17245384ea48ba9893e48db0e7e339a143c442ca0",
+      "source_version": "f77bbb86",
+      "content_hash": "74ee8ace8536e4ad62217c5d20aa252a165bcf3acd3b3d4b1414a4754ed9ad65",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T02:09:44.159Z"
+      "persisted_at": "2026-12-01T08:31:33.960Z"
     },
     "candidate_directive-merge-core-parse-sql-only-in-the-engine-dialect-module-from-pekka-enberg": {
       "item_id": "candidate_directive-merge-core-parse-sql-only-in-the-engine-dialect-module-from-pekka-enberg",
@@ -113074,9 +113074,9 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f3f10f052c3713ffbf40b828a5ab0d5900cbf87c7691c33e0e6a7ec4b12ad82",
+      "content_hash": "ec5332d33daa0ff557c52f43fde3ce294a0ccbdb0535afc17e15b83f5e5617d8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T02:10:15.852Z"
+      "persisted_at": "2026-12-01T08:32:08.524Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov-learnings",
@@ -113086,9 +113086,9 @@
       "title": "Skill: Operational & Integration Playbook for bridgecrewio-checkov-learnings",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "9bbf82267f0956944032df5505d2973c72207718b21b9b0c22c2a05e478be4df",
+      "content_hash": "e302296ed1d670cbb4e97b4102f12e3a173687fab28bbfdf15b055b339ae3cbc",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T02:10:16.051Z"
+      "persisted_at": "2026-12-01T08:32:08.778Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov-learnings",
@@ -113098,9 +113098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bridgecrewio-checkov-learnings",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "7369ff4d0b9d0ae16f5b620461865197a367f0bc6ca395fd1270390fcfad2e39",
+      "content_hash": "ef8e5a1410900a75e327aaafffb74c571b7b8fa97ea4c173335e8a8244a48d45",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T02:10:16.215Z"
+      "persisted_at": "2026-12-01T08:32:09.010Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -241416,9 +241416,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "0b8ca6a709c0dc5d03c65a900cead0bb6e945275cd718dc768bde317c8599b35",
+      "content_hash": "4c3e4e58e8e17ec90673f4325202e27ff503499cfa7c4ac98a47b69a8c87d95f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:10:06.742Z"
+      "persisted_at": "2026-12-01T08:32:10.877Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -249130,8 +249130,8 @@
       "slug": "1jehuang-jcode",
       "platform": "github",
       "source_url": "https://github.com/1jehuang/jcode",
-      "source_version": "169b8306",
-      "content_hash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
+      "source_version": "fad78080",
+      "content_hash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
       "dossier_path": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/1jehuang-jcode-learnings.md",
       "promoted_rules": [
@@ -249189,6 +249189,11 @@
           "number": 11334,
           "title": "drop MutexGuard before await and add jcode-serverless-dashboard.des",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11533,
+          "title": "give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -249196,7 +249201,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:00:06.898Z",
+      "verified_at": "2026-12-01T08:30:18.968Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249250,10 +249255,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/1jehuang-jcode-agent-contract-1jehuang-jcode-autonomous-specialist-persona.md",
       "title": "Agent Contract: 1jehuang/jcode Autonomous Specialist Persona",
       "repository": "1jehuang/jcode",
-      "source_version": "169b8306",
-      "content_hash": "acd5fd6f70b3ce9934fc4cf266e4162afd62c2288a467885d84f8e4a1ccc49a5",
+      "source_version": "fad78080",
+      "content_hash": "91ab5e7acb789cc7e32a4e22d5b17208e542d3585be07c4b9b0f8fbf2422743d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:00:08.446Z"
+      "persisted_at": "2026-12-01T08:30:19.997Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode",
@@ -249262,10 +249267,10 @@
       "relative_path": "08_VERIFICATION/1jehuang-jcode-verification-protocol-empirical-defect-shield-for-1jehuang-jcode.md",
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang/jcode",
       "repository": "1jehuang/jcode",
-      "source_version": "169b8306",
-      "content_hash": "2938d6ca933d10e85748fef8ee689659f6fb530e246c4436c8a44c777edc86ca",
+      "source_version": "fad78080",
+      "content_hash": "f447f508ed0b5c543857cfd16b586fdfbc907972fd898dbb96f329e2a6e9ecf2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:00:08.734Z"
+      "persisted_at": "2026-12-01T08:30:20.210Z"
     },
     "candidate_directive-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-update-all-go-dependencies-main",
@@ -249350,9 +249355,9 @@
       "title": "Agent Contract: 1jehuang-jcode-learnings Autonomous Specialist Persona",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "28255f96075d7a834bc93b16d6132f640e0f51cc6ea9a5dfd0bdcd733e9c1def",
+      "content_hash": "44f438393890fa9fcb3d3836814ab0b35b8adcced1d6a7d3ed67d81ed0f9cbeb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:00:17.790Z"
+      "persisted_at": "2026-12-01T08:31:38.044Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-1jehuang-jcode-learnings",
@@ -249362,9 +249367,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for 1jehuang-jcode-learnings",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "16989d54919f2b57b4ce64d2c744931f464ce53ea1ac2c4f2825b8efa9d02f1f",
+      "content_hash": "54d5bf2f1404e70b5a5f9ffcc29d69f0f13cc6e9021ebf2a5c41f024ab617655",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:00:18.070Z"
+      "persisted_at": "2026-12-01T08:31:38.228Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openmoss-team-moss-image-sft-learnings-core-i",
@@ -293165,10 +293170,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "repository": "1jehuang/jcode",
-      "source_version": "169b8306",
-      "content_hash": "1830240b871c3ab46bede0162b507ed71ab9b1d762ba183653316a39c04db39b",
+      "source_version": "fad78080",
+      "content_hash": "f094b354270d89ea6abd998aa5d827ac9a962d6e0ee47d8ddb12940b4e2b065e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:00:08.077Z"
+      "persisted_at": "2026-12-01T08:30:19.775Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode",
@@ -293190,9 +293195,9 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "repository": "1jehuang-jcode-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a7886f0d9b8d3afbdde50ab6f827991eb280ef02b68d728ce8aa86fd536e011",
+      "content_hash": "28881773c265f27625fa4b8c9a1f1a2744cf8c814462bebd7f4cb5f5fb56740e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:00:17.457Z"
+      "persisted_at": "2026-12-01T08:31:37.841Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-1jehuang-jcode-learnings",
@@ -309619,8 +309624,8 @@
       "slug": "bridgecrewio-checkov",
       "platform": "github",
       "source_url": "https://github.com/bridgecrewio/checkov",
-      "source_version": "a8ee1c49",
-      "content_hash": "9bd277d4866ba5645cac89e38bfd470a24d323974ef9d2b68e6cc119f89d29ae",
+      "source_version": "f77bbb86",
+      "content_hash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
       "dossier_path": "07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md",
       "promoted_rules": [
@@ -309643,6 +309648,21 @@
           "number": 10586,
           "title": "CHECKOV_SECRETS_PREVALIDATION also controls detect-sec…",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11534,
+          "title": "Context-Bounded Comment Suppression Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11535,
+          "title": "Deep Structural Schema Filter Decoupling Rule",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11536,
+          "title": "Deep Pickled Clone Isolation for Multi-Stage Report Transformations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -309650,7 +309670,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T02:09:43.164Z",
+      "verified_at": "2026-12-01T08:31:32.417Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -391420,6 +391440,122 @@
       "content_hash": "0e46df1a7760cabdee04eed1c9ea852e70188557c6f5a5627d569a6d3be4671b",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T08:16:36.944Z"
+    },
+    "rule-11533": {
+      "learning_id": "rule-11533",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11533,
+      "title": "give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM",
+      "source_url": "https://github.com/1jehuang/jcode",
+      "source_version": "fad78080",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:30:18.968Z"
+    },
+    "candidate_directive-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom": {
+      "item_id": "candidate_directive-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SKUF-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom.md",
+      "title": "give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM",
+      "repository": "1jehuang/jcode",
+      "source_version": "fad78080",
+      "content_hash": "ef0d5bdbe07678796a2a0c5d917198d83d9b116bcc422c8b911af169afb79c71",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T08:30:19.532Z"
+    },
+    "rule-11534": {
+      "learning_id": "rule-11534",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11534,
+      "title": "Context-Bounded Comment Suppression Rule",
+      "source_url": "https://github.com/bridgecrewio/checkov",
+      "source_version": "f77bbb86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:31:32.417Z"
+    },
+    "rule-11535": {
+      "learning_id": "rule-11535",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11535,
+      "title": "Deep Structural Schema Filter Decoupling Rule",
+      "source_url": "https://github.com/bridgecrewio/checkov",
+      "source_version": "f77bbb86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:31:32.417Z"
+    },
+    "rule-11536": {
+      "learning_id": "rule-11536",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11536,
+      "title": "Deep Pickled Clone Isolation for Multi-Stage Report Transformations",
+      "source_url": "https://github.com/bridgecrewio/checkov",
+      "source_version": "f77bbb86",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:31:32.417Z"
+    },
+    "candidate_directive-context-bounded-comment-suppression-rule": {
+      "item_id": "candidate_directive-context-bounded-comment-suppression-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWCC-context-bounded-comment-suppression-rule.md",
+      "title": "Context-Bounded Comment Suppression Rule",
+      "repository": "bridgecrewio-checkov-learnings",
+      "source_version": "HEAD",
+      "content_hash": "68b5b84d41b4a7a1ab3643d12aa442dc5f574a31a27d84ace293189c7080e834",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T08:32:07.742Z"
+    },
+    "candidate_directive-deep-structural-schema-filter-decoupling-rule": {
+      "item_id": "candidate_directive-deep-structural-schema-filter-decoupling-rule",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWCD-deep-structural-schema-filter-decoupling-rule.md",
+      "title": "Deep Structural Schema Filter Decoupling Rule",
+      "repository": "bridgecrewio-checkov-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6a576e5eb8feb0e0490ff8acac23193b799f9916372932d9e43e2249bc4fc426",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T08:32:08.003Z"
+    },
+    "candidate_directive-deep-pickled-clone-isolation-for-multi-stage-report-transformations": {
+      "item_id": "candidate_directive-deep-pickled-clone-isolation-for-multi-stage-report-transformations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-UWCD-deep-pickled-clone-isolation-for-multi-stage-report-transformations.md",
+      "title": "Deep Pickled Clone Isolation for Multi-Stage Report Transformations",
+      "repository": "bridgecrewio-checkov-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7e366d279a319e2bb2bcee283d9a9fc32a397b2ed7cc0fb326ab42fe947f2765",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T08:32:08.264Z"
+    },
+    "candidate_directive-ci-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom": {
+      "item_id": "candidate_directive-ci-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U93J-ci-give-freebsd-release-vm-10-gb-ram-4-gb-swap-to-prevent-oom.md",
+      "title": "ci): give FreeBSD release VM 10 GB RAM + 4 GB swap to prevent OOM",
+      "repository": "1jehuang-jcode-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a0001e92566e6d07b8082e073833c2bbcddf4386c2ad77942e5b11fec1f52991",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T08:31:37.619Z"
     }
   },
   "ai-builder-brain": {

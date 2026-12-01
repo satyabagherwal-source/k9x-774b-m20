@@ -14953,3 +14953,6 @@ Every entry in this ledger must capture:
 | `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `8257f95d` | Multi-dimensional audit evidence | 2026-12-01T07:43:13.361Z |
 | `learn-github-ratatui-ratatui` | `https://github.com/ratatui/ratatui` | `9ecdde77` | Multi-dimensional audit evidence | 2026-12-01T08:16:07.689Z |
 | `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `ff75949c` | Multi-dimensional audit evidence | 2026-12-01T08:16:28.151Z |
+| `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `fad78080` | Multi-dimensional audit evidence | 2026-12-01T08:30:19.254Z |
+| `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `f77bbb86` | Multi-dimensional audit evidence | 2026-12-01T08:31:32.681Z |
+| `learn-dom-i-8f2fe99e` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-01T08:32:07.398Z |

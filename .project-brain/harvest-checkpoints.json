@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T08:16:28.162Z",
+  "last_updated": "2026-12-01T08:31:32.690Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5541,14 +5541,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-1jehuang-jcode",
-      "content_hash": "e649644fc35232c29c168cfbe6436773acb8ba9800af2b4c0271dcdc54195fa8",
-      "verified_at": "2026-11-30T06:00:07.329Z",
+      "content_hash": "b62c63d06deef605c1283340958d00c684b25ab604d0421fe77ef84da7522a9a",
+      "verified_at": "2026-12-01T08:30:19.262Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T06:00:07.329Z"
+      "last_updated": "2026-12-01T08:30:19.262Z"
     },
     "wix/Detox": {
       "repository": "wix/Detox",
@@ -7791,14 +7791,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-bridgecrewio-checkov",
-      "content_hash": "9bd277d4866ba5645cac89e38bfd470a24d323974ef9d2b68e6cc119f89d29ae",
-      "verified_at": "2026-11-26T02:09:43.392Z",
+      "content_hash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
+      "verified_at": "2026-12-01T08:31:32.689Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T02:09:43.392Z"
+      "last_updated": "2026-12-01T08:31:32.689Z"
     },
     "apache/zookeeper": {
       "repository": "apache/zookeeper",

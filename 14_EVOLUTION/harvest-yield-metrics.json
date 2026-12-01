@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T08:16:28.157Z",
-  "total_cycles_completed": 14143,
-  "total_learnings_persisted": 14143,
-  "total_rules_promoted": 12494,
+  "last_updated": "2026-12-01T08:31:32.687Z",
+  "total_cycles_completed": 14145,
+  "total_learnings_persisted": 14145,
+  "total_rules_promoted": 12498,
   "history": [
-    {
-      "timestamp": "2026-11-30T18:46:55.250Z",
-      "repository": "topgrade-rs/topgrade",
-      "learningId": "learn-github-topgrade-rs-topgrade",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T18:47:03.577Z",
-      "repository": "opentofu/opentofu",
-      "learningId": "learn-github-opentofu-opentofu",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T18:47:09.391Z",
       "repository": "genkit-ai/genkit",
@@ -1403,6 +1389,20 @@
       "repository": "meshery/meshery",
       "learningId": "learn-github-meshery-meshery",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T08:30:19.260Z",
+      "repository": "1jehuang/jcode",
+      "learningId": "learn-github-1jehuang-jcode",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T08:31:32.687Z",
+      "repository": "bridgecrewio/checkov",
+      "learningId": "learn-github-bridgecrewio-checkov",
+      "promotedRulesCount": 3,
       "status": "PROMOTED"
     }
   ]

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T08:16:38.801Z",
-  "total_records": 3071,
+  "last_updated": "2026-12-01T08:32:10.877Z",
+  "total_records": 3072,
   "domains": {
     "A": {
       "total": 29,
@@ -2629,7 +2629,7 @@
       ]
     },
     "I": {
-      "total": 178,
+      "total": 179,
       "record_ids": [
         "DOM-I-16F011E5",
         "DOM-I-BF0A22A6",
@@ -2808,7 +2808,8 @@
         "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-core-invariants",
         "domain_intelligence-content-information-intelligence-greptimeteam-greptimedb-learnings-core-invarian",
         "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-core-invariants",
-        "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in"
+        "domain_intelligence-content-information-intelligence-crosspaste-crosspaste-desktop-learnings-core-in",
+        "DOM-I-8F2FE99E"
       ]
     },
     "J": {
@@ -9273,8 +9274,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "repository": "bridgecrewio/checkov",
-      "content_hash": "9730a00788e3f03449a928e86918c421ebe5b4c337939d650e7075f62feb1b46",
-      "created_at": "2026-11-26T02:09:43.793Z"
+      "content_hash": "b131236700756c55712227794267f79cb1a83e93fd1b15c194c6a0110611119f",
+      "created_at": "2026-12-01T08:31:33.572Z"
     },
     "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-tursodatabase-turso-core-invariants",
@@ -9351,8 +9352,8 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-learnings-technical-construction-intelligence-bridgecrewio-.md",
       "repository": "bridgecrewio-checkov-learnings",
-      "content_hash": "3f3f10f052c3713ffbf40b828a5ab0d5900cbf87c7691c33e0e6a7ec4b12ad82",
-      "created_at": "2026-11-26T02:10:15.852Z"
+      "content_hash": "ec5332d33daa0ff557c52f43fde3ce294a0ccbdb0535afc17e15b83f5e5617d8",
+      "created_at": "2026-12-01T08:32:08.524Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -18721,8 +18722,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "0b8ca6a709c0dc5d03c65a900cead0bb6e945275cd718dc768bde317c8599b35",
-      "created_at": "2026-12-01T05:10:06.742Z"
+      "content_hash": "4c3e4e58e8e17ec90673f4325202e27ff503499cfa7c4ac98a47b69a8c87d95f",
+      "created_at": "2026-12-01T08:32:10.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30976,8 +30977,8 @@
       "title": "Architecture Intelligence: 1jehuang/jcode Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-architecture-intelligence-1jehuang-jcode-core-invariants.md",
       "repository": "1jehuang/jcode",
-      "content_hash": "1830240b871c3ab46bede0162b507ed71ab9b1d762ba183653316a39c04db39b",
-      "created_at": "2026-11-30T06:00:08.077Z"
+      "content_hash": "f094b354270d89ea6abd998aa5d827ac9a962d6e0ee47d8ddb12940b4e2b065e",
+      "created_at": "2026-12-01T08:30:19.775Z"
     },
     "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -30985,8 +30986,8 @@
       "title": "Architecture Intelligence: 1jehuang-jcode-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-1jehuang-jcode-learnings-architecture-intelligence-1jehuang-jcode-learnings-core.md",
       "repository": "1jehuang-jcode-learnings",
-      "content_hash": "8a7886f0d9b8d3afbdde50ab6f827991eb280ef02b68d728ce8aa86fd536e011",
-      "created_at": "2026-11-30T06:00:17.457Z"
+      "content_hash": "28881773c265f27625fa4b8c9a1f1a2744cf8c814462bebd7f4cb5f5fb56740e",
+      "created_at": "2026-12-01T08:31:37.841Z"
     },
     "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-sqlpage-sqlpage-core-invariants",
@@ -52586,6 +52587,40 @@
       "repository": "flox-flox-learnings",
       "content_hash": "4346feae28b8d88c7cdb596c20cd07a773118c7ea1774259cfc4793101ad9a26",
       "created_at": "2026-12-01T07:26:19.713Z"
+    },
+    "DOM-I-8F2FE99E": {
+      "record_id": "DOM-I-8F2FE99E",
+      "domain_letter": "I",
+      "domain_id": "content_information",
+      "domain_name": "Content & Information Intelligence",
+      "secondary_domains": [],
+      "title": "Misleading Policy Documentation Index Duplication (BUG-DOCS-DUP-02)",
+      "content": "Never allow metadata extraction scripts to rely on implicit global states or fallback defaults during batch registry iterations. Enforce unique check-id-to-name mapping invariants in continuous integration.",
+      "content_hash": "37671fd1015de9d496bb06c9c3d6880360e3cbc16bd0a5b551211251faabb77c",
+      "summary": "The automated documentation extraction script read properties from the check registry using a mutable check instance reference. Because `nam -> Never allow metadata extraction scripts to rely on implicit global states or fallback defaults during batch registry iterations. Enforce uni",
+      "provenance": {
+        "source_uri": "project://bridgecrewio-checkov/bridgecrewio-checkov-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T08:31:38.425Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bridgecrewio-checkov)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Issue `#5928` closed on 2025-01-06."
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 1,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T08:32:07.363Z"
     }
   }
 }

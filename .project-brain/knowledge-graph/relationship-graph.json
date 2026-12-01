@@ -2,9 +2,9 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T07:06:31.833Z",
+  "updated_at": "2026-12-01T08:32:07.395Z",
   "statistics": {
-    "total_nodes": 655,
+    "total_nodes": 656,
     "total_edges": 248,
     "domain_distribution": {
       "D": 384,
@@ -17,7 +17,7 @@
       "F": 35,
       "B": 5,
       "E": 2,
-      "I": 14,
+      "I": 15,
       "C": 1,
       "A": 1
     },
@@ -14604,6 +14604,28 @@
       ],
       "created_at": "2026-12-01T07:06:31.832Z",
       "updated_at": "2026-12-01T07:06:31.832Z"
+    },
+    "DOM-I-8F2FE99E": {
+      "id": "DOM-I-8F2FE99E",
+      "domain": "I",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Misleading Policy Documentation Index Duplication (BUG-DOCS-DUP-02)",
+      "summary": "The automated documentation extraction script read properties from the check registry using a mutable check instance reference. Because `nam -> Never allow metadata extraction scripts to rely on implicit global states or fallback defaults during batch registry iterations. Enforce uni",
+      "confidence": 1,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://bridgecrewio-checkov/bridgecrewio-checkov-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T08:31:38.425Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (bridgecrewio-checkov)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "I",
+        "Content & Information Intelligence"
+      ],
+      "created_at": "2026-12-01T08:32:07.395Z",
+      "updated_at": "2026-12-01T08:32:07.395Z"
     }
   },
   "edges": [
