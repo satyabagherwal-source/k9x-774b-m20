@@ -15068,3 +15068,8 @@ Every entry in this ledger must capture:
 | `learn-huggingface-akhilaaa3-jev-omni` | `https://huggingface.co/akhilaaa3/Jev-Omni` | `hf-akhilaa` | Multi-dimensional audit evidence | 2026-12-01T15:47:52.883Z |
 | `learn-github-nats-io-nats-go` | `https://github.com/nats-io/nats.go` | `f2242ec2` | Multi-dimensional audit evidence | 2026-12-01T15:48:10.130Z |
 | `learn-github-infiniflow-infinity` | `https://github.com/infiniflow/infinity` | `dc308a67` | Multi-dimensional audit evidence | 2026-12-01T15:48:11.329Z |
+| `learn-huggingface-xiaomimimo-mimo-v2-6-distill-qwen-9b` | `https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | `hf-xiaomim` | Multi-dimensional audit evidence | 2026-12-01T15:58:11.362Z |
+| `learn-github-kuddev-pebrel` | `https://github.com/Kuddev/pebrel` | `d825a802` | Multi-dimensional audit evidence | 2026-12-01T15:58:18.567Z |
+| `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `94bf84ee` | Multi-dimensional audit evidence | 2026-12-01T15:58:23.713Z |
+| `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `fcb9590f` | Multi-dimensional audit evidence | 2026-12-01T15:58:24.764Z |
+| `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `6fc4dc99` | Multi-dimensional audit evidence | 2026-12-01T15:58:29.254Z |

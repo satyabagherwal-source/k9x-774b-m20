@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T15:48:18.853Z",
+  "last_updated": "2026-12-01T15:58:37.852Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28575,
+  "total_items": 28583,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113409,10 +113409,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "585856a8",
-      "content_hash": "df639cd266645508d88c36255bb52a85f981ab0426c64a0973c66dbd75f1acaa",
+      "source_version": "fcb9590f",
+      "content_hash": "75439201c0c8357918ccc50bf6a9f59675437b6895b737de4fb21b349e6e8591",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:07:04.925Z"
+      "persisted_at": "2026-12-01T15:58:25.512Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-microsoft-agent-governance-toolkit",
@@ -113421,22 +113421,22 @@
       "relative_path": "12_DECISIONS/ADR-microsoft-agent-governance-toolkit-adr-subsystem-boundary-modular-decoupling-in-.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in microsoft/agent-governance-toolkit",
       "repository": "microsoft/agent-governance-toolkit",
-      "source_version": "585856a8",
-      "content_hash": "2021be944b83b4df46b12bf004044875c325f24462f6f2626e1d1aa9f77380b9",
+      "source_version": "fcb9590f",
+      "content_hash": "3cf029e597568f8e7c2e483df1dd16bb900c5e82e191400391504401b3e2e77f",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T11:07:05.146Z"
+      "persisted_at": "2026-12-01T15:58:25.859Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-microsoft-agent-governance-too",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-learnings-verification-protocol-empirical-def.md",
-      "title": "Verification Protocol: Empirical Defect Shield for microsoft-agent-governance-toolkit-learnings",
-      "repository": "microsoft-agent-governance-toolkit-learnings",
-      "source_version": "HEAD",
-      "content_hash": "8258015133575993688b55e583d5b9ee2ec742217e50b61abc0af0ea61df5607",
+      "relative_path": "08_VERIFICATION/microsoft-agent-governance-toolkit-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for microsoft/agent-governance-toolkit",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "fcb9590f",
+      "content_hash": "4c23c1c94305da4d91ce506a6f736827e2c2a39bf2a6c4dd40878d6776ef3431",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T11:07:43.824Z"
+      "persisted_at": "2026-12-01T15:58:26.192Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-taichuai-zdtaichu5-0-9b-learnings-core-invari",
@@ -113746,9 +113746,9 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "1e799e88506fdc6a08db8ce18da6cfa58d3d6edf50c9840305a8a9ae6c8696fd",
+      "content_hash": "7a7f83c0513e5a43c6e25ce26c59dbb71d3b5118a6ee3936c4e7de2c67d25f6f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:49:39.685Z"
+      "persisted_at": "2026-12-01T15:58:11.708Z"
     },
     "candidate_directive-release-v0-82-0-2311": {
       "item_id": "candidate_directive-release-v0-82-0-2311",
@@ -113842,9 +113842,9 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "6186990f4b5413f983baf9b2012d560b73f9677c9f8159a32bbc5943c82a30be",
+      "content_hash": "1984b5cf807cb9e46478e5c84d2b1bb45cc388476cc691b9847485cd0cb316a7",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:49:52.633Z"
+      "persisted_at": "2026-12-01T15:58:35.969Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -248431,8 +248431,8 @@
       "slug": "kuddev-pebrel",
       "platform": "github",
       "source_url": "https://github.com/Kuddev/pebrel",
-      "source_version": "8257f95d",
-      "content_hash": "9e05f4f96783125b94ea804697d584067a1be156c10e81e3f7919104b1ca7283",
+      "source_version": "d825a802",
+      "content_hash": "290d9c902ea203821246aefe4ba397216ab8a69f3300c6fbc146cf09e3617ba3",
       "dossier_path": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kuddev-pebrel-learnings.md",
       "promoted_rules": [
@@ -248470,6 +248470,11 @@
           "number": 11147,
           "title": "Empirical Invariant Guard in nextest.toml",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11604,
+          "title": "Drain the private PTY fixture group before reaping its leader",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -248477,7 +248482,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T07:43:13.034Z",
+      "verified_at": "2026-12-01T15:58:18.149Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248505,10 +248510,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "repository": "Kuddev/pebrel",
-      "source_version": "8257f95d",
-      "content_hash": "0e050abff79a7b64e8f87d517ab68b5c1eb80c75192f3f8b7589e6bb512ea3f8",
+      "source_version": "d825a802",
+      "content_hash": "4f4b74f8e0f58f29575b9e1ff878410b36dbc9aa3772eea013735ccf1ec1f9c4",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T07:43:13.849Z"
+      "persisted_at": "2026-12-01T15:58:19.287Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel",
@@ -248517,10 +248522,10 @@
       "relative_path": "08_VERIFICATION/kuddev-pebrel-verification-protocol-empirical-defect-shield-for-kuddev-pebrel.md",
       "title": "Verification Protocol: Empirical Defect Shield for Kuddev/pebrel",
       "repository": "Kuddev/pebrel",
-      "source_version": "8257f95d",
-      "content_hash": "e96584d046a200b556df3e3d3abd98ed43e96a892725857a2bee5c00cc629024",
+      "source_version": "d825a802",
+      "content_hash": "b4df9dac6db828a202da359dc492c152087dc4864c0a582d61fe7202a7957f70",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:43:14.043Z"
+      "persisted_at": "2026-12-01T15:58:19.642Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -248530,9 +248535,9 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "9fa3b714f130480519475c245c00acfab534119338d08ac0edd7453b114f0739",
+      "content_hash": "29227df58aadbe78e0ba0933925eee03c0bb3cd7095991e5a8826fad129b4352",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T07:43:23.815Z"
+      "persisted_at": "2026-12-01T15:58:34.915Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-kuddev-pebrel-learnings",
@@ -248542,9 +248547,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kuddev-pebrel-learnings",
       "repository": "kuddev-pebrel-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e0fb7cf6ec8fd73eb867d96ba3cbc614ecdac3ee53ab9d50e33b8005f2662ba",
+      "content_hash": "f574536022670a56c7d0e74cec275936cf95c06461395ab558cd0469568511ba",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:43:24.018Z"
+      "persisted_at": "2026-12-01T15:58:35.271Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-comfy-le",
@@ -255400,8 +255405,8 @@
       "slug": "goodrain-rainbond",
       "platform": "github",
       "source_url": "https://github.com/goodrain/rainbond",
-      "source_version": "9f4fd68c",
-      "content_hash": "fe17adadc354648bcd1eb23f2d8a943c7f0363c37f1f7ec51df0535df108b774",
+      "source_version": "94bf84ee",
+      "content_hash": "56d510920e08de6c1c3dab25e723b0eae952153e4426f7d9778d2dd5c15ef7e6",
       "dossier_path": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/goodrain-rainbond-learnings.md",
       "promoted_rules": [
@@ -255434,6 +255439,11 @@
           "number": 10678,
           "title": "import native VM disks through CDI without intermediate conversion",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11605,
+          "title": "release completed container log readers promptly",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -255441,7 +255451,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T12:29:06.091Z",
+      "verified_at": "2026-12-01T15:58:23.306Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -255483,10 +255493,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "repository": "goodrain/rainbond",
-      "source_version": "3d312f45",
-      "content_hash": "9b0de79e871362cf07ea27efd6ef35062fbf4c9969c3084522adddb31d7b96a2",
+      "source_version": "94bf84ee",
+      "content_hash": "fe4641de1af7e8461472748ebcaba442c4769db89fd5e5c0144f7127e55fcb6b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T12:09:11.498Z"
+      "persisted_at": "2026-12-01T15:58:24.443Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond",
@@ -255495,10 +255505,10 @@
       "relative_path": "08_VERIFICATION/goodrain-rainbond-verification-protocol-empirical-defect-shield-for-goodrain-rai.md",
       "title": "Verification Protocol: Empirical Defect Shield for goodrain/rainbond",
       "repository": "goodrain/rainbond",
-      "source_version": "9f4fd68c",
-      "content_hash": "b13cc4629b04b79bf3b831113eb282465c282676d0df3d690ad62bae3eb8b8fc",
+      "source_version": "94bf84ee",
+      "content_hash": "75cf09cce4448161577f86966d719f8e2a193d9bdbd71fe086dfc9b3f7f9d265",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T12:29:06.963Z"
+      "persisted_at": "2026-12-01T15:58:24.785Z"
     },
     "learn-github-seekstorm-seekstorm": {
       "learning_id": "learn-github-seekstorm-seekstorm",
@@ -255606,9 +255616,9 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "4aa768c6cbc7880311907734a2f3c0ce1b87693b492ac61b4a10c24e65e1644b",
+      "content_hash": "c463e551781c00ec1fc502615ba78470e526571c02e6479d341c809fa731a833",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T12:09:20.891Z"
+      "persisted_at": "2026-12-01T15:58:37.478Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-goodrain-rainbond-learnings",
@@ -255618,9 +255628,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for goodrain-rainbond-learnings",
       "repository": "goodrain-rainbond-learnings",
       "source_version": "HEAD",
-      "content_hash": "f53e64cb55e5a1c4ad7752b57f2335c0daf47f59e924ae377dcfe4d718f8b236",
+      "content_hash": "7a928e9eab8e762d16bab93da743f59230bb5590b4865cb9f61acdfb7b83f4a8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-25T12:09:21.071Z"
+      "persisted_at": "2026-12-01T15:58:37.852Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "item_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -292316,7 +292326,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
       "source_version": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b",
-      "content_hash": "d974ea88f8ca0a949421ca393a374f73f6b661de272c59df790089724d350b78",
+      "content_hash": "985cd12551575907f5a34881f2e63bd26a01aa84bcc114785aefa9fd5ca242f7",
       "dossier_path": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md",
       "promoted_rules": [],
@@ -292325,7 +292335,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T05:49:38.973Z",
+      "verified_at": "2026-12-01T15:58:10.919Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362829,14 +362839,19 @@
       "slug": "caviraoss-longmemory",
       "platform": "github",
       "source_url": "https://github.com/CaviraOSS/LongMemory",
-      "source_version": "9d1deee0",
-      "content_hash": "a6deabfa311465b5fe8467915160c60dfd1ff3a5d5fb0f7bfb635a95959a9487",
+      "source_version": "6fc4dc99",
+      "content_hash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
       "dossier_path": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md",
       "promoted_rules": [
         {
           "number": 10769,
           "title": "update plugin versions and improve README visuals",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11607,
+          "title": "serialize writes to a project's state",
           "status": "PROMOTED_AND_VERIFIED"
         }
       ],
@@ -362845,7 +362860,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T20:14:07.777Z",
+      "verified_at": "2026-12-01T15:58:28.851Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -362887,10 +362902,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "9d1deee0",
-      "content_hash": "e4da32ed624c0f71a346d77277801a236832277ada7c19e2d8cf77447a62dd16",
+      "source_version": "6fc4dc99",
+      "content_hash": "bb8ae54ee5a143a7ad2bfab61b02ac096bbce7178f185e24b8cb7384c1842348",
       "domain_letter": "H",
-      "persisted_at": "2026-11-26T20:14:08.719Z"
+      "persisted_at": "2026-12-01T15:58:29.988Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-caviraoss-longmemory",
@@ -362899,10 +362914,10 @@
       "relative_path": "08_VERIFICATION/caviraoss-longmemory-verification-protocol-empirical-defect-shield-for-caviraoss.md",
       "title": "Verification Protocol: Empirical Defect Shield for CaviraOSS/LongMemory",
       "repository": "CaviraOSS/LongMemory",
-      "source_version": "9d1deee0",
-      "content_hash": "be463d09a4555dabd6100f039ae3e887a4be2a6e5b9b8a90aa10fb178a663fe0",
+      "source_version": "6fc4dc99",
+      "content_hash": "9023af8795ca83afc63d7d95d258cf37b9817f4e2f3d3e8f9dd797e289433b4a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T20:14:08.989Z"
+      "persisted_at": "2026-12-01T15:58:30.632Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",
@@ -394266,6 +394281,108 @@
       "content_hash": "1d8409fc04cc8ead92042cb696f65564baee6a9ab138142b16d1edddd6fdf3b7",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T15:48:18.224Z"
+    },
+    "rule-11604": {
+      "learning_id": "rule-11604",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11604,
+      "title": "Drain the private PTY fixture group before reaping its leader",
+      "source_url": "https://github.com/Kuddev/pebrel",
+      "source_version": "d825a802",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:58:18.149Z"
+    },
+    "candidate_directive-drain-the-private-pty-fixture-group-before-reaping-its-leader": {
+      "item_id": "candidate_directive-drain-the-private-pty-fixture-group-before-reaping-its-leader",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T15L-drain-the-private-pty-fixture-group-before-reaping-its-leader.md",
+      "title": "Drain the private PTY fixture group before reaping its leader",
+      "repository": "kuddev-pebrel-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3313903b9931487a2cb98aa1b963abf1a11485791e8977492a78bf0e4d579708",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:58:34.526Z"
+    },
+    "rule-11605": {
+      "learning_id": "rule-11605",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11605,
+      "title": "release completed container log readers promptly",
+      "source_url": "https://github.com/goodrain/rainbond",
+      "source_version": "94bf84ee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:58:23.306Z"
+    },
+    "candidate_directive-release-completed-container-log-readers-promptly": {
+      "item_id": "candidate_directive-release-completed-container-log-readers-promptly",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-T356-release-completed-container-log-readers-promptly.md",
+      "title": "release completed container log readers promptly",
+      "repository": "goodrain-rainbond-learnings",
+      "source_version": "HEAD",
+      "content_hash": "5649ebcf92a2e7e691303365e5bfeffd2adf4e505939c71b81e68172bff1a6ba",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-01T15:58:37.102Z"
+    },
+    "candidate_directive-update-pyyaml-requirement": {
+      "item_id": "candidate_directive-update-pyyaml-requirement",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-STWF-update-pyyaml-requirement.md",
+      "title": "Update pyyaml requirement",
+      "repository": "microsoft/agent-governance-toolkit",
+      "source_version": "fcb9590f",
+      "content_hash": "852cca7c34096ded1adde78722b7f41f67c697d3b490332ba673e304738ec0ab",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:58:25.120Z"
+    },
+    "rule-11607": {
+      "learning_id": "rule-11607",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11607,
+      "title": "serialize writes to a project's state",
+      "source_url": "https://github.com/CaviraOSS/LongMemory",
+      "source_version": "6fc4dc99",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:58:28.851Z"
+    },
+    "candidate_directive-serialize-writes-to-a-project-s-state": {
+      "item_id": "candidate_directive-serialize-writes-to-a-project-s-state",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SXDG-serialize-writes-to-a-project-s-state.md",
+      "title": "serialize writes to a project's state",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "6fc4dc99",
+      "content_hash": "e0c510fe56ddac1f6f0e57e97586b76e64e3c2a0f254038d80e2d84aa644f3e6",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:58:29.625Z"
+    },
+    "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-caviraoss-longmemory": {
+      "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-caviraoss-longmemory",
+      "artifact_type": "architecture_decision",
+      "target_folder": "12_DECISIONS",
+      "relative_path": "12_DECISIONS/ADR-caviraoss-longmemory-adr-subsystem-boundary-modular-decoupling-in-caviraoss-long.md",
+      "title": "ADR: Subsystem Boundary & Modular Decoupling in CaviraOSS/LongMemory",
+      "repository": "CaviraOSS/LongMemory",
+      "source_version": "6fc4dc99",
+      "content_hash": "5bd17eb9dfdd50058fde3be609fb1d5d283cad075e3a527ee16161fef1740de6",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T15:58:30.311Z"
     }
   },
   "ai-builder-brain": {

@@ -4,22 +4,22 @@
 {
   "source_repository": "goodrain/rainbond",
   "source_url": "https://github.com/goodrain/rainbond",
-  "source_version": "9f4fd68c",
+  "source_version": "94bf84ee",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-26T12:29:06.599Z",
+  "timestamp": "2026-12-01T15:58:24.087Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-goodrain-rainbond",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `9f4fd68c`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-26T12:29:06.599Z`  
+> **Provenance**: Harvested from [goodrain/rainbond](https://github.com/goodrain/rainbond) (Revision: `94bf84ee`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T15:58:24.087Z`  
 > **Learning ID**: `learn-github-goodrain-rainbond`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `goodrain/rainbond` (Commit: `9f4fd68c`)
+- **Target Repository**: `goodrain/rainbond` (Commit: `94bf84ee`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/goodrain-rainbond-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/goodrain/rainbond](https://github.com/goodrain/rainbond))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T12:29:05.183Z  
+> **Harvest Timestamp**: 2026-12-01T15:58:21.874Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Rainbond is an open-source container platform that requires no Kubernetes expertise. Its core capabilities are 100% open source.  It abstracts away infrastructure complexity and provides a unified way to deploy and manage business applications, AI-generated projects, open-source AI software, and large language model services. AI helps teams deploy 
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 6310 stars
+- **Stars / Engagement**: 6312 stars
 
 ---
 
@@ -1301,720 +1301,776 @@ var (
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9f4fd68c` (2026-11-26)
-**Commit Message**: feat: import native VM disks through CDI without intermediate conversion
+### Incident Patch 1: `94bf84ee` (2026-12-01)
+**Commit Message**: fix: release completed container log readers promptly
 
 Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
 
-**File**: `builder/exector/build_from_vm.go` (modified, +48/-30)
+**File**: `api/controller/pod_log_stream.go` (modified, +17/-3)
 ```diff
-@@ -39,8 +39,8 @@ type vmDiskBuildStrategy string
- 
- const (
- 	vmDiskBuildStrategyDirect       vmDiskBuildStrategy = "direct"
--	vmDiskBuildStrategyConvertDisk  vmDiskBuildStrategy = "convert-disk"
--	vmDiskBuildStrategyConvertVMDK  vmDiskBuildStrategy = "convert-vmdk"
-+	vmDiskBuildStrategyValidateDisk vmDiskBuildStrategy = "validate-disk"
-+	vmDiskBuildStrategyValidateVMDK vmDiskBuildStrategy = "validate-vmdk"
- 	vmDiskBuildStrategyHTTPArtifact vmDiskBuildStrategy = "http-artifact"
+@@ -12,6 +12,19 @@ import (
+ 	"github.com/sirupsen/logrus"
  )
  
-@@ -65,28 +65,29 @@ COPY ${VM_PATH} /disk/disk.img.gz
- RUN ln -sf /disk/disk.img.gz /usr/share/nginx/html/disk.img.gz && printf 'server {\n  listen 80;\n  root /usr/share/nginx/html;\n  location /disk.img.gz {\n    add_header Content-Type application/gzip;\n    try_files /disk.img.gz =404;\n  }\n}\n' > /etc/nginx/conf.d/default.conf
- `
- 
--// IMG is a filename convention, not a disk format. Probe inside the converter
--// image, which provides qemu-img, and accept only self-contained raw/QCOW2 disks.
--// Parse its JSON with shell builtins to avoid adding converter dependencies.
--var vmDiskToQCOW2DockerfileTmpl = `
--FROM ${CONVERTER_IMAGE} AS convert
-+// Probe the actual format and reject external dependencies before publication.
-+// RAW and VHD do not implement qemu-img check; the other supported formats do.
-+// No disk data is rewritten here: CDI owns conversion into the persistent disk.
-+var vmDiskValidationDockerfileTmpl = `
-+FROM ${CONVERTER_IMAGE} AS validate
- WORKDIR /work
- COPY ${VM_PATH} /work/source.img
--RUN /usr/bin/qemu-img info --output=json /work/source.img > /work/source-info.json && format= && while IFS= read -r line; do case "$line" in '    "format": "raw"'*) format=raw ;; '    "format": "qcow2"'*) format=qcow2 ;; *'"backing-filename":'*|*'"data-file":'*) echo 'VM disk must not reference external files' >&2; exit 1 ;; esac; done < /work/source-info.json && case "$format" in raw|qcow2) ;; *) echo 'unsupported VM disk content format' >&2; exit 1 ;; esac && /usr/bin/qemu-img convert -p -f "$format" -O qcow2 -c /work/source.img /work/rootdisk.qcow2 && rm -f /work/source.img /work/source-info.json
-+RUN --network=none set -eu; /usr/bin/qemu-img info --output=json /work/source.img > /work/source-info.json; format=; while IFS= read -r line; do case "$line" in '    "format": "raw"'*) format=raw ;; '    "format": "qcow2"'*) format=qcow2 ;; '    "format": "vdi"'*) format=vdi ;; '    "format": "vpc"'*) format=vpc ;; '    "format": "vhdx"'*) format=vhdx ;; *'"backing-filename":'*|*'"data-file":'*|*'"encrypted": true'*) echo 'vm_disk_external_dependency: 磁盘必须是无父盘、外部数据文件或加密的自包含单文件' >&2; exit 1 ;; esac; done < /work/source-info.json; case "$format" in raw|vpc) ;; qcow2|vdi|vhdx) /usr/bin/qemu-img check -f "$format" /work/source.img ;; *) echo 'vm_disk_unsupported_format: 不支持的磁盘内容格式' >&2; exit 1 ;; esac; rm -f /work/source-info.json
- FROM scratch
--COPY --from=convert --chown=107:107 /work/rootdisk.qcow2 /disk/
-+COPY --from=validate --chown=107:107 /work/source.img /disk/rootdisk.img
- `
- 
- // Go has already verified the complete bounded VMDK header/descriptor. Disable
--// network and use a literal file child with backing=null as a second boundary;
--// never pass untrusted descriptor names or image options to qemu.
--var vmVMDKToQCOW2DockerfileTmpl = `
--FROM ${CONVERTER_IMAGE} AS convert
-+// network and use a literal file child with backing=null as a second boundary.
-+// Publish the validated bytes unchanged; CDI converts this single-file artifact
-+// directly to raw in the persistent volume, without an intermediate QCOW2 disk.
-+var vmVMDKDockerfileTmpl = `
-+FROM ${CONVERTER_IMAGE} AS validate
- WORKDIR /work
- COPY ${VM_PATH} /work/source.img
--RUN --network=none set -eu; input='json:{"driver":"vmdk","file":{"driver":"file","filename":"/work/source.img"},"backing":null}'; trap 'rm -f /work/rootdisk.qcow2 /work/rootdisk.tmp.qcow2' EXIT; /usr/bin/qemu-img info --output=json "$input" > /work/source-info.json && /usr/bin/qemu-img check "$input" && /usr/bin/qemu-img convert -p -O qcow2 -c "$input" /work/rootdisk.tmp.qcow2 && /usr/bin/qemu-img check -f qcow2 /work/rootdisk.tmp.qcow2 || { echo "vm_vmdk_invalid: VMDK完整性检查或转换失败，请检查源盘、正常关机并重新导出单文件磁盘" >&2; exit 1; }; mv /work/rootdisk.tmp.qcow2 /work/rootdisk.qcow2; trap - EXIT; rm -f /work/source.img /work/source-info.json
-+RUN --network=none set -eu; input='json:{"driver":"vmdk","file":{"driver":"file","filename":"/work/source.img"},"backing":null}'; /usr/bin/qemu-img check "$input" || { echo "vm_vmdk_invalid: VMDK完整性检查失败，请检查源盘、正常关机并重新导出单文件磁盘" >&2; exit 1; }
- FROM scratch
--COPY --from=convert --chown=107:107 /work/rootdisk.qcow2 /disk/
-+COPY --from=validate --chown=107:107 /work/source.img /disk/rootdisk.vmdk
- `
- 
- // VMBuildItem -
-@@ -156,9 +157,9 @@ func (v *VMBuildItem) vmBuild(sourcePath string) error {
- 		fileInfoList[0].Name(),
- 	)
- 	renderStarted := time.Now()
--	dockerfile, convertedVMDK, err := renderVMSourceDockerfileChecked(sourcePath, fileInfoList[0].Name())
--	if err == nil && conver
-```
-
-**File**: `builder/exector/build_from_vm_compat_test.go` (modified, +1/-1)
-```diff
-@@ -76,7 +76,7 @@ func TestVMNativeRawBuildStrategies(t *testing.T) {
- 				t.Fatal(err)
- 			}
- 			if !strings.Contains(got, "COPY "+name+" /work/source.img\n") || !strings.Contains(got, "qemu-img info --output=json") {
--				t.Fatal("native raw must use content-aware disk conversion")
-+				t.Fatal("native raw must use content-aware disk validation")
- 			}
- 		})
- 	}
-```
-
-**File**: `builder/exector/build_from_vm_content_test.go` (modified, +67/-26)
-```diff
-@@ -4,7 +4,6 @@ package exector
- 
- import (
- 	"bytes"
--	"encoding/json"
- 	"os"
- 	"os/exec"
- 	"path/filepath"
-@@ -14,11 +13,13 @@ import (
- 
- // capability_id: rainbond.vm-build.img-content-detection
- // capability_id: rainbond.vm-run.raw-image-format
--func TestVMDiskConversionPreservesGuestContent(t *testing.T) {
-+// capability_id: rainbond.vm-build.native-disk-artifacts
-+func TestVMDiskValidationPreservesGuestContent(t *testing.T) {
- 	qemuImg := requireVMQEMUImg(t)
- 	for _, tt := range []struct {
- 		format   string
- 		fileName string
-+		options  string
- 	}{
- 		{format: "qcow2", fileName: "source.img"},
- 		{format: "raw", fileName: "source.img"},
-@@ -27,6 +28,13 @@ func TestVMDiskConversionPreservesGuestContent(t *testing.T) {
- 		{format: "raw", fileName: "source.raw"},
- 		{format: "raw", fileName: "磁盘.RAW"},
- 		{format: "qcow2", fileName: "source.raw"},
-+		{format: "qcow2", fileName: "source.qcow2"},
-+		{format: "vdi", fileName: "source.vdi"},
-+		{format: "vpc", fileName: "source.vhd"},
-+		{format: "vpc", fileName: "fixed.vhd", options: "subformat=fixed,force_size=on"},
-+		{format: "vhdx", fileName: "source.vhdx"},
-+		{format: "vdi", fileName: "renamed.img"},
-+		{format: "vpc", fileName: "renamed.img"},
- 	} {
- 		t.Run(tt.format+"/"+tt.fileName, func(t *testing.T) {
- 			dir := t.TempDir()
-@@ -38,38 +46,51 @@ func TestVMDiskConversionPreservesGuestContent(t *testing.T) {
- 				t.Fatal(err)
- 			}
- 			original := filepath.Join(dir, "original."+tt.format)
--			runVMQEMUImg(t, qemuImg, "convert", "-f", "raw", "-O", tt.format, reference, original)
-+			args := []string{"convert", "-f", "raw", "-O", tt.format}
-+			if tt.options != "" {
-+				args = append(args, "-o", tt.options)
++// logStreamReader lets the reader worker and request cancellation both close
++// the stream without closing the underlying transport more than once.
++type logStreamReader struct {
++	io.ReadCloser
++	once sync.Once
++}
++
++func (r *logStreamReader) Close() error {
++	var err error
++	r.once.Do(func() { err = r.ReadCloser.Close() })
++	return err
++}
++
+ // streamPodLogs serializes log lines and SSE comments on one response writer.
+ // Heartbeats must not race with log writes or become application log messages.
+ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string, heartbeat <-chan time.Time,
+@@ -46,12 +59,13 @@ func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string,
+ 		go func(name string) {
+ 			defer workers.Done()
+ 			stream, err := open(ctx, name)
++			if stream != nil {
++				stream = &logStreamReader{ReadCloser: stream}
++				defer stream.Close()
 +			}
-+			runVMQEMUImg(t, qemuImg, append(args, reference, original)...)
-+			uploaded, err := os.ReadFile(original)
-+			if err != nil {
-+				t.Fatal(err)
-+			}
- 			if err := os.Rename(original, filepath.Join(dir, tt.fileName)); err != nil {
- 				t.Fatal(err)
+ 			select {
+ 			case opened <- openedLogStream{stream: stream, err: err}:
+ 			case <-ctx.Done():
+-				if stream != nil {
+-					stream.Close()
+-				}
+ 				return
  			}
- 			if err := runVMConversionDockerfile(t, qemuImg, dir, tt.fileName); err != nil {
--				t.Fatalf("convert %s content renamed to %s: %v", tt.format, tt.fileName, err)
-+				t.Fatalf("validate %s content renamed to %s: %v", tt.format, tt.fileName, err)
- 			}
--			converted := filepath.Join(dir, "rootdisk.qcow2")
--			var info struct {
--				Format string `json:"format"`
-+			validated := filepath.Join(dir, "source.img")
-+			preserved, err := os.ReadFile(validated)
-+			if err != nil || !bytes.Equal(uploaded, preserved) {
-+				t.Fatalf("validation must publish unchanged input bytes: %v", err)
- 			}
--			if err := json.Unmarshal(runVMQEMUImg(t, qemuImg, "info", "--output=json", converted), &info); err != nil {
--				t.Fatal(err)
-+			if _, err := os.Stat(filepath.Join(dir, "rootdisk.qcow2")); !os.IsNotExist(err) {
-+				t.Fatal("Builder must not create an intermediate QCOW2 disk")
- 			}
--			if info.Format != "qcow2" {
--				t.Fatalf("output format = %q, want qcow2", info.Format)
-+			// Exercise automatic format detection at the CDI conversion boundary.
-+			// Fixed VHD is contiguous raw data plus a footer; compare its complete
-+			// original guest range, rather than treating the footer as guest data.
-+			imported := filepath.Join(dir, "disk.img")
-+			runVMQEMUImg(t, qemuImg, "convert", "-O", "raw", validated, imported)
-+			guest, err := os.ReadFile(imported)
-+			if err != nil || len(guest) < len(raw) || !bytes.Equal(guest[:len(raw)], raw) {
-+				t.Fatalf("imported disk must preserve every original guest sector: %v", err)
- 			}
--			// Compare guest-visible sectors, so a nested QCOW2 header cannot pass.
--			runVMQEMUImg(t, qemuImg, "compare", "-f", "qcow2", "-F", "raw", converted, reference)
- 		})
- 	}
- }
- 
--func TestVMDiskConversionRejectsInvalidOrDependentImages(t *testing.T) {
-+func TestVMDiskValidationRejectsInvalidOrDependentImages(t *testing.T) {
- 	qemuImg := requireVMQEMUImg(t)
- 	for _, kind := range []string{"unsupported format", "corrupt qcow2", "backing file", "external data file"} {
- 		t.Run(kind, func(t *testing.T) {
- 			dir := t.TempDir()
- 			source := filepath.Join(dir, "source.img")
- 			switch kind {
- 			case "unsupported format":
--				runVMQEMUImg(t, qemuImg, "create", "-f", "vpc", source, "1M")
-+				runVMQEMUImg(t, qemuImg, "create", "-f", "qcow", source, "1M")
- 			case "corrupt qcow2":
- 				runVMQEMUImg(t, qemuImg, "create", "-f", "qcow2", source, "1M")
- 				content, err := os.ReadFile(source)
-@@ -88,7 +109,7 @@ func TestVMDiskConversionRejectsInvalidOrDependentImages(t *testing.T) {
- 				runVMQEMUImg(t, qemuImg, "create", "-f", "qcow2", "-o", "data_file="+filepath.Join(dir, "data.raw"), source, "1M")
- 			}
- 			if err := runVMConversionDockerfile(t, qemuImg, dir, "source.img"); err == nil {
--				t.Fatal("expected image conversion to fail")
-+				t.Fatal("expected image validation to fail")
- 			}
- 			if _, err := os.Stat(filepath.Join(dir, "rootdisk.qcow2")); !os.IsNotExist(err) {
- 				t.Fatalf("rejected image must not produce an output disk: %v", err)
-@@ -97,7 +118,7 @@ func TestVMD
+ 			if err != nil {
 ```
 
-**File**: `builder/exector/build_from_vm_test.go` (modified, +17/-14)
+**File**: `api/controller/pod_log_stream_test.go` (modified, +71/-0)
 ```diff
-@@ -27,6 +27,9 @@ func TestResolveVMBuildMediaDistinguishesISOAndDiskImages(t *testing.T) {
- 		{name: "plain qcow2", fileName: "ubuntu.qcow2", want: vmBuildMediaDisk},
- 		{name: "plain img", fileName: "ubuntu.img", want: vmBuildMediaDisk},
- 		{name: "plain VMDK", fileName: "Windows10.VMDK", want: vmBuildMediaDisk},
-+		{name: "VirtualBox disk", fileName: "linux.vdi", want: vmBuildMediaDisk},
-+		{name: "Virtual PC disk", fileName: "windows.vhd", want: vmBuildMediaDisk},
-+		{name: "Hyper-V disk", fileName: "windows.VHDX", want: vmBuildMediaDisk},
- 		{name: "gzip disk export", fileName: "disk.img.gz", want: vmBuildMediaDisk},
- 		{name: "xz disk export", fileName: "disk.qcow2.xz", want: vmBuildMediaDisk},
- 		{name: "tar disk export", fileName: "disk.tar", want: vmBuildMediaDisk},
-@@ -46,7 +49,7 @@ func TestResolveVMBuildMediaDistinguishesISOAndDiskImages(t *testing.T) {
- }
- 
- func TestResolveVMBuildMediaRejectsUnknownFormats(t *testing.T) {
--	if _, err := resolveVMBuildMedia("ubuntu.vdi"); err == nil {
-+	if _, err := resolveVMBuildMedia("ubuntu.unknown"); err == nil {
- 		t.Fatal("expected unknown vm media format to fail")
- 	}
- }
-@@ -62,22 +65,22 @@ func TestRunVMBuildRejectsUnmanagedLocalPathBeforeAnyReadOrCleanup(t *testing.T)
- }
- 
- // capability_id: rainbond.vm-build.vmdk-self-contained
--func TestRenderVMDKRequiresConversionAndDisablesNetwork(t *testing.T) {
-+func TestRenderVMDKValidatesWithoutConvertingDisk(t *testing.T) {
- 	dockerfile, err := renderVMDockerfile("windows.vmdk")
- 	if err != nil {
- 		t.Fatal(err)
- 	}
--	for _, fragment := range []string{"RUN --network=none ", `"driver":"vmdk"`, `"driver":"file"`, `"backing":null`, "qemu-img convert -p -O qcow2", "qemu-img check -f qcow2", "rootdisk.tmp.qcow2", "COPY --from=convert --chown=107:107 /work/rootdisk.qcow2 /disk/"} {
-+	for _, fragment := range []string{"RUN --network=none ", `"driver":"vmdk"`, `"driver":"file"`, `"backing":null`, `qemu-img check "$input"`, "COPY --from=validate --chown=107:107 /work/source.img /disk/rootdisk.vmdk"} {
- 		if !strings.Contains(dockerfile, fragment) {
--			t.Fatal("missing converter safety contract", fragment)
-+			t.Fatal("missing VMDK validation or publication contract", fragment)
- 		}
- 	}
--	if strings.Contains(dockerfile, "ADD --chown=107:107 windows.vmdk /disk/") {
--		t.Fatal("VMDK cannot be published directly as a runtime disk")
-+	if strings.Contains(dockerfile, "qemu-img convert") || strings.Contains(dockerfile, ".qcow2") {
-+		t.Fatal("VMDK must reach CDI unchanged, without a Builder format conversion")
- 	}
- 	for _, name := range []string{"windows.vmdk.gz", "windows.vmdk.xz"} {
- 		if _, err := renderVMDockerfile(name); err == nil {
--			t.Fatal("wrapped VMDK bypassed converter preflight")
-+			t.Fatal("wrapped VMDK bypassed validation")
- 		}
- 	}
- }
-@@ -95,7 +98,7 @@ func TestRenderVMDockerfileUsesDedicatedTemplatesPerMedia(t *testing.T) {
- 	if err != nil {
- 		t.Fatalf("render qcow2 dockerfile: %v", err)
- 	}
--	if diskDockerfile != "FROM scratch\nADD --chown=107:107 rootdisk.qcow2 /disk/\n" {
-+	if !strings.Contains(diskDockerfile, "COPY rootdisk.qcow2 /work/source.img\n") || strings.Contains(diskDockerfile, "qemu-img convert") {
- 		t.Fatalf("unexpected disk dockerfile: %q", diskDockerfile)
- 	}
- }
-@@ -124,20 +127,20 @@ func TestRenderVMDockerfileUsesHTTPArtifactForGzipRawExport(t *testing.T) {
- 	}
- }
- 
--func TestRenderVMDockerfileUsesQCOW2ConversionForRawDisk(t *testing.T) {
-+func TestRenderVMDockerfileValidatesDiskForCDI(t *testing.T) {
- 	dockerfile, err := renderVMDockerfile("rootdisk.img")
- 	if err != nil {
- 		t.Fatalf("render raw disk dockerfile: %v", err)
- 	}
- 	for _, instruction := range []string{
--		"FROM quay.io/kubevirt/cdi-importer:v1.65.0 AS convert\n",
-+		"FROM quay.io/kubevirt/cdi-importer:v1.65.0 AS validate\n",
- 		"COPY rootdisk.img /work/source.img\n",
- 		"/usr/bin/qemu-img info --output=json /work/source.img",
--		`/usr/bin/qemu-img convert -p -f "$format" -O qcow2`,
--		"COPY --from=convert --chown=107:107 /work/rootdisk.qcow2 /disk/\n",
-+		`/usr/bin/qemu-img check -f "$format" /work/source.img`,
-+		"COPY --from=validate --chown=107:107 /work/source.img /disk/rootdisk.img\n",
- 	} {
- 		if !strings.Contains(dockerfile, instruction) {
--			t.Fatalf("missing disk conversion instruction %q in %q", instruction, dockerfile)
-+			t.Fatalf("missing disk validation instruction %q in %q", instruction, dockerfile)
- 		}
- 	}
- }
-@@ -162,7 +165,7 @@ func TestRenderVMDockerfileRejectsUnsafeFileNames(t *testing.T) {
- func TestRenderVMDockerfileRetainsArchiveAndISOPaths(t *testing.T) {
- 	for _, name := range []string{
- 		"disk.tar", "disk.tar.gz", "disk.tar.xz", "disk.qcow2.gz", "disk.qcow2.xz", "disk.img.xz",
--		"乌班图.qcow2", "磁盘１.qcow2", "磁盘.tar", "磁盘.tar.gz", "磁盘.tar.xz", "磁盘.qcow2.gz", "磁盘.qcow2.xz", "磁盘.img.xz",
-+		"磁盘.tar", "磁盘.tar.gz", "磁盘.tar.xz", "磁盘.qcow2.gz", "磁盘.qcow2.xz", "磁盘.img.xz",
- 	} {
- 		t.Run(name, func(t *testing.T) {
- 			got, err := renderVMDockerfile(name)
-```
-
-**File**: `builder/exector/vm_disk_binding.go` (renamed, +27/-21)
-```diff
-@@ -6,45 +6,46 @@ import (
+@@ -8,6 +8,8 @@ import (
+ 	"net/http"
+ 	"net/http/httptest"
  	"strings"
- 
- 	"github.com/distribution/reference"
-+	"github.com/goodrain/rainbond/builder/sourceutil"
- 	"github.com/goodrain/rainbond/db"
- 	dbmodel "github.com/goodrain/rainbond/db/model"
++	"sync"
++	"sync/atomic"
+ 	"testing"
+ 	"time"
  )
- 
--type vmdkRootConsumer struct {
-+type vmDiskRootConsumer struct {
- 	VolumeName string `json:"volume_name"`
- 	DiskKey    string `json:"disk_key"`
- 	SourceType string `json:"source_type"`
- 	Format     string `json:"format"`
- 	ImageURL   string `json:"image_url"`
+@@ -236,3 +238,72 @@ func (w *observedLogWriter) Flush() {
  }
- 
--func invalidVMDKConsumer() error {
--	return fmt.Errorf("vm_vmdk_runtime_binding_invalid: 当前根盘未绑定本次转换的QCOW2镜像，请通过VMDK入口重新创建，不能直接导入原VMDK下载地址")
-+func invalidVMDiskConsumer() error {
-+	return fmt.Errorf("vm_disk_runtime_binding_invalid: 当前根盘未绑定本次校验发布的磁盘镜像，请通过磁盘镜像入口重新创建，不能直接导入未经校验的下载地址")
- }
- 
--func validateVMDKRuntimeConsumer(raw, image, local string) error {
-+func validateVMDiskRuntimeConsumer(raw, image, local string) error {
- 	if len(raw) == 0 || len(raw) > 1<<20 {
--		return invalidVMDKConsumer()
-+		return invalidVMDiskConsumer()
- 	}
--	var keyed map[string]vmdkRootConsumer
--	var root *vmdkRootConsumer
-+	var keyed map[string]vmDiskRootConsumer
-+	var root *vmDiskRootConsumer
- 	if err := json.Unmarshal([]byte(raw), &keyed); err == nil {
- 		for key, item := range keyed {
- 			if item.VolumeName == "" {
- 				item.VolumeName = key
- 			}
- 			if item.VolumeName == "disk" {
- 				if root != nil {
--					return invalidVMDKConsumer()
-+					return invalidVMDiskConsumer()
- 				}
- 				copy := item
- 				root = &copy
- 			}
- 		}
- 	} else {
--		var list []vmdkRootConsumer
-+		var list []vmDiskRootConsumer
- 		if err = json.Unmarshal([]byte(raw), &list); err != nil {
--			return invalidVMDKConsumer()
-+			return invalidVMDiskConsumer()
- 		}
- 		for _, item := range list {
- 			name := item.VolumeName
-@@ -53,15 +54,20 @@ func validateVMDKRuntimeConsumer(raw, image, local string) error {
- 			}
- 			if name == "disk" {
- 				if root != nil {
--					return invalidVMDKConsumer()
-+					return invalidVMDiskConsumer()
- 				}
- 				copy := item
- 				root = &copy
- 			}
- 		}
- 	}
--	if root == nil || strings.ToLower(strings.TrimSpace(root.SourceType)) != "registry" || strings.ToLower(strings.TrimSpace(root.Format)) != "qcow2" {
--		return invalidVMDKConsumer()
-+	if root == nil || strings.ToLower(strings.TrimSpace(root.SourceType)) != "registry" {
-+		return invalidVMDiskConsumer()
-+	}
-+	// CDI probes the actual disk, including legacy QCOW2 artifacts. New builds
-+	// preserve the original format while retaining the server-owned task target.
-+	if !sourceutil.IsVMPlainDiskFormat(root.Format) {
-+		return invalidVMDiskConsumer()
- 	}
- 	strip := func(value string) string {
- 		value = strings.TrimSpace(value)
-@@ -77,7 +83,7 @@ func validateVMDKRuntimeConsumer(raw, image, local string) error {
- 	}
- 	actual := strip(root.ImageURL)
- 	if actual == "" {
--		return invalidVMDKConsumer()
-+		return invalidVMDiskConsumer()
- 	}
- 	if !qualified(actual) {
- 		// Worker resolves bare task names against its internal registry, not
-@@ -87,7 +93,7 @@ func validateVMDKRuntimeConsumer(raw, image, local string) error {
- 				return nil
- 			}
- 		}
--		return invalidVMDKConsumer()
-+		return invalidVMDiskConsumer()
- 	}
- 	normalize := func(value string) string {
- 		value = strip(value)
-@@ -103,10 +109,10 @@ func validateVMDKRuntimeConsumer(raw, image, local string) error {
- 	if expected := normalize(local); expected != "" && normalize(actual) == expected {
- 		return nil
- 	}
--	return invalidVMDKConsumer()
-+	return invalidVMDiskConsumer()
- }
- 
--func (v *VMBuildItem) validateVMDKRuntimeBinding() error {
-+func (v *VMBuildItem) validateVMDiskRuntimeBinding() error {
- 	if v.SkipVersionStore {
- 		return nil
- 	} // delivery-only artifact, never a VM start.
-@@ -115,18 +121,18 @@ func (v *VMBuildItem) validateVMDKRuntimeBinding() error {
- 		reader = func() (string, error) {
- 			manager := db.GetManager()
- 			if manager == nil || manager.ComponentK8sAttributeDao() == nil {
--				return "", invalidVMDKConsumer()
-+				return "", invalidVMDiskConsumer()
- 			}
- 			attr, err := manager.ComponentK8sAttributeDao().GetByComponentIDAndName(v.ServiceID, dbmodel.K8sAttributeNameVMDiskImports)
- 			if err != nil || attr == nil {
--				return "", invalidVMDKConsumer()
-+				return "", invalidVMDiskConsumer()
- 			}
- 			return attr.AttributeValue, nil
- 		}
- 	}
- 	raw, err := reader()
- 	if err != nil {
--		return invalidVMDKConsumer()
-+		return invalidVMDiskConsumer()
- 	}
--	return validateVMDKRuntimeConsumer(raw, v.Image, v.localImageName())
-+	return validateVMDiskRuntimeConsumer(raw, v.Image, v.localImageName())
- }
-```
-
-**File**: `builder/exector/vm_disk_binding_test.go` (added, +88/-0)
-```diff
-@@ -0,0 +1,88 @@
-+package exector
+ func (w *observedLogWriter) WriteString(s string) (int, error) { return w.Write([]byte(s)) }
+ func (w *failingLogWriter) WriteString(s string) (int, error)  { return w.Write([]byte(s)) }
 +
-+import (
-+	"errors"
-+	"strings"
-+	"testing"
-+)
-+
-+// capability_id: rainbond.vm-build.vmdk-runtime-binding
-+func TestVMDKRuntimeConsumerMustUseThisValidatedRegistryImage(t *testing.T) {
-+	for _, raw := range []string{
-+		`{"disk":{"source_type":"registry","format":"vmdk","image_url":"docker://goodrain.me/zqh/windows:20261123"}}`,
-+		`[{"volume_name":"disk","source_type":"registry","format":"vmdk","image_url":"zqh/windows:20261123"}]`,
-+		`[{"disk_key":"disk","source_type":" registry ","format":" VMDK ","image_url":"docker://zqh/windows:20261123"}]`,
-+		`{"disk":{"source_type":"registry","format":"qcow2","image_url":"docker://goodrain.me/zqh/windows:20261123"}}`,
-+		`[{"volume_name":"disk","source_type":"registry","format":"qcow2","image_url":"zqh/windows:20261123"}]`,
-+	} {
-+		if err := validateVMDiskRuntimeConsumer(raw, "zqh/windows:20261123", "goodrain.me/zqh/windows:20261123"); err != nil {
-+			t.Fatal("validated task registry binding rejected", err)
-+		}
-+	}
-+	for _, raw := range []string{
-+		`{"disk":{"source_type":"http","format":"qcow2","image_url":"https://example.invalid/renamed.img"}}`,
-+		`{"disk":{"source_type":"http","format":"vmdk","image_url":"https://example.invalid/source.vmdk"}}`,
-+		`{"disk":{"source_type":"registry","format":"iso","image_url":"goodrain.me/zqh/windows:20261123"}}`,
-+		`{"disk":{"source_type":"registry","format":"","image_url":"goodrain.me/zqh/windows:20261123"}}`,
-+		`{"disk":{"source_type":"registry","format":"vmdk","image_url":"goodrain.me/zqh/windows:another-task"}}`,
-+		`{"disk":{"source_type":"registry","format":"qcow2","image_url":"goodrain.me/other:20261123"}}`,
-+		`{"disk":{"source_type":"disk","format":"tar","image_url":"https://example.invalid/renamed.tar"}}`,
-+		`{}`, `null`, `{"data":{"source_type":"registry","format":"qcow2","image_url":"goodrain.me/zqh/windows:20261123"}}`,
-+	} {
-+		if err := validateVMDiskRuntimeConsumer(raw, "zqh/windows:20261123", "goodrain.me/zqh/windows:20261123"); err == nil {
-+			t.Fatal("unvalidated/unrelated root consumer accepted", raw)
-+		}
-+	}
-+	good := `{"disk":{"source_type":"registry","format":"vmdk","image_url":"zqh/windows:20261123"}}`
-+	item := &VMBuildItem{Image: "zqh/windows:20261123", readVMRootImports: func() (string, error) { return good, nil }}
-+	if err := item.validateVMDiskRuntimeBinding(); err != nil {
-+		t.Fatal(err)
-+	}
-+	item.readVMRootImports = func() (string, error) { return "", errors.New("read unavailable") }
-+	if err := item.validateVMDiskRuntimeBinding(); err == nil {
-+		t.Fatal("binding read error was hidden")
-+	}
-+	item.SkipVersionStore = true
-+	item.readVMRootImports = func() (string, error) {
-+		t.Fatal("delivery-only artifact must not claim a runtime consumer")
-+		return "", nil
-+	}
-+	if err := item.validateVMDiskRuntimeBinding(); err != nil {
-+		t.Fatal(err)
-+	}
-+}
-+
-+// capability_id: rainbond.vm-build.vmdk-runtime-binding
-+func TestVMDKBareInternalImageNeverMatchesExternalDockerHub(t *testing.T) {
-+	for _, format := range []string{"vmdk", "qcow2"} {
-+		for _, actual := range []string{"zqh:vm-id", "docker://zqh:vm-id", "goodrain.me/zqh:vm-id", "docker://goodrain.me/zqh:vm-id"} {
-+			raw := `{"disk":{"source_type":"registry","format":"` + format + `","image_url":"` + actual + `"}}`
-+			if err := validateVMDiskRuntimeConsumer(raw, "zqh:vm-id", "goodrain.me/zqh:vm-id"); err != nil {
-+				t.Fatal("internal task image rejected", format, actual, err)
-+			}
-+		}
-+		for _, actual := range []string{"docker.io/library/zqh:vm-id", "docker://docker.io/library/zqh:vm-id", "index.docker.io/library/zqh:vm-id", "docker.io/zqh:vm-id", "other.example/zqh:vm-id", "goodrain.me/zqh:another-task"} {
-+			raw := `{"disk":{"source_type":"registry","format":"` + format + `","image_url":"` + actual + `"}}`
-+			if err := validateVMDiskRuntimeConsumer(raw, "zqh:vm-id", "goodrain.me/zqh:vm-id"); err == nil {
-+				t.Fatal("unrelated registry image falsely matched internal task image", format, actual)
-+			}
-+		}
-+	}
-+}
-+
-+// capability_id: rainbond.vm-build.vmdk-runtime-binding
-+func TestVMDKValidatedRuntimeConsumerRequiresOneRootDisk(t *testing.T) {
-+	for _, raw := range []string{
-+		`{"disk":{"source_type":"registry","format":"vmdk","image_url":"goodrain.me/zqh:vm-id"},"second":{"volume_name":"disk","source_type":"registry","format":"qcow2","image_url":"goodrain.me/zqh:vm-id"}}`,
-+		`[{"disk_key":"disk","source_type":"registry","format":"vmdk","image_url":"goodrain.me/zqh:vm-id"},{"volume_name":"disk","source_type":"registry","format":"qcow2","image_url":"goodrain.me/zqh:vm-id"}]`,
-+		`{"data":{"source_type":"registry","format":"vmdk","image_url":"goodrain.me/zqh:vm-id"}}`,
-+	} {
-+		if err := validateVMDiskRuntimeConsumer(raw, "zqh:vm-id", "goodrain.me/zqh:vm-id"); err == nil {
-+			t.Fatal("missing or duplicate root disk accepted", raw)
-+		}
-+	}
-+	message := invalidVMDiskConsumer().Error()
-+	if !strings.Contains(message, "本次校验发布的磁盘镜像") || strings.Contains(message, "QCOW2") || strings.Contains
-```
-
-**File**: `builder/exector/vm_image_media_test.go` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+package exector
-+
-+import (
-+	"bytes"
-+	"compress/gzip"
-+	"encoding/binary"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
-+)
-+
-+func writeVMImageMediaFixture(t *testing.T, name string, data []byte) string {
-+	t.Helper()
-+	dir := t.TempDir()
-+	if err := os.WriteFile(filepath.Join(dir, name), data, 0600); err != nil {
-+		t.Fatal(err)
-+	}
-+	return dir
-+}
-+
-+func vmISOFixture() []byte {
-+	data := make([]byte, 64<<10)
-+	copy(data[16*2048:], []byte{1, 'C', 'D', '0', '0', '1', 1})
-+	return data
-+}
-+
-+// capability_id: rainbond.vm-build.content-media-routing
-+func TestISOContentRenamedAsDiskUsesInstallerMedia(t *testing.T) {
-+	for _, name := range []string{"installer.img", "installer.raw", "installer.qcow2", "installer.iso"} {
-+		t.Run(name, func(t *testing.T) {
-+			dockerfile, boundDisk, err := renderVMSourceDockerfileChecked(writeVMImageMediaFixture(t, name, vmISOFixture()), name)
-+			if err != nil || boundDisk {
-+				t.Fatalf("ISO must not require a registry root import: %v %v", boundDisk, err)
-+			}
-+			if !strings.Contains(dockerfile, "COPY --chown=107:107 "+name+" /disk/") || strings.Contains(dockerfile, "qemu-img") {
-+				t.Fatalf("ISO must retain its optical-media artifact: %s", dockerfile)
-+			}
-+		})
-+	}
-+}
-+
-+// capability_id: rainbond.vm-build.content-media-routing
-+func TestStructuredDiskRenamedAsISOStillRequiresValidationAndBinding(t *testing.T) {
-+	for _, magic := range [][]byte{{'Q', 'F', 'I', 0xfb}, []byte("vhdxfile")} {
-+		data := vmISOFixture()
-+		copy(data, magic)
-+		name := "misnamed.iso"
-+		dockerfile, boundDisk, err := renderVMSourceDockerfileChecked(writeVMImageMediaFixture(t, name, data), name)
-+		if err != nil || !boundDisk || !strings.Contains(dockerfile, "qemu-img info --output=json") ||
-+			!strings.Contains(dockerfile, "COPY "+name+" /work/source.img") {
-+			t.Fatalf("structured disk must keep validation and its owned root: %v %v %s", boundDisk, err, dockerfile)
-+		}
-+	}
-+}
-+
-+// capability_id: rainbond.vm-build.content-media-routing
-+func TestMediaProbeDoesNotBypassDiskDependencyChecks(t *testing.T) {
-+	for _, kind := range []string{"vmdk", "vdi-parent"} {
-+		data := vmISOFixture()
-+		if kind == "vmdk" {
-+			copy(data, "KDMV") // Invalid VMDK must fail before ISO classification.
-+		} else {
-+			binary.LittleEndian.PutUint32(data[64:], 0xbeda107f)
-+			binary.LittleEndian.PutUint32(data[68:], 0x00010001)
-+			binary.LittleEndian.PutUint32(data[76:], 4)
-+		}
-+		_, _, err := renderVMSourceDockerfileChecked(writeVMImageMediaFixture(t, "misnamed.img", data), "misnamed.img")
-+		if err == nil {
-+			t.Fatal("an optical marker must not bypass invalid/dependent disk checks", kind)
-+		}
-+	}
-+}
-+
-+// capability_id: rainbond.vm-build.content-media-routing
-+func TestUnknownAndWrappedMediaKeepExistingBuildRouting(t *testing.T) {
-+	var gz bytes.Buffer
-+	writer := gzip.NewWriter(&gz)
-+	if _, err := writer.Write(make([]byte, 64<<10)); err != nil {
-+		t.Fatal(err)
-+	}
-+	if err := writer.Close(); err != nil {
-+		t.Fatal(err)
-+	}
-+	for _, tt := range []struct {
-+		name     string
-+		data     []byte
-+		bound    bool
-+		fragment string
++// capability_id: rainbond.pod-logs.reader-release
++func TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns(t *testing.T) {
++	cases := []struct {
++		name   string
++		reader io.Reader
 +	}{
-+		{"plain.img", make([]byte, 64<<10), true, "qemu-img info --output=json"},
-+		{"legacy.iso", []byte("UDF or old ISO retains suffix routing"), false, "COPY --chown=107:107 legacy.iso /disk/"},
-+		{"disk.raw.gz", gz.Bytes(), false, "COPY disk.raw.gz /disk/disk.img.gz"},
-+		{"installer.iso.gz", gz.Bytes(), false, "COPY --chown=107:107 installer.iso.gz /disk/"},
-+	} {
-+		t.Run(tt.name, func(t *testing.T) {
-+			dockerfile, boundDisk, err := renderVMSourceDockerfileChecked(writeVMImageMediaFixture(t, tt.name, tt.data), tt.name)
-+			if err != nil || boundDisk != tt.bound || !strings.Contains(dockerfile, tt.fragment) {
-+				t.Fatalf("legacy media routing changed: %v %v %s", boundDisk, err, dockerfile)
++		{name: "EOF", reader: strings.NewReader("last sidecar line\n")},
++		{name: "read error", reader: failedLogReader{}},
++		{name: "oversized line", reader: strings.NewReader(strings.Repeat("x", 1024*1024+1))},
++	}
++	for _, tc := range cases {
++		t.Run(tc.name, func(t *testing.T) {
++			ctx, cancel := context.WithCancel(context.Background())
++			defer cancel()
++			quiet, quietWriter := io.Pipe()
++			defer quietWriter.Close()
++			ended := &countedLogReader{Reader: tc.reader, closed: make(chan struct{})}
++			open := func(_ context.Context, name string) (io.ReadCloser, error) {
++				if name == "sidecar" {
++					return ended, nil
++				}
++				return quiet, nil
++			}
++			done := make(chan struct{})
++			go func() {
++				defer close(done)
++				streamPodLogs(httptest.NewRecorder(), httptest.NewRequest("GET", "/logs", nil).WithContext(ctx),
++					[]string{"main", "sidecar"}, nil, open)
++			}()
++			select {
++			case <-ended.closed:
++			case <-time.After(time.Second):
++				t.Error("finished container reader retained by active container")
++			}
++			select {
++			case <-done:
++				t.Error("finishing one container closed the other container's stream")
++			default:
++			}
++			cancel()
++			select {
++			case <-done:
++			case <-time.After(time.Second):
++				t.Fatal("client cancellation failed to release readers")
++			}
++			if got := ended.closeCount.Load(); got != 1 {
++				t.Errorf("reader closed %d times, want once", got)
 +			}
 +		})
 +	}
 +}
++
++type countedLogReader struct {
++	io.Reader
++	closed     chan struct{}
++	closeCount atomic.Int32
++	once       sync.Once
++}
++
++func (r *countedLogReader) Close() error {
++	r.closeCount.Add(1)
++	r.once.Do(func() { close(r.closed) })
++	return nil
++}
++
++type failedLogReader struct{}
++
++func (failedLogReader) Read([]byte) (int, error) { return 0, errors.New("log transport interrupted") }
 ```
 
-**File**: `builder/exector/vm_native_disk_test.go` (added, +71/-0)
+**File**: `test-manifest.json` (modified, +18/-0)
 ```diff
-@@ -0,0 +1,71 @@
-+package exector
+@@ -8505,6 +8505,24 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.pod-logs.reader-release",
++      "title": "Release each completed log reader immediately and close transports only once",
++      "title_zh": "Release each completed log reader immediately and close transports only once",
++      "interface_type": "workflow",
++      "interface": "controller.streamPodLogs",
++      "code_paths": [
++        "api/controller/pod_log_stream.go"
++      ],
++      "tests": [
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.pod-logs.tenant-context-guard",
+       "title": "Reject pod logs without tenant context",
+```
+
+**File**: `test-manifest.md` (modified, +11/-0)
+```diff
+@@ -435,6 +435,7 @@
+ | rainbond.plugins.scoped-context-reads | Plugin reads preserve request budget and scope tenant enrichment | active | regression | clusterAction.ListPlugins | api/handler/plugin_reads_test.go |
+ | rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
+ | rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
++| rainbond.pod-logs.reader-release | Release each completed log reader immediately and close transports only once | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns |
+ | rainbond.pod-logs.tenant-context-guard | Reject pod logs without tenant context | active | regression | api/controller.PodController.PodLogs | api/controller/pods_test.go::TestPodLogsRejectsInvalidTenantContext<br>api/controller/pods_test.go::TestPodLogsWithTenantPreservesLogValidation |
+ | rainbond.rainbondfile.missing | 缺少 rainbondfile 时返回未找到 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ReturnsNotFoundWhenMissing |
+ | rainbond.rainbondfile.parse | 解析 rainbondfile YAML 配置 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ParsesYamlConfig |
+@@ -5154,6 +5155,16 @@
+ - 代码路径: `api/controller/pod_log_stream.go`, `api/controller/pods.go`
+ - 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders`, `api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF`, `api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming`
+ 
++### Release each completed log reader immediately and close transports only once
++
++- Capability ID: `rainbond.pod-logs.reader-release`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `controller.streamPodLogs`
++- 代码路径: `api/controller/pod_log_stream.go`
++- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamClosesFinishedReaderWhileOtherContainerRuns`
++
+ ### Reject pod logs without tenant context
+ 
+ - Capability ID: `rainbond.pod-logs.tenant-context-guard`
+```
+
+---
+
+### Incident Patch 2: `17de7b0a` (2026-12-01)
+**Commit Message**: fix: keep pod log streams alive behind proxies
+
+Signed-off-by: 张启航 <[REDACTED_EMAIL]>
+Co-authored-by: 张启航 <[REDACTED_EMAIL]>
+
+**File**: `api/controller/pod_log_stream.go` (added, +123/-0)
+```diff
+@@ -0,0 +1,123 @@
++package controller
 +
 +import (
++	"bufio"
++	"context"
 +	"fmt"
-+	"os"
-+	"path/filepath"
-+	"strings"
-+	"testing"
++	"io"
++	"net/http"
++	"sync"
++	"time"
++
++	"github.com/sirupsen/logrus"
 +)
 +
-+// capability_id: rainbond.vm-build.native-disk-artifacts
-+func TestNativeDiskBuildRejectsMissingRuntimeBindingBeforePublication(t *testing.T) {
-+	for _, name := range []string{"source.img", "source.raw", "source.qcow2"} {
-+		t.Run(name, func(t *testing.T) {
-+			dir := t.TempDir()
-+			if err := os.WriteFile(filepath.Join(dir, name), make([]byte, 512), 0600); err != nil {
-+				t.Fatal(err)
-+			}
-+			reads := 0
-+			item := &VMBuildItem{Image: "team/disk:build-one", readVMRootImports: func() (string, error) {
-+				reads++
-+				return `{}`, nil
-+			}}
-+			if err := item.vmBuild(dir); err == nil || !strings.Contains(err.Error(), "vm_disk_runtime_binding_invalid") {
-+				t.Fatalf("unbound disk must fail before any image build or publication: %v", err)
-+			}
-+			if reads != 1 {
-+				t.Fatal("every plain disk must verify its server-owned runtime consumer")
-+			}
-+			if _, err := os.Stat(filepath.Join(dir, "Dockerfile")); !os.IsNotExist(err) {
-+				t.Fatal("unbound disk must not reach the image build stage")
-+			}
-+		})
++// streamPodLogs serializes log lines and SSE comments on one response writer.
++// Heartbeats must not race with log writes or become application log messages.
++func streamPodLogs(w http.ResponseWriter, r *http.Request, containers []string, heartbeat <-chan time.Time,
++	open func(context.Context, string) (io.ReadCloser, error),
++) {
++	flusher, ok := w.(http.Flusher)
++	if !ok {
++		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
++		return
 +	}
-+}
++	ctx, cancel := context.WithCancel(r.Context())
++	var workers sync.WaitGroup
++	var streams []io.ReadCloser
++	defer func() {
++		cancel()
++		for _, stream := range streams {
++			stream.Close()
++		}
++		workers.Wait()
++	}()
 +
-+// capability_id: rainbond.vm-build.native-disk-artifacts
-+func TestNativeDiskArtifactsPreserveFormatForCDI(t *testing.T) {
-+	for _, name := range []string{"disk.qcow2", "disk.raw", "disk.img", "disk.vdi", "disk.vhd", "disk.VHDX", "磁盘.qcow2", "迁移.vhdx"} {
-+		t.Run(name, func(t *testing.T) {
-+			dockerfile, err := renderVMDockerfile(name)
-+			if err != nil {
-+				t.Fatal(err)
++	// Each container opens independently: a quiet sidecar may not send its
++	// upstream headers until it has a log line. It must not block other logs.
++	type openedLogStream struct {
++		stream io.ReadCloser
++		err    error
++	}
++	opened := make(chan openedLogStream)
++	lines := make(chan string, 100)
++	for _, name := range containers {
++		workers.Add(1)
++		go func(name string) {
++			defer workers.Done()
++			stream, err := open(ctx, name)
++			select {
++			case opened <- openedLogStream{stream: stream, err: err}:
++			case <-ctx.Done():
++				if stream != nil {
++					stream.Close()
++				}
++				return
 +			}
-+			for _, want := range []string{"RUN --network=none ", "COPY " + name + " /work/source.img", "qemu-img info --output=json", "COPY --from=validate --chown=107:107 /work/source.img /disk/rootdisk.img"} {
-+				if !strings.Contains(dockerfile, want) {
-+					t.Fatal("disk must be validated before publishing its original bytes", want)
++			if err != nil {
++				if !isExpectedLogStreamClose(ctx, err) {
++					logrus.Warningf("Error opening log stream for container %s: %v", name, err)
++				}
++				return
++			}
++			scanner := bufio.NewScanner(stream)
++			scanner.Buffer(make([]byte, 0, 64*1024), 1024*1024)
++			for scanner.Scan() {
++				line := sanitizeLogLine(scanner.Text())
++				if len(containers) > 1 {
++					line = fmt.Sprintf("[%s] %s", name, line)
++				}
++				select {
++				case lines <- line:
++				case <-ctx.Done():
++					return
 +				}
 +			}
-+			if strings.Contains(dockerfile, "qemu-img convert") || strings.Contains(dockerfile, "rootdisk.qcow2") {
-+				t.Fatal("Builder must leave the single disk conversion to CDI")
++			if err := scanner.Err(); err != nil && !isExpectedLogStreamClose(ctx, err) {
++				logrus.Warningf("Error reading log stream for container %s: %v", name, err)
++			}
++		}(name)
++	}
++	go func() { workers.Wait(); close(lines) }()
++
++	for {
++		var frame string
++		select {
++		case <-ctx.Done():
++			return
++		case result := <-opened:
++			if result.err != nil {
++				continue
++			}
++			streams = append(streams, result.stream)
++			if len(streams) == 1 {
++				// Keep upstream errors as HTTP errors until one stream opens.
++				w.Header().Set("Content-Type", "text/event-stream")
++				w.Header().Set("Cache-Control", "no-cache, no-transform")
++				w.Header().Set("X-Accel-Buffering", "no")
++				flusher.Flush()
++			}
++			continue
++		case <-heartbeat:
++			if len(streams) == 0 {
++				continue
++			}
++			frame = ": heartbeat\n\n"
++		case line, ok := <-lines:
++			if !ok {
++				if len(streams) == 0 {
++					http.Error(w, "Error opening log stream", http.StatusInternalServerError)
++				}
++				return
++			}
++			frame = "data: " + line + "\n\n"
++		}
++		if _, err := io.WriteString(w, frame); err != nil {
++			if !isExpectedLogStreamClose(ctx, err) && !isTransportError(err) {
++				logrus.Warningf("Error writing pod log stream: %v", err)
++			}
++			return
++		}
++		flusher.Flush()
++	}
++}
+```
+
+**File**: `api/controller/pod_log_stream_test.go` (added, +238/-0)
+```diff
+@@ -0,0 +1,238 @@
++package controller
++
++import (
++	"bufio"
++	"context"
++	"errors"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"time"
++)
++
++// capability_id: rainbond.pod-logs.proxy-keepalive
++func TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders(t *testing.T) {
++	for _, containers := range [][]string{{"main"}, {"main", "sidecar"}} {
++		t.Run(strings.Join(containers, "+"), func(t *testing.T) {
++			readers := make([]*io.PipeReader, len(containers))
++			for i := range readers {
++				readers[i], _ = io.Pipe()
++			}
++			closed := make(chan struct{}, len(containers))
++			open := func(_ context.Context, container string) (io.ReadCloser, error) {
++				for i, name := range containers {
++					if name == container {
++						return &trackedLogReader{ReadCloser: readers[i], closed: closed}, nil
++					}
++				}
++				return nil, errors.New("unknown container")
++			}
++			ticks := make(chan time.Time)
++			done := make(chan struct{})
++			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				defer close(done)
++				streamPodLogs(w, r, containers, ticks, open)
++			}))
++			defer server.Close()
++			response, err := server.Client().Get(server.URL)
++			if err != nil {
++				t.Fatal(err)
++			}
++			defer response.Body.Close()
++			if response.Header.Get("X-Accel-Buffering") != "no" {
++				t.Error("proxy buffering is not disabled")
++			}
++			if !strings.Contains(response.Header.Get("Cache-Control"), "no-transform") {
++				t.Error("proxy transformations are not disabled")
++			}
++			received := make(chan string, 1)
++			go func() { line, _ := bufio.NewReader(response.Body).ReadString('\n'); received <- line }()
++			ticks <- time.Now()
++			select {
++			case frame := <-received:
++				if frame != ": heartbeat\n" {
++					t.Errorf("unexpected heartbeat: %q", frame)
++				}
++			case <-time.After(time.Second):
++				t.Fatal("idle heartbeat was not flushed")
++			}
++			response.Body.Close()
++			select {
++			case <-done:
++			case <-time.After(time.Second):
++				t.Fatal("client disconnect did not stop stream")
++			}
++			for range containers {
++				select {
++				case <-closed:
++				case <-time.After(time.Second):
++					t.Fatal("reader leaked after disconnect")
++				}
 +			}
 +		})
 +	}
 +}
 +
-+// capability_id: rainbond.vm-build.native-disk-artifacts
-+func TestNativeDiskRuntimeBindingRetainsSourceFormat(t *testing.T) {
-+	for _, format := range []string{"qcow2", "raw", "img", "vmdk", "vdi", "vhd", "vhdx"} {
-+		t.Run(format, func(t *testing.T) {
-+			const image = "goodrain.me/team/vm:build-one"
-+			raw := fmt.Sprintf(`{"disk":{"source_type":"registry","format":%q,"image_url":%q}}`, format, image)
-+			if err := validateVMDiskRuntimeConsumer(raw, "team/vm:build-one", image); err != nil {
-+				t.Fatal("published native disk must bind to this build", err)
++type trackedLogReader struct {
++	io.ReadCloser
++	closed chan<- struct{}
++}
++
++func (r *trackedLogReader) Close() error {
++	err := r.ReadCloser.Close()
++	r.closed <- struct{}{}
++	return err
++}
++
++// capability_id: rainbond.pod-logs.proxy-keepalive
++func TestPodLogStreamPreservesLogsAndFinishesAtEOF(t *testing.T) {
++	for _, containers := range [][]string{{"main"}, {"main", "sidecar"}} {
++		t.Run(strings.Join(containers, "+"), func(t *testing.T) {
++			recorder := httptest.NewRecorder()
++			open := func(_ context.Context, container string) (io.ReadCloser, error) {
++				return io.NopCloser(strings.NewReader(container + " 中\xff\n")), nil
 +			}
-+			if err := validateVMDiskRuntimeConsumer(raw, "team/vm:build-two", "goodrain.me/team/vm:build-two"); err == nil {
-+				t.Fatal("native disk must never consume another task's artifact")
++			done := make(chan struct{})
++			go func() {
++				defer close(done)
++				streamPodLogs(recorder, httptest.NewRequest("GET", "/logs", nil), containers, nil, open)
++			}()
++			select {
++			case <-done:
++			case <-time.After(time.Second):
++				t.Fatal("finite logs did not finish at EOF")
++			}
++			for _, name := range containers {
++				want := "data: " + name + " 中�\n\n"
++				if len(containers) > 1 {
++					want = "data: [" + name + "] " + name + " 中�\n\n"
++				}
++				if !strings.Contains(recorder.Body.String(), want) {
++					t.Errorf("missing log frame %q: %q", want, recorder.Body.String())
++				}
++			}
++			if strings.Contains(recorder.Body.String(), ": heartbeat") {
++				t.Error("finite logs contain heartbeat")
 +			}
 +		})
 +	}
 +}
++
++// capability_id: rainbond.pod-logs.proxy-keepalive
++func TestPodLogStreamReturnsOpenErrorBeforeStreaming(t *testing.T) {
++	recorder := httptest.NewRecorder()
++	open := func(context.Context, string) (io.ReadCloser, error) { return nil, errors.New("unavailable") }
++	streamPodLogs(recorder, httptest.NewRequest("GET", "/logs", nil), []string{"main"}, nil, open)
++	if recorder.Code != http.StatusInternalServerError {
++		t.Fatalf("status = %d, want 500", recorder.Code)
++	}
++}
++
++// capability_id: rainbond.pod-logs.concurrent-cleanup
++func TestPodLogStreamCleansUpWhenWriterFails(t *testing.T) {
++	closed := make(chan struct{}, 1)
++	open := func(context.Context, string) (io.ReadCloser, error) {
++		return &trackedLogReader{ReadCloser: io.NopCloser(strings.NewReader(strings.Repeat("line\n", 1000))), closed: closed}, nil
++	}
++	done := make(chan struct{})
++	go func() {
++		defer close(done)
++		streamPodLogs(&failingLogWriter{httptest.NewRecorder()}, httptest.NewRequest("GET", "/logs", nil), []string{"main"}, nil, open)
++	}()
++	select {
++	case <-done:
++	case <-time.After(time.Second):
++		t.Fatal("blocked producer leaked on write failure")
++	}
++	select {
++	case <-closed:
++	default:
++		t.Fatal("reader not closed")
++	}
++}
++
++type failingLogWriter struct{ *httptest.ResponseRecorder }
++
++func (w *failingLogWriter) Write([]byte) (int, error) { return 0, io.
+```
+
+**File**: `api/controller/pods.go` (modified, +15/-170)
+```diff
+@@ -19,7 +19,6 @@
+ package controller
+ 
+ import (
+-	"bufio"
+ 	"bytes"
+ 	"context"
+ 	"errors"
+@@ -29,6 +28,7 @@ import (
+ 	"net/http"
+ 	"strconv"
+ 	"strings"
++	"time"
+ 	"unicode/utf8"
+ 
+ 	"github.com/go-chi/chi"
+@@ -204,176 +204,21 @@ func logs(w http.ResponseWriter, r *http.Request, podName string, namespace stri
+ 		return
+ 	}
+ 
+-	// Use Flusher to send headers to the client
+-	flusher, ok := w.(http.Flusher)
+-	if !ok {
+-		logrus.Errorf("Streaming not supported")
+-		http.Error(w, "Streaming not supported", http.StatusInternalServerError)
+-		return
+-	}
+-
+-	// Set headers for SSE
+-	w.Header().Set("Content-Type", "text/event-stream")
+-	w.Header().Set("Cache-Control", "no-cache")
+-	w.Header().Set("Connection", "keep-alive")
+-
+-	// If single container, use original logic
+-	if len(containers) == 1 {
+-		streamContainerLogs(w, r, podName, namespace, containers[0], tailLines, follow, previous, flusher)
+-		return
+-	}
+-
+-	// For multiple containers, merge streams
+-	logrus.Infof("Opening log streams for pod %s with %d containers", podName, len(containers))
+-
+-	// Create a channel to merge logs from all containers
+-	logChan := make(chan string, 100)
+-	doneChan := make(chan struct{})
+-
+-	// Start goroutine for each container
+-	for _, containerName := range containers {
+-		go func(cName string) {
+-			req := k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
+-				Follow:     follow,
+-				Timestamps: true,
+-				TailLines:  &tailLines,
+-				Container:  cName,
+-				Previous:   previous,
+-			})
+-
+-			stream, err := req.Stream(r.Context())
+-			if err != nil {
+-				logrus.Errorf("Error opening log stream for container %s: %v", cName, err)
+-				return
+-			}
+-			defer stream.Close()
+-
+-			scanner := bufio.NewScanner(stream)
+-			// Increase buffer size to handle large log lines
+-			buf := make([]byte, 0, 64*1024)
+-			scanner.Buffer(buf, 1024*1024)
+-
+-			for scanner.Scan() {
+-				select {
+-				case <-r.Context().Done():
+-					return
+-				case <-doneChan:
+-					return
+-				default:
+-					// Prefix log line with container name and sanitize non-UTF8 bytes
+-					logLine := fmt.Sprintf("[%s] %s", cName, sanitizeLogLine(scanner.Text()))
+-					logChan <- logLine
+-				}
+-			}
+-			if err := scanner.Err(); err != nil {
+-				if isExpectedLogStreamClose(r.Context(), err) {
+-					logrus.Infof("Log stream closed for container %s in pod %s/%s: %v", cName, namespace, podName, err)
+-					return
+-				}
+-				// Log transport errors at warning level since they're often transient
+-				if isTransportError(err) {
+-					logrus.Warningf("Transport error in log stream for container %s in pod %s/%s: %v", cName, namespace, podName, err)
+-					return
+-				}
+-				logrus.Errorf("Error scanning log stream for container %s in pod %s/%s: %v", cName, namespace, podName, err)
+-			} else {
+-				logrus.Infof("Log stream ended for container %s in pod %s/%s", cName, namespace, podName)
+-			}
+-		}(containerName)
+-	}
+-
+-	// Stream merged logs to client
+-	for {
+-		select {
+-		case <-r.Context().Done():
+-			close(doneChan)
+-			logrus.Warningf("Request context done: %v", r.Context().Err())
+-			return
+-		case logLine, ok := <-logChan:
+-			if !ok {
+-				// Channel closed, all container streams ended
+-				logrus.Infof("All container log streams ended for pod %s/%s", namespace, podName)
+-				return
+-			}
+-			msg := "data: " + logLine + "\n\n"
+-			_, err := fmt.Fprint(w, msg)
+-			flusher.Flush()
+-			if err != nil {
+-				if isTransportError(err) {
+-					logrus.Warningf("Client disconnected during log stream for pod %s/%s: %v", namespace, podName, err)
+-					close(doneChan)
+-					return
+-				}
+-				logrus.Errorf("Error writing to response: %v", err)
+-				close(doneChan)
+-				return
+-			}
+-		}
+-	}
+-}
+-
+-// streamContainerLogs streams logs from a single container
+-func streamContainerLogs(
+-	w http.ResponseWriter, r *http.Request, podName, namespace, container string, tailLines int64, follow, previous bool,
+-	flusher http.Flusher,
+-) {
+-	req := k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
+-		Follow:     follow,
+-		Timestamps: true,
+-		TailLines:  &tailLines,
+-		Container:  container,
+-		Previous:   previous,
++	var heartbeat <-chan time.Time
++	if follow {
++		ticker := time.NewTicker(15 * time.Second)
++		defer ticker.Stop()
++		heartbeat = ticker.C
++	}
++	streamPodLogs(w, r, containers, heartbeat, func(ctx context.Context, name string) (io.ReadCloser, error) {
++		return k8s.Default().Clientset.CoreV1().Pods(namespace).GetLogs(podName, &corev1.PodLogOptions{
++			Follow:     follow,
++			Timestamps: true,
++			TailLines:  &tailLines,
++			Container:  name,
++			Previous:   previous,
++		}).Stream(ctx)
+ 	})
+-	logrus.Infof("Opening log stream for pod %s, container %s", podName, container)
+-
+-	stream, err := req.Stream(r.Context())
+-	if err != nil {
+-		logrus.Errorf("Error opening log stream: %v", err)
+-		http.Error(w, "Error opening log stream", http.StatusInternalServerError)
+-		return
+-	}
+-	defer stream.Close()
+-
+-	s
+```
+
+**File**: `test-manifest.json` (modified, +53/-0)
+```diff
+@@ -8452,6 +8452,59 @@
+       "test_type": "regression",
+       "status": "active"
+     },
++    {
++      "id": "rainbond.pod-logs.concurrent-cleanup",
++      "title": "Independent pod log streams tolerate sidecar delays and close on write failure",
++      "title_zh": "Independent pod log streams tolerate sidecar delays and close on write failure",
++      "interface_type": "workflow",
++      "interface": "controller.streamPodLogs",
++      "code_paths": [
++        "api/controller/pod_log_stream.go"
++      ],
++      "tests": [
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamCleansUpWhenWriterFails"
++        },
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamContinuesAfterSidecarOpenFailure"
++        },
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamDoesNotWaitForIdleSidecarToOpen"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
++    {
++      "id": "rainbond.pod-logs.proxy-keepalive",
++      "title": "Pod log streams flush heartbeats and release readers behind proxies",
++      "title_zh": "Pod log streams flush heartbeats and release readers behind proxies",
++      "interface_type": "workflow",
++      "interface": "controller.streamPodLogs",
++      "code_paths": [
++        "api/controller/pod_log_stream.go",
++        "api/controller/pods.go"
++      ],
++      "tests": [
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders"
++        },
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamPreservesLogsAndFinishesAtEOF"
++        },
++        {
++          "path": "api/controller/pod_log_stream_test.go",
++          "selector": "TestPodLogStreamReturnsOpenErrorBeforeStreaming"
++        }
++      ],
++      "test_type": "regression",
++      "status": "active"
++    },
+     {
+       "id": "rainbond.pod-logs.tenant-context-guard",
+       "title": "Reject pod logs without tenant context",
+```
+
+**File**: `test-manifest.md` (modified, +22/-0)
+```diff
+@@ -433,6 +433,8 @@
+ | rainbond.plugin-build.image-tag | 根据源镜像名和版本生成插件镜像标签 | active | regression | builder/exector.createPluginImageTag | builder/exector/plugin_image_test.go::TestCreatePluginImageTag |
+ | rainbond.plugin-dockerfile-build.default-arch-affinity | Default plugin Dockerfile build arch affinity | active | regression | builder/sources.newBuildKitPodSpec | builder/sources/image_test.go::TestNewBuildKitPodSpecDefaultsMissingArchToRuntime |
+ | rainbond.plugins.scoped-context-reads | Plugin reads preserve request budget and scope tenant enrichment | active | regression | clusterAction.ListPlugins | api/handler/plugin_reads_test.go |
++| rainbond.pod-logs.concurrent-cleanup | Independent pod log streams tolerate sidecar delays and close on write failure | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails<br>api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure<br>api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen |
++| rainbond.pod-logs.proxy-keepalive | Pod log streams flush heartbeats and release readers behind proxies | active | regression | controller.streamPodLogs | api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders<br>api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF<br>api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming |
+ | rainbond.pod-logs.tenant-context-guard | Reject pod logs without tenant context | active | regression | api/controller.PodController.PodLogs | api/controller/pods_test.go::TestPodLogsRejectsInvalidTenantContext<br>api/controller/pods_test.go::TestPodLogsWithTenantPreservesLogValidation |
+ | rainbond.rainbondfile.missing | 缺少 rainbondfile 时返回未找到 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ReturnsNotFoundWhenMissing |
+ | rainbond.rainbondfile.parse | 解析 rainbondfile YAML 配置 | active | regression | builder/parser/code.ReadRainbondFile | builder/parser/code/rainbondfile_test.go::TestReadRainbondFile_ParsesYamlConfig |
+@@ -5132,6 +5134,26 @@
+ - 代码路径: `api/handler/cluster.go`, `api/controller/cluster.go`
+ - 测试路径: `api/handler/plugin_reads_test.go`
+ 
++### Independent pod log streams tolerate sidecar delays and close on write failure
++
++- Capability ID: `rainbond.pod-logs.concurrent-cleanup`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `controller.streamPodLogs`
++- 代码路径: `api/controller/pod_log_stream.go`
++- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamCleansUpWhenWriterFails`, `api/controller/pod_log_stream_test.go::TestPodLogStreamContinuesAfterSidecarOpenFailure`, `api/controller/pod_log_stream_test.go::TestPodLogStreamDoesNotWaitForIdleSidecarToOpen`
++
++### Pod log streams flush heartbeats and release readers behind proxies
++
++- Capability ID: `rainbond.pod-logs.proxy-keepalive`
++- 状态: `active`
++- 测试类型: `regression`
++- 接口类型: `workflow`
++- 业务入口: `controller.streamPodLogs`
++- 代码路径: `api/controller/pod_log_stream.go`, `api/controller/pods.go`
++- 测试路径: `api/controller/pod_log_stream_test.go::TestPodLogStreamFlushesIdleHeartbeatAndClosesReaders`, `api/controller/pod_log_stream_test.go::TestPodLogStreamPreservesLogsAndFinishesAtEOF`, `api/controller/pod_log_stream_test.go::TestPodLogStreamReturnsOpenErrorBeforeStreaming`
++
+ ### Reject pod logs without tenant context
+ 
+ - Capability ID: `rainbond.pod-logs.tenant-context-guard`
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2772** (2026-12-01): Build/registry gc devs8 (@RainBondsongyg)
+- **PR #2771** (2026-12-01): fix: release completed container log readers promptly (@ZhangSetSail)
+- **PR #2770** (2026-12-01): fix: keep pod log streams alive behind proxies (@ZhangSetSail)
+- **PR #2769** (2026-12-01): feat: support service selectors for five KubeBlocks engines (@ZhangSetSail)
+- **PR #2767** (2026-11-30): Build/registry gc devs8 (@RainBondsongyg)
 - **PR #2766** (2026-11-26): feat: import native VM disks through CDI without intermediate conversion (@ZhangSetSail)
-- **PR #2765** (2026-11-25): fix: complete VM startup events with defaulted container disks (@ZhangSetSail)
-- **PR #2764** (2026-11-25): fix: coordinate nightly registry cleanup (@ZhangSetSail)
-- **PR #2763** (2026-11-24): V6.11.0 dev (@RainBondsongyg)
-- **PR #2762** (2026-11-24): V6.10.4 dev (@RainBondsongyg)
-- **PR #2761** (2026-11-24): fix: align CNB defaults with the Noble security builder (@zzzhangqi)
 
 ---
 
@@ -2034,48 +2090,49 @@ Signed-off-by: 张启航 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. import native VM disks through CDI without intermediate conversion
+## X. release completed container log readers promptly
 
 **RULE**:
-When implementing operations in `builder/exector/build_from_vm.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `api/controller/pod_log_stream.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in goodrain/rainbond. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9f4fd68c`: import native VM disks through CDI without intermediate conversion. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `94bf84ee`: release completed container log readers promptly. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `builder/exector/build_from_vm.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/controller/pod_log_stream.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	vmDiskBuildStrategyValidateDisk vmDiskBuildStrategy = "validate-disk"
-	vmDiskBuildStrategyValidateVMDK vmDiskBuildStrategy = "validate-vmdk"
-// Probe the actual format and reject external dependencies before publication.
-// RAW and VHD do not implement qemu-img check; the other supported formats do.
-// No disk data is rewritten here: CDI owns conversion into the persistent disk.
-var vmDiskValidationDockerfileTmpl = `
-FROM ${CONVERTER_IMAGE} AS validate
-RUN --network=none set -eu; /usr/bin/qemu-img info --output=json /work/source.img > /work/source-info.json; format=; while IFS= read -r line; do case "$line" in '    "format": "raw"'*) format=raw ;; '    "format": "qcow2"'*) format=qcow2 ;; '    "format": "vdi"'*) format=vdi ;; '    "format": "vpc"'*) format=vpc ;; '    "format": "vhdx"'*) format=vhdx ;; *'"backing-filename":'*|*'"data-file":'*|*'"encrypted": true'*) echo 'vm_disk_external_dependency: 磁盘必须是无父盘、外部数据文件或加密的自包含单文件' >&2; exit 1 ;; esac; done < /work/source-info.json; case "$format" in raw|vpc) ;; qcow2|vdi|vhdx) /usr/bin/qemu-img check -f "$format" /work/source.img ;; *) echo 'vm_disk_unsupported_format: 不支持的磁盘内容格式' >&2; exit 1 ;; esac; rm -f /work/source-info.json
-COPY 
+// logStreamReader lets the reader worker and request cancellation both close
+// the stream without closing the underlying transport more than once.
+type logStreamReader struct {
+	io.ReadCloser
+	once sync.Once
+}
+
+func (r *logStreamReader) Close() error {
+	var err error
+	r.once.Do(func() { err = r.ReadCloser.Close() })
+	return err
+}
+
+			if stream != nil {
+				stream = &logStreamReader{ReadCloser: stream}
+				defer stream.Close()
+			}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	vmDiskBuildStrategyConvertDisk  vmDiskBuildStrategy = "convert-disk"
-	vmDiskBuildStrategyConvertVMDK  vmDiskBuildStrategy = "convert-vmdk"
-// IMG is a filename convention, not a disk format. Probe inside the converter
-// image, which provides qemu-img, and accept only self-contained raw/QCOW2 disks.
-// Parse its JSON with shell builtins to avoid adding converter dependencies.
-var vmDiskToQCOW2DockerfileTmpl = `
-FROM ${CONVERTER_IMAGE} AS convert
-RUN /usr/bin/qemu-img info --output=json /work/source.img > /work/source-info.json && format= && while IFS= read -r line; do case "$line" in '    "format": "raw"'*) format=raw ;; '    "format": "qcow2"'*) format=qcow2 ;; *'"backing-filename":'*|*'"data-file":'*) echo 'VM disk must not reference external files' >&2; exit 1 ;; esac; done < /work/source-info.json && case "$format" in raw|qcow2) ;; *) echo 'unsupported VM disk content format' >&2; exit 1 ;; esac && /usr/bin/qemu-img convert -p -f "$format" -O qcow2 -c /work/source.img /work/rootdisk.qcow2 && rm -f /work/source.img /work/source-info.json
-COPY --from=convert --chown=107:107 /work/rootdisk.qcow2 /disk/
-// network and use a literal file child with backing=null as a second boundary
+				if stream != nil {
+					stream.Close()
+				}
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9f4fd68c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `94bf84ee` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

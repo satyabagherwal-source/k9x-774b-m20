@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T15:48:18.521Z",
+  "last_updated": "2026-12-01T15:58:37.478Z",
   "total_records": 3096,
   "domains": {
     "A": {
@@ -9586,8 +9586,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "df639cd266645508d88c36255bb52a85f981ab0426c64a0973c66dbd75f1acaa",
-      "created_at": "2026-12-01T11:07:04.925Z"
+      "content_hash": "75439201c0c8357918ccc50bf6a9f59675437b6895b737de4fb21b349e6e8591",
+      "created_at": "2026-12-01T15:58:25.512Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -9838,8 +9838,8 @@
       "title": "Research & Knowledge Intelligence: XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-research-knowledge-intelligence-xiaomimi.md",
       "repository": "XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B",
-      "content_hash": "1e799e88506fdc6a08db8ce18da6cfa58d3d6edf50c9840305a8a9ae6c8696fd",
-      "created_at": "2026-11-30T05:49:39.685Z"
+      "content_hash": "7a7f83c0513e5a43c6e25ce26c59dbb71d3b5118a6ee3936c4e7de2c67d25f6f",
+      "created_at": "2026-12-01T15:58:11.708Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-core-invariants",
@@ -9907,8 +9907,8 @@
       "title": "Research & Knowledge Intelligence: hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xiaomimimo-mimo-v2-6-distill-qwen-9b-learnings-research-knowledge-intelligenc.md",
       "repository": "hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings",
-      "content_hash": "6186990f4b5413f983baf9b2012d560b73f9677c9f8159a32bbc5943c82a30be",
-      "created_at": "2026-11-30T05:49:52.633Z"
+      "content_hash": "1984b5cf807cb9e46478e5c84d2b1bb45cc388476cc691b9847485cd0cb316a7",
+      "created_at": "2026-12-01T15:58:35.969Z"
     },
     "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nolabs-ai-nono-learnings-core-invariants",
@@ -20535,8 +20535,8 @@
       "title": "Architecture Intelligence: Kuddev/pebrel Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-architecture-intelligence-kuddev-pebrel-core-invariants.md",
       "repository": "Kuddev/pebrel",
-      "content_hash": "0e050abff79a7b64e8f87d517ab68b5c1eb80c75192f3f8b7589e6bb512ea3f8",
-      "created_at": "2026-12-01T07:43:13.849Z"
+      "content_hash": "4f4b74f8e0f58f29575b9e1ff878410b36dbc9aa3772eea013735ccf1ec1f9c4",
+      "created_at": "2026-12-01T15:58:19.287Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-learnings-core-invariants",
@@ -20544,8 +20544,8 @@
       "title": "Architecture Intelligence: kuddev-pebrel-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kuddev-pebrel-learnings-architecture-intelligence-kuddev-pebrel-learnings-core-i.md",
       "repository": "kuddev-pebrel-learnings",
-      "content_hash": "9fa3b714f130480519475c245c00acfab534119338d08ac0edd7453b114f0739",
-      "created_at": "2026-12-01T07:43:23.815Z"
+      "content_hash": "29227df58aadbe78e0ba0933925eee03c0bb3cd7095991e5a8826fad129b4352",
+      "created_at": "2026-12-01T15:58:34.915Z"
     },
     "DOM-D-F3C53CD9": {
       "record_id": "DOM-D-F3C53CD9",
@@ -22780,8 +22780,8 @@
       "title": "Technical Construction Intelligence: goodrain/rainbond Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-technical-construction-intelligence-goodrain-rainbond-core-inv.md",
       "repository": "goodrain/rainbond",
-      "content_hash": "9b0de79e871362cf07ea27efd6ef35062fbf4c9969c3084522adddb31d7b96a2",
-      "created_at": "2026-11-25T12:09:11.498Z"
+      "content_hash": "fe4641de1af7e8461472748ebcaba442c4769db89fd5e5c0144f7127e55fcb6b",
+      "created_at": "2026-12-01T15:58:24.443Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-core-invariants",
@@ -22849,8 +22849,8 @@
       "title": "Technical Construction Intelligence: goodrain-rainbond-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-goodrain-rainbond-learnings-technical-construction-intelligence-goodrain-rainbon.md",
       "repository": "goodrain-rainbond-learnings",
-      "content_hash": "4aa768c6cbc7880311907734a2f3c0ce1b87693b492ac61b4a10c24e65e1644b",
-      "created_at": "2026-11-25T12:09:20.891Z"
+      "content_hash": "c463e551781c00ec1fc502615ba78470e526571c02e6479d341c809fa731a833",
+      "created_at": "2026-12-01T15:58:37.478Z"
     },
     "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants": {
       "record_id": "domain_intelligence-search-distribution-intelligence-seekstorm-seekstorm-learnings-core-invariants",
@@ -47130,8 +47130,8 @@
       "title": "Technical Construction Intelligence: CaviraOSS/LongMemory Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-caviraoss-longmemory-technical-construction-intelligence-caviraoss-longmemory-co.md",
       "repository": "CaviraOSS/LongMemory",
-      "content_hash": "e4da32ed624c0f71a346d77277801a236832277ada7c19e2d8cf77447a62dd16",
-      "created_at": "2026-11-26T20:14:08.719Z"
+      "content_hash": "bb8ae54ee5a143a7ad2bfab61b02ac096bbce7178f185e24b8cb7384c1842348",
+      "created_at": "2026-12-01T15:58:29.988Z"
     },
     "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-caviraoss-longmemory-learnings-core-invarian",

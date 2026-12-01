@@ -4,22 +4,22 @@
 {
   "source_repository": "CaviraOSS/LongMemory",
   "source_url": "https://github.com/CaviraOSS/LongMemory",
-  "source_version": "9d1deee0",
+  "source_version": "6fc4dc99",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-26T20:14:08.447Z",
+  "timestamp": "2026-12-01T15:58:29.624Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-caviraoss-longmemory",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `9d1deee0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-26T20:14:08.447Z`  
+> **Provenance**: Harvested from [CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory) (Revision: `6fc4dc99`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T15:58:29.624Z`  
 > **Learning ID**: `learn-github-caviraoss-longmemory`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `CaviraOSS/LongMemory` (Commit: `9d1deee0`)
+- **Target Repository**: `CaviraOSS/LongMemory` (Commit: `6fc4dc99`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/caviraoss-longmemory-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/CaviraOSS/LongMemory](https://github.com/CaviraOSS/LongMemory))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T20:14:06.588Z  
+> **Harvest Timestamp**: 2026-12-01T15:58:27.498Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Local persistent memory store for LLM applications including claude desktop, github copilot, codex, antigravity, etc.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 4589 stars
+- **Stars / Engagement**: 4604 stars
 
 ---
 
@@ -724,7 +724,8 @@ export type connector_sync_report = {
     completed_at: number;
 };
 
-export async function sync_connector(connector: Connector, memory: long_memory, options: connector_sync_options = {}): Promise<connector_sync_report> {
+// memory needs only applyImportPlan, so a caller can observe each import the sync applies.
+export async function sync_connector(connector: Connector, memory: Pick<long_memory, 'applyImportPlan'>, options: connector_sync_options = {}): Promise<connector_sync_report> {
     const now = options.now ?? Date.now;
     const started_at = now();
     const mode = options.mode ?? 'incremental';
@@ -928,198 +929,941 @@ export function permission_contract(permission: connector_permission): Partial<C
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9d1deee0` (2026-11-26)
-**Commit Message**: update plugin versions and improve README visuals
+### Incident Patch 1: `9ec666cd` (2026-11-30)
+**Commit Message**: fix(project): serialize writes to a project's state
 
-**File**: `.gitignore` (modified, +1/-0)
+A project manager reads its state when a write starts (the prior event
+on the topic, the node to supersede, the event time) and updates the
+state and summary when the write finishes. Two writes to one manager
+at once both read the same prior state, and their updates land in
+completion order, while a replay of the store applies events in the
+order of their times. A slow write that started first, for example one
+waiting on its embedding, so left a kept summary, decision list or
+open-task list that a restarted server did not reproduce. Legacy-mode
+MCP keeps one manager for the life of the server, so this showed there.
+
+Every write to a manager's state now runs in one queue per manager:
+createProject, openProject, ingestProjectEvent, linkSourceToProject,
+importSession, createSkill, bindSkill, archiveSkill, registerAsset,
+governAsset, and the recording step of syncProjectSource. A write takes
+its event time, reads the prior event and picks what it supersedes only
+in its turn, after the earlier writes settle. A write that another
+write of the same manager calls, such as the asset a new skill
+registers, runs inline instead of waiting fo
+
+**File**: `CHANGELOG.md` (modified, +22/-0)
 ```diff
-@@ -27,3 +27,4 @@ benchmarks/runs/
- .longmemory
- # superpowers SDD scratch
- .superpowers/
-+superpowers/
-\ No newline at end of file
+@@ -56,6 +56,28 @@ the end of this file for historical context.
+ 
+ ### Fixes
+ 
++- Two writes to one project at the same time, such as two MCP calls, could
++  each read the project's state before the other finished, so the kept
++  summary, decisions and tasks could differ from what a restarted server
++  reports. Writes to one project's state now run one at a time. An event
++  ingest takes its place in call order and computes its embedding while it
++  waits, so simultaneous saves still embed in parallel; the new
++  `embedImportContent` and the optional `vector` of a planned node let a
++  caller embed before it builds an import plan. A connector sync fetches and
++  imports its source outside that queue and waits only to record what it
++  wrote, so saves during a sync do not wait for it; syncs through one
++  connector run one at a time, in call order. An implementation of the
++  `long_memory` interface outside this package must add
++  `embedImportContent`, which a project manager calls for every event ingest.
++- A connector sync that failed part way, after the store applied some of its
++  items and the connector's cursor advanced past them, left those items out of
++  the project state a server keeps, so `longmemory_code_graph` and
++  `longmemory_report_conflicts` missed them until a restart and the next sync
++  skipped them as unchanged. The sync now records what the store applied
++  before it reports the error.
++- Two overlapping first `longmemory_sync_connector` calls for one connector
++  could link it twice, listing it twice in `linked_sources`. The tool now
++  uses the new `linkSourceIfAbsent`, so both calls succeed and link it once.
+ - A project's state kept every connector sync report with the import plans
+   of every item the sync mapped, so a server that keeps project state, such
+   as legacy-mode MCP, grew with each `longmemory_sync_connector` call, dry
 ```
 
-**File**: `README.md` (modified, +3/-1)
+**File**: `docs/project-memory.md` (modified, +2/-0)
 ```diff
-@@ -22,7 +22,9 @@
- [![Container](https://img.shields.io/badge/GHCR-longmemory-2496ED?logo=docker)](https://github.com/CaviraOSS/LongMemory/pkgs/container/longmemory)
- [![License](https://img.shields.io/github/license/CaviraOSS/LongMemory)](LICENSE)
+@@ -127,6 +127,8 @@ Source-backed facts become exocortex nodes. Agent guesses and working interpreta
  
--![LongMemory dashboard](.github/longmemory.gif)
-+[![Watch Video](https://img.youtube.com/vi/tREFsh3J0b0/maxresdefault.jpg)](https://www.youtube.com/watch?v=tREFsh3J0b0)
+ Project updates are immutable revisions. Architecture, decisions, requirements, goals, tasks, conventions, deployments, agent state, and code facts supersede the prior node for the same topic. Independent assertions can set `replace_current: false`; conflicting claims then create executable `contradicts` edges instead of pretending one source is correct.
+ 
++Writes to one project manager run one at a time. Event ingests, connector links, session imports, skill and asset changes, and the recording of a finished connector sync each wait until earlier writes to that manager finish, so each write supersedes the version the previous one left. For events that take their time when they are written, the summary the manager keeps matches what a replay of the store builds; an event given an earlier `at` is placed by that time on replay. Reads do not wait. An event ingest takes its place in the queue when it is called and computes its embedding while it waits, so simultaneous ingests embed in parallel and still apply in call order. Session imports and skill and asset changes embed during their turn, since they first check the project's sessions or read the stored version. A connector sync fetches, maps, embeds and imports its source's items before it waits, since that reads only the link and the project's worlds, not its events, so writes made during a sync do not wait for its fetch; its turn then records the nodes it wrote, the sync times and the source's asset. A sync that fails part way still records, in its turn, the nodes the store applied before the failure, which the connector's cursor already lists, and then reports the error. Syncs through one connector run one at a time, in call order, since each starts from the cursor the one before it left. Linking a connector connects to its source before it waits; `linkSourceIfAbsent` links a connector only when the project does not link it yet, so overlapping first syncs of one connector all succeed and link it once.
 +
-+<a href="https://trendshift.io/repositories/15645?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15645" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15645/daily?language=TypeScript" alt="CaviraOSS%2FLongMemory | Trendshift" width="250" height="55"/></a>
+ ## Decisions
  
- LongMemory is a cognitive memory engine for LLM applications and autonomous agents.
+ Decision events preserve:
+```
+
+**File**: `src/core/connectors/connector_ingest.ts` (modified, +2/-1)
+```diff
+@@ -52,7 +52,8 @@ export type connector_sync_report = {
+     completed_at: number;
+ };
  
+-export async function sync_connector(connector: Connector, memory: long_memory, options: connector_sync_options = {}): Promise<connector_sync_report> {
++// memory needs only applyImportPlan, so a caller can observe each import the sync applies.
++export async function sync_connector(connector: Connector, memory: Pick<long_memory, 'applyImportPlan'>, options: connector_sync_options = {}): Promise<connector_sync_report> {
+     const now = options.now ?? Date.now;
+     const started_at = now();
+     const mode = options.mode ?? 'incremental';
 ```
 
-**File**: `apps/vscode-extension/package.json` (modified, +2/-2)
+**File**: `src/core/connectors/source_event.ts` (modified, +2/-0)
 ```diff
-@@ -1,9 +1,9 @@
- {
--    "name": "longmemory-vscode",
-+    "name": "openmemory-vscode",
-     "displayName": "LongMemory",
-     "description": "Native Hydrograph memory workflows for VS Code",
-     "version": "2.1.0",
--    "publisher": "CaviraOSS",
-+    "publisher": "nullure",
-     "license": "Apache-2.0",
-     "repository": {
-         "type": "git",
+@@ -83,6 +83,8 @@ export type planned_node = {
+     grounding_source: GroundingSource;
+     metadata: Record<string, unknown>;
+     conflict_behavior?: 'auto' | 'supersede' | 'contradict' | 'none';
++    // The content's vector from long_memory.embedImportContent; applyImportPlan embeds the content when it is absent.
++    vector?: number[] | null;
+ };
+ 
+ export type planned_edge = {
 ```
 
-**File**: `integrations/claude-code-longmemory/.claude-plugin/plugin.json` (modified, +1/-1)
+**File**: `src/core/create_memory.ts` (modified, +16/-6)
 ```diff
-@@ -2,7 +2,7 @@
-     "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
-     "name": "longmemory",
-     "displayName": "LongMemory",
--    "version": "0.2.0",
-+    "version": "2.1.0",
-     "description": "Durable project memory, recall, decisions, tasks, and governed context for Claude Code.",
-     "author": {
-         "name": "CaviraOSS",
+@@ -172,6 +172,10 @@ export interface long_memory {
+     getStats(): Promise<memory_stats>;
+     recallMultilingual(query: crosslingual_recall_query): Promise<crosslingual_recall_result>;
+     applyImportPlan(plan: HydrographImportPlan): Promise<hydrograph_import_result>;
++    // The vector applyImportPlan stores for a planned node with this content: the same provider,
++    // fallback and cache, and the same errors on a closed or read-only store. Passing it as the
++    // node's `vector` lets a caller embed before it builds the plan.
++    embedImportContent(content: string): Promise<number[] | null>;
+     runDecay(params?: decay_cycle_params): Promise<decay_cycle_result>;
+     reinforce(id: string, params?: reinforcement_params): Promise<HydroNode>;
+     close(): Promise<void>;
+@@ -311,6 +315,12 @@ export function create_memory(config: memory_config = {}): long_memory {
+     const ensure_open = () => {
+         if (closed) throw new Error('longmemory instance is closed');
+     };
++    const assert_importable = () => {
++        ensure_open();
++        if (config.readonly === true) throw new Error('connector import is unavailable in readonly mode');
++    };
++    const embed_import_content = (content: string) =>
++        embed(cfg.embedding_provider, multilingual_embeddings, embedding_cache, content, detect_language(content).language ?? cfg.default_language, 'document');
+     const deps = () => ({
+         index: engine.index,
+         world_graph: engine.worlds,
+@@ -549,8 +559,7 @@ export function create_memory(config: memory_config = {}): long_memory {
+             });
+         },
+         async applyImportPlan(plan) {
+-            ensure_open();
+-            if (config.readonly === true) throw new Error('connector import is unavailable in readonly mode');
++            assert_importable();
+             if (!plan.connector_id || !plan.source_type || !plan.sync_item_id) throw new Error('connector plan identity is required');
+             for (const node of plan.nodes_to_create) {
+                 if (!node.source_type || !node.external_id || !node.recorded_at || !node.provenance) {
+@@ -559,10 +568,7 @@ export function create_memory(config: memory_config = {}): long_memory {
+             }
+             // The import transaction is synchronous, so embed before entering it, as ingest() does.
+             const vectors = new Map<(typeof plan.nodes_to_create)[number], number[] | null>();
+-            for (const node of plan.nodes_to_create) {
+-                const language = detect_language(node.content).language ?? cfg.default_language;
+-                vectors.set(node, await embed(cfg.embedding_provider, multilingual_embeddings, embedding_cache, node.content, language, 'document'));
+-            }
++            for (const node of plan.nodes_to_create) vectors.set(node, node.vector !== undefined ? node.vector : await embed_import_content(node.content));
+             return import_transaction().run(() => {
+                 const before_nodes = new Set(engine.graph.node_list().map((node) => node.id));
+                 const before_edges = new Set(engine.graph.edge_list().map((edge) => edge.id));
+@@ -769,6 +775,10 @@ export function create_memory(config: memory_config = {}): long_memory {
+                 };
+             });
+         },
++        async embedImportContent(content) {
++            assert_importable();
++            return embed_import_content(content);
++        },
+         async runDecay(params = {}) {
+             ensure_open();
+             if (config.readonly === true) throw new Error('decay maintenance is unavailable in readonly mode');
 ```
 
-**File**: `integrations/codex-longmemory/.codex-plugin/plugin.json` (modified, +1/-1)
+**File**: `src/core/project/project_ingest.ts` (modified, +56/-15)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "longmemory",
--    "version": "0.1.0",
-+    "version": "2.1.0",
-     "description": "Durable project memory, recall, decisions, tasks, and governed context for Codex and ChatGPT.",
-     "author": {
-         "name": "CaviraOSS",
+@@ -32,7 +32,7 @@ const event_world: Record<project_event['kind'], project_world_kind> = {
+ 
+ const replace_by_default = new Set<project_event['kind']>(['architecture', 'decision', 'requirement', 'goal', 'constraint', 'task', 'preference', 'convention', 'deployment', 'agent_state', 'code_fact', 'skill', 'asset']);
+ 
+-const event_plan = (project: ProjectWorld, state: project_state, event: project_event, at: number): { plan: HydrographImportPlan; event_id: string; node_id: string } => {
++const event_plan = (project: ProjectWorld, state: project_state, event: project_event, at: number, vector?: number[] | null): { plan: HydrographImportPlan; event_id: string; node_id: string } => {
+     const topic = event.topic ?? event.kind;
+     const event_id = event.id ?? `project-event:${hash_canonical([project.project_id, event.kind, topic, event.text, at]).slice(0, 24)}`;
+     const checksum = event.checksum ?? hash_canonical([event.text, event.metadata ?? {}, event.commit ?? null, event.file_path ?? null]);
+@@ -105,6 +105,7 @@ const event_plan = (project: ProjectWorld, state: project_state, event: project_
+             citation: { source_type: event.source_type ?? 'project_fact', external_id: event.external_id ?? event_id, url: event.url ?? null, repo: event.repo ?? null, branch: event.branch ?? null, commit: event.commit ?? null, file_path: event.file_path ?? null, line_start: event.line_start ?? null, line_end: event.line_end ?? null, checksum },
+         },
+         conflict_behavior: (event.replace_current ?? replace_by_default.has(event.kind)) ? 'none' : 'contradict',
++        vector,
+     };
+     const current = state.current_by_topic.get(`${event.kind}:${topic}`);
+     // An identical event in the same millisecond plans the current node itself, which it must not supersede.
+@@ -128,9 +129,10 @@ const event_plan = (project: ProjectWorld, state: project_state, event: project_
+     return { plan, event_id, node_id: node.id };
+ };
+ 
+-export async function ingest_project_event(memory: long_memory, project: ProjectWorld, state: project_state, event: project_event): Promise<string> {
++// vector, when given, is memory.embedImportContent(event.text), computed before the call.
++export async function ingest_project_event(memory: long_memory, project: ProjectWorld, state: project_state, event: project_event, vector?: number[] | null): Promise<string> {
+     const at = event.at ?? Date.now();
+-    const built = event_plan(project, state, event, at);
++    const built = event_plan(project, state, event, at, vector);
+     await memory.applyImportPlan(built.plan);
+     // The node id hashes the event and its time, so an identical event in the same millisecond
+     // plans the node the first one created, and the import reuses it instead of creating one.
+@@ -179,21 +181,60 @@ export function scope_connector_plan(project: ProjectWorld, link: project_source
+     };
+ }
+ 
+-export async function sync_project_source(memory: long_memory, project: ProjectWorld, state: project_state, link: project_source_link, options: connector_sync_options = {}): Promise<connector_sync_report> {
+-    const report = await sync_connector(link.connector, memory, {
+-        ...options,
+-        default_permission: project_permission(project.project_id),
+-        transform_plan: (plan) => scope_connector_plan(project, link, plan),
+-    });
+-    state.record_sync(report);
+-    link.last_synced_at = report.completed_at;
+-    project.updated_at = report.completed_at;
+-    for (const id of report.node_ids) {
++// What an import of a linked source left in the store: the ids of the nodes its plans created,
++// collected from the store as it applied each plan, and the sync's report, or the error that
++// stopped the import part way, after some plans may already have been applied.
++export type project_source_import =
++    | { ok: true; report: connector_sync_report; node_ids: string[] }
++    | { ok: false; error: unknown; node_ids: string[] };
++
++// Fetches the link's source and maps its changed items, scoped to the project; unless the sync is a
++// dry run, imports them into the store and advances the connector's cursor. It reads only the link
++// and the project's id and worlds, and changes no project state; record_project_sync records the
++// result, whether the import finished or failed.
++export async function import_project_source(memory: long_memory, project: ProjectWorld, link: project_source_link, options: connector_sync_options = {}): Promise<project_source_import> {
++    const node_ids: string[] = [];
++    const store = {
++        applyImportPlan: async (plan: HydrographImportPlan) => {
++            const applied = await memory.applyImportPlan(plan);
++            node_ids.push(...applied.node_ids);
++            return applied;
++        },
++    };
++    try {
++        const report = await sync_connector(link.connector, store, {
++            ...options,
++            default_permission: project_permission(project.project_id),
++            transform_plan: (plan)
 ```
 
-**File**: `integrations/gemini-cli-longmemory/gemini-extension.json` (modified, +1/-1)
+**File**: `src/core/project/project_memory.test.ts` (modified, +418/-2)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "longmemory",
--    "version": "0.1.0",
-+    "version": "2.1.0",
-     "contextFileName": "GEMINI.md",
-     "mcpServers": {
-         "longmemory": {
+@@ -13,13 +13,15 @@
+  */
+ 
+ import assert from 'node:assert/strict';
+-import { mkdtempSync, rmSync } from 'node:fs';
++import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
++import { default_connector_registry } from '../../connectors/registry.js';
++import { ConnectorRegistry } from '../connectors/connector_registry.js';
+ import { public_permission } from '../connectors/permission.js';
+ import type { SourceDocument } from '../connectors/source_document.js';
+-import { createMemory } from '../create_memory.js';
++import { createMemory, type long_memory } from '../create_memory.js';
+ import { project_memory } from './project_memory.js';
+ import { project_state, type project_event } from './project_state.js';
+ 
+@@ -145,6 +147,220 @@ test('the project summary an ingest keeps equals the summary a replay of the sam
+     await memory.close();
+ });
+ 
++// Holds the next import into memory until a later import has finished, as a slow embedding would,
++// so the write that started first finishes last. A later write that waits for the held one, as a
++// serialized write does, cannot finish first, so the hold also ends after 200 ms. Returns the log
++// of import starts and ends, each named by the kind of project event it writes.
++const hold_next_import = (memory: long_memory): string[] => {
++    const imports: string[] = [];
++    const original = memory.applyImportPlan.bind(memory);
++    let release = () => { };
++    const released = new Promise<void>((resolve) => { release = resolve; });
++    let held = false;
++    memory.applyImportPlan = async (plan) => {
++        const kind = String(plan.nodes_to_create[0]?.metadata.project_event_kind ?? plan.sync_item_id);
++        imports.push(`start ${kind}`);
++        if (!held) {
++            held = true;
++            const timer = setTimeout(release, 200);
++            await released;
++            clearTimeout(timer);
++        }
++        const result = await original(plan);
++        imports.push(`end ${kind}`);
++        release();
++        return result;
++    };
++    return imports;
++};
++
++const replayed_summary = async (memory: long_memory) => {
++    const config = { tenant_id: 'default', project_id: 'release', name: 'Release' };
++    const { created_at: _created, updated_at: _updated, ...summary } = await new project_memory({ memory, ...config }).openProject(config);
++    return summary;
++};
++
++const kept_summary = (manager: project_memory) => {
++    const { created_at: _created, updated_at: _updated, ...summary } = manager.getProject('release');
++    return summary;
++};
++
++test('overlapping writes to one project run one at a time, in the order a replay of the store uses', async () => {
++    const memory = createMemory({ store: 'memory' });
++    const config = { tenant_id: 'default', project_id: 'release', name: 'Release' };
++    const manager = new project_memory({ memory, ...config });
++    await manager.createProject(config);
++    await manager.ingestProjectEvent('release', { kind: 'decision', text: 'Seed decision.', topic: 'seed' });
++    await manager.ingestProjectEvent('release', { kind: 'task', text: 'Ship v2', topic: 'Ship v2', status: 'open' });
++
++    const decisions = hold_next_import(memory);
++    await Promise.all([
++        manager.ingestProjectEvent('release', { kind: 'decision', text: 'Slow decision A.', topic: 'a' }),
++        manager.ingestProjectEvent('release', { kind: 'decision', text: 'Fast decision B.', topic: 'b' }),
++    ]);
++    assert.deepEqual(decisions, ['start decision', 'end decision', 'start decision', 'end decision'], 'the second write must start its import only after the first one finished');
++    assert.deepEqual(kept_summary(manager).current_decisions, ['Seed decision.', 'Slow decision A.', 'Fast decision B.']);
++    assert.deepEqual(kept_summary(manager), await replayed_summary(memory));
++
++    hold_next_import(memory);
++    await Promise.all([
++        manager.ingestProjectEvent('release', { kind: 'task', text: 'Ship v2', topic: 'Ship v2', status: 'completed' }),
++        manager.ingestProjectEvent('release', { kind: 'task', text: 'Ship v2', topic: 'Ship v2', status: 'open' }),
++    ]);
++    assert.deepEqual(kept_summary(manager).open_tasks, ['Ship v2'], 'the task reopened after it was completed');
++    assert.deepEqual(kept_summary(manager), await replayed_summary(memory));
++    await memory.close();
++});
++
++test('a write that calls another write of the same manager runs it inline, and a concurrent write waits for the whole outer write', { timeout: 30_000 }, async () => {
++    const memory = createMemory({ store: 'memory' });
++    const config = { tenant_id: 'default', project_id: 'release', name: 'Release' };
++    const manager = new project_memory({ memory, ...config });
++    await manager.createProject(config);
++
++    // createSkill writes the skill event, then registers its asset, which writes an asset event.
++    const imports 
 ```
 
-**File**: `package.json` (modified, +0/-1)
+**File**: `src/core/project/project_memory.ts` (modified, +193/-108)
 ```diff
-@@ -45,7 +45,6 @@
-         "test:tools": "node --test tools/install-local.test.mjs tools/check-integrations.test.mjs tools/sync-integrations.test.mjs",
-         "integration:sync": "node tools/sync-integrations.mjs",
-         "test:integrations": "node --test tools/sync-integrations.test.mjs tools/check-integrations.test.mjs tools/install-local.test.mjs",
--        "test:kilo": "tsx --test \"integrations/kilo-longmemory/test/**/*.test.ts\"",
-         "dev": "node --import tsx src/cli/index.ts status",
-         "test": "tsx --test \"src/**/*.test.ts\"",
-         "bench": "tsx benchmarks/src/cli.ts run --providers=longmemory --datasets=smoke --no-resume",
+@@ -13,6 +13,7 @@
+  */
+ 
+ 
++import { AsyncLocalStorage } from 'node:async_hooks';
+ import { create_memory, type memory_explanation, type long_memory } from '../create_memory.js';
+ import type { World } from '../types/world.js';
+ import type { Connector, connector_config } from '../connectors/connector.js';
+@@ -22,7 +23,7 @@ import type { HydrographImportPlan } from '../connectors/source_event.js';
+ import { default_connector_registry } from '../../connectors/registry.js';
+ import { get_project_context_packet, type project_context_packet } from './project_context.js';
+ import { get_project_decisions, type project_decision } from './project_decisions.js';
+-import { ingest_project_event, sync_project_source } from './project_ingest.js';
++import { import_project_source, ingest_project_event, record_project_sync } from './project_ingest.js';
+ import { recall_project_memory, type project_recall_mode, type project_recall_query, type project_recall_result } from './project_recall.js';
+ import { project_state, type project_event, type project_source_link } from './project_state.js';
+ import { get_project_tasks, type project_task } from './project_tasks.js';
+@@ -99,13 +100,25 @@ const empty_project = (config: project_config, contract: ProjectMemoryContract,
+     updated_at: at,
+ });
+ 
++// The project managers whose write section the current asynchronous call runs inside.
++const write_sections = new AsyncLocalStorage<ReadonlySet<project_memory>>();
++
++// Runs work once tail settles. Returns work's result and the queue's next tail, which settles with
++// it but holds neither its value nor its error, so a queue keeps no finished result alive.
++const run_after = <T>(tail: Promise<void>, work: () => Promise<T>): [Promise<T>, Promise<void>] => {
++    const run = tail.then(work);
++    return [run, run.then(() => undefined, () => undefined)];
++};
++
+ export class project_memory {
+     readonly memory: long_memory;
+     readonly connector_registry: ConnectorRegistry;
+     private readonly states = new Map<string, project_state>();
+     private readonly owns_memory: boolean;
+     private readonly max_context_tokens: number;
+     private readonly readonly: boolean;
++    private writes: Promise<void> = Promise.resolve();
++    private readonly connector_syncs = new WeakMap<Connector, Promise<void>>();
+ 
+     constructor(config: project_memory_config) {
+         this.memory = config.memory ?? create_memory({
+@@ -121,115 +134,130 @@ export class project_memory {
+         this.readonly = config.readonly ?? false;
+     }
+ 
+-    async createProject(config: project_config): Promise<ProjectWorld> {
+-        if (this.states.has(config.project_id)) return this.states.get(config.project_id)!.project;
+-        const at = config.created_at ?? Date.now();
+-        const contract = { ...default_project_contract(), ...(config.contract ?? {}) };
+-        let worlds = await this.memory.listWorlds();
+-        const existing = worlds.some((world) => world.metadata.project_id === config.project_id && world.metadata.hierarchy === 'project');
+-        if (!existing) {
+-            if (this.readonly) throw new Error(`project hierarchy does not exist and the memory is read-only: ${config.project_id}`);
+-            const plan: HydrographImportPlan = {
+-                connector_id: `project:${config.project_id}`,
+-                source_type: 'project_system',
+-                sync_item_id: `project-create:${config.project_id}`,
+-                recorded_at: at,
+-                nodes_to_create: [],
+-                edges_to_create: [],
+-                worlds_to_create: project_hierarchy(config, contract, at),
+-                entities_to_resolve: [],
+-                grounding_refs: [],
+-                contracts: [],
+-                provenance: [],
+-                deletion_or_supersession_actions: [],
+-                checksum: `project:${config.project_id}:${at}`,
+-                warnings: [],
+-            };
+-            await this.memory.applyImportPlan(plan);
+-            worlds = await this.memory.listWorlds();
+-        }
+-        return this.build_state(config, contract, at, worlds, !this.readonly);
++    createProject(config: project_config): Promise<ProjectWorld> {
++        return this.serialized(async () => {
++            if (this.states.has(config.project_id)) return this.states.get(config.project_id)!.project;
++            const at = config.created_at ?? Date.now();
++            const contract = { ...default_project_contract(), ...(config.contract ?? {}) };
++            let worlds = await this.memory.listWorlds();
++            const existing = worlds.some((world) => world.metadata.project_id === config.project_id && world.metadata.hierarchy === 'project');
++            if (!existing) {
++                if (this.readonly) throw new Error(`project hierarchy does not exist and the memory is read-only: ${config.project_id}`);
++                const plan: HydrographImportPlan = {
++                    connector_id: `project:${config.project_id}
 ```
 
 ---
 
-### Incident Patch 2: `a37b39e5` (2026-11-26)
-**Commit Message**: chore: bump version to 2.1.0
+### Incident Patch 2: `bf7bc04a` (2026-11-30)
+**Commit Message**: fix(project): keep one sync report per connector, without its plans
 
-**File**: `apps/vscode-extension/package.json` (modified, +1/-1)
+A project's state appended every connector sync report to sync_reports,
+and a report carries the import plan of every item the sync mapped, with
+the item's full content. Nothing reads the field. A server that keeps a
+project's state, as legacy-mode MCP does for its whole life, so grew
+with each longmemory_sync_connector call; a dry run, the tool's default,
+maps the whole source again each time without advancing the cursor, so
+repeated dry runs kept the whole source once per call.
+
+project_state.record_sync now keeps each connector's latest report, by
+the report's connector_id, with plans left out, in place of the earlier
+one. The field and its type stay as they were. The sync still returns
+the full report, plans included, so the MCP reply is unchanged.
+
+Tests: a core test syncs one connector five times as dry runs and checks
+that every sync returns its three plans while the project state keeps
+one report, the latest, with no plans. An HTTP test does the same
+through MCP in legacy and in control mode and checks every project state
+the server kept.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -2,7 +2,7 @@
-     "name": "longmemory-vscode",
-     "displayName": "LongMemory",
-     "description": "Native Hydrograph memory workflows for VS Code",
--    "version": "0.2.0",
-+    "version": "2.1.0",
-     "publisher": "CaviraOSS",
-     "license": "Apache-2.0",
-     "repository": {
+@@ -56,6 +56,11 @@ the end of this file for historical context.
+ 
+ ### Fixes
+ 
++- A project's state kept every connector sync report with the import plans
++  of every item the sync mapped, so a server that keeps project state, such
++  as legacy-mode MCP, grew with each `longmemory_sync_connector` call, dry
++  runs included. The state now keeps only each connector's latest report,
++  without its plans; the sync still returns them.
+ - The project summary (`longmemory://project/{project_id}/summary`) kept a
+   task in `open_tasks` after `longmemory_update_task_state` marked it
+   `completed`, `resolved` or `stale`, until the server restarted. A finished
 ```
 
-**File**: `integrations/antigravity-longmemory/plugin.json` (modified, +1/-1)
+**File**: `docs/project-memory.md` (modified, +1/-1)
 ```diff
-@@ -2,7 +2,7 @@
-   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-   "name": "longmemory",
-   "displayName": "LongMemory",
--  "version": "0.2.0",
-+  "version": "2.1.0",
-   "description": "Durable personal and team memory for coding agents: context, recall, decisions, tasks, and governed assets.",
-   "logo": "assets/logo.svg",
-   "suggestedPrompts": [
+@@ -201,7 +201,7 @@ const report = await projects.syncProjectSource("longmemory", "github", {
+ 
+ Before application, every connector plan is namespaced with the project ID. Top-level source worlds attach under the project repository, document, issue, or deployment world. Node IDs, plan keys, edge keys, permissions, provenance, and metadata are project-scoped. The same external connector can therefore be linked to multiple projects without collisions or leakage.
+ 
+-Connector cursors and checksums provide incremental sync. The project records linked source refs and sync reports. Use `setProjectSourceRef` when a repository branch/commit advances.
++Connector cursors and checksums provide incremental sync. The project records linked source refs and each connector's latest sync report, without its plans, which the sync returns. Use `setProjectSourceRef` when a repository branch/commit advances.
+ 
+ ## Code memory and freshness
+ 
 ```
 
-**File**: `integrations/kilo-longmemory/package.json` (modified, +1/-1)
+**File**: `src/core/project/project_ingest.ts` (modified, +1/-1)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "@caviraoss/kilo-longmemory",
--    "version": "0.1.0",
-+    "version": "2.1.0",
-     "description": "Bounded automatic LongMemory context for Kilo Code.",
-     "license": "Apache-2.0",
-     "type": "module",
+@@ -185,7 +185,7 @@ export async function sync_project_source(memory: long_memory, project: ProjectW
+         default_permission: project_permission(project.project_id),
+         transform_plan: (plan) => scope_connector_plan(project, link, plan),
+     });
+-    state.sync_reports.push(report);
++    state.record_sync(report);
+     link.last_synced_at = report.completed_at;
+     project.updated_at = report.completed_at;
+     for (const id of report.node_ids) {
 ```
 
-**File**: `integrations/longmemory-agent-plugin/plugin.json` (modified, +1/-1)
+**File**: `src/core/project/project_memory.test.ts` (modified, +34/-1)
 ```diff
-@@ -1,7 +1,7 @@
- {
-     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-     "name": "longmemory",
--    "version": "0.2.0",
-+    "version": "2.1.0",
-     "description": "Durable personal and team memory for Cursor, GitHub Copilot, and Devin/Windsurf.",
-     "author": {
-         "name": "CaviraOSS",
+@@ -17,9 +17,11 @@ import { mkdtempSync, rmSync } from 'node:fs';
+ import { tmpdir } from 'node:os';
+ import { join } from 'node:path';
+ import test from 'node:test';
++import { public_permission } from '../connectors/permission.js';
++import type { SourceDocument } from '../connectors/source_document.js';
+ import { createMemory } from '../create_memory.js';
+ import { project_memory } from './project_memory.js';
+-import type { project_event } from './project_state.js';
++import { project_state, type project_event } from './project_state.js';
+ 
+ // better-sqlite3 refuses `readonly` on a temporary database, so the read-only store has to be a
+ // file that already exists; the guard is what must stop the write, not the store error.
+@@ -142,3 +144,34 @@ test('the project summary an ingest keeps equals the summary a replay of the sam
+     assert.deepEqual(kept, rebuilt, 'the summary kept across ingests must equal the one a replay of the store builds');
+     await memory.close();
+ });
++
++// Three documents for the docs connector, so every sync maps three import plans.
++const release_documents: SourceDocument[] = [1, 2, 3].map((index) => ({
++    id: `release-note-${index}`, source_type: 'document', external_id: `release-note-${index}`, url: null, title: `Release note ${index}`, author: null,
++    created_at: 1_790_000_000_000, updated_at: 1_790_000_000_000, fetched_at: 1_790_000_000_000,
++    content: `# Release note ${index}\n\nThe release ships feature ${index}.\n`, metadata: {}, permissions: public_permission(), version: '1', checksum: `release-note-${index}-v1`,
++}));
++
++// A dry run maps every document again and never advances the cursor, so each one returns all
++// three plans; the project state, kept for the life of a server, must not keep each of them.
++test('repeated syncs of a connector keep only its latest report, without plans, in the project state', async (t) => {
++    const recorded = t.mock.method(project_state.prototype, 'record');
++    const memory = createMemory({ store: 'memory' });
++    const config = { tenant_id: 'default', project_id: 'release', name: 'Release' };
++    const manager = new project_memory({ memory, ...config });
++    await manager.createProject(config);
++    await manager.ingestProjectEvent('release', { kind: 'decision', text: 'Ship monthly.', topic: 'cadence' });
++    await manager.linkSourceToProject('release', { connector_id: 'docs', config: { documents: release_documents } });
++
++    const reports = [];
++    for (let sync = 0; sync < 5; sync++) reports.push(await manager.syncProjectSource('release', 'docs', { dry_run: true, now: () => 1_790_000_100_000 + sync }));
++    assert.deepEqual(reports.map((report) => report.plans.length), [3, 3, 3, 3, 3], 'each sync must still return the plans it mapped');
++
++    const states = [...new Set(recorded.mock.calls.map((call) => call.this))].filter((state) => state instanceof project_state);
++    assert.equal(states.length, 1, 'the manager keeps one state for the project');
++    const kept = states[0].sync_reports;
++    assert.deepEqual(kept.map((report) => ({ connector_id: report.connector_id, plans: report.plans.length })), [{ connector_id: 'docs', plans: 0 }],
++        'the state must keep one report for the connector, without its plans');
++    assert.equal(kept[0].started_at, reports[4].started_at, 'the report kept is the latest one');
++    await memory.close();
++});
 ```
 
-**File**: `integrations/n8n-nodes-longmemory/package.json` (modified, +1/-1)
+**File**: `src/core/project/project_state.ts` (modified, +11/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "@cavira/n8n-nodes-longmemory",
--    "version": "0.1.0",
-+    "version": "2.1.0",
-     "description": "LongMemory community node for n8n workflows and AI agents",
-     "license": "MIT",
-     "homepage": "https://github.com/CaviraOSS/LongMemory",
+@@ -84,6 +84,7 @@ export class project_state {
+     readonly nodes = new Map<string, project_node_record>();
+     readonly current_by_topic = new Map<string, string>();
+     readonly sources = new Map<string, project_source_link>();
++    // The latest sync report of each connector, by the report's connector_id, without its plans.
+     readonly sync_reports: connector_sync_report[] = [];
+     readonly code_nodes = new Set<string>();
+     readonly decision_nodes = new Set<string>();
+@@ -105,6 +106,16 @@ export class project_state {
+ 
+     constructor(readonly project: ProjectWorld) { }
+ 
++    // Keeps report as its connector's latest, without the plans: the caller of the sync received
++    // them with the report, and they hold the content of every item the sync mapped, so keeping
++    // every report would grow the state with each sync for as long as the state is kept.
++    record_sync(report: connector_sync_report): void {
++        const kept = { ...report, plans: [] };
++        const prior = this.sync_reports.findIndex((item) => item.connector_id === report.connector_id);
++        if (prior < 0) this.sync_reports.push(kept);
++        else this.sync_reports[prior] = kept;
++    }
++
+     record(node: HydroNode, event: project_event, event_id: string): void {
+         const topic = event.topic ?? event.kind;
+         this.nodes.set(node.id, { node_id: node.id, event_id, kind: event.kind, topic, text: event.text, status: event.status ?? null, at: event.at ?? node.temporal.recorded_at });
 ```
 
-**File**: `integrations/opencode-longmemory/package.json` (modified, +1/-1)
+**File**: `src/server/mcp_sync_reports.test.ts` (added, +143/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "@caviraoss/opencode-longmemory",
--    "version": "0.1.0",
-+    "version": "2.1.0",
-     "description": "Automatic bounded LongMemory context for OpenCode.",
-     "license": "Apache-2.0",
-     "type": "module",
+@@ -0,0 +1,143 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ `/ __ `/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/server/mcp_sync_reports.test.ts
++ *  usage : verifies that repeated MCP connector syncs do not grow the project state a server keeps
++ */
++
++import assert from 'node:assert/strict';
++import { mkdtempSync, rmSync } from 'node:fs';
++import { createServer, type Server } from 'node:http';
++import type { AddressInfo } from 'node:net';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import test, { type TestContext } from 'node:test';
++import { default_connector_registry } from '../connectors/registry.js';
++import { control_db } from '../control/control_db.js';
++import { public_permission } from '../core/connectors/permission.js';
++import type { SourceDocument } from '../core/connectors/source_document.js';
++import { project_state } from '../core/project/project_state.js';
++import { create_long_memory_app } from './app.js';
++import type { server_config } from './config.js';
++
++const api_key = 'test-key';
++
++const legacy_config = (directory: string): server_config => ({
++    host: '127.0.0.1',
++    port: 0,
++    api_key,
++    control_db_path: null,
++    mcp_http: true,
++    max_payload_size: 1_048_576,
++    rate_limit: { enabled: false, window_ms: 60_000, max_requests: 100 },
++    log_auth: false,
++    telemetry: false,
++    allowed_origins: [],
++    max_active_requests: 64,
++    embedding: null,
++    memory: { store: 'sqlite', db_path: join(directory, 'memory.db'), tenant_id: 'tenant-1', user_id: 'default', max_context_tokens: 2048 },
++});
++
++// A control-mode server whose one user, Alice, writes to her personal space with a token.
++const control_config = (directory: string): server_config => ({
++    ...legacy_config(directory),
++    api_key: null,
++    control_db_path: join(directory, 'control.db'),
++});
++
++const seed_alice = (path: string): string => {
++    const db = new control_db(path);
++    db.create_user({ id: 'alice', display_name: 'Alice' });
++    const token = db.create_token({ user_id: 'alice', label: 'alice' }).token;
++    db.close();
++    return token;
++};
++
++const listen = (server: Server): Promise<string> => new Promise((resolve) => {
++    server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${(server.address() as AddressInfo).port}`));
++});
++
++// Three documents, so every sync of the connector maps three import plans.
++const release_documents: SourceDocument[] = [1, 2, 3].map((index) => ({
++    id: `release-note-${index}`, source_type: 'document', external_id: `release-note-${index}`, url: null, title: `Release note ${index}`, author: null,
++    created_at: 1_790_000_000_000, updated_at: 1_790_000_000_000, fetched_at: 1_790_000_000_000,
++    content: `# Release note ${index}\n\nThe release ships feature ${index}.\n`, metadata: {}, permissions: public_permission(), version: '1', checksum: `release-note-${index}-v1`,
++}));
++
++// The docs connector, connected to the three documents whatever configuration the sync passes.
++default_connector_registry.register('test_release_docs', () => {
++    const connector = default_connector_registry.load('docs');
++    const connect = connector.connect.bind(connector);
++    connector.connect = () => connect({ documents: release_documents });
++    return connector;
++});
++
++type sync_reply = { connector_id: string; dry_run: boolean; plans: unknown[]; started_at: number };
++
++// Syncs the connector into one project through MCP five times, each call its own HTTP request, and
++// checks every project state the server kept. longmemory_sync_connector is a dry run by default, so
++// each call maps all three documents again and returns their plans.
++const assert_syncs_keep_latest_report = async (t: TestContext, config: server_config, auth: Record<string, string>) => {
++    const recorded = t.mock.method(project_state.prototype, 'record');
++    const app = create_long_memory_app({ config });
++    const server = createServer(app.handler);
++    const base = await listen(server);
++    const tool = async (name: string, args: Record<string, unknown>) => {
++        const response = await fetch(`${base}/mcp`, {
++            method: 'POST',
++            headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...auth },
++            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name, arguments: args } }),
++        });
++        assert.equal(response.status, 200, `${name} returned HTTP ${response.status}`);
++        const text = await response.text();
+
 ```
 
-**File**: `package.json` (modified, +1/-1)
+---
+
+### Incident Patch 3: `a30dc7df` (2026-11-30)
+**Commit Message**: fix(project): drop a finished task from the summary's open tasks
+
+A project manager keeps its summary up to date as it writes events, and
+a replay of the store rebuilds the same summary from the current events.
+The two disagreed on tasks: marking a task completed, resolved or stale
+added nothing to open_tasks but left the task's earlier open entry there,
+while a replay never lists it. Legacy-mode MCP keeps one manager for the
+life of the server, so longmemory://project/{project_id}/summary listed
+a finished task as open until a restart.
+
+A finished task event now removes the text of the event it follows on
+its topic from open_tasks, the same step every other event takes before
+adding its own text. A replay applies the same update to each current
+event, so both reach one summary. A summary that a replay built from
+MCP-written tasks is unchanged.
+
+Tests: a core test writes one task through every status change, a task
+started in each status, a task finished in each finished status and a
+replaced decision, and compares the summary with a replay's; an HTTP
+test makes the same writes through legacy-mode MCP and compares the
+summary, current-context, decisions and tasks reads with a resta
+
+**File**: `CHANGELOG.md` (modified, +4/-0)
 ```diff
-@@ -1,6 +1,6 @@
- {
-     "name": "longmemory",
--    "version": "1.0.0",
-+    "version": "2.1.0",
-     "description": "LongMemory Hydrograph TypeScript package: library, CLI, self-hosted API server, and benchmark harness.",
-     "license": "Apache-2.0",
-     "author": "CaviraOSS",
+@@ -56,6 +56,10 @@ the end of this file for historical context.
+ 
+ ### Fixes
+ 
++- The project summary (`longmemory://project/{project_id}/summary`) kept a
++  task in `open_tasks` after `longmemory_update_task_state` marked it
++  `completed`, `resolved` or `stale`, until the server restarted. A finished
++  task now leaves `open_tasks` at once, as a restarted server reports it.
+ - Notes with newline-separated preferences or facts now keep each claim in
+   stored summaries without splitting wrapped lines into separate statements.
+ - Embedded project-scoped writes. `longmemory_ingest` with a `project_id`,
+```
+
+**File**: `docs/mcp.md` (modified, +3/-0)
+```diff
+@@ -108,6 +108,9 @@ or else the name of the server process's working directory. A
+ - `longmemory://world/{world_id}`
+ - `longmemory://memory/{node_id}`
+ 
++The summary's `open_tasks` lists the tasks whose latest status is `open`,
++`active` or `blocked`; a task marked `completed`, `resolved` or `stale` leaves it.
++
+ Direct memory, entity, and world reads enforce configured user and project
+ scope. Denied candidates are removed from MCP diagnostic traces as well as
+ result items.
+```
+
+**File**: `src/core/project/project_memory.test.ts` (modified, +49/-0)
+```diff
+@@ -19,6 +19,7 @@ import { join } from 'node:path';
+ import test from 'node:test';
+ import { createMemory } from '../create_memory.js';
+ import { project_memory } from './project_memory.js';
++import type { project_event } from './project_state.js';
+ 
+ // better-sqlite3 refuses `readonly` on a temporary database, so the read-only store has to be a
+ // file that already exists; the guard is what must stop the write, not the store error.
+@@ -93,3 +94,51 @@ test('an identical project event in the same millisecond returns the existing no
+     }
+     await memory.close();
+ });
++
++type task_status = NonNullable<project_event['status']>;
++const task_statuses: readonly task_status[] = ['open', 'active', 'blocked', 'completed', 'resolved', 'stale'];
++
++// One walk through the task statuses that makes every change from one status to another exactly
++// once (an Eulerian circuit of the complete directed graph on the statuses), starting at open.
++const every_status_change = (): task_status[] => {
++    const unused = new Map(task_statuses.map((status) => [status, task_statuses.filter((other) => other !== status)]));
++    const path: task_status[] = [task_statuses[0]];
++    const walk: task_status[] = [];
++    while (path.length) {
++        const next = unused.get(path[path.length - 1])?.shift();
++        if (next) path.push(next);
++        else walk.push(...path.splice(-1));
++    }
++    return walk.reverse();
++};
++
++test('the project summary an ingest keeps equals the summary a replay of the same events builds', async () => {
++    const memory = createMemory({ store: 'memory' });
++    const config = { tenant_id: 'default', project_id: 'release', name: 'Release' };
++    const writer = new project_memory({ memory, ...config });
++    await writer.createProject(config);
++    let at = 1_790_000_000_000;
++    const write = (event: project_event) => writer.ingestProjectEvent('release', { ...event, at: at++ });
++
++    const walk = every_status_change();
++    assert.equal(walk.length, task_statuses.length * (task_statuses.length - 1) + 1);
++    for (const status of walk) await write({ kind: 'task', text: 'Ship v2', topic: 'Ship v2', status });
++    for (const status of task_statuses) await write({ kind: 'task', text: `Start ${status}`, topic: `Start ${status}`, status });
++    for (const status of ['completed', 'resolved', 'stale'] as const) {
++        await write({ kind: 'task', text: `Finish ${status}`, topic: `Finish ${status}`, status: 'open' });
++        await write({ kind: 'task', text: `Finish ${status}`, topic: `Finish ${status}`, status });
++    }
++    await write({ kind: 'task', text: 'Write docs', topic: 'Write docs', status: 'open' });
++    await write({ kind: 'task', text: 'Write docs', topic: 'Write docs', status: 'completed', replace_current: false });
++    await write({ kind: 'decision', text: 'Use SQLite.', topic: 'database' });
++    await write({ kind: 'decision', text: 'Use Postgres.', topic: 'database' });
++
++    const { created_at: _created, updated_at: _updated, ...kept } = writer.getProject('release');
++    assert.deepEqual(kept.open_tasks, ['Ship v2', 'Start open', 'Start active', 'Start blocked'], 'a finished task must leave the open tasks');
++    assert.deepEqual(kept.current_decisions, ['Use Postgres.'], 'a replaced decision must leave the current decisions');
++
++    const reader = new project_memory({ memory, ...config });
++    const { created_at: _rebuilt_created, updated_at: _rebuilt_updated, ...rebuilt } = await reader.openProject(config);
++    assert.deepEqual(kept, rebuilt, 'the summary kept across ingests must equal the one a replay of the store builds');
++    await memory.close();
++});
+```
+
+**File**: `src/core/project/project_memory.ts` (modified, +7/-2)
+```diff
+@@ -478,18 +478,23 @@ export class project_memory {
+         return code_symbols_from_nodes(nodes.filter((node): node is NonNullable<typeof node> => !!node && node.state.status === 'active'));
+     }
+ 
++    // An ingest applies this to the event it writes, and a replay applies it to each current event in
++    // order, so both must reach the same summary. An event takes the place of the earlier event on its
++    // topic; a finished task removes that earlier text from the open tasks and adds nothing.
+     private update_summary(state: project_state, event: project_event, prior_text: string | null): void {
++        const without_prior = (values: string[]) => prior_text ? values.filter((value) => value !== prior_text) : [...values];
+         const replace = (values: string[]) => {
+-            const next = prior_text ? values.filter((value) => value !== prior_text) : [...values];
++            const next = without_prior(values);
+             if (!next.includes(event.text)) next.push(event.text);
+             return next;
+         };
++        const finished = ['completed', 'resolved', 'stale'].includes(event.status ?? 'open');
+         if (event.kind === 'goal') state.project.active_goals = replace(state.project.active_goals);
+         if (event.kind === 'constraint' || event.kind === 'requirement') state.project.active_constraints = replace(state.project.active_constraints);
+         if (event.kind === 'architecture') state.project.current_architecture_summary = event.text;
+         if (event.kind === 'decision') state.project.current_decisions = replace(state.project.current_decisions);
+         if (event.kind === 'question') state.project.unresolved_questions = replace(state.project.unresolved_questions);
+-        if (event.kind === 'task' && !['completed', 'resolved', 'stale'].includes(event.status ?? 'open')) state.project.open_tasks = replace(state.project.open_tasks);
++        if (event.kind === 'task') state.project.open_tasks = finished ? without_prior(state.project.open_tasks) : replace(state.project.open_tasks);
+         if (event.kind === 'convention' || event.kind === 'preference') state.project.coding_conventions = replace(state.project.coding_conventions);
+         if (event.kind === 'deployment') state.project.deployment_targets = replace(state.project.deployment_targets);
+         if (event.kind === 'risk') state.project.risk_register = replace(state.project.risk_register);
+```
+
+**File**: `src/server/mcp_project_reads.test.ts` (added, +153/-0)
+```diff
+@@ -0,0 +1,153 @@
++/*
++*      __                      __  ___
++*     / /   ____  ____  ____ _/  |/  /__  ____ ___  ____  _______  __
++*    / /   / __ `/ __ `/ __ `/ /|_/ / _ \/ __ `__ \/ __ \/ ___/ / / /
++*   / /___/ /_/ / / / / /_/ / /  / /  __/ / / / / / /_/ / /  / /_/ /
++*  /_____/\____/_/ /_/\__, /_/  /_/\___/_/ /_/ /_/ /_/\____/_/   \__, /
++                     /____/                                 /____/
++ *
++ *  cavira oss (c) 2026  -  nullure (c) 2026
++ *  ----------------------------------------------------------
++ *  file  : src/server/mcp_project_reads.test.ts
++ *  usage : verifies that project reads from kept project state equal a restarted server's
++ */
++
++import assert from 'node:assert/strict';
++import { mkdtempSync, rmSync } from 'node:fs';
++import { createServer, type Server } from 'node:http';
++import type { AddressInfo } from 'node:net';
++import { tmpdir } from 'node:os';
++import { join } from 'node:path';
++import test from 'node:test';
++import { create_long_memory_app } from './app.js';
++import type { server_config } from './config.js';
++
++const api_key = 'test-key';
++
++const legacy_config = (directory: string): server_config => ({
++    host: '127.0.0.1',
++    port: 0,
++    api_key,
++    control_db_path: null,
++    mcp_http: true,
++    max_payload_size: 1_048_576,
++    rate_limit: { enabled: false, window_ms: 60_000, max_requests: 100 },
++    log_auth: false,
++    telemetry: false,
++    allowed_origins: [],
++    max_active_requests: 64,
++    embedding: null,
++    memory: { store: 'sqlite', db_path: join(directory, 'memory.db'), tenant_id: 'tenant-1', user_id: 'default', max_context_tokens: 2048 },
++});
++
++const listen = (server: Server): Promise<string> => new Promise((resolve) => {
++    server.listen(0, '127.0.0.1', () => resolve(`http://127.0.0.1:${(server.address() as AddressInfo).port}`));
++});
++
++// A server on the databases in directory, and a client that sends each MCP call as its own request.
++const start = async (config: server_config, auth: Record<string, string>) => {
++    const app = create_long_memory_app({ config });
++    const server = createServer(app.handler);
++    const base = await listen(server);
++    const rpc = async (method: string, params: Record<string, unknown>) => {
++        const response = await fetch(`${base}/mcp`, {
++            method: 'POST',
++            headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream', ...auth },
++            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
++        });
++        assert.equal(response.status, 200, `${method} returned HTTP ${response.status}`);
++        const text = await response.text();
++        const line = text.split('\n').find((entry) => entry.startsWith('data: '));
++        const reply = JSON.parse(line ? line.slice('data: '.length) : text) as {
++            error?: { message: string };
++            result?: { isError?: boolean; content?: Array<{ text?: string }>; contents?: Array<{ text?: string }> };
++        };
++        assert.equal(reply.error, undefined, `${method} failed: ${reply.error?.message}`);
++        return reply.result;
++    };
++    return {
++        tool: async (name: string, args: Record<string, unknown>) => {
++            const result = await rpc('tools/call', { name, arguments: args });
++            assert.notEqual(result?.isError, true, `${name} failed: ${result?.content?.[0]?.text}`);
++        },
++        resource: async (uri: string): Promise<unknown> => JSON.parse((await rpc('resources/read', { uri }))?.contents?.[0]?.text ?? ''),
++        stop: async () => {
++            await new Promise<void>((resolve) => server.close(() => resolve()));
++            await app.close();
++        },
++    };
++};
++
++type client = Awaited<ReturnType<typeof start>>;
++
++const task_statuses = ['open', 'active', 'blocked', 'completed', 'resolved', 'stale'] as const;
++
++// One walk through the task statuses that makes every change from one status to another exactly
++// once (an Eulerian circuit of the complete directed graph on the statuses), starting at open.
++const every_status_change = (): string[] => {
++    const unused = new Map<string, string[]>(task_statuses.map((status) => [status, task_statuses.filter((other) => other !== status)]));
++    const path: string[] = [task_statuses[0]];
++    const walk: string[] = [];
++    while (path.length) {
++        const next = unused.get(path[path.length - 1])?.shift();
++        if (next) path.push(next);
++        else walk.push(...path.splice(-1));
++    }
++    return walk.reverse();
++};
++
++// Every MCP project write whose effect on project state a replay has to reproduce: a decision
++// replaced by a later one on its topic, one task through every status change, a task started in
++// each status, and a task finished in each finished status.
++const write_project = async (client: client) => {
++    const decide = (reason: string) => client.tool('longmemory_remember_decision', { project_id: 'roadmap', decision: 'Use SQLi
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #224** (2026-12-01): Fix lost MCP saves, oversized recalls and slow writes on large stores (@jungdaesuh)
 - **PR #222** (2026-11-10): fix(memory): keep claims on every line of a note (@GPT-AGI)
 - **PR #220** (closed): docs: add an approved research-to-memory workflow with Parallel MCP (@georgeatparallel)
 - **PR #217** (2026-10-17): fix(ingest): embed project-scoped writes (#216) (@RockinPaul)
 - **PR #213** (closed): fix: return hits for contextual HSG queries instead of timing out (@vincenzopalazzo)
 - **PR #212** (closed): Stop default openmemory_query from dropping the HTTP session (@vincenzopalazzo)
-- **PR #211** (2026-08-24): feat(embeddings): accept DashScope API keys (@mameikagou)
 
 ---
 
@@ -1139,21 +1883,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. update plugin versions and improve README visuals
+## X. project): serialize writes to a project's state
 
 **RULE**:
-When implementing operations in `.gitignore`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in CaviraOSS/LongMemory. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9d1deee0`: update plugin versions and improve README visuals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `9ec666cd`: project): serialize writes to a project's state. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.gitignore`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-superpowers/
+- Two writes to one project at the same time, such as two MCP calls, could
+  each read the project's state before the other finished, so the kept
+  summary, decisions and tasks could differ from what a restarted server
+  reports. Writes to one project's state now run one at a time. An event
+  ingest takes its place in call order and computes its embedding while it
+  waits, so simultaneous saves still embed in parallel; the new
+  `embedImportContent` and the optional `vector` of a planned node let a
+  caller embed before it builds an import plan. A connector sync fetches and
+  imports its source outside that queue and waits only to record what it
+  wrote, so saves during a sync do not wait for it; syncs through one
+  connector run one at a time, in call order. An implementation of the
+  `long_memory` interface outside this package must add
+  `embedImportContent`, which a project manager calls for every event ingest.
+- A connector sync that failed part way, after the store applied some of its
+  items and the connector's cursor advanced past them, left those items out of
+  the project state a server keeps, so `longmemory_code_graph` and
+  `longmemory_report_conflicts` missed them unti
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1163,7 +1923,7 @@ superpowers/
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9d1deee0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `9ec666cd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

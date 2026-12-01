@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T07:43:23.498Z",
+  "timestamp": "2026-12-01T15:58:34.336Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kuddev-pebrel-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kuddev-pebrel-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T07:43:23.498Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T15:58:34.336Z`  
 > **Learning ID**: `LEARN-EVO-kuddev-pebrel-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source**: github ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
-> **Source Version**: `8257f95d`  
+> **Source Version**: `d825a802`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T07:43:12.723Z  
+> **Timestamp**: 2026-12-01T15:58:16.735Z  
 > **Learning ID**: `learn-github-kuddev-pebrel`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kuddev-pebrel-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Kuddev/pebrel](https://github.com/Kuddev/pebrel))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:43:12.534Z  
+> **Harvest Timestamp**: 2026-12-01T15:58:16.727Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI-native, GPU-accelerated terminal emulator for Windows with SSH, persistent sessions, split panes, and first-class AI CLI workflows.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3964 stars
+- **Stars / Engagement**: 3966 stars
 
 ---
 
@@ -1524,11 +1524,11 @@ def destinations(owner, deadline):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #1146** (2026-12-01): **[Bug] codex恢复会话不带-p参数**
+  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  indows 11 Pro 26H2 (Build 26300.9974), 100% scaling, 1 monitor  ### Pebrel version / 版本号  2.6.4  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  Not sure / 不确定  ### Program running in the pane / 面板里正在跑的程序  Codex CLI  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Tabs / splits / session restore / window size — 标签页、分屏、会话恢复、窗口尺寸  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  使用codex -p xxx启动codex后 问一个问题 然后直接关闭终端程序 然后打开时会触发会话恢复 但恢复是用的是默认配置，而不是上一次启动的xxx配置 （两者的模型供应商名字相同，但实际配置的baseurl和key都不相同，可以直接/model查看）  ### Expected behavior / 期望结果  恢复的是xxx配置  ### Actual behavior / 实际结果  恢复是用的是默认配置  ### Logs / screenshots / 日志或截图  codex -p 启动的  <img width="1094" height="686" alt="image" src="https://github.com/user-attachments/assets/5527eb01-b32c-4c29-ad4c-69c60a3f9074" />  关闭后恢复会话  <img width="1110" height="665" alt="image" src="https://github.com/user-attachments/assets/2ea447dd-9c61-4abc-8091-32ad4feb8c23" />  ### Non-default settings / 改过的设置  _No response_  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
+
 - **Issue #1131** (2026-11-30): **[Bug] window打开这个软件 右侧一直出不来目录 只有光标**
   *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  window11  ### Pebrel version / 版本号  v2.6.3  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  cmd  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Other / 其他  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  右侧打不开路径  ### Expected behavior / 期望结果  可以看到路径  ### Actual behavior / 实际结果  看不到路径  ### Logs / screenshots / 日志或截图  <img width="1562" height="878" alt="image" src="https://github.com/user-attachments/assets/8d982fc0-568e-4a64-9c80-185b066e7d4a" />  ### Non-default settings / 改过的设置  无  ### Before submitting / 提交前确认  - [x] I searched existing issues and did not find a duplicate / 已搜索，无重复 - [x] I tested with the latest release / 已用最新版本试过 - [x] I removed passwords, private keys, tokens and other secrets / 已删除敏感信息
-
-- **Issue #1118** (2026-11-29): **[Bug] pwsh7在StrictMode模式下无法正常运行**
-  *Symptoms*: ### Operating system / 操作系统  Windows  ### OS version and display / 系统版本与显示  Windows 11 26H2  ### Pebrel version / 版本号  2.6.2 (75383be)  ### How did you install Pebrel? / 安装方式  GitHub Release (.exe / .zip / .dmg / .AppImage / .deb)  ### Shell in the affected pane / 出问题的面板用的 Shell  PowerShell 7 (pwsh)  ### Program running in the pane / 面板里正在跑的程序  Nothing, plain shell prompt / 什么都没跑  ### Connection type / 连接方式  Local terminal / 本地终端  ### Affected area / 影响范围  Terminal rendering / scrolling / selection / garbled text — 终端渲染、滚动、选区、乱码  ### Did it work in a previous version? / 旧版本是否正常？  Not sure / 不确定  ### Can you reproduce it? / 复现概率  Always (100%) / 必现  ### Steps to reproduce / 复现步骤  如果 pwsh 7 的 $PROFILE 设置了"Set-StrictMode -Version Latest" ，则运行 Pebrel 打开1个 PowerShell 7 Shell 必然出现错误提示，并不停滚动提示行，ctrl+c、ctrl+d、ctrl+z 均无法关闭，只有点击tab栏的关闭按钮才行。但是注释了这条命令，就能正常运行，无错误。  ### Expected behavior / 期望结果  不出现连续滚动，可以正常使用。  ### Actual behavior / 实际结果  ` InvalidOperation: D:\scoop\apps\pebrel\current\data\shell-integration\pebrel-shell\2.6.2-3bddd3cd54c896a1f002955c40b7880e5b8ef13b5543d7aec1e51db13551cacd\pebrel_prompt.ps1:809 Line |  809 |  … boardHandlerName = 'PebrelClipboardPaste:' + $global:PebrelShellToken      |                                                 ~~~~~~~~~~~~~~~~~~~~~~~~      | The variable '$global:PebrelShellToken' cannot be retrieved because it has not been set. `  ### Logs / screenshots / 日志或截图  <img width="1920" height="1020" src="https://github.com/user-attachments/assets/7ef7
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1545,702 +1545,88 @@ def destinations(owner, deadline):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c02875a9` (2026-11-30)
-**Commit Message**: Integrate shortcut recall with main and retain both reset regressions
+### Incident Patch 1: `c983688f` (2026-12-01)
+**Commit Message**: Drain the private PTY fixture group before reaping its leader
 
-**File**: `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md` (added, +92/-0)
+**File**: `scripts/tests/test_shell_integration.py` (modified, +11/-31)
 ```diff
-@@ -0,0 +1,92 @@
-+# SSH resume and attachment ownership
-+
-+## Status
-+
-+Implemented; independently reviewed and verified with Android native acceptance.
-+
-+## Context
-+
-+A mobile report described reconnecting after opening an attachment picker or
-+briefly leaving the app, with the first selected file lost. The report did not
-+identify a platform. This change addresses the Android code path demonstrated by
-+the repository regression; it does not infer the reporter's device.
-+
-+## Evidence
-+
-+`SessionRepository.foregroundChanged` ran `query("exit")` with a five-second
-+outer deadline. Native discovery uses a single bounded queue. Opening and reading
-+one exec channel can each take four seconds; background multiplexer checkpoints
-+and foreground discovery share this queue. A responsive connection can therefore
-+miss the outer deadline without any failed network round trip.
-+
-+The production-repository regression at `72f9ac3d`, run `46362769864`, failed
-+only the healthy-session/blocked-discovery case. The other 15 lifecycle and
-+transfer tests passed. The failed assertion observed the existing terminal being
-+closed when the app returned to the foreground.
-+
-+The attachment picker, transfer state, cancellation effect and completed-path
-+insertion were all tied to a `TerminalSession`. Reconnecting intentionally
-+replaces that object. `SessionRepository.openSsh` already retains the same
-+`SftpClient` and routes it to the current connection, so cancelling the view's
-+upload on that replacement defeats the transfer's existing recovery contract.
-+
-+## Decision
-+
-+Use a separate bounded native probe lane and an acknowledged SSH global
-+keepalive request. It runs alongside terminal IO, discovery and SFTP. Its native
-+deadline and session cancellation remain bounded. A disconnected protocol worker
-+cannot report a successful ping merely because its reply sender was dropped.
-+The repository retains its foreground/connection-generation guards before
-+reconnecting.
-+
-+Own a pending picker and upload by tab id plus its stable SFTP owner; a local tab
-+continues to use its terminal identity. A picker result received during recovery
-+waits for that same owner's ready state. An upload keeps its existing SFTP resume
-+identity across a terminal replacement. Closing or switching the tab rejects old
-+picker results and cancels old work. A completed path belongs to the tab's draft,
-+including if a later connection transition is already underway.
-+
-+## Rejected alternatives
-+
-+- Increasing the outer query timeout retains dependence on unrelated commands
-+  and delays detection of an actual broken route.
-+- Skipping all resume checks preserves dead sockets after a network change.
-+- Reopening the picker on reconnect discards the user's first selection.
-+- Recreating a transfer client per terminal would lose confirmed upload offsets
-+  and permit ambiguous acknowledgement handling to diverge from normal SFTP.
-+
-+## Consequences
-+
-+JNI gains one probe method. No new dependency, credential access, SSH login or
-+interactive shell input is added. The pending document remains bounded by the
-+existing upload limit and a five-minute readiness wait. Cancellation continues
-+to close only the owned upload handle, not the SSH terminal.
-+
-+## Validation
-+
-+`SshResumeLivenessTest` covers a blocked discovery worker, a network failure signal
-+and cancellation when leaving the foreground. Native ownership tests exercise a
-+full discovery queue and error/cancellation propagation. `TerminalAttachmentFlowTest`
-+delivers an OpenDocument result through the real Compose action and covers
-+reconnection before selection returns, upload recovery, picker/upload cancellation,
-+closing a tab and switching to another tab. Native Android execution is recorded
-+in `ad74eac8` run `46383100226`: 22 Android cases, two exact old-flow
-+failures and 14 Rust cases passed their required outcomes. The latter includes a
-+real SSH loopback with blocked discovery and a blackholed route. Optimized Preview
-+run `46413894179` passed four real Activity/DocumentsUI/OpenSSH cases; its final
-+artifact retrieval failed after APK cleanup removed the private screenshot path.
-+The follow-up passed all four native cases and stored images in a public test
-+directory. Run `46433361860` then reused the stable APK and waited for the picker
-+and upload dialog to close and the visible draft to settle. Its first-upload and
-+reconnect-upload images were independently opened and showed the attachment path
-+and success message. The conversation screen's outer ownership was reviewed;
-+native UI cases exercise the terminal and Files entry points sharing the action.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+The SSH engine supplies a shared cancellation-aware liveness API or attachment
-+ownership moves to an application-level transfer service.
-```
-
-**File**: `architecture/notes/pebrel_app/ai_hook/2026-11-29-multi-session-cold-startup.md` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+# Multi-session cold startup recovery and Windows hook transport
-+
-+## Status
-+
-+Implemented on 2026-11-29.
-+
-+## Context
-+
-+When restoring workspaces with ~15-20+ terminal tabs carrying saved AI sessions on Windows,
-+several restored sessions either remained idle on a bare shell prompt or lost their live
-+`SessionStart` hook identity and subsequently degraded to `session_id = None` on the next
-+checkpoint.
-+
-+## Evidence
-+
-+Live capture of a 21-tab cold boot (18 restored `pwsh` tabs + agent CLIs) showed four
-+compounding failure modes:
-+
-+1. All restored tabs submitted their agent resume commands as soon as each shell printed a
-+   prompt, launching a burst of agent CLIs and hooks in the same second under heavy CPU/NTFS
-+   contention.
-+2. `TerminalView::flush_pending_shell_command` delegates to `runtime_prompt`, which writes
-+   the command text without Enter, installs `pending_runtime_submit`, sets `command_started`,
-+   and sets `running_program`. `reconcile_shell_activity` and `apply_activity_evidence` did
-+   not guard on `pending_runtime_submit` and treated the absence of a child process after 3s
-+   as an agent exit. Under multi-tab cold-start contention (where shells took 10-17s before
-+   spawning the CLI), `clear_foreground_agent_state` cleared `pending_runtime_submit = None`
-+   (permanently dropping the deferred Enter key) and called `recovery.command_ended()`.
-+3. `pebrel_app/src/ai_hook/windows.rs` kept only a single `CreateNamedPipeW` instance active
-+   and synchronously ran `parse_envelope` (including up to 200ms of bounded disk scanning for
-+   Antigravity subagent isolation) and `nearest_agent_ancestor` before creating the next
-+   instance. Meanwhile `pebrel_hook` retried for only `20 * 5ms = 100ms` before exiting with
-+   `Outcome::PipeUnavailable`, dropping 5 of 6 simultaneous same-second `SessionStart` hooks.
-+4. `subagent_registered_in_brain` called `probe_regular_under_root` for every directory entry,
-+   re-walking all ancestors of the already-verified `brain_root` on every iteration.
-+
-+## Decision
-+
-+1. **Protect deferred submit and cold-start windows in process-tree reconciliation**
-+   ([`runtime.rs`](../../../../pebrel_app/src/gpui_shell/terminal/view/runtime.rs)):
-+   - Skip `reconcile_shell_activity` and `apply_activity_evidence` while
-+     `pending_runtime_submit`, `pending_shell_command`, or `recovery.preparing()` is active,
-+     matching `TermEvent::CommandDone` and `prompt_restored`.
-+   - Record `runtime_submit_sent_at` when `flush_pending_runtime_submit` actually writes Enter
-+     and track `command_child_observed` once a child process or hook is observed.
-+   - Keep immediate exit on `evidence.primary_present == Some(false)` and after a child
-+     process has been observed; require a bounded grace (`30s` during unconfirmed cold
-+     recovery, `10s` for other unobserved agent launches) before inferring exit solely from
-+     the absence of a child process.
-+2. **Make the Windows named-pipe hook transport concurrent and decoupled**
-+   ([`ai_hook/windows.rs`](../../../../pebrel_app/src/ai_hook/windows.rs)):
-+   - Maintain 8 simultaneously armed `FILE_FLAG_OVERLAPPED` listening pipe instances plus up
-+     to 24 concurrent overlapped readers with a 1s per-reader deadline on `pebrel-ai-pipe`,
-+     re-arming each listening slot immediately on accept and cancelling pending I/O cleanly
-+     before freeing handles on shutdown.
-+   - Capture both `client_pid` and its nearest AI CLI ancestor (`nearest_agent_ancestor_live`)
-+     on connect before queuing `(bytes, owner)` through a bounded `sync_channel(256)` to a
-+     dedicated `pebrel-ai-parse` thread, so short-lived write-only helpers keep their verified
-+     `agent_pid` even behind slow parser probes and `Server::drop` cancels any queued backlog
-+     immediately via `StopSignal`.
-+   - Preserve `PIPE_ACCESS_INBOUND` write-only compatibility with older `pebrel-hook` binaries.
-+3. **Distinguish transient pipe busy from missing host in `pebrel_hook`**
-+   ([`pebrel_hook/src/main.rs`](../../../../pebrel_hook/src/main.rs)):
-+   - Retry `ERROR_PIPE_BUSY` (`231`) / `WouldBlock` / `Interrupted` with bounded backoff up
-+     to `1000ms` (inside `FORWARD_TIMEOUT = 2s`), while keeping the `100ms` cap for missing
-+     endpoints (`NotFound` / `ConnectionRefused`).
-+4. **Avoid redundant ancestor re-walks during Antigravity brain scans**
-+   ([`regular_file.rs`](../../../../pebrel_app/src/platform/regular_file.rs),
-+   [`native_events.rs`](../../../../pebrel_app/src/ai_hook/native_events.rs)):
-+   - Verify `is_dir_and_ancestors_no_symlink(brain_root)` once per probe and use
-+     `probe_regular_under_verified_root` for each directory entry while retaining all
-+     per-segment and leaf symlink/reparse-point checks.
-+5. **Stagger background agent resume submissions on multi-tab restore**
-+   ([`session_recovery.rs`](../../../../pebrel_app/src/gpui_shell/workspace/session_recovery.rs),
-+   [`startup_command.rs`
-```
-
-**File**: `architecture/notes/pebrel_app/display/terminal_math/2026-11-12-retained-display-math-context.md` (added, +73/-0)
-```diff
-@@ -0,0 +1,73 @@
-+# Recognize clipped display math from retained terminal rows
-+
-+## Status
-+
-+Implemented in the shared scanner for review of [#909](https://github.com/Kuddev/pebrel/issues/909).
-+
-+## Context
-+
-+The terminal can still hold rows immediately above and below the painted viewport.
-+An already recognized display formula can be cropped, but a fresh scan used to
-+miss a formula if its closing delimiter was below the viewport. A separate,
-+deferred history scan could recover some formulas whose opener was above it.
-+
-+## Evidence
-+
-+The original scanner returned zero overlays with a visible `\[` and body
-+when `\]` was one retained row below the viewport. The first-frame regression
-+uses the real terminal grid and shared draw plan. It checks both edges,
-+including a view that holds the body with neither delimiter visible.
-+
-+## Decision
-+
-+[The shared scan](../../../../../pebrel_app/src/display/terminal_math/scan.rs)
-+looks for explicit display delimiters on both sides of the viewport. It inspects
-+at most `min(512, ceil(16 KiB / columns) + 4)` retained rows per side and stops
-+at two hard blank rows. Only a side with a possible delimiter is copied into
-+the scan snapshot. The existing delimiter parser decides which pairs are valid.
-+
-+Remember the full source span in absolute terminal rows. Rebase it to the
-+viewport for painting and clip there. Rows reserved by a native result and the
-+active input line keep their existing ownership.
-+
-+## Rejected alternatives
-+
-+- Require a previously painted formula: it leaves the first view of clipped
-+  output in source form.
-+- Extend the deferred unmatched-delimiter retry: it cannot start when neither
-+  delimiter is visible and retains a second history scan path.
-+- Scan the entire scrollback: the amount of work would depend on the session
-+  history rather than the formula source limit.
-+
-+## Consequences
-+
-+The scan can recover a formula before either delimiter reaches the viewport.
-+It still needs the terminal to hold the source rows; it cannot recover rows
-+that an application never sent or has overwritten. Offscreen context can
-+supply an explicit display block but does not become a paint region.
-+
-+## Validation
-+
-+On Linux ARM64, the lower-edge regression failed on the original scanner.
-+The changed scanner and real terminal grid passed 121 tests, with one manual
-+timing test ignored. This exercised the compiler and bundled math font without
-+building the desktop window.
-+
-+On the same host, a probe optimized at level 2 scanned a 480-line synthetic log
-+with no formulas. These are median microseconds per scan, not full frame times:
-+
-+| Viewport and position | Original | Changed |
-+| --- | ---: | ---: |
-+| 80 × 24, at bottom | 7.14 | 25.88 |
-+| 80 × 24, scrolling | 15.55 | 50.32 |
-+| 200 × 50, at bottom | 32.35 | 55.24 |
-+| 200 × 50, scrolling | 71.18 | 117.89 |
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+Native desktop timing shows a material cost from repeated context scans, or
-+the terminal gains a shared row revision that can safely reuse delimiter probes.
-```
-
-**File**: `architecture/notes/pebrel_terminal/grid/2026-11-19-conpty-wake-scrollback.md` (added, +37/-0)
-```diff
-@@ -0,0 +1,37 @@
-+# ConPTY startup erases the scrollback of a waking tab
-+
-+## Status
-+
-+Accepted for the stable terminal.
-+
-+## Context
-+
-+Waking an idle tab starts a new PTY in its saved directory. The previous shell's output belongs in the primary grid's history. The new shell owns its cursor and screen.
-+
-+## Evidence
-+
-+On Windows x64 with Pebrel 2.5.9, a PowerShell tab slept after 308 seconds. Its replacement started with nine history rows. The PTY sent ED2 at byte 32 and ED3 at byte 36, before the first OSC 133 prompt mark at byte 339. History dropped to zero. A directory listing and a separate stdout marker both disappeared. [Windows trace](https://github.com/Kuddev/pebrel/actions/runs/44496914899)
-+
-+## Decision
-+
-+Hold the bounded snapshot during Windows PTY startup. Install it once, after the first primary-screen ED3 has run or immediately before recording the first primary prompt. If the shell has already printed a banner, retain its rows and fill the remaining history capacity with the newest saved rows.
-+
-+## Rejected alternatives
-+
-+Ignoring ED3 would change explicit history clearing. A timer would depend on shell and machine startup time.
-+
-+## Consequences
-+
-+The host can initialize a clean screen and later clears operate normally. Unix PTYs still receive the snapshot before reading output. The in-memory snapshot has one owner throughout the handover.
-+
-+## Validation
-+
-+The VT cases cover every split of the captured ED2/ED3 pair, an alternate-screen clear, a later explicit clear and a startup banner with limited history capacity. The original Windows issue also checks a clean workspace restart. [Issue #992](https://github.com/Kuddev/pebrel/issues/992)
-+
-+## Supersedes
-+
-+The Windows restore timing in the [local tab hibernation decision](../../pebrel_app/gpui_shell/workspace/2026-11-14-local-tab-hibernation.md).
-+
-+## Revisit when
-+
-+The Windows PTY exposes an explicit startup-complete boundary before shell output.
-```
-
-**File**: `architecture/notes/pebrel_terminal/tty/2026-11-12-windows-powershell-conpty-host.md` (added, +64/-0)
-```diff
-@@ -0,0 +1,64 @@
-+# Select the console host per Windows shell
-+
-+## Status
-+
-+Implemented as a compatibility rule for the configuration reported in #958.
-+
-+## Context
-+
-+Pebrel normally starts the bundled OpenConsole because it handles viewport
-+resizes better than older system ConPTY hosts. Windows PowerShell 5.1 with
-+PSReadLine 2.0.0 can leave colored cells after backspacing on Windows 10 22H2.
-+The terminal must retain the explicit background colors that applications draw.
-+
-+## Evidence
-+
-+The [Windows 10 report](https://github.com/Kuddev/pebrel/issues/958) reproduced
-+with `-NoLogo -NoProfile`. The same profile and shell cleared the cells
-+normally when the reporter [selected system ConPTY](https://github.com/Kuddev/pebrel/issues/958#issuecomment-6815114024).
-+On [Windows Server 2022](https://github.com/Kuddev/pebrel/actions/runs/43151886039),
-+both hosts cleared the cells with the expected background in short and
-+wrapped input tests. That capture did not identify the incorrect Windows 10
-+byte sequence.
-+
-+## Decision
-+
-+On build 19045, use system ConPTY by default for a directly launched
-+`powershell.exe`. Match the executable selected for launch, including the
-+default shell. Keep the bundled host as the default for other shells and builds.
-+Explicit `openconsole` on/off values take precedence.
-+
-+The terminal I/O loop derives DA1 suppression from the live PTY. A settings
-+preference cannot establish that the bundled host was loaded and its first
-+query answered, especially when the runtime files are missing.
-+
-+## Rejected alternatives
-+
-+- Replace ANSI black with the default background during erasure. The terminal
-+  cannot distinguish an intentionally colored blank from this console defect.
-+- Disable the bundled host for all Windows 10 applications. The evidence
-+  concerns Windows PowerShell, and other programs benefit from the bundled host.
-+
-+## Consequences
-+
-+New Windows PowerShell sessions on the affected build use the same backend
-+as `openconsole=off` without editing settings. If system ConPTY rejects
-+Win32 input mode, the existing flag negotiation uses its VT input path.
-+An already running console retains its original host.
-+
-+## Validation
-+
-+The selector tests cover the affected build, explicit overrides, and the
-+unchanged defaults for PowerShell 7, CMD, WSL, Bash, Server 2022 and Windows 11.
-+For Windows 10 22H2 acceptance, launch Windows PowerShell in a fresh tab with
-+automatic host selection, type and erase short and wrapped input, and verify
-+both the selected host and the visible cell backgrounds.
-+
-+## Supersedes
-+
-+None.
-+
-+## Revisit when
-+
-+A Win10 22H2 capture identifies the offending operation or a verified
-+OpenConsole build fixes the erase behavior in that configuration.
-```
-
-**File**: `mobile/android/app/preview-proguard-rules.pro` (modified, +13/-0)
-```diff
-@@ -71,3 +71,16 @@
- -keep interface kotlinx.coroutines.Deferred { *; }
- -keep interface kotlinx.coroutines.CoroutineScope { *; }
- -keep interface kotlinx.coroutines.Job { *; }
-+
-+# Native attachment acceptance observes the real activity/repository across the test APK boundary.
-+-keepclassmembers class io.github.kuddev.pebrel.mobile.session.SessionRepository {
-+    public java.lang.String ssh(io.github.kuddev.pebrel.mobile.connection.HostProfile, char[], io.github.kuddev.pebrel.mobile.connection.RemoteAttachment);
-+    public static java.lang.String ssh$default(...);
-+    public void closeAll();
-+    public kotlinx.coroutines.flow.MutableStateFlow getDrafts();
-+    java.util.concurrent.ConcurrentHashMap sshConnections;
-+}
-+-keepclassmembers class io.github.kuddev.pebrel.mobile.session.LocalSession {
-+    public java.lang.String getTitle();
-+    public io.github.kuddev.pebrel.mobile.connection.SftpClient getFiles();
-+}
-```
-
-**File**: `mobile/android/app/src/androidTest/java/io/github/kuddev/pebrel/mobile/SshAttachmentLifecycleTest.kt` (added, +219/-0)
-```diff
-@@ -0,0 +1,219 @@
-+package io.github.kuddev.pebrel.mobile
-+
-+import android.content.ContentValues
-+import android.content.Intent
-+import android.os.Environment
-+import android.provider.MediaStore
-+import androidx.test.ext.junit.runners.AndroidJUnit4
-+import androidx.test.platform.app.InstrumentationRegistry
-+import androidx.test.uiautomator.By
-+import androidx.test.uiautomator.UiDevice
-+import androidx.test.uiautomator.Until
-+import io.github.kuddev.pebrel.mobile.connection.HostProfile
-+import io.github.kuddev.pebrel.mobile.connection.SshConnection
-+import io.github.kuddev.pebrel.mobile.session.SessionRepository
-+import kotlinx.coroutines.*
-+import org.junit.Assert.*
-+import org.junit.Test
-+import org.junit.runner.RunWith
-+import java.io.File
-+import java.util.UUID
-+
-+/** Real Activity, DocumentsUI, terminal and OpenSSH/SFTP; all input data is synthetic. */
-+@RunWith(AndroidJUnit4::class)
-+class SshAttachmentLifecycleTest {
-+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
-+    private val context = instrumentation.targetContext
-+    private val device = UiDevice.getInstance(instrumentation)
-+    private val repository get() = (context.applicationContext as PebrelApplication).sessions
-+    private val args get() = InstrumentationRegistry.getArguments()
-+    private val host get() = HostProfile("resume-fixture", "Resume fixture", args.getString("sshHost") ?: "10.0.2.2",
-+        args.getString("sshPort")?.toInt() ?: 2222, args.getString("sshUser") ?: "pebreltest",
-+        fingerprint = requireNotNull(args.getString("sshFingerprint")))
-+
-+    private suspend fun await(stage: String, condition: () -> Boolean) {
-+        try { withTimeout(20_000) { while (!condition()) delay(50) } }
-+        catch (failure: TimeoutCancellationException) { throw AssertionError(stage, failure) }
-+    }
-+
-+    private fun launch(): MainActivity = instrumentation.startActivitySync(Intent(context, MainActivity::class.java)
-+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)) as MainActivity
-+
-+    private fun label(resource: Int) = context.getString(resource)
-+    private fun clickText(resource: Int) {
-+        val item = device.wait(Until.findObject(By.text(label(resource))), 5_000)
-+        assertNotNull("Missing ${label(resource)}", item)
-+        item.click()
-+    }
-+    private fun clickDescription(resource: Int) {
-+        val item = device.wait(Until.findObject(By.desc(label(resource))), 5_000)
-+        assertNotNull("Missing ${label(resource)}", item)
-+        item.click()
-+    }
-+    private fun evidence(name: String) {
-+        // The test runner uninstalls its APKs before the host collects evidence.
-+        val root = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-+            "pebrel-attachment-lifecycle").apply { check(isDirectory || mkdirs()) }
-+        check(device.takeScreenshot(File(root, "$name.png")))
-+        File(root, "$name.json").writeText(org.json.JSONObject().put("stage", name)
-+            .put("sessions", org.json.JSONArray(repository.sessions.value.map {
-+                org.json.JSONObject().put("id", it.id).put("status", it.status)
-+                    .put("terminalIdentity", System.identityHashCode(it.terminal))
-+            })).toString(2))
-+    }
-+
-+    private fun document(large: Boolean = false): Pair<android.net.Uri, String> {
-+        val name = "pebrel-attachment-${UUID.randomUUID()}.txt"
-+        val uri = checkNotNull(context.contentResolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-+            ContentValues().apply {
-+                put(MediaStore.MediaColumns.DISPLAY_NAME, name)
-+                put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
-+                put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
-+                put(MediaStore.MediaColumns.IS_PENDING, 1)
-+            }))
-+        context.contentResolver.openOutputStream(uri)!!.use { output ->
-+            if (large) {
-+                val chunk = ByteArray(64 * 1024) { 65 }
-+                repeat(240) { output.write(chunk) }
-+            } else output.write("first picker upload\n".toByteArray())
-+        }
-+        context.contentResolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
-+        return uri to name
-+    }
-+
-+    private fun selectDocument(name: String) {
-+        var item = device.wait(Until.findObject(By.text(name)), 5_000)
-+        if (item == null) {
-+            val drawer = device.findObject(By.desc("Show roots")) ?: device.findObject(By.desc("Open navigation drawer"))
-+            drawer?.click()
-+            device.wait(Until.findObject(By.text("Downloads")), 3_000)?.click()
-+            item = device.wait(Until.findObject(By.text(name)), 5_000)
-+        }
-+        assertNotNull("Synthetic document is available in DocumentsUI", item)
-+        item.click()
-+    }
-+
-+    private suspend fun fixture(filesPage: Boolean = 
-```
-
-**File**: `mobile/android/app/src/main/java/io/github/kuddev/pebrel/mobile/connection/SshConnection.kt` (modified, +1/-0)
-```diff
-@@ -65,6 +65,7 @@ class SshConnection(
-         progress(SshStage.OPENING_SHELL)
-         session().openPtyExec(command, columns, rows, cellWidth, cellHeight)
-     }
-+    fun probe() = session().probe()
-     fun query(command: String): JSONObject {
-         val result = session().query(command)
-         return JSONObject().put("status", result.substringBefore('\n').toInt())
+@@ -13,6 +13,8 @@
+ from unittest import mock
+ from urllib.parse import quote
+ 
++from scripts.conformance import posix_process
++
+ SCRIPTS = Path(__file__).resolve().parents[2] / "pebrel_app/res/shell"
+ # Hosted runners ship group/world-writable fpath directories; a native compinit would
+ # stop at compaudit's prompt there too. Drop what compaudit rejects (the directory,
+@@ -70,24 +72,7 @@ def close(self) -> None:
+             os.close(self.master)
+             self.master = -1
+         if self.process.returncode is None:
+-            # start_new_session gives the fixture its own group. Signal it before
+-            # reaping the leader so its PID cannot be reused for another group.
+-            try:
+-                os.killpg(self.process.pid, signal.SIGKILL)
+-            except ProcessLookupError:
+-                pass
+-            except PermissionError:
+-                # Accept a denied signal only if both the leader and group are
+-                # gone. After reaping, probe only: the group ID may be reused.
+-                if self.process.poll() is None:
+-                    raise
+-                try:
+-                    os.killpg(self.process.pid, 0)
+-                except ProcessLookupError:
+-                    pass
+-                else:
+-                    raise
+-        self.process.wait(timeout=5)
++            posix_process.stop_group(self.process, force=True, timeout=5)
+ 
+ 
+ @unittest.skipUnless(os.name == "posix", "requires Unix PTYs")
+@@ -116,27 +101,22 @@ def test_close_releases_a_child_still_holding_the_pty(self) -> None:
+                 self.assertEqual(peer.recv(1), b"")
+ 
+     def test_close_accepts_a_denied_signal_only_after_the_group_is_gone(self) -> None:
+-        for leader_status, probe, succeeds in (
+-            (0, ProcessLookupError(), True),
+-            (None, None, False),
+-            (0, None, False),
+-            (0, PermissionError(), False),
+-        ):
+-            with self.subTest(leader=leader_status, probe=probe):
++        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
++            with self.subTest(leader=leader_status, live=live):
+                 session = ShellSession.__new__(ShellSession)
+                 session.master = -1
+                 session.process = mock.Mock(pid=41, returncode=None)
+-                session.process.poll.return_value = leader_status
+-                with mock.patch.object(os, "killpg", side_effect=[PermissionError(), probe]) as send:
++                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
++                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
++                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                     if succeeds:
+                         session.close()
++                        session.process.wait.assert_called_once()
+                     else:
+                         with self.assertRaises(PermissionError):
+                             session.close()
+-                calls = [mock.call(41, signal.SIGKILL)]
+-                if leader_status is not None:
+-                    calls.append(mock.call(41, 0))
+-                self.assertEqual(send.call_args_list, calls)
++                        session.process.wait.assert_not_called()
++                send.assert_called_once_with(41, signal.SIGKILL)
+ 
+     def start(self, shell: str, rc: str = "", original_zdotdir: Path | None = None,
+               user_files: bool = True, global_rcs: bool = False, profile: str = "",
 ```
 
 ---
 
-### Incident Patch 2: `7f6a4902` (2026-11-24)
-**Commit Message**: fix(terminal): keep cursor on its logical line during width reflow
-
-The cursor anchor counted blank logical lines and treated the start of a
-wrapped line below the cursor as the anchor itself. Narrowing across a wrap
-boundary therefore moved the cursor one logical line down per drag tick (or
-left it on the wrong row), so later cursor-relative repaints landed off the
-prompt.
-
-Anchor by non-empty logical lines only: reflow drops blank rows, while
-non-empty lines keep their identity and order. Restore the cursor to the
-same logical line and column across every intermediate width.
-
-Regression test covers a scrolled-back grid through 80 to 40 and back.
-
-Refs #1091.
-
-**File**: `pebrel_terminal/src/grid/resize.rs` (modified, +56/-18)
-```diff
-@@ -542,11 +542,34 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
-         }
-     }
- 
-+    /// Whether every cell in this logical line is blank.
-+    ///
-+    /// Reflow drops blank rows, which makes the number of blank logical lines
-+    /// below the cursor unstable. Anchors therefore count only non-empty
-+    /// logical lines; those keep their identity and order.
-+    fn logical_line_is_empty(&self, end: Line) -> bool {
-+        let topmost = self.topmost_line();
-+        let mut line = end;
-+        while line > topmost && self.has_wrapline(line - 1) {
-+            line -= 1;
-+        }
-+
-+        while line <= end {
-+            if !self[line].is_clear() {
-+                return false;
-+            }
-+            line += 1;
-+        }
-+        true
-+    }
-+
-     /// Record where the cursor sits relative to the *content*, so it can be found
-     /// again after the rows underneath it have been split or merged.
-     ///
--    /// Returns `None` when the cursor is outside the viewport, which leaves the
--    /// existing bookkeeping in charge rather than guessing.
-+    /// Returns `None` when the cursor is outside the viewport, or when its own
-+    /// logical line is blank. Reflow drops blank rows, so an anchor that counts
-+    /// them cannot be located again; the existing bookkeeping stays in charge
-+    /// rather than guessing.
-     fn cursor_anchor(&self) -> Option<CursorAnchor> {
-         let cursor = self.cursor.point;
-         if cursor.line < Line(0) || cursor.line > self.bottommost_line() {
-@@ -564,22 +587,26 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
-             offset += self.logical_width(start);
-         }
- 
--        // Find the logical line's last row, then count the logical lines below
--        // it. Reflow splits and merges rows *within* a logical line and never
--        // moves a hard line break, so this count is what survives it — physical
--        // row indices do not. Counting from the bottom also makes it immune to
-+        // Find the logical line's last row, then count the non-empty logical
-+        // lines below it. Reflow splits and merges rows *within* a logical line
-+        // and never moves a hard line break, so non-empty logical lines are the
-+        // unit that survives it — physical row indices do not, and blank lines
-+        // are dropped. Counting from the bottom also makes it immune to
-         // scrollback truncation, which only ever drops the oldest rows.
-         let bottommost = self.bottommost_line();
-         let mut end = cursor.line;
-         while end < bottommost && self.has_wrapline(end) {
-             end += 1;
-         }
-+        if self.logical_line_is_empty(end) {
-+            return None;
-+        }
- 
-         let mut logical_lines_below = 0;
-         let mut line = end + 1;
-         while line <= bottommost {
-             // Every logical line ends in exactly one row without a wrap flag.
--            if !self.has_wrapline(line) {
-+            if !self.has_wrapline(line) && !self.logical_line_is_empty(line) {
-                 logical_lines_below += 1;
-             }
-             line += 1;
-@@ -594,22 +621,32 @@ impl<T: GridCell + Default + PartialEq> Grid<T> {
-         let topmost = self.topmost_line();
-         let bottommost = self.bottommost_line();
- 
--        // Walk up from the bottom of the buffer until `logical_lines_below`
--        // logical lines have been passed; the next row up ends the anchored one.
--        let mut end = bottommost;
-+        // Walk up from the bottom of the buffer until the non-empty logical
-+        // lines below the anchor have been passed. Blank lines are skipped:
-+        // their number is not preserved by reflow, while non-empty lines and
-+        // their order are.
-+        let mut end = None;
-         let mut seen = 0;
--        while seen < anchor.logical_lines_below {
--            if !self.has_wrapline(end) {
-+        let mut line = bottommost;
-+        loop {
-+            if !self.has_wrapline(line) && !self.logical_line_is_empty(line) {
-                 seen += 1;
-+                if seen > anchor.logical_lines_below {
-+                    end = Some(line);
-+                    break;
-+                }
-             }
- 
--            if end == topmost {
--                // The anchored line is no longer in the buffer; leave the
--                // cursor where the reflow put it rather than inventing a spot.
--                return;
-+            if line == topmost {
-+                break;
-             }
--            end -= 1;
-+            line -= 1;
-         }
-+        let Some(end) = end else {
-+            // The anchored line is no longer in the buffer; leave the cursor
-+            // where the reflow put it rather than inventing a spot.
-+            return;
-+        };
- 
-         // Then back up to that logical line's first row and walk down through it,
-         // spending the recorded offset one row at a time.
-@@ -651,7 +688,8 @@ impl<T: GridCell + Default + PartialEq> Grid<T>
-```
-
-**File**: `pebrel_terminal/src/grid/tests.rs` (modified, +40/-0)
-```diff
-@@ -556,6 +556,46 @@ fn grow_reflow_multiline() {
-     }
- }
- 
-+/// Reflow must keep the cursor on the logical line it was editing in both
-+/// directions, even when the line below the cursor also becomes multi-row.
-+///
-+/// Anchors used to count blank lines and to treat a wrapped line below the
-+/// cursor as the anchor itself, which moved the cursor one logical line down
-+/// per width step — the shell's cursor queries then reported a row below the
-+/// real prompt. Regression for issue #1091.
-+#[test]
-+fn reflow_keeps_cursor_on_its_logical_line_while_scrolled_back() {
-+    let mut grid = Grid::<Cell>::new(6, 80, 400);
-+    for n in 0..120 {
-+        let id = format!("L{n:04}");
-+        let text: Vec<char> = format!("{id}{}", "x".repeat(70 - id.len())).chars().collect();
-+        for (col, ch) in text.into_iter().enumerate() {
-+            grid[Line(5)][Column(col)] = cell(ch);
-+        }
-+        grid.scroll_up(&(Line(0)..Line(6)), 1);
-+    }
-+    grid.scroll_display(Scroll::Delta(30));
-+    grid.cursor.point = Point::new(Line(3), Column(10));
-+
-+    let id_at_cursor = |grid: &Grid<Cell>| -> String {
-+        (0..5).map(|c| grid[grid.cursor.point.line][Column(c)].c).collect()
-+    };
-+    let id = id_at_cursor(&grid);
-+    assert_eq!(id, "L0118");
-+
-+    // Every intermediate width a drag would observe, down across the wrap
-+    // boundary and back up again.
-+    for cols in (40..80).rev().chain(41..=80) {
-+        grid.resize_conpty(true, 6, cols);
-+        assert_eq!(id_at_cursor(&grid), id, "cursor left its logical line at {cols} columns");
-+        assert_eq!(
-+            grid.cursor.point.column,
-+            Column(10),
-+            "cursor moved inside its logical line at {cols} columns"
-+        );
-+    }
-+}
-+
- #[test]
- fn grow_reflow_disabled() {
-     let mut grid = Grid::<Cell>::new(2, 2, 0);
-```
-
----
-
-### Incident Patch 3: `8257f95d` (2026-12-01)
-**Commit Message**: Merge pull request #1141 from Kuddev/fix/issue1134-admin-workspace-main-cxx-20261201
-
-Restore administrator workspaces without mixing privilege scopes
+### Incident Patch 2: `49b0f1d0` (2026-12-01)
+**Commit Message**: Merge main into the shell test cleanup fix
 
 **File**: `architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md` (added, +93/-0)
 ```diff
@@ -2861,13 +2247,166 @@ Restore administrator workspaces without mixing privilege scopes
          crate::session::load().and_then(|session| session.startup_window_state())
 ```
 
+---
+
+### Incident Patch 3: `f0762dcd` (2026-12-01)
+**Commit Message**: Merge pull request #1147 from Kuddev/fix/main-codex-profile-cx-20261201
+
+Restore Codex sessions with their original launch profile
+
+**File**: `architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md` (added, +48/-0)
+```diff
+@@ -0,0 +1,48 @@
++# Preserve the selected Codex profile across cold restore
++
++## Status
++
++Implemented for #1146.
++
++## Context
++
++A thread ID identifies the conversation, but does not select the
++configuration profile used to launch the CLI. Profiles may use different servers.
++
++## Evidence
++
++For a named launch, the v2.6.4 snapshot command builder produced
++`codex resume thread-1`. The profile was absent even when the thread ID survived.
++
++## Decision
++
++Store the literal name from a direct `-p` or `--profile` launch as
++an optional pane attribute of the saved agent. Clear the live name at command end.
++Validate the name again when building the shell command. Keep the profile for
++both exact restore and the missing-thread chooser.
++
++## Rejected alternatives
++
++Storing a whole command would also retain prompt text
++and unrelated options. Looking up a provider name cannot distinguish two profiles
++with the same provider; loading its settings is unnecessary.
++
++## Consequences
++
++Old snapshots omit the field and retain their previous behavior.
++Wrappers and profiles expressed through shell expansions are not inferred.
++
++## Validation
++
++The profile parser tests cover direct options and ambiguous input.
++The GPUI regression exercises shell submission, hook identity, JSON persistence,
++PTY restore and a subsequent unprofiled command.
++
++## Supersedes
++
++None.
++
++## Revisit when
++
++The CLI reports the active profile through a trusted pane-scoped
++event, or additional shell invocation forms need to be supported.
+```
+
+**File**: `pebrel_app/AGENTS.md` (modified, +1/-0)
+```diff
+@@ -49,3 +49,4 @@
+ - 全局快捷键的注册事务、事件分派与普通窗口显隐见 [`global window toggle`](../architecture/notes/pebrel_app/gpui_shell/workspace/2026-11-30-global-window-toggle.md)。
+ 
+ - Windows 管理员自动会话使用独立受保护目录，普通/管理员存储选择及更新快照边界见 [`管理员会话`](../architecture/notes/pebrel_app/platform/session_storage/2026-12-01-administrator-workspace-store.md)。
++- Codex 冷恢复保存 profile 名的边界见[会话快照](../architecture/notes/pebrel_app/session/2026-12-01-codex-profile-restore.md)。
+```
+
+**File**: `pebrel_app/src/ai_hook/native_events.rs` (modified, +2/-0)
+```diff
+@@ -693,6 +693,7 @@ mod tests {
+         )
+         .unwrap();
+         let saved = crate::session::AgentSession {
++            codex_profile: None,
+             permission_mode: None,
+             source: event.source,
+             session_id: event.session_id,
+@@ -717,6 +718,7 @@ mod tests {
+         for id in [None, Some(""), Some("x; calc"), Some("$(id)"), Some("two words"), Some("x\ny")]
+         {
+             let saved = crate::session::AgentSession {
++                codex_profile: None,
+                 permission_mode: None,
+                 source: "antigravity".into(),
+                 session_id: id.map(str::to_owned),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_events/subagent_tests.rs` (modified, +1/-0)
+```diff
+@@ -202,6 +202,7 @@ fn antigravity_in_process_subagents_never_hijack_primary_conversation_or_turn()
+         assert_eq!(active_session.as_deref(), Some(root_id));
+ 
+         let saved = crate::session::AgentSession {
++            codex_profile: None,
+             permission_mode: None,
+             source: "antigravity".into(),
+             session_id: active_session.clone(),
+```
+
+**File**: `pebrel_app/src/ai_hook/native_tests.rs` (modified, +1/-0)
+```diff
+@@ -194,6 +194,7 @@ fn codex_native_hooks_resume_the_transcript_thread_not_the_runtime_group() {
+             assert_eq!(event.session_id.as_deref(), Some(THREAD));
+             assert_eq!(event.session_file.as_deref(), Some(transcript.as_str()));
+             let target = crate::session::AgentSession {
++                codex_profile: None,
+                 permission_mode: None,
+                 source: event.source,
+                 session_id: event.session_id,
+```
+
+**File**: `pebrel_app/src/gpui_shell/session_restore.rs` (modified, +1/-0)
+```diff
+@@ -129,6 +129,7 @@ mod tests {
+             (
+                 "D:/work".to_owned(),
+                 Some(AgentSession {
++                    codex_profile: None,
+                     permission_mode: None,
+                     session_file: None,
+                     source: "claude".into(),
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view.rs` (modified, +1/-0)
+```diff
+@@ -424,6 +424,7 @@ pub struct TerminalView {
+     /// a result from a previous foreground command.
+     pub(super) ai_session_probe_pending: bool,
+     pub(super) ai_session_from_probe: bool,
++    active_codex_profile: Option<String>,
+     pub(super) ai_session_probe_epoch: u64,
+     pub(super) last_ai_session_probe: Option<std::time::Instant>,
+     error: Option<String>,
+```
+
+**File**: `pebrel_app/src/gpui_shell/terminal/view/agent_activity.rs` (modified, +5/-0)
+```diff
+@@ -57,6 +57,11 @@ impl TerminalView {
+             event.source == "codex" && event.session_file.is_none() && self.ai_session_from_probe;
+         let target = event.session_id.as_ref().filter(|_| !keep_native_identity).map(|id| {
+             crate::session::AgentSession {
++                codex_profile: if event.source == "codex" {
++                    self.active_codex_profile.clone()
++                } else {
++                    None
++                },
+                 permission_mode: (event.source == "claude")
+                     .then_some(event.permission_mode)
+                     .flatten()
+```
+
 #### Recent Merged Pull Requests:
+- **PR #1147** (2026-12-01): Restore Codex sessions with their original launch profile (@Kuddev)
+- **PR #1144** (2026-12-01): Wait for a rendered Android selection baseline before comparing copied text (@Kuddev)
+- **PR #1142** (2026-12-01): Reap the shell test process group after closing its PTY (@Kuddev)
 - **PR #1141** (2026-12-01): Restore administrator workspaces without mixing privilege scopes (@Kuddev)
 - **PR #1140** (2026-12-01): Identify the foreground Antigravity job when restoring a terminal session (@Kuddev)
 - **PR #1139** (2026-12-01): Preserve the scrollback reading position during width changes (@Kuddev)
-- **PR #1138** (2026-11-30): Integrate typed settings and terminal startup, scrollback and rendering contracts (@Kuddev)
-- **PR #1137** (2026-11-30): Complete desktop animated wallpaper playback and motion behavior (@Kuddev)
-- **PR #1136** (2026-11-30): Fix Android SSH resume and preserve selected attachments (@Kuddev)
 
 ---
 
@@ -2887,57 +2426,67 @@ Restore administrator workspaces without mixing privilege scopes
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Integrate shortcut recall with main and retain both reset regressions
+## X. Drain the private PTY fixture group before reaping its leader
 
 **RULE**:
-When implementing operations in `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `scripts/tests/test_shell_integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Kuddev/pebrel. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c02875a9`: Integrate shortcut recall with main and retain both reset regressions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c983688f`: Drain the private PTY fixture group before reaping its leader. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `architecture/notes/mobile/android/session/2026-11-30-ssh-resume-attachment-lifetime.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/tests/test_shell_integration.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-# SSH resume and attachment ownership
+from scripts.conformance import posix_process
 
-## Status
-
-Implemented; independently reviewed and verified with Android native acceptance.
-
-## Context
-
-A mobile report described reconnecting after opening an attachment picker or
-briefly leaving the app, with the first selected file lost. The report did not
-identify a platform. This change addresses the Android code path demonstrated by
-the repository regression; it does not infer the reporter's device.
-
-## Evidence
-
-`SessionRepository.foregroundChanged` ran `query("exit")` with a five-second
-outer deadline. Native discovery uses a single bounded queue. Opening and reading
-one exec channel can each take four seconds; background multiplexer checkpoints
-and foreground discovery share this queue. A responsive connection can therefore
-miss the outer deadline without any failed network round trip.
-
-The production-repository regression at `72f9ac3d`, run `46362769864`, failed
-only the healthy-session/blocked-discovery case. The other 15 lifecycle and
-transfer tests passed. The failed assertion observed the existing terminal being
-closed when the app returned to the foreground.
-
-The attachment picker, transfer state, cancellation effect and comple
+            posix_process.stop_group(self.process, force=True, timeout=5)
+        for leader_status, live, succeeds in ((0, [], True), (None, [41], False), (0, [42], False)):
+            with self.subTest(leader=leader_status, live=live):
+                with mock.patch.object(os, "killpg", side_effect=PermissionError()) as send, \
+                     mock.patch.object(posix_process, "poll_exit", return_value=leader_status), \
+                     mock.patch.object(posix_process, "_live_group_members", return_value=live):
+                        session.process.wait.assert_called_once()
+                        session.process.wait.assert_not_called()
+                send.assert_called_once_with(41, signal.SIGKILL)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+            # start_new_session gives the fixture its own group. Signal it before
+            # reaping the leader so its PID cannot be reused for another group.
+            try:
+                os.killpg(self.process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            except PermissionError:
+                # Accept a denied signal only if both the leader and group are
+                # gone. After reaping, probe only: the group ID may be reused.
+                if self.process.poll() is None:
+                    raise
+                try:
+                    os.killpg(self.process.pid, 0)
+                except ProcessLookupError:
+                    pass
+                else:
+                    raise
+        self.process.wait(timeout=5)
+        for leader_status, probe, succeeds in (
+            (0, ProcessLookupError(), True),
+            (None, None, False),
+            (0, None, False),
+            (0, PermissionError(), False),
+        ):
+            with self.subTest(leader=leader_status, probe=probe):
+                session.process.poll.return_value = leader_status
+                with mock.patch.object(os, "killpg", side_effect=[
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c02875a9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c983688f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

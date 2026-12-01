@@ -15035,3 +15035,8 @@
 | `CYCLE-20261201-FA25` | `2026-12-01T15:47:52.877Z` | `akhilaaa3/Jev-Omni` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akhilaaa3-jev-omni-learnings.md` | Yes (`87aa38d7...`) |
 | `CYCLE-20261201-FND9` | `2026-12-01T15:48:10.125Z` | `nats-io/nats.go` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11602` | Yes (`4541677d...`) |
 | `CYCLE-20261201-FOAK` | `2026-12-01T15:48:11.324Z` | `infiniflow/infinity` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11603` | Yes (`6a57b857...`) |
+| `CYCLE-20261201-SJA4` | `2026-12-01T15:58:11.356Z` | `XiaomiMiMo/MiMo-V2.6-Distill-Qwen-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xiaomimimo-mimo-v2.6-distill-qwen-9b-learnings.md` | Yes (`985cd125...`) |
+| `CYCLE-20261201-SOU9` | `2026-12-01T15:58:18.561Z` | `Kuddev/pebrel` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11604` | Yes (`290d9c90...`) |
+| `CYCLE-20261201-SST7` | `2026-12-01T15:58:23.707Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11605` | Yes (`56d51092...`) |
+| `CYCLE-20261201-STME` | `2026-12-01T15:58:24.758Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11606` | Yes (`2a9fefdf...`) |
+| `CYCLE-20261201-SX33` | `2026-12-01T15:58:29.247Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11607` | Yes (`36bdb441...`) |

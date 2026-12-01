@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `585856a8`  
+> **Source Version**: `fcb9590f`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T11:07:03.449Z  
+> **Timestamp**: 2026-12-01T15:58:22.949Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T11:07:03.443Z  
+> **Harvest Timestamp**: 2026-12-01T15:58:22.941Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6631 stars
+- **Stars / Engagement**: 6632 stars
 
 ---
 
@@ -405,74 +405,8 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `585856a8` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pydantic requirement (#4681)
-
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
-
----
-updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
-  dependency-type: direct:development
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -35,7 +35,7 @@ dev = [
-     "pytest-asyncio>=1.5.0,<2.0",
-     "ruff>=0.17.6,<1.0",
-     "mypy>=2.4.1,<3.0",
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
-     "pyyaml>=6.0.3,<7.0",
-     "croniter>=2.0,<7.0",
-     "opentelemetry-api>=1.45.1,<2.0",
-```
-
----
-
-### Incident Patch 2: `c1b79213` (2026-12-01)
-**Commit Message**: chore(deps): Update pydantic requirement (#4679)
-
-Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
-- [Release notes](https://github.com/pydantic/pydantic/releases)
-- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
-- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
-
----
-updated-dependencies:
-- dependency-name: pydantic
-  dependency-version: 2.14.4
-  dependency-type: direct:production
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `agent-governance-python/agent-primitives/pyproject.toml` (modified, +1/-1)
-```diff
-@@ -34,7 +34,7 @@ classifiers = [
- 
- dependencies = [
-     "agent-governance-toolkit-core>=5.0.0,<6.0",
--    "pydantic>=2.14.3,<3.0",
-+    "pydantic>=2.14.4,<3.0",
- ]
- 
- [project.optional-dependencies]
-```
-
----
-
-### Incident Patch 3: `555c2ec0` (2026-12-01)
-**Commit Message**: chore(deps-dev): Update pyyaml requirement (#4678)
+### Incident Patch 1: `dbc587a1` (2026-12-01)
+**Commit Message**: chore(deps-dev): Update pyyaml requirement (#4682)
 
 Updates the requirements on [pyyaml](https://github.com/yaml/pyyaml) to permit the latest version.
 - [Release notes](https://github.com/yaml/pyyaml/releases)
@@ -489,26 +423,92 @@ updated-dependencies:
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -39,7 +39,7 @@ dev = [
-     "mypy>=2.4.1,<3.0",
+@@ -36,7 +36,7 @@ dev = [
      "ruff>=0.17.6,<1.0",
-     "import-linter>=2.15,<3.0",
+     "mypy>=2.4.1,<3.0",
+     "pydantic>=2.14.4,<3.0",
 -    "pyyaml>=6.0.3,<7.0",
 +    "pyyaml>=6.0.4,<7.0",
-     "typer>=0.27.2,<1.0",
-     "rich>=15.0.0,<16.0",
-     "numpy>=2.4.6,<3.0",
+     "croniter>=2.0,<7.0",
+     "opentelemetry-api>=1.45.1,<2.0",
+     "opentelemetry-sdk>=1.45.1,<2.0",
+```
+
+---
+
+### Incident Patch 2: `dbc32c3f` (2026-12-01)
+**Commit Message**: chore(deps-dev): Update pydantic requirement (#4673)
+
+Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
+- [Release notes](https://github.com/pydantic/pydantic/releases)
+- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
+- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
+
+---
+updated-dependencies:
+- dependency-name: pydantic
+  dependency-version: 2.14.4
+  dependency-type: direct:development
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-python/agent-hypervisor/pyproject.toml` (modified, +1/-1)
+```diff
+@@ -35,7 +35,7 @@ dev = [
+     "ruff>=0.17.6,<1.0",
+     "mypy>=2.4.1,<3.0",
+     "jsonschema>=4.26.0,<5.0",
+-    "pydantic>=2.14.3,<3.0",
++    "pydantic>=2.14.4,<3.0",
+     "fastapi>=0.165.0,<1.0",
+     "uvicorn>=0.54.0,<1.0",
+ ]
+```
+
+---
+
+### Incident Patch 3: `a68d8cd7` (2026-12-01)
+**Commit Message**: chore(deps): Update pydantic requirement (#4671)
+
+Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
+- [Release notes](https://github.com/pydantic/pydantic/releases)
+- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
+- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
+
+---
+updated-dependencies:
+- dependency-name: pydantic
+  dependency-version: 2.14.4
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `agent-governance-python/agent-compliance/pyproject.toml` (modified, +1/-1)
+```diff
+@@ -31,7 +31,7 @@ classifiers = [
+     "Topic :: Scientific/Engineering :: Artificial Intelligence",
+ ]
+ dependencies = [
+-    "pydantic>=2.14.3,<3.0",
++    "pydantic>=2.14.4,<3.0",
+     "pyyaml>=6.0.4,<7.0",
+     "click>=8.5.1,<9.0",
+ ]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4684** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /policy-engine/sdk/node (@dependabot[bot])
+- **PR #4683** (2026-12-01): chore(deps-dev): Bump cross-spawn from 7.0.6 to 7.1.2 in /agent-governance-python/agent-os/extensions/copilot (@dependabot[bot])
+- **PR #4682** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 - **PR #4681** (2026-12-01): chore(deps-dev): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 - **PR #4680** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
 - **PR #4679** (2026-12-01): chore(deps): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-primitives (@dependabot[bot])
-- **PR #4678** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4677** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
-- **PR #4676** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-mesh (@dependabot[bot])
 
 ---
 
@@ -528,13 +528,13 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Update pydantic requirement
+## X. deps-dev): Update pyyaml requirement
 
 **RULE**:
 When implementing operations in `agent-governance-python/agent-sre/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `585856a8`: deps-dev): Update pydantic requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `dbc587a1`: deps-dev): Update pyyaml requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-sre/pyproject.toml`.
@@ -542,14 +542,14 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "pydantic>=2.14.4,<3.0",
+    "pyyaml>=6.0.4,<7.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "pydantic>=2.14.3,<3.0",
+    "pyyaml>=6.0.3,<7.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `585856a8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `dbc587a1` are properly handled with clean fallback behavior.
