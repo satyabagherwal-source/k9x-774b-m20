@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T18:01:57.972Z",
+  "last_updated": "2026-12-01T18:11:21.439Z",
   "total_records": 3100,
   "domains": {
     "A": {
@@ -9833,8 +9833,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "85573943fa5ffbea656ea73cba0786c117f4ebf7f530161e2b4c2ea26c68bb20",
-      "created_at": "2026-12-01T17:51:21.989Z"
+      "content_hash": "cc40852dd65bd93aa799bc2f82744baee8291c8e219a2a31f36c3b2b2f2e9b5f",
+      "created_at": "2026-12-01T18:11:21.439Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11210,8 +11210,8 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
-      "content_hash": "59496ba0351bc7488bd11128f5e6828b2448cf62922e14a3bbda441675206a78",
-      "created_at": "2026-11-30T07:54:25.259Z"
+      "content_hash": "da1fadd8db463ed7efdba410decd3292ed475959429edcb8ab83c6744a2927c0",
+      "created_at": "2026-12-01T18:11:05.244Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-core-invariants",
@@ -11228,8 +11228,8 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-co.md",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
-      "content_hash": "1194799a25f8b9d4273935a4a353af28bbcfb51d4494c8effeb89afcd63e52c8",
-      "created_at": "2026-11-30T07:54:37.802Z"
+      "content_hash": "1f32f1b589dec67a0c523e286c0f070a44f94bf75989a508b40255ae381c8a2d",
+      "created_at": "2026-12-01T18:11:19.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-karakeep-app-karakeep-learnings-core-invaria",
@@ -37655,8 +37655,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "48b00c23bf161e8d80714b29ddb76d0024ac41e488a2cd92123fb07975ec46af",
-      "created_at": "2026-11-27T07:22:01.705Z"
+      "content_hash": "e5d03bd41a46ec3fc5e6f26e788453fe11df27724febdea46641ebe5205d4adf",
+      "created_at": "2026-12-01T18:11:16.107Z"
     },
     "DOM-D-6E87E9F5": {
       "record_id": "DOM-D-6E87E9F5",
@@ -37706,8 +37706,8 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-learnings-research-knowledge-intelligence-skyhook-io-radar-lear.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "bd6757fcbc97880e01811cd3ca0363f34474335a5c2bce0f6b6a20fed1784b91",
-      "created_at": "2026-11-27T07:22:10.106Z"
+      "content_hash": "53a18e676c68ef96a6aa4a58b729a1417f8c3415b2e9bb518291790f324fd663",
+      "created_at": "2026-12-01T18:11:20.425Z"
     },
     "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-jhspetersson-fselect-core-invariants",

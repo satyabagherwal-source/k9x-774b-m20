@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T18:01:54.151Z",
-    "lastVerified": "2026-12-01T18:01:54.151Z",
+    "lastChecked": "2026-12-01T18:11:19.051Z",
+    "lastVerified": "2026-12-01T18:11:19.051Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -271,8 +271,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T17:32:01.978Z",
-    "lastVerified": "2026-12-01T17:32:01.978Z",
+    "lastChecked": "2026-12-01T18:11:16.905Z",
+    "lastVerified": "2026-12-01T18:11:16.905Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1217,12 +1217,12 @@
     "lastVerified": "2026-12-01T13:23:30.299Z"
   },
   "rustcrypto-hashes": {
-    "name": "RustCrypto/hashes",
+    "name": "hashes",
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T13:23:37.250Z",
-    "lastVerified": "2026-12-01T13:23:37.250Z",
+    "lastChecked": "2026-12-01T18:11:11.505Z",
+    "lastVerified": "2026-12-01T18:11:11.505Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -1231,7 +1231,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "13ef7915"
   },
   "t8y2-dbx": {
     "name": "t8y2/dbx",
@@ -2866,5 +2867,60 @@
     "lastChecked": "2026-12-01T18:01:51.601Z",
     "revisionIdentifier": "accdcdb5",
     "lastVerified": "2026-12-01T18:01:51.601Z"
+  },
+  "imsnif-bandwhich": {
+    "name": "bandwhich",
+    "officialUrl": "https://github.com/imsnif/bandwhich",
+    "lastChecked": "2026-12-01T18:11:01.654Z",
+    "revisionIdentifier": "1899870c",
+    "lastVerified": "2026-12-01T18:11:01.654Z"
+  },
+  "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {
+    "name": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "officialUrl": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T18:11:04.268Z",
+    "lastVerified": "2026-12-01T18:11:04.268Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
+    "contentHash": "180e7a16b3f4673441d29ea980f0fbef5c2475535e4c9aec52f691d36ac9ab77",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "oblador-react-native-animatable": {
+    "name": "react-native-animatable",
+    "officialUrl": "https://github.com/oblador/react-native-animatable",
+    "lastChecked": "2026-12-01T18:11:06.586Z",
+    "revisionIdentifier": "dfd74137",
+    "lastVerified": "2026-12-01T18:11:06.586Z"
+  },
+  "skyhook-io-radar": {
+    "name": "skyhook-io/radar",
+    "officialUrl": "https://github.com/skyhook-io/radar",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T18:11:14.307Z",
+    "lastVerified": "2026-12-01T18:11:14.307Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-skyhook-io-radar",
+    "contentHash": "e6186325123331eb837ede35a80f70909f2f77c17861349933eef3b5401152a6",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tensorchord-pgvecto.rs": {
+    "name": "pgvecto.rs",
+    "officialUrl": "https://github.com/tensorchord/pgvecto.rs",
+    "lastChecked": "2026-12-01T18:11:13.911Z",
+    "revisionIdentifier": "2b290b34",
+    "lastVerified": "2026-12-01T18:11:13.911Z"
   }
 }

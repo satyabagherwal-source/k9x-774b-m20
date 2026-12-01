@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T18:01:58.525Z",
+  "last_updated": "2026-12-01T18:11:21.664Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28609,
+  "total_items": 28611,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "85573943fa5ffbea656ea73cba0786c117f4ebf7f530161e2b4c2ea26c68bb20",
+      "content_hash": "cc40852dd65bd93aa799bc2f82744baee8291c8e219a2a31f36c3b2b2f2e9b5f",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:51:21.989Z"
+      "persisted_at": "2026-12-01T18:11:21.439Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "a01bdb2d5c44a94583d8d2bfead3067890778a275a37c3935adbd1686a272207",
+      "content_hash": "63926331c7a50287572da426f8352a82d8ef1cf3227b63914edc6307b1419db5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:51:22.254Z"
+      "persisted_at": "2026-12-01T18:11:21.664Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -215058,7 +215058,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "81bc4565f7a20a6ea831edb6110f05051612962bf0facc84a15e0cd1ed348a15",
+      "content_hash": "180e7a16b3f4673441d29ea980f0fbef5c2475535e4c9aec52f691d36ac9ab77",
       "dossier_path": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md",
       "promoted_rules": [],
@@ -215067,7 +215067,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:54:24.740Z",
+      "verified_at": "2026-12-01T18:11:04.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -215084,9 +215084,9 @@
       "title": "Research & Knowledge Intelligence: DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF Core Invariants",
       "repository": "DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF",
       "source_version": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf",
-      "content_hash": "59496ba0351bc7488bd11128f5e6828b2448cf62922e14a3bbda441675206a78",
+      "content_hash": "da1fadd8db463ed7efdba410decd3292ed475959429edcb8ab83c6744a2927c0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:54:25.259Z"
+      "persisted_at": "2026-12-01T18:11:05.244Z"
     },
     "learn-github-karakeep-app-karakeep": {
       "learning_id": "learn-github-karakeep-app-karakeep",
@@ -215209,9 +215209,9 @@
       "title": "Research & Knowledge Intelligence: hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings Core Invariants",
       "repository": "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "1194799a25f8b9d4273935a4a353af28bbcfb51d4494c8effeb89afcd63e52c8",
+      "content_hash": "1f32f1b589dec67a0c523e286c0f070a44f94bf75989a508b40255ae381c8a2d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:54:37.802Z"
+      "persisted_at": "2026-12-01T18:11:19.499Z"
     },
     "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release": {
       "item_id": "candidate_directive-docker-pin-node-js-to-24-22-3-for-the-november-2026-security-release",
@@ -231877,8 +231877,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "2433f41a",
-      "content_hash": "cadac8983f49485d2ad74326689936dc1a786b2193c9ca5d5cb4a285cfd94777",
+      "source_version": "e9c1ef9f",
+      "content_hash": "e6186325123331eb837ede35a80f70909f2f77c17861349933eef3b5401152a6",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -231961,6 +231961,11 @@
           "number": 11499,
           "title": "a flaky SSE reader test, and name the selected cluster in the Desktop title afte",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11618,
+          "title": "Keep overflowing corridor labels off the labels that fit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231968,7 +231973,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T03:14:04.591Z",
+      "verified_at": "2026-12-01T18:11:15.327Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232022,10 +232027,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "2433f41a",
-      "content_hash": "e72cffe0247af4844ac4c87f77b951f7171f11c2a6a077190d5533a8a2667de9",
+      "source_version": "e9c1ef9f",
+      "content_hash": "6825d287bf5e781b4df4434760ed157273361a8c9ebb583ef81b7a6618b75934",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:14:06.293Z"
+      "persisted_at": "2026-12-01T18:11:16.341Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -232071,9 +232076,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea9914bf1271a3853887631c05191ccb96d9f6b13aa953c88b461656e219419a",
+      "content_hash": "dd5f9f0a2b1f66bbb7234ac4de682ad6193f5a39b2b66e3ea791872b9fa0994d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:14:15.949Z"
+      "persisted_at": "2026-12-01T18:11:20.633Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -316967,10 +316972,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-skyhook-io-radar-research-knowledge-intelligence-skyhook-io-radar-core-invariant.md",
       "title": "Research & Knowledge Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "1a8e9c9a",
-      "content_hash": "48b00c23bf161e8d80714b29ddb76d0024ac41e488a2cd92123fb07975ec46af",
+      "source_version": "e9c1ef9f",
+      "content_hash": "e5d03bd41a46ec3fc5e6f26e788453fe11df27724febdea46641ebe5205d4adf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:22:01.705Z"
+      "persisted_at": "2026-12-01T18:11:16.107Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar",
@@ -317004,9 +317009,9 @@
       "title": "Research & Knowledge Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "bd6757fcbc97880e01811cd3ca0363f34474335a5c2bce0f6b6a20fed1784b91",
+      "content_hash": "53a18e676c68ef96a6aa4a58b729a1417f8c3415b2e9bb518291790f324fd663",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T07:22:10.106Z"
+      "persisted_at": "2026-12-01T18:11:20.425Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-skyhook-io-radar-learnings",
@@ -364673,13 +364678,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-U2QB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-JSAS-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "2a5247aa255827207dac75f50c8f7f0f674d254a4347504649a1548e095e051a",
+      "content_hash": "89a2d8848873890ed8334db750d3b42b1cf709911d7e618e1d69b262814b273b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T17:51:21.689Z"
+      "persisted_at": "2026-12-01T18:11:21.223Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394765,6 +394770,32 @@
       "content_hash": "e25131f96e506842ea626fc077b30e1763b42d3df5b3a827f61987f6eecc7b2d",
       "domain_letter": "L",
       "persisted_at": "2026-12-01T17:51:20.458Z"
+    },
+    "rule-11618": {
+      "learning_id": "rule-11618",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11618,
+      "title": "Keep overflowing corridor labels off the labels that fit",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "e9c1ef9f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T18:11:15.327Z"
+    },
+    "candidate_directive-keep-overflowing-corridor-labels-off-the-labels-that-fit": {
+      "item_id": "candidate_directive-keep-overflowing-corridor-labels-off-the-labels-that-fit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JRIC-keep-overflowing-corridor-labels-off-the-labels-that-fit.md",
+      "title": "Keep overflowing corridor labels off the labels that fit",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "894ddc8fed9f8aea6b304177c31fc75659b8766a70be4c14cd60bd8cd81cfb50",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T18:11:20.199Z"
     }
   },
   "ai-builder-brain": {

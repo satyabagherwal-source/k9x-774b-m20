@@ -15099,3 +15099,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-01T17:51:02.653Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `88bea1dc` | Multi-dimensional audit evidence | 2026-12-01T17:51:15.591Z |
 | `learn-huggingface-unsloth-qwen3-8-27b-gguf` | `https://huggingface.co/unsloth/Qwen3.8-27B-GGUF` | `hf-unsloth` | Multi-dimensional audit evidence | 2026-12-01T18:01:43.070Z |
+| `learn-huggingface-davidau-qwen3-8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf` | `https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | `hf-davidau` | Multi-dimensional audit evidence | 2026-12-01T18:11:04.978Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `e9c1ef9f` | Multi-dimensional audit evidence | 2026-12-01T18:11:15.593Z |

@@ -15066,3 +15066,5 @@
 | `CYCLE-20261201-TO1K` | `2026-12-01T17:51:02.648Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`b420398d...`) |
 | `CYCLE-20261201-TY0Y` | `2026-12-01T17:51:15.586Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11617` | Yes (`b3bef321...`) |
 | `CYCLE-20261201-7E6X` | `2026-12-01T18:01:43.065Z` | `unsloth/Qwen3.8-27B-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-unsloth-qwen3.8-27b-gguf-learnings.md` | Yes (`fc014592...`) |
+| `CYCLE-20261201-JFRH` | `2026-12-01T18:11:04.973Z` | `DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf-learnings.md` | Yes (`180e7a16...`) |
+| `CYCLE-20261201-JNYC` | `2026-12-01T18:11:15.588Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11618` | Yes (`e6186325...`) |
