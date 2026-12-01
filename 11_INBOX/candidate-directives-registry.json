@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:39:59.595Z",
+  "last_updated": "2026-12-01T04:49:22.361Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-8AL6",
+      "id": "CD-WFJT",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-8AL6-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-WFJT-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -87561,6 +87561,46 @@
       "source_repo": "zvec-ai-zvec-grep",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-583134-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-WAL9",
+      "directive_title": "stabilize shutdown and embedded UT fixtures",
+      "source_repo": "matrixorigin/matrixone",
+      "source_commit": "ba6081a1",
+      "staged_file": "11_INBOX/candidate-directives/CD-WAL9-stabilize-shutdown-and-embedded-ut-fixtures.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-WDH6",
+      "directive_title": "test: stabilize shutdown and embedded UT fixtures",
+      "source_repo": "matrixorigin-matrixone-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-WDH6-test-stabilize-shutdown-and-embedded-ut-fixtures.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-3FCE35",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-3FCE35-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-840F27",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-840F27-bump-version-number.md",
       "staged_date": "2026-12-01"
     }
   ]

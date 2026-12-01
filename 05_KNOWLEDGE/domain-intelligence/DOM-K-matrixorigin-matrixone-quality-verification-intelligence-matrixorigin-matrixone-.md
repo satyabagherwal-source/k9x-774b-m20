@@ -4,24 +4,24 @@
 {
   "source_repository": "matrixorigin/matrixone",
   "source_url": "https://github.com/matrixorigin/matrixone",
-  "source_version": "65405331",
+  "source_version": "ba6081a1",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T15:46:03.145Z",
+  "timestamp": "2026-12-01T04:49:15.933Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-matrixorigin-matrixone",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `65405331`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T15:46:03.145Z`  
+> **Provenance**: Harvested from [matrixorigin/matrixone](https://github.com/matrixorigin/matrixone) (Revision: `ba6081a1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:49:15.933Z`  
 > **Learning ID**: `learn-github-matrixorigin-matrixone`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain K (Quality & Verification Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 51%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from matrixorigin/matrixone:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/matrixorigin/matrixone](https://github.com/matrixorigin/matrixone))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T15:46:00.928Z  
+> **Harvest Timestamp**: 2026-12-01T04:49:14.179Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -2367,11 +2367,11 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #33451** (2026-11-29): **[4.2-dev] Wait for CDC task storage in the role-policy test**
-  *Symptoms*: ## What type of PR is this?  - [x] Test and CI  ## Which issue(s) this PR fixes:  Related to #32744.  ## What this PR does / why we need it:  On 4.2-dev, the embedded SQL endpoint can accept connections while the CN is still waiting for its task service to be published. In the failed Coverage job, the role-policy test sent its unrestricted CDC resume request during that window. The handler took its nil-service path and returned success before the test reached the real missing-task check. [Failed coverage worker](https://github.com/matrixorigin/matrixone/actions/runs/46271125009/job/141372049250).  Before the existing CDC assertions, wait for the admin CN's published task service and a successful read from its backing store. The readiness probe uses the test context, retries the store's existing not-ready result and does not mutate CDC state. The same fixture still checks the expected missing-task error and the active-policy rejection.  ### Validation  - Go 1.26.4, Linux/amd64. The exact `TestMandatoryRoleRulesAcrossConnections` passed with `-race -short -tags matrixone_test -count=1` and with set-mode coverage over the startup and CDC owners. - Incremental formatting, vet, pinned molint and golangci-lint for `./pkg/tests/issues/isolated` passed. - A local run of the original test reproduced the nil-service assertion. With a local test overlay holding the first four CN0 task-service publication attempts, the fixed test waited for publication and passed both missing-task checks
+- **Issue #33551** (2026-12-01): **[4.2-dev] Avoid SQL literal expansion for exact IVF PRE**
+  *Symptoms*: ## What type of PR is this?  - [x] BUG - [x] Improvement  ## Which issue(s) this PR fixes:  issue #33549  ## What this PR does / why we need it:  #33514 established exact IVF PRE membership before ranking. On wide VARCHAR primary keys, it also expanded complete typed key vectors into SQL literals and ran the optimizer and entries scan for every list of literals. The optimizer accounted for 54% of sampled CPU in the 8,193-key reproduction. The inner executor also returned all matching entries before the Go merge took the Top-K.  - Send bounded primary-key vectors through prepared parameters. Evaluate exact membership before the SQL Top-K, then merge up to LIMIT + OFFSET candidates per chunk across all lists. - Bind compact, sorted key sets through the existing typed IN expression when the column's equality and ZoneMap ordering support it. Preserve pruning on selective queries. - Keep the caller's statement snapshot and observe pipeline cancellation. Publish the merged keys and aligned INCLUDE values after all chunks succeed. Remove the superseded literal conversion and predicate batching.  ### Validation  Local Linux amd64 measurements against `34b63d7261`, two runs per side, eight timed samples per mode and key count per run. Each query returned the expected Top-10. Values are ranges of the run medians in milliseconds.  | Eligible 1,021-byte keys | Base PRE | PR PRE | | ---: | ---: | ---: | | 8,192 | 231–260 | 30–32 | | 8,193 | 242–276 | 22.8–23.2 |  FORCE remained in the 1.4
 
-- **Issue #33448** (2026-11-29): **ci: pin Coverage to the fixture admission fix**
-  *Symptoms*: ## What type of PR is this?  - [ ] API-change - [ ] BUG - [ ] Improvement - [ ] Documentation - [ ] Feature - [x] Test and CI - [ ] Code Refactoring  ## Which issue(s) this PR fixes:  Related to issue #33429.  ## What this PR does / why we need it:  Pin the Coverage entrypoint, CS worker, Shanghai worker and identity contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can use the existing CS queue again. The protected entrypoint serves both `main` and `4.2-dev`. [CI fix](https://github.com/matrixorigin/CI/pull/507)  Validated with 141 Coverage companion tests and 49 MatrixOne contract tests, including failed-group retry, pinned worker identity and superseded-run cleanup. A fresh MatrixOne PR run after merge will exercise the updated production entrypoint.
+- **Issue #33550** (2026-12-01): **[4.2-dev] fix(plan): evaluate volatile index prefilters once per row**
+  *Symptoms*: ## What type of PR is this?  - [x] BUG  ## Which issue does this PR fix?  Fixes #33531 on `4.2-dev`.  ## What changed  IVF PRE filters base rows to build its exact primary-key domain. After IVF selects the top K, another scan fetches the matching rows. Both scans inherited the original scalar predicate. In the reported query the first scan sampled with `RAND()`, IVF returned ten keys, and the fetch discarded seven of them on a second draw. The full-text prefilter uses the same join structure and can execute a side effect twice.  The qualifying scan now owns volatile conditions, with its own column bindings and the source snapshot. The row fetch joins on the qualified keys and can still use stable conjuncts for secondary-index access and block pruning. IVF also keeps volatile expressions in the user query when all referenced columns happen to be available in the index. Predicate serialization now returns the residuals directly, removing a second coverage pass and a temporary map. The existing key join establishes exact membership even when full-text search uses a Bloom filter to prune candidates.  ## Verification  - Reproduced the original 2,400-row query at `34b63d7261`. With all four lists probed and 401 rows guaranteed to qualify, all 20 PRE requests were short (3–8 rows). The patched build returned ten rows in all 20 requests. The exact-scan control returned ten in every run on both builds. `EXPLAIN ANALYZE` shows one volatile filter and a ten-row fetch on the patched PRE 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2388,522 +2388,13 @@ func runWorker(ctx context.Context, r WorkerRequest, control *workerControl) (ou
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `1bdce5ff` (2026-11-28)
-**Commit Message**: fix: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch. (#33349)
-
-## What type of PR is this?
-
-- [x] BUG
-- [x] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-issue #10181
-
-## What this PR does / why we need it:
-
-`DECIMAL(p > 38)` columns are stored as `decimal256`, and DDL accepts
-them as primary keys. Step 7's decimal family found 138 switches that
-list decimal64 and decimal128 but not decimal256, and many of them crash
-or give wrong results on a decimal256 column.
-
-The first version of this PR added `decimal256` to each switch. That
-fixed the bugs, but the next new type would need the same 138 edits.
-This version removes the general switches instead and routes them
-through shared operations, one place per operation, so a new type is
-added once and every caller gets it. Switches that pick a per-type
-overload (a time function choosing its year, month or date variant) and
-per-row fast paths for a subset of types stay; their `default` now goes
-to the shared code instead of panicking.
-
-### The shared operations
-
-In `types`, each is one switch, so adding a type means adding one case:
-- `ValueText` / `AppendValueText`: the one text 
-
-**File**: `.agents/skills/mo-dev/SKILL.md` (modified, +9/-1)
-```diff
-@@ -62,6 +62,7 @@ Read a reference when its trigger applies:
- | `colexec`/`process`/pipeline lifecycle, typed terminal signals, distributed dispatch/receiver hangs | [references/operator-pipeline.md](references/operator-pipeline.md) |
- | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
- | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
-+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
- | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
- | Planner/explain/rewrite correctness or a credible overfit in product behavior | [references/counterexample-testing.md](references/counterexample-testing.md) |
- | Vector/fulltext algorithm registry, build-tag registration, ISCP/CDC and index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
-@@ -81,7 +82,7 @@ Read a reference when its trigger applies:
- | **G-VECTOR** | Any change to the `vector.Vector` struct; code that creates, modifies, windows or frees a `Vector`, or passes one through an operator | Read [vector-memory.md](references/vector-memory.md). **Never add a field to `Vector` on your own decision: stop and get a human developer's careful review and confirmation first.** One owner per vector, one exact pool (nil = read-only), free only what you created, never modify an input in place. |
- | **G-COUNTEREXAMPLE** | Planner/explain/rewrite correctness or a credible overfit in product behavior | Read the counterexample reference. Define invariant/negation/reachability and use independent public and typed oracles where each proves a distinct claim. Use the shared evidence checks for test or CI selection, assertions, and execution mode. |
- | **G-INDEXPLUGIN** | Index algorithm dispatch/plugin/registry/ISCP paths change | Read the index-plugin reference and its review section. New SQL/catalog per-algorithm dispatch is forbidden. |
--| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
-+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
- | **G-STATIC-INCREMENTAL** | Any Go source/test edit or SCA failure | Derive the changed package closure from the merge base (including local staged/unstaged files), run gofmt/vet/lint only for that closure first, and escalate to the full repository scan only under the rules below. |
- | **G-CI-TRIAGE** | A CI job fails, hangs, is cancelled, or is unexpectedly skipped | Capture the exact job step, SHA, platform/toolchain, and terminal result; classify code/static/test failure separately from network/cache/quota/disk/runner failure before changing code or deciding to rerun. |
- | **G-EVIDENCE** | Before claiming pass/done or attributing a failure | Apply semantic evidence validity. Pending/empty selection/partial output is not a pass; a “pre-existing” claim requires the same failure at the verified clean baseline. |
-@@ -109,6 +110,13 @@ Read a reference when its trigger applies:
- 7. Preserve user scope and permissions. Read-only review/diagnosis does not
-    authorize production changes, GitHub review submission, or other external
-    mutations.
-
-```
-
-**File**: `.agents/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+# Type dispatch
-+
-+How code that behaves differently per data type is structured. The goal: adding
-+a type means one change in one place, and every caller is correct.
-+
-+## Two kinds of switch
-+
-+| Kind | What it does | Where it lives |
-+|------|--------------|----------------|
-+| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
-+| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
-+
-+If a switch at a call site is growing toward "every type", it is a general
-+switch in the wrong place. Do not extend it, even to add the one type it misses.
-+Delete it and use the shared operation. If the shared operation lacks something,
-+add it once in `types`/`vector`, with its case for every type.
-+
-+## Where the shared operations are
-+
-+- `pkg/container/types/traits_table.go`: per-type static facts (size, family
-+  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
-+  re-list the ids.
-+- `pkg/container/types`: one switch per value operation. `ValueText` /
-+  `AppendValueText` (the one text form, for logs, dumps and error messages),
-+  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
-+  to value), `RawToFloat64` (order-preserving float64 for statistics).
-+- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
-+  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
-+  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
-+  (values for CDC and index maintenance), `SetConstValue`. A new per-type
-+  vector operation is a new column on this table, not a switch at the caller.
-+  `TestValueTextCoversTypeOps` checks every type id against them.
-+- Design: `docs/design/20261126-type-vft.md`.
-+
-+Prefer function pointers: resolve the type once to a function (from the table,
-+or one switch that returns a closure or a generic instance), then call it.
-+
-+## Never dispatch inside a vector loop
-+
-+Every decision that depends on the type, the scale/width, or a constant argument
-+(is the vector const, null-free, the same type as another, ...) is made **once,
-+before the loop**. Then the loop calls one function, or runs one specialized
-+loop, with no per-row `switch`, type assertion, or `if` on those facts.
-+
-+```go
-+// wrong: decides the type for every row
-+for i := 0; i < n; i++ {
-+    switch typ.Oid {
-+    case types.T_int64: ...
-+    case types.T_decimal128: ...
-+    }
-+}
-+
-+// right: decide once, then loop
-+fn := opsFor(typ)          // or a switch that picks a generic instance
-+for i := 0; i < n; i++ {
-+    fn(vec, i)
-+}
-+```
-+
-+The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
-+branch once into separate loops, don't test on every row.
-+
-+## Checks
-+
-+- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
-+  that names some members of a family must name all of them, or exactly one
-+  subfamily. `typeswitch_baseline.txt` may only shrink.
-+- When the test reports a missing member at a general switch outside
-+  `types`/`vector`, the fix is to remove that switch and route through the
-+  shared operation, not to add the member.
-+- When outputs differ between the site switches being merged (error text,
-+  number of fraction digits, quoting), pick one form and update the UT/BVT
-+  expected results.
-```
-
-**File**: `.agents/skills/mo-self-review/SKILL.md` (modified, +4/-0)
-```diff
-@@ -48,6 +48,10 @@ the reachable artifact/input, and the consequence or missing required proof.
- - Check authority during failure and recovery when two paths coexist. Count
-   steady-state and failure costs, including background work, compatibility
-   branches and operator burden. Tie each material cost to a concrete benefit.
-+- Type dispatch: a switch or `if` chain over (almost) all type ids outside
-+  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
-+  the shared operation. So is any type, scale or constness branch inside a
-+  per-row vector loop; it must be resolved once before the loop.
- - Check implementation, tests and docs independently. Count maintained
-   responsibilities and distinct oracles. A line-count change helps locate work
-   for review. It cannot establish improvement or bloat by itself.
-```
-
-**File**: `.claude/skills/mo-dev/SKILL.md` (modified, +4/-1)
-```diff
-@@ -20,6 +20,7 @@ Load only the reference needed for the task:
- | `colexec` operator edits, `process` signal types, pipeline spools, Call/Reset cleanup, hung tests, distributed pipeline hangs, remote dispatch/receiver registration | [references/operator-pipeline.md](references/operator-pipeline.md) |
- | Creating, holding, copying, or freeing a `bitmap.Bitmap` / `nulls.Nulls` outside a Vector; bitmap/nulls leaks or use-after-free; Gobra verification of bitmap/nulls | [references/bitmap-memory.md](references/bitmap-memory.md) |
- | Creating, holding, copying, encoding, decoding, or freeing a `batch.Batch`; views, windows, borrowed batches; batch leaks or use-after-free; any change to the `Batch` struct or the batch encoding | [references/batch-memory.md](references/batch-memory.md) |
-+| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
- | Creating, holding, passing through, modifying, windowing, or freeing a `vector.Vector`; vector pools, read-only vectors; vector leaks or pool mismatches; any change to the `Vector` struct | [references/vector-memory.md](references/vector-memory.md) |
- | Systematic regression design, counterexamples, white-box/black-box validation, planner/explain/rewrite correctness, avoiding scenario overfit | [references/counterexample-testing.md](references/counterexample-testing.md) |
- | Vector/fulltext index algorithm work, plugin registry, GPU-only algorithm registration, index-plugin review | [references/index-plugin.md](references/index-plugin.md) |
-@@ -40,7 +41,7 @@ Consult the referenced material before acting:
- | **G-GPU** | Before a GPU build/test (`MO_CL_CUDA=1`), or on CUDA/cuVS errors (missing Pixi activation, `gmake` jobserver, `nvcc`, `-lcuvs`/`-lcudart`, `unsupported index type: ivfpq\|cagra`) | Read [cgo-build-test.md](references/cgo-build-test.md) section 6. |
- | **G-IDXPLUGIN** | Before adding/editing an index-algorithm plugin, OR adding any `switch`/`if` on an index **algo** name in `pkg/sql/{compile,plan}` or `pkg/catalog` | Read [index-plugin.md](references/index-plugin.md). Route through `pkg/indexplugin`; new algo switches are forbidden. |
- | **G-IDXREVIEW** | Reviewing a diff that touches index-algorithm dispatch, `pkg/vectorindex/<algo>/plugin/`, `pkg/fulltext/plugin`, or `pkg/indexplugin` | Read [index-plugin.md](references/index-plugin.md) section 9 and run its greps. |
--| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
-+| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
- | **G-DONE** | Before declaring "done"/"complete"/"passes" | Apply the completion gate below. |
- | **G-TEST-FAIL** | `go test` returns non-zero or hangs >10s | Route by evidence: module/header/link/load errors → [cgo-build-test.md](references/cgo-build-test.md); operator/lifecycle/channel hangs → [operator-pipeline.md](references/operator-pipeline.md); ordinary assertion/panic failures → trace the owning code and test directly. Do not load unrelated references by default. |
- | **G-TEST-EVIDENCE** | A test command yields no final PASS/FAIL, returns a session/process identifier, or leaves a test process alive | Treat it as still running or failed; poll, inspect the process, and capture its real exit status/stack. |
-@@ -223,3 +224,5 @@ Hard rule: never claim a failure is "pre-existing" without reproducing it at the
- 11. Never introduce a framework, generic abstraction, subsystem, background worker, cache, or retry layer merely because a small/local defect could be generalized. Require multiple independent recurring needs, a stable shared contract, and lower total complexity after incl
-```
-
-**File**: `.claude/skills/mo-dev/references/type-dispatch.md` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+# Type dispatch
-+
-+How code that behaves differently per data type is structured. The goal: adding
-+a type means one change in one place, and every caller is correct.
-+
-+## Two kinds of switch
-+
-+| Kind | What it does | Where it lives |
-+|------|--------------|----------------|
-+| **General** | Has to handle all, or almost all, types: format, parse, compare, hash, encode/decode, size, map key, SQL literal, min/max, statistics value, test data | Only in `pkg/container/types` or `pkg/container/vector`, as one switch or one table row per type. Callers get a function from it; they do not switch themselves. |
-+| **Overload** | Picks between a few related ids to call the right variant: a time function choosing its date/datetime/timestamp version, a kernel for a numeric subfamily | Anywhere. It names only the ids it handles, and its `default` returns an error or calls the general path. |
-+
-+If a switch at a call site is growing toward "every type", it is a general
-+switch in the wrong place. Do not extend it, even to add the one type it misses.
-+Delete it and use the shared operation. If the shared operation lacks something,
-+add it once in `types`/`vector`, with its case for every type.
-+
-+## Where the shared operations are
-+
-+- `pkg/container/types/traits_table.go`: per-type static facts (size, family
-+  flags such as `IsDecimal`, `IsDateRelate`, `IsFloat`). Read a fact here, don't
-+  re-list the ids.
-+- `pkg/container/types`: one switch per value operation. `ValueText` /
-+  `AppendValueText` (the one text form, for logs, dumps and error messages),
-+  `AppendSQLLiteral` / `AppendMOSQLLiteral` (SQL literals), `ParseValue` (text
-+  to value), `RawToFloat64` (order-preserving float64 for statistics).
-+- `pkg/container/vector/type_ops.go`: the type-ops table. Each row gives the
-+  per-type functions for a vector: `GetAny`/`SetAny`, `RowKey` / `RowKeyView` /
-+  `RowKeyValue` (map keys), `ValueFromRaw` / `RawFromValue`, `ExportValue`
-+  (values for CDC and index maintenance), `SetConstValue`. A new per-type
-+  vector operation is a new column on this table, not a switch at the caller.
-+  `TestValueTextCoversTypeOps` checks every type id against them.
-+- Design: `docs/design/20261126-type-vft.md`.
-+
-+Prefer function pointers: resolve the type once to a function (from the table,
-+or one switch that returns a closure or a generic instance), then call it.
-+
-+## Never dispatch inside a vector loop
-+
-+Every decision that depends on the type, the scale/width, or a constant argument
-+(is the vector const, null-free, the same type as another, ...) is made **once,
-+before the loop**. Then the loop calls one function, or runs one specialized
-+loop, with no per-row `switch`, type assertion, or `if` on those facts.
-+
-+```go
-+// wrong: decides the type for every row
-+for i := 0; i < n; i++ {
-+    switch typ.Oid {
-+    case types.T_int64: ...
-+    case types.T_decimal128: ...
-+    }
-+}
-+
-+// right: decide once, then loop
-+fn := opsFor(typ)          // or a switch that picks a generic instance
-+for i := 0; i < n; i++ {
-+    fn(vec, i)
-+}
-+```
-+
-+The same applies to `if vec.IsConst()`, `if nulls.Any()`, and scale checks:
-+branch once into separate loops, don't test on every row.
-+
-+## Checks
-+
-+- `TestTypeSwitchFamilies` and `pkg/container/types/testdata/README.md`: a switch
-+  that names some members of a family must name all of them, or exactly one
-+  subfamily. `typeswitch_baseline.txt` may only shrink.
-+- When the test reports a missing member at a general switch outside
-+  `types`/`vector`, the fix is to remove that switch and route through the
-+  shared operation, not to add the member.
-+- When outputs differ between the site switches being merged (error text,
-+  number of fraction digits, quoting), pick one form and update the UT/BVT
-+  expected results.
-```
-
-**File**: `.claude/skills/mo-self-review/SKILL.md` (modified, +4/-0)
-```diff
-@@ -49,6 +49,10 @@ These rules apply to Codex, Claude, and every other compatible reviewing agent.
-   abstractions without useful callers. Added complexity must earn its runtime
-   and maintenance cost through concrete functionality, correctness, robustness
-   or performance; avoid speculative generality and over-engineering.
-+- Type dispatch: a switch or `if` chain over (almost) all type ids outside
-+  `pkg/container/types`/`pkg/container/vector` is a finding; route it through
-+  the shared operation. So is any type, scale or constness branch inside a
-+  per-row vector loop; it must be resolved once before the loop.
- - Test real entry points, boundaries and reachable unhappy paths with independent
-   oracles and minimal fixtures. Reject duplicated setup, implementation-mirroring
-   assertions and test volume that adds no distinct behavioral proof.
-```
-
-**File**: `docs/design/20261126-type-vft.md` (modified, +1/-1)
-```diff
-@@ -317,7 +317,7 @@ Each step is a separate PR and leaves the build green.
- | 6 | **Done; one area worth it.** Each candidate from `oidscan -loops -invariant` was measured first. **Hash keys:** `fillNullableStr`, the general loop of nullable key encoding (key vectors with NULLs, or const), now resolves the vector once and runs a typed loop: fixed-size keys are 23–30% faster (decimal128 1865 → 1305 ns per 256 rows), varchar unchanged; an oracle test compares the encoded keys. **Not worth changing**, because the per-row work dwarfs a ~1 ns switch: `castToJSON` (42 ns/row for int64; 25 ns/row even for the json-to-json append, so hoisting would save about 2–3%), `jsonToNumeric` (decodes JSON per row), `NormalizeL2Array` (vector math per row), the prepared-cursor size estimators (formatting per row, or a rare path), and `timewin`, `ivf_create`, `productl2` (heavy per-row bodies). | medium |
- | 6b | **Measured; not worth it.** MySQL result-row encoding (`appendResultSetTextRow2` / `BinaryRow2`) switches per row and column. `BenchmarkColumnSlicesRows` (1024 rows × 8 columns): 37 ns/cell text and 27 ns/cell binary for int64, 107–124 ns/cell for mixed columns. A CPU profile puts all type dispatch (the getters, `IsConst`, the switches) under 4%. The cost is elsewhere: writing to the connection buffer (`Conn.Append`, 18%), `IsNull` per cell (11%), and `fmt.Sprintf` inside `Datetime.String2` and `Decimal64.Format` (15% of the mixed case), plus per-cell allocations. Per-column encoders would remove at most the 4%. The formatting cost has since been removed by #33345, which formats dates, times and decimals without `fmt`; the buffer and per-cell allocation costs are worth a separate performance change, outside this design. | — |
- | 7 | **Done (first part).** Two families added to `TestTypeSwitchFamilies`, defined by traits table flags: **decimal** (`IsDecimal`) and **temporal** (`IsDateRelate`). Candidates were measured first. 137 of the 155 decimal switches flagged miss exactly `T_decimal256`, and 81 temporal ones miss exactly `T_year`, both types added after the others: the forgotten-type pattern. **Integer** and **string** were left out: their flagged switches follow deliberate width and charset groupings (for example 54 handle only `int64`/`uint64`), so they would be noise. **The baseline now records the members each listed switch misses**, and the test fails when a listed switch misses another one. Before, it only stored counts, so a new type in a family went unnoticed in every switch already listed; adding a fake `T_decimal512` now fails 154 old switches. The "all types" rule is left out: the dispatch switches it targets moved onto tables in steps 3–5. | medium |
--| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **Known gap, not fixed here:** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admits `year` and seeds its first partial from the zone map before its type switch, while `EncodeMergeGroup`/`DecodeMergeGroup` in `remoterun.go` have no `year` case, so a `year` partial result is not carried to a remote merge. This predates step 8. | medium |
-+| 8 | **Done.** The remaining large switches in `readutil`, `aggexec`, `hashmap/keycodec` and `compile` were classified by their type-to-Go-type mapping. Only `aggexec` `appendValueToVector` was pure storage dispatch: it is now `vector.AppendRaw`, a new table operation (a NULL needs no payload). This fixes the aggregate executor `valueWindowExec` (`lag`/`lead`/`first_value`/`last_value`/`nth_value` built through `aggexec`) over `decimal256` and `year`: the switch left both out, so their values were appended as bytes into a fixed-size vector. SQL window queries are not affected: `pkg/sql/colexec/window` evaluates value functions in `processValueFuncRange` with `UnionOne`, which this change does not touch. The other switches build type-specific search, ordering, encoding or return-type logic, or are allowlists, so they stay switches, checked by `TestTypeSwitchFamilies` and its baseline (step 7). **A gap found here, fixed after step 8 (#33349):** the metadata MIN/MAX path in `compile` (`evalAggOptimize`) admitted `year` and
-```
-
-**File**: `pkg/catalog/tuplesParse.go` (modified, +4/-129)
-```diff
-@@ -415,137 +415,12 @@ func GenRows(bat *batch.Batch) [][]any {
- 	}
- 	for i := 0; i < bat.VectorCount(); i++ {
- 		vec := bat.GetVector(int32(i))
--		switch vec.GetType().Oid {
--		case types.T_bool:
--			col := vector.MustFixedColNoTypeCheck[bool](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_bit:
--			col := vector.MustFixedColNoTypeCheck[uint64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int8:
--			col := vector.MustFixedColNoTypeCheck[int8](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int16:
--			col := vector.MustFixedColNoTypeCheck[int16](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int32:
--			col := vector.MustFixedColNoTypeCheck[int32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_int64:
--			col := vector.MustFixedColNoTypeCheck[int64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint8:
--			col := vector.MustFixedColNoTypeCheck[uint8](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint16:
--			col := vector.MustFixedColNoTypeCheck[uint16](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint32:
--			col := vector.MustFixedColNoTypeCheck[uint32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uint64:
--			col := vector.MustFixedColNoTypeCheck[uint64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_float32:
--			col := vector.MustFixedColNoTypeCheck[float32](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_float64:
--			col := vector.MustFixedColNoTypeCheck[float64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_date:
--			col := vector.MustFixedColNoTypeCheck[types.Date](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_time:
--			col := vector.MustFixedColNoTypeCheck[types.Time](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_datetime:
--			col := vector.MustFixedColNoTypeCheck[types.Datetime](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_timestamp:
--			col := vector.MustFixedColNoTypeCheck[types.Timestamp](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_enum:
--			col := vector.MustFixedColNoTypeCheck[types.Enum](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_decimal64:
--			col := vector.MustFixedColNoTypeCheck[types.Decimal64](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_decimal128:
--			col := vector.MustFixedColNoTypeCheck[types.Decimal128](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_uuid:
--			col := vector.MustFixedColNoTypeCheck[types.Uuid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_TS:
--			col := vector.MustFixedColNoTypeCheck[types.TS](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_Rowid:
--			col := vector.MustFixedColNoTypeCheck[types.Rowid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_Blockid:
--			col := vector.MustFixedColNoTypeCheck[types.Blockid](vec)
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = col[j]
--			}
--		case types.T_char, types.T_varchar, types.T_binary, types.T_varbinary, types.T_blob, types.T_json, types.T_text, types.T_datalink, types.T_geometry:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vec.GetBytesAt(j)
--			}
--		case types.T_array_float32:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vector.GetArrayAt[float32](vec, j)
--			}
--		case types.T_array_float64:
--			for j := 0; j < vec.Length(); j++ {
--				rows[j][i] = vector.GetArrayAt[float64](vec, j)
--			}
--		default:
-+		if !vector.SupportsAny(vec.GetType().Oid) {
- 			panic(fmt.Sprintf("unspported type: %v", vec.GetType()))
- 		}
-+		for j := 0; j < vec.Length(); j++ {
-+			rows[j][i] = vector.GetAny(vec, j, false)
-+		}
- 	}
- 	return rows
- }
-```
-
----
-
-### Incident Patch 2: `65405331` (2026-11-29)
-**Commit Message**: ci: pin Coverage to the fixture admission fix (#33448)
+### Incident Patch 1: `b70fa4b8` (2026-11-30)
+**Commit Message**: test: stabilize shutdown and embedded UT fixtures (#33492)
 
 ## What type of PR is this?
 
 - [ ] API-change
 - [ ] BUG
-- [ ] Improvement
-- [ ] Documentation
-- [ ] Feature
-- [x] Test and CI
-- [ ] Code Refactoring
-
-## Which issue(s) this PR fixes:
-
-Related to issue #33429.
-
-## What this PR does / why we need it:
-
-Pin the Coverage entrypoint, CS worker, Shanghai worker and identity
-contract to `51450fbf782e8b502de1482ff7398fffefc2ba14`. This picks up
-the reviewed S3 fixture from #33443 so otherwise eligible `main` PRs can
-use the existing CS queue again. The protected entrypoint serves both
-`main` and `4.2-dev`. [CI
-fix](https://github.com/matrixorigin/CI/pull/507)
-
-Validated with 141 Coverage companion tests and 49 MatrixOne contract
-tests, including failed-group retry, pinned worker identity and
-superseded-run cleanup. A fresh MatrixOne PR run after merge will
-exercise the updated production entrypoint.
-
-**File**: `.github/workflows/coverage-identity-contract.yml` (modified, +1/-1)
-```diff
-@@ -94,7 +94,7 @@ jobs:
-       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10
-         with:
-           repository: matrixorigin/CI
--          ref: 70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+          ref: 51450fbf782e8b502de1482ff7398fffefc2ba14
-           path: .coverage-companion
-           persist-credentials: false
-           sparse-checkout: |
-```
-
-**File**: `.github/workflows/coverage-standby-worker.yaml` (modified, +2/-2)
-```diff
-@@ -22,7 +22,7 @@ jobs:
-     uses: ./.github/workflows/coverage-standby-identity.yaml
-   cs:
-     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'cs'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-cs.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       group: ${{ fromJSON(inputs.ticket).group }}
-       source: ${{ fromJSON(inputs.ticket).source }}
-@@ -37,7 +37,7 @@ jobs:
-       CS_S3_RUH_CONFIG: ${{ secrets.CS_S3_RUH_CONFIG }}
-   idc:
-     if: github.repository == 'matrixorigin/matrixone' && github.ref == 'refs/heads/main' && github.run_attempt == 1 && inputs.pool == 'idc'
--    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-worker-idc.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       group: ${{ fromJSON(inputs.ticket).group }}
-       source: ${{ fromJSON(inputs.ticket).source }}
-```
-
-**File**: `.github/workflows/entrypoint.yaml` (modified, +1/-1)
-```diff
-@@ -140,7 +140,7 @@ jobs:
-     permissions:
-       contents: read
-       actions: write
--    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@70206949f96aaf1fe76cc2c5e88bbd9450fa9bf0
-+    uses: matrixorigin/CI/.github/workflows/coverage-ut-standby.yaml@51450fbf782e8b502de1482ff7398fffefc2ba14
-     with:
-       bvt_generation: ${{ needs.preflight.outputs.generation }}
-       enable_4_2_dev: ${{ github.base_ref == '4.2-dev' }}
-```
-
----
-
-### Incident Patch 3: `2237bb09` (2026-11-29)
-**Commit Message**: fix(colexec): preserve the COALESCE selection row domain (#33441)
-
-## What type of PR is this?
-
-- [ ] API-change
-- [x] BUG
 - [x] Improvement
 - [ ] Documentation
 - [ ] Feature
@@ -2912,225 +2403,1826 @@ exercise the updated production entrypoint.
 
 ## Which issue(s) this PR fixes:
 
-Related to #33181
+Related to #33454, #33369, #33476, and #33474.
 
 ## What this PR does / why we need it:
 
-Follow-up to the review of #33266. A reused nullable vector can retain a
-NULL bitmap longer than the current batch. Intersecting it with the
-remaining rows in `COALESCE` grew the selection and caused a later typed
-Python routine to reject the batch.
+The PR addresses timing and ownership in five test packages. The
+underlying Linux CI reports remain linked for full-workload validation.
 
-Use a read-only prefix view for the longer NULL bitmap. This keeps the
-current selection length and avoids an allocation. Shorter and
-equal-length bitmaps use the existing word-wise intersection. The
-external routine keeps checking its input row domain.
+- Keep an admitted GC producer parked across multiple real drain
+iterations on the virtual clock. Check that Close waits, the file is
+deleted and the queue is empty on return.
+- Exercise a real HAKeeper A→B→A transfer. Give each state read its own
+bounded context after election and verify the returning leader gets a
+fresh bootstrap budget.
+- Reuse the serialized partition cluster and one ordinary tenant for DDL
+and DML. Arm bounded account cleanup before CREATE. Both system and
+ordinary tenants now use the same physical and logical count checks,
+with the same 8 common scenarios and the additional system-only
+varchar-key case. Batching the count queries reduces their transactions
+from 76 to 34 across both tests.
+- Keep in
 
-The Decimal mul/sub and OR-LIKE reuse benchmarks now construct their
-partial mask once before timing and release it at subbenchmark teardown.
-The expression selection benchmark also releases its existing hoisted
-mask.
-
-Validation
-
-- The new bound expression regression fails on the base with a 128-row
-selection on a 3-row batch. On the fix, it returns the expected values
-before and 
-
-**File**: `pkg/sql/colexec/evalExpression.go` (modified, +8/-1)
+**File**: `optools/ut_embedded_schedule_test.go` (modified, +14/-19)
 ```diff
-@@ -1630,7 +1630,14 @@ func (expr *FunctionExpressionExecutor) EvalCoalesce(proc *process.Process, batc
- 		case result.IsConst() || result.GetNulls().IsEmpty():
- 			remaining.Clear()
- 		default:
--			remaining.And(result.GetNulls().GetBitmap())
-+			nullRows := result.GetNulls().GetBitmap()
-+			if nullRows.Len() > remaining.Len() {
-+				// A reused result can retain a NULL bitmap longer than this batch.
-+				var currentRows bitmap.Bitmap
-+				currentRows.InitView(nullRows, 0, remaining.Len())
-+				nullRows = &currentRows
-+			}
-+			remaining.And(nullRows)
+@@ -114,16 +114,7 @@ if [[ " $* " == *' -c '* ]]; then
+   trap 'touch "$CASE_DIR/stopped-$leaf"; exit 143' TERM
+   printf '%s\n' "$$" > "$CASE_DIR/pid-$leaf"
+   printf 'ready\n' >&8
+-  if [[ "$MODE" == build-cancel && -n "${RUNNER_PID:-}" ]]; then
+-   while :; do
+-    if [[ -e "$CASE_DIR/join-waiting" ]]; then
+-     if mkdir "$CASE_DIR/term-sent" 2>/dev/null; then kill -TERM "$RUNNER_PID"; fi
+-    fi
+-    read -r -t 1 _ <&9 || true
+-   done
+-  else
+-   read -r _ <&9
+-  fi
++  read -r _ <&9
+  fi
+  if [[ "$MODE" == reclaim ]]; then
+   if [[ "$leaf" == a ]]; then read -r _ <&7; fi
+@@ -488,6 +479,10 @@ exit 125
+ 
+ func TestEmbeddedPrebuildCancellation(t *testing.T) {
+ 	t.Parallel()
++	// The runner can spend 15 seconds waiting for the prebuild owner after
++	// TERM. Leave room for fixture startup, escalation and the other owner
++	// in the join case before the harness itself cancels.
++	const timeout = 30 * time.Second
+ 	for _, phase := range []string{"build", "launch"} {
+ 		t.Run(phase, func(t *testing.T) {
+ 			script := embeddedSetup + `
+@@ -529,7 +524,7 @@ kill -TERM "$$"
+ 					return strings.Replace(text, anchor, "    ut_test_prebuild_spawned\n"+anchor, 1)
+ 				}
+ 			}
+-			out, err := scheduleHarnessWithMockTransform(t, script, embeddedGoMock, transform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
++			out, err := scheduleHarnessWithMockTimeout(t, timeout, script, embeddedGoMock, transform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
+ 			exit, ok := err.(*exec.ExitError)
+ 			if !ok || exit.ExitCode() != 143 || !strings.Contains(string(out), "CANCELLED 143") {
+ 				t.Fatalf("embedded cancellation %s: %v\n%s", phase, err, out)
+@@ -592,7 +587,6 @@ cleanup_check() {
+  exit "$status"
+ }
+ trap cleanup_check EXIT
+-export RUNNER_PID=$$
+ start_embedded_prebuild "$scope" 2
+ artifact_dir=$CLUSTER_PREBUILD_DIR
+ [[ -n "$CLUSTER_PREBUILD_JOB_PID" && -d "$artifact_dir" ]] || exit 96
+@@ -605,15 +599,16 @@ start_ut_command serial issues bash -c '
+ '
+ issues_pid=$CURRENT_UT_PID
+ while [[ ! -e "$CASE_DIR/issues-active" ]]; do sleep 0.01; done
++# Signal the parent after join_ut_owner has installed its TERM trap.
++wait() {
++ if (( $# == 1 && UT_TERMINATING == 0 )) && [[ "$1" == "$CLUSTER_PREBUILD_JOB_PID" ]]; then
++  kill -TERM "$$"
++ fi
++ builtin wait "$@"
++}
+ run_embedded_tests "$scope"
+ `
+ 		joinCancelTransform := func(text string) string {
+-			const anchor = `    join_ut_owner CLUSTER_PREBUILD_JOB_PID CLUSTER_PREBUILD_DRAIN_FAILED || prebuild_status=$?
+-`
+-			if strings.Count(text, anchor) != 1 {
+-				t.Fatalf("missing unique embedded prebuild join wait")
+-			}
+-			text = strings.Replace(text, anchor, "    : > \"$CASE_DIR/join-waiting\"\n"+anchor, 1)
+ 			const completion = `        wait 2>/dev/null || true
+         publish_ut_helper_completion 143 || exit 125
+         exit 143
+@@ -634,7 +629,7 @@ run_embedded_tests "$scope"
+ `
+ 			return strings.Replace(text, completion, barrier, 1)
  		}
- 	}
- 	return nil
+-		out, err := scheduleHarnessWithMockTransform(t, joinCancelScript, embeddedGoMock, joinCancelTransform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
++		out, err := scheduleHarnessWithMockTimeout(t, timeout, joinCancelScript, embeddedGoMock, joinCancelTransform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
+ 		exit, ok := err.(*exec.ExitError)
+ 		if !ok || exit.ExitCode() != 143 || !strings.Contains(string(out), "JOIN_CANCELLED 143") || !strings.Contains(string(out), "JOIN_STATE status=143 drain=0 ack=yes retained=no") {
+ 			t.Fatalf("embedded prebuild join cancellation: %v\n%s", err, out)
 ```
 
-**File**: `pkg/sql/colexec/evalExpressionDecimalMulSub_test.go` (modified, +5/-2)
+**File**: `pkg/logservice/issue32667_regression_test.go` (modified, +83/-75)
 ```diff
-@@ -269,12 +269,15 @@ func BenchmarkDecimalMulSubExpression(b *testing.B) {
- 				if strings.HasPrefix(mode, "generic") {
- 					executor = root
+@@ -25,80 +25,88 @@ import (
+ )
+ 
+ func TestBootstrapLeaderRetakeStartsNewTermBudget(t *testing.T) {
+-	for _, tc := range []struct {
+-		name          string
+-		interval      time.Duration
+-		beforeB       time.Duration
+-		arrivalMargin time.Duration
+-	}{
+-		{name: "short", interval: 30 * time.Millisecond, beforeB: time.Second, arrivalMargin: 50 * time.Millisecond},
+-	} {
+-		t.Run(tc.name, func(t *testing.T) {
+-			runHAKeeperClusterTest(t, func(t *testing.T, services []*Service) {
+-				stores := []*store{services[0].store, services[1].store, services[2].store}
+-				for _, s := range stores {
+-					s.cfg.HAKeeperCheckInterval.Duration = tc.interval
+-				}
+-				require.NoError(t, stores[0].setInitialClusterInfo(1, 1, 3, hakeeper.K8SIDRangeEnd+10, nil, nil))
+-				ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+-				defer cancel()
+-				for _, s := range stores {
+-					_, err := s.addLogStoreHeartbeat(ctx, s.getHeartbeatMessage())
+-					require.NoError(t, err)
+-				}
+-				_, err := stores[0].addTNStoreHeartbeat(ctx, pb.TNStoreHeartbeat{UUID: "retake-diagnostic-tn"})
+-				require.NoError(t, err)
+-				first := -1
+-				var term uint64
+-				for i, s := range stores {
+-					ok, currentTerm, err := s.isLeaderHAKeeper()
+-					require.NoError(t, err)
+-					if ok {
+-						first, term = i, currentTerm
+-						break
+-					}
+-				}
+-				require.NotEqual(t, -1, first)
+-				a := stores[first]
+-				second := (first + 1) % len(stores)
+-				b := stores[second]
+-				state, err := a.getCheckerState()
+-				require.NoError(t, err)
+-				require.NoError(t, a.bootstrap(term, state))
+-				state, err = a.getCheckerState()
+-				require.NoError(t, err)
+-				require.Equal(t, pb.HAKeeperBootstrapCommandsReceived, state.State)
+-				originalDeadline := a.bootstrapCheckDeadline
+-				require.False(t, originalDeadline.IsZero())
+-				a.hakeeperCheck()
+-				require.Equal(t, originalDeadline, a.bootstrapCheckDeadline)
+-				t.Logf("A deadline=%s, interval=%s", originalDeadline.Format(time.RFC3339Nano), tc.interval)
+-				time.Sleep(tc.beforeB)
+-				require.NoError(t, a.requestLeaderTransfer(hakeeper.DefaultHAKeeperShardID, uint64(second+1)))
+-				require.Eventually(t, func() bool { ok, _, err := b.isLeaderHAKeeper(); return err == nil && ok }, 10*time.Second, 20*time.Millisecond)
+-				state, err = b.getCheckerState()
+-				require.NoError(t, err)
+-				require.Equal(t, pb.HAKeeperBootstrapCommandsReceived, state.State)
+-				require.NoError(t, b.checkBootstrap(state))
+-				bDeadline := b.bootstrapCheckDeadline
+-				require.True(t, bDeadline.After(originalDeadline))
+-				t.Logf("B deadline=%s", bDeadline.Format(time.RFC3339Nano))
+-				if wait := time.Until(originalDeadline.Add(tc.arrivalMargin)); wait > 0 {
+-					time.Sleep(wait)
++	runHAKeeperClusterTest(t, func(t *testing.T, services []*Service) {
++		stores := []*store{services[0].store, services[1].store, services[2].store}
++		for _, s := range stores {
++			s.cfg.HAKeeperCheckInterval.Duration = time.Second
++		}
++		require.NoError(t, stores[0].setInitialClusterInfo(1, 1, 3, hakeeper.K8SIDRangeEnd+10, nil, nil))
++		ctx, cancel := context.WithTimeout(t.Context(), 15*time.Second)
++		defer cancel()
++		for _, s := range stores {
++			_, err := s.addLogStoreHeartbeat(ctx, s.getHeartbeatMessage())
++			require.NoError(t, err)
++		}
++		_, err := stores[0].addTNStoreHeartbeat(ctx, pb.TNStoreHeartbeat{UUID: "retake-diagnostic-tn"})
++		require.NoError(t, err)
++
++		first := -1
++		var termA uint64
++		for i, s := range stores {
++			ok, term, err := s.isLeaderHAKeeper()
++			require.NoError(t, err)
++			if ok {
++				first, termA = i, term
++				break
++			}
++		}
++		require.NotEqual(t, -1, first)
++		a := stores[first]
++		second := (first + 1) % len(stores)
++		b := stores[second]
++		readState := func(s *store) *pb.CheckerState {
++			t.Helper()
++			ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
++			defer cancel()
++			state, err := s.getCheckerStateWithContext(ctx)
++			require.NoError(t, err)
++			return state
++		}
++		require.NoError(t, a.bootstrap(termA, readState(a)))
++		initialDeadline := a.bootstrapCheckDeadline
++		require.False(t, initialDeadline.IsZero())
++		checkTerm := func(term uint64) {
++			t.Helper()
++			state := a.hakeeperCheck()
++			require.NotNil(t, state)
++			require.Equal(t, pb.HAKeeperBootstrapCommandsReceived, state.State)
++			require.Equal(t, term, a.bootstrapCheckTerm)
++		}
++		checkTerm(termA)
++		require.Equal(t, initialDeadline, a.bootstrapCheckDeadline)
++
++		transfer := func(from *store, target int, previousTerm uint64) uint64 {
++			t.Helper()
++			require.NoError(t, from.requestLeaderTransfer(hakeeper.DefaultHAKeeperShardID, uint64(target+1)))
++			var term uint64
++			require.Eventually(t, func() bool {
++				leader, currentTerm, err := stores[target].isLeaderHAKeeper()
++				if err != nil || !leader {
++					return false
  				}
--				_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
-+				sel := boolSelection(mask)
-+				b.Cleanup(sel.Free)
-+				batches := []*batch.Batch{input}
-+				_, err = executor.Eval(p, batches, sel)
- 				require.NoError(b, err)
- 				b.ReportAllocs()
- 				b.ResetTimer()
- 				for b.Loop() {
--					_, err = executor.Eval(p, []*batch.Batch{input}, boolSelection(mask))
-+					_, err = executor.Eval(p, batches, sel)
- 					if err != nil {
- 						b.Fatal(err)
- 					}
+-				require.True(t, time.Now().Before(bDeadline), "B's budget must still be live")
+-				require.NoError(t, b.requestLeaderTransfer(hakeeper.Defau
 ```
 
-**File**: `pkg/sql/colexec/evalExpressionSubjectReuse_test.go` (modified, +4/-2)
+**File**: `pkg/tests/issues/authenticated_cluster_test.go` (modified, +69/-67)
 ```diff
-@@ -878,13 +878,15 @@ func BenchmarkORLikeSubjectReuseBatch(b *testing.B) {
- 							mask[i] = i%2 == 0
- 						}
- 					}
--					_, err = executor.Eval(proc, batches, boolSelection(mask))
-+					sel := boolSelection(mask)
-+					b.Cleanup(sel.Free)
-+					_, err = executor.Eval(proc, batches, sel)
- 					require.NoError(b, err)
- 					b.ReportAllocs()
- 					b.SetBytes(int64(len(values[0]) * rows))
- 					b.ResetTimer()
- 					for range b.N {
--						if _, err := executor.Eval(proc, batches, boolSelection(mask)); err != nil {
-+						if _, err := executor.Eval(proc, batches, sel); err != nil {
- 							b.Fatal(err)
- 						}
- 					}
+@@ -39,76 +39,72 @@ func runAuthenticatedClusterTest(t *testing.T, fn func(embed.Cluster)) {
+ 
+ func TestAuthenticatedTestsReuseBaseCluster(t *testing.T) {
+ 	var baseCluster embed.Cluster
+-	var authenticatedCluster embed.Cluster
+ 
+ 	embed.RunBaseClusterTests(t, func(c embed.Cluster) {
+ 		baseCluster = c
+ 	})
+-	runAuthenticatedClusterTest(t, func(c embed.Cluster) {
+-		authenticatedCluster = c
+-	})
+-
+-	require.Same(t, baseCluster, authenticatedCluster)
++	runAuthenticatedClusterTest(t, func(authenticatedCluster embed.Cluster) {
++		require.Same(t, baseCluster, authenticatedCluster)
+ 
+-	// Validate the real bootstrap/catalog boundary before other shared scenarios
+-	// can modify grants. Reuse this fixture for a fresh ordinary account too.
+-	t.Run("initial privilege catalogs", func(t *testing.T) {
+-		checkInitialPrivilegeCatalogs(t, authenticatedCluster)
+-	})
++		// Validate the real bootstrap/catalog boundary before other shared scenarios
++		// can modify grants. Reuse this fixture for a fresh ordinary account too.
++		t.Run("initial privilege catalogs", func(t *testing.T) {
++			checkInitialPrivilegeCatalogs(t, authenticatedCluster)
++		})
+ 
+-	var cnCount, tnCount, logCount int
+-	authenticatedCluster.ForeachServices(func(svc embed.ServiceOperator) bool {
+-		cfg := svc.GetServiceConfig()
+-		require.Equal(t, authenticatedClusterBackendTimeout,
+-			cfg.HAKeeperClient.BackendReadTimeout.Duration)
+-		switch svc.ServiceType() {
+-		case metadata.ServiceType_CN:
+-			cnCount++
+-			require.False(t, cfg.CN.Frontend.SkipCheckUser)
+-			require.Equal(t, authenticatedClusterHeartbeatTimeout,
+-				cfg.CN.HAKeeper.HeatbeatTimeout.Duration)
+-			require.Less(t, cfg.CN.HAKeeper.HeatbeatTimeout.Duration,
+-				cfg.HAKeeperClient.BackendReadTimeout.Duration)
+-		case metadata.ServiceType_TN:
+-			tnCount++
+-			require.NotNil(t, cfg.TN_please_use_getTNServiceConfig)
+-			require.Equal(t, authenticatedClusterHeartbeatTimeout,
+-				cfg.TN_please_use_getTNServiceConfig.HAKeeper.HeatbeatTimeout.Duration)
+-			require.Less(t,
+-				cfg.TN_please_use_getTNServiceConfig.HAKeeper.HeatbeatTimeout.Duration,
++		var cnCount, tnCount, logCount int
++		authenticatedCluster.ForeachServices(func(svc embed.ServiceOperator) bool {
++			cfg := svc.GetServiceConfig()
++			require.Equal(t, authenticatedClusterBackendTimeout,
+ 				cfg.HAKeeperClient.BackendReadTimeout.Duration)
+-		case metadata.ServiceType_LOG:
+-			logCount++
+-			require.Equal(
+-				t,
+-				authenticatedClusterStoreTimeout,
+-				cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration,
+-			)
+-			require.Equal(
+-				t,
+-				authenticatedClusterStoreTimeout,
+-				cfg.LogService.HAKeeperConfig.CNStoreTimeout.Duration,
+-			)
+-			require.Less(t, authenticatedClusterHeartbeatTimeout,
+-				cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration)
+-			require.Less(t, authenticatedClusterHeartbeatTimeout,
+-				cfg.LogService.HAKeeperConfig.CNStoreTimeout.Duration)
+-			require.Less(t, cfg.HAKeeperClient.BackendReadTimeout.Duration,
+-				cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration)
+-		}
+-		return true
++			switch svc.ServiceType() {
++			case metadata.ServiceType_CN:
++				cnCount++
++				require.False(t, cfg.CN.Frontend.SkipCheckUser)
++				require.Equal(t, authenticatedClusterHeartbeatTimeout,
++					cfg.CN.HAKeeper.HeatbeatTimeout.Duration)
++				require.Less(t, cfg.CN.HAKeeper.HeatbeatTimeout.Duration,
++					cfg.HAKeeperClient.BackendReadTimeout.Duration)
++			case metadata.ServiceType_TN:
++				tnCount++
++				require.NotNil(t, cfg.TN_please_use_getTNServiceConfig)
++				require.Equal(t, authenticatedClusterHeartbeatTimeout,
++					cfg.TN_please_use_getTNServiceConfig.HAKeeper.HeatbeatTimeout.Duration)
++				require.Less(t,
++					cfg.TN_please_use_getTNServiceConfig.HAKeeper.HeatbeatTimeout.Duration,
++					cfg.HAKeeperClient.BackendReadTimeout.Duration)
++			case metadata.ServiceType_LOG:
++				logCount++
++				require.Equal(
++					t,
++					authenticatedClusterStoreTimeout,
++					cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration,
++				)
++				require.Equal(
++					t,
++					authenticatedClusterStoreTimeout,
++					cfg.LogService.HAKeeperConfig.CNStoreTimeout.Duration,
++				)
++				require.Less(t, authenticatedClusterHeartbeatTimeout,
++					cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration)
++				require.Less(t, authenticatedClusterHeartbeatTimeout,
++					cfg.LogService.HAKeeperConfig.CNStoreTimeout.Duration)
++				require.Less(t, cfg.HAKeeperClient.BackendReadTimeout.Duration,
++					cfg.LogService.HAKeeperConfig.TNStoreTimeout.Duration)
++			}
++			return true
++		})
++		// The shared base cluster keeps two CNs; dedicated topology tests opt into
++		// three CNs explicitly when that topology is part of the contract.
++		require.Equal(t, 2, cnCount)
++		require.Equal(t, 1, tnCount)
++		require.Equal(t, 1, logCount)
+ 	})
+-	// The shared base cluster keeps two CNs; dedicated topology tests opt into
+-	// three CNs explicitly when that topology is part of the contract.
+-	require.Equal(t, 2, cnCount)
+-	require.Equal(t, 1, tnCount)
+
 ```
 
-**File**: `pkg/sql/colexec/eval_selection_bench_test.go` (modified, +1/-0)
+**File**: `pkg/tests/partition/alter_parittion_test.go` (modified, +0/-9)
 ```diff
-@@ -91,6 +91,7 @@ func BenchmarkEvalSelection(b *testing.B) {
- 					}
- 				}
- 				sel := boolSelection(bools)
-+				b.Cleanup(sel.Free)
- 				executor, err := NewExpressionExecutor(proc, e.expr())
- 				require.NoError(b, err)
- 				defer executor.Free()
+@@ -32,7 +32,6 @@ import (
+ func TestAlterTableDropPartition(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by list (c) (partition p0 values in (1, 2), partition p1 values in (3, 4), partition p2 values in (5, 6))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {
+@@ -104,7 +103,6 @@ func TestAlterTableDropPartition(t *testing.T) {
+ func TestAlterTableTruncatePartition(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by list (c) (partition p0 values in (1, 2), partition p1 values in (3, 4), partition p2 values in (5, 6))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {
+@@ -190,7 +188,6 @@ func TestAlterTableTruncatePartition(t *testing.T) {
+ func TestAlterTableAddPartition(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by list (c) (partition p0 values in (1, 2), partition p1 values in (3, 4))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {
+@@ -263,7 +260,6 @@ func TestAlterTableAddPartition(t *testing.T) {
+ func TestAlterTableAddPartition_List_OverlapShouldFail(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by list (c) (partition p0 values in (1, 2), partition p1 values in (3))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {},
+@@ -294,7 +290,6 @@ func TestAlterTableAddPartition_List_OverlapShouldFail(t *testing.T) {
+ func TestAlterTableAddPartition_List_DuplicateWithinNewPartitionShouldFail(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by list (c) (partition p0 values in (1))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {},
+@@ -324,7 +319,6 @@ func TestAlterTableAddPartition_List_DuplicateWithinNewPartitionShouldFail(t *te
+ func TestAlterTableAddPartition_Range_Success(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by range columns(c) (partition p0 values less than (10), partition p1 values less than (20))",
+ 		partition.PartitionMethod_Range,
+ 		func(idx int, p partition.Partition) {},
+@@ -348,7 +342,6 @@ func TestAlterTableAddPartition_Range_Success(t *testing.T) {
+ func TestAlterTableAddPartition_Range_InvalidOrderShouldFail(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by range columns(c) (partition p0 values less than (10), partition p1 values less than (20))",
+ 		partition.PartitionMethod_Range,
+ 		func(idx int, p partition.Partition) {},
+@@ -378,7 +371,6 @@ func TestAlterTableAddPartition_Range_InvalidOrderShouldFail(t *testing.T) {
+ func TestAlterTableAddPartition_Hash_ShouldFail(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {},
+@@ -408,7 +400,6 @@ func TestAlterTableAddPartition_Hash_ShouldFail(t *testing.T) {
+ func TestAlterTablePartitionBy(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
 ```
 
-**File**: `pkg/sql/colexec/external_routine_eval_test.go` (modified, +64/-0)
+**File**: `pkg/tests/partition/alter_table_test.go` (modified, +0/-4)
 ```diff
-@@ -228,6 +228,70 @@ func TestExternalRoutineEvalRejectsSelectionForEmptyRowDomain(t *testing.T) {
- 	require.ErrorContains(t, err, "selection has 1 rows, expected 0")
+@@ -33,7 +33,6 @@ import (
+ func TestAlterPartitionTableWithAddColumn(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
+@@ -97,7 +96,6 @@ func TestAlterPartitionTableWithAddColumn(t *testing.T) {
+ func TestAlterPartitionTableWithDropColumn(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
+@@ -159,7 +157,6 @@ func TestAlterPartitionTableWithAddIndex(t *testing.T) {
+ 	var indexes []uint64
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
+@@ -229,7 +226,6 @@ func TestAlterPartitionTableWithDropIndex(t *testing.T) {
+ 	var indexes []uint64
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
+```
+
+**File**: `pkg/tests/partition/create_hash_test.go` (modified, +120/-326)
+```diff
+@@ -16,6 +16,7 @@ package partition
+ 
+ import (
+ 	"context"
++	"database/sql"
+ 	"fmt"
+ 	"testing"
+ 	"time"
+@@ -40,21 +41,39 @@ func TestCreateAndDeleteHashBased(t *testing.T) {
+ 	)
  }
  
-+func TestCoalesceKeepsSelectionInBatchRowDomain(t *testing.T) {
-+	proc := testutil.NewProcess(t)
-+	defer proc.Free()
-+	proc.SetQueryId("coalesce-row-domain")
-+	proc.GetSessionInfo().TimeZone = time.UTC
-+	proc.GetSessionInfo().User = "root"
-+	proc.Base.StmtProfile = &process.StmtProfile{}
-+	proc.GetStmtProfile().SetQueryStart(time.Date(2026, 9, 10, 1, 2, 3, 4000, time.UTC))
-+
-+	runtime := &externalRoutineCaptureRuntime{}
-+	proc.Base.UdfService = runtime
-+	column := func(pos int32) *planpb.Expr {
-+		return &planpb.Expr{
-+			Typ:  planpb.Type{Id: int32(types.T_int64)},
-+			Expr: &planpb.Expr_Col{Col: &planpb.ColRef{ColPos: pos}},
-+		}
-+	}
-+	first := bindTestFunction(t, proc, "+", column(0), makePlan2Int64ConstExprWithType(1))
-+	call := testExternalRoutineCall(t, "SCALAR", udf.NullCallHandler)
-+	fallback := &planpb.Expr{
-+		Typ: call.ReturnType,
-+		Expr: &planpb.Expr_F{F: &planpb.Function{
-+			Args:        []*planpb.Expr{column(1)},
-+			RoutineCall: call,
-+		}},
-+	}
-+	executor, err := NewExpressionExecutor(proc, bindTestFunction(t, proc, "coalesce", first, fallback))
-+	require.NoError(t, err)
-+	defer executor.Free()
-+
-+	const largeRows = 128
-+	a, b := make([]int64, largeRows), make([]int64, largeRows)
-+	for i := range a {
-+		a[i] = int64(i + 1)
-+		b[i] = 10 * a[i]
-+	}
-+	makeBatch := func(rows int, nullRows []uint64) *batch.Batch {
-+		input := batch.NewWithSize(2)
-+		input.Vecs[0] = testutil.MakeInt64Vector(a[:rows], nullRows, proc.Mp())
-+		input.Vecs[1] = testutil.MakeInt64Vector(b[:rows], nil, proc.Mp())
-+		input.SetRowCount(rows)
-+		return input
-+	}
-+
-+	small := makeBatch(3, []uint64{1})
-+	defer small.Clean(proc.Mp())
-+	// The late NULL extends the reusable arithmetic result's NULL bitmap.
-+	large := makeBatch(largeRows, []uint64{1, largeRows - 1})
-+	defer large.Clean(proc.Mp())
-+	for _, input := range []*batch.Batch{small, large, small} {
-+		result, err := executor.Eval(proc, []*batch.Batch{input}, nil)
+-func TestCreateAndDeleteHashBasedWithAccount(t *testing.T) {
+-	runPartitionTableCreateAndDeleteTestsWithPrepare(
+-		t,
+-		func(c embed.Cluster) int32 {
+-			return testutils.CreateAccount(
+-				t,
+-				c,
+-				"TestCreateAndDeleteHashBasedWithAccount",
+-				"123",
++func TestPartitionWithAccount(t *testing.T) {
++	runPartitionClusterTest(t, func(c embed.Cluster) {
++		cn, err := c.GetCNService(0)
 +		require.NoError(t, err)
-+		require.Equal(t, input.RowCount(), result.Length())
-+		if input == small {
-+			require.True(t, result.GetNulls().IsEmpty())
-+			require.Equal(t, []int64{2, 21, 4}, vector.MustFixedColNoTypeCheck[int64](result))
-+		}
++		const accountName = "partition_hash_test"
++		// Hold the fixture through DROP, including when account creation
++		// commits and a later setup assertion fails.
++		defer func() {
++			sys, err := sql.Open("mysql", fmt.Sprintf("dump:111@tcp(127.0.0.1:%d)/", cn.GetServiceConfig().CN.Frontend.Port))
++			require.NoError(t, err)
++			defer sys.Close()
++			const drop = "drop account if exists " + accountName
++			ctx, cancel := context.WithTimeout(context.Background(), testutils.SQLCleanupTimeout(drop))
++			defer cancel()
++			_, err = sys.ExecContext(ctx, drop)
++			require.NoError(t, err)
++		}()
++		account := testutils.CreateAccount(t, c, accountName, "123")
++		const db = "hash_partitions"
++		testutils.ExecSQLWithAccount(t, account, "", cn, "create database "+db)
++		testutils.WaitDatabaseCreatedWithAccount(t, account, db, cn)
++
++		t.Run("create_and_drop", func(t *testing.T) {
++			checkPartitionTableCreateAndDelete(
++				t, cn, account, db, "hash_ddl",
++				"create table %s (c int comment 'abc') partition by hash(c) partitions 2",
++				partition.PartitionMethod_Hash, nil, nil, nil,
+ 			)
+-		},
+-		"create table %s (c int comment 'abc') partition by hash(c) partitions 2",
+-		partition.PartitionMethod_Hash,
+-		func(idx int, p partition.Partition) {},
+-	)
++		})
++		t.Run("insert_and_delete", func(t *testing.T) {
++			checkPartitionInsertAndDelete(t, cn, account, db)
++		})
++	})
+ }
+ 
+ func TestCreateAndDeleteLinearHashBased(t *testing.T) {
+@@ -67,327 +86,102 @@ func TestCreateAndDeleteLinearHashBased(t *testing.T) {
+ }
+ 
+ func TestInsertAndDeleteHashBased(t *testing.T) {
+-	creates := []string{
+-		"create table %s (c int) partition by hash(c) partitions 2",
+-		"create table %s (c int, b vecf32(2)) partition by hash(c) partitions 2",
+-		"create table %s (c int, b vecf32(2)) partition by hash(c) partitions 3",
+-		"create table %s (c int primary key) partition by range columns(c) (partition p0 values less than (1), partition p1 values less than (5))",
+-		"create table %s (c int primary key) partition by list (c) (partition p0 values in (1, 2), partition p1 values in (3, 4))",
+-		"create table %s (a int unsigned, c int) partition by range columns(c) (partition p0 values less than (1), partition p1 values less than (5))",
+-		"create table %s (b vecf32(2), c int) partition by hash(c) partitions 2",
+-		"create table %s (c datetime) partition by hash(year(c)) partitions 2",
+-		"create table %s(col1 int,col2 varchar(25),col3 decimal(6,2))partition by key(col2)partitions 4",
+-	}
+-	inserts := []string{
+-		"insert into %s values(1)",
+-		"insert into %s values(1, '[1.1, 2.2]')",
+-		"insert into %s values(1, '[1.1, 2.2]'), (2, '[1.1, 2.2]'), (3, '[1.1, 2.2]')",
+-		"insert into %s values(1), (2), (3), (4)",
+-		"insert into %s values(1), (2), (3), (4)",
+-		"insert into %s values(1, 1), (2,2), (3,3), (6,4)",
+-		"insert into %s values('[1.1, 2.2]', 1), ('[1.1, 2.2]', 2), ('[1.1, 2.2]', 3)",
+-		"insert into %s values('1996-01-01'), ('1997-01-01'), ('1998-01-01'), ('1999-01-01')",
+-		"insert into %s values (1,'mod',78.9),(2,'proto',0.34),(3,'mod',6.5),(4,'mode',9.0),(5,'make',662.9),(6,'io',88.92)",
+-	}
+-	deletes := []string{
+-		"delete from %s where c = 1",
+-		"delete from %s where c = 1",
+-		"delete from %s where c > 0",
+-		"delete from %s where c > 0",
+-		"delete from %s where c > 0",
+-		"delete from %s where c > 0",
+-		"delete from %s where c > 0",
+-		"delete from %s where c > '1995-01-01'",
+-		"delete from %s where col1 > 3",
+-	}
+-
+-	partitionCount := []int{
+-		2,
+-		2,
+-		3,
+-		2,
+-		2,
+-		2,
+-		2,
+-		2,
+-		4,
+-	}
+-
+-	results := [][]int{
+-		{1, 0},
+-		{1, 0},
+-		{3, 0},
+-		{4, 0},
+-		{4, 0},
+-		{4, 0},
+-		{3, 0},
+-		{4, 0},
+-		{6, 3},
+-	}
+-
+-	runPartitionClusterTest(
+-		t,
+-		func(c embed.Cluster) {
+-			cn, err := c.GetCNService(0)
+-			require.NoError(t, err)
+-
+-			db := testutils.GetDatabaseName(t)
+-			testutils.CreateTestDatabase(t, db, cn)
+-
+-			for idx := range creates {
+-				table := fmt.Sprintf("%s_%d", t.Name(), idx)
+-				create := fmt.Sprintf(creates[idx], table)
+-				insert := fmt.Sprintf(inserts[idx], table)
+-				delete := fmt.Sprintf(deletes[idx], table)
+-
+-				testutils.ExecSQL(
+-					t,
+-					db,
+-					cn,
+-					create,
+-				)
+-
+-				fn := func() int64 {
+-					n := int64(0)
+-					for i := 0; i < partitionCount[idx]; i++ {
+-						testutils.ExecSQLWithReadResult(
+-							t,
+-							db,
+-							cn,
+-							func(i int, s string, r 
+```
+
+**File**: `pkg/tests/partition/create_index_test.go` (modified, +0/-2)
+```diff
+@@ -35,7 +35,6 @@ func TestCreatePartitionIndexes(t *testing.T) {
+ 	var indexes []uint64
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int comment 'abc', b int) partition by hash(c) partitions 2",
+ 		partition.PartitionMethod_Hash,
+ 		func(idx int, p partition.Partition) {
+@@ -117,7 +116,6 @@ func TestCreatePartitionIndexes(t *testing.T) {
+ func TestPartitionIndexCanWorkWithCreateIndex(t *testing.T) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+ 		"create table %s (c int primary key, b int) partition by list (c) (partition p0 values in (1, 3), partition p1 values in (2, 4))",
+ 		partition.PartitionMethod_List,
+ 		func(idx int, p partition.Partition) {
+```
+
+**File**: `pkg/tests/partition/partition_test.go` (modified, +80/-118)
+```diff
+@@ -16,6 +16,7 @@ package partition
+ 
+ import (
+ 	"fmt"
++	"os"
+ 	"testing"
+ 	"time"
+ 
+@@ -24,15 +25,22 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/partitionservice"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/partition"
+ 	"github.com/matrixorigin/matrixone/pkg/tests/testutils"
+-	"github.com/matrixorigin/matrixone/pkg/util/executor"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+ var sharedCluster embed.SharedTestCluster
+ 
++func TestMain(m *testing.M) {
++	code := m.Run()
++	if err := sharedCluster.Close(); err != nil {
++		fmt.Fprintf(os.Stderr, "close partition test cluster: %v\n", err)
++		code = 1
 +	}
-+	require.Len(t, runtime.invocations, 3)
-+	require.Equal(t, 1, runtime.invocations[0].Length)
-+	require.Equal(t, 2, runtime.invocations[1].Length)
-+	require.Equal(t, 1, runtime.invocations[2].Length)
++	os.Exit(code)
 +}
 +
- func TestNewExpressionExecutorDispatchesTypedRoutineCall(t *testing.T) {
- 	proc := testutil.NewProcess(t)
- 	defer proc.Free()
-```
-
-**File**: `test/distributed/cases/udf_python/control_flow.result` (modified, +7/-0)
-```diff
-@@ -44,6 +44,13 @@ from control_values order by id;
- 1  ¦  99  𝄀
- 2  ¦  99  𝄀
- 3  ¦  99
-+select cast(sum(coalesce(
-+(case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
-+python_bvt_add_one(cast(result * 10 as int))
-+)) as bigint) as coalesce_sum
-+from generate_series(1, 8195) g;
-+➤ coalesce_sum[-5,64,0]  𝄀
-+33738797
- select python_bvt_empty_input(value) as never_returned
- from control_values where 1 = 0;
- ➤ never_returned[4,32,0]
-```
-
-**File**: `test/distributed/cases/udf_python/control_flow.sql` (modified, +7/-0)
-```diff
-@@ -39,6 +39,13 @@ select id,
-             else 99 end as guarded
- from control_values order by id;
+ func runPartitionTableCreateAndDeleteTestsWithAware(
+ 	t *testing.T,
+-	prepare func(c embed.Cluster) int32,
+ 	sql string,
+ 	method partition.PartitionMethod,
+ 	validPartition func(idx int, p partition.Partition),
+@@ -42,140 +50,106 @@ func runPartitionTableCreateAndDeleteTestsWithAware(
+ 	runPartitionClusterTest(
+ 		t,
+ 		func(c embed.Cluster) {
+-			account := prepare(c)
+-
+ 			cn, err := c.GetCNService(0)
+ 			require.NoError(t, err)
  
-+-- COALESCE keeps the fallback selection within each batch, including the three-row tail.
-+select cast(sum(coalesce(
-+    (case when result in (2, 8192, 8194) then cast(null as bigint) else result end) + 1,
-+    python_bvt_add_one(cast(result * 10 as int))
-+)) as bigint) as coalesce_sum
-+from generate_series(1, 8195) g;
+ 			db := testutils.GetDatabaseName(t)
+-			testutils.CreateTestDatabaseWithAccount(t, account, db, cn)
+-
+-			testutils.ExecSQLWithReadResultAndAccount(
+-				t,
+-				account,
+-				db,
+-				cn,
+-				func(i int, s string, r executor.Result) {
+-
+-				},
+-				fmt.Sprintf(sql, t.Name()),
+-			)
+-
+-			metadata := getMetadata(
+-				t,
+-				uint32(account),
+-				db,
+-				t.Name(),
+-				cn,
+-			)
+-			require.NotEqual(t, 0, len(metadata.Partitions))
+-			require.Equal(t, method, metadata.Method)
+-
+-			tables := make([]string, 0, len(metadata.Partitions))
+-			for idx, p := range metadata.Partitions {
+-				tables = append(tables, p.PartitionTableName)
+-				require.NotEqual(t, uint64(0), p.PartitionID)
+-				require.Equal(t, metadata.TableID, p.PrimaryTableID)
+-				require.Equal(t, uint32(idx), p.Position)
+-				require.Equal(t, partitionservice.GetPartitionTableName(metadata.TableName, p.Name), p.PartitionTableName)
+-				validPartition(idx, p)
+-			}
+-
+-			beforeDrop(db, t.Name(), cn, metadata)
+-
+-			testutils.ExecSQLWithAccount(
+-				t,
+-				account,
+-				db,
+-				cn,
+-				fmt.Sprintf("drop table %s", t.Name()),
+-			)
+-			metadata = getMetadata(
+-				t,
+-				uint32(account),
+-				db,
+-				t.Name(),
+-				cn,
+-			)
+-			require.Equal(t, partition.PartitionMetadata{}, metadata)
+-
+-			for _, name := range tables {
+-				require.False(t, testutils.TableExistsWithAccount(t, account, db, name, cn))
+-			}
++			testutils.CreateTestDatabase(t, db, cn)
+ 
+-			afterDrop(cn, metadata)
++			checkPartitionTableCreateAndDelete(t, cn, 0, db, t.Name(), sql, method, validPartition, beforeDrop, afterDrop)
+ 		},
+ 	)
+ }
+ 
+-func runPartitionTableCreateAndDeleteTests(
++func checkPartitionTableCreateAndDelete(
+ 	t *testing.T,
+-	sql string,
++	cn embed.ServiceOperator,
++	account int32,
++	db, table, sql string,
+ 	method partition.PartitionMethod,
+ 	validPartition func(idx int, p partition.Partition),
++	beforeDrop func(string, string, embed.ServiceOperator, partition.PartitionMetadata),
++	afterDrop func(embed.ServiceOperator, partition.PartitionMetadata),
+ ) {
+-	runPartitionTableCreateAndDeleteTestsWithPrepare(
++	t.Helper()
 +
- -- An empty input batch must finish without opening a worker invocation.
- select python_bvt_empty_input(value) as never_returned
- from control_values where 1 = 0;
++	testutils.ExecSQLWithAccount(t, account, db, cn, fmt.Sprintf(sql, table))
++
++	metadata := getMetadata(
+ 		t,
+-		func(c embed.Cluster) int32 { return 0 },
+-		sql,
+-		method,
+-		validPartition,
++		uint32(account),
++		db,
++		table,
++		cn,
++	)
++	require.NotEqual(t, 0, len(metadata.Partitions))
++	require.Equal(t, method, metadata.Method)
++
++	tables := make([]string, 0, len(metadata.Partitions))
++	for idx, p := range metadata.Partitions {
++		tables = append(tables, p.PartitionTableName)
++		require.NotEqual(t, uint64(0), p.PartitionID)
++		require.Equal(t, metadata.TableID, p.PrimaryTableID)
++		require.Equal(t, uint32(idx), p.Position)
++		require.Equal(t, partitionservice.GetPartitionTableName(metadata.TableName, p.Name), p.PartitionTableName)
++		if validPartition != nil {
++			validPartition(idx, p)
++		}
++	}
++
++	if beforeDrop != nil {
++		beforeDrop(db, table, cn, metadata)
++	}
++
++	testutils.ExecSQLWithAccount(
++		t,
++		account,
++		db,
++		cn,
++		fmt.Sprintf("drop table %s", table),
++	)
++	metadata = getMetadata(
++		t,
++		uint32(account),
++		db,
++		table,
++		cn,
+ 	)
++	require.Equal(t, partition.PartitionMetadata{}, metadata)
++
++	for _, name := range tables {
++		require.False(t, testutils.TableExistsWithAccount(t, account, db, name, cn))
++	}
++
++	if afterDrop != nil {
++		afterDrop(cn, metadata)
++	}
+ }
+ 
+-func runPartitionTableCreateAndDeleteTestsWithPrepare(
++func runPartitionTableCreateAndDeleteTests(
+ 	t *testing.T,
+-	prepare func(c embed.Cluster) int32,
+ 	sql string,
+ 	method partition.PartitionMethod,
+ 	validPartition func(idx int, p partition.Partition),
+ ) {
+ 	runPartitionTableCreateAndDeleteTestsWithAware(
+ 		t,
+-		prepare,
+ 		sql,
+ 		method,
+ 		validPartition,
+-		func(string, string, embed.ServiceOperator, partition.PartitionMetadata) {},
+-		func(embed.ServiceOperator, partition.Part
+```
+
+---
+
+### Incident Patch 2: `ba6081a1` (2026-12-01)
+**Commit Message**: fix(plan): finalize irregular delete runtime filters (#33497)
+
+## What type of PR is this?
+
+- [x] BUG
+
+## Which issue(s) this PR fixes
+
+Fixes #33471
+
+## What this PR does / why we need it
+
+Irregular-index UPDATE/DELETE planning installs an exact runtime-filter pair before the late DML shuffle and CN-placement passes. Those passes can clear the hidden scan's `ForceOneCN` while the INNER join policy does not restore local delivery. Runtime-filter generation then sees the existing build spec and skips regenerating the pair, leaving a scan on a remote CN waiting for a producer on another CN's local message board.
+
+Track each helper-owned scan/join/tag pair and finalize it after late placement. Preserve exact filtering only when local placement remains possible; remove its scan consumer for shuffle/forced-multi-CN paths and let the normal pass install the shuffle dependency where needed. Join predicates continue to determine correctness.
+
+## Validation
+
+- Focused `TestIrregularDeleteRuntimeFilterFinalizesAfterShufflePlacement` passed on rebased `upstream/main@247e104aab` (all four placement branches).
+- Full `pkg/sql/plan` package passed on that base.
+- The legacy multi-target DELETE pa
+
+**File**: `pkg/sql/plan/bind_insert.go` (modified, +58/-1)
+```diff
+@@ -1142,6 +1142,12 @@ func (builder *QueryBuilder) deletePkColExpr(relPos, sourceStep int32) *plan.Exp
+ // appendIrregularDeleteRuntimeFilter limits the hidden-table scan of a
+ // delete-by-key join to the keys of the build side. scanKey is the scan's
+ // origin-key column and deleteKey the build-side key column.
++type irregularDeleteRuntimeFilter struct {
++	scanID int32
++	joinID int32
++	tag    int32
++}
++
+ func (builder *QueryBuilder) appendIrregularDeleteRuntimeFilter(scanID, joinID int32, scanKey, deleteKey *plan.Expr) {
+ 	buildKey := deleteKey.GetCol()
+ 	if buildKey == nil {
+@@ -1160,8 +1166,9 @@ func (builder *QueryBuilder) appendIrregularDeleteRuntimeFilter(scanID, joinID i
+ 	}
+ 	scan := builder.qry.Nodes[scanID]
+ 	scan.RuntimeFilterProbeList = []*plan.RuntimeFilterSpec{probeSpec}
+-	scan.Stats.ForceOneCN = true
+ 	builder.qry.Nodes[joinID].RuntimeFilterBuildList = []*plan.RuntimeFilterSpec{buildSpec}
++	builder.irregularDeleteRuntimeFilters = append(builder.irregularDeleteRuntimeFilters,
++		irregularDeleteRuntimeFilter{scanID: scanID, joinID: joinID, tag: buildSpec.Tag})
+ }
+ 
+ // buildIrregularIvfDeleteByPk drops the stale IVF entries keyed by the recorded PK
+@@ -1483,6 +1490,7 @@ func (builder *QueryBuilder) determineShuffleForDMLSteps() {
+ 		determineShuffleMethod2(rootID, -1, builder)
+ 		builder.forceJoinOnOneCN(rootID, false)
+ 	}
++	builder.finalizeIrregularDeleteRuntimeFilters()
+ 
+ 	// createQuery generates runtime filters after the final shuffle decision.
+ 	// Repeat that pass only after every late DML step has finalized shuffle:
+@@ -1493,6 +1501,55 @@ func (builder *QueryBuilder) determineShuffleForDMLSteps() {
+ 	}
+ }
+ 
++// The late placement pass overwrites scan-local ForceOneCN flags. Restore the
++// locality of a preinstalled exact filter only after its join is known to be
++// broadcast. A shuffle build publishes PASS, so its old exact scan filter
++// cannot prune anything and must not leave a remote scan waiting for a local
++// message. Preserve the hash-build dependency with a PASS-only spec instead.
++func (builder *QueryBuilder) finalizeIrregularDeleteRuntimeFilters() {
++	for _, pair := range builder.irregularDeleteRuntimeFilters {
++		join := builder.qry.Nodes[pair.joinID]
++		scan := builder.qry.Nodes[pair.scanID]
++		shuffle := join.Stats != nil && join.Stats.HashmapStats != nil && join.Stats.HashmapStats.Shuffle
++		noLocalPlacement := GetForceScanOnMultiCN() ||
++			builder.optimizerHints != nil && builder.optimizerHints.forceOneCN != 0
++		if shuffle || noLocalPlacement {
++			join.RuntimeFilterBuildList = slices.DeleteFunc(join.RuntimeFilterBuildList, func(spec *plan.RuntimeFilterSpec) bool {
++				return spec != nil && spec.Tag == pair.tag
++			})
++			scan.RuntimeFilterProbeList = slices.DeleteFunc(scan.RuntimeFilterProbeList, func(spec *plan.RuntimeFilterSpec) bool {
++				return spec != nil && spec.Tag == pair.tag
++			})
++			if shuffle {
++				// Let the ordinary pass add the correct shuffle dependency.
++				continue
++			}
++			// Keep a PASS-only build spec to suppress regeneration of an optional
++			// scan filter whose consumer could run on another CN.
++			join.RuntimeFilterBuildList = append(join.RuntimeFilterBuildList,
++				&plan.RuntimeFilterSpec{Tag: pair.tag})
++			continue
++		}
++		// GetExecType observes this final flag and runs both sides on one CN.
++		placementForceOneCN := scan.Stats.ForceOneCN
++		scan.Stats.ForceOneCN = true
++		if GetExecType(builder.qry, false, false) == ExecTypeAP_MULTICN {
++			// Placement exceptions (for example distributed IVF PRE) can keep
++			// this scan distributed even with ForceOneCN. Do not leave a local
++			// message dependency in that case.
++			join.RuntimeFilterBuildList = slices.DeleteFunc(join.RuntimeFilterBuildList, func(spec *plan.RuntimeFilterSpec) bool {
++				return spec != nil && spec.Tag == pair.tag
++			})
++			scan.RuntimeFilterProbeList = slices.DeleteFunc(scan.RuntimeFilterProbeList, func(spec *plan.RuntimeFilterSpec) bool {
++				return spec != nil && spec.Tag == pair.tag
++			})
++			scan.Stats.ForceOneCN = placementForceOneCN
++			join.RuntimeFilterBuildList = append(join.RuntimeFilterBuildList,
++				&plan.RuntimeFilterSpec{Tag: pair.tag})
++		}
++	}
++}
++
+ // buildOnDupTargetPkResolution builds the ordered conflict-resolution subgraph
+ // for INSERT ... ON DUPLICATE KEY UPDATE. Treating a real PRIMARY as constraint
+ // zero, it probes every constraint against the pre-statement snapshot, then a
+```
+
+**File**: `pkg/sql/plan/build_delete.go` (modified, +6/-0)
+```diff
+@@ -118,6 +118,12 @@ func buildDelete(stmt *tree.Delete, ctx CompilerContext, isPrepareStmt bool) (*P
+ 	builder.replaceLegacyDMLSourceStep(sourceOutputStep)
+ 	reduceSinkSinkScanNodes(query)
+ 	builder.tempOptimizeForDML()
++	if len(builder.irregularDeleteRuntimeFilters) > 0 {
++		// Legacy multi-target DELETE appends irregular-index maintenance after
++		// createQuery as well. Finalize its late scan filters only after the
++		// maintenance joins have their final statistics and placement.
++		builder.determineShuffleForDMLSteps()
++	}
+ 	applyLockTableFallback(builder)
+ 	if err = builder.refreshCorrelationBindings(); err != nil {
+ 		return nil, err
+```
+
+**File**: `pkg/sql/plan/delete_scope_test.go` (modified, +47/-0)
+```diff
+@@ -22,6 +22,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/common/moerr"
+ 	"github.com/matrixorigin/matrixone/pkg/container/types"
+ 	planpb "github.com/matrixorigin/matrixone/pkg/pb/plan"
++	statsinfo "github.com/matrixorigin/matrixone/pkg/pb/statsinfo"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/dialect/mysql"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/parsers/tree"
+ 	"github.com/stretchr/testify/require"
+@@ -427,6 +428,52 @@ func TestIrregularIndexDeleteJoinIsRowScoped(t *testing.T) {
+ 	require.True(t, fulltextScanFiltered, "the fulltext index scan must be limited to the deleted keys")
+ }
+ 
++func TestLegacyMultiTargetDeleteKeepsIrregularFilterLocal(t *testing.T) {
++	mock := NewMockOptimizer(true, newPlanTestProcess(t))
++	ctx := &updateIndexBuildTestContext{
++		MockCompilerContext: &mock.ctxt,
++		statsCache:          NewStatsCache(),
++		statsByID:           make(map[uint64]*statsinfo.StatsInfo),
++	}
++	for _, name := range []string{"docs_ft", "dept", catalog.FullTextIndexTableNamePrefix + "docs_ft_body"} {
++		table := mock.ctxt.tables[name]
++		require.NotNil(t, table)
++		stats := NewStatsInfo()
++		stats.TableCnt = 10_000_000
++		stats.BlockNumber = 2_048
++		for _, col := range table.Cols {
++			stats.NdvMap[col.Name] = stats.TableCnt
++			stats.SizeMap[col.Name] = uint64(stats.TableCnt * 32)
++		}
++		ctx.statsByID[table.TblId] = stats
++		ctx.statsCache.Set(table.TblId, stats)
++	}
++	stmt, err := mysql.ParseOne(t.Context(),
++		"delete d,s from constraint_test.docs_ft d join constraint_test.dept s on d.id = s.deptno", 1)
++	require.NoError(t, err)
++	t.Cleanup(stmt.Free)
++	logicPlan, err := BuildPlan(ctx, stmt, false, nil)
++	require.NoError(t, err)
++	query := logicPlan.GetQuery()
++	require.NotNil(t, query)
++
++	var hidden *planpb.Node
++	for id := range cteReachablePlanNodes(query) {
++		node := query.Nodes[id]
++		if node.NodeType == planpb.Node_TABLE_SCAN && node.TableDef != nil &&
++			node.TableDef.Name == catalog.FullTextIndexTableNamePrefix+"docs_ft_body" {
++			hidden = node
++			break
++		}
++	}
++	require.NotNil(t, hidden, "the legacy path must maintain the synchronous fulltext index")
++	if len(hidden.RuntimeFilterProbeList) > 0 {
++		require.True(t, hidden.Stats.ForceOneCN,
++			"a scan consuming an exact current-CN filter must run beside its producer")
++		require.NotEqual(t, ExecTypeAP_MULTICN, GetExecType(query, false, false))
++	}
++}
++
+ func TestLegacyMultiTableDeleteNormalizesSpecialOldValues(t *testing.T) {
+ 	mock := NewMockOptimizer(true, newPlanTestProcess(t))
+ 	dept := mock.ctxt.tables["dept"]
+```
+
+**File**: `pkg/sql/plan/runtime_filter_test.go` (modified, +117/-0)
+```diff
+@@ -294,6 +294,123 @@ func TestRightSingleRuntimeFilterSemanticAndDeliveryContract(t *testing.T) {
+ 	})
+ }
+ 
++func TestIrregularDeleteRuntimeFilterFinalizesAfterShufflePlacement(t *testing.T) {
++	t.Run("broadcast keeps producer and scan colocated", func(t *testing.T) {
++		builder := newRuntimeFilterSingleTestBuilder(t, false)
++		builder.qry.Steps = []int32{2}
++		join, scan := builder.qry.Nodes[2], builder.qry.Nodes[0]
++		join.JoinType = planpb.Node_INNER
++		join.RuntimeFilterBuildList = []*planpb.RuntimeFilterSpec{{Tag: 42, Expr: GetColExpr(scan.TableDef.Cols[0].Typ, 2, 0)}}
++		scan.RuntimeFilterProbeList = []*planpb.RuntimeFilterSpec{{Tag: 42, Expr: GetColExpr(scan.TableDef.Cols[0].Typ, 1, 0)}}
++		builder.irregularDeleteRuntimeFilters = []irregularDeleteRuntimeFilter{{scanID: 0, joinID: 2, tag: 42}}
++
++		builder.forceJoinOnOneCN(2, false)
++		builder.finalizeIrregularDeleteRuntimeFilters()
++
++		require.True(t, scan.Stats.ForceOneCN)
++		require.Len(t, scan.RuntimeFilterProbeList, 1)
++		require.Len(t, join.RuntimeFilterBuildList, 1)
++		require.NotEqual(t, ExecTypeAP_MULTICN, GetExecType(builder.qry, false, false))
++	})
++
++	t.Run("shuffle replaces scan filter with shuffle dependency", func(t *testing.T) {
++		builder := newRuntimeFilterSingleTestBuilder(t, false)
++		join, scan := builder.qry.Nodes[2], builder.qry.Nodes[0]
++		join.JoinType = planpb.Node_INNER
++		join.Stats.HashmapStats.Shuffle = true
++		join.RuntimeFilterBuildList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		scan.RuntimeFilterProbeList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		builder.irregularDeleteRuntimeFilters = []irregularDeleteRuntimeFilter{{scanID: 0, joinID: 2, tag: 42}}
++
++		builder.forceJoinOnOneCN(2, false)
++		builder.finalizeIrregularDeleteRuntimeFilters()
++		builder.generateRuntimeFilters(2)
++
++		require.Empty(t, scan.RuntimeFilterProbeList)
++		require.Len(t, join.RuntimeFilterBuildList, 1)
++		require.NotEqual(t, int32(42), join.RuntimeFilterBuildList[0].Tag)
++		require.Len(t, join.RuntimeFilterProbeList, 1)
++		require.Equal(t, join.RuntimeFilterBuildList[0].Tag, join.RuntimeFilterProbeList[0].Tag)
++	})
++
++	t.Run("forced multi-CN drops the scan consumer", func(t *testing.T) {
++		builder := newRuntimeFilterSingleTestBuilder(t, false)
++		join, scan := builder.qry.Nodes[2], builder.qry.Nodes[0]
++		join.JoinType = planpb.Node_INNER
++		join.RuntimeFilterBuildList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		scan.RuntimeFilterProbeList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		builder.irregularDeleteRuntimeFilters = []irregularDeleteRuntimeFilter{{scanID: 0, joinID: 2, tag: 42}}
++		builder.optimizerHints = &OptimizerHints{forceOneCN: 1}
++
++		builder.finalizeIrregularDeleteRuntimeFilters()
++
++		require.Empty(t, scan.RuntimeFilterProbeList)
++		require.Len(t, join.RuntimeFilterBuildList, 1)
++		require.False(t, scan.Stats.ForceOneCN)
++		require.Nil(t, join.RuntimeFilterBuildList[0].Expr)
++		require.Nil(t, join.RuntimeFilterBuildList[0].BuildExpr)
++	})
++
++	t.Run("global force multi-CN drops the scan consumer", func(t *testing.T) {
++		old := GetForceScanOnMultiCN()
++		SetForceScanOnMultiCN(true)
++		t.Cleanup(func() { SetForceScanOnMultiCN(old) })
++
++		builder := newRuntimeFilterSingleTestBuilder(t, false)
++		join, scan := builder.qry.Nodes[2], builder.qry.Nodes[0]
++		join.JoinType = planpb.Node_INNER
++		join.RuntimeFilterBuildList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		scan.RuntimeFilterProbeList = []*planpb.RuntimeFilterSpec{{Tag: 42}}
++		builder.irregularDeleteRuntimeFilters = []irregularDeleteRuntimeFilter{{scanID: 0, joinID: 2, tag: 42}}
++
++		builder.forceJoinOnOneCN(2, false)
++		builder.finalizeIrregularDeleteRuntimeFilters()
++
++		require.Empty(t, scan.RuntimeFilterProbeList)
++		require.Len(t, join.RuntimeFilterBuildList, 1)
++		require.False(t, scan.Stats.ForceOneCN)
++		require.Equal(t, ExecTypeAP_MULTICN, GetExecType(builder.qry, false, false))
++	})
++}
++
++func TestIrregularDeleteRuntimeFilterDropsLocalConsumerForDistributedIVF(t *testing.T) {
++	query := requiredIVFPlacementPlan()
++	// Put the exact filter on an INDEX-local scan. That scan may be scheduled
++	// locally while the surrounding scalar PRE still requires multiple CNs.
++	const tag int32 = 42
++	localScan := &planpb.Node{
++		NodeId: 5, NodeType: planpb.Node_TABLE_SCAN,
++		ObjRef: query.Nodes[0].ObjRef, TableDef: query.Nodes[0].TableDef,
++		ProjectList: query.Nodes[0].ProjectList, Stats: &planpb.Stats{},
++		RuntimeFilterProbeList: []*planpb.RuntimeFilterSpec{{Tag: tag}},
++	}
++	indexJoin := &planpb.Node{
++		NodeId: 6, NodeType: planpb.Node_JOIN, JoinType: planpb.Node_INDEX,
++		Children: []int32{0, 5}, OnList: query.Nodes[4].OnList,
++		ProjectList: query.Nodes[4].ProjectList, Stats: &planpb.Stats{},
++		RuntimeFilterBuildList: []*planpb.RuntimeFilterSpec{{Tag: tag}},
++	}
++	query.Nodes = append(query.Nodes, localScan, indexJoin)
++	query.Nodes[4].Children[0] = 6
++	localScan.Stats.ForceOneCN = true
++	_, _, localScans, eligible := RequiredIVFPlacement(query)
++	require.True(t, eligi
+```
+
+**File**: `pkg/sql/plan/types.go` (modified, +3/-0)
+```diff
+@@ -686,6 +686,9 @@ type QueryBuilder struct {
+ 	irregularMaintObjRef                  *plan.ObjectRef
+ 	irregularMaintSkipInsert              bool
+ 	irregularUpdateMaints                 []irregularUpdateMaintenance
++	// These exact filters are attached before late DML shuffle/placement passes.
++	// Finalize their delivery after those passes have made the physical decision.
++	irregularDeleteRuntimeFilters []irregularDeleteRuntimeFilter
+ 	// queryCreated is set once createQuery has run. Irregular-index
+ 	// maintenance planned before it is queued for finishIrregularIndexMaintenance.
+ 	queryCreated bool
+```
+
+---
+
+### Incident Patch 3: `1dfcb9cf` (2026-11-30)
+**Commit Message**: fix(sql): preserve accepted INSERT IGNORE rows across constraint failures (#33528)
+
+## What type of PR is this?
+
+- [x] BUG
+- [x] Improvement
+
+## Which issue(s) this PR fixes:
+
+Fixes #33521
+Fixes #33522
+Fixes #33523
+
+Related to #28159 and #28238. Main already accepts the combined syntax
+through #28482. #28349 fixed the original duplicate-only generated-ID
+example. This PR also addresses accepted-row ID assignment for plain
+`INSERT IGNORE` when an independent CHECK or FK rejects input.
+
+## What this PR does / why we need it:
+
+Each ignored action must either publish one valid result or leave the
+last accepted row, its keys and counters intact. Previously plain insert
+could omit warning 1452, an orphan could abort valid siblings, and a
+failed duplicate-update CHECK could still write the rejected value.
+
+- Evaluate the offered CHECK before arbitration. Evaluate affected
+constraints on the completed, left-to-right UPDATE assignment before
+publishing that image. A later proposal sees the last accepted image.
+- Use the existing DEDUP operator for a primary-key-only target. The
+first accepted input seeds a fresh group. Where several UNIQUE keys
+compete, the existing ordered arbiter checks t
+
+**File**: `docs/design/20260906-ordered-odku-semantics.md` (modified, +22/-1)
+```diff
+@@ -61,7 +61,7 @@ replays it against a stable row image and emits:
+ - when action validation is required, an action-final marker and constraint
+   eligibility markers.
+ 
+-Action validation is enabled only when a changed target (including its
++For strict ODKU, action validation is enabled only when a changed target (including its
+ generated-column closure) can affect CHECK, FK, or NOT NULL semantics.
+ CHECK/FK/NOT NULL assertions are barriered before the action-final filter. The
+ filter then reduces each key group to its final row. Constraints independent of
+@@ -77,6 +77,27 @@ disabled; those states must never manufacture or consume FK metadata.
+ marker uniformly to base, regular-index, irregular-index, partition, direct,
+ and S3 writers.
+ 
++With `INSERT IGNORE`, CHECK first evaluates the offered row. On a duplicate,
++the replay operator evaluates affected CHECKs on the completed left-to-right
++assignment image. A rejected proposal leaves the preceding accepted row and
++its counters intact. A later input for the same target sees that accepted row.
++A new row publishes its unique keys only after its parent references pass.
++
++On a primary-key-only target, DEDUP already distinguishes existing rows from
++fresh groups. Only a fresh group checks offered FKs and takes its first valid
++row as the INSERT. A duplicate checks a non-null FK only when its assignment
++changes that tuple. With competing UNIQUE keys, the ordered arbiter checks the
++offered FK before publishing a fresh identity. An existing target skips that
++check, including when only a secondary UNIQUE key identified the target.
++
++For a directly comparable scalar parent primary key, the first lookup for a
++distinct tuple opens a filtered reader at the current statement snapshot and
++transaction write offset. A bounded per-execution memo retains hits and
++misses. Once the memo fills, further distinct demand builds one accounted
++parent membership set. Key representations that require canonical comparison
++use that set on first demand. The final accepted change still takes the parent
++witness lock and revalidates before storage.
++
+ For tables with secondary UNIQUE constraints, the planner also emits one
+ ordered target-arbitration stage before DEDUP. Each constraint contributes its
+ incoming key and nullable pre-statement target identity. The stage owns one
+```
+
+**File**: `pkg/common/hashmap/iterator.go` (modified, +9/-3)
+```diff
+@@ -61,6 +61,14 @@ func rowHasNull(vecs []*vector.Vector, row int) bool {
+ 	return false
+ }
+ 
++// KeyNeedsNaNCheck reports whether SQL equality must exclude NaN from a hash key.
++func KeyNeedsNaNCheck(oid types.T) bool {
++	// typeswitch:partial Only FLOAT, DOUBLE and these four vector encodings carry NaNs handled by the join iterator.
++	return oid == types.T_float32 || oid == types.T_float64 ||
++		oid == types.T_array_float32 || oid == types.T_array_float64 ||
++		oid == types.T_array_bf16 || oid == types.T_array_float16
++}
++
+ // markNonMatchingNaNs removes non-reflexive FLOAT keys from an equality
+ // hashmap without conflating them with SQL NULL. The underlying map sees a
+ // zero ring value; finishNonMatchingKeys restores the non-NULL state with no
+@@ -80,9 +88,7 @@ func markNonMatchingNaNs(
+ 			continue
+ 		}
+ 		oid := vec.GetType().Oid
+-		if oid != types.T_float32 && oid != types.T_float64 &&
+-			oid != types.T_array_float32 && oid != types.T_array_float64 &&
+-			oid != types.T_array_bf16 && oid != types.T_array_float16 {
++		if !KeyNeedsNaNCheck(oid) {
+ 			continue
+ 		}
+ 
+```
+
+**File**: `pkg/container/types/testdata/typeswitch_baseline.txt` (modified, +0/-4)
+```diff
+@@ -2,9 +2,7 @@
+ # file	function	family	count	members they miss. Fix or tag an entry, then regenerate; never add one.
+ pkg/cdc/sinker_v2.go	cdcTargetColumnTypeMatches	float chain	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/common/hashmap/iterator.go	markNonMatchingNaNs	float	1	T_bf16,T_float16,T_float4,T_float8
+-pkg/common/hashmap/iterator.go	markNonMatchingNaNs	float chain	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/common/hashmap/iterator.go	markNonMatchingNaNs	vector	1	T_array_float4,T_array_float8,T_array_int8,T_array_uint8
+-pkg/common/hashmap/iterator.go	markNonMatchingNaNs	vector chain	1	T_array_float4,T_array_float8,T_array_int8,T_array_uint8
+ pkg/common/hashmap/keycodec/keycodec.go	AppendCanonicalValue	float	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/common/hashmap/keycodec/keycodec.go	AppendCanonicalValue	vector	1	T_array_int8,T_array_uint8
+ pkg/common/hashmap/keycodec/keycodec.go	CanonicalBytesAt	float	1	T_bf16,T_float16,T_float4,T_float8
+@@ -176,8 +174,6 @@ pkg/sql/colexec/fill/fill.go	setLinearInterpolatedValue	float	1	T_bf16,T_float16
+ pkg/sql/colexec/fill/fill.go	setValue	float	1	T_bf16,T_float16,T_float4,T_float8
+ pkg/sql/colexec/fill/fill.go	setValue	temporal	1	T_year
+ pkg/sql/colexec/group/exec2.go	GetKeyWidth	vector chain	1	T_array_float32,T_array_float4,T_array_float64,T_array_float8,T_array_int8,T_array_uint8
+-pkg/sql/colexec/hashbuild/hashmap.go	hasNonReflexiveFloatKey	float chain	1	T_bf16,T_float16,T_float4,T_float8
+-pkg/sql/colexec/hashbuild/hashmap.go	hasNonReflexiveFloatKey	vector chain	1	T_array_float4,T_array_float8,T_array_int8,T_array_uint8
+ pkg/sql/colexec/hashjoin/join.go	asofTemporalValue	temporal	1	T_year
+ pkg/sql/colexec/hashjoin/join.go	isAsofTemporalType	temporal	1	T_year
+ pkg/sql/colexec/lock_range.go	SupportsTotalLockTableRange	float	1	T_bf16,T_float16,T_float4,T_float8
+```
+
+**File**: `pkg/pb/plan/collation_admission.pb.go` (modified, +48/-0)
+```diff
+@@ -172,6 +172,8 @@ func (v *legacyCollationVisitor) typed(owner any) (bool, error) {
+ 		return true, v.walkMongoScan(p)
+ 	case *Node:
+ 		return true, v.walkNode(p)
++	case *ODKUForeignKeyCheck:
++		return true, v.walkODKUForeignKeyCheck(p)
+ 	case *OnUpdate:
+ 		return true, v.walkOnUpdate(p)
+ 	case *OrderBySpec:
+@@ -723,11 +725,24 @@ func (v *legacyCollationVisitor) walkDedupJoinCtx(p *DedupJoinCtx) error {
+ 	if p == nil {
+ 		return nil
+ 	}
++	if v.visited(p) {
++		return nil
++	}
+ 	for _, item0 := range p.UpdateColExprList {
+ 		if err := v.walkExpr(item0); err != nil {
+ 			return err
+ 		}
+ 	}
++	for _, item0 := range p.ForeignKeyChecks {
++		if err := v.walkODKUForeignKeyCheck(&item0); err != nil {
++			return err
++		}
++	}
++	for _, item0 := range p.UpdateRowChecks {
++		if err := v.walkExpr(item0); err != nil {
++			return err
++		}
++	}
+ 	return nil
+ }
+ func (v *legacyCollationVisitor) walkDefault(p *Default) error {
+@@ -1102,6 +1117,9 @@ func (v *legacyCollationVisitor) walkNode(p *Node) error {
+ 	if p == nil {
+ 		return nil
+ 	}
++	if v.visited(p) {
++		return nil
++	}
+ 	for _, item0 := range p.ProjectList {
+ 		if err := v.walkExpr(item0); err != nil {
+ 			return err
+@@ -1259,6 +1277,28 @@ func (v *legacyCollationVisitor) walkNode(p *Node) error {
+ 	}
+ 	return nil
+ }
++func (v *legacyCollationVisitor) walkODKUForeignKeyCheck(p *ODKUForeignKeyCheck) error {
++	if p == nil {
++		return nil
++	}
++	if v.visited(p) {
++		return nil
++	}
++	if err := v.walkNode(p.ParentScan); err != nil {
++		return err
++	}
++	for _, item0 := range p.ParentKeys {
++		if err := v.walkExpr(item0); err != nil {
++			return err
++		}
++	}
++	for _, item0 := range p.ChildKeys {
++		if err := v.walkExpr(item0); err != nil {
++			return err
++		}
++	}
++	return nil
++}
+ func (v *legacyCollationVisitor) walkOnUpdate(p *OnUpdate) error {
+ 	if p == nil {
+ 		return nil
+@@ -1377,6 +1417,9 @@ func (v *legacyCollationVisitor) walkPreInsertUkCtx(p *PreInsertUkCtx) error {
+ 	if p == nil {
+ 		return nil
+ 	}
++	if v.visited(p) {
++		return nil
++	}
+ 	if err := v.walkType(&p.PkType); err != nil {
+ 		return err
+ 	}
+@@ -1393,6 +1436,11 @@ func (v *legacyCollationVisitor) walkPreInsertUkCtx(p *PreInsertUkCtx) error {
+ 			return err
+ 		}
+ 	}
++	for _, item0 := range p.InsertForeignKeys {
++		if err := v.walkODKUForeignKeyCheck(&item0); err != nil {
++			return err
++		}
++	}
+ 	return nil
+ }
+ func (v *legacyCollationVisitor) walkPrepare(p *Prepare) error {
+```
+
+**File**: `pkg/sql/colexec/dedupjoin/join.go` (modified, +197/-192)
+```diff
+@@ -29,6 +29,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/fklookup"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashbuild"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/spillutil"
+ 	"github.com/matrixorigin/matrixone/pkg/util/resource"
+@@ -266,39 +267,39 @@ func (dedupJoin *DedupJoin) Prepare(proc *process.Process) (err error) {
+ 	}
+ 	dedupJoin.ctr.autoSpill = dedupJoin.SpillThreshold == 0
+ 	dedupJoin.ctr.spillThreshold = colexec.ResolveSpillThreshold(dedupJoin.SpillThreshold)
+-	newEvalVectors := len(dedupJoin.ctr.vecs) == 0
+-	newUpdateExecs := dedupJoin.UpdateExpressions == nil && len(dedupJoin.ctr.exprExecs) == 0 && len(dedupJoin.UpdateColExprList) > 0
+-	var evalExecs, updateExecs []colexec.ExpressionExecutor
+-	if newEvalVectors {
+-		evalExecs, err = hashbuild.NewExpressionExecutors(
+-			proc,
+-			dedupJoin.Conditions[0],
+-			dedupJoin.allocationAccount,
+-		)
++	if len(dedupJoin.ctr.evecs) == 0 {
++		dedupJoin.ctr.evecs, err = hashbuild.NewExpressionExecutors(proc, dedupJoin.Conditions[0], dedupJoin.allocationAccount)
+ 		if err != nil {
+ 			return err
+ 		}
++		dedupJoin.ctr.vecs = make([]*vector.Vector, len(dedupJoin.ctr.evecs))
+ 	}
+-	if newUpdateExecs {
+-		updateExecs, err = hashbuild.NewExpressionExecutors(
+-			proc,
+-			dedupJoin.UpdateColExprList,
+-			dedupJoin.allocationAccount,
+-		)
++	if dedupJoin.UpdateExpressions == nil && len(dedupJoin.ctr.exprExecs) == 0 && len(dedupJoin.UpdateColExprList) > 0 {
++		dedupJoin.ctr.exprExecs, err = hashbuild.NewExpressionExecutors(proc, dedupJoin.UpdateColExprList, dedupJoin.allocationAccount)
+ 		if err != nil {
+-			for _, exec := range evalExecs {
+-				exec.Free()
+-			}
++			dedupJoin.ctr.cleanEvalVectors()
+ 			return err
+ 		}
+ 	}
+-	if newEvalVectors {
+-		dedupJoin.ctr.vecs = make([]*vector.Vector, len(evalExecs))
+-		dedupJoin.ctr.evecs = evalExecs
++	if len(dedupJoin.ctr.rowChecks) == 0 && len(dedupJoin.UpdateRowChecks) > 0 {
++		dedupJoin.ctr.rowChecks, err = hashbuild.NewExpressionExecutors(proc, dedupJoin.UpdateRowChecks, dedupJoin.allocationAccount)
++		if err != nil {
++			dedupJoin.ctr.cleanEvalVectors()
++			dedupJoin.ctr.cleanExprExecutor()
++			return err
++		}
++	}
++	if dedupJoin.CheckInsertFK && len(dedupJoin.Parents) == 0 {
++		return moerr.NewInternalError(proc.Ctx, "missing INSERT foreign-key checks")
+ 	}
+-	if newUpdateExecs {
+-		dedupJoin.ctr.exprExecs = updateExecs
++	if len(dedupJoin.Parents) > 0 && len(dedupJoin.ctr.parentChecks) == 0 {
++		mp, err := dedupJoin.stateMP(proc)
++		if err != nil {
++			return err
++		}
++		dedupJoin.ctr.parentChecks = fklookup.Bind(dedupJoin.Parents, mp, dedupJoin.allocationAccount)
+ 	}
++
+ 	return err
+ }
+ func (dedupJoin *DedupJoin) Call(proc *process.Process) (vm.CallResult, error) {
+@@ -380,7 +381,7 @@ func (dedupJoin *DedupJoin) Call(proc *process.Process) (vm.CallResult, error) {
+ 				}
+ 			}
+ 			if dedupJoin.ctr.lastPos >= len(dedupJoin.ctr.buf) {
+-				if dedupJoin.EmitActionRows && !ctr.finalizeDone {
++				if dedupJoin.replaysUnmatchedGroups() && !ctr.finalizeDone {
+ 					ctr.cleanBuf(proc)
+ 					ctr.lastPos = 0
+ 					continue
+@@ -619,6 +620,32 @@ func (ctr *container) appendBuildSelectionRow(
+ 	return nil
+ }
+ 
++func (dedupJoin *DedupJoin) replaysUnmatchedGroups() bool {
++	return dedupJoin.EmitActionRows || dedupJoin.CheckInsertFK
++}
++
++// Only INSERT proposals can establish a new PK group. Once a row is admitted
++// the remaining offers are duplicate updates against its accepted image.
++func (ctr *container) admitInsert(ap *DedupJoin, proc *process.Process, sel int32) (bool, error) {
++	if !ap.CheckInsertFK {
++		return true, nil
++	}
++	bat, row := ctr.batches[sel/colexec.DefaultBatchSize], int(sel%colexec.DefaultBatchSize)
++	ok, err := fklookup.Admit(ctr.parentChecks, proc, bat, row)
++	if err == nil && !ok {
++		warnMissingParent(proc)
++	}
++	return ok, err
++}
++
++func warnMissingParent(proc *process.Process) {
++	var warning process.WarningAccumulator
++	warning.SetWarningRetentionForProcess(proc)
++	warning.Add(moerr.ER_NO_REFERENCED_ROW_2, moerr.MessageOf(moerr.ErrFKNoReferencedRow2))
++	warning.Flush(proc)
++	warning.Reset()
++}
++
+ // finalizeODKUActionRows emits at most one bounded batch. finalizeGroup and
+ // finalizeActionIdx are the durable cursor; result rows themselves are released
+ // on the next Call and are never retained for the whole build bucket.
+@@ -639,13 +666,20 @@ func (ctr *container) finalizeODKUActionRows(
+ 	zeroSels := ctr.mp.GetSels(0)
+ 	for ctr.finalizeZeroIdx < len(zeroSels) {
+ 		sel := zeroSels[ctr.finalizeZeroIdx]
++		ctr.finalizeZeroIdx++
++		ok, err := ctr.admitInsert(ap, proc, sel)
++		if err != nil {
++			return err
++		}
++		if !ok {
++			continue
++		}
+ 		if err := ctr.appendBuildSelectionRow(
+ 			ap, ctr.rbat, sel, proc); err != nil {
+ 			return err
+ 		}
+ 		idx1, idx2 := sel/colexec.DefaultBatchSize, sel%colexec.
+```
+
+**File**: `pkg/sql/colexec/dedupjoin/odku_semantics_test.go` (modified, +13/-9)
+```diff
+@@ -25,13 +25,15 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
+ 	"github.com/matrixorigin/matrixone/pkg/testutil"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
+ 	"github.com/stretchr/testify/require"
+ )
+ 
+ func TestODKUAffectedRowsRules(t *testing.T) {
+-	require.EqualValues(t, 2, odkuAffectedRows(true, false))
+-	require.EqualValues(t, 0, odkuAffectedRows(false, false))
+-	require.EqualValues(t, 1, odkuAffectedRows(false, true))
++	require.EqualValues(t, 2, updateChanged.affectedRows(false))
++	require.EqualValues(t, 0, updateUnchanged.affectedRows(false))
++	require.EqualValues(t, 1, updateUnchanged.affectedRows(true))
++	require.EqualValues(t, 0, updateRejected.affectedRows(true))
+ }
+ 
+ func TestODKUResultTrackingRecordsGeneratedAndPerActionValidity(t *testing.T) {
+@@ -62,9 +64,11 @@ func TestODKUResultTrackingRecordsGeneratedAndPerActionValidity(t *testing.T) {
+ 		ODKUTargetAutoIncrementCol:    0,
+ 	}
+ 	ctr := &container{}
++	ctr.recordODKUAction(ap, input, 0, target, 0, updateRejected, proc)
++	require.Equal(t, process.ODKUResultSummary{}, ctr.odkuSummary)
+ 	ctr.recordODKUGenerated(ap, input, 0, proc)
+-	ctr.recordODKUAction(ap, input, 0, target, 0, true, proc)
+-	ctr.recordODKUAction(ap, input, 0, target, 0, false, proc)
++	ctr.recordODKUAction(ap, input, 0, target, 0, updateChanged, proc)
++	ctr.recordODKUAction(ap, input, 0, target, 0, updateUnchanged, proc)
+ 	ctr.flushODKUResult(proc)
+ 
+ 	summary := proc.GetODKUResultSummary()
+@@ -408,7 +412,7 @@ func TestODKUNoOpActionRestoresImplicitColumnsImmediately(t *testing.T) {
+ 			defer ctr.cleanStableUpdateVecs(proc)
+ 			changed, err := ctr.applyUpdateExpressions(proc, []int32{0, 1}, []int32{0})
+ 			require.NoError(t, err)
+-			require.Equal(t, tc.changed, changed)
++			require.Equal(t, tc.changed, changed == updateChanged)
+ 			if !tc.changed {
+ 				require.Same(t, storedValue, ctr.joinBat1.Vecs[0])
+ 				require.Same(t, storedTimestamp, ctr.joinBat1.Vecs[1], "no-op must restore implicit values immediately")
+@@ -589,7 +593,7 @@ func TestODKUSequentialValuesSurviveProbeAdvance(t *testing.T) {
+ 
+ 	changed, err := ctr.applyUpdateExpressions(proc, []int32{0}, []int32{0})
+ 	require.NoError(t, err)
+-	require.True(t, changed)
++	require.Equal(t, updateChanged, changed)
+ 	require.Equal(t, int32(11), vector.GetFixedAtNoTypeCheck[int32](ctr.joinBat1.Vecs[0], 0))
+ 	require.NotSame(t, rightValue, ctr.joinBat1.Vecs[0],
+ 		"the current row must not alias the next incoming VALUES vector")
+@@ -600,15 +604,15 @@ func TestODKUSequentialValuesSurviveProbeAdvance(t *testing.T) {
+ 		"advancing the probe row must not mutate the prior logical result")
+ 	changed, err = ctr.applyUpdateExpressions(proc, []int32{0}, []int32{0})
+ 	require.NoError(t, err)
+-	require.True(t, changed)
++	require.Equal(t, updateChanged, changed)
+ 	require.Equal(t, int32(12), vector.GetFixedAtNoTypeCheck[int32](ctr.joinBat1.Vecs[0], 0))
+ 
+ 	for value := int32(13); value < 100; value++ {
+ 		rightValue.CleanOnlyData()
+ 		require.NoError(t, vector.AppendFixed(rightValue, value, false, proc.Mp()))
+ 		changed, err = ctr.applyUpdateExpressions(proc, []int32{0}, []int32{0})
+ 		require.NoError(t, err)
+-		require.True(t, changed)
++		require.Equal(t, updateChanged, changed)
+ 	}
+ 	require.LessOrEqual(t, len(ctr.stableUpdateVecs[0]), 2,
+ 		"replaying an arbitrarily long duplicate group must use bounded scratch vectors")
+```
+
+**File**: `pkg/sql/colexec/dedupjoin/types.go` (modified, +15/-1)
+```diff
+@@ -28,6 +28,7 @@ import (
+ 	"github.com/matrixorigin/matrixone/pkg/container/vector"
+ 	"github.com/matrixorigin/matrixone/pkg/pb/plan"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/fklookup"
+ 	"github.com/matrixorigin/matrixone/pkg/sql/colexec/spillutil"
+ 	"github.com/matrixorigin/matrixone/pkg/vm"
+ 	"github.com/matrixorigin/matrixone/pkg/vm/message"
+@@ -267,6 +268,8 @@ type container struct {
+ 	batchRowCount int64
+ 
+ 	exprExecs         []colexec.ExpressionExecutor
++	rowChecks         []colexec.ExpressionExecutor
++	parentChecks      []fklookup.Membership
+ 	updateExpressions func(*process.Process, *batch.Batch, *batch.Batch) ([]*vector.Vector, error)
+ 	updateSuspended   bool
+ 
+@@ -356,6 +359,9 @@ type DedupJoin struct {
+ 	DedupDeleteKeepColIdxList []int32
+ 	UpdateColIdxList          []int32
+ 	UpdateColExprList         []*plan.Expr
++	UpdateRowChecks           []*plan.Expr
++	Parents                   []fklookup.Constraint
++	CheckInsertFK             bool
+ 	// UpdateExpressions evaluates one ordered action against its current row
+ 	// image. A nil result requests ExecYield without publishing that action.
+ 	// Results remain borrowed until the next invocation or operator cleanup.
+@@ -439,7 +445,7 @@ func (dedupJoin *DedupJoin) ClearAllocationAccount(
+ 		return mpool.ErrAllocationAccountMismatch
+ 	}
+ 	if dedupJoin.ctr.mp != nil || dedupJoin.ctr.spillEngine != nil ||
+-		len(dedupJoin.ctr.evecs) != 0 || len(dedupJoin.ctr.exprExecs) != 0 ||
++		len(dedupJoin.ctr.evecs) != 0 || len(dedupJoin.ctr.exprExecs) != 0 || len(dedupJoin.ctr.rowChecks) != 0 || len(dedupJoin.ctr.parentChecks) != 0 ||
+ 		dedupJoin.ctr.matched != nil || dedupJoin.ctr.captured != nil ||
+ 		len(dedupJoin.ctr.capturedVecs) != 0 || dedupJoin.ctr.rbat != nil ||
+ 		len(dedupJoin.ctr.buf) != 0 {
+@@ -563,6 +569,14 @@ func (ctr *container) cleanExprExecutor() {
+ 		}
+ 	}
+ 	ctr.exprExecs = nil
++	for _, check := range ctr.rowChecks {
++		check.Free()
++	}
++	ctr.rowChecks = nil
++	for i := range ctr.parentChecks {
++		ctr.parentChecks[i].Free()
++	}
++	ctr.parentChecks = nil
+ }
+ 
+ func (ctr *container) cleanStableUpdateVecs(proc *process.Process) {
+```
+
+**File**: `pkg/sql/colexec/fklookup/membership.go` (added, +244/-0)
+```diff
+@@ -0,0 +1,244 @@
++// Copyright 2021 Matrix Origin
++//
++// Licensed under the Apache License, Version 2.0 (the "License");
++// you may not use this file except in compliance with the License.
++// You may obtain a copy of the License at
++//
++//      http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package fklookup
++
++import (
++	"bytes"
++	"context"
++
++	"github.com/matrixorigin/matrixone/pkg/common/hashmap"
++	"github.com/matrixorigin/matrixone/pkg/common/mpool"
++	"github.com/matrixorigin/matrixone/pkg/container/batch"
++	"github.com/matrixorigin/matrixone/pkg/container/types"
++	"github.com/matrixorigin/matrixone/pkg/container/vector"
++	"github.com/matrixorigin/matrixone/pkg/pb/plan"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec"
++	"github.com/matrixorigin/matrixone/pkg/sql/colexec/hashbuild"
++	"github.com/matrixorigin/matrixone/pkg/vm/message"
++	"github.com/matrixorigin/matrixone/pkg/vm/process"
++)
++
++// Constraint is immutable across executions. Visit opens a projected
++// reader in the current transaction and releases it before returning.
++type Constraint struct {
++	Index                 int
++	Cols                  []int32
++	OfferedCols           []int32
++	ParentKeys, ChildKeys []*plan.Expr
++	PointLookup           bool
++	// A nil key visits all projected parent rows. A point visit returns at
++	// most one nonempty batch after verifying the predicate on visible rows.
++	Visit func(*process.Process, *mpool.MPool, *mpool.AllocationAccount, *vector.Vector, func(*batch.Batch) error) error
++}
++
++type Membership struct {
++	*Constraint
++	account    *mpool.AllocationAccount
++	allocation *mpool.MPool
++	index      *message.JoinMap
++	iter       hashmap.Iterator
++	child      []colexec.ExpressionExecutor
++	vecs       []*vector.Vector
++	keyRow     *batch.Batch
++	pointKeys  *vector.Vector
++	pointHits  uint64
++}
++
++// Bind creates per-statement state. Readers and indexes are opened on first demand.
++func Bind(constraints []Constraint, allocation *mpool.MPool, account *mpool.AllocationAccount) []Membership {
++	if len(constraints) == 0 {
++		return nil
++	}
++	checks := make([]Membership, len(constraints))
++	for i := range constraints {
++		checks[i] = Membership{Constraint: &constraints[i], allocation: allocation, account: account}
++	}
++	return checks
++}
++
++// Admit tests the offered tuple before a new row claims its unique keys.
++func Admit(checks []Membership, proc *process.Process, bat *batch.Batch, row int) (bool, error) {
++	for i := range checks {
++		if ok, err := checks[i].Lookup(proc, bat, row, checks[i].OfferedCols); err != nil || !ok {
++			return ok, err
++		}
++	}
++	return true, nil
++}
++
++func (p *Membership) Free() {
++	for _, e := range p.child {
++		e.Free()
++	}
++	if p.iter != nil {
++		hashmap.IteratorClearOwner(p.iter)
++	}
++	if p.index != nil {
++		p.index.Free()
++	}
++	if p.pointKeys != nil {
++		p.pointKeys.Free(p.allocation)
++	}
++	p.child, p.index, p.iter, p.vecs, p.keyRow, p.pointKeys = nil, nil, nil, nil, nil, nil
++	p.pointHits = 0
++}
++
++func (p *Membership) Lookup(proc *process.Process, bat *batch.Batch, row int, cols []int32) (bool, error) {
++	if err := context.Cause(proc.Ctx); err != nil {
++		return false, err
++	}
++	for _, pos := range cols {
++		if bat.Vecs[pos].IsNull(uint64(row)) {
++			return true, nil // MATCH SIMPLE
++		}
++	}
++	if p.index == nil && p.PointLookup {
++		key := bat.Vecs[cols[0]]
++		if p.pointKeys == nil {
++			p.pointKeys = vector.NewVec(*key.GetType(), p.allocation)
++		}
++		n := p.pointKeys.Length()
++		raw := key.GetRawBytesAt(row)
++		for i := 0; i < n; i++ {
++			if bytes.Equal(raw, p.pointKeys.GetRawBytesAt(i)) {
++				return p.pointHits&(uint64(1)<<i) != 0, nil
++			}
++		}
++		// One bit per distinct positive or negative lookup. Beyond this bounded
++		// number of storage reads a bulk statement builds the parent set once.
++		if n < 64 {
++			view, err := key.WindowByLogicalRows(row, row+1)
++			if err != nil {
++				return false, err
++			}
++			if key.GetType().IsVarlen() {
++				// Borrowed string windows retain the source batch's entire area.
++				// Serialize only this key into the storage predicate.
++				view, err = view.CloneWindow(0, 1, p.allocation)
++				if err != nil {
++					return false, err
++				}
++				defer view.Free(p.allocation)
++			}
++			found := false
++			err = p.Visit(proc, p.allocation, p.account, view, func(*batch.Batch) error {
++				found = true
++				return nil
++			})
++			if err != nil {
++				return false, err
++			}
++			if err = p.pointKeys.UnionOne(key, int64(row), p.allocation); err != nil {
++				return false, err
++			}
++			if found {
++				p.pointHits |= uint64(1) << n
++			}
++			return found, nil
++		}
++		p.pointKeys.Free(p.allocation)
++		p.pointKeys, p.pointH
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #33451** (2026-11-29): [4.2-dev] Wait for CDC task storage in the role-policy test (@XuPeng-SH)
-- **PR #33448** (2026-11-29): ci: pin Coverage to the fixture admission fix (@XuPeng-SH)
-- **PR #33445** (2026-11-29): perf(storage): storage search results are bitmaps; faster mask gather (#33444) (@fengttt)
-- **PR #33443** (2026-11-29): test(fileservice): batch CS S3 fixture cleanup (@Ariznawlll)
-- **PR #33442** (2026-11-29): test(fileservice): reduce tree fixture I/O (@XuPeng-SH)
-- **PR #33441** (2026-11-29): fix(colexec): preserve the COALESCE selection row domain (@XuPeng-SH)
+- **PR #33551** (2026-12-01): [4.2-dev] Avoid SQL literal expansion for exact IVF PRE (@XuPeng-SH)
+- **PR #33550** (2026-12-01): [4.2-dev] fix(plan): evaluate volatile index prefilters once per row (@XuPeng-SH)
+- **PR #33542** (2026-11-30): ci: roll out merge-base S3 fixture checks for UT Coverage (@XuPeng-SH)
+- **PR #33541** (2026-11-30): refactor(tae): replace containers.Batch with batch.BatchWithDeletes (#33337) (@fengttt)
+- **PR #33540** (2026-11-30): refactor(storage): remove containers.Vectors, fastrand and mock (#33539) (@fengttt)
+- **PR #33532** (2026-11-30): [4.2-dev] perf(sql): use covering index order for bounded scans (@XuPeng-SH)
 
 ---
 
@@ -3150,32 +4242,62 @@ before and
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. handle decimal256 in switches that left it out (#10181 Step 9), consolidate all 
+## X. test: stabilize shutdown and embedded UT fixtures
 
 **RULE**:
-When implementing operations in `.agents/skills/mo-dev/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `optools/ut_embedded_schedule_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in matrixorigin/matrixone. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `1bdce5ff`: handle decimal256 in switches that left it out (#10181 Step 9), consolidate all general type switch.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b70fa4b8`: test: stabilize shutdown and embedded UT fixtures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.agents/skills/mo-dev/SKILL.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `optools/ut_embedded_schedule_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-| Writing or changing code that behaves differently per data type: a `switch`/`if` on `types.T`, a per-type helper, a loop over vector rows that depends on type or constness | [references/type-dispatch.md](references/type-dispatch.md) |
-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read [references/type-dispatch.md](references/type-dispatch.md) and `pkg/container/types/testdata/README.md`. A switch that must handle all or almost all types belongs only in `types`/`vector` (traits table, type-ops table); elsewhere use the function they supply, and when one misses a type, remove the switch instead of adding the case. Outside those packages switch on type ids only to pick among a few related ids (an overload). Resolve type and constant decisions once, before any vector loop. Handle every member of the family (or of one subfamily) in an overload switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+  read -r _ <&9
+	// The runner can spend 15 seconds waiting for the prebuild owner after
+	// TERM. Leave room for fixture startup, escalation and the other owner
+	// in the join case before the harness itself cancels.
+	const timeout = 30 * time.Second
+			out, err := scheduleHarnessWithMockTimeout(t, timeout, script, embeddedGoMock, transform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
+# Signal the parent after join_ut_owner has installed its TERM trap.
+wait() {
+ if (( $# == 1 && UT_TERMINATING == 0 )) && [[ "$1" == "$CLUSTER_PREBUILD_JOB_PID" ]]; then
+  kill -TERM "$$"
+ fi
+ builtin wait "$@"
+}
+		out, err := scheduleHarnessWithMockTimeout(t, timeout, joinCancelScript, embeddedGoMock, joinCancelTransform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-| **G-TYPESWITCH** | Adding a `types.T` constant, writing or editing a `switch` over `types.T`, or a `TestTypeSwitchFamilies` failure | Read `pkg/container/types/testdata/README.md`. Handle every member of the family (or of one subfamily) in the switch, or tag it `// typeswitch:partial <reason>`; never add a switch to `typeswitch_baseline.txt`. Regenerate the baseline only to remove fixed/tagged entries, and check its diff only removes lines. |
+  if [[ "$MODE" == build-cancel && -n "${RUNNER_PID:-}" ]]; then
+   while :; do
+    if [[ -e "$CASE_DIR/join-waiting" ]]; then
+     if mkdir "$CASE_DIR/term-sent" 2>/dev/null; then kill -TERM "$RUNNER_PID"; fi
+    fi
+    read -r -t 1 _ <&9 || true
+   done
+  else
+   read -r _ <&9
+  fi
+			out, err := scheduleHarnessWithMockTransform(t, script, embeddedGoMock, transform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
+export RUNNER_PID=$$
+			const anchor = `    join_ut_owner CLUSTER_PREBUILD_JOB_PID CLUSTER_PREBUILD_DRAIN_FAILED || prebuild_status=$?
+`
+			if strings.Count(text, anchor) != 1 {
+				t.Fatalf("missing unique embedded prebuild join wait")
+			}
+			text = strings.Replace(text, anchor, "    : > \"$CASE_DIR/join-waiting\"\n"+anchor, 1)
+		out, err := scheduleHarnessWithMockTransform(t, joinCancelScript, embeddedGoMock, joinCancelTransform, "MODE=build-cancel", "UT_PREBUILD_EMBEDDED=1", "UT_HARD_TIMEOUT=")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `1bdce5ff` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b70fa4b8` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

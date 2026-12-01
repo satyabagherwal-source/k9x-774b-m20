@@ -14918,3 +14918,4 @@ Every entry in this ledger must capture:
 | `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `50077742` | Multi-dimensional audit evidence | 2026-12-01T04:30:21.850Z |
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `95aa9d60` | Multi-dimensional audit evidence | 2026-12-01T04:30:29.675Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `3d17a2b7` | Multi-dimensional audit evidence | 2026-12-01T04:39:52.759Z |
+| `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `ba6081a1` | Multi-dimensional audit evidence | 2026-12-01T04:49:15.660Z |

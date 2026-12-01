@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-Y6MK",
-    "timestamp": "2026-11-29T16:55:13.676Z",
-    "repository": "codewhale-hq/Codewhale",
-    "learningId": "learn-github-codewhale-hq-codewhale",
-    "contentHash": "341d6b08df706e4a2900fc38850afab3b3bc2d8defee54dcb2e04697a9ef03cf",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-YCXR",
     "timestamp": "2026-11-29T16:55:21.855Z",
     "repository": "zeromicro/go-zero",
@@ -7490,6 +7475,21 @@
     "repository": "neuron-core/neuron-ai",
     "learningId": "learn-github-neuron-core-neuron-ai",
     "contentHash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-WADJ",
+    "timestamp": "2026-12-01T04:49:15.655Z",
+    "repository": "matrixorigin/matrixone",
+    "learningId": "learn-github-matrixorigin-matrixone",
+    "contentHash": "795e06bc749af481c69da408aee8e179a72653bb5121371cea6f10e100f15c86",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

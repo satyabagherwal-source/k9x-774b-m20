@@ -14885,3 +14885,4 @@
 | `CYCLE-20261201-7ZIS` | `2026-12-01T04:30:21.844Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11508` | Yes (`5bf3f2e7...`) |
 | `CYCLE-20261201-85K6` | `2026-12-01T04:30:29.670Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11509` | Yes (`66d8be5e...`) |
 | `CYCLE-20261201-K81E` | `2026-12-01T04:39:52.754Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11510` | Yes (`eb983e60...`) |
+| `CYCLE-20261201-WADJ` | `2026-12-01T04:49:15.655Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11511` | Yes (`795e06bc...`) |

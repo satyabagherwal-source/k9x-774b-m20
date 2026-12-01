@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T04:40:00.247Z",
+  "last_updated": "2026-12-01T04:49:22.802Z",
   "total_verified_learnings": 9171,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28306,
+  "total_items": 28309,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -224809,8 +224809,8 @@
       "slug": "matrixorigin-matrixone",
       "platform": "github",
       "source_url": "https://github.com/matrixorigin/matrixone",
-      "source_version": "98b20975",
-      "content_hash": "8bd1c6707e4557cdb996d28df2cbe82d4131ecc077b1a9c891998e46b5f0a822",
+      "source_version": "ba6081a1",
+      "content_hash": "795e06bc749af481c69da408aee8e179a72653bb5121371cea6f10e100f15c86",
       "dossier_path": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/matrixorigin-matrixone-learnings.md",
       "promoted_rules": [
@@ -224878,6 +224878,11 @@
           "number": 11346,
           "title": "return row-local NULL for fractional powers of negative bases",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11511,
+          "title": "stabilize shutdown and embedded UT fixtures",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224885,7 +224890,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T08:26:52.378Z",
+      "verified_at": "2026-12-01T04:49:15.375Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224939,10 +224944,10 @@
       "relative_path": "08_VERIFICATION/matrixorigin-matrixone-verification-protocol-empirical-defect-shield-for-matrixo.md",
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin/matrixone",
       "repository": "matrixorigin/matrixone",
-      "source_version": "98b20975",
-      "content_hash": "67016439dae4b7ca6ab6dfb2423ee6c7b5e43ba961329c01ac00ed5c9a4c1462",
+      "source_version": "ba6081a1",
+      "content_hash": "fc8b0b50b380c054c6649fd2c42d5b9f16c5cc8a93ec5450b5bcdb2c469c1d69",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:26:53.665Z"
+      "persisted_at": "2026-12-01T04:49:16.383Z"
     },
     "learn-huggingface-openai-gpt-oss-20b": {
       "learning_id": "learn-huggingface-openai-gpt-oss-20b",
@@ -231241,9 +231246,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2b9ceee299d05feb69f255eddd19a27bea2599622d62932cb617d9205f91235",
+      "content_hash": "2c4b6f3483326b281833d91afc3fc639dc9a7092df155d25650ba4d5e71e798d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T04:21:23.151Z"
+      "persisted_at": "2026-12-01T04:49:22.590Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231253,9 +231258,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "e0b655c0effc9c68eb61398378f40a62a184d5d1c605e0e52ec69ca5a80cd991",
+      "content_hash": "7d6ac69a47aab02379a8a68b921e9e5e68d6879bfdee85995a026b980b410da8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:21:23.452Z"
+      "persisted_at": "2026-12-01T04:49:22.802Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -241356,9 +241361,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "d16c21f5b019a01307c3ce582b76d0ac0bdd2c83109df3665da958b087387e0e",
+      "content_hash": "6cc2bb42840c05cc9da9045c87cb830483b87ee3071095ea9e20c8c81f76318e",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:43:10.165Z"
+      "persisted_at": "2026-12-01T04:49:21.629Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -254658,10 +254663,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-matrixorigin-matrixone-quality-verification-intelligence-matrixorigin-matrixone-.md",
       "title": "Quality & Verification Intelligence: matrixorigin/matrixone Core Invariants",
       "repository": "matrixorigin/matrixone",
-      "source_version": "65405331",
-      "content_hash": "17c308ff0d0fb69111fec0e72e7cdb8e656c2ccb98b266ddb12ae47026996178",
+      "source_version": "ba6081a1",
+      "content_hash": "b7eddda9426ca4acf6f61c46e774f13b92a9fc7b39001727cc97eaf574102d0e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:46:03.438Z"
+      "persisted_at": "2026-12-01T04:49:16.162Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone",
@@ -254707,9 +254712,9 @@
       "title": "Quality & Verification Intelligence: matrixorigin-matrixone-learnings Core Invariants",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b15dfeebf60d0fab8714650d89c036fd32fc7a8d6d3d817b16027a7781cc197",
+      "content_hash": "c9734a8278f61a6b1f23862e335be71d678015d14743d7bbc41fe062892b1d6d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T15:51:28.049Z"
+      "persisted_at": "2026-12-01T04:49:19.906Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-matrixorigin-matrixone-learnings",
@@ -254731,9 +254736,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for matrixorigin-matrixone-learnings",
       "repository": "matrixorigin-matrixone-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c9f8865e9d332f4d3c1e9f3b6cab7627475aa6b73dc3804c27d7c689526277f",
+      "content_hash": "7f835545b2568a625f3adb030a33db4fb21352500d4dda2b25b8c3467956d6bd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T08:27:41.388Z"
+      "persisted_at": "2026-12-01T04:49:20.138Z"
     },
     "learn-huggingface-mistralai-mistral-large-4-1t-a52b": {
       "learning_id": "learn-huggingface-mistralai-mistral-large-4-1t-a52b",
@@ -353219,13 +353224,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-8AL6-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-WFJT-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "d452b75b467eb5e1973e8b2a600fab69d09a682c304a88c385327d71819b9875",
+      "content_hash": "896504be6c7c09a58478c5b04aa89a49462bfbd9b61d4e455b616923e932adb3",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T04:30:36.186Z"
+      "persisted_at": "2026-12-01T04:49:22.361Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -390302,6 +390307,44 @@
       "content_hash": "4b32a99be6fca92230f72fe02acf593399799ef46810cbc4186a291a3fc6419e",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T04:39:57.100Z"
+    },
+    "rule-11511": {
+      "learning_id": "rule-11511",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11511,
+      "title": "stabilize shutdown and embedded UT fixtures",
+      "source_url": "https://github.com/matrixorigin/matrixone",
+      "source_version": "ba6081a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:49:15.375Z"
+    },
+    "candidate_directive-stabilize-shutdown-and-embedded-ut-fixtures": {
+      "item_id": "candidate_directive-stabilize-shutdown-and-embedded-ut-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WAL9-stabilize-shutdown-and-embedded-ut-fixtures.md",
+      "title": "stabilize shutdown and embedded UT fixtures",
+      "repository": "matrixorigin/matrixone",
+      "source_version": "ba6081a1",
+      "content_hash": "77d7389d59e96b6ddee6cc37b2ee6ace7c7ba8c80afa06ac8ab8a4fb429ab905",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T04:49:15.938Z"
+    },
+    "candidate_directive-test-stabilize-shutdown-and-embedded-ut-fixtures": {
+      "item_id": "candidate_directive-test-stabilize-shutdown-and-embedded-ut-fixtures",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-WDH6-test-stabilize-shutdown-and-embedded-ut-fixtures.md",
+      "title": "test: stabilize shutdown and embedded UT fixtures",
+      "repository": "matrixorigin-matrixone-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e370c91c6299fb42d059ec6db9d638fa1f969f94ee6a486945a92a76ea7722dd",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T04:49:19.679Z"
     }
   },
   "ai-builder-brain": {

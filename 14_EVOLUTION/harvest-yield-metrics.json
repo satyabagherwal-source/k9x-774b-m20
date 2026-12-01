@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:39:52.765Z",
-  "total_cycles_completed": 14111,
-  "total_learnings_persisted": 14111,
-  "total_rules_promoted": 12467,
+  "last_updated": "2026-12-01T04:49:15.665Z",
+  "total_cycles_completed": 14112,
+  "total_learnings_persisted": 14112,
+  "total_rules_promoted": 12468,
   "history": [
-    {
-      "timestamp": "2026-11-30T16:39:37.883Z",
-      "repository": "openai-community/gpt2",
-      "learningId": "learn-huggingface-openai-community-gpt2",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T16:39:39.493Z",
       "repository": "yvgude/lean-ctx",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-01T04:39:52.765Z",
       "repository": "neuron-core/neuron-ai",
       "learningId": "learn-github-neuron-core-neuron-ai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:49:15.665Z",
+      "repository": "matrixorigin/matrixone",
+      "learningId": "learn-github-matrixorigin-matrixone",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
