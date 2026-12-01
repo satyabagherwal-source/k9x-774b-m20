@@ -14989,3 +14989,6 @@ Every entry in this ledger must capture:
 | `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `e8ef5899` | Multi-dimensional audit evidence | 2026-12-01T11:42:50.263Z |
 | `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `01e1ef37` | Multi-dimensional audit evidence | 2026-12-01T11:42:58.202Z |
 | `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-01T11:43:32.352Z |
+| `learn-huggingface-qwen-qwen3-8-27b` | `https://huggingface.co/Qwen/Qwen3.8-27B` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-01T11:54:04.810Z |
+| `learn-github-expo-expo` | `https://github.com/expo/expo` | `e36de6ba` | Multi-dimensional audit evidence | 2026-12-01T11:54:13.232Z |
+| `learn-github-qdrant-qdrant` | `https://github.com/qdrant/qdrant` | `0e7061a7` | Multi-dimensional audit evidence | 2026-12-01T11:54:20.002Z |

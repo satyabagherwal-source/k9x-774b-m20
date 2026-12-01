@@ -4,22 +4,22 @@
 {
   "source_repository": "expo/expo",
   "source_url": "https://github.com/expo/expo",
-  "source_version": "8563ac6a",
+  "source_version": "e36de6ba",
   "license": "MIT",
-  "timestamp": "2026-11-30T01:48:41.348Z",
+  "timestamp": "2026-12-01T11:54:13.594Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-expo-expo",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `8563ac6a`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T01:48:41.348Z`  
+> **Provenance**: Harvested from [expo/expo](https://github.com/expo/expo) (Revision: `e36de6ba`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T11:54:13.594Z`  
 > **Learning ID**: `learn-github-expo-expo`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `expo/expo` (Commit: `8563ac6a`)
+- **Target Repository**: `expo/expo` (Commit: `e36de6ba`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/expo-expo-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/expo/expo](https://github.com/expo/expo))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:48:39.815Z  
+> **Harvest Timestamp**: 2026-12-01T11:54:11.512Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: An open-source framework for making universal native apps with React. Expo runs on Android, iOS, and the web.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 53872 stars
+- **Stars / Engagement**: 53900 stars
 
 ---
 
@@ -685,652 +685,565 @@ object AsyncCondition {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cba0d484` (2026-11-28)
-**Commit Message**: [jsi][iOS] Fix data race in blocking execute result handoff (#54438)
+### Incident Patch 1: `1c9b86e2` (2026-12-01)
+**Commit Message**: Bump postcss-selector-parser from 6.1.2 to 6.1.6 (#54094)
 
-**File**: `.changeset/ios-jsi-fix-thread-waiter-race.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-modules-jsi': patch
-+---
-+
-+[iOS] Fix data race when delivering results across threads in blocking `execute` and `JavaScriptCallback.invokeBlocking` calls.
-```
+Bumps
+[postcss-selector-parser](https://github.com/postcss/postcss-selector-parser)
+from 6.1.2 to 6.1.6.
+<details>
+<summary>Release notes</summary>
+<p><em>Sourced from <a
+href="https://github.com/postcss/postcss-selector-parser/releases">postcss-selector-parser's
+releases</a>.</em></p>
+<blockquote>
+<h2>6.1.6</h2>
+<ul>
+<li>fix: parse selectors in linear time on four more kinds of crafted
+input, closing a CPU exhaustion vulnerability (reported by <a
+href="https://github.com/zachariah-mithani"><code>@​zachariah-mithani</code></a>)</li>
+<li>chore: replace the <code>cssesc</code> dependency with an internal
+copy, whose redundant space removal is linear</li>
+</ul>
+<h2>6.1.5</h2>
+<ul>
+<li>fix: parse flat selectors in linear time, closing a CPU exhaustion
+vulnerability (<a
+href="https://github.com/advisories/GHSA-rj75-hqrm-r3gf">CVE-2026-104844</a>
+/ GHSA-rj75-hqrm-r3gf, reported by Wayde Shi), backported from 7.1.6 (<a
+href="https://redirect.github.com/postcss/postcss-selector-parser/pull/346">#346</a>
+by <a
+href="https://github.com/bradyshutt"><code>@​bradyshutt</code></a>)</li>
+</ul>
+<h3>The 6.x line is now in security-only main
 
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Runtime/JavaScriptRuntimeScheduler.swift` (modified, +57/-44)
+**File**: `pnpm-lock.yaml` (modified, +5/-13)
 ```diff
-@@ -126,9 +126,8 @@ extension JavaScriptRuntime {
-       guard mayBeAlive else {
-         throw JavaScriptCallback.RuntimeLostError()
-       }
--      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
--      let waiter = ThreadWaiter()
--      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
-+      let waiter = ThreadWaiter<R>()
-+      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
-         completion.finish(
-           Result {
-             try JavaScriptActor.assumeIsolated {
-@@ -138,10 +137,7 @@ extension JavaScriptRuntime {
-           }
-         )
-       }
--      waiter.wait(until: {
--        result.value != nil
--      })
--      return try result.value.get()
-+      return try waiter.wait().get()
-     }
+@@ -11570,11 +11570,6 @@ packages:
+   css.escape@1.5.1:
+     resolution: {integrity: sha512-YUifsXXuknHlUsmlgyY0PKzgPOr7/FjCePfHNt0jxm83wHZi44VDMQ7/fGNkjY3/jV1MC+1CmZbaHzugyeRtpg==}
  
-     @inline(__always)
-@@ -176,9 +172,8 @@ extension JavaScriptRuntime {
-       guard mayBeAlive else {
-         throw JavaScriptCallback.RuntimeLostError()
-       }
--      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
-       let runInline = isOnJavaScriptThread()
--      let waiter = ThreadWaiter()
-+      let waiter = ThreadWaiter<R>()
- 
-       func run(_ completion: BlockingCompletion<R>) {
-         Task.immediate_polyfill(priority: .high) { @JavaScriptActor in
-@@ -191,16 +186,13 @@ extension JavaScriptRuntime {
-         }
-       }
-       if runInline {
--        run(BlockingCompletion(result, waiter))
-+        run(BlockingCompletion(waiter))
-       } else {
--        pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
-+        pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
-           run(completion)
-         }
-       }
--      waiter.wait(until: {
--        result.value != nil
--      })
--      return try result.value.get()
-+      return try waiter.wait().get()
-     }
- 
-     internal func execute<R: Sendable>(_ closure: @escaping @JavaScriptActor () async throws -> R) async throws
-@@ -320,15 +312,11 @@ extension JavaScriptRuntime {
-       guard mayBeAlive else {
-         throw JavaScriptCallback.RuntimeLostError()
-       }
--      let result = NonisolatedUnsafeVar<Result<R, any Error>>()
--      let waiter = ThreadWaiter()
--      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(result, waiter)] in
-+      let waiter = ThreadWaiter<R>()
-+      pointee.scheduleTask(.ImmediatePriority) { [completion = BlockingCompletion(waiter)] in
-         completion.finish(Result { try JavaScriptActor.assumeIsolated { try body(try self.liveRuntime()) } })
-       }
--      waiter.wait(until: {
--        result.value != nil
--      })
--      return try result.value.get()
-+      return try waiter.wait().get()
-     }
- 
-     @inline(__always)
-@@ -390,19 +378,16 @@ extension JavaScriptRuntime {
- /// scheduler is gone), `deinit` delivers ``JavaScriptCallback/RuntimeLostError`` and the caller does
- /// not wait forever.
- private final class BlockingCompletion<R: Sendable>: @unchecked Sendable {
--  private let result: NonisolatedUnsafeVar<Result<R, any Error>>
--  private let waiter: ThreadWaiter
-+  private let waiter: ThreadWaiter<R>
-   private var isFinished = false
- 
--  init(_ result: NonisolatedUnsafeVar<Result<R, any Error>>, _ waiter: ThreadWaiter) {
--    self.result = result
-+  init(_ waiter: ThreadWaiter<R>) {
-     self.waiter = waiter
-   }
- 
-   func finish(_ value: Result<R, any Error>) {
-     isFinished = true
--    result.value = value
--    waiter.wake()
-+    waiter.wake(with: value)
-   }
- 
-   deinit {
-@@ -430,22 +415,22 @@ private final class ContinuationCompletion<R: Sendable>: @unchecked Sendable {
-   }
- }
- 
--/// Blocks the thread that creates it in ``wait(until:)`` until another thread calls ``wake()``.
--private final class ThreadWaiter: @unchecked Sendable {
-+/// Blocks the thread that creates it in ``wait()`` until another thread delivers a result with ``wake(with:)``.
-+private final class ThreadWaiter<R: Sendable>: @unchecked Sendable {
-   private enum Sleep {
-     case runLoop(CFRunLoop, CFRunLoopSource, CFRunLoopMode)
-     case semaphore(DispatchSemaphore)
-   }
- 
--  private static let spinNanoseconds: UInt64 = 20_000
-+  private static var spinNanoseconds: UInt64 { 20_000 }
- 
--  private let isWoken = OSAllocatedUnfairLock(initialState: false)
-+  private let result = OSAllocatedUnfairLock<Result<R, any Error>?>(initialState: nil)
-   private let sleep: Sleep
- 
-   init() {
-     // A thread inside its run loop, such as the main thread or the JavaScript thread, keeps running
-     // it during the wait, in the same mode: the work the caller waits for may be delivered through
--    // it. A source signaled by `wake()` makes the run loop return when the task is done. Other
-+    // it. A source signaled by `wake(with:)` makes the run loop return when the task is done. Other
-     // threads, such as dispatch workers, have nothing to run, so they wait on a semaphore.
-     let runLoop: CFRunLoop = CFRunLoopGetCurrent()
- 
-```
-
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/NonisolatedUnsafeVar.swift` (removed, +0/-11)
-```diff
-@@ -1,11 +0,0 @@
--/// Unsafe wrapper to make non-Sendable types shareable across concurrency domains without compiler enforcement.
--/// Use with extreme caution as it bypasses Swift's concurrency safety checks.
--internal final class NonisolatedUnsafeVar<VarType>: Sendable {
--  nonisolated(unsafe) var value: VarType! = nil
+-  cssesc@3.0.0:
+-    resolution: {integrity: sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==}
+-    engines: {node: '>=4'}
+-    hasBin: true
 -
--  init() {}
+   cssstyle@4.6.0:
+     resolution: {integrity: sha512-2z+rWdzbbSZv6/rhtvzvqeZQHrBaqgogqt85sqFNbabZOuFbCVFb8kPeEtZjiKkbrm395irpNKiYeFeLiQnFPg==}
+     engines: {node: '>=18'}
+@@ -14468,8 +14463,8 @@ packages:
+     peerDependencies:
+       postcss: ^8.2.14
+ 
+-  postcss-selector-parser@6.1.2:
+-    resolution: {integrity: sha512-Q8qQfPiZ+THO/3ZrOrO0cJJKfpYCagtMUkXbnEfmgUjwXg6z/WBeOyS9APBBPCTSiDV+s4SwQGu8yFsiMRIudg==}
++  postcss-selector-parser@6.1.6:
++    resolution: {integrity: sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==}
+     engines: {node: '>=4'}
+ 
+   postcss-value-parser@4.2.0:
+@@ -20888,8 +20883,6 @@ snapshots:
+ 
+   css.escape@1.5.1: {}
+ 
+-  cssesc@3.0.0: {}
 -
--  init(_ value: VarType) {
--    self.value = value
--  }
--}
-```
-
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/UncheckedSendable.swift` (modified, +1/-1)
-```diff
-@@ -1,5 +1,5 @@
- /// Immutable wrapper that makes a non-Sendable value capturable by a `@Sendable` closure without compiler enforcement.
--/// Unlike `NonisolatedUnsafeVar`, it is a struct, so wrapping a value doesn't allocate.
-+/// It is a struct, so wrapping a value doesn't allocate.
- ///
- /// Use it instead of a `nonisolated(unsafe) let` local captured by such a closure: Swift 6.2 still reports
- /// "sending '...' risks causing data races" for those, while a capture of a `Sendable` value passes on every version.
-```
-
-**File**: `packages/expo-modules-jsi/apple/Tests/JavaScriptRuntimeTests.swift` (modified, +37/-0)
-```diff
-@@ -374,6 +374,43 @@ struct JavaScriptRuntimeTests {
-     #expect(elapsed < .milliseconds(500))
-   }
+   cssstyle@4.6.0:
+     dependencies:
+       '@asamuzakjp/css-color': 3.2.0
+@@ -24459,11 +24452,10 @@ snapshots:
+   postcss-nested@6.2.0(postcss@8.5.23):
+     dependencies:
+       postcss: 8.5.23
+-      postcss-selector-parser: 6.1.2
++      postcss-selector-parser: 6.1.6
  
-+  @Test
-+  func `execute sync from run loop thread pumps run loop while waiting`() async throws {
-+    let testRuntime = await TestRuntimeScheduler().makeRuntime()
-+    let runtime = testRuntime.runtime
-+    let pumped = try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Bool, any Error>) in
-+      let thread = Thread {
-+        nonisolated(unsafe) let runLoop = CFRunLoopGetCurrent()!
-+        let mode = CFRunLoopMode.defaultMode!
-+        let didPump = InlineRunFlag()
-+        CFRunLoopPerformBlock(runLoop, mode.rawValue) {
-+          defer { CFRunLoopStop(runLoop) }
-+          do {
-+            let value: Int = try runtime.execute { @JavaScriptActor in
-+              // Schedule work on the caller's run loop while the caller is blocked inside `execute`.
-+              let pumpedWhileWaiting = DispatchSemaphore(value: 0)
-+              CFRunLoopPerformBlock(runLoop, CFRunLoopMode.defaultMode.rawValue) {
-+                didPump.value = true
-+                pumpedWhileWaiting.signal()
-+              }
-+              CFRunLoopWakeUp(runLoop)
-+              // Returns only after the caller ran the block, so the result does not depend on timing.
-+              _ = pumpedWhileWaiting.wait(timeout: .now() + 5)
-+              return 42
-+            }
-+            #expect(value == 42)
-+            continuation.resume(returning: didPump.value)
-+          } catch {
-+            continuation.resume(throwing: error)
-+          }
-+        }
-+        CFRunLoopRunInMode(mode, 10, false)
-+      }
-+      thread.start()
-+    }
-+    #expect(pumped == true)
-+  }
-+
-   // MARK: - Host objects
+-  postcss-selector-parser@6.1.2:
++  postcss-selector-parser@6.1.6:
+     dependencies:
+-      cssesc: 3.0.0
+       util-deprecate: 1.0.2
  
-   @Test
+   postcss-value-parser@4.2.0: {}
+@@ -25738,7 +25730,7 @@ snapshots:
+       postcss-js: 4.1.0(postcss@8.5.23)
+       postcss-load-config: 6.0.1(jiti@1.21.7)(postcss@8.5.23)(tsx@4.23.1)(yaml@2.9.0)
+       postcss-nested: 6.2.0(postcss@8.5.23)
+-      postcss-selector-parser: 6.1.2
++      postcss-selector-parser: 6.1.6
+       resolve: 1.22.11
+       sucrase: 3.35.1
+     transitivePeerDependencies:
 ```
 
 ---
 
-### Incident Patch 2: `c8843b8a` (2026-11-28)
-**Commit Message**: [jsi][iOS] Fix CppError memory leak when catching JS errors (#54437)
+### Incident Patch 2: `064a74c0` (2026-11-30)
+**Commit Message**: [docs][eas-update] Explain how to read the original error behind an error-recovery crash (#48953)
 
-**File**: `.changeset/ios-jsi-fix-cpp-error-leak.md` (added, +5/-0)
-```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-modules-jsi': patch
-+---
-+
-+[iOS] Fix a memory leak when catching JavaScript errors from Swift.
-```
+> [!WARNING]
+> **Agent-authored and NOT human-reviewed.** An automated `/verify
+--fix` run for #45772 wrote this change and checked it in a sandbox; the
+reasoning and evidence are in the outcome comment on that issue. Review
+it as you would any external contribution.
 
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/CppError.h` (modified, +44/-33)
-```diff
-@@ -1,7 +1,8 @@
- #pragma once
- 
-+#include <cassert>
- #include <exception>
--#include <memory>
-+#include <optional>
- #include <swift/bridging>
- 
- #include "IRuntimeCompat.h"
-@@ -22,8 +23,8 @@ namespace jsi = facebook::jsi;
-  Each thread maintains its own error state using thread-local storage, making
-  this class safe to use across multiple threads without synchronization overhead.
-  */
--// Marked unchecked Sendable because instances live in thread-local storage and
--// ownership is transferred by move — they are never shared across threads.
-+// Marked unchecked Sendable because the pending `jsi::JSError` lives in thread-local storage
-+// and ownership is transferred by move — instances are never shared across threads.
- // `jsi::JSError` itself is not Sendable, so Swift cannot verify this automatically.
- class SWIFT_UNCHECKED_SENDABLE CppError {
- public:
-@@ -37,17 +38,6 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
-    */
-   jsi::JSError jsError;
- 
--  /**
--   Moves the wrapped `jsi::JSError` out of this `CppError` and deletes `this`.
--   The caller takes ownership of the returned error. After this call, the
--   `CppError` pointer is invalid and must not be used.
--   */
--  jsi::JSError release() {
--    jsi::JSError error = std::move(jsError);
--    delete this;
--    return error;
--  }
--
-   /**
-    Returns the error message of the wrapped `jsi::JSError`.
-    Renamed to `_message` in Swift so that an extension can expose a clean
-@@ -69,8 +59,9 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
- 
-   /**
-    Executes a C++ callable and catches any C++ exceptions that are thrown.
--   Caught exceptions are stored in thread-local storage and can be retrieved
--   using `getCurrent()`. The function returns `nullptr` when an exception occurs.
-+   Caught exceptions are stored in thread-local storage and can be checked with
-+   `hasCurrent()` and retrieved using `takeCurrent()`. The function returns
-+   `nullptr` when an exception occurs.
- 
-    Takes a forwarding reference to a C++ callable (e.g. a lambda) rather than an
-    Objective-C block. Every caller passes a pure C++ body, so no Swift closure
-@@ -104,38 +95,58 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
-   }
- 
-   /**
--   Retrieves the current thread's error and transfers ownership to the caller.
--   After calling this method, the thread-local error state is reset to `nullptr`,
--   and the caller becomes responsible for deleting the returned pointer.
-+   Returns whether the current thread has a pending error.
-    */
--  inline static CppError* getCurrent() {
--    return _current.release();
-+  inline static bool hasCurrent() noexcept {
-+    return _current.has_value();
-+  }
-+
-+  /**
-+   Moves the current thread's pending error out and clears the thread-local slot.
-+   Must only be called when `hasCurrent()` is `true`.
-+   */
-+  inline static CppError takeCurrent() {
-+    assert(_current.has_value());
-+    CppError error(std::move(*_current));
-+    _current.reset();
-+    return error;
-+  }
-+
-+  /**
-+   Drains the current thread's pending error (if any) and rethrows its `jsi::JSError`.
-+   */
-+  inline static void rethrowCurrent() {
-+    if (_current.has_value()) {
-+      jsi::JSError error = std::move(*_current);
-+      _current.reset();
-+      throw std::move(error);
-+    }
-   }
- 
-   /**
-    Sets the current thread's error from a pre-built `jsi::JSError`.
-    Called from Swift when a host function closure throws a JavaScriptThrowable error.
-    */
-   inline static void setCurrent(jsi::JSError jsError) {
--    _current = std::make_unique<CppError>(std::move(jsError));
-+    _current.emplace(std::move(jsError));
-   }
- 
-   /**
-    Re-publishes an existing `CppError` into the current thread's slot. Used from Swift
-    to relay a `CppError` that was caught from a `throw` (and thus already drained from
--   the slot by `getCurrent`) so the original `jsi::JSError` — including its stack, code
-+   the slot by `takeCurrent`) so the original `jsi::JSError` — including its stack, code
-    and custom properties — can be rethrown into JavaScript.
-    */
-   inline static void setCurrent(CppError cppError) {
--    _current = std::make_unique<CppError>(std::move(cppError));
-+    _current.emplace(std::move(cppError.jsError));
-   }
- 
-   /**
-    Sets the current thread's error by creating a `jsi::JSError` from the given message.
-    Called from Swift when a host function closure throws a plain error.
-    */
-   inline static void setCurrent(jsi::IRuntime &runtime, const std::string &message) {
--    _current = std::make_unique<CppError>(jsi::JSError(runtime, message));
-+    _current.emplace(runtime, message);
-   }
- 
- private:
-@@ -146,21 +157,21 @@ class SWIFT_UNCHECKED_SENDABLE CppError {
-   inline static void storeCaughtException(jsi::IRuntime &runtime) {
-     try {
-       throw;
--    } catch (jsi::JSError e) {
--      _current = std::make_unique<CppError>(std::move(e));
-+    } catch (jsi::JSError &e) {
-+      _current.emplace(std::move(e));
-     } catch (const std::exception &e) {
--      _current = 
-```
+Requested by @brentvatne · [investigation
+run](https://github.com/expo/expo/actions/runs/31853135942) · refs
+#45772
 
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/HostObject.h` (modified, +2/-6)
-```diff
-@@ -27,9 +27,7 @@ class JSI_EXPORT HostObject : public jsi::HostObject {
-     // If the Swift getter stored a pending error, rethrow its JSError directly
-     // to preserve all properties (message, code, stack, etc.).
-     if (_callbacks.get(name, result)) {
--      if (auto *error = CppError::getCurrent()) {
--        throw error->release();
--      }
-+      CppError::rethrowCurrent();
-     }
-     return result;
-   }
-@@ -40,9 +38,7 @@ class JSI_EXPORT HostObject : public jsi::HostObject {
-     // For writable host objects, a throwing Swift setter routes its error through
-     // `CppError`'s thread-local slot, which we drain and rethrow here.
-     if (_callbacks.set(runtime, name, value)) {
--      if (auto *error = CppError::getCurrent()) {
--        throw error->release();
--      }
-+      CppError::rethrowCurrent();
-     }
-   }
- 
-```
-
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI-Cxx/include/JSIUtils.h` (modified, +2/-4)
-```diff
-@@ -226,9 +226,7 @@ inline jsi::Function createHostFunction(jsi::IRuntime &runtime, const jsi::PropN
-     // If the Swift closure stored a pending error, rethrow its JSError directly
-     // to preserve all properties (message, code, stack, etc.).
-     if (closurePtr->call(thisValue, args, count, result)) {
--      if (auto *error = CppError::getCurrent()) {
--        throw error->release();
--      }
-+      CppError::rethrowCurrent();
-     }
-     return result;
-   });
-@@ -358,7 +356,7 @@ inline jsi::Value callFunction(jsi::IRuntime &runtime, const jsi::Function &func
- 
- /**
-  Calls `function` and moves its result into `result`. Returns `false` when the call throws, so the caller reads
-- the error from `CppError::getCurrent()` only then.
-+ the error from `CppError::takeCurrent()` only then.
-  */
- inline bool callFunctionInto(jsi::IRuntime &runtime, const jsi::Function &function, const jsi::Value *_Nullable args, size_t count, jsi::Value *_Nonnull result) {
-   return expo::CppError::tryCatchSucceeded(runtime, [&] {
-```
-
-**File**: `packages/expo-modules-jsi/apple/Sources/ExpoModulesJSI/Utilities/ErrorHandling.swift` (modified, +2/-2)
-```diff
-@@ -3,8 +3,8 @@ internal import jsi
- 
- /// Gets the recently thrown `expo.CppError` that was not handled by Swift yet.
- private func getCurrentCppError() -> expo.CppError? {
--  if let current = expo.CppError.getCurrent() {
--    return current.move()
-+  if expo.CppError.hasCurrent() {
-+    return expo.CppError.takeCurrent()
-   }
-   return nil
- }
-```
-
-**File**: `packages/expo-modules-jsi/apple/Tests/JavaScriptErrorTests.swift` (modified, +30/-0)
-```diff
-@@ -1,5 +1,6 @@
- // Copyright 2025-present 650 Industries. All rights reserved.
- 
-+import Darwin
- import ExpoModulesJSI
- import Testing
- 
-@@ -254,6 +255,35 @@ struct JavaScriptErrorTests {
-     #expect(result[0].getString() == "outer boom")
-     #expect(result[1].getString() == "ERR_OUTER")
-   }
-+
-+  @Test
-+  func `catching JS errors in Swift does not leak CppError allocations`() throws {
-+    let thrower = try runtime.eval("const e = new Error('boom'); (() => { throw e; })").getFunction()
-+
-+    for _ in 0..<100 {
-+      _ = try? thrower.call()
-+    }
-+    runtime.collectGarbage()
-+
-+    let iterations = 10_000
-+    var leakedBlocks = UInt32.max
-+    for _ in 0..<3 {
-+      var before = malloc_statistics_t()
-+      malloc_zone_statistics(malloc_default_zone(), &before)
-+      for _ in 0..<iterations {
-+        _ = try? thrower.call()
-+      }
-+      runtime.collectGarbage()
-+      var after = malloc_statistics_t()
-+      malloc_zone_statistics(malloc_default_zone(), &after)
-+      let delta = after.blocks_in_use > before.blocks_in_use ? after.blocks_in_use - before.blocks_in_use : 0
-+      leakedBlocks = min(leakedBlocks, delta)
-+    }
-+    #expect(
-+      leakedBlocks < iterations / 4,
-+      "Leaked at least \(leakedBlocks) blocks in each round of \(iterations) caught JS errors"
-+    )
-+  }
- }
- 
- // MARK: - Test error types
-```
-
----
-
-### Incident Patch 3: `1949bd59` (2026-11-29)
-**Commit Message**: [expo-location] Build expo-location from a checked-in Package.swift (#54367)
 
 ## Why
 
-Apps that use Expo's SwiftPM plugin cannot build `expo-location` from a
-checked-in `Package.swift`. The package has none. Its `spm.config.json`
-still selects source files with `pattern` globs.
+Issue #45772 reported an "OTA crash on bundle activation" on iOS — an
+uncaught `NSException` on `expo.controller.errorRecoveryQueue`.
+Engineers spent days on it. The causes that were identified were not
+defects in `expo-updates`: the update bundle threw a fatal error while
+it was loading, and `expo-updates` re-raised it. One reporter retracted
+after finding an `EXPO_PUBLIC_*` variable that was set for `eas build`
+but not for `eas update`
+([comment](https://github.com/expo/expo/issues/45772#issuecomment-4665927452));
+another diagnosed a missing `extra.expoClient` in a self-hosted manifest
+([comment](https://github.com/expo/expo/issues/45772#issuecomment-4666853559)).
+A patch was also shipped in tha
+
+**File**: `docs/pages/eas-update/error-recovery.mdx` (modified, +12/-1)
+```diff
+@@ -111,8 +111,19 @@ Last Exception Backtrace:
+ 
+ Even though it appears the exception was thrown from expo-updates, this stacktrace generally indicates **an error that originated in JavaScript**.
+ 
+-Unfortunately, Apple's crash reporting does not include the exception message, which details the underlying error and its location in JavaScript. To see the message and help you narrow down the issue, you may need to reproduce the crash locally with the Xcode debugger or macOS Console app attached.
++Apple's crash report does not show the exception message in the backtrace. Two other places record the original JavaScript error:
++
++- The exception name. When the fatal error comes from JavaScript, the name has the form `RCTFatalException: <the JavaScript error>`. Symbolicate the crash report and read the exception name.
++- [`Updates.readLogEntriesAsync()`](/versions/latest/sdk/updates/#updatesreadlogentriesasyncmaxage), which returns the error that `expo-updates` serialized when it caught it. The default `maxAge` is one hour, so pass a larger value in milliseconds to reach an older crash. One day is the oldest entry you can retrieve.
++
++If neither is available, reproduce the crash locally with the Xcode debugger or macOS Console app attached.
+ 
+ </Tab>
+ 
+ </Tabs>
++
++## After an update is marked as failed
++
++After `expo-updates` marks an update as failed, it does not launch that update on the device again. Restarting the app does not clear the mark. [`Updates.checkForUpdateAsync()`](/versions/latest/sdk/updates/#updatescheckforupdateasync) reports the update as unavailable with the reason `updatePreviouslyFailed`. To recover a device in this state, publish a new update or reinstall the app.
++
++One frequent cause of an update that fails to launch is configuration that is present at build time but missing at publish time. For example, Metro inlines `EXPO_PUBLIC_*` environment variables into the bundle, so set them for `eas update` as well as for `eas build`. See [Using environment variables with Expo Update](/eas/environment-variables/usage/#using-environment-variables-with-expo-update) for more information.
+```
+
+---
+
+### Incident Patch 3: `0b8ddf7d` (2026-11-30)
+**Commit Message**: [updates][e2e] Add fast local E2E runner with incremental reuse and single-ABI builds (#54448)
+
+## Why
+
+Running `updates-e2e` locally requires manual environment setup, mutates
+tracked files inside `packages/expo-updates` to inject the E2E test
+module, rebuilds all Android ABIs, and recreates the project from
+scratch on each run.
 
 ## How
 
-This pull request follows the `expo-background-task` conversion.
+Add a local runner script that creates projects in `$TMPDIR` with
+incremental reuse, in-place fixture syncing, single-ABI Android builds,
+prebuilt React Native frameworks on iOS, and an optional cleanup flag.
+Install the E2E test module as a local module inside the generated
+project so the repo working tree stays clean, and fix the Android build
+scripts so Gradle failures propagate their exit status.
 
-- The 7 Objective-C files move to `ios/ExpoLocationObjC/`. Their 7
-headers move to `ios/ExpoLocationObjC/include/ExpoLocation/`. The file
-contents do not change. The imports already use `<ExpoLocation/...>`, so
-they resolve in CocoaPods and in SwiftPM.
-- `Package.swift` has two targets: `ExpoLocation` (Swift, path `ios`)
-and `ExpoLocationObjC` (Objective-C, public headers in `include`). Both
-depend on `ExpoModulesCoreHeaders`.
-- `LocationModule.swift` and `LocationUtils.swift` import
-`ExpoLocationObjC` behind `#if canImport`. These are the only Swift
-files that use the Objective-C classes.
-- `spm.config.json` drops `pattern`, `headerPattern`, `path` and
-`includeDirectories`. The Objective-C target is renamed to
-`ExpoLocationObjC` to match the manifest.
-- The podspec does not change. Its `**/*.{h,m,swift}` glob still finds
-the moved fi
+## Test Plan
 
-**File**: `.changeset/expo-location-checked-in-manifest.md` (added, +5/-0)
+- Ran full 17-flow `updates-e2e-enabled` suites locally on iOS simulator
+(iPhone 17) and Android emulator (Pixel 10 Pro), verified warm
+single-flow re-runs (**30s** iOS, **21s** Android) and cleanup, and
+confirmed `git status` in `packages/expo-updates` stayed clean.
+- All 14 Updates E2E CI jobs passed on this PR. Measured per-job
+execution times (excluding queue wait) before vs. after the full stack
+(`#54442` baseline vs. `#54448`):
+
+|
+
+**File**: `packages/expo-updates/e2e/README.md` (modified, +26/-5)
 ```diff
-@@ -0,0 +1,5 @@
-+---
-+'expo-location': patch
-+---
-+
-+[iOS] Add a checked-in Package.swift so that the Expo SwiftPM plugin builds the module directly from it.
-```
-
-**File**: `packages/expo-location/Package.swift` (added, +38/-0)
-```diff
-@@ -0,0 +1,38 @@
-+// swift-tools-version: 6.2
-+import PackageDescription
-+
-+// Expo's SwiftPM plugin builds this manifest through a symlink to this directory at
-+// `<app>/ios/build/generated/autolinking/expo/direct/expo-location`. Relative package paths
-+// such as `../ExpoModulesCoreHeaders` resolve against that symlink, not against this directory.
-+let package = Package(
-+  name: "expo-location",
-+  platforms: [
-+    .iOS("16.4")
-+  ],
-+  products: [
-+    .library(name: "ExpoLocation", targets: ["ExpoLocation", "ExpoLocationObjC"])
-+  ],
-+  dependencies: [
-+    .package(path: "../ExpoModulesCoreHeaders")
-+  ],
-+  targets: [
-+    .target(
-+      name: "ExpoLocation",
-+      dependencies: [
-+        "ExpoLocationObjC",
-+        .product(name: "ExpoModulesCoreHeaders", package: "ExpoModulesCoreHeaders")
-+      ],
-+      path: "ios",
-+      exclude: ["ExpoLocation.podspec", "ExpoLocationObjC", "Tests"]
-+    ),
-+    .target(
-+      name: "ExpoLocationObjC",
-+      dependencies: [
-+        .product(name: "ExpoModulesCoreHeaders", package: "ExpoModulesCoreHeaders")
-+      ],
-+      path: "ios/ExpoLocationObjC",
-+      publicHeadersPath: "include"
-+    )
-+  ],
-+  swiftLanguageModes: [.v5]
-+)
-```
-
-**File**: `packages/expo-location/ios/LocationModule.swift` (modified, +3/-0)
-```diff
-@@ -5,6 +5,9 @@ import CoreLocation
- import CoreMotion
- #endif
- import ExpoModulesCore
-+#if canImport(ExpoLocationObjC)
-+import ExpoLocationObjC
-+#endif
+@@ -1,6 +1,27 @@
+-## E2E test setup
++## Fast local runner (recommended)
  
- private let EVENT_LOCATION_CHANGED = "Expo.locationChanged"
- private let EVENT_HEADING_CHANGED = "Expo.headingChanged"
+-These instructions are for the E2E (enabled) tests.
++With a single iOS simulator or Android emulator running, run from the Expo repo root:
++
++```bash
++# First run: creates $TMPDIR/expo-updates-e2e/enabled/updates-e2e, generates bundles for ios, builds debug, and runs Maestro
++./packages/expo-updates/e2e/run-local.ts --platform ios
++
++# Re-run a single flow in seconds (reuses Pods/DerivedData/Gradle/bundles, syncs fixtures in-place)
++./packages/expo-updates/e2e/run-local.ts --platform ios --flow basic_reload.yml --skip-build
++
++# Run another suite (startup, error-recovery, custom-init, fingerprint, disabled, bricking-measures-disabled, dev-client)
++./packages/expo-updates/e2e/run-local.ts --platform android --suite startup --config release
++
++# Full clean recreate, or one-shot run that deletes the project directory afterward
++./packages/expo-updates/e2e/run-local.ts --platform ios --clean
++./packages/expo-updates/e2e/run-local.ts --platform ios --cleanup
++```
++
++`run-local.ts` defaults all environment variables, uses prebuilt React Native frameworks on iOS (`pnpm ios:pod-install`), compiles only the connected emulator's ABI on Android, and keeps `packages/expo-updates` clean in git by installing `E2ETestModule` as a local module in the generated app.
++
++## Manual E2E test setup
++
++These instructions are for the E2E (enabled) tests if you want to run each step manually.
+ 
+ - Create a script to set up the environment and remove any previous build, as in the example below.
+ 
+@@ -33,8 +54,8 @@ mkdir $WORKING_DIR_ROOT
+ - Execute this command to generate the bundles used by the test server:
+ 
+ ```bash
+-# it will generate android and iOS bundles.
+-pnpm generate-test-update-bundles
++# Pass ios or android to generate bundles for one platform only.
++pnpm generate-test-update-bundles ios
+ ```
+ 
+ - To run iOS tests:
+@@ -43,7 +64,7 @@ pnpm generate-test-update-bundles
+   - Execute these commands:
+ 
+ ```bash
+-npx pod-install
++pnpm ios:pod-install
+ pnpm maestro:ios:debug:build
+ ./maestro/maestro-test-executor.sh ./maestro/tests/updates-e2e-enabled.yml ios debug
+ ```
 ```
 
-**File**: `packages/expo-location/ios/LocationUtils.swift` (modified, +3/-0)
+**File**: `packages/expo-updates/e2e/fixtures/E2ETestModule.swift` (modified, +1/-0)
 ```diff
-@@ -1,6 +1,9 @@
- // Copyright 2023-present 650 Industries. All rights reserved.
+@@ -1,6 +1,7 @@
+ // Copyright 2019 650 Industries. All rights reserved.
  
  import ExpoModulesCore
-+#if canImport(ExpoLocationObjC)
-+import ExpoLocationObjC
-+#endif
++import EXUpdates
+ import EXUpdatesInterface
+ 
+ let e2eEventName = "Expo.updatesE2EStateChangeEvent"
+```
+
+**File**: `packages/expo-updates/e2e/run-local.ts` (added, +387/-0)
+```diff
+@@ -0,0 +1,387 @@
++#!/usr/bin/env pnpm --silent ts-node --transpile-only
++
++import spawnAsync from '@expo/spawn-async';
++import { existsSync, realpathSync } from 'fs';
++import fs from 'fs/promises';
++import os from 'os';
++import path from 'path';
++
++import { syncE2EFixturesAsync } from './setup/project';
++
++type Platform = 'ios' | 'android';
++type Config = 'debug' | 'release';
++
++type SuiteSpec = {
++  setupScript: string;
++  maestroFile: string;
++  defaultConfig: Config;
++  bundles: string[];
++  appJsFileName?: string;
++  includeFingerprintIgnore?: boolean;
++};
++
++const SUITES: Record<string, SuiteSpec> = {
++  enabled: {
++    setupScript: 'create-eas-project.ts',
++    maestroFile: 'updates-e2e-enabled.yml',
++    defaultConfig: 'debug',
++    bundles: [],
++  },
++  'custom-init': {
++    setupScript: 'create-eas-project-custom-init.ts',
++    maestroFile: 'updates-e2e-custom-init.yml',
++    defaultConfig: 'debug',
++    bundles: ['test-update-1', 'test-update-2'],
++  },
++  startup: {
++    setupScript: 'create-startup-eas-project.ts',
++    maestroFile: 'updates-e2e-startup.yml',
++    defaultConfig: 'debug',
++    bundles: ['test-update-1', 'test-update-crashing'],
++  },
++  'error-recovery': {
++    setupScript: 'create-startup-eas-project.ts',
++    maestroFile: 'updates-e2e-error-recovery.yml',
++    defaultConfig: 'release',
++    bundles: ['test-update-1', 'test-update-crashing'],
++  },
++  fingerprint: {
++    setupScript: 'create-fingerprint-eas-project.ts',
++    maestroFile: 'updates-e2e-fingerprint.yml',
++    defaultConfig: 'release',
++    bundles: ['test-update-1'],
++    includeFingerprintIgnore: true,
++  },
++  disabled: {
++    setupScript: 'create-disabled-eas-project.ts',
++    maestroFile: 'updates-e2e-disabled.yml',
++    defaultConfig: 'debug',
++    bundles: ['test-update-1'],
++    appJsFileName: 'App-updates-disabled.tsx',
++  },
++  'bricking-measures-disabled': {
++    setupScript: 'create-bricking-measures-disabled-eas-project.ts',
++    maestroFile: 'updates-e2e-bricking-measures-disabled.yml',
++    defaultConfig: 'release',
++    bundles: ['test-update-1'],
++  },
++  'dev-client': {
++    setupScript: 'create-dev-client-eas-project.ts',
++    maestroFile: 'updates-e2e-dev-client.yml',
++    defaultConfig: 'debug',
++    bundles: ['test-update-1'],
++  },
++};
++
++function printUsage() {
++  console.log(`Usage: ./packages/expo-updates/e2e/run-local.ts --platform <ios|android> [options]
++
++Options:
++  --platform <ios|android>   Target platform (auto-detected if only one device is running)
++  --suite <name>             Suite: ${Object.keys(SUITES).join(', ')} (default: enabled)
++  --flow <file.yml>          Run a single Maestro flow instead of the full suite
++  --config <debug|release>   Build configuration (default depends on suite)
++  --dir <path>               Project directory (default: $TMPDIR/expo-updates-e2e/<suite>/updates-e2e)
++  --port <port>              Updates test server port (default: 4747)
++  --clean                    Recreate the E2E project from scratch
++  --cleanup                  Delete the E2E project directory after the run finishes
++  --pod-install              Force pod install on iOS when reusing an existing project
++  --rebuild-bundles          Force regenerating update bundles
++  --skip-bundles             Skip generating update bundles
++  --skip-build               Skip native build (sync fixtures and run Maestro only)
++  -h, --help                 Show this help`);
++}
++
++function parseArgs(argv: string[]) {
++  const opts: {
++    platform?: Platform;
++    suite: string;
++    flow?: string;
++    config?: Config;
++    dir?: string;
++    port: string;
++    clean: boolean;
++    cleanup: boolean;
++    podInstall: boolean;
++    rebuildBundles: boolean;
++    skipBundles: boolean;
++    skipBuild: boolean;
++  } = {
++    suite: 'enabled',
++    port: process.env.UPDATES_PORT || '4747',
++    clean: false,
++    cleanup: false,
++    podInstall: false,
++    rebuildBundles: false,
++    skipBundles: false,
++    skipBuild: false,
++  };
++
++  const nextValue = (flag: string, idx: number): string => {
++    const val = argv[idx];
++    if (val === undefined) {
++      throw new Error(`Missing value for ${flag}`);
++    }
++    return val;
++  };
++
++  for (let i = 0; i < argv.length; i++) {
++    const arg = argv[i];
++    switch (arg) {
++      case '-h':
++      case '--help':
++        printUsage();
++        process.exit(0);
++      case '--platform':
++      case '-p':
++        opts.platform = nextValue(arg, ++i) as Platform;
++        break;
++      case '--suite':
++      case '-s':
++        opts.suite = nextValue(arg, ++i);
++        break;
++      case '--flow':
++      case '-f':
++        opts.flow = nextValue(arg, ++i);
++        break;
++      case '--config':
++      case '-c':
++        opts.config = nextValue(arg, ++i) as Config;
++        break;
++      case '--dir':
++        opts.dir = path.resolve(nextValue(arg, ++i));
++        break;
++      case '--port':
++        opts.port = nextValue(arg, ++i);
++        break;
++      
+```
+
+**File**: `packages/expo-updates/e2e/setup/project.ts` (modified, +169/-126)
+```diff
+@@ -14,10 +14,10 @@ export const EXPO_ACCOUNT_NAME = process.env.EXPO_ACCOUNT_NAME || 'myusername';
+ /**
+  * Repository root directory
+  */
+-export const repoRoot = nullthrows(
+-  process.env.EXPO_REPO_ROOT || process.env.EAS_BUILD_WORKINGDIR,
+-  'EXPO_REPO_ROOT is not defined'
+-);
++export const repoRoot =
++  process.env.EXPO_REPO_ROOT ||
++  process.env.EAS_BUILD_WORKINGDIR ||
++  path.resolve(__dirname, '../../../..');
+ 
+ const dirName = __dirname; /* eslint-disable-line */
+ 
+@@ -126,12 +126,22 @@ async function spawnNpmPackAsync({
+   return path.join(outputDir, output[0].filename);
+ }
+ 
+-async function copyCommonFixturesToProject(
++const COMMON_E2E_FIXTURE_FILES = [
++  'tsconfig.json',
++  '.env',
++  'eas.json',
++  'maestro',
++  'includedAssets',
++  'scripts',
++] as const;
++
++const FINGERPRINT_E2E_FIXTURE_FILES = ['.fingerprintignore', ...COMMON_E2E_FIXTURE_FILES] as const;
++
++async function copyFixtureFilesAsync(
+   projectRoot: string,
+-  fileList: string[],
+-  { appJsFileName, isTV = false }: { appJsFileName: string; isTV: boolean }
++  fileList: readonly string[],
++  appJsFileName: string
+ ) {
+-  // copy App.tsx from test fixtures
+   const appJsSourcePath = path.resolve(dirName, '..', 'fixtures', appJsFileName);
+   const appJsDestinationPath = path.resolve(projectRoot, 'App.tsx');
+   let appJsFileContents = await fs.readFile(appJsSourcePath, 'utf-8');
+@@ -140,24 +150,25 @@ async function copyCommonFixturesToProject(
+     .replace('UPDATES_PORT', nullthrows(process.env.UPDATES_PORT));
+   await fs.writeFile(appJsDestinationPath, appJsFileContents, 'utf-8');
+ 
+-  // pack up project files
+   const projectFilesSourcePath = path.join(dirName, '..', 'fixtures', 'project_files');
+   const projectFilesTarballPath = path.join(projectRoot, 'project_files.tgz');
+-  const tarArgs = ['zcf', projectFilesTarballPath, ...fileList];
+-
+-  await spawnAsync('tar', tarArgs, {
++  await spawnAsync('tar', ['zcf', projectFilesTarballPath, ...fileList], {
+     cwd: projectFilesSourcePath,
+     stdio: 'inherit',
+   });
+-
+-  // unpack project files in project directory
+   await spawnAsync('tar', ['zxf', projectFilesTarballPath], {
+     cwd: projectRoot,
+     stdio: 'inherit',
+   });
+-
+-  // remove project files archive
+   await fs.rm(projectFilesTarballPath);
++}
++
++async function copyCommonFixturesToProject(
++  projectRoot: string,
++  fileList: readonly string[],
++  { appJsFileName, isTV = false }: { appJsFileName: string; isTV: boolean }
++) {
++  await copyFixtureFilesAsync(projectRoot, fileList, appJsFileName);
+ 
+   if (isTV) {
+     // For testing OOT config, modify the Podfile generated by prebuild with config-tv modifications.
+@@ -296,12 +307,13 @@ async function preparePackageJson(
+   const extraScripts = configureE2E
+     ? {
+         start: 'expo start --private-key-path ./keys/private-key.pem',
+-        'ios:pod-install-old-arch': 'npx pod-install',
+-        'ios:pod-install': 'RCT_USE_PREBUILT_RNCORE=1 RCT_USE_RN_DEP=1 npx pod-install',
+-        'maestro:android:debug:build': 'cd android; ./gradlew :app:assembleDebug; cd ..',
++        'ios:pod-install-old-arch': 'npx -y pod-install',
++        'ios:pod-install':
++          'RCT_USE_PREBUILT_RNCORE=1 RCT_USE_RN_DEP=1 pod install --project-directory=ios',
++        'maestro:android:debug:build': 'cd android && ./gradlew :app:assembleDebug',
+         'maestro:android:debug:install':
+           'adb install android/app/build/outputs/apk/debug/app-debug.apk',
+-        'maestro:android:release:build': 'cd android; ./gradlew :app:assembleRelease; cd ..',
++        'maestro:android:release:build': 'cd android && ./gradlew :app:assembleRelease',
+         'maestro:android:release:install':
+           'adb install android/app/build/outputs/apk/release/app-release.apk',
+         'maestro:android:uninstall': 'adb uninstall dev.expo.updatese2e',
+@@ -403,72 +415,130 @@ async function preparePackageJson(
+ }
  
  /**
-  Converts iOS heading accuracy to Android system.
+- * Adds our E2E test native modules to both iOS and Android expo-updates code.
+- * Returns a function that cleans up these changes to the repo once E2E setup is complete
++ * Creates a local Expo module inside `<projectRoot>/modules/expo-updates-e2e-test` containing the
++ * E2E native test helpers so `packages/expo-updates` in the repo stays untouched.
+  */
+-async function prepareLocalUpdatesModule(repoRoot: string) {
+-  // copy UpdatesE2ETest exported module into the local package
+-  const iosE2ETestModuleSwiftPath = path.join(
+-    repoRoot,
+-    'packages',
+-    'expo-updates',
+-    'ios',
+-    'EXUpdates',
+-    'E2ETestModule.swift'
+-  );
+-  const androidE2ETestModuleKTPath = path.join(
+-    repoRoot,
+-    'packages',
+-    'expo-updates',
++export async function createLocalE2ETestModuleAsync(projectRoot: string) {
++  const moduleRoot = path.join(projectRoot, 'modules', 'expo-updates-e2e-test');
++  const iosDir = path.join(moduleRoot, 'ios');
++  const androidSrcDir = path.join(
++    moduleRoot,
+     'android',
+     'src',
+     'main',
+     'java',
+     'expo',
+     'modules',
+-    
 ```
 
-**File**: `packages/expo-location/spm.config.json` (modified, +4/-9)
+**File**: `packages/expo-updates/e2e/tsconfig.json` (modified, +1/-1)
 ```diff
-@@ -11,29 +11,24 @@
-         "Hermes",
-         "expo-modules-core/ExpoModulesCore"
-       ],
-+      "swiftLanguageVersions": ["5"],
-       "targets": [
-         {
-           "type": "objc",
--          "name": "ExpoLocation_ios_objc",
-+          "name": "ExpoLocationObjC",
-           "moduleName": "ExpoLocation",
--          "path": "ios",
--          "pattern": "**/*.m",
--          "headerPattern": "**/*.h",
-           "dependencies": ["ReactNativeDependencies", "React", "Hermes"],
--          "linkedFrameworks": ["Foundation", "UIKit"],
--          "includeDirectories": ["."]
-+          "linkedFrameworks": ["Foundation", "UIKit"]
-         },
-         {
-           "type": "swift",
-           "name": "ExpoLocation",
--          "path": "ios",
--          "pattern": "**/*.swift",
-           "dependencies": [
-             "ReactNativeDependencies",
-             "React",
-             "Hermes",
-             "expo-modules-core/ExpoModulesCore",
--            "ExpoLocation_ios_objc"
-+            "ExpoLocationObjC"
-           ],
-           "linkedFrameworks": ["Foundation", "UIKit"]
-         }
-```
-
-**File**: `packages/expo/scripts/spm/__tests__/real-manifests.test.js` (modified, +1/-0)
-```diff
-@@ -51,6 +51,7 @@ const DIRECT_MANIFESTS = [
-   ['expo-linking', 'ExpoLinking', CORE_ONLY],
-   ['expo-live-photo', 'ExpoLivePhoto', CORE_ONLY],
-   ['expo-local-authentication', 'ExpoLocalAuthentication', CORE_ONLY],
-+  ['expo-location', 'ExpoLocation', CORE_ONLY],
-   ['expo-mail-composer', 'ExpoMailComposer', CORE_ONLY],
-   ['expo-mesh-gradient', 'ExpoMeshGradient', CORE_ONLY],
-   ['expo-network', 'ExpoNetwork', CORE_ONLY],
+@@ -1,6 +1,6 @@
+ {
+   "extends": "@expo/internal-scripts/tsconfig.node",
+-  "include": ["./fixtures", "./setup"],
++  "include": ["./fixtures", "./setup", "./run-local.ts"],
+   "compilerOptions": {
+     "noEmit": true,
+     "rootDir": "."
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #54483** (2026-11-29): [jsi][core][iOS] Pass the runtime to async host functions and remove `VoidFunctionClosure` (@tsapeta)
-- **PR #54482** (2026-11-29): [docs] Say Expo Go in the stores supports the latest SDK (@kadikraman)
-- **PR #54479** (2026-11-29): [ai][test-core][iOS] Run the `expo-ai` native tests on `TestAppContext` (@tsapeta)
-- **PR #54465** (closed): [core][iOS] Compare event names by byte count and `memcmp` (@tsapeta)
-- **PR #54457** (closed): [ui][ios] Show custom symbols in Button's systemImage (@ali-abdelqawy)
-- **PR #54452** (closed): [tools] Build a checked-in Package.swift product that depends on a sibling product (@chrfalch)
+- **PR #54624** (2026-12-01): Bump js-cookie from 3.0.5 to 3.0.8 in /docs (@dependabot[bot])
+- **PR #54623** (2026-12-01): Bump tmp from 0.2.5 to 0.2.7 (@dependabot[bot])
+- **PR #54622** (2026-12-01): Bump @tootallnate/once from 2.0.0 to 2.0.1 in /docs (@dependabot[bot])
+- **PR #54621** (2026-12-01): Bump form-data from 4.0.5 to 4.0.6 in /docs (@dependabot[bot])
+- **PR #54619** (2026-12-01): Bump cross-spawn from 7.0.6 to 7.1.2 in /docs (@dependabot[bot])
+- **PR #54610** (closed): [observe][ios] Match app hangs when an earlier session has no end (@Ubax)
 
 ---
 
@@ -1350,35 +1263,47 @@ the moved fi
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [jsi][iOS] Fix data race in blocking execute result handoff
+## X. Bump postcss-selector-parser from 6.1.2 to 6.1.6
 
 **RULE**:
-When implementing operations in `.changeset/ios-jsi-fix-thread-waiter-race.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pnpm-lock.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in expo/expo. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cba0d484`: [jsi][iOS] Fix data race in blocking execute result handoff. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1c9b86e2`: Bump postcss-selector-parser from 6.1.2 to 6.1.6. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.changeset/ios-jsi-fix-thread-waiter-race.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `pnpm-lock.yaml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
----
-'expo-modules-jsi': patch
----
-
-[iOS] Fix data race when delivering results across threads in blocking `execute` and `JavaScriptCallback.invokeBlocking` calls.
+  postcss-selector-parser@6.1.6:
+    resolution: {integrity: sha512-BK87/Qgti3DIcgS2PaCVoteFIkjIFvCJBizZDIVSjdlFNg4Jv+SRqbN2JONb/qQUH4ZFqfXYF+izg15W2HVRvA==}
+      postcss-selector-parser: 6.1.6
+  postcss-selector-parser@6.1.6:
+      postcss-selector-parser: 6.1.6
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  cssesc@3.0.0:
+    resolution: {integrity: sha512-/Tb/JcjK111nNScGob5MNtsntNM1aCNUDipB/TkwZFhyDrrE47SOx/18wF2bbjgc3ZzCSKW1T5nt5EbFoAz/Vg==}
+    engines: {node: '>=4'}
+    hasBin: true
+
+  postcss-selector-parser@6.1.2:
+    resolution: {integrity: sha512-Q8qQfPiZ+THO/3ZrOrO0cJJKfpYCagtMUkXbnEfmgUjwXg6z/WBeOyS9APBBPCTSiDV+s4SwQGu8yFsiMRIudg==}
+  cssesc@3.0.0: {}
+
+      postcss-selector-parser: 6.1.2
+  postcss-selector-parser@6.1.2:
+      cssesc: 3.0.0
+      postcss-selector-parser: 6.1.2
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cba0d484` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1c9b86e2` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

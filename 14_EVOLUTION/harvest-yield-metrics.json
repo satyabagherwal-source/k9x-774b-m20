@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T11:43:32.358Z",
-  "total_cycles_completed": 14176,
-  "total_learnings_persisted": 14176,
-  "total_rules_promoted": 12525,
+  "last_updated": "2026-12-01T11:54:20.011Z",
+  "total_cycles_completed": 14179,
+  "total_learnings_persisted": 14179,
+  "total_rules_promoted": 12527,
   "history": [
-    {
-      "timestamp": "2026-11-30T20:24:33.319Z",
-      "repository": "autotrust/GLM5.3-Flash-E224-DGX-Spark",
-      "learningId": "learn-huggingface-autotrust-glm5-3-flash-e224-dgx-spark",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T20:34:41.253Z",
-      "repository": "LiquidAI/d1-3B",
-      "learningId": "learn-huggingface-liquidai-d1-3b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T20:34:55.640Z",
-      "repository": "volcengine/OpenViking",
-      "learningId": "learn-github-volcengine-openviking",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T20:34:58.766Z",
       "repository": "dathere/qsv",
@@ -1403,6 +1382,27 @@
       "repository": "BAAI/bge-small-en-v1.5",
       "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T11:54:04.817Z",
+      "repository": "Qwen/Qwen3.8-27B",
+      "learningId": "learn-huggingface-qwen-qwen3-8-27b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T11:54:13.240Z",
+      "repository": "expo/expo",
+      "learningId": "learn-github-expo-expo",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T11:54:20.011Z",
+      "repository": "qdrant/qdrant",
+      "learningId": "learn-github-qdrant-qdrant",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

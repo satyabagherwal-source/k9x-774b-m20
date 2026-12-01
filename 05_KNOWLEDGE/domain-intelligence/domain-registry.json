@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T11:43:40.218Z",
+  "last_updated": "2026-12-01T11:54:28.930Z",
   "total_records": 3081,
   "domains": {
     "A": {
@@ -10351,8 +10351,8 @@
       "title": "Architecture Intelligence: qdrant/qdrant Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-architecture-intelligence-qdrant-qdrant-core-invariants.md",
       "repository": "qdrant/qdrant",
-      "content_hash": "9d9880fe4cf3c2554d9973ee96be9679f0c0a2fb85bb07459b852b84cc4c32f1",
-      "created_at": "2026-11-16T15:00:47.373Z"
+      "content_hash": "d72121ba6677e9c2d93cffb428c6ee86eadf4071035ac54c95cacaabd82cc484",
+      "created_at": "2026-12-01T11:54:20.754Z"
     },
     "DOM-D-C9A75DC2": {
       "record_id": "DOM-D-C9A75DC2",
@@ -10552,8 +10552,8 @@
       "title": "Technical Construction Intelligence: expo/expo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-technical-construction-intelligence-expo-expo-core-invariants.md",
       "repository": "expo/expo",
-      "content_hash": "7b978eca03d281eece7a0b1fc19b3c9ef706076b7080a608a9fffd18d6b68bbe",
-      "created_at": "2026-11-30T01:48:41.574Z"
+      "content_hash": "7ee3f01d8fdd9afffd3dee5db04888d528ee4f985f482110da439b58058be182",
+      "created_at": "2026-12-01T11:54:13.952Z"
     },
     "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-kucherenko-jscpd-learnings-core-invariants",
@@ -10579,8 +10579,8 @@
       "title": "Technical Construction Intelligence: expo-expo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-expo-expo-learnings-technical-construction-intelligence-expo-expo-learnings-core.md",
       "repository": "expo-expo-learnings",
-      "content_hash": "9d68e081345b7647bf0fa58806cbaedd271e9d962e5a738ff8ad4d6981c27797",
-      "created_at": "2026-11-30T01:48:45.810Z"
+      "content_hash": "ea092691553c5cd6ee442391f7f6b31b376b6c0ea2040eb9a55815757773ac65",
+      "created_at": "2026-12-01T11:54:26.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-alissonerdx-bfs-best-face-swap-core-invariants",
@@ -24993,8 +24993,8 @@
       "title": "Architecture Intelligence: qdrant-qdrant-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-qdrant-qdrant-learnings-architecture-intelligence-qdrant-qdrant-learnings-core-i.md",
       "repository": "qdrant-qdrant-learnings",
-      "content_hash": "cc5a45362e5d822f601329e1cd1d5fd667ae463c257a546c95e1ceefb1f2ae32",
-      "created_at": "2026-11-16T15:00:51.638Z"
+      "content_hash": "b56b279ad675d3f8b442874ec7d5d6a055aef5bcc167f1c5f952f7597f600d05",
+      "created_at": "2026-12-01T11:54:28.930Z"
     },
     "domain_intelligence-architecture-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-topoteretes-cognee-core-invariants",
@@ -29935,8 +29935,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen3.8-27B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-research-knowledge-intelligence-qwen-qwen3-8-27b-core-invari.md",
       "repository": "Qwen/Qwen3.8-27B",
-      "content_hash": "cb5646a82c1c7844e20f1f50f28402fcc82f2ab9de7c4b5044c3fc8ecd76df23",
-      "created_at": "2026-11-30T01:48:33.224Z"
+      "content_hash": "8c5fdd58fcf27188b52cd5a629bfe986d6409522d3fd3e9237c0b269f47330f9",
+      "created_at": "2026-12-01T11:54:05.140Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-core-invariants",
@@ -29953,8 +29953,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen3.8-27b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen3-8-27b-learnings-research-knowledge-intelligence-hf-qwen-qwen3-8-27.md",
       "repository": "hf-qwen-qwen3.8-27b-learnings",
-      "content_hash": "fcee8231094e0f46c4328c4b517bbc7627b1d126389653acabcda1e204b28479",
-      "created_at": "2026-11-30T01:48:44.938Z"
+      "content_hash": "64f9e01a1bb05155fa26a57a8c590e33eab75cde65ac7f3f883f563678a20102",
+      "created_at": "2026-12-01T11:54:24.451Z"
     },
     "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nats-io-nats-go-learnings-core-invariants",

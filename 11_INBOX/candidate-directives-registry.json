@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T11:43:39.961Z",
+  "last_updated": "2026-12-01T11:54:28.605Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89182,6 +89182,46 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
       "domain_letter": "H"
+    },
+    {
+      "id": "CD-32P4",
+      "directive_title": "Bump postcss-selector-parser from 6.1.2 to 6.1.6",
+      "source_repo": "expo-expo-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-32P4-bump-postcss-selector-parser-from-6-1-2-to-6-1-6.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-34AH",
+      "directive_title": "Remote indexing: build large HNSW graphs on a shared indexing service",
+      "source_repo": "qdrant-qdrant-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-34AH-remote-indexing-build-large-hnsw-graphs-on-a-shared-indexing-service.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-AD15E8",
+      "directive_title": "Bump postcss-selector-parser from 6.1.2 to 6.1.6",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "expo-expo",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-AD15E8-bump-postcss-selector-parser-from-6-1-2-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-308244",
+      "directive_title": "Remote indexing: build large HNSW graphs on a shared indexing service",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "qdrant-qdrant",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-308244-remote-indexing-build-large-hnsw-graphs-.md",
+      "staged_date": "2026-12-01"
     }
   ]
 }

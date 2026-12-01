@@ -2,18 +2,18 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T11:43:39.650Z",
+  "updated_at": "2026-12-01T11:54:28.140Z",
   "stats": {
-    "total_discovered": 12298,
-    "approved_pending_harvest": 11671,
+    "total_discovered": 12310,
+    "approved_pending_harvest": 11680,
     "harvested_count": 0,
-    "rejected_count": 627,
+    "rejected_count": 630,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11703,
+      "COMMUNITY_AND_EXPERT": 11714,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
-      "SECURITY_ADVISORIES": 67,
+      "SECURITY_ADVISORIES": 68,
       "LEGAL_AND_REGULATORY": 2,
       "RESEARCH_AND_ACADEMIA": 9
     }
@@ -266197,6 +266197,249 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
         "fileName": "vectifyai-pageindex-learnings.md"
+      }
+    },
+    "SRC-DE9446E4D3E2": {
+      "id": "SRC-DE9446E4D3E2",
+      "url": "https://github.com/postcss/postcss-selector-parser/releases",
+      "title": "https://github.com/postcss/postcss-selector-parser/releases",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.187Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-FE81B6D6E9A5": {
+      "id": "SRC-FE81B6D6E9A5",
+      "url": "https://github.com/zachariah-mithani",
+      "title": "https://github.com/zachariah-mithani",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.342Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-0A1A4EF0A83E": {
+      "id": "SRC-0A1A4EF0A83E",
+      "url": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+      "title": "https://github.com/advisories/GHSA-rj75-hqrm-r3gf",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.493Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-53AD03C9DC92": {
+      "id": "SRC-53AD03C9DC92",
+      "url": "https://redirect.github.com/postcss/postcss-selector-parser/pull/346",
+      "title": "https://redirect.github.com/postcss/postcss-selector-parser/pull/346",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.623Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-B40B0407E2D3": {
+      "id": "SRC-B40B0407E2D3",
+      "url": "https://github.com/bradyshutt",
+      "title": "https://github.com/bradyshutt",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.752Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-B2565256DCDA": {
+      "id": "SRC-B2565256DCDA",
+      "url": "https://github.com/expo/expo/actions/runs/31853135942",
+      "title": "https://github.com/expo/expo/actions/runs/31853135942",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:25.878Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-003C9C5B0112": {
+      "id": "SRC-003C9C5B0112",
+      "url": "https://github.com/expo/expo/issues/45772",
+      "title": "https://github.com/expo/expo/issues/45772",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:26.008Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-AA5ADEFCC20E": {
+      "id": "SRC-AA5ADEFCC20E",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-104844",
+      "title": "Vulnerability Advisory CVE-2026-104844",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "SECURITY_ADVISORIES",
+      "authorityTier": "CANONICAL_STANDARD",
+      "trustScore": 0.96,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:26.130Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/expo-expo-learnings.md",
+        "fileName": "expo-expo-learnings.md"
+      }
+    },
+    "SRC-E588A9B19963": {
+      "id": "SRC-E588A9B19963",
+      "url": "http://127.0.0.1:6333`",
+      "title": "http://127.0.0.1:6333`",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T11:54:27.708Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
+        "fileName": "qdrant-qdrant-learnings.md"
+      }
+    },
+    "SRC-8921F84329A8": {
+      "id": "SRC-8921F84329A8",
+      "url": "https://github.com/tikv/raft-rs",
+      "title": "https://github.com/tikv/raft-rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:54:27.834Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
+        "fileName": "qdrant-qdrant-learnings.md"
+      }
+    },
+    "SRC-A69105DC46C9": {
+      "id": "SRC-A69105DC46C9",
+      "url": "http://indexer:6340/",
+      "title": "http://indexer:6340/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T11:54:28.019Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
+        "fileName": "qdrant-qdrant-learnings.md"
+      }
+    },
+    "SRC-90BFB8C2A691": {
+      "id": "SRC-90BFB8C2A691",
+      "url": "http://qdrant-0.qdrant-headless:6335/",
+      "title": "http://qdrant-0.qdrant-headless:6335/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T11:54:28.140Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/qdrant-qdrant-learnings.md",
+        "fileName": "qdrant-qdrant-learnings.md"
       }
     }
   }
