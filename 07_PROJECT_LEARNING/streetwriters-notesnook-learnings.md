@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `18c27502`  
+> **Source Version**: `bb69d390`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T09:41:18.144Z  
+> **Timestamp**: 2026-12-01T14:24:41.393Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T09:41:08.096Z  
+> **Harvest Timestamp**: 2026-12-01T14:24:41.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14960 stars
+- **Stars / Engagement**: 14986 stars
 
 ---
 
@@ -754,14 +754,14 @@ function setDockMenuOnMacOs() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10722** (2026-11-23): **mobile: release v3.4.17**
+- **Issue #10750** (2026-12-01): **core: replace hardcoded vault encryption key with user master key**
+  *Symptoms*: ## Problem  Vault encryption was using a hardcoded key (`"svvaads1212#2123"`) to encrypt/decrypt vault passwords. Anyone with access to the source code could decrypt vault data.  ## Solution  Replace the hardcoded key with the user's master key, which is derived from their password using proper KDF functions.  ## Migration  Existing vaults encrypted with the legacy key will be automatically migrated to the new master key encryption on first unlock: - Decrypts with legacy key - Verifies password - Re-encrypts with master key - Updates vault record  If migration fails, user can still access vault (fallback to legacy).  ## Changes  - Remove hardcoded encryption key from Vault class - Add `getVaultEncryptionKey()` to retrieve user's master key - Add migration logic in `unlock()` to handle legacy encrypted vaults - Keep note content encryption using vault password (unchanged) - Verify password correctness during vault unlock  ## Backward Compatibility  - Existing users will not lose access to their vaults - Migration happens automatically on first unlock after update - No manual intervention required  ## Testing  - Build successful - TypeScript compilation passes - Migration logic handles both legacy and new encryption
+
+- **Issue #10748** (2026-11-30): **mobile: release v3.4.18**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > <!-- android-preview-comment --> **Android App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:android:5c60019871e79043d06d1d/releases/72mgi220e6hd8?utm_source=firebase-tools  Commit: 593ea2c4dc8b40e8ca050047ca108e907abd07cc 
-  > <!-- ios-preview-comment --> **iOS App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:ios:7d0d8b7b6332eb72d06d1d/releases/4bmdjajml4r1o?utm_source=firebase-tools  Commit: 593ea2c4dc8b40e8ca050047ca108e907abd07cc 
-
-- **Issue #10721** (2026-11-23): **web: bump version to 3.4.14**
-  *Symptoms*:  ## Description <!-- Add a detailed summary of what this feature/bugfix does -->  ## Type of Change - [ ] Bug fix - [ ] Feature  ## Visuals - [ ] Attached relevant screenshots / screen recording / GIF - [ ] N/A (not a feature or no UI changes)  ## Testing - [ ] Ran all E2E tests - [ ] Ran all integration tests - [ ] Added/updated tests for this change (if needed) - [ ] N/A (tests not needed — explanation provided below)  ### If tests were not added, explain why <!-- explanation -->  ## Platform <!-- Describe which platforms this PR is related to -->  - [ ] Web - [ ] Mobile - [ ] Desktop  ## Sign-off - [ ] QA passed - [ ] UI/UX passed 
+  > <!-- android-preview-comment --> **Android App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:android:5c60019871e79043d06d1d/releases/4kdbndf6rkui0?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
+  > <!-- ios-preview-comment --> **iOS App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:ios:7d0d8b7b6332eb72d06d1d/releases/7mqp8c695dnko?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -778,470 +778,320 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `926059b0` (2026-11-23)
-**Commit Message**: Merge pull request #10632 from streetwriters/fix/android-code-block-triple-enter
+### Incident Patch 1: `1fe36b2f` (2026-11-18)
+**Commit Message**: mobile: fix sync rerunning on network change
 
-editor: exit code block on triple enter on android
+Sync should only rerun when device comes back online from an offline state, not on simple network change like switching from Wifi to Data.
 
-**File**: `packages/editor/src/extensions/code-block/code-block.ts` (modified, +51/-0)
+**File**: `apps/mobile/app/hooks/use-app-events.tsx` (modified, +11/-3)
 ```diff
-@@ -533,6 +533,57 @@ export const CodeBlock = Node.create<CodeBlockOptions>({
-       HighlighterPlugin({
-         name: this.name,
-         defaultLanguage
-+      }),
-+      new Plugin({
-+        props: {
-+          handleDOMEvents: {
-+            beforeinput: (view, event) => {
-+              const inputEvent = event as InputEvent;
-+              const isEnter =
-+                inputEvent.inputType === "insertParagraph" ||
-+                inputEvent.inputType === "insertLineBreak" ||
-+                (inputEvent.inputType === "insertText" &&
-+                  inputEvent.data === "\n");
-+
-+              if (!isEnter) return false;
-+
-+              const { $from, empty } = view.state.selection;
-+              if (!empty || $from.parent.type.name !== this.name) return false;
-+
-+              if (
-+                this.options.exitOnTripleEnter &&
-+                exitOnTripleEnter(this.editor, $from)
-+              ) {
-+                event.preventDefault();
-+                // PM's beforeinput is skipped, so cancel the patched
-+                // prosemirror-view Android/iOS Enter fallbacks ourselves
-+                const input = (
-+                  view as unknown as {
-+                    input?: {
-+                      lastAndroidEnter?: number;
-+                      androidEnterFallbackTimeout?: ReturnType<
-+                        typeof setTimeout
-+                      >;
-+                      lastIOSEnter?: number;
-+                      lastIOSEnterFallbackTimeout?: ReturnType<
-+                        typeof setTimeout
-+                      >;
-+                    };
-+                  }
-+                ).input;
-+                if (input) {
-+                  clearTimeout(input.androidEnterFallbackTimeout);
-+                  input.lastAndroidEnter = 0;
-+                  clearTimeout(input.lastIOSEnterFallbackTimeout);
-+                  input.lastIOSEnter = 0;
-+                }
-+                return true;
-+              }
-+
-+              return false;
-+            }
-+          }
-+        }
-       })
-     ];
-   },
-```
-
-**File**: `packages/editor/src/extensions/code-block/tests/code-block.test.ts` (modified, +209/-0)
-```diff
-@@ -324,3 +324,212 @@ test("Toggling from a codeblock should make codeblock disappear", async () => {
-   expect(codeBlockNodes).toHaveLength(0);
-   expect(paragraphNodes).toHaveLength(2);
- });
-+
-+test("exit codeblock on triple enter via beforeinput (Android simulation)", async () => {
-+  const editorElement = document.createElement("div");
-+  const { editor } = createEditor({
-+    element: editorElement,
-+    initialContent: "<pre><code>const a = 1;</code></pre>",
-+    extensions: {
-+      codeblock: CodeBlock,
-+      codeBlock: false,
-+      code: false
-+    }
-+  });
-+
-+  editor.commands.setTextSelection(editor.state.doc.nodeSize - 2);
-+
-+  // 1st Enter (inserts \n)
-+  editor.commands.insertContent("\n");
-+  // 2nd Enter (inserts \n)
-+  editor.commands.insertContent("\n");
-+
-+  // 3rd Enter dispatches beforeinput on Android
-+  const beforeInputEvent = new InputEvent("beforeinput", {
-+    inputType: "insertParagraph",
-+    cancelable: true,
-+    bubbles: true
-+  });
-+  editor.view.dom.dispatchEvent(beforeInputEvent);
-+
-+  expect(beforeInputEvent.defaultPrevented).toBe(true);
-+
-+  const docJSON = editor.state.doc.toJSON();
-+  const content = docJSON.content;
-+
-+  expect(content).toHaveLength(2);
-+  expect(content[0].type).toBe("codeblock");
-+  expect(content[0].content?.[0].text).toBe("const a = 1;");
-+  expect(content[1].type).toBe("paragraph");
-+  expect(editor.state.selection.$from.parent.type.name).toBe("paragraph");
-+});
-+
-+test("exit empty codeblock on triple enter via beforeinput (Android simulation)", async () => {
-+  const editorElement = document.createElement("div");
-+  const { editor } = createEditor({
-+    element: editorElement,
-+    initialContent: "<pre><code></code></pre>",
-+    extensions: {
-+      codeblock: CodeBlock,
-+      codeBlock: false,
-+      code: false
-+    }
-+  });
-+
-+  editor.commands.setTextSelection(editor.state.doc.nodeSize - 2);
-+
-+  editor.commands.insertContent("\n");
-+  editor.commands.insertContent("\n");
-+
-+  const beforeInputEvent = new InputEvent("beforeinput", {
-+    inputType: "insertLineBreak",
-+    cancelable: true,
-+    bubbles: true
-+  });
-+  editor.view.dom.dispatchEvent(beforeInputEvent);
-+
-+  expect(beforeInputEvent.defaultPrevented).toBe(true);
-+
-+  const docJSON = editor.state.doc.toJSON();
-+  const content = docJSON.content;
-+
-+  expect(content).toHaveLength(2);
-+  expect(content[0].type).toBe("codeblock");
-+  expect(content[0].content).toBeUndefined();
-+  expect(content[1].type).toBe("paragraph");
-+  expect(editor.state.selection.$from.parent.type.name).toBe("paragraph");
-+});
-+
-+test("cancel pending Android Enter fallback after exiting codeblock on triple enter", async () => {
-+  vi.useFakeTimers();
-+  try {
-+    const editorElement = document.createElement("div");
-+    const { editor } = createEditor({
-+      element: editorElement,
-+      initialContent: "<pre><code>const a = 1;</code></pre>",
-+      extensions: {
-+        codeblock: CodeBlock,
-+        codeBlock: false,
-+        code: false
-+      }
-+    });
-+
-+    editor.commands.setTextSelection(editor.state.doc.nodeSize - 2);
-+    editor.commands.insertContent("\n");
-+    editor.commands.insertContent("\n");
-+
-+    // simulate the fallback armed by the patched prosemirror-view keydown
-+    // handler (the `android` flag is computed at load, so we can't drive it)
-+    const input = (
-+      editor.view as unknown as {
-+        input: {
-+          lastAndroidEnter: number;
-+          androidEnterFallbackTimeout: ReturnType<typeof setTimeout>;
-+        };
-+      }
-+    ).input;
-+    const stamp = Date.now();
-+    const fallback = vi.fn(() => editor.commands.splitBlock());
-+    input.lastAndroidEnter = stamp;
-+    input.androidEnterFallbackTimeout = setTimeout(() => {
-+      if (input.lastAndroidEnter === stamp) fallback();
-+    }, 200);
-+
-+    const beforeInputEvent = new InputEvent("beforeinput", {
-+      inputType: "insertParagraph",
-+      cancelable: true,
-+      bubbles: true
-+    });
-+    editor.view.dom.dispatchEvent(beforeInputEvent);
-+    vi.advanceTimersByTime(300);
-+
-+    expect(fallback).not.toHaveBeenCalled();
-+    const content = editor.state.doc.toJSON().content;
-+    expect(content).toHaveLength(2);
-+    expect(content[0].type).toBe("codeblock");
-+    expect(content[1].type).toBe("paragraph");
-+  } finally {
-+    vi.useRealTimers();
-+  }
-+});
-+
-+test("cancel pending iOS Enter fallback after exiting codeblock on triple enter", async () => {
-+  vi.useFakeTimers();
-+  try {
-+    const editorElement = document.createElement("div");
-+    const { editor } = createEditor({
-+      element: editorElement,
-+      initialContent: "<pre><code>const a = 1;</code></pre>",
-+      extensions: {
-+        codeblock: CodeBlock,
-+        codeBlock: false,
-+        code: false
-+      }
-+    });
-+
-+    editor.commands.setTextSelection(editor.state.doc.nodeSize - 2);
-+    editor.commands.insertContent("\n");
-+    editor.commands.insertContent("\n");
-+
-+    const input = (
-+      editor.view as unknown as {
-
+@@ -31,7 +31,10 @@ import {
+ } from "@notesnook/core";
+ import { strings } from "@notesnook/intl";
+ import notifee from "@notifee/react-native";
+-import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
++import NetInfo, {
++  NetInfoState,
++  NetInfoSubscription
++} from "@react-native-community/netinfo";
+ import dayjs from "dayjs";
+ import React, { useCallback, useEffect, useRef } from "react";
+ import {
+@@ -874,8 +877,13 @@ export const useAppEvents = ({
+ 
+   useEffect(() => {
+     if (configureMode) return;
+-    const onInternetStateChanged = async () => {
+-      if (!syncedOnLaunch.current) return;
++    let wasOnline: boolean | undefined;
++    const onInternetStateChanged = async (state: NetInfoState) => {
++      const isOnline =
++        !!state.isConnected && state.isInternetReachable === true;
++      const cameOnline = wasOnline === false && isOnline;
++      wasOnline = isOnline;
++      if (!cameOnline || !syncedOnLaunch.current) return;
+       Sync.run("global", false, "full");
+       reconnectSSE();
+     };
 ```
 
 ---
 
-### Incident Patch 2: `43389411` (2026-10-24)
-**Commit Message**: mobile: fix ios build failing on arm64 simulator
+### Incident Patch 2: `e91a6669` (2026-11-30)
+**Commit Message**: Merge pull request #10698 from streetwriters/fix/update-sodium
 
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-6b980757.aar` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:666724d95d3edeaeb542474d54cbbc25a0521884cf434e7ba377e1bfc080ec83
-+size 29984111
-```
+mobile: update react-native-sodium to 2.0.0-alpha.4
 
-**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-6b980757.aar` (added, +3/-0)
+**File**: `apps/mobile/ios/Podfile.lock` (modified, +22/-2)
 ```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:469e4fcd4a6bc153a9c064e395069c2c39940df8b887666fbacafab21cfa0888
-+size 8897563
-```
-
-**File**: `apps/mobile/ios/.prebuilt-xcframeworks/react-native-quick-sqlite-debug-7d4fd352.xcframework.zip` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:fc97d60e27a68371e401e41942d27d43ad2daecde8cb2f81317871f569fd0ad3
-+size 15393082
-```
-
-**File**: `apps/mobile/ios/.prebuilt-xcframeworks/react-native-quick-sqlite-release-7d4fd352.xcframework.zip` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+version https://git-lfs.github.com/spec/v1
-+oid sha256:b0738d27a2201be7f0a9a9e63f8a5d1fb5b12e0f79006d1eede517bd5a4d02a9
-+size 16781701
-```
-
-**File**: `apps/mobile/ios/Podfile.lock` (modified, +3/-3)
-```diff
-@@ -1755,7 +1755,7 @@ PODS:
+@@ -1708,9 +1708,29 @@ PODS:
      - Yoga
    - react-native-share-extension (2.9.5):
      - React
--  - react-native-sodium (2.0.0-alpha.1):
-+  - react-native-sodium (2.0.0-alpha.2):
+-  - react-native-sodium (2.0.0-alpha.2):
++  - react-native-sodium (2.0.0-alpha.4):
      - Base64
++    - hermes-engine
++    - RCTRequired
++    - RCTTypeSafety
      - React-Core
++    - React-Core-prebuilt
++    - React-debug
++    - React-Fabric
++    - React-featureflags
++    - React-graphics
++    - React-ImageManager
++    - React-jsi
++    - React-NativeModulesApple
++    - React-RCTFabric
++    - React-renderercss
++    - React-rendererdebug
++    - React-utils
++    - ReactCodegen
++    - ReactCommon/turbomodule/bridging
++    - ReactCommon/turbomodule/core
++    - ReactNativeDependencies
++    - Yoga
    - react-native-theme-switch-animation (0.6.0):
-@@ -3173,12 +3173,12 @@ SPEC CHECKSUMS:
-   react-native-notification-sounds: ce106d58df0dd384bccbd2e84fb53accab7cc068
-   react-native-orientation-locker: cc6f357b289a2e0dd2210fea0c52cb8e0727fdaa
-   react-native-pdf: 70836b3b48595c7f85a3aa2b5d122b175c455733
--  react-native-quick-sqlite: 41588741c066601d29ee2fb7a295e5cf46f62d23
-+  react-native-quick-sqlite: c8abd0e68fe045620fcc626041950d6b2fa2c88a
-   react-native-restart: f2a57ccec2e6481deb1f19958ac60c0813313784
+     - hermes-engine
+     - RCTRequired
+@@ -3123,7 +3143,7 @@ SPEC CHECKSUMS:
    react-native-safe-area-context: 42a1b4f8774b577d03b53de7326e3d5757fe9513
    react-native-screenguard: 4daf8cb9c41b1c5a37c1db285832c481459ed4de
    react-native-share-extension: fdc6aaab51591a2d445df239c446aaa3a99658ec
--  react-native-sodium: bcea1f5e08a3f2ea918c96dce7b7964c8c9c196f
-+  react-native-sodium: 12293ab339b0561a710493bb34888ce2709849df
+-  react-native-sodium: 12293ab339b0561a710493bb34888ce2709849df
++  react-native-sodium: 21de87eedfd6469925b8ee521de20885b1b5d552
    react-native-theme-switch-animation: eaa4470e7539e317c7612e60028d6ee902fe1183
-   react-native-upload: 7b7ad336c3db703b68a8c07cf38e9319ae90d695
+   react-native-upload: 44bc4d02c398fd3d4ab2856a00c9bb106d27a45e
    react-native-view-shot: fb3c0774edb448f42705491802a455beac1502a2
 ```
 
-**File**: `apps/mobile/package-lock.json` (modified, +7/-431)
+**File**: `apps/mobile/package-lock.json` (modified, +4/-4)
 ```diff
 @@ -15,7 +15,7 @@
          "@ammarahmed/react-native-eventsource": "1.1.0",
          "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
          "@ammarahmed/react-native-share-extension": "^2.9.5",
--        "@ammarahmed/react-native-sodium": "^2.0.0-alpha.1",
-+        "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
-         "@ammarahmed/react-native-upload": "^6.33.0",
+-        "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
++        "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
+         "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
          "@azure/core-asynciterator-polyfill": "^1.0.2",
          "@bam.tech/react-native-image-resizer": "3.0.11",
-@@ -108,7 +108,7 @@
-         "react-native-pdf": "^7.0.3",
-         "react-native-progress": "5.0.0",
-         "react-native-qrcode-svg": "^6.0.6",
--        "react-native-quick-sqlite": "github:streetwriters/react-native-quick-sqlite",
-+        "react-native-quick-sqlite": "github:streetwriters/react-native-quick-sqlite#02e75698b088325106d28ac2010e0e8df386d665",
-         "react-native-reanimated": "^4.2.0",
-         "react-native-reanimated-progress-bar": "1.0.1",
-         "react-native-restart": "^0.0.28",
-@@ -532,9 +532,9 @@
+@@ -530,9 +530,9 @@
        }
      },
      "node_modules/@ammarahmed/react-native-sodium": {
--      "version": "2.0.0-alpha.1",
--      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.1.tgz",
--      "integrity": "sha512-8vdUot+exS2/taq5HxkAab7h6nQfLuA1X4wgwSAVfv8qjKRrMoqD/obJoXWh17We0t6flNgFKZX8t63XYs9B4g==",
-+      "version": "2.0.0-alpha.2",
-+      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.2.tgz",
-+      "integrity": "sha512-u13BUb3Vg8xCIMo7dwwyQK8YyZ3deAY3B1KE+XeOPQRcW6LpvYU6HmFDCSTlxmCB3yPLKjU3CgpfTcoiv8X+aA==",
+-      "version": "2.0.0-alpha.2",
+-      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.2.tgz",
+-      "integrity": "sha512-u13BUb3Vg8xCIMo7dwwyQK8YyZ3deAY3B1KE+XeOPQRcW6LpvYU6HmFDCSTlxmCB3yPLKjU3CgpfTcoiv8X+aA==",
++      "version": "2.0.0-alpha.4",
++      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.4.tgz",
++      "integrity": "sha512-alpb/y1cWGwJDNHntbpv7QZq/EIBaNgr6J9Jk3m3+uqeH/ZIunllQeVfruevH2QTBV2Du91VNGdy+KUsOAB5bw==",
        "license": "ISC"
      },
      "node_modules/@ammarahmed/react-native-upload": {
-@@ -5325,12 +5325,6 @@
-         "node": ">=18"
-       }
-     },
--    "node_modules/@sqltools/formatter": {
--      "version": "1.2.5",
--      "resolved": "https://registry.npmjs.org/@sqltools/formatter/-/formatter-1.2.5.tgz",
--      "integrity": "sha512-Uy0+khmZqUrUGm5dmMqVlnvufZRSK0FbYzVgp0UMstm+F5+W2/jnEEQyc9vo1ZR/E5ZI/B1WjjoTqBqwJL6Krw==",
--      "license": "MIT"
--    },
-     "node_modules/@streetwriters/kysely": {
-       "version": "0.27.4",
-       "resolved": "https://registry.npmjs.org/@streetwriters/kysely/-/kysely-0.27.4.tgz",
-@@ -6510,15 +6504,6 @@
-         "url": "https://github.com/chalk/ansi-styles?sponsor=1"
-       }
-     },
--    "node_modules/ansis": {
--      "version": "3.17.0",
--      "resolved": "https://registry.npmjs.org/ansis/-/ansis-3.17.0.tgz",
--      "integrity": "sha512-0qWUglt9JEqLFr3w1I1pbrChn1grhaiAR2ocX1PP/flRmxgtwTzPFFFnfIlD6aMOLQZgSuCRlidD70lvx8yhzg==",
--      "license": "ISC",
--      "engines": {
--        "node": ">=14"
--      }
--    },
-     "node_modules/any-observable": {
-       "version": "0.3.0",
-       "resolved": "https://registry.npmjs.org/any-observable/-/any-observable-0.3.0.tgz",
-@@ -6542,15 +6527,6 @@
-         "node": ">= 8"
-       }
-     },
--    "node_modules/app-root-path": {
--      "version": "3.1.0",
--      "resolved": "https://registry.npmjs.org/app-root-path/-/app-root-path-3.1.0.tgz",
--      "integrity": "sha512-biN3PwB2gUtjaYy/isrU3aNWI5w+fAfvHkSvCKeQGxhmYpwKFUxudR3Yya+KqVRHBmEDYh+/lTozYCFbmzX4nA==",
--      "license": "MIT",
--      "engines": {
--        "node": ">= 6.0.0"
--      }
--    },
-     "node_modules/appdirsjs": {
-       "version": "1.2.7",
-       "resolved": "https://registry.npmjs.org/appdirsjs/-/appdirsjs-1.2.7.tgz",
-@@ -6623,21 +6599,6 @@
-         "node": ">=8.0.0"
-       }
-     },
--    "node_modules/available-typed-arrays": {
--      "version": "1.0.7",
--      "resolved": "https://registry.npmjs.org/available-typed-arrays/-/available-typed-arrays-1.0.7.tgz",
--      "integrity": "sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==",
--      "license": "MIT",
--      "dependencies": {
--        "possible-typed-array-names": "^1.0.0"
--      },
--      "engines": {
--        "node": ">= 0.4"
--      },
--      "funding": {
--        "url": "https://github.com/sponsors/ljharb"
--      }
--    },
-     "node_modules/avvio": {
-       "version": "8.4.0",
-       "resolved": "https://registry.npmjs.org/avvio/-/avvio-8.4.0.tgz",
-@@ -7361,24 +7322,6 @@
-       "dev": true,
-       "license": "MIT"
-     },
--    "node_modules/call-bind": {
--      "version": "1.0.9",
--      "resolved": "https://registry.npmjs.org/call-bind/-/call-bind-1.0.9.tgz",
--      "integrity": "sha512-a/hy+pNsFUTR+Iz8TCJvXudKVLAnz/DyeSUo10I5yvFDQJBFU2s9uqQpoSrJlroHUKoKqzg+epxyP9lqFdzfBQ==",
--      "license": "MIT",
--      "dependencies": {
--        "call-bind-apply-helpers": "^1.0.2",
--        "es-define-property": "^1.0.1",
--        "get-intrinsic": "^1.3.0",
--        "set-function-length": "^1.2.2"
--      },
--      "engines": {
--        "node": ">= 0.4"
--      },
--      "funding": {
--        "url": "https://github.com/sponsors/ljharb"
--      }
--    },
-     "node_modules/call-bind-apply-helpers": {
-       "version": "1.0.2",
-       "resolved": "https:
 ```
 
-**File**: `apps/mobile/package.json` (modified, +2/-2)
+**File**: `apps/mobile/package.json` (modified, +1/-1)
 ```diff
 @@ -33,7 +33,7 @@
      "@ammarahmed/react-native-eventsource": "1.1.0",
      "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
      "@ammarahmed/react-native-share-extension": "^2.9.5",
--    "@ammarahmed/react-native-sodium": "^2.0.0-alpha.1",
-+    "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
-     "@ammarahmed/react-native-upload": "^6.33.0",
+-    "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
++    "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
+     "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
      "@azure/core-asynciterator-polyfill": "^1.0.2",
      "@bam.tech/react-native-image-resizer": "3.0.11",
-@@ -126,7 +126,7 @@
-     "react-native-pdf": "^7.0.3",
-     "react-native-progress": "5.0.0",
-     "react-native-qrcode-svg": "^6.0.6",
--    "react-native-quick-sqlite": "github:streetwriters/react-native-quick-sqlite",
-+    "react-native-quick-sqlite": "github:streetwriters/react-native-quick-sqlite#02e75698b088325106d28ac2010e0e8df386d665",
-     "react-native-reanimated": "^4.2.0",
-     "react-native-reanimated-progress-bar": "1.0.1",
-     "react-native-restart": "^0.0.28",
 ```
 
 ---
 
-### Incident Patch 3: `593ea2c4` (2026-11-23)
-**Commit Message**: mobile: fix prebuilt pod unzip
+### Incident Patch 3: `1a343be0` (2026-11-30)
+**Commit Message**: Merge pull request #10730 from streetwriters/fix/fts5-html-tag-names
 
-**File**: `apps/mobile/ios/scripts/prebuilt_pods.rb` (modified, +1/-1)
+Fix/fts5 html tag names
+
+**File**: `.eslintignore` (modified, +0/-2)
 ```diff
-@@ -64,7 +64,7 @@ def self.unzip_artifact(zip, destination)
+@@ -15,8 +15,6 @@ apps/mobile/e2e/
  
-     FileUtils.rm_rf(destination)
-     FileUtils.mkdir_p(destination)
--    system('unzip', '-oq', zip, '-d', destination) || raise(
-+    system('ditto', '-x', '-k', zip, destination) || raise(
-       "[Prebuilt iOS] failed to unzip #{zip}"
-     )
-     FileUtils.touch(marker)
+ # web
+ apps/web/public/an.js
+-apps/web/src/common/sqlite/wa-sqlite-async.js
+-apps/web/src/common/sqlite/wa-sqlite.js
+ 
+ # editor
+ packages/editor/styles/
+```
+
+**File**: `apps/desktop/package-lock.json` (modified, +28/-28)
+```diff
+@@ -19,7 +19,7 @@
+         "electron-updater": "^6.6.2",
+         "icojs": "^0.19.5",
+         "sqlite-better-trigram": "0.0.5",
+-        "sqlite3-fts5-html": "^0.0.6",
++        "sqlite3-fts5-html": "^0.0.7",
+         "typed-emitter": "^2.1.0",
+         "yargs": "^17.7.2",
+         "zod": "3.24.3"
+@@ -6085,23 +6085,23 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.6.tgz",
+-      "integrity": "sha512-+15ntK7L68G/yuM+vyKAFxzLM/TRwjNoWAkFr0q+jXcdwfTUOrU2painloOIWnqN/meT0N1kdOltaHgyGS9MaA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.7.tgz",
++      "integrity": "sha512-nv+PtV71TVO0SComJwVPtcFALFS6dPkCu7FENnr+DHjRldDgl/UXy8ARHwity53CciTbe5VHZZmO5DpehJhzTQ==",
+       "license": "Public Domain",
+       "optionalDependencies": {
+-        "sqlite3-fts5-html-darwin-arm64": "0.0.6",
+-        "sqlite3-fts5-html-darwin-x64": "0.0.6",
+-        "sqlite3-fts5-html-linux-arm64": "0.0.6",
+-        "sqlite3-fts5-html-linux-x64": "0.0.6",
+-        "sqlite3-fts5-html-windows-arm64": "0.0.6",
+-        "sqlite3-fts5-html-windows-x64": "0.0.6"
++        "sqlite3-fts5-html-darwin-arm64": "0.0.7",
++        "sqlite3-fts5-html-darwin-x64": "0.0.7",
++        "sqlite3-fts5-html-linux-arm64": "0.0.7",
++        "sqlite3-fts5-html-linux-x64": "0.0.7",
++        "sqlite3-fts5-html-windows-arm64": "0.0.7",
++        "sqlite3-fts5-html-windows-x64": "0.0.7"
+       }
+     },
+     "node_modules/sqlite3-fts5-html-darwin-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.6.tgz",
+-      "integrity": "sha512-qMSUJs9py8X5VK96YuiRrORCSxINoIaK/lYOQt7dGwOGnfP8qpdvj5FoQMkNnb5s2kd2xqko1o5io3iJFq2sZA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.7.tgz",
++      "integrity": "sha512-2pr8OC/ipd0JS0x4EcyexdTAxRdvjEXPAo92EHmgUxvFt8X6NW/J5p8BLQYZloHiM5H27s0smuQSVk1bO0qQ5Q==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6112,9 +6112,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-darwin-x64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.6.tgz",
+-      "integrity": "sha512-T7ouo1HZffrfuVKy0GkPR6dJvGeiaaWlqCDrQdNvpL7F6DUyaZIGd9FJSwxBjTWaOTOW7glg+sedBGntokpZqw==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.7.tgz",
++      "integrity": "sha512-X54FHwH6oUaLuDWNyufCorQu5CiUkdt+pzrX40xb+Faqvr07Tn817jmETb5FVOaYI/Icmb+UZJ4vVCt21sXnyQ==",
+       "cpu": [
+         "x64"
+       ],
+@@ -6125,9 +6125,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-linux-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.6.tgz",
+-      "integrity": "sha512-Xl4pokUU4OsyroHYAoCFh7R03s6V2ApcQZImmNsVpWlAviVhlAQ3NxSBhXtJ2HNyyVJjnkJZvQnXG0zRBLZDXw==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.7.tgz",
++      "integrity": "sha512-69fbGzpgSBVclrhBK8afBLC3FhUOT0Z4MgLB30gdfvxgUXyy7J83/MywS1fwd4qPteTN1LiPZ2YQI22T610IEg==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6138,9 +6138,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-linux-x64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.6.tgz",
+-      "integrity": "sha512-v+h7nP4BliFcqVfbWE7aCN9MUqyqzPNOzl/8eautN5dZCHEvQErhVgIzZfCFDnJf0Xp73eXJLu5mnyJYFf3x3A==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.7.tgz",
++      "integrity": "sha512-SjgzZr41e4xT+3ESWt+evqdOyWZImRSf4fE9Rw8Byxp1DGYqMF9Y+FHPPtoCmRyj30pUeaSj0VxUwq/KMe9fOQ==",
+       "cpu": [
+         "x64"
+       ],
+@@ -6151,9 +6151,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-windows-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.6.tgz",
+-      "integrity": "sha512-460bqs+vA4I0GTyviFPD53I4ivPjrhJNr3tDhWEmd2p+aNDfxvz1z0BAw4Su1sVxhCe/up1oMDCxC1z7dEyfmA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.7.tgz",
++      "integrity": "sha512-JOVlXJNnPPIF/SQbpGEuPX68BNA1AkO9QK6pkXTZXncKdwFMAcCu3LcWvAngJ2Q1dqSmjf+LPPMt7Un8PSeLCw==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6164,9 +6164,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-windows-x64": {
+-      "version": "0.0.6",
+-      "resolved"
+```
+
+**File**: `apps/desktop/package.json` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@
+     "electron-updater": "^6.6.2",
+     "icojs": "^0.19.5",
+     "sqlite-better-trigram": "0.0.5",
+-    "sqlite3-fts5-html": "^0.0.6",
++    "sqlite3-fts5-html": "^0.0.7",
+     "typed-emitter": "^2.1.0",
+     "yargs": "^17.7.2",
+     "zod": "3.24.3"
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-6b980757.aar` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:666724d95d3edeaeb542474d54cbbc25a0521884cf434e7ba377e1bfc080ec83
+-size 29984111
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-b2e44412.aar` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:22c8a08442544e957f30ee5159b71f8939c208424311461e7a9c053a82209dc8
++size 29987281
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-6b980757.aar` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:469e4fcd4a6bc153a9c064e395069c2c39940df8b887666fbacafab21cfa0888
+-size 8897563
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-b2e44412.aar` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:58230d5ac9677cd3834d1492983732382f2f3e76b81529b71447ae6181a2ab06
++size 8898230
+```
+
+**File**: `apps/mobile/ios/.prebuilt-xcframeworks/react-native-quick-sqlite-debug-1edafe83.xcframework.zip` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:d05f303efd1c9ea251c1f0e86cab2831ce83ef7cee0ad6d0af5f26e8887587f9
++size 18224537
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10722** (2026-11-23): mobile: release v3.4.17 (@kashaf-ansari-dev)
-- **PR #10721** (2026-11-23): web: bump version to 3.4.14 (@01zulfi)
-- **PR #10693** (2026-11-19): mobile: don't show tabId error when re-uploading attachments (@kashaf-ansari-dev)
-- **PR #10692** (2026-11-18): mobile: fix legacy backup restore from files on iOS (@kashaf-ansari-dev)
-- **PR #10691** (2026-11-18): mobile: ask for password only when legacy backup is encrypted (@kashaf-ansari-dev)
-- **PR #10682** (2026-11-23): Fix/mobile report issue toast (@kashaf-ansari-dev)
+- **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
+- **PR #10748** (2026-11-30): mobile: release v3.4.18 (@kashaf-ansari-dev)
+- **PR #10734** (2026-12-01): web: redesign keyboard shortcuts dialog (@01zulfi)
+- **PR #10731** (2026-11-27): Fix/search review followups (@kashaf-ansari-dev)
+- **PR #10730** (2026-11-30): Fix/fts5 html tag names (@kashaf-ansari-dev)
+- **PR #10729** (2026-11-26): web: redesign pdf preview dialog top bar (@01zulfi)
 
 ---
 
@@ -1261,58 +1111,40 @@ editor: exit code block on triple enter on android
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in code-block.ts
+## X. mobile: fix sync rerunning on network change
 
 **RULE**:
-When implementing operations in `packages/editor/src/extensions/code-block/code-block.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/app/hooks/use-app-events.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `926059b0`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fe36b2f`: mobile: fix sync rerunning on network change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/editor/src/extensions/code-block/code-block.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app/hooks/use-app-events.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      }),
-      new Plugin({
-        props: {
-          handleDOMEvents: {
-            beforeinput: (view, event) => {
-              const inputEvent = event as InputEvent;
-              const isEnter =
-                inputEvent.inputType === "insertParagraph" ||
-                inputEvent.inputType === "insertLineBreak" ||
-                (inputEvent.inputType === "insertText" &&
-                  inputEvent.data === "\n");
-
-              if (!isEnter) return false;
-
-              const { $from, empty } = view.state.selection;
-              if (!empty || $from.parent.type.name !== this.name) return false;
-
-              if (
-                this.options.exitOnTripleEnter &&
-                exitOnTripleEnter(this.editor, $from)
-              ) {
-                event.preventDefault();
-                // PM's beforeinput is skipped, so cancel the patched
-                // prosemirror-view Android/iOS Enter fallbacks ourselves
-                const input = (
-                  view as unknown as {
-                    input?: {
-                      lastAndroidEnter?: number;
-                      androidEnterFallbackTimeout?: ReturnType<
-                        typeof setTimeout
-   
+import NetInfo, {
+  NetInfoState,
+  NetInfoSubscription
+} from "@react-native-community/netinfo";
+    let wasOnline: boolean | undefined;
+    const onInternetStateChanged = async (state: NetInfoState) => {
+      const isOnline =
+        !!state.isConnected && state.isInternetReachable === true;
+      const cameOnline = wasOnline === false && isOnline;
+      wasOnline = isOnline;
+      if (!cameOnline || !syncedOnLaunch.current) return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
+    const onInternetStateChanged = async () => {
+      if (!syncedOnLaunch.current) return;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `926059b0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fe36b2f` are properly handled with clean fallback behavior.

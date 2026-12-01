@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-OBYP",
-    "timestamp": "2026-11-30T01:11:27.121Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "4931fab392bd753a07d717bea81738fbb91391161716ad2b9f5a586b1eaabfcf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-OH21",
-    "timestamp": "2026-11-30T01:11:33.721Z",
-    "repository": "storybookjs/storybook",
-    "learningId": "learn-github-storybookjs-storybook",
-    "contentHash": "15933e23a9f9f07f7f070853ce8bf2bfae041d5d0ed455d0627832da8a0941a9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-ZSZZ",
-    "timestamp": "2026-11-30T01:20:22.415Z",
-    "repository": "sentence-transformers/all-MiniLM-L6-v2",
-    "learningId": "learn-huggingface-sentence-transformers-all-minilm-l6-v2",
-    "contentHash": "62ebf4d93ccd7d2284a4b79ac75838acbc93530904f8df965f722e46eec5283d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-CHZ8",
     "timestamp": "2026-11-30T01:30:14.660Z",
     "repository": "cross-encoder/ms-marco-MiniLM-L6-v2",
@@ -7490,6 +7445,51 @@
     "repository": "langchain4j/langchain4j",
     "learningId": "learn-github-langchain4j-langchain4j",
     "contentHash": "251780b7932f9138ff9186aa3a745c9081bc84d6480a75fbf7dcf4f042c70959",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-G4VP",
+    "timestamp": "2026-12-01T14:24:33.973Z",
+    "repository": "apple/LensVLM-9B",
+    "learningId": "learn-huggingface-apple-lensvlm-9b",
+    "contentHash": "aee7b35447c140c3c4f4f96781a80eccecdc31eb7f81bfb1ddfa008324413b5d",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-GBMQ",
+    "timestamp": "2026-12-01T14:24:42.722Z",
+    "repository": "streetwriters/notesnook",
+    "learningId": "learn-github-streetwriters-notesnook",
+    "contentHash": "a3a0f3dec5a7754f2beaf5169fa3bd3a8622c8417b8105cd1cc45cf49667f2bd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-GFOV",
+    "timestamp": "2026-12-01T14:24:47.983Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "a7ebd03afea93c62b1be311bcc7700fb1749bd53941c488ce835a7bd5976bb81",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

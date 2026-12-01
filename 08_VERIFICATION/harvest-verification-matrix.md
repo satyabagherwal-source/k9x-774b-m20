@@ -15007,3 +15007,6 @@
 | `CYCLE-20261201-32J2` | `2026-12-01T14:14:24.398Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11585` | Yes (`80fd827c...`) |
 | `CYCLE-20261201-34CS` | `2026-12-01T14:14:26.764Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11586` | Yes (`251780b7...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T14:15:03.718Z` | `siderolabs-talos` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-710F0A10` [Domain D] | Yes (`ab295292...`) |
+| `CYCLE-20261201-G4VP` | `2026-12-01T14:24:33.973Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`aee7b354...`) |
+| `CYCLE-20261201-GBMQ` | `2026-12-01T14:24:42.722Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11587` | Yes (`a3a0f3de...`) |
+| `CYCLE-20261201-GFOV` | `2026-12-01T14:24:47.983Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11588` | Yes (`a7ebd03a...`) |

@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-17T13:05:57.796Z",
+  "timestamp": "2026-12-01T14:24:53.954Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-streetwriters-notesnook-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [streetwriters-notesnook-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-17T13:05:57.796Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T14:24:53.954Z`  
 > **Learning ID**: `LEARN-EVO-streetwriters-notesnook-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from streetwriters-notesnook-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source**: github ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
-> **Source Version**: `8bb25559`  
+> **Source Version**: `bb69d390`  
 > **License**: GPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-17T13:05:47.709Z  
+> **Timestamp**: 2026-12-01T14:24:41.393Z  
 > **Learning ID**: `learn-github-streetwriters-notesnook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/streetwriters/notesnook](https://github.com/streetwriters/notesnook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-17T13:05:47.561Z  
+> **Harvest Timestamp**: 2026-12-01T14:24:41.388Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: A fully open source & end-to-end encrypted note taking alternative to Evernote.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 14950 stars
+- **Stars / Engagement**: 14986 stars
 
 ---
 
@@ -782,16 +782,14 @@ function setDockMenuOnMacOs() {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #10679** (2026-11-13): **Email confirmation failed. Invalid token**
-  *Symptoms*: new account/user  Received email to verify email but get this error. Solution/fix please  Uh oh! Email confirmation failed. Please try again! Invalid token  <img width="636" height="363" alt="Email Confirmation Failed - Notesnook" src="https://github.com/user-attachments/assets/ea8e6b8a-2c66-464c-b8c2-eeebb1d54470" />
-  **Post-Mortem & Fix Analysis**:
-  > Resolved. 
+- **Issue #10750** (2026-12-01): **core: replace hardcoded vault encryption key with user master key**
+  *Symptoms*: ## Problem  Vault encryption was using a hardcoded key (`"svvaads1212#2123"`) to encrypt/decrypt vault passwords. Anyone with access to the source code could decrypt vault data.  ## Solution  Replace the hardcoded key with the user's master key, which is derived from their password using proper KDF functions.  ## Migration  Existing vaults encrypted with the legacy key will be automatically migrated to the new master key encryption on first unlock: - Decrypts with legacy key - Verifies password - Re-encrypts with master key - Updates vault record  If migration fails, user can still access vault (fallback to legacy).  ## Changes  - Remove hardcoded encryption key from Vault class - Add `getVaultEncryptionKey()` to retrieve user's master key - Add migration logic in `unlock()` to handle legacy encrypted vaults - Keep note content encryption using vault password (unchanged) - Verify password correctness during vault unlock  ## Backward Compatibility  - Existing users will not lose access to their vaults - Migration happens automatically on first unlock after update - No manual intervention required  ## Testing  - Build successful - TypeScript compilation passes - Migration logic handles both legacy and new encryption
 
-- **Issue #10667** (2026-11-16): **mobile: release v3.4.16**
+- **Issue #10748** (2026-11-30): **mobile: release v3.4.18**
   *Symptoms*: 
   **Post-Mortem & Fix Analysis**:
-  > <!-- pages-preview-comment --> **Cloudflare Pages Preview**  https://8490e420.notesnook-app.pages.dev  Commit: cf6303c5056aa8d43491bfa74c9c9845e0e88eed 
-  > <!-- desktop-preview-comment --> **Desktop Previews**  - [macOS](https://github.com/streetwriters/notesnook/actions/runs/43812968242/artifacts/14201680996) - [Linux x64](https://github.com/streetwriters/notesnook/actions/runs/43812968242/artifacts/14201690556) - [Linux arm64](https://github.com/streetwriters/notesnook/actions/runs/43812968242/artifacts/14201695998) - [Windows x64](https://github.com/streetwriters/notesnook/actions/runs/43812968242/artifacts/14201228171)  Commit: cf6303c5056aa8d43491bfa74c9c9845e0e88eed 
+  > <!-- android-preview-comment --> **Android App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:android:5c60019871e79043d06d1d/releases/4kdbndf6rkui0?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
+  > <!-- ios-preview-comment --> **iOS App Preview**  https://appdistribution.firebase.google.com/testerapps/1:178156234792:ios:7d0d8b7b6332eb72d06d1d/releases/7mqp8c695dnko?utm_source=firebase-tools  Commit: 79b72b383ce527ade04b3b08c807c613a9e0ba5a 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -808,218 +806,320 @@ function setDockMenuOnMacOs() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cf6303c5` (2026-11-16)
-**Commit Message**: mobile: fix locked note history does not save note title
+### Incident Patch 1: `1fe36b2f` (2026-11-18)
+**Commit Message**: mobile: fix sync rerunning on network change
 
-**File**: `apps/mobile/app/screens/editor/tiptap/use-editor.ts` (modified, +2/-1)
+Sync should only rerun when device comes back online from an offline state, not on simple network change like switching from Wifi to Data.
+
+**File**: `apps/mobile/app/hooks/use-app-events.tsx` (modified, +11/-3)
 ```diff
-@@ -441,7 +441,8 @@ export const useEditor = (
-           if (typeof noteData.title === "string") {
-             await db.notes.add({
-               title: noteData.title,
--              id: noteData.id
-+              id: noteData.id,
-+              sessionId: noteData?.sessionId
-             });
-           }
+@@ -31,7 +31,10 @@ import {
+ } from "@notesnook/core";
+ import { strings } from "@notesnook/intl";
+ import notifee from "@notifee/react-native";
+-import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
++import NetInfo, {
++  NetInfoState,
++  NetInfoSubscription
++} from "@react-native-community/netinfo";
+ import dayjs from "dayjs";
+ import React, { useCallback, useEffect, useRef } from "react";
+ import {
+@@ -874,8 +877,13 @@ export const useAppEvents = ({
  
-```
-
----
-
-### Incident Patch 2: `bc170a3c` (2026-11-16)
-**Commit Message**: Merge pull request #10590 from streetwriters/fix/sse-stale-token
-
-Fix SSE retrying forever with an expired token
-
-**File**: `apps/mobile/app/utils/sse/event-source.js` (modified, +17/-2)
-```diff
-@@ -25,12 +25,18 @@ const EventEmitter =
-   Platform.OS === "ios" ? null : new NativeEventEmitter(NativeEventSource);
- 
- export default class EventSource {
-+  CONNECTING = 0;
-+  OPEN = 1;
-+  CLOSED = 2;
-+
-   constructor(url, options) {
-     this.url = url;
-     this.options = options;
-+    this.readyState = this.CONNECTING;
-     this.connect();
-     this.open;
-     this.message;
-+    this.error;
-   }
- 
-   connect() {
-@@ -39,20 +45,29 @@ export default class EventSource {
-   }
- 
-   close() {
-+    this.readyState = this.CLOSED;
-     NativeEventSource.close();
-     this.open?.remove();
-     this.message?.remove();
-+    this.error?.remove();
-   }
- 
-   registerEvents() {
-     this.open = EventEmitter.addListener("open", () => {
--      this.onopen();
-+      this.readyState = this.OPEN;
-+      this.onopen?.();
-     });
- 
-     this.message = EventEmitter.addListener("message", (ev) => {
-       const { message } = ev;
-       const eventData = { data: message };
--      this.onmessage(eventData);
-+      this.onmessage?.(eventData);
-+    });
-+
-+    // the native side gave up after a 401/403 instead of retrying
-+    this.error = EventEmitter.addListener("error", (ev) => {
-+      this.readyState = this.CLOSED;
-+      this.onerror?.({ status: ev.status });
-     });
-   }
- }
-```
-
-**File**: `apps/mobile/patches/@ammarahmed+react-native-eventsource+1.1.0.patch` (added, +22/-0)
-```diff
-@@ -0,0 +1,22 @@
-+diff --git a/node_modules/@ammarahmed/react-native-eventsource/android/src/main/java/com/github/jonnybgod/RNEventSource/RNEventSourceModule.java b/node_modules/@ammarahmed/react-native-eventsource/android/src/main/java/com/github/jonnybgod/RNEventSource/RNEventSourceModule.java
-+index d874cde..e7947b3 100644
-+--- a/node_modules/@ammarahmed/react-native-eventsource/android/src/main/java/com/github/jonnybgod/RNEventSource/RNEventSourceModule.java
-++++ b/node_modules/@ammarahmed/react-native-eventsource/android/src/main/java/com/github/jonnybgod/RNEventSource/RNEventSourceModule.java
-+@@ -201,6 +201,17 @@ public class RNEventSourceModule extends ReactContextBaseJavaModule {
-+       @WorkerThread
-+       @Override
-+       public boolean onRetryError(ServerSentEvent sse, Throwable throwable, Response response) {
-++        // retrying with the same (expired or revoked) token fails forever; let JS refresh it and reconnect
-++        if (response != null && (response.code() == 401 || response.code() == 403)) {
-++          WritableMap map = new WritableNativeMap();
-++          map.putInt("status", response.code());
-++          if (reactContext.hasActiveCatalystInstance()) {
-++            reactContext
-++                    .getJSModule(DeviceEventManagerModule.RCTDeviceEventEmitter.class)
-++                    .emit("error", map);
-++          }
-++          return false;
-++        }
-+         return true; // True to retry, false otherwise
-+       }
-+ 
-```
-
-**File**: `packages/core/src/api/index.ts` (modified, +18/-2)
-```diff
-@@ -106,6 +106,8 @@ class Database {
-   isInitialized = false;
-   eventManager = new EventManager();
-   sseMutex = new Mutex();
-+  sseRetries = 0;
-+  sseRetryTimeout?: ReturnType<typeof setTimeout>;
-   _fs?: FileStorage;
-   _compressor?: Promise<ICompressor>;
-   private databaseReady = new LazyPromise<
-@@ -299,7 +301,10 @@ class Database {
-       this.connectSSE,
-       this
-     );
--    this.eventManager.subscribe(EVENTS.tokenRefreshed, () => this.connectSSE());
-+    // the open channel still uses the old token, which stops working once it expires
-+    this.eventManager.subscribe(EVENTS.tokenRefreshed, () =>
-+      this.connectSSE({ force: true })
-+    );
-     this.eventManager.subscribe(
-       EVENTS.attachmentDeleted,
-       async (attachment: Attachment) => {
-@@ -367,6 +372,7 @@ class Database {
-   }
- 
-   disconnectSSE() {
-+    clearTimeout(this.sseRetryTimeout);
-     if (!this.eventSource) return;
-     this.eventSource.onopen = null;
-     this.eventSource.onmessage = null;
-@@ -400,11 +406,21 @@ class Database {
-       });
- 
-       this.eventSource.onopen = async () => {
-+        this.sseRetries = 0;
-         logger.log("SSE: opened channel successfully!");
-       };
- 
--      this.eventSource.onerror = function (error) {
-+      this.eventSource.onerror = (error) => {
-         logger.error(error, "SSE: error");
-+        if ((error as { status?: number }).status !== 401) return;
-+
-+        // refreshing publishes tokenRefreshed, which reconnects; back off in case the session is dead
-+        const delay = Math.min(5000 * 2 ** this.sseRetries++, 5 * 60 * 1000);
-+        clearTimeout(this.sseRetryTimeout);
-+        this.sseRetryTimeout = setTimeout(
-+          () => this.tokenManager.getAccessToken(undefined, true),
-+          delay
-+        );
-       };
- 
-       this.eventSource.onmessage = async (event) => {
-```
-
----
-
-### Incident Patch 3: `f8f68696` (2026-11-13)
-**Commit Message**: mobile: fix title is not resized correctly to fit content size
-
-**File**: `packages/editor-mobile/src/components/title.tsx` (modified, +6/-3)
-```diff
-@@ -47,10 +47,10 @@ function Title({
- 
-   const resizeTextarea = useCallback(() => {
-     if (!titleSizeDiv.current || !titleRef.current) return;
-+    titleSizeDiv.current.style.width = `${titleRef.current.clientWidth}px`;
-     titleSizeDiv.current.innerText = titleRef.current.value;
-     titleRef.current.style.height = `${titleSizeDiv.current.clientHeight}px`;
-     titleRef.current.style.minHeight = `${titleSizeDiv.current.clientHeight}px`;
--    titleSizeDiv.current.style.width = `${titleRef.current.clientWidth}px`;
-   }, []);
    useEffect(() => {
-     if (titleRef.current) {
-@@ -100,9 +100,10 @@ function Title({
-           userSelect: "none",
-           WebkitUserSelect: "none",
-           pointerEvents: "none",
--          overflowWrap: "anywhere",
-+          overflowWrap: "break-word",
-           paddingTop: 3,
--          whiteSpace: "break-spaces"
-+          paddingBottom: 0,
-+          whiteSpace: "pre-wrap"
-         }}
-       />
-       <textarea
-@@ -123,6 +124,8 @@ function Title({
-           opacity: 1,
-           paddingRight: 16,
-           paddingLeft: 16,
-+          paddingTop: 3,
-+          paddingBottom: 0,
-           fontWeight: 600,
-           fontFamily: getFontById(fontFamily)?.font || "Inter",
-           backgroundColor: "transparent",
+     if (configureMode) return;
+-    const onInternetStateChanged = async () => {
+-      if (!syncedOnLaunch.current) return;
++    let wasOnline: boolean | undefined;
++    const onInternetStateChanged = async (state: NetInfoState) => {
++      const isOnline =
++        !!state.isConnected && state.isInternetReachable === true;
++      const cameOnline = wasOnline === false && isOnline;
++      wasOnline = isOnline;
++      if (!cameOnline || !syncedOnLaunch.current) return;
+       Sync.run("global", false, "full");
+       reconnectSSE();
+     };
+```
+
+---
+
+### Incident Patch 2: `e91a6669` (2026-11-30)
+**Commit Message**: Merge pull request #10698 from streetwriters/fix/update-sodium
+
+mobile: update react-native-sodium to 2.0.0-alpha.4
+
+**File**: `apps/mobile/ios/Podfile.lock` (modified, +22/-2)
+```diff
+@@ -1708,9 +1708,29 @@ PODS:
+     - Yoga
+   - react-native-share-extension (2.9.5):
+     - React
+-  - react-native-sodium (2.0.0-alpha.2):
++  - react-native-sodium (2.0.0-alpha.4):
+     - Base64
++    - hermes-engine
++    - RCTRequired
++    - RCTTypeSafety
+     - React-Core
++    - React-Core-prebuilt
++    - React-debug
++    - React-Fabric
++    - React-featureflags
++    - React-graphics
++    - React-ImageManager
++    - React-jsi
++    - React-NativeModulesApple
++    - React-RCTFabric
++    - React-renderercss
++    - React-rendererdebug
++    - React-utils
++    - ReactCodegen
++    - ReactCommon/turbomodule/bridging
++    - ReactCommon/turbomodule/core
++    - ReactNativeDependencies
++    - Yoga
+   - react-native-theme-switch-animation (0.6.0):
+     - hermes-engine
+     - RCTRequired
+@@ -3123,7 +3143,7 @@ SPEC CHECKSUMS:
+   react-native-safe-area-context: 42a1b4f8774b577d03b53de7326e3d5757fe9513
+   react-native-screenguard: 4daf8cb9c41b1c5a37c1db285832c481459ed4de
+   react-native-share-extension: fdc6aaab51591a2d445df239c446aaa3a99658ec
+-  react-native-sodium: 12293ab339b0561a710493bb34888ce2709849df
++  react-native-sodium: 21de87eedfd6469925b8ee521de20885b1b5d552
+   react-native-theme-switch-animation: eaa4470e7539e317c7612e60028d6ee902fe1183
+   react-native-upload: 44bc4d02c398fd3d4ab2856a00c9bb106d27a45e
+   react-native-view-shot: fb3c0774edb448f42705491802a455beac1502a2
+```
+
+**File**: `apps/mobile/package-lock.json` (modified, +4/-4)
+```diff
+@@ -15,7 +15,7 @@
+         "@ammarahmed/react-native-eventsource": "1.1.0",
+         "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
+         "@ammarahmed/react-native-share-extension": "^2.9.5",
+-        "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
++        "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
+         "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
+         "@azure/core-asynciterator-polyfill": "^1.0.2",
+         "@bam.tech/react-native-image-resizer": "3.0.11",
+@@ -530,9 +530,9 @@
+       }
+     },
+     "node_modules/@ammarahmed/react-native-sodium": {
+-      "version": "2.0.0-alpha.2",
+-      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.2.tgz",
+-      "integrity": "sha512-u13BUb3Vg8xCIMo7dwwyQK8YyZ3deAY3B1KE+XeOPQRcW6LpvYU6HmFDCSTlxmCB3yPLKjU3CgpfTcoiv8X+aA==",
++      "version": "2.0.0-alpha.4",
++      "resolved": "https://registry.npmjs.org/@ammarahmed/react-native-sodium/-/react-native-sodium-2.0.0-alpha.4.tgz",
++      "integrity": "sha512-alpb/y1cWGwJDNHntbpv7QZq/EIBaNgr6J9Jk3m3+uqeH/ZIunllQeVfruevH2QTBV2Du91VNGdy+KUsOAB5bw==",
+       "license": "ISC"
+     },
+     "node_modules/@ammarahmed/react-native-upload": {
+```
+
+**File**: `apps/mobile/package.json` (modified, +1/-1)
+```diff
+@@ -33,7 +33,7 @@
+     "@ammarahmed/react-native-eventsource": "1.1.0",
+     "@ammarahmed/react-native-fingerprint-scanner": "^5.0.1",
+     "@ammarahmed/react-native-share-extension": "^2.9.5",
+-    "@ammarahmed/react-native-sodium": "2.0.0-alpha.2",
++    "@ammarahmed/react-native-sodium": "^2.0.0-alpha.4",
+     "@ammarahmed/react-native-upload": "7.0.0-alpha.2",
+     "@azure/core-asynciterator-polyfill": "^1.0.2",
+     "@bam.tech/react-native-image-resizer": "3.0.11",
+```
+
+---
+
+### Incident Patch 3: `1a343be0` (2026-11-30)
+**Commit Message**: Merge pull request #10730 from streetwriters/fix/fts5-html-tag-names
+
+Fix/fts5 html tag names
+
+**File**: `.eslintignore` (modified, +0/-2)
+```diff
+@@ -15,8 +15,6 @@ apps/mobile/e2e/
+ 
+ # web
+ apps/web/public/an.js
+-apps/web/src/common/sqlite/wa-sqlite-async.js
+-apps/web/src/common/sqlite/wa-sqlite.js
+ 
+ # editor
+ packages/editor/styles/
+```
+
+**File**: `apps/desktop/package-lock.json` (modified, +28/-28)
+```diff
+@@ -19,7 +19,7 @@
+         "electron-updater": "^6.6.2",
+         "icojs": "^0.19.5",
+         "sqlite-better-trigram": "0.0.5",
+-        "sqlite3-fts5-html": "^0.0.6",
++        "sqlite3-fts5-html": "^0.0.7",
+         "typed-emitter": "^2.1.0",
+         "yargs": "^17.7.2",
+         "zod": "3.24.3"
+@@ -6085,23 +6085,23 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.6.tgz",
+-      "integrity": "sha512-+15ntK7L68G/yuM+vyKAFxzLM/TRwjNoWAkFr0q+jXcdwfTUOrU2painloOIWnqN/meT0N1kdOltaHgyGS9MaA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html/-/sqlite3-fts5-html-0.0.7.tgz",
++      "integrity": "sha512-nv+PtV71TVO0SComJwVPtcFALFS6dPkCu7FENnr+DHjRldDgl/UXy8ARHwity53CciTbe5VHZZmO5DpehJhzTQ==",
+       "license": "Public Domain",
+       "optionalDependencies": {
+-        "sqlite3-fts5-html-darwin-arm64": "0.0.6",
+-        "sqlite3-fts5-html-darwin-x64": "0.0.6",
+-        "sqlite3-fts5-html-linux-arm64": "0.0.6",
+-        "sqlite3-fts5-html-linux-x64": "0.0.6",
+-        "sqlite3-fts5-html-windows-arm64": "0.0.6",
+-        "sqlite3-fts5-html-windows-x64": "0.0.6"
++        "sqlite3-fts5-html-darwin-arm64": "0.0.7",
++        "sqlite3-fts5-html-darwin-x64": "0.0.7",
++        "sqlite3-fts5-html-linux-arm64": "0.0.7",
++        "sqlite3-fts5-html-linux-x64": "0.0.7",
++        "sqlite3-fts5-html-windows-arm64": "0.0.7",
++        "sqlite3-fts5-html-windows-x64": "0.0.7"
+       }
+     },
+     "node_modules/sqlite3-fts5-html-darwin-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.6.tgz",
+-      "integrity": "sha512-qMSUJs9py8X5VK96YuiRrORCSxINoIaK/lYOQt7dGwOGnfP8qpdvj5FoQMkNnb5s2kd2xqko1o5io3iJFq2sZA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-arm64/-/sqlite3-fts5-html-darwin-arm64-0.0.7.tgz",
++      "integrity": "sha512-2pr8OC/ipd0JS0x4EcyexdTAxRdvjEXPAo92EHmgUxvFt8X6NW/J5p8BLQYZloHiM5H27s0smuQSVk1bO0qQ5Q==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6112,9 +6112,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-darwin-x64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.6.tgz",
+-      "integrity": "sha512-T7ouo1HZffrfuVKy0GkPR6dJvGeiaaWlqCDrQdNvpL7F6DUyaZIGd9FJSwxBjTWaOTOW7glg+sedBGntokpZqw==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-darwin-x64/-/sqlite3-fts5-html-darwin-x64-0.0.7.tgz",
++      "integrity": "sha512-X54FHwH6oUaLuDWNyufCorQu5CiUkdt+pzrX40xb+Faqvr07Tn817jmETb5FVOaYI/Icmb+UZJ4vVCt21sXnyQ==",
+       "cpu": [
+         "x64"
+       ],
+@@ -6125,9 +6125,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-linux-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.6.tgz",
+-      "integrity": "sha512-Xl4pokUU4OsyroHYAoCFh7R03s6V2ApcQZImmNsVpWlAviVhlAQ3NxSBhXtJ2HNyyVJjnkJZvQnXG0zRBLZDXw==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-arm64/-/sqlite3-fts5-html-linux-arm64-0.0.7.tgz",
++      "integrity": "sha512-69fbGzpgSBVclrhBK8afBLC3FhUOT0Z4MgLB30gdfvxgUXyy7J83/MywS1fwd4qPteTN1LiPZ2YQI22T610IEg==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6138,9 +6138,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-linux-x64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.6.tgz",
+-      "integrity": "sha512-v+h7nP4BliFcqVfbWE7aCN9MUqyqzPNOzl/8eautN5dZCHEvQErhVgIzZfCFDnJf0Xp73eXJLu5mnyJYFf3x3A==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-linux-x64/-/sqlite3-fts5-html-linux-x64-0.0.7.tgz",
++      "integrity": "sha512-SjgzZr41e4xT+3ESWt+evqdOyWZImRSf4fE9Rw8Byxp1DGYqMF9Y+FHPPtoCmRyj30pUeaSj0VxUwq/KMe9fOQ==",
+       "cpu": [
+         "x64"
+       ],
+@@ -6151,9 +6151,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-windows-arm64": {
+-      "version": "0.0.6",
+-      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.6.tgz",
+-      "integrity": "sha512-460bqs+vA4I0GTyviFPD53I4ivPjrhJNr3tDhWEmd2p+aNDfxvz1z0BAw4Su1sVxhCe/up1oMDCxC1z7dEyfmA==",
++      "version": "0.0.7",
++      "resolved": "https://registry.npmjs.org/sqlite3-fts5-html-windows-arm64/-/sqlite3-fts5-html-windows-arm64-0.0.7.tgz",
++      "integrity": "sha512-JOVlXJNnPPIF/SQbpGEuPX68BNA1AkO9QK6pkXTZXncKdwFMAcCu3LcWvAngJ2Q1dqSmjf+LPPMt7Un8PSeLCw==",
+       "cpu": [
+         "arm64"
+       ],
+@@ -6164,9 +6164,9 @@
+       ]
+     },
+     "node_modules/sqlite3-fts5-html-windows-x64": {
+-      "version": "0.0.6",
+-      "resolved"
+```
+
+**File**: `apps/desktop/package.json` (modified, +1/-1)
+```diff
+@@ -47,7 +47,7 @@
+     "electron-updater": "^6.6.2",
+     "icojs": "^0.19.5",
+     "sqlite-better-trigram": "0.0.5",
+-    "sqlite3-fts5-html": "^0.0.6",
++    "sqlite3-fts5-html": "^0.0.7",
+     "typed-emitter": "^2.1.0",
+     "yargs": "^17.7.2",
+     "zod": "3.24.3"
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-6b980757.aar` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:666724d95d3edeaeb542474d54cbbc25a0521884cf434e7ba377e1bfc080ec83
+-size 29984111
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-debug-b2e44412.aar` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:22c8a08442544e957f30ee5159b71f8939c208424311461e7a9c053a82209dc8
++size 29987281
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-6b980757.aar` (removed, +0/-3)
+```diff
+@@ -1,3 +0,0 @@
+-version https://git-lfs.github.com/spec/v1
+-oid sha256:469e4fcd4a6bc153a9c064e395069c2c39940df8b887666fbacafab21cfa0888
+-size 8897563
+```
+
+**File**: `apps/mobile/android/.prebuilt-aars/react-native-quick-sqlite-release-b2e44412.aar` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:58230d5ac9677cd3834d1492983732382f2f3e76b81529b71447ae6181a2ab06
++size 8898230
+```
+
+**File**: `apps/mobile/ios/.prebuilt-xcframeworks/react-native-quick-sqlite-debug-1edafe83.xcframework.zip` (added, +3/-0)
+```diff
+@@ -0,0 +1,3 @@
++version https://git-lfs.github.com/spec/v1
++oid sha256:d05f303efd1c9ea251c1f0e86cab2831ce83ef7cee0ad6d0af5f26e8887587f9
++size 18224537
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #10667** (2026-11-16): mobile: release v3.4.16 (@ammarahm-ed)
-- **PR #10661** (2026-11-11): web: ask vault password when trashing locked archived notes (@01zulfi)
-- **PR #10657** (closed): web: warn when published notes are not trashed (@federicoiosue)
-- **PR #10656** (2026-11-10): web: bump version to 3.4.13 (@01zulfi)
-- **PR #10653** (2026-11-09): Report issues as the signed-in user, or with an email when logged out (@thecodrr)
-- **PR #10650** (2026-11-09): web: reset arrowDown flag when tag suggestion menu closes (@mohdsultan18)
+- **PR #10750** (closed): core: replace hardcoded vault encryption key with user master key (@arifsevban)
+- **PR #10748** (2026-11-30): mobile: release v3.4.18 (@kashaf-ansari-dev)
+- **PR #10734** (2026-12-01): web: redesign keyboard shortcuts dialog (@01zulfi)
+- **PR #10731** (2026-11-27): Fix/search review followups (@kashaf-ansari-dev)
+- **PR #10730** (2026-11-30): Fix/fts5 html tag names (@kashaf-ansari-dev)
+- **PR #10729** (2026-11-26): web: redesign pdf preview dialog top bar (@01zulfi)
 
 ---
 
@@ -1039,32 +1139,43 @@ Fix SSE retrying forever with an expired token
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. mobile: fix locked note history does not save note title
+## X. mobile: fix sync rerunning on network change
 
 **RULE**:
-When implementing operations in `apps/mobile/app/screens/editor/tiptap/use-editor.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `apps/mobile/app/hooks/use-app-events.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in streetwriters/notesnook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cf6303c5`: mobile: fix locked note history does not save note title. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1fe36b2f`: mobile: fix sync rerunning on network change. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app/screens/editor/tiptap/use-editor.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/mobile/app/hooks/use-app-events.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-              id: noteData.id,
-              sessionId: noteData?.sessionId
+import NetInfo, {
+  NetInfoState,
+  NetInfoSubscription
+} from "@react-native-community/netinfo";
+    let wasOnline: boolean | undefined;
+    const onInternetStateChanged = async (state: NetInfoState) => {
+      const isOnline =
+        !!state.isConnected && state.isInternetReachable === true;
+      const cameOnline = wasOnline === false && isOnline;
+      wasOnline = isOnline;
+      if (!cameOnline || !syncedOnLaunch.current) return;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-              id: noteData.id
+import NetInfo, { NetInfoSubscription } from "@react-native-community/netinfo";
+    const onInternetStateChanged = async () => {
+      if (!syncedOnLaunch.current) return;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cf6303c5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1fe36b2f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

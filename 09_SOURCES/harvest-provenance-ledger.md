@@ -15040,3 +15040,6 @@ Every entry in this ledger must capture:
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `75ac73ea` | Multi-dimensional audit evidence | 2026-12-01T14:14:24.403Z |
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `d3028248` | Multi-dimensional audit evidence | 2026-12-01T14:14:26.768Z |
 | `learn-dom-d-710f0a10` | `project://siderolabs-talos` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/siderolabs-talos-learnings.md` | 2026-12-01T14:15:03.718Z |
+| `learn-huggingface-apple-lensvlm-9b` | `https://huggingface.co/apple/LensVLM-9B` | `hf-apple-l` | Multi-dimensional audit evidence | 2026-12-01T14:24:33.979Z |
+| `learn-github-streetwriters-notesnook` | `https://github.com/streetwriters/notesnook` | `bb69d390` | Multi-dimensional audit evidence | 2026-12-01T14:24:42.728Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `ca16e358` | Multi-dimensional audit evidence | 2026-12-01T14:24:47.988Z |

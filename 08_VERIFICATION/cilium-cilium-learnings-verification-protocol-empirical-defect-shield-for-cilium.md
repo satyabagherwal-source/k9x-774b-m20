@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T09:06:10.364Z",
+  "timestamp": "2026-12-01T14:24:55.039Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T09:06:10.364Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T14:24:55.039Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `1a4ac332`  
+> **Source Version**: `ca16e358`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T09:06:04.065Z  
+> **Timestamp**: 2026-12-01T14:24:46.645Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T09:06:03.885Z  
+> **Harvest Timestamp**: 2026-12-01T14:24:46.640Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25946 stars
+- **Stars / Engagement**: 25949 stars
 
 ---
 
@@ -1284,17 +1284,15 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50357** (2026-11-30): **datapath: make cluster-aware addressing and inter-cluster sNAT overridable**
-  *Symptoms*: This makes `ENABLE_CLUSTER_AWARE_ADDRESSING` and `ENABLE_INTER_CLUSTER_SNAT` macros overridable from tests with whatever compile-time or runtime expression the test wants to provide. In order to achieve it, this defines them as 0 only if they are not previously defined, and replaces pre-processor statements with normal statements.  Moreover, since `ENABLE_INTER_CLUSTER_SNAT` is always set to zero, and a different value can only be exercised in tests, no need to produce objects that are never used and testing their complexity. For this reason, this gets rid of anything testing a value different from zero for this macro.  Finally, this gets rid of redundant complexity tests (duplicates of other tests).  Related: https://github.com/cilium/cilium/issues/42646  AIL: 0
+- **Issue #50372** (2026-12-01): **v1.18 Backports 2026-12-01**
+  *Symptoms*:  * [ ] #50157 (@pippolo84) :warning: resolved conflicts  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50157 ``` 
   **Post-Mortem & Fix Analysis**:
-  > /test
   > /test
 
-- **Issue #50352** (2026-11-30): **v1.19 Backports 2026-11-30**
-  *Symptoms*:  * [ ] #46433 (@markwitz)  * [ ] #49729 (@bogdankrasko) :warning: resolved conflicts    - Multiple conflicts, see individual commit notes  * [x] #50249 (@aanm)  * [ ] #50235 (@jakubno)  * [x] #50280 (@aanm)  * [x] #50308 (@aanm) :warning: resolved conflicts     - .github/kind-config*.yaml: removed taint configuration for kubeadm.k8s.io/v1beta4, not present on target branch  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  46433 49729 50249 50235 50280 50308 ``` 
+- **Issue #50369** (2026-12-01): **gha: retry cert-manager CRD download in conformance clustermesh workflow**
+  *Symptoms*: Since yesterday, GitHub started returning HTTP 618 errors (jwt:expired) during release downloads \[1], in turn causing the Conformance Cluster Mesh workflow to fail while downloading the cert-manager CRDs. Let's try to workaround this by moving the download to a separate step, with retries enabled. This would also help in case of all other temporary failures that happen from time to time.  \[1]: https://github.com/orgs/community/discussions/214425  AIL: 2
   **Post-Mortem & Fix Analysis**:
   > /test
-  > Removed the `needs-ci-validation` label, as CI is green, and this PR is from a branch in cilium/cilium, which means that the changes are actually exercised.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1311,442 +1309,593 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `05043b7e` (2026-11-30)
-**Commit Message**: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
+### Incident Patch 1: `ca16e358` (2026-11-12)
+**Commit Message**: network driver: use PCI address to discover VFs
 
-This commit fixes a crash in cilium-agent caused by a malformed K8s
-NetworkPolicy object that contains `ipBlock` CIDRs that are parsed
-cleanly by go's `net.ParseCIDR` but not with `netip.ParsePrefix`.
+ad VF name is not stable. it can get
+renamed in the pod, and the kernel picks a
+new name when a pod netns is deleted with the VF
+still inside it.
+looking up by interface name is not reliable, so
+we use the PCI address to rename vfs.
+added an optional linkFinder interface, so
+devicemanagers may implement different ways
+of locating their devices.
 
-Currently when parsing and converting `NetworkPolicy` objects to
-internal policy entry representation, its assumed that the object is
-prevalidated by apiserver. In older version of kubernetes(<v1.33), the
-validation for cidr strings in `ipBlock` type was done using
-`net.ParseCIDR`. This method does a sloppy validation of CIDR strings
-which will return error when parsed with `netip.ParsePrefix`(see:
-https://pkg.go.dev/k8s.io/utils/net#pkg-variables - ParseCIDRSloppy).
-This sloppily validated CIDR string causes the crash in cilium agent
-when its converted to policy entry selector.
+AIL 3
 
-```
-panic: "10.0.0.0/08" is not a CIDR: "10.0.0.0/08" is not a CIDR: netip.ParsePrefix("10.0.0.0/08"): bad bits after slash: "08"
+Signed-off-by: Bernardo Soares <[REDACTED_EMAIL]>
 
-goroutine 774 [running]:
-github.com/cilium/cilium/pkg/policy/types.NewCIDRSelector({0x25e7df3fb7e0, 0x10}, {0x25e7decc1c90, 0xb}, {0x0, 0x0, 0x0})
-        /go/src/github.com/cilium/cilium/pkg/policy/types/selector.
-
-**File**: `pkg/k8s/network_policy.go` (modified, +36/-7)
+**File**: `pkg/networkdriver/nri.go` (modified, +34/-15)
 ```diff
-@@ -107,13 +107,17 @@ func processNamespaceSelector(ns *slim_metav1.LabelSelector) *slim_metav1.LabelS
- 	return namespaceSelector
+@@ -192,7 +192,7 @@ func (driver *Driver) RunPodSandbox(ctx context.Context, podSandbox *api.PodSand
+ 				// The RX queue was leased to the existing interface created by CNI.
+ 				continue
+ 			}
+-			l, err := safenetlink.LinkByName(a.Device.KernelIfName())
++			l, err := deviceLink(a.Device)
+ 			if err != nil {
+ 				// A node reboot removes the pod netns and any on-demand link moved
+ 				// into it, while restore reconstructs the allocation from the
+@@ -212,7 +212,7 @@ func (driver *Driver) RunPodSandbox(ctx context.Context, podSandbox *api.PodSand
+ 					return err
+ 				}
+ 
+-				l, err = safenetlink.LinkByName(a.Device.KernelIfName())
++				l, err = deviceLink(a.Device)
+ 				if err != nil {
+ 					return fmt.Errorf("device %s still not found after re-creating it on demand: %w", a.Device.KernelIfName(), err)
+ 				}
+@@ -335,13 +335,7 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
+ 					continue
+ 				}
+ 
+-				// Determine the interface name in the pod namespace
+-				ifName := a.Device.KernelIfName()
+-				if a.Config.PodIfName != "" {
+-					ifName = a.Config.PodIfName
+-				}
+-
+-				l, err := safenetlink.LinkByName(ifName)
++				l, err := podLink(a)
+ 				if err != nil {
+ 					return err
+ 				}
+@@ -354,16 +348,16 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
+ 					return err
+ 				}
+ 
+-				// Rename back to original kernel name before moving to root namespace
+-				l, err = configureIfName(l, a.Device.KernelIfName())
+-				if err != nil {
++				// Rename back to original kernel name before moving to root
++				// namespace. Move it back even if this fails: the device is
++				// found by other means than its name.
++				if renamed, err := configureIfName(l, a.Device.KernelIfName()); err != nil {
+ 					driver.logger.ErrorContext(
+ 						ctx, "failed to restore interface name",
+ 						logfields.Error, err,
+ 					)
+-
+-					// we want to continue here to clean up the remaining, even if this one failed
+-					continue
++				} else {
++					l = renamed
+ 				}
+ 
+ 				// Always try to move back to root netns
+@@ -386,6 +380,31 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
+ 	return err
  }
  
--func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
-+func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
- 	if peer == nil {
--		return nil
-+		return nil, nil
- 	}
- 
- 	if peer.IPBlock != nil {
--		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
-+		cidrRule, err := parseIPBlock(peer.IPBlock)
-+		if err != nil {
-+			return nil, err
++// linkFinder is implemented by devices whose netdev cannot be found by name,
++// such as SR-IOV VFs: their name changes once they have been in a pod.
++type linkFinder interface {
++	// FindLink returns the device's netdev in the caller's network namespace.
++	FindLink() (netlink.Link, error)
++}
++
++// deviceLink returns d's netdev in the caller's network namespace.
++func deviceLink(d types.Device) (netlink.Link, error) {
++	if f, ok := d.(linkFinder); ok {
++		return f.FindLink()
++	}
++	return safenetlink.LinkByName(d.KernelIfName())
++}
++
++// podLink returns the allocation's netdev in the pod network namespace (the
++// caller's): by its podIfName, which the driver set, or else as deviceLink
++// finds it.
++func podLink(a allocation) (netlink.Link, error) {
++	if a.Config.PodIfName != "" {
++		return safenetlink.LinkByName(a.Config.PodIfName)
++	}
++	return deviceLink(a.Device)
++}
++
+ // getNetworkNamespace resolves the pod's network namespace path.
+ //
+ // On containerd >= 2.1 the NRI PodSandbox carries the OCI namespaces directly, so the
+```
+
+**File**: `pkg/networkdriver/nri_privileged_test.go` (added, +276/-0)
+```diff
+@@ -0,0 +1,276 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright Authors of Cilium
++
++package networkdriver
++
++import (
++	"encoding/json"
++	"fmt"
++	"os"
++	"path/filepath"
++	"testing"
++
++	"github.com/cilium/hive/hivetest"
++	"github.com/containerd/nri/pkg/api"
++	"github.com/stretchr/testify/require"
++	"github.com/vishvananda/netlink"
++	"golang.org/x/sys/unix"
++	"k8s.io/dynamic-resource-allocation/kubeletplugin"
++
++	"github.com/cilium/cilium/pkg/datapath/linux/safenetlink"
++	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
++	"github.com/cilium/cilium/pkg/netns"
++	"github.com/cilium/cilium/pkg/networkdriver/types"
++	"github.com/cilium/cilium/pkg/testutils"
++)
++
++// hostLinkDevice stands in for an sr-iov VF: a dummy link whose name may
++// change, located by its alias (like a VF by its PCI address) instead.
++type hostLinkDevice struct {
++	*trackedDevice
++	// alias identifies the link independently of its name, like a VF's PCI
++	// address.
++	alias string
++}
++
++func (d *hostLinkDevice) FindLink() (netlink.Link, error) {
++	links, err := safenetlink.LinkList()
++	if err != nil {
++		return nil, err
++	}
++	for _, l := range links {
++		if l.Attrs().Alias == d.alias {
++			return l, nil
 +		}
-+		return types.ToSelectors(cidrRule), nil
- 	}
- 
- 	// peer should not be mutated in this function
-@@ -134,12 +138,12 @@ func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networking
- 	if peer.NamespaceSelector != nil {
- 		namespaceSelector := processNamespaceSelector(peer.NamespaceSelector)
- 		es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, namespaceSelector, podSelector)
--		return types.Selectors{types.NewLabelSelector(es)}
-+		return types.Selectors{types.NewLabelSelector(es)}, nil
- 	}
- 
- 	podSelector = parsePodSelector(podSelector, namespace)
- 	es := api.NewESFromK8sLabelSelector(labels.LabelSourceK8sKeyPrefix, podSelector)
--	return types.Selectors{types.NewLabelSelector(es)}
-+	return types.Selectors{types.NewLabelSelector(es)}, nil
- }
- 
- func hasV1PolicyType(pTypes []slim_networkingv1.PolicyType, typ slim_networkingv1.PolicyType) bool {
-@@ -165,10 +169,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
- 		fromRules := types.PolicyEntries{}
- 		if len(iRule.From) > 0 {
- 			for _, rule := range iRule.From {
-+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
-+				if err != nil {
-+					return nil, err
-+				}
- 				ingress := &types.PolicyEntry{
- 					Ingress: true,
- 					Tier:    types.Normal,
--					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
-+					L3:      l3,
- 				}
- 				fromRules = append(fromRules, ingress)
- 			}
-@@ -204,10 +212,14 @@ func ParseNetworkPolicy(logger *slog.Logger, clusterName string, np *slim_networ
- 
- 		if len(eRule.To) > 0 {
- 			for _, rule := range eRule.To {
-+				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
-+				if err != nil {
-+					return nil, err
-+				}
- 				egress := &types.PolicyEntry{
- 					Ingress: false,
- 					Tier:    types.Normal,
--					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
-+					L3:      l3,
- 				}
- 				toRules = append(toRules, egress)
- 			}
-@@ -307,6 +319,23 @@ func ipBlockToCIDRRule(block *slim_networkingv1.IPBlock) api.CIDRRule {
- 	return cidrRule
- }
- 
-+// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
-+// validating the resulting rule object.
-+// NOTE: An explicit validation is required here because in older versions of
-+// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
-+// which does a sloppy validation that can fail netip.ParsePrefix.
-+//
-+// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
-+// and is the miniumum supported k8s version for cilium.
-+// Ref: https://github.com/kubernetes/kubernetes/blob/release-1.37/pkg/apis/networking/validation/validation.go#L246-L275
-+func parseIPBlock(block *slim_networkingv1.IPBlock) (api.CIDRRule, error) {
-+	cidrRule := ipBlockToCIDRRule(block)
-+	if err := cidrRule.Validate(); err != nil {
-+		return api.CIDRRule{}, err
 +	}
-+	return cidrRule, nil
++	return nil, fmt.Errorf("alias %s: %w", d.alias, types.ErrLinkNotFound)
 +}
 +
- // parsePorts converts list of K8s NetworkPolicyPorts to Cilium PortRules.
- func parsePorts(ports []slim_networkingv1.NetworkPolicyPort) ([]api.PortRule, error) {
- 	portRules := []api.PortRule{}
-```
-
-**File**: `pkg/k8s/network_policy_test.go` (modified, +15/-1)
-```diff
-@@ -1859,7 +1859,8 @@ func Test_parseNetworkPolicyPeer(t *testing.T) {
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			got := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
-+			got, err := parseNetworkPolicyPeer(tt.args.clusterName, tt.args.namespace, tt.args.peer)
-+			require.NoError(t, err)
- 			require.Equal(t, tt.want, got)
- 		})
- 	}
-@@ -1960,3 +1961,16 @@ func TestIPBlockToCIDRRule(t *testing.T) {
- 		}
- 	}
- }
++// privNRIEnv is a driver with one prepared allocation for a device backed by
++// a real link, plus a pod netns pinned under a temp podNetNSPath.
++type privNRIEnv struct {
++	driver  *Driver
++	dev     *hostLinkDevice
++	sandbox *api.PodSandbox
++	podNs   *netns.NetNS
++	claim   kubeletplugin.NamespacedObject
++}
 +
-+// See comment on `parseIPBlock` for context.
-+func TestParseInvalidIPBlock(t *testing.T) {
-+	blocks := []*slim_networkingv1.IPBlock{
-+		{CIDR: "10.0.0.0/08"},
-+		{CIDR: "10.0.0.0/8", Except: []string{"10.01.0.0/16"}},
-+		{CIDR: "10.0.0.0/8", Except: []string{"010.1.0.0/16"}},
++func setupPrivNRIEnv(t *testing.T) *privNRIEnv {
++	return setupPrivNRIEnvIfName(t, "mydevice")
++}
++
++// setupPrivNRIEnvIfName is setupPrivNRIEnv with the claim's podIfName set to
++// podIfName, or unset if empty.
++func setupPrivNRIEnvIfName(t *testing.T, podIfName string) *privNRIEnv {
++	t.Helper()
++	testutils.PrivilegedTest(t)
++
++	// Isolate the test from the host: the "root" netns is a fresh netns and
++	// pod netns paths resolve under a temp dir.
++	hostNs, err := netns.New()
++	require.NoError(t, err)
++	t.Cleanup(func() { hostNs.Close() })
++
++	podNs, err := netns.New()
++	require.NoError(t, err)
++	t.Cleanup(func() { podNs.Close() })
++
++	dir := t.TempDir()
++	hostPin := filepath.Join(dir, "host")
++	podPin := filepath.Join(dir, "pod")
++	pinNetNS(t, hostNs, hostPin)
++	pinNetNS(t, podNs, podPin)
++
++	oldPod, oldRoot := podNetNSPath, rootNetNSPath
++	podNetNSPath, rootNetNSPath = dir, hostPin
++	t.Cleanup(func() { podNetNSPath, rootNetNSPath = oldPod, oldRoot })
++
++	const kernelName = "vf0"
++	require.NoError(t, hostNs.Do(func() error {
++		l := &netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: kernelName}}
++		if err := netlink.LinkAdd(l); err != nil {
++			return err
++		}
++		// LinkAdd does not set the alias.
++		return netlink.LinkSetAlias(l, "pci-0000:17:00.2")
++	}))
++
++	cs, _ := k8sClient.NewFakeClientset(hivetest.Logger(t))
++	td := &trackedDevice{name: prepTestDev0, kernelIfName: kernelName}
++	claim := buildPrepClaim(prepTestDev0)
++	params := map[string]string{}
++	if podIfName != "" {
++		params["podIfName"] = podIfName
 +	}
-+	for _, block := range blocks {
-+		_, err := parseIPBlock(block)
-+		require.Error(t, err)
++	raw, err := json.Marshal(params)
++	require.NoError(t, err)
++	claim.Status.Allocation.Devices.Config[0].Opaque.Parameters.Raw = raw
++	createPrepClaim(t, cs, claim)
++
++	dev := &hostLinkDevice{trackedDevice: td, alias: "pci-0000:17:00.2"}
++	td.prepared = dev
++	td.recoverFunc = func(types.DeviceAllocation) (types.Device, error) {
++		t.Error("Recover must not be called: the link exists on the host")
++		return dev, nil
++	}
++	driver := buildPrepDriver(t, cs, td)
++	clear(driver.podNetns)
++	require.NoError(t, prepOne(t, driver, claim).Err)
++
++	sandbox := &api.PodSandbox{
++		Uid: string(prepTestPodUID),
++		Linux: &api.LinuxPodSandbox{
++			Namespaces: []*api.LinuxNamespace{{Type: "network", Path: podPin}},
++		},
++	}
++
++	return &privNRIEnv{
++		driver:  driver,
++		dev:     dev,
++		sandbox: sandbox,
++		podNs:   podNs,
++		claim:   namedObject(prepTestClaimNS, prepTestClaimName, prepTestClaimUID),
 +	}
 +}
-```
-
----
-
-### Incident Patch 2: `86118f1c` (2026-11-30)
-**Commit Message**: policy: fix cilium-agent crash due to malformed cidr policy rule
-
-This commit fixes a crash in cilium-agent during policy processing where
-a malformed CNP/CCNP can pass validation but later panic during
-conversion to policy entry representation.
-
-Currently the exception list in CIDR policy rules is not validated when
-referencing CiliumCIDRGroup objects(`cidrGroupRef`/`cidrGroupSelector`).
-These unvalidated CIDR strings are later parsed as prefixes when api
-rules are converted to policy entry representation, which assumes valid
-prefixes leading to a panic.
-
-```shell
-$ cat <<EOF | kubectl apply -f -
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
-  name: test-policy
-spec:
-  endpointSelector: {}
-  egress:
-  - toCIDRSet:
-    - cidrGroupRef: any-group
-      except:
-      - 10.0.0.0/08
-EOF
-
-$ kubectl get cnp
-NAME          AGE   VALID
-test-policy   13s   True
-
-$ kubectl get pods -o wide -n kube-system -l k8s-app=cilium
-NAME           READY   STATUS             RESTARTS      AGE   IP           NODE                 NOMINATED NODE   READINESS GATES
-cilium-bxgs6   0/1     CrashLoopBackOff   3 (13s ago)   20m   172.19.0.3   kind-worker          <none>           <none>
-cilium-vkpgb
-
-**File**: `pkg/policy/api/rule_validation.go` (modified, +5/-0)
-```diff
-@@ -822,6 +822,11 @@ func (c *CIDRRule) Validate() error {
- 	}
- 
- 	if len(c.CIDRGroupRef) > 0 || c.CIDRGroupSelector.LabelSelector != nil {
-+		for _, p := range c.ExceptCIDRs {
-+			if err := p.Validate(); err != nil {
-+				return fmt.Errorf("invalid except CIDR %q: %w", p, err)
++
++// pinNetNS bind-mounts ns at path, like the container runtime pins pod netns.
++func pinNetNS(t *testing.T, ns *netns.NetNS, path string) {
++	t.Helper()
++	require.NoError(t, os.WriteFile(path, nil, 0o444))
++	src := fmt.Sprintf("/proc/self/fd/%d", ns.FD())
++	require.NoError(t, unix.Mount(src, path, "", unix.MS_BIND, ""))
++	t.Cleanup(func() { unix.Unmount(path, unix.MNT_DETACH) })
++}
++
++func linkNames(t *testing.T, ns *netns.NetNS) []string {
++	t.Helper()
++	var names []string
++	require.NoError(t, ns.Do(func() error {
++		links, err := safenetlink.LinkList()
++		for _, l := range links {
++			if l.Attrs().Name != "lo" {
++				names = append(names, l.Attrs().Name)
 +			}
 +		}
- 		return nil // these are selectors;
- 	}
- 
++		return err
++	}))
++	return names
++}
++
++func TestPrivilegedStopPodSandboxRenamesBack(t *testing.T) {
++	env := setupPrivNRIEnv(t)
++	hostNs, err := netns.OpenPinned(rootNetNSPath)
++	require.NoError(t, err)
++	defer hostNs.Close()
++
++	require.NoError(t, hostNs.Do(fun
 ```
 
-**File**: `pkg/policy/api/rule_validation_test.go` (modified, +24/-0)
+**File**: `pkg/networkdriver/sriov/sriov.go` (modified, +16/-0)
 ```diff
-@@ -651,6 +651,30 @@ func TestCIDRValidation(t *testing.T) {
+@@ -114,6 +114,22 @@ func (d *PciDevice) Merge(old types.Device) {
  	}
- 	err = cidr.Validate()
- 	require.Error(t, err)
-+
-+	cidr = CIDRRule{
-+		CIDRGroupSelector: sel,
-+		ExceptCIDRs:       []CIDR{"10.1.0.0/24"},
-+	}
-+	require.NoError(t, cidr.Validate())
-+
-+	cidr = CIDRRule{
-+		CIDRGroupRef: "cidrgroup",
-+		ExceptCIDRs:  []CIDR{"10.1.0.0/24"},
-+	}
-+	require.NoError(t, cidr.Validate())
-+
-+	cidr = CIDRRule{
-+		CIDRGroupSelector: sel,
-+		ExceptCIDRs:       []CIDR{"10.1.0.0/08"},
-+	}
-+	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
-+
-+	cidr = CIDRRule{
-+		CIDRGroupRef: "cidrgroup",
-+		ExceptCIDRs:  []CIDR{"10.01.0.0/24"},
-+	}
-+	require.ErrorContains(t, cidr.Validate(), "invalid except CIDR")
  }
  
- func TestToServicesValidation(t *testing.T) {
++// FindLink returns the VF's netdev in the caller's network namespace, found
++// by the VF's PCI address: its name changes once it has been in a pod.
++func (d *PciDevice) FindLink() (netlink.Link, error) {
++	links, err := d.nl.LinkList()
++	if err != nil {
++		return nil, err
++	}
++	for _, l := range links {
++		if l.Attrs().ParentDev == d.Addr {
++			return l, nil
++		}
++	}
++	// Not netlink.LinkNotFoundError{}: its zero value panics in Error().
++	return nil, fmt.Errorf("VF %s: %w", d.Addr, types.ErrLinkNotFound)
++}
++
+ // GetCapacity returns no consumable capacity because an SR-IOV VF is allocated
+ // as a single, indivisible device.
+ func (p PciDevice) GetCapacity() map[resourceapi.QualifiedName]resourceapi.DeviceCapacity {
+```
+
+**File**: `pkg/networkdriver/sriov/sriov_test.go` (modified, +25/-0)
+```diff
+@@ -77,6 +77,8 @@ type fakeNetlinkOps struct {
+ 	linkSetVfVlanErr error
+ 	// linkByNameErr, if set, is returned by every LinkByName call.
+ 	linkByNameErr error
++	// linkListErr, if set, is returned by every LinkList call.
++	linkListErr error
+ }
+ 
+ // vlanCall records a single LinkSetVfVlan invocation.
+@@ -96,6 +98,9 @@ func (f *fakeNetlinkOps) addLink(l netlink.Link) {
+ }
+ 
+ func (f *fakeNetlinkOps) LinkList() ([]netlink.Link, error) {
++	if f.linkListErr != nil {
++		return nil, f.linkListErr
++	}
+ 	return f.links, nil
+ }
+ 
+@@ -732,6 +737,26 @@ func TestPciDevice_SetupFree(t *testing.T) {
+ // sriov-test.sh's TC-8.
+ // ----------------------------------------------------------------------------
+ 
++func TestPciDevice_FindLink(t *testing.T) {
++	nl := newFakeNetlink()
++	nl.addLink(newFakeLink("mypf", "0000:02:00.0", nil))
++	// The VF is found by PCI address whatever its name.
++	nl.addLink(newFakeLink("net1", "0000:02:00.1", nil))
++	nl.addLink(newFakeLink("lo", "", nil))
++
++	l, err := (&PciDevice{Addr: "0000:02:00.1", KernelIfaceName: "myvf", nl: nl}).FindLink()
++	require.NoError(t, err)
++	require.Equal(t, "net1", l.Attrs().Name)
++
++	_, err = (&PciDevice{Addr: "0000:02:00.2", nl: nl}).FindLink()
++	require.ErrorIs(t, err, types.ErrLinkNotFound)
++	require.ErrorContains(t, err, "0000:02:00.2")
++
++	nl.linkListErr = fmt.Errorf("boom")
++	_, err = (&PciDevice{Addr: "0000:02:00.1", nl: nl}).FindLink()
++	require.ErrorContains(t, err, "boom")
++}
++
+ func TestPciDevice_Merge(t *testing.T) {
+ 	t.Run("carries KernelIfName forward when fresh scan found none", func(t *testing.T) {
+ 		old := &PciDevice{KernelIfaceName: "ens1f1v0"}
+```
+
+**File**: `pkg/networkdriver/types/types.go` (modified, +4/-0)
+```diff
+@@ -65,6 +65,10 @@ const (
+ 
+ var (
+ 	errUnknownDeviceManagerType = errors.New("unknown device manager type")
++
++	// ErrLinkNotFound is returned when a device's netdev is not in the
++	// caller's network namespace.
++	ErrLinkNotFound = errors.New("link not found")
+ )
+ 
+ // Interface name validation constants
 ```
 
 ---
 
-### Incident Patch 3: `1a4ac332` (2026-11-30)
-**Commit Message**: policy: fix policy cidr rule api type documentation
+### Incident Patch 2: `0bdd5e5c` (2026-11-25)
+**Commit Message**: bpf: tests: cover NO_SNAT endpoints with ip-masq-agent and SNAT exclusion
 
-Fix cidr rule api type documentation to specify support of exception
-cidr list with `cidrGroupRef` and `cidrGroupSelector`
+`snat_v{4,6}_needs_masquerade()` skips SNAT for a pod packet when,
+among other cases:
 
-Signed-off-by: Deepesh Pathak <[REDACTED_EMAIL]>
+- the destination is in the SNAT exclusion CIDR, usually the native
+  routing CIDR
+- the source endpoint has the `NO_SNAT` flag
+- ip-masq-agent is enabled and the destination is in its CIDR list
 
-**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumclusterwidenetworkpolicies.yaml` (modified, +88/-48)
+The exclusion CIDR and ip-masq-agent are turned on by config values
+(`ipv{4,6}_snat_exclusion` and `enable_ip_masq_agent_ipv{4,6}`). No
+test file turns them on, so the `NO_SNAT` tests never run with the
+other two checks active.
+
+Add `host_bpf_masq_exclusions.c`, which turns both on and sends UDP
+packets from a `NO_SNAT` endpoint and from a regular endpoint to a
+destination that is outside the exclusion CIDR and not in the
+ip-masq-agent list. Neither check skips SNAT for that destination, so
+only the `NO_SNAT` flag decides: the `NO_SNAT` endpoint keeps its
+source IP and the regular endpoint is masqueraded.
+
+Signed-off-by: Leonardo Di Giovanna <[REDACTED_EMAIL]>
+
+**File**: `bpf/tests/host_bpf_masq_exclusions.c` (added, +250/-0)
 ```diff
-@@ -307,12 +307,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
+@@ -0,0 +1,250 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/* Copyright Authors of Cilium */
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++/* NO_SNAT and regular endpoints sending to a destination outside the SNAT
++ * exclusion CIDR and not in the ip-masq-agent map, with both of these checks
++ * turned on. Neither check skips SNAT for this destination, so only the
++ * NO_SNAT flag decides whether the packet is SNATed.
++ */
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                               description: |-
-                                 CIDR specifies a block of IP addresses.
-@@ -1345,12 +1350,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
++#include <bpf/ctx/skb.h>
++#include "common.h"
++#include "pktgen.h"
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++/* Enable code paths under test */
++#define ENABLE_IPV4			1
++#define ENABLE_IPV6			1
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                               description: |-
-                                 CIDR specifies a block of IP addresses.
-@@ -2017,12 +2027,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
++#define NODE_IP				v4_node_one
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++#define SERVER_IP			v4_ext_one
++#define SERVER_IP_V6			v6_ext_node_one
++#define SERVER_PORT			bpf_htons(80)
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                      
-```
-
-**File**: `pkg/k8s/apis/cilium.io/client/crds/v2/ciliumnetworkpolicies.yaml` (modified, +88/-48)
-```diff
-@@ -310,12 +310,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
++/* Set port ranges to have deterministic source port selection */
++#include "nodeport_defaults.h"
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++static volatile const __u8 *node_mac = mac_one;
++static volatile const __u8 *server_mac = mac_two;
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                               description: |-
-                                 CIDR specifies a block of IP addresses.
-@@ -1348,12 +1353,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
++#include "lib/bpf_host.h"
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++ASSIGN_CONFIG(union v4addr, nat_ipv4_masquerade, { .be32 = NODE_IP})
++ASSIGN_CONFIG(union v6addr, nat_ipv6_masquerade, { .addr = v6_node_one_addr})
++ASSIGN_CONFIG(bool, enable_masquerade_ipv6, true)
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                               description: |-
-                                 CIDR specifies a block of IP addresses.
-@@ -2020,12 +2030,17 @@ spec:
-                             x-kubernetes-map-type: atomic
-                           except:
-                             description: |-
--                              ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--                              is not allowed to initiate connections to. These CIDR prefixes should be
--                              contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--                              supported yet.
--                              These exceptions are only applied to the Cidr in this CIDRRule, and do not
--                              apply to any other CIDR prefixes in any other CIDRRules.
-+                              ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+                              though they fall within Cidr or the selected CiliumCIDRGroups.
++ASSIGN_CONFIG(bool, enable_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ipv6, true)
++ASSIGN_CONFIG(bool, enable_masquerade_ipv4, true)
++ASSIGN_CONFIG(bool, enable_nodeport, true)
 +
-+                              With Cidr, each entry must be contained within the prefix.
-+                              With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+                              every selected group without strict validation against prefixes in
-+                              referenced objects: an entry outside the groups has no effect,
-+                              and an entry that covers a group CIDR removes all of it.
++ASSIGN_CONFIG(bool, enable_ip_masq_agent_ipv4, true)
++ASSIGN_CONFIG(bool, enable_ip_masq_agent_ipv6, true)
 +
-+                              Exceptions apply only to this CIDRRule. Other rules can still match the
-+                              same IP blocks.
-                             items:
-                      
-```
-
-**File**: `pkg/policy/api/cidr.go` (modified, +11/-6)
-```diff
-@@ -42,12 +42,17 @@ type CIDRRule struct {
- 	// +kubebuilder:validation:OneOf
- 	CIDRGroupSelector EndpointSelector `json:"cidrGroupSelector,omitzero"`
- 
--	// ExceptCIDRs is a list of IP blocks which the endpoint subject to the rule
--	// is not allowed to initiate connections to. These CIDR prefixes should be
--	// contained within Cidr, using ExceptCIDRs together with CIDRGroupRef is not
--	// supported yet.
--	// These exceptions are only applied to the Cidr in this CIDRRule, and do not
--	// apply to any other CIDR prefixes in any other CIDRRules.
-+	// ExceptCIDRs is a list of IP blocks that this rule does not match, even
-+	// though they fall within Cidr or the selected CiliumCIDRGroups.
-+	//
-+	// With Cidr, each entry must be contained within the prefix.
-+	// With CIDRGroupRef or CIDRGroupSelector, the entries are removed from
-+	// every selected group without strict validation against prefixes in
-+	// referenced objects: an entry outside the groups has no effect,
-+	// and an entry that covers a group CIDR removes all of it.
-+	//
-+	// Exceptions apply only to this CIDRRule. Other rules can still match the
-+	// same IP blocks.
- 	//
- 	// +kubebuilder:validation:Optional
- 	ExceptCIDRs []CIDR `json:"except,omitempty"`
++ASSIGN_CONFIG(struct ipv4_snat_exclusion_prefix, ipv4_snat_exclusion, {
++	.dst_addr = { .be32 = IPV4(192, 168, 0, 0) },
++	.bits = 16,
++	.enabled = true,
++})
++
++ASSIGN_CONFIG(struct ipv6_snat_exclusion_prefix, ipv6_snat_exclusion, {
++	.dst_addr = { .addr = { 0xfd, 0x04 } },
++	.dst_mask = { .addr = { 0xff, 0xff } },
++	.enabled = true,
++})
++
++#include "lib/endpoint.h"
++
++static __always_inline int udp_pod_to_server_v4(struct __ctx_buff *ctx)
++{
++	struct pktgen builder;
++	struct udphdr *udp;
++
++	pktgen__init(&builder, ctx);
++
++	udp = pktgen__push_ipv4_udp_packet(&builder,
++					   (__u8 *)node_mac, (__u8 *)server_mac,
++					   v4_pod_one, SERVER_IP,
++					   bpf_htons(12345), SERVER_PORT);
++	if (!udp)
++		return TEST_ERROR;
++
++	pktgen__finish(&builder);
++	return 0;
++}
++
++static __always_inline int udp_pod_to_server_v6(struct __ctx_buff *ctx)
++{
++	struct pktgen builder;
++	struct udphdr *udp;
++
++	pktgen__init(&builder, ctx);
++
++	udp = pktgen__push_ipv6_udp_packet(&builder,
++					   (__u8 *)node_mac, (__u8 *)server_mac,
++					   (__u8 *)v6_pod_one, (__u8 *)SERVER_IP_V6,
++					   bpf_htons(12345), SERVER_PORT);
++	if (!udp)
++		return TEST_ERROR;
++
++	pktgen__finish(&builder);
++	return 0;
++}
++
++static __always_inline int src_ip_check_v4(const struct __ctx_buff *ctx,
++					   __be32 expected)
++{
++	void *data, *data_end;
++	__u32 *status_code;
++
++	test_init();
++
++	endpoint_v4_del_entry(v4_pod_one);
++
++	data = (void *)(long)ctx_data(ctx);
++	data_end = (void *)(long)ctx->data_end;
++	if (data + sizeof(__u32) > data_end)
++		test_fatal("status code out of bounds");
++	status_code = data;
++	assert(*status_code == CTX_ACT_OK);
++
++	data += sizeof(__u32);
++	if (data + sizeof(struct ethhdr) > data_end)
++		test_fatal("ctx doesn't fit ethhdr");
++	data += sizeof(struct ethhdr);
++	if (data + sizeof(struct iphdr) > data_end)
++		test_fatal("ctx doesn't fit iphdr");
++	struct iphdr *ip4 = data;
++
++	assert(ip4->saddr == expected);
++	test_finish();
++}
++
++static __always_inline int src_ip_check_v6(const struct __ctx_buff *ctx,
++					   const __u8 *expected)
++{
++	void *data, *data_end;
++	__u32 *status_code;
++
++	test_init();
++
++	endpoint_v6_del_entry((union v6addr *)v6_pod_one);
++
++	data = (void *)(long)ctx_data(ctx);
++	data_end = (void *)(long)ctx->data_end;
++	if (data + sizeof(__u32) > data_end)
++		test_fatal("status code out of bounds");
++	status_code = data;
++	assert(*status_code == CTX_ACT_OK);
++
++	data += sizeof(__u32);
++	if (data + sizeof(struct ethhdr) > data_end)
++		test_fatal("ctx doesn't fit ethhdr");
++	data += sizeof(struct ethhdr);
++	if (data + sizeof(struct ipv6hdr) > data_end)
++		test_fatal("ctx doesn't fit ipv6hdr");
++	struct ipv6hdr *ip6 = data;
++
++	assert(!memcmp(&ip6->saddr, expected, 16));
++	test_finish();
++}
++
++/* NO_SNAT endpoints should not be masqueraded */
++PKTGEN(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
++int host_bpf_masq_exclusions_v4_1_no_snat_ep_pktgen(struct __ctx_buff *ctx)
++{
++	return udp_pod_to_server_v4(ctx);
++}
++
++SETUP(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
++int host_bpf_masq_exclusions_v4_1_no_snat_ep_setup(struct __ctx_buff *ctx)
++{
++	/* mark the source IP as a local endpoint with NO_SNAT flag */
++	endpoint_v4_add_entry(v4_pod_one, 0, 0, ENDPOINT_F_NO_SNAT_V4, 0, 0, NULL, NULL);
++
++	return netdev_send_packet(ctx);
++}
++
++CHECK(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
++int host_bpf_masq_exclusions_v4_1_no_snat_ep_check(const struct __ctx_buff *ctx)
++{
++	/* source IP should stay the same */
++	return src_ip_check_v4(ctx, v4_pod_one);
++}
++
++PKTGEN(PROG_TYPE, "host_bp
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #50372** (2026-12-01): v1.18 Backports 2026-12-01 (@pippolo84)
+- **PR #50369** (2026-12-01): gha: retry cert-manager CRD download in conformance clustermesh workflow (@giorio94)
+- **PR #50359** (2026-12-01): v1.18 Backports 2026-11-30 (@ajmmm)
 - **PR #50357** (2026-11-30): datapath: make cluster-aware addressing and inter-cluster sNAT overridable (@ekoops)
 - **PR #50352** (2026-11-30): v1.19 Backports 2026-11-30 (@ajmmm)
 - **PR #50347** (2026-11-30): datapath: turn `LB_MAGLEV_LUT_SIZE` into runtime config (@ekoops)
-- **PR #50346** (2026-12-01): Fix policy CIDR type handling (@fristonio)
-- **PR #50337** (2026-11-30): trigger: Remove the 1s ticker and fix `MinInterval` edge cases (@HadrienPatte)
-- **PR #50336** (2026-11-30): fix(deps): update module github.com/aws/smithy-go to v1.28.10 (main) (@cilium-renovate[bot])
 
 ---
 
@@ -1766,64 +1915,74 @@ Signed-off-by: Deepesh Pathak <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. policy: fix cilium-agent crash due to malformed k8s ipBlock cidr
+## X. network driver: use PCI address to discover VFs
 
 **RULE**:
-When implementing operations in `pkg/k8s/network_policy.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/networkdriver/nri.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `05043b7e`: policy: fix cilium-agent crash due to malformed k8s ipBlock cidr. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ca16e358`: network driver: use PCI address to discover VFs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/k8s/network_policy.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/networkdriver/nri.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) (types.Selectors, error) {
-		return nil, nil
-		cidrRule, err := parseIPBlock(peer.IPBlock)
-		if err != nil {
-			return nil, err
-		}
-		return types.ToSelectors(cidrRule), nil
-		return types.Selectors{types.NewLabelSelector(es)}, nil
-	return types.Selectors{types.NewLabelSelector(es)}, nil
-				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
-				if err != nil {
-					return nil, err
-				}
-					L3:      l3,
-				l3, err := parseNetworkPolicyPeer(clusterName, namespace, &rule)
-				if err != nil {
-					return nil, err
-				}
-					L3:      l3,
-// parseIPBlock converts K8s NetworkPolicy IPBlock to Cilium policy CIDRRule,
-// validating the resulting rule object.
-// NOTE: An explicit validation is required here because in older versions of
-// kubernetes(<=v1.35), the CIDR strings were validated with net.ParseCIDR
-// which does a sloppy validation that can fail netip.ParsePrefix.
-//
-// Remove the explicit validation once `StrictIPCIDRValidation` feature gate is GA
-// and is the miniumum supported k8s version for cilium.
-// Ref: https://github.com/kubernetes/kubernetes/blob/relea
+			l, err := deviceLink(a.Device)
+				l, err = deviceLink(a.Device)
+				l, err := podLink(a)
+				// Rename back to original kernel name before moving to root
+				// namespace. Move it back even if this fails: the device is
+				// found by other means than its name.
+				if renamed, err := configureIfName(l, a.Device.KernelIfName()); err != nil {
+				} else {
+					l = renamed
+// linkFinder is implemented by devices whose netdev cannot be found by name,
+// such as SR-IOV VFs: their name changes once they have been in a pod.
+type linkFinder interface {
+	// FindLink returns the device's netdev in the caller's network namespace.
+	FindLink() (netlink.Link, error)
+}
+
+// deviceLink returns d's netdev in the caller's network namespace.
+func deviceLink(d types.Device) (netlink.Link, error) {
+	if f, ok := d.(linkFinder); ok {
+		return f.FindLink()
+	}
+	return safenetlink.LinkByName(d.KernelIfName())
+}
+
+// podLink returns the allocation's netdev in the pod network namespace (the
+// caller's): by its podIfName, which the driver set, or else as deviceLink
+// finds it.
+func podLink(a allocation) (netlink.Link, error) {
+	if a.Config.PodIfName != "" {
+		return safenetlink.LinkByName(a.Config.PodIfNam
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-func parseNetworkPolicyPeer(clusterName, namespace string, peer *slim_networkingv1.NetworkPolicyPeer) types.Selectors {
-		return nil
-		return types.ToSelectors(ipBlockToCIDRRule(peer.IPBlock))
-		return types.Selectors{types.NewLabelSelector(es)}
-	return types.Selectors{types.NewLabelSelector(es)}
-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
-					L3:      parseNetworkPolicyPeer(clusterName, namespace, &rule),
+			l, err := safenetlink.LinkByName(a.Device.KernelIfName())
+				l, err = safenetlink.LinkByName(a.Device.KernelIfName())
+				// Determine the interface name in the pod namespace
+				ifName := a.Device.KernelIfName()
+				if a.Config.PodIfName != "" {
+					ifName = a.Config.PodIfName
+				}
+
+				l, err := safenetlink.LinkByName(ifName)
+				// Rename back to original kernel name before moving to root namespace
+				l, err = configureIfName(l, a.Device.KernelIfName())
+				if err != nil {
+
+					// we want to continue here to clean up the remaining, even if this one failed
+					continue
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `05043b7e` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ca16e358` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

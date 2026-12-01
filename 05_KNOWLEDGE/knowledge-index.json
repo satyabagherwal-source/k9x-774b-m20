@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T14:15:04.464Z",
+  "last_updated": "2026-12-01T14:24:55.641Z",
   "total_verified_learnings": 9176,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28532,
+  "total_items": 28537,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "1a4ac332",
-      "content_hash": "f745b64c5b689508e4d11d8f398b1a0ad70f8006c5bd4b91f7f4db39bba28dff",
+      "source_version": "ca16e358",
+      "content_hash": "78fceee46c53cda1abc15c03ff17030810d397b77564f458f8006576e0cae7da",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T09:06:06.369Z"
+      "persisted_at": "2026-12-01T14:24:48.484Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "1a4ac332",
-      "content_hash": "df547380dea838065a08dbe4730bd3d0951f4db0aeb28b69572cabb42a0a64f1",
+      "source_version": "ca16e358",
+      "content_hash": "789bc40fa4d2c0272e3e3cf0826b7540e2033eab7c3a2030341de4696d8feeb5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:06:06.655Z"
+      "persisted_at": "2026-12-01T14:24:48.707Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "e08769c098d7c5ce8b0c321122d87c4b9231414ed621c90cf46081baca654809",
+      "content_hash": "652c7eae334639a173badeb31254fe6307069e732a7dd921fbc54418d9964a12",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T09:06:10.860Z"
+      "persisted_at": "2026-12-01T14:24:55.419Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "a27ac1d9a91211004dce29e911fdd83a7bfcfe250f75d4fa005401e462699c00",
+      "content_hash": "3cc2fe0df7b874165ed6050495c3adc2a1f245f7d1fd7f6dbf75e7236d99a4ee",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T09:06:11.149Z"
+      "persisted_at": "2026-12-01T14:24:55.641Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112546,9 +112546,9 @@
       "title": "Research & Knowledge Intelligence: apple/LensVLM-9B Core Invariants",
       "repository": "apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "8496d2b1e8a9600e487ccc6767be8e5918b81892db437b47d5472f3130ca60dd",
+      "content_hash": "ac77e135ee6bcf2dcf6ddcbfd06d5c70a20b6f032547976f3fd449cb369134ac",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:25:53.907Z"
+      "persisted_at": "2026-12-01T14:24:34.234Z"
     },
     "candidate_directive-deps-update-go-dependencies": {
       "item_id": "candidate_directive-deps-update-go-dependencies",
@@ -112678,9 +112678,9 @@
       "title": "Research & Knowledge Intelligence: hf-apple-lensvlm-9b-learnings Core Invariants",
       "repository": "hf-apple-lensvlm-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "10aa11264220848c9e7613a2ae8c648ac544e2fd98909611d44c87f6a9ac5751",
+      "content_hash": "600e263cf48ff72e748344b35b2bdc54ca4415b918a4cc838ab22e56f31efd13",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:26:05.870Z"
+      "persisted_at": "2026-12-01T14:24:51.900Z"
     },
     "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-crossplane-crossplane-learnings-core-invariants",
@@ -214592,8 +214592,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "1a4ac332",
-      "content_hash": "8dd428d8cb14c7ce357ba69c7a1c80f5424db05141138d5c7e817188767bd994",
+      "source_version": "ca16e358",
+      "content_hash": "a7ebd03afea93c62b1be311bcc7700fb1749bd53941c488ce835a7bd5976bb81",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214776,6 +214776,11 @@
           "number": 11541,
           "title": "fix cilium-agent crash due to malformed k8s ipBlock cidr",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11588,
+          "title": "network driver: use PCI address to discover VFs",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -214783,7 +214788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T09:06:05.323Z",
+      "verified_at": "2026-12-01T14:24:47.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218115,8 +218120,8 @@
       "slug": "streetwriters-notesnook",
       "platform": "github",
       "source_url": "https://github.com/streetwriters/notesnook",
-      "source_version": "18c27502",
-      "content_hash": "a72d32878b7a96a456bf067775eee45e554e14c25bc2b1328ab3b05101b3424a",
+      "source_version": "bb69d390",
+      "content_hash": "a3a0f3dec5a7754f2beaf5169fa3bd3a8622c8417b8105cd1cc45cf49667f2bd",
       "dossier_path": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/streetwriters-notesnook-learnings.md",
       "promoted_rules": [
@@ -218134,6 +218139,11 @@
           "number": 10239,
           "title": "Empirical Invariant Guard in code-block.ts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11587,
+          "title": "fix sync rerunning on network change",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218141,7 +218151,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T09:41:19.234Z",
+      "verified_at": "2026-12-01T14:24:42.442Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -218183,10 +218193,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-streetwriters-notesnook-architecture-intelligence-streetwriters-notesnook-core-i.md",
       "title": "Architecture Intelligence: streetwriters/notesnook Core Invariants",
       "repository": "streetwriters/notesnook",
-      "source_version": "8bb25559",
-      "content_hash": "7c5c5f257873c3b9f98c1ecfc94a19d98191d7614b781344c1e7e95b971124d4",
+      "source_version": "bb69d390",
+      "content_hash": "99e75779b84a45a61e694c5bb32d0f28b522f5f89099d2c4620d29a91a6ba46c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-17T13:05:48.908Z"
+      "persisted_at": "2026-12-01T14:24:43.237Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook",
@@ -218195,10 +218205,10 @@
       "relative_path": "08_VERIFICATION/streetwriters-notesnook-verification-protocol-empirical-defect-shield-for-street.md",
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters/notesnook",
       "repository": "streetwriters/notesnook",
-      "source_version": "18c27502",
-      "content_hash": "bae64c55ef0064a0feae79b145b79f7d89e6b832db81696ade655a82ce2dbf88",
+      "source_version": "bb69d390",
+      "content_hash": "f2d9f6514d120bcd5b845bacfe6957240be7f7055cac7fb979413ed819c9b86c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T09:41:20.286Z"
+      "persisted_at": "2026-12-01T14:24:43.463Z"
     },
     "learn-github-microsoft-agent-governance-toolkit": {
       "learning_id": "learn-github-microsoft-agent-governance-toolkit",
@@ -218304,9 +218314,9 @@
       "title": "Architecture Intelligence: streetwriters-notesnook-learnings Core Invariants",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "3fe89271e0df3c6396020906b31d120eab75d852c35668db6e1628ef345d67f2",
+      "content_hash": "46e624b576610089af7bba6172d9dc511ee33543cdde3dfabdde77a304e14968",
       "domain_letter": "G",
-      "persisted_at": "2026-11-17T13:05:58.027Z"
+      "persisted_at": "2026-12-01T14:24:54.328Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-streetwriters-notesnook-learni",
@@ -218316,9 +218326,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for streetwriters-notesnook-learnings",
       "repository": "streetwriters-notesnook-learnings",
       "source_version": "HEAD",
-      "content_hash": "49f6306b6f380c8540870bf38570a68f23910df6913eb22df46b7dd95e658165",
+      "content_hash": "273aeffd95aec9ad2f5f4790fd178d9b781e81186d5f3bab38ddf828fc4b3797",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T09:42:35.217Z"
+      "persisted_at": "2026-12-01T14:24:54.567Z"
     },
     "learn-github-ntex-rs-ntex": {
       "learning_id": "learn-github-ntex-rs-ntex",
@@ -291289,7 +291299,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/apple/LensVLM-9B",
       "source_version": "hf-apple-lensvlm-9b",
-      "content_hash": "7aee5fbc59c5b655ddb54cc0011644e03fab10bf1a3d53985d443086f0087082",
+      "content_hash": "aee7b35447c140c3c4f4f96781a80eccecdc31eb7f81bfb1ddfa008324413b5d",
       "dossier_path": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md",
       "promoted_rules": [],
@@ -291298,7 +291308,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:25:53.369Z",
+      "verified_at": "2026-12-01T14:24:33.673Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -393630,6 +393640,70 @@
       "content_hash": "224fe492c8720d9986e0ee4163c653a0c688062b7a1505665b843e8f55eb891f",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T14:14:30.962Z"
+    },
+    "rule-11587": {
+      "learning_id": "rule-11587",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11587,
+      "title": "fix sync rerunning on network change",
+      "source_url": "https://github.com/streetwriters/notesnook",
+      "source_version": "bb69d390",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T14:24:42.442Z"
+    },
+    "candidate_directive-fix-sync-rerunning-on-network-change": {
+      "item_id": "candidate_directive-fix-sync-rerunning-on-network-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GBUE-fix-sync-rerunning-on-network-change.md",
+      "title": "fix sync rerunning on network change",
+      "repository": "streetwriters/notesnook",
+      "source_version": "bb69d390",
+      "content_hash": "d282582db172fa7974f74cbdc3d047b2f82e76a58833218e6b75f0b85aa093d1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T14:24:42.999Z"
+    },
+    "rule-11588": {
+      "learning_id": "rule-11588",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11588,
+      "title": "network driver: use PCI address to discover VFs",
+      "source_url": "https://github.com/cilium/cilium",
+      "source_version": "ca16e358",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T14:24:47.703Z"
+    },
+    "candidate_directive-network-driver-use-pci-address-to-discover-vfs": {
+      "item_id": "candidate_directive-network-driver-use-pci-address-to-discover-vfs",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GL91-network-driver-use-pci-address-to-discover-vfs.md",
+      "title": "network driver: use PCI address to discover VFs",
+      "repository": "cilium-cilium-learnings",
+      "source_version": "HEAD",
+      "content_hash": "17756cdb46317b82a5148ee32e6660a27ff1701ec611a3c8d62791983f012aa0",
+      "domain_letter": "B",
+      "persisted_at": "2026-12-01T14:24:55.190Z"
+    },
+    "candidate_directive-mobile-fix-sync-rerunning-on-network-change": {
+      "item_id": "candidate_directive-mobile-fix-sync-rerunning-on-network-change",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GKEP-mobile-fix-sync-rerunning-on-network-change.md",
+      "title": "mobile: fix sync rerunning on network change",
+      "repository": "streetwriters-notesnook-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bab8944a7c4de253fc56eb558de8ca96318ac28611af0c6ddd4e7c1cdcec3942",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T14:24:54.097Z"
     }
   },
   "ai-builder-brain": {
