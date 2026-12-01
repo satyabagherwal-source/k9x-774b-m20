@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T04:49:22.590Z",
-  "total_records": 3060,
+  "last_updated": "2026-12-01T04:59:26.481Z",
+  "total_records": 3063,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1113,
+      "total": 1116,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1195,7 +1195,10 @@
         "DOM-D-C3063963",
         "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",
         "DOM-D-1F7B1CE8",
-        "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-"
+        "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-",
+        "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-svg-core-invariants",
+        "DOM-D-76B1EA89",
+        "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants"
       ]
     },
     "E": {
@@ -8947,8 +8950,8 @@
       "title": "Architecture Intelligence: tailscale/tailscale Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-architecture-intelligence-tailscale-tailscale-core-invariant.md",
       "repository": "tailscale/tailscale",
-      "content_hash": "8230f4de0cc9dd04afa28c9f706b76bf5e88b86bb5bc9d5ade4e448160553aaf",
-      "created_at": "2026-12-01T00:34:41.638Z"
+      "content_hash": "a896b4f209de62ffd35860725ff6d92f44aa4114d5065b44a5e014db563e2b46",
+      "created_at": "2026-12-01T04:58:50.548Z"
     },
     "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-duckdb-duckdb-core-invariants",
@@ -13974,8 +13977,8 @@
       "title": "Architecture Intelligence: tailscale-tailscale-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-tailscale-tailscale-learnings-architecture-intelligence-tailscale-tailscale-lear.md",
       "repository": "tailscale-tailscale-learnings",
-      "content_hash": "8910c9c5403f1de03925a949d1eaed197991dda7ad1cf1f9693b90eac5d4a488",
-      "created_at": "2026-12-01T00:34:46.933Z"
+      "content_hash": "c5e2555000a523f5727a9b5115a37520d5623d3fd178055234ccc7c6d0d81787",
+      "created_at": "2026-12-01T04:59:25.154Z"
     },
     "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-stabilityai-stable-diffusion-3-medium-core-invar",
@@ -15851,8 +15854,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "2c4b6f3483326b281833d91afc3fc639dc9a7092df155d25650ba4d5e71e798d",
-      "created_at": "2026-12-01T04:49:22.590Z"
+      "content_hash": "622f87784e6b0c031589fe3dfe7a56564190feaeb6e0512a0c969e62c6953878",
+      "created_at": "2026-12-01T04:59:26.481Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -52385,6 +52388,66 @@
       "repository": "atilaahmettaner-tradingmcp-learnings",
       "content_hash": "13640f43ec6d3225118fa679d7bc3355c770adb9f972cf4b888e0ccc0064ccb5",
       "created_at": "2026-12-01T04:01:39.998Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-svg-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-baidu-unlimited-svg-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: baidu/Unlimited-SVG Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-research-knowledge-intelligence-baidu-unlimited-svg-core-.md",
+      "repository": "baidu/Unlimited-SVG",
+      "content_hash": "ce5598322f08d5beff6ee20cf44780b53c83f3baa4834cc03da5a60c43ef3546",
+      "created_at": "2026-12-01T04:58:35.118Z"
+    },
+    "DOM-D-76B1EA89": {
+      "record_id": "DOM-D-76B1EA89",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): baidu/Unlimited-SVG",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/baidu/Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG))  \n> **Source Version**: `hf-baidu-unl`  \n> **License**: Open-Source  \n> **Synthesized By",
+      "content_hash": "8d5d4bcda4f364b69960b84d2f8f79a7e4eab15a3131c1a6ad9b47098dda7d49",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md`  \n> **Source**: huggingface ([https://huggingfa -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md`  \n> **Source**: huggingface ([https://huggingfa",
+      "provenance": {
+        "source_uri": "project://hf-baidu-unlimited-svg/hf-baidu-unlimited-svg-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T04:58:53.654Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-baidu-unlimited-svg)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-baidu-unlimited-svg"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T04:59:23.714Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-svg-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-svg-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
+      "repository": "hf-baidu-unlimited-svg-learnings",
+      "content_hash": "5f802b67f4e77333559f1f4eaac483f9fb22cc5b66afead46322ea00286c6dd5",
+      "created_at": "2026-12-01T04:59:24.134Z"
     }
   }
 }

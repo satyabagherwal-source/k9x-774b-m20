@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T04:21:14.652Z",
+    "lastChecked": "2026-12-01T04:58:48.829Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T04:21:14.652Z"
+    "lastVerified": "2026-12-01T04:58:48.829Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T04:49:19.119Z",
-    "lastVerified": "2026-12-01T04:49:19.119Z",
+    "lastChecked": "2026-12-01T04:58:53.498Z",
+    "lastVerified": "2026-12-01T04:58:53.498Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1868,14 +1868,14 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T00:34:39.848Z",
-    "lastVerified": "2026-12-01T00:34:39.848Z",
+    "lastChecked": "2026-12-01T04:58:48.706Z",
+    "lastVerified": "2026-12-01T04:58:48.706Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
+    "contentHash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3126,9 +3126,9 @@
   "featureform-featureform": {
     "name": "featureform",
     "officialUrl": "https://github.com/featureform/featureform",
-    "lastChecked": "2026-11-30T08:45:53.076Z",
+    "lastChecked": "2026-12-01T04:58:46.357Z",
     "revisionIdentifier": "dc8b9fca",
-    "lastVerified": "2026-11-30T08:45:53.076Z"
+    "lastVerified": "2026-12-01T04:58:46.357Z"
   },
   "vi-websocat": {
     "name": "websocat",
@@ -3530,9 +3530,9 @@
   "krakend-krakend-ce": {
     "name": "krakend-ce",
     "officialUrl": "https://github.com/krakend/krakend-ce",
-    "lastChecked": "2026-11-30T10:44:36.686Z",
+    "lastChecked": "2026-12-01T04:58:41.360Z",
     "revisionIdentifier": "b3e2f3e3",
-    "lastVerified": "2026-11-30T10:44:36.686Z"
+    "lastVerified": "2026-12-01T04:58:41.360Z"
   },
   "pixeltable-pixeltable": {
     "name": "pixeltable",
@@ -8415,5 +8415,36 @@
     "lastChecked": "2026-12-01T04:49:02.063Z",
     "revisionIdentifier": "69e998da",
     "lastVerified": "2026-12-01T04:49:02.063Z"
+  },
+  "hf-baidu-unlimited-svg": {
+    "name": "baidu/Unlimited-SVG",
+    "officialUrl": "https://huggingface.co/baidu/Unlimited-SVG",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T04:58:34.124Z",
+    "lastVerified": "2026-12-01T04:58:34.124Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "sarfrz-novacrawl": {
+    "name": "NovaCrawl",
+    "officialUrl": "https://github.com/SArfrz/NovaCrawl",
+    "lastChecked": "2026-12-01T04:58:36.460Z",
+    "revisionIdentifier": "68c95079df",
+    "lastVerified": "2026-12-01T04:58:36.460Z"
+  },
+  "zacharee-bifrost": {
+    "name": "Bifrost",
+    "officialUrl": "https://github.com/zacharee/Bifrost",
+    "lastChecked": "2026-12-01T04:58:38.859Z",
+    "revisionIdentifier": "ed73a034",
+    "lastVerified": "2026-12-01T04:58:38.859Z"
   }
 }

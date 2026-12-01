@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "65114d4e",
+    "sourceVersion": "737964a7",
     "license": "BSD-3-Clause",
-    "contentHash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
-    "lastHarvestedAt": "2026-12-01T00:34:41.142Z",
+    "contentHash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
+    "lastHarvestedAt": "2026-12-01T04:58:50.059Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {
@@ -13788,5 +13788,15 @@
     "contentHash": "0d64e68a5b2d2ff461abfeaf05634e3f5c71486bd2e5d39a6ffad35e95db3dc2",
     "lastHarvestedAt": "2026-12-01T04:01:16.653Z",
     "learningId": "learn-github-atilaahmettaner-tradingmcp"
+  },
+  "hf-baidu-unlimited-svg": {
+    "repository": "baidu/Unlimited-SVG",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/baidu/Unlimited-SVG",
+    "sourceVersion": "hf-baidu-unlimited-svg",
+    "license": "Open-Source",
+    "contentHash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
+    "lastHarvestedAt": "2026-12-01T04:58:34.866Z",
+    "learningId": "learn-huggingface-baidu-unlimited-svg"
   }
 }

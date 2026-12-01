@@ -5542,3 +5542,7 @@ https://github.com/garrytan/gstack
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T04:01:10.259Z] ---
 # [AI-AGENTS] atilaahmettaner/tradingmcp (3260 score) - MCP server for market analysis in AI assistants: screeners, multi-timeframe tech
 https://github.com/atilaahmettaner/tradingmcp
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T04:58:28.211Z] ---
+# [HUGGINGFACE-AI-MODELS] baidu/Unlimited-SVG (1010 score) - Verified Hugging Face Model: baidu/Unlimited-SVG (101 likes, 0 downloads)
+https://huggingface.co/baidu/Unlimited-SVG

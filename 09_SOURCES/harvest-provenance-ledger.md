@@ -14919,3 +14919,6 @@ Every entry in this ledger must capture:
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `95aa9d60` | Multi-dimensional audit evidence | 2026-12-01T04:30:29.675Z |
 | `learn-github-neuron-core-neuron-ai` | `https://github.com/neuron-core/neuron-ai` | `3d17a2b7` | Multi-dimensional audit evidence | 2026-12-01T04:39:52.759Z |
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `ba6081a1` | Multi-dimensional audit evidence | 2026-12-01T04:49:15.660Z |
+| `learn-huggingface-baidu-unlimited-svg` | `https://huggingface.co/baidu/Unlimited-SVG` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-01T04:58:34.866Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `737964a7` | Multi-dimensional audit evidence | 2026-12-01T04:58:50.059Z |
+| `learn-dom-d-76b1ea89` | `project://hf-baidu-unlimited-svg` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | 2026-12-01T04:59:23.750Z |

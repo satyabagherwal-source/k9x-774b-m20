@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-YCXR",
-    "timestamp": "2026-11-29T16:55:21.855Z",
-    "repository": "zeromicro/go-zero",
-    "learningId": "learn-github-zeromicro-go-zero",
-    "contentHash": "0878f4d8e21735b4446651577fe4b3fda2f00d54df9b1fe52df27fb4acc8d6e5",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-YIIR",
-    "timestamp": "2026-11-29T16:55:29.091Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "93152c6fe23ef0305f2a27249dfa8f2d5194ae6602193de3660a961534734b3b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-GIIY",
     "timestamp": "2026-11-29T17:09:28.906Z",
     "repository": "chatrlabs/Qwen-Image-2.1-Uncensored-Omni-Quantized",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "795e06bc749af481c69da408aee8e179a72653bb5121371cea6f10e100f15c86",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-89V1",
+    "timestamp": "2026-12-01T04:58:34.861Z",
+    "repository": "baidu/Unlimited-SVG",
+    "learningId": "learn-huggingface-baidu-unlimited-svg",
+    "contentHash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-8LL2",
+    "timestamp": "2026-12-01T04:58:50.054Z",
+    "repository": "tailscale/tailscale",
+    "learningId": "learn-github-tailscale-tailscale",
+    "contentHash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

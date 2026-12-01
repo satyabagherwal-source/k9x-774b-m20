@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T04:49:15.669Z",
+  "last_updated": "2026-12-01T04:58:50.067Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -5496,14 +5496,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-tailscale-tailscale",
-      "content_hash": "b400cce3663d88c2f8c1c7b1b4e7189b129da08a033e9cc9cf0b96395b40ac24",
-      "verified_at": "2026-12-01T00:34:41.150Z",
+      "content_hash": "af3eb86177c54ff5b58dd7b1c8e7d45ebcc2849fc1f27fb0221e2e2244f95f4c",
+      "verified_at": "2026-12-01T04:58:50.067Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T00:34:41.150Z"
+      "last_updated": "2026-12-01T04:58:50.067Z"
     },
     "dingodb/dingo": {
       "repository": "dingodb/dingo",
@@ -20849,6 +20849,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T04:01:16.663Z"
+    },
+    "baidu/Unlimited-SVG": {
+      "repository": "baidu/Unlimited-SVG",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-baidu-unlimited-svg",
+      "content_hash": "f16f48c6bf73d49a96efcc0ddcfcf06e83e802761f54b136a02fa5349ec756a1",
+      "verified_at": "2026-12-01T04:58:34.875Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-01T04:58:34.875Z"
     }
   },
   "repos": {

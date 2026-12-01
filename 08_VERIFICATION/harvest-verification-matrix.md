@@ -14886,3 +14886,6 @@
 | `CYCLE-20261201-85K6` | `2026-12-01T04:30:29.670Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11509` | Yes (`66d8be5e...`) |
 | `CYCLE-20261201-K81E` | `2026-12-01T04:39:52.754Z` | `neuron-core/neuron-ai` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11510` | Yes (`eb983e60...`) |
 | `CYCLE-20261201-WADJ` | `2026-12-01T04:49:15.655Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11511` | Yes (`795e06bc...`) |
+| `CYCLE-20261201-89V1` | `2026-12-01T04:58:34.861Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f16f48c6...`) |
+| `CYCLE-20261201-8LL2` | `2026-12-01T04:58:50.054Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11512` | Yes (`af3eb861...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T04:59:23.750Z` | `hf-baidu-unlimited-svg` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-76B1EA89` [Domain D] | Yes (`8d5d4bcd...`) |
