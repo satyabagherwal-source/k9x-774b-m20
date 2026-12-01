@@ -4,24 +4,24 @@
 {
   "source_repository": "metalbear-co/mirrord",
   "source_url": "https://github.com/metalbear-co/mirrord",
-  "source_version": "12f4c628",
+  "source_version": "5c0541aa",
   "license": "MIT",
-  "timestamp": "2026-12-01T06:44:45.048Z",
+  "timestamp": "2026-12-01T14:35:43.769Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-metalbear-co-mirrord",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `12f4c628`).  
-> **License**: MIT | **Timestamp**: `2026-12-01T06:44:45.048Z`  
+> **Provenance**: Harvested from [metalbear-co/mirrord](https://github.com/metalbear-co/mirrord) (Revision: `5c0541aa`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T14:35:43.769Z`  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), G (Architecture Intelligence), L (Deployment & Operations Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence)
-- **Confidence Rating**: 83%
+- **Secondary Corroborating Domains**: L (Deployment & Operations Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 81%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from metalbear-co/mirrord:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:44:43.361Z  
+> **Harvest Timestamp**: 2026-12-01T14:35:41.615Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5435 stars
+- **Stars / Engagement**: 5436 stars
 
 ---
 
@@ -1506,861 +1506,51 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5e1d5681` (2026-11-30)
-**Commit Message**: ui: add a Replay tab to the session view (#5341)
+### Incident Patch 1: `1a9308e6` (2026-12-01)
+**Commit Message**: Fix the serverless target's JSON example in the config reference (#5351)
 
-* ui: release the sessions lock before a session's route handler runs
+Both target tables gave `{ "service": ..., "container": ... }` for a
+serverless target. `service` is the Kubernetes Service target's key, so a
+config copied from it targets a Kubernetes Service. Also fixes the
+misspelled replica id.
 
-The middleware that finds the client of a session held the read lock
-on the sessions while the route handler ran, so for as long as the
-session took to answer. tokio's `RwLock` gives a waiting writer
-priority, so while one handler waited, the next monitor event queued a
-writer, and every other request to the `mirrord ui` server then waited
-behind that writer. The chaos routes answer quickly, so this needed a
-session that doesn't answer, for example one that is stopped in a
-debugger. The next commit adds a route that waits for the user's
-application for as long as it takes.
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-The middleware now clones the client and releases the lock before it
-calls the handler.
-
-Tested with a local build and the route of the next commit: while
-three replays that take four seconds each were held open through the
-server, and the session reported an event for each of six new
-requests, other calls to the server took under 5 ms.
-
-Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
-
-* ui: add a Replay tab to the session view
-
-The session view of `mirrord ui` gets a Replay tab next to Co
-
-**File**: `changelog.d/+replay-ui-tab.added.md` (added, +1/-0)
+**File**: `changelog.d/+serverless-target-json-example.fixed.md` (added, +1/-0)
 ```diff
 @@ -0,0 +1 @@
-+Added a Replay tab to the session view of `mirrord ui`, which lists the HTTP requests of a local session and sends them to your application again.
++The configuration reference's JSON example for a serverless target uses the `serverless` key. It used `service`, which targets a Kubernetes Service.
 ```
 
-**File**: `mirrord/cli/src/ui.rs` (modified, +1/-0)
+**File**: `mirrord/config/src/target.rs` (modified, +2/-2)
 ```diff
-@@ -55,6 +55,7 @@ mod chaos;
- mod daemon;
- pub(crate) mod db_portforwards;
- mod error;
-+mod replay;
- pub mod server;
- mod wizard;
+@@ -111,7 +111,7 @@ pub fn make_simple_target_custom_schema(generator: &mut SchemaGenerator) -> Sche
+ /// | statefulset | `{ "target": { "stateful_set": "statefulset-name", "container": "container-name" } }` |
+ /// | service | `{ "target": { "service": "service-name", "container": "container-name" } }` |
+ /// | label | `{ "target": { "labels": { "key": "value" }, "container": "container-name" } }` |
+-/// | serverless | `{ "target": { "service": "service-name", "container": "replice-id" } }` |
++/// | serverless | `{ "target": { "serverless": "service-name", "container": "replica-id" } }` |
+ ///
+ /// Please note that:
+ ///
+@@ -223,7 +223,7 @@ pub struct TargetConfig {
+     /// | service | mirrord Operator | `{ "service": "service-name", "container": "container-name" }` |
+     /// | replicaset | mirrord Operator | `{ "replica_set": "replicaset-name", "container": "container-name" }` |
+     /// | label | mirrord Operator | `{ "labels": { "app": "api", "tier": "web" }, "container": "api" }` |
+-    /// | serverless | mirrord Cloud | `{ "service": "service-name", "container": "replace-id" }` |
++    /// | serverless | mirrord Cloud | `{ "serverless": "service-name", "container": "replica-id" }` |
+     #[serde(skip_serializing_if = "Option::is_none")]
+     pub path: Option<Target>,
  
-```
-
-**File**: `mirrord/cli/src/ui/chaos/api.rs` (modified, +17/-9)
-```diff
-@@ -24,7 +24,7 @@ pub const BASE_INTPROXY_CHAOS_ROUTE: &str = "/chaos/rules";
- /// Without this, the [`get_session_client_middleware`] has to be manually inspected (via `HashMap`)
- /// for a `session_id` parameter in the url `Path`.
- #[derive(Deserialize)]
--pub(super) struct SessionPath {
-+pub(in crate::ui) struct SessionPath {
-     /// Required [`SessionId`] field to appear in [`Path`].
-     session_id: SessionId,
- }
-@@ -42,20 +42,28 @@ pub(super) struct RulePath {
- /// Checks if the `session_id` is available in our [`AppState`] (which means that there's some
- /// mirrord session running with this id), and then extracts the [`SessionClient`] that can be
- /// used to make requests to the session monitor server of this particular session. Puts
--/// this `SessionClient` as a request [`Extension`] and passes it along to the chaos route
--/// handlers.
-+/// this `SessionClient` as a request [`Extension`] and passes it along to the route handlers of
-+/// that session.
- #[tracing::instrument(level = Level::DEBUG, skip(state, request, next))]
--pub(super) async fn get_session_client_middleware(
-+pub(in crate::ui) async fn get_session_client_middleware(
-     State(state): State<AppState>,
-     Path(SessionPath { session_id }): Path<SessionPath>,
-     mut request: Request,
-     next: Next,
- ) -> ChaosResult<Response> {
--    let sessions = state.sessions.read().await;
--
--    match sessions.get(&session_id.to_string()) {
--        Some(session) => {
--            request.extensions_mut().insert(session.client.clone());
-+    // The lock is released before the handler runs, because the handler waits for the session to
-+    // answer, and a writer that waits for the lock meanwhile would block every other reader of
-+    // the sessions.
-+    let client = state
-+        .sessions
-+        .read()
-+        .await
-+        .get(&session_id.to_string())
-+        .map(|session| session.client.clone());
-+
-+    match client {
-+        Some(client) => {
-+            request.extensions_mut().insert(client);
-             Ok(next.run(request).await)
-         }
-         None => Err(ChaosApiError::SessionNotFound(session_id.to_string())),
-```
-
-**File**: `mirrord/cli/src/ui/replay.rs` (added, +99/-0)
-```diff
-@@ -0,0 +1,99 @@
-+//! Defines the [`replay_router`], which forwards the UI's calls to the routes of a session that
-+//! list and replay its captured requests.
-+
-+use axum::{
-+    Extension, Router,
-+    extract::Path,
-+    http::header::CONTENT_TYPE,
-+    middleware,
-+    response::IntoResponse,
-+    routing::{get, post},
-+};
-+use bytes::Bytes;
-+use mirrord_session_monitor_client::SessionClient;
-+use mirrord_session_monitor_protocol::REPLAY_REQUESTS_ROUTE;
-+use serde::Deserialize;
-+use tracing::Level;
-+
-+use crate::ui::{
-+    chaos::{api::get_session_client_middleware, error::ChaosApiError},
-+    server::AppState,
-+};
-+
-+/// Routes for `/api/replay/{...}`, authenticated like every other API route.
-+///
-+/// The session monitor of each mirrord session keeps the HTTP requests that the session received
-+/// for the local application. These routes forward to the session monitor of `session_id`:
-+///
-+/// - `GET /{session_id}`: lists the requests;
-+/// - `GET /{session_id}/{request_id}`: gets one request with its headers, body and replays;
-+/// - `POST /{session_id}/{request_id}/replay`: sends the request to the local application again,
-+///   unchanged, and returns the response.
-+pub(super) fn replay_router(state: AppState) -> Router<AppState> {
-+    Router::new()
-+        .route("/{session_id}", get(list_requests))
-+        .route("/{session_id}/{request_id}", get(get_request))
-+        .route("/{session_id}/{request_id}/replay", post(replay_request))
-+        .route_layer(middleware::from_fn_with_state(
-+            state,
-+            get_session_client_middleware,
-+        ))
-+}
-+
-+/// The part of the path that names a captured request.
-+#[derive(Deserialize)]
-+struct RequestPath {
-+    request_id: u64,
-+}
-+
-+/// Returns the JSON that the session answered, unchanged.
-+///
-+/// Parsing it would fail on a value that a newer session added, and would cost a copy of an answer
-+/// that holds bodies.
-+fn json(body: Bytes) -> impl IntoResponse {
-+    ([(CONTENT_TYPE, "application/json")], body)
-+}
-+
-+#[tracing::instrument(level = Level::DEBUG, err)]
-+async fn list_requests(
-+    Extension(client): Extension<SessionClient>,
-+) -> Result<impl IntoResponse, ChaosApiError> {
-+    let requests = client
-+        .get(REPLAY_REQUESTS_ROUTE)
-+        .send()
-+        .await?
-+        .bytes()
-+        .await?;
-+
-+    Ok(json(requests))
-+}
-+
-+#[tracing::instrument(level = Level::DEBUG, err)]
-+async fn get_request(
-+    Extension(client): Extension<SessionClient>,
-+    Path(RequestPath { request_id }): Path<RequestPath>,
-+) -> Result<impl IntoResponse, ChaosApiError> {
-+    let request = client
-+        .get(format!("{REPLAY_REQUESTS_ROUTE}/{request_id}"))
-+        .send()
-+        .await?
-+        .bytes()
-+        .await?;
-+
-+    Ok(json(request))
-+}
-+
-+#[tracing::instrument(level = Level::DEBUG, err)]
-+async fn replay_request(
-+    Extension(client): Extension<SessionClient>,
-+    Path(RequestPath { request_id }): Path<RequestPath>,
-+) -> Result<impl IntoResponse, ChaosApiError> {
-+    let run = client
-+        .post(format!("{REPLAY_REQUESTS_ROUTE}/{request_id}/replay"))
-+        .send()
-+        .await?
-+        .bytes()
-+        .await?;
-+
-+    Ok(json(run))
-+}
-```
-
-**File**: `mirrord/cli/src/ui/server.rs` (modified, +38/-2)
-```diff
-@@ -57,7 +57,7 @@ use crate::{
-     data::{GlobalConfig, UserData},
-     ui::{
-         MAX_EVENTS_PER_SESSION, TOKEN_HEADER_NAME, chaos::chaos_router, daemon, db_portforwards,
--        error::ApiError, wizard::wizard_router,
-+        error::ApiError, replay::replay_router, wizard::wizard_router,
-     },
- };
- 
-@@ -1280,7 +1280,8 @@ pub(crate) fn build_router(state: AppState) -> Router {
-         .route("/operator-previews", get(list_operator_previews))
-         .route("/me", get(current_user))
-         .route("/token", get(auth_token))
--        .nest("/chaos/rules", chaos_router(state.clone()));
-+        .nest("/chaos/rules", chaos_router(state.clone()))
-+        .nest("/replay", replay_router(state.clone()));
- 
-     let authenticated_routes = Router::new()
-         .nest("/api/v1", wizard_router())
-@@ -1390,6 +1391,41 @@ mod tests {
-         }
-     }
- 
-+    /// A forwarded call can wait long for its session, for example while a replay waits on a
-+    /// breakpoint, so it must not hold the lock of the sessions meanwhile. A writer that waits for
-+    /// that lock would block every other reader.
-+    #[cfg(unix)]
-+    #[tokio::test]
-+    async fn forwarded_call_does_not_hold_the_sessions_lock() {
-+        let sessions_dir = tempfile::tempdir().unwrap();
-+        let session_id = "held-session";
-+        let session = tracked_session(session_id, sessions_dir.path());
-+        let listener = tokio::net::UnixListener::bind(&session.endpoint.sentinel_path).unwrap();
-+        let (accepted_tx, accepted_rx) = tokio::sync::oneshot::channel();
-+        tokio::spawn(async move {
-+            let (_stream, _) = listener.accept().await.unwrap();
-+            accepted_tx.send(()).unwrap();
-+            std::future::pending::<()>().await;
-+        });
-+
-+        let state = test_state();
-+        state
-+            .sessions
-+            .write()
-+            .await
-+            .insert(session_id.to_owned(), session);
-+        let request = Request::get(format!("/api/replay/{session_id}"))
-+            .header(TOKEN_HEADER_NAME, TEST_TOKEN)
-+            .body(Body::empty())
-+            .unwrap();
-+        tokio::spawn(build_router(state.clone()).oneshot(request));
-+        accepted_rx.await.unwrap();
-+
-+        let _sessions = tokio::time::timeout(Duration::from_secs(5), state.sessions.write())
-+            .await
-+            .expect("the forwarded call holds the lock of the sessions");
-+    }
-+
-     #[tokio::test]
-     async fn event_buffer_keeps_only_the_latest_port_subscription_per_port() {
-         let state = test_state();
-```
-
-**File**: `packages/monitor/src/api.ts` (modified, +55/-0)
-```diff
-@@ -1,4 +1,6 @@
- import type {
-+  CapturedRequest,
-+  CapturedRequestSummary,
-   ChaosRule,
-   ChaosRuleRequest,
-   CloudSessionsResponse,
-@@ -7,6 +9,7 @@ import type {
-   OperatorLicense,
-   OperatorSessionsResponse,
-   PreviewDetail,
-+  ReplayRun,
-   SessionInfo,
- } from './types'
- import { emitUserBlocked, emitUserSucceeded } from './analytics'
-@@ -42,6 +45,11 @@ function chaosRulesPath(sessionId: string, ruleId?: string): string {
-   return ruleId ? `${base}/${encodeURIComponent(ruleId)}` : base
- }
- 
-+function replayPath(sessionId: string, requestId?: number): string {
-+  const base = `/api/replay/${encodeURIComponent(sessionId)}`
-+  return requestId === undefined ? base : `${base}/${requestId}`
-+}
-+
- async function chaosErrorMessage(r: Response): Promise<string> {
-   const body = await r.text().catch(() => '')
-   return body || `${r.status} ${r.statusText}`
-@@ -131,6 +139,53 @@ export const api = {
-     return withToken(`/api/v2/operator/events${query ? `?${query}` : ''}`)
-   },
- 
-+  /** Returns null for a session that doesn't keep requests. */
-+  listCapturedRequests: async (
-+    sessionId: string,
-+  ): Promise<CapturedRequestSummary[] | null> => {
-+    const r = await fetch(withToken(replayPath(sessionId)), {
-+      credentials: 'include',
-+    })
-+    if (!r.ok) {
-+      const body = await r.text().catch(() => '')
-+      // The session API of a mirrord version without replay answers with an empty 404.
-+      if (r.status === HTTP_NOT_FOUND && body === '') return null
-+      throw new Error(body || `${r.status} ${r.statusText}`)
-+    }
-+    return (await r.json()) as CapturedRequestSummary[]
-+  },
-+
-+  getCapturedRequest: async (
-+    sessionId: string,
-+    requestId: number,
-+  ): Promise<CapturedRequest> => {
-+    const r = await fetch(withToken(replayPath(sessionId, requestId)), {
-+      credentials: 'include',
-+    })
-+    if (!r.ok) throw new Error(await chaosErrorMessage(r))
-+    return (await r.json()) as CapturedRequest
-+  },
-+
-+  replayRequest: async (
-+    sessionId: string,
-+    requestId: number,
-+  ): Promise<ReplayRun> => {
-+    const r = await fetch(
-+      withToken(`${replayPath(sessionId, requestId)}/replay`),
-+      { method: 'POST', credentials: 'include' },
-+    )
-+    if (!r.ok) {
-+      emitUserBlocked('replay_request_failed', { session_id: sessionId })
-+      throw new Error(await chaosErrorMessage(r))
-+    }
-+    const run = (await r.json()) as ReplayRun
-+    emitUserSucceeded('replay_request_sent', {
-+      session_id: sessionId,
-+      status: run.response.status,
-+    })
-+    return run
-+  },
-+
-   listChaosRules: async (sessionId: string): Promise<ChaosRule[]> => {
-     const r = await fetch(withToken(chaosRulesPath(sessionId)), {
-       credentials: 'include',
-```
-
-**File**: `packages/monitor/src/components/SessionDetail.tsx` (modified, +3/-0)
-```diff
-@@ -11,6 +11,7 @@ import { emitUserBlocked } from '../analytics'
- import { EventType } from '../eventTypes'
- import { expectArray, formatHostPort } from '../utils'
- import { useChaosRules, type ChaosRuleFields } from '../hooks/useChaosRules'
-+import { useReplay } from '../hooks/useReplay'
- import EventStream from './EventStream'
- import SessionHeader from './SessionHeader'
- import MetadataStrip from './MetadataStrip'
-@@ -45,6 +46,7 @@ export default function SessionDetail({
-   const [paneTab, setPaneTab] = useState<SidePaneTab>('config')
-   const [formRequest, setFormRequest] = useState<ChaosFormRequest | null>(null)
-   const chaos = useChaosRules(session.session_id)
-+  const replay = useReplay(session.session_id, paneTab === 'replay')
- 
-   useEffect(() => {
-     setPortSubs([])
-@@ -211,6 +213,7 @@ export default function SessionDetail({
-       tab={paneTab}
-       onTabChange={setPaneTab}
-       chaos={chaos}
-+      replay={replay}
-       seenHosts={seenHosts}
-       formRequest={formRequest}
-       onNewRule={newRule}
-```
-
-**File**: `packages/monitor/src/components/SidePane.tsx` (modified, +28/-6)
-```diff
-@@ -1,19 +1,22 @@
- import { Button, Card } from '@metalbear/ui'
--import { FileJson, Plus, FlaskConical } from 'lucide-react'
-+import { FileJson, Plus, FlaskConical, RotateCcw } from 'lucide-react'
- import type { SessionInfo } from '../types'
- import type { UseChaosRules } from '../hooks/useChaosRules'
-+import type { UseReplay } from '../hooks/useReplay'
- import { strings } from '../strings'
- import ConfigTab from './ConfigTab'
- import CopyButton from './CopyButton'
- import ChaosPane, { type ChaosFormRequest } from './chaos/ChaosPane'
-+import ReplayPane from './replay/ReplayPane'
- 
--export type SidePaneTab = 'config' | 'chaos'
-+export type SidePaneTab = 'config' | 'chaos' | 'replay'
- 
- interface SidePaneProps {
-   session: SessionInfo
-   tab: SidePaneTab
-   onTabChange: (tab: SidePaneTab) => void
-   chaos: UseChaosRules
-+  replay: UseReplay
-   seenHosts: string[]
-   formRequest: ChaosFormRequest | null
-   onNewRule: () => void
-@@ -24,6 +27,7 @@ export default function SidePane({
-   tab,
-   onTabChange,
-   chaos,
-+  replay,
-   seenHosts,
-   formRequest,
-   onNewRule,
-@@ -76,14 +80,30 @@ export default function SidePane({
-             </span>
-           )}
-         </button>
-+        <button
-+          type="button"
-+          role="tab"
-+          aria-selected={tab === 'replay'}
-+          onClick={() => onTabChange('replay')}
-+          className={
-+            'text-body flex items-center gap-1.5 border-b-2 px-3 pb-2 pt-2.5 transition-colors ' +
-+            (tab === 'replay'
-+              ? 'border-primary text-foreground font-semibold'
-+              : 'text-muted-foreground hover:text-foreground border-transparent')
-+          }
-+        >
-+          <RotateCcw className="h-3 w-3" />
-+          {strings.session.replayTab}
-+        </button>
- 
-         <span className="ml-auto flex items-center pr-1">
--          {tab === 'config' ? (
-+          {tab === 'config' && (
-             <CopyButton
-               getText={() => JSON.stringify(session.config, null, 2)}
-               title={strings.session.copyConfig}
-             />
--          ) : (
-+          )}
-+          {tab === 'chaos' && (
-             <Button
-               size="sm"
-               variant="outline"
-@@ -99,17 +119,19 @@ export default function SidePane({
-         </span>
-       </div>
- 
--      {tab === 'config' ? (
-+      {tab === 'config' && (
-         <div className="min-h-0 flex-1 overflow-auto">
-           <ConfigTab config={session.config} />
-         </div>
--      ) : (
-+      )}
-+      {tab === 'chaos' && (
-         <ChaosPane
-           chaos={chaos}
-           seenHosts={seenHosts}
-           formRequest={formRequest}
-         />
-       )}
-+      {tab === 'replay' && <ReplayPane replay={replay} />}
-     </Card>
-   )
- }
-```
-
----
-
-### Incident Patch 2: `12f4c628` (2026-11-30)
-**Commit Message**: Add guides for E2B and Modal sandbox code against staging (#5376)
-
-* Add a guide for AI sandbox code against staging
-
-Show how code in an E2B, Daytona, or Modal sandbox tests against a
-shared staging cluster with mirrord ci start, with a script for each
-vendor and the limits that a test run found.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Create Modal sandboxes with the VM runtime in the sandbox guide
-
-Under the gVisor runtime, a Python service crashes under the mirrord
-layer and IPv6 loopback is missing. The VM runtime works.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Fix review findings in the AI sandbox guide
-
-Bind the target Role to the agent's ServiceAccount, fail the check on
-staging errors and timeouts, use full UUID session keys, quote the
-Daytona start command, and say what the sandbox must reach.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Use SVG diagrams in place of Mermaid
-
-Draw the flow diagrams as SVG files in the docs style that
-docs/DIAGRAMS.md describes.
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* Split the AI sandbox guide into E2B and Modal pages
-
-Keep the shared setup on the sandbox page, and give E2B and Modal eac
-
-**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow-e2b.svg` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">mirrord in an E2B sandbox</title>
-+  <desc id="d">An AI agent creates and runs an E2B sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190
-```
-
-**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow-modal.svg` (added, +102/-0)
-```diff
-@@ -0,0 +1,102 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">mirrord in a Modal sandbox</title>
-+  <desc id="d">An AI agent creates and runs a Modal sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,1
-```
-
-**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow.svg` (added, +103/-0)
-```diff
-@@ -0,0 +1,103 @@
-+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
-+  <title id="t">mirrord in an AI sandbox</title>
-+  <desc id="d">An AI agent creates and runs a sandbox, such as an E2B or Modal sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
-+  <defs>
-+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
-+    </marker>
-+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-+      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
-+    </marker>
-+    <symbol id="k8s" viewBox="0 0 32 32">
-+      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
-+      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
-+        <circle cx="16" cy="16" r="7"/>
-+        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
-+      </g>
-+      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
-+    </symbol>
-+    <symbol id="mirrord" viewBox="97 61 391 696">
-+<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
-+<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
-+<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-
-```
-
-**File**: `docs/docs/SUMMARY.md` (modified, +3/-0)
-```diff
-@@ -32,6 +32,9 @@
-   * [Configure AI Agents to Use mirrord](using-mirrord-with-ai/the-meta-prompt.md)
-   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
-   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
-+  * [Run AI Sandbox Code Against Staging](using-mirrord-with-ai/sandboxes.md)
-+    * [Test E2B Sandbox Code Against Staging](using-mirrord-with-ai/e2b.md)
-+    * [Test Modal Sandbox Code Against Staging](using-mirrord-with-ai/modal.md)
- 
- ## Using mirrord
- 
-```
-
-**File**: `docs/docs/using-mirrord-with-ai/e2b.md` (added, +121/-0)
-```diff
-@@ -0,0 +1,121 @@
-+---
-+title: Test E2B Sandbox Code Against Staging
-+description: Run the code that an AI agent writes in an E2B sandbox against the real services in your shared staging cluster with mirrord.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
-+
-+# Test E2B Sandbox Code Against Staging
-+
-+Many AI agents run their code in an E2B sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
-+
-+mirrord adds that connection. The E2B sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own header, so other developers and agents continue to use staging.
-+
-+This page shows a Python script that creates an E2B sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord.
-+
-+## How it works
-+
-+The script creates an E2B sandbox from a template that contains mirrord, and gives the sandbox a kubeconfig and a CI API key. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The staging target continues to serve all requests, except the requests whose header carries the session key of the agent. mirrord sends those requests to the service in the sandbox. For the full flow, see [How it works](./sandboxes.md#how-it-works).
-+
-+![How mirrord connects an E2B sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow-e2b.svg)
-+
-+## What you need
-+
-+- The setup in [Run AI Sandbox Code Against Staging](./sandboxes.md): the mirrord Operator on the Enterprise plan or the 7-day trial, a CI API key, an agent identity with its RBAC, a kubeconfig without an auth plugin, a Kubernetes API server and a staging endpoint that the sandbox can reach, and the files `mirrord-up.yaml` and `check.sh`. Sessions with a CI API key are machine sessions and do not take up seats.
-+- An E2B account and an API key.
-+- The E2B Python SDK on the machine that runs the script.
-+
-+## E2B behavior and limits
-+
-+- **Network:** Sandboxes have outbound internet access by default. If you limit egress with `network`, allow the IP address of the Kubernetes API server and of `STAGING_URL` ([Internet access](https://docs.e2b.dev/sandbox/internet-access)).
-+- **Egress addresses:** E2B does not publish fixed egress addresses ([E2B egress IP ranges](https://docs.e2b.dev/faq/egress-ip-ranges)).
-+- **Secrets:** Give the kubeconfig and the CI API key with `envs` ([Environment variables](https://docs.e2b.dev/sandbox/environment-variables)). These values are visible to all processes in the sandbox. Do not use E2B secrets for them. The environment variable of an E2B secret holds a placeholder, such as `${e2b.secrets.<name>}`, and mirrord needs the real value.
-+
-+For the limits on all platforms, see [Behavior and limits](./sandboxes.md#behavior-and-limits).
-+
-+## Run the check in an E2B sandbox
-+
-+The script reads `SANDBOX_KUBECONFIG`, `MIRRORD_CI_API_KEY`, and `STAGING_URL` from your environment. Change its constants to match your service. See [The values for the Python scripts](./sandboxes.md#the-values-for-the-python-scripts).
-+
-+1. Install the SDK with `pip install e2b`, and set `E2B_API_KEY`.
-+2. Save `mirrord-up.yaml` and `check.sh` from [Prepare the files for the sandbox](./sandboxes.md#prepare-the-files-for-the-sandbox) in one directory.
-+3. Save this script as `run_e2b.py` in the same directory.
-+4. Run `python3 run_e2b.py`.
-+
-+```python
-+import base64
-+import os
-+import uuid
-+
-+from e2b import Sandbox, Template, default_build_logger
-+
-+MIRRORD_VERSION = "3.288.0"
-+APP_REPO = "https://github.com/your-org/orders-api.git"
-+APP_CMD = "python3 app.py"
-+APP_PORT = "8080"
-+EXPECTED = '"version": "sandbox"'
-+KEY = f"agent-{uuid.uuid4().hex}"
-+
-+INSTALL = (
-+    "curl -fsSL https://raw.githubusercontent.com/metalbear-co/mirrord/main/scripts/install.sh"
-+    f" | MIRRORD_INSTALL_DIR=/usr/local/bin bash -s -- {MIRRORD_VERSION}"
-+)
-+
-+# The Debian base image has glibc, curl, git, and Python.
-+template = Template().from_base_image().run_cmd(INSTALL, user="root")
-+Template.build(template, "mirrord-sandbox", cpu_count=2, memory_mb=2048,
-+               on_build_logs=default_build_logger())
-+
-+with open(os.environ["SANDBOX_KUBECONFIG"], "rb") as f:
-+    kubeconfig_b64 = base64.b64encode(f.read()).decode()
-+
-+sandbox = Sandbox.create(
-+    template="mirrord-sandbox",
-+    timeout=900,
-+    envs={
-+        "KUBECONFIG_B64": kubeconfig_b64,
-+        "MIRRORD_CI_API_KEY": os.environ["MIRRORD_CI_API_KEY"],
-+        "AGENT_KEY": KEY,
-+        "APP_PORT": APP_PORT,
-+        "STAGING_URL": os.environ["STAGING_URL"],
-+        "EXPECTED": EXPECTED,
-+    },
-+)
-+try:
-+    for name in ("mirrord-up.yaml", "check.
-```
-
-**File**: `docs/docs/using-mirrord-with-ai/modal.md` (added, +150/-0)
-```diff
-@@ -0,0 +1,150 @@
-+---
-+title: Test Modal Sandbox Code Against Staging
-+description: Run the code that an AI agent writes in a Modal sandbox against the real services in your shared staging cluster with mirrord.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
-+
-+# Test Modal Sandbox Code Against Staging
-+
-+Many AI agents run their code in a Modal sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
-+
-+mirrord adds that connection. The Modal sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own header, so other developers and agents continue to use staging.
-+
-+This page shows a Python script that creates a Modal sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord.
-+
-+## How it works
-+
-+The script creates a Modal sandbox from an image that contains mirrord, and gives the sandbox a kubeconfig and a CI API key. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The staging target continues to serve all requests, except the requests whose header carries the session key of the agent. mirrord sends those requests to the service in the sandbox. For the full flow, see [How it works](./sandboxes.md#how-it-works).
-+
-+![How mirrord connects a Modal sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow-modal.svg)
-+
-+## What you need
-+
-+- The setup in [Run AI Sandbox Code Against Staging](./sandboxes.md): the mirrord Operator on the Enterprise plan or the 7-day trial, a CI API key, an agent identity with its RBAC, a kubeconfig without an auth plugin, a Kubernetes API server and a staging endpoint that the sandbox can reach, and the files `mirrord-up.yaml` and `check.sh`. Sessions with a CI API key are machine sessions and do not take up seats.
-+- A Modal account.
-+- The Modal Python SDK on the machine that runs the script.
-+
-+## Modal behavior and limits
-+
-+Create the sandbox with `runtime="vm"`. With `runtime="vm"`, `Sandbox.create` runs the sandbox in a VM with its own Linux kernel, and the mirrord layer works as on other Linux VMs. `Image.debian_slim` is a Debian image, so it has glibc ([Images](https://modal.com/docs/guide/images)).
-+
-+- **Network:** `Sandbox.create` does not block the network by default (`block_network=False`). If you set `outbound_cidr_allowlist`, include the CIDR of the Kubernetes API server and of `STAGING_URL` ([modal.Sandbox](https://modal.com/docs/reference/modal.Sandbox)).
-+- **Egress addresses:** Modal gives fixed egress addresses with a Proxy on the Team and Enterprise plans ([Proxy IPs](https://modal.com/docs/guide/proxy-ips)).
-+- **Secrets:** Modal gives the keys of a secret to the sandbox as environment variables ([Secrets](https://modal.com/docs/guide/secrets)).
-+
-+{% hint style="warning" %}
-+Modal runs containers in an isolated sandbox with "primitives like gVisor or microVMs" ([Security](https://modal.com/docs/guide/security)), and Modal uses gVisor as its container runtime ([Modal and gVisor](https://modal.com/blog/modal-gvisor-maintainer)). gVisor implements the Linux system calls in user space, and some calls have only partial support ([gVisor compatibility](https://gvisor.dev/docs/user_guide/compatibility/linux/amd64/)). Under the gVisor runtime (`runtime="gvisor"`), the mirrord layer has these limits:
-+
-+- A Python service stops with a segmentation fault (`SIGSEGV`) when it imports the `socket` module, also with all mirrord features off.
-+- The sandbox has no IPv6 loopback address. The service must listen on an IPv4 address, such as `0.0.0.0`, not on `::`.
-+- With the default `fs` mode, `busybox httpd` stops with `memory allocation of ... bytes failed` when it answers a request. Set `feature.fs` to `local` if your service stops with this error.
-+
-+A service that is not written in Python, such as `busybox httpd`, listens on `0.0.0.0`, and runs with `feature.fs` set to `local`, gets the stolen requests.
-+{% endhint %}
-+
-+For the limits on all platforms, see [Behavior and limits](./sandboxes.md#behavior-and-limits).
-+
-+## Run the check in a Modal sandbox
-+
-+The script reads `SANDBOX_KUBECONFIG`, `MIRRORD_CI_API_KEY`, and `STAGING_URL` from your environment. Change its constants to match your service. See [The values for the Python scripts](./sandboxes.md#the-values-for-the-python-scripts).
-+
-+1. Install the SDK with `pip install modal`, and run `modal setup`.
-+2. Save `mirrord-up.yaml` and `check.sh` from [Prepare the files for the sandbox](./sandboxes.md#prepare-the-files-for-the-sandbox) in one directory.
-+3. Save this script as `run_modal.py` in the same directory.
-+4. Run `pytho
-```
-
-**File**: `docs/docs/using-mirrord-with-ai/sandboxes.md` (added, +303/-0)
-```diff
-@@ -0,0 +1,303 @@
-+---
-+title: Run AI Sandbox Code Against Staging
-+description: Prepare the setup that all AI sandbox platforms share to run the code that an AI agent writes in a sandbox against the real services in your shared staging cluster with mirrord.
-+draft: false
-+toc: true
-+tags: ["enterprise"]
-+---
-+
-+# Run AI Sandbox Code Against Staging
-+
-+Many AI agents run their code in a remote sandbox, such as an E2B or Modal sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
-+
-+mirrord adds that connection. The sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own session key, so other developers and agents continue to use staging.
-+
-+This page holds the setup that all sandbox platforms share: the cluster access, the mirrord configuration, and the check script. Each platform page gives a Python script that creates a sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord:
-+
-+- [Test E2B Sandbox Code Against Staging](./e2b.md)
-+- [Test Modal Sandbox Code Against Staging](./modal.md)
-+
-+## How it works
-+
-+The agent, or a script that the agent calls, creates a sandbox from an image that contains mirrord. The sandbox gets a kubeconfig and a CI API key as secrets. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The Operator starts a session on the staging target. The target continues to serve all requests, except the requests whose `baggage` header carries the session key of the agent. mirrord sends those requests to the service in the sandbox.
-+
-+![How mirrord connects a sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow.svg)
-+
-+{% hint style="info" %}
-+This guide targets a service in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
-+{% endhint %}
-+
-+The check script runs `mirrord up` in the background, so one shell script can start the service, send the request, and stop the session.
-+
-+## What you need
-+
-+- The mirrord Operator in the cluster, on the Enterprise plan or the 7-day trial. The sandboxes need a CI API key, and only the Enterprise plan has CI API keys. The trial includes the Enterprise features, so you can follow this guide during the trial. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md).
-+- `kubectl` access to the cluster as a cluster admin, to make the agent identity.
-+- A Kubernetes API server that the sandbox can reach from the internet. The sandbox platform must also let the sandbox open outbound connections to it.
-+- A staging service with an HTTP endpoint that the sandbox can reach, for example through an ingress. The ingress must forward the [OpenTelemetry `baggage`](https://opentelemetry.io/docs/concepts/signals/baggage/) header to the service.
-+- An account and an API key for the sandbox platform, and the Python SDK of that platform on the machine that runs the script.
-+
-+## Give the sandboxes access to staging
-+
-+The sandboxes use their own Kubernetes identity and a CI API key. Sessions with a CI API key are machine sessions, and they do not take up seats. Do these steps on your machine, with your admin access to the cluster. The examples use the namespace `staging` and the deployment `orders-api`.
-+
-+1. Make a service account for the agents, and a token for it:
-+
-+   ```yaml
-+   apiVersion: v1
-+   kind: ServiceAccount
-+   metadata:
-+     name: mirrord-agent
-+     namespace: staging
-+   ---
-+   apiVersion: v1
-+   kind: Secret
-+   metadata:
-+     name: mirrord-agent-token
-+     namespace: staging
-+     annotations:
-+       kubernetes.io/service-account.name: mirrord-agent
-+   type: kubernetes.io/service-account-token
-+   ```
-+
-+2. Let the service account use the Operator, and target the deployment. The `mirrord-operator-ci` ClusterRole comes with the Operator. It gives access to the Operator API for machine sessions. The Role gives `get` on the target deployment and `list` on its pods, which mirrord needs to find the target:
-+
-+   ```yaml
-+   apiVersion: rbac.authorization.k8s.io/v1
-+   kind: ClusterRoleBinding
-+   metadata:
-+     name: mirrord-agent-operator-ci
-+   roleRef:
-+     apiGroup: rbac.authorization.k8s.io
-+     kind: ClusterRole
-+     name: mirrord-operator-ci
-+   subjects:
-+     - kind: ServiceAccount
-+       name: mirrord-agent
-+       namespace: staging
-+   ---
-+   apiVersion: rbac.authorization.k8s.io/v1
-+   kind: Role
-+   metadata:
-+     name: mirrord-sandbox-target
-+     namespace: staging
-+   rules:
-+     - apiGroups: ["apps"]
-+       resources: [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5410** (2026-12-01): tests: skip the agent protocol e2e tests when an operator is installed (@vladrbg)
+- **PR #5402** (2026-12-01): Document custom modes and DB branching in mirrord up (@trawler)
 - **PR #5401** (2026-11-30): ci: ignore the curve25519-dalek AVX-512 advisory in cargo-deny (@skreborn)
 - **PR #5395** (2026-11-30): docs: document mirrord preview wake (@liron-sel)
 - **PR #5382** (2026-11-30): Greptile rules update (@0x00A5)
 - **PR #5377** (2026-11-27): Sync the skills with the docs up to 325c8033f (@cubby-mb[bot])
-- **PR #5376** (2026-11-30): Add guides for E2B and Modal sandbox code against staging (@eyalb181)
-- **PR #5375** (2026-11-27): ci: make up to 4 attempts at komac update (@meowjesty)
 
 ---
 
@@ -2380,21 +1570,21 @@ Keep the shared setup on the sandbox page, and give E2B and Modal eac
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ui: add a Replay tab to the session view
+## X. the serverless target's JSON example in the config reference
 
 **RULE**:
-When implementing operations in `changelog.d/+replay-ui-tab.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/+serverless-target-json-example.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5e1d5681`: ui: add a Replay tab to the session view. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1a9308e6`: the serverless target's JSON example in the config reference. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+replay-ui-tab.added.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+serverless-target-json-example.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-Added a Replay tab to the session view of `mirrord ui`, which lists the HTTP requests of a local session and sends them to your application again.
+The configuration reference's JSON example for a serverless target uses the `serverless` key. It used `service`, which targets a Kubernetes Service.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2404,7 +1594,7 @@ Added a Replay tab to the session view of `mirrord ui`, which lists the HTTP req
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5e1d5681` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1a9308e6` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source**: github ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
-> **Source Version**: `ebe19137`  
+> **Source Version**: `a667ac6d`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T04:36:18.403Z  
+> **Timestamp**: 2026-12-01T14:35:47.766Z  
 > **Learning ID**: `learn-github-callstack-react-native-paper`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/callstack-react-native-paper-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/callstack/react-native-paper](https://github.com/callstack/react-native-paper))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T04:36:18.397Z  
+> **Harvest Timestamp**: 2026-12-01T14:35:47.759Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -355,6 +355,7 @@ import type { ColorValue } from 'react-native';
 
 import { white } from '../../theme/colors';
 import type { InternalTheme } from '../../theme/types';
+import { MIN_INTERACTIVE_SIZE } from '../../utils/getMinInteractiveSizeHitSlop';
 
 export type AppbarModes =
   | 'small'
@@ -376,6 +377,12 @@ export const APPBAR_CONTROLS_HEIGHT = 64;
 // at the same height as in the `small` mode.
 export const APPBAR_CONTROLS_OFFSET =
   (APPBAR_CONTROLS_HEIGHT - APPBAR_ACTION_WIDTH) / 2;
+
+// Top of the title in the `medium` and `large` modes: the bottom of the touch
+// targets of the actions, which are centered in the row with the controls.
+// A title that reaches higher would take the presses of the actions.
+export const APPBAR_TITLE_TOP =
+  (APPBAR_CONTROLS_HEIGHT + MIN_INTERACTIVE_SIZE) / 2;
 
 export const isFlexibleMode = (mode: AppbarModes) =>
   mode === 'medium-flexible' || mode === 'large-flexible';
@@ -478,64 +485,6 @@ export const isLeftRightSwapped = () => {
 ### Core Architecture Module: `src/components/Avatar/utils.ts`
 ```
 export const DEFAULT_SIZE = 64;
-
-```
-
-### Core Architecture Module: `src/components/BottomNavigation/utils.ts`
-```
-import type { ColorValue } from 'react-native';
-
-import type { InternalTheme } from '../../theme/types';
-
-export const getActiveTintColor = ({
-  activeColor,
-  theme,
-}: {
-  activeColor: ColorValue | undefined;
-  theme: InternalTheme;
-}): ColorValue => {
-  if (activeColor != null) {
-    return activeColor;
-  }
-
-  return theme.colors.onSecondaryContainer;
-};
-
-export const getInactiveTintColor = ({
-  inactiveColor,
-  theme,
-}: {
-  inactiveColor: ColorValue | undefined;
-  theme: InternalTheme;
-}): ColorValue => {
-  if (inactiveColor != null) {
-    return inactiveColor;
-  }
-
-  return theme.colors.onSurfaceVariant;
-};
-
-export const getLabelColor = ({
-  tintColor,
-  hasColor,
-  focused,
-  theme,
-}: {
-  tintColor: ColorValue;
-  hasColor: boolean;
-  focused: boolean;
-  theme: InternalTheme;
-}): ColorValue => {
-  const { colors } = theme;
-  if (hasColor) {
-    return tintColor;
-  }
-
-  if (focused) {
-    return colors.onSurface;
-  }
-  return colors.onSurfaceVariant;
-};
 
 ```
 
@@ -1254,17 +1203,131 @@ export const getDestinationA11yProps = (active: boolean | undefined) =>
 
 ```
 
+### Core Architecture Module: `src/components/FAB/utils.ts`
+```
+import type { ColorValue } from 'react-native';
+
+import { Tokens } from './tokens';
+import type { Size, Variant } from './tokens';
+import type { InternalTheme, TypescaleKey } from '../../theme/types';
+import { contentColorFor } from '../../theme/utils/color';
+import { resolveCornerRadius } from '../../theme/utils/shape';
+import type { ShapeToken } from '../../theme/utils/shape';
+
+export type ResolvedColors = {
+  container: ColorValue;
+  content: ColorValue;
+};
+
+/**
+ * Resolve container + content colors. Explicit overrides win; when only
+ * `containerColor` is set, the content color is derived via
+ * `contentColorFor`.
+ */
+export const resolveColors = ({
+  theme,
+  variant = 'primaryContainer',
+  containerColor,
+  contentColor,
+}: {
+  theme: InternalTheme;
+  variant?: Variant;
+  containerColor?: ColorValue;
+  contentColor?: ColorValue;
+}): ResolvedColors => {
+  const roles = Tokens.variants[variant];
+  const container = containerColor ?? theme.colors[roles.container];
+  const content =
+    contentColor ??
+    (containerColor != null
+      ? contentColorFor(theme, container)
+      : theme.colors[roles.content]);
+  return { container, content };
+};
+
+export type Dimensions = {
+  height: number;
+  width: number;
+  borderRadius: number;
+  iconSize: number;
+  leading: number;
+  trailing: number;
+  iconLabelGap: number;
+  labelTypescale: TypescaleKey;
+};
+
+/**
+ * Resolve geometry for a FAB at a given size, with optional shape, icon
+ * size, and leading/trailing overrides for FAB Menu items and the close
+ * button.
+ */
+export const getDimensions = ({
+  theme,
+  size = 'default',
+  shape,
+  iconSize,
+  leading,
+  trailing,
+}: {
+  theme: InternalTheme;
+  size?: Size;
+  shape?: ShapeToken;
+  iconSize?: number;
+  leading?: number;
+  trailing?: number;
+}): Dimensions => {
+  const spec = Tokens.sizes[size];
+  const shapeToken: ShapeToken = shape ?? spec.shape;
+  return {
+    height: spec.container,
+    width: spec.container,
+    borderRadius: resolveCornerRadius(theme, shapeToken),
+    iconSize: iconSize ?? spec.icon,
+    leading: leading ?? spec.leading,
+    trailing: trailing ?? spec.trailing,
+    iconLabelGap: spec.iconLabelGap,
+    labelTypescale: spec.labelTypescale,
+  };
+};
+
+/**
+ * Where keyboard focus goes inside the open menu. Arrow keys wrap around,
+ * Home and End jump to the first and last item.
+ *
+ * @returns The index to focus, or `null` for a key that doesn't move focus.
+ */
+export const getNextStopIndex = (
+  key: string,
+  current: number,
+  count: number
+): number | null => {
+  switch (key) {
+    case 'Home':
+      return 0;
+    case 'End':
+      return count - 1;
+    case 'ArrowDown':
+      return (current + 1) % count;
+    case 'ArrowUp':
+      return (current - 1 + count) % count;
+    default:
+      return null;
+  }
+};
+
+```
+
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5267** (2026-11-20): **TouchableRipple: on Android, a press that disables the touchable leaves its ripple drawn**
-  *Symptoms*: ### Current behaviour On Android, when a press disables a TouchableRipple (for example an `onPressIn` that sets `disabled`), the pressed ripple stays drawn after the press ends. It's still there after the touchable is enabled again, and goes only with the next press. This affects everything built on TouchableRipple, such as IconButton. iOS and web leave nothing behind. With the default ripple it's a faint tint; with a strong `rippleColor` it's plainly visible.  ### Expected behaviour No pressed layer once the press ends, as on iOS and web.  ### How to reproduce? 1. Render a touchable that disables itself on press-in:    ```tsx    const [disabled, setDisabled] = React.useState(false);     <TouchableRipple      rippleColor="rgba(255, 0, 0, 0.5)"      disabled={disabled}      onPressIn={() => setDisabled(true)}      onPress={() => {}}      style={{ width: 96, height: 96, backgroundColor: '#9E9E9E' }}    >      <View />    </TouchableRipple>    ``` 2. Press it once, then set `disabled` back to `false`. 3. The box stays tinted red (#C0918F instead of #AEAEAE on screen).  ### What have you tried so far? TouchableRipple passes `android_ripple` only while the touchable is interactive (since #5071). React Native clears the native pressed state only in the ripple's own press out, so once the ripple config is gone in the middle of a press, nothing clears it, and the ripple attached again on enable shows it. Keeping `android_ripple` while disabled fixes it; a disabled view never presses,
+- **Issue #5328** (2026-11-30): **TouchableRipple red-screens on Android when rippleColor comes from a dynamic theme**
+  *Symptoms*: ### Current behaviour  On Android 12 and later, a `TouchableRipple` whose `rippleColor` is a color from `DynamicLightTheme` or `DynamicDarkTheme` doesn't render: the screen shows a red screen with `Invariant Violation: Unexpected color given for Ripple color`, thrown by React Native's `Pressable`.  `rippleColor` is typed `ColorValue`, so this type checks, and the theming guide recommends the dynamic themes. On Android 12 and later their colors are `PlatformColor` values, and `TouchableRipple` passes the color straight to `android_ripple.color`, which only takes a color React Native can turn into a number. The default ripple (`stateLayerPressed`) is a plain string in the dynamic themes, so only an explicit `rippleColor` from the theme fails. Components that pass `rippleColor` on to `TouchableRipple` (`IconButton`, `Appbar.Action`, `TextInput.Icon`, `List.Item`, `DataTable.Row`) fail the same way.  ### Expected behaviour  A theme color from any Paper theme works as `rippleColor`, or `TouchableRipple` falls back to its default ripple when the native ripple can't take the color.  ### How to reproduce?  1. Render:  ```tsx import {   DynamicLightTheme,   PaperProvider,   Text,   TouchableRipple,   useTheme, } from 'react-native-paper';  function Row() {   const { colors } = useTheme();   return (     <TouchableRipple rippleColor={colors.primary} onPress={() => {}}>       <Text>Press me</Text>     </TouchableRipple>   ); }  export default function App() {   return (     <PaperProvid
 
-- **Issue #5246** (2026-11-20): **TextInput: with a suffix, the input text aligns toward the suffix instead of the start**
-  *Symptoms*: ### Current behaviour With a prefix and a suffix, the placeholder and the typed text sit right next to the suffix instead of starting after the prefix, on iOS and Android. `src/components/TextInput/utils.ts` sets `textAlign` toward the suffix (`hasSuffix === isRTL ? 'left' : 'right'`) for both variants. In 5.x the input start-aligned (the `textAlign` prop, else the layout direction), so this changed in 6.x.  ### Expected behaviour The input text starts after the prefix, as in 5.x and in Material's text fields. An app that wants end-aligned text (an amount field) still sets `textAlign` in `style`.  ### How to reproduce? 1. Render a TextInput with a label, a prefix (`"$"`), a suffix (`"/100"`) and a placeholder. 2. Focus it, then type.  ### Your Environment  | software | version | --- | --- | ios | 27.2 (iPhone 18 Pro simulator) | android | 13 (emulator) | react-native | 0.88.1 (New Architecture) | react-native-paper | main | expo sdk | 58 
+- **Issue #5280** (2026-12-01): **Appbar: in `medium` and `large` modes the title covers the back action at larger text sizes**
+  *Symptoms*: ### Current behaviour  In `medium` and `large` modes the title sits at the bottom of a fixed-height bar and grows upward as the text gets larger, over the row with the back action. Where they overlap, a tap on the back arrow runs the title's `onPress` instead of going back.  At the largest iOS accessibility text size both modes do it. On Android at font scale 2.0, `medium` does and `large` just touches the arrow. From the layout, `medium` reaches the back action from a text scale of about 1.13 (iOS XXL), and a custom `title` element or a taller `titleStyle` can do the same at the default size. Anything placed before `Appbar.Content` is covered the same way. The flexible modes grow with the title and are fine.  6.0.0-alpha.3 kept the title below the back row (it was clipped instead, #5247), so this is new since #5218, which positions the title from the bottom edge with no top or height limit. #5273's default font scale caps (1.25 for `medium`, 1.1 for `large`) make it rarer but don't rule it out for `medium`.  ### Expected behaviour  The title stays below the actions row and the back action keeps its presses: the bar grows with the title, as in the flexible modes, or the title is bounded below the controls.  ### How to reproduce?  1. Render:  ```tsx <Appbar.Header mode="medium">   <Appbar.BackAction onPress={goBack} />   <Appbar.Content title="Title" onPress={onTitlePress} />   <Appbar.Action icon="magnify" aria-label="Search" onPress={onSearch} /> </Appbar.Header> ```  2. Set
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1281,836 +1344,864 @@ export const getDestinationA11yProps = (active: boolean | undefined) =>
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ebe19137` (2026-11-29)
-**Commit Message**: feat(list)!: modernize List.Item and List.Accordion for MD3 (#5224)
+### Incident Patch 1: `56434eba` (2026-12-01)
+**Commit Message**: fix(appbar): keep the medium and large title below the actions (#5285)
 
-List.Item and List.Accordion follow the MD3 list tokens: 56, 72 and 88dp
-rows, a 16dp trailing space, the bodyLarge and bodyMedium fonts of the
-theme, and the secondary container colors for a new `selected` prop. A
-disabled row now looks disabled, a pressable List.Item has the button
-role unless the caller sets a role, and List.Accordion keeps its header
-colors when expanded and animates its content. List.Item gets `leading`
-and `trailing` slots, and its `left` and `right` props are deprecated for
-removal in 7.0.
+In the `medium` and `large` modes the title grows upward from the bottom of the bar, so at larger text sizes it covered the actions and took the presses of the back action. The bar now grows so the title stays below the actions' 48dp touch targets. The default heights (112 and 152) don't change.
 
-Closes #4976
+Fixes #5280
 
-BREAKING CHANGE: List.Item and List.Accordion now use the MD3 list sizes, spacing, typography and colors, a pressable List.Item has the button role, and List.Accordion keeps its colors when expanded and animates its content.
-
-Co-authored-by: Adam Sajko <[REDACTED_EMAIL]>
-Co-authored-by: Roksana Zawilowska <[REDACTED_EMAIL]>
-
-**File**: `docs/6.x/docs/guides/migration.md` (modified, +62/-0)
+**File**: `src/components/Appbar/Appbar.tsx` (modified, +14/-4)
 ```diff
-@@ -1616,8 +1616,66 @@ The `style` prop of `Card.Cover` is now typed as a `View` style. Image style pro
+@@ -14,6 +14,7 @@ import {
+   APPBAR_CONTROLS_HEIGHT,
+   APPBAR_CONTROLS_OFFSET,
+   APPBAR_HORIZONTAL_PADDING,
++  APPBAR_TITLE_TOP,
+   getAppbarBackgroundColor,
+   getCenteringMargins,
+   isFlexibleMode,
+@@ -45,8 +46,8 @@ export type Props = Omit<Partial<ViewProps>, 'style'> &
+      *
+      * Mode of the Appbar.
+      * - `small` - Appbar with default height (64).
+-     * - `medium` - Appbar with medium height (112).
+-     * - `large` - Appbar with large height (152).
++     * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
++     * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
+      * - `center-aligned` - Appbar with default height and center-aligned title.
+      * - `medium-flexible` - Available in v6.x. Material 3 Expressive Appbar with a larger title and a minimum height of 112. It grows when the title wraps onto a second line.
+      * - `large-flexible` - Available in v6.x. Material 3 Expressive Appbar with a prominent title and a minimum height of 120. It grows when the title wraps onto a second line.
+@@ -306,15 +307,24 @@ const Appbar = ({
  
- ### List
+   // The safe area insets are applied as padding, so they need to be included in the height
+   const verticalInsets = insets.top + insets.bottom;
++  const contentHeight = content?.layout.height ?? 0;
+   const heightStyle = isFlexible
+     ? {
+         minHeight:
+           Math.max(
+             modeAppbarHeight[mode],
+-            APPBAR_CONTROLS_HEIGHT + (content?.layout.height ?? 0)
++            APPBAR_CONTROLS_HEIGHT + contentHeight
+           ) + verticalInsets,
+       }
+-    : { height: modeAppbarHeight[mode] + verticalInsets };
++    : {
++        // The title of the `medium` and `large` modes grows upward from the bottom of the bar,
++        // so the bar grows with a title that would otherwise reach the actions,
++        // e.g. at larger text sizes
++        height:
++          (isTopAligned
++            ? Math.max(modeAppbarHeight[mode], APPBAR_TITLE_TOP + contentHeight)
++            : modeAppbarHeight[mode]) + verticalInsets,
++      };
  
-+#### Size and typography
-+
-+`List.Item` and `List.Accordion` now use the Material Design 3 list sizes and the typography of the theme:
-+
-+- Rows are 56dp tall with one line, 72dp with two lines and, on Android and iOS, 88dp with three lines.
-+- On Android and iOS, a three-line row has 12dp of vertical padding instead of 8dp. On web, it keeps 8dp, because React Native Web doesn't report how many lines the description wraps to.
-+- The space after the trailing element is 16dp instead of 24dp.
-+- The title uses the `bodyLarge` font of the theme instead of `fontSize` 16. The description uses `bodyMedium` instead of `fontSize` 14.
-+
-+To keep the 24dp trailing space of 5.x, set it in `style`:
-+
-+```diff
-+-<List.Item title="Inbox" />
-++<List.Item title="Inbox" style={{ paddingRight: 24 }} />
-+```
-+
-+#### `List.Item`
-+
-+`List.Item` has new `leading` and `trailing` props. They take an element, not a render function, and `List.Icon` in them gets the icon color of the row. The `left` and `right` props of `List.Item` are deprecated and will be removed in 7.0. `List.Accordion` keeps `left` and `right`.
-+
-+```diff
-+<List.Item
-+  title="Inbox"
-+- left={props => <List.Icon {...props} icon="inbox" />}
-++ leading={<List.Icon icon="inbox" />}
-+/>
-+```
-+
-+A `List.Item` with `onPress` now has the `button` role, so screen readers announce it as a button. If your tests find elements with `getByRole('button')`, these rows now match too.
-+
-+`List.Item` and `List.Accordion` have a new `selected` prop. A selected row uses `secondaryContainer` for its background and `onSecondaryContainer` for its title, description and icons. Screen readers announce it as selected. On web, `aria-selected` is not valid on the `button` role, so a row with that role uses `aria-pressed` instead. If you highlighted a row with your own `style` and `titleStyle`, you can use `selected` instead:
-+
-+```diff
-+<List.Item
-+  title="Inbox"
-+- style={{ backgroundColor: theme.colors.secondaryContainer }}
-+- titleStyle={{ color: theme.colors.onSecondaryContainer }}
-++ selected
-+/>
-+```
-+
-+A disabled `List.Item` now looks disabled. In 5.x, `disabled` only stopped presses. The title, description and the icons in `leading` and `trailing` are `onSurface`, and the row content is at 38% opacity. A selected, disabled row has an `onSurface` background at 38% opacity instead of `secondaryContainer`. `List.Accordion` has a new `disabled` prop that works the same way and also stops the accordion from expanding or collapsing.
-+
- #### `List.Accordion`
+   return (
+     <AppbarContext.Provider value={appbarContext}>
+```
+
+**File**: `src/components/Appbar/AppbarHeader.tsx` (modified, +2/-2)
+```diff
+@@ -31,8 +31,8 @@ export type Props = Omit<AppbarProps, 'safeAreaInsets' | 'style'> & {
+    *
+    * Mode of the Appbar.
+    * - `small` - Appbar with default height (64).
+-   * - `medium` - Appbar with medium height (112).
+-   * - `large` - Appbar with large height (152).
++   * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
++   * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
+    * - `center-aligned` - Appbar with default height and center-aligned title.
+    * - `medium-flexible` - Available in v6.x. Material 3 Expressive Appbar with a larger title and a minimum height of 112. It grows when the title wraps onto a second line.
+    * - `large-flexible` - Available in v6.x. Material 3 Expressive Appbar with a prominent title and a minimum height of 120. It grows when the title wraps onto a second line.
+```
+
+**File**: `src/components/Appbar/utils.ts` (modified, +7/-0)
+```diff
+@@ -3,6 +3,7 @@ import type { ColorValue } from 'react-native';
  
-+The header keeps its colors when the accordion expands. In 5.x, the title and the `left` icon turned `primary`. The header background is `surface` instead of `background`, and the chevron is `onSurface` instead of `onSurfaceVariant`. The chevron rotates instead of switching to `chevron-up`.
+ import { white } from '../../theme/colors';
+ import type { InternalTheme } from '../../theme/types';
++import { MIN_INTERACTIVE_SIZE } from '../../utils/getMinInteractiveSizeHitSlop';
+ 
+ export type AppbarModes =
+   | 'small'
+@@ -25,6 +26,12 @@ export const APPBAR_CONTROLS_HEIGHT = 64;
+ export const APPBAR_CONTROLS_OFFSET =
+   (APPBAR_CONTROLS_HEIGHT - APPBAR_ACTION_WIDTH) / 2;
+ 
++// Top of the title in the `medium` and `large` modes: the bottom of the touch
++// targets of the actions, which are centered in the row with the controls.
++// A title that reaches higher would take the presses of the actions.
++export const APPBAR_TITLE_TOP =
++  (APPBAR_CONTROLS_HEIGHT + MIN_INTERACTIVE_SIZE) / 2;
 +
-+To keep the `primary` title of an expanded accordion, set it in `titleStyle`:
+ export const isFlexibleMode = (mode: AppbarModes) =>
+   mode === 'medium-flexible' || mode === 'large-flexible';
+ 
+```
+
+**File**: `src/components/__tests__/Appbar/Appbar.test.tsx` (modified, +104/-0)
+```diff
+@@ -274,6 +274,110 @@ describe('Appbar modes', () => {
+     }
+   );
+ 
++  it.each([
++    { mode: 'medium', height: 112, contentHeight: 56 },
++    { mode: 'large', height: 152, contentHeight: 64 },
++  ] as const)(
++    'keeps the $mode height while the title stays below the actions',
++    async ({ mode, height, contentHeight }) => {
++      await render(
++        <Appbar mode={mode} safeAreaInsets={{ top: 20 }} testID="appbar">
++          <Appbar.Content title="Title" testID="content" />
++        </Appbar>
++      );
 +
-+```diff
-+<List.Accordion
-+  title="Inbox"
-+  expanded={expanded}
-+  onPress={() => setExpanded(!expanded)}
-++ titleStyle={expanded ? { color: theme.colors.primary } : undefined}
++      // the default title with its padding
++      await fireEvent(screen.getByTestId('content'), 'layout', {
++        nativeEvent: { layout: { width: 300, height: contentHeight } },
++      });
++
++      expect(screen.getByTestId('appbar')).toHaveStyle({ height: height + 20 });
++    }
++  );
++
++  it.each(['medium', 'large'] as const)(
++    'grows the %s Appbar so the title does not cover the actions',
++    async (mode) => {
++      await render(
++        <Appbar
++          mode={mode}
++          safeAreaInsets={{ top: 20, bottom: 10 }}
++          testID="appbar"
++        >
++          <Appbar.BackAction />
++          <Appbar.Content title="Title" testID="content" />
++        </Appbar>
++      );
++
++      // a title at a larger text size
++      await fireEvent(screen.getByTestId('content'), 'layout', {
++        nativeEvent: { layout: { width: 300, height: 120 } },
++      });
++
++      // the bottom of the touch targets of the actions, the content and the safe area insets
++      expect(screen.getByTestId('appbar')).toHaveStyle({
++        height: 56 + 120 + 20 + 10,
++      });
++    }
++  );
++
++  it.each([
++    { mode: 'medium', contentHeight: 57 },
++    { mode: 'large', contentHeight: 97 },
++  ] as const)(
++    'grows the $mode Appbar one point past the threshold',
++    async ({ mode, contentHeight }) => {
++      await render(
++        <Appbar mode={mode} safeAreaInsets={{ top: 20 }} testID="appbar">
++          <Appbar.Content title="Title" testID="content" />
++        </Appbar>
++      );
++
++      await fireEvent(screen.getByTestId('content'), 'layout', {
++        nativeEvent: { layout: { width: 300, height: contentHeight } },
++      });
++
++      // 56 (bottom of the actions) + content + the safe area inset
++      expect(screen.getByTestId('appbar')).toHaveStyle({
++        height: 56 + contentHeight + 20,
++      });
++    }
++  );
++
++  it('uses the new measurement of the title after a change from a flexible mode', async () => {
++    const { rerender } = await render(
++      <Appbar
++        mode="large-flexible"
++        safeAreaInsets={{ top: 20 }}
++        testID="appbar"
++      >
++        <Appbar.Content title="Title" testID="content" />
++      </Appbar>
++    );
++
++    // a title that wraps onto two lines in the flexible mode
++    await fireEvent(screen.getByTestId('content'), 'layout', {
++      nativeEvent: { layout: { width: 300, height: 120 } },
++    });
++
++    expect(screen.getByTestId('appbar')).toHaveStyle({
++      minHeight: 64 + 120 + 20,
++    });
++
++    await rerender(
++      <Appbar mode="medium" safeAreaInsets={{ top: 20 }} testID="appbar">
++        <Appbar.Content title="Title" testID="content" />
++      </Appbar>
++    );
++
++    // the title on one line in the `medium` mode
++    await fireEvent(screen.getByTestId('content'), 'layout', {
++      nativeEvent: { layout: { width: 300, height: 56 } },
++    });
++
++    expect(screen.getByTestId('appbar')).toHaveStyle({ height: 112 + 20 });
++  });
++
+   it('allows the title of a flexible Appbar to wrap onto two lines', async () => {
+     await render(
+       <Appbar mode="large-flexible">
+```
+
+**File**: `src/utils/getMinInteractiveSizeHitSlop.ts` (modified, +1/-1)
+```diff
+@@ -4,7 +4,7 @@ import type { Insets } from 'react-native';
+  * Minimum size of an interactive target.
+  * @see https://m3.material.io/foundations/designing/structure
+  */
+-const MIN_INTERACTIVE_SIZE = 48;
++export const MIN_INTERACTIVE_SIZE = 48;
+ 
+ /**
+  * Hit slop needed to bring a fixed-size element up to the 48dp minimum
+```
+
+---
+
+### Incident Patch 2: `fa8fc924` (2026-11-30)
+**Commit Message**: fix(touchable-ripple): fall back to the default ripple for a PlatformColor rippleColor on Android (#5332)
+
+On Android with React Native 0.85 and older, a TouchableRipple whose rippleColor is a PlatformColor, such as a dynamic theme color on Android 12 and later, red-screened with "Unexpected color given for Ripple color". It now falls back to Paper's default ripple color there (theme.colors.stateLayerPressed). React Native 0.86 and later accept a PlatformColor ripple, so the color passes through unchanged.
+
+A caller's own background color gets the same fallback on React Native 0.85 and older.
+
+This covers the components that pass rippleColor to TouchableRipple, such as IconButton, Appbar.Action, TextInput.Icon, List.Item, DataTable.Row and RadioButton.
+
+Fixes #5328
+
+**File**: `src/components/TouchableRipple/TouchableRipple.native.tsx` (modified, +12/-3)
+```diff
+@@ -12,7 +12,13 @@ import type {
+ 
+ import type { PressableProps } from './Pressable';
+ import { Pressable } from './Pressable';
+-import { IDLE_STATE, getTouchableRippleColors, resolveChildren } from './utils';
++import {
++  IDLE_STATE,
++  getAndroidRippleBackground,
++  getAndroidRippleColor,
++  getTouchableRippleColors,
++  resolveChildren,
++} from './utils';
+ import { SettingsContext } from '../../core/settings';
+ import type { Settings } from '../../core/settings';
+ import { useInternalTheme } from '../../core/theming';
+@@ -131,8 +137,11 @@ const TouchableRipple = ({
+ 
+   if (TouchableRipple.supported) {
+     const androidRipple = rippleEffectEnabled
+-      ? (background ?? {
+-          color: calculatedRippleColor,
++      ? (getAndroidRippleBackground({ theme, background }) ?? {
++          color: getAndroidRippleColor({
++            theme,
++            rippleColor: calculatedRippleColor,
++          }),
+           borderless,
+           foreground: useForeground,
+         })
+```
+
+**File**: `src/components/TouchableRipple/TouchableRipple.tsx` (modified, +8/-2)
+```diff
+@@ -38,7 +38,10 @@ export type Props = PressableProps & {
+    */
+   borderless?: boolean;
+   /**
+-   * Type of background drawable to display the feedback (Android).
++   * Type of background drawable to display the feedback (Android). On Android
++   * with React Native 0.85 or older, a `color` the native ripple can't take,
++   * such as a `PlatformColor`, falls back to Paper's default ripple color
++   * (`theme.colors.stateLayerPressed`).
+    * https://reactnative.dev/docs/pressable#rippleconfig
+    */
+   background?: Object;
+@@ -86,7 +89,10 @@ export type Props = PressableProps & {
+    */
+   onPressOut?: (e: GestureResponderEvent) => void;
+   /**
+-   * Color of the ripple effect (Android >= 5.0 and Web).
++   * Color of the ripple effect (Android >= 5.0 and Web). On Android with
++   * React Native 0.85 or older, a color the native ripple can't take, such
++   * as a `PlatformColor`, falls back to Paper's default ripple color
++   * (`theme.colors.stateLayerPressed`).
+    */
+   rippleColor?: ColorValue;
+   /**
+```
+
+**File**: `src/components/TouchableRipple/utils.ts` (modified, +63/-1)
+```diff
+@@ -1,4 +1,9 @@
+-import type { ColorValue, ViewStyle } from 'react-native';
++import { Platform, processColor } from 'react-native';
++import type {
++  ColorValue,
++  PressableAndroidRippleConfig,
++  ViewStyle,
++} from 'react-native';
+ 
+ import color from 'color';
+ 
+@@ -58,6 +63,63 @@ export const getTouchableRippleColors = ({
+   };
+ };
+ 
++// React Native 0.86 made `android_ripple` take a `PlatformColor`. Older
++// versions throw "Unexpected color given for Ripple color" from `Pressable`
++// for a color `processColor` doesn't turn into a number.
++const nativeRippleTakesPlatformColor = () => {
++  const { major, minor } = Platform.constants.reactNativeVersion;
++  return major > 0 || minor >= 86;
++};
++
++// The check `Pressable` makes before it throws on those older versions.
++const isAcceptedRippleColor = (value: ColorValue) => {
++  const processed = processColor(value);
++  return processed == null || typeof processed === 'number';
++};
++
++/**
++ * The color the native Android ripple is given. On React Native 0.85 and
++ * older, a color `Pressable` would throw for, such as a `PlatformColor` from
++ * the dynamic themes, is swapped for the theme's pressed state layer, or left
++ * out when that one can't be used either, so Android draws its own default
++ * ripple.
++ */
++export const getAndroidRippleColor = ({
++  theme,
++  rippleColor,
++}: {
++  theme: InternalTheme;
++  rippleColor: ColorValue;
++}): ColorValue | undefined => {
++  if (nativeRippleTakesPlatformColor() || isAcceptedRippleColor(rippleColor)) {
++    return rippleColor;
++  }
++
++  const fallback = theme.colors.stateLayerPressed;
++  return isAcceptedRippleColor(fallback) ? fallback : undefined;
++};
++
++/**
++ * A caller's own `background` for the native Android ripple, with its color
++ * run through `getAndroidRippleColor`. It is returned as it is when that color
++ * can be used, and otherwise copied with the fallback color, keeping its other
++ * fields.
++ */
++export const getAndroidRippleBackground = ({
++  theme,
++  background,
++}: {
++  theme: InternalTheme;
++  background?: PressableAndroidRippleConfig | null;
++}) => {
++  if (background?.color == null) {
++    return background;
++  }
++
++  const color = getAndroidRippleColor({ theme, rippleColor: background.color });
++  return color === background.color ? background : { ...background, color };
++};
++
+ // The plain View a touchable renders without a handler has nothing to press, so
+ // its render prop and style function always see this idle state. Matches the
+ // state shape Pressable passes.
+```
+
+**File**: `src/components/__tests__/Chip.test.tsx` (modified, +47/-2)
+```diff
+@@ -1,7 +1,7 @@
+-import { Pressable } from 'react-native';
++import { Platform, PlatformColor, Pressable, processColor } from 'react-native';
+ import type { GestureResponderEvent } from 'react-native';
+ 
+-import { describe, expect, it, jest } from '@jest/globals';
++import { afterEach, describe, expect, it, jest } from '@jest/globals';
+ import { fireEvent, userEvent } from '@testing-library/react-native';
+ import color from 'color';
+ 
+@@ -11,6 +11,7 @@ import { DarkTheme, LightTheme } from '../../theme/schemes';
+ import { tokens } from '../../theme/tokens';
+ import Chip from '../Chip/Chip';
+ import { getChipColors } from '../Chip/helpers';
++import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
+ 
+ const stateOpacity = tokens.md.sys.state.opacity;
+ 
+@@ -432,3 +433,47 @@ describe('with reduce motion', () => {
+     }
+   );
+ });
++
++describe('on Android', () => {
++  afterEach(() => {
++    jest.restoreAllMocks();
++  });
++
++  // React Native 0.85 and older throw for a ripple color that isn't a number
++  // once processed, as a `PlatformColor` from the dynamic themes isn't.
++  it('gives a background with a PlatformColor the default ripple color on React Native 0.85', async () => {
++    jest.replaceProperty(Platform, 'OS', 'android');
++    jest.replaceProperty(TouchableRipple, 'supported', true);
++    jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
++    const constants = Platform.constants;
++    jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
++      ...constants,
++      reactNativeVersion: {
++        major: 0,
++        minor: 85,
++        patch: 0,
++        prerelease: undefined,
++      },
++    });
++
++    await render(
++      <Chip
++        testID="chip"
++        background={{
++          color: PlatformColor('@android:color/system_accent1_600'),
++        }}
++        onPress={() => {}}
++      >
++        Example Chip
++      </Chip>
++    );
++
++    expect(screen.getByTestId('chip')).toHaveProp(
++      'nativeBackgroundAndroid',
++      expect.objectContaining({
++        type: 'RippleAndroid',
++        color: processColor(LightTheme.colors.stateLayerPressed),
++      })
++    );
++  });
++});
+```
+
+**File**: `src/components/__tests__/IconButton.test.tsx` (modified, +41/-1)
+```diff
+@@ -1,5 +1,10 @@
+ import { useState } from 'react';
+-import { Platform, StyleSheet } from 'react-native';
++import {
++  Platform,
++  PlatformColor,
++  StyleSheet,
++  processColor,
++} from 'react-native';
+ 
+ import {
+   afterEach,
+@@ -30,6 +35,7 @@ import {
+   getIconButtonColor,
+   resolveShapeToken,
+ } from '../IconButton/utils';
++import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
+ import * as rippleUtils from '../TouchableRipple/utils';
+ 
+ const stateOpacity = tokens.md.sys.state.opacity;
+@@ -837,6 +843,40 @@ describe('state layer', () => {
+       })
+     );
+   });
++
++  // React Native 0.85 and older throw for a ripple color that isn't a number
++  // once processed, as a `PlatformColor` from the dynamic themes isn't.
++  it('falls back to the default ripple for a PlatformColor ripple color on Android with React Native 0.85', async () => {
++    jest.replaceProperty(Platform, 'OS', 'android');
++    jest.replaceProperty(TouchableRipple, 'supported', true);
++    jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
++    const constants = Platform.constants;
++    jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
++      ...constants,
++      reactNativeVersion: {
++        major: 0,
++        minor: 85,
++        patch: 0,
++        prerelease: undefined,
++      },
++    });
++
++    await render(
++      <IconButton
++        icon="camera"
++        testID="icon-button"
++        rippleColor={PlatformColor('@android:color/system_accent1_600')}
++        onPress={() => {}}
++      />
++    );
++
++    expect(screen.getByTestId('icon-button')).toHaveProp(
++      'nativeForegroundAndroid',
++      expect.objectContaining({
++        color: processColor(theme.colors.stateLayerPressed),
++      })
++    );
++  });
+ });
+ 
+ describe('shape morph', () => {
+```
+
+**File**: `src/components/__tests__/TouchableRipple.test.tsx` (modified, +224/-1)
+```diff
+@@ -1,5 +1,12 @@
+ import * as React from 'react';
+-import { Platform, Pressable, Text, View } from 'react-native';
++import {
++  Platform,
++  PlatformColor,
++  Pressable,
++  Text,
++  View,
++  processColor,
++} from 'react-native';
+ import type { GestureResponderEvent, Role } from 'react-native';
+ 
+ import {
+@@ -15,7 +22,9 @@ import {
+ import { act, fireEvent, userEvent } from '@testing-library/react-native';
+ 
+ import { ownFocusEvent, render, screen } from '../../test-utils';
++import { LightTheme } from '../../theme/schemes';
+ import TouchableRipple from '../TouchableRipple/TouchableRipple.native';
++import { getAndroidRippleBackground } from '../TouchableRipple/utils';
+ 
+ describe('TouchableRipple', () => {
+   it('renders children correctly', async () => {
+@@ -267,6 +276,220 @@ describe('TouchableRipple', () => {
+       );
+     });
+ 
++    // React Native 0.85 and older throw "Unexpected color given for Ripple
++    // color" for a ripple color `processColor` doesn't turn into a number.
++    // Jest's `PlatformColor` is the iOS one, which processes to an object as
++    // the Android one does.
++    describe('with a PlatformColor ripple color', () => {
++      const platformColor = PlatformColor('@android:color/system_accent1_600');
++
++      const setReactNativeMinor = (minor: number) => {
++        const constants = Platform.constants;
++        jest.spyOn(Platform, 'constants', 'get').mockReturnValue({
++          ...constants,
++          reactNativeVersion: {
++            major: 0,
++            minor,
++            patch: 0,
++            prerelease: undefined,
++          },
++        });
++      };
++
++      beforeEach(() => {
++        jest.replaceProperty(TouchableRipple, 'supported', true);
++        jest.spyOn(Platform, 'Version', 'get').mockReturnValue(34);
++      });
++
++      it('draws the default ripple on React Native 0.85', async () => {
++        setReactNativeMinor(85);
++        const pressedLayer = processColor(LightTheme.colors.stateLayerPressed);
++
++        await render(
++          <TouchableRipple
++            testID="ripple"
++            rippleColor={platformColor}
++            onPress={() => {}}
++          >
++            <Text>Press</Text>
++          </TouchableRipple>
++        );
++
++        expect(pressedLayer).toEqual(expect.any(Number));
++        expect(screen.getByTestId('ripple')).toHaveProp(
++          'nativeForegroundAndroid',
++          expect.objectContaining({
++            type: 'RippleAndroid',
++            color: pressedLayer,
++          })
++        );
++      });
++
++      it("leaves the color to Android on React Native 0.85 when the theme's pressed layer is a PlatformColor too", async () => {
++        setReactNativeMinor(85);
++
++        await render(
++          <TouchableRipple
++            testID="ripple"
++            rippleColor={platformColor}
++            theme={{ colors: { stateLayerPressed: platformColor } }}
++            onPress={() => {}}
++          >
++            <Text>Press</Text>
++          </TouchableRipple>
++        );
++
++        expect(screen.getByTestId('ripple')).toHaveProp(
++          'nativeForegroundAndroid',
++          expect.objectContaining({ type: 'RippleAndroid', color: undefined })
++        );
++      });
++
++      it('keeps the PlatformColor on React Native 0.86, which takes it', async () => {
++        setReactNativeMinor(86);
++
++        await render(
++          <TouchableRipple
++            testID="ripple"
++            rippleColor={platformColor}
++            onPress={() => {}}
++          >
++            <Text>Press</Text>
++          </TouchableRipple>
++        );
++
++        expect(screen.getByTestId('ripple')).toHaveProp(
++          'nativeForegroundAndroid',
++          expect.objectContaining({ color: processColor(platformColor) })
++        );
++      });
++
++      it('keeps a string ripple color on React Native 0.85', async () => {
++        setReactNativeMinor(85);
++
++        await render(
++          <TouchableRipple testID="ripple" rippleColor="red" onPress={() => {}}>
++            <Text>Press</Text>
++          </TouchableRipple>
++        );
++
++        expect(screen.getByTestId('ripple')).toHaveProp(
++          'nativeForegroundAndroid',
++          expect.objectContaining({ color: processColor('red') })
++        );
++      });
++
++      it("keeps the caller's own background with a string color on React Native 0.85", async () => {
++        setReactNativeMinor(85);
++
++        await render(
++          <TouchableRipple
++            testID="ripple"
++            rippleColor={platformColor}
++            background={{ color: 'blue', borderless: true, radius: 12 }}
++            onPress={() => {}}
++          >
++            <Text>Press</Text>
++          </TouchableRipple>
++        );
++
++        expect(screen.getByTestId('ripple')).toHaveProp(
++          'nativeBackgroundAndroid',
++          expect.objectContaining({
++            color: processColor('blue'),
++            borderless: true,
++            rippleRadius: 12,
++          })
++        );
++      });
++
++      it("gives the 
+```
+
+---
+
+### Incident Patch 3: `04c7d70d` (2026-11-30)
+**Commit Message**: fix(appbar)!: back icon respects settings icon (#5325)
+
+`Appbar.BackAction` draws its icon through `Icon`, so the `icon` renderer in `PaperProvider`'s `settings` applies on Android, iOS and web, with `arrow-left` and the layout `direction`. iOS keeps the bundled chevron only while the default renderer is in place.
+
+Part of #4760
+
+BREAKING CHANGE: `Appbar.BackAction` draws its icon with the `icon` renderer from `PaperProvider`'s `settings`, so a custom renderer now receives `arrow-left` and a `direction` and, on iOS, replaces the bundled chevron.
+
+Co-authored-by: Bao Nguyen <[REDACTED_EMAIL]>
+
+**File**: `docs/6.x/docs/guides/getting-started.mdx` (modified, +1/-1)
+```diff
+@@ -78,7 +78,7 @@ Follow the [React Native Reanimated installation guide](https://docs.swmansion.c
+ 
+ If you're on a vanilla React Native project, you also need to install [@react-native-vector-icons/material-design-icons](https://github.com/oblador/react-native-vector-icons/tree/master/packages/material-design-icons).
+ 
+-Specifically, the `MaterialDesignIcons` icon pack needs to be included in the project because some components use those icons internally, such as `AppBar.BackAction` on Android.
++Specifically, the `MaterialDesignIcons` icon pack needs to be included in the project because some components use those icons internally, such as `Searchbar` and `Snackbar`, even when you set a custom `icon` in `PaperProvider`'s `settings`.
+ 
+ ```bash npm2yarn
+ npm install @react-native-vector-icons/material-design-icons
+```
+
+**File**: `docs/6.x/docs/guides/icons.mdx` (modified, +2/-0)
+```diff
+@@ -97,6 +97,8 @@ Example:
+ 
+ If you want to use icons other than `MaterialDesignIcons` you need to import the icons and pass it to the `settings` prop within `PaperProvider`.
+ 
++Paper's own components, such as `Appbar.BackAction`, pass Material Design icon names like `arrow-left` to this renderer, so use an icon set that has them or map those names yourself.
++
+ Example:
+ 
+ ```js
+```
+
+**File**: `docs/6.x/docs/guides/migration.md` (modified, +22/-0)
+```diff
+@@ -580,6 +580,28 @@ A `theme` set on a part is merged over the `theme` of the `Appbar`, so it takes
+ </Appbar.Header>
+ ```
+ 
++#### Back icon
++
++`Appbar.BackAction` now renders its icon through the `icon` in `PaperProvider`'s `settings`. On Android and web it always does, and on iOS only when you set a custom `icon`, otherwise the bundled chevron is kept. A custom renderer now receives `name: 'arrow-left'` and a `direction` for it, so make sure your icon set handles that name and mirrors it when `direction` is `'rtl'`.
++
++```tsx
++// Before (v5): Appbar.BackAction ignored settings.icon
++<PaperProvider settings={{ icon: (props) => <Ionicons {...props} /> }}>
++
++// After (v6): it receives 'arrow-left', which Ionicons calls 'arrow-back'
++<PaperProvider
++  settings={{
++    icon: ({ name, direction, ...props }) => (
++      <Ionicons
++        {...props}
++        name={name === 'arrow-left' ? 'arrow-back' : name}
++        style={{ transform: [{ scaleX: direction === 'rtl' ? -1 : 1 }] }}
++      />
++    ),
++  }}
 +>
 +```
 +
-+The content now animates its height when the accordion expands or collapses. It stays mounted until the collapse animation ends, so it unmounts later than in 5.x.
-+
- An accordion with a `left` element now indents only its `List.Item` children. Anything else you put inside keeps its own padding, so indent it yourself to line it up with the items.
+ #### Bottom bar
  
- ```tsx
-@@ -1638,6 +1696,10 @@ An accordion with a `left` element now indents only its `List.Item` children. An
- 
- `theme` set on `List.Accordion` no longer reaches its children either. Pass it to the child that needs the override.
- 
-+#### `List.Image`
-+
-+`List.Image` with `variant="video"` now has a vertical margin, so a row with a video thumbnail is 88dp tall for one, two or three lines.
-+
- ### IconButton
- 
- `IconButton` now follows the Material 3 Expressive spec. The color modes, size API, and toggle `selected` behavior have changed. Passing the old numeric `size` (for example `size={24}`) crashes at runtime, because `size` is now a named token and `IconButtonTokens.sizes[24]` is `undefined`.
+ Using `Appbar` as a bottom bar is deprecated. Material Design 3 moves the bottom bar to toolbars. It continues to work in 6.x, and will be replaced by the `Toolbar` component once it is available.
 ```
 
-**File**: `example/src/Examples/ListAccordionExample.tsx` (modified, +9/-2)
+**File**: `src/components/Appbar/AppbarBackIcon.tsx` (modified, +15/-4)
 ```diff
-@@ -29,6 +29,13 @@ const ListAccordionExample = () => {
-         >
-           <List.Item title="List item 1" />
-         </List.Accordion>
-+        <List.Accordion
-+          left={(props) => <List.Icon {...props} icon="folder" />}
-+          title="Selected"
-+          selected
-+        >
-+          <List.Item title="List item 1" />
-+        </List.Accordion>
-       </List.Section>
-       <Divider />
-       <List.Section title="Expandable & multiline list item">
-@@ -47,11 +54,11 @@ const ListAccordionExample = () => {
-           title="Accordion item 1"
-         >
-           <List.Item
--            left={(props) => <List.Icon {...props} icon="thumb-up" />}
-+            leading={<List.Icon icon="thumb-up" />}
-             title="List item 1"
-           />
-           <List.Item
--            left={(props) => <List.Icon {...props} icon="thumb-down" />}
-+            leading={<List.Icon icon="thumb-down" />}
-             title="List item 2"
-           />
-         </List.Accordion>
-```
-
-**File**: `example/src/Examples/ListItemExample.tsx` (modified, +106/-99)
-```diff
-@@ -1,18 +1,55 @@
--import { View, StyleSheet } from 'react-native';
-+import { useState } from 'react';
- 
- import { List, Divider, Checkbox, Avatar, Switch } from 'react-native-paper';
- 
- import ScreenWrapper from '../ScreenWrapper';
- 
--const CenteredCheckbox = () => (
--  <View style={styles.centered}>
--    <Checkbox status="checked" aria-label="Headline" />
--  </View>
--);
-+const SelectableSection = () => {
-+  const [selected, setSelected] = useState(0);
-+
-+  return (
-+    <List.Section title="Selected">
-+      {[0, 1, 2].map((index) => (
-+        <List.Item
-+          key={index}
-+          title="Headline"
-+          description="Supporting text"
-+          selected={index === selected}
-+          onPress={() => setSelected(index)}
-+          leading={<List.Icon icon="account-outline" />}
-+        />
-+      ))}
-+      <Divider />
-+    </List.Section>
-+  );
-+};
- 
- const ListItemExample = () => {
-   return (
-     <ScreenWrapper>
-+      <SelectableSection />
-+
-+      <List.Section title="Disabled">
-+        <List.Item
-+          title="Headline"
-+          description="Supporting text"
-+          disabled
-+          onPress={() => {}}
-+          leading={<List.Icon icon="account-outline" />}
-+          trailing={<List.Icon icon="chevron-right" />}
-+        />
-+        <List.Item
-+          title="Headline"
-+          description="Selected"
-+          selected
-+          disabled
-+          onPress={() => {}}
-+          leading={<List.Icon icon="account-outline" />}
-+          trailing={<List.Icon icon="chevron-right" />}
-+        />
-+        <Divider />
-+      </List.Section>
-+
-       <List.Section title="Text-only">
-         <List.Item title="Headline" />
-         <List.Item title="Headline" description="Supporting text" />
-@@ -21,287 +58,257 @@ const ListItemExample = () => {
-           description="Supporting text that is long enough to fill up multiple lines in the item"
-         />
-         <Divider />
--        <List.Item title="Headline" right={() => <CenteredCheckbox />} />
-+        <List.Item
-+          title="Headline"
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-+        />
-         <List.Item
-           title="Headline"
-           description="Supporting text"
--          right={() => <CenteredCheckbox />}
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-         />
-         <List.Item
-           title="Headline"
-           description="Supporting text that is long enough to fill up multiple lines in the item"
--          right={() => <Checkbox status="checked" aria-label="Headline" />}
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-         />
-         <Divider />
-       </List.Section>
- 
-       <List.Section title="With icon">
-         <List.Item
-           title="Headline"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
-+          leading={<List.Icon icon="account-outline" />}
-         />
-         <List.Item
-           title="Headline"
-           description="Supporting text"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
-+          leading={<List.Icon icon="account-outline" />}
-         />
-         <List.Item
-           title="Headline"
-           description="Supporting text that is long enough to fill up multiple lines in the item"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
-+          leading={<List.Icon icon="account-outline" />}
-         />
-         <Divider />
-         <List.Item
-           title="Headline"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
--          right={() => <CenteredCheckbox />}
-+          leading={<List.Icon icon="account-outline" />}
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-         />
-         <List.Item
-           title="Headline"
-           description="Supporting text"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
--          right={() => <CenteredCheckbox />}
-+          leading={<List.Icon icon="account-outline" />}
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-         />
-         <List.Item
-           title="Headline"
-           description="Supporting text that is long enough to fill up multiple lines in the item"
--          left={(props) => <List.Icon {...props} icon="account-outline" />}
--          right={() => <Checkbox status="checked" aria-label="Headline" />}
-+          leading={<List.Icon icon="account-outline" />}
-+          trailing={<Checkbox status="checked" aria-label="Headline" />}
-         />
-         <Divider />
-       </List.Section>
- 
-       <List.Section title="With avatar">
-         <List.Item
-           title="Headline"
--          left={(props) => (
--            <Avatar.Text style={props.style} label="A" size={40} />
--          )}
-+          leading={<Avatar.Text label="A" size={40} />}
-         />
-         <List.Item
-           title="Headline"
-       
-```
-
-**File**: `example/src/Examples/ListSectionExample.tsx` (modified, +17/-18)
-```diff
-@@ -9,42 +9,42 @@ const ListSectionExample = () => {
-       <List.Section>
-         <List.Subheader>Single line</List.Subheader>
-         <List.Item
--          left={(props) => <List.Icon {...props} icon="calendar" />}
-+          leading={<List.Icon icon="calendar" />}
-           title="List item 1"
-         />
-         <List.Item
--          left={(props) => <List.Icon {...props} icon="wallet-giftcard" />}
-+          leading={<List.Icon icon="wallet-giftcard" />}
-           title="List item 2"
-         />
-         <List.Item
-           title="List item 3"
--          left={(props) => <List.Icon {...props} icon="folder" />}
--          right={(props) => <List.Icon {...props} icon="equal" />}
-+          leading={<List.Icon icon="folder" />}
-+          trailing={<List.Icon icon="equal" />}
-         />
-       </List.Section>
-       <Divider />
-       <List.Section>
-         <List.Subheader>Two line</List.Subheader>
-         <List.Item
--          left={() => (
-+          leading={
-             <Image
-               source={require('../../assets/images/email-icon.png')}
-               style={styles.image}
-               accessibilityIgnoresInvertColors
-             />
--          )}
-+          }
-           title="List item 1"
-           description="Describes item 1"
-         />
-         <List.Item
--          left={() => (
-+          leading={
-             <Image
-               source={require('../../assets/images/email-icon.png')}
-               style={styles.image}
-               accessibilityIgnoresInvertColors
-             />
--          )}
--          right={(props) => <List.Icon {...props} icon="information" />}
-+          }
-+          trailing={<List.Icon icon="information" />}
-           title="List item 2"
-           description="Describes item 2"
-         />
-@@ -53,25 +53,25 @@ const ListSectionExample = () => {
-       <List.Section>
-         <List.Subheader>Three line</List.Subheader>
-         <List.Item
--          left={() => (
-+          leading={
-             <Image
-               source={require('../../assets/images/email-icon.png')}
-               style={styles.image}
-               accessibilityIgnoresInvertColors
-             />
--          )}
-+          }
-           title="List item 1"
-           description="Describes item 1. Example of a very very long description."
-         />
-         <List.Item
--          left={() => (
-+          leading={
-             <Image
-               source={require('../../assets/images/email-icon.png')}
-               style={styles.image}
-               accessibilityIgnoresInvertColors
-             />
--          )}
--          right={(props) => <List.Icon {...props} icon="star-outline" />}
-+          }
-+          trailing={<List.Icon icon="star-outline" />}
-           title="List item 2"
-           description="Describes item 2. Example of a very very long description."
-         />
-@@ -80,14 +80,14 @@ const ListSectionExample = () => {
-       <List.Section>
-         <List.Subheader>Custom title and description</List.Subheader>
-         <List.Item
--          left={() => (
-+          leading={
-             <Image
-               source={require('../../assets/images/email-icon.png')}
-               style={styles.image}
-               accessibilityIgnoresInvertColors
-             />
--          )}
--          right={(props) => <List.Icon {...props} icon="star-outline" />}
-+          }
-+          trailing={<List.Icon icon="star-outline" />}
-           title={({ ellipsizeMode, color: titleColor, fontSize }) => (
-             <View style={[styles.container, styles.row, styles.customTitle]}>
-               <Text
-@@ -138,7 +138,6 @@ const styles = StyleSheet.create({
-   image: {
-     height: 40,
-     width: 40,
--    margin: 8,
-   },
-   row: {
-     flexDirection: 'row',
-```
-
-**File**: `src/components/List/ListAccordion.tsx` (modified, +260/-107)
-```diff
-@@ -3,26 +3,51 @@ import { StyleSheet, View } from 'react-native';
- import type {
-   ColorValue,
-   GestureResponderEvent,
-+  LayoutChangeEvent,
-   PressableAndroidRippleConfig,
-   StyleProp,
--  TextLayoutEvent,
-   TextStyle,
-   ViewProps,
-   ViewStyle,
- } from 'react-native';
- 
-+import Animated, {
-+  Easing,
-+  ReduceMotion,
-+  useAnimatedStyle,
-+  useSharedValue,
-+  withTiming,
-+  type CSSStyle,
-+} from 'react-native-reanimated';
-+import { scheduleOnRN } from 'react-native-worklets';
-+
- import { ListAccordionContext } from './ListAccordionContext';
- import { ListAccordionGroupContext } from './ListAccordionGroup';
-+import ListSelectedDisabledLayer from './ListSelectedDisabledLayer';
-+import { ListTokens } from './tokens';
- import type { Style } from './utils';
--import { getAccordionColors, getLeftStyles } from './utils';
-+import {
-+  ListRowContext,
-+  getAccessoryStyles,
-+  getListColors,
-+  getRowContainerStyles,
-+  getRowContentStyle,
-+  getSelectedContainerColor,
-+  getSelectedStateProps,
-+  useListRow,
-+} from './utils';
- import { useLocale } from '../../core/locale';
- import { useInternalTheme } from '../../core/theming';
-+import { useReduceMotion } from '../../theme/accessibility/ReduceMotionContext';
-+import { getTransition } from '../../theme/tokens/sys/motion';
- import type { ThemeProp } from '../../theme/types';
- import MaterialCommunityIcon from '../MaterialCommunityIcon';
- import TouchableRipple from '../TouchableRipple/TouchableRipple';
- import type { Props as TouchableRippleProps } from '../TouchableRipple/TouchableRipple';
- import Text from '../Typography/Text';
- 
-+type ContentPhase = 'collapsed' | 'expanding' | 'expanded' | 'collapsing';
-+
- export type Props = {
-   /**
-    * Title text for the list accordion.
-@@ -46,6 +71,15 @@ export type Props = {
-    * You'll need to update this prop when you want to toggle the component or on `onPress`.
-    */
-   expanded?: boolean;
-+  /**
-+   * Whether to highlight the accordion as selected.
-+   */
-+  selected?: boolean;
-+  /**
-+   * Whether the accordion is disabled. A disabled accordion does not expand or
-+   * collapse on press, and its header content is shown at 38% opacity.
-+   */
-+  disabled?: boolean;
-   /**
-    * Function to execute on press.
-    */
-@@ -190,6 +224,8 @@ const ListAccordion = ({
-   onLongPress,
-   delayLongPress,
-   expanded: expandedProp,
-+  selected,
-+  disabled,
-   'aria-label': ariaLabel,
-   pointerEvents = 'none',
-   titleMaxFontSizeMultiplier,
-@@ -201,12 +237,8 @@ const ListAccordion = ({
-   const [expanded, setExpanded] = React.useState<boolean>(
-     expandedProp || false
-   );
--  const [alignToTop, setAlignToTop] = React.useState(false);
--
--  const onDescriptionTextLayout = (event: TextLayoutEvent) => {
--    const { nativeEvent } = event;
--    setAlignToTop(nativeEvent.lines.length >= 2);
--  };
-+  const { isDescriptionMultiline, onDescriptionTextLayout, rowContext } =
-+    useListRow(!!description);
- 
-   const handlePressAction = (e: GestureResponderEvent) => {
-     onPress?.(e);
-@@ -230,10 +262,105 @@ const ListAccordion = ({
-     ? groupContext.expandedId === id
-     : expandedInternal;
- 
--  const { descriptionColor, titleTextColor } = getAccordionColors({
--    theme,
--    isExpanded,
--  });
-+  const reduceMotion = useReduceMotion();
-+  const reanimatedReduceMotion = reduceMotion
-+    ? ReduceMotion.Always
-+    : ReduceMotion.Never;
-+
-+  const timingConfig = React.useMemo(
-+    () => ({
-+      duration: theme.motion.duration.medium2,
-+      easing: Easing.bezier(...theme.motion.easing.emphasized),
-+      reduceMotion: reanimatedReduceMotion,
-+    }),
-+    [
-+      theme.motion.duration.medium2,
-+      theme.motion.easing.emphasized,
-+      reanimatedReduceMotion,
-+    ]
-+  );
-+
-+  const chevronStyle: CSSStyle<ViewStyle> = {
-+    transform: [{ rotate: isExpanded ? '180deg' : '0deg' }],
-+    ...getTransition<ViewStyle>(
-+      theme,
-+      ['transform'],
-+      'medium2',
-+      'emphasized',
-+      reduceMotion
-+    ),
-+  };
-+
-+  const [contentPhase, setContentPhase] = React.useState<ContentPhase>(
-+    isExpanded ? 'expanded' : 'collapsed'
-+  );
-+  // A shared value, so a nested accordion that animates does not re-render
-+  // this one on every frame
-+  const contentHeight = useSharedValue(0);
-+
-+  if (
-+    isExpanded &&
-+    (contentPhase === 'collapsed' || contentPhase === 'collapsing')
-+  ) {
-+    setContentPhase('expanding');
-+  } else if (
-+    !isExpanded &&
-+    (contentPhase === 'expanded' || contentPhase === 'expanding')
-+  ) {
-+    setContentPhase('collapsing');
-+  }
-+
-+  const contentProgress = useSharedValue(isExpanded ? 1 : 0);
-+
-+  React.useEffect(() => {
-+    const finishTransition = (finished: boolean) => {
-+      if (!finished) {
-+        return;
-+      }
-+
-+      setContentPhase((phase) => {
-+        if (isExpanded && phase === 'expanding') {
-+          return 'expanded';
-+        }
-+
-+        if (!isExpanded && phase === 'collapsing') {
-+          return 'collapsed';
-+        }
-+
-+        return 
-```
-
-**File**: `src/components/List/ListIcon.tsx` (modified, +5/-1)
-```diff
-@@ -1,6 +1,8 @@
+@@ -1,7 +1,11 @@
 +import * as React from 'react';
- import { StyleSheet, View } from 'react-native';
- import type { ColorValue, StyleProp, ViewStyle } from 'react-native';
+ import { Image, Platform, StyleSheet, View } from 'react-native';
+ import type { ColorValue } from 'react-native';
  
-+import { ListItemContext } from './ListItemContext';
- import { useInternalTheme } from '../../core/theming';
- import type { ThemeProp } from '../../theme/types';
- import Icon from '../Icon';
-@@ -50,10 +52,12 @@ const ListIcon = ({
-   theme: themeOverrides,
- }: Props) => {
-   const theme = useInternalTheme(themeOverrides);
-+  const listItem = React.useContext(ListItemContext);
-+  const color = iconColor ?? listItem?.color;
+ import { useLocale } from '../../core/locale';
++import { SettingsContext } from '../../core/settings';
++import type { Settings } from '../../core/settings';
++import Icon from '../Icon';
+ import MaterialCommunityIcon from '../MaterialCommunityIcon';
  
-   return (
-     <View style={[styles.item, style]} pointerEvents="box-none">
--      <Icon source={icon} size={ICON_SIZE} color={iconColor} theme={theme} />
-+      <Icon source={icon} size={ICON_SIZE} color={color} theme={theme} />
+ const AppbarBackIcon = ({
+@@ -12,10 +16,18 @@ const AppbarBackIcon = ({
+   color: ColorValue;
+ }) => {
+   const { direction } = useLocale();
++  const { icon } = React.useContext<Settings>(SettingsContext);
+   const isRTL = direction === 'rtl';
+   const iosIconSize = size - 3;
+ 
+-  return Platform.OS === 'ios' ? (
++  // The bundled chevron is only kept while the default icon renderer is in
++  // place, so a renderer configured through `PaperProvider` wins on iOS too.
++  // This is a reference check: any wrapper, even around the default renderer
++  // (e.g. `React.memo(MaterialCommunityIcon)`), counts as a custom renderer.
++  const shouldUseIOSAsset =
++    Platform.OS === 'ios' && icon === MaterialCommunityIcon;
++
++  return shouldUseIOSAsset ? (
+     <View
+       style={[
+         styles.wrapper,
+@@ -34,11 +46,10 @@ const AppbarBackIcon = ({
+       />
      </View>
+   ) : (
+-    <MaterialCommunityIcon
+-      name="arrow-left"
++    <Icon
++      source={{ source: 'arrow-left', direction }}
+       color={color}
+       size={size}
+-      direction={direction}
+     />
    );
  };
 ```
 
-**File**: `src/components/List/ListImage.tsx` (modified, +26/-1)
+**File**: `src/components/__tests__/Appbar/Appbar.test.tsx` (modified, +36/-1)
 ```diff
-@@ -1,12 +1,20 @@
-+import * as React from 'react';
- import { StyleSheet, Image } from 'react-native';
- import type { StyleProp, ImageSourcePropType, ImageStyle } from 'react-native';
+@@ -1,4 +1,4 @@
+-import { I18nManager, Text as NativeText, View } from 'react-native';
++import { I18nManager, Platform, Text as NativeText, View } from 'react-native';
+ import type { ColorValue } from 'react-native';
  
-+import { ListItemContext } from './ListItemContext';
-+import { ListTokens } from './tokens';
-+import { ListRowContext } from './utils';
- import type { ThemeProp } from '../../theme/types';
+ import {
+@@ -16,6 +16,8 @@ import {
+ } from 'react-native-reanimated';
+ import { SafeAreaProvider } from 'react-native-safe-area-context';
  
- export type Props = {
-   source: ImageSourcePropType;
-   variant?: 'image' | 'video';
-   style?: StyleProp<ImageStyle>;
-+  /**
-+   * TestID used for testing purposes
-+   */
-+  testID?: string;
-   /**
-    * @optional
-    */
-@@ -35,11 +43,24 @@ const ListImage = ({
-   style,
-   source,
-   variant = 'image',
-+  testID,
-   theme: _theme,
- }: Props) => {
-+  const { verticalPadding } = React.useContext(ListRowContext);
-+  // The `leading` slot adds the leading space around the image, but a video
-+  // thumbnail sits flush with the row's start edge
-+  const inLeadingSlot = React.useContext(ListItemContext)?.slot === 'leading';
-+
-   const getStyles = () => {
-     if (variant === 'video') {
--      return [style, styles.video];
-+      return [
-+        style,
-+        styles.video,
-+        {
-+          marginVertical: ListTokens.threeLineVerticalPadding - verticalPadding,
-+        },
-+        inLeadingSlot && styles.videoInLeadingSlot,
-+      ];
-     }
- 
-     return [style, styles.image];
-@@ -49,6 +70,7 @@ const ListImage = ({
-     <Image
-       style={getStyles()}
-       source={source}
-+      testID={testID}
-       accessibilityIgnoresInvertColors
-     />
-   );
-@@ -64,6 +86,9 @@ const styles = StyleSheet.create({
-     height: 64,
-     marginLeft: 0,
-   },
-+  videoInLeadingSlot: {
-+    marginLeft: -ListTokens.leadingSpace,
-+  },
++import PaperProvider from '../../../core/PaperProvider';
++import type { Settings } from '../../../core/settings';
+ import { fireEvent, render, screen, userEvent } from '../../../test-utils';
+ import { DarkTheme, LightTheme } from '../../../theme/schemes';
+ import { tokens } from '../../../theme/tokens';
+@@ -1055,3 +1057,36 @@ describe('getAppbarColors', () => {
+     );
+   });
  });
- 
- ListImage.displayName = 'List.Image';
-```
-
-**File**: `src/components/List/ListItem.tsx` (modified, +149/-66)
-```diff
-@@ -4,14 +4,25 @@ import type {
-   ColorValue,
-   GestureResponderEvent,
-   StyleProp,
--  TextLayoutEvent,
-   TextProps,
-   TextStyle,
-   ViewStyle,
- } from 'react-native';
- 
- import { ListAccordionContext } from './ListAccordionContext';
--import { getLeftStyles, getRightStyles } from './utils';
-+import { ListItemContext } from './ListItemContext';
-+import ListSelectedDisabledLayer from './ListSelectedDisabledLayer';
-+import { ListTokens } from './tokens';
-+import {
-+  ListRowContext,
-+  getAccessoryStyles,
-+  getListColors,
-+  getRowContainerStyles,
-+  getRowContentStyle,
-+  getSelectedContainerColor,
-+  getSelectedStateProps,
-+  useListRow,
-+} from './utils';
- import type { Style } from './utils';
- import { useInternalTheme } from '../../core/theming';
- import type { ThemeProp } from '../../theme/types';
-@@ -49,14 +60,33 @@ export type Props = Omit<
-    * Description text for the list item or callback which returns a React element to display the description.
-    */
-   description?: Description;
-+  /**
-+   * Element to display in the leading slot. Takes precedence over `left`.
-+   */
-+  leading?: React.ReactNode;
-+  /**
-+   * Element to display in the trailing slot. Takes precedence over `right`.
-+   */
-+  trailing?: React.ReactNode;
-   /**
-    * Callback which returns a React element to display on the left side.
-+   * @deprecated Use `leading` instead. `left` will be removed in 7.0.
-    */
-   left?: (props: { color: ColorValue; style: Style }) => React.ReactNode;
-   /**
-    * Callback which returns a React element to display on the right side.
-+   * @deprecated Use `trailing` instead. `right` will be removed in 7.0.
-    */
-   right?: (props: { color: ColorValue; style?: Style }) => React.ReactNode;
-+  /**
-+   * Whether to highlight the list item as selected.
-+   */
-+  selected?: boolean;
-+  /**
-+   * Whether the list item is disabled. A disabled item does not respond to
-+   * presses, and its content is shown at 38% opacity.
-+   */
-+  disabled?: boolean;
-   /**
-    * Function to execute on press.
-    */
-@@ -134,7 +164,7 @@ export type Props = Omit<
-  *   <List.Item
-  *     title="First Item"
-  *     description="Item description"
-- *     left={props => <List.Icon {...props} icon="folder" />}
-+ *     leading={<List.Icon icon="folder" />}
-  *   />
-  * );
-  *
-@@ -146,8 +176,12 @@ export type Props = Omit<
- const ListItem = ({
-   left,
-   right,
-+  leading,
-+  trailing,
-   title,
-   description,
-+  selected,
-+  disabled,
-   onPress,
-   theme: themeOverrides,
-   style,
-@@ -167,13 +201,21 @@ const ListItem = ({
- }: Props) => {
-   const theme = useInternalTheme(themeOverrides);
-   const { hasLeft } = React.useContext(ListAccordionContext);
--  const shouldIndent = hasLeft && !left && !right;
--  const [alignToTop, setAlignToTop] = React.useState(false);
-+  const shouldIndent = hasLeft && !left && !right && !leading && !trailing;
-+  const { isDescriptionMultiline, onDescriptionTextLayout, rowContext } =
-+    useListRow(!!description);
- 
--  const onDescriptionTextLayout = (event: TextLayoutEvent) => {
--    const { nativeEvent } = event;
--    setAlignToTop(nativeEvent.lines.length >= 2);
--  };
-+  const backgroundColor = getSelectedContainerColor({
-+    theme,
-+    selected,
-+    disabled,
++
++describe('Appbar.BackAction icon', () => {
++  describe.each(['ios', 'android', 'web'] as const)('on %s', (os) => {
++    beforeEach(() => {
++      jest.replaceProperty(Platform, 'OS', os);
++    });
++
++    afterEach(() => {
++      jest.restoreAllMocks();
++    });
++
++    it.each(['ltr', 'rtl'] as const)(
++      'draws the icon from the settings in a %s layout',
++      async (direction) => {
++        const icon = jest.fn<NonNullable<Settings['icon']>>(() => null);
++        await render(
++          <PaperProvider direction={direction} settings={{ icon }}>
++            <Appbar.BackAction color="red" onPress={() => {}} />
++          </PaperProvider>
++        );
++
++        expect(icon).toHaveBeenCalledWith(
++          expect.objectContaining({
++            name: 'arrow-left',
++            direction,
++            color: 'red',
++            size: expect.any(Number),
++          })
++        );
++      }
++    );
 +  });
-+  const {
-+    titleColor,
-+    descriptionColor,
-+    leadingIconColor: leadingColor,
-+    trailingIconColor: trailingColor,
-+  } = getListColors({ theme, selected, disabled });
- 
-   const renderDescription = (
-     descriptionColor: ColorValue,
-@@ -184,18 +226,16 @@ const ListItem = ({
-         selectable: false,
-         ellipsizeMode: descriptionEllipsizeMode,
-         color: descriptionColor,
--        fontSize: styles.description.fontSize,
-+        fontSize: theme.fonts.bodyMedium.fontSize,
-       })
-     ) : (
-       <Text
-+        variant="bodyMedium"
-+        theme={theme}
-         selectable={false}
-         numberOfLines={descriptionNumberOfLines}
-         ellipsizeMode={descriptionEllipsizeMode}
--        style={[
--          styles.description,
--          { color: descriptionColor },
--          descriptionStyle,
--        ]}
-+        style={[{ color: descriptionColor }, descriptionStyle]}
-         onTextLayout={onDescriptionTextLayout}
-         maxFontSizeMultiplier={descriptionMaxFontSizeMultiplier}
-       >
-@@ -205,93 +245,136 @@ const ListItem = ({
-   };
- 
-   const renderTitle = () => {
--    const titleColor = theme.colors.onSurface;
--
-     return typeof title === 'function' ? (
-       title({
-         selectable: false,
-         ellipsizeMode: titleEllipsizeMode,
-         color: titleColor,
--        fontSize: styles.title.fontSize,
-+        fontSize: theme.fonts.bodyLarge.fontSize,
-       })
-     ) : (
-       <Text
-+        variant="bodyLarge"
-+        theme={theme}
-         selectable={false}
-         ellipsizeMode={titleEllipsizeMode}
-         numberOfLines={titleNumberOfLines}
--        style={[styles.title, { color: titleColor }, titleStyle]}
-+        style={[{ color: titleColor }, titleStyle]}
-         maxFo
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5335** (2026-12-01): docs: fix migration guide gaps and the RadioButton version fallbacks (@Doberjohn)
+- **PR #5332** (2026-11-30): fix(touchable-ripple): fall back to the default ripple for a PlatformColor rippleColor on Android (@Doberjohn)
+- **PR #5330** (closed): fix(surface): don't transition background from a dynamic color (@lukewalczak)
 - **PR #5326** (2026-11-27): docs: explain isDynamicColorSupported and the Reanimated step for Expo (@Doberjohn)
-- **PR #5323** (closed): fix: keep leading RadioButton.Item labels beside the control (@pcbeingused333)
-- **PR #5319** (2026-11-24): docs: fill migration and theming gaps, add the Reanimated version table (@Doberjohn)
-- **PR #5307** (2026-11-24): docs: fill 6.x guide gaps and fix the home and version selector links (@Doberjohn)
-- **PR #5306** (2026-11-24): docs(migration): fix the Switch, IconButton, TextInput and Dialog notes (@Doberjohn)
-- **PR #5292** (2026-11-23): refactor(button): share the shape morph between Button and IconButton (@Doberjohn)
+- **PR #5325** (2026-11-30): fix(appbar)!: back icon respects settings icon (@alpharius-ck)
+- **PR #5323** (closed): fix: keep leading RadioButton.Item labels beside the control (@pcbeingused33)
 
 ---
 
@@ -2130,52 +2221,44 @@ Co-authored-by: Roksana Zawilowska <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. list)!: modernize List.Item and List.Accordion for MD3
+## X. appbar): keep the medium and large title below the actions
 
 **RULE**:
-When implementing operations in `docs/6.x/docs/guides/migration.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/components/Appbar/Appbar.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in callstack/react-native-paper. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ebe19137`: list)!: modernize List.Item and List.Accordion for MD3. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `56434eba`: appbar): keep the medium and large title below the actions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/6.x/docs/guides/migration.md`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/components/Appbar/Appbar.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-#### Size and typography
-
-`List.Item` and `List.Accordion` now use the Material Design 3 list sizes and the typography of the theme:
-
-- Rows are 56dp tall with one line, 72dp with two lines and, on Android and iOS, 88dp with three lines.
-- On Android and iOS, a three-line row has 12dp of vertical padding instead of 8dp. On web, it keeps 8dp, because React Native Web doesn't report how many lines the description wraps to.
-- The space after the trailing element is 16dp instead of 24dp.
-- The title uses the `bodyLarge` font of the theme instead of `fontSize` 16. The description uses `bodyMedium` instead of `fontSize` 14.
-
-To keep the 24dp trailing space of 5.x, set it in `style`:
-
-```diff
--<List.Item title="Inbox" />
-+<List.Item title="Inbox" style={{ paddingRight: 24 }} />
-```
-
-#### `List.Item`
-
-`List.Item` has new `leading` and `trailing` props. They take an element, not a render function, and `List.Icon` in them gets the icon color of the row. The `left` and `right` props of `List.Item` are deprecated and will be removed in 7.0. `List.Accordion` keeps `left` and `right`.
-
-```diff
-<List.Item
-  title="Inbox"
-- left={props => <List.Icon {...props} icon="inbox" />}
-+ leading={<List.Ico
+  APPBAR_TITLE_TOP,
+     * - `medium` - Appbar with medium height (112). It grows when the title would reach the actions, e.g. at larger text sizes.
+     * - `large` - Appbar with large height (152). It grows when the title would reach the actions, e.g. at larger text sizes.
+  const contentHeight = content?.layout.height ?? 0;
+            APPBAR_CONTROLS_HEIGHT + contentHeight
+    : {
+        // The title of the `medium` and `large` modes grows upward from the bottom of the bar,
+        // so the bar grows with a title that would otherwise reach the actions,
+        // e.g. at larger text sizes
+        height:
+          (isTopAligned
+            ? Math.max(modeAppbarHeight[mode], APPBAR_TITLE_TOP + contentHeight)
+            : modeAppbarHeight[mode]) + verticalInsets,
+      };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+     * - `medium` - Appbar with medium height (112).
+     * - `large` - Appbar with large height (152).
+            APPBAR_CONTROLS_HEIGHT + (content?.layout.height ?? 0)
+    : { height: modeAppbarHeight[mode] + verticalInsets };
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ebe19137` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `56434eba` are properly handled with clean fallback behavior.

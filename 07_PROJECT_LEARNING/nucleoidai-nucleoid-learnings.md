@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `8ad29bfa`  
+> **Source Version**: `30ad12b0`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T13:13:52.596Z  
+> **Timestamp**: 2026-12-01T14:35:57.416Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:13:52.591Z  
+> **Harvest Timestamp**: 2026-12-01T14:35:57.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1709,14 +1709,19 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87c13ceb` (2026-12-01)
+### Incident Patch 1: `30ad12b0` (2026-12-01)
 **Commit Message**: Resume NUC 181 Optional F-String Prefix
 
-Renews this session's claim on NUC 181, allocated by 057ef9f1 on
-2026-11-30 at 14:23 -0500, 17 hours before this claim. Its
-user-requested single-proposal preparation is still running: the
-candidate is being finalized after the Rust improvement pass, and the
-independent evaluation follows. The commit changes no file.
+Claims NUC 181, allocated by 057ef9f1, for its second revision, and
+pins this commit as the revision's accepted revision. The independent
+evaluation of the first revision passed the build and the full test
+suite, but found a compatibility break outside the user's advance
+acceptance: strings that already interpolated through ${...} or $name
+also read {{ and }} as single braces, so
+'{"user":{"name":"${name}"}}' lost a closing brace. Asked how to
+proceed, the user answered "Revise (Recommended)". A fresh proposer and
+evaluator build the second revision on main, which since the first pin
+holds NUC 180. The commit changes no file.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN

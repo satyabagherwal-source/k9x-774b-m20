@@ -425,8 +425,8 @@
     "sourceUrl": "https://huggingface.co/fastino/GLiNER2.5-Decide",
     "sourceVersion": "hf-fastino-gliner2.5-decide",
     "license": "Open-Source",
-    "contentHash": "6bbcd70c36af347d5f905985703b2f654e9a99f808c4f1acf7013520cce69ab2",
-    "lastHarvestedAt": "2026-11-30T04:36:09.462Z",
+    "contentHash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
+    "lastHarvestedAt": "2026-12-01T14:35:39.149Z",
     "learningId": "learn-huggingface-fastino-gliner2-5-decide"
   },
   "hf-ista-daslab-qwen3.8-27b-gsq-rco-gguf": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "8ad29bfa",
+    "sourceVersion": "30ad12b0",
     "license": "Apache-2.0",
-    "contentHash": "3f3b12a010b2c7cfb5aa925a5fea7c68876ddd5ec375af3a2696b5846c116c47",
-    "lastHarvestedAt": "2026-12-01T13:13:53.248Z",
+    "contentHash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
+    "lastHarvestedAt": "2026-12-01T14:35:58.341Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "12f4c628",
+    "sourceVersion": "5c0541aa",
     "license": "MIT",
-    "contentHash": "dc35ed726edfe391c74f62e3a0bd14df56d415fb95e43aec19fb145da192721d",
-    "lastHarvestedAt": "2026-12-01T06:44:44.783Z",
+    "contentHash": "76043fc22c4ba8877ff1404f7230435f2abfa107b96225413618d371ae1e3ee3",
+    "lastHarvestedAt": "2026-12-01T14:35:43.419Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {
@@ -3033,10 +3033,10 @@
     "repository": "callstack/react-native-paper",
     "platform": "github",
     "sourceUrl": "https://github.com/callstack/react-native-paper",
-    "sourceVersion": "ebe19137",
+    "sourceVersion": "a667ac6d",
     "license": "MIT",
-    "contentHash": "7f0ffe0204e0a5a95902906cf451888a59de7078c970814975612fd2b41ad0f8",
-    "lastHarvestedAt": "2026-11-30T04:36:19.322Z",
+    "contentHash": "7147f190f43a14799175e09594b3079d79b2e6f966393d00a1cd0527e07d6744",
+    "lastHarvestedAt": "2026-12-01T14:35:49.526Z",
     "learningId": "learn-github-callstack-react-native-paper"
   },
   "tensorchord-pgvecto.rs": {
@@ -3453,10 +3453,10 @@
     "repository": "projectdiscovery/nuclei",
     "platform": "github",
     "sourceUrl": "https://github.com/projectdiscovery/nuclei",
-    "sourceVersion": "c1081562",
+    "sourceVersion": "d48aa153",
     "license": "MIT",
-    "contentHash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
-    "lastHarvestedAt": "2026-11-30T09:53:39.208Z",
+    "contentHash": "d76919f461af3538e53a73b8f87ffd243e567a666f0153212f6618bad53d133b",
+    "lastHarvestedAt": "2026-12-01T14:35:53.003Z",
     "learningId": "learn-github-projectdiscovery-nuclei"
   },
   "okteto-okteto": {
@@ -7433,10 +7433,10 @@
     "repository": "lancedb/lancedb",
     "platform": "github",
     "sourceUrl": "https://github.com/lancedb/lancedb",
-    "sourceVersion": "b29666cb",
+    "sourceVersion": "ec230318",
     "license": "Apache-2.0",
-    "contentHash": "1fd3f4717c6db4b9dc1be3698b5e35f0322f6234cea63d07ecf62946f00991e0",
-    "lastHarvestedAt": "2026-12-01T01:14:02.422Z",
+    "contentHash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
+    "lastHarvestedAt": "2026-12-01T14:35:57.165Z",
     "learningId": "learn-github-lancedb-lancedb"
   },
   "agent-of-empires-agent-of-empires": {

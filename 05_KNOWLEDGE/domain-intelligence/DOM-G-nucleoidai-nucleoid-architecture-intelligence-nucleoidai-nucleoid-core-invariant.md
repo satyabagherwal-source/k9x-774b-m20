@@ -4,23 +4,23 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "8ad29bfa",
+  "source_version": "30ad12b0",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T13:13:53.504Z",
+  "timestamp": "2026-12-01T14:35:58.699Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `8ad29bfa`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:13:53.504Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `30ad12b0`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:35:58.699Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), B (Product Intelligence)
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), K (Quality & Verification Intelligence), C (Market & Business Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence)
 - **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T13:13:52.591Z  
+> **Harvest Timestamp**: 2026-12-01T14:35:57.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1723,14 +1723,19 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `87c13ceb` (2026-12-01)
+### Incident Patch 1: `30ad12b0` (2026-12-01)
 **Commit Message**: Resume NUC 181 Optional F-String Prefix
 
-Renews this session's claim on NUC 181, allocated by 057ef9f1 on
-2026-11-30 at 14:23 -0500, 17 hours before this claim. Its
-user-requested single-proposal preparation is still running: the
-candidate is being finalized after the Rust improvement pass, and the
-independent evaluation follows. The commit changes no file.
+Claims NUC 181, allocated by 057ef9f1, for its second revision, and
+pins this commit as the revision's accepted revision. The independent
+evaluation of the first revision passed the build and the full test
+suite, but found a compatibility break outside the user's advance
+acceptance: strings that already interpolated through ${...} or $name
+also read {{ and }} as single braces, so
+'{"user":{"name":"${name}"}}' lost a closing brace. Asked how to
+proceed, the user answered "Revise (Recommended)". A fresh proposer and
+evaluator build the second revision on main, which since the first pin
+holds NUC 180. The commit changes no file.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 Claude-Session: https://claude.ai/code/session_01AJtz8g7Coqd6DufgGJRkjN

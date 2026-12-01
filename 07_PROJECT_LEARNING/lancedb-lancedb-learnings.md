@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source**: github ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
-> **Source Version**: `b29666cb`  
+> **Source Version**: `ec230318`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T01:14:00.998Z  
+> **Timestamp**: 2026-12-01T14:35:55.436Z  
 > **Learning ID**: `learn-github-lancedb-lancedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/lancedb-lancedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/lancedb/lancedb](https://github.com/lancedb/lancedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T01:14:00.992Z  
+> **Harvest Timestamp**: 2026-12-01T14:35:55.430Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Developer-friendly OSS embedded retrieval library for multimodal AI. Search More; Manage Less.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12006 stars
+- **Stars / Engagement**: 12014 stars
 
 ---
 
@@ -63,6 +63,8 @@ export async function withTempDirectory(
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: Copyright The LanceDB Authors
 
+import { isAnyArrayBuffer } from "node:util/types";
+
 export type IntoSql =
   | string
   | number
@@ -96,7 +98,7 @@ export function toSQL(value: IntoSql): string {
     return `[${value.map(toSQL).join(", ")}]`;
   } else if (Buffer.isBuffer(value)) {
     return `X'${value.toString("hex")}'`;
-  } else if (value instanceof ArrayBuffer) {
+  } else if (isAnyArrayBuffer(value)) {
     return `X'${Buffer.from(value).toString("hex")}'`;
   } else {
     throw new Error(
@@ -1263,11 +1265,11 @@ pub fn rename_column(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #5308** (2026-11-30): **fix: backport Blob V2 direct reads to 0.42**
-  *Symptoms*: Backport presigned Blob V2 reads for Python and TypeScript, including signed URL reuse, retries, parallel ranged GETs, and the inclusive 32 MiB threshold. Direct reads require the server to advertise support. The backport includes the snapshot identity check on credential refresh that the transport changes build on.  Refs #5210, #5216, #5238, #5247, #5248.
+- **Issue #5329** (2026-12-01): **fix(namespace): create declared-only table on exist_ok create_table**
+  *Symptoms*: `create_table` with `CreateTableMode::ExistOk` treated any successful `describe_table` as an existing table and tried to open it. A table that was only declared in the namespace (no data on storage yet) failed with `TableNotFound ... DatasetNotFound ... _versions`, while `Create` mode already handles this case.  - Ask `describe_table` for `check_declared`, and only open the table when `is_only_declared` is not true. - Otherwise fall through to the normal create path, and handle a declare conflict for `ExistOk` the same way as for `Create`.  Test: `test_namespace_create_table_exist_ok_after_declare_only` fails on main with `TableNotFound { name: "declared_only", ... _versions }` and passes with this change. The existing `exist_ok` tests are unchanged and pass.  The race between `describe_table` and `declare_table` is unchanged by this PR.
 
-- **Issue #5302** (2026-11-30): **fix(python): accept nullable merge_insert input on tables with a primary key**
-  *Symptoms*: ## Why After `set_unenforced_primary_key`, `merge_insert` from a DataFrame, a list of dicts or an inferred-schema Arrow table fails, while `add()` of the same rows works:  ``python t = db.create_table("t", pa.table({"id": pa.array(["a"]), "n": [1]}, schema=pa.schema([pa.field("id", pa.string(), False), pa.field("n", pa.int64())]))) t.set_unenforced_primary_key("id") t.merge_insert("id").when_matched_update_all().when_not_matched_insert_all().execute([{"id": "b", "n": 2}]) # RuntimeError: lance error: LanceError(Schema): Primary key column and all its ancestors must not be nullable: Field(id=0, name=id, type=string) ``  `_align_field` copies the table field's metadata onto the nullable source field, so the source schema marks a nullable `id` as the primary key and Lance rejects it. merge_insert takes the key from the dataset schema and rejects null keys on write, so the source doesn't need the marker.  ## What changed `AsyncTable._do_merge` (used by sync, async and remote tables) drops the primary-key markers from source fields that are nullable or under a nullable struct. `create_table` and `add` are unchanged.  ## Tests New tests in `test_table.py` and `test_remote_db.py` fail without the fix.  Closes #5297 
+- **Issue #5325** (2026-12-01): **fix(node): accept shared and cross-realm ArrayBuffers in table updates**
+  *Symptoms*: `Table.update({ values })` accepts `ArrayBufferLike` in TypeScript, but passing a `SharedArrayBuffer` to update a binary column throws `Unsupported value type: object value: ([object SharedArrayBuffer])`. An ordinary `ArrayBuffer` created in another Node.js VM context also fails the serializer's `instanceof ArrayBuffer` check.  Use Node's `isAnyArrayBuffer` to recognize both kinds of buffer across contexts, then pass their bytes through the existing SQL binary literal encoder.  The table regression writes `00 80 ff` from shared memory and reads the bytes back on each supported Arrow major (15–21). A separate serializer test covers an `ArrayBuffer` from another VM context. All eight cases failed before the fix.  ### Validation  - Node 22 on macOS arm64, using the upstream native build from `0d735c9`: both complete Jest files passed (701 passed, 3 skipped). - Node SDK Biome checks and strict TypeScript checks for the serializer and its unit tests passed. The full SDK type check reported the same ten diagnostics on the base commit and patched tree with this local setup (optional embedding packages and older native reranker declarations). 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1284,641 +1286,467 @@ pub fn rename_column(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d9db83de` (2026-11-30)
-**Commit Message**: fix!: guard remote index routes against dot segments (#5013)
+### Incident Patch 1: `4e7d5c0d` (2026-12-01)
+**Commit Message**: fix(node): link standalone Rust tests without Node (#5321)
 
-BREAKING CHANGE: Older Enterprise index listings that require per-index
-statistics now omit historical entries with empty names, `.` or `..`.
-Remote index operations reject these unaddressable names. Operators
-needing to remove such entries can use server-side maintenance; direct
-native access also supports cleanup. Ordinary index names and
-`exist_ok=True` reuse require no migration.
+The Node binding's Rust tests construct and drop `napi::Error`. Its
+cleanup code references Node-API symbols, which Node supplies when it
+loads the addon. Standalone Rust test executables have no Node host, so
+`lancedb-nodejs` fails at link time. [Linux
+`build-no-lock`](https://github.com/lancedb/lancedb/actions/runs/46573309068/job/142389591633)
+· [macOS 15 `--locked` test
+job](https://github.com/lancedb/lancedb/actions/runs/46574143498/job/142392302720)
 
-Fixes #5007
+Enable napi-rs `dyn-symbols` through the dev dependency. Cargo activates
+it when building the existing Rust tests and uses the original linkage
+for ordinary addon builds.
 
-Remote index URLs previously allowed `.` and `..` as path segments.
-Reqwest normalizes them, so dropping an index named `..` could send the
-table-level drop request and delete the table.
-
-Guard the remote statistics, prewarm, and drop routes against empty
-names, `.` and `..`, then percent-encode all other names. Index creation
-retains its existing name policy on both backends, including names such
-as `Customer lookup` and `café_idx` and reuse through `exist_ok=True`.
-The same remote guard applies on checked-out branches.
-
-Enriched Enterprise listings retain these entries without issuing stats
-requests. Native cleanup is covered by a regression test. API
-documentation explains these limits, and website release guidance
-remains a
-
-**File**: `docs/src/js/classes/Table.md` (modified, +6/-2)
-```diff
-@@ -425,8 +425,9 @@ Indices on vector columns will speed up vector searches.
- Indices on scalar columns will speed up filtering (in both
- vector and non-vector searches)
- 
--We currently don't support custom named indexes.
--The index name will always be `${column}_idx`.
-+The index name defaults to `${column}_idx`. Set [IndexOptions.name](../interfaces/IndexOptions.md#name)
-+to use a custom name.
-+See [IndexOptions.name](../interfaces/IndexOptions.md#name) for legacy-name cleanup guidance.
- 
- On LanceDB Embedded tables the index is built before the returned promise
- resolves. On LanceDB Enterprise tables it resolves once the build is
-@@ -1185,6 +1186,9 @@ abstract listIndices(): Promise<IndexConfig[]>
- 
- List all indices that have been created with [Table.createIndex](Table.md#createindex)
- 
-+On older Enterprise servers, this method omits indices named `.`, `..` or
-+the empty string because their statistics cannot be requested safely.
-+
- On LanceDB Enterprise tables, an index whose build hasn't finished may be
- missing (vector indices) or listed with 0 indexed rows (scalar and FTS
- indices), and `numUnindexedRows` may be undefined. Use
-```
-
-**File**: `docs/src/js/interfaces/IndexOptions.md` (modified, +4/-0)
-```diff
-@@ -35,6 +35,10 @@ optional name: string;
- Optional custom name for the index.
- 
- If not provided, a default name will be generated based on the column name.
-+Existing and generated names remain addressable through index operations,
-+except that remote tables reject empty names, `.` and `..` to prevent URL
-+path normalization. Existing `.` or `..` indices on managed tables require
-+server-side cleanup, or a native connection with direct dataset access.
- 
- ***
- 
-```
-
-**File**: `docs/web/indexing/vector-index.mdx` (modified, +12/-0)
-```diff
-@@ -341,6 +341,18 @@ These fields are populated for LanceDB Embedded tables. In LanceDB Enterprise, `
- The `{column}_idx` suffix is the default naming convention. 
- Pass `name=...` to `create_index()` to override it. Once set, the custom name will be reflected in `list_indices()`, `index_stats(name)`, and `wait_for_index([name])`.
- 
-+{/*
-+Draft for the Enterprise index-route safety fix (#5007). Publish this guidance
-+after the SDK changes ship.
-+
-+Remote tables reject empty names, `.` and `..` in index operations to prevent
-+URL path normalization. Existing indexes named `.` or `..` require
-+server-side cleanup on managed tables, or a native connection with direct
-+access to the dataset. Other existing names remain usable. On older Enterprise
-+servers, index listings omit these unaddressable entries so they do not prevent
-+listing or waiting for other indices.
-+*/}
-+
- <CodeGroup>
-     <CodeBlock filename="Python" language="Python" icon="python">
-     {VectorIndexCustomName}
-```
-
-**File**: `nodejs/lancedb/indices.ts` (modified, +4/-0)
-```diff
-@@ -1112,6 +1112,10 @@ export interface IndexOptions {
-    * Optional custom name for the index.
-    *
-    * If not provided, a default name will be generated based on the column name.
-+   * Existing and generated names remain addressable through index operations,
-+   * except that remote tables reject empty names, `.` and `..` to prevent URL
-+   * path normalization. Existing `.` or `..` indices on managed tables require
-+   * server-side cleanup, or a native connection with direct dataset access.
-    */
-   name?: string;
- 
-```
-
-**File**: `nodejs/lancedb/table.ts` (modified, +6/-2)
-```diff
-@@ -597,8 +597,9 @@ export abstract class Table {
-    * Indices on scalar columns will speed up filtering (in both
-    * vector and non-vector searches)
-    *
--   * We currently don't support custom named indexes.
--   * The index name will always be `${column}_idx`.
-+   * The index name defaults to `${column}_idx`. Set {@link IndexOptions.name}
-+   * to use a custom name.
-+   * See {@link IndexOptions.name} for legacy-name cleanup guidance.
-    *
-    * On LanceDB Embedded tables the index is built before the returned promise
-    * resolves. On LanceDB Enterprise tables it resolves once the build is
-@@ -1666,6 +1667,9 @@ export abstract class Table {
-   /**
-    * List all indices that have been created with {@link Table.createIndex}
-    *
-+   * On older Enterprise servers, this method omits indices named `.`, `..` or
-+   * the empty string because their statistics cannot be requested safely.
-+   *
-    * On LanceDB Enterprise tables, an index whose build hasn't finished may be
-    * missing (vector indices) or listed with 0 indexed rows (scalar and FTS
-    * indices), and `numUnindexedRows` may be undefined. Use
-```
-
-**File**: `python/python/lancedb/table.py` (modified, +18/-0)
-```diff
-@@ -2315,6 +2315,11 @@ def drop_index(self, name: str) -> None:
- 
-         Use [list_indices][lancedb.table.Table.list_indices] to find the names of
-         the indices.
-+
-+        Remote tables reject empty names, ``.`` and ``..`` to prevent URL path
-+        normalization. Existing indices named ``.`` or ``..`` require server-side
-+        cleanup on managed tables, or a native connection with direct access to
-+        the dataset. Other existing and generated names remain addressable.
-         """
-         raise NotImplementedError("drop_index is not supported for this table type")
- 
-@@ -3471,6 +3476,10 @@ def list_indices(self) -> Iterable[IndexConfig]:
-         List all indices that have been created with
-         [Table.create_index][lancedb.table.Table.create_index]
- 
-+        On older Enterprise servers, this method omits indices named ``.``,
-+        ``..`` or the empty string because their statistics cannot be requested
-+        safely.
-+
-         On LanceDB Enterprise tables, an index whose build hasn't finished may
-         be missing (vector indices) or listed with 0 indexed rows (scalar and
-         FTS indices), and ``num_unindexed_rows`` may be ``None``. Use
-@@ -8249,6 +8258,11 @@ async def drop_index(self, name: str) -> None:
- 
-         Use [list_indices][lancedb.table.AsyncTable.list_indices] to find the names
-         of the indices.
-+
-+        Remote tables reject empty names, ``.`` and ``..`` to prevent URL path
-+        normalization. Existing indices named ``.`` or ``..`` require server-side
-+        cleanup on managed tables, or a native connection with direct access to
-+        the dataset. Other existing and generated names remain addressable.
-         """
-         await self._inner.drop_index(name)
- 
-@@ -10596,6 +10610,10 @@ async def list_indices(self) -> Iterable[IndexConfig]:
-         """
-         List all indices that have been created with Self::create_index
- 
-+        On older Enterprise servers, this method omits indices named ``.``,
-+        ``..`` or the empty string because their statistics cannot be requested
-+        safely.
-+
-         On LanceDB Enterprise tables, an index whose build hasn't finished may
-         be missing (vector indices) or listed with 0 indexed rows (scalar and
-         FTS indices), and ``num_unindexed_rows`` may be ``None``. Use
-```
-
-**File**: `python/python/tests/test_index.py` (modified, +24/-0)
-```diff
-@@ -1176,3 +1176,27 @@ async def test_named_index_exist_ok_checks_before_column_validation(
-         await result.wait()
-     assert await some_table.version() == version
-     assert [index.name for index in await some_table.list_indices()] == ["kept"]
-+
-+
-+@pytest.mark.asyncio
-+@pytest.mark.parametrize("name", ["Customer lookup", "café_idx"])
-+@pytest.mark.parametrize("background", [False, True])
-+async def test_custom_index_names_preserve_exist_ok(some_table, name, background):
-+    method = some_table.create_index_async if background else some_table.create_index
-+    job = await method("id", config=BTree(), name=name, exist_ok=True)
-+    if background:
-+        await job.wait()
-+    version = await some_table.version()
-+    original = await some_table.list_indices()
-+    # A second call keeps the existing definition and version.
-+    job = await method("id", config=Bitmap(), name=name, exist_ok=True)
-+    if background:
-+        await job.wait()
-+    assert await some_table.version() == version
-+    indices = await some_table.list_indices()
-+    assert len(indices) == 1
-+    assert indices[0].name == name
-+    assert indices[0].index_type == original[0].index_type == "BTree"
-+    assert (await some_table.index_stats(name)).num_indexed_rows == NROWS
-+    await some_table.drop_index(name)
-+    assert await some_table.list_indices() == []
-```
-
-**File**: `rust/lancedb/src/remote/table.rs` (modified, +302/-52)
-```diff
-@@ -87,6 +87,7 @@ use lance_core::datatypes::Schema as LanceSchema;
- use lance_datafusion::exec::{OneShotExec, execute_plan};
- use reqwest::{RequestBuilder, Response};
- use serde::{Deserialize, Serialize};
-+use std::borrow::Cow;
- use std::collections::{HashMap, HashSet};
- use std::io::Cursor;
- use std::pin::Pin;
-@@ -102,6 +103,18 @@ const MIN_READ_VERSION_HEADER: HeaderName = HeaderName::from_static("x-lancedb-m
- const VERSION_HEADER: HeaderName = HeaderName::from_static("x-lancedb-version");
- const QUERY_SNAPSHOT_HEADER: &str = "x-lancedb-query-snapshot";
- 
-+/// Encode an index name as one safe path segment.
-+fn encode_index_name(name: &str) -> Result<Cow<'_, str>> {
-+    // Percent-encoding preserves dot segments, which URL parsing would normalize
-+    // into another route. All other name characters are safe after encoding.
-+    if matches!(name, "" | "." | "..") {
-+        return Err(Error::InvalidInput {
-+            message: format!("Illegal index name '{name}' in remote route."),
-+        });
-+    }
-+    Ok(urlencoding::encode(name))
-+}
-+
- fn valid_query_snapshot_identity(value: &str) -> bool {
-     value.strip_prefix("v1:").is_some_and(|digest| {
-         digest.len() == 64
-@@ -2704,7 +2717,8 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
-         index_name: &str,
-         read_snapshot: ReadSnapshot,
-     ) -> Result<Option<IndexStatistics>> {
--        let encoded_name = urlencoding::encode(index_name);
-+        // This also guards the stats requests made while listing indices on legacy servers.
-+        let encoded_name = encode_index_name(index_name)?;
-         let mut body = serde_json::json!({ "version": read_snapshot.version });
-         self.apply_branch_body(&mut body);
-         let request = self
-@@ -2736,7 +2750,8 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
-     /// When the server returns `index_type` inline, all enriched fields are
-     /// used directly and no further requests are made. When `index_type` is
-     /// absent (legacy servers), a `/index/{name}/stats/` call is made for each
--    /// index to retrieve the type.
-+    /// addressable index to retrieve the type. Unsafe legacy names are omitted
-+    /// because their type cannot be retrieved without changing the URL route.
-     async fn parse_index_list_response(
-         &self,
-         body: &str,
-@@ -2783,6 +2798,11 @@ impl<S: HttpSend + 'static> RemoteTable<S> {
- 
-         let mut futures = Vec::with_capacity(response.indexes.len());
-         for entry in response.indexes {
-+            if entry.index_type.is_none() && encode_index_name(&entry.index_name).is_err() {
-+                // Legacy entries need a stats request to determine their type.
-+                // Skip unaddressable names without failing the entire listing.
-+                continue;
-+            }
-             let columns = entry
-                 .columns
-                 .iter()
-@@ -4981,7 +5001,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-     }
- 
-     async fn drop_index(&self, index_name: &str) -> Result<()> {
--        let encoded_name = urlencoding::encode(index_name);
-+        let encoded_name = encode_index_name(index_name)?;
-         let request = self.apply_branch_query(self.client.post(&format!(
-             "/v1/table/{}/index/{encoded_name}/drop/",
-             self.identifier
-@@ -4997,7 +5017,7 @@ impl<S: HttpSend> BaseTable for RemoteTable<S> {
-     }
- 
-     async fn prewarm_index(&self, index_name: &str) -> Result<()> {
--        let encoded_name = urlencoding::encode(index_name);
-+        let encoded_name = encode_index_name(index_name)?;
-         let request = self.apply_branch_query(self.client.post(&format!(
-             "/v1/table/{}/index/{encoded_name}/prewarm/",
-             self.identifier
-@@ -9579,7 +9599,7 @@ mod tests {
-     }
- 
-     #[tokio::test]
--    async fn test_create_index_forwards_replace_false_on_existing_route() {
-+    async fn test_create_index_forwards_name_and_replace_false_on_existing_route() {
-         let table = Table::new_with_handler("my_table", move |request| {
-             assert_eq!(request.method(), "POST");
-             match request.url().path() {
-@@ -9594,6 +9614,7 @@ mod tests {
-                     let body = request.body().unwrap().as_bytes().unwrap();
-                     let body: serde_json::Value = serde_json::from_slice(body).unwrap();
-                     assert_eq!(body["replace"], json!(false));
-+                    assert_eq!(body["name"], json!("a_idx-1..v2"));
- 
-                     http::Response::builder()
-                         .status(200)
-@@ -9607,6 +9628,7 @@ mod tests {
-         table
-             .create_index(&["a"], Index::BTree(Default::default()))
-             .replace(false)
-+            .name("a_idx-1..v2".to_string())
-             .execute()
-             .await
-             .unwrap();
-@@ -14576,36 +14598,45 @@ mod tests {
-         assert!(error.to_string().contains("SQL"));
-     }
- 
-+    #[rstest]
-+    #[case("my_index", "my_index")]
-+    #[case("café_idx", "c
-```
-
----
-
-### Incident Patch 2: `7509718f` (2026-11-30)
-**Commit Message**: fix(python): create an empty table when a vector column has no rows to infer from (#5205)
-
-This PR fixes [issue
-#5204](https://github.com/lancedb/lancedb/issues/5204).
-
-Fixes #5204
-
-`create_table(name, data=...)` hung forever when `data` was an Arrow
-table with zero rows and a variable-length list column named like a
-vector (`vector`, `embedding`).
-
-With no `schema=`, `_infer_target_schema` peeks the first batch to infer
-the vector dimension. On a reader with no batches, `peek_reader` raises
-`StopIteration`. That happens inside `asyncio.to_thread`, where a
-`StopIteration` can't be set on the Future, so `create_table` never
-returned.
-
-With no rows the dimension can't be inferred, the same case as an
-all-null vector column, which already keeps the variable-length list. So
-`_infer_target_schema` now returns the input schema unchanged when the
-reader has no batches.
-
-## Testing
-
-`test_infer_target_schema_empty_reader` covers `list<float32>` `vector`,
-`large_list<float64>` `embedding` and `list<int32>` `vector`. All three
-fail on main with `StopIteration` and pass with the fix.
-
-```
-pytest python/tests/test_util.py                      # 142 passed, 1 skipped
-pytest python/tests/test_ta
-
-**File**: `python/python/lancedb/table.py` (modified, +4/-1)
-```diff
-@@ -7447,7 +7447,10 @@ def _infer_target_schema(
- 
-         if _name_suggests_vector_column(field.name) and is_list_type:
-             if peeked is None:
--                peeked, reader = peek_reader(reader)
-+                try:
-+                    peeked, reader = peek_reader(reader)
-+                except StopIteration:
-+                    return schema, reader
-             # Use the most common length of the list as the dimensions
-             dim = _modal_list_size(peeked.column(i))
- 
-```
-
-**File**: `python/python/tests/test_db.py` (modified, +22/-0)
-```diff
-@@ -2,6 +2,7 @@
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- 
-+import asyncio
- import contextlib
- import inspect
- import pickle
-@@ -436,6 +437,27 @@ def gen_data():
-     assert await table.count_rows() == 10
- 
- 
-+@pytest.mark.asyncio
-+async def test_create_table_empty_vector_column_async(
-+    mem_db_async: lancedb.AsyncConnection,
-+):
-+    # A zero-row list column named like a vector leaves nothing to infer the
-+    # dimension from; create_table used to hang instead of returning.
-+    data = pa.table(
-+        {
-+            "id": pa.array([], type=pa.int64()),
-+            "vector": pa.array([], type=pa.list_(pa.float32())),
-+        }
-+    )
-+
-+    table = await asyncio.wait_for(
-+        mem_db_async.create_table("test", data=data), timeout=10
-+    )
-+
-+    assert await table.count_rows() == 0
-+    assert await table.schema() == data.schema
-+
-+
- @pytest.mark.parametrize(
-     "batches",
-     [
-```
-
-**File**: `python/python/tests/test_util.py` (modified, +17/-0)
-```diff
-@@ -917,6 +917,23 @@ def test_infer_target_schema():
-     assert output == expected
- 
- 
-+@pytest.mark.parametrize(
-+    ("name", "data_type"),
-+    [
-+        ("vector", pa.list_(pa.float32())),
-+        ("embedding", pa.large_list(pa.float64())),
-+        ("vector", pa.list_(pa.int32())),
-+    ],
-+)
-+def test_infer_target_schema_empty_reader(name, data_type):
-+    data = pa.table({name: pa.array([], type=data_type)})
-+
-+    schema, reader = _infer_target_schema(data.to_reader())
-+
-+    assert schema == data.schema
-+    assert sum(batch.num_rows for batch in reader) == 0
-+
-+
- def test_infer_target_schema_with_vector_embedding_names():
-     """Test that _infer_target_schema detects vector columns with 'vector'/'embedding'.
- 
-```
-
----
-
-### Incident Patch 3: `6907440b` (2026-11-30)
-**Commit Message**: fix(python): split Cohere embedding requests into batches of 96 (#4834)
-
-Fixes a failure when adding 97 or more rows with a Cohere embedding
-function on SDK releases that do not batch.
-
-**Cause:** `CohereEmbeddingFunction.generate_embeddings` sends all texts
-to `client.embed`. Cohere's endpoint accepts at most 96 texts per call,
-and some releases (for example 5.0.0 to 5.1.2) send them as a single
-request.
-
-**Fix:** clients that batch on their own (4.x, and releases whose
-`embed` takes `batching`) get the full input, which keeps their
-concurrent requests. Other clients get chunks of 96, concatenated in
-order.
-
-**Test:** one test uses a client without batching and checks calls of
-96/96/8. A second runs the installed SDK against a local transport and
-checks request sizes, order and concurrency where the SDK supports it.
-
----
-Disclosure: this change was prepared with AI assistance (Claude Code).
+On `08911d637`, deleting `Cargo.lock` and running `cargo +stable build
+--profile ci --all-features --tests -p lancedb-nodejs --jobs 2`
+reproduced the three missing symbols. With the same freshly resolved
+dependencies, `cargo +stable test --profile ci --all-features --tests -p
+lancedb-nodejs --jobs 2` linked and passed all 10 tests, including the
+cause chain and resource metadata assertions.
 
 ---------
 
-**File**: `python/python/lancedb/embeddings/cohere.py` (modified, +31/-4)
+Signed-off-by: Xuanwo <[REDACTED_EMAIL]>
+
+**File**: `Cargo.toml` (modified, +1/-0)
 ```diff
-@@ -2,6 +2,7 @@
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
- 
- 
-+import inspect
- import os
- from functools import cached_property
- from importlib.metadata import version
-@@ -32,6 +33,21 @@ def _is_redirect_error(error: Exception) -> bool:
-     return status is not None and 300 <= status < 400
- 
- 
-+MAX_BATCH_SIZE = 96
-+
-+
-+def _sdk_batches_embed(client) -> bool:
-+    """Whether ``client.embed`` already splits its input into batches.
-+
-+    cohere 4.x clients do so using ``batch_size``; later releases that can batch
-+    take a ``batching`` argument. Some 5.x releases do neither.
-+    """
-+    return (
-+        hasattr(client, "batch_size")
-+        or "batching" in inspect.signature(client.embed).parameters
-+    )
-+
-+
- @register("cohere")
- class CohereEmbeddingFunction(TextEmbeddingFunction):
-     """
-@@ -235,11 +251,22 @@ def generate_embeddings(
-         if self.base_url is not None:
-             return self._embed_v2(texts, "search_document")
-         self._init_client()
--        rs = CohereEmbeddingFunction.client.embed(
--            texts=texts, model=self.name, **kwargs
--        )
-+        client = CohereEmbeddingFunction.client
-+        texts = list(texts)
-+        # Releases that batch on their own get the full input, which keeps their
-+        # concurrent requests. For the others, send one chunk per call.
-+        batch_size = MAX_BATCH_SIZE
-+        if _sdk_batches_embed(client):
-+            batch_size = max(len(texts), 1)
- 
--        return [emb for emb in rs.embeddings]
-+        embeddings = []
-+        for i in range(0, len(texts), batch_size):
-+            rs = client.embed(
-+                texts=texts[i : i + batch_size], model=self.name, **kwargs
-+            )
-+            embeddings.extend(rs.embeddings)
-+
-+        return embeddings
- 
-     def compute_source_embeddings_with_retry(self, texts: TEXT, *args, **kwargs):
-         if self.base_url is None:
+@@ -73,6 +73,7 @@ log = "0.4"
+ metrics = "0.24"
+ metrics-util = "0.19"
+ moka = { version = "0.12", features = ["future"] }
++napi = { version = "3.15.0", default-features = false }
+ object_store = "0.14.1"
+ pin-project = "1.0.7"
+ prost = "0.14"
 ```
 
-**File**: `python/python/tests/test_embeddings.py` (modified, +74/-0)
+**File**: `nodejs/Cargo.toml` (modified, +5/-1)
 ```diff
-@@ -1,8 +1,11 @@
- # SPDX-License-Identifier: Apache-2.0
- # SPDX-FileCopyrightText: Copyright The LanceDB Authors
+@@ -23,7 +23,7 @@ env_logger.workspace = true
+ futures.workspace = true
+ lancedb.workspace = true
+ lance-namespace.workspace = true
+-napi = { version = "3.15.0", default-features = false, features = [
++napi = { workspace = true, features = [
+     "napi9",
+     "async",
+     "chrono_date",
+@@ -45,6 +45,10 @@ aws-lc-rs = "=1.18.1"
+ [build-dependencies]
+ napi-build = "2.3.1"
  
-+import inspect
-+import json
- import os
- import pickle
-+import threading
- from types import SimpleNamespace
- from typing import List, Optional, Union
- from unittest.mock import MagicMock, patch
-@@ -1353,6 +1356,77 @@ def test_cohere_default_model_is_not_a_retired_v2_model():
-     assert cohere.ndims() == 1024
++[dev-dependencies]
++# Standalone Rust test binaries have no Node host to resolve Node-API symbols.
++napi = { workspace = true, features = ["dyn-symbols"] }
++
+ [features]
+ default = ["remote", "lancedb/aws", "lancedb/gcs", "lancedb/azure", "lancedb/dynamodb", "lancedb/oss", "lancedb/huggingface", "lancedb/goosefs", "lancedb/metrics-otel", "lancedb/geo"]
+ fp16kernels = ["lancedb/fp16kernels"]
+```
+
+---
+
+### Incident Patch 2: `1e37e8aa` (2026-12-01)
+**Commit Message**: fix: compile lancedb without the remote feature (#4892)
+
+## Problem
+
+`cargo clippy --workspace --tests` without the `remote` feature fails
+under
+`-D warnings`: a handful of items are reachable only from `remote`-gated
+modules (or only from tests), so a local-only build reports them as dead
+code
+and unused imports. `cargo check -p lancedb --no-default-features`
+reports the
+same warnings.
+
+## Fix
+
+Gate the remote-only and test-only code behind its feature:
+
+- `job.rs`: `TerminalResult::{remote, value, with_value}`, `Job::new`,
+and the
+  in-process query-task constructors (`from_query_task`,
+`new_with_cancellation`), which only remote SQL jobs and the job unit
+tests
+  use, plus the `Uuid` import they need.
+- `materialized_view.rs`: `RefreshMaterializedViewOptions::sql_clause`,
+used
+  only to build the remote refresh request.
+- `query.rs`: `AnalyzePlanDistributedMetrics::as_query_param`.
+- `query/wal_fusion.rs`: the PK-fusion refusal memory (`PkFusionMemory`,
+  `MEMORY_TTL`) and its `Mutex`, `Duration`, and `Instant` imports.
+- `table/computed_columns.rs`: the Function declaration planner and its
+  target/plan types (`FunctionApplication`, `FunctionOutputTarget`,
+  `FunctionInputTarget
+
+**File**: `rust/lancedb/src/job.rs` (modified, +5/-0)
+```diff
+@@ -222,10 +222,12 @@ impl TerminalResult {
+         }
+     }
+ 
++    #[cfg(feature = "remote")]
+     pub(crate) fn value(&self) -> Option<&Value> {
+         self.value.as_ref()
+     }
+ 
++    #[cfg(feature = "remote")]
+     pub(crate) fn with_value(mut self, value: Value) -> Self {
+         self.value = Some(value);
+         self
+@@ -362,6 +364,7 @@ impl Job<()> {
+         }
+     }
+ 
++    #[cfg(any(feature = "remote", test))]
+     pub(crate) fn new(handle: Box<dyn JobHandle>) -> Self {
+         Self {
+             inner: JobInner::Handle {
+@@ -455,6 +458,7 @@ where
+         job
+     }
+ 
++    #[cfg(any(feature = "remote", test))]
+     pub(crate) fn from_query_task<F, Fut>(
+         query_id: Uuid,
+         task: JoinHandle<Result<T>>,
+@@ -1172,6 +1176,7 @@ impl SpawnedJob {
+         Self::new_inner(task, None)
+     }
+ 
++    #[cfg(any(feature = "remote", test))]
+     fn new_with_cancellation<T>(
+         query_id: Uuid,
+         task: JoinHandle<Result<T>>,
+```
+
+**File**: `rust/lancedb/src/materialized_view.rs` (modified, +1/-0)
+```diff
+@@ -2068,6 +2068,7 @@ impl RefreshMaterializedViewOptions {
+         Ok(())
+     }
+ 
++    #[cfg(feature = "remote")]
+     pub(crate) fn sql_clause(&self, full: bool) -> Result<String> {
+         self.validate()?;
+         let mut values = Vec::new();
+```
+
+**File**: `rust/lancedb/src/query.rs` (modified, +1/-0)
+```diff
+@@ -713,6 +713,7 @@ pub enum AnalyzePlanDistributedMetrics {
+ }
+ 
+ impl AnalyzePlanDistributedMetrics {
++    #[cfg(feature = "remote")]
+     pub(crate) fn as_query_param(self) -> &'static str {
+         match self {
+             Self::Aggregate => "aggregate",
+```
+
+**File**: `rust/lancedb/src/query/wal_fusion.rs` (modified, +7/-1)
+```diff
+@@ -17,7 +17,10 @@
+ 
+ use std::collections::HashMap;
+ use std::future::Future;
+-use std::sync::{Arc, Mutex};
++use std::sync::Arc;
++#[cfg(feature = "remote")]
++use std::sync::Mutex;
++#[cfg(feature = "remote")]
+ use std::time::{Duration, Instant};
+ 
+ use arrow::row::{RowConverter, SortField};
+@@ -104,14 +107,17 @@ where
+ /// stop the memory outliving a write spec someone removed through another
+ /// handle. Being late to notice keeps the query on the primary key, which on a
+ /// base table is still a valid read; the window is what stops that lasting.
++#[cfg(feature = "remote")]
+ const MEMORY_TTL: Duration = Duration::from_secs(30);
+ 
+ /// A table's memory of having refused `_rowid`, backing
+ /// [`BaseTable::hybrid_pk_fusion_learned`](crate::table::BaseTable::hybrid_pk_fusion_learned)
+ /// for table types that keep one.
++#[cfg(feature = "remote")]
+ #[derive(Debug, Default)]
+ pub struct PkFusionMemory(Mutex<Option<Instant>>);
+ 
++#[cfg(feature = "remote")]
+ impl PkFusionMemory {
+     pub fn learned(&self) -> bool {
+         self.0
+```
+
+**File**: `rust/lancedb/src/table/computed_columns.rs` (modified, +11/-1)
+```diff
+@@ -40,7 +40,9 @@ use lance_namespace::models::{JsonArrowDataType, JsonArrowField, JsonArrowSchema
+ use serde::{Deserialize, Serialize};
+ use serde_json::Value;
+ 
+-use crate::function::{FUNCTION_BLOB_V2_TYPE, FunctionApplication, FunctionBinding, OutputMapping};
++#[cfg(any(feature = "remote", test))]
++use crate::function::FunctionApplication;
++use crate::function::{FUNCTION_BLOB_V2_TYPE, FunctionBinding, OutputMapping};
+ use crate::materialized_view::without_declarations;
+ use crate::utils::resolve_arrow_field_path;
+ use crate::{Error, Result};
+@@ -853,13 +855,15 @@ pub fn computed_columns(schema: &ArrowSchema) -> Vec<ComputedColumn> {
+         .collect()
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ #[derive(Debug, Clone, Serialize)]
+ pub(crate) struct FunctionOutputTarget {
+     pub result_field: String,
+     pub output_name: String,
+     pub output_ordinal: u32,
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ #[derive(Debug, Clone, Serialize)]
+ pub(crate) struct FunctionInputTarget {
+     pub parameter: String,
+@@ -868,6 +872,7 @@ pub(crate) struct FunctionInputTarget {
+     pub nullable: bool,
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ #[derive(Debug, Clone, Serialize)]
+ pub(crate) struct FunctionDeclarationPlan {
+     pub application: FunctionApplication,
+@@ -1059,6 +1064,7 @@ pub fn function_input_is_computed(root: &ArrowField, path: &str) -> Result<bool>
+ /// Nullability of the parameter a Function input binds: the source field's,
+ /// except that a computed source never passes a null (see
+ /// [`function_input_is_computed`]).
++#[cfg(any(feature = "remote", test))]
+ fn function_input_nullability(resolved: &ResolvedFieldPath<'_>, path: &str) -> Result<bool> {
+     Ok(!function_input_is_computed(resolved.root, path)? && resolved.leaf.is_nullable())
+ }
+@@ -1623,6 +1629,7 @@ fn ensure_binding_matches_schema(schema: &ArrowSchema, binding: &FunctionBinding
+ /// Resolve a Function application against a table schema before any request is
+ /// serialized. Input paths and the complete sibling output schema are fixed in
+ /// one plan.
++#[cfg(any(feature = "remote", test))]
+ pub(crate) fn plan_function_application(
+     schema: &ArrowSchema,
+     application: &FunctionApplication,
+@@ -1635,6 +1642,7 @@ pub(crate) fn plan_function_application(
+ 
+ /// All output types are known from the registered signatures. Resolve inputs
+ /// against the complete set so an application can read a later sibling.
++#[cfg(any(feature = "remote", test))]
+ pub(crate) fn plan_function_bindings(
+     schema: &ArrowSchema,
+     bindings: &[(FunctionApplication, Option<String>)],
+@@ -1674,6 +1682,7 @@ pub(crate) fn plan_function_bindings(
+         .collect()
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ fn plan_function_outputs(
+     schema: &ArrowSchema,
+     application: &FunctionApplication,
+@@ -1818,6 +1827,7 @@ fn plan_function_outputs(
+     Ok((outputs, JsonArrowSchema::new(output_fields)))
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ fn plan_function_inputs(
+     schema: &ArrowSchema,
+     new_outputs: &HashSet<String>,
+```
+
+**File**: `rust/lancedb/src/table/rte_stats.rs` (modified, +1/-0)
+```diff
+@@ -87,6 +87,7 @@ pub struct RTEStats {
+ 
+ /// Server-side JSON envelope for `get_rte_stats`. `rte_stats` is null when
+ /// the table has no RTE write path.
++#[cfg(feature = "remote")]
+ #[derive(Debug, Deserialize)]
+ pub(crate) struct GetRTEStatsResponse {
+     #[serde(default)]
+```
+
+**File**: `rust/lancedb/src/utils/mod.rs` (modified, +1/-0)
+```diff
+@@ -525,6 +525,7 @@ pub(crate) fn public_fts_field_path_by_id(
+     })
+ }
+ 
++#[cfg(any(feature = "remote", test))]
+ pub(crate) fn resolve_arrow_fts_field_path(
+     schema: &Schema,
+     column: &str,
+```
+
+---
+
+### Incident Patch 3: `4e4ae3eb` (2026-12-01)
+**Commit Message**: fix(python): preserve NumPy timedelta units in table updates (#5317)
+
+Fixes #5316.
+
+Writing `np.timedelta64(3_000_000, "ns")` to a millisecond duration
+column succeeds but stores 3,000,000 ms. NumPy duration scalars also
+match the integer serializer, which drops the unit before the update
+reaches Arrow.
+
+Give `np.timedelta64` its own serializer. It reads the dtype's unit and
+multiplier, then reuses the Arrow duration serializer. Weeks through
+minutes are expressed in seconds. Calendar and sub-nanosecond units
+raise a conversion error, and `NaT` writes a null.
+
+The regression tests read back Arrow's integer counts to check
+cross-unit writes, exact nanoseconds, a negative value with a scaled
+dtype, and nulls. They also check that rejected inputs leave the stored
+value intact.
+
+### Validation
+
+- Reproduced the incorrect stored value on the published 0.42.1 Python
+SDK.
+- Ran the checkout's converter with the 0.42.1 SDK and native extension.
+Before the fix, seven of the eight new regression cases failed. After
+the fix, all 74 update-value tests and 24 related SQL conversion and
+update tests passed. Also verified four asynchronous updates against an
+Embedded table.
+- Ruff lint and format
+
+**File**: `python/python/lancedb/util.py` (modified, +18/-0)
+```diff
+@@ -491,6 +491,7 @@ def _(value: pa.Scalar):
+     "us": "Microsecond",
+     "ns": "Nanosecond",
+ }
++_SECONDS_PER_NUMPY_UNIT = {"W": 604_800, "D": 86_400, "h": 3600, "m": 60}
  
  
-+def test_cohere_embeds_in_batches_of_at_most_96_texts():
-+    # Cohere's embed endpoint rejects requests with more than 96 texts.
-+    from lancedb.embeddings.cohere import CohereEmbeddingFunction
-+
-+    calls = []
-+
-+    def fake_embed(texts, model, **kwargs):
-+        assert len(texts) <= 96
-+        calls.append(list(texts))
-+        return MagicMock(embeddings=[[float(t)] for t in texts])
-+
-+    func = get_registry().get("cohere").create()
-+    texts = [str(i) for i in range(200)]
-+    # A client without batching of its own, as in cohere 5.0 to 5.1.2
-+    client = MagicMock(spec=["embed"])
-+    client.embed.side_effect = fake_embed
-+    with (
-+        patch.object(CohereEmbeddingFunction, "client", client),
-+        patch.object(CohereEmbeddingFunction, "_init_client"),
-+    ):
-+        result = func.generate_embeddings(texts)
-+
-+    assert [len(c) for c in calls] == [96, 96, 8]
-+    assert [r[0] for r in result] == [float(i) for i in range(200)]
-+
-+
-+def test_cohere_batches_with_the_installed_sdk():
-+    cohere = pytest.importorskip("cohere")
-+    httpx = pytest.importorskip("httpx")
-+    from lancedb.embeddings.cohere import CohereEmbeddingFunction
-+
-+    if "httpx_client" not in inspect.signature(cohere.Client).parameters:
-+        pytest.skip("needs a cohere client that accepts a local transport")
-+
-+    sizes = []
-+    # Releases that batch on their own send the three requests concurrently
-+    concurrent = "batching" in inspect.signature(cohere.Client.embed).parameters
-+    barrier = threading.Barrier(3 if concurrent else 1)
-+
-+    def handle(request):
-+        texts = json.loads(request.content)["texts"]
-+        sizes.append(len(texts))
-+        barrier.wait(timeout=10)
-+        return httpx.Response(
-+            200,
-+            json={
-+                "id": "mock",
-+                "response_type": "embeddings_floats",
-+                # the SDK's response merging in 5.1.3/5.1.4 requires meta
-+                "meta": {
-+                    "api_version": {"version": "1"},
-+                    "billed_units": {"input_tokens": len(texts)},
-+                },
-+                "texts": texts,
-+                "embeddings": [[float(t)] for t in texts],
-+            },
-+        )
-+
-+    func = get_registry().get("cohere").create()
-+    with httpx.Client(transport=httpx.MockTransport(handle)) as transport:
-+        client = cohere.Client(api_key="offline-test-key", httpx_client=transport)
-+        with (
-+            patch.object(CohereEmbeddingFunction, "client", client),
-+            patch.object(CohereEmbeddingFunction, "_init_client"),
-+        ):
-+            result = func.generate_embeddings([str(i) for i in range(200)])
-+
-+    assert sorted(sizes) == [8, 96, 96]
-+    assert result == [[float(i)] for i in range(200)]
-+
-+
- def test_cohere_embed_v4_is_supported():
-     cohere = get_registry().get("cohere").create(name="embed-v4.0")
+ @value_to_sql.register(pa.DurationScalar)
+@@ -543,6 +544,23 @@ def _(value: np.datetime64):
+     return value_to_sql(str(np.datetime_as_string(value, unit="ns", timezone="UTC")))
  
+ 
++@value_to_sql.register(np.timedelta64)
++def _(value: np.timedelta64):
++    if np.isnat(value):
++        return value_to_sql(None)
++    unit, step = np.datetime_data(value.dtype)
++    # A dtype such as timedelta64[2ms] counts pairs of milliseconds.
++    count = int(value.view(np.int64)) * step
++    if unit in _SECONDS_PER_NUMPY_UNIT:
++        count *= _SECONDS_PER_NUMPY_UNIT[unit]
++        unit = "s"
++    elif unit not in _ARROW_TIME_UNITS:
++        raise ValueError(f"Cannot represent NumPy timedelta64 unit {unit!r} in Arrow")
++    if not -(2**63) <= count < 2**63:
++        raise ValueError("timedelta64 value is out of range for a SQL duration")
++    return value_to_sql(pa.scalar(count, type=pa.duration(unit)))
++
++
+ def deprecated(func):
+     """This is a decorator which can be used to mark functions
+     as deprecated. It will result in a warning being emitted
+```
+
+**File**: `python/python/tests/test_util.py` (modified, +30/-0)
+```diff
+@@ -24,6 +24,7 @@
+     has_nan_values,
+     sanitize_create_table,
+ )
++import numpy as np
+ import pyarrow as pa
+ import polars as pl
+ import pytest
+@@ -271,6 +272,35 @@ def test_value_to_sql_time_and_timedelta(tmp_path):
+         assert table.search().where(where).to_arrow()["id"].to_pylist() == [1]
+ 
+ 
++@pytest.mark.parametrize(
++    "value,count,unit",
++    [
++        (np.timedelta64(3_000_000, "ns"), 3_000_000, "Nanosecond"),
++        (np.timedelta64(3, "ms"), 3, "Millisecond"),
++        (np.timedelta64(-2, "s"), -2, "Second"),
++        (np.timedelta64(1, "D"), 86400, "Second"),
++        (np.timedelta64(-2, "W"), -1209600, "Second"),
++        (np.timedelta64(2, "h"), 7200, "Second"),
++        (np.timedelta64(2, "m"), 120, "Second"),
++        (np.timedelta64(3, "2ms"), 6, "Millisecond"),
++    ],
++)
++def test_value_to_sql_numpy_timedelta(value, count, unit):
++    assert value_to_sql(value) == f"arrow_cast({count}, 'Duration({unit})')"
++
++
++def test_value_to_sql_numpy_timedelta_special_values():
++    assert value_to_sql(np.timedelta64("NaT")) == "NULL"
++    with pytest.raises(ValueError, match="NumPy timedelta64 unit"):
++        value_to_sql(np.timedelta64(5))
++
++
++@pytest.mark.parametrize("count", [2**62, -(2**62)])
++def test_value_to_sql_numpy_timedelta_overflow(count):
++    with pytest.raises(ValueError, match="out of range"):
++        value_to_sql(np.timedelta64(count, "D"))
++
++
+ def test_value_to_sql_keeps_nanoseconds(tmp_path):
+     # Arrow scalars and pandas.Timedelta values can hold nanoseconds, which a
+     # Python timedelta or time would round to microseconds.
+```
+
+**File**: `python/python/tests/test_util_update_values.py` (modified, +26/-0)
+```diff
+@@ -40,6 +40,32 @@ async def test_update_array_values_async(tmp_path, value, expected):
+     assert (await table.to_arrow())["array"].to_pylist() == [expected]
+ 
+ 
++@pytest.mark.parametrize(
++    "value,unit,expected",
++    [
++        (np.timedelta64(3_000_000, "ns"), "ms", 3),
++        (np.timedelta64(1001, "ns"), "ns", 1001),
++        (np.timedelta64(-3, "2ms"), "us", -6000),
++        (np.timedelta64(2, "D"), "s", 172800),
++        (np.timedelta64("NaT", "ms"), "ms", None),
++    ],
++)
++def test_update_numpy_timedelta(mem_db, value, unit, expected):
++    data = pa.table({"elapsed": pa.array([0], type=pa.duration(unit))})
++    table = mem_db.create_table("measurements", data)
++    table.update(values={"elapsed": value})
++    assert table.to_arrow()["elapsed"].cast(pa.int64()).to_pylist() == [expected]
++
++
++@pytest.mark.parametrize("unit", ["Y", "M", "ps"])
++def test_update_rejects_unsupported_numpy_timedelta_unit(mem_db, unit):
++    data = pa.table({"elapsed": pa.array([0], type=pa.duration("ns"))})
++    table = mem_db.create_table("measurements", data)
++    with pytest.raises(ValueError, match="NumPy timedelta64 unit"):
++        table.update(values={"elapsed": np.timedelta64(1, unit)})
++    assert table.to_arrow()["elapsed"].cast(pa.int64()).to_pylist() == [0]
++
++
+ TIME_VALUES = [
+     np.datetime64("2025", "Y"),
+     np.datetime64("2025-01", "M"),
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5313** (2026-11-30): ci(cli): start PyPI publishing after stable CLI releases (@ChilePiquin)
-- **PR #5310** (closed): feat(sdk): monitor Enterprise maintenance jobs over SQL (@ChilePiquin)
-- **PR #5308** (2026-11-30): fix: backport Blob V2 direct reads to 0.42 (@Xuanwo)
-- **PR #5307** (2026-11-30): docs: document streaming Blob outputs for Functions (@Xuanwo)
-- **PR #5306** (2026-11-30): docs(sql): clarify JSON scalar index eligibility (@BubbleCal)
-- **PR #5302** (closed): fix(python): accept nullable merge_insert input on tables with a primary key (@LeonxLJX)
+- **PR #5329** (2026-12-01): fix(namespace): create declared-only table on exist_ok create_table (@Olexandr88)
+- **PR #5328** (2026-12-01): feat(query): allow unordered vector and full-text search results (@BubbleCal)
+- **PR #5327** (2026-12-01): chore: update lance dependency to v16.0.0-beta.6 (@lancedb-robot)
+- **PR #5326** (2026-12-01): test(python): re-enable tests skipped on Windows that now pass (@AsadullahMaliyawala)
+- **PR #5325** (2026-12-01): fix(node): accept shared and cross-realm ArrayBuffers in table updates (@DogerW666)
+- **PR #5323** (2026-12-01): fix(python): preserve Arrow values when merging hybrid reranker scores (@DogerW666)
 
 ---
 
@@ -1938,34 +1766,28 @@ Disclosure: this change was prepared with AI assistance (Claude Code).
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. fix!: guard remote index routes against dot segments
+## X. node): link standalone Rust tests without Node
 
 **RULE**:
-When implementing operations in `docs/src/js/classes/Table.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lancedb/lancedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d9db83de`: fix!: guard remote index routes against dot segments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e7d5c0d`: node): link standalone Rust tests without Node. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/src/js/classes/Table.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-The index name defaults to `${column}_idx`. Set [IndexOptions.name](../interfaces/IndexOptions.md#name)
-to use a custom name.
-See [IndexOptions.name](../interfaces/IndexOptions.md#name) for legacy-name cleanup guidance.
-On older Enterprise servers, this method omits indices named `.`, `..` or
-the empty string because their statistics cannot be requested safely.
-
+napi = { version = "3.15.0", default-features = false }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-We currently don't support custom named indexes.
-The index name will always be `${column}_idx`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d9db83de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e7d5c0d` are properly handled with clean fallback behavior.

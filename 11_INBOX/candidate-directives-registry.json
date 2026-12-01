@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T14:24:55.190Z",
+  "last_updated": "2026-12-01T14:36:05.170Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89782,6 +89782,70 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-77CEDB-network-driver-use-pci-address-to-discov.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-UW6E",
+      "directive_title": "the serverless target's JSON example in the config reference",
+      "source_repo": "metalbear-co-mirrord-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UW6E-the-serverless-target-s-json-example-in-the-config-reference.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-UME4",
+      "directive_title": "keep the medium and large title below the actions",
+      "source_repo": "callstack/react-native-paper",
+      "source_commit": "a667ac6d",
+      "staged_file": "11_INBOX/candidate-directives/CD-UME4-keep-the-medium-and-large-title-below-the-actions.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-UP2S",
+      "directive_title": "Empirical Invariant Guard in index.go",
+      "source_repo": "projectdiscovery/nuclei",
+      "source_commit": "d48aa153",
+      "staged_file": "11_INBOX/candidate-directives/CD-UP2S-empirical-invariant-guard-in-index-go.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-USB1",
+      "directive_title": "link standalone Rust tests without Node",
+      "source_repo": "lancedb/lancedb",
+      "source_commit": "ec230318",
+      "staged_file": "11_INBOX/candidate-directives/CD-USB1-link-standalone-rust-tests-without-node.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-REV-E5F483",
+      "directive_title": "the serverless target's JSON example in the config reference",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "metalbear-co-mirrord",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E5F483-the-serverless-target-s-json-example-in-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-UY7I",
+      "directive_title": "appbar): keep the medium and large title below the actions",
+      "source_repo": "callstack-react-native-paper-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-UY7I-appbar-keep-the-medium-and-large-title-below-the-actions.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "F"
     }
   ]
 }

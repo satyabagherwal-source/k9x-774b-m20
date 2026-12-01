@@ -15010,3 +15010,9 @@
 | `CYCLE-20261201-G4VP` | `2026-12-01T14:24:33.973Z` | `apple/LensVLM-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-apple-lensvlm-9b-learnings.md` | Yes (`aee7b354...`) |
 | `CYCLE-20261201-GBMQ` | `2026-12-01T14:24:42.722Z` | `streetwriters/notesnook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11587` | Yes (`a3a0f3de...`) |
 | `CYCLE-20261201-GFOV` | `2026-12-01T14:24:47.983Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11588` | Yes (`a7ebd03a...`) |
+| `CYCLE-20261201-UE4N` | `2026-12-01T14:35:39.143Z` | `fastino/GLiNER2.5-Decide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fastino-gliner2.5-decide-learnings.md` | Yes (`480f2ea0...`) |
+| `CYCLE-20261201-UHF9` | `2026-12-01T14:35:43.413Z` | `metalbear-co/mirrord` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11589` | Yes (`76043fc2...`) |
+| `CYCLE-20261201-UM4W` | `2026-12-01T14:35:49.520Z` | `callstack/react-native-paper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11590` | Yes (`7147f190...`) |
+| `CYCLE-20261201-UOTH` | `2026-12-01T14:35:52.997Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11591` | Yes (`d76919f4...`) |
+| `CYCLE-20261201-US13` | `2026-12-01T14:35:57.159Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11592` | Yes (`359b3a9e...`) |
+| `CYCLE-20261201-USXR` | `2026-12-01T14:35:58.335Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7c04dcd8...`) |

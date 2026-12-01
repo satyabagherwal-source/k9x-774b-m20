@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T14:24:47.997Z",
+  "last_updated": "2026-12-01T14:35:58.355Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -515,14 +515,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-fastino-gliner2-5-decide",
-      "content_hash": "6bbcd70c36af347d5f905985703b2f654e9a99f808c4f1acf7013520cce69ab2",
-      "verified_at": "2026-11-30T04:36:09.472Z",
+      "content_hash": "480f2ea026890ab412d5c75216ea5fd695e55c740ef6fac59d40ba76240b9e33",
+      "verified_at": "2026-12-01T14:35:39.160Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:36:09.472Z"
+      "last_updated": "2026-12-01T14:35:39.160Z"
     },
     "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF": {
       "repository": "ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF",
@@ -3486,14 +3486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nucleoidai-nucleoid",
-      "content_hash": "3f3b12a010b2c7cfb5aa925a5fea7c68876ddd5ec375af3a2696b5846c116c47",
-      "verified_at": "2026-12-01T13:13:53.256Z",
+      "content_hash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
+      "verified_at": "2026-12-01T14:35:58.354Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T13:13:53.256Z"
+      "last_updated": "2026-12-01T14:35:58.354Z"
     },
     "tusen-ai/naive-ui": {
       "repository": "tusen-ai/naive-ui",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "dc35ed726edfe391c74f62e3a0bd14df56d415fb95e43aec19fb145da192721d",
-      "verified_at": "2026-12-01T06:44:44.791Z",
+      "content_hash": "76043fc22c4ba8877ff1404f7230435f2abfa107b96225413618d371ae1e3ee3",
+      "verified_at": "2026-12-01T14:35:43.430Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T06:44:44.791Z"
+      "last_updated": "2026-12-01T14:35:43.430Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",
@@ -4671,14 +4671,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-callstack-react-native-paper",
-      "content_hash": "7f0ffe0204e0a5a95902906cf451888a59de7078c970814975612fd2b41ad0f8",
-      "verified_at": "2026-11-30T04:36:19.400Z",
+      "content_hash": "7147f190f43a14799175e09594b3079d79b2e6f966393d00a1cd0527e07d6744",
+      "verified_at": "2026-12-01T14:35:49.537Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:36:19.400Z"
+      "last_updated": "2026-12-01T14:35:49.537Z"
     },
     "tensorchord/pgvecto.rs": {
       "repository": "tensorchord/pgvecto.rs",
@@ -5301,14 +5301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-projectdiscovery-nuclei",
-      "content_hash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
-      "verified_at": "2026-11-30T09:53:39.219Z",
+      "content_hash": "d76919f461af3538e53a73b8f87ffd243e567a666f0153212f6618bad53d133b",
+      "verified_at": "2026-12-01T14:35:53.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:53:39.219Z"
+      "last_updated": "2026-12-01T14:35:53.014Z"
     },
     "okteto/okteto": {
       "repository": "okteto/okteto",
@@ -11196,14 +11196,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-lancedb-lancedb",
-      "content_hash": "1fd3f4717c6db4b9dc1be3698b5e35f0322f6234cea63d07ecf62946f00991e0",
-      "verified_at": "2026-12-01T01:14:02.430Z",
+      "content_hash": "359b3a9e8e8aec123dffe02447ea70bfdd28635750b17bc439bdbdd936d743b1",
+      "verified_at": "2026-12-01T14:35:57.176Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T01:14:02.430Z"
+      "last_updated": "2026-12-01T14:35:57.176Z"
     },
     "agent-of-empires/agent-of-empires": {
       "repository": "agent-of-empires/agent-of-empires",
