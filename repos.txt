@@ -5554,3 +5554,7 @@ https://huggingface.co/harness-hub/Inkling-2-Mini-pi-adapted
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T10:43:21.373Z] ---
 # [AI-AGENTS] netease-youdao/LobsterAI (3762 score) - Open-source, local-first desktop AI agent powered by DeepSeek Harness (DSH) — na
 https://github.com/netease-youdao/LobsterAI
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T13:03:09.900Z] ---
+# [HUGGINGFACE-AI-MODELS] RightNowAI/duplex-v0 (1018 score) - Verified Hugging Face Model: RightNowAI/duplex-v0 (95 likes, 68 downloads)
+https://huggingface.co/RightNowAI/duplex-v0

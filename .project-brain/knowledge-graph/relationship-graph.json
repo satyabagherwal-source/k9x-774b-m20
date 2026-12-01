@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T12:44:02.251Z",
+  "updated_at": "2026-12-01T13:04:13.777Z",
   "statistics": {
-    "total_nodes": 660,
-    "total_edges": 254,
+    "total_nodes": 661,
+    "total_edges": 255,
     "domain_distribution": {
-      "D": 384,
+      "D": 385,
       "M": 1,
       "H": 138,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 247,
+      "CONSTRAINED_BY_ARCHITECTURE": 248,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -14720,6 +14720,29 @@
       ],
       "created_at": "2026-12-01T12:44:02.250Z",
       "updated_at": "2026-12-01T12:44:02.250Z"
+    },
+    "DOM-D-4858871D": {
+      "id": "DOM-D-4858871D",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): RightNowAI/duplex-v0",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingf",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-rightnowai-duplex-v0/hf-rightnowai-duplex-v0-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T13:03:39.740Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-rightnowai-duplex-v0)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-01T13:04:13.776Z",
+      "updated_at": "2026-12-01T13:04:13.776Z"
     }
   },
   "edges": [
@@ -17262,6 +17285,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-H-8DE659EC [H] with Domain F",
       "created_at": "2026-12-01T12:44:02.251Z"
+    },
+    {
+      "id": "EDGE-77F34B34414F",
+      "sourceId": "DOM-D-4858871D",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-4858871D [D] with Domain M",
+      "created_at": "2026-12-01T13:04:13.777Z"
     }
   ]
 }

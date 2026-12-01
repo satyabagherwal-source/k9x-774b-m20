@@ -4,22 +4,22 @@
 {
   "source_repository": "tursodatabase/turso",
   "source_url": "https://github.com/tursodatabase/turso",
-  "source_version": "4398f639",
+  "source_version": "afafa879",
   "license": "MIT",
-  "timestamp": "2026-11-30T23:44:54.244Z",
+  "timestamp": "2026-12-01T13:03:36.247Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tursodatabase-turso",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `4398f639`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T23:44:54.244Z`  
+> **Provenance**: Harvested from [tursodatabase/turso](https://github.com/tursodatabase/turso) (Revision: `afafa879`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T13:03:36.247Z`  
 > **Learning ID**: `learn-github-tursodatabase-turso`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tursodatabase/turso` (Commit: `4398f639`)
+- **Target Repository**: `tursodatabase/turso` (Commit: `afafa879`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tursodatabase-turso-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tursodatabase/turso](https://github.com/tursodatabase/turso))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:44:53.066Z  
+> **Harvest Timestamp**: 2026-12-01T13:03:34.466Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A SQL database in Rust: SQLite-compatible, now also speaking Postgres (experimental). The LLVM of databases.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 25409 stars
+- **Stars / Engagement**: 25410 stars
 
 ---
 
@@ -1443,11 +1443,11 @@ export class Statement {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #12756** (2026-11-30): **core/error: give numeric errors their own error kinds**
-  *Symptoms*: ## What was wrong  The `numeric` type raised every error as `LimboError::Constraint`. A caller could not tell a number that is out of range from a failed constraint, from bad text, or from a zero divisor. The PostgreSQL frontend reported SQLSTATE 23000 for all of them. PostgreSQL gives 22003 for a number that does not fit and 22P02 for bad text.  ## What this PR does  - Adds `LimboError::NumberOutOfRange` for a number that does not fit its type. Invalid numeric text is now `InvalidTextRepresentation`, and a zero divisor is `DivisionByZero`. The messages do not change. - The PostgreSQL frontend maps `NumberOutOfRange` to 22003. - Adds `LimboError::is_constraint_failure`. It is true for `Constraint`, `ConstraintViolation` and these three kinds. The conflict handling of the VDBE, the trigger subprogram handling, `sqlite_result_code`, the C API and the SDK kit ask it where they matched on `Constraint`. A value that numeric refuses still gives `SQLITE_CONSTRAINT` (19), and `OR IGNORE`, `OR FAIL` and `OR ROLLBACK` treat it as they treat a value that inet refuses. - The gap test `numeric-p-s-overflow` loses its `@compat-gap` and its `@tursopg` answer, because a numeric with too many digits now fails with 22003.  ## Testing  - `numeric_conflict.sqltest` pins the messages and the `OR IGNORE`/`FAIL`/`ROLLBACK` behavior for bad text, overflow and division by zero, including inside a trigger. - A Rust test in `tests/integration/custom_types.rs` runs the same sequences on an inet column a
+- **Issue #12843** (2026-12-01): **[Security] Hexkey is not immediately erased from memory after opening a session**
+  *Symptoms*: Hello Turso team,    I am writing to report a potential security concern regarding the lifecycle of the hexkey in memory.    Currently, after a session is opened, the hexkey is not immediately wiped or zeroized from memory. This leaves sensitive encryption key material lingering in the application's memory space longer than necessary, which increases the attack surface for memory-scraping attacks or unintended exposure if a memory dump occurs.  Steps to Reproduce: Initialize a Turso session using a hexkey for encryption. Open the session successfully. Inspect the memory space (e.g., using a memory debugger or dump analysis tool). Observe that the hexkey string/buffer remains intact in memory and is not immediately zeroized after the session is established.  Expected Behavior: From a security and engineering best-practice perspective, sensitive cryptographic material (like the hexkey) should be wiped from memory immediately after it has been used to initialize the session or derive the necessary internal encryption keys. I would expect the application to utilize a secure zeroization mechanism (such as Rust's zeroize crate) to ensure the key material is completely erased from the stack/heap as soon as the session is opened.  Actual Behavior: The hexkey remains in memory after the session is successfully opened.  Environment: Turso Version/Commit: [v0.8.4] OS: [e.g., Windows 11 / macOS / Linux] Architecture: [x86_64]  Additional Context:  Given that Turso is designed as a highly
 
-- **Issue #12746** (2026-11-30): **docs/sql-reference: update mvcc and recursive cte status**
-  *Symptoms*: ## Background  The pages in `docs/sql-reference/` are the source for the SQL reference on docs.turso.tech. `scripts/sync-sql-reference.py` in `tursodatabase/turso-docs` copies them to that repo. Thus, changes to the SQL reference must be made here first.  ## Problem  Some pages show old feature statuses:  - `pragmas.mdx` calls the MVCC journal mode experimental. MVCC and `BEGIN CONCURRENT` are production ready since Turso 0.8.0. - `create-sequence.mdx` (2 places) and `create-table.mdx` (1 place) use the old name `journal_mode=experimental_mvcc`. The old name still works as an alias, but the current name is `journal_mode=mvcc`. - `select.mdx` says that recursive CTEs are not supported. `WITH RECURSIVE` queries are supported, and the feature is in beta.  These changes were first made in tursodatabase/turso-docs#431. They were removed from that PR so that the two repos stay in sync.  ## Solution  Update the text on these four pages. There are 2 commits: one for MVCC, one for recursive CTEs. The text about window functions is already correct here, so this PR does not change it.  ## Results  This PR changes only documentation. No code changed, and I did not run tests. I did not render the pages. After merge, the turso-docs sync brings the changes to docs.turso.tech.  🤖 Generated with [Claude Code](https://claude.com/claude-code). This PR was prepared by an agent. 
+- **Issue #12839** (2026-12-01): **differential-fuzzer: treat LIMIT in a derived table as unordered**
+  *Symptoms*: ## Background  On main, the differential fuzzer reports false mismatches for a subquery in FROM that has `LIMIT` without `ORDER BY`. The fuzzer runs generated SQL in SQLite and Turso and compares the results. It already skips the comparison for an unordered `LIMIT`, which it finds with `unordered_limit_reason` and `non_unique_order_by_reason`.  ## Problem  Example from #12762:  ```sql -- tursodb --experimental-attach :memory: ATTACH ':memory:' AS aux; CREATE TEMP TABLE t(id INTEGER PRIMARY KEY, c TEXT UNIQUE, d TEXT NOT NULL); CREATE TABLE aux.a(id INTEGER PRIMARY KEY); INSERT INTO t VALUES (-74057, 'q', 'x'), (102025, 'H', 'y'); INSERT INTO a VALUES (-289085); SELECT c FROM (SELECT t.c AS c FROM aux.a JOIN temp.t ON a.id <= t.id LIMIT 1 OFFSET 1) AS derived; -- SQLite 3.54.1: H   Turso on main: q ```  Without `ORDER BY`, the row order is not specified, so both results are valid.  The generator stored a subquery in FROM as SQL text (`FromClause.table`). The two checks walk the AST, so they did not see that subquery's `LIMIT`.  ## Solution  - `FromClause` holds a `FromSource`: a table name, or the subquery's `SelectStmt`. The UPDATE ... FROM subquery uses it too. - Both checks also walk the subquery in FROM.  ## Results  | Check | Result | |---|---| | New test `derived_table_unordered_limit_is_reported` | fails on main, passes in this PR | | `test_non_unique_order_by_detected`, extended: the same SELECT as a subquery in FROM | fails without the recursion in `non_unique_order_b
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1464,553 +1464,407 @@ export class Statement {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4398f639` (2026-11-30)
-**Commit Message**: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+### Incident Patch 1: `d674b467` (2026-12-01)
+**Commit Message**: Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi Saurio
 
-## Background
+## Description
 
-SQLite keeps the name of a table, index, view or trigger as the `CREATE`
-statement wrote it, and shows that name in `sqlite_schema`, in the
-PRAGMAs and in error messages. It ignores the case of ASCII letters only
-when it compares names.
-
-Turso put every name in lowercase and used the lowercase name
-everywhere. #12688 and #12733 made the name of a table and of an index
-an `Ident`, so that each place that uses a name says how.
-
-## Problem
-
-Output had the lowercase name where SQLite has the name as written:
+On main, if the app runs `PRAGMA wal_checkpoint` on a synced WAL
+database, the next pull fails. Example, on an app connection from the
+sync SDK (`connect_rw`):
 
 ```sql
-CREATE TABLE "MixedCase_Table" (id INTEGER PRIMARY KEY);
-SELECT name FROM sqlite_master;
--- SQLite: MixedCase_Table
--- Turso:  mixedcase_table
+CREATE TABLE t(x TEXT);           -- table synced from the remote
+INSERT INTO t VALUES ('pre');     -- local row, not pushed yet
+PRAGMA wal_checkpoint(PASSIVE);   -- returns busy|log frames|checkpointed frames
+                                  -- main: 0|N|N   this PR: 0|N|0   (N = frames in the WAL)
+-- then the remote commits a row and the app pulls
+-- main: pull fails with "frame_watermark Some(0) is smaller than WAL backfill amount 8"
+-- this PR: pull succeeds; t has the remote rows and 'pre'
 ```
 
-Code that looks an object up by the exact name it created then found
-nothing. ORMs do this: SQLAlchemy, Django and Peewee read the table
-list, do not find their table, and try to create it again.
+The error text is from running
+`app_checkpoint_keeps_unpushed_frames_in_wal` on main.
 
-## Solution
+In this PR, every checkpoint of a synced WAL-mode database stops at the
+last WAL frame the sync engine knows is synced
+(`revert_since_wal_watermark`):
+- `PASSIVE` copies frames up to there and reports fewer checkpointed
+frames than log frames.
+- `FULL`, `RESTART`, `TRUNCATE` copy up to there, then return
+`1|NULL|NULL`. On main they 
 
-Each commit changes one group of places from the lowercase name to the
-name as written.
-
-| Commit | What has the written name now | Issues |
-| --- | --- | --- |
-| find mixed-case sqlite_schema rows that SQLite wrote | Nothing ye
-
-**File**: `.claude/skills/cdc/SKILL.md` (modified, +1/-0)
+**File**: `core/database.rs` (modified, +6/-0)
 ```diff
-@@ -12,6 +12,7 @@ CDC is per connection: `PRAGMA capture_data_changes_conn(...)` makes each write
- - v2 columns: change_id, change_time, change_txn_id, change_type, table_name, id, before, after, updates. v2 is the current version.
- - change_type is 1 (insert), 0 (update), -1 (delete), 2 (COMMIT record, v2 only).
- - The version of each CDC table is a row in the `turso_cdc_version` table (columns table_name, version).
-+- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
- - When the pragma is enabled and the CDC table already exists without a version row, the version is set to v1. A new CDC table gets the requested version (v2 by default).
- - Writes to the CDC table and to `turso_cdc_version` are not captured.
- 
-```
-
-**File**: `cli/app.rs` (modified, +17/-2)
-```diff
-@@ -1561,8 +1561,9 @@ impl Limbo {
-             }
-             _ => {}
-         }
-+        let table_condition = schema_pattern_condition(table_name);
-         let sql = format!(
--            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND (tbl_name = '{table_name}' OR name = '{table_name}') AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-+            "SELECT sql, type, name FROM {db_prefix}.sqlite_schema WHERE type IN ('table', 'index', 'view', 'trigger') AND {table_condition} AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '__turso_internal_%' ORDER BY CASE type WHEN 'table' THEN 1 WHEN 'view' THEN 2 WHEN 'index' THEN 3 WHEN 'trigger' THEN 4 END, rowid"
-         );
- 
-         let mut found = false;
-@@ -1672,9 +1673,11 @@ impl Limbo {
- 
-         for name in self.database_names()? {
-             let prefix = (name != "main").then_some(&name);
-+            // Like sqlite3, match the table with LIKE, which ignores case.
-             let sql = match maybe_table {
-                 Some(ref tbl_name) => format!(
--                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name = '{tbl_name}' ORDER BY 1"
-+                    "SELECT name FROM {name}.sqlite_schema WHERE type='index' AND tbl_name LIKE '{}' ORDER BY 1",
-+                    tbl_name.replace('\'', "''")
-                 ),
-                 None => format!("SELECT name FROM {name}.sqlite_schema WHERE type='index' ORDER BY 1"),
-             };
-@@ -2537,6 +2540,18 @@ impl EqpTreeEntry {
+@@ -4165,6 +4165,12 @@ impl Database {
+         self.opts.enable_without_rowid
      }
+ 
++    /// Sets the last WAL frame that checkpoints of this database may copy into the database
++    /// file. `None` removes the cap. See [`CheckpointFrameCap`].
++    pub fn set_checkpoint_frame_cap(&self, cap: Option<crate::CheckpointFrameCap>) {
++        *self.shared_wal.read().runtime.checkpoint_frame_cap.lock() = cap;
++    }
++
+     /// check if database is currently in MVCC mode
+     pub fn mvcc_enabled(&self) -> bool {
+         self.mv_store.load().is_some()
+```
+
+**File**: `core/lib.rs` (modified, +4/-1)
+```diff
+@@ -200,7 +200,10 @@ pub use storage::{
+     encryption::{CipherMode, EncryptionContext, EncryptionKey},
+     page_transform::{PageCodec, PageCodecContext, PageCodecHeaderInfo, PageCodecId, PageLocation},
+     pager::{Page, PageRef, Pager},
+-    wal::{CheckpointMode, CheckpointResult, Wal, WalAutoActions, WalFile, WalFileShared},
++    wal::{
++        CheckpointFrameCap, CheckpointMode, CheckpointResult, Wal, WalAutoActions, WalFile,
++        WalFileShared,
++    },
+ };
+ pub use translate::collate::CollationSeq;
+ pub use translate::expr::{walk_expr_mut, WalkControl};
+```
+
+**File**: `core/storage/sqlite3_ondisk.rs` (modified, +1/-0)
+```diff
+@@ -1575,6 +1575,7 @@ impl BuildSharedWal {
+                 overflow_fallback_coverage: Arc::new(SpinLock::new(
+                     OverflowFallbackCoverage::default(),
+                 )),
++                checkpoint_frame_cap: SpinLock::new(None),
+                 #[cfg(test)]
+                 frames_compared: AtomicU64::new(0),
+             },
+```
+
+**File**: `core/storage/wal.rs` (modified, +34/-0)
+```diff
+@@ -2966,6 +2966,18 @@ pub struct WalSharedMetadata {
+     pub initialized: AtomicBool,
  }
  
-+/// The condition with which sqlite3 matches the PATTERN of `.schema` to the
-+/// rows of `sqlite_schema`: `lower(tbl_name)` with LIKE, or with GLOB when
-+/// the pattern has a GLOB wildcard. LIKE ignores case.
-+fn schema_pattern_condition(pattern: &str) -> String {
-+    let quoted = pattern.replace('\'', "''");
-+    if pattern.contains(['*', '?', '[']) {
-+        format!("lower(tbl_name) GLOB '{quoted}'")
-+    } else {
-+        format!("lower(tbl_name) LIKE '{quoted}' ESCAPE '\\'")
-+    }
++/// The last WAL frame that a checkpoint may copy into the database file, for one WAL generation.
++/// The sync engine sets it to its revert watermark: the frames after it hold local changes that
++/// a pull must still be able to read the older page versions of.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct CheckpointFrameCap {
++    /// Salts of the WAL header that `max_frame` counts frames of. `None` means the current WAL.
++    /// Every frame of a WAL with other salts was written after the cap was set, so for that WAL
++    /// the cap is 0.
++    pub wal_salt: Option<(u32, u32)>,
++    pub max_frame: u64,
 +}
 +
- #[cfg(test)]
- mod tests {
-     use super::*;
-```
-
-**File**: `cli/commands/args.rs` (modified, +2/-2)
-```diff
-@@ -5,7 +5,7 @@ use crate::{input::OutputMode, opcodes_dictionary::OPCODE_DESCRIPTIONS};
- 
- #[derive(Debug, Clone, Args)]
- pub struct IndexesArgs {
--    /// Name of table
-+    /// LIKE pattern for the names of the tables
-     pub tbl_name: Option<String>,
+ /// Process-local coordination and caches layered around the shared WAL metadata.
+ pub struct WalSharedRuntime {
+     // Frame cache maps a Page to all the frames it has stored in WAL in ascending order.
+@@ -3010,6 +3022,8 @@ pub struct WalSharedRuntime {
+     /// Tracks how far the process-local `frame_cache` is known to be complete
+     /// for overflow fallback in the current WAL generation.
+     pub overflow_fallback_coverage: Arc<SpinLock<OverflowFallbackCoverage>>,
++    /// Every checkpoint of this WAL stops at this frame. See [`CheckpointFrameCap`].
++    pub checkpoint_frame_cap: SpinLock<Option<CheckpointFrameCap>>,
+     #[cfg(test)]
+     pub(crate) frames_compared: AtomicU64,
  }
- 
-@@ -30,7 +30,7 @@ pub struct OpenArgs {
- #[derive(Debug, Clone, Args)]
- pub struct SchemaArgs {
-     // TODO depends on PRAGMA table_list for completions
--    /// Table name to visualize schema
-+    /// LIKE pattern, or GLOB pattern, for the names of the tables
-     pub table_name: Option<String>,
- }
- 
-```
-
-**File**: `cli/commands/import.rs` (modified, +3/-2)
-```diff
-@@ -34,9 +34,10 @@ impl<'a> ImportFile<'a> {
+@@ -4948,6 +4962,17 @@ impl WalFile {
+         self.coordination.open_mode_name()
      }
  
-     pub fn import_csv(&mut self, args: ImportArgs) {
--        // Check if the target table exists
-+        // Check if the target table exists. The user names the table, and
-+        // table names do not depend on case.
-         let table_check_query = format!(
--            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}';",
-+            "SELECT name FROM sqlite_master WHERE type='table' AND name='{}' COLLATE NOCASE;",
-             args.table
++    /// The last frame of the current WAL that a checkpoint may copy, or `None` when there is
++    /// no cap. The caller holds the checkpoint lock, so the WAL header cannot change meanwhile.
++    fn checkpoint_frame_cap(&self) -> Option<u64> {
++        let cap = self.with_shared(|shared| *shared.runtime.checkpoint_frame_cap.lock())?;
++        let header = self.coordination.wal_header();
++        match cap.wal_salt {
++            Some(salt) if salt != (header.salt_1, header.salt_2) => Some(0),
++            _ => Some(cap.max_frame),
++        }
++    }
++
+     fn with_shared<F, R>(&self, func: F) -> R
+     where
+         F: FnOnce(&WalFileShared) -> R,
+@@ -5054,6 +5079,12 @@ impl WalFile {
+                     {
+                         max_frame = max_frame.min(upper_bound);
+                     }
++                    // With a cap, FULL, RESTART and TRUNCATE copy the frames up to the cap and
++                    // then return Busy below, as they do when a reader holds an older snapshot.
++                    // The cap never moves the backfill position back.
++                    if let Some(cap) = self.checkpoint_frame_cap() {
++                        max_frame = max_frame.min(cap).max(nbackfills);
++                    }
+ 
+                     {
+                         let mut oc = self.ongoing_checkpoint.write();
+@@ -5985,6 +6016,7 @@ impl WalFileShared {
+                 overflow_fallback_coverage: Arc::new(SpinLock::new(
+                     OverflowFallbackCoverage::default(),
+                 )),
++                checkpoint_frame_cap: SpinLock::new(None),
+                 #[cfg(test)]
+                 frames_compared: AtomicU64::new(0),
+             },
+@@ -6067,6 +6099,7 @@ impl WalFileShared {
+                 overflow_fallback_coverage: Arc::new(SpinLock::new(
+                     OverflowFallbackCoverage::default(),
+                 )),
++                checkpoint_frame_cap: SpinLock::new(None),
+                 #[cfg(test)]
+                 frames_compared: AtomicU64::new(0),
+             },
+@@ -6110,6 +6143,7 @@ impl WalFileShared {
+                 overflow_fallback_coverage: Arc::new(SpinLock::new(
+                     OverflowFallbackCoverage::default(),
+                 )),
++                checkpoint_frame_cap: SpinLock::new(None),
+                 #[cfg(test)]
+                 frames_compared: AtomicU64::new(0),
+             },
+```
+
+**File**: `docs/sql-reference/pragmas.mdx` (modified, +2/-0)
+```diff
+@@ -687,6 +687,8 @@ Inside a transaction, the checkpoint fails with `database table is locked` once
+ 
+ In MVCC mode, `FULL`, `RESTART` and `TRUNCATE` all run as a `TRUNCATE` checkpoint. If another checkpoint is in progress, the checkpoint fails with a busy error (`SQLITE_BUSY`) in every mode, `PASSIVE` included, and does not change the logical log.
+ 
++On a database opened by the sync SDK in WAL mode, `PRAGMA wal_checkpoint` copies only the frames the sync engine knows are synced with the remote. Frames after them (local changes not pushed yet, and the sync engine's own bookkeeping) stay in the WAL, because the next pull reads the pages as they were before those frames. So `PASSIVE` can report fewer checkpointed frames than log frames, and `FULL`, `RESTART` and `TRUNCATE` return busy = 1, as when a reader blocks them. Call `checkpoint()` on the sync database to empty the WAL. In MVCC mode the checkpoint is not limited.
++
+ ### wal_autocheckpoint
+ 
+ Returns or sets how many pages the WAL can hold before a commit on this connection runs a checkpoint. The default is 1000 pages. Zero or a negative value turns automatic checkpoints off.
+```
+
+**File**: `sync/engine/src/database_sync_engine.rs` (modified, +36/-7)
+```diff
+@@ -1511,6 +1511,7 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
+             client_unique_id: meta.client_unique_id.clone(),
+             local_crypto,
+         };
++        db.set_checkpoint_frame_cap(&meta);
+ 
+         let synced_revision = meta.synced_revision.as_ref();
+         if let Some(DatabasePullRevision::Legacy {
+@@ -1963,14 +1964,18 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
+             "ensure_local_mvcc_journal_mode(path={}): converting local database to MVCC journal mode for MVCC-protocol remote",
+             self.main_db_path
          );
- 
-```
-
-**File**: `cli/input.rs` (modified, +1/-1)
-```diff
-@@ -382,7 +382,7 @@ pub const AFTER_HELP_MSG: &str = r#"Usage Examples:
-    .listvfs
- 
- 15. To show names of indexes:
--   .indexes ?TABLE?
-+   .indexes ?PATTERN?
- 
- 16. To turn on column headers in list mode:
-    .headers on
-```
-
-**File**: `core/connection.rs` (modified, +17/-1)
-```diff
-@@ -4244,7 +4244,23 @@ impl Connection {
-                     }
-                     match sub {
-                         SyncRowStep::Start => {
--                            let sequence_name = autoincrement_sequence_name(&rows[*idx].0);
-+                            // The row has the table name as CREATE TABLE
-+                            // wrote it, or the normalized name when an older
-+                            // Turso version wrote the row. The sequence has
-+                            // the normalized name. A row with another
-+                            // spelling names no table, as in SQLite.
-+                            let row_name = &rows[*idx].0;
-+                            let normalized_name = crate::util::normalize_ident(row_name);
-+                            let names_table = *row_name == normalized_name
-+                                || self.with_schema(MAIN_DB_ID, |s| {
-+                                    s.written_table_row_name(&normalized_name).as_ref()
-+                                        == Some(row_name)
-+                                });
-+                            if !names_table {
-+                                *idx += 1;
-+                                continue;
-+                            }
-+                            let sequence_name = autoincrement_sequence_name(&normalized_name);
-                             let backing_table_name = sequence_backing_table_name(&sequence_name);
-                             let has_backing = self.with_schema(MAIN_DB_ID, |s| {
-                                 s.get_btree_table(NamespaceId::ROOT, &backing_table_name)
-```
-
-**File**: `core/dialect/catalog.rs` (modified, +4/-0)
-```diff
-@@ -249,6 +249,9 @@ pub struct CreateIndex<'a> {
-     pub written_name: &'a ast::Name,
-     pub table: &'a str,
-     pub written_table: &'a ast::Name,
-+    /// The name of the table as its CREATE statement wrote it. The row of
-+    /// the index stores it in tbl_name, as in SQLite.
-+    pub declared_table: &'a str,
-     pub statement: &'a ast::Stmt,
-     pub root_reg: usize,
- }
-@@ -422,6 +425,7 @@ pub struct DropColumn<'a> {
- 
- /// A new trigger on `table`. A trigger of the temp database can be on a
- /// table of another database, so the table comes with its own database.
-+/// `name` and `table` are the names as the statement wrote them.
- #[derive(Debug, Clone, Copy)]
- pub struct CreateTrigger<'a> {
-     pub namespace: NamespaceId,
-```
-
-**File**: `core/schema.rs` (modified, +79/-34)
-```diff
-@@ -1778,7 +1778,9 @@ impl Schema {
-                     }
-                     relations.push((
-                         *namespace,
--                        index.name.as_str().to_string(),
-+                        // The name that code looks the index up by, as for
-+                        // the other relations.
-+                        index.name.to_ascii_lowercase(),
-                         RelationKind::Index,
-                     ));
-                 }
-@@ -1932,6 +1934,15 @@ impl Schema {
-         self.namespace(namespace).broken_views.contains(name)
++        // The conversion checkpoints the whole WAL, past the revert watermark. That is fine here:
++        // the first pull from an MVCC remote replaces the base and replays local changes from the
++        // CDC log, so it never reads pages at the watermark.
++        self.main_tape.database().set_checkpoint_frame_cap(None);
+         let mut stmt = main_conn.prepare("PRAGMA journal_mode = 'mvcc'")?;
+-        run_stmt_ignore_rows(coro, &mut stmt)
+-            .await
+-            .map_err(|error| {
+-                Error::DatabaseSyncEngineError(format!(
+-                    "failed to convert local database to MVCC journal mode: {error}"
+-                ))
+-            })?;
++        let converted = run_stmt_ignore_rows(coro, &mut stmt).await;
++        if let Err(error) = converted {
++            self.set_checkpoint_frame_cap(&self.meta());
++            return Err(Error::DatabaseSyncEngineError(format!(
++                "failed to convert local database to MVCC journal mode: {error}"
++            )));
++        }
+         assert!(
+             main_conn.mvcc_enabled(),
+             "journal_mode=mvcc pragma succeeded but MvStore is not open"
+@@ -3625,9 +3630,33 @@ impl<IO: SyncEngineIo> DatabaseSyncEngine<IO> {
+         )
+         .await?;
+         // todo: what happen if we will actually update the metadata on disk but fail and so in memory state will not be updated
++        self.set_checkpoint_frame_cap(&meta);
+         *self.meta.lock().unwrap() = meta;
+         Ok(())
      }
- 
-+    /// The name of a B-tree table as the CREATE TABLE statement wrote it,
-+    /// with the prefix of its namespace. `row_name` is the normalized form
-+    /// of that name. None when the schema has no such table.
-+    pub fn written_table_row_name(&self, row_name: &str) -> Option<String> {
-+        let (namespace, name) = self.demangle_name(row_name);
-+        let table = self.get_btree_table(namespace, name)?;
-+        Some(mangle_name(namespace, table.name.as_str()))
-+    }
 +
-     pub fn remove_broken_view(&mut self, namespace: NamespaceId, name: &str) -> bool {
-         self.namespace_mut(namespace).broken_views.remove(name)
-     }
-@@ -2701,7 +2712,7 @@ impl Schema {
-         !objects
-             .indexes
-             .iter()
--            .any(|idx| idx.1.iter().any(|i| i.name.as_str() == name))
-+            .any(|idx| idx.1.iter().any(|i| i.name.eq_ignore_ascii_case(name)))
-     }
- 
-     pub fn add_materialized_view(
-@@ -3394,7 +3405,7 @@ impl Schema {
-             .indexes
-             .get(&name)?
-             .iter()
--            .find(|index| index.name.as_str() == index_name)
-+            .find(|index| index.name.eq_ignore_ascii_case(index_name))
-     }
- 
-     pub fn remove_indices_for_table(&mut self, namespace: NamespaceId, table_name: &str) {
-@@ -4651,9 +4662,13 @@ impl Schema {
-                         Stmt::CreateMaterializedView { .. } => {
-                             // The view is built in a later pass, when the
-                             // root pages of its hidden state tables are known.
--                            // Its key is the row's name, namespace and all.
--                            view_info
--                                .insert(name.to_string(), (namespace, sql.to_string(), root_page));
-+                            // Its key is the row's name, namespace and all,
-+                            // normalized as the keys of its state tables are:
-+                            // the row keeps the case that CREATE gave the name.
-+                            view_info.insert(
-+                                normalize_ident(name),
-+                                (namespace, sql.to_string(), root_page),
-+                            );
-                         }
-                         Stmt::CreateView {
-                             view_name: _,
-@@ -4662,8 +4677,10 @@ impl Schema {
-                             ..
-                         } => {
-                             if !self.namespace_names_loaded {
-+                                // Normalized like the key of a materialized
-+                                // view, so the dependencies of views match.
-                                 view_info.insert(
--                                    name.to_string(),
-+                                    normalize_ident(name),
-                                     (namespace, sql.to_string(), root_page),
-                                 );
-                             } else {
-@@ -4685,7 +4702,9 @@ impl Schema {
- 
-                 let sql = maybe_sql.expect("sql should be present for trigger");
-                 let (namespace, trigger_name) = self.demangle_name(name);
--                let trigger_name = trigger_name.to_string();
-+                // The schema row keeps the case that CREATE TRIGGER gave the
-+                // name. The schema looks up triggers by normalized name.
-+                let trigger_name = normalize_ident(trigger_name);
-                 if !namespace.is_root() {
-                     self.add_namespace_of_object(namespace);
-                 }
-@@ -4811,7 +4830,7 @@ impl Schema {
-         for fk in &child.foreign_keys {
-             if let Some(updated_cols) = updated_cols {
-                 let is_self_ref = fk.parent_namespace == namespace
--                    && child.name.eq_ignore_ascii_case(&fk.parent_table);
-+                    && child.name.eq_ignore_ascii_case(fk.parent_table.as_str());
-                 if !is_self_ref && !fk.child_key_assigned(&child, updated_cols) {
-                     continue;
-                 }
-@@ -4821,7 +4840,7 @@ impl Schema {
-                 .ok_or_else(|| {
-                     fk_mismatch_err(
-                         &child.name.to_ascii_lowercase(),
--                        &normalize_ident(&fk.parent_table),
-+                        &normalize_ident(fk.parent_table.as_str()),
-                     )
-                 })?;
-             out.push_within_ca
-```
-
----
-
-### Incident Patch 2: `8a8b3e87` (2026-11-30)
-**Commit Message**: Merge branch 'fix-datatype-mismatch-rollback' into bindings-datatype-mismatch-error
-
-**File**: `core/translate/expr/translator.rs` (modified, +0/-6)
-```diff
-@@ -3419,12 +3419,6 @@ fn translate_raise_expr(
-             if !in_trigger && *resolve_type != ResolveType::Abort {
-                 crate::bail_parse_error!("RAISE() may only be used within a trigger-program");
-             }
--            // RAISE(ABORT) undoes the statement, so the statement needs a
--            // savepoint. RAISE(FAIL) keeps the earlier changes and
--            // RAISE(ROLLBACK) undoes the whole transaction, so they do not.
--            if *resolve_type == ResolveType::Abort {
--                program.mark_may_abort();
--            }
-             let err_code = if in_trigger {
-                 SQLITE_CONSTRAINT_TRIGGER
-             } else {
-```
-
-**File**: `core/translate/stmt_journal.rs` (modified, +3/-2)
-```diff
-@@ -18,8 +18,9 @@
- //!   constraint violation, FK violation, RAISE(ABORT) in a trigger). If a
- //!   multi-write statement can never abort, partial rollback is moot. The
- //!   analysis here covers the statement's own constraints; the program
--//!   builder adds function calls, RAISE(ABORT) and trigger bodies that may
--//!   abort as it emits them (`ProgramBuilder::may_abort`).
-+//!   builder adds function calls, halts that raise an ABORT error (such as
-+//!   RAISE(ABORT) or a window frame offset check) and trigger bodies that
-+//!   may abort as it emits them (`ProgramBuilder::may_abort`).
- //!
- //! Both flags default to `true` (conservative). Each DML translate path calls
- //! into this module to set them to `false` when safe.
-```
-
-**File**: `core/translate/trigger_exec.rs` (modified, +0/-3)
-```diff
-@@ -531,9 +531,6 @@ fn execute_trigger_commands(
-         return Ok(false);
-     }
-     let Some(depth) = program.nested_subprogram_depth() else {
--        // The parent now halts with an error at this point, after it may
--        // have written rows.
--        program.mark_may_abort();
-         return Ok(true);
-     };
-     connection.start_trigger_compilation(trigger.clone());
-```
-
-**File**: `core/vdbe/builder.rs` (modified, +41/-3)
-```diff
-@@ -1179,9 +1179,9 @@ impl ProgramBuilder {
-         self.flags.may_abort() || self.emitted_function_call || self.emitted_abort
-     }
- 
--    /// Record that code emitted into this program may raise an ABORT: a
--    /// RAISE(ABORT), a call to a trigger subprogram whose body may abort, or
--    /// the error halt that replaces a trigger call nested too deeply.
-+    /// Record that code emitted into this program may raise an ABORT: a call
-+    /// to a trigger subprogram whose body may abort. `emit_insn` records the
-+    /// halts that raise an error by itself (see [`Self::halt_may_abort`]).
-     /// Mirrors the sqlite3MayAbort() calls that SQLite makes while it codes
-     /// these, which set the flag on the top-level statement.
-     pub const fn mark_may_abort(&mut self) {
-@@ -1595,6 +1595,17 @@ impl ProgramBuilder {
-         if matches!(insn, Insn::Function { .. } | Insn::TypeConversion { .. }) {
-             self.emitted_function_call = true;
-         }
-+        if let Insn::Halt {
-+            err_code, on_error, ..
-+        }
-+        | Insn::HaltIfNull {
-+            err_code, on_error, ..
-+        } = &insn
-+        {
-+            if self.halt_may_abort(*err_code, *on_error) {
-+                self.emitted_abort = true;
-+            }
-+        }
-         if let Insn::Column {
-             cursor_id,
-             column,
-@@ -1608,6 +1619,33 @@ impl ProgramBuilder {
-         self.insns.push((insn, self.insns.len()));
-     }
- 
-+    /// Whether a Halt or HaltIfNull with these operands raises an error that
-+    /// undoes the statement (ABORT), so the statement needs a savepoint.
-+    /// SQLite calls sqlite3MayAbort() for each halt it codes with OE_Abort:
-+    /// constraint halts (sqlite3HaltConstraint), window frame and nth_value
-+    /// argument checks (window.c windowCheckValue), and RAISE(ABORT). Turso
-+    /// halts that carry no resolve type use the program's: a constraint
-+    /// error takes the statement's OR clause, and any other error (or a
-+    /// foreign key violation) ignores it and undoes the statement.
-+    /// SQLITE_FULL (AUTOINCREMENT out of rowids) is left out: SQLite raises
-+    /// it from OP_NewRowid without sqlite3MayAbort(), and without a statement
-+    /// journal it rolls back the transaction.
-+    fn halt_may_abort(&self, err_code: usize, on_error: Option<ResolveType>) -> bool {
-+        use crate::error::{SQLITE_CONSTRAINT, SQLITE_CONSTRAINT_FOREIGNKEY, SQLITE_FULL};
-+        if err_code == 0 || err_code == SQLITE_FULL {
-+            return false;
-+        }
-+        match on_error {
-+            Some(resolve_type) => resolve_type == ResolveType::Abort,
-+            None if err_code & 0xff == SQLITE_CONSTRAINT
-+                && err_code != SQLITE_CONSTRAINT_FOREIGNKEY =>
-+            {
-+                self.resolve_type == ResolveType::Abort
-+            }
-+            None => true,
-+        }
++    /// Caps every checkpoint of the main DB at the revert watermark. A pull rolls back local
++    /// changes by reading pages as they were at the watermark, so the frames after it must stay
++    /// out of the DB file. The engine's own checkpoints stop at the watermark too, and its final
++    /// TRUNCATE runs after `update_meta` moves the watermark to the end of the WAL.
++    ///
++    /// An MVCC database gets no cap: a pull of logical changes does not read pages at the
++    /// watermark, and the MVCC checkpoint must copy the whole WAL.
++    fn set_checkpoint_frame_cap(&self, meta: &DatabaseMetadata) {
++        let database = self.main_tape.database();
++        let cap = if database.mvcc_enabled() {
++            None
++        } else {
++            Some(turso_core::CheckpointFrameCap {
++                wal_salt: meta
++                    .revert_since_wal_salt
++                    .as_ref()
++                    .map(|salt| (salt[0], salt[1])),
++                max_frame: meta.revert_since_wal_watermark,
++            })
++        };
++        database.set_checkpoint_frame_cap(cap);
 +    }
-+
-     /// Emit a deferred table seek when the index can identify a table row.
-     pub fn emit_deferred_seek(&mut self, index_cursor_id: CursorID, table_cursor_id: CursorID) {
-         let cursor_type = self.get_cursor_type(index_cursor_id);
-```
-
-**File**: `tests/integration/conflict_resolution.rs` (modified, +108/-1)
-```diff
-@@ -601,7 +601,7 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-     let ddl = "CREATE TABLE t(id INTEGER PRIMARY KEY, v TEXT)";
-     let mut failures: Vec<String> = Vec::new();
- 
--    let trigger_sets: [&[&str]; 3] = [
-+    let trigger_sets: [&[&str]; 6] = [
-         &[],
-         &[
-             "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN SELECT 1; END",
-@@ -613,6 +613,26 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-             "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-              SELECT RAISE(ABORT, 'never') WHERE new.v = 'never'; END",
-         ],
-+        // RAISE(FAIL), RAISE(ROLLBACK) and RAISE(IGNORE) do not undo the
-+        // statement, so they do not make it may-abort.
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(FAIL, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(ROLLBACK, 'never') WHERE new.v = 'never'; END",
-+        ],
-+        &[
-+            "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+            "CREATE TRIGGER t_ai AFTER INSERT ON t BEGIN \
-+             SELECT RAISE(IGNORE) WHERE new.v = 'never'; END",
-+        ],
-     ];
- 
-     for triggers in trigger_sets {
-@@ -682,6 +702,93 @@ fn test_datatype_mismatch_ignores_conflict_clause(tmp_db: TempDatabase) -> anyho
-     Ok(())
  }
  
-+/// A trigger body that halts with an error at runtime makes the firing
-+/// statement may-abort, so the statement opens a savepoint and the error
-+/// undoes the rows it wrote before, whatever its conflict clause. SQLite
-+/// emits these halts with OE_Abort and calls sqlite3MayAbort() for them
-+/// (window.c windowCheckValue). Each statement below writes rows 1 and 2 and
-+/// then fails in the trigger that fires for row 3.
-+#[turso_macros::test]
-+fn test_trigger_body_runtime_error_undoes_statement(tmp_db: TempDatabase) -> anyhow::Result<()> {
-+    drop(tmp_db);
+ // Bootstrap resizes the file before receiving its first page. A retry may
+```
+
+**File**: `sync/engine/src/database_tape.rs` (modified, +3/-0)
+```diff
+@@ -172,6 +172,9 @@ impl DatabaseTape {
+     pub(crate) fn mvcc_enabled(&self) -> bool {
+         self.inner.mvcc_enabled()
+     }
++    pub(crate) fn database(&self) -> &Arc<turso_core::Database> {
++        &self.inner
++    }
+     pub(crate) fn connect_untracked(&self) -> Result<Arc<turso_core::Connection>> {
+         let connection = self.inner.connect(self.connect_options())?;
+         if self.disable_auto_checkpoint {
+```
+
+**File**: `sync/engine/tests/mvcc_logical_pull/app_checkpoint.rs` (added, +137/-0)
+```diff
+@@ -0,0 +1,137 @@
++//! The app runs `PRAGMA wal_checkpoint` on its own connection to a synced WAL database.
 +
-+    let triggers = [
-+        // frame starting offset must be a non-negative integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ROWS new.n PRECEDING) FROM s; END",
-+        // second argument to nth_value must be a positive integer
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT nth_value(x, new.n + 1) OVER () FROM s; END",
-+        // frame starting offset must be a non-negative number
-+        "CREATE TRIGGER t_au AFTER UPDATE ON t BEGIN \
-+         SELECT sum(x) OVER (ORDER BY x RANGE new.n PRECEDING) FROM s; END",
-+    ];
-+    let mut failures: Vec<String> = Vec::new();
++use std::sync::Arc;
 +
-+    for trigger in triggers {
-+        for clause in ["ABORT", "FAIL", "ROLLBACK", "IGNORE", "REPLACE"] {
-+            let failing_sql =
-+                format!("UPDATE OR {clause} t SET n = CASE WHEN id = 3 THEN -1 ELSE 1 END");
-+            let label = format!("{failing_sql} with {trigger}");
-+            let label = label.as_str();
++use turso_core::{Connection, Value};
++use turso_sync_engine::Result;
 +
-+            let limbo_db = TempDatabase::builder()
-+                .with_db_name("trigger_runtime_error.db")
-+                .build();
-+            let limbo_conn = limbo_db.connect_limbo();
-+            let sqlite_conn = rusqlite::Connection::open_in_memory().unwrap();
++use crate::harness::{database_opts, InProcessServer, Remote, Replica};
 +
-+            for sql in [
-+                "CREATE TABLE t(id INTEGER PRIMARY KEY, n INT)",
-+                "CREATE TABLE s(x INT)",
-+                "INSERT INTO s VALUES (1), (2)",
-+                "INSERT INTO t VALUES (1, 0), (2, 0), (3, 0)",
-+                trigger,
-+                "BEGIN",
-+                "INSERT INTO s VALUES (3)",
-+            ] {
-+                limbo_conn.execute(sql).unwrap();
-+                sqlite_conn.execute_batch(sql).unwrap();
-+            }
++/// A checkpoint by the app stops at the last WAL frame the sync engine knows is synced, so the
++/// unpushed local row stays in the WAL and the next pull can roll it back and reapply it.
++/// PASSIVE reports a partial checkpoint. FULL, RESTART and TRUNCATE report busy, as they do when a
++/// reader blocks them.
++#[test]
++fn app_checkpoint_keeps_unpushed_frames_in_wal() -> Result<()> {
++    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
++    let dir = Arc::new(tempfile::tempdir()?);
++    let replica = Replica::open(
++        &dir,
++        InProcessServer::pages_only(remote.clone()),
++        database_opts(),
++    )?;
++    let conn = replica.connect()?;
++    conn.execute("INSERT INTO t VALUES ('pre')")?;
++    let [busy, log, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
++    assert_eq!(busy, Some(0));
++    assert!(log > Some(0), "log {log:?}");
++    assert_eq!(checkpointed, Some(0));
++    for mode in ["FULL", "RESTART", "TRUNCATE"] {
++        assert_eq!(
++            app_checkpoint(&conn, mode)?,
++            [Some(1), None, None],
++            "{mode}"
++        );
++    }
 +
-+            let limbo_result = limbo_try_exec(&limbo_conn, &failing_sql);
-+            let sqlite_result = sqlite_try_exec(&sqlite_conn, &failing_sql);
-+            if limbo_result.is_ok() != sqlite_result.is_ok() {
-+                failures.push(format!(
-+                    "[{label}] result: sqlite={sqlite_result:?}, limbo={limbo_result:?}"
-+                ));
-+            }
++    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
++    replica.pull()?;
 +
-+            let limbo_autocommit = limbo_conn.get_auto_commit();
-+            let sqlite_autocommit = sqlite_conn.is_autocommit();
-+            if limbo_autocommit != sqlite_autocommit {
-+                failures.push(format!(
-+                    "[{label}] autocommit: sqlite={sqlite_autocommit}, limbo={limbo_autocommit}"
-+                ));
-+            }
++    assert_eq!(rows(&replica)?, ["first", "pre", "second"]);
++    assert_eq!(replica.pending_local_changes()?, 1);
++    Ok(())
++}
 +
-+            for verify_sql in [
-+                "SELECT id, n FROM t ORDER BY id",
-+                "SELECT x FROM s ORDER BY x
++/// The remote pages that a pull wrote are synced, so the app's PASSIVE checkpoint copies them. The
++/// frames written after them (the sync engine's own bookkeeping, then a local row) stay in the WAL.
++#[test]
++fn app_checkpoint_copies_pulled_frames() -> Result<()> {
++    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
++    let dir = Arc::new(tempfile::tempdir()?);
++    let replica = Replica::open(
++        &dir,
++        InProcessServer::pages_only(remote.clone()),
++        database_opts(),
++    )?;
++    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
++    replica.pull()?;
++
++    let conn = replica.connect()?;
++    let [busy, log, pulled] = app_checkpoint(&conn, "PASSIVE")?;
++    assert_eq!(busy, Some(0));
++    assert!(pulled > Some(0), "checkpointed {pulled:?}");
++    assert!(pulled < log, "checkpointed {pulled:?}, log {log:?}");
++
++    conn.execute("INSERT INTO t VALUES ('pre')")?;
++    let [busy, log_after_insert, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
++    assert_eq!(busy, Some(0));
++    assert!(log_after_insert > log);
++    assert_eq!(checkpointed, pulled);
++
++    remote.execute_transaction(&["INSERT INTO t VALUES ('third')"])?;
++    replica.pull()?;
++    assert_eq!(rows(&replica)?, ["first", "pre", "second", "third"]);
++    assert_eq!(replica.pending_local_changes()?, 1);
++    Ok(())
++}
++
++/// The sync checkpoint empties the WAL, so the next frames belong to a new WAL with new salts.
++/// None of those frames is synced yet, so the app's checkpoint copies none of them.
++#[test]
++fn app_checkpoint_after_wal_restart_copies_nothing() -> Result<()> {
++    let remote = Remote::new_wal(&["CREATE TABLE t(x TEXT)", "INSERT INTO t VALUES ('first')"])?;
++    let dir = Arc::new(tempfile::tempdir()?);
++    let replica = Replica::open(
++        &dir,
++        InProcessServer::pages_only(remote.clone()),
++        database_opts(),
++    )?;
++    let conn = replica.connect()?;
++    conn.execute("INSERT INTO t VALUES ('pre')")?;
++    replica.checkpoint()?;
++
++    conn.execute("INSERT INTO t VALUES ('pre2')")?;
++    let [busy, log, checkpointed] = app_checkpoint(&conn, "PASSIVE")?;
++    assert_eq!(busy, Some(0));
++    assert!(log > Some(0), "log {log:?}");
++    assert_eq!(checkpointed, Some(0));
++
++    remote.execute_transaction(&["INSERT INTO t VALUES ('second')"])?;
++    replica.pull()?;
++    assert_eq!(rows(&replica)?, ["first", "pre", "pre2", "second"]);
++    assert_eq!(replica.pending_local_changes()?, 2);
++    Ok(())
++}
++
++/// Runs `PRAGMA wal_checkpoint(mode)` and returns its row: busy, log frames, checkpointed frames.
++/// `None` is NULL.
++fn app_checkpoint(conn: &Arc<Connection>, mode: &str) -> Result<[Option<i64>; 3]> {
++    let rows = conn
++        .prepare(format!("PRAGMA wal_checkpoint({mode})"))?
++        .run_collect_rows()?;
++    let [row] = rows.as_slice() else {
++        panic!("{mode}: expected one row, got {rows:?}");
++    };
++    Ok(std::array::from_fn(|i| match &row[i] {
++        Value::Null => None,
++        value => Some(
++            value
++                .as_int()
++                .unwrap_or_else(|| panic!("{mode}: unexpected value {value:?}")),
++        ),
++    }))
++}
++
++fn rows(replica: &Replica) -> Result<Vec<String>> {
++    let rows = replica
++        .connect()?
++        .prepare("SELECT x F
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #12756** (2026-11-30): core/error: give numeric errors their own error kinds (@glommer)
-- **PR #12746** (2026-11-30): docs/sql-reference: update mvcc and recursive cte status (@vstevanovic)
-- **PR #12745** (2026-11-30): sql_gen: generate LIKE, untyped columns, count(*) and subqueries in FROM (@jussisaurio)
-- **PR #12744** (2026-11-30): differential-fuzzer: run integrity_check after each committed write (@jussisaurio)
-- **PR #12742** (2026-11-30): bindings: report datatype mismatch as its own error (@jussisaurio)
-- **PR #12737** (2026-11-30): core/vdbe: report datatype mismatch as its own error, not a constraint error (@jussisaurio)
+- **PR #12839** (2026-12-01): differential-fuzzer: treat LIMIT in a derived table as unordered (@jussisaurio)
+- **PR #12835** (2026-12-01): core/upsert: let columns shadow rowid names (@jmqd)
+- **PR #12825** (2026-12-01): core: resolve FK parent columns as real columns (@jmqd)
+- **PR #12824** (2026-12-01): core/json: merge the set, replace and insert path operations (@turso-github-handyman[bot])
+- **PR #12818** (closed): Ensure `VACUUM INTO` works with rich / custom types (@duongtuan6598)
+- **PR #12813** (2026-12-01): core/translate: defer the rowid replace check after other checks in upserts (@jussisaurio)
 
 ---
 
@@ -2030,21 +1884,26 @@ name as written.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg
+## X. Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi
 
 **RULE**:
-When implementing operations in `.claude/skills/cdc/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/database.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tursodatabase/turso. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4398f639`: Merge 'core: fix SQLite identifier case compatibility issues' from Pekka Enberg. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d674b467`: Merge 'sync/engine: cap app checkpoints at the sync revert watermark' from Jussi Saurio. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/cdc/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/database.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- `turso_cdc_version` has one row for each spelling of the table name that the pragma got (`mycdc`, `MYCDC`). A new spelling takes the version of a row that matches without case. `DROP TABLE` removes the rows of all spellings.
+    /// Sets the last WAL frame that checkpoints of this database may copy into the database
+    /// file. `None` removes the cap. See [`CheckpointFrameCap`].
+    pub fn set_checkpoint_frame_cap(&self, cap: Option<crate::CheckpointFrameCap>) {
+        *self.shared_wal.read().runtime.checkpoint_frame_cap.lock() = cap;
+    }
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2054,7 +1913,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4398f639` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d674b467` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

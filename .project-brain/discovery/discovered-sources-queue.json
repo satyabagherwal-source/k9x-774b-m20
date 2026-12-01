@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T12:34:05.060Z",
+  "updated_at": "2026-12-01T13:04:13.849Z",
   "stats": {
-    "total_discovered": 12328,
-    "approved_pending_harvest": 11698,
+    "total_discovered": 12329,
+    "approved_pending_harvest": 11699,
     "harvested_count": 0,
     "rejected_count": 630,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11732,
+      "COMMUNITY_AND_EXPERT": 11733,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -266836,6 +266836,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md",
         "fileName": "mattermost-mattermost-learnings.md"
+      }
+    },
+    "SRC-F0BE57A902FE": {
+      "id": "SRC-F0BE57A902FE",
+      "url": "https://huggingface.co/RightNowAI/duplex-v0",
+      "title": "https://huggingface.co/RightNowAI/duplex-v0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T13:04:13.849Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md",
+        "fileName": "hf-rightnowai-duplex-v0-learnings.md"
       }
     }
   }

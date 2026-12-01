@@ -1,80 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-PQFW",
-    "timestamp": "2026-11-29T23:20:34.076Z",
-    "repository": "moonshotai/Kimi-K3",
-    "learningId": "learn-huggingface-moonshotai-kimi-k3",
-    "contentHash": "1164e4daf940b2d78d18cb791ce58814fa100ab4dce9c105b60d1de10cf61b8f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-PXZR",
-    "timestamp": "2026-11-29T23:20:43.863Z",
-    "repository": "liftbridge-io/liftbridge",
-    "learningId": "learn-github-liftbridge-io-liftbridge",
-    "contentHash": "61104cfba8bf0684012b7bab8fbe234fb0e53b51c667aa56e8a427370fa46fc9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-2T26",
-    "timestamp": "2026-11-29T23:30:43.998Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "7ea800920f269c81d08dde1b7b2723adfcf4e08176e819bbbc83ec02c043a95f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-34SX",
-    "timestamp": "2026-11-29T23:30:59.217Z",
-    "repository": "kividbio/kividb",
-    "learningId": "learn-github-kividbio-kividb",
-    "contentHash": "4c6ee72b9624c6227ac44b0b8f1cd0b74b67852f9b0e48326e790c6bcd53b64b",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-EFRG",
-    "timestamp": "2026-11-29T23:39:46.636Z",
-    "repository": "meta-llama/Llama-3.1-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "3abe1746f0e0cfe5f77bde83260e417beeed0f903aa80f5570fc3502137f7afc",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-ES0F",
     "timestamp": "2026-11-29T23:40:02.511Z",
     "repository": "yugabyte/yugabyte-db",
@@ -7490,6 +7415,81 @@
     "repository": "clockworklabs/SpacetimeDB",
     "learningId": "learn-github-clockworklabs-spacetimedb",
     "contentHash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JLJ5",
+    "timestamp": "2026-12-01T13:03:16.673Z",
+    "repository": "RightNowAI/duplex-v0",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0",
+    "contentHash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JNGY",
+    "timestamp": "2026-12-01T13:03:19.186Z",
+    "repository": "Qwen/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-qwen-qwen-image-2-1",
+    "contentHash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JX2L",
+    "timestamp": "2026-12-01T13:03:31.629Z",
+    "repository": "pingcap/tidb",
+    "learningId": "learn-github-pingcap-tidb",
+    "contentHash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JZNZ",
+    "timestamp": "2026-12-01T13:03:34.991Z",
+    "repository": "freenet/freenet-core",
+    "learningId": "learn-github-freenet-freenet-core",
+    "contentHash": "55d6e965f994dad21ac9aa3c170427a8fe4718e8055abf098217f73c7f79d756",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-K0DM",
+    "timestamp": "2026-12-01T13:03:35.914Z",
+    "repository": "tursodatabase/turso",
+    "learningId": "learn-github-tursodatabase-turso",
+    "contentHash": "dce4182e1d6a99ae400604c970c600a6f3bcf01a912d5dd1066d4696f8271294",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

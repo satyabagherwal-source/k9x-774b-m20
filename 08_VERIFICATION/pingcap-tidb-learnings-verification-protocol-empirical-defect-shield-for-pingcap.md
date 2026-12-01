@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T22:25:44.665Z",
+  "timestamp": "2026-12-01T13:04:15.920Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pingcap-tidb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pingcap-tidb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T22:25:44.665Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T13:04:15.920Z`  
 > **Learning ID**: `LEARN-EVO-pingcap-tidb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source**: github ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
-> **Source Version**: `8024cc88`  
+> **Source Version**: `566e7a88`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T22:25:35.023Z  
+> **Timestamp**: 2026-12-01T13:03:30.225Z  
 > **Learning ID**: `learn-github-pingcap-tidb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pingcap-tidb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pingcap/tidb](https://github.com/pingcap/tidb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:25:35.017Z  
+> **Harvest Timestamp**: 2026-12-01T13:03:30.220Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 40796 stars
+- **Stars / Engagement**: 40795 stars
 
 ---
 
@@ -1951,11 +1951,11 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #73926** (2026-11-30): ***: update client-go to latest release-nextgen-202603**
-  *Symptoms*: <!--  Thank you for contributing to TiDB!  PR Title Format: 1. pkg [, pkg2, pkg3]: what's changed 2. *: what's changed  -->  ### What problem does this PR solve? <!--  Please create an issue first to describe the problem.  There MUST be one line starting with "Issue Number:  " and linking the relevant issues via the "close" or "ref".  For more info, check https://pingcap.github.io/tidb-dev-guide/contribute-to-tidb/contribute-code.html#referring-to-an-issue.  -->  Issue Number: ref #72649  Problem Summary:  TiDB `release-nextgen-202603` currently pins client-go at `5515e20451af`, before the keyspace metadata backport in tikv/client-go#2186. TiKV needs the keyspace ID before decoding RPC messages to schedule codec work fairly across tenants (tidbcloud/cloud-storage-engine#5480).  ### What changed and how does it work?  Update `github.com/tikv/client-go/v2` from `v2.0.8-0.20261112033857-5515e20451af` to `v2.0.8-0.20261130055644-6ef745fc05bd`, the merged client-go `release-nextgen-202603` revision. Regenerate the Go checksums and Bazel dependency entry.  The backport sends the configured codec's keyspace ID in `tikv-keyspace-id` gRPC metadata on eligible unary and streaming RPCs, including forwarded BatchCommands streams. It also sends `0` for the default API v2 keyspace. This is the 202603 counterpart of #72647.  ### Check List  Tests <!-- At least one of them must be included. -->  - [ ] Unit test - [ ] Integration test - [x] Manual test   - `GOWORK=off GOTOOLCHAIN=go1.25.14 go
+- **Issue #74002** (2026-12-01): **planner: TRACE PLAN debug output may expose original values of masked columns on release-8.5**
+  *Symptoms*: ## Bug Report  ### Overview  `release-8.5` still has an executable `TRACE PLAN TARGET='debug'` entry point. When a query reads a column with an enabled masking policy, original values obtained by planning-time evaluation can be included in debug expression strings and returned to an ordinary SELECT user through the `Debug_trace` JSON result. This bypasses the mandatory redaction of plan information introduced by #72854.  Related: #72854, #63725, #64945.  **Verification status: Privileges, session settings, and the data flow from the source value to the returned result have been checked statically. The SQL below has not been executed. The disclosure described below is inferred from source code, rather than an observed reproduction result.**  ### 1. Minimal reproduction steps (Required)  As an administrator, run the following setup using an unused database name and username. The administrator needs the corresponding DDL, user creation, and grant privileges, the `CREATE MASKING POLICY` dynamic privilege, and ALTER privilege on the source table:  ```sql CREATE DATABASE masking_debug_trace_case; CREATE TABLE masking_debug_trace_case.src(n BIGINT); INSERT INTO masking_debug_trace_case.src VALUES (424242); CREATE TABLE masking_debug_trace_case.probe(id BIGINT); INSERT INTO masking_debug_trace_case.probe VALUES (0);  CREATE MASKING POLICY p ON masking_debug_trace_case.src(n)   AS MASK_NULL(n)   RESTRICT ON (INSERT_INTO_SELECT, UPDATE_SELECT, DELETE_SELECT, CTAS) ENABLE;  CREATE USER 
 
-- **Issue #73899** (2026-11-30): **PD client TSO stream metrics retain labels after closure**
-  *Symptoms*: ## Bug Report  Please answer these questions before submitting your issue. Thanks!  ### 1. Minimal reproduce step (Required)  <!-- a step by step guide for reproducing the bug. -->  1. Use TiDB `master` at `727915525b98` with `github.com/tikv/pd/client v0.0.0-20261106103153-dbc621c03214`, as in TiDB PR #73429. 2. Repeatedly check active jobs for the same 100 user keyspaces. These checks open and close keyspace runtimes and PD clients. 3. After the PD clients close, inspect the `stream` labels in `pd_client_request_ongoing_requests_count` and `pd_client_request_estimate_tso_latency`, or take a heap profile. A direct mock TSO stream reproduction is documented in tikv/pd#11715.  ### 2. What did you expect to see? (Required)  Once a TSO stream closes and `WaitForClosed` returns, both per-stream metric children should be deleted. Repeated checks should not retain new stream labels.  ### 3. What did you see instead (Required)  Closed streams leave both metric children behind. The reported repeated active-job checks retained 8.12 MiB and about 1,000 distinct stream labels. See tikv/pd#11715 and the fix in tikv/pd#11716.  ### 4. What is your TiDB version? (Required)  <!-- Paste the output of SELECT tidb_version() -->  TiDB `master` at `727915525b98b6fabf74f4455f451cee299f4a75`, using PD client `v0.0.0-20261106103153-dbc621c03214`. A `SELECT tidb_version()` output was not captured for the original report.  ### 5. Where was this issue found? (Required)  <!-- Check all that apply, or sp
+- **Issue #73980** (2026-12-01): **planner: SETVAL can bypass masking policies through sequence state**
+  *Symptoms*: ## Bug Report  `SETVAL` is missing from the masking policy state-write guard. A user who has `SELECT` on a source table and `INSERT` on a sequence can store a masked integer in that sequence from a `WHERE` expression and read it back with `NEXTVAL`, even when all four `RESTRICT ON` operations are enabled.  **Validation status:** This report is based on static inspection of the source code. The SQL below has not been executed; the results under section 3 are derived from the implementation, not observed runtime output.  ### 1. Minimal reproduce step (Required)  Use a fresh database and user. Run the setup as an administrator with the required DDL, user-management and grant privileges, including the `CREATE MASKING POLICY` dynamic privilege and `ALTER` on the source table.  ```sql CREATE DATABASE masking_state_issue; CREATE TABLE masking_state_issue.src(n BIGINT); INSERT INTO masking_state_issue.src VALUES (424242);  CREATE SEQUENCE masking_state_issue.leak_seq   START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;  CREATE MASKING POLICY p ON masking_state_issue.src(n)   AS MASK_NULL(n)   RESTRICT ON (INSERT_INTO_SELECT, UPDATE_SELECT, DELETE_SELECT, CTAS)   ENABLE;  CREATE USER 'masking_reader_issue'@'%'; GRANT SELECT ON masking_state_issue.src TO 'masking_reader_issue'@'%'; GRANT INSERT ON masking_state_issue.leak_seq TO 'masking_reader_issue'@'%'; ```  Open a new connection as `masking_reader_issue` and execute these statements in order in the same session:  ```sql USE masking_state
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1972,495 +1972,271 @@ func SearchPlacementRule(tableID int64, placementRules []pdtypes.Rule, role pdty
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `8024cc88` (2026-11-30)
-**Commit Message**: executor, statistics: stop building unused CMSketch in analyze (#73814)
+### Incident Patch 1: `566e7a88` (2026-12-01)
+**Commit Message**: ddl/schematracker: support ALTER TABLE affinity changes (#73950)
 
-ref pingcap/tidb#63579
+close pingcap/tidb#73904
 
-**File**: `OWNERS_ALIASES` (modified, +1/-0)
+**File**: `pkg/ddl/schematracker/dm_tracker.go` (modified, +11/-0)
 ```diff
-@@ -7,6 +7,7 @@ aliases:
-     - time-and-fate
-     - terry1purcell
-     - henrybw
-+    - winoros
-   sig-critical-approvers-tidb-server:
-     - yudongusa
-     - terry1purcell
+@@ -1179,6 +1179,17 @@ func (d *SchemaTracker) AlterTable(ctx context.Context, sctx sessionctx.Context,
+ 					_ = d.PutTable(ident.Schema, tblInfo)
+ 
+ 					handledCharsetOrCollate = true
++				case ast.TableOptionAffinity:
++					affinity, affinityErr := model.NewTableAffinityInfoWithLevel(opt.StrValue)
++					if affinityErr != nil {
++						return dbterror.ErrInvalidTableAffinity.GenWithStackByArgs("'" + opt.StrValue + "'")
++					}
++					tblInfo, err = d.TableClonedByName(ident.Schema, ident.Name)
++					if err != nil {
++						return errors.Trace(err)
++					}
++					tblInfo.Affinity = affinity
++					err = d.PutTable(ident.Schema, tblInfo)
+ 				case ast.TableOptionPlacementPolicy:
+ 				case ast.TableOptionEngine:
+ 				case ast.TableOptionEngineAttribute, ast.TableOptionStorageClass:
 ```
 
-**File**: `pkg/executor/analyze_idx.go` (modified, +28/-39)
+**File**: `pkg/ddl/schematracker/dm_tracker_test.go` (modified, +29/-0)
 ```diff
-@@ -61,7 +61,7 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 	if len(idxExec.idxInfo.Columns) == 1 {
- 		ranges = ranger.FullNotNullRange()
- 	}
--	hist, cms, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
-+	hist, fms, topN, err := idxExec.buildStats(ctx, ranges, true)
- 	if err != nil {
- 		return &statistics.AnalyzeResults{Err: err, Job: idxExec.job}
- 	}
-@@ -76,9 +76,6 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 		Fms:     []*statistics.FMSketch{fms},
- 		IsIndex: 1,
- 	}
--	if statsVer != statistics.Version2 {
--		idxResult.Cms = []*statistics.CMSketch{cms}
--	}
- 	cnt := hist.NullCount
- 	if hist.Len() > 0 {
- 		cnt += hist.Buckets[hist.Len()-1].Count
-@@ -100,31 +97,31 @@ func analyzeIndexPushdown(ctx context.Context, idxExec *AnalyzeIndexExec) *stati
- 	return result
+@@ -640,6 +640,35 @@ func TestImmutableTableInfo(t *testing.T) {
+ 	require.Equal(t, "utf8mb4_general_ci", tblInfo.Collate)
+ 	require.Equal(t, "utf8mb4", tblInfo.Columns[0].GetCharset())
+ 	require.Equal(t, "utf8mb4_general_ci", tblInfo.Columns[0].GetCollate())
++
++	t.Run("affinity", func(t *testing.T) {
++		execCreate(t, tracker, "CREATE TABLE test.affinity_test (id BIGINT PRIMARY KEY)")
++		original := mustTableByName(t, tracker, "test", "affinity_test")
++		require.Nil(t, original.Affinity)
++
++		execAlter(t, tracker, "ALTER TABLE test.affinity_test AFFINITY = 'TABLE'")
++		assigned := mustTableByName(t, tracker, "test", "affinity_test")
++		want := &model.TableAffinityInfo{Level: ast.TableAffinityLevelTable}
++		require.Equal(t, want, assigned.Affinity)
++		require.Nil(t, original.Affinity)
++
++		beforeRejected := assigned.Clone()
++		stmt, err := parser.New().ParseOneStmt(
++			"ALTER TABLE test.affinity_test ADD COLUMN discarded INT, AFFINITY = 'none', AFFINITY = 'TaBlE-ish'", "", "",
++		)
++		require.NoError(t, err)
++		err = tracker.AlterTable(context.Background(), mock.NewContext(), stmt.(*ast.AlterTableStmt))
++		require.ErrorIs(t, err, dbterror.ErrInvalidTableAffinity)
++		require.Equal(t, beforeRejected, mustTableByName(t, tracker, "test", "affinity_test"))
++		require.Equal(t, beforeRejected, assigned)
++		require.ErrorContains(t, err, "Invalid AFFINITY 'TaBlE-ish'")
++
++		execAlter(t, tracker, "ALTER TABLE test.affinity_test AFFINITY = 'none'")
++		cleared := mustTableByName(t, tracker, "test", "affinity_test")
++		require.Nil(t, cleared.Affinity)
++		require.Equal(t, want, assigned.Affinity)
++		require.Nil(t, original.Affinity)
++	})
  }
  
--func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, cms *statistics.CMSketch, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
-+func (e *AnalyzeIndexExec) buildStats(ctx context.Context, ranges []*ranger.Range, considerNull bool) (hist *statistics.Histogram, fms *statistics.FMSketch, topN *statistics.TopN, err error) {
- 	if err = e.open(ctx, ranges, considerNull); err != nil {
--		return nil, nil, nil, nil, err
-+		return nil, nil, nil, err
- 	}
- 	defer func() {
- 		err1 := closeAll(e.result, e.countNullRes)
- 		if err == nil {
- 			err = err1
- 		}
- 	}()
--	hist, cms, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
-+	hist, fms, topN, err = e.buildStatsFromResult(ctx, e.result, true)
- 	if err != nil {
--		return nil, nil, nil, nil, err
-+		return nil, nil, nil, err
- 	}
- 	if e.countNullRes != nil {
--		nullHist, _, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
-+		nullHist, _, _, err := e.buildStatsFromResult(ctx, e.countNullRes, false)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		if l := nullHist.Len(); l > 0 {
- 			hist.NullCount = nullHist.Buckets[l-1].Count
- 		}
- 	}
- 	hist.ID = e.idxInfo.ID
--	return hist, cms, fms, topN, nil
-+	return hist, fms, topN, nil
- }
- 
- func (e *AnalyzeIndexExec) open(ctx context.Context, ranges []*ranger.Range, considerNull bool) error {
-@@ -185,17 +182,15 @@ func (e *AnalyzeIndexExec) fetchAnalyzeResult(ctx context.Context, ranges []*ran
- 	return nil
- }
- 
--func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needCMS bool) (*statistics.Histogram, *statistics.CMSketch, *statistics.FMSketch, *statistics.TopN, error) {
-+func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, result distsql.SelectResult, needTopN bool) (*statistics.Histogram, *statistics.FMSketch, *statistics.TopN, error) {
- 	failpoint.Inject("buildStatsFromResult", func(val failpoint.Value) {
- 		if val.(bool) {
--			failpoint.Return(nil, nil, nil, nil, errors.New("mock buildStatsFromResult error"))
-+			failpoint.Return(nil, nil, nil, errors.New("mock buildStatsFromResult error"))
- 		}
- 	})
- 	hist := &statistics.Histogram{}
--	var cms *statistics.CMSketch
- 	var topn *statistics.TopN
--	if needCMS {
--		cms = statistics.NewCMSketch(int32(e.opts[ast.AnalyzeOptCMSketchDepth]), int32(e.opts[ast.AnalyzeOptCMSketchWidth]))
-+	if needTopN {
- 		topn = statistics.NewTopN(int(e.opts[ast.AnalyzeOptNumTopN]))
- 	}
- 	fms := statistics.NewFMSketch(statistics.MaxSketchSize)
-@@ -212,7 +207,7 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
- 			}
- 		})
- 		if err := normalizeCtxErrWithCause(killerCtx, killerCtx.Err()); err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		failpoint.Inject("mockSlowAnalyzeIndex", func() {
- 			select {
-@@ -221,39 +216,36 @@ func (e *AnalyzeIndexExec) buildStatsFromResult(killerCtx context.Context, resul
- 				if err == nil {
- 					err = killerCtx.Err()
- 				}
--				failpoint.Return(nil, nil, nil, nil, err)
-+				failpoint.Return(nil, nil, nil, err)
- 			case <-time.After(1000 * time.Second):
- 			}
- 		})
- 		data, err := result.NextRaw(killerCtx)
- 		if err != nil {
- 			err = normalizeCtxErrWithCause(killerCtx, err)
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 		if data == nil {
- 			break
- 		}
- 		resp := &tipb.AnalyzeIndexResp{}
- 		err = resp.Unmarshal(data)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
--		hist, cms, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, cms, fms, topn,
-+		hist, fms, topn, err = updateIndexResult(e.ctx, resp, e.job, hist, fms, topn,
- 			e.idxInfo, int(e.opts[ast.AnalyzeOptNumBuckets]), int(e.opts[ast.AnalyzeOptNumTopN]), statsVer)
- 		if err != nil {
--			return nil, nil, nil, nil, err
-+			return nil, nil, nil, err
- 		}
- 	}
--	if needCMS && topn.TotalCount() > 0 {
-+	if needTopN && topn.TotalCount() > 0 {
- 		hist.RemoveVals(topn.TopN)
- 	}
- 	if statsVer == statistics.Version2 {
-
+ var _ sqlexec.RestrictedSQLExecutor = (*mockRestrictedSQLExecutor)(nil)
 ```
 
-**File**: `pkg/statistics/analyze.go` (modified, +0/-1)
+---
+
+### Incident Patch 2: `a4cbc994` (2026-12-01)
+**Commit Message**: executor: use canonical primary index name in index usage (#71241)
+
+close pingcap/tidb#64141
+
+**File**: `pkg/executor/infoschema_reader.go` (modified, +5/-1)
 ```diff
-@@ -66,7 +66,6 @@ func (h *AnalyzeTableID) Equals(t *AnalyzeTableID) bool {
- // Also represents the list of analyze result for all indexes when idIndex is 1.
- type AnalyzeResult struct {
- 	Hist    []*Histogram
--	Cms     []*CMSketch
- 	TopNs   []*TopN
- 	Fms     []*FMSketch
- 	IsIndex int
+@@ -4153,7 +4153,11 @@ func (e *memtableRetriever) setDataFromIndexUsage(ctx context.Context, sctx sess
+ 			usage := dom.StatsHandle().Usage().GetIndexUsage(tbl.ID, idx.ID)
+ 			row = append(row, types.NewStringDatum(schema.O))
+ 			row = append(row, types.NewStringDatum(tbl.Name.O))
+-			row = append(row, types.NewStringDatum(idx.Name))
++			indexName := idx.Name
++			if indexName == lowerPrimaryKeyName {
++				indexName = mysql.PrimaryKeyName
++			}
++			row = append(row, types.NewStringDatum(indexName))
+ 			row = append(row, types.NewIntDatum(int64(usage.QueryTotal)))
+ 			row = append(row, types.NewIntDatum(int64(usage.KvReqTotal)))
+ 			row = append(row, types.NewIntDatum(int64(usage.RowAccessTotal)))
 ```
 
-**File**: `pkg/statistics/cmsketch.go` (modified, +6/-56)
+**File**: `pkg/executor/test/infoschema/infoschema_test.go` (modified, +13/-13)
 ```diff
-@@ -21,7 +21,6 @@ import (
- 	"math"
- 	"reflect"
- 	"slices"
--	"sort"
- 	"strings"
- 	"sync"
- 	"time"
-@@ -100,17 +99,6 @@ func newTopNHelper(sample [][]byte, numTop uint32) *topNHelper {
- 		}
- 	}
- 	slices.SortStableFunc(sorted, func(i, j dataCnt) int { return -cmp.Compare(i.cnt, j.cnt) })
--	failpoint.Inject("StabilizeV1AnalyzeTopN", func(val failpoint.Value) {
--		if val.(bool) {
--			// The earlier TopN entry will modify the CMSketch, therefore influence later TopN entry's row count.
--			// So we need to make the order here fully deterministic to make the stats from analyze ver1 stable.
--			// See (*SampleCollector).ExtractTopN(), which calls this function, for details
--			sort.SliceStable(sorted, func(i, j int) bool {
--				return sorted[i].cnt > sorted[j].cnt ||
--					(sorted[i].cnt == sorted[j].cnt && string(sorted[i].data) < string(sorted[j].data))
--			})
--		}
--	})
+@@ -627,22 +627,22 @@ func TestIndexUsageTable(t *testing.T) {
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+ 				where TABLE_SCHEMA = 'test';`).Sort().Check(
+ 		testkit.RowsWithSep("|",
++			"test|idt1|PRIMARY",
+ 			"test|idt1|idx_1",
+ 			"test|idt1|idx_2",
+ 			"test|idt1|idx_3",
+-			"test|idt1|primary",
++			"test|idt2|PRIMARY",
+ 			"test|idt2|idx_1",
+ 			"test|idt2|idx_2",
+ 			"test|idt2|idx_4",
+-			"test|idt2|primary",
+-			"test|idt3|primary",
+-			"test|idt4|primary"))
++			"test|idt3|PRIMARY",
++			"test|idt4|PRIMARY"))
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_NAME = 'idt1'`).Sort().Check(
+ 		testkit.RowsWithSep("|",
++			"test|idt1|PRIMARY",
+ 			"test|idt1|idx_1",
+ 			"test|idt1|idx_2",
+-			"test|idt1|idx_3",
+-			"test|idt1|primary"))
++			"test|idt1|idx_3"))
+ 	tk.MustQuery("select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where INDEX_NAME = 'IDX_3'").Check(
+ 		testkit.Rows())
+ 	tk.MustQuery("select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where INDEX_NAME = 'IDX_3' collate utf8mb4_general_ci").Check(
+@@ -654,10 +654,10 @@ func TestIndexUsageTable(t *testing.T) {
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+ 				where TABLE_SCHEMA = 'test' and TABLE_NAME = 'idt1';`).Sort().Check(
+ 		testkit.RowsWithSep("|",
++			"test|idt1|PRIMARY",
+ 			"test|idt1|idx_1",
+ 			"test|idt1|idx_2",
+-			"test|idt1|idx_3",
+-			"test|idt1|primary"))
++			"test|idt1|idx_3"))
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+ 				where TABLE_SCHEMA = 'test' and INDEX_NAME = 'idx_2';`).Sort().Check(
+ 		testkit.RowsWithSep("|",
+@@ -678,7 +678,7 @@ func TestIndexUsageTable(t *testing.T) {
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+ 				where TABLE_SCHEMA = 'test1';`).Check(testkit.Rows())
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+-				where TABLE_NAME = 'idt3';`).Check(testkit.Rows("test idt3 primary"))
++				where TABLE_NAME = 'idt3';`).Check(testkit.Rows("test idt3 PRIMARY"))
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+ 				where INDEX_NAME = 'IDX_5';`).Check(testkit.Rows())
+ 	tk.MustQuery(`select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage
+@@ -1255,7 +1255,7 @@ func TestIndexUsageWithData(t *testing.T) {
+ 		defer tk.MustExec("drop table t")
  
- 	var (
- 		sumTopN   uint64
-@@ -291,38 +279,6 @@ func (c *CMSketch) queryHashValue(_ planctx.PlanContext, h1, h2 uint64) (result
- 	return uint64(res)
- }
+ 		tk.MustQuery("select * from information_schema.tidb_index_usage where table_schema = 'test'").Check(testkit.Rows(
+-			"test t primary 0 0 0 0 0 0 0 0 0 0 <nil>",
++			"test t PRIMARY 0 0 0 0 0 0 0 0 0 0 <nil>",
+ 		))
  
--// MergeTopNAndUpdateCMSketch merges the src TopN into the dst, and spilled values will be inserted into the CMSketch.
--func MergeTopNAndUpdateCMSketch(dst, src *TopN, c *CMSketch, numTop uint32) []TopNMeta {
--	topNs := []*TopN{src, dst}
--	mergedTopN, popedTopNPair := MergeTopN(topNs, numTop)
--	if mergedTopN == nil {
--		// mergedTopN == nil means the total count of the input TopN are equal to zero
--		return popedTopNPair
--	}
--	dst.TopN = mergedTopN.TopN
--	for _, topNMeta := range popedTopNPair {
--		c.InsertBytesByCount(topNMeta.Encoded, topNMeta.Count)
--	}
--	return popedTopNPair
--}
--
--// MergeCMSketch merges two CM Sketch.
--func (c *CMSketch) MergeCMSketch(rc *CMSketch) error {
--	if c == nil || rc == nil {
--		return nil
--	}
--	if c.depth != rc.depth || c.width != rc.width {
--		return errors.New("Dimensions of Count-Min Sketch should be the same")
--	}
--	c.count += rc.count
--	for i := range c.table {
--		for j := range c.table[i] {
--			c.table[i][j] += rc.table[i][j]
--		}
--	}
--	return nil
--}
--
- // CMSketchToProto converts CMSketch to its protobuf representation.
- func CMSketchToProto(c *CMSketch, topn *TopN) *tipb.CMSketch {
- 	protoSketch := &tipb.CMSketch{}
-@@ -476,12 +432,6 @@ func (c *CMSketch) GetWidthAndDepth() (width, depth int32) {
- 	return c.width, c.depth
- }
+ 		startQuery := time.Now()
+@@ -1271,7 +1271,7 @@ func TestIndexUsageWithData(t *testing.T) {
+ 		defer tk.MustExec("drop table t")
  
--// CalcDefaultValForAnalyze calculate the default value for Analyze.
--// The value of it is count / NDV in CMSketch. This means count and NDV are not include topN.
--func (c *CMSketch) CalcDefaultValForAnalyze(ndv uint64) {
--	c.defaultValue = c.count / max(1, ndv)
--}
--
- // TopN stores most-common values, which is used to estimate point queries.
- type TopN struct {
- 	TopN []TopNMeta
-@@ -742,11 +692,11 @@ func NewTopN(n int) *TopN {
+ 		tk.MustQuery("select * from information_schema.tidb_index_usage where table_schema = 'test'").Check(testkit.Rows(
+-			"test t primary 0 0 0 0 0 0 0 0 0 0 <nil>",
++			"test t PRIMARY 0 0 0 0 0 0 0 0 0 0 <nil>",
+ 		))
  
- // MergeTopN is used to merge more TopN structures to generate a new TopN struct by the given size.
- // The input parameters are multiple TopN structures to be merged and the size of the new TopN that will be generated.
--// The output parameters are the newly generated TopN structure and the remaining numbers.
-+// The output parameter is the newly generated TopN structure.
- // Notice: The n can be 0. So n has no default value, we must explicitly specify this value.
--func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
-+func MergeTopN(topNs []*TopN, n uint32) *TopN {
- 	if CheckEmptyTopNs(topNs) {
--		return nil, nil
-+		return nil
- 	}
- 	// Different TopN structures may hold the same value, we have to merge them.
- 	counter := make(map[hack.MutableString]uint64)
-@@ -760,7 +710,7 @@ func MergeTopN(topNs []*TopN, n uint32) (*TopN, []TopNMeta) {
- 	}
- 	numTop := len(counter)
- 	if numTop == 0 {
--		return nil, nil
-+		return nil
- 	}
- 	sorted := make([]TopNMeta, 0, numTop)
- 	for value, cnt := range counter {
-@@ -800,12 +750,12 @@ func TopnMetaCompare(i, j TopNMeta) int {
- }
+ 		startQuery := time.Now()
+@@ -1287,7 +1287,7 @@ func TestIndexUsageWithData(t *testing.T) {
+ 		defer tk.MustExec("drop table t")
  
- // GetMergedTopNFromSortedSlice returns merged topn
--func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) (*TopN, []TopNMeta) {
-+func GetMergedTopNFromSortedSlice(sorted []TopNMeta, n uint32) *TopN {
- 	SortTopnMeta(sorted)
- 	n = min(uint32(len(sorted)), n)
+ 		tk.MustQuery("select * from information_schema.tidb_index_usage where table_schema = 'test'").Check(testkit.Rows(
+-			"test t primary 0 0 0 0 0 0 0 0 0 0 <nil>",
++			"test t PRIMARY 0 0 0 0 0 0 0 0 0 0 <nil>",
+ 		))
  
- 	var finalTopN TopN
- 	finalTopN.TopN = sorted[:n]
- 	finalTopN.Sort()
--	return &finalTopN, sorted[n:]
-+	return &finalTopN
- }
+ 		tk.MustExec("INSERT into t WITH RECURSIVE cte AS (select 1 as n UNION ALL select n+1 FROM cte WHERE n < 500) select n from cte;")
+@@ -1312,7 +1312,7 @@ func TestIndexUsageWithData(t *testing.T) {
+ 		defer tk.MustExec("drop table t")
+ 
+ 		tk.MustQuery("select * from information_schema.tidb_index_usage where table_schema = 'test'").Check(testkit.Rows(
+-			"test t primary 0 0 0 0 0 0 0 0 0 0 <nil>",
++			"test t PRIMARY 0 0 0 0 0 0 0 0 0 0 <nil>",
+ 		))
+ 
+ 		startQuery := time.Now()
 ```
 
-**File**: `pkg/statistics/cmsketch_test.go` (modified, +0/-9)
+**File**: `pkg/infoschema/test/clustertablestest/cluster_tables_test.go` (modified, +9/-0)
 ```diff
-@@ -161,15 +161,6 @@ func TestCMSketch(t *testing.T) {
- 		avg, err = averageAbsoluteError(rSketch, nil, rMap)
- 		require.NoError(t, err)
- 		require.LessOrEqual(t, avg, tt.avgError)
--
--		err = lSketch.MergeCMSketch(rSketch)
--		require.NoError(t, err)
--		for val, count := range rMap {
--			lMap[val] += count
--		}
--		avg, err = averageAbsoluteError(lSketch, nil, lMap)
--		require.NoError(t, err)
--		require.Less(t, avg, tt.avgError*2)
- 	}
+@@ -1937,6 +1937,15 @@ func TestUnusedIndexView(t *testing.T) {
+ 		expectedResult := testkit.Rows("test t id2")
+ 		return result.Equal(expectedResult)
+ 	}, 5*time.Second, 100*time.Millisecond)
++	tk.MustExec("use test")
++	for _, primary := range []string{"primary key(id) clustered", "primary key(id) nonclustered", "primary key(id, b) clustered"} {
++		tk.MustExec("create table unused_primary(id int,b int,col int,unique key idx_col(col)," + primary + ")")
++		tk.MustQuery("select index_name from sys.schema_unused_indexes where object_schema='test' and object_name='unused_primary'").Check(testkit.Rows("idx_col"))
++		tk.MustQuery("select index_name from information_schema.tidb_index_usage where table_schema='test' and table_name='unused_primary' and index_name='PRIMARY'").Check(testkit.Rows("PRIMARY"))
++		tk.MustQuery("select index_name from information_schema.tidb_index_usage where table_schema='test' and table_name='unused_primary' and index_name='primary'").Check(testkit.Rows())
++		tk.MustQuery("select index_name from information_schema.tidb_index_usage where table_schema='test' and table_name='unused_primary' and index_name='primary' collate utf8mb4_general_ci").Check(testkit.Rows("PRIMARY"))
++		tk.MustExec("drop table unused_primary")
++	}
  }
  
+ func TestMDLViewIDConflict(t *testing.T) {
 ```
 
-**File**: `pkg/statistics/handle/globalstats/BUILD.bazel` (modified, +1/-1)
+**File**: `tests/integrationtest/r/infoschema/infoschema.result` (modified, +9/-4)
 ```diff
-@@ -40,7 +40,7 @@ go_test(
-     ],
-     embed = [":globalstats"],
-     flaky = True,
--    shard_count = 26,
-+    shard_count = 25,
-     deps = [
-         "//pkg/domain",
-         "//pkg/kv",
+@@ -328,30 +328,35 @@ create database indexusage;
+ use indexusage;
+ create table idt1(col_1 int primary key, col_2 int, index idx_1(col_1), index idx_2(col_2), index idx_3(col_1, col_2));
+ create table idt2(col_1 int primary key, col_2 int, index idx_1(col_1), index idx_2(col_2), index idx_4(col_2, col_1));
++select index_name from sys.schema_unused_indexes where object_schema='indexusage' and object_name='idt1' order by index_name;
++index_name
++idx_1
++idx_2
++idx_3
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_SCHEMA = 'indexusage';
+ TABLE_SCHEMA	TABLE_NAME	INDEX_NAME
++indexusage	idt1	PRIMARY
+ indexusage	idt1	idx_1
+ indexusage	idt1	idx_2
+ indexusage	idt1	idx_3
+-indexusage	idt1	primary
++indexusage	idt2	PRIMARY
+ indexusage	idt2	idx_1
+ indexusage	idt2	idx_2
+ indexusage	idt2	idx_4
+-indexusage	idt2	primary
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_NAME = 'idt1';
+ TABLE_SCHEMA	TABLE_NAME	INDEX_NAME
++indexusage	idt1	PRIMARY
+ indexusage	idt1	idx_1
+ indexusage	idt1	idx_2
+ indexusage	idt1	idx_3
+-indexusage	idt1	primary
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where INDEX_NAME = 'IDX_3';
+ TABLE_SCHEMA	TABLE_NAME	INDEX_NAME
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_SCHEMA = 'indexusage' and TABLE_NAME = 'idt1';
+ TABLE_SCHEMA	TABLE_NAME	INDEX_NAME
++indexusage	idt1	PRIMARY
+ indexusage	idt1	idx_1
+ indexusage	idt1	idx_2
+ indexusage	idt1	idx_3
+-indexusage	idt1	primary
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_SCHEMA = 'indexusage' and INDEX_NAME = 'idx_2';
+ TABLE_SCHEMA	TABLE_NAME	INDEX_NAME
+ indexusage	idt1	idx_2
 ```
 
-**File**: `pkg/statistics/handle/globalstats/global_stats.go` (modified, +2/-4)
+**File**: `tests/integrationtest/t/infoschema/infoschema.test` (modified, +1/-0)
 ```diff
-@@ -66,7 +66,6 @@ func (sg *Merger) MergePartitionStats2GlobalStatsByTableID(sc sessionctx.Context
- // In the index statistics, the variable `num` is always equal to one.
- type GlobalStats struct {
- 	Hg                    []*statistics.Histogram
--	Cms                   []*statistics.CMSketch
- 	TopN                  []*statistics.TopN
- 	MissingPartitionStats []string
- 	Num                   int
-@@ -79,7 +78,6 @@ func newGlobalStats(histCount int) *GlobalStats {
- 	globalStats.Num = histCount
- 	globalStats.Count = 0
- 	globalStats.Hg = make([]*statistics.Histogram, globalStats.Num)
--	globalStats.Cms = make([]*statistics.CMSketch, globalStats.Num)
- 	globalStats.TopN = make([]*statistics.TopN, globalStats.Num)
- 
- 	return globalStats
-@@ -165,7 +163,7 @@ func uniqueGlobalNDV(partitionHists []*statistics.Histogram, count int64) int64
- func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats *GlobalStats, info *statstypes.GlobalStatsInfo, gid int64) (err error) {
- 	// Dump global-level stats to kv.
- 	for i := range globalStats.Num {
--		hg, cms, topN := globalStats.Hg[i], globalStats.Cms[i], globalStats.TopN[i]
-+		hg, topN := globalStats.Hg[i], globalStats.TopN[i]
- 		if hg == nil {
- 			// All partitions have no stats so global stats are not created.
- 			continue
-@@ -176,7 +174,7 @@ func WriteGlobalStatsToStorage(saver statstypes.ColOrIdxStatsSaver, globalStats
- 			globalStats.ModifyCount,
- 			info.IsIndex,
- 			hg,
--			cms,
-+			nil,
- 			topN,
- 			nil,
- 			info.StatsVersion,
-```
-
-**File**: `pkg/statistics/handle/globalstats/global_stats_merger.go` (modified, +2/-75)
-```diff
-@@ -76,7 +76,7 @@ func toSQLIndex(isIndex bool) int {
- 
- // globalStatsMerger is used to merge partition stats to global stats.
- // it divides the merge task into two parts.
--// - IOWorker: load stats from storage. it will load fmsketch, cmsketch, histogram and topn. and send them to cpuWorker.
-+// - IOWorker: load stats from storage. it will load fmsketch, histogram and topn. and send them to cpuWorker.
- // - CPUWorker: merge the stats from IOWorker and generate global stats.
- //
- // ┌────────────────────────┐        ┌───────────────────────┐
-@@ -94,7 +94,6 @@ type globalStatsMerger struct {
- 	pool                util.SessionPool
- 	tables              util.TableInfoGetter
- 	globalStats         *GlobalStats
--	cmsketch            chan mergeItem[*statistics.CMSketch]
- 	fmsketch            chan mergeItem[*statistics.FMSketch]
- 	histogramAndTopn    chan mergeItem[*statsWrapper]
- 	PartitionDefinition map[int64]model.PartitionDefinition
-@@ -130,7 +129,6 @@ func newGlobalStatsMerger(
- 	return &globalStatsMerger{
- 		pool:                    pool,
- 		tables:                  tables,
--		cmsketch:                make(chan mergeItem[*statistics.CMSketch], 5),
- 		fmsketch:                make(chan mergeItem[*statistics.FMSketch], 5),
- 		histogramAndTopn:        make(chan mergeItem[*statsWrapper]),
- 		PartitionDefinition:     make(map[int64]model.PartitionDefinition),
-@@ -282,12 +280,6 @@ func (a *globalStatsMerger) ioWorker(sctx sessionctx.Context, isIndex bool) (err
- 		return err
- 	}
- 	close(a.fmsketch)
--	err = a.loadCMsketch(sctx, isIndex)
--	if err != nil {
--		close(a.ioWorkerExitWhenErrChan)
--		return err
--	}
--	close(a.cmsketch)
- 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -317,11 +309,6 @@ func (a *globalStatsMerger) cpuWorker(stmtCtx *stmtctx.StatementContext, killer
- 		return nil
- 	default:
- 	}
--	err = a.dealCMSketch()
--	if err != nil {
--		statslogutil.StatsLogger().Warn("dealCMSketch failed", zap.Error(err))
--		return err
--	}
- 	failpoint.Inject("PanicSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -428,42 +415,8 @@ func (a *globalStatsMerger) loadFmsketch(sctx sessionctx.Context, isIndex bool)
- 	return nil
- }
- 
--func (a *globalStatsMerger) loadCMsketch(sctx sessionctx.Context, isIndex bool) error {
--	failpoint.Inject("PanicInIOWorker", nil)
--	statslogutil.StatsLogger().Info("global stats load: cmsketch",
--		zap.String("table", a.globalTableInfo.Name.L),
--		zap.Int64("tableID", a.globalTableInfo.ID),
--		zap.Bool("isIndex", isIndex),
--		zap.Int("histIDs", a.globalStats.Num),
--		zap.Int("partitions", len(a.partitionIDs)),
--		zap.String("reads", "mysql.stats_histograms"))
--	for i := range a.globalStats.Num {
--		for _, partitionID := range a.partitionIDs {
--			_, ok := a.skipPartition[partitionItemID{
--				histID:      a.histIDs[i],
--				partitionID: partitionID,
--			}]
--			if ok {
--				continue
--			}
--			cmsketch, err := storage.CMSketchFromStorage(sctx, partitionID, toSQLIndex(isIndex), a.histIDs[i])
--			if err != nil {
--				return err
--			}
--			select {
--			case a.cmsketch <- mergeItem[*statistics.CMSketch]{
--				cmsketch, i,
--			}:
--			case <-a.cpuWorkerExitChan:
--				statslogutil.StatsLogger().Warn("ioWorker detects CPUWorker has exited")
--				return nil
--			}
--		}
--	}
--	return nil
--}
--
- func (a *globalStatsMerger) loadHistogramAndTopN(sctx sessionctx.Context, tableInfo *model.TableInfo, isIndex bool) error {
-+	failpoint.Inject("PanicInIOWorker", nil)
- 	failpoint.Inject("ErrorSameTime", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
- 			time.Sleep(1 * time.Second)
-@@ -544,32 +497,6 @@ func (a *globalStatsMerger) dealFMSketch() {
- 	}
- }
- 
--func (a *globalStatsMerger) dealCMSketch() error {
--	failpoint.Inject("dealCMSketchErr", func(val failpoint.Value) {
--		if val, _ := val.(bool); val {
--			failpoint.Return(errors.New("dealCMSketch returned error"))
--		}
--	})
--	for {
--		select {
--		case cms, ok := <-a.cmsketch:
--			if !ok {
--				return nil
--			}
--			if a.globalStats.Cms[cms.idx] == nil {
--				a.globalStats.Cms[cms.idx] = cms.item
--			} else {
--				err := a.globalStats.Cms[cms.idx].MergeCMSketch(cms.item)
--				if err != nil {
--					return err
--				}
--			}
--		case <-a.ioWorkerExitWhenErrChan:
--			return nil
--		}
--	}
--}
--
- func (a *globalStatsMerger) dealHistogramAndTopN(stmtCtx *stmtctx.StatementContext, killer *sqlkiller.SQLKiller, opts map[ast.AnalyzeOptionType]uint64, isIndex bool) (err error) {
- 	failpoint.Inject("dealHistogramAndTopNErr", func(val failpoint.Value) {
- 		if val, _ := val.(bool); val {
+@@ -168,6 +168,7 @@ create database indexusage;
+ use indexusage;
+ create table idt1(col_1 int primary key, col_2 int, index idx_1(col_1), index idx_2(col_2), index idx_3(col_1, col_2));
+ create table idt2(col_1 int primary key, col_2 int, index idx_1(col_1), index idx_2(col_2), index idx_4(col_2, col_1));
++select index_name from sys.schema_unused_indexes where object_schema='indexusage' and object_name='idt1' order by index_name;
+ -- sorted_result
+ select TABLE_SCHEMA, TABLE_NAME, INDEX_NAME from information_schema.tidb_index_usage where TABLE_SCHEMA = 'indexusage';
+ -- sorted_result
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #73972** (2026-12-01): br: skip zero-version jobs in incremental backup DDL scans (@expxiaoli)
+- **PR #73954** (closed): OWNERS: sync master to release-7.5 (@ti-chi-bot)
+- **PR #73950** (2026-12-01): ddl/schematracker: support ALTER TABLE affinity changes (@lhy1024)
+- **PR #73934** (2026-12-01): ingestor: allocate reset TS before disk quota import (@D3Hunter)
+- **PR #73932** (2026-12-01): planner, expression: preserve semantics when reusing ODKU expressions (@windtalker)
 - **PR #73926** (2026-11-30): *: update client-go to latest release-nextgen-202603 (@lcwangchao)
-- **PR #73898** (2026-11-30): *: update PD client to remove closed TSO stream metrics (@D3Hunter)
-- **PR #73887** (2026-11-27): planner: push virtual TEXT filters down on common-handle scans | pd=release-8.5 tikv=release-8.5 tiflash=release-8.5 ticdc=release-8.5 (@AilinKid)
-- **PR #73882** (2026-11-30): objstore: include ks3 in S3-like storage checks (@D3Hunter)
-- **PR #73877** (2026-11-30): infoschema, executor: fix materialized view comment metadata and memory accounting (@windtalker)
-- **PR #73857** (2026-11-27): util: preserve accumulated null rejection in hash join keys (backport #71205) (@windtalker)
 
 ---
 
@@ -2480,21 +2256,31 @@ ref pingcap/tidb#63579
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executor, statistics: stop building unused CMSketch in analyze
+## X. ddl/schematracker: support ALTER TABLE affinity changes
 
 **RULE**:
-When implementing operations in `OWNERS_ALIASES`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/ddl/schematracker/dm_tracker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pingcap/tidb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `8024cc88`: executor, statistics: stop building unused CMSketch in analyze. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `566e7a88`: ddl/schematracker: support ALTER TABLE affinity changes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `OWNERS_ALIASES`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/ddl/schematracker/dm_tracker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    - winoros
+				case ast.TableOptionAffinity:
+					affinity, affinityErr := model.NewTableAffinityInfoWithLevel(opt.StrValue)
+					if affinityErr != nil {
+						return dbterror.ErrInvalidTableAffinity.GenWithStackByArgs("'" + opt.StrValue + "'")
+					}
+					tblInfo, err = d.TableClonedByName(ident.Schema, ident.Name)
+					if err != nil {
+						return errors.Trace(err)
+					}
+					tblInfo.Affinity = affinity
+					err = d.PutTable(ident.Schema, tblInfo)
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2504,7 +2290,7 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `8024cc88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `566e7a88` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

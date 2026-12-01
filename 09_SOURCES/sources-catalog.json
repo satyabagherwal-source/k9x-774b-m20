@@ -315,8 +315,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen-Image-2.1",
     "sourceVersion": "hf-qwen-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "951d84c2a7beb5ee8bf9788325b0911a57be25b8c3680e7994ffc0f9a2f88bf6",
-    "lastHarvestedAt": "2026-11-30T02:54:36.924Z",
+    "contentHash": "1f90d8c8397085053ee27fce57f19b45c8d9e44ef4b1cf3acb7c5bf365562734",
+    "lastHarvestedAt": "2026-12-01T13:03:19.190Z",
     "learningId": "learn-huggingface-qwen-qwen-image-2-1"
   },
   "hf-contrastive-lm-clm-v0.1-8b": {
@@ -2853,10 +2853,10 @@
     "repository": "freenet/freenet-core",
     "platform": "github",
     "sourceUrl": "https://github.com/freenet/freenet-core",
-    "sourceVersion": "60c5bf72",
+    "sourceVersion": "5c52ebd5",
     "license": "NOASSERTION",
-    "contentHash": "0e1442bc7b0b007df5169253d0d712695deb494333cfe490a175a68367fb2523",
-    "lastHarvestedAt": "2026-12-01T07:34:55.804Z",
+    "contentHash": "55d6e965f994dad21ac9aa3c170427a8fe4718e8055abf098217f73c7f79d756",
+    "lastHarvestedAt": "2026-12-01T13:03:34.996Z",
     "learningId": "learn-github-freenet-freenet-core"
   },
   "vearch-vearch": {
@@ -7033,10 +7033,10 @@
     "repository": "tursodatabase/turso",
     "platform": "github",
     "sourceUrl": "https://github.com/tursodatabase/turso",
-    "sourceVersion": "4398f639",
+    "sourceVersion": "afafa879",
     "license": "MIT",
-    "contentHash": "c40c2d29adbb34e5fbd35fd4dc03ce4b28f4240cd49204429e4fc6fdc3154c53",
-    "lastHarvestedAt": "2026-11-30T23:44:53.971Z",
+    "contentHash": "dce4182e1d6a99ae400604c970c600a6f3bcf01a912d5dd1066d4696f8271294",
+    "lastHarvestedAt": "2026-12-01T13:03:35.919Z",
     "learningId": "learn-github-tursodatabase-turso"
   },
   "flux-iac-tofu-controller": {
@@ -7103,10 +7103,10 @@
     "repository": "pingcap/tidb",
     "platform": "github",
     "sourceUrl": "https://github.com/pingcap/tidb",
-    "sourceVersion": "8024cc88",
+    "sourceVersion": "566e7a88",
     "license": "Apache-2.0",
-    "contentHash": "ac98a5cd07486fd7136e57f7e354ee940344b91138853bce3fe13e30056e1d3e",
-    "lastHarvestedAt": "2026-11-30T22:25:36.485Z",
+    "contentHash": "7c6d75bd540205b5635c16d3479e862cefdf5e81186b8abeb25c790d0ab9fb71",
+    "lastHarvestedAt": "2026-12-01T13:03:31.634Z",
     "learningId": "learn-github-pingcap-tidb"
   },
   "neondatabase-neon": {
@@ -13818,5 +13818,15 @@
     "contentHash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
     "lastHarvestedAt": "2026-12-01T10:43:28.745Z",
     "learningId": "learn-github-netease-youdao-lobsterai"
+  },
+  "hf-rightnowai-duplex-v0": {
+    "repository": "RightNowAI/duplex-v0",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/RightNowAI/duplex-v0",
+    "sourceVersion": "hf-rightnowai-duplex-v0",
+    "license": "Open-Source",
+    "contentHash": "4e2c68e5db958db59090cd7cdf32f5c11724a86e8cf1e4e4bcb7f7b3298d8b77",
+    "lastHarvestedAt": "2026-12-01T13:03:16.678Z",
+    "learningId": "learn-huggingface-rightnowai-duplex-v0"
   }
 }

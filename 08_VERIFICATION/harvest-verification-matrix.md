@@ -14976,3 +14976,9 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T12:44:02.254Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8DE659EC` [Domain H] | Yes (`e95980c9...`) |
 | `CYCLE-20261201-6S1F` | `2026-12-01T12:53:18.580Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`ce625109...`) |
 | `CYCLE-20261201-74T1` | `2026-12-01T12:53:35.125Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11571` | Yes (`66988d5e...`) |
+| `CYCLE-20261201-JLJ5` | `2026-12-01T13:03:16.673Z` | `RightNowAI/duplex-v0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | Yes (`4e2c68e5...`) |
+| `CYCLE-20261201-JNGY` | `2026-12-01T13:03:19.186Z` | `Qwen/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen-image-2.1-learnings.md` | Yes (`1f90d8c8...`) |
+| `CYCLE-20261201-JX2L` | `2026-12-01T13:03:31.629Z` | `pingcap/tidb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11572` | Yes (`7c6d75bd...`) |
+| `CYCLE-20261201-JZNZ` | `2026-12-01T13:03:34.991Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11573` | Yes (`55d6e965...`) |
+| `CYCLE-20261201-K0DM` | `2026-12-01T13:03:35.914Z` | `tursodatabase/turso` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11574` | Yes (`dce4182e...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T13:04:13.780Z` | `hf-rightnowai-duplex-v0` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-4858871D` [Domain D] | Yes (`9fea5572...`) |

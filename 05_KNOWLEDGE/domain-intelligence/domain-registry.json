@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T12:53:41.587Z",
-  "total_records": 3083,
+  "last_updated": "2026-12-01T13:04:16.405Z",
+  "total_records": 3088,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1119,
+      "total": 1122,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1201,7 +1201,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-svg-learnings-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-harness-hub-inkling-2-mini-pi-adapted-core-invar",
         "DOM-D-41170248",
-        "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-harness-hub-inkling-2-mini-pi-adapted-learnin",
+        "domain_intelligence-research-knowledge-intelligence-rightnowai-duplex-v0-core-invariants",
+        "DOM-D-4858871D",
+        "domain_intelligence-research-knowledge-intelligence-hf-rightnowai-duplex-v0-learnings-core-invariant"
       ]
     },
     "E": {
@@ -2890,7 +2893,7 @@
       ]
     },
     "K": {
-      "total": 213,
+      "total": 215,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3104,7 +3107,9 @@
         "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants",
         "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar"
+        "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar",
+        "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants"
       ]
     },
     "L": {
@@ -9294,8 +9299,8 @@
       "title": "Technical Construction Intelligence: tursodatabase/turso Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-tursodatabase-turso-technical-construction-intelligence-tursodatabase-turso-core.md",
       "repository": "tursodatabase/turso",
-      "content_hash": "c7492bd21d7ae0d954a587f1916fb2bdb82895a93733517a70224ab30b1edca8",
-      "created_at": "2026-11-30T23:44:54.469Z"
+      "content_hash": "60b21efbbe383d1bee349b637bbf8006401347db1ded94891071f137b0322616",
+      "created_at": "2026-12-01T13:03:36.533Z"
     },
     "DOM-D-991F9C3C": {
       "record_id": "DOM-D-991F9C3C",
@@ -10449,8 +10454,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "729b303c0eb0bb2ebf9cef20b81ed24eb65df5ea48a798c552e3fd2a8abb7447",
-      "created_at": "2026-12-01T07:34:56.268Z"
+      "content_hash": "966cc3ccbb40d96b4175a950ee79924a9eae7ae7f95a5e5ab433e2e426f805d2",
+      "created_at": "2026-12-01T13:03:35.603Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -32116,8 +32121,8 @@
       "title": "Research & Knowledge Intelligence: Qwen/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-research-knowledge-intelligence-qwen-qwen-image-2-1-core-.md",
       "repository": "Qwen/Qwen-Image-2.1",
-      "content_hash": "4c7cfb4552ed70e90ed15b57bf5c043bd02a14b76949e68045fea8470e7a45c8",
-      "created_at": "2026-11-30T02:54:37.212Z"
+      "content_hash": "2d2554f457286e062a298a968a169848a3c83c9fbba75853a7196e2474164610",
+      "created_at": "2026-12-01T13:03:19.487Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-qwen-qwen-image-2-1-learnings-core-invariants",
@@ -32125,8 +32130,8 @@
       "title": "Research & Knowledge Intelligence: hf-qwen-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-qwen-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-qwen-qwen-im.md",
       "repository": "hf-qwen-qwen-image-2.1-learnings",
-      "content_hash": "6de684c46e41aa1f0eb80a0ed87c9fcb5eab5a724f7a05ad377bcf01655ec421",
-      "created_at": "2026-11-30T02:54:55.483Z"
+      "content_hash": "1962e75fc877648024287f40761a1f825711feb84609c46d9312a45495186a1f",
+      "created_at": "2026-12-01T13:04:15.023Z"
     },
     "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-sharkdp-fd-core-invariants",
@@ -52875,6 +52880,84 @@
       "confidence": 0.66,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T12:44:02.218Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-rightnowai-duplex-v0-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-rightnowai-duplex-v0-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: RightNowAI/duplex-v0 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-research-knowledge-intelligence-rightnowai-duplex-v0-cor.md",
+      "repository": "RightNowAI/duplex-v0",
+      "content_hash": "90b953a96937bd65eeadb1f1e23696e5a3211c21734cf1a0077a70f0f7477c60",
+      "created_at": "2026-12-01T13:03:16.974Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: pingcap/tidb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-pingcap-tidb-quality-verification-intelligence-pingcap-tidb-core-invariants.md",
+      "repository": "pingcap/tidb",
+      "content_hash": "287b16fc2335270a416acdbb5b14c2b828b07fd2601409afc3624e3bc04363d9",
+      "created_at": "2026-12-01T13:03:32.288Z"
+    },
+    "DOM-D-4858871D": {
+      "record_id": "DOM-D-4858871D",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): RightNowAI/duplex-v0",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/RightNowAI/duplex-v0](https://huggingface.co/RightNowAI/duplex-v0))  \n> **Source Version**: `hf-rightnowa`  \n> **License**: Open-Source  \n> **Synthesized",
+      "content_hash": "9fea5572394e23462d29be5b50b14c457c33de00052d68552c5ec7854e384d37",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md`  \n> **Source**: huggingface ([https://huggingf",
+      "provenance": {
+        "source_uri": "project://hf-rightnowai-duplex-v0/hf-rightnowai-duplex-v0-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T13:03:39.740Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-rightnowai-duplex-v0)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-rightnowai-duplex-v0"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T13:04:13.725Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-rightnowai-duplex-v0-learnings-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-rightnowai-duplex-v0-learnings-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-rightnowai-duplex-v0-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-rightnowai-duplex-v0-learnings-research-knowledge-intelligence-hf-rightnowai-.md",
+      "repository": "hf-rightnowai-duplex-v0-learnings",
+      "content_hash": "902d04e2463bf4532936801dd184554171aace21a1467c830b946643bbc74b76",
+      "created_at": "2026-12-01T13:04:14.258Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-pingcap-tidb-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: pingcap-tidb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-pingcap-tidb-learnings-quality-verification-intelligence-pingcap-tidb-learnings-.md",
+      "repository": "pingcap-tidb-learnings",
+      "content_hash": "47c9d0c87dd89a21e9caa9cfda7de3e46f833790b1dd64e73d1af9de337c711d",
+      "created_at": "2026-12-01T13:04:16.405Z"
     }
   }
 }

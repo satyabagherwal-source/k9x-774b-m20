@@ -4,22 +4,22 @@
 {
   "source_repository": "freenet/freenet-core",
   "source_url": "https://github.com/freenet/freenet-core",
-  "source_version": "60c5bf72",
+  "source_version": "5c52ebd5",
   "license": "NOASSERTION",
-  "timestamp": "2026-12-01T07:34:56.052Z",
+  "timestamp": "2026-12-01T13:03:35.339Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-freenet-freenet-core",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `60c5bf72`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-12-01T07:34:56.052Z`  
+> **Provenance**: Harvested from [freenet/freenet-core](https://github.com/freenet/freenet-core) (Revision: `5c52ebd5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T13:03:35.339Z`  
 > **Learning ID**: `learn-github-freenet-freenet-core`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `freenet/freenet-core` (Commit: `60c5bf72`)
+- **Target Repository**: `freenet/freenet-core` (Commit: `5c52ebd5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/freenet-freenet-core-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/freenet/freenet-core](https://github.com/freenet/freenet-core))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T07:34:54.618Z  
+> **Harvest Timestamp**: 2026-12-01T13:03:33.551Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1749,13 +1749,14 @@ pub mod streaming_buffer;
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #6479** (2026-12-01): **feat(update): version-gated streamed large broadcast deltas**
+  *Symptoms*: ## Summary  Adds version-gated streamed large broadcast deltas (`UpdateMsg::BroadcastToDeltaStreaming`, wire index 10) so peers at or above `STREAM_DELTA_MIN_VERSION = (0, 2, 171)` can stream deltas larger than `streaming_threshold` (default 64 KiB) instead of falling back to streaming the full contract state (`PayloadArm::FullLargeDeltaStreamed`, which accounted for ~20.3% of live `v0.2.170` broadcast wire bytes).  ### Wire Compatibility and Release Floor - Appends `UpdateMsg::BroadcastToDeltaStreaming { id, stream_id, key, total_size, covered }` at index 10 after `BroadcastGraft` (pinned by `update_msg_wire_variant_indices_are_frozen`). - Gates emission behind `ConnectionManager::supports_stream_delta(peer_addr)` with `STREAM_DELTA_MIN_VERSION = (0, 2, 171)` and `STREAM_DELTA_SHIPPED_IN = None` (failing closed on pre-0.2.171 or unknown peer versions, with `stream_delta_floor_override` for simulation/testing). - Updates `docs/RELEASING.md` with the 9th release floor and explicit `0.2.171` flip steps.  ### Sender Memory, Permits, and Fallback Rules - For post-floor peers with deltas `> streaming_threshold`:   - `delta >= state`: falls back to full-state streaming (`PayloadArm::FullNotEfficient`).   - `state >= LARGE_STATE_LANE_THRESHOLD` (4 MiB) and `delta >= state / 2`: falls back to full-state streaming (`PayloadArm::FullLargeDeltaStreamed`) so transient `delta + serialized` double-buffering stays strictly inside `large_state_fanout_tests::lane_bound()`.   - Otherwise strea
+  **Post-Mortem & Fix Analysis**:
+  > <!-- claude-rule-review --> ### Rule Review: No blocking issues found (3 INFO notes)  **Rules checked:** git-workflow.md, code-style.md, testing.md, operations.md, contracts.md, ring.md **Files reviewed:** 18  I read the whole diff. The rules did not flag anything that blocks merge.  - **Version gate:** `BroadcastToDeltaStreaming` (wire index 10) is gated by `STREAM_DELTA_MIN_VERSION`, which fails closed on unknown or older versions. The gate is re-checked after the awaits in `broadcast_to_single_peer`. `docs/RELEASING.md` is updated, with the "nine floors" count and a `STREAM_DELTA_SHIPPED_IN` guard test. - **Edge-case tests:** coverage is broad.   - Boundaries: the `MAX_STATE_SIZE` and `MAX_STATE_SIZE + 1` boundary, and the `delta >= state/2` and `delta >= state` fallbacks.   - Version cases: the pre-floor and mid-leg downgrade cases.   - Failure paths: the dropped stream, and the unhosted, zero, oversize, crafted-length and trailing-garbage receiver rejections.   - Other behaviour: 
+  > ## Full-Tier Review Summary  - **HEAD reviewed:** `9cab32a2e7756047e11ce751068cade142b8a598` - **Risk tier:** `Full` (wire protocol variant append, mixed-version compatibility floor, receiver DoS surface, sender lane memory bounds, simulation parity)  ### Blind Lenses and Cross-Model Verification 1. **Initial 4-lens parallel blind review (`1cd48c0cc`):**    - Lens 1 (Wire & Mixed-Version Compatibility): 1 blocking, 3 non-blocking    - Lens 2 (Receiver Security & DoS Bounds): 3 blocking, 3 non-blocking    - Lens 3 (Sender Memory, Permits & Budget): 5 blocking, 2 non-blocking    - Lens 4 (Testing, Vacuity, Pins & Rules): 3 blocking, 5 non-blocking 2. **Fresh 2-lens blind verification + `codex review --base origin/main` (`d118a7806`):** caught un-reverted `stream_offer.rs` delta downgrade (`git checkout --` had reverted to `HEAD` instead of `origin/main`), mid-leg downgrade guard edge cases in production and simulation `broadcast.rs`, and slow-stream `delta_incompat` attribution expiry. 3
+
 - **Issue #6478** (2026-12-01): **feat(broadcast): per-contract broadcast byte budget (#5057)**
   *Symptoms*: ## Summary  Implements a general, non-destructive per-contract outbound broadcast byte budget (#5057) so a high-bandwidth contract (whether due to broken deltas, non-converging merges, frequently republished multi-MB containers, or intentional spam) cannot impose unbounded outbound traffic on co-hosts or crowd out healthy contracts.  ### Design  - **Per-contract token bucket (`BroadcastBudget`)**:   - Default ceiling: **4 KiB/s** (~14.7 MB/h) sustained with a **2 MiB** burst. Scales automatically down to 20% of the node's live upload cap (`GlobalBandwidthManager`) with a 512 B/s lower floor and proportional burst.   - Offline simulation across 51,791 live `v0.2.170` `(peer, contract)` series showed this knee leaves 0% of active chat-room peers throttled while pacing the top high-bandwidth contracts that generate >60% of broadcast bytes.   - Debits actual wire bytes handed to transport (exact `bincode::serialized_size` on inline sends including `sender_summary_bytes` and `covered`, and `stream_bytes` on streaming handoff). Converged skips, `OfferState` skips, and failed sends drop the RAII `BudgetClaim` undebited.   - Allows negative debt down to `-50 MiB` (`MAX_STATE_SIZE`) so a valid single state larger than the burst never deadlocks. - **Deferred dequeue with automatic coalescing (`BroadcastQueue`)**:   - While a contract is in debt (`tokens < 0`), `QueueState::pop_ready` skips its entries without blocking healthy contracts in the same lane. Because `BroadcastQueue` stores 
-
-- **Issue #6477** (2026-11-30): **build: sync main to 0.2.170 after release**
-  *Symptoms*: Syncs main's version files to the published release **v0.2.170** (freenet 0.2.170, fdev 0.3.332).  release.yml ships the soaked commit plus a version bump on `release/v0.2.170`, which never reaches main by itself. This PR is that bump regenerated on main by `.github/workflows/release-sync.yml`. It touches only version files and lockfiles. See docs/RELEASING.md, 'Merge-back'.
-  **Post-Mortem & Fix Analysis**:
-  > <!-- claude-rule-review --> ### Rule Review: No issues found  **Rules checked:** git-workflow.md, testing.md **Files reviewed:** 4  This PR only syncs version numbers after the 0.2.170 release. It touches `Cargo.lock`, `apps/freenet-ping/Cargo.lock`, `crates/core/Cargo.toml` and `crates/fdev/Cargo.toml`.  - The title `build: sync main to 0.2.170 after release` follows conventional commits and is under 72 characters. - The diff contains no source-code changes. No tests are needed, and there's no production code to check for `unwrap`, spawn or retry problems. - The `pkg-url` entries in fdev and the freenet dependency version match the 0.2.170 bump. No existing rule or doc is made stale. - I couldn't check the PR description sections, because only the title and commit summary were provided.  No rule violations detected.  <!-- warning-count: 0 -->  --- *Rule review against `.claude/rules/`. WARNING findings turn the `rule-review/warnings` status red.*
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1772,368 +1773,565 @@ pub mod streaming_buffer;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `60c5bf72` (2026-12-01)
-**Commit Message**: feat(broadcast): per-contract broadcast byte budget (#5057) (#6478)
+### Incident Patch 1: `5c52ebd5` (2026-12-01)
+**Commit Message**: feat(update): version-gated streamed large broadcast deltas (#6479)
 
-**File**: `.claude/rules/operations.md` (modified, +7/-4)
+**File**: `.claude/rules/operations.md` (modified, +3/-3)
 ```diff
-@@ -687,10 +687,11 @@ WHEN adding a way for a broadcast leg, fan-out or heal to end:
+@@ -687,9 +687,9 @@ WHEN adding a way for a broadcast leg, fan-out or heal to end:
      (`broadcast_queue.rs`) and the simulation's inline copy
      (`p2p_protoc/broadcast.rs::broadcast_state_to_peers`), pinned by
      `the_simulation_fan_out_counts_its_legs` (exact call counts at statement
--    position). Two known differences: the simulation's streamed full state
-+    position). Three known differences: the simulation's streamed full state
-     counts `sent_full` but no `wire_stream` or stream fate, since its
--    `send_stream` gives no completion signal; and it has no queue, so it
--    never counts `skip_superseded` or `skip_evicted`.
-+    `send_stream` gives no completion signal; it has no queue, so it never
-+    counts `skip_superseded` or `skip_evicted`; and it does not enforce the
-+    per-contract byte budget (#5057), so it never counts `budget_deferred`.
+-    position). Three known differences: the simulation's streamed full state
+-    counts `sent_full` but no `wire_stream` or stream fate, since its
+-    `send_stream` gives no completion signal; it has no queue, so it never
++    position). Three known differences: the simulation's streamed broadcasts
++    count `sent_full` / `sent_delta` but no `wire_stream` or stream fate, since
++    its `send_stream` gives no completion signal; it has no queue, so it never
+     counts `skip_superseded` or `skip_evicted`; and it does not enforce the
+     per-contract byte budget (#5057), so it never counts `budget_deferred`.
    → A stream's fate goes through `record_propagation_stream_fate` (or
-     `PropagationSink::record_stream_fate`), which maps the completion signal
-     to its `wire_stream_*` event.
-@@ -702,7 +703,9 @@ The fields: `client_originated` (a client apply that changed
- state); `sent_delta` / `sent_full` (handed to the bridge); the skips
- `skip_summary_equal`, `skip_cached_converged`, `skip_probe_converged`,
- `skip_empty_delta`, `skip_not_hosted`, `skip_no_address`, `skip_superseded`,
--`skip_evicted`; `send_failed`; transport `wire_short` (one packet),
-+`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
-+budget pacing episode, logged on its own `summary_budget` line when non-zero);
-+`send_failed`; transport `wire_short` (one packet),
- `wire_stream` and its fate `wire_stream_delivered` / `_failed` /
- `_egress_abandoned`, `wire_unobserved` (QUIC path), `wire_send_failed`;
- `fanout_event_dropped` / `heal_event_dropped` (`try_notify` refused); `heal_target` (a heal's leg,
 ```
 
-**File**: `crates/core/src/node/network_bridge.rs` (modified, +1/-0)
+**File**: `crates/core/src/contract/executor.rs` (modified, +6/-0)
 ```diff
-@@ -16,6 +16,7 @@ use tokio::sync::mpsc::{self, Receiver, Sender};
+@@ -3573,6 +3573,12 @@ mod tests {
+                 "per-file transient decode ceiling for offline conformance replay bundles \
+                  (conformance::bundle), not a resident node cache",
+             ),
++            (
++                "MAX_BROADCAST_STREAM_BYTES",
++                "per-stream wire admission ceiling on one BroadcastStreamingPayload \
++                 (operations::update::op_ctx_task), bounded in aggregate by \
++                 InboundStreamBudget, not a resident node cache",
++            ),
+         ];
  
- use crate::message::{NetMessage, NodeEvent};
- 
-+pub(crate) mod broadcast_budget;
- pub(crate) mod broadcast_payload_mix;
- pub(crate) mod broadcast_queue;
- pub(crate) mod broadcast_queue_metrics;
+         // WHAT THE SUM ACTUALLY CONSUMED, not what its source text mentions.
 ```
 
-**File**: `crates/core/src/node/network_bridge/broadcast_budget.rs` (added, +1125/-0)
+**File**: `crates/core/src/contract/executor/pool_tests/disk_budget_gate_tests.rs` (modified, +179/-0)
 ```diff
-@@ -0,0 +1,1125 @@
-+//! Per-contract outbound broadcast byte budget (#5057).
-+//!
-+//! Any third-party WASM contract can impose unbounded outbound broadcast cost
-+//! on its co-hosts, either accidentally (broken `get_state_delta`, non-converging
-+//! merge, or frequently republished multi-MB web containers) or deliberately.
-+//! Cost-pressure eviction (#4861) only acts on zero-demand contracts so it
-+//! cannot break live subscribed apps.
-+//!
-+//! This module enforces a non-destructive per-contract token bucket on actual
-+//! wire broadcast bytes, independent of subscriber count and independent of
-+//! whether the contract labels its payload a delta or full state:
-+//!
-+//! - When a contract has credit (`tokens >= 0`), its queued legs send normally.
-+//! - When a contract commits bytes to the wire, its bucket is debited by the
-+//!   exact wire length (`tokens` may go negative down to `-MAX_DEBT_BYTES` so
-+//!   a legitimate state larger than the burst never deadlocks).
-+//! - While `tokens < 0`, `BroadcastQueue::pop_ready` skips that contract's legs
-+//!   without blocking healthy contracts in the same lane. Because
-+//!   `BroadcastQueue` holds at most one pending entry per `(contract, peer)`,
-+//!   any newer updates arriving while deferred overwrite the queued state in
-+//!   place (`SkipSuperseded`) and coalesce automatically into a single send
-+//!   once tokens refill.
-+//! - When a contract has spent over half its burst (`tokens < burst / 2`) or
-+//!   when admitting another leg could overshoot remaining tokens based on its
-+//!   queued `state_size`, at most one un-debited leg probes at a time so a
-+//!   large or near-zero contract cannot launch a full lane of concurrent sends
-+//!   before the first leg debits its wire bytes.
-+//! - Pacing is enforced in the production `BroadcastQueue` only; the inline
-+//!   `simulation_tests` fan-out (`p2p_protoc/broadcast.rs`) does not consult
-+//!   the budget so deterministic convergence sims are not stalled on token
-+//!   refill windows.
-+
-+#![cfg_attr(feature = "simulation_tests", allow(dead_code))]
-+
-+#[cfg(test)]
-+use std::sync::atomic::AtomicBool;
-+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
-+use std::sync::{Arc, OnceLock};
-+use std::time::Duration;
-+
-+use dashmap::DashMap;
-+use freenet_stdlib::prelude::ContractInstanceId;
-+use parking_lot::Mutex;
-+use tokio::sync::Notify;
-+use tokio::time::Instant;
-+
-+use crate::transport::global_bandwidth::GlobalBandwidthManager;
-+use crate::util::time_source::DynTimeSource;
-+
-+/// Default sustained per-contract broadcast ceiling: 4 KiB/s (~14.7 MB/h,
-+/// ~350 MB/day per contract per node). Offline simulation over 51,791 live
-+/// `(peer, contract)` series showed 0% throttling on active chat rooms while
-+/// pacing runaway multi-MB contracts that accounted for >60% of broadcast bytes.
-+pub(crate) const DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 4.0 * 1024.0;
-+
-+/// Default per-contract burst capacity: 2 MiB. Absorbs normal interactive
-+/// spikes and full-state syncs for medium contracts with zero added delay.
-+pub(crate) const DEFAULT_CONTRACT_BURST_BYTES: f64 = 2.0 * 1024.0 * 1024.0;
-+
-+/// Maximum share of a node's configured upload cap (#6375 / #6465) that any
-+/// single contract's sustained broadcast budget may claim.
-+pub(crate) const NODE_CAP_SINGLE_CONTRACT_SHARE: f64 = 0.20;
-+
-+/// Hard lower floor on sustained per-contract rate (512 B/s) so a low upload
-+/// cap can never divide by zero or freeze convergence.
-+pub(crate) const MIN_CONTRACT_BUDGET_BYTES_PER_SEC: f64 = 512.0;
-+
-+/// Ratio of burst capacity (in seconds of sustained rate) when scaling burst
-+/// down proportionally with a lower node upload cap: 512s * 4 KiB/s = 2 MiB.
-+const BURST_SECONDS: f64 = DEFAULT_CONTRACT_BURST_BYTES / DEFAULT_CONTRACT_BUDGET_BYTES_PER_SEC;
-+
-+/// Hard ceiling on negative token debt per contract (50 MiB, matching
-+/// `MAX_STATE_SIZE`). Prevents unbounded debt accumulation while still letting
-+/// any valid single state send once its bucket reaches zero.
-+const MAX_DEBT_BYTES: f64 = 50.0 * 1024.0 * 1024.0;
-+
-+/// Cap on the sleep duration returned to `drain_lane` for a paced contract.
-+/// Ensures that raising or clearing the node's live upload cap in the
-+/// dashboard takes effect within a few seconds without cross-module notify
-+/// plumbing.
-+pub(crate) const MAX_WAKE_POLL_INTERVAL: Duration = Duration::from_secs(5);
-+
-+/// Lower bound on any non-ready wait duration so sub-millisecond floating-point
-+/// rounding can never return `Duration::ZERO` and busy-spin `drain_lane`.
-+const MIN_NONZERO_WAIT: Duration = Duration::from_millis(1);
-+
-+/// Prune fully-refilled idle buckets once the map reaches this size.
-+const PRUNE_AT: usize = 1024;
-+
-+/// Hard ceiling on tracked contracts in the budget map (AGENTS.md GC rule).
-+const MAX_TRACKED: usize = 4096;
-+
-+/// Number of idle, non-indebted entries batch-evicted if `prune()` alone
-+/// cannot bring `buckets.len()` below `MAX_TRACKED`.
-+const EVICT_BATCH:
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +1602/-183)
-```diff
-@@ -508,6 +508,9 @@ pub(super) struct QueueScheduling {
-     queued_class: QueuedPayloadClass,
-     /// The concurrency permit gating this send's bytes onto the wire.
-     permit: SendLanePermit,
-+    /// Per-contract outbound byte budget claim (#5057). Debited when bytes
-+    /// commit to the transport, or released undebited on early skip/error.
-+    budget_claim: super::broadcast_budget::BudgetClaim,
+@@ -1671,3 +1671,182 @@ async fn verify_and_store_contract_rolls_back_on_budget_and_preserves_hosted_and
+         "failed second instance must preserve shared wasm disk charge"
+     );
  }
++
++#[tokio::test(flavor = "current_thread")]
++async fn executor_rejects_oversized_delta_and_drops_oversized_queued_replays_at_boundary() {
++    use std::sync::Arc;
++    use std::sync::atomic::{AtomicU64, Ordering};
++
++    use crate::contract::executor::init_tracker::QueuedOperation;
++    use crate::contract::executor::mock_wasm_runtime::UpdateOverride;
++    use crate::wasm_runtime::MAX_STATE_SIZE;
++    use freenet_stdlib::prelude::{Parameters, StateDelta};
++
++    let mut executor = Executor::new_mock_wasm(
++        "oversized-delta-boundary",
++        MockStateStorage::new(),
++        None,
++        None,
++    )
++    .await
++    .expect("build mock-wasm executor");
++
++    let contract = test_contract(b"oversized_delta_boundary_contract");
++    let key = contract.key();
++    let initial = WrappedState::new(b"initial".to_vec());
++    executor
++        .upsert_contract_state(
++            key,
++            Either::Left(initial.clone()),
++            RelatedContracts::default(),
++            Some(contract),
++        )
++        .await
++        .expect("install initial contract state");
++
++    // Count every WASM `update_state` call so each oversized check proves the
++    // pre-WASM guard fired rather than falling through to `commit_state_update`.
++    let wasm_calls = Arc::new(AtomicU64::new(0));
++    executor
++        .mock_runtime_mut()
++        .update_overrides
++        .insert(*key.id(), UpdateOverride::NonIdempotent(wasm_calls.clone()));
++
++    // 1. `upsert_contract_state` Either::Right(delta): MAX_STATE_SIZE + 1 rejected before WASM.
++    let err = executor
++        .upsert_contract_state(
++            key,
++            Either::Right(StateDelta::from(vec![0xAA; MAX_STATE_SIZE + 1])),
++            RelatedContracts::default(),
++            None,
++        )
++        .await
++        .expect_err("delta of MAX_STATE_SIZE + 1 must be rejected");
++    assert!(
++        err.to_string().contains("delta size")
++            && err.to_string().contains("exceeds maximum allowed"),
++        "oversized delta error must come from pre-WASM delta guard, got: {err}"
++    );
++    assert_eq!(
++        wasm_calls.load(Ordering::SeqCst),
++        0,
++        "oversized delta must be rejected before invoking WASM update_state"
++    );
++    assert_eq!(
++        executor
++            .state_store
++            .get(&key)
++            .await
++            .expect("read stored state")
++            .as_ref(),
++        initial.as_ref(),
++        "rejected oversized delta must leave stored state untouched"
++    );
++
++    // 2. Exact boundary: delta of MAX_STATE_SIZE passes the pre-WASM guard and invokes WASM.
++    executor
++        .upsert_contract_state(
++            key,
++            Either::Right(StateDelta::from(vec![0xBB; MAX_STATE_SIZE])),
++            RelatedContracts::default(),
++            None,
++        )
++        .await
++        .expect("delta of exact MAX_STATE_SIZE must pass pre-WASM guard");
++    let calls_after_step2 = wasm_calls.load(Ordering::SeqCst);
++    assert_eq!(
++        calls_after_step2, 1,
++        "exact MAX_STATE_SIZE delta must reach WASM update_state once"
++    );
++
++    // 3. `replay_queued_ops`: oversized queued state (MAX_STATE_SIZE + 1) and
++    //    oversized queued delta (MAX_STATE_SIZE + 1) are both dropped BEFORE WASM.
++    let params = Parameters::from(vec![]);
++    let mut installed = WrappedState::new(b"replay-base".to_vec());
++    let committed_over = executor
++        .replay_queued_ops(
++            key,
++            &params,
++            &mut installed,
++            vec![
++                QueuedOperation {
++                    update: Either::Left(WrappedState::new(vec![0xCC; MAX_STATE_SIZE + 1])),
++                    related_contracts: RelatedContracts::default(),
++                    queued_at_nanos: 0,
++                },
++                QueuedOperation {
++                    update: Either::Right(StateDelta::from(vec![0xDD; MAX_STATE_SIZE + 1])),
++                    related_contracts: RelatedContracts::default(),
++                    queued_at_nanos: 0,
++                },
++            ],
++            0,
++        )
++        .await;
++    assert!(
++        !committed_over,
++        "oversized queued state and delta must both be dropped"
++    );
++    assert_eq!(
++        wasm_calls.load(Ordering::SeqCst),
++        calls_after_step2,
++        "oversized queued state and delta must be dropped before invoking WASM"
++    );
++    assert_eq!(installed.as_ref(), b"replay-base");
++
++    // 4. Exact boundary in `replay_queued_ops`: leading oversized op is skipped
++    //    pre-WASM while exact MAX_STATE_SIZE state and delta invoke WASM and commit.
++    let committed_boundary_state = executor
++        .replay_queued_ops(
++            key,
++            &params,
++            &mut installed,
++            vec![
++  
+```
+
+**File**: `crates/core/src/contract/executor/runtime/executor_impl.rs` (modified, +41/-0)
+```diff
+@@ -967,6 +967,23 @@ where
+                     vec![UpdateData::State(incoming_state.clone().into())]
+                 }
+                 Either::Right(delta) => {
++                    let delta_size = delta.as_ref().len();
++                    if delta_size > MAX_STATE_SIZE {
++                        tracing::warn!(
++                            contract = %key,
++                            size_bytes = delta_size,
++                            limit_bytes = MAX_STATE_SIZE,
++                            "Rejecting oversized delta before WASM update"
++                        );
++                        return Err(ExecutorError::request(StdContractError::Put {
++                            key,
++                            cause: format!(
++                                "delta size {delta_size} bytes exceeds maximum allowed \
++                                 {MAX_STATE_SIZE} bytes"
++                            )
++                            .into(),
++                        }));
++                    }
+                     vec![UpdateData::Delta(delta)]
+                 }
+             };
+@@ -2817,11 +2834,35 @@ where
+                 "Replaying queued operation after initialization"
+             );
  
- /// Process-global UPDATE-broadcast stream-assembly telemetry (#4440).
-@@ -906,12 +909,14 @@ mod queue {
-     use std::sync::atomic::{AtomicBool, Ordering};
-     use std::time::Instant;
++            // Dropping an oversized queued entry with a warning (rather than
++            // triggering a resync) is safe: no valid contract state or delta can
++            // exceed `MAX_STATE_SIZE` under network admission rules, so any
++            // entry above the cap is malformed or from a pre-guard caller.
+             let replay_updates = match op.update {
+                 Either::Left(state) => {
++                    let state_size = state.as_ref().len();
++                    if state_size > MAX_STATE_SIZE {
++                        tracing::warn!(
++                            contract = %key,
++                            size_bytes = state_size,
++                            limit_bytes = MAX_STATE_SIZE,
++                            "Dropping oversized queued state before WASM replay"
++                        );
++                        continue;
++                    }
+                     vec![UpdateData::State(state.into())]
+                 }
+                 Either::Right(delta) => {
++                    let delta_size = delta.as_ref().len();
++                    if delta_size > MAX_STATE_SIZE {
++                        tracing::warn!(
++                            contract = %key,
++                            size_bytes = delta_size,
++                            limit_bytes = MAX_STATE_SIZE,
++                            "Dropping oversized queued delta before WASM replay"
++                        );
++                        continue;
++                    }
+                     vec![UpdateData::Delta(delta)]
+                 }
+             };
+```
+
+**File**: `crates/core/src/node.rs` (modified, +54/-13)
+```diff
+@@ -64,11 +64,11 @@ pub(crate) use network_bridge::broadcast_queue_metrics::BROADCAST_QUEUE_EFFICIEN
+ pub(crate) use network_bridge::p2p_protoc::{
+     ANTI_ENTROPY_DIGEST_MIN_VERSION, BROADCAST_TARGET_LIST_MIN_VERSION,
+     CODE_HASH_FIRST_MIN_VERSION, HASH_BEFORE_STREAM_MIN_VERSION, HASH_FIRST_SUMMARIES_MIN_VERSION,
+-    PLUMTREE_MIN_VERSION, QUIC_NATIVE_MIN_VERSION, SUMMARY_FIRST_PUT_MIN_VERSION,
+-    version_supports_anti_entropy_digests, version_supports_broadcast_target_list,
+-    version_supports_code_hash_first, version_supports_hash_before_stream,
+-    version_supports_hash_first_summaries, version_supports_plumtree,
+-    version_supports_summary_first_put,
++    PLUMTREE_MIN_VERSION, QUIC_NATIVE_MIN_VERSION, STREAM_DELTA_MIN_VERSION,
++    SUMMARY_FIRST_PUT_MIN_VERSION, version_supports_anti_entropy_digests,
++    version_supports_broadcast_target_list, version_supports_code_hash_first,
++    version_supports_hash_before_stream, version_supports_hash_first_summaries,
++    version_supports_plumtree, version_supports_stream_delta, version_supports_summary_first_put,
+ };
+ // The visited-peers bloom gates its index check on the handshake floor (#5994).
+ pub(crate) use network_bridge::p2p_protoc::parse_crate_version;
+@@ -95,6 +95,9 @@ pub(crate) use network_bridge::p2p_protoc::HASH_FIRST_SHIPPED_IN;
+ #[allow(unused_imports)]
+ pub(crate) use network_bridge::p2p_protoc::PLUMTREE_SHIPPED_IN;
+ #[cfg(test)]
++#[allow(unused_imports)]
++pub(crate) use network_bridge::p2p_protoc::STREAM_DELTA_SHIPPED_IN;
++#[cfg(test)]
+ pub(crate) use network_bridge::{EventLoopNotificationsReceiver, event_loop_notification_channel};
+ // Source-walk helpers for crate-wide source pins outside `network_bridge`.
+ #[cfg(test)]
+@@ -563,6 +566,10 @@ pub struct NodeConfig {
+     /// ([`PLUMTREE_MIN_VERSION`]). `None` in production.
+     #[serde(skip)]
+     pub(crate) plumtree_floor_override: Option<(u8, u8, u16)>,
++    /// Test-only override for the streamed large broadcast delta version floor
++    /// ([`STREAM_DELTA_MIN_VERSION`]). `None` in production.
++    #[serde(skip)]
++    pub(crate) stream_delta_floor_override: Option<(u8, u8, u16)>,
+     /// Simulation-only: the protocol version this node advertises in its
+     /// transport handshakes instead of the real one, so a simulation can
+     /// emulate an older peer (`SimNetwork::with_node_advertised_version`).
+@@ -1011,6 +1018,7 @@ impl NodeConfig {
+             hash_before_stream_floor_override: None,
+             code_hash_first_floor_override: None,
+             plumtree_floor_override: None,
++            stream_delta_floor_override: None,
+             advertised_version_override: None,
+             quic_native_floor_override: None,
+             native_connect_override: None,
+@@ -2091,7 +2099,7 @@ where
+                 // each `UpdateClass`, not across all six wire variants —
+                 // the pre-#5510 wording said the latter and is no longer
+                 // true. The anti-bypass property it protected survives:
+-                // the four `BroadcastTo*` opcodes share ONE budget and
++                // the five `BroadcastTo*` opcodes share ONE budget and
+                 // the two `RequestUpdate*` opcodes share the other, so
+                 // switching opcode gains at most the broadcast class,
+                 // which is itself bounded and whose trade-off is written
+@@ -2115,7 +2123,8 @@ where
+                     | update::UpdateMsg::OfferState { key, .. }
+                     | update::UpdateMsg::OfferResponse { key, .. }
+                     | update::UpdateMsg::BroadcastPrune { key, .. }
+-                    | update::UpdateMsg::BroadcastGraft { key, .. } => *key,
++                    | update::UpdateMsg::BroadcastGraft { key, .. }
++                    | update::UpdateMsg::BroadcastToDeltaStreaming { key, .. } => *key,
+                 };
  
--    use freenet_stdlib::prelude::{ContractKey, WrappedState};
-+    use freenet_stdlib::prelude::{ContractInstanceId, ContractKey, WrappedState};
-     use tokio::sync::{Mutex, Notify, Semaphore};
+                 // Phase 7 ban-list gate. Runs BEFORE offer control handling and
+@@ -2197,12 +2206,13 @@ where
+                     | update::UpdateMsg::RequestUpdateStreaming { .. }
+                     | update::UpdateMsg::BroadcastToStreaming { .. }
+                     | update::UpdateMsg::BroadcastToV2 { .. }
+-                    | update::UpdateMsg::BroadcastToStreamingV2 { .. } => {}
++                    | update::UpdateMsg::BroadcastToStreamingV2 { .. }
++                    | update::UpdateMsg::BroadcastToDeltaStreaming { .. } => {}
+                 }
  
-     use crate::node::OpManager;
-+    use crate::operations::update::propagation_stats::{PropagationEvent, PropagationSink};
-     use crate::ring::{PeerKey, PeerKeyLocation};
+                 // Which budget this message is charged against (#5510).
+-                // Matched exhaustively, and the four broadcast opcodes map
+-                // to ONE class so switching between them gains nothing —
++                // Matched exhaustively, and the five broadcast opcodes map
++                // to ONE class so switching between them gains nothing:
+                 // see `crate::ring::update_rate_limit::UpdateClass`. A new
+                 // UPDATE wire variant will fail to compile here, which is
+                 // the point: it must be clas
+```
+
+**File**: `crates/core/src/node/network_bridge/broadcast_queue.rs` (modified, +1218/-89)
+```diff
+@@ -192,10 +192,7 @@ const BROADCAST_QUEUE_PAYLOAD_SIZE_THRESHOLD: usize = 64 * 1024;
+ /// The cost is that the small deltas of a state this large share the large
+ /// lane's two permits. That is the pre-#4961 behaviour, kept only for states
+ /// this size.
+-// Only read by the production queue, which is cfg'd out under
+-// `simulation_tests`.
+-#[cfg_attr(feature = "simulation_tests", allow(dead_code))]
+-const LARGE_STATE_LANE_THRESHOLD: usize = 4 * 1024 * 1024;
++pub(super) const LARGE_STATE_LANE_THRESHOLD: usize = 4 * 1024 * 1024;
  
-+    use super::super::broadcast_budget::{BroadcastBudget, BudgetCheck, BudgetDecision};
-     use super::super::broadcast_spacing::BroadcastSpacing;
-     use super::super::p2p_protoc::P2pBridge;
-     use super::FanoutTargets;
-@@ -1019,12 +1024,17 @@ mod queue {
- 
-     /// What [`QueueState::pop_ready`] found for a lane.
-     enum PopReady {
--        Ready(BroadcastEntry),
-+        Ready {
-+            entry: Box<BroadcastEntry>,
-+            newly_paced: Vec<ContractInstanceId>,
-+        },
-         /// Entries are queued but none may be sent yet. `wake_in` is the
--        /// shortest remaining spacing among them; `None` means every blocked
--        /// entry waits on an in-flight send, whose completion wakes the lane.
-+        /// shortest remaining spacing or budget wait among them; `None` means
-+        /// every blocked entry waits on an in-flight send, whose completion
-+        /// wakes the lane.
-         Blocked {
-             wake_in: Option<std::time::Duration>,
-+            newly_paced: Vec<ContractInstanceId>,
-         },
-         Empty,
-     }
-@@ -1245,41 +1255,96 @@ mod queue {
-             Some(entry)
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ // The simulation feature replaces the production queue, but keeps the shared
+@@ -2967,6 +2964,32 @@ mod queue {
+                  peer that receives one cannot decode it and the connection is \
+                  CLOSED"
+             );
++
++            // Version-gate pin for `BroadcastToDeltaStreaming` on BOTH the
++            // production send site and the simulation inline fan-out copy.
++            let delta_gate = body
++                .find("supports_stream_delta(")
++                .expect("production send site must consult supports_stream_delta");
++            let delta_variant = body
++                .find("UpdateMsg::BroadcastToDeltaStreaming {")
++                .expect("production send site must be able to emit BroadcastToDeltaStreaming");
++            assert!(
++                delta_gate < delta_variant,
++                "supports_stream_delta (offset {delta_gate}) must precede \
++                 BroadcastToDeltaStreaming (offset {delta_variant})"
++            );
++            let sim_src = include_str!("p2p_protoc/broadcast.rs");
++            let sim_gate = sim_src
++                .find("supports_stream_delta(")
++                .expect("simulation fan-out must consult supports_stream_delta");
++            let sim_variant = sim_src
++                .find("UpdateMsg::BroadcastToDeltaStreaming {")
++                .expect("simulation fan-out must be able to emit BroadcastToDeltaStreaming");
++            assert!(
++                sim_gate < sim_variant,
++                "sim supports_stream_delta (offset {sim_gate}) must precede \
++                 BroadcastToDeltaStreaming (offset {sim_variant})"
++            );
          }
  
--        /// Pop the oldest entry queued for `lane` that may be SENT now (#5842):
--        /// no send for its `(contract, peer)` is in flight, and the previous one
--        /// finished at least `BROADCAST_PEER_SPACING` ago. An entry that is not
--        /// ready stays queued, so a newer state for the pair still replaces it.
-+        /// Pop the oldest entry queued for `lane` that may be SENT now (#5842,
-+        /// #5057): no send for its `(contract, peer)` is in flight, the
-+        /// previous one finished at least `BROADCAST_PEER_SPACING` ago, and
-+        /// its contract's outbound byte budget admits another leg. An entry
-+        /// that is not ready stays queued, so a newer state for the pair still
-+        /// replaces it (`SkipSuperseded`).
-         fn pop_ready(
-             &mut self,
-             lane: QueuedPayloadClass,
-             now: Instant,
-             spacing: &BroadcastSpacing,
-+            budget: &BroadcastBudget,
-         ) -> PopReady {
-             let order = match lane {
-                 QueuedPayloadClass::Small => &self.small_order,
-                 QueuedPayloadClass::Large => &self.large_order,
-             };
-+            let (budget_now, budget_rate, budget_burst) = budget.snapshot();
-             let mut blocked = false;
-             let mut wake_in: Option<std::time::Duration> = None;
--            let mut ready = None;
-+            let mut ready: Option<u64> = None;
-+            let mut newly_paced = Vec::new();
-+            // Maps a budget-blocked contract to the minimum `state_size` known
-+            // to be blocked during this scan (`0` for `Deferred`, so every
-+            // entry for that contract is skipped without re-hitting DashMap).
-+            let mut skipped_contracts: Option<HashMap<ContractInstanceId, usize>> = None;
-             for (seq, key) in order {
-                 if self.active.contains_key(key) {
-                     // Woken when that send finishes; see `ActiveSendGuard`.
-                     blocked = true;
-                     continue;
-                 }
-+                let estimated_bytes = self.entries.get(key).map_or(0, |e| e.state_size);
-+                if skipped_contracts
-+                    .as_ref()
-+                    .and_then(|map| map.get(key.0.id()))
-+                    .is_some_and(|&min_blocked| estimated_bytes >= min_blocked)
-+                {
-+                    blocked = true;
-+                    continue;
-+                }
-                 let peer = PeerKey::from(key.1.pub_key().clone());
-                 if let Some(wait) = spacing.remaining(key.0.id(), &peer) {
-                     blocked = true;
-                     wake_in = Some(wake_in.map_or(wait, |w| w.min(wait)));
-                     continue;
-                 }
--                ready = Some(*seq);
--                break;
-+                match budget.check_read
-```
-
-**File**: `crates/core/src/node/network_bridge/broadcast_spacing.rs` (modified, +2/-1)
-```diff
-@@ -289,8 +289,9 @@ mod tests {
-     #[test]
-     fn both_fan_out_paths_apply_the_spacing() {
-         let drain = region(QUEUE_SRC, "    async fn drain_lane<D, F>(", "\n    }\n");
-+        let drain_compact: String = drain.chars().filter(|c| !c.is_whitespace()).collect();
-         assert!(
--            drain.contains("q.pop_ready(lane, Instant::now(), &group.spacing)"),
-+            drain_compact.contains("q.pop_ready(lane,Instant::now(),&group.spacing,"),
-             "the production drain must pop through the spacing-aware pop_ready"
-         );
-         assert!(
-```
-
-**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +7/-1)
-```diff
-@@ -1534,6 +1534,8 @@ impl P2pConnManager {
-             .try_set_own_addr(advertised_addr);
-         #[cfg(not(feature = "simulation_tests"))]
-         let broadcast_spacing = bridge.op_manager.broadcast_spacing.clone();
-+        #[cfg(not(feature = "simulation_tests"))]
-+        let broadcast_budget = bridge.op_manager.broadcast_budget.clone();
+         /// #5147: the target list must survive the queue, and a dedup
+@@ -5832,23 +5855,21 @@ pub(crate) fn target_list_for(
+     ))
+ }
  
-         // Uptime is measured from here — the last step of node construction,
-         // immediately before the event loop starts serving. Reading `now()` once
-@@ -1663,6 +1665,9 @@ impl P2pConnManager {
-                             min_per_connection,
-                         ));
-                     live_bw_op_manager.set_live_bandwidth(control);
-+                    live_bw_op_manager
-+                        .broadcast_budget
-+                        .attach_global_bandwidth(Arc::clone(manager));
-                 }),
-             ledbat_min_ssthresh: config.config.network_api.ledbat_min_ssthresh,
-             congestion_config: config.config.network_api.build_congestion_config(),
-@@ -1672,8 +1677,9 @@ impl P2pConnManager {
-             broadcast_retries: HashMap::new(),
-             broadcast_no_target_streak: Default::default(),
-             #[cfg(not(feature = "simulation_tests"))]
--            broadcast_queue: super::broadcast_queue::BroadcastQueue::with_spacing(
-+            broadcast_queue: super::broadcast_queue::BroadcastQueue::with_spacing_and_budget(
-                 broadcast_spacing,
-+                broadcast_budget,
-             ),
-         })
-     }
+-/// Whether a computed delta of `delta_len` bytes is sent as the full state,
+-/// by stream, rather than as an inline message, for a stored state of
+-/// `state_len` bytes.
++/// Whether a computed delta of `delta_len` bytes requires streaming rather
++/// than an inline message for a stored state of `state_len` bytes.
+ ///
+ /// An inline message is handed to the bridge and the leg returns, releasing
+ /// its lane permit while the message waits in the transport's queue, so the
+ /// lanes limit how many inline payloads are built at once, not how many are
+ /// resident. A stream holds its lane permit while it is sent, for up to
+-/// [`STREAM_PERMIT_HOLD`]. The stream payload can only carry a full state, so
+-/// for a state of at least [`LARGE_STATE_LANE_THRESHOLD`] every delta over
+-/// the streaming threshold (the same comparison as `should_use_streaming`) is
+-/// replaced by the state. A large-state fan-out then sends inline only
+-/// payloads of at most the threshold.
+-///
+-/// The cost is bandwidth: a large contract with medium-sized deltas sends its
+-/// whole state to every co-host. Smaller states, and a state at or under the
+-/// streaming threshold (an operator can raise it), are not swapped.
++/// [`STREAM_PERMIT_HOLD`]. For a state of at least [`LARGE_STATE_LANE_THRESHOLD`],
++/// every delta over the streaming threshold (the same comparison as
++/// `should_use_streaming`) must stream: post-`STREAM_DELTA_MIN_VERSION` peers
++/// receive the delta via `UpdateMsg::BroadcastToDeltaStreaming` when
++/// `delta_len < state_len / 2`, while pre-floor peers or deltas `>= state_len / 2`
++/// fall back to streaming the shared full state (`FullLargeDeltaStreamed`, or
++/// `FullNotEfficient` when `delta_len >= state_len`). A large-state fan-out
++/// then sends inline only payloads of at most the threshold.
+ fn delta_sent_as_full_state(
+     delta_len: usize,
+     state_len: usize,
+@@ -6182,6 +6203,10 @@ pub(super) async fn broadcast_to_single_peer(
+     // smaller than the state), so the ratio of these two inputs field-checks
+     // the old pre-compute proxy rather than restating the trigger. See #3335.
+     let mut not_efficient_gate_inputs: Option<(usize, usize)> = None;
++    let peer_supports_stream_delta = op_manager
++        .ring
++        .connection_manager
++        .supports_stream_delta(peer_addr);
+     // #4961: WHY a tracked peer has no cached summary. Set only on the
+     // `FullNoTheirSummaryTracked` arm below, where the entry exists to be read.
+     let (payload, sent_delta, payload_arm) = match (&our_summary, &their_summary) {
+@@ -6212,14 +6237,40 @@ pu
 ```
 
-**File**: `crates/core/src/node/network_bridge/p2p_protoc/large_state_fanout_tests.rs` (modified, +5/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc.rs` (modified, +28/-0)
 ```diff
-@@ -77,6 +77,11 @@ fn fan_out(id: &str, delta_bytes: usize) -> Fanout {
-         .expect("runtime");
-     let state = WrappedState::new(vec![0x5A; STATE_LEN]);
-     let (mut mgr, op_manager, key, handler) = rt.block_on(node(id, state.clone(), delta_bytes));
-+    // These tests measure peak resident memory of the Large-lane concurrency
-+    // bound under a synthetic 20 x 30 MiB = 600 MiB single-contract burst.
-+    // Disable the #5057 per-contract byte budget so the lane-bound test does
-+    // not wait hours for token refill.
-+    op_manager.broadcast_budget.disable_for_test();
-     assert_eq!(
-         op_manager.streaming_threshold, STREAMING_THRESHOLD,
-         "the threshold cases below are written against the default"
+@@ -1326,6 +1326,34 @@ pub(crate) fn version_supports_plumtree(
+     remote.is_some_and(|v| v >= floor)
+ }
+ 
++/// Has streamed large broadcast deltas (`UpdateMsg::BroadcastToDeltaStreaming`)
++/// actually shipped, and in which release?
++///
++/// Guarded by `stream_delta_floor_tracks_the_shipping_release`: `None` means
++/// [`STREAM_DELTA_MIN_VERSION`] is a prediction that must stay strictly above
++/// the current crate version; `Some(v)` means it shipped in `v`, which must
++/// equal the floor. Write the literal release tuple when shipping.
++#[cfg_attr(not(test), allow(dead_code))]
++pub(crate) const STREAM_DELTA_SHIPPED_IN: Option<(u8, u8, u16)> = None;
++
++/// Version floor for streamed large broadcast deltas
++/// (`UpdateMsg::BroadcastToDeltaStreaming`, index 10).
++///
++/// Below this floor, a peer has no variant index 10 on `UpdateMsg` and would
++/// close the connection on bincode decode failure. Fail-closed on unknown or
++/// pre-floor versions; fallback is streaming full state (`FullLargeDeltaStreamed`)
++/// or inline `BroadcastTo[V2]`.
++pub(crate) const STREAM_DELTA_MIN_VERSION: (u8, u8, u16) = (0, 2, 171);
++
++/// Pure version gate for streamed large broadcast deltas: `true` iff `remote`
++/// is known (`Some`) and at least `floor`. Fail-closed on `None`.
++pub(crate) fn version_supports_stream_delta(
++    remote: Option<(u8, u8, u16)>,
++    floor: (u8, u8, u16),
++) -> bool {
++    remote.is_some_and(|v| v >= floor)
++}
++
+ use crate::operations::connect::native::NativeWire;
+ 
+ /// Version floor for the QUIC-native fields of `ConnectMsg` (#5940): the
 ```
 
-**File**: `crates/core/src/node/op_state_manager.rs` (modified, +10/-0)
+**File**: `crates/core/src/node/network_bridge/p2p_protoc/broadcast.rs` (modified, +134/-71)
 ```diff
-@@ -233,6 +233,10 @@ pub(crate) struct OpManager {
-     /// than the receiver's rate limit allows (#5842). See
-     /// [`crate::node::network_bridge::broadcast_spacing`].
-     pub broadcast_spacing: Arc<crate::node::network_bridge::broadcast_spacing::BroadcastSpacing>,
-+    /// Per-contract outbound broadcast byte budget (#5057). Bounds what any
-+    /// single contract can push onto the wire regardless of subscriber count,
-+    /// deferring and coalescing pending legs while a contract is in debt.
-+    pub broadcast_budget: Arc<crate::node::network_bridge::broadcast_budget::BroadcastBudget>,
-     /// Verify-soon checks of this node's own originated UPDATEs (#6143),
-     /// driven by `verify_soon::run_verify_soon`.
-     pub(crate) verify_soon: Arc<crate::operations::update::verify_soon::VerifySoon>,
-@@ -459,6 +463,7 @@ impl Clone for OpManager {
-             broadcast_tree: self.broadcast_tree.clone(),
-             broadcast_coverage: self.broadcast_coverage.clone(),
-             broadcast_spacing: self.broadcast_spacing.clone(),
-+            broadcast_budget: self.broadcast_budget.clone(),
-             verify_soon: self.verify_soon.clone(),
-             update_propagation_stats: self.update_propagation_stats.clone(),
-             pending_broadcasts: self.pending_broadcasts.clone(),
-@@ -938,6 +943,11 @@ impl OpManager {
-                     InstantTimeSrc::new(),
-                 )),
-             ),
-+            broadcast_budget: Arc::new(
-+                crate::node::network_bridge::broadcast_budget::BroadcastBudget::new(Arc::new(
-+                    InstantTimeSrc::new(),
-+                )),
-+            ),
-             update_propagation_stats,
-             pending_broadcasts: Arc::new(
-                 crate::operations::update::pending_broadcast::PendingBroadcastStore::new(),
+@@ -1169,61 +1169,99 @@ impl P2pConnManager {
+                 }
+             }
+ 
+-            // Compute delta if we have their summary (uses memoization cache)
++            // Compute delta if we have their summary (uses memoization cache).
+             // Track whether we successfully computed a delta vs sent full state
+-            let (payload, sent_delta) = match (&our_summary, &their_summary) {
+-                (Some(ours), Some(theirs)) => {
+-                    match op_manager
+-                        .interest_manager
+-                        .compute_delta(op_manager, &key, theirs, ours, new_state.size())
+-                        .await
+-                    {
+-                        Ok(Some(delta)) => (
+-                            crate::message::DeltaOrFullState::Delta(delta.as_ref().to_vec()),
+-                            true,
+-                        ),
+-                        Ok(None) => {
+-                            // Empty delta = the peer is logically converged
+-                            // despite byte-differing summaries. The pre-fix
+-                            // arm sent FULL STATE here (the
+-                            // nondeterministic-summary heal storm). Mirrors
+-                            // production `broadcast_to_single_peer`: skip.
+-                            tracing::trace!(
+-                                contract = %key,
+-                                peer = %peer_addr,
+-                                "Skipping broadcast - contract reported empty \
+-                                 delta (peer converged)"
+-                            );
+-                            // Same converged outcome as the skip above, so the
+-                            // same TTL refresh. Mirrors production's
+-                            // `Ok(None)` arm in `broadcast_to_single_peer`.
+-                            op_manager
+-                                .interest_manager
+-                                .refresh_peer_interest(&key, &peer_key);
+-                            count(PropagationEvent::SkipEmptyDelta);
+-                            skipped_summary_match += 1;
+-                            continue;
+-                        }
+-                        Err(err) => {
+-                            tracing::debug!(
+-                                contract = %key,
+-                                error = %err,
+-                                "Delta computation failed, falling back to full state"
++            // and whether the peer supports streamed deltas as sampled AFTER
++            // `compute_delta.await` (no further `.await` occurs on the delta
++            // branch before `bridge.send`, eliminating any mid-leg downgrade window).
++            let (payload, sent_delta, peer_supports_stream_delta) =
++                match (&our_summary, &their_summary) {
++                    (Some(ours), Some(theirs)) => {
++                        let delta_res = op_manager
++                            .interest_manager
++                            .compute_delta(op_manager, &key, theirs, ours, new_state.size())
++                            .await;
++                        let peer_supports_stream_delta = op_manager
++                            .ring
++                            .connection_manager
++                            .supports_stream_delta(peer_addr);
++                        let state_is_large = new_state.size()
++                            >= super::super::broadcast_queue::LARGE_STATE_LANE_THRESHOLD
++                            && crate::operations::should_use_streaming(
++                                op_manager.streaming_threshold,
++                                new_state.size(),
+                             );
+-                            (
+-                                crate::message::DeltaOrFullState::FullState(
+-                                    new_state.as_ref().to_vec(),
+-                                ),
+-                                false,
+-                            )
++                        match delta_res {
++                            Ok(Some(delta))
++                                if crate::operations::should_use_streaming(
++                                    op_manager.streaming_threshold,
++                                    delta.as_ref().len(),
++                                ) && ((peer_supports_stream_delta
++                                    && delta.as_ref().len() >= new_state.size())
++                                    || (state_is_large
++                                        && (!peer_supports_stream_delta
++                                            || delta.as_ref().len() >= new_state.size() / 2))) =>
++                            {
++                                // Fall back BEFORE the #5842 `full_state_snapshot` block
++                                // below so the full-state leg gets a paired (state, summary)
++                                // snapshot.
++                                (
++                               
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6479** (2026-12-01): feat(update): version-gated streamed large broadcast deltas (@sanity)
 - **PR #6478** (2026-12-01): feat(broadcast): per-contract broadcast byte budget (#5057) (@sanity)
 - **PR #6477** (2026-11-30): build: sync main to 0.2.170 after release (@sanity)
 - **PR #6476** (2026-11-30): chore(release): record that 0.2.170 ships code-hash-first and Plumtree (@sanity)
 - **PR #6475** (2026-11-30): chore: bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev (@sanity)
 - **PR #6474** (2026-11-30): build: sync main to 0.2.169 after release (@sanity)
-- **PR #6473** (2026-11-30): chore(release): raise code-hash-first and Plumtree floors to 0.2.170 (@sanity)
 
 ---
 
@@ -2153,13 +2351,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. broadcast): per-contract broadcast byte budget
+## X. update): version-gated streamed large broadcast deltas
 
 **RULE**:
 When implementing operations in `.claude/rules/operations.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in freenet/freenet-core. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `60c5bf72`: broadcast): per-contract broadcast byte budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5c52ebd5`: update): version-gated streamed large broadcast deltas. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/rules/operations.md`.
@@ -2167,26 +2365,21 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    position). Three known differences: the simulation's streamed full state
-    `send_stream` gives no completion signal; it has no queue, so it never
-    counts `skip_superseded` or `skip_evicted`; and it does not enforce the
-    per-contract byte budget (#5057), so it never counts `budget_deferred`.
-`skip_evicted`; `budget_deferred` (first deferral of a #5057 per-contract byte
-budget pacing episode, logged on its own `summary_budget` line when non-zero);
-`send_failed`; transport `wire_short` (one packet),
+    position). Three known differences: the simulation's streamed broadcasts
+    count `sent_full` / `sent_delta` but no `wire_stream` or stream fate, since
+    its `send_stream` gives no completion signal; it has no queue, so it never
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    position). Two known differences: the simulation's streamed full state
-    `send_stream` gives no completion signal; and it has no queue, so it
-    never counts `skip_superseded` or `skip_evicted`.
-`skip_evicted`; `send_failed`; transport `wire_short` (one packet),
+    position). Three known differences: the simulation's streamed full state
+    counts `sent_full` but no `wire_stream` or stream fate, since its
+    `send_stream` gives no completion signal; it has no queue, so it never
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `60c5bf72` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5c52ebd5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

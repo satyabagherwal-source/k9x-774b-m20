@@ -15009,3 +15009,9 @@ Every entry in this ledger must capture:
 | `learn-dom-h-8de659ec` | `project://nervjs-taro` | `2639a8e5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-01T12:44:02.254Z |
 | `learn-huggingface-xingchen-agi-teleocr` | `https://huggingface.co/XingChen-AGI/TeleOCR` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-01T12:53:18.584Z |
 | `learn-github-clockworklabs-spacetimedb` | `https://github.com/clockworklabs/SpacetimeDB` | `6f92a362` | Multi-dimensional audit evidence | 2026-12-01T12:53:35.130Z |
+| `learn-huggingface-rightnowai-duplex-v0` | `https://huggingface.co/RightNowAI/duplex-v0` | `hf-rightno` | Multi-dimensional audit evidence | 2026-12-01T13:03:16.678Z |
+| `learn-huggingface-qwen-qwen-image-2-1` | `https://huggingface.co/Qwen/Qwen-Image-2.1` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-01T13:03:19.190Z |
+| `learn-github-pingcap-tidb` | `https://github.com/pingcap/tidb` | `566e7a88` | Multi-dimensional audit evidence | 2026-12-01T13:03:31.634Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `5c52ebd5` | Multi-dimensional audit evidence | 2026-12-01T13:03:34.996Z |
+| `learn-github-tursodatabase-turso` | `https://github.com/tursodatabase/turso` | `afafa879` | Multi-dimensional audit evidence | 2026-12-01T13:03:35.919Z |
+| `learn-dom-d-4858871d` | `project://hf-rightnowai-duplex-v0` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-rightnowai-duplex-v0-learnings.md` | 2026-12-01T13:04:13.780Z |
