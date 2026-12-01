@@ -2663,10 +2663,10 @@
     "repository": "ajeetdsouza/zoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/ajeetdsouza/zoxide",
-    "sourceVersion": "f8822242",
+    "sourceVersion": "65a74b3a",
     "license": "MIT",
-    "contentHash": "05cd0726645279324bc8a41343389a8384dbceeb7e57e8ce2d0bf19e0e10ea08",
-    "lastHarvestedAt": "2026-11-29T23:00:43.945Z",
+    "contentHash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
+    "lastHarvestedAt": "2026-12-01T05:36:59.485Z",
     "learningId": "learn-github-ajeetdsouza-zoxide"
   },
   "react-native-elements-react-native-elements": {

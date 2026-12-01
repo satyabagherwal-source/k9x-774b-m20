@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-N508",
-    "timestamp": "2026-11-29T17:42:37.592Z",
-    "repository": "laion/clap-htsat-fused",
-    "learningId": "learn-huggingface-laion-clap-htsat-fused",
-    "contentHash": "069f23989425851588c1d3b48fa3e38abfad81382bca9fb5fbcc562891ac2380",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-N6NF",
     "timestamp": "2026-11-29T17:42:39.723Z",
     "repository": "astral-sh/ruff",
@@ -7492,6 +7477,21 @@
     "contentHash": "5ac1cd43e69f17d96ff4432ae6066f6110f0aaf3dd596e6e1a642cd450771861",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-LO4A",
+    "timestamp": "2026-12-01T05:36:59.482Z",
+    "repository": "ajeetdsouza/zoxide",
+    "learningId": "learn-github-ajeetdsouza-zoxide",
+    "contentHash": "02bde1e6935fb3b50221893fc02d838b760c61767ac2c00d7ac42f62a4f5e468",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

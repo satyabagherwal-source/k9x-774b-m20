@@ -14895,3 +14895,4 @@
 | `CYCLE-20261201-YX33` | `2026-12-01T05:19:18.015Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11496` | Yes (`9605fd9a...`) |
 | `CYCLE-20261201-AUU4` | `2026-12-01T05:28:34.972Z` | `codewhale-hq/Codewhale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11515` | Yes (`f9431520...`) |
 | `CYCLE-20261201-AWP5` | `2026-12-01T05:28:37.385Z` | `modelcontextprotocol/kotlin-sdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11516` | Yes (`5ac1cd43...`) |
+| `CYCLE-20261201-LO4A` | `2026-12-01T05:36:59.482Z` | `ajeetdsouza/zoxide` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md` | Yes (`02bde1e6...`) |

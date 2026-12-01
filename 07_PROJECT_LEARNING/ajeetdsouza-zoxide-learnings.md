@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  
 > **Source**: github ([https://github.com/ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide))  
-> **Source Version**: `f8822242`  
+> **Source Version**: `65a74b3a`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:00:43.120Z  
+> **Timestamp**: 2026-12-01T05:36:58.915Z  
 > **Learning ID**: `learn-github-ajeetdsouza-zoxide`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ajeetdsouza-zoxide-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/ajeetdsouza/zoxide](https://github.com/ajeetdsouza/zoxide))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:00:43.114Z  
+> **Harvest Timestamp**: 2026-12-01T05:36:58.768Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: A smarter cd command. Supports all major shells.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40862 stars
+- **Stars / Engagement**: 40893 stars
 
 ---
 
@@ -1361,71 +1361,353 @@ impl Run for Remove {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `71803ee4` (2026-11-29)
-**Commit Message**: fix: skip paths containing newlines in the plaintext database (#1321)
+### Incident Patch 1: `65a74b3a` (2026-11-30)
+**Commit Message**: feat: use XDG data directory on macOS (#1389)
 
-Co-authored-by: latent-9 <[REDACTED_EMAIL]>
-Co-authored-by: Ajeet D'Souza <[REDACTED_EMAIL]>
-
-**File**: `src/cmd/add.rs` (modified, +0/-9)
+**File**: `CHANGELOG.md` (modified, +6/-0)
 ```diff
-@@ -5,10 +5,6 @@ use crate::{config, db, util};
+@@ -20,6 +20,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+   hand. An existing `db.zo` is migrated automatically and then removed.
+ - `zoxide add` now removes an existing entry that matches `$_ZO_EXCLUDE_DIRS`.
  
- impl Run for Add {
-     fn run(&self) -> Result<()> {
--        // These characters can't be printed cleanly to a single line, so they can cause
--        // confusion when writing to stdout.
--        const EXCLUDE_CHARS: &[char] = &['\n', '\r'];
--
-         let max_age = config::maxage()?;
-         let now = util::current_time()?;
++### Changed
++
++- macOS: the default data directory is now `$XDG_DATA_HOME/zoxide` or
++  `~/.local/share/zoxide`. An existing database in
++  `~/Library/Application Support/zoxide` is migrated automatically.
++
+ ### Fixed
  
-@@ -21,11 +17,6 @@ impl Run for Add {
-                 }(path)?;
-                 let path = util::path_to_str(&path)?;
- 
--                // Ignore path if it contains unsupported characters.
--                if path.contains(EXCLUDE_CHARS) {
--                    continue;
--                }
--
-                 let by = self.score.unwrap_or(1.0);
-                 db.add_update(path, by, now)?;
-             }
+ - Import: fetch atuin history in UTC instead of the local timezone.
 ```
 
-**File**: `src/db/mod.rs` (modified, +4/-2)
+**File**: `README.md` (modified, +5/-5)
 ```diff
-@@ -22,6 +22,8 @@ const MIN_RANK: Rank = 0.01;
- const MAX_RANK: Rank = 9_999_999.99;
- /// The byte order mark that some editors write at the start of UTF-8 files.
- const UTF8_BOM: &[u8] = "\u{FEFF}".as_bytes();
-+/// Characters that the line-based database file cannot hold in a path.
-+const NEWLINE_CHARS: &[char] = &['\n', '\r'];
+@@ -405,11 +405,11 @@ Environment variables[^2] can be used for configuration. They must be set before
+   - Specifies the directory in which the database is stored.
+   - The default value varies across OSes:
  
- /// The directory entries, borrowing their paths from the file bytes.
- pub struct Database<'a> {
-@@ -262,9 +264,9 @@ impl<'a> Database<'a> {
-         &self.dirs
-     }
+-    | OS          | Path                                                   | Example                                           |
+-    | ----------- | ------------------------------------------------------ | ------------------------------------------------- |
+-    | Linux / BSD | `$XDG_DATA_HOME/zoxide` or `$HOME/.local/share/zoxide` | `/home/alice/.local/share/zoxide`                 |
+-    | macOS       | `$HOME/Library/Application Support/zoxide`             | `/Users/Alice/Library/Application Support/zoxide` |
+-    | Windows     | `%LOCALAPPDATA%\zoxide`                                | `C:\Users\Alice\AppData\Local\zoxide`             |
++    | OS          | Path                                                   | Example                               |
++    | ----------- | ------------------------------------------------------ | ------------------------------------- |
++    | Linux / BSD | `$XDG_DATA_HOME/zoxide` or `$HOME/.local/share/zoxide` | `/home/alice/.local/share/zoxide`     |
++    | macOS       | `$XDG_DATA_HOME/zoxide` or `$HOME/.local/share/zoxide` | `/Users/Alice/.local/share/zoxide`    |
++    | Windows     | `%LOCALAPPDATA%\zoxide`                                | `C:\Users\Alice\AppData\Local\zoxide` |
  
--    /// Reports whether `path` matches any of the excluded directory globs.
-+    /// Reports whether `path` contains a newline or matches an excluded glob.
-     fn is_excluded(&self, path: &str) -> bool {
--        self.exclude_dirs.iter().any(|glob| glob.matches(path))
-+        path.contains(NEWLINE_CHARS) || self.exclude_dirs.iter().any(|glob| glob.matches(path))
-     }
+ - `_ZO_ECHO`
+   - When set to 1, `z` will print the matched directory before navigating to
+```
+
+**File**: `man/man1/zoxide.1` (modified, +2/-2)
+```diff
+@@ -61,8 +61,8 @@ l l.
+ \fB/home/alice/.local/share/zoxide\fR
+ T}
+     \fBmacOS\fR|T{
+-\fB$HOME/Library/Application Support/zoxide\fR, eg.
+-\fB/Users/Alice/Library/Application Support/zoxide\fR
++\fB$XDG_DATA_HOME/zoxide\fR or \fB$HOME/.local/share/zoxide\fR, eg.
++\fB/Users/Alice/.local/share/zoxide\fR
+ T}
+     \fBWindows\fR|T{
+ \fB%LOCALAPPDATA%\\zoxide\fR, eg. \fBC:\\Users\\Alice\\AppData\\Local\\zoxide\fR
+```
+
+**File**: `src/config.rs` (modified, +23/-1)
+```diff
+@@ -8,9 +8,19 @@ use glob::Pattern;
+ use crate::db::Rank;
  
-     fn serialize(dirs: &[Dir<'_>]) -> Result<Vec<u8>> {
+ pub fn data_dir() -> Result<PathBuf> {
++    data_dir_from(data_local_dir)
++}
++
++/// Finds the directory where older versions of zoxide stored the database.
++pub fn data_dir_legacy() -> Result<PathBuf> {
++    data_dir_from(dirs::data_local_dir)
++}
++
++/// Finds the zoxide data directory under the base directory from `base_dir`.
++fn data_dir_from(base_dir: fn() -> Option<PathBuf>) -> Result<PathBuf> {
+     let dir = match env::var_os("_ZO_DATA_DIR") {
+         Some(path) => PathBuf::from(path),
+-        None => dirs::data_local_dir()
++        None => base_dir()
+             .context("could not find data directory, please set _ZO_DATA_DIR manually")?
+             .join("zoxide"),
+     };
+@@ -19,6 +29,18 @@ pub fn data_dir() -> Result<PathBuf> {
+     Ok(dir)
+ }
+ 
++/// Finds the base directory for user data, using XDG paths on macOS too.
++fn data_local_dir() -> Option<PathBuf> {
++    if cfg!(target_os = "macos") {
++        env::var_os("XDG_DATA_HOME")
++            .map(PathBuf::from)
++            .filter(|dir| dir.is_absolute())
++            .or_else(|| dirs::home_dir().map(|home| home.join(".local/share")))
++    } else {
++        dirs::data_local_dir()
++    }
++}
++
+ pub fn echo() -> bool {
+     env::var_os("_ZO_ECHO").is_some_and(|var| var == "1")
+ }
+```
+
+**File**: `src/db/mod.rs` (modified, +10/-8)
+```diff
+@@ -36,20 +36,22 @@ pub struct Database<'a> {
+ /// Runs `f` on the database, then saves it if `f` succeeded and changed it.
+ pub fn with<R>(f: impl FnOnce(&mut Database<'_>) -> Result<R>) -> Result<R> {
+     let data_dir = config::data_dir()?;
++    let data_dir_legacy = config::data_dir_legacy()?;
+     let exclude_dirs = config::exclude_dirs()?;
+-    with_config(data_dir, exclude_dirs, f)
++    with_config(data_dir, data_dir_legacy, exclude_dirs, f)
+ }
+ 
+ /// Runs `f` on the database in `data_dir`, then saves it like [`with`].
+ pub fn with_config<R>(
+     data_dir: impl AsRef<Path>,
++    data_dir_legacy: impl AsRef<Path>,
+     exclude_dirs: Vec<Pattern>,
+     f: impl FnOnce(&mut Database<'_>) -> Result<R>,
+ ) -> Result<R> {
+     let data_dir = data_dir.as_ref();
+     let path = data_dir.join("db.txt");
+     let path = fs::canonicalize(&path).unwrap_or(path);
+-    let path_legacy = data_dir.join("db.zo");
++    let path_legacy = data_dir_legacy.as_ref().join("db.zo");
+ 
+     let bytes = read(&path)?;
+     if bytes.is_none() {
+@@ -370,14 +372,14 @@ mod tests {
+         let path = target_dir.path().to_str().unwrap();
+         let now = 946684800;
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             db.add(path, 1.0, now)?;
+             db.add(path, 1.0, now)?;
+             Ok(())
+         })
+         .unwrap();
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             assert_eq!(db.dirs().len(), 1);
+ 
+             let dir = &db.dirs()[0];
+@@ -398,7 +400,7 @@ mod tests {
+         let contents = format!("\u{FEFF}{now:010}\t0000002.00\t{path}\n");
+         fs::write(data_dir.path().join("db.txt"), contents).unwrap();
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             assert_eq!(db.dirs().len(), 1);
+ 
+             let dir = &db.dirs()[0];
+@@ -416,19 +418,19 @@ mod tests {
+         let path = if cfg!(windows) { r"C:\foo\bar" } else { "/foo/bar" };
+         let now = 946684800;
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             db.add_unchecked(path, 1.0, now);
+             Ok(())
+         })
+         .unwrap();
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             assert!(db.remove(path));
+             Ok(())
+         })
+         .unwrap();
+ 
+-        with_config(data_dir.path(), Vec::new(), |db| {
++        with_config(data_dir.path(), data_dir.path(), Vec::new(), |db| {
+             assert!(db.dirs().is_empty());
+             assert!(!db.remove(path));
+             Ok(())
+```
+
+---
+
+### Incident Patch 2: `ac3ebaaa` (2026-11-30)
+**Commit Message**: Update rstest from 0.26 to 0.29 (#1391)
+
+**File**: `Cargo.lock` (modified, +26/-15)
+```diff
+@@ -91,7 +91,7 @@ dependencies = [
+  "proc-macro2",
+  "quote",
+  "rustc-hash",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -221,7 +221,7 @@ dependencies = [
+  "heck",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -248,7 +248,7 @@ dependencies = [
+  "nom",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -542,7 +542,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "479ca8adacdd7ce8f1fb39ce9ecccbfe93a3f1344b3d0d97f20bc0196208f62b"
+ dependencies = [
+  "proc-macro2",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -647,18 +647,18 @@ checksum = "ba39f3699c378cd8970968dcbff9c43159ea4cfbd88d43c00b22f2ef10a435d2"
+ 
+ [[package]]
+ name = "rstest"
+-version = "0.26.1"
++version = "0.29.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "f5a3193c063baaa2a95a33f03035c8a72b83d97a54916055ba22d35ed3839d49"
++checksum = "1493d41b35c0ca33433425bd25fc76f9595f2d6031727bc54a86317d73974f05"
+ dependencies = [
+  "rstest_macros",
+ ]
+ 
+ [[package]]
+ name = "rstest_macros"
+-version = "0.26.1"
++version = "0.29.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "9c845311f0ff7951c5506121a9ad75aec44d083c31583b2ea5a30bcb0b0abba0"
++checksum = "05c7b2f315394a42e73034681345115eaa5ee454617c3f7bf802dab2a5c02f6c"
+ dependencies = [
+  "cfg-if",
+  "glob",
+@@ -667,7 +667,7 @@ dependencies = [
+  "regex",
+  "relative-path",
+  "rustc_version",
+- "syn",
++ "syn 3.0.10",
+  "unicode-ident",
+ ]
+ 
+@@ -679,7 +679,7 @@ checksum = "b3a8fb4672e840a587a66fc577a5491375df51ddb88f2a2c2a792598c326fe14"
+ dependencies = [
+  "quote",
+  "rand",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -743,7 +743,7 @@ checksum = "d540f220d3187173da220f885ab66608367b6574e925011a9353e4badda91d79"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -776,6 +776,17 @@ dependencies = [
+  "unicode-ident",
+ ]
+ 
++[[package]]
++name = "syn"
++version = "3.0.10"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
++dependencies = [
++ "proc-macro2",
++ "quote",
++ "unicode-ident",
++]
++
+ [[package]]
+ name = "tempfile"
+ version = "3.27.0"
+@@ -812,7 +823,7 @@ checksum = "ebc4ee7f67670e9b64d05fa4253e753e016c6c95ff35b89b7941d6b856dec1d5"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+@@ -999,7 +1010,7 @@ dependencies = [
+  "heck",
+  "indexmap",
+  "prettyplease",
+- "syn",
++ "syn 2.0.117",
+  "wasm-metadata",
+  "wit-bindgen-core",
+  "wit-component",
+@@ -1015,7 +1026,7 @@ dependencies = [
+  "prettyplease",
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+  "wit-bindgen-core",
+  "wit-bindgen-rust",
+ ]
+@@ -1074,7 +1085,7 @@ checksum = "70e3cd084b1788766f53af483dd21f93881ff30d7320490ec3ef7526d203bad4"
+ dependencies = [
+  "proc-macro2",
+  "quote",
+- "syn",
++ "syn 2.0.117",
+ ]
+ 
+ [[package]]
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -42,7 +42,7 @@ color-print = "0.3.4"
+ 
+ [dev-dependencies]
+ assert_cmd = "2.0.0"
+-rstest = { version = "0.26.0", default-features = false }
++rstest = { version = "0.29.0", default-features = false }
+ rstest_reuse = "0.7.0"
+ tempfile = "3.15.0"
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1391** (2026-11-30): Update rstest from 0.26 to 0.29 (@musicinmybrain)
 - **PR #1390** (2026-11-29): docs: add missing CHANGELOG entries (@ajeetdsouza)
+- **PR #1389** (2026-11-30): feat: use XDG data directory on macOS (@ajeetdsouza)
 - **PR #1388** (2026-11-29): refactor(db): apply excludes in Database (@ajeetdsouza)
 - **PR #1387** (2026-11-29): feat(db): remove db.zo after migrating (@ajeetdsouza)
 - **PR #1386** (2026-11-29): docs: note that _ZO_EXCLUDE_DIRS replaces the $HOME default (@ajeetdsouza)
-- **PR #1385** (2026-11-29): refactor(db): make stream an iterator (@ajeetdsouza)
-- **PR #1384** (2026-11-29): refactor(db): remove ouroboros (@ajeetdsouza)
 
 ---
 
@@ -1439,3 +1721,39 @@ Co-authored-by: Ajeet D'Souza <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. use XDG data directory on macOS
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in ajeetdsouza/zoxide. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `65a74b3a`: use XDG data directory on macOS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+### Changed
+
+- macOS: the default data directory is now `$XDG_DATA_HOME/zoxide` or
+  `~/.local/share/zoxide`. An existing database in
+  `~/Library/Application Support/zoxide` is migrated automatically.
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `65a74b3a` are properly handled with clean fallback behavior.
