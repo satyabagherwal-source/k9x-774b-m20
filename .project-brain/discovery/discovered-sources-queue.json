@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T04:30:34.847Z",
+  "updated_at": "2026-12-01T04:39:56.781Z",
   "stats": {
-    "total_discovered": 12108,
-    "approved_pending_harvest": 11491,
+    "total_discovered": 12110,
+    "approved_pending_harvest": 11492,
     "harvested_count": 0,
-    "rejected_count": 617,
+    "rejected_count": 618,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11526,
+      "COMMUNITY_AND_EXPERT": 11528,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -262086,6 +262086,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
         "fileName": "liftbridge-io-liftbridge-learnings.md"
+      }
+    },
+    "SRC-F5F02FF2742D": {
+      "id": "SRC-F5F02FF2742D",
+      "url": "http://localhost:11434/api",
+      "title": "http://localhost:11434/api",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T04:39:56.685Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
+        "fileName": "neuron-core-neuron-ai-learnings.md"
+      }
+    },
+    "SRC-8E4864AAA35F": {
+      "id": "SRC-8E4864AAA35F",
+      "url": "https://en.wikipedia.org/wiki/Pdftotext",
+      "title": "https://en.wikipedia.org/wiki/Pdftotext",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:39:56.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
+        "fileName": "neuron-core-neuron-ai-learnings.md"
       }
     }
   }

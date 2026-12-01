@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source**: github ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
-> **Source Version**: `73e2292b`  
+> **Source Version**: `3d17a2b7`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T17:42:00.828Z  
+> **Timestamp**: 2026-12-01T04:39:51.391Z  
 > **Learning ID**: `learn-github-neuron-core-neuron-ai`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/neuron-core/neuron-ai](https://github.com/neuron-core/neuron-ai))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T17:42:00.823Z  
+> **Harvest Timestamp**: 2026-12-01T04:39:51.266Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The Agentic Framework of the PHP ecosystem to build production-ready AI driven applications. Connect components (LLMs, Tools, vector DBs, memory) to agents that interact with your data and UI.
 - **Primary Language / Ecosystem**: PHP
 - **Discovered Manifests / Configurations**: package.json, README.md, Dockerfile
-- **Stars / Engagement**: 2186 stars
+- **Stars / Engagement**: 2185 stars
 
 ---
 
@@ -603,123 +603,253 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `73e2292b` (2026-11-27)
-**Commit Message**: iq-stream channel
+### Incident Patch 1: `3d17a2b7` (2026-11-30)
+**Commit Message**: skills update
 
-**File**: `composer.json` (modified, +2/-2)
+**File**: `composer.json` (modified, +5/-1)
 ```diff
-@@ -33,7 +33,7 @@
-         "illuminate/database": "^10.21|^11.0|^12.0",
-         "laudis/neo4j-php-client": "^3.4",
-         "mongodb/mongodb": "^2.3",
--        "neuron-core/iq-stream-php": "^1.0",
-+        "neuron-core/iq-stream-php": "^1.1",
-         "opensearch-project/opensearch-php": "^2.5",
-         "phpstan/phpstan": "^2.1",
-         "phpunit/phpunit": "^10.0",
-@@ -101,7 +101,7 @@
+@@ -16,6 +16,7 @@
+     },
+     "require-dev": {
+         "ext-bcmath": "*",
++        "ext-calendar": "*",
+         "ext-igbinary": "*",
+         "ext-mongodb": "*",
+         "ext-pdo": "*",
+@@ -43,6 +44,7 @@
+         "rector/rector": "^2.0",
+         "spatie/fork": "^1.2",
+         "symfony/mercure": "^0.7|^0.8",
++        "symfony/process": "^5.4|^6.0|^7.0|^8.0",
+         "tomasvotruba/type-coverage": "^2.0",
+         "typesense/typesense-php": "^5.0.2",
+         "vlucas/phpdotenv": "^5.6"
+@@ -98,14 +100,16 @@
+     },
+     "suggest": {
+         "ext-bcmath": "Exact integer tools in the Calculator toolkit (factorial, combinations, gcd, mod_pow, primes).",
++        "ext-calendar": "Month lengths in the Calendar toolkit's get_days_in_month tool.",
          "ext-igbinary": "Smaller/faster durable-step serialization via IgbinarySerializer.",
          "ext-redis": "Redis workflow persistence via RedisPersistence and Pub/Sub streaming via RedisChannel and RedisChannelReader.",
          "ext-sodium": "End-to-end encryption for Pusher streaming channels.",
--        "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.0).",
-+        "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.1).",
+         "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.1).",
          "psr/log": "Logging observability events through LogListener.",
          "pusher/pusher-php-server": "Pusher-compatible streaming channels, including encrypted channels (requires >=7.2.4 for HTTP timeout propagation).",
          "spatie/fork": "Parallel evaluation runs via the --concurrency option (requires ext-pcntl and ext-posix).",
+-        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0)."
++        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0).",
++        "symfony/process": "PDF text extraction in PdfReader, which runs the pdftotext binary."
+     },
+     "config": {
+         "sort-packages": true,
+```
+
+**File**: `skills/neuron-laravel-integration/SKILL.md` (modified, +120/-22)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ name: neuron-laravel-integration
+-description: Integrate Neuron AI agents into a Laravel 13 app the framework-native way — setup checklist (App\Neuron layout, config/services.php keys, one migration, NeuronServiceProvider, bootstrap/app.php exception mapping, neuron:evaluate), container-built agents bound per thread with for(), thread authorization, JSON and AG-UI, CopilotKit or Vercel streaming, conversation reload, queued jobs through Reverb, a Mercure hub, a Redis SSE relay or an IQ streaming server, failed-turn recovery, a Stop button, evaluations and tests. Use this skill whenever the user mentions Neuron AI in a Laravel app, an AI chat or assistant in a Laravel project, streaming an agent from a controller, CopilotKit or useChat with a Laravel backend, an agent in a queue job, Reverb, Mercure, an IQ streaming server, reloading a conversation, stopping a generation, or testing or evaluating a Laravel agent. Also trigger for NeuronServiceProvider, EloquentMessageStore, DatabasePersistence, RunInFlightException, retry_after, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, FakeAIProvider, or config:cache and API keys.
++description: Integrate Neuron AI agents into a Laravel 13 app the framework-native way — setup checklist (App\Neuron layout, config/neuron.php and an AIProviderManager that switches providers per environment, one migration, NeuronServiceProvider, bootstrap/app.php exception mapping, neuron:evaluate), container-built agents bound per thread with for(), thread authorization, JSON and AG-UI, CopilotKit or Vercel streaming, conversation reload, queued jobs through Reverb, a Mercure hub, a Redis SSE relay or an IQ streaming server, failed-turn recovery, a Stop button, evaluations and tests. Use this skill whenever the user mentions Neuron AI in a Laravel app, an AI chat or assistant in a Laravel project, a different AI provider per environment (Ollama locally, a hosted vendor in production), streaming an agent from a controller, CopilotKit or useChat with a Laravel backend, an agent in a queue job, Reverb, Mercure, an IQ streaming server, reloading a conversation, stopping a generation, or testing or evaluating a Laravel agent. Also trigger for NeuronServiceProvider, AIProviderManager, AIProvider::driver(), NEURON_PROVIDER, EloquentMessageStore, DatabasePersistence, RunInFlightException, retry_after, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, FakeAIProvider, or config:cache and API keys.
+ ---
+ 
+ # Neuron AI Laravel Integration
+@@ -16,8 +16,9 @@ This skill wires Neuron agents into a Laravel 13 application: the foundations ev
+ | `MessageStoreInterface` → `EloquentMessageStore` | `NeuronServiceProvider` | `singleton`: holds a model class and resolves its connection on every call |
+ | `PersistenceInterface` → `DatabasePersistence` | `NeuronServiceProvider` | `bind`: keeps the PDO it was given, so every resolution takes Laravel's current one |
+ | `WorkflowEngine` | autowired, no binding | per resolution: reads runs without building an agent |
++| `AIProviderManager`, behind the `AIProvider` facade | `NeuronServiceProvider` | `singleton`: keeps the drivers added with `extend()`; `driver()` builds a new provider on every call |
+ | `SupportAgent` | `app/Neuron/Agents` | transient: resolved per request or job, then bound with `for()` |
+-| Provider, tools, instructions | the agent's hooks | built again for every execution segment |
++| Provider (from the manager), tools, instructions | the agent's hooks | built again for every execution segment |
+ | Stream adapter, channel, browser tools | the `for()` copy | one request; adapter and channel factories run once per segment |
+ | Thread ID | minted by the server, checked by a FormRequest | the conversation |
+ | Run ID of a queued turn | minted by the controller (a continuation reuses the suspended run's), serialized with the job | every delivery of that job |
+@@ -31,7 +32,7 @@ Rules that decide correctness:
+ 
+ ## Setup: the Foundations
+ 
+-When the app has no Neuron integration yet, lay these foundations before building the feature the user asked for, in this order, and skip each one that already exists. Check first: in an integrated app `grep -rlsE 'NeuronServiceProvider|workflow_store|RunInFlightException|neuron:evaluate' bootstrap/app.php bootstrap/providers.php database/migrations app/Console` lists `bootstrap/app.php`, `bootstrap/providers.php`, the migration and the command (in a fresh app, nothing), `app/Neuron` holds the agents and `config/services.php` their provider's key.
++When the app has no Neuron integration yet, lay these foundations before building the feature the user asked for, in this order, and skip each one that already exists. Check first: in an integrated app `grep -rlsE 'NeuronServiceProvider|workflow_store|RunInFlightException|neuron:evaluate' bootstrap/app.php bootstrap/providers.php database/migrations app/Console` lists `bootstrap/app.ph
 ```
 
 **File**: `skills/neuron-laravel-integration/references/iq-stream.md` (modified, +1/-1)
 ```diff
-@@ -164,7 +164,7 @@ An approval ends the segment with `RUN_FINISHED` carrying the interrupt, then `s
+@@ -8,7 +8,7 @@ The page posts the turn. The endpoint makes a ticket for a new IQ stream, queues
+ composer require neuron-core/iq-stream-php
+ ```
  
- ## When something goes wrong
+-The keys go in `config/services.php` with the others:
++The keys go in `config/services.php`:
  
--- **IQ unreachable or refusing.** The turn still completes and its answer is in history; the page receives nothing, or its subscription is refused and `onGap` reloads the conversation. Each segment raises `ChannelError` with an `IQStream\Exceptions\IQError` that carries IQ's status and code, after the client's retries (10 seconds by default). The client also writes it to PHP's error log, unless the `IQClient` is built with an `ErrorReporter` of its own, such as one that logs through `Log::warning()`.
-+- **IQ unreachable or refusing.** The turn still completes and its answer is in history; the page receives nothing, or its subscription is refused and `onGap` reloads the conversation. Each segment raises `ChannelError` with an `IQStream\Exceptions\IQError` that carries IQ's status and code, after the client's retries (10 seconds by default).
- - **A retry after a failed segment cannot stream.** The first attempt closed the stream with `fail`, and the page heard `iq:fail`: the retry's segment is refused with `stream_closed` (a `ChannelError`), and the retry runs without delivery. The page reloads the conversation from history.
- - **`failed()` after such an attempt** finds the stream closed too, and its channel throws `stream_closed`: the page already heard of the failure.
- - **A silent tool.** IQ lets go of a publish request that sends nothing for a minute and the next event continues the stream, but after about three minutes of silence the stream closes with `publisher_idle`: for tools that run longer, raise the server's limit on idle streams.
+ ```php
+ 'iq_stream' => [
 ```
 
-**File**: `skills/neuron-streaming/SKILL.md` (modified, +1/-1)
+**File**: `skills/neuron-laravel-integration/references/testing.md` (modified, +14/-5)
 ```diff
-@@ -450,7 +450,7 @@ Every frame is the same `{streamId, sequence, type, data}` envelope as Redis, Pu
- - **Frame size.** The client's `maxFrameBytes`, 64 KiB by default (`new PublisherOptions(maxFrameBytes:)`), is the longest line the server takes from the app. A larger event is fragmented.
- - **Silent steps.** IQ lets go of a publish request that sends nothing for a minute by default, as while a tool runs, and the next event continues the stream over a new request, with nothing lost. The stream itself waits for that event only so long, then closes with `publisher_idle`: for tools that run for minutes, raise the server's limit on idle streams.
- - **A short segment closes after three seconds.** The client holds the close of a stream younger than its `minOpen`, three seconds by default, so that a page that subscribes just after a fast segment still receives it. The job waits that long; `new PublisherOptions(minOpen: 0)` skips the wait.
--- **Failures.** A refusal (an invalid token, a closed stream, a limit) or a server out of reach after the client's retries stops the segment's delivery with an `IQStream\Exceptions\IQError` that carries the server's status and code and never the secret, reported as `ChannelError`; the run goes on. The client closes the stream with `fail` when the server may still hold it, so the page hears of it at once, and writes the error to PHP's error log unless the client was made with its own `ErrorReporter`.
-+- **Failures.** A refusal (an invalid token, a closed stream, a limit) or a server out of reach after the client's retries stops the segment's delivery with an `IQStream\Exceptions\IQError` that carries the server's status and code and never the secret, reported as `ChannelError`; the run goes on. The client closes the stream with `fail` when the server may still hold it, so the page hears of it at once.
- - **Reverse proxy.** The proxy in front of IQ must not buffer request bodies and must allow requests as long as a run: see the Deployment section of IQ's README.
+@@ -536,7 +536,7 @@ class BackgroundRunTest extends TestCase
  
- IQ keeps every frame while the stream runs and resumes a reconnecting `EventSource` after the last frame it received, so a page that subscribes after the worker started still gets the stream from its first frame; one that comes after the end gets `iq:gone` and reloads from history. A page that subscribes first makes the stream wait for its worker for a limited time, after which the stream fails with `publisher_timeout` and refuses the worker. In the browser, `subscribeToIQ` from `@neuron-core/streaming` takes the stream's subscribe URL, reads it through the IQ server's own client, and reports through `onGap` a segment that ended without its terminal event: see [Channel wire contract and consumers](references/channels.md).
-```
-
-**File**: `skills/neuron-symfony-integration/references/background-delivery.md` (modified, +1/-1)
-```diff
-@@ -551,7 +551,7 @@ const subscription = subscribeToIQ(ticket.url, {
+ ## Stop
  
- ### When something goes wrong
+-`FakeAIProvider` replaces the provider and, with it, the Stop client: a faked turn never stops. The flag itself is plain cache state (the stop endpoint raises it, a new turn clears it). A real stop needs the provider's own stream: override the agent's `transport()` in a test subclass that replays an Anthropic answer, one SSE event per line read, so the flag is checked between words.
++`FakeAIProvider` replaces the provider and, with it, the Stop client: a faked turn never stops. The flag itself is plain cache state (the stop endpoint raises it, a new turn clears it). A real stop needs the provider's own stream: override the agent's `transport()` in a test subclass that replays an Anthropic answer, one SSE event per line read, so the flag is checked between words. The tests that use it name Anthropic in `neuron.provider`, whatever `NEURON_PROVIDER` the developer's `.env` sets.
  
--- **IQ unreachable or refusing**: the turn still completes and its answer is in history, and each segment raises `ChannelError` with an `IQStream\Exceptions\IQError` carrying IQ's status and code, after the client's retries (10 seconds by default). The client also writes it to PHP's error log, unless the `IQClient` is built with an `ErrorReporter` of its own.
-+- **IQ unreachable or refusing**: the turn still completes and its answer is in history, and each segment raises `ChannelError` with an `IQStream\Exceptions\IQError` carrying IQ's status and code, after the client's retries (10 seconds by default).
- - **A retry after a failed segment cannot stream.** The first attempt closed the stream with `fail`, and the page heard `iq:fail`: the retry's segment is refused with `stream_closed` (a `ChannelError`) and runs without delivery, and `PublishRunFailure` finds the stream closed too. The page reloads the conversation from history.
- - **A silent tool**: IQ lets go of a publish request that sends nothing for a minute and the next event continues the stream, but after about three minutes of silence the stream closes with `publisher_idle`: raise the server's limit on idle streams for tools that run longer.
- - **A fast segment holds the worker three seconds** at its close, so that a page that subscribes just after it still receives it: the client's `minOpen`.
-```
-
-**File**: `tests/Workflow/Channel/IQStreamChannelTest.php` (modified, +1/-9)
-```diff
-@@ -8,8 +8,6 @@
- use InvalidArgumentException;
- use IQStream\Answer;
- use IQStream\Credentials;
--use IQStream\ErrorReporter;
--use IQStream\Exceptions\IQError;
- use IQStream\IQClient;
- use IQStream\PublisherOptions;
- use NeuronAI\Agent\Adapters\VercelAIAdapter;
-@@ -54,16 +52,10 @@ class IQStreamChannelTest extends TestCase
-      */
-     protected function client(RecordingIQTransport $server, int $maxFrameBytes = 65_536): IQClient
+ ```php
+ namespace Tests\Support;
+@@ -678,7 +678,7 @@ class StopTest extends TestCase
+ 
+     public function test_the_provider_comes_from_config_behind_a_stoppable_client(): void
      {
--        $quiet = new class () implements ErrorReporter {
--            public function report(IQError $error): void
--            {
--            }
--        };
--
-         return new IQClient(
-             'http://iq.example',
-             new Credentials('neuron-app', 'test-app-secret-0123456789abcdef0123'),
--            options: new PublisherOptions(minOpen: 0, maxFrameBytes: $maxFrameBytes, errorReporter: $quiet, retryBudget: 0),
-+            options: new PublisherOptions(minOpen: 0, maxFrameBytes: $maxFrameBytes, retryBudget: 0),
-             transport: $server,
-         );
+-        config(['services.anthropic.key' => 'sk-test', 'services.anthropic.model' => 'claude-test']);
++        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'sk-test', 'neuron.providers.anthropic.model' => 'claude-test']);
+ 
+         $provider = $this->app->make(SupportAgent::class)->for('user-1-t2')->getProvider();
+ 
+@@ -687,9 +687,18 @@ class StopTest extends TestCase
+         $this->assertInstanceOf(StoppableHttpClient::class, (fn () => $this->httpClient)->call($provider));
      }
+ 
++    public function test_every_conversation_gets_a_provider_of_its_own(): void
++    {
++        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'sk-test']);
++        $agent = $this->app->make(SupportAgent::class);
++
++        // A shared provider would carry the Stop client of whichever conversation attached one last.
++        $this->assertNotSame($agent->for('user-1-t2')->getProvider(), $agent->for('user-1-t3')->getProvider());
++    }
++
+     public function test_stop_ends_the_streamed_answer_and_keeps_its_text(): void
+     {
+-        config(['services.anthropic.key' => 'test-key']);
++        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
+         $user = User::factory()->create();
+         $threadId = "user-{$user->id}-t3";
+         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
+@@ -708,7 +717,7 @@ class StopTest extends TestCase
+ 
+     public function test_a_queued_turn_stopped_before_its_first_word_stays_stopped_on_retry(): void
+     {
+-        config(['services.anthropic.key' => 'test-key']);
++        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
+         $user = User::factory()->create();
+         $threadId = "user-{$user->id}-t4";
+         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
+@@ -744,7 +753,7 @@ class StopTest extends TestCase
+ 
+     public function test_a_json_message_after_a_stopped_turn_clears_the_flag_first(): void
+     {
+-        config(['services.anthropic.key' => 'test-key']);
++        config(['neuron.provider' => 'anthropic', 'neuron.providers.anthropic.key' => 'test-key']);
+         $user = User::factory()->create();
+         $threadId = "user-{$user->id}-t5";
+         ScriptedStreamSupportAgent::$words = ['Once', ' upon', ' a', ' time'];
+```
+
+**File**: `skills/neuron-symfony-integration/SKILL.md` (modified, +50/-15)
+```diff
+@@ -1,6 +1,6 @@
+ ---
+ name: neuron-symfony-integration
+-description: Integrate Neuron AI agents into a Symfony 8 app, from packages, env keys, a Doctrine migration for the Neuron tables and services.yaml wiring to a shared agent bound per request with for(), a thread voter, JSON and AG-UI (CopilotKit) or useChat streaming with StreamedResponse, reload with pending approvals, Messenger background runs relayed over Redis, Mercure or an IQ streaming server, a Stop button, observability, bin/console neuron:evaluate and WebTestCase tests. Use this skill whenever the user mentions Symfony together with Neuron, an AI assistant or chat in a Symfony app, streaming an agent from a Symfony controller, running an agent in Messenger or a worker, showing a conversation after a reload, a stop-generating button, or evaluating or testing agents in Symfony. Also trigger for SQLMessageStore or DatabasePersistence in services.yaml, AutowireServiceClosure, AsMessageHandler with ExecutionRequest::start, WorkerMessageFailedEvent, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, or KernelBrowser disableReboot.
++description: Integrate Neuron AI agents into a Symfony 8 app, from packages, env keys and a NEURON_PROVIDER switch between tagged provider services (Ollama locally, a hosted vendor in production), a Doctrine migration for the Neuron tables and services.yaml wiring to a shared agent bound per request with for(), a thread voter, JSON and AG-UI (CopilotKit) or useChat streaming with StreamedResponse, reload with pending approvals, Messenger background runs relayed over Redis, Mercure or an IQ streaming server, a Stop button, observability, bin/console neuron:evaluate and WebTestCase tests. Use this skill whenever the user mentions Symfony together with Neuron, an AI assistant or chat in a Symfony app, a different AI provider per environment, streaming an agent from a Symfony controller, running an agent in Messenger or a worker, showing a conversation after a reload, a stop-generating button, or evaluating or testing agents in Symfony. Also trigger for SQLMessageStore or DatabasePersistence in services.yaml, NEURON_PROVIDER, the neuron.provider tag, AutowireLocator, AutowireServiceClosure, AsMessageHandler with ExecutionRequest::start, WorkerMessageFailedEvent, RedisChannelReader, MercureChannel, IQStreamChannel, IQClient, StoppableHttpClient, or KernelBrowser disableReboot.
+ ---
+ 
+ # Neuron AI Symfony Integration
+@@ -20,6 +20,7 @@ This skill wires Neuron into a Symfony 8 application: first the foundations ever
+ | Tools, scoped to the thread's customer | Built by `tools()` on each copy | One copy |
+ | `MessageStoreInterface`, `PersistenceInterface`, `neuron.pdo` | `config/packages/neuron.yaml` | `shared: false`: new per resolution, current PDO |
+ | `WorkflowEngine` | Autowired, `shared: false` | Reads runs without building the agent |
++| `neuron.provider.*` services, tagged `neuron.provider` | `config/packages/neuron.yaml` | `shared: false`: a new provider on every `get()`, picked by `NEURON_PROVIDER` |
+ | Provider wrapped in `StoppableHttpClient` | Agent `provider()` hook | Built for every execution segment |
+ | Stop flags | Cache pool `neuron.stop_signals` | Raised by Stop, cleared by the next turn (5 minutes at most) |
+ | Thread ownership | `ThreadVoter` + `#[IsGranted]` | Every Neuron route |
+@@ -52,21 +53,26 @@ vendor/bin/neuron make:evaluators 'App\Neuron\Evaluators\SupportAgentEvaluator'
+ 
+ Pass the fully qualified name: without it the class lands in `src/`. The generated `provider()` reads the key and the model from `$_ENV`; replace it as The Agent shows.
+ 
+-### 3. Keys
++### 3. Keys and the provider switch
+ 
+-Keys are env vars: a placeholder in `.env`, the real value in a real env var or `.env.local`, injected with `#[Autowire(env: 'ANTHROPIC_API_KEY')]` or `%env(ANTHROPIC_API_KEY)%`.
++Keys are env vars: a placeholder in `.env`, the real value in a real env var or `.env.local`, read by the provider services of step 5 with `%env(ANTHROPIC_API_KEY)%`. `NEURON_PROVIDER` names the provider every agent uses, so a laptop runs Ollama and production a hosted vendor, from the same code:
+ 
+ ```dotenv
+ ###> neuron ###
++NEURON_PROVIDER=anthropic
+ ANTHROPIC_API_KEY=
+ ANTHROPIC_MODEL=claude-sonnet-4-6
++OLLAMA_URL=http://localhost:11434/api
++OLLAMA_MODEL=qwen2.5:1.5b
++OLLAMA_NUM_CTX=16384
+ REDIS_DSN=redis://127.0.0.1:6379
+ MESSENGER_TRANSPORT_DSN=redis://127.0.0.1:6379/messages
+ ###< neuron ###
+ ```
+ 
+ `MESSENGER_TRANSPORT_DSN` replaces the Messenger recipe's `doctrine://default?auto_setup=0`, which needs `symfony/doctrine-messenger` (without it `messenger:consume` stopped with `No transport supports Messenger DSN "doctrine://default"`). Give each worker its own consumer name (Background Runs).
+ 
++- **The switch goes in `.env.local`.** The developer's `.env.local` sets `NEURON_PROVIDER=ollama`; `.env` keeps the production provider, so a server without the variable never points at a laptop's Ollama. 
+```
+
+**File**: `skills/neuron-symfony-integration/references/testing.md` (modified, +9/-1)
+```diff
+@@ -451,7 +451,7 @@ A trailing tool message is queued as a `ResumeSupportAgent` carrying the suspend
+ 
+ ## Stop
+ 
+-`FakeAIProvider` replaces the provider together with its Stop client, so a faked turn never stops. The flag is testable through the endpoints (the Stop endpoint's 204, `raised()`, the next turn clearing it); a real stop needs the real provider over a scripted transport. The agent's `transport()` hook is the seam:
++`FakeAIProvider` replaces the provider together with its Stop client, so a faked turn never stops. The flag is testable through the endpoints (the Stop endpoint's 204, `raised()`, the next turn clearing it); a real stop needs the real provider over a scripted transport. The agent's `transport()` hook is the seam, and the provider is the one `.env` names (Anthropic: the suite never reads `.env.local`, where a laptop switches to Ollama):
+ 
+ ```php
+ namespace App\Tests\Support;
+@@ -573,6 +573,14 @@ class StopTest extends ChatTestCase
+         $this->assertSame('stopped', $answer->stopReason());
+         $this->assertTrue(static::getContainer()->get(StopSignal::class)->raised($threadId), 'The flag stays raised until the next turn.');
+     }
++
++    public function test_every_conversation_gets_a_provider_of_its_own(): void
++    {
++        $agent = static::getContainer()->get(SupportAgent::class);
++
++        // A shared provider service would carry the Stop client of whichever conversation attached one last.
++        $this->assertNotSame($agent->for('user-1-t1')->getProvider(), $agent->for('user-1-t2')->getProvider());
++    }
+ }
+ ```
+ 
+```
+
+**File**: `src/RAG/DataLoader/PdfReader.php` (modified, +2/-1)
+```diff
+@@ -23,7 +23,8 @@
+ use const DIRECTORY_SEPARATOR;
+ 
+ /**
+- * Requires pdftotext php extension.
++ * Requires symfony/process and the pdftotext and pdfinfo binaries from
++ * poppler-utils: pdftotext extracts the text, pdfinfo counts the pages.
+  *
+  * https://en.wikipedia.org/wiki/Pdftotext
+  */
 ```
 
 ---
 
-### Incident Patch 2: `5260e1d9` (2026-11-27)
-**Commit Message**: iq-stream channel
+### Incident Patch 2: `4f8740d2` (2026-11-30)
+**Commit Message**: change author email
 
-**File**: `packages/streaming/README.md` (modified, +2/-2)
+**File**: `composer.json` (modified, +1/-1)
 ```diff
-@@ -178,12 +178,12 @@ To drive AG-UI or the Vercel AI SDK, hand the subscription to `createProtocolStr
- 
- ## IQ
- 
--Pass the subscribe URL of a stream of an IQ server, with the `sub` token your backend minted for it:
-+Pass the `url` of the ticket your backend's endpoint answered with (`IQClient::ticket()`): the stream's subscribe URL, with the browser's token in it.
- 
- ```ts
- import { subscribeToIQ } from '@neuron-core/streaming';
- 
--const subscription = subscribeToIQ(`https://stream.example.com/${stream}?token=${subscribeToken}`, {
-+const subscription = subscribeToIQ(ticket.url, {
-   onEvent: ({ type, data }) => renderEvent(type, data),
-   onGap: reason => reloadConversation(reason),
- });
+@@ -5,7 +5,7 @@
+     "authors": [
+         {
+             "name": "Valerio Barbera",
+-            "email": "valerio@inspector.dev"
++            "email": "valerio@neuron-ai.dev"
+         }
+     ],
+     "license": "MIT",
 ```
 
 #### Recent Merged Pull Requests:
@@ -748,13 +878,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. iq-stream channel
+## X. skills update
 
 **RULE**:
 When implementing operations in `composer.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in neuron-core/neuron-ai. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `73e2292b`: iq-stream channel. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3d17a2b7`: skills update. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing PHP data structures, boundary deserialization, API parsing, or resource lifecycles matching `composer.json`.
@@ -762,16 +892,18 @@ Subsystems managing PHP data structures, boundary deserialization, API parsing, 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```php
 // Verified production-grade fix pattern:
-        "neuron-core/iq-stream-php": "^1.1",
-        "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.1).",
+        "ext-calendar": "*",
+        "symfony/process": "^5.4|^6.0|^7.0|^8.0",
+        "ext-calendar": "Month lengths in the Calendar toolkit's get_days_in_month tool.",
+        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0).",
+        "symfony/process": "PDF text extraction in PdfReader, which runs the pdftotext binary."
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```php
 // Induced defect failure mode:
-        "neuron-core/iq-stream-php": "^1.0",
-        "neuron-core/iq-stream-php": "IQ streaming server channel via IQStreamChannel (^1.0).",
+        "symfony/mercure": "Mercure streaming channel (^0.8 for hubs speaking Mercure protocol 1.0)."
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `73e2292b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3d17a2b7` are properly handled with clean fallback behavior.

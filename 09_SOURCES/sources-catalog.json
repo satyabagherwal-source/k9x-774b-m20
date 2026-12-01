@@ -3113,10 +3113,10 @@
     "repository": "neuron-core/neuron-ai",
     "platform": "github",
     "sourceUrl": "https://github.com/neuron-core/neuron-ai",
-    "sourceVersion": "73e2292b",
+    "sourceVersion": "3d17a2b7",
     "license": "MIT",
-    "contentHash": "48c81c130ec44132b6a166b5f2d3f3051f071a80d578c338324d32984ac96dea",
-    "lastHarvestedAt": "2026-11-27T17:42:02.056Z",
+    "contentHash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
+    "lastHarvestedAt": "2026-12-01T04:39:52.759Z",
     "learningId": "learn-github-neuron-core-neuron-ai"
   },
   "geekyants-nativebase": {

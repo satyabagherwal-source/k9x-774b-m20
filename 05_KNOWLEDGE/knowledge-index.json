@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T04:30:36.647Z",
+  "last_updated": "2026-12-01T04:40:00.247Z",
   "total_verified_learnings": 9171,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28304,
+  "total_items": 28306,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0050905bfc307b4efd0058e8b7e898f71401b455042b1415a529ad515a78f79e",
+      "content_hash": "55591eb71591000020aeb0cdd3138f3e18fa331f2a5c7107b0128c2277975a38",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:01:42.424Z"
+      "persisted_at": "2026-12-01T04:40:00.052Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "10789087e0d60043c0891dc71c94b74dda9aad4e0933a94ace4331e09f454536",
+      "content_hash": "c90a110f21d3dcc5166f677cb31cbf8ac3ae06fa6aa3ef441b8eba1a08d089f2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:01:42.604Z"
+      "persisted_at": "2026-12-01T04:40:00.247Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "a02ed37dcc9e58013efcd12df1e5bcdf85fb32a56636469b3b2006fe88b2edb4",
+      "content_hash": "8b7a53f0e175d1dbf07633486aaa31b1aa211fbe2c9bee58553848fe98c91236",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:23:27.519Z"
+      "persisted_at": "2026-12-01T04:39:58.523Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "992d15c44781d30320262b258ce2d0f7a57bb01e41c453fef92a391dac317a8a",
+      "content_hash": "9832a291f1e16a3d7b43f5e672925ba1e9a093628860a06f5a61f92ba08660df",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:23:27.737Z"
+      "persisted_at": "2026-12-01T04:39:58.754Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -224250,8 +224250,8 @@
       "slug": "neuron-core-neuron-ai",
       "platform": "github",
       "source_url": "https://github.com/neuron-core/neuron-ai",
-      "source_version": "73e2292b",
-      "content_hash": "48c81c130ec44132b6a166b5f2d3f3051f071a80d578c338324d32984ac96dea",
+      "source_version": "3d17a2b7",
+      "content_hash": "eb983e60acaafcf94b6f230f09d88e443089c50e11cd443ba5925bb0d3ec43a1",
       "dossier_path": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/neuron-core-neuron-ai-learnings.md",
       "promoted_rules": [
@@ -224284,6 +224284,11 @@
           "number": 10938,
           "title": "iq-stream channel",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11510,
+          "title": "skills update",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224291,7 +224296,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T17:42:01.803Z",
+      "verified_at": "2026-12-01T04:39:52.482Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224333,10 +224338,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-neuron-core-neuron-ai-technical-construction-intelligence-neuron-core-neuron-ai-.md",
       "title": "Technical Construction Intelligence: neuron-core/neuron-ai Core Invariants",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "73e2292b",
-      "content_hash": "7d7a9b4620491bc7b046f49772c0f7a589f89bb9016b0f6223d5e0f0b8c65602",
+      "source_version": "3d17a2b7",
+      "content_hash": "84bdf4d2125ccd1fdf7e403045a700f3b7fb98b217968237a1657877b8abb9cb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T17:42:02.486Z"
+      "persisted_at": "2026-12-01T04:39:53.253Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai",
@@ -224345,10 +224350,10 @@
       "relative_path": "08_VERIFICATION/neuron-core-neuron-ai-verification-protocol-empirical-defect-shield-for-neuron-c.md",
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core/neuron-ai",
       "repository": "neuron-core/neuron-ai",
-      "source_version": "73e2292b",
-      "content_hash": "a8d01a2f9dea3342c79553a55047e7575496b6cc3e691b9c78ceb0ddcd2b2698",
+      "source_version": "3d17a2b7",
+      "content_hash": "1f8afc9c7f90ea84905370b9b6a5847d66c2fb57ac297e2d467e3978a32efff1",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:42:02.679Z"
+      "persisted_at": "2026-12-01T04:39:53.475Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-zai-org-glm-5-2-learnings-core-invariants",
@@ -224406,9 +224411,9 @@
       "title": "Technical Construction Intelligence: neuron-core-neuron-ai-learnings Core Invariants",
       "repository": "neuron-core-neuron-ai-learnings",
       "source_version": "HEAD",
-      "content_hash": "5bd0df90da812b8c12b50838dc421de85bbe1e6301c9189812fc49204a1249a0",
+      "content_hash": "ae2e44b17324df121f0d43cde6846a335300f2ddeace51f76306ff9b4bd5c7f3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T17:42:07.192Z"
+      "persisted_at": "2026-12-01T04:39:57.334Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-neuron-core-neuron-ai-learning",
@@ -224418,9 +224423,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for neuron-core-neuron-ai-learnings",
       "repository": "neuron-core-neuron-ai-learnings",
       "source_version": "HEAD",
-      "content_hash": "94dbeea73052d89596b560656890b815253a550ad1cc7928e3ee044ff4f30f5f",
+      "content_hash": "bcfac075d9ef878496615eab26badc27decb96f882154f84865bf3572e6b5964",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T17:42:07.396Z"
+      "persisted_at": "2026-12-01T04:39:57.574Z"
     },
     "learn-github-i18next-react-i18next": {
       "learning_id": "learn-github-i18next-react-i18next",
@@ -303753,9 +303758,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "4e229cc07327acdd8ead8cf333bc566edfe3f3b44964200ecea8f96fa52caa0d",
+      "content_hash": "aadac9720e36025adae3e0229f329869be0ec3e5d53507ffe42e5c9f74bb97af",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:01:42.226Z"
+      "persisted_at": "2026-12-01T04:39:59.833Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -365731,13 +365736,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-74H7-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KDBF-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "506c7b9dc4de61c107795979fc712d0a86b13c6979863552541c4e0bb96679ec",
+      "content_hash": "c322b977acf083cae91de091f0edd48f09e44cdc8d5444983fd43c65a20c4e6e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T04:01:41.996Z"
+      "persisted_at": "2026-12-01T04:39:59.595Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -383176,13 +383181,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TXV5-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KCBD-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "74e514d07158570cef72a26e462e64396a3f73a8600e826752f930ed5c10ce17",
+      "content_hash": "05b7236ee0e482102075fd34138364ab5b3fa6e2156b2434d571f3458c6427dd",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T03:23:27.282Z"
+      "persisted_at": "2026-12-01T04:39:58.298Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -390271,6 +390276,32 @@
       "content_hash": "a6617b0dd60971184a577de8761ad71efebf3de51de4003fc9463a68d4d59fdc",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T04:30:35.125Z"
+    },
+    "rule-11510": {
+      "learning_id": "rule-11510",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11510,
+      "title": "skills update",
+      "source_url": "https://github.com/neuron-core/neuron-ai",
+      "source_version": "3d17a2b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:39:52.482Z"
+    },
+    "candidate_directive-skills-update": {
+      "item_id": "candidate_directive-skills-update",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KBE3-skills-update.md",
+      "title": "skills update",
+      "repository": "neuron-core-neuron-ai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "4b32a99be6fca92230f72fe02acf593399799ef46810cbc4186a291a3fc6419e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T04:39:57.100Z"
     }
   },
   "ai-builder-brain": {

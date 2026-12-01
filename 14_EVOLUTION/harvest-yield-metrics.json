@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:30:29.680Z",
-  "total_cycles_completed": 14110,
-  "total_learnings_persisted": 14110,
-  "total_rules_promoted": 12466,
+  "last_updated": "2026-12-01T04:39:52.765Z",
+  "total_cycles_completed": 14111,
+  "total_learnings_persisted": 14111,
+  "total_rules_promoted": 12467,
   "history": [
-    {
-      "timestamp": "2026-11-30T16:30:38.234Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T16:39:37.883Z",
       "repository": "openai-community/gpt2",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-01T04:30:29.680Z",
       "repository": "liftbridge-io/liftbridge",
       "learningId": "learn-github-liftbridge-io-liftbridge",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:39:52.765Z",
+      "repository": "neuron-core/neuron-ai",
+      "learningId": "learn-github-neuron-core-neuron-ai",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
