@@ -15078,3 +15078,9 @@
 | `CYCLE-20261201-BBMJ` | `2026-12-01T18:32:45.979Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11621` | Yes (`39499da7...`) |
 | `CYCLE-20261201-OMD0` | `2026-12-01T18:43:06.420Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`d4f9fb5a...`) |
 | `CYCLE-20261201-OTOT` | `2026-12-01T18:43:15.917Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11622` | Yes (`bd575aaa...`) |
+| `CYCLE-20261201-0TJD` | `2026-12-01T18:52:35.593Z` | `Amazon-FMR/Ergo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | Yes (`a1183a3e...`) |
+| `CYCLE-20261201-0VGU` | `2026-12-01T18:52:38.094Z` | `google/electra-base-discriminator` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md` | Yes (`de181df9...`) |
+| `CYCLE-20261201-10Y8` | `2026-12-01T18:52:45.200Z` | `keybase/client` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11623` | Yes (`93cc87df...`) |
+| `CYCLE-20261201-14NL` | `2026-12-01T18:52:50.001Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11624` | Yes (`68778fc6...`) |
+| `CYCLE-20261201-16WB` | `2026-12-01T18:52:52.907Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11625` | Yes (`2e04f3ba...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T18:53:26.164Z` | `hf-amazon-fmr-ergo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FC46EB35` [Domain D] | Yes (`b3a53ff2...`) |

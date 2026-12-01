@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T18:43:23.250Z",
-  "total_records": 3103,
+  "last_updated": "2026-12-01T18:53:28.058Z",
+  "total_records": 3106,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1132,
+      "total": 1135,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1214,7 +1214,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ashmotv-h3-style-transfer-lora-learnings-core",
         "domain_intelligence-research-knowledge-intelligence-ibm-granite-granite-docling-v2-500m-core-invaria",
         "DOM-D-9EC401BC",
-        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings"
+        "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-500m-learnings",
+        "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
+        "DOM-D-FC46EB35",
+        "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants"
       ]
     },
     "E": {
@@ -10952,8 +10955,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "1ce1d9ced739f19e921e3e62dca87b7aec3047f19582d9798436c75db2404bb3",
-      "created_at": "2026-12-01T14:06:22.015Z"
+      "content_hash": "98931a84ab7c6d913f26b6b242e7dcc65730f6d384baece1367b599137eea8b7",
+      "created_at": "2026-12-01T18:52:50.504Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -11537,8 +11540,8 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-research-knowledge-intelligence-google-elec.md",
       "repository": "google/electra-base-discriminator",
-      "content_hash": "ada625d8d8dc0469f574d33abd0fca55e8f3aba80425e4bb7570e745bb21a12d",
-      "created_at": "2026-11-30T09:07:59.234Z"
+      "content_hash": "70f0bef68e85afe57f4683a8d04be6536338adacb97d3b4786ee64b9df3ffd4b",
+      "created_at": "2026-12-01T18:52:38.359Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-core-invariants",
@@ -11615,8 +11618,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-electra-base-discriminator-learnings-research-knowledge-intelligence-h.md",
       "repository": "hf-google-electra-base-discriminator-learnings",
-      "content_hash": "95e56815813ad9ca6510754093769f8a9c35dc5a0209784225d8cdf6878d73ec",
-      "created_at": "2026-11-30T09:08:17.692Z"
+      "content_hash": "0ff795ababc0acca162672c615972fbfaf2950aa666a45141ceceff9f0cfafc8",
+      "created_at": "2026-12-01T18:53:27.111Z"
     },
     "DOM-H-169AAD95": {
       "record_id": "DOM-H-169AAD95",
@@ -14053,8 +14056,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "8aeac7752496fa126a0f960641146c672ed2532f81fa76e8ad4d4173f86b0c99",
-      "created_at": "2026-12-01T05:09:57.646Z"
+      "content_hash": "3295fc9ff9a4708c9ce95849ec3623fccf294380e7c278e4f2249b7739e2f872",
+      "created_at": "2026-12-01T18:52:53.415Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -14474,8 +14477,8 @@
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "repository": "keybase/client",
-      "content_hash": "6369d972ffcd0536bb33862937b242c376e81c6b9ad48f4c4665428bc809e372",
-      "created_at": "2026-11-26T22:38:56.806Z"
+      "content_hash": "8e6a8fcbb49cb47479068143ea88166ba7a3648d360551e6a3450f6f3602b380",
+      "created_at": "2026-12-01T18:52:45.687Z"
     },
     "DOM-D-C791DEC9": {
       "record_id": "DOM-D-C791DEC9",
@@ -14534,8 +14537,8 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-learnings-architecture-intelligence-keybase-client-learnings-core.md",
       "repository": "keybase-client-learnings",
-      "content_hash": "3f2986f146334dd6bb4937cffa00f94c81393b8314a5fc5956f74768a683a985",
-      "created_at": "2026-11-26T22:39:07.981Z"
+      "content_hash": "1d77d2b95998baeda8b1efb9c20dae9e9b27a2b7ac44613ea23534daff7ade15",
+      "created_at": "2026-12-01T18:53:28.058Z"
     },
     "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-edge0-audio8-tts-realistic-air-core-invariants",
@@ -53312,6 +53315,66 @@
       "repository": "hf-ibm-granite-granite-docling-v2-500m-learnings",
       "content_hash": "749c7f05bb41527b6a975c52e246dc2be727e0b06e9dbcf9269b687253382922",
       "created_at": "2026-12-01T18:23:05.368Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-research-knowledge-intelligence-amazon-fmr-ergo-core-invarian.md",
+      "repository": "Amazon-FMR/Ergo",
+      "content_hash": "a22a01e1a570442bd2c6408db491e697ca3635c235648baed6c88036b0e55719",
+      "created_at": "2026-12-01T18:52:35.866Z"
+    },
+    "DOM-D-FC46EB35": {
+      "record_id": "DOM-D-FC46EB35",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): Amazon-FMR/Ergo",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/Amazon-FMR/Ergo](https://huggingface.co/Amazon-FMR/Ergo))  \n> **Source Version**: `hf-amazon-fm`  \n> **License**: Open-Source  \n> **Synthesized By**: zero-clo",
+      "content_hash": "b3a53ff2f548d3a90c9e36087b2d50dc228ac67767443e8c437aee3b5313ef2e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c",
+      "provenance": {
+        "source_uri": "project://hf-amazon-fmr-ergo/hf-amazon-fmr-ergo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T18:52:56.727Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-amazon-fmr-ergo)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-amazon-fmr-ergo"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T18:53:26.125Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-learnings-research-knowledge-intelligence-hf-amazon-fmr-ergo-.md",
+      "repository": "hf-amazon-fmr-ergo-learnings",
+      "content_hash": "52a8e8ec97d63f6b479a69af1662c954d21f9d2fe35c68d965efb7495318b509",
+      "created_at": "2026-12-01T18:53:26.540Z"
     }
   }
 }

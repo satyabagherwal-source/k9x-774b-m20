@@ -725,8 +725,8 @@
     "sourceUrl": "https://huggingface.co/google/electra-base-discriminator",
     "sourceVersion": "hf-google-electra-base-discriminator",
     "license": "Open-Source",
-    "contentHash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
-    "lastHarvestedAt": "2026-11-30T09:07:58.983Z",
+    "contentHash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
+    "lastHarvestedAt": "2026-12-01T18:52:38.099Z",
     "learningId": "learn-huggingface-google-electra-base-discriminator"
   },
   "hf-baai-bge-m3": {
@@ -3283,20 +3283,20 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "19dd7e1a",
+    "sourceVersion": "673cc496",
     "license": "NOASSERTION",
-    "contentHash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
-    "lastHarvestedAt": "2026-12-01T14:06:21.271Z",
+    "contentHash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
+    "lastHarvestedAt": "2026-12-01T18:52:50.006Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "a1491d50",
+    "sourceVersion": "10c70444",
     "license": "Apache-2.0",
-    "contentHash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
-    "lastHarvestedAt": "2026-12-01T05:09:56.970Z",
+    "contentHash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
+    "lastHarvestedAt": "2026-12-01T18:52:52.912Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
@@ -4403,10 +4403,10 @@
     "repository": "keybase/client",
     "platform": "github",
     "sourceUrl": "https://github.com/keybase/client",
-    "sourceVersion": "02a1da1c",
+    "sourceVersion": "1f1cf0a1",
     "license": "BSD-3-Clause",
-    "contentHash": "7cf7f093b163982ad5d7c0636a4fc962289d1344709eec4dba26f550f4bf10ff",
-    "lastHarvestedAt": "2026-11-26T22:38:56.312Z",
+    "contentHash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
+    "lastHarvestedAt": "2026-12-01T18:52:45.205Z",
     "learningId": "learn-github-keybase-client"
   },
   "sealerio-sealer": {
@@ -13848,5 +13848,15 @@
     "contentHash": "90294d32d559d9d3ce11150a1f550fb59bdc7b5d7c1c1db4963230e6e9fec742",
     "lastHarvestedAt": "2026-12-01T18:22:01.969Z",
     "learningId": "learn-huggingface-ibm-granite-granite-docling-v2-500m"
+  },
+  "hf-amazon-fmr-ergo": {
+    "repository": "Amazon-FMR/Ergo",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/Amazon-FMR/Ergo",
+    "sourceVersion": "hf-amazon-fmr-ergo",
+    "license": "Open-Source",
+    "contentHash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
+    "lastHarvestedAt": "2026-12-01T18:52:35.599Z",
+    "learningId": "learn-huggingface-amazon-fmr-ergo"
   }
 }

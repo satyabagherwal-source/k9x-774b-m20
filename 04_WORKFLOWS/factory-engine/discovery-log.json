@@ -22807,5 +22807,17 @@
     "downloads": 423,
     "qualityScore": 1563,
     "discoveredAt": "2026-12-01T18:19:46.350Z"
+  },
+  {
+    "name": "Amazon-FMR/Ergo",
+    "fullName": "Amazon-FMR/Ergo",
+    "url": "https://huggingface.co/Amazon-FMR/Ergo",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: Amazon-FMR/Ergo (115 likes, 41 downloads)",
+    "likes": 115,
+    "downloads": 41,
+    "qualityScore": 1191,
+    "discoveredAt": "2026-12-01T18:50:21.190Z"
   }
 ]

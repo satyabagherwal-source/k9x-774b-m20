@@ -15111,3 +15111,9 @@ Every entry in this ledger must capture:
 | `learn-github-matrixorigin-matrixone` | `https://github.com/matrixorigin/matrixone` | `914470d7` | Multi-dimensional audit evidence | 2026-12-01T18:32:45.984Z |
 | `learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2` | `https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-01T18:43:06.425Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `8425ecec` | Multi-dimensional audit evidence | 2026-12-01T18:43:15.923Z |
+| `learn-huggingface-amazon-fmr-ergo` | `https://huggingface.co/Amazon-FMR/Ergo` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-01T18:52:35.599Z |
+| `learn-huggingface-google-electra-base-discriminator` | `https://huggingface.co/google/electra-base-discriminator` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T18:52:38.099Z |
+| `learn-github-keybase-client` | `https://github.com/keybase/client` | `1f1cf0a1` | Multi-dimensional audit evidence | 2026-12-01T18:52:45.205Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `673cc496` | Multi-dimensional audit evidence | 2026-12-01T18:52:50.006Z |
+| `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `10c70444` | Multi-dimensional audit evidence | 2026-12-01T18:52:52.912Z |
+| `learn-dom-d-fc46eb35` | `project://hf-amazon-fmr-ergo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | 2026-12-01T18:53:26.164Z |

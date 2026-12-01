@@ -5566,3 +5566,7 @@ https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T18:21:55.181Z] ---
 # [HUGGINGFACE-AI-MODELS] ibm-granite/granite-docling-v2-500m (1563 score) - Verified Hugging Face Model: ibm-granite/granite-docling-v2-500m (114 likes, 423
 https://huggingface.co/ibm-granite/granite-docling-v2-500m
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T18:52:29.345Z] ---
+# [HUGGINGFACE-AI-MODELS] Amazon-FMR/Ergo (1191 score) - Verified Hugging Face Model: Amazon-FMR/Ergo (115 likes, 41 downloads)
+https://huggingface.co/Amazon-FMR/Ergo

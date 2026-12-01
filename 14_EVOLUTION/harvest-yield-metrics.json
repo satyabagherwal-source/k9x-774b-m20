@@ -1,45 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T18:43:15.930Z",
-  "total_cycles_completed": 14289,
-  "total_learnings_persisted": 14289,
-  "total_rules_promoted": 12591,
+  "last_updated": "2026-12-01T18:52:52.918Z",
+  "total_cycles_completed": 14294,
+  "total_learnings_persisted": 14294,
+  "total_rules_promoted": 12594,
   "history": [
-    {
-      "timestamp": "2026-12-01T02:40:12.857Z",
-      "repository": "MelnixDev/seo-crawl-audit",
-      "learningId": "learn-github-melnixdev-seo-crawl-audit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T02:53:37.634Z",
-      "repository": "rtk-ai/rtk",
-      "learningId": "learn-github-rtk-ai-rtk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T02:53:44.227Z",
-      "repository": "TableProApp/TablePro",
-      "learningId": "learn-github-tableproapp-tablepro",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T03:02:51.161Z",
-      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
-      "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T03:03:05.683Z",
-      "repository": "kumahq/kuma",
-      "learningId": "learn-github-kumahq-kuma",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T03:03:07.391Z",
       "repository": "aleo-labs-protocol/snarkOS",
@@ -1402,6 +1367,41 @@
       "timestamp": "2026-12-01T18:43:15.930Z",
       "repository": "PeerDB-io/peerdb",
       "learningId": "learn-github-peerdb-io-peerdb",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:52:35.605Z",
+      "repository": "Amazon-FMR/Ergo",
+      "learningId": "learn-huggingface-amazon-fmr-ergo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:52:38.105Z",
+      "repository": "google/electra-base-discriminator",
+      "learningId": "learn-huggingface-google-electra-base-discriminator",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:52:45.211Z",
+      "repository": "keybase/client",
+      "learningId": "learn-github-keybase-client",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:52:50.012Z",
+      "repository": "zama-ai/tfhe-rs",
+      "learningId": "learn-github-zama-ai-tfhe-rs",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:52:52.918Z",
+      "repository": "doobidoo/mcp-memory-service",
+      "learningId": "learn-github-doobidoo-mcp-memory-service",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

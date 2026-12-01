@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T18:43:15.935Z",
+  "last_updated": "2026-12-01T18:52:52.921Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -920,14 +920,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-google-electra-base-discriminator",
-      "content_hash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
-      "verified_at": "2026-11-30T09:07:58.991Z",
+      "content_hash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
+      "verified_at": "2026-12-01T18:52:38.107Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:07:58.991Z"
+      "last_updated": "2026-12-01T18:52:38.107Z"
     },
     "BAAI/bge-m3": {
       "repository": "BAAI/bge-m3",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
-      "verified_at": "2026-12-01T14:06:21.284Z",
+      "content_hash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
+      "verified_at": "2026-12-01T18:52:50.014Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:06:21.284Z"
+      "last_updated": "2026-12-01T18:52:50.014Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
-      "verified_at": "2026-12-01T05:09:56.981Z",
+      "content_hash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
+      "verified_at": "2026-12-01T18:52:52.921Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T05:09:56.981Z"
+      "last_updated": "2026-12-01T18:52:52.921Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",
@@ -6726,14 +6726,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-keybase-client",
-      "content_hash": "7cf7f093b163982ad5d7c0636a4fc962289d1344709eec4dba26f550f4bf10ff",
-      "verified_at": "2026-11-26T22:38:56.339Z",
+      "content_hash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
+      "verified_at": "2026-12-01T18:52:45.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-26T22:38:56.339Z"
+      "last_updated": "2026-12-01T18:52:45.214Z"
     },
     "sealerio/sealer": {
       "repository": "sealerio/sealer",
@@ -20939,6 +20939,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T18:22:01.981Z"
+    },
+    "Amazon-FMR/Ergo": {
+      "repository": "Amazon-FMR/Ergo",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-huggingface-amazon-fmr-ergo",
+      "content_hash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
+      "verified_at": "2026-12-01T18:52:35.608Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-01T18:52:35.608Z"
     }
   },
   "repos": {

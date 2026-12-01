@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T18:43:23.540Z",
-  "total_verified_learnings": 9178,
+  "last_updated": "2026-12-01T18:53:28.307Z",
+  "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28626,
+  "total_items": 28635,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -213676,8 +213676,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "19dd7e1a",
-      "content_hash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
+      "source_version": "673cc496",
+      "content_hash": "68778fc6a4c0e59db7dcc17b04467693c2aebc4cfbe82727a8d1f5cedede6c64",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213805,6 +213805,11 @@
           "number": 11582,
           "title": "activate zk gpu test workflows",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11624,
+          "title": "improve GPU memory estimations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213812,7 +213817,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:06:20.890Z",
+      "verified_at": "2026-12-01T18:52:49.720Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213854,10 +213859,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "19dd7e1a",
-      "content_hash": "1ce1d9ced739f19e921e3e62dca87b7aec3047f19582d9798436c75db2404bb3",
+      "source_version": "673cc496",
+      "content_hash": "98931a84ab7c6d913f26b6b242e7dcc65730f6d384baece1367b599137eea8b7",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:06:22.015Z"
+      "persisted_at": "2026-12-01T18:52:50.504Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213866,10 +213871,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "19dd7e1a",
-      "content_hash": "8f907f56807f71bd09311b34a3fc3a704b2fca62c13665fdf7bcc4c36b742197",
+      "source_version": "673cc496",
+      "content_hash": "52488206c62759e20520a1452e0e280aa51ca3fdf13f5c55c11751453ecf49ac",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:06:22.323Z"
+      "persisted_at": "2026-12-01T18:52:50.725Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -216302,7 +216307,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "f442214e69653fbbfaca1966e779a8e749436fa30d31c3413b7a2cf0fd57f121",
+      "content_hash": "de181df9b4e908f4e939e1cbb6d30cbd2fe4e074640024ef19bf9d14cd44ff7b",
       "dossier_path": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-google-electra-base-discriminator-learnings.md",
       "promoted_rules": [],
@@ -216311,7 +216316,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T09:07:58.687Z",
+      "verified_at": "2026-12-01T18:52:37.805Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -216328,9 +216333,9 @@
       "title": "Research & Knowledge Intelligence: google/electra-base-discriminator Core Invariants",
       "repository": "google/electra-base-discriminator",
       "source_version": "hf-google-electra-base-discriminator",
-      "content_hash": "ada625d8d8dc0469f574d33abd0fca55e8f3aba80425e4bb7570e745bb21a12d",
+      "content_hash": "70f0bef68e85afe57f4683a8d04be6536338adacb97d3b4786ee64b9df3ffd4b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:07:59.234Z"
+      "persisted_at": "2026-12-01T18:52:38.359Z"
     },
     "learn-github-react-navigation-react-navigation": {
       "learning_id": "learn-github-react-navigation-react-navigation",
@@ -216938,9 +216943,9 @@
       "title": "Research & Knowledge Intelligence: hf-google-electra-base-discriminator-learnings Core Invariants",
       "repository": "hf-google-electra-base-discriminator-learnings",
       "source_version": "HEAD",
-      "content_hash": "95e56815813ad9ca6510754093769f8a9c35dc5a0209784225d8cdf6878d73ec",
+      "content_hash": "0ff795ababc0acca162672c615972fbfaf2950aa666a45141ceceff9f0cfafc8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:08:17.692Z"
+      "persisted_at": "2026-12-01T18:53:27.111Z"
     },
     "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar": {
       "item_id": "domain_intelligence-architecture-intelligence-react-navigation-react-navigation-learnings-core-invar",
@@ -226195,8 +226200,8 @@
       "slug": "doobidoo-mcp-memory-service",
       "platform": "github",
       "source_url": "https://github.com/doobidoo/mcp-memory-service",
-      "source_version": "a1491d50",
-      "content_hash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
+      "source_version": "10c70444",
+      "content_hash": "2e04f3bab2eb35b37182a3f910ad5a0579f6aaffa76c0dab9798e9937325594c",
       "dossier_path": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md",
       "promoted_rules": [
@@ -226279,6 +226284,11 @@
           "number": 11513,
           "title": "replace the previous edit's chunks on a second split edit",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11625,
+          "title": "import debug and time_parser from the real utils package",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -226286,7 +226296,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T05:09:56.625Z",
+      "verified_at": "2026-12-01T18:52:52.640Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -226328,10 +226338,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a1491d50",
-      "content_hash": "8aeac7752496fa126a0f960641146c672ed2532f81fa76e8ad4d4173f86b0c99",
+      "source_version": "10c70444",
+      "content_hash": "3295fc9ff9a4708c9ce95849ec3623fccf294380e7c278e4f2249b7739e2f872",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:09:57.646Z"
+      "persisted_at": "2026-12-01T18:52:53.415Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-doobidoo-mcp-memory-service",
@@ -226340,10 +226350,10 @@
       "relative_path": "12_DECISIONS/ADR-doobidoo-mcp-memory-service-adr-subsystem-boundary-modular-decoupling-in-doobido.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a1491d50",
-      "content_hash": "6c26973e22a0b6ac2dc4e9c5ee739e8ed9b3771464eca5ddb08f1337f689736b",
+      "source_version": "10c70444",
+      "content_hash": "15d91fe99ae32edf1bdf194f4ba62cff2b8db790dcb3f57f1e07b1764a921949",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:09:57.937Z"
+      "persisted_at": "2026-12-01T18:52:53.635Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-doobidoo-mcp-memory-service",
@@ -226352,10 +226362,10 @@
       "relative_path": "08_VERIFICATION/doobidoo-mcp-memory-service-verification-protocol-empirical-defect-shield-for-do.md",
       "title": "Verification Protocol: Empirical Defect Shield for doobidoo/mcp-memory-service",
       "repository": "doobidoo/mcp-memory-service",
-      "source_version": "a1491d50",
-      "content_hash": "3e2207a214d686620041594b17c783db4c69459d97f1e061247a21ce44e0ebbd",
+      "source_version": "10c70444",
+      "content_hash": "f9ea503b50d62121d7b7a611ac6aadecf561643aa3c538483047f62a01aea56d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:09:58.199Z"
+      "persisted_at": "2026-12-01T18:52:53.832Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-stabilityai-stable-diffusion-3-medium-learnin",
@@ -227235,8 +227245,8 @@
       "slug": "keybase-client",
       "platform": "github",
       "source_url": "https://github.com/keybase/client",
-      "source_version": "02a1da1c",
-      "content_hash": "7cf7f093b163982ad5d7c0636a4fc962289d1344709eec4dba26f550f4bf10ff",
+      "source_version": "1f1cf0a1",
+      "content_hash": "93cc87dfa90de11f05df6367685592af40e2159cd055af5e000d8d69cff9e1b0",
       "dossier_path": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/keybase-client-learnings.md",
       "promoted_rules": [
@@ -227264,6 +227274,11 @@
           "number": 10786,
           "title": "fix undo of a failed op in a new directory, and of a failed rename",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11623,
+          "title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -227271,7 +227286,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T22:38:56.055Z",
+      "verified_at": "2026-12-01T18:52:44.925Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -227313,10 +227328,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-keybase-client-architecture-intelligence-keybase-client-core-invariants.md",
       "title": "Architecture Intelligence: keybase/client Core Invariants",
       "repository": "keybase/client",
-      "source_version": "02a1da1c",
-      "content_hash": "6369d972ffcd0536bb33862937b242c376e81c6b9ad48f4c4665428bc809e372",
+      "source_version": "1f1cf0a1",
+      "content_hash": "8e6a8fcbb49cb47479068143ea88166ba7a3648d360551e6a3450f6f3602b380",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:38:56.806Z"
+      "persisted_at": "2026-12-01T18:52:45.687Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client",
@@ -227325,10 +227340,10 @@
       "relative_path": "08_VERIFICATION/keybase-client-verification-protocol-empirical-defect-shield-for-keybase-client.md",
       "title": "Verification Protocol: Empirical Defect Shield for keybase/client",
       "repository": "keybase/client",
-      "source_version": "02a1da1c",
-      "content_hash": "61ca80001f4d7913d4ed34e86c4e671d71e197b5469e0fa577c34f0e575dca8b",
+      "source_version": "1f1cf0a1",
+      "content_hash": "acec697dbc77ecc0f2fecdfb38b0b4d37a8569aeafa79edc5d0b53f54ff88246",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:38:57.007Z"
+      "persisted_at": "2026-12-01T18:52:45.899Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-learnings-core-invari",
@@ -227350,9 +227365,9 @@
       "title": "Architecture Intelligence: keybase-client-learnings Core Invariants",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f2986f146334dd6bb4937cffa00f94c81393b8314a5fc5956f74768a683a985",
+      "content_hash": "1d77d2b95998baeda8b1efb9c20dae9e9b27a2b7ac44613ea23534daff7ade15",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T22:39:07.981Z"
+      "persisted_at": "2026-12-01T18:53:28.058Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-keybase-client-learnings",
@@ -227362,9 +227377,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for keybase-client-learnings",
       "repository": "keybase-client-learnings",
       "source_version": "HEAD",
-      "content_hash": "e25ae2f63a2666081fae8cabb19cd1dabb7bc755b6815c1eb8c5de8fa592c3c4",
+      "content_hash": "4fbda006bcd7fc1187f38f6a5cf2fa8e978f967d5aed3536e56610d72d83d05c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T22:39:08.196Z"
+      "persisted_at": "2026-12-01T18:53:28.307Z"
     },
     "learn-huggingface-edge0-audio8-tts-realistic-0-6b": {
       "learning_id": "learn-huggingface-edge0-audio8-tts-realistic-0-6b",
@@ -395024,6 +395039,135 @@
       "content_hash": "bd5ddd2049e09e0af1fb7c88c78f1b540d261e58b75fe1efe5f9347e7fa5ea5f",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T18:43:21.215Z"
+    },
+    "learn-huggingface-amazon-fmr-ergo": {
+      "learning_id": "learn-huggingface-amazon-fmr-ergo",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "Amazon-FMR/Ergo",
+      "repository": "Amazon-FMR/Ergo",
+      "slug": "hf-amazon-fmr-ergo",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/Amazon-FMR/Ergo",
+      "source_version": "hf-amazon-fmr-ergo",
+      "content_hash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
+      "dossier_path": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T18:52:35.291Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-amazon-fmr-ergo-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-research-knowledge-intelligence-amazon-fmr-ergo-core-invarian.md",
+      "title": "Research & Knowledge Intelligence: Amazon-FMR/Ergo Core Invariants",
+      "repository": "Amazon-FMR/Ergo",
+      "source_version": "hf-amazon-fmr-ergo",
+      "content_hash": "a22a01e1a570442bd2c6408db491e697ca3635c235648baed6c88036b0e55719",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T18:52:35.866Z"
+    },
+    "rule-11623": {
+      "learning_id": "rule-11623",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11623,
+      "title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
+      "source_url": "https://github.com/keybase/client",
+      "source_version": "1f1cf0a1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T18:52:44.925Z"
+    },
+    "candidate_directive-inbox-tray-time-follows-the-snippet-message-team-and-wallet-layout-fixes": {
+      "item_id": "candidate_directive-inbox-tray-time-follows-the-snippet-message-team-and-wallet-layout-fixes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1XTX-inbox-tray-time-follows-the-snippet-message-team-and-wallet-layout-fixes.md",
+      "title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
+      "repository": "keybase-client-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf56cc7dce075c1d8321170fba887967906feb0bb34dd6f4cd0a6cd9a482d16c",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T18:53:27.814Z"
+    },
+    "rule-11624": {
+      "learning_id": "rule-11624",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11624,
+      "title": "improve GPU memory estimations",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "673cc496",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T18:52:49.720Z"
+    },
+    "candidate_directive-improve-gpu-memory-estimations": {
+      "item_id": "candidate_directive-improve-gpu-memory-estimations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-14V6-improve-gpu-memory-estimations.md",
+      "title": "improve GPU memory estimations",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "673cc496",
+      "content_hash": "44bb2a494d573fcdb2ba3f9f3654abdb1319c24e2b53693baaffd3bed281e3c8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T18:52:50.279Z"
+    },
+    "rule-11625": {
+      "learning_id": "rule-11625",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11625,
+      "title": "import debug and time_parser from the real utils package",
+      "source_url": "https://github.com/doobidoo/mcp-memory-service",
+      "source_version": "10c70444",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T18:52:52.640Z"
+    },
+    "candidate_directive-import-debug-and-time_parser-from-the-real-utils-package": {
+      "item_id": "candidate_directive-import-debug-and-time_parser-from-the-real-utils-package",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-1741-import-debug-and-time_parser-from-the-real-utils-package.md",
+      "title": "import debug and time_parser from the real utils package",
+      "repository": "doobidoo/mcp-memory-service",
+      "source_version": "10c70444",
+      "content_hash": "f2cc3ae59fa84723d7f28b217f003e87447a0d81fef74bd3dad4be5c7511d3d4",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T18:52:53.190Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-amazon-fmr-ergo-learnings-research-knowledge-intelligence-hf-amazon-fmr-ergo-.md",
+      "title": "Research & Knowledge Intelligence: hf-amazon-fmr-ergo-learnings Core Invariants",
+      "repository": "hf-amazon-fmr-ergo-learnings",
+      "source_version": "HEAD",
+      "content_hash": "52a8e8ec97d63f6b479a69af1662c954d21f9d2fe35c68d965efb7495318b509",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T18:53:26.540Z"
     }
   },
   "ai-builder-brain": {

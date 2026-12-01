@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T18:43:22.935Z",
+  "last_updated": "2026-12-01T18:53:27.814Z",
   "directives": [
     {
       "id": "CD-001",
@@ -90624,6 +90624,48 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-84D4EB-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-1XTX",
+      "directive_title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
+      "source_repo": "keybase-client-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-1XTX-inbox-tray-time-follows-the-snippet-message-team-and-wallet-layout-fixes.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "F"
+    },
+    {
+      "id": "CD-14V6",
+      "directive_title": "improve GPU memory estimations",
+      "source_repo": "zama-ai/tfhe-rs",
+      "source_commit": "673cc496",
+      "staged_file": "11_INBOX/candidate-directives/CD-14V6-improve-gpu-memory-estimations.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-1741",
+      "directive_title": "import debug and time_parser from the real utils package",
+      "source_repo": "doobidoo/mcp-memory-service",
+      "source_commit": "10c70444",
+      "staged_file": "11_INBOX/candidate-directives/CD-1741-import-debug-and-time_parser-from-the-real-utils-package.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-0F74D3",
+      "directive_title": "Inbox/tray time follows the snippet message; team and wallet layout fixes",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "keybase-client",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-0F74D3-inbox-tray-time-follows-the-snippet-mess.md",
       "staged_date": "2026-12-01"
     }
   ]

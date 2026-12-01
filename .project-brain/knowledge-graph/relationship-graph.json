@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T18:23:04.838Z",
+  "updated_at": "2026-12-01T18:53:26.161Z",
   "statistics": {
-    "total_nodes": 667,
-    "total_edges": 258,
+    "total_nodes": 668,
+    "total_edges": 259,
     "domain_distribution": {
-      "D": 389,
+      "D": 390,
       "M": 1,
       "H": 139,
       "J": 23,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 251,
+      "CONSTRAINED_BY_ARCHITECTURE": 252,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -14878,6 +14878,29 @@
       ],
       "created_at": "2026-12-01T18:23:04.838Z",
       "updated_at": "2026-12-01T18:23:04.838Z"
+    },
+    "DOM-D-FC46EB35": {
+      "id": "DOM-D-FC46EB35",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): Amazon-FMR/Ergo",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md`  \n> **Source**: huggingface ([https://huggingface.c",
+      "confidence": 0.75,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-amazon-fmr-ergo/hf-amazon-fmr-ergo-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T18:52:56.727Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-amazon-fmr-ergo)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence",
+        "M"
+      ],
+      "created_at": "2026-12-01T18:53:26.160Z",
+      "updated_at": "2026-12-01T18:53:26.160Z"
     }
   },
   "edges": [
@@ -17460,6 +17483,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-K-6CD72FC1 [K] with Domain H",
       "created_at": "2026-12-01T17:00:55.952Z"
+    },
+    {
+      "id": "EDGE-DB1007B69745",
+      "sourceId": "DOM-D-FC46EB35",
+      "targetId": "NODE-M-domain-bridge-m",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-D-FC46EB35 [D] with Domain M",
+      "created_at": "2026-12-01T18:53:26.161Z"
     }
   ]
 }

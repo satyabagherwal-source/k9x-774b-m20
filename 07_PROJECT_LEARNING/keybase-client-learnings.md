@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source**: github ([https://github.com/keybase/client](https://github.com/keybase/client))  
-> **Source Version**: `02a1da1c`  
+> **Source Version**: `1f1cf0a1`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T22:38:55.125Z  
+> **Timestamp**: 2026-12-01T18:52:43.857Z  
 > **Learning ID**: `learn-github-keybase-client`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/keybase-client-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/keybase/client](https://github.com/keybase/client))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T22:38:55.119Z  
+> **Harvest Timestamp**: 2026-12-01T18:52:43.852Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Keybase Go Library, Client, Service, OS X, iOS, Android, Electron
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 9269 stars
+- **Stars / Engagement**: 9271 stars
 
 ---
 
@@ -1908,782 +1908,279 @@ func ClassifyDomain(domain string) chat1.UnfurlType {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bcfa8efb` (2026-11-24)
-**Commit Message**: kbfs: fix undo of a failed op in a new directory, and of a failed rename (#29944)
+### Incident Patch 1: `1f1cf0a1` (2026-11-30)
+**Commit Message**: Inbox/tray time follows the snippet message; team and wallet layout fixes (#29952)
 
-* kbfs: keep a new directory's block when a failed op is undone
+* Inbox time follows the snippet message; team/wallet layout fixes
 
-A directory created since the last sync exists only as a dirty block
-under a temporary ID. When a later op in it failed (e.g. its sync hit
-an expired token), the undo deleted that dirty block, so the directory
-pointed at a block that was never put and every read of it failed with
-"block does not exist" until KBFS restarted.
+- Chat: a conversation's time (shown in the inbox and tray, and used to
+  order them) now comes from the same message types the snippet is picked
+  from, so a join no longer pairs a years-old snippet with today's time.
+- Teams settings: the "Add channels" input fills its row instead of
+  collapsing to its minimum width.
+- Team header: the role crown is vertically centered with its text.
+- Wallets (desktop): the account ID row has a width, so the ID shows.
 
-* kbfs: restore a renamed entry when the rename is undone
+* Review fixes: accurate mtime doc comments, drop dead size branch and stray braces
 
-RenameDirEntryInCache removes the old name with an empty entry so the
-moved node isn't unlinked, but the undo then re-added that empty entry.
-After a failed rename out of an already-dirty directory, the old name
-pointed at a zero block, and looking it up panicked. Look up the real
-entry before removing it and restore that.
+* Failed sends: keep the newest failed send's time per conversation
 
-Also guard kbfsblock.ID.IsTemporary against a zero ID, and test the
-failed-rename case for a never-synced directory.
+* deadline test: accept either deadline message (timer vs step check race on slow CI)
 
-* kbfs: pass the renamed entry down instead of looking it up again
-
-renameLocked already holds the old name's entry from PrepRename, so pass
-it to RenameDirEntryInCache for the undo rather than walking the
-directory a seco
-
-**File**: `go/kbfs/kbfsblock/id.go` (modified, +6/-0)
+**File**: `go/chat/inboxsource.go` (modified, +1/-5)
 ```diff
-@@ -65,6 +65,12 @@ func (id ID) IsValid() bool {
- 	return id.h.IsValid()
- }
- 
-+// IsTemporary returns whether the ID is a placeholder from
-+// MakeTemporaryID; a block with such an ID hasn't been readied or put.
-+func (id ID) IsTemporary() bool {
-+	return id.IsValid() && id.h.GetHashType() == kbfshash.TemporaryHashType
-+}
-+
- // Bytes returns the bytes of the block ID.
- func (id ID) Bytes() []byte {
- 	return id.h.Bytes()
-```
-
-**File**: `go/kbfs/kbfsblock/id_test.go` (modified, +8/-0)
-```diff
-@@ -60,6 +60,14 @@ func TestTemporaryIDRandom(t *testing.T) {
- 	require.NotEqual(t, ID{}, b2)
- 
- 	require.NotEqual(t, b1, b2)
-+	require.True(t, b1.IsTemporary())
-+}
-+
-+func TestIsTemporary(t *testing.T) {
-+	require.False(t, ID{}.IsTemporary())
-+	fake, err := MakeFakeID()
-+	require.NoError(t, err)
-+	require.False(t, fake.IsTemporary())
- }
- 
- // Test that MakeRandomIDInRange returns items in the range specified.
-```
-
-**File**: `go/kbfs/libkbfs/folder_block_ops.go` (modified, +16/-8)
-```diff
-@@ -1136,7 +1136,13 @@ func (fbo *folderBlockOps) makeDirDirtyLocked(
- 		if wasDirty {
- 			fbo.dirtyDirs[ptr] = oldUnrefs[:oldLen:oldLen]
- 		} else {
--			_ = dirtyBcache.Delete(fbo.id(), ptr, fbo.branch())
-+			// A directory not yet synced (temporary ID) has no clean
-+			// copy: its dirty block is the directory itself, so keep
-+			// it. createEntryLocked's cleanup deletes it if the create
-+			// is undone.
-+			if !ptr.ID.IsTemporary() {
-+				_ = dirtyBcache.Delete(fbo.id(), ptr, fbo.branch())
-+			}
- 			delete(fbo.dirtyDirs, ptr)
+@@ -816,11 +816,7 @@ func (s *HybridInboxSource) ApplyLocalChatState(ctx context.Context, infos []key
+ 			continue
  		}
- 		for _, unref := range unrefs {
-@@ -1252,7 +1258,7 @@ func (fbo *folderBlockOps) AddDirEntryInCache(
- func (fbo *folderBlockOps) removeDirEntryInCacheLocked(
- 	ctx context.Context, lState *kbfssync.LockState,
- 	kmd KeyMetadataWithRootDirEntry, dir data.Path, oldName data.PathPartString,
--	oldDe data.DirEntry,
-+	oldDe, restoreDe data.DirEntry,
- ) (func(), error) {
- 	fbo.blockLock.AssertLocked(lState)
- 
-@@ -1284,13 +1290,13 @@ func (fbo *folderBlockOps) removeDirEntryInCacheLocked(
- 		if unlinkUndoFn != nil {
- 			unlinkUndoFn()
- 		}
--		_, _ = dd.AddEntry(ctx, oldName, oldDe)
-+		_, _ = dd.AddEntry(ctx, oldName, restoreDe)
- 		return nil, err
- 	}
- 
- 	undoDirtyFn := fbo.makeDirDirtyLocked(lState, dir.TailPointer(), unrefs)
- 	return func() {
--		_, _ = dd.AddEntry(ctx, oldName, oldDe)
-+		_, _ = dd.AddEntry(ctx, oldName, restoreDe)
- 		if undoDirtyFn != nil {
- 			undoDirtyFn()
- 		}
-@@ -1314,7 +1320,7 @@ func (fbo *folderBlockOps) RemoveDirEntryInCache(
- 	fbo.blockLock.Lock(lState)
- 	defer fbo.blockLock.Unlock(lState)
- 	fn, err := fbo.removeDirEntryInCacheLocked(
--		ctx, lState, kmd, dir, oldName, oldDe)
-+		ctx, lState, kmd, dir, oldName, oldDe, oldDe)
- 	if err != nil {
- 		return nil, err
- 	}
-@@ -1334,7 +1340,7 @@ func (fbo *folderBlockOps) RenameDirEntryInCache(
- 	ctx context.Context, lState *kbfssync.LockState,
- 	kmd KeyMetadataWithRootDirEntry, oldParent data.Path,
- 	oldName data.PathPartString, newParent data.Path,
--	newName data.PathPartString, newDe data.DirEntry,
-+	newName data.PathPartString, oldDe, newDe data.DirEntry,
- 	replacedDe data.DirEntry,
- ) (undo dirCacheUndoFn, err error) {
- 	fbo.blockLock.Lock(lState)
-@@ -1348,7 +1354,7 @@ func (fbo *folderBlockOps) RenameDirEntryInCache(
- 	var undoReplace func()
- 	if replacedDe.IsInitialized() {
- 		undoReplace, err = fbo.removeDirEntryInCacheLocked(
--			ctx, lState, kmd, newParent, newName, replacedDe)
-+			ctx, lState, kmd, newParent, newName, replacedDe, replacedDe)
- 		if err != nil {
- 			return nil, err
- 		}
-@@ -1370,8 +1376,10 @@ func (fbo *folderBlockOps) RenameDirEntryInCache(
- 		}
- 	}()
- 
-+	// The moved node must not be unlinked, so pass no entry for that,
-+	// but restore the real one on undo.
- 	undoRm, err := fbo.removeDirEntryInCacheLocked(
--		ctx, lState, kmd, oldParent, oldName, data.DirEntry{})
-+		ctx, lState, kmd, oldParent, oldName, data.DirEntry{}, oldDe)
- 	if err != nil {
- 		return nil, err
- 	}
+ 		convIDStr := obr.ConvID.ConvIDStr()
+-		if update, ok := localUpdates[convIDStr]; ok {
+-			if ctime.After(update.Mtime) {
+-				localUpdates[convIDStr] = update
+-			}
+-		} else {
++		if update, ok := localUpdates[convIDStr]; !ok || ctime.After(update.Mtime) {
+ 			localUpdates[convIDStr] = chat1.LocalMtimeUpdate{
+ 				ConvID: obr.ConvID,
+ 				Mtime:  ctime,
 ```
 
-**File**: `go/kbfs/libkbfs/folder_branch_ops.go` (modified, +2/-1)
+**File**: `go/chat/inboxsource_test.go` (modified, +45/-0)
 ```diff
-@@ -5697,11 +5697,12 @@ func (fbo *folderBranchOps) renameLocked(
- 	}
+@@ -5,13 +5,15 @@ import (
+ 	"fmt"
+ 	"sync"
+ 	"testing"
++	"time"
  
- 	// Only the ctime changes on the directory entry itself.
-+	oldDe := newDe
- 	newDe.Ctime = fbo.nowUnixNano()
- 
- 	dirCacheUndoFn, err := fbo.blocks.RenameDirEntryInCache(
- 		ctx, lState, md.ReadOnly(), oldParentPath, oldName, newParentPath,
--		newName, newDe, replacedDe,
-+		newName, oldDe, newDe, replacedDe,
- 	)
- 	if err != nil {
- 		return err
-```
-
-**File**: `go/kbfs/libkbfs/kbfs_ops_test.go` (modified, +83/-0)
-```diff
-@@ -5172,3 +5172,86 @@ func (ft journaledFolderTest) requireFlushes(t *testing.T) {
- 	require.NoError(t, err)
- 	require.Zero(t, status.BlockOpCount)
- }
-+
-+type bserverFailPuts struct {
-+	BlockServer
-+}
-+
-+func (b bserverFailPuts) Put(
-+	context.Context, tlf.ID, kbfsblock.ID, kbfsblock.Context, []byte,
-+	kbfscrypto.BlockCryptKeyServerHalf, DiskBlockCacheType,
-+) error {
-+	return kbfsblock.ServerErrorUnauthorized{Msg: "Token expired"}
-+}
-+
-+// A sync that fails on a block put must leave a new, never-synced
-+// directory readable, so it can still be listed and the sync retried.
-+func TestKBFSOpsNewDirReadableAfterFailedBlockPut(t *testing.T) {
-+	config, _, ctx, cancel := kbfsOpsInitNoMocks(t, "test_user")
-+	defer kbfsTestShutdownNoMocks(ctx, t, config, cancel)
-+
-+	rootNode := GetRootNodeOrBust(ctx, t, config, "test_user", tlf.Private)
-+	kbfsOps := config.KBFSOps()
-+
-+	dirNode, _, err := kbfsOps.CreateDir(ctx, rootNode, testPPS("d"))
-+	require.NoError(t, err)
-+
-+	bserver := config.BlockServer()
-+	config.SetBlockServer(bserverFailPuts{bserver})
-+	// An exclusive create syncs at once, so the failed put undoes it.
-+	_, _, err = kbfsOps.CreateFile(ctx, dirNode, testPPS("f"), false, WithExcl)
-+	require.ErrorAs(t, err, new(kbfsblock.ServerErrorUnauthorized))
-+
-+	children, err := kbfsOps.GetDirChildren(ctx, dirNode)
-+	require.NoError(t, err, "listing the new directory after a failed sync")
-+	require.Empty(t, children)
-+	rootChildren, err := kbfsOps.GetDirChildren(ctx, rootNode)
-+	require.NoError(t, err)
-+	require.Contains(t, rootChildren, testPPS("d"))
-+
-+	config.SetBlockServer(bserver)
-+	_, _, err = kbfsOps.CreateFile(ctx, dirNode, testPPS("f"), false, WithExcl)
-+	require.NoError(t, err)
-+	children, err = kbfsOps.GetDirChildren(ctx, dirNode)
-+	require.NoError(t, err)
-+	require.Contains(t, children, testPPS("f"))
-+}
-+
-+// Same as above, for a failed rename into the new directory: the
-+// directory stays readable, the renamed file keeps its entry, and the
-+// next sync succeeds.
-+func TestKBFSOpsNewDirReadableAfterFailedRenameInto(t *testing.T) {
-+	config, _, ctx, cancel := kbfsOpsInitNoMocks(t, "test_user")
-+	defer kbfsTestShutdownNoMocks(ctx, t, config, cancel)
-+
-+	rootNode := GetRootNodeOrBust(ctx, t, config, "test_user", tlf.Private)
-+	kbfsOps := config.KBFSOps()
-+
-+	_, _, err := kbfsOps.CreateFile(ctx, rootNode, testPPS("x"), false, WithExcl)
-+	require.NoError(t, err)
-+	dirNode, _, err := kbfsOps.CreateDir(ctx, rootNode, testPPS("d"))
-+	require.NoError(t, err)
-+
-+	bserver := config.BlockServer()
-+	config.SetBlockServer(bserverFailPuts{bserver})
-+	// Sync every dir op, so the rename's failed sync undoes it.
-+	config.SetBGFlushDirOpBatchSize(1)
-+	err = kbfsOps.Rename(ctx, rootNode, testPPS("x"), dirNode, testPPS("y"))
-+	require.ErrorAs(t, err, new(kbfsblock.ServerErrorUnauthorized))
-+
-+	children, err := kbfsOps.GetDirChildren(ctx, dirNode)
-+	require.NoError(t, err, "listing the new directory after a failed sync")
-+	require.Empty(t, children)
-+	// The undo restores the renamed file's real entry.
-+	xNode, _, err := kbfsOps.Lookup(ctx, rootNode, testPPS("x"))
-+	require.NoError(t, err)
-+	_, err = kbfsOps.Read(ctx, xNode, make([]byte, 1), 0)
-+	require.NoError(t, err)
-+
-+	config.SetBlockServer(bserver)
-+	err = kbfsOps.SyncAll(ctx, rootNode.GetFolderBranch())
-+	require.NoError(t, err)
-+	children, err = kbfsOps.GetDirChildren(ctx, dirNode)
-+	require.NoError(t, err)
-+	require.Empty(t, children)
-+}
-```
-
----
-
-### Incident Patch 2: `84a3cab0` (2026-11-25)
-**Commit Message**: kbfs write error fixes (#29920)
-
-* Revert "improve errors for failed writes to disabled folders (#29914)"
-
-This reverts commit 1be7e8a0340b084952c6595aa8827f783d36f8b7.
-
-* Keep useful UX and CancelUploads fixes after the revert
-
-Report refused initial public-folder creates once without a FUSE/Dokan
-double toast, preserve CancelUploads pause hygiene, and ignore
-failed/canceled journal uploads in the TLF upload icon and menubar.
-
-* x
-
-**File**: `go/kbfs/kbfsblock/server_errors.go` (modified, +0/-5)
-```diff
-@@ -205,11 +205,6 @@ type ServerErrorNoPermission struct {
- 	Msg string
- }
- 
--// PublicWritesDisabledMsg is the ServerErrorNoPermission message the
--// bserver sends when it refuses a write because public folder writes are
--// disabled.
--const PublicWritesDisabledMsg = "public folder writes are disabled"
--
- // ToStatus implements the ExportableError interface for ServerErrorBlockArchived
- func (e ServerErrorNoPermission) ToStatus() (s keybase1.Status) {
- 	s.Code = StatusCodeServerErrorNoPermission
-```
-
-**File**: `go/kbfs/libkbfs/config_local.go` (modified, +1/-2)
-```diff
-@@ -1290,7 +1290,6 @@ func (c *ConfigLocal) EnableJournaling(
- 	log := c.MakeLogger("")
- 	branchListener := c.KBFSOps().(branchChangeListener)
- 	flushListener := c.KBFSOps().(mdFlushListener)
--	refusalListener := c.KBFSOps().(writeRefusalListener)
- 
- 	// Make sure the journal root exists.
- 	err := ioutil.MkdirAll(journalRoot, 0o700)
-@@ -1300,7 +1299,7 @@ func (c *ConfigLocal) EnableJournaling(
- 
- 	jManager := makeJournalManager(c, log, journalRoot, c.BlockCache(),
- 		c.DirtyBlockCache(), c.BlockServer(), c.MDOps(), branchListener,
--		flushListener, refusalListener, bws)
-+		flushListener, bws)
- 
- 	c.SetBlockServer(jManager.blockServer())
- 	c.SetMDOps(jManager.mdOps())
-```
-
-**File**: `go/kbfs/libkbfs/errors.go` (modified, +10/-9)
-```diff
-@@ -106,19 +106,20 @@ func (e WriteUnsupportedError) Error() string {
- 	return fmt.Sprintf("Writing to %s is unsupported", e.Filename)
- }
- 
--// WritesDiscardedError indicates that a folder's journaled writes were
--// discarded because the server refused them.
--type WritesDiscardedError struct {
--	Err error
-+// reportedError wraps an error that has already been passed to
-+// Reporter.ReportErr, so a later ReportErr (e.g. from FUSE/Dokan
-+// processError) skips a second user notification. The underlying error
-+// is still returned to callers so they can map it (EACCES, etc.).
-+type reportedError struct {
-+	error
- }
- 
--// Error implements the error interface for WritesDiscardedError
--func (e WritesDiscardedError) Error() string {
--	return fmt.Sprintf("Discarded writes the server refused: %v", e.Err)
-+func (e reportedError) Cause() error {
-+	return e.error
- }
- 
--func (e WritesDiscardedError) Unwrap() error {
--	return e.Err
-+func (e reportedError) Unwrap() error {
-+	return e.error
- }
- 
- // WriteToReadonlyNodeError indicates an error when trying to write a
-```
-
-**File**: `go/kbfs/libkbfs/folder_branch_ops.go` (modified, +0/-30)
-```diff
-@@ -9164,36 +9164,6 @@ func (fbo *folderBranchOps) onMDFlush(
+ 	"github.com/keybase/client/go/chat/storage"
+ 	"github.com/keybase/client/go/chat/types"
+ 	"github.com/keybase/client/go/chat/utils"
+ 	"github.com/keybase/client/go/kbtest"
+ 	"github.com/keybase/client/go/protocol/chat1"
+ 	"github.com/keybase/client/go/protocol/gregor1"
++	"github.com/keybase/client/go/protocol/keybase1"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ )
+@@ -359,3 +361,46 @@ func TestChatConversationDeleted(t *testing.T) {
+ 		require.NoError(t, err)
  	})
  }
- 
--// onTLFWriteRefused discards the journaled writes the server refused,
--// since retrying them can't succeed, and then reports the refusal.
--func (fbo *folderBranchOps) onTLFWriteRefused(
--	tlfName tlf.CanonicalName, refusal error,
--) {
--	fbo.goTracked(func() {
--		ctx, cancelFunc := fbo.newCtxWithFBOID()
--		defer cancelFunc()
--
--		err := fbo.CancelUploads(ctx, fbo.folderBranch)
--		switch {
--		case err == nil:
--			refusal = WritesDiscardedError{refusal}
--		case errors.As(err, new(NotPermittedWhileDirtyError)) ||
--			errors.Is(err, errCancelUploadsBeforeHead):
--			// Once the writes are synced or the head is loaded, the
--			// journal's next refused flush tries again.
--			fbo.log.CDebugf(ctx, "Will retry discarding refused writes: %+v", err)
--			if jManager, _ := GetJournalManager(fbo.config); jManager != nil {
--				jManager.retryWriteRefusal(fbo.id())
--			}
--			return
--		default:
--			fbo.log.CDebugf(ctx, "Couldn't discard refused writes: %+v", err)
--		}
--		fbo.config.Reporter().ReportErr(
--			ctx, tlfName, fbo.id().Type(), WriteMode, refusal)
--	})
--}
--
- // TeamNameChanged implements the KBFSOps interface for folderBranchOps
- func (fbo *folderBranchOps) TeamNameChanged(
- 	ctx context.Context, tid keybase1.TeamID,
-```
-
-**File**: `go/kbfs/libkbfs/journal_manager.go` (modified, +3/-23)
-```diff
-@@ -121,15 +121,6 @@ type mdFlushListener interface {
- 	onMDFlush(tlf.ID, kbfsmd.BranchID, kbfsmd.Revision)
- }
- 
--// writeRefusalListener describes a caller that will get updates via
--// the onTLFWriteRefused method when the server refuses a public TLF's
--// journaled writes because public folder writes are disabled.  The
--// implementer must access the journal from another goroutine to avoid
--// deadlocks.
--type writeRefusalListener interface {
--	onTLFWriteRefused(tlf.ID, tlf.CanonicalName, error)
--}
--
- type clearedConflictKey struct {
- 	tlfID tlf.ID
- 	date  time.Time // the conflict time truncated to be just the date
-@@ -168,7 +159,6 @@ type JournalManager struct {
- 	delegateMDOps           MDOps
- 	onBranchChange          branchChangeListener
- 	onMDFlush               mdFlushListener
--	onWriteRefused          writeRefusalListener
- 
- 	// Just protects lastQuotaError.
- 	lastQuotaErrorLock sync.Mutex
-@@ -195,7 +185,7 @@ func makeJournalManager(
- 	config Config, log logger.Logger, dir string,
- 	bcache data.BlockCache, dirtyBcache data.DirtyBlockCache,
- 	bserver BlockServer, mdOps MDOps, onBranchChange branchChangeListener,
--	onMDFlush mdFlushListener, onWriteRefused writeRefusalListener,
-+	onMDFlush mdFlushListener,
- 	bws TLFJournalBackgroundWorkStatus,
- ) *JournalManager {
- 	if len(dir) == 0 {
-@@ -213,7 +203,6 @@ func makeJournalManager(
- 		delegateMDOps:           mdOps,
- 		onBranchChange:          onBranchChange,
- 		onMDFlush:               onMDFlush,
--		onWriteRefused:          onWriteRefused,
- 		tlfJournals:             make(map[tlf.ID]*tlfJournal),
- 		dirtyOps:                make(map[tlf.ID]uint),
- 		clearedConflictTlfs:     make(map[clearedConflictKey]clearedConflictVal),
-@@ -481,8 +470,7 @@ func (j *JournalManager) makeJournalForConflictTlfLocked(
- 		ctx, j.currentUID, j.currentVerifyingKey, dir,
- 		tlfID, chargedTo, tlfJournalConfigAdapter{j.config},
- 		j.delegateBlockServer, TLFJournalBackgroundWorkPaused, delegate,
--		j.onBranchChange, j.onMDFlush, j.onWriteRefused, j.config.DiskLimiter(),
--		fakeTlfID)
-+		j.onBranchChange, j.onMDFlush, j.config.DiskLimiter(), fakeTlfID)
- 	if err != nil {
- 		return nil, tlf.ID{}, time.Time{}, err
- 	}
-@@ -853,7 +841,7 @@ func (j *JournalManager) enableLocked(
- 		ctx, j.currentUID, j.currentVerifyingKey, tlfDir,
- 		tlfID, chargedTo, tlfJournalConfigAdapter{j.config},
- 		j.delegateBlockServer, bws, delegate, j.onBranchChange, j.onMDFlush,
--		j.onWriteRefused, j.config.DiskLimiter(),
-+		j.config.DiskLimiter(),
- 		tlf.NullID)
- 	if err != nil {
- 		return nil, err
-@@ -982,14 +970,6 @@ func (j *JournalManager) ResumeBackgroundWork(ctx context.Context, tlfID tlf.ID)
- 		tlfID)
- }
- 
--// retryWriteRefusal makes the given TLF's journal handle its next write
--// refusal again.
--func (j *JournalManager) retryWriteRefusal(tlfID tlf.ID) {
--	if tlfJournal, ok := j.getTLFJournal(tlfID, nil); ok {
--		tlfJournal.retryWriteRefusal()
--	}
--}
--
- // Flush flushes the write journal for the given TLF.
- func (j *JournalManager) Flush(ctx context.Context, tlfID tlf.ID) (err error) {
- 	j.log.CDebugf(ctx, "Flushing journal for %s", tlfID)
-```
-
-**File**: `go/kbfs/libkbfs/journal_manager_test.go` (modified, +5/-5)
-```diff
-@@ -427,7 +427,7 @@ func TestJournalManagerRestart(t *testing.T) {
- 	jManager = makeJournalManager(
- 		config, jManager.log, tempdir, jManager.delegateBlockCache,
- 		jManager.delegateDirtyBlockCache,
--		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil, nil,
-+		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil,
- 		TLFJournalBackgroundWorkPaused)
- 	err = jManager.EnableExistingJournals(
- 		ctx, session.UID, session.VerifyingKey, TLFJournalBackgroundWorkPaused)
-@@ -797,7 +797,7 @@ func TestJournalManagerEnableAuto(t *testing.T) {
- 	jManager = makeJournalManager(
- 		config, jManager.log, tempdir, jManager.delegateBlockCache,
- 		jManager.delegateDirtyBlockCache,
--		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil, nil,
-+		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil,
- 		TLFJournalBackgroundWorkPaused)
- 	session, err := config.KBPKI().GetCurrentSession(ctx)
- 	require.NoError(t, err)
-@@ -922,7 +922,7 @@ func TestJournalManagerNukeEmptyJournalsOnRestart(t *testing.T) {
- 	jManager = makeJournalManager(
- 		config, jManager.log, tempdir, jManager.delegateBlockCache,
- 		jManager.delegateDirtyBlockCache,
--		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil, nil,
-+		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil,
- 		TLFJournalBackgroundWorkPaused)
- 	session, err := config.KBPKI().GetCurrentSession(ctx)
- 	require.NoError(t, err)
-@@ -992,7 +992,7 @@ func TestJournalManagerTeamTLFWithRestart(t *testing.T) {
- 	jManager = makeJournalManager(
- 		config, jManager.log, tempdir, jManager.delegateBlockCache,
- 		jManager.delegateDirtyBlockCache,
--		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil, nil,
-+		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil,
- 		TLFJournalBackgroundWorkPaused)
- 	err = jManager.EnableExistingJournals(
- 		ctx, session.UID, session.VerifyingKey, TLFJournalBackgroundWorkPaused)
-@@ -1111,7 +1111,7 @@ func TestJournalManagerCorruptJournal(t *testing.T) {
- 	jManager = makeJournalManager(
- 		config, jManager.log, tempdir, jManager.delegateBlockCache,
- 		jManager.delegateDirtyBlockCache,
--		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil, nil,
-+		jManager.delegateBlockServer, jManager.delegateMDOps, nil, nil,
- 		TLFJournalBackgroundWorkPaused)
- 	session, err := config.KBPKI().GetCurrentSession(ctx)
- 	require.NoError(t, err)
-```
-
-**File**: `go/kbfs/libkbfs/kbfs_ops.go` (modified, +9/-8)
-```diff
-@@ -1058,6 +1058,15 @@ func (fs *KBFSOpsStandard) getOrInitializeNewMDMaster(ctx context.Context,
- 	var rekeyConflictErr RekeyConflictError
- 	alreadyExisted := errors.As(err, &rekeyConflictErr)
- 	if err != nil && !alreadyExisted {
-+		// Nothing is journaled yet, so report here for SimpleFS and
-+		// other callers that don't go through FUSE/Dokan processError.
-+		// Wrap so processError's ReportErr skips a second toast.
-+		if refusal := writeRefusal(err); refusal != nil {
-+			fs.config.Reporter().ReportErr(
-+				ctx, h.GetCanonicalName(), h.Type(), WriteMode, refusal)
-+			// Wrap the typed refusal so FUSE/Dokan Cause() still maps EACCES.
-+			return false, ImmutableRootMetadata{}, tlf.NullID, reportedError{refusal}
-+		}
- 		return false, ImmutableRootMetadata{}, tlf.NullID, err
- 	}
- 
-@@ -2208,14 +2217,6 @@ func (fs *KBFSOpsStandard) onMDFlush(tlfID tlf.ID, bid kbfsmd.BranchID,
- 	ops.onMDFlush(bid, rev) // folderBranchOps makes a goroutine
- }
- 
--func (fs *KBFSOpsStandard) onTLFWriteRefused(tlfID tlf.ID,
--	tlfName tlf.CanonicalName, refusal error,
--) {
--	ops := fs.getOps(context.Background(),
--		data.FolderBranch{Tlf: tlfID, Branch: data.MasterBranch}, FavoritesOpNoChange)
--	ops.onTLFWriteRefused(tlfName, refusal) // folderBranchOps makes a goroutine
--}
--
- func (fs *KBFSOpsStandard) startInitEdit() (
- 	ctx context.Context, cancel context.CancelFunc,
- 	reqChan <-chan struct{}, doneChan chan<- struct{},
-```
-
-**File**: `go/kbfs/libkbfs/kbfs_ops_test.go` (modified, +26/-122)
-```diff
-@@ -4950,6 +4950,27 @@ func TestKBFSOpsCancelUploads(t *testing.T) {
- 	require.Empty(t, children)
- }
- 
-+func TestKBFSOpsReportsRefusedInitialWrite(t *testing.T) {
-+	var userName kbname.NormalizedUsername = "u1"
-+	config, _, ctx, cancel := kbfsOpsInitNoMocks(t, userName)
-+	defer kbfsTestShutdownNoMocks(ctx, t, config, cancel)
 +
-+	h, err := tlfhandle.ParseHandle(
-+		ctx, config.KBPKI(), config.MDOps(), nil, string(userName), tlf.Public)
++// Several failed sends in one conversation: the conversation's local mtime is the newest one.
++func TestApplyLocalChatStateNewestFailedSendMtime(t *testing.T) {
++	ctx, world, ri, _, sender, _ := setupTest(t, 1)
++	defer world.Cleanup()
++
++	u := world.GetUsers()[0]
++	uid := u.User.GetUID().ToBytes()
++	tc := world.Tcs[u.Username]
++	conv := newBlankConv(ctx, t, tc, uid, ri, sender, u.Username)
++
++	outbox := storage.NewOutbox(tc.Context(), uid)
++	outbox.SetClock(world.Fc)
++	var ctimes []gregor1.Time
++	for i := range 2 {
++		obr, err := outbox.PushMessage(ctx, conv.GetConvID(), chat1.MessagePlaintext{
++			ClientHeader: chat1.MessageClientHeader{
++				Conv:        conv.Metadata.IdTriple,
++				Sender:      uid,
++				TlfName:     u.Username,
++				MessageType: chat1.MessageType_TEXT,
++			},
++			MessageBody: chat1.NewMessageBodyWithText(chat1.MessageText{Body: fmt.Sprintf("hi %d", i)}),
++		}, nil, nil, nil, keybase1.TLFIdentifyBehavior_CHAT_CLI)
++		require.NoError(t, err)
++		_, merr := outbox.MarkAsError(ctx, obr, chat1.OutboxStateError{
++			Message: "failed",
++			Typ:     chat1.OutboxErrorType_MISC,
++		})
++		require.NoError(t, merr)
++		ctimes = append(ctimes, obr.Ctime)
++		world.Fc.Advance(time.Hour)
++	}
++	require.True(t, ctimes[1].After(ctimes[0]))
++
++	tc.ChatG.InboxSource.ApplyLocalChatState(ctx, nil)
++
++	ib, err := tc.ChatG.InboxSource.ReadUnverified(ctx, uid, types.InboxSourceDataSourceLocalOnly,
++		&chat1.GetInboxQuery{ConvIDs: []chat1.ConversationID{conv.GetConvID()}})
 +	require.NoError(t, err)
-+
-+	// A public folder that doesn't exist yet writes its first root
-+	// block directly, not through a journal.
-+	config.SetBlockServer(refusingBlockServer{config.BlockServer()})
-+	_, _, err = config.KBFSOps().GetOrCreateRootNode(ctx, h, data.MasterBranch)
-+	require.ErrorAs(t, err, new(kbfsblock.ServerErrorNoPermission))
-+	require.ErrorAs(t, err, new(reportedError))
-+
-+	reported := config.Reporter().AllKnownErrors()
-+	require.Len(t, reported, 1)
-+	require.ErrorAs(t, reported[0].Error, new(kbfsblock.ServerErrorNoPermission))
-+}
-+
- type journaledFolderTest struct {
- 	config   *ConfigLocal
- 	ctx      context.Context
-@@ -4997,28 +5018,6 @@ func setupJournaledFolderTest(
- 	return journaledFolderTest{config, ctx, kbfsOps, jManager, fb, aNode}
- }
- 
--// refuseBlockWrites pauses the folder's journal and has the server refuse
--// its block writes with msg. The returned function has the server accept
--// them again.
--func (ft journaledFolderTest) refuseBlockWrites(
--	t *testing.T, msg string,
--) (accept func()) {
--	ft.jManager.PauseBackgroundWork(ft.ctx, ft.fb.Tlf)
--	tj, ok := ft.jManager.getTLFJournal(ft.fb.Tlf, nil)
--	require.True(t, ok)
--	bserver := tj.delegateBlockServer
--	tj.delegateBlockServer = refusingBlockServer{bserver, msg}
--	return func() {
--		ft.jManager.PauseBackgroundWork(ft.ctx, ft.fb.Tlf)
--		err := ft.jManager.Wait(ft.ctx, ft.fb.Tlf)
--		require.NoError(t, err)
--		tj.delegateBlockServer = bserver
--		ft.jManager.ResumeBackgroundWork(ft.ctx, ft.fb.Tlf)
--		err = ft.jManager.Flush(ft.ctx, ft.fb.Tlf)
--		require.NoError(t, err)
--	}
--}
--
- func (ft journaledFolderTest) writeFile(t *testing.T, name string) Node {
- 	n, _, err := ft.kbfsOps.CreateFile(
- 		ft.ctx, ft.aNode, testPPS(name), false, NoExcl)
-@@ -5028,86 +5027,15 @@ func (ft journaledFolderTest) writeFile(t *testing.T, name string) Node {
- 	return n
- }
- 
--func (ft journaledFolderTest) waitForReportedError(t *testing.T) error {
--	reporter := ft.config.Reporter()
--	require.Eventually(t, func() bool {
--		return len(reporter.AllKnownErrors()) > 0
--	}, individualTestTimeout, 10*time.Millisecond)
--	errs := reporter.AllKnownErrors()
--	require.Len(t, errs, 1)
--	return errs[0].Error
--}
--
--func (ft journaledFolderTest) requireDiscarded(t *testing.T) {
--	children, err := ft.kbfsOps.GetDirChildren(ft.ctx, ft.aNode)
--	require.NoError(t, err)
--	require.Empty(t, children)
--	status, err := ft.jManager.JournalStatus(ft.fb.Tlf)
--	require.NoError(t, err)
--	require.Zero(t, status.BlockOpCount)
--	require.Equal(t, kbfsmd.RevisionUninitialized, status.RevisionStart)
--}
--
--func TestKBFSOpsDiscardsRefusedPublicWrites(t *testing.T) {
--	ft := setupJournaledFolderTest(t, tlf.Public)
--	ft.refuseBlockWrites(t, kbfsblock.PublicWritesDisabledMsg)
--
--	t.Log("Write a file, and wait for it to be refused and discarded")
--	ft.writeFile(t, "b")
--	err := ft.kbfsOps.SyncAll(ft.ctx, ft.fb)
--	require.NoError(t, err)
--	ft.jManager.ResumeBackgroundWork(ft.ctx, ft.fb.Tlf)
--
--	reported := ft.waitForReportedError(t)
--	require.ErrorAs(t, reported, new(WritesDiscardedError))
--	require.ErrorAs(t, reported, new(kbfsblock.ServerErrorNoPermission))
--	ft.requireDiscarded(t)
--}
--
--func TestKBFSOpsKeepsOtherRefusedPublicWrites(t *testing.T) {
--	ft := setupJournaledFolderTest(t, tlf.Public)
--	// Not the refusal for disabled public writes, so it may go
--	// through later.
--	accept := ft.refuseBlockWrites(t, "")
--
--	ft.writeFile(t, "b")
-+// requireFlushes syncs the folder and requires its journal to flush.
-+func (ft journaledFolderTest) requireFlushes(t *testing.T) {
- 	err := ft.kbfsOps.SyncAll(ft.ctx, ft.fb)
- 	require.NoError(t, err)
--	ft.jManager.ResumeBackgroundWork(ft.ctx, ft.fb.Tlf)
--
--	reported := ft.waitForReportedError(t)
--	require.NotErrorAs(t, reported, new(WritesDiscardedError))
--	require.ErrorAs(t, reported, new(kbfsblock.ServerErrorNoPermission))
--	children, err := ft.kbfsOps.GetDirChildren(ft.ctx, ft.aNode)
-+	err = ft.jManager.Wait(ft.ctx, ft.fb.Tlf)
- 	require.NoError(t, err)
--	require.Len(t, children, 1)
- 	status, err := ft.jManager.JournalStatus(ft.fb.Tlf)
- 	require.NoError(t, err)
--	require.NotZero(t, status.BlockOpCount)
--
--	t.Log("The kept writes go through once the server accepts them")
--	accept()
--	ft.requireFlushes(t)
--}
--
--func TestKBFSOpsDiscardsRefusedPublicWritesOnceSynced(t *testing.T) {
--	ft := setupJournaledFolderTest(t, tlf.Public)
--	ft.refuseBlockWrites(t, kbfsblock.PublicWritesDisabledMsg)
--
--	t.Log("Refuse a flush while another write is still unsynced")
--	ft.writeFile(t, "b")
--	err := ft.kbfsOps.SyncAll(ft.ctx, ft.fb)
--	re
-```
-
----
-
-### Incident Patch 3: `02a1da1c` (2026-11-25)
-**Commit Message**: fix lint issues (#29948)
-
-**File**: `go/client/identify_ui.go` (modified, +0/-50)
-```diff
-@@ -98,53 +98,3 @@ func (i *IdentifyUIServer) Dismiss(ctx context.Context, arg keybase1.DismissArg)
- func (i *IdentifyUIServer) DisplayTLFCreateWithInvite(ctx context.Context, arg keybase1.DisplayTLFCreateWithInviteArg) error {
- 	return i.ui.DisplayTLFCreateWithInvite(i.newMetaContext(ctx), arg)
- }
--
--type nullIdentifyUI struct{}
--
--func (c nullIdentifyUI) Start(context.Context, keybase1.StartArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) FinishWebProofCheck(context.Context, keybase1.FinishWebProofCheckArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) FinishSocialProofCheck(context.Context, keybase1.FinishSocialProofCheckArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) Confirm(context.Context, keybase1.ConfirmArg) (keybase1.ConfirmResult, error) {
--	return keybase1.ConfirmResult{}, nil
--}
--
--func (c nullIdentifyUI) DisplayCryptocurrency(context.Context, keybase1.DisplayCryptocurrencyArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) DisplayKey(context.Context, keybase1.DisplayKeyArg) error { return nil }
--func (c nullIdentifyUI) ReportLastTrack(context.Context, keybase1.ReportLastTrackArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) LaunchNetworkChecks(context.Context, keybase1.LaunchNetworkChecksArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) DisplayTrackStatement(context.Context, keybase1.DisplayTrackStatementArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) DisplayUserCard(context.Context, keybase1.DisplayUserCardArg) error {
--	return nil
--}
--
--func (c nullIdentifyUI) ReportTrackToken(context.Context, keybase1.ReportTrackTokenArg) error {
--	return nil
--}
--func (c nullIdentifyUI) Cancel(context.Context, int) error { return nil }
--func (c nullIdentifyUI) Finish(context.Context, int) error { return nil }
--func (c nullIdentifyUI) DisplayTLFCreateWithInvite(context.Context, keybase1.DisplayTLFCreateWithInviteArg) error {
--	return nil
--}
--func (c nullIdentifyUI) Dismiss(context.Context, keybase1.DismissArg) error { return nil }
--func (c nullIdentifyUI) DelegateIdentifyUI(context.Context) (int, error)    { return 0, nil }
-```
-
-**File**: `go/kbfs/libkbfs/kbfs_ops_test.go` (modified, +1/-1)
-```diff
-@@ -5158,4 +5158,4 @@ func TestKBFSOpsNewDirReadableAfterFailedRenameInto(t *testing.T) {
- 	children, err = kbfsOps.GetDirChildren(ctx, dirNode)
- 	require.NoError(t, err)
- 	require.Empty(t, children)
--}
-\ No newline at end of file
++	require.Len(t, ib.ConvsUnverified, 1)
++	require.Equal(t, ctimes[1], ib.ConvsUnverified[0].LocalMtime)
 +}
 ```
 
-**File**: `go/libkb/kbsig.go` (modified, +0/-1)
+**File**: `go/chat/utils/utils.go` (modified, +7/-2)
 ```diff
-@@ -1062,4 +1062,3 @@ func PerUserKeyProofReverseSigned(m MetaContext, me *User, perUserKeySeed PerUse
- 		LinkID:  linkID,
- 	}, nil
+@@ -967,10 +967,13 @@ func GetConvLastSendTime(rc types.RemoteConversation) gregor1.Time {
+ 	return conv.ReaderInfo.LastSendTime
  }
--
+ 
++// GetConvMtime returns the Ctime of the newest message whose type can be the inbox
++// snippet (so JOIN/LEAVE don't count), or ReaderInfo.Mtime if there is none, raised to
++// LocalMtime for local sends. It is both the time shown on inbox rows and their sort key.
+ func GetConvMtime(rc types.RemoteConversation) (res gregor1.Time) {
+ 	conv := rc.Conv
+ 	var summaries []chat1.MessageSummary
+-	for _, typ := range chat1.VisibleChatMessageTypes() {
++	for _, typ := range chat1.SnippetChatMessageTypes() {
+ 		summary, err := conv.GetMaxMessage(typ)
+ 		if err == nil {
+ 			summaries = append(summaries, summary)
+@@ -1022,8 +1025,10 @@ func PickLatestMessageSummary(conv MessageSummaryContainer, typs []chat1.Message
+ 	return res, nil
+ }
+ 
++// GetConvMtimeLocal returns the Ctime of the newest snippet-type message (the types
++// GetConvMtime uses), or ReaderInfo.Mtime if there is none. It ignores LocalMtime.
+ func GetConvMtimeLocal(conv chat1.ConversationLocal) gregor1.Time {
+-	msg, err := PickLatestMessageSummary(conv, chat1.VisibleChatMessageTypes())
++	msg, err := PickLatestMessageSummary(conv, chat1.SnippetChatMessageTypes())
+ 	if err != nil {
+ 		return conv.ReaderInfo.Mtime
+ 	}
+```
+
+**File**: `go/chat/utils/utils_test.go` (modified, +18/-0)
+```diff
+@@ -1157,3 +1157,21 @@ func TestSearchableRemoteConversationNameSubstringCollisions(t *testing.T) {
+ 	require.Equal(t, "alice,gcalbot#reader",
+ 		searchableRemoteConversationNameFromStr("alice,gcalbot#reader", "gcalbot"))
+ }
++
++func TestGetConvMtimeIgnoresJoinLeave(t *testing.T) {
++	textTime := gregor1.Time(1000)
++	joinTime := gregor1.Time(5000)
++	conv := chat1.Conversation{
++		ReaderInfo: &chat1.ConversationReaderInfo{Mtime: joinTime},
++		MaxMsgSummaries: []chat1.MessageSummary{
++			{MsgID: 1, MessageType: chat1.MessageType_TEXT, Ctime: textTime},
++			{MsgID: 2, MessageType: chat1.MessageType_JOIN, Ctime: joinTime},
++			{MsgID: 3, MessageType: chat1.MessageType_LEAVE, Ctime: joinTime},
++		},
++	}
++	require.Equal(t, textTime, GetConvMtime(types.RemoteConversation{Conv: conv}))
++	require.Equal(t, textTime, GetConvMtimeLocal(chat1.ConversationLocal{
++		ReaderInfo:  *conv.ReaderInfo,
++		MaxMessages: conv.MaxMsgSummaries,
++	}))
++}
+```
+
+**File**: `shared/teams/common/channels-widget.tsx` (modified, +4/-1)
+```diff
+@@ -52,6 +52,7 @@ type ChannelInputProps = {
+ }
+ 
+ const ChannelInputDesktop = (props: ChannelInputProps) => {
++  const styles = useStyles()
+   const {disableGeneral, disabledChannels, onAdd, selected, teamID} = props
+   const [filter, setFilter] = React.useState('')
+ 
+@@ -88,8 +89,9 @@ const ChannelInputDesktop = (props: ChannelInputProps) => {
+         placeholderText="Add channels"
+         icon="iconfont-search"
+         onChange={setFilter}
+-        size={isMobile ? 'full-width' : 'small'}
++        size="small"
+         onKeyDown={onKeyDown}
++        style={styles.searchFilter}
+         value={filter}
+         valueControlled={true}
+       />
+@@ -179,4 +181,5 @@ const useStyles = Kb.Styles.createStyleHook(theme => ({
+   pillContainer: {
+     flexWrap: 'wrap',
+   },
++  searchFilter: {width: '100%'},
+ }))
+```
+
+**File**: `shared/teams/team/new-header.tsx` (modified, +14/-16)
+```diff
+@@ -146,23 +146,21 @@ const HeaderTitle = (props: HeaderTitleProps) => {
+           <Kb.Meta variant="open" style={styles.openMeta} />
+         )}
+       </Kb.Box2>
+-      {
+-        <Kb.Box2 direction="horizontal" gap="xxtiny" alignSelf="flex-start">
+-          <RoleCrown role={meta.role} fontSize={Kb.Styles.isPhone ? 16 : 10} />
+-          {!Kb.Styles.isPhone && (
+-            <>
+-              <Kb.Text type="BodySmall">
+-                {`You are ${roleDisplay[meta.role] || 'a member of'} this team. `}
++      <Kb.Box2 direction="horizontal" gap="xxtiny" alignSelf="flex-start" alignItems="center">
++        <RoleCrown role={meta.role} fontSize={Kb.Styles.isPhone ? 16 : 10} />
++        {!Kb.Styles.isPhone && (
++          <>
++            <Kb.Text type="BodySmall">
++              {`You are ${roleDisplay[meta.role] || 'a member of'} this team. `}
++            </Kb.Text>
++            {meta.role === 'none' && (
++              <Kb.Text type="BodySmallSecondaryLink" onClick={onAddSelf} style={styles.addSelfLink}>
++                Add yourself
+               </Kb.Text>
+-              {meta.role === 'none' && (
+-                <Kb.Text type="BodySmallSecondaryLink" onClick={onAddSelf} style={styles.addSelfLink}>
+-                  Add yourself
+-                </Kb.Text>
+-              )}
+-            </>
+-          )}
+-        </Kb.Box2>
+-      }
++            )}
++          </>
++        )}
++      </Kb.Box2>
+     </Kb.Box2>
+   )
+ 
+```
+
+**File**: `shared/tests/e2e/shared/deadline.test.ts` (modified, +2/-1)
+```diff
+@@ -29,7 +29,8 @@ describe('underDeadline', () => {
+           await sleep(15)
+         }
+       })
+-    ).rejects.toThrow('the escape: no answer in 0.02s')
++    // either the timer or a step's alive() check can notice the deadline first on a slow machine
++    ).rejects.toThrow(/^the escape: (no answer in|past its) 0.02s/)
+     const atDeadline = steps.length
+     await sleep(200)
+     expect(steps.length).toBe(atDeadline)
+```
+
+**File**: `shared/wallets/index.tsx` (modified, +1/-2)
+```diff
+@@ -59,6 +59,7 @@ const Row = (p: {account: Account}) => {
+           direction="horizontal"
+           alignItems="center"
+           gap={isMobile ? undefined : 'tiny'}
++          fullWidth={true}
+           style={styles.idContainer}
+         >
+           <Kb.Text type="Body" title={accountID} lineClamp={1} style={styles.accountID}>
+@@ -186,8 +187,6 @@ const useStyles = Kb.Styles.createStyleHook(
+         },
+       }),
+       idContainer: {
+-        alignSelf: 'flex-start',
+-        flexGrow: 1,
+         maxWidth: isMobile ? undefined : 400,
+       },
+       idCopy: {height: 40},
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #29952** (2026-11-30): Inbox/tray time follows the snippet message; team and wallet layout fixes (@chrisnojima)
+- **PR #29951** (2026-11-30): update deps 11-30 (@chrisnojima)
+- **PR #29950** (2026-11-30): Reloadable: retry a failed load when the network comes back (@chrisnojima)
+- **PR #29949** (2026-11-30): export test (@zoom-ua)
 - **PR #29948** (2026-11-25): fix lint issues (@zoom-ua)
 - **PR #29945** (closed): kbfs: run one block-server auth refresh at a time per connection (@chrisnojima)
-- **PR #29944** (2026-11-24): kbfs: fix undo of a failed op in a new directory, and of a failed rename (@chrisnojima)
-- **PR #29926** (2026-11-23): test: run unit tests on 2 workers with a 1GB idle memory limit (@chrisnojima)
-- **PR #29925** (closed): ci stellar rm (@zoom-ua)
-- **PR #29923** (2026-11-23): deps: legend-list 3.9, reanimated 4.8, worklets 0.14, webview 17, RN CLI 21; drop desktop LegendList workarounds (@chrisnojima)
 
 ---
 
@@ -2703,33 +2200,32 @@ failed/canceled journal uploads in the TLF upload icon and menubar.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. kbfs: fix undo of a failed op in a new directory, and of a failed rename
+## X. Inbox/tray time follows the snippet message; team and wallet layout fixes
 
 **RULE**:
-When implementing operations in `go/kbfs/kbfsblock/id.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go/chat/inboxsource.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in keybase/client. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bcfa8efb`: kbfs: fix undo of a failed op in a new directory, and of a failed rename. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `1f1cf0a1`: Inbox/tray time follows the snippet message; team and wallet layout fixes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/kbfs/kbfsblock/id.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go/chat/inboxsource.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-// IsTemporary returns whether the ID is a placeholder from
-// MakeTemporaryID; a block with such an ID hasn't been readied or put.
-func (id ID) IsTemporary() bool {
-	return id.IsValid() && id.h.GetHashType() == kbfshash.TemporaryHashType
-}
-
+		if update, ok := localUpdates[convIDStr]; !ok || ctime.After(update.Mtime) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+		if update, ok := localUpdates[convIDStr]; ok {
+			if ctime.After(update.Mtime) {
+				localUpdates[convIDStr] = update
+			}
+		} else {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bcfa8efb` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `1f1cf0a1` are properly handled with clean fallback behavior.

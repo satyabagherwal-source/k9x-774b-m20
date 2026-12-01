@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `19dd7e1a`  
+> **Source Version**: `673cc496`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T14:06:19.567Z  
+> **Timestamp**: 2026-12-01T18:52:48.650Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:06:19.560Z  
+> **Harvest Timestamp**: 2026-12-01T18:52:48.645Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1938,287 +1938,449 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `19dd7e1a` (2026-12-01)
-**Commit Message**: chore(ci): activate zk gpu test workflows (#4275)
+### Incident Patch 1: `673cc496` (2026-12-01)
+**Commit Message**: fix(gpu): improve GPU memory estimations (#4160)
 
-**File**: `.github/workflows/gpu_zk_code_validation_tests.yml` (modified, +3/-0)
+* fix(gpu): improve GPU memory estimations
+
+* fix(gpu): improve memory estimations for sns, compression/decompression
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h` (modified, +26/-22)
 ```diff
-@@ -14,6 +14,9 @@ env:
- on:
-   # Allows you to run this workflow manually from the Actions tab as an alternative.
-   workflow_dispatch:
-+  schedule:
-+    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
-+    - cron: "0 23 * * 3"
+@@ -2012,6 +2012,27 @@ template <typename Torus> struct int_sum_ciphertexts_vec_memory {
  
- permissions:
-   contents: read
-```
-
-**File**: `.github/workflows/gpu_zk_long_run_tests.yml` (modified, +8/-3)
-```diff
-@@ -14,6 +14,8 @@ on:
-   workflow_dispatch:
-   schedule:
-     - cron: "0 20 * * 1"
-+  pull_request:
-+    types: [labeled]
- 
- permissions:
-   contents: read
-@@ -42,18 +44,21 @@ jobs:
-         with:
-           files_yaml: |
-             gpu:
--              - backends/tfhe-cuda-backend/**
-+              - Cargo.toml
-+              - backends/tfhe-cuda-common/**
-               - backends/zk-cuda-backend/**
-               - tfhe-zk-pok/**
-               - '.github/workflows/gpu_zk_long_run_tests.yml'
-+              - '.github/actions/gpu_setup/action.yml'
-               - ci/slab.toml
- 
-   setup-instance:
-     name: gpu_zk_long_run_tests/setup-instance
-     needs: [should-run]
-     if: github.event_name == 'workflow_dispatch' ||
-       (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
--      needs.should-run.outputs.gpu_test == 'true'
-+      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
-+      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
-     uses: ./.github/workflows/slab_setup.yml
-     with:
-       backend: terraform
-@@ -73,7 +78,7 @@ jobs:
-     needs: [setup-instance]
-     concurrency:
-       group: ${{ github.workflow_ref }}_${{github.event_name}}
--      cancel-in-progress: true
-+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-     runs-on: ${{ needs.setup-instance.outputs.runner-name }}
-     strategy:
-       fail-fast: false
-```
-
-**File**: `.github/workflows/gpu_zk_memory_sanitizer.yml` (modified, +7/-5)
-```diff
-@@ -16,6 +16,8 @@ on:
-   schedule:
-     # Every Sunday at 1a.m. Paris time (winter time, 2a.m. in summer time)
-     - cron: "0 0 * * 0"
-+  pull_request:
-+    types: [labeled]
- 
- permissions:
-   contents: read
-@@ -44,22 +46,22 @@ jobs:
-         with:
-           files_yaml: |
-             gpu:
--              - Cargo.toml
--              - tfhe/Cargo.toml
--              - tfhe/build.rs
--              - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - backends/zk-cuda-backend/**
-               - tfhe-zk-pok/**
-               - tfhe/src/zk/**
-               - tfhe/src/shortint/parameters/**
-               - '.github/workflows/gpu_zk_memory_sanitizer.yml'
-+              - '.github/actions/gpu_setup/action.yml'
-               - ci/slab.toml
- 
-   setup-instance:
-     name: gpu_zk_memory_sanitizer/setup-instance
-     needs: should-run
-     if: github.event_name == 'workflow_dispatch' ||
--      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
-+      (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
-+      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
-+      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
-     uses: ./.github/workflows/slab_setup.yml
-     with:
-       backend: hyperstack
-```
-
-**File**: `.github/workflows/gpu_zk_tests.yml` (modified, +5/-1)
-```diff
-@@ -17,6 +17,7 @@ on:
-   schedule:
-     # Every Tuesday at midnight Paris time (winter time, 1a.m. in summer time)
-     - cron: "0 23 * * 2"
-+  pull_request:
- 
- permissions:
-   contents: read
-@@ -47,10 +48,13 @@ jobs:
-         with:
-           files_yaml: |
-             gpu:
-+              - Cargo.toml
-               - tfhe/Cargo.toml
-               - tfhe/build.rs
-               - backends/tfhe-cuda-backend/**
-+              - backends/tfhe-cuda-common/**
-               - backends/zk-cuda-backend/**
-+              - tfhe/src/integer/gpu/zk/**
-               - tfhe/src/shortint/parameters/**
-               - tfhe/src/zk/**
-               - tfhe-zk-pok/**
-@@ -62,7 +66,7 @@ jobs:
-     name: gpu_zk_tests/setup-instance
-     needs: should-run
-     if: github.event_name != 'pull_request' ||
--      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
-+      needs.should-run.outputs.gpu_test == 'true'
-     uses: ./.github/workflows/slab_setup.yml
-     with:
-       backend: terraform
-```
-
----
-
-### Incident Patch 2: `369f58fb` (2026-12-01)
-**Commit Message**: chore: add pbs128 + compression pfail test (#4216)
-
-- particular handling given very low pfail at that location
-
-**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/dp_ks_pbs128_packingks.rs` (modified, +244/-15)
-```diff
-@@ -1,12 +1,12 @@
- use super::dp_ks_ms::any_ms;
--use super::should_use_single_key_debug;
- use super::utils::noise_simulation::*;
- use super::utils::to_json::TestResult;
- use super::utils::traits::*;
- use super::utils::{
--    mean_and_variance_check, noise_check, post_squashing_and_packing_noise_check,
--    DecryptionAndNoiseResult, NoiseSample,
-+    mean_and_variance_check, noise_check, pfail_check, post_squashing_and_packing_noise_check,
-+    DecryptionAndNoiseResult, NoiseSample, PfailAndPrecision, PfailTestMeta, PfailTestResult,
- };
-+use super::{should_run_short_pfail_tests_debug, should_use_single_key_debug};
- use crate::core_crypto::algorithms::lwe_programmable_bootstrapping::generate_programmable_bootstrap_glwe_lut;
- use crate::core_crypto::commons::dispersion::Variance;
- use crate::core_crypto::commons::parameters::CiphertextModulusLog;
-@@ -24,7 +24,7 @@ use crate::shortint::parameters::test_params::{
-     TEST_META_PARAM_GPU_2_2_MULTI_BIT_GROUP_4_KS_PBS_PKE_TO_SMALL_ZKV2_TUNIFORM_2M128,
- };
- use crate::shortint::parameters::{
--    AtomicPatternParameters, MetaParameters, NoiseSquashingCompressionParameters,
-+    AtomicPatternParameters, CarryModulus, MetaParameters, NoiseSquashingCompressionParameters,
- };
- use crate::shortint::server_key::tests::noise_distribution::utils::to_json::TestJsonGuard;
- use crate::shortint::server_key::tests::parameterized_test::create_parameterized_stringified_test;
-@@ -435,22 +435,33 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
-     let bsk_glwe_size = noise_squashing_key.glwe_size();
-     let br_input_modulus_log = noise_squashing_key.br_input_modulus_log();
- 
--    let u128_encoding = ShortintEncoding {
-+    // The PBS128 input is encoded with the compute parameters, which share their message and
-+    // carry moduli with the noise squashing parameters (enforced at key generation). The input
-+    // cleartext space drives the number of boxes of the LUT.
-+    let pbs128_input_cleartext_space = params.message_modulus().0 * params.carry_modulus().0;
+   bool mem_reuse = false;
+   bool allocated_luts_message_carry;
++  /// @brief Part of the tracked size that is not allocated by the constructor
++  /// but later, by setup_lookup_tables (luts_message_carry). Callers that free
++  /// memory before running the sum can overlap it with that memory.
++  uint64_t lazy_lut_size = 0;
 +
-+    // The PBS128 output, and therefore the packing output, is encoded with the moduli of the
-+    // noise squashing compression parameters, which only drive the delta of the LUT. The pfail
-+    // test inflates the carry modulus of these parameters to fail more frequently while keeping
-+    // the input precision untouched.
-+    assert_eq!(
-+        noise_squashing_compression_params.ciphertext_modulus,
-+        noise_squashing_params.ciphertext_modulus(),
-+        "Packing output modulus is expected to match the PBS128 output modulus"
-+    );
-+    let output_encoding = ShortintEncoding {
-         ciphertext_modulus: noise_squashing_params.ciphertext_modulus(),
--        message_modulus: noise_squashing_params.message_modulus(),
--        carry_modulus: noise_squashing_params.carry_modulus(),
-+        message_modulus: noise_squashing_compression_params.message_modulus,
-+        carry_modulus: noise_squashing_compression_params.carry_modulus,
-         padding_bit: PaddingBit::Yes,
-     };
++  /// @brief Upper bound on the number of blocks luts_message_carry is applied
++  /// on at once: a message and a carry per group of terms that fills a block
++  /// in a reduction round, and 2 * num_blocks_in_radix in the final reduction
++  uint64_t max_num_blocks_per_lut_application() const {
++    uint64_t message_modulus_bits = (uint64_t)std::log2(params.message_modulus);
++    uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
++    uint64_t total_bits_per_block = message_modulus_bits + carry_modulus_bits;
++    uint64_t denominator =
++        (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
++                            (pow(2, message_modulus_bits) - 1));
++
++    uint64_t reduction_round_blocks =
++        (uint64_t)max_total_blocks_in_vec * 2 / denominator;
++    uint64_t final_reduction_blocks = 2 * (uint64_t)num_blocks_in_radix;
++    return std::max(reduction_round_blocks, final_reduction_blocks);
++  }
  
-     let id_lut = generate_programmable_bootstrap_glwe_lut(
-         bsk_polynomial_size,
-         bsk_glwe_size,
--        u128_encoding
--            .cleartext_space_without_padding()
--            .try_into()
--            .unwrap(),
--        u128_encoding.ciphertext_modulus,
--        u128_encoding.delta(),
-+        pbs128_input_cleartext_space.try_into().unwrap(),
-+        output_encoding.ciphertext_modulus,
-+        output_encoding.delta(),
-         |x| x,
-     );
+   void setup_index_buffers(CudaStreams streams, uint64_t &size_tracker) {
  
-@@ -514,7 +525,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
-                         &after_pbs128,
-                         &noise_squashing_private_key.post_noise_squashing_lwe_secret_key(),
-                         msg.into(),
--                        &u128_encoding,
-+                        &output_encoding,
-                     ),
-                 )
-             },
-@@ -526,7 +537,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
-         noise_squashing_compression_private_key.post_packing_ks_key(),
-         lwe_per_glwe,
-         msg.into(),
--        &u128_encoding,
-+        &output_encoding,
-     );
+@@ -2079,19 +2100,8 @@ template <typename Torus> struct int_sum_ciphertexts_vec_memory {
+         luts_message_carry = new int_radix_lut<Torus>(
+             streams, params, 2, pbs_count, true, size_tracker);
  
-     assert_eq!(after_packing.len(), lwe_per_glwe.0);
-@@ -613,6 +624,37 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_noise_helper(
-     )
- }
- 
-+#[allow(clippy::too_many_arguments)]
-+fn encrypt_dp_ks_standard_pbs128_packing_ks_pfail_helper(
-+    params: AtomicPatternParameters,
-+    noise_squashing_params: NoiseSquashingParameters,
-+    noise_squashing_compression_params: NoiseSquashingCompressionParameters,
-+    single_cks: &ClientKey,
-+    single_sks: &ServerKey,
-+    single_noise_squashing_private_key: &NoiseSquashingPrivateKey,
-+    single_noise_squashing_key: &NoiseSquashingKey,
-+    single_noise_squashing_compression_private_key: &NoiseSquashingCompressionPrivateKey,
-+    single_noise_squashing_compression_key: &NoiseSquashingCompressionKey,
-+    msg: u64,
-+    scalar_for_multiplication: u64,
-+) -> Vec<DecryptionAndNo
-```
-
-**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/utils/mod.rs` (modified, +18/-0)
-```diff
-@@ -265,6 +265,24 @@ impl PfailAndPrecision {
-     pub fn precision_with_padding(&self) -> PrecisionWithPadding {
-         self.precision_with_padding
+-        uint64_t message_modulus_bits =
+-            (uint64_t)std::log2(params.message_modulus);
+-        uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
+-        uint64_t total_bits_per_block =
+-            message_modulus_bits + carry_modulus_bits;
+-        uint64_t denominator =
+-            (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
+-                                (pow(2, message_modulus_bits) - 1));
+-
+-        uint64_t upper_bound_num_blocks =
+-            max_total_blocks_in_vec * 2 / denominator;
+         luts_message_carry->allocate_lwe_vector_for_non_trivial_indexes(
+-            streams, upper_bound_num_blocks, size_tracker, true);
++            streams, max_num_blocks_per_lut_application(), size_tracker, true);
+       }
      }
-+
-+    /// Return the expected pfail and precision when the same gaussian noise is decoded with the
-+    /// encoding defined by the given message and carry moduli
-+    pub fn equivalent_for_msg_and_carry_moduli(
-+        &self,
-+        new_msg_mod: MessageModulus,
-+        new_carry_mod: CarryModulus,
-+    ) -> Self {
-+        let new_precision_with_padding = precision_with_padding(new_msg_mod, new_carry_mod);
-+
-+        let new_pfail = equivalent_pfail_gaussian_noise(
-+            self.precision_with_padding.value,
-+            self.pfail,
-+            new_precision_with_padding.value,
-+        );
-+
-+        Self::new(new_pfail, new_msg_mod, new_carry_mod)
-+    }
+ 
+@@ -2135,10 +2145,11 @@ template <typename Torus> struct int_sum_ciphertexts_vec_memory {
+     if (max_pbs_count > 0) {
+       int_radix_lut<Torus> *luts_message_carry_dry_run =
+           new int_radix_lut<Torus>(streams, params, 2, max_pbs_count, false,
+-                                   size_tracker);
++                                   lazy_lut_size);
+       luts_message_carry_dry_run->release(streams);
+       delete luts_message_carry_dry_run;
+     }
++    size_tracker += lazy_lut_size;
+ 
+     // create and allocate intermediate buffers
+     current_blocks = new CudaRadixCiphertextFFI;
+@@ -2176,16 +2187,9 @@ template <typename Torus> struct int_sum_ciphertexts_vec_memory {
+     this->small_lwe_vector = small_lwe_vector;
+     this->luts_message_carry = reused_lut;
+ 
+-    uint64_t message_modulus_bits = (uint64_t)std::log2(params.message_modulus);
+-    uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
+-    uint64_t total_bits_per_block = message_modulus_bits + carry_modulus_bits;
+-    uint64_t denominator =
+-        (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
+-                            (pow(2, message_modulus_bits) - 1));
+-
+-    uint64_t upper_bound_num_blocks = max_total_blocks_in_vec * 2 / denominator;
+     this->luts_message_carry->allocate_lwe_vector_for_non_trivial_indexes(
+-        streams, upper_bound_num_blocks, size_tracker, allocate_gpu_memory);
++        streams, max_num_blocks_per_lut_application(), size_tracker,
++        allocate_gpu_memory);
+     setup_index_buffers(streams, size_tracker);
+   }
+ 
+```
+
+**File**: `backends/tfhe-cuda-backend/cuda/include/integer/scalar_mul.h` (modified, +7/-1)
+```diff
+@@ -65,17 +65,23 @@ template <typename Torus> struct int_scalar_mul_buffer {
+           anticipated_drop_mem);
+ 
+     uint64_t last_step_mem = 0;
++    uint64_t lazy_mem = 0;
+     if (num_ciphertext_bits > 0) {
+       sum_ciphertexts_vec_mem = new int_sum_ciphertexts_vec_memory<Torus>(
+           streams, params, num_radix_blocks, num_ciphertext_bits, true,
+           allocate_gpu_memory, last_step_mem);
++      lazy_mem = sum_ciphertexts_vec_mem->lazy_lut_size;
+     }
+     uint32_t requested_flag = outputFlag::FLAG_NONE;
+     sc_prop_mem = new int_sc_prop_memory<Torus>(
+         streams, params, num_radix_blocks, requested_flag, allocate_gpu_memory,
+         last_step_mem);
+     if (anticipated_buffer_drop) {
+-      size_tracker += std::max(anticipated_drop_mem, last_step_mem);
++      // The sum and carry propagation buffers are allocated here, alongside the
++      // buffers dropped by release_buffers(). Only the sum's lookup table is
++      // allocated after the drop, so it alone can reuse the dropped memory.
++      uint64_t resident_mem = last_step_mem - lazy_mem;
++      size_tracker += resident_mem + std::max(anticipated_drop_mem, lazy_mem);
+     } else {
+       size_tracker += anticipated_drop_mem + last_step_mem;
+     }
+```
+
+**File**: `scripts/gpu/check_memory_errors.sh` (modified, +3/-1)
+```diff
+@@ -56,7 +56,9 @@ SANITIZER_CARGO_FEATURES_GPU="${SANITIZER_CARGO_FEATURES_GPU:-integer,internal-k
+ SANITIZER_TEST_FILTER_CPU="${SANITIZER_TEST_FILTER_CPU:-high_level_api::.*gpu.*}"
+ SANITIZER_TEST_EXCLUDES_CPU="${SANITIZER_TEST_EXCLUDES_CPU:-test_uniformity|array|flip|long_run}"
+ SANITIZER_TEST_FILTER_GPU="${SANITIZER_TEST_FILTER_GPU:-high_level_api::.*gpu.*|core_crypto::.*gpu.*}"
+-SANITIZER_TEST_EXCLUDES_GPU="${SANITIZER_TEST_EXCLUDES_GPU:-array|modulus_switch|3_3|noise_distribution|flip|test_uniformity|long_run}"
++# test_gpu_size_estimates_cover_peak runs every operation on every type: under compute-sanitizer
++# it does not fit in SANITIZER_TEST_TIMEOUT
++SANITIZER_TEST_EXCLUDES_GPU="${SANITIZER_TEST_EXCLUDES_GPU:-array|modulus_switch|3_3|noise_distribution|flip|test_uniformity|long_run|test_gpu_size_estimates_cover_peak}"
+ # Racecheck runs only the two u128 PBS tests — they use is_sanitizer_run() to limit to 2 iterations
+ SANITIZER_TEST_FILTER_GPU_RACECHECK="${SANITIZER_TEST_FILTER_GPU_RACECHECK:-test_bootstrap_u128_with_squashing|test_multibit_bootstrap_u128_with_squashing|test_compressed_ct_list_gpu_many_sizes}"
+ SANITIZER_TEST_EXCLUDES_GPU_RACECHECK="${SANITIZER_TEST_EXCLUDES_GPU_RACECHECK:-}"
+```
+
+**File**: `scripts/gpu/check_scratch_cleanup.py` (modified, +4/-4)
+```diff
+@@ -61,19 +61,19 @@
+ 
+ # Check 3: Rust call-site scanning
+ # Number of functions in ffi.rs files
+-EXPECTED_CHECK3_RUST_FNS = 147
++EXPECTED_CHECK3_RUST_FNS = 153
+ # Number of functions in ffi.rs files that
+ EXPECTED_CHECK3_ASYNC_CUDA_CALLS = 109
+ 
+ # Number of instances of Rust calls to the scratch/cuda/cleanup in a
+ # triplet sequence.
+-EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 128
++EXPECTED_CHECK3_SCRATCH_CUDA_CLEANUP_TRIPLET_CALLS = 134
+ 
+ # Check 5: Rust async-caller scanning
+-EXPECTED_CHECK5_ASYNC_CALLERS = 140
++EXPECTED_CHECK5_ASYNC_CALLERS = 146
+ 
+ # Check 6: Rust cleanup-caller scanning
+-EXPECTED_CHECK6_CLEANUP_CALLERS = 126
++EXPECTED_CHECK6_CLEANUP_CALLERS = 132
+ 
+ 
+ def check_paths_exist():
+```
+
+**File**: `tfhe/src/high_level_api/array/mod.rs` (modified, +41/-0)
+```diff
+@@ -501,6 +501,47 @@ where
+     })
  }
  
- #[derive(Clone, Copy)]
++/// Returns the GPU memory (in bytes) that [`fhe_array_contains`] allocates, or 0 when the
++/// current server key is not a GPU key.
++///
++/// It covers the copy of every element made by [`fhe_array_contains`], the copy of `value` when
++/// it is not on the GPU, and the memory needed by the GPU `contains`. Ciphertexts that are not on
++/// the GPU are not moved there to compute it.
++#[cfg(feature = "gpu")]
++pub fn fhe_array_contains_size_on_gpu<T>(data: &[T], value: &T) -> u64
++where
++    T: FheIntegerType,
++{
++    global_state::with_internal_keys(|sks| match sks {
++        InternalServerKey::Cuda(gpu_key) => {
++            let streams = &gpu_key.streams;
++            let elements = data
++                .iter()
++                .map(|element| element.gpu_shape(streams).0)
++                .collect::<Vec<_>>();
++            let (value_shape, value_is_borrowed) = value.gpu_shape(streams);
++            // fhe_array_contains copies every element to the GPU (or duplicates it when it is
++            // already there), and copies `value` when it is not on the GPU
++            let elements_size = elements.iter().map(|shape| shape.size_on_gpu).sum::<u64>();
++            let value_copy = if value_is_borrowed {
++                0
++            } else {
++                value_shape.size_on_gpu
++            };
++            elements_size
++                + value_copy
++                + gpu_key.pbs_key().get_contains_size_on_gpu_from_shapes(
++                    &elements,
++                    value_shape,
++                    streams,
++                )
++        }
++        InternalServerKey::Cpu(_) => 0,
++        #[cfg(feature = "hpu")]
++        InternalServerKey::Hpu(_) => 0,
++    })
++}
++
+ /// Small helper to reduce code
+ ///
+ /// * num_bits: num bits of the FheType
+```
+
+**File**: `tfhe/src/high_level_api/booleans/base.rs` (modified, +38/-36)
+```diff
+@@ -1427,23 +1427,18 @@ where
+         global_state::with_internal_keys(|key| {
+             if let InternalServerKey::Cuda(cuda_key) = key {
+                 let streams = &cuda_key.streams;
+-                let inner_left_block = self.ciphertext.on_gpu(streams).as_ref().duplicate(streams);
+-                let inner_right_block = rhs
+-                    .borrow()
+-                    .ciphertext
+-                    .on_gpu(streams)
+-                    .as_ref()
+-                    .duplicate(streams);
+-                let boolean_block_left =
+-                    CudaBooleanBlock::from_cuda_radix_ciphertext(inner_left_block);
+-                let boolean_block_right =
+-                    CudaBooleanBlock::from_cuda_radix_ciphertext(inner_right_block);
+-
+-                cuda_key.key.key.get_boolean_bitand_size_on_gpu(
+-                    &boolean_block_left,
+-                    &boolean_block_right,
+-                    streams,
+-                )
++                let inner_left = self.ciphertext.on_gpu(streams);
++                let inner_right = rhs.borrow().ciphertext.on_gpu(streams);
++                // `&` duplicates both blocks into CudaBooleanBlocks, then boolean_bitand
++                // duplicates the left one into the output
++                cuda_key.key.key.get_ciphertext_size_on_gpu(&*inner_left)
++                    + cuda_key.key.key.get_ciphertext_size_on_gpu(&*inner_right)
++                    + cuda_key.key.key.get_boolean_bitop_size_on_gpu_from_radix(
++                        &*inner_left,
++                        &*inner_right,
++                        crate::integer::gpu::BitOpType::And,
++                        streams,
++                    )
+             } else {
+                 0
+             }
+@@ -2519,12 +2514,15 @@ where
+         global_state::with_internal_keys(|key| {
+             if let InternalServerKey::Cuda(cuda_key) = key {
+                 let streams = &cuda_key.streams;
+-                cuda_key.key.key.get_if_then_else_size_on_gpu(
+-                    &CudaBooleanBlock(self.ciphertext.on_gpu(streams).duplicate(streams)),
+-                    &*ct_then.ciphertext.on_gpu(streams),
+-                    &*ct_else.ciphertext.on_gpu(streams),
+-                    streams,
+-                )
++                // if_then_else wraps a GPU copy of the condition block in a CudaBooleanBlock;
++                // the estimate counts it instead of making one
++                let condition = self.ciphertext.on_gpu(streams);
++                cuda_key.key.key.get_ciphertext_size_on_gpu(&*condition)
++                    + cuda_key.key.key.get_if_then_else_size_on_gpu_from_branches(
++                        &*ct_then.ciphertext.on_gpu(streams),
++                        &*ct_else.ciphertext.on_gpu(streams),
++                        streams,
++                    )
+             } else {
+                 0
+             }
+@@ -2541,12 +2539,15 @@ where
+         global_state::with_internal_keys(|key| {
+             if let InternalServerKey::Cuda(cuda_key) = key {
+                 let streams = &cuda_key.streams;
+-                cuda_key.key.key.get_if_then_else_size_on_gpu(
+-                    &CudaBooleanBlock(self.ciphertext.on_gpu(streams).duplicate(streams)),
+-                    &*ct_then.ciphertext.on_gpu(streams),
+-                    &*ct_else.ciphertext.on_gpu(streams),
+-                    streams,
+-                )
++                // if_then_else wraps a GPU copy of the condition block in a CudaBooleanBlock;
++                // the estimate counts it instead of making one
++                let condition = self.ciphertext.on_gpu(streams);
++                cuda_key.key.key.get_ciphertext_size_on_gpu(&*condition)
++                    + cuda_key.key.key.get_if_then_else_size_on_gpu_from_branches(
++                        &*ct_then.ciphertext.on_gpu(streams),
++                        &*ct_else.ciphertext.on_gpu(streams),
++                        streams,
++                    )
+             } else {
+                 0
+             }
+@@ -2591,13 +2592,14 @@ impl BitNotSizeOnGpu for FheBool {
+         global_state::with_internal_keys(|key| {
+             if let InternalServerKey::Cuda(cuda_key) = key {
+                 let streams = &cuda_key.streams;
+-                let inner_block = self.ciphertext.on_gpu(streams).as_ref().duplicate(streams);
+-                let boolean_block = CudaBooleanBlock::from_cuda_radix_ciphertext(inner_block);
+-
+-                cuda_key
+-                    .key
+-                    .key
+-                    .get_boolean_bitnot_size_on_gpu(&boolean_block, streams)
++                let inner = self.ciphertext.on_gpu(streams);
++                // `!` duplicates the block into a CudaBooleanBlock, then boolean_bitnot
++                // duplicates it again into the output
++                cuda_key.key.key.get_ciphertext_size_on_gpu(&*inner)
++                    + cuda_key
++                        .key
++                        .key
++                      
+```
+
+**File**: `tfhe/src/high_level_api/booleans/squashed_noise.rs` (modified, +26/-0)
+```diff
+@@ -291,3 +291,29 @@ impl SquashNoise for FheBool {
+         })
+     }
+ }
++
++#[cfg(feature = "gpu")]
++impl crate::high_level_api::traits::SquashNoiseSizeOnGpu for FheBool {
++    fn get_squash_noise_size_on_gpu(&self) -> crate::Result<u64> {
++        with_internal_keys(|keys| {
++            if let InternalServerKey::Cuda(cuda_key) = keys {
++                let streams = &cuda_key.streams;
++                let noise_squashing_key = cuda_key
++                    .key
++                    .noise_squashing_key
++                    .as_ref()
++                    .ok_or(UninitializedNoiseSquashing)?;
++                // The block is always copied: duplicated, or moved to the GPU of the key
++                let copy = cuda_key.pbs_key().get_radix_size_on_gpu(1);
++                Ok(copy
++                    + noise_squashing_key.get_squash_ciphertext_noise_size_on_gpu(
++                        cuda_key.pbs_key(),
++                        1,
++                        streams,
++                    ))
++            } else {
++                Ok(0)
++            }
++        })
++    }
++}
+```
+
+**File**: `tfhe/src/high_level_api/compressed_ciphertext_list.rs` (modified, +47/-18)
+```diff
+@@ -319,13 +319,27 @@ impl CompressedCiphertextListBuilder {
+                 let mut message_modulus = MessageModulus(0);
+                 let mut carry_modulus = CarryModulus(0);
+                 for (element, _) in &self.inner {
+-                    if let ToBeCompressed::Cuda(cuda_radix) = element {
+-                        num_lwes += cuda_radix.d_blocks.0.lwe_ciphertext_count.0;
+-                        lwe_dimension = cuda_radix.d_blocks.0.lwe_dimension;
+-                        message_modulus = cuda_radix.info.blocks.first().unwrap().message_modulus;
+-                        carry_modulus = cuda_radix.info.blocks.first().unwrap().carry_modulus;
++                    match element {
++                        ToBeCompressed::Cpu(cpu_blocks) => {
++                            if let Some(block) = cpu_blocks.first() {
++                                num_lwes += cpu_blocks.len();
++                                lwe_dimension = block.ct.lwe_size().to_lwe_dimension();
++                                message_modulus = block.message_modulus;
++                                carry_modulus = block.carry_modulus;
++                            }
++                        }
++                        ToBeCompressed::Cuda(cuda_radix) => {
++                            num_lwes += cuda_radix.d_blocks.0.lwe_ciphertext_count.0;
++                            lwe_dimension = cuda_radix.d_blocks.0.lwe_dimension;
++                            message_modulus =
++                                cuda_radix.info.blocks.first().unwrap().message_modulus;
++                            carry_modulus = cuda_radix.info.blocks.first().unwrap().carry_modulus;
++                        }
+                     }
+                 }
++                // Every input is moved to the GPU or duplicated by the build
++                let copies =
++                    (num_lwes * lwe_dimension.to_lwe_size().0 * std::mem::size_of::<u64>()) as u64;
+                 cuda_key
+                     .key
+                     .compression_key
+@@ -334,13 +348,14 @@ impl CompressedCiphertextListBuilder {
+                         crate::Error::new("Compression key not set in server key".to_owned())
+                     })
+                     .map(|compression_key| {
+-                        compression_key.get_compression_size_on_gpu(
+-                            num_lwes as u32,
+-                            lwe_dimension,
+-                            message_modulus,
+-                            carry_modulus,
+-                            streams,
+-                        )
++                        copies
++                            + compression_key.get_compression_size_on_gpu(
++                                num_lwes as u32,
++                                lwe_dimension,
++                                message_modulus,
++                                carry_modulus,
++                                streams,
++                            )
+                     })
+             } else {
+                 Ok(0)
+@@ -683,7 +698,17 @@ impl CiphertextList for CompressedCiphertextList {
+                             crate::Error::new("Compression key not set in server key".to_owned())
+                         })
+                         .and_then(|decompression_key| {
+-                            ct_list.get_decompression_size_on_gpu(index, decompression_key, streams)
++                            // The whole packed list is copied to the GPU before decompressing
++                            let copy = ct_list
++                                .packed_list
++                                .modulus_switched_glwe_ciphertext_list
++                                .iter()
++                                .map(|ct| ct.packed_integers().packed_coeffs().len())
++                                .sum::<usize>()
++                                * std::mem::size_of::<u64>();
++                            ct_list
++                                .get_decompression_size_on_gpu(index, decompression_key, streams)
++                                .map(|size| size.map(|size| size + copy as u64))
+                         }),
+                     InnerCompressedCiphertextList::Cuda(cuda_ct_list) => cuda_key
+                         .key
+@@ -693,11 +718,15 @@ impl CiphertextList for CompressedCiphertextList {
+                             crate::Error::new("Compression key not set in server key".to_owned())
+                         })
+                         .and_then(|decompression_key| {
+-                            cuda_ct_list.get_decompression_size_on_gpu(
+-                                index,
+-                                decompression_key,
+-                                streams,
+-                            )
++                            // A list that is not on the GPU of the key is copied there
++                            let copy = if streams.is_on_first_gpu(cuda_ct_list.gpu_indexes()) {
++                                0
++                            } else {
++              
 ```
 
 #### Recent Merged Pull Requests:
@@ -2247,30 +2409,70 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ci): activate zk gpu test workflows
+## X. gpu): improve GPU memory estimations
 
 **RULE**:
-When implementing operations in `.github/workflows/gpu_zk_code_validation_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `19dd7e1a`: ci): activate zk gpu test workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `673cc496`: gpu): improve GPU memory estimations. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_zk_code_validation_tests.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `backends/tfhe-cuda-backend/cuda/include/integer/integer_utilities.h`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  schedule:
-    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
-    - cron: "0 23 * * 3"
+  /// @brief Part of the tracked size that is not allocated by the constructor
+  /// but later, by setup_lookup_tables (luts_message_carry). Callers that free
+  /// memory before running the sum can overlap it with that memory.
+  uint64_t lazy_lut_size = 0;
+
+  /// @brief Upper bound on the number of blocks luts_message_carry is applied
+  /// on at once: a message and a carry per group of terms that fills a block
+  /// in a reduction round, and 2 * num_blocks_in_radix in the final reduction
+  uint64_t max_num_blocks_per_lut_application() const {
+    uint64_t message_modulus_bits = (uint64_t)std::log2(params.message_modulus);
+    uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
+    uint64_t total_bits_per_block = message_modulus_bits + carry_modulus_bits;
+    uint64_t denominator =
+        (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
+                            (pow(2, message_modulus_bits) - 1));
+
+    uint64_t reduction_round_blocks =
+        (uint64_t)max_total_blocks_in_vec * 2 / denominator;
+    uint64_t final_reduction_blocks = 2 * (uint64_t)num_blocks_in_radix;
+    return std::max(reduction_round_blocks, final_reduction_blocks);
+  }
+         
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        uint64_t message_modulus_bits =
+            (uint64_t)std::log2(params.message_modulus);
+        uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
+        uint64_t total_bits_per_block =
+            message_modulus_bits + carry_modulus_bits;
+        uint64_t denominator =
+            (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
+                                (pow(2, message_modulus_bits) - 1));
+
+        uint64_t upper_bound_num_blocks =
+            max_total_blocks_in_vec * 2 / denominator;
+            streams, upper_bound_num_blocks, size_tracker, true);
+                                   size_tracker);
+    uint64_t message_modulus_bits = (uint64_t)std::log2(params.message_modulus);
+    uint64_t carry_modulus_bits = (uint64_t)std::log2(params.carry_modulus);
+    uint64_t total_bits_per_block = message_modulus_bits + carry_modulus_bits;
+    uint64_t denominator =
+        (uint64_t)std::ceil((pow(2, total_bits_per_block) - 1) /
+                            (pow(2, message_modulus_bits) - 1));
+
+    uint64_t upper_bound_num_blocks = max_total_blocks_in_vec * 2 / denominator;
+        streams, upper_bound_num_blocks, size_tracker, allocate_gpu_
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `19dd7e1a` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `673cc496` are properly handled with clean fallback behavior.

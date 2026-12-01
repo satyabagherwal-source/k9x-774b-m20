@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source**: github ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
-> **Source Version**: `a1491d50`  
+> **Source Version**: `10c70444`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:09:55.370Z  
+> **Timestamp**: 2026-12-01T18:52:51.604Z  
 > **Learning ID**: `learn-github-doobidoo-mcp-memory-service`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/doobidoo-mcp-memory-service-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/doobidoo/mcp-memory-service](https://github.com/doobidoo/mcp-memory-service))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:09:55.362Z  
+> **Harvest Timestamp**: 2026-12-01T18:52:51.598Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Open-source persistent memory for AI agent pipelines (LangGraph, CrewAI, AutoGen) and Claude. REST API + knowledge graph + autonomous consolidation.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 2174 stars
+- **Stars / Engagement**: 2175 stars
 
 ---
 
@@ -2922,792 +2922,630 @@ Commands:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `16be4243` (2026-11-30)
-**Commit Message**: fix(storage): replace the previous edit's chunks on a second split edit (#2147)
+### Incident Patch 1: `cdc150d8` (2026-12-01)
+**Commit Message**: fix(handlers): import debug and time_parser from the real utils package (#1998) (#2161)
 
-* fix(storage): replace the previous edit's chunks on a second split edit
+* fix(handlers): import debug and time_parser from the real utils package (#1998)
 
-On a backend without update_memory_versioned, an oversized edit went through
-_store_unversioned_split_replacement(), which only deleted the row the edit was
-addressed to. Once that row came back as chunk 0, the chunks of the previous
-edit stayed live under an original_hash naming text that no longer existed, so
-two edits left five rows instead of three.
+Co-Authored-By: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-A split edit now writes the hash the memory keeps across edits on every chunk it
-stores, and lists those hashes on the first chunk. The next edit reads the list,
-reuses what it still needs and deletes the rest after writing its own. The
-deletion only touches a row that still carries this memory's marker, so a row
-another memory shares is left alone, and rows written before this change carry
-no marker at all.
+* test(handlers): assert the get_raw_embedding success message; add changelog fragment (#2161)
 
-The function is a plan pass and a write pass now, which also answers the
-complexity finding on it.
+The embedding success test matched the word "embedding", which the
+handler's error texts also contain, so a failed embedding still passed.
+It now checks the success line, a positive dimension and the vector.
 
-Refs #2143
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-* fix(storage): only the last edit of a split cleans up after itself
+* fix(debug): encode one text as a one-item list so the hash fallback works (#2161)
 
-Two edits of the same memory can start from the same chunk list, keep different
-chunks and t
+get_raw_embedding and check_embedding_model called model.encode(content).tolist().
+The hash-embedding fallback returns plain lists (no .tolist()) and iterates its
+input, so a bare string was embedded per character. Encode [content], take [0],
+and convert with .tolist() only when the vector has it.
 
-**File**: `changelog.d/2143.fixed.md` (added, +10/-0)
+Also wraps the two test lines over the 88-character limit.
+
+---------
+
+Co-authored-by: Anton Dziatkovskii <[REDACTED_EMAIL]>
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
+Co-authored-by: Henry Krupp <[REDACTED_EMAIL]>
+Co-auth
+
+**File**: `changelog.d/2161.fixed.md` (added, +11/-0)
 ```diff
-@@ -0,0 +1,10 @@
-+- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
-+  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
-+  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
-+  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
-+  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
-+  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
-+  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
-+  writing its own. Rows written before this change carry no marker and are left alone: they
-+  are only reachable through their salted hash and there is no safe way to tell them from a
-+  chunk another memory shares.
+@@ -0,0 +1,11 @@
++- **`debug_retrieve`, `exact_match_retrieve`, `get_raw_embedding` and `recall_memory` failed on every call with `ModuleNotFoundError` (#2161, closes #1998).**
++  `server/handlers/memory.py` imported `..utils.debug` and `..utils.time_parser`, which
++  resolve to `server/utils`, where neither module exists; they live in
++  `mcp_memory_service/utils`. The four imports now point there. The integration tests that
++  hid it are stricter: the two recall tests fail on `ModuleNotFoundError` instead of
++  skipping, and the `get_raw_embedding` test checks the success message and the dimension
++  instead of the word "embedding", which every error text also contains.
++  With the import fixed, `get_raw_embedding` and `check_embedding_model` then failed on the
++  hash-embedding fallback (`'list' object has no attribute 'tolist'`), and would have
++  embedded a bare string character by character; both now encode a one-item list and
++  accept a list or an array back.
 ```
 
-**File**: `src/mcp_memory_service/services/memory_service.py` (modified, +8/-1)
+**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +4/-4)
 ```diff
-@@ -224,7 +224,12 @@ def _with_chunk_dedup(response: dict, decisions: List[Dict[str, Any]]) -> dict:
+@@ -2012,7 +2012,7 @@ async def handle_debug_retrieve(server, arguments: dict) -> List[types.TextConte
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
  
+-        from ..utils.debug import debug_retrieve_memory
++        from ...utils.debug import debug_retrieve_memory
+         results = await debug_retrieve_memory(
+             storage,
+             query,
+@@ -2065,7 +2065,7 @@ async def handle_exact_match_retrieve(server, arguments: dict) -> List[types.Tex
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
  
- def _chunk_metadata(
--    metadata: Dict[str, Any], index: int, total: int, content_hash: str, chunk_hash: str
-+    metadata: Dict[str, Any],
-+    index: int,
-+    total: int,
-+    content_hash: str,
-+    chunk_hash: str,
-+    extra: Optional[Dict[str, Any]] = None,
- ) -> Dict[str, Any]:
-     """Metadata for one chunk of a split memory."""
-     chunk_metadata = dict(metadata, chunk_index=index, total_chunks=total, original_hash=content_hash)
-@@ -233,6 +238,8 @@ def _chunk_metadata(
-     # time is read as describing other text.
-     if chunk_metadata.get("source_content_hash") == content_hash:
-         chunk_metadata["source_content_hash"] = chunk_hash
-+    if extra:
-+        chunk_metadata.update(extra)
-     return chunk_metadata
+-        from ..utils.debug import exact_match_retrieve
++        from ...utils.debug import exact_match_retrieve
+         memories = await exact_match_retrieve(storage, content)
  
+         if not memories:
+@@ -2101,7 +2101,7 @@ async def handle_get_raw_embedding(server, arguments: dict) -> List[types.TextCo
+         # Initialize storage lazily when needed
+         storage = await server._ensure_storage_initialized()
  
+-        from ..utils.debug import get_raw_embedding
++        from ...utils.debug import get_raw_embedding
+         result = await asyncio.to_thread(get_raw_embedding, storage, content)
+ 
+         if result["status"] == "success":
+@@ -2140,7 +2140,7 @@ async def handle_recall_memory(server, arguments: dict) -> List[types.TextConten
+     - "last Monday"
+     - "from January to March"
+     """
+-    from ..utils.time_parser import extract_time_expression, parse_time_expression
++    from ...utils.time_parser import extract_time_expression, parse_time_expression
+ 
+     query = arguments.get("query", "")
+     n_results = arguments.get("n_results", 5)
 ```
 
-**File**: `src/mcp_memory_service/web/api/memories.py` (modified, +463/-74)
+**File**: `src/mcp_memory_service/utils/debug.py` (modified, +14/-2)
 ```diff
-@@ -20,8 +20,10 @@
- import heapq
- import logging
- import socket
-+import uuid
-+import weakref
- from collections import Counter
--from typing import List, Optional, Dict, Any, Literal, Tuple
-+from typing import List, Optional, Dict, Any, Literal, Set, Tuple
+@@ -34,11 +34,23 @@ def _get_embedding_model(storage):
+     else:
+         raise AttributeError(f"Storage backend {type(storage).__name__} has no embedding model attribute")
  
- from fastapi import APIRouter, HTTPException, Depends, Query, Request
- from pydantic import BaseModel, Field, field_validator
-@@ -55,6 +57,12 @@
-     AuthenticationResult,
- )
- 
-+# Markers a split edit writes on the chunks it stores (#2143): the hash the
-+# memory keeps across edits, and the chunks of its last edit.
-+SPLIT_OF_KEY = "split_of"
-+SPLIT_CHUNKS_KEY = "split_chunk_hashes"
-+SPLIT_EDIT_KEY = "split_edit"
-+
- router = APIRouter()
- logger = logging.getLogger(__name__)
- 
-@@ -626,12 +634,26 @@ def _owns_chunk_row(
-     plain_chunk_hash: str,
-     content_hash: str,
-     replacement_hash: str,
-+    previous_ledger: Set[str] = frozenset(),
-+    split_of: Optional[str] = None,
- ) -> bool:
--    """Whether a split edit of content_hash may update the row at chunk_hash in place."""
-+    """Whether a split edit of content_hash may update the row at chunk_hash in place.
-+
-+    The rows the previous edit of this memory wrote are the only ones it may touch
-+    besides its own. A marker alone is not enough: a chunk of a family can be edited
-+    on its own, and that independent memory still carries the marker.
++def _encode_one(model, content: str) -> List[float]:
 +    """
-     if existing is None:
-         return False
-     return (
-         chunk_hash == content_hash
-+        # Named by the previous edit of this memory AND still carrying its marker:
-+        # a chunk edited on its own keeps its hash but belongs to another group, and
-+        # the older list still names it.
-+        or (
-+            chunk_hash in previous_ledger
-+            and (existing.metadata or {}).get(SPLIT_OF_KEY) == split_of
++    Encode one text and return its vector as a plain list of floats.
++
++    Pass a one-item list rather than the bare string: SentenceTransformer and
++    ONNX accept both, but the hash-embedding fallback iterates its input, so a
++    bare string would be embedded character by character. The fallback also
++    returns plain lists, which have no ``.tolist()``.
++    """
++    vector = model.encode([content])[0]
++    return vector.tolist() if hasattr(vector, "tolist") else list(vector)
++
+ def get_raw_embedding(storage, content: str) -> Dict[str, Any]:
+     """Get raw embedding vector for content."""
+     try:
+         model = _get_embedding_model(storage)
+-        embedding = model.encode(content).tolist()
++        embedding = _encode_one(model, content)
+         return {
+             "status": "success",
+             "embedding": embedding,
+@@ -54,7 +66,7 @@ def check_embedding_model(storage) -> Dict[str, Any]:
+     """Check if embedding model is loaded and working."""
+     try:
+         model = _get_embedding_model(storage)
+-        test_embedding = model.encode("test").tolist()
++        test_embedding = _encode_one(model, "test")
+         
+         # Try to get model name, handling different model types
+         model_name = "unknown"
+```
+
+**File**: `tests/integration/test_all_memory_handlers.py` (modified, +13/-5)
+```diff
+@@ -544,8 +544,7 @@ async def test_recall_with_time_expression(self, unique_content):
+             text = result[0].text.lower()
+             assert "memory" in text or "found" in text or "error" in text or "required" in text
+         except ModuleNotFoundError as e:
+-            # Known issue: time_utils import path is incorrect
+-            pytest.skip(f"Skipping due to known import issue: {e}")
++            pytest.fail(f"handler import path is broken: {e}")
+ 
+     @pytest.mark.asyncio
+     async def test_recall_missing_query(self):
+@@ -567,8 +566,7 @@ async def test_recall_missing_query(self):
+             text = result[0].text.lower()
+             assert "error" in text and ("query" in text or "required" in text)
+         except ModuleNotFoundError as e:
+-            # Known issue: time_utils import path is incorrect
+-            pytest.skip(f"Skipping due to known import issue: {e}")
++            pytest.fail(f"handler import path is broken: {e}")
+ 
+ 
+ class TestHandleRecallByTimeframe:
+@@ -861,8 +859,18 @@ async def test_get_raw_embedding_success(self):
+         assert isinstance(result[0], types.TextContent)
+ 
+         # Should contain embedding info (dimension, vector preview)
++        # Match the success message itself: an error result ("Failed to generate
++        # embedding: ...", "Error getting raw embedding: ...") also contains the
++        # word "embedding", so a keyword check would pass on a failure.
+         text = result[0].text
+-        assert "embedding" in text.lower() or "dimension" in text.lower() or "vector" in text.lower()
++        assert text.startswith("Embedding generated successfully"), (
++            f"get_raw_embedding returned an error: {text}"
 +        )
-         # A salted hash is derived from the edited memory's own hash and the
-         # chunk position, so only an earlier split edit of this memory can have
-         # written the row, whatever full text that edit carried.
-@@ -640,6 +662,394 @@ def _owns_chunk_row(
-     )
++        dimension_line = next(
++            line for line in text.splitlines() if line.startswith("Dimension: ")
++        )
++        assert int(dimension_line.split(": ", 1)[1]) > 0
++        assert "Vector: [" in text
  
- 
-+def _split_of(base_row: Optional[Memory], content_hash: str) -> str:
-+    """The hash a memory keeps across split edits, so its chunks stay recognisable."""
-+    if base_row is not None:
-+        metadata = base_row.metadata or {}
-+        # Every chunk of the family carries the marker, but only the one holding the
-+        # list owns the group. An oversized edit that starts from a later chunk opens
-+        # its own group under an identity of its own: reusing the family's would let
-+        # it recognise and overwrite rows that belong to another chunk (#2143).
-+        if metadata.get(SPLIT_OF_KEY):
-+            if metadata.get(SPLIT_CHUNKS_KEY):
-+                return metadata[SPLIT_OF_KEY]
-+            return uuid.uuid4().hex
-+    return content_hash
-+
-+
-+def _split_chunk_hashes(row: Optional[Memory]) -> Set[str]:
-+    """Hashes of the chunks the last split edit of this memory wrote."""
-+    values = (row.metadata or {}).get(SPLIT_CHUNKS_KEY) if row is not None else None
-+    return {value for value in values or [] if isinstance(value, str)}
-+
-+
-+def _salt_chunk_hash(chunk: str, content_hash: str, index: int) -> str:
-+    """Hash for a chunk that cannot keep its plain hash in this split edit."""
-+    return generate_content_hash(f"{chunk}\0{content_hash}\0{index}")
-+
-+
-+_SPLIT_EDIT_LOCKS: "weakref.WeakKeyDictionary[Any, asyncio.Lock]" = weakref.WeakKeyDictionary()
-+
-+
-+def _split_edit_lock() -> asyncio.Lock:
-+    """One lock for split edits, so two of them never interleave.
-+
-+    Per event loop: a lock remembers the loop it was first awaited on and refuses
-+    another one, which would break a second server instance or a test run.
-+    """
-+    loop = asyncio.get_running_loop()
-+    lock = _SPLIT_EDIT_LOCKS.get(loop)
-+    if lock is None:
-+        lock = asyncio.Lock()
-+        _SPLIT_EDIT_LOCKS[loop] = lock
-+    return lock
-+
-+
-+async def _owns_current_edit(
-+    storage: MemoryStorage,
-+    lookup_store: Optional[str],
-+    owner_hash: str,
-+    edit_token: str,
-+) -> bool:
-+    """Whether this edit is still the last one to have written the list.
-+
-+    Comparing the lists is not enough. An older edit that keeps A and B while C
-+    waits for deletion saves the same [A, B, C] as a newer edit that keeps all
-+    three, and would then delete a chunk the newer edit has just kept. Each edit
-+    writes its own token on the owner row, so only the last writer matches.
-+    """
-+    owner = await storage.get_by_hash(owner_hash, store=lookup_store)
-+    if owner is None:
-+        return False
-+    return (owner.metadata or {}).get(SPLIT_EDIT_KEY) == edit_token
-+
-+
-+def _reusable_row(
-+    existing: Optional[Memory],
-+    chunk: str,
-+    chunk_hash: str,
-+    plain_chunk_hash: str,
-+    content_hash: str,
-+    replacement_hash: str,
-+    previous_ledger: Set[str],
-+    split_of: str,
-+) -> Optional[Memory]:
-+    """The row under
-```
-
-**File**: `tests/web/api/test_memories_api.py` (modified, +364/-0)
-```diff
-@@ -1434,3 +1434,367 @@ async def get_by_hash(content_hash, store=None):
-     assert response.json()["content_hash"] == updated.content_hash
-     assert storage._get_for_write.await_args.args == (original.content_hash, "default")
-     assert storage.update_memory_metadata.await_args.kwargs["store"] == "default"
-+
-+
-+@pytest.mark.integration
-+def test_update_memory_split_edit_replaces_the_previous_edit_chunks(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """A second oversized edit leaves only its own chunks in the store (#2143)."""
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+    from mcp_memory_service.utils.hashing import generate_content_hash
-+
-+    monkeypatch.delattr(MetadataMixin, "update_memory_versioned")
-+    target = test_app.post("/api/memories", json={"content": "target original"})
-+    target_hash = target.json()["content_hash"]
-+    monkeypatch.setattr(
-+        type(initialized_storage), "max_content_length", property(lambda _self: 10)
-+    )
-+    chunks = ["target original", "middle", "tail"]
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: list(chunks),
-+    )
-+
-+    first = test_app.put(
-+        f"/api/memories/{target_hash}", json={"content": "\n\n".join(chunks)}
-+    )
-+    assert first.status_code == 200, first.text
-+    old_tail_hash = generate_content_hash("tail")
-+    assert test_app.get(f"/api/memories/{old_tail_hash}").status_code == 200
-+
-+    chunks[2] = "changed tail"
-+    second = test_app.put(
-+        f"/api/memories/{target_hash}", json={"content": "\n\n".join(chunks)}
-+    )
-+
-+    assert second.status_code == 200, second.text
-+    assert second.json()["success"] is True
-+    listed = test_app.get("/api/memories").json()["memories"]
-+    new_full_hash = generate_content_hash("\n\n".join(chunks))
-+    assert sorted(
-+        (memory["content"], memory["metadata"]["chunk_index"]) for memory in listed
-+    ) == [("changed tail", 2), ("middle", 1), ("target original", 0)]
-+    assert {memory["metadata"]["original_hash"] for memory in listed} == {new_full_hash}
-+    assert test_app.get(f"/api/memories/{old_tail_hash}").status_code == 404
-+    # Only chunk 0 carries the list: a later chunk that copied it would send its own
-+    # edit after the whole family (#2143).
-+    for memory in listed:
-+        if memory["metadata"]["chunk_index"] == 0:
-+            assert memory["metadata"]["split_chunk_hashes"]
-+        else:
-+            assert not memory["metadata"].get("split_chunk_hashes")
-+
-+@pytest.mark.integration
-+def test_the_original_row_stops_owning_the_list_when_it_moves_back(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """A reused owner that becomes a later chunk must lose the list (#2143).
-+
-+    update_memory_metadata() merges, so leaving the key out would keep the old one
-+    and that row would still look like the owner to the next edit.
-+    """
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+
-+    target = test_app.post("/api/memories", json={"content": "target original"})
-+    target_hash = target.json()["content_hash"]
-+    monkeypatch.delattr(MetadataMixin, "update_memory_versioned")
-+    monkeypatch.setattr(
-+        type(initialized_storage), "max_content_length", property(lambda _self: 10)
-+    )
-+
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: ["target original", "middle", "tail"],
-+    )
-+    first = test_app.put(
-+        f"/api/memories/{target_hash}",
-+        json={"content": "target original\nmiddle\ntail"},
-+    )
-+    assert first.status_code == 200, first.text
-+
-+    owner = test_app.get(f"/api/memories/{target_hash}").json()
-+    assert owner["metadata"]["split_chunk_hashes"]
-+
-+    # Same memory, now starting from the middle: the original row moves to index 1.
-+    monkeypatch.setattr(
-+        "mcp_memory_service.web.api.memories.split_content",
-+        lambda *_args, **_kwargs: ["middle", "target original", "tail"],
-+    )
-+    second = test_app.put(
-+        f"/api/memories/{target_hash}",
-+        json={"content": "middle\ntarget original\ntail"},
-+    )
-+    assert second.status_code == 200, second.text
-+
-+    moved = test_app.get(f"/api/memories/{target_hash}").json()
-+    assert moved["metadata"]["chunk_index"] == 1
-+    assert not moved["metadata"].get("split_chunk_hashes")
-+
-+
-+@pytest.mark.integration
-+def test_a_chunk_edited_on_its_own_survives_a_later_edit_of_the_owner(
-+    test_app, initialized_storage, monkeypatch
-+):
-+    """Membership in the old list is not enough: the marker has to match too (#2143)."""
-+    from mcp_memory_service.storage.mixins.metadata import MetadataMixin
-+    from mcp_memory_service.utils.hashing import generate_content_hash
-+
-+    target = test_app.post("/api/memories", json={"content": "alpha original"})
-+    a_hash = target.json()["content_hash"]
-+    monkeypatch.delattr(MetadataM
+     @pytest.mark.asyncio
+     async def test_get_raw_embedding_missing_content(self):
 ```
 
 ---
 
-### Incident Patch 2: `a1491d50` (2026-11-30)
-**Commit Message**: feat(search): optional graph expansion in memory_search (#2164)
+### Incident Patch 2: `cb97dd38` (2026-12-01)
+**Commit Message**: fix(storage): keep superseded and deleted memories out of Milvus conflicts (#2169)
 
-* feat(search): optional graph expansion in memory_search (#2162)
+sqlite-vec drops superseded and soft-deleted rows in SQL: conflict
+detection compares a new memory only with current rows, and
+get_conflicts lists a pair only when both sides are current. Milvus did
+neither. A new memory conflicted with an already replaced version, and a
+pair stayed listed after one side was superseded. Resolving such a pair
+rewrote the old version's superseded_by and broke its version chain.
 
-memory_search returned the matching memories and nothing about what they
-are connected to. Getting the neighbours took one memory_graph call per
-hit, and "connected" returns hashes without the relationship.
+- _detect_conflicts reads the metadata of each hit and skips superseded
+  or soft-deleted ones (_hit_is_live, the rule _is_recallable_memory
+  applies). Both markers sit in the serialized metadata column, which
+  the ANN filter cannot read, so the search window grows until five live
+  candidates are found, the result set is exhausted, a hit falls below
+  the similarity threshold, or the Milvus query cap is reached, as
+  _search_live_hits does for recall.
+- get_conflicts skips a pair when either side is superseded or
+  soft-deleted.
 
-expand_hops (0 by default, 1 or 2) adds a Related block to each hit:
-relationship type, direction, hop distance and a short excerpt, at most
-five per hit, typed edges before generic "related" ones, then the
-stronger edge first.
+resolve_conflict is unchanged: sqlite-vec's also rewrites superseded_by
+and is safe because its get_conflicts filters stale pairs first.
+Clearing conflict:unresolv
 
-Expansion is the one stage that returns memories the search did not
-select, so every neighbour is checked against what the search itself was
-allowed to return: store, agent filter, supersession, as_of, and no
-memory still waiting for its embedding. The walk
-goes hop by hop and continues only from neighbours that passed, so
-nothing is reached through a memory the caller may not see.
-
-GraphStorage.get_incident_edges is new: find_connected has no edge type
-and get_subgraph dedupes by pair and swallows SQL errors. Milvus and
-Cloudflare return an error rather than an empty list.
-
-* fix(search): review findings on graph expansion
-
-**File**: `changelog.d/2162.added.md` (added, +9/-0)
+**File**: `changelog.d/2169.fixed.md` (added, +8/-0)
 ```diff
-@@ -0,0 +1,9 @@
-+- **`memory_search` can return typed graph neighbours with each result (#2162).**
-+  The new optional `expand_hops` (0 by default, 1 or 2) adds a `Related` block to every
-+  hit: relationship type, direction, hop distance and a short excerpt. At most five per
-+  hit, typed edges before generic `related` ones, then the stronger edge first. Until now
-+  that took one `memory_graph` `connected` call per hit, and `connected` returns hashes
-+  without the relationship. Neighbours obey the same `store`, `agent_id`,
-+  `include_superseded` and `as_of` rules as the search, and the walk never continues
-+  through a memory the caller may not see. Works on the SQLite graph (`sqlite_vec`,
-+  `hybrid`); Milvus and Cloudflare return an error instead of an empty list.
+@@ -0,0 +1,8 @@
++- **On Milvus, superseded and soft-deleted memories still took part in conflicts (#2169, part 1).**
++  A new memory was flagged as conflicting with an old version that had already been
++  replaced, and a pair stayed in `get_conflicts` after one side was superseded by a
++  versioned update, `mark_superseded_batch` or a resolve. Resolving such a pair rewrote the
++  old version's `superseded_by` and broke its version chain. Conflict detection now compares
++  a new memory only with current memories, widening the search when replaced rows crowd the
++  nearest five, and `get_conflicts` lists a pair only when both sides are current, as on
++  sqlite-vec. Clearing `conflict:unresolved` tags left on the other side is part 2.
 ```
 
-**File**: `src/mcp_memory_service/server/handlers/memory.py` (modified, +15/-2)
+**File**: `src/mcp_memory_service/storage/milvus.py` (modified, +57/-13)
 ```diff
-@@ -40,6 +40,7 @@
- 
- # Import response limiter for truncation support
- from ..utils.response_limiter import format_truncated_response, truncate_memories
-+from .search_expand import attach_related, format_related
- 
- logger = logging.getLogger(__name__)
- 
-@@ -1308,6 +1309,7 @@ async def _search_tag_fallback(
-     "limit",
-     "max_response_chars",
-     "include_beliefs",
-+    "expand_hops",
- })
- 
- 
-@@ -1638,7 +1640,7 @@ def _format_search_memory(memory: dict, index: int, fallback_used: bool) -> str:
-         f"   Hash: {content_hash}\n"
-         f"   Created: {created_at}{tags_display}{match_info}\n"
-         f"{status_info}".rstrip("\n")
--    )
-+    ) + format_related(memory)
- 
- 
- async def _format_truncated_memory_search(
-@@ -1650,7 +1652,9 @@ async def _format_truncated_memory_search(
- 
-     memory_dicts = [
-         {
--            "content": memory.get("content", ""),
-+            # Neighbours from expand_hops ride in the content so the limiter
-+            # counts them and drops them with their memory (#2162).
-+            "content": memory.get("content", "") + format_related(memory),
-             "content_hash": memory.get("content_hash", ""),
-             "created_at": memory.get("created_at_iso")
-             or str(memory.get("created_at", "")),
-@@ -1818,6 +1822,15 @@ async def _finish_memory_search(
-     if summary_response is not None:
-         return [summary_response]
- 
-+    # Graph expansion (#2162): opt-in, after every narrowing stage and only
-+    # when raw results are returned. A summary replaces the memories, so it
-+    # has nothing to hang neighbours on.
-+    related_error = await attach_related(
-+        storage, arguments, memories, may_truncate=max_response_chars > 0
-+    )
-+    if related_error:
-+        return [types.TextContent(type="text", text=related_error)]
-+
-     if max_response_chars > 0 and memories:
-         return [await _format_truncated_memory_search(
-             arguments, storage, memories, total, result, fallback_used,
-```
-
-**File**: `src/mcp_memory_service/server/handlers/search_expand.py` (added, +250/-0)
-```diff
-@@ -0,0 +1,250 @@
-+"""Graph expansion for memory_search: typed neighbours with each hit (#2162).
-+
-+Every other stage of memory_search narrows what retrieval selected. This one
-+adds memories the search did not select, so a neighbour is shown only if the
-+search itself would have been allowed to return it: same store, same agent
-+filter, same supersession and as_of rules, and no memory that is still waiting
-+for its embedding. The walk goes hop by hop and
-+continues only from neighbours that passed, so nothing is reached through a
-+memory the caller may not see.
-+"""
-+
-+from dataclasses import dataclass, field
-+from typing import TYPE_CHECKING, Any, Dict, Iterator, List, Optional, Tuple
-+
-+from ...models.ontology import is_symmetric_relationship
-+from ...utils.agent_context import get_current_agent_read_filter
-+from ...utils.time_parser import parse_as_of
-+
-+if TYPE_CHECKING:
-+    from ...models.memory import Memory
-+    from ...storage.base import MemoryStorage
-+
-+MAX_RELATED_PER_HIT = 5
-+# ponytail: fixed cap on neighbours looked up per hit, so a hub whose edges are
-+# mostly filtered out cannot turn one search into thousands of lookups. Make it
-+# a parameter if a real graph needs more.
-+MAX_CANDIDATES_PER_HIT = 50
-+EXCERPT_CHARS = 160
-+
-+# shares_entity is auto-linked for every pair of memories mentioning the same
-+# entity and would drown the typed edges. (has_entity is never returned: its
-+# target is an entity name, not a memory.)
-+_SKIPPED_RELATIONSHIPS = ("shares_entity",)
-+
-+
-+@dataclass
-+class _Scope:
-+    """What the calling search was allowed to see."""
-+
-+    storage: "MemoryStorage"
-+    graph: Any
-+    store: Optional[str]
-+    agent_id: Optional[str]
-+    as_of: Optional[float]
-+    include_superseded: bool
-+    cache: Dict[str, Optional[dict]] = field(default_factory=dict)
-+
-+
-+def parse_expand_hops(arguments: dict) -> int:
-+    value = arguments.get("expand_hops", 0)
-+    if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 2:
-+        raise ValueError("expand_hops must be 0, 1 or 2")
-+    return value
-+
-+
-+async def _build_scope(
-+    storage: "MemoryStorage", arguments: dict
-+) -> Tuple[Optional[_Scope], Optional[str]]:
-+    from .graph import get_graph_storage  # inline import
-+
-+    graph = await get_graph_storage()
-+    if graph is None or not hasattr(graph, "get_incident_edges"):
-+        return None, (
-+            "Error: expand_hops is not available on this storage backend "
-+            "(it needs the SQLite graph: sqlite_vec or hybrid)."
-+        )
-+    # Same resolution as the search itself: no store means "default". Every
-+    # backend confines get_by_hash to the store (#2120), so a neighbour from
-+    # another store comes back missing.
-+    store = arguments.get("store", "default")
-+    if store == "all":
-+        store = None
-+    as_of = arguments.get("as_of")
-+    return _Scope(
-+        storage=storage,
-+        graph=graph,
-+        store=store,
-+        agent_id=arguments.get("agent_id") or get_current_agent_read_filter(),
-+        as_of=parse_as_of(as_of) if as_of is not None else None,
-+        include_superseded=bool(arguments.get("include_superseded", False)),
-+    ), None
-+
-+
-+def _agent_may_read(agent_id: Optional[str], memory: "Memory") -> bool:
-+    if agent_id is None:
-+        return True
-+    return memory.agent_id == agent_id or f"agent:{agent_id}" in (memory.tags or [])
-+
-+
-+async def _is_superseded(scope: _Scope, content_hash: str) -> bool:
-+    """Superseded at the moment the search looks at (now, or as_of)."""
-+    mapping = await scope.storage._get_supersession_map([content_hash], store=scope.store)
-+    superseded_by, superseded_at = mapping.get(content_hash, (None, None))
-+    if not superseded_by:
-+        return False
-+    return scope.as_of is None or superseded_at is None or superseded_at <= scope.as_of
-+
-+
-+async def _load_visible(scope: _Scope, content_hash: str) -> Optional[dict]:
-+    memory = await scope.storage.get_by_hash(content_hash, store=scope.store)
-+    if memory is None or not _agent_may_read(scope.agent_id, memory):
-+        return None
-+    created_at = memory.created_at
-+    if scope.as_of is not None and created_at is not None and created_at > scope.as_of:
-+        return None
-+    superseded = await _is_superseded(scope, content_hash)
-+    if superseded and not scope.include_superseded:
-+        return None
-+    return {"content": memory.content, "superseded": superseded}
-+
-+
-+async def _visible(scope: _Scope, content_hash: str) -> Optional[dict]:
-+    """The neighbour as the search could have returned it, or None."""
-+    if content_hash not in scope.cache:
-+        scope.cache[content_hash] = await _load_visible(scope, content_hash)
-+    return scope.cache[content_hash]
-+
-+
-+def _candidates(
-+    edges: List[dict], frontier: set, seen: set
-+) -> Iterator[Tuple[str, str, str, str]]:
-+    """(via, neighbour, relationship, direction) for each unseen far end.
-+
-+    Typed edges (fixes, causes, contradic
-```
-
-**File**: `src/mcp_memory_service/storage/graph.py` (modified, +73/-0)
-```diff
-@@ -492,6 +492,79 @@ async def find_connected(
-             logger.error(f"Failed to find connected memories: {_sanitize_log_value(e)}")
-             return []
- 
-+    async def get_incident_edges(
-+        self,
-+        memory_hashes: List[str],
-+        as_of: Optional[float] = None,
-+        exclude_types: Tuple[str, ...] = (),
-+    ) -> List[Dict[str, Any]]:
-+        """Memory-to-memory edges touching any of the given memories, with their type.
-+
-+        find_connected returns hashes and distances only; a caller that has to
-+        say how two memories are related needs the edge itself (#2162).
-+        ``has_entity`` rows are left out, their target is an entity name and
-+        not a memory. ``as_of`` follows find_connected: an edge that carries
-+        valid_from/valid_until in its metadata counts only when valid then.
-+        ``exclude_types`` drops further relationship types in SQL, so a hub's
-+        auto-linked edges are never fetched.
-+
-+        An edge with an endpoint still waiting for its embedding is left out,
-+        the rule every search surface applies to embedding_pending rows. The
-+        memories table is in the same file (see _store_predicate).
-+
-+        Unlike the traversal methods this lets sqlite3.Error propagate. An
-+        empty list would read as "no relationships".
-+        """
-+        hashes = list(dict.fromkeys(memory_hashes))
-+        excluded = ["has_entity", *exclude_types]
-+        excluded_marks = ",".join("?" * len(excluded))
-+        edges: Dict[Tuple[str, str, str], Dict[str, Any]] = {}
-+        conn = await self._get_connection()
-+        # 400 per batch: each hash is bound twice, SQLite allows 999 parameters.
-+        for start in range(0, len(hashes), 400):
-+            batch = hashes[start:start + 400]
-+            # Safety: the IN lists are "?" repeated, never caller text.
-+            placeholders = ",".join("?" * len(batch))
-+            cursor = conn.cursor()
-+            try:
-+                cursor.execute(
-+                    "SELECT source_hash, target_hash, relationship_type, similarity, metadata "
-+                    "FROM memory_graph "
-+                    f"WHERE (source_hash IN ({placeholders}) OR target_hash IN ({placeholders})) "
-+                    f"AND COALESCE(relationship_type, 'related') NOT IN ({excluded_marks}) "
-+                    "AND NOT EXISTS (SELECT 1 FROM memories p "
-+                    "WHERE p.content_hash IN (memory_graph.source_hash, memory_graph.target_hash) "
-+                    "AND p.embedding_pending = 1 AND p.deleted_at IS NULL)",
-+                    batch + batch + excluded,
-+                )
-+                rows = cursor.fetchall()
-+            finally:
-+                cursor.close()
-+            for row in rows:
-+                edge = self._incident_edge(row, as_of)
-+                if edge:
-+                    edges[(edge["source"], edge["target"], edge["relationship_type"])] = edge
-+        return list(edges.values())
+@@ -1192,6 +1192,23 @@ def _combine_filter(*parts: Optional[str]) -> str:
+     # Conflict = cosine similarity > 0.95 AND Levenshtein divergence > 0.20
+     _CONFLICT_SIMILARITY_THRESHOLD = 0.95
+     _CONFLICT_DIVERGENCE_THRESHOLD = 0.20
++    # Live nearest neighbours compared per new memory, as sqlite_vec's LIMIT 5.
++    _CONFLICT_CANDIDATES = 5
 +
 +    @staticmethod
-+    def _incident_edge(row: sqlite3.Row, as_of: Optional[float]) -> Optional[Dict[str, Any]]:
-+        if as_of is not None:
-+            try:
-+                meta = json.loads(row["metadata"]) if row["metadata"] else {}
-+            except (json.JSONDecodeError, TypeError):
-+                meta = {}
-+            valid_from, valid_until = meta.get("valid_from"), meta.get("valid_until")
-+            if (valid_from is not None and valid_from > as_of) or (
-+                valid_until is not None and valid_until < as_of
-+            ):
-+                return None
-+        return {
-+            "source": row["source_hash"],
-+            "target": row["target_hash"],
-+            "relationship_type": row["relationship_type"] or "related",
-+            "similarity": row["similarity"],
-+        }
++    def _hit_is_live(hit: Dict[str, Any]) -> bool:
++        """Whether a search hit is neither superseded nor soft-deleted.
 +
-     async def get_temporal_edges(
-         self,
-         memory_hash: str,
++        Same rule as ``_is_recallable_memory``, read from the hit's serialized
++        metadata, which the ANN filter cannot reach (#2169).
++        """
++        entity = hit.get("entity") or {}
++        raw = entity.get("metadata", "")
++        metadata = raw if isinstance(raw, dict) else _safe_json_loads(raw, "milvus_conflict_hit")
++        return (
++            metadata.get("superseded_by") in (None, "")
++            and metadata.get("deleted_at") is None
++        )
+ 
+     # Cached graph storage instance for conflict operations. Avoids creating
+     # a new MilvusClient + gRPC connection on every store() call.
+@@ -1263,7 +1280,13 @@ async def _detect_conflicts(
+         if not self._ensure_initialized():
+             return []
+ 
+-        # Find top-5 nearest memories (excluding self), confined to the store.
++        # Find the top-5 live nearest memories (excluding self), confined to the
++        # store. sqlite_vec drops superseded and deleted rows in SQL before its
++        # LIMIT 5. Here both markers live in the serialized metadata column,
++        # which the ANN filter cannot read, so stale hits are dropped after the
++        # search and the window grows until five live candidates are found, as
++        # _search_live_hits does for recall (#2169). Hits come back most similar
++        # first, so once one falls below the threshold no later one can pass.
+         try:
+             refused, confine = self._store_scope(store)
+             if refused:
+@@ -1274,25 +1297,40 @@ async def _detect_conflicts(
+             store_clause = self._store_filter(confine)
+             if store_clause is not None:
+                 filters.append(store_clause)
+-            results = await self._call_client(
+-                "search",
+-                collection_name=self.collection_name,
+-                data=[embedding],
+-                anns_field="vector",
+-                filter=" and ".join(filters),
+-                limit=5,
+-                output_fields=["id", "content"],
+-                search_params={"metric_type": "COSINE"},
+-            )
++            filter_expr = " and ".join(filters)
++
++            wanted = self._CONFLICT_CANDIDATES
++            fetch_n = wanted
++            live_hits: List[Dict[str, Any]] = []
++            while True:
++                results = await self._call_client(
++                    "search",
++                    collection_name=self.collection_name,
++                    data=[embedding],
++                    anns_field="vector",
++                    filter=filter_expr,
++                    limit=fetch_n,
++                    output_fields=["id", "content", "metadata"],
++                    search_params={"metric_type": "COSINE"},
++                )
++                hits = results[0] if results else []
++                live_hits = [hit for hit in hits if self._hit_is_live(hit)]
++                if len(live_hits) >= wanted or len(hits) < fetch_n:
++                    break
++                if float(hits[-1].get("distance", 0.0)) < self._CONFLICT_SIMILARITY_THRESHOLD:
++                    break
++                if fetch_n >= _MILVUS_MAX_LIMIT:
++                    break
++                fetch_n = min(fetch_n * 2, _MILVUS_MAX_LIMIT)
+         except Exception as exc:  # noqa: BLE001
+             logger.warning("Conflict detection search failed: %s", _sanitize_log_value(exc))
+             return []
+ 
+-        if not results or not results[0]:
++        if not live_hits:
+             return []
+ 
+         conflicts = []
+-        for hit in results[0]:
++        for hit in live_hits[:wanted]:
+             # Milvus COSINE metric returns similarity directly as distance
+             similarity = float(hit.get("distance", 0.0))
+             if similarity < self._CONFLICT_SIMILARITY_THRESHOLD:
+@@ -1502,6 +1540,12 @@ async def get_conflicts(self) -> List[Dict[str, Any]]:
+             mem_b = mem_map.get(tgt)
+             if not mem_a or not mem_b:
+                 continue
++            # A superseded or soft-deleted side is no longer a current fact, as
++            # sqlite_vec's query requires of both sides. Listing the pair would
++            # invite a resolve that rewrites the loser's superseded_by and so
++            # breaks its version chain (#2169).
++            if not (self._is_recallable_memory(mem_a) and self._is_recallable_memory(mem_b)):
++                continue
+             if (
+                 "conflict:unresolved" not in mem_a.tags
+                 and "conflict:unresolved" not in mem_b.
 ```
 
-**File**: `src/mcp_memory_service/tools/registry.py` (modified, +7/-0)
+**File**: `tests/storage/test_milvus_conflict_superseded.py` (added, +169/-0)
 ```diff
-@@ -364,6 +364,13 @@ class ToolDef:
-                     "type": "string",
-                     "description": "Filter by linked entity name. Returns only memories linked to this entity via entity extraction. Requires a populated entity graph: run memory_quality {\"action\": \"maintain\", \"dry_run\": false} first (the dry_run default of true stores nothing). Unavailable on the Cloudflare backend.",
-                 },
-+                "expand_hops": {
-+                    "type": "integer",
-+                    "default": 0,
-+                    "minimum": 0,
-+                    "maximum": 2,
-+                    "description": "Return typed graph neighbours with each result (0 = off, 1 or 2 hops). Each neighbour carries the relationship type, its direction, the hop distance and a short excerpt; at most 5 per result, typed edges before generic 'related' ones, then the stronger edge first. Neighbours obey the same store, agent_id, include_superseded and as_of rules as the search. Auto-linked shares_entity edges are not followed. Ignored when a summary is returned. Needs the SQLite graph (sqlite_vec or hybrid).",
-+                },
-                 "fallback": {
-                     "type": "boolean",
-                     "default": False,
-```
-
-**File**: `tests/test_search_graph_expansion.py` (added, +305/-0)
-```diff
-@@ -0,0 +1,305 @@
-+"""memory_search expand_hops: typed graph neighbours returned with each hit (#2162).
+@@ -0,0 +1,169 @@
++"""Superseded and soft-deleted memories stay out of Milvus conflicts (#2169, part 1).
 +
-+Expansion is the one stage of memory_search that returns memories the search
-+did not select, so every test below that hides something asserts on the whole
-+response text: a hidden neighbour must not appear as a hash, an excerpt or an
-+edge.
++sqlite_vec filters both markers in SQL: ``_detect_conflicts`` only compares a new
++memory with current rows, and ``get_conflicts`` only lists pairs whose two sides
++are current. Milvus did neither, so a new memory conflicted with an old version,
++and a pair stayed listed after one side was replaced. Resolving such a pair
++rewrites the loser's ``superseded_by`` and breaks its version chain.
++
++Runs against a real Milvus Lite file. Only the embedding is stubbed: texts that
++share a ``topic|`` prefix get near-identical vectors (cosine > 0.95), and the
++texts listed in ``_FIXED`` get an exact vector, so the ANN order is known.
++Semantic dedup is off, as its 0.85 threshold would otherwise reject the later
++memories before conflict detection runs.
++
++Run: pytest tests/storage/test_milvus_conflict_superseded.py -v
 +"""
-+import os
++
++import hashlib
 +import time
-+from datetime import datetime, timedelta, timezone
-+from unittest.mock import AsyncMock, MagicMock, patch
++import uuid
 +
++import numpy as np
 +import pytest
++import pytest_asyncio
 +
-+os.environ.setdefault("MCP_MEMORY_STORAGE_BACKEND", "sqlite_vec")
++pymilvus = pytest.importorskip("pymilvus")
++milvus_lite = pytest.importorskip("milvus_lite")
 +
-+from mcp_memory_service.models.memory import Memory
-+from mcp_memory_service.server.handlers.memory import handle_memory_search
-+from mcp_memory_service.storage.graph import GraphStorage
-+from mcp_memory_service.storage.sqlite_vec import SqliteVecMemoryStorage
++from mcp_memory_service.models.memory import Memory  # noqa: E402
++from mcp_memory_service.storage.milvus import MilvusMemoryStorage  # noqa: E402
++from mcp_memory_service.utils.hashing import generate_content_hash  # noqa: E402
 +
-+GRAPH_PATCH = "mcp_memory_service.server.handlers.graph.get_graph_storage"
-+
-+
-+@pytest.fixture
-+async def env(tmp_path):
-+    db_path = str(tmp_path / "expand.db")
-+    storage = SqliteVecMemoryStorage(db_path)
-+    await storage.initialize()
-+    graph = GraphStorage(db_path)
-+    server = MagicMock()
-+    server._ensure_storage_initialized = AsyncMock(return_value=storage)
-+    with patch(GRAPH_PATCH, AsyncMock(return_value=graph)):
-+        yield storage, graph, server
-+    await graph.close()
-+    await storage.close()
++_DIM = 16
 +
 +
-+async def _put(storage, content_hash, content, tags=(), store="default"):
-+    memory = Memory(content=content, content_hash=content_hash, tags=list(tags))
-+    ok, message = await storage.store(memory, skip_semantic_dedup=True, store=store)
-+    assert ok, message
-+    return content_hash
++def _seed(text: str) -> int:
++    return int(hashlib.md5(text.encode()).hexdigest()[:8], 16)
 +
 +
-+async def _link(graph, source, target, rel="related", similarity=0.8, metadata=None):
-+    assert await graph.store_association(
-+        source, target, similarity, ["test"], metadata=metadata, relationship_type=rel
++# Crowding case: five old versions sit exactly on the probe, the one live
++# memory slightly off it (cosine ~0.99), so a fixed top-5 sees only old rows.
++_BASE = np.random.default_rng(7).random(_DIM)
++_NEAR = _BASE + np.random.default_rng(8).random(_DIM) * 0.05
++_OLD = [f"crowd|Old note {i}: the gateway timeout was set to {10 + i} seconds" for i in range(5)]
++_LIVE = "crowd|Deploys go through ArgoCD with automatic sync turned on"
++_PROBE = "crowd|Releases are pushed by hand with a weekly change window"
++_FIXED = {**{text: _BASE for text in _OLD}, _PROBE: _BASE, _LIVE: _NEAR}
++
++
++class _TopicEncoder:
++    """``_FIXED`` texts get their vector; otherwise same ``topic|`` -> 1% noise."""
++
++    def encode(self, texts, convert_to_numpy=True, **kwargs):
++        out = []
++        for text in texts:
++            if text in _FIXED:
++                out.append(np.asarray(_FIXED[text], dtype=np.float32))
++                continue
++            topic = text.split("|", 1)[0]
++            base = np.random.default_rng(_seed(topic)).random(_DIM)
++            noise = np.random.default_rng(_seed(text)).random(_DIM) * 0.01
++            out.append((base + noise).astype(np.float32))
++        return np.array(out)
++
++
++@pytest.fixture(scope="module")
++def milvus_db_path(tmp_path_factory):
++    return tmp_path_factory.mktemp("milvus_conflict_superseded") / "milvus.db"
++
++
++@pytest_asyncio.fixture
++async def storage(milvus_db_path, monkeypatch):
++    async def _stub_init_embedding(self):
++        self.embedding_model = _TopicEncoder()
++        self.embedding_dimension = _DIM
++
++    monkeypatch.setattr(
++        MilvusMemoryStorage, "_initialize_embedding_model", _stub_init_embedding
 +    )
++    instance = MilvusMemoryStorage(
++        uri=str(milvus_db_path),
++        collection_name=f"mcp_conflict_sup_{uuid.uuid4().hex[:12]}",
++        embedding_model="stub",
++    )
++    await instance.initialize()
++    instance.semantic_dedup_enabled = False
++    try:
++        yield instance
++    finally:
++        await instance.close()
 +
 +
-+async def _search(server, **arguments):
-+    result = await handle_memory_search(server, arguments)
-+    return result[0].text
++async def _store(storage, content: str):
++    content_hash = generate_content_hash(content)
++    ok, msg = await storage.store(
++        Memory(content=content, content_hash=content_hash, tags=["t"], memory_type="note")
++    )
++    assert ok, msg
++    return content_hash, msg
 +
 +
-+@pytest.mark.asyncio
-+async def test_neighbour_is_returned_with_type_and_direction(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_fix", "raise the busy timeout to fifteen seconds")
-+    await _put(storage, "hash_bug", "database is locked under concurrent writes")
-+    await _link(graph, "hash_fix", "hash_bug", rel="fixes")
-+
-+    from_fix = await _search(server, content_hash="hash_fix", expand_hops=1)
-+    assert "Related (1):" in from_fix
-+    assert "fixes (outgoing) hash_bug" in from_fix
-+    assert "database is locked under concurrent writes" in from_fix
-+
-+    from_bug = await _search(server, content_hash="hash_bug", expand_hops=1)
-+    assert "fixes (incoming) hash_fix" in from_bug
-+
-+
-+@pytest.mark.asyncio
-+async def test_second_hop_needs_expand_hops_two(env):
-+    storage, graph, server = env
-+    for name in ("a", "b", "c"):
-+        await _put(storage, f"hash_{name}", f"memory {name} body")
-+    await _link(graph, "hash_a", "hash_b", rel="causes")
-+    await _link(graph, "hash_b", "hash_c", rel="causes")
-+
-+    one = await _search(server, content_hash="hash_a", expand_hops=1)
-+    assert "hash_b" in one and "hash_c" not in one
-+
-+    two = await _search(server, content_hash="hash_a", expand_hops=2)
-+    assert "causes (outgoing) hash_c, hop 2 via hash_b" in two
++async def _pairs(storage):
++    return {frozenset((c["hash_a"], c["hash_b"])) for c in await storage.get_conflicts()}
 +
 +
 +@pytest.mark.asyncio
-+async def test_without_expand_hops_the_response_is_unchanged(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_a", "alpha body")
-+    await _put(storage, "hash_b", "beta body")
-+    await _link(graph, "hash_a", "hash_b")
++async def test_versioned_update_drops_the_old_version_from_conflicts(storage):
++    a, _ = await _store(storage, "svc|The auth service is written in Go and deployed with Helm")
++    c, _ = await _store(storage, "svc|Authentication is a Java Spring app shipped through Jenkins")
++    assert await _pairs(storage) == {frozenset((a, c))}
 +
-+    plain = await _search(server, content_hash="hash_a")
-+    assert await _search(server, content_hash="hash_a", expand_hops=0) == plain
-+    assert "Related" not in plain and "hash_b" not in plain
++    ok, msg, a2 = await storage.update_memory_versioned(
++        a, "svc|The auth service was rewritten in Rust last quarter, Helm deploy"
++    )
++    assert ok, msg
 +
-+
-+@pytest.mark.asyncio
-+async def test_neighbour_in_another_store_is_invisible_and_not_walked_through(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_a", "alpha body")
-+    await _put(storage, "hash_foreign", "foreign secret body", store="docs")
-+    await _put(storage, "hash_beyond", "beyond the foreign one")
-+    await _link(graph, "hash_a", "hash_foreign", rel="causes")
-+    await _link(graph, "hash_foreign", "hash_beyond", rel="causes")
-+
-+    scoped = await _search(server, content_hash="hash_a", expand_hops=2)
-+    assert "hash_foreign" not in scoped and "foreign secret" not in scoped
-+    # Reachable only through the foreign memory, so it must not be linked either.
-+    assert "hash_beyond" not in scoped
-+    assert "Related" not in scoped
-+
-+    everywhere = await _search(server, content_hash="hash_a", expand_hops=2, store="all")
-+    assert "hash_foreign" in everywhere and "hash_beyond" in everywhere
++    pairs = await _pairs(storage)
++    assert all(a not in pair for pair in pairs)
++    assert frozenset((a2, c)) in pairs
 +
 +
 +@pytest.mark.asyncio
-+async def test_agent_filter_applies_to_neighbours(env):
-+    storage, graph, server = env
-+    await _put(storage, "hash_hit", "quokkaword in the hit", tags=["agent:alice"])
-+    await _put(storage, "hash_min
++async def test_mark_superseded_batch_drops_the_pair(storage):
++    x, _ = await _store(storage, "q|Queue backend is RabbitMQ with three mirrored nodes")
++    y, _ = await _store(storage, "q|Messaging runs on Kafka with a six broker cluster")
++    w, _ = await _store(storage, "other|An unrelated note about the lunch menu")
++    assert await _pairs(storage) == {frozenset((x, y))}
++
++    assert aw
+```
+
+---
+
+### Incident Patch 3: `10c70444` (2026-12-01)
+**Commit Message**: fix(dashboard): keep loading spinners centered while they spin (#2173)
+
+The dashboard stylesheet defined @keyframes spin twice. The later
+definition, which centers the search filter button's spinner, replaced
+the rotation-only animation, so every other ring drifted up-left and
+snapped back. The filter ring now uses spin-centered.
+
+Fixes #2167
+
+Co-authored-by: Cursor Agent <[REDACTED_EMAIL]>
+Co-authored-by: BowenX <[REDACTED_EMAIL]>
+
+**File**: `changelog.d/2167.fixed.md` (added, +7/-0)
+```diff
+@@ -0,0 +1,7 @@
++- **Dashboard loading rings slid off center while they spun (#2167).**
++  `style.css` defined `@keyframes spin` twice. The later block, which keeps the
++  search filter button's absolutely positioned ring centered with
++  `translate(-50%, -50%) rotate(360deg)`, replaced the rotation-only animation.
++  Every other spinner interpolated that translation, drifted up-left by half its
++  own size, and snapped back at the next cycle. The filter ring now uses
++  `spin-centered`; `spin` only rotates. Reported by andrunio.
+```
+
+**File**: `src/mcp_memory_service/web/static/style.css` (modified, +4/-2)
+```diff
+@@ -2513,10 +2513,12 @@ body.dark-mode .form-group label {
+     border: 2px solid currentColor;
+     border-radius: 50%;
+     border-top-color: transparent;
+-    animation: spin 1s linear infinite;
++    animation: spin-centered 1s linear infinite;
+ }
+ 
+-@keyframes spin {
++/* Not named `spin`. A second `@keyframes spin` used to override the
++   rotation-only animation and slide every other spinner off center (#2167). */
++@keyframes spin-centered {
+     to {
+         transform: translate(-50%, -50%) rotate(360deg);
+     }
+```
+
+**File**: `tests/web/test_dashboard_spinner_spin.py` (added, +115/-0)
+```diff
+@@ -0,0 +1,115 @@
++"""Ordinary spinners rotate in place; the search button keeps its own animation.
++
++``style.css`` used to define ``@keyframes spin`` twice. The later block is the
++one the search filter button needs, ``translate(-50%, -50%) rotate(...)``, and
++it replaced the rotation-only animation. Every other spinner then drifted
++up-left by half its size and snapped back (#2167).
++"""
++
++import re
++from pathlib import Path
++
++CSS = re.sub(
++    r"/\*.*?\*/",
++    "",
++    (
++        Path(__file__).parents[2]
++        / "src"
++        / "mcp_memory_service"
++        / "web"
++        / "static"
++        / "style.css"
++    ).read_text(encoding="utf-8"),
++    flags=re.DOTALL,
++)
++
++ORDINARY_SPINNERS = (".loading-spinner", ".action-spinner", ".restart-spinner")
++FILTER_SPINNER = ".filter-actions .btn.loading::after"
++CENTERED_NAME = "spin-centered"
++
++
++def _brace_body(text, open_index):
++    """Return the text inside the brace that starts at ``open_index``."""
++    depth = 0
++    for index in range(open_index, len(text)):
++        char = text[index]
++        if char == "{":
++            depth += 1
++        elif char == "}":
++            depth -= 1
++            if depth == 0:
++                return text[open_index + 1 : index]
++    raise AssertionError("unbalanced braces")
++
++
++def _keyframes(name):
++    """Bodies of ``@keyframes <name>``, excluding names that only share a prefix."""
++    pattern = re.compile(r"@keyframes\s+" + re.escape(name) + r"\s*\{")
++    return [_brace_body(CSS, match.end() - 1) for match in pattern.finditer(CSS)]
++
++
++def _rule_bodies(selector):
++    """Bodies of rules whose selector is exactly ``selector`` on its own line."""
++    pattern = re.compile(
++        r"(?:^|\n)\s*" + re.escape(selector) + r"\s*\{",
++    )
++    return [_brace_body(CSS, match.end() - 1) for match in pattern.finditer(CSS)]
++
++
++def _animation_name(body):
++    """The name in an ``animation`` shorthand, ignoring timing tokens."""
++    match = re.search(r"(?<![\w-])animation:\s*([^;]+)", body)
++    if match is None:
++        return None
++    skip = {
++        "linear",
++        "ease",
++        "ease-in",
++        "ease-out",
++        "ease-in-out",
++        "infinite",
++        "forwards",
++        "backwards",
++        "both",
++        "none",
++        "normal",
++        "reverse",
++        "alternate",
++        "alternate-reverse",
++        "paused",
++        "running",
++    }
++    for token in match.group(1).split():
++        if token in skip or re.match(r"^[\d.]+m?s$", token):
++            continue
++        if token.startswith(("cubic-bezier", "steps")):
++            continue
++        return token
++    return None
++
++
++def test_spin_is_defined_once_and_only_rotates():
++    """The shared animation must not pick up the filter button's translation."""
++    blocks = _keyframes("spin")
++    assert len(blocks) == 1, f"expected one @keyframes spin, found {len(blocks)}"
++    body = blocks[0]
++    assert "rotate(" in body
++    assert "translate(" not in body, body
++
++
++def test_search_filter_spinner_has_its_own_centered_animation():
++    """The absolutely positioned filter ring keeps translate(-50%, -50%)."""
++    bodies = _rule_bodies(FILTER_SPINNER)
++    assert len(bodies) == 1
++    assert _animation_name(bodies[0]) == CENTERED_NAME, _animation_name(bodies[0])
++    blocks = _keyframes(CENTERED_NAME)
++    assert len(blocks) == 1, f"expected one @keyframes {CENTERED_NAME}"
++    assert "translate(-50%, -50%)" in blocks[0]
++    assert "rotate(360deg)" in blocks[0]
++
++
++def test_ordinary_spinners_keep_the_rotation_only_animation():
++    for selector in ORDINARY_SPINNERS:
++        bodies = [body for body in _rule_bodies(selector) if _animation_name(body)]
++        assert bodies, selector
++        assert [_animation_name(body) for body in bodies] == ["spin"]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2174** (2026-12-01): fix(storage): keep superseded and deleted memories out of Milvus conflicts (#2169) (@henry201605)
+- **PR #2173** (2026-12-01): fix(dashboard): keep loading spinners centered while they spin (@Bowen-Xue-ac2)
+- **PR #2170** (2026-12-01): fix(storage): keep Milvus conflict detection inside one store (#2168) (@henry201605)
 - **PR #2164** (2026-11-30): feat(search): optional graph expansion in memory_search (@doobidoo)
+- **PR #2161** (2026-12-01): fix(handlers): import debug and time_parser from the real utils package (#1998) (@tonydzi)
 - **PR #2160** (2026-11-30): feat(sync): configurable TLS verification for delta-sync peers (#2153) (@massimiliano1991)
-- **PR #2159** (2026-11-29): docs: install the SQLite embedding extra in the setup guide (@jepharaujo)
-- **PR #2156** (2026-11-29): fix(quality): don't score with a cross-encoder when there is no query (@marcoabreu)
-- **PR #2154** (2026-11-29): feat(ontology): add memory_ontology MCP tool, entity aliases, and inference fixes (@doobidoo)
-- **PR #2152** (2026-11-29): fix(hooks): keep one session summary per session and stop naming projects rust-project (@marcoabreu)
 
 ---
 
@@ -3727,30 +3565,31 @@ Cloudflare return an error rather than an empty list.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. storage): replace the previous edit's chunks on a second split edit
+## X. handlers): import debug and time_parser from the real utils package
 
 **RULE**:
-When implementing operations in `changelog.d/2143.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/2161.fixed.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in doobidoo/mcp-memory-service. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `16be4243`: storage): replace the previous edit's chunks on a second split edit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cdc150d8`: handlers): import debug and time_parser from the real utils package. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2143.fixed.md`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/2161.fixed.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-- **A second oversized edit no longer leaves the chunks of the first one in the store (#2143).**
-  On a backend without `update_memory_versioned`, an edit larger than `max_content_length`
-  goes through `_store_unversioned_split_replacement()`, which only ever deleted the row the
-  edit was addressed to. When that row came back as chunk 0, the other chunks of the previous
-  edit stayed live, under an `original_hash` naming text that no longer exists. A split edit
-  now marks the chunks it writes with the hash the memory keeps across edits and lists them on
-  its first chunk, so the next edit reuses the ones it still needs and deletes the rest after
-  writing its own. Rows written before this change carry no marker and are left alone: they
-  are only reachable through their salted hash and there is no safe way to tell them from a
-  chunk another memory shares.
+- **`debug_retrieve`, `exact_match_retrieve`, `get_raw_embedding` and `recall_memory` failed on every call with `ModuleNotFoundError` (#2161, closes #1998).**
+  `server/handlers/memory.py` imported `..utils.debug` and `..utils.time_parser`, which
+  resolve to `server/utils`, where neither module exists; they live in
+  `mcp_memory_service/utils`. The four imports now point there. The integration tests that
+  hid it are stricter: the two recall tests fail on `ModuleNotFoundError` instead of
+  skipping, and the `get_raw_embedding` test checks the success message and the dimension
+  instead of the word "embedding", which every error text also contains.
+  With the import fixed, `get_raw_embedding` and `check_embedding_model` then failed on the
+  hash-embedding fallback (`'list' object has no attribute 'tolist'`), and would have
+  embedded a bare string character by character; both now encode a one-item list and
+  accept a list or an array back.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -3760,4 +3599,4 @@ Subsystems managing Python data structures, boundary deserialization, API parsin
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `16be4243` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cdc150d8` are properly handled with clean fallback behavior.
