@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T07:43:22.575Z",
-    "lastVerified": "2026-12-01T07:43:22.575Z",
+    "lastChecked": "2026-12-01T07:52:40.773Z",
+    "lastVerified": "2026-12-01T07:52:40.773Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -201,9 +201,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T07:16:00.627Z",
+    "lastChecked": "2026-12-01T07:52:40.766Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T07:16:00.627Z"
+    "lastVerified": "2026-12-01T07:52:40.766Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -1257,8 +1257,8 @@
     "officialUrl": "https://github.com/RustCrypto/hashes",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T03:32:30.630Z",
-    "lastVerified": "2026-12-01T03:32:30.630Z",
+    "lastChecked": "2026-12-01T07:52:35.738Z",
+    "lastVerified": "2026-12-01T07:52:35.738Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustcrypto-hashes",
@@ -2113,12 +2113,12 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
-    "name": "zeronsh/zeron",
+    "name": "zeron",
     "officialUrl": "https://github.com/zeronsh/zeron",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T05:25:08.631Z",
-    "lastVerified": "2026-11-30T05:25:08.631Z",
+    "lastChecked": "2026-12-01T07:52:25.758Z",
+    "lastVerified": "2026-12-01T07:52:25.758Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-zeronsh-zeron",
@@ -2127,7 +2127,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 1,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7ac34e0b"
   },
   "hf-comfy-org-qwen-image-2.1": {
     "name": "Comfy-Org/Qwen-Image-2.1",
@@ -4169,9 +4170,9 @@
   "skyzh-mini-lsm": {
     "name": "mini-lsm",
     "officialUrl": "https://github.com/skyzh/mini-lsm",
-    "lastChecked": "2026-11-30T12:44:56.879Z",
+    "lastChecked": "2026-12-01T07:52:38.261Z",
     "revisionIdentifier": "4c10ba4b",
-    "lastVerified": "2026-11-30T12:44:56.879Z"
+    "lastVerified": "2026-12-01T07:52:38.261Z"
   },
   "spree-spree": {
     "name": "spree/spree",
@@ -4602,9 +4603,9 @@
   "encoredev-encore": {
     "name": "encore",
     "officialUrl": "https://github.com/encoredev/encore",
-    "lastChecked": "2026-11-30T14:04:30.317Z",
+    "lastChecked": "2026-12-01T07:52:33.293Z",
     "revisionIdentifier": "4bd01c70",
-    "lastVerified": "2026-11-30T14:04:30.317Z"
+    "lastVerified": "2026-12-01T07:52:33.293Z"
   },
   "skytable-skytable": {
     "name": "skytable",
@@ -8883,5 +8884,19 @@
     "lastChecked": "2026-12-01T07:43:12.624Z",
     "revisionIdentifier": "f8769ffd",
     "lastVerified": "2026-12-01T07:43:12.624Z"
+  },
+  "kaimodev-trivium": {
+    "name": "trivium",
+    "officialUrl": "https://github.com/KaiMOdev/trivium",
+    "lastChecked": "2026-12-01T07:52:28.232Z",
+    "revisionIdentifier": "6f50e34a69",
+    "lastVerified": "2026-12-01T07:52:28.232Z"
+  },
+  "sayaka-sh-spmp": {
+    "name": "spmp",
+    "officialUrl": "https://github.com/sayaka-sh/spmp",
+    "lastChecked": "2026-12-01T07:52:30.710Z",
+    "revisionIdentifier": "2fb03e84",
+    "lastVerified": "2026-12-01T07:52:30.710Z"
   }
 }
