@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T03:03:44.719Z",
+  "updated_at": "2026-12-01T03:14:14.641Z",
   "stats": {
-    "total_discovered": 12058,
-    "approved_pending_harvest": 11449,
+    "total_discovered": 12060,
+    "approved_pending_harvest": 11451,
     "harvested_count": 0,
     "rejected_count": 609,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11479,
+      "COMMUNITY_AND_EXPERT": 11481,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -261042,6 +261042,50 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
         "fileName": "provablehq-snarkos-learnings.md"
+      }
+    },
+    "SRC-BD0109539A4A": {
+      "id": "SRC-BD0109539A4A",
+      "url": "https://github.com/sxyazi/yazi/pull/4525",
+      "title": "https://github.com/sxyazi/yazi/pull/4525",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:14:11.606Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
+        "fileName": "sxyazi-yazi-learnings.md"
+      }
+    },
+    "SRC-94D46F71859F": {
+      "id": "SRC-94D46F71859F",
+      "url": "https://radar-investigation-layouts.nadav168665.chatgpt.site/implementation/team-approve-arrival.png",
+      "title": "https://radar-investigation-layouts.nadav168665.chatgpt.site/implementation/team-approve-arrival.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:14:14.641Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
+        "fileName": "skyhook-io-radar-learnings.md"
       }
     }
   }

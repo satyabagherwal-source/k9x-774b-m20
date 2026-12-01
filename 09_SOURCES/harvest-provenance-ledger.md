@@ -14902,3 +14902,7 @@ Every entry in this ledger must capture:
 | `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `ccd3434b` | Multi-dimensional audit evidence | 2026-12-01T03:03:05.677Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d1034f83` | Multi-dimensional audit evidence | 2026-12-01T03:03:07.386Z |
 | `learn-dom-d-1f7b1ce8` | `project://hf-poseljacob-inkling-2-mini-tweet-v5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | 2026-12-01T03:03:40.979Z |
+| `learn-github-sxyazi-yazi` | `https://github.com/sxyazi/yazi` | `59fb3210` | Multi-dimensional audit evidence | 2026-12-01T03:13:56.252Z |
+| `learn-github-jacklandrin-onlyswitch` | `https://github.com/jacklandrin/OnlySwitch` | `b8097bb4` | Multi-dimensional audit evidence | 2026-12-01T03:14:02.257Z |
+| `learn-github-skyhook-io-radar` | `https://github.com/skyhook-io/radar` | `2433f41a` | Multi-dimensional audit evidence | 2026-12-01T03:14:04.955Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `09180a27` | Multi-dimensional audit evidence | 2026-12-01T03:14:07.228Z |

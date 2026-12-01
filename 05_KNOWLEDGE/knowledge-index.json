@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T03:03:45.548Z",
+  "last_updated": "2026-12-01T03:14:15.949Z",
   "total_verified_learnings": 9169,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28264,
+  "total_items": 28272,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "9eedc64c",
-      "content_hash": "47305cdda39d723c032c12b44416fbf687a67ddfe1f7815b3688255c15dd0cf3",
+      "source_version": "09180a27",
+      "content_hash": "1908b5d429d6fb0f5087bad976ae2ab8e843dfe55a13b2778292ee75028248db",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:44:42.821Z"
+      "persisted_at": "2026-12-01T03:14:07.886Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "9eedc64c",
-      "content_hash": "29511b07c4c5926091b351ed6f0d946f52e7829a8dd7aae5e4c89c0ce4506278",
+      "source_version": "09180a27",
+      "content_hash": "f68970153754c665ac71c3aa10cb4218182f8cfc5894fba11cee6a97a17cd840",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:44:43.037Z"
+      "persisted_at": "2026-12-01T03:14:08.175Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -221891,8 +221891,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "9eedc64c",
-      "content_hash": "97e24eea26cd11b62e67bbf5e41a13fdd948d4b0f6eff81c2c4e981fa4001fbe",
+      "source_version": "09180a27",
+      "content_hash": "87e20d2d2f5edff7fa98821718d4bf94bdfe29d0e9ee5b42b3a2010f02afe2ea",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222165,6 +222165,11 @@
           "number": 11454,
           "title": "bump MSRV to 1.95, add cargo-deny CI, fix release/keygen/fdev",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11500,
+          "title": "sync main to 0.2.170 after release",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222172,7 +222177,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:44:42.034Z",
+      "verified_at": "2026-12-01T03:14:06.886Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231677,8 +231682,8 @@
       "slug": "skyhook-io-radar",
       "platform": "github",
       "source_url": "https://github.com/skyhook-io/radar",
-      "source_version": "15183b35",
-      "content_hash": "6dfe6056748a63246947de732a469d8e65a132ae4657917b94cda41285d56588",
+      "source_version": "2433f41a",
+      "content_hash": "cadac8983f49485d2ad74326689936dc1a786b2193c9ca5d5cb4a285cfd94777",
       "dossier_path": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/skyhook-io-radar-learnings.md",
       "promoted_rules": [
@@ -231756,6 +231761,11 @@
           "number": 11344,
           "title": "Close a cluster connection in one place, and only its own timeline store",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11499,
+          "title": "a flaky SSE reader test, and name the selected cluster in the Desktop title afte",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231763,7 +231773,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:54:33.699Z",
+      "verified_at": "2026-12-01T03:14:04.591Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231805,10 +231815,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "repository": "skyhook-io/radar",
-      "source_version": "15183b35",
-      "content_hash": "59d22e86df3fd5e3765073ebf32e944719fe0d8046a545c1240194eae72d5b5f",
+      "source_version": "2433f41a",
+      "content_hash": "3e3e01e0f2b1640d8b31c3efec413460501c23f258562849e2a367223f77fb09",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T07:54:34.449Z"
+      "persisted_at": "2026-12-01T03:14:05.719Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar",
@@ -231817,10 +231827,10 @@
       "relative_path": "08_VERIFICATION/skyhook-io-radar-verification-protocol-empirical-defect-shield-for-skyhook-io-ra.md",
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io/radar",
       "repository": "skyhook-io/radar",
-      "source_version": "15183b35",
-      "content_hash": "31a56cce60141a279c49d27394371172fc409f35bbf33c0d97702f618b6cecb0",
+      "source_version": "2433f41a",
+      "content_hash": "e72cffe0247af4844ac4c87f77b951f7171f11c2a6a077190d5533a8a2667de9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:54:34.658Z"
+      "persisted_at": "2026-12-01T03:14:06.293Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v3-2-learnings-core-inva",
@@ -231854,9 +231864,9 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "32e5297ee9d6bd4f06470da19a2d0bc6e4089485ee22211917ff46cb86ef2530",
+      "content_hash": "fa3af77ceb3ae92025f3c37973700452b769f8af9a3ca694b5f036587a241290",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T07:54:38.680Z"
+      "persisted_at": "2026-12-01T03:14:15.386Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-skyhook-io-radar-learnings",
@@ -231866,9 +231876,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for skyhook-io-radar-learnings",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "3bf07cc01717f46c36fe2ac9c7c7d0985f46854e2f1ba04d94ca9eafae2ef92e",
+      "content_hash": "ea9914bf1271a3853887631c05191ccb96d9f6b13aa953c88b461656e219419a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:54:38.867Z"
+      "persisted_at": "2026-12-01T03:14:15.949Z"
     },
     "learn-huggingface-qwen-qwen3-vl-8b-instruct": {
       "learning_id": "learn-huggingface-qwen-qwen3-vl-8b-instruct",
@@ -254325,8 +254335,8 @@
       "slug": "jacklandrin-onlyswitch",
       "platform": "github",
       "source_url": "https://github.com/jacklandrin/OnlySwitch",
-      "source_version": "dc279316",
-      "content_hash": "185b64a2b7074aa88f696b7df84b3687589be66e0d1fe6ca05f19b08614dc7e5",
+      "source_version": "b8097bb4",
+      "content_hash": "4216c0ae49236a8111191284d934976d2fbb8b1ef3b73588afd33bf1081d695f",
       "dossier_path": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/jacklandrin-onlyswitch-learnings.md",
       "promoted_rules": [
@@ -254339,6 +254349,11 @@
           "number": 9444,
           "title": "menu bar indicator redraw loop",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11498,
+          "title": "bump build version",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -254346,7 +254361,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-19T21:08:15.370Z",
+      "verified_at": "2026-12-01T03:14:01.912Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -254388,10 +254403,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "dc279316",
-      "content_hash": "3ea488583e415fa4b55d9a64b4d115f6129cd199bbded77a4a02be86a734b3f8",
+      "source_version": "b8097bb4",
+      "content_hash": "723cc32c727bf61d3cdecd93b30d84cfad1e81de16f103c1a52040d1b7d4f669",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T21:08:15.913Z"
+      "persisted_at": "2026-12-01T03:14:02.973Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch",
@@ -254400,10 +254415,10 @@
       "relative_path": "08_VERIFICATION/jacklandrin-onlyswitch-verification-protocol-empirical-defect-shield-for-jacklan.md",
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin/OnlySwitch",
       "repository": "jacklandrin/OnlySwitch",
-      "source_version": "dc279316",
-      "content_hash": "26b43fbd3b4c25bd352e533f4a586ed475fca5fca1995198e361c22a6e979ed4",
+      "source_version": "b8097bb4",
+      "content_hash": "8c81a18038ec93374c6c27af09eebe05b49b6653a259de08c9cd6ee475ea4b4e",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T21:08:16.064Z"
+      "persisted_at": "2026-12-01T03:14:03.262Z"
     },
     "rule-8631": {
       "learning_id": "rule-8631",
@@ -254475,9 +254490,9 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "3199f63be7efb32bbe452626224cb8de1b1fe0bde4211c7eb33783bc6f8cb538",
+      "content_hash": "53b54ba1fb369575828e1288b7b4004a320cc2a90b2446a45f84c4a79b7879ab",
       "domain_letter": "H",
-      "persisted_at": "2026-11-19T21:08:22.805Z"
+      "persisted_at": "2026-12-01T03:14:13.699Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-jacklandrin-onlyswitch-learnin",
@@ -254487,9 +254502,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for jacklandrin-onlyswitch-learnings",
       "repository": "jacklandrin-onlyswitch-learnings",
       "source_version": "HEAD",
-      "content_hash": "95f9e2a535674c307a090ec645d48d07c0de0353618ce9673a2daf515f003a60",
+      "content_hash": "24d0c1df6bfb83ab34b6c1e5c16ce53ae033e61940147a5628dfe9d4d04ff298",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T21:08:22.954Z"
+      "persisted_at": "2026-12-01T03:14:14.018Z"
     },
     "learn-github-actix-actix-web": {
       "learning_id": "learn-github-actix-actix-web",
@@ -256616,10 +256631,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/skyhook-io-radar-agent-contract-skyhook-io-radar-autonomous-specialist-persona.md",
       "title": "Agent Contract: skyhook-io/radar Autonomous Specialist Persona",
       "repository": "skyhook-io/radar",
-      "source_version": "f7efd90e",
-      "content_hash": "3d8667922df17f428c85039901284647fd5b78d851030725edf302b692b4ff87",
-      "domain_letter": "D",
-      "persisted_at": "2026-11-24T20:04:23.870Z"
+      "source_version": "2433f41a",
+      "content_hash": "8741fc5d3e25a9dd69f246f8e4565033e58dd2a2e71b90152c3e9934e5a7876e",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T03:14:06.021Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-image-learnings-core-inv",
@@ -290357,9 +290372,9 @@
       "title": "Agent Contract: skyhook-io-radar-learnings Autonomous Specialist Persona",
       "repository": "skyhook-io-radar-learnings",
       "source_version": "HEAD",
-      "content_hash": "77ffed174d6b008f16403173295269d325f443c42aa2eebaf4c2fd34b155991f",
-      "domain_letter": "D",
-      "persisted_at": "2026-11-24T20:04:29.356Z"
+      "content_hash": "d285eec2738de928d79c37d4fb3d6c592d6fa513ccff2c238af1068e0d6a4429",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T03:14:15.691Z"
     },
     "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo": {
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
@@ -330106,8 +330121,8 @@
       "slug": "sxyazi-yazi",
       "platform": "github",
       "source_url": "https://github.com/sxyazi/yazi",
-      "source_version": "a7293f97",
-      "content_hash": "72679db84515a27999ab09051f16a5a8318c44e46158a7b35b343edc1f2a783a",
+      "source_version": "59fb3210",
+      "content_hash": "f209bef0f7875f7f2b473c848144bdaffe5c4c6b9e449cfdb796ac424fc8079a",
       "dossier_path": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sxyazi-yazi-learnings.md",
       "promoted_rules": [
@@ -330120,6 +330135,11 @@
           "number": 11274,
           "title": "new `fs.move()` API",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11497,
+          "title": "new `symlink` and `hardlink` DDS events for link operations",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -330127,7 +330147,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:46:39.468Z",
+      "verified_at": "2026-12-01T03:13:55.904Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -330169,10 +330189,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "repository": "sxyazi/yazi",
-      "source_version": "a7293f97",
-      "content_hash": "604b0dbc9e84c01cad2dc8a7c053f7b507ab6844f635c1acbc4e46b93bff2aef",
+      "source_version": "59fb3210",
+      "content_hash": "108eb6f1eebd5f862b0a531113ad54ed4147bf7ef73d0d6d025f2a989b5a4c5e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:46:40.172Z"
+      "persisted_at": "2026-12-01T03:13:56.896Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sxyazi-yazi",
@@ -330181,10 +330201,10 @@
       "relative_path": "08_VERIFICATION/sxyazi-yazi-verification-protocol-empirical-defect-shield-for-sxyazi-yazi.md",
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi/yazi",
       "repository": "sxyazi/yazi",
-      "source_version": "a7293f97",
-      "content_hash": "bf9392266a2590f1dfea101f66024335a5c41639945f57e6d70346fc100a0bd3",
+      "source_version": "59fb3210",
+      "content_hash": "6a9114ab28f41f640d6dcc184933f8881c9aab8092be66158f807629d5a4cd8a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:46:40.371Z"
+      "persisted_at": "2026-12-01T03:13:57.185Z"
     },
     "candidate_directive-add-issue-discovery-source-section-to-bug-report-template": {
       "item_id": "candidate_directive-add-issue-discovery-source-section-to-bug-report-template",
@@ -330244,9 +330264,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for sxyazi-yazi-learnings",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "9b9672363ff80be11e5ac303d1f64274396843e4813ae84345edd8b3afdda49f",
+      "content_hash": "6f077bbf31f1722842e974dfd44768448b407b95b1a990ab39bc7946053c5af9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:46:54.881Z"
+      "persisted_at": "2026-12-01T03:14:12.607Z"
     },
     "rule-9979": {
       "learning_id": "rule-9979",
@@ -381357,9 +381377,9 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "repository": "sxyazi-yazi-learnings",
       "source_version": "HEAD",
-      "content_hash": "8f0d0db9b161904b29c3a86d6ab7dcc882619f2e70e36e90fb90945e13972911",
+      "content_hash": "f2f78c7ceb5617672c7e5be95ce1a37165a14ac5217d37e7b16d5d2e03350ff1",
       "domain_letter": "G",
-      "persisted_at": "2026-11-29T20:46:54.687Z"
+      "persisted_at": "2026-12-01T03:14:12.321Z"
     },
     "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory": {
       "item_id": "candidate_directive-server-require-client-identity-on-resumption-when-auth-is-mandatory",
@@ -389668,6 +389688,110 @@
       "content_hash": "1936419d8c73266ddd60899c205457bd3a3bd31481618b68416f87c3f14f98c3",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T03:03:43.448Z"
+    },
+    "rule-11497": {
+      "learning_id": "rule-11497",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11497,
+      "title": "new `symlink` and `hardlink` DDS events for link operations",
+      "source_url": "https://github.com/sxyazi/yazi",
+      "source_version": "59fb3210",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:13:55.904Z"
+    },
+    "candidate_directive-new-symlink-and-hardlink-dds-events-for-link-operations": {
+      "item_id": "candidate_directive-new-symlink-and-hardlink-dds-events-for-link-operations",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I1EV-new-symlink-and-hardlink-dds-events-for-link-operations.md",
+      "title": "new `symlink` and `hardlink` DDS events for link operations",
+      "repository": "sxyazi-yazi-learnings",
+      "source_version": "HEAD",
+      "content_hash": "609e3f80ba8c5256312fba676fa1a2bf617b650b1fe5f78e1685a85d2000a47d",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T03:14:12.009Z"
+    },
+    "rule-11498": {
+      "learning_id": "rule-11498",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11498,
+      "title": "bump build version",
+      "source_url": "https://github.com/jacklandrin/OnlySwitch",
+      "source_version": "b8097bb4",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:14:01.912Z"
+    },
+    "candidate_directive-bump-build-version": {
+      "item_id": "candidate_directive-bump-build-version",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I2HO-bump-build-version.md",
+      "title": "bump build version",
+      "repository": "jacklandrin-onlyswitch-learnings",
+      "source_version": "HEAD",
+      "content_hash": "203b41481ba32ccc353d619310da064bd2b2468febac0afc36e930834aa1d8b8",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T03:14:13.404Z"
+    },
+    "rule-11499": {
+      "learning_id": "rule-11499",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11499,
+      "title": "a flaky SSE reader test, and name the selected cluster in the Desktop title afte",
+      "source_url": "https://github.com/skyhook-io/radar",
+      "source_version": "2433f41a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:14:04.591Z"
+    },
+    "candidate_directive-a-flaky-sse-reader-test-and-name-the-selected-cluster-in-the-desktop-title-afte": {
+      "item_id": "candidate_directive-a-flaky-sse-reader-test-and-name-the-selected-cluster-in-the-desktop-title-afte",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-I3SG-a-flaky-sse-reader-test-and-name-the-selected-cluster-in-the-desktop-title-afte.md",
+      "title": "a flaky SSE reader test, and name the selected cluster in the Desktop title afte",
+      "repository": "skyhook-io-radar-learnings",
+      "source_version": "HEAD",
+      "content_hash": "33bac772ae2d4f8ec6dc2433b65afce73045438c70a269e318adff241b055b98",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T03:14:15.095Z"
+    },
+    "rule-11500": {
+      "learning_id": "rule-11500",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11500,
+      "title": "sync main to 0.2.170 after release",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "09180a27",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:14:06.886Z"
+    },
+    "candidate_directive-sync-main-to-0-2-170-after-release": {
+      "item_id": "candidate_directive-sync-main-to-0-2-170-after-release",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-HY01-sync-main-to-0-2-170-after-release.md",
+      "title": "sync main to 0.2.170 after release",
+      "repository": "freenet/freenet-core",
+      "source_version": "09180a27",
+      "content_hash": "e6e87928c4c520d94457a67c4d619bbe8b3e670473fd93a125c1d3402d33c450",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T03:14:07.593Z"
     }
   },
   "ai-builder-brain": {

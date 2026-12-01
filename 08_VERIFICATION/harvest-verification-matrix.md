@@ -14869,3 +14869,7 @@
 | `CYCLE-20261201-3R9K` | `2026-12-01T03:03:05.672Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11495` | Yes (`4088df45...`) |
 | `CYCLE-20261201-3SL1` | `2026-12-01T03:03:07.381Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11496` | Yes (`94cb3aba...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T03:03:40.979Z` | `hf-poseljacob-inkling-2-mini-tweet-v5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1F7B1CE8` [Domain D] | Yes (`69f2c85d...`) |
+| `CYCLE-20261201-HP93` | `2026-12-01T03:13:56.247Z` | `sxyazi/yazi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11497` | Yes (`f209bef0...`) |
+| `CYCLE-20261201-HTVW` | `2026-12-01T03:14:02.252Z` | `jacklandrin/OnlySwitch` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11498` | Yes (`4216c0ae...`) |
+| `CYCLE-20261201-HVYU` | `2026-12-01T03:14:04.950Z` | `skyhook-io/radar` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11499` | Yes (`cadac898...`) |
+| `CYCLE-20261201-HXPZ` | `2026-12-01T03:14:07.223Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11500` | Yes (`87e20d2d...`) |

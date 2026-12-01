@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T07:54:38.314Z",
+  "timestamp": "2026-12-01T03:14:14.918Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-skyhook-io-radar-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [skyhook-io-radar-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T07:54:38.314Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T03:14:14.918Z`  
 > **Learning ID**: `LEARN-EVO-skyhook-io-radar-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), H (Technical Construction Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), E (Creative Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), F (Design Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), E (Creative Intelligence)
+- **Confidence Rating**: 59%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from skyhook-io-radar-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source**: github ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
-> **Source Version**: `15183b35`  
+> **Source Version**: `2433f41a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T07:54:32.697Z  
+> **Timestamp**: 2026-12-01T03:14:03.311Z  
 > **Learning ID**: `learn-github-skyhook-io-radar`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/skyhook-io-radar-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/skyhook-io/radar](https://github.com/skyhook-io/radar))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T07:54:32.691Z  
+> **Harvest Timestamp**: 2026-12-01T03:14:03.300Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The missing open-source Kubernetes UI with a built-in MCP server for AI agents. See what's broken, why, and what changed. Issues, Topology, event timeline, Helm, GitOps, live service traffic, and cluster audits - all in one Go binary.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 4282 stars
+- **Stars / Engagement**: 4302 stars
 
 ---
 
@@ -1206,6 +1206,13 @@ type ConnectionStatus struct {
 	// admission of one cluster, unique for this process and across restarts.
 	// Empty while nothing is serving. Set by the publisher; callers leave it empty.
 	ConnectionID string `json:"connectionId,omitempty"`
+
+	// APIUnreachableSince is set while the serving connection's API server has
+	// stopped answering (RFC 3339, UTC). The connection stays connected and
+	// keeps serving its last known state; the field clears when the server
+	// answers again. Absent means no signal: reachable, or an older Radar.
+	// Set by the publisher; callers leave it empty.
+	APIUnreachableSince string `json:"apiUnreachableSince,omitempty"`
 }
 
 var (
@@ -1264,6 +1271,7 @@ func RetireServingConnection() {
 		status.State = StateConnecting
 	}
 	status.ConnectionID = ""
+	status.APIUnreachableSince = ""
 	connectionStatus = status
 	connectionStatusMu.Unlock()
 	if set != nil {
@@ -1322,6 +1330,28 @@ func RegisterIntegrationBuilder(build func(context.Context, *Connection) (io.Clo
 	buildIntegrations = build
 }
 
+type AdmissionReason uint8
+
+const (
+	AdmissionStartup AdmissionReason = iota
+	AdmissionSwitch
+	AdmissionRescope
+)
+
+type AdmissionEvent struct {
+	Reason   AdmissionReason
+	Context  string
+	SwitchID string
+}
+
+var admissionEffect func(AdmissionEvent)
+
+// RegisterAdmissionEffect is called during process setup. The effect runs under
+// the operation gate, so it must not start another synchronous context operation.
+func RegisterAdmissionEffect(effect func(AdmissionEvent)) {
+	admissionEffect = effect
+}
+
 // ReplaceIntegrations publishes a prepared replacement for the serving build.
 // Settings writers hold the context operation gate. Retirement also takes
 // connectionStatusMu, since shutdown does not wait for that gate.
@@ -1342,17 +1372,19 @@ var buildIntegrations func(context.Context, *Connection) (io.Closer, func())
 func AdmitStartup(operation context.Context, conn *Connection, status ConnectionStatus) bool {
 	contextOpMu.Lock()
 	defer contextOpMu.Unlock()
-	return Admit(operation, conn, status)
+	return Admit(operation, conn, status, AdmissionStartup, "")
 }
 
 // Admit publishes the exact build initialized for this operation. The caller
-// holds the context operation gate.
-func Admit(operation context.Context, conn *Connection, status ConnectionStatus) bool {
-	return admit(operation, conn, status, buildIntegrations)
+// holds the context operation gate through the effect and status notification.
+// A rejected candidate is closed.
+func Admit(operation context.Context, conn *Connection, status ConnectionStatus, reason AdmissionReason, switchID string) bool {
+	return admit(operation, conn, status, reason, switchID, buildIntegrations)
 }
 
-func admit(operation context.Context, conn *Connection, status ConnectionStatus, build func(context.Context, *Connection) (io.Closer, func())) bool {
+func admit(operation context.Context, conn *Connection, status ConnectionStatus, reason AdmissionReason, switchID string, build func(context.Context, *Connection) (io.Closer, func())) bool {
 	if conn == nil || operation.Err() != nil {
+		conn.Close()
 		return false
 	}
 	var set io.Closer
@@ -1369,21 +1401,30 @@ func admit(operation context.Context, conn *Connection, status ConnectionStatus,
 		if set != nil {
 			safeReset("integrations", func() { _ = set.Close() })
 		}
+		conn.Close()
 		return false
 	}
 	conn.integrations.Store(&integrationSlot{set: set})
 	connectionAdmissions++
 	conn.id = bootNonce + "-" + strconv.FormatUint(connectionAdmissions, 10)
 	conn.done = make(chan struct{})
+	conn.apiUnreachableSince = time.Time{}
 	serving = conn
+	id, done := conn.id, conn.done
 	status, changed := updateConnectionStatusLocked(status)
 	connectionStatusMu.Unlock()
 	clientMu.RUnlock()
+	if admissionEffect != nil {
+		admissionEffect(AdmissionEvent{Reason: reason, Context: status.Context, SwitchID: switchID})
+	}
 	if changed {
 		connectionStatusChanged(status)
 	}
 	if start != nil {
 		start()
+	}
+	if settings := reachabilitySettings.Load(); settings != nil {
+		go watchReachability(conn, id, done, *settings)
 	}
 	return true
 }
@@ -1412,6 +1453,7 @@ func SetConnectionStatusIfCurrent(operation context.Context, status ConnectionSt
 func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bool) {
 	status.DisconnectedAt = outageStart(connectionStatus, status, time.Now())
 	status.ConnectionID = servingIDLocked()
+	status.APIUnreachableSince = apiUnreachableSinceLocked(status)
 	if connectionStatus == status {
 		return status, false
 	}
@@ -1422,53 +1464,7 @@ func updateConnectionStatusLocked(status ConnectionStatus) (ConnectionStatus, bo
 	case status.State == StateConnected || status.ErrorType == switchStoppedErrorType:
 		runtimeAuthRecoveryOwed.Store(false)
 	case status.State == StateDisconnected && isAuthClassification(status.ErrorType):
-		runtimeAuthRecoveryOwed.Store(true)
-	}
-	return status, true
-}
-
-func connectionStatusChanged(status ConnectionStatus) {
-	if status.State == StateConnected {
-		resetInconclusiveStreak()
-	}
-	if status.State == StateDisconnected && runtimeAuthRecoveryOwed.Load() {
-		startRuntimeAuthRecovery()
-	}
-	notifyConnectionChange(status)
-}
-
-func notifyConnectionChange(status ConnectionStatus) {
-	connectionCallbacksMu.RLock()
-	callbacks := make([]ConnectionChangeCallback, len(connectionCallbacks))
-	copy(callbacks, connectionCallbacks)
-	connectionCallbacksMu.RUnlock()
-
-	for _, cb := range callbacks {
-		cb(status)
-	}
-}
-
-// MarkDisconnectedIfClusterUnreachable updates the shared connection state when
-// a live Kubernetes request proves that the current cluster endpoint is gone.
-func MarkDisconnectedIfClusterUnreachable(message string) bool {
-	if isAuthClassification(ClassifyError(errors.New(message))) {
-		// Credential loss must go through the demotion pipeline — it confirms
-		// with a fresh probe, gates on endpoint reachability, and quiesces
-		// cluster-backed work. Publishing disconnected directly would skip
-		// the teardown AND disarm the pipeline (candidate intake requires
-		// StateConnected), leaving informers hammering the dead credential
-		// for the whole outage.
-		generation := Current().ClientGeneration()
-		reportRuntimeAuthFailure(generation, errors.New(message))
-		return false
-	}
-	if !isClusterUnreachableMessage(message) {
-		return false
-	}
-	var current ConnectionStatus
-	var operation context.Context
-	if !CaptureClusterReads(func() {
-		operation = OperationContext
+		runtimeAuthRecoveryOwed.Stor
 ```
 
 ### Core Architecture Module: `internal/k8s/coredns_rules.go`
@@ -2236,370 +2232,292 @@ func Page(members []Member, after string, limit int) (page []Member, more bool) 
 
 ```
 
-### Core Architecture Module: `internal/search/score.go`
+### Core Architecture Module: `internal/resourceactions/engine.go`
 ```
-package search
+package resourceactions
 
 import (
-	"net/netip"
+	"bytes"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"net/http"
+	"slices"
 	"strings"
+	"sync"
+	"time"
+
+	apierrors "k8s.io/apimachinery/pkg/api/errors"
+	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
+	"k8s.io/apimachinery/pkg/runtime/schema"
+	"k8s.io/client-go/dynamic"
+	"k8s.io/client-go/kubernetes"
 
 	"github.com/skyhook-io/radar/pkg/k8score"
+	pkgactions "github.com/skyhook-io/radar/pkg/resourceactions"
 	"github.com/skyhook-io/radar/pkg/resourceid"
 )
 
-// Site scoring weights. Tuned by intuition; revisit when telemetry exists.
-const (
-	scoreNameExact      = 100
-	scoreNamePrefix     = 60
-	scoreNameSubstr     = 40
-	scoreNSExact        = 30
-	scoreNSSubstr       = 20
-	scoreLabelValExact  = 25
-	scoreLabelValSubstr = 18
-	scoreAnnoSubstr     = 15
-	scoreImageSubstr    = 20
-	scoreContentExact   = 16
-	scoreContentSubstr  = 12
-	scoreKindExact      = 10
-	scoreKindSubstr     = 5
-	maxSnippetRunes     = 180
+// GVRResolver resolves a Kubernetes GroupVersionResource from discovery.
+type GVRResolver func(group, kind, resource string) (schema.GroupVersionResource, bool)
+
+// Permission describes one Kubernetes RBAC requirement evaluated by /access.
+type Permission struct {
+	Group       string
+	Resource    string
+	Subresource string
+	Verb        string
+}
+
+// FactsCollector computes best-effort preview facts (such as autoscaler or
+// gitops) using the live UID-verified object already read by Prepare, avoiding
+// an extra cluster GET. Facts never enter the digest.
+type FactsCollector func(ctx context.Context, def ActionDefinition, target pkgactions.ResolvedTarget, targetObj any) map[string]pkgactions.Fact
+
+// ActionCall carries request-bound clients, target, caller identity, clock, and
+// optional preview fact collector into a single engine invocation.
+type ActionCall struct {
+	Client       dynamic.Interface
+	TypedClient  kubernetes.Interface
+	ResolveGVR   GVRResolver
+	Target       pkgactions.TargetRef
+	Caller       pkgactions.CallerIdentity
+	Now          time.Time
+	CollectFacts FactsCollector
+	// ExpectedUID is set during execute so Prepare can report target_replaced
+	// before applicability checks when the target was recreated.
+	ExpectedUID string
+}
+
+// PreparedAction is the output of shared Prepare, consumed by both Preview and Execute.
+type PreparedAction struct {
+	Target        pkgactions.ResolvedTarget
+	Summary       string
+	Changes       []pkgactions.Change
+	Warnings      []pkgactions.Warning
+	Detail        any
+	Preconditions []Precondition
+	DigestInput   DigestInput
+	Noop          bool
+	// TargetObject holds the live UID-verified object read by Prepare
+	// (*unstructured.Unstructured or typed runtime object like *corev1.Pod).
+	// It stays strictly internal (off the wire and outside pkg/resourceactions)
+	// so preview fact collectors can reuse it without another cluster GET.
+	TargetObject any
+	// State holds private write inputs built by Prepare and dispatched directly
+	// by Execute without re-crossing the wire.
+	State any
+}
+
+// ExecuteResult is returned by an action's Dispatch or Replay handler.
+// Replayed marks a matching duplicate receipt recovered during Dispatch (such
+// as AlreadyExists on CronJob trigger) so Execute omits executedAs rather than
+// attributing the current caller.
+type ExecuteResult struct {
+	Outcome  pkgactions.ExecuteOutcome
+	Effects  []pkgactions.Effect
+	Replayed bool
+}
+
+// EvidenceLookup is returned by an action's read-only Replay/evidence check.
+// Matched reports verified attempt evidence; EvidenceDestroyed reports that the
+// sole evidence carrier (for example, a native restart target workload) is gone
+// or replaced with a different UID so /observe returns terminal unknown instead
+// of polling forever. Execute ignores EvidenceDestroyed and falls through to
+// Prepare so missing or replaced targets still report target_not_found or
+// target_replaced.
+type EvidenceLookup struct {
+	Result            *ExecuteResult
+	Matched           bool
+	EvidenceDestroyed bool
+}
+
+// ActionDefinition binds one D4 reviewable action by its canonical ActionID.
+// Key and Family are populated from the canonical Registry on Engine.Register.
+type ActionDefinition struct {
+	ID               ActionID
+	Key              ActionKey
+	ActionVersion    int
+	Family           Family
+	Scope            pkgactions.TargetScope
+	NeedsTypedClient bool
+	ParametersSchema func() map[string]any
+	Permissions      []Permission
+	ResolveGVR       func(resolver GVRResolver) (schema.GroupVersionResource, string, error)
+	DecodeParams     func(raw json.RawMessage) (any, error)
+	ValidateGuard    func(pre Precondition) error
+	Prepare          func(ctx context.Context, call ActionCall, params any) (*PreparedAction, error)
+	Replay           func(ctx context.Context, call ActionCall, digest string, pres []Precondition, executionID string) (EvidenceLookup, error)
+	Dispatch         func(ctx context.Context, call ActionCall, prepared *PreparedAction, digest string, pres []Precondition, executionID string) (*ExecuteResult, error)
+	useSharedCatalog bool
+}
+
+// CatalogEntry builds the static, caller-independent D4 catalog entry for d.
+func (d ActionDefinition) CatalogEntry() pkgactions.CatalogEntry {
+	if d.useSharedCatalog {
+		if entry, ok := pkgactions.LookupCatalogEntry(d.ID); ok {
+			return entry
+		}
+	}
+	schema := map[string]any{
+		"type":                 "object",
+		"properties":           map[string]any{},
+		"additionalProperties": false,
+	}
+	if d.ParametersSchema != nil {
+		schema = d.ParametersSchema()
+	}
+	return pkgactions.CatalogEntry{
+		ID:               d.ID,
+		ActionVersion:    d.ActionVersion,
+		Family:           d.Family,
+		Verb:             d.Key.Verb,
+		Scope:            d.Scope,
+		ParametersSchema: schema,
+		Observe:          d.Replay != nil,
+	}
+}
+
+// ResolveTargetGVR resolves the action's GVR and apiVersion string.
+func (d ActionDefinition) ResolveTargetGVR(resolver GVRResolver) (schema.GroupVersionResource, string, error) {
+	if d.ResolveGVR != nil {
+		return d.ResolveGVR(resolver)
+	}
+	if b, ok := resourceid.BuiltinForKind(d.Key.Kind); ok && b.Group == d.Key.Group && b.Version != "" {
+		gvr := schema.GroupVersionResource{Group: b.Group, Version: b.Version, Resource: b.Resource}
+		return gvr, gvr.GroupVersion().String(), nil
+	}
+	if resolver != nil {
+		if gvr, ok := resolver(d.Key.Group, d.Key.Kind, ""); ok && gvr.Version != "" {
+			return gvr, gvr.GroupVersion().String(), nil
+		}
+	}
+	return schema.GroupVersionResource{}, "", ErrAPIVersionUnavailable("API version for " + string(d.ID) + " is not available in this cluster")
+}
+
+// Engine executes D4 catalog, preview, execute, and observe requests over the
+// registered reviewable actions, sourcing canonical ID/Key/Family metadata from
+// Registry.
+type Engine struct {
+	registry *Registry
+	byID     map[ActionID]ActionDefinition
+}
+
+// NewEngine creates an empty D4 action engine backed by the default canonical Registry.
+func NewEngine() *Engine {
+	return &Engine{
+		registry: Default(),
+		byID:     make(map[ActionID]ActionDefinition),
+	}
+}
+
+func (e *Engine) newAction(id ActionID) (ActionDefinition, error) {
+	entry, ok := e.registry.LookupByID(id)
+	if !ok {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", id)
+	}
+	cat, ok := pkgactions.LookupCatalogEntry(id)
+	if !ok {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q is not in shared public catalog", id)
+	}
+	if entry.Family != cat.Family || entry.Key.Verb != cat.Verb {
+		return ActionDefinition{}, fmt.Errorf("resourceactions: action %q metadata drifted between Registry (%s/%s) and public catalog (%s/%s)", id, entry.Family, entry.Key.Verb, cat.Family, cat.Verb)
+	}
+	return ActionDefinition{
+		ID:               entry.ID,
+		Key:              entry.Key,
+		ActionVersion:    cat.ActionVersion,
+		Family:           entry.Family,
+		Scope:            cat.Scope,
+		useSharedCatalog: true,
+	}, nil
+}
+
+// Register adds one reviewable action definition keyed by its canonical ID in
+// the Registry, populating Key and Family from that single source of truth.
+func (e *Engine) Register(def ActionDefinition) error {
+	if def.ID == "" && def.Key.Valid() {
+		def.ID = def.Key.ID()
+	}
+	entry, ok := e.registry.LookupByID(def.ID)
+	if !ok {
+		return fmt.Errorf("resourceactions: action %q is not registered in canonical Registry", def.ID)
+	}
+	def.ID = entry.ID
+	def.Key = entry.Key
+	def.Family = entry.Family
+	if def.ActionVersion <= 0 {
+		def.ActionVersion = 1
+	}
+	if def.Scope == "" {
+		def.Scope = pkgactions.ScopeNamespaced
+	}
+	if def.useSharedCatalog {
+		cat, ok := pkgactions.LookupCatalogEntry(def.ID)
+		if !ok {
+			return fmt.Errorf("resourceactions: action %q is not in shared public catalog", def.ID)
+		}
+		if (def.Replay != nil) != cat.Observe {
+			return fmt.Errorf("resourceactions: action %q observe mismatch: Replay!=nil is %v, catalog Observe is %v", def.ID, def.Replay != nil, cat.Observe)
+		}
+	}
+	if _, dup := e.byID[def.ID]; dup {
+		return fmt.Errorf("resourceactions: duplicate engine action %q", def.ID)
+	}
+	if def.Prepare == nil || def.Dispatch == nil {
+		return fmt.Errorf("resourceactions: action %q requires Prepare and Dispatch", def.ID)
+	}
+	e.byID[def.ID] = def
+	return nil
+}
+
+// Lookup returns the reviewable ActionDefinition for id.
+func (e *Engine) Lookup(id ActionID) (ActionDefinition, bool) {
+	def, ok := e.byID[id]
+	return def, ok
+}
+
+// ActionIDs returns sorted ActionIDs registered in this engine.
+func (e *Engine) ActionIDs() []ActionID {
+	ids := make([]ActionID, 0, len(e.byID))
+	for id := range e.byID {
+		ids = append(ids, id)
+	}
+	slices.Sort(ids)
+	return ids
+}
+
+// Catalog returns the static, caller-independent D4 catalog sorted by ActionID.
+func (e *Engine) Catalog() pkgactions.CatalogResponse {
+	ids := e.ActionIDs()
+	entries := make([]pkgactions.CatalogEntry, 0, len(ids))
+	for _, id := range ids {
+		entries = append(entries, e.byID[id].CatalogEntry())
+	}
+	return pkgactions.CatalogResponse{
+		ContractVersion: pkgactions.ContractVersion,
+		Actions:         entries,
+	}
+}
+
+var (
+	defaultEngineOnce sync.Once
+	defaultEngine     *Engine
 )
 
-// candidate carries the searchable face of a K8s object: identity,
-// labels, annotations, container images. Built once per object so we
-// don't repeatedly walk K8s typed structs.
-type candidate struct {
-	Kind        string
-	Group       string
-	Resource    string // lowercase plural, e.g. "networkpolicies"
-	Namespace   string
-	Name        string
-	Labels      map[string]string
-	Annotations map[string]string
-	Images      []string
-	IPs         []ipField // addresses the object holds (Pod, Service, Node)
-	Content     []ContentField
-	// report is a Trivy Operator report's findings, matched in place by
-	// scoreToken rather than copied into Content, within findings' limits.
-	report   map[string]any
-	findings *findingsScan
+// DefaultEngine returns the process-wide D4 engine populated with all enabled
+// reviewable actions.
+func DefaultEngine() *Engine {
+	defaultEngineOnce.Do(func() {
+		defaultEngine = NewDefaultEngine()
+	})
+	return defaultEngine
 }
 
-// ContentField is a searchable string extracted from object content, such as
-// ConfigMap data, workload env refs, CRD spec fields, or status messages.
-type ContentField struct {
-	Path  string
-	Value string
-}
-
-// match runs the parsed query against a candidate and returns the score
-// plus which sites matched. Returns (0, nil, false) when filters reject
-// the candidate or when at least one free token didn't land anywhere.
-func match(q Query, c candidate) (int, []MatchedField, []MatchSnippet, bool) {
-	// Hard filters first — cheaper to reject early.
-	if !matchesModifiers(q, c) {
-		return 0, nil, nil, false
-	}
-
-	if len(q.Tokens) == 0 {
-		// Pure-filter query: no scoring signal, but the candidate passed
-		// every filter, so return a flat score so it shows up.
-		return 1, nil, nil, true
-	}
-
-	total := 0
-	var matched []MatchedField
-	var snippets []MatchSnippet
-	for _, tok := range q.Tokens {
-		var best int
-		var site string
-		var snippet *MatchSnippet
-		var ok bool
-		if addr, isIP := q.ips[tok]; isIP {
-			best, site, snippet, ok = scoreIPToken(tok, addr, c)
-		} else {
-			best, site, snippet, ok = scoreToken(tok, c)
-		}
-		if !ok {
-			return 0, nil, nil, false
-		}
-		total += best
-		matched = append(matched, MatchedField{Token: tok, Site: site, Score: best})
-		if snippet != nil {
-			snippets = append(snippets, *snippet)
-		}
-	}
-	return total, matched, snippets, true
-}
-
-// matchesModifiers reports whether a candidate passes the query's hard
-// filters (kind:, ns:, label:, image:). It reads identity only, never Content.
-func matchesModifiers(q Query, c candidate) bool {
-	if len(q.KindFilter) > 0 && !q.kindMatches(c.Kind, c.Group, c.Resource, q.KindFilter) {
-		return false
-	}
-	if len(q.NSFilter) > 0 && !sliceContainsFold(q.NSFilter, c.Namespace) {
-		return false
-	}
-	for _, lf := range q.LabelFilter {
-		v, ok := c.Labels[lf.Key]
-		if !ok {
-			return false
-		}
-		if lf.Value != "" && v != lf.Value {
-			return false
-		}
-	}
-	for _, img := range q.ImageFilter {
-		if !anyContainsFold(c.Images, img) {
-			return false
-		}
-	}
-	return true
-}
-
-// scoreToken returns the highest-scoring site a single free token matches,
-// or (0, "", false) if the token doesn't land on any searchable field.
-func scoreToken(tok string, c candidate) (int, string, *MatchSnippet, bool) {
-	low := strings.ToLower(tok)
-	best := 0
-	bestSite := ""
-	var bestSnippet *MatchSnippet
-	consider := func(score int, site string) {
-		if score > best {
-			best = score
-			bestSite = site
-			bestSnippet = nil
-		}
-	}
-	considerSnippet := func(score int, site string, snip MatchSnippet) {
-		if score > best {
-			best = score
-			bestSite = site
-			bestSnippet = &snip
-		}
-	}
-
-	if c.Name != "" {
-		nameLow := strings.ToLower(c.Name)
-		switch {
-		case nameLow == low:
-			consider(scoreNameExact, "name")
-		case strings.HasPrefix(nameLow, low):
-			consider(scoreNamePrefix, "name")
-		case strings.Contains(nameLow, low):
-			consider(scoreNameSubstr, "name")
-		}
-	}
-	if c.Namespace != "" {
-		nsLow := strings.ToLower(c.Namespace)
-		switch {
-		case nsLow == low:
-			consider(scoreNSExact, "namespace")
-		case strings.Contains(nsLow, low):
-			consider(scoreNSSubstr, "namespace")
-		}
-	}
-	for k, v := range c.Labels {
-		vLow := strings.ToLower(v)
-		switch {
-		case vLow == low:
-			consider(scoreLabelValExact, "label:"+k)
-		case strings.Contains(vLow, low):
-			consider(scoreLabelValSubstr, "label:"+k)
-		}
-	}
-	for k, v := range c.Annotations {
-		if strings.Contains(strings.ToLower(v), low) {
-			consider(scoreAnnoSubstr, "annotation:"+k)
-		}
-	}
-	for _, img := range c.Images {
-		if strings.Contains(strings.ToLower(img), low) {
-			consider(scoreImageSubstr, "image")
-		}
-	}
-	for _, cf := range c.Content {
-		if cf.Value == "" {
-			continue
-		}
-		vLow := strings.ToLower(cf.Value)
-		switch {
-		case vLow == low:
-			considerSnippet(scoreContentExact, "content:"+cf.Path, MatchSnippet{
-				Token:   tok,
-				Path:    cf.Path,
-				Snippet: snippetForToken(cf.Value, tok),
-			})
-		case strings.Contains(vLow, low):
-			considerSnippet(scoreContentSubstr, "content:"+cf.Path, MatchSnippet{
-				Token:   tok,
-				Path:    cf.Path,
-				Snippet: snippetForToken(cf.Value, tok),
-			})
-		}
-	}
-	if c.report != nil {
-		eachTrivyFinding(c.report, c.findings, func(f *trivyFinding) bool {
-			if score := f.match(low); score > best {
-				value := f.value()
-				considerSnippet(score, "content:"+f.path(), MatchSnippet{
-					Token:   tok,
-					Path:    f.path(),
-					Snippet: snippetForToken(value, tok),
-				})
-			}
-			return best < scoreContentExact
-		})
-	}
-	if c.Kind != "" {
-		kindLow := strings.ToLower(c.Kind)
-		switch {
-		case kindLow == low:
-			consider(scoreKindExact, "kind")
-		case strings.Contains(kindLow, low):
-			consider(scoreKindSubstr, "kind")
-		}
-	}
-
-	if best == 0 {
-		return 0, "", nil, false
-	}
-	return best, bestSite, bestSnippet, true
-}
-
-// scoreIPToken matches an IP token: an address the object holds scores
-// highest, under site ip:<role>; otherwise the name, an image, a label,
-// annotation or content value must mention the address whole, so 10.0.1.2
-// never matches 10.0.1.23.
-func scoreIPToken(tok string, addr netip.Addr, c candidate) (int, string, *MatchSnippet, bool) {
-	for _, f := range c.IPs {
-		if f.Addr == addr {
-			return f.Score, "ip:" + f.Role, nil, true
-		}
-	}
-	v6 := addr.Is6()
-	best := 0
-	bestSite := ""
-	var bestSnippet *MatchSnippet
-	consider := func(score int, site string, snip *MatchSnippet) {
-		if score > best {
-			best, bestSite, bestSnippet = score, site, snip
-		}
-	}
-	// A name spelled as the address only mentions it, below any holder.
-	if strings.EqualFold(c.Name, tok) {
-		consider(scoreLabelValExact, "name", nil)
-	}
-	for _, img := range c.Images {
-		if indexIP(img, tok, v6) >= 0 {
-			consider(scoreImageSubstr, "image", nil)
-		}
-	}
-	for k, v := range c.Labels {
-		if indexIP(v, tok, v6) >= 0 {
-			consider(scoreLabelValSubstr, "label:"+k, nil)
-		}
-	}
-	for k, v := range c.Annotations {
-		if indexIP(v, tok, v6) >= 0 {
-			consider(scoreAnnoSubstr, "annotation:"+k, nil)
-		}
-	}
-	for _, cf := range c.Content {
-		at := indexIP(cf.Value, tok, v6)
-		if at < 0 {
-			continue
-		}
-		score := scoreContentSubstr
-		if strings.EqualFold(cf.Value, tok) {
-			score = scoreContentExact
-		}
-		consider(score, "content:"+cf.Path, &MatchSnippet{Token: tok, Path: cf.Path, Snippet: snippetAt(cf.Value, at)})
-	}
-	if best == 0 {
-		return 0, "", nil, false
-	}
-	return best, bestSite, bestSnippet, true
-}
-
-func snippetForToken(value, tok string) string {
-	runes := []rune(value)
-	if len(runes) <= maxSnippetRunes {
-		return value
-	}
-	valueLow := strings.ToLower(value)
-	tokLow := strings.ToLower(tok)
-	byteIdx := strings.Index(valueLow, tokLow)
-	if byteIdx < 0 {
-		return string(runes[:maxSnippetRunes])
-	}
-	return snippetAt(value, byteIdx)
-}
-
-// snippetAt cuts a snippet of value centered on the byte offset byteIdx.
-func snippetAt(value string, byteIdx int) string {
-	runes := []rune(value)
-	if len(runes) <= maxSnippetRunes {
-		return value
-	}
-	prefixRunes := len([]rune(value[:byteIdx]))
-	half := maxSnippetRunes / 2
-	start := prefixRunes - half
-	if start < 0 {
-		start = 0
-	}
-	end := start + maxSnippetRunes
-	if end > len(runes) {
-		end = len(runes)
-		start = end - maxSnippetRunes
-		if start < 0 {
-			start = 0
-		}
-	}
-	snippet := string(runes[start:end])
-	if start > 0 {
-		snippet = "..." + snippet
-	}
-	if end < len(runes) {
-		snippet += "..."
-	}
-	return snippet
-}
-
-// kindMatches returns true if any of the kind filters refer to the candidate
-// kind. Filters are case-insensitive and accept the singular Kind ("Pod"), a
-// trailing-s plural ("pods"), the resource plural ("ingresses",
-// "networkpolicies"), or a kubectl alias of a built-in ("netpol", "pvc"). An
-// alias names the built-in only, so it doesn't match a CRD that reuses the
-// built-in's Kind in another group (kind:svc is not a Knative Service).
-func kindMatches(kind, group, resource string, filters []string) bool {
-	low := strings.ToLower(kind)
-	plural := low + "s"
-	for _, f := range filters {
-		fLow := strings.ToLower(f)
-		if fLow == low || fLow == plural || fLow == strings.TrimSuffix(low, "s") {
-			return true
-		}
-		if resource != "" && fLow == strings.ToLower(resource) {
-			return true
-		}
-		if b, ok := resourceid.BuiltinForName(fLow); ok && b.Kind == kind && b.Group == group {
-			return true
-		}
-	}
-	return false
-}
-
-// shortNameKey names a discovered kubectl short name for one kind in one group.
-type shortNameKey struct{ name, group, kind string }
-
-func indexShortNames(resources []k8score.APIResource) map[shortNameKey]bool {
-	index := map[shortNameKey]bool{}
-	for _, ar := range resources {
-		for _, name := range ar.ShortNames {
-			index[shortNameKey{strings.ToLower(name), ar.Group, 
+// NewDefaultEngine constructs a fresh D4 engine populated with all enabled
+// reviewabl
 ```
 
 
@@ -2629,908 +2547,836 @@ func indexShortNames(resources []k8score.APIResource) map[shortNameKey]bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `15183b35` (2026-11-29)
-**Commit Message**: Close a cluster connection in one place, and only its own timeline store (#3005)
+### Incident Patch 1: `e9592d5d` (2026-11-30)
+**Commit Message**: Fix a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch (#3008)
 
 ## Why
 
-This is the first of three PRs that turn a cluster switch into "retire
-the old connection, close it, open a new one, admit it". Today a
-connection's teardown is spread over `resetAllSubsystems`, retirement,
-auth demotion and shutdown. The timeline reset also always closes
-whatever store is installed globally, not the one the departing
-connection used. This PR gives teardown one home and no new behaviour.
-The next two PRs move every switch lane onto a single open-and-admit
-path, then delete the switch callback registries.
+`TestSSEChangeReaderFollowsServingAdmission` failed in CI on #3007 with
+"no change frame for before-retirement". The CI log shows six SSE
+broadcasters reacting to every connection status in that test, five of
+them left over from earlier tests.
 
-## What changes
+**Cause:**
+- Each `Server.StartWithReady` registers a connection observer for its
+SSE broadcaster, and `Stop` doesn't remove it. `listen_address_test.go`
+starts and stops several servers, so their observers stay registered.
+- When a later test's connection becomes connected, each stopped
+broadcaster still called `startAdmissionWorkers`. That started a change
+reader on the new admission.
+- Each such reader's `select` races its closed stop channel against the
+first change. Whenever a change is already waiting, Go picks either case
+at random, so a leftover reader can consume the change and stream it to
+no one.
 
-- **`(*Connection).Close()`** detaches the integration set and stops
-automatic forwards, metrics history, dynamic informers (and their
-PolicyReport index), typed informers, then the timeline. It runs once,
-and a step that panics doesn't stop the ones after it. Switch, stopped
-switch, Retry, rescope, auth demotion and shutdown all tear down through
-it.
-- **Each connection closes only its own timeline store.**
-- A connection captures the timeline binding it was built with, and
-closing it retires that binding only if it is still installed. A late
-close can't tak
+The race has existed since the change readers became per-admission. It
+turns up when the scheduler is slow. Production runs one server per
+process and never stops a broadcaster before exit, so users weren't
+affected.
 
-**File**: `cmd/testserver/main.go` (modified, +2/-2)
+##
+
+**File**: `cmd/desktop/app.go` (modified, +3/-2)
 ```diff
-@@ -152,7 +152,7 @@ func main() {
- 		log.Fatal("Could not admit the test connection")
- 	}
+@@ -96,9 +96,10 @@ func (a *DesktopApp) startup(ctx context.Context) {
  
--	if err := timeline.InitStore(timeline.DefaultStoreConfig()); err != nil {
-+	if err := k8s.Current().InitTimeline(timeline.DefaultStoreConfig()); err != nil {
- 		log.Fatalf("InitStore: %v", err)
- 	}
- 
-@@ -201,7 +201,7 @@ func main() {
- 	}
- 	k8s.CloseConnectionAdmissions()
- 	srv.Stop()
--	timeline.ResetStore()
-+	k8s.ResetAllSubsystems()
- 	k8s.ResetTestState()
- }
- 
-```
-
-**File**: `docs/connection-lifecycle.md` (modified, +2/-2)
-```diff
-@@ -22,7 +22,7 @@ External MCP callers name no connection. Each Helm write or preview uses the con
- ## Connection identity
- 
- - **Admission.** When Radar starts serving a cluster (startup, a switch, Retry, auth recovery, a namespace rescope) it admits a connection with an ID `<bootNonce>-<n>`. IDs never repeat within a process, and the boot nonce keeps them distinct across restarts.
--- **Retirement.** The point of no return of a switch, rescope, rebuild, auth demotion or shutdown clears the serving ID and closes that admission’s Done signal, which stops port-forward and exec sessions started under it. Radar cancels the retired integration members and stops their forwards before closing the connection’s forward manager and caches. Traffic flow streams end when their admission or traffic member closes. Between retirement and the next admission nothing is serving. Shutdown closes admissions and cancels ongoing connection operations.
-+- **Retirement.** The point of no return of a switch, rescope, rebuild, auth demotion or shutdown clears the serving ID and closes that admission’s Done signal, which stops port-forward and exec sessions started under it. Radar closes the retired integrations and their forwards, then the connection’s forward manager, metrics history, dynamic informers and their PolicyReport index, typed informers, and timeline. Only the timeline waits: its store finishes writing before the next connection opens one, so a persistent store never has two writers on the same database or file, and closing a connection never touches a timeline store a later connection installed. Traffic flow streams end when their admission or traffic member closes. Between retirement and the next admission nothing is serving. Shutdown closes admissions and cancels ongoing connection operations.
- - **Not health.** A disconnect without teardown (a failed liveness check, a Helm transport error) keeps the ID: it says which connection was admitted, not whether it is healthy.
- - **Publication.** The ID is published as `connectionId` on `/api/connection`, the Retry result, SSE `connection_state` frames and the SSE initial snapshot.
- 
-@@ -48,7 +48,7 @@ sequenceDiagram
-   else B passes
-     Note over Radar: 2. before-switch callbacks: in-flight context operations cancelled
-     Radar->>Radar: 3. retire K7QXM2RDTA-1 · writes get 503 · port-forwards & exec sessions end · Diagnose runs go stale
--    Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index, DynamicResourceCache,<br/>ResourceDiscovery, ResourceCache, timeline
-+    Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index and dynamic informers,<br/>typed informers, timeline
-     Note over Radar: 5. install B's clients · restore the namespace scope ·<br/>drop capability, permission, server-version and platform caches
-     Radar->>B: 6. build: timeline, ResourceCache + ResourceDiscovery,<br/>DynamicResourceCache, then metrics history
-     alt build fails
-```
-
-**File**: `internal/app/bootstrap.go` (modified, +5/-2)
-```diff
-@@ -351,8 +351,8 @@ func RegisterCallbacks(cfg AppConfig, timelineStoreCfg timeline.StoreConfig) App
- 
- 	RegisterLastContextMemory(cfg)
- 
--	k8s.RegisterTimelineFuncs(timeline.ResetStore, func() error {
--		if err := timeline.ReinitStore(timelineStoreCfg); err != nil {
-+	k8s.RegisterTimelineInit(func(binding *timeline.StoreBinding) error {
-+		if err := binding.InitStore(timelineStoreCfg); err != nil {
- 			log.Printf("Warning: timeline init failed, continuing degraded: %v", err)
+ 	// The OS titlebar must track the active kubeconfig context for the same
+ 	// reason the in-page selector does: a fleet UI showing the wrong cluster
+-	// name invites destructive actions on the wrong cluster.
++	// name invites destructive actions on the wrong cluster. A failed switch
++	// leaves the target selected, so the title names it while disconnected too.
+ 	k8s.OnConnectionChange(func(status k8s.ConnectionStatus) {
+-		if status.State == k8s.StateConnected {
++		if status.Context != "" {
+ 			a.updateWindowTitle(status.Context)
  		}
- 		return nil
-@@ -769,6 +769,9 @@ func Shutdown(srv *server.Server) {
- 	k8s.CancelOngoingOperations()
- 	srv.Stop()
- 	k8s.ResetAllSubsystems()
-+	// A switch may still be closing the previous connection's timeline store;
-+	// waiting here keeps the process from exiting mid-flush.
-+	timeline.ResetStore()
- }
- 
- // CheckClusterAccess verifies connectivity to the Kubernetes cluster.
-```
-
-**File**: `internal/connectionruntime/runtime_test.go` (modified, +3/-2)
-```diff
-@@ -19,6 +19,7 @@ import (
- 	"github.com/skyhook-io/radar/internal/opencost"
- 	"github.com/skyhook-io/radar/internal/openobserve/oofake"
- 	"github.com/skyhook-io/radar/internal/prometheus"
-+	"github.com/skyhook-io/radar/internal/timeline"
- 	"github.com/skyhook-io/radar/internal/traffic"
- 	"github.com/skyhook-io/radar/internal/upgrade"
- 	"github.com/skyhook-io/radar/pkg/prom"
-@@ -711,13 +712,13 @@ func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
- 	runtime := New(nil, Settings{})
- 	k8s.RegisterIntegrationBuilder(runtime.Build)
- 	t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
--	k8s.RegisterTimelineFuncs(nil, func() error {
-+	k8s.RegisterTimelineInit(func(*timeline.StoreBinding) error {
- 		if k8s.GetNamespaceScopeTarget() == "refused" {
- 			return errors.New("test namespace cannot initialize")
- 		}
- 		return nil
  	})
--	t.Cleanup(func() { k8s.RegisterTimelineFuncs(nil, nil) })
-+	t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
- 	before := admitRuntime(t, runtime)
- 	if err := k8s.PerformNamespaceRescope("selected"); err != nil {
- 		t.Fatal(err)
 ```
 
-**File**: `internal/k8s/cache.go` (modified, +4/-1)
+**File**: `internal/server/sse.go` (modified, +7/-0)
 ```diff
-@@ -557,7 +557,10 @@ func (conn *Connection) initResourceCache(ctx context.Context) error {
- func (conn *Connection) configureTypedCallbacks(cfg *k8score.CacheConfig, observe func(ResourceChange, any, any)) {
- 	state := conn.cacheState()
- 	cluster := TimelineClusterContext(conn.ContextName())
--	binding := timeline.CaptureStore()
-+	binding := conn.captureTimeline()
-+	if binding == nil {
+@@ -232,6 +232,13 @@ func (b *SSEBroadcaster) startAdmissionWorkers() {
+ 	b.admissionMu.Lock()
+ 	defer b.admissionMu.Unlock()
+ 
++	// The connection observer outlives Stop. A reader started after Stop
++	// would race the live broadcaster's reader for the same change channel.
++	select {
++	case <-b.stopCh:
 +		return
++	default:
 +	}
- 	cfg.ComputeDiff = state.computeDiff
- 	cfg.SyncProgress = func(synced, total int, minimalReady bool) {
- 		state.whileOpen(func() { emitSyncProgress(synced, total, minimalReady) })
+ 	adm, ok := k8s.ServingAdmission()
+ 	if !ok || adm.ID() == b.lastAdmissionID {
+ 		return
 ```
 
-**File**: `internal/k8s/connection.go` (modified, +40/-1)
+**File**: `internal/server/sse_topology_worker_test.go` (modified, +16/-0)
 ```diff
-@@ -7,6 +7,7 @@ import (
- 	"sync/atomic"
- 
- 	"github.com/skyhook-io/radar/internal/portforward"
-+	"github.com/skyhook-io/radar/internal/timeline"
- 	"github.com/skyhook-io/radar/pkg/ownership/cachesource"
- 
- 	"k8s.io/client-go/discovery"
-@@ -16,7 +17,7 @@ import (
- )
- 
- // Connection owns the clients, config, discovery, permissions, informer
--// caches, metrics history and automatic port-forwards for one cluster context. A switch installs a new
-+// caches, metrics history, timeline and automatic port-forwards for one cluster context. A switch installs a new
- // connection, so a request that captures one keeps the same clients and resource mapping
- // even if a switch lands mid-request. A rebuild on the same clients (rescope, recovery)
- // also starts from a new one, so state built for the old admission stays there.
-@@ -27,6 +28,9 @@ type Connection struct {
- 	contextNamespace                         string
- 	forwardOnce                              sync.Once
- 	forwards                                 *portforward.Manager
-+	closeOnce                                sync.Once
-+	timelineOnce                             sync.Once
-+	timelineBinding                          *timeline.StoreBinding
- 	scopeOverride                            string // guarded by clientMu
- 	perms                                    atomic.Pointer[permissionState]
- 	cache                                    atomic.Pointer[connectionCache]
-@@ -51,6 +55,41 @@ type integrationSlot struct {
- 	set io.Closer
+@@ -433,6 +433,22 @@ func drainForTopologyFrame(ch chan SSEEvent) bool {
+ 	}
  }
  
-+// Close stops the connection's workers, in dependency order and once. Each step
-+// runs even if an earlier one panics. Only the timeline waits: a persistent
-+// store must finish writing before the same database or file is opened again.
-+func (c *Connection) Close() {
-+	if c == nil {
-+		return
-+	}
-+	c.closeOnce.Do(func() {
-+		if slot := c.integrations.Swap(nil); slot != nil && slot.set != nil {
-+			safeReset("integrations", func() { _ = slot.set.Close() })
-+		}
-+		safeReset("automatic port-forwards", func() { c.PortForwards().Close() })
-+		safeReset("metrics history", c.closeMetricsHistory)
-+		safeReset("dynamic resource cache", c.closeDynamicResourceCache)
-+		safeReset("resource cache", c.closeResourceCache)
-+		safeReset("timeline", func() {
-+			// A build closed before it captures a binding must not claim a later one.
-+			c.timelineOnce.Do(func() {})
-+			c.timelineBinding.Close()
-+		})
-+	})
-+}
++func TestStoppedBroadcasterStartsNoChangeReader(t *testing.T) {
++	t.Cleanup(k8s.SnapshotTestConnection())
++	cfg := k8score.CacheConfig{Client: fake.NewClientset(), ResourceTypes: map[string]bool{}}
++	stopped := NewSSEBroadcaster()
++	stopped.Stop()
++	adm := admitSSETestCache(t, cfg)
++	stopped.startAdmissionWorkers()
 +
-+func (c *Connection) captureTimeline() *timeline.StoreBinding {
-+	if c == nil {
-+		return nil
-+	}
-+	c.timelineOnce.Do(func() { c.timelineBinding = timeline.CaptureStore() })
-+	return c.timelineBinding
-+}
-+
-+func (c *Connection) InitTimeline(cfg timeline.StoreConfig) error {
-+	return c.captureTimeline().InitStore(cfg)
-+}
-+
- func (c *Connection) Integrations() io.Closer {
- 	if c == nil {
- 		return nil
-```
-
-**File**: `internal/k8s/connection_close_test.go` (added, +100/-0)
-```diff
-@@ -0,0 +1,100 @@
-+package k8s
-+
-+import (
-+	"bytes"
-+	"log"
-+	"reflect"
-+	"strings"
-+	"sync"
-+	"sync/atomic"
-+	"testing"
-+
-+	"github.com/skyhook-io/radar/internal/timeline"
-+)
-+
-+type closeRecorder struct{ closed *bool }
-+
-+func (r closeRecorder) Close() error { *r.closed = true; return nil }
-+
-+func TestConnectionCloseStopsInOrderDespitePanic(t *testing.T) {
-+	timeline.ResetStore()
-+	t.Cleanup(timeline.ResetStore)
-+	conn := &Connection{}
-+	var integrationsClosed bool
-+	conn.integrations.Store(&integrationSlot{set: closeRecorder{&integrationsClosed}})
-+	forwards := conn.PortForwards()
-+	typed, dynamic := conn.cacheState(), conn.dynamicCacheState()
-+	cancelDynamic := dynamic.cancel
-+	dynamic.cancel = func() {
-+		if !integrationsClosed || !forwards.Closed() || !conn.metricsClosed || typed.closed {
-+			t.Error("dynamic stop must follow integrations, forwards and metrics and precede typed stop")
-+		}
-+		cancelDynamic()
-+		panic("dynamic stop panicked")
-+	}
-+	if err := conn.InitTimeline(timeline.DefaultStoreConfig()); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	var logs bytes.Buffer
-+	previous := log.Writer()
-+	log.SetOutput(&logs)
-+	conn.Close()
-+	log.SetOutput(previous)
-+
-+	if !typed.closed || dynamic.lifetime.Err() == nil || !conn.timelineBinding.Retired() || conn.Integrations() != nil {
-+		t.Fatal("Close left a step running after an earlier step panicked")
-+	}
-+	var order []string
-+	for line := range strings.SplitSeq(logs.String(), "\n") {
-+		if _, step, ok := strings.Cut(line, "Stopping "); ok {
-+			order = append(order, step)
-+		}
-+	}
-+	want := []string{"integrations...", "automatic port-forwards...", "metrics history...", "dynamic resource cache...", "resource cache...", "timeline..."}
-+	if !reflect.DeepEqual(order, want) {
-+		t.Fatalf("stop order = %v, want %v", order, want)
-+	}
-+	if !strings.Contains(logs.String(), "PANIC in dynamic resource cache reset") {
-+		t.Fatal("dynamic stop panic was not logged")
++	changes := adm.Connection().ResourceCache().ChangesRaw()
++	changes <- k8s.ResourceChange{Kind: "Pod", Name: "unread", Operation: "add"}
++	time.Sleep(50 * time.Millisecond)
++	if len(changes) != 1 {
++		t.Fatal("a stopped broadcaster started a reader that consumed the new admission's changes")
 +	}
 +}
 +
-+func TestConnectionCloseRunsOnce(t *testing.T) {
-+	conn := &Connection{}
-+	var stops atomic.Int32
-+	dynamic := conn.dynamicCacheState()
-+	cancelDynamic := dynamic.cancel
-+	dynamic.cancel = func() {
-+		stops.Add(1)
-+		cancelDynamic()
-+	}
-+	var callers sync.WaitGroup
-+	start := make(chan struct{})
-+	for range 8 {
-+		callers.Go(func() {
-+			<-start
-+			conn.Close()
-+		})
-+	}
-+	close(start)
-+	callers.Wait()
-+	if got := stops.Load(); got != 1 {
-+		t.Errorf("dynamic stop ran %d times, want once", got)
-+	}
-+	(*Connection)(nil).Close()
-+}
-+
-+// An admission without an integration builder stores an empty slot.
-+func TestConnectionCloseWithEmptyIntegrationSlot(t *testing.T) {
-+	conn := &Connection{}
-+	conn.integrations.Store(&integrationSlot{})
-+	var logs bytes.Buffer
-+	previous := log.Writer()
-+	log.SetOutput(&logs)
-+	conn.Close()
-+	log.SetOutput(previous)
-+	if strings.Contains(logs.String(), "PANIC") {
-+		t.Fatalf("Close panicked on an empty integration slot:\n%s", logs.String())
-+	}
-+}
-```
-
-**File**: `internal/k8s/connection_state.go` (modified, +3/-2)
-```diff
-@@ -104,7 +104,8 @@ func RetireServingConnection() {
- 	connectionStatus = status
- 	connectionStatusMu.Unlock()
- 	if set != nil {
--		_ = set.Close()
-+		// A panicking member must not stop the teardown that follows retirement.
-+		safeReset("integrations", func() { _ = set.Close() })
- 	}
- 	notifyConnectionChange(status)
- }
-@@ -203,7 +204,7 @@ func admit(operation context.Context, conn *Connection, status ConnectionStatus,
- 		connectionStatusMu.Unlock()
- 		clientMu.RUnlock()
- 		if set != nil {
--			_ = set.Close()
-+			safeReset("integrations", func() { _ = set.Close() })
- 		}
- 		return false
- 	}
+ func TestTopologyWorkerStopsWithBroadcaster(t *testing.T) {
+ 	b := NewSSEBroadcaster()
+ 
 ```
 
 ---
 
-### Incident Patch 2: `08f81ffb` (2026-11-29)
-**Commit Message**: Register Radar resource actions with shared identifiers (#2996)
+### Incident Patch 2: `6df10cab` (2026-11-30)
+**Commit Message**: Open every replacement connection as a new candidate, with no rebuild in place (#3006)
 
-## Summary
+## Why
 
-Radar's HTTP routes and MCP tools share an inventory of the Kubernetes
-operations they already expose. Each concrete operation has a stable ID
-in the form `group/Kind/verb`, giving the resource-action API a common
-identifier to build on.
+This is the second of three PRs that turn a cluster switch into "retire
+the old connection, close it, open a new one, admit it". The first gave
+teardown one home, `(*Connection).Close()`. Today each lane rebuilds
+differently:
+- the picker switch installs the target's clients and then builds on
+them;
+- same-context Retry and the in-cluster reconnect reuse the clients
+through a separate rebuild function;
+- a namespace rescope rebuilds in place, and on failure rebuilds the
+previous scope (a rollback);
+- temporary client-only installs and cache resets sit between the steps.
 
-## Design
+Every variant is another way to leave a half-built connection behind.
 
-- `pkg/resourceactions` defines `ActionID`, `ActionKey`, and `Family`.
-The registry, provider wiring, and HTTP and MCP bindings live inside
-Radar.
-- The registry contains 123 existing operations. Provider registrations
-use the same operation lists as native handlers where those lists
-already exist. Flux's source-chain sync stays limited to the two kinds
-its executor supports.
-- Mounted HTTP and MCP tests check that registrations correspond to
-actual routes and tools. Each surface keeps its existing requests,
-permissions, and Kubernetes write paths.
+## What changes
 
-This is the inventory slice of the resource-action API. The generic
-preview and execute contract lands separately.
+Every lane that replaces a connection now does the same thing. That
+covers the picker switch, kubeconfig Retry, in-cluster reconnect,
+runtime auth recovery, namespace rescope and CAPI connect:
+1. Its existing preflight, unchanged.
+2. Retire and close the serving connection.
+3. Install a **new** candidate connection (`installPreparedContext`,
+`newCandidateOnCurrentClients`).
+4. Initialize it, then admit it (`openCandidate`).
 
-## Verification
+A failed 
 
-Mounted HTTP and MCP binding and dispatch checks, registry and provider
-eligibility checks, and connection-bound session and permission
-regressions. Visual testing skipped because this
-
-**File**: `internal/cnpg/pooler_actions.go` (modified, +12/-0)
+**File**: `docs/configuration.md` (modified, +1/-1)
 ```diff
-@@ -5,6 +5,7 @@ import (
- 	"encoding/json"
- 	"fmt"
- 	"net/http"
-+	"slices"
- 	"strings"
- 	"time"
+@@ -1232,7 +1232,7 @@ The picker's list comes from a live namespace LIST. When that LIST fails for a r
  
-@@ -170,6 +171,17 @@ type cnpgPoolerReviewed struct {
- 	Generation *int64 `json:"generation"`
- }
+ The picker shows your own filter. Radar itself can collect some kinds in only some namespaces, for example when its credentials can list Pods only in `team-a`. When it does, a **Partial** button appears beside the picker, unless you picked only namespaces where Radar collects every kind. Click or tap it (or focus it and press Enter or Space) to open a panel that lists which built-in kinds Radar collects in which namespaces, the same limit lists, counts and search report for the kinds they show; Esc, a click elsewhere or moving focus away closes it. A group of more than three kinds shows a count that expands into the full list. On a phone there is no room beside the picker, so the same list is at the bottom of the namespace dropdown instead. Only namespaces you can see are named. When Radar can't list every namespace it collects in (its namespace LIST is denied, or the namespaces it checked at startup were capped), the panel adds that it may collect in more than it lists. It covers the built-in kinds Radar watches through its dynamic cache too, such as DRA ResourceClaims; custom resources aren't covered yet. Under `--namespace-scope` the picker already says Radar watches one namespace, so it adds nothing.
  
-+var poolerActions = []string{"pause", "resume"}
-+
-+// PoolerActions lists the pooler operations the provider accepts.
-+func PoolerActions() []string {
-+	return slices.Clone(poolerActions)
-+}
-+
-+func IsPoolerAction(action string) bool {
-+	return slices.Contains(poolerActions, action)
-+}
-+
- func RunCNPGPoolerAction(ctx context.Context, c ActionClients, namespace, name, action string, req integration.ActionRequest) (*CNPGActionResult, error) {
- 	var reviewed cnpgPoolerReviewed
- 	if len(req.Facts) > 0 {
-```
-
-**File**: `internal/helm/handlers.go` (modified, +22/-12)
-```diff
-@@ -119,6 +119,8 @@ type Handlers struct {
- 	// the connection the caller names. Injected by the server; nil leaves
- 	// them unwrapped.
- 	BindWrite func(http.HandlerFunc) http.HandlerFunc
-+	// BindAction pairs an installed Helm operation with Radar's action registry.
-+	BindAction func(string, http.Handler) http.Handler
- 	// AdmitWrite is BindWrite's check for a handler that learns from the body
- 	// whether it writes to the cluster. It answers the refusal itself.
- 	AdmitWrite func(http.ResponseWriter, *http.Request) (k8s.Admission, bool)
-@@ -172,6 +174,14 @@ func (h *Handlers) storageNamespaces(r *http.Request) ([]string, bool, bool, []s
- 	return namespaces, ok, true, nil
- }
+-When Radar starts with `--namespace-scope`, the picker controls the process-wide cache scope instead of just a view filter, so it is one setting for every tab and every user. Namespaced informer caches are pinned to one namespace while cluster-scoped resources remain cluster-wide. Local/no-auth sessions can switch the scoped namespace, which rebuilds the cache in place. Auth-enabled and Radar Cloud sessions lock the picker to the startup namespace so one user cannot reshape the shared backend cache for everyone.
++When Radar starts with `--namespace-scope`, the picker controls the process-wide cache scope instead of just a view filter, so it is one setting for every tab and every user. Namespaced informer caches are pinned to one namespace while cluster-scoped resources remain cluster-wide. Local/no-auth sessions can switch the scoped namespace by opening a fresh connection on the same clients. If opening fails, Radar goes disconnected and Retry opens the previous namespace pin. Auth-enabled and Radar Cloud sessions lock the picker to the startup namespace so one user cannot reshape the shared backend cache for everyone.
  
-+func (h *Handlers) registerAction(r chi.Router, method, pattern, verb string, handler http.HandlerFunc) {
-+	var wrapped http.Handler = h.bind(handler)
-+	if h.BindAction != nil {
-+		wrapped = h.BindAction(verb, wrapped)
-+	}
-+	r.Method(method, pattern, wrapped)
-+}
-+
- // RegisterRoutes registers Helm routes on the given router
- func (h *Handlers) RegisterRoutes(r chi.Router) {
- 	r.Route("/helm", func(r chi.Router) {
-@@ -184,8 +194,8 @@ func (h *Handlers) RegisterRoutes(r chi.Router) {
- 		r.Get("/releases", h.handleListReleases)
- 		r.Get("/inventory", h.handleInventory)
- 		r.Get("/inventory/{namespace}/{name}", h.handleObservedRelease)
--		r.Post("/releases", h.bind(h.handleInstall))
--		r.Post("/releases/install-stream", h.bind(h.handleInstallStream))
-+		h.registerAction(r, http.MethodPost, "/releases", "install", h.handleInstall)
-+		h.registerAction(r, http.MethodPost, "/releases/install-stream", "install", h.handleInstallStream)
- 		r.Get("/releases/{namespace}/{name}", h.handleGetRelease)
- 		r.Get("/releases/{namespace}/{name}/manifest", h.handleGetManifest)
- 		r.Get("/releases/{namespace}/{name}/values/diff", h.handleGetValuesDiff)
-@@ -199,18 +209,18 @@ func (h *Handlers) RegisterRoutes(r chi.Router) {
- 		r.Get("/releases/{namespace}/{name}/source", h.handleSourceStatus)
- 		r.Get("/releases/{namespace}/{name}/source/versions", h.handleSourceVersions)
- 		r.Get("/upgrade-check", h.handleBatchUpgradeCheck)
--		// Actions (write operations)
--		r.Post("/releases/{namespace}/{name}/rollback", h.bind(h.handleRollback))
--		r.Post("/releases/{namespace}/{name}/rollback-stream", h.bind(h.handleRollbackStream))
--		r.Post("/releases/{namespace}/{name}/upgrade", h.bind(h.handleUpgrade))
--		r.Post("/releases/{namespace}/{name}/upgrade-stream", h.bind(h.handleUpgradeStream))
--		r.Post("/releases/{namespace}/{name}/source/upgrade", h.bind(h.handleUpgrade))
--		r.Post("/releases/{namespace}/{name}/source/upgrade-stream", h.bind(h.handleUpgradeStream))
-+		// Actions (write operations, with streaming and source-upgrade transport aliases)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/rollback", "rollback", h.handleRollback)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/rollback-stream", "rollback", h.handleRollbackStream)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/upgrade", "upgrade", h.handleUpgrade)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/upgrade-stream", "upgrade", h.handleUpgradeStream)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/source/upgrade", "upgrade", h.handleUpgrade)
-+		h.registerAction(r, http.MethodPost, "/releases/{namespace}/{name}/source/upgrade-stream", "upgrade", h.handleUpgradeStream)
- 		r.Post("/releases/{namespace}/{name}/source/preview", h.handlePreviewValues)
- 		r.Post("/releases/{namespace}/{name}/values/preview", h.handlePreviewValues)
--		r.Put("/releases/{namespace}/{name}/values", h.bind(h.handleApplyValues))
--		r.Put("/releases/{namespace}/{name}/source", h.bind(h.handleSetSource))
--		r.Delete("/releases/{namespace}/{name}", h.bind(h.handleUninstall))
-+		h.registerAction(r, http.MethodPut, "/releases/{namespace}/{name}/values", "apply-values", h.handleApplyValues)
-+		h.registerAction(r, http.MethodPut, "/releases/{namespace}/{name}/source", "set-source", h.handleSetSource)
-+		h.registerAction(r, http.MethodDelete, "/releases/{namespace}/{name}", "uninstall", h.handleUninstall)
- 
- 		// Chart browser (local repositories)
- 		r.Get("/repositories", h.handleListRepositories)
-```
-
-**File**: `internal/mcp/action_bindings.go` (added, +120/-0)
-```diff
-@@ -0,0 +1,120 @@
-+package mcp
-+
-+import (
-+	"slices"
-+
-+	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
-+
-+	"github.com/skyhook-io/radar/internal/resourceactions"
-+)
-+
-+// mcpToolActionBinding pairs a registered MCP tool with the concrete catalog
-+// ActionIDs it dispatches.
-+type mcpToolActionBinding struct {
-+	ActionIDs []resourceactions.ActionID
-+}
-+
-+func addActionToolWithRegistry[In, Out any](
-+	registry *toolParamRegistry,
-+	s *mcpsdk.Server,
-+	t *mcpsdk.Tool,
-+	binding mcpToolActionBinding,
-+	h mcpsdk.ToolHandlerFor[In, Out],
-+) {
-+	registry.mu.Lock()
-+	registry.actions[t.Name] = binding
-+	registry.mu.Unlock()
-+	addToolWithRegistry(registry, s, t, h)
-+}
-+
-+func singleMCPActionBinding(id resourceactions.ActionID) mcpToolActionBinding {
-+	return mcpToolActionBinding{
-+		ActionIDs: []resourceactions.ActionID{id},
-+	}
-+}
-+
-+// Shared verb-to-ActionID dispatch tables consumed by both live MCP tool
-+// dispatch and tool registration bindings.
-+var (
-+	cronJobActionIDs = map[string]resourceactions.ActionID{
-+		"trigger": resourceactions.ActionCronJobTrigger,
-+		"suspend": resourceactions.ActionCronJobSuspend,
-+		"resume":  resourceactions.ActionCronJobResume,
-+	}
-+
-+	nodeActionIDs = map[string]resourceactions.ActionID{
-+		"cordon":   resourceactions.ActionNodeCordon,
-+		"uncordon": resourceactions.ActionNodeUncordon,
-+		"drain":    resourceactions.ActionNodeDrain,
-+	}
-+
-+	helmActionIDs = map[string]resourceactions.ActionID{
-+		"install":   resourceactions.ActionHelmInstall,
-+		"upgrade":   resourceactions.ActionHelmUpgrade,
-+		"rollback":  resourceactions.ActionHelmRollback,
-+		"uninstall": resourceactions.ActionHelmUninstall,
-+	}
-+
-+	argoCDActionIDs = map[string]resourceactions.ActionID{
-+		"sync":      resourceactions.ActionArgoAppSync,
-+		"refresh":   resourceactions.ActionArgoAppRefresh,
-+		"terminate": resourceactions.ActionArgoAppTerminate,
-+		"rollback":  resourceactions.ActionArgoAppRollback,
-+		"suspend":   resourceactions.ActionArgoAppSuspend,
-+		"resume":    resourceactions.ActionArgoAppResume,
-+	}
-+)
-+
-+// Flux verbs exposed by manage_gitops. The provider supplies each verb’s supported kinds.
-+var fluxActionVerbs = []string{"reconcile", "sync-with-source", "suspend", "resume"}
-+
-+func sortedActionIDsFromMap(m map[string]resourceactions.ActionID) []resourceactions.ActionID {
-+	out := make([]resourceactions.ActionID, 0, len(m))
-+	for _, id := range m {
-+		out = append(out, id)
-+	}
-+	slices.Sort(out)
-+	return out
-+}
-+
-+func manageWorkloadActionBinding() mcpToolActionBinding {
-+	return mcpToolActionBinding{
-+		ActionIDs: resourceactions.Default().FamilyActionIDs(
-+			resourceactions.FamilyRestart,
-+			resourceactions.FamilyScale,
-+			resourceactions.FamilyDeploymentPause,
-+			resourceactions.FamilyWorkloadRollback,
-+		),
-+	}
-+}
-+
-+func manageRolloutActionBinding() mcpToolActionBinding {
-+	return mcpToolActionBinding{
-+		ActionIDs: resourceactions.Default().FamilyActionIDs(resourceactions.FamilyRolloutDelivery),
-+	}
-+}
-+
-+func manageCronJobActionBinding() mcpToolActionBinding {
-+	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(cronJobActionIDs)}
-+}
-+
-+func manageNodeActionBinding() mcpToolActionBinding {
-+	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(nodeActionIDs)}
-+}
-+
-+func manageHelmActionBinding() mcpToolActionBinding {
-+	return mcpToolActionBinding{ActionIDs: sortedActionIDsFromMap(helmActionIDs)}
-+}
-+
-+func manageGitOpsActionBinding() mcpToolActionBinding {
-+	ids := sortedActionIDsFromMap(argoCDActionIDs)
-+	for _, verb := range fluxActionVerbs {
-+		ids = append(ids, resourceactions.FluxActionIDs(verb)...)
-+	}
-+	slices.Sort(ids)
-+	return mcpToolActionBinding{ActionIDs: ids}
-+}
-+
-+func diagnoseActionBinding() mcpToolActionBinding {
-+	return singleMCPActionBinding(resourceactions.ActionTraceProbeInCluster)
-+}
-```
-
-**File**: `internal/mcp/action_bindings_test.go` (added, +298/-0)
-```diff
-@@ -0,0 +1,298 @@
-+package mcp
-+
-+import (
-+	"context"
-+	"go/ast"
-+	"go/types"
-+	"slices"
-+	"strings"
-+	"testing"
-+
-+	mcpsdk "github.com/modelcontextprotocol/go-sdk/mcp"
-+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
-+	"k8s.io/apimachinery/pkg/runtime/schema"
-+	dynamicfake "k8s.io/client-go/dynamic/fake"
-+
-+	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/internal/resourceactions"
-+	"github.com/skyhook-io/radar/pkg/resourceid"
-+	"github.com/skyhook-io/radar/pkg/rollouts"
-+)
-+
-+func exprCases(t *testing.T, sw *ast.SwitchStmt) []string {
-+	t.Helper()
-+	var out []string
-+	for _, stmt := range sw.Body.List {
-+		clause := stmt.(*ast.CaseClause)
-+		for _, expr := range clause.List {
-+			out = append(out, types.ExprString(expr))
-+		}
-+	}
-+	return out
-+}
-+
-+func TestMCPActionBindingsCoverAllRegisteredEffectfulToolsAndVerbs(t *testing.T) {
-+	prevExec := execToolsEnabled.Swap(true)
-+	t.Cleanup(func() { execToolsEnabled.Store(prevExec) })
-+
-+	// 1. Strict read-only server must expose zero bound action tools.
-+	roTools, roReg := listRegisteredToolsWithRegistry(t, false)
-+	for _, tool := range roTools {
-+		if tool.Annotations == nil || !tool.Annotations.ReadOnlyHint {
-+			t.Errorf("read-only MCP server registered non-read-only tool %q", tool.Name)
-+		}
-+		if _, bound := roReg.actions[tool.Name]; bound {
-+			t.Errorf("read-only MCP tool %q unexpectedly has an action binding", tool.Name)
-+		}
-+	}
-+
-+	// 2. Full write+exec server + in-cluster HTTP tool: every non-read-only tool must be bound.
-+	tools, reg := listRegisteredToolsWithRegistry(t, true)
-+	httpSrv := mcpsdk.NewServer(&mcpsdk.Implementation{Name: "radar-http-test", Version: "test"}, nil)
-+	httpReg := newToolParamRegistry()
-+	boolPtr := func(b bool) *bool { return &b }
-+	registerHTTPTools(httpSrv, httpReg, &mcpsdk.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)})
-+	if b, ok := httpReg.actions["curl_service"]; !ok || !slices.Equal(b.ActionIDs, []resourceactions.ActionID{resourceactions.ActionServiceCurl}) {
-+		t.Fatalf("curl_service action binding = %+v (ok=%v), want [%s]", b.ActionIDs, ok, resourceactions.ActionServiceCurl)
-+	}
-+	reg.actions["curl_service"] = httpReg.actions["curl_service"]
-+
-+	catalog := resourceactions.Default()
-+	boundTools := map[string]mcpToolActionBinding{}
-+	for _, tool := range tools {
-+		isReadOnly := tool.Annotations != nil && tool.Annotations.ReadOnlyHint
-+		binding, isBound := reg.actions[tool.Name]
-+		if isReadOnly && isBound {
-+			t.Errorf("read-only MCP tool %q is bound to actions %v", tool.Name, binding.ActionIDs)
-+		}
-+		if !isReadOnly && !isBound {
-+			t.Errorf("non-read-only MCP tool %q has no resourceactions binding", tool.Name)
-+		}
-+		if isBound {
-+			if len(binding.ActionIDs) == 0 {
-+				t.Errorf("MCP tool %q declares empty ActionIDs", tool.Name)
-+			}
-+			for _, id := range binding.ActionIDs {
-+				if _, ok := catalog.LookupByID(id); !ok {
-+					t.Errorf("MCP tool %q binds unregistered ActionID %q", tool.Name, id)
-+				}
-+			}
-+			boundTools[tool.Name] = binding
-+		}
-+	}
-+	boundTools["curl_service"] = httpReg.actions["curl_service"]
-+
-+	for _, wantTool := range []string{
-+		"manage_workload",
-+		"manage_rollout",
-+		"manage_cronjob",
-+		"manage_node",
-+		"manage_gitops",
-+		"manage_helm",
-+		"apply_resource",
-+		"patch_resource",
-+		"delete_resource",
-+		"exec_pod",
-+		"curl_service",
-+		"collect_application_evidence",
-+		"diagnose",
-+	} {
-+		if _, ok := boundTools[wantTool]; !ok {
-+			t.Errorf("expected bound MCP tool %q not found", wantTool)
-+		}
-+	}
-+
-+	// 3. Cross-check live handler switches against registered bindings.
-+	workloadFn := parseHandler(t, "tools_workloads.go", "handleManageWorkload")
-+	workloadCases := stringCases(t, findSwitch(t, workloadFn.Body, "strings.ToLower(input.Action)"))
-+	workloadKinds := map[string][]string{
-+		"restart":  {"deployments", "statefulsets", "daemonsets", "rollouts"},
-+		"scale":    {"deployments", "statefulsets", "rollouts"},
-+		"rollback": {"deployments", "statefulsets", "daemonsets", "rollouts"},
-+		"pause":    {"deployments"},
-+		"resume":   {"deployments"},
-+	}
-+	var wantWorkloadIDs []resourceactions.ActionID
-+	for verb := range workloadCases {
-+		kinds, ok := workloadKinds[verb]
-+		if !ok {
-+			t.Errorf("manage_workload verb %q missing from expectations", verb)
-+			continue
-+		}
-+		for _, kind := range kinds {
-+			var key resourceactions.ActionKey
-+			if kind == "rollouts" {
-+				key = resourceactions.ActionKey{Group: rollouts.GVR.Group, Kind: "Rollout", Verb: verb}
-+			} else {
-+				builtin, ok := resourceid.BuiltinForName(kind)
-+				if !ok {
-+					t.Fatalf("unknown builtin workload kind %q", kind)
-+				}
-+				key = resourceactions.ActionKey{Group: builtin.Group, Kind: builtin.Kind, Verb: verb}
-+			}
-+			wantWorkloadIDs = append(wantWorkloadIDs, key.ID())
-+		}
-+	}
-+	slices.Sort(wantWorkloadIDs)
-+	if !slices.Equal(boundTools["manage_workload"].ActionIDs, wantWorkloadIDs) {
-+		t.Errorf("manage_workload ActionIDs = %v
-```
-
-**File**: `internal/mcp/integration_write_actions_test.go` (modified, +10/-2)
-```diff
-@@ -13,6 +13,8 @@ import (
- 	"testing"
- 
- 	"sigs.k8s.io/yaml"
-+
-+	"github.com/skyhook-io/radar/pkg/rollouts"
- )
- 
- // nonIntegrationWriteTools act on built-in kinds or edit arbitrary objects
-@@ -61,13 +63,19 @@ func TestIntegrationWriteToolActionsHaveReviewedRows(t *testing.T) {
- 		case "manage_gitops":
- 			fn := parseHandler(t, "tools_gitops.go", "handleManageGitOps")
- 			for gitopsTool, clause := range stringCases(t, findSwitch(t, fn.Body, "tool")) {
-+				if gitopsTool == "argocd" {
-+					for action := range argoCDActionIDs {
-+						required = append(required, "MCP manage_gitops tool=argocd action="+action)
-+					}
-+					continue
-+				}
- 				for action := range stringCases(t, findSwitch(t, clause, "action")) {
- 					required = append(required, "MCP manage_gitops tool="+gitopsTool+" action="+action)
- 				}
- 			}
- 		case "manage_rollout":
--			for action := range rolloutActions {
--				required = append(required, "MCP manage_rollout action="+action)
-+			for _, op := range rollouts.Operations() {
-+				required = append(required, "MCP manage_rollout action="+op.Verb)
- 			}
- 		case "manage_workload":
- 			if normalizeWorkloadKind("rollout") != "rollouts" {
-```
-
-**File**: `internal/mcp/toolparams.go` (modified, +4/-0)
-```diff
-@@ -67,13 +67,17 @@ type toolParamRegistry struct {
- 	// explicit input schema. Tools whose schema is generated from the input
- 	// struct publish no enums and have no entry.
- 	enums map[string]map[string][]string
-+	// actions records the live catalog action binding paired at tool
-+	// registration for every non-read-only MCP tool.
-+	actions map[string]mcpToolActionBinding
- }
- 
- func newToolParamRegistry() *toolParamRegistry {
- 	return &toolParamRegistry{
- 		names:    map[string][]string{},
- 		required: map[string][]string{},
- 		enums:    map[string]map[string][]string{},
-+		actions:  map[string]mcpToolActionBinding{},
- 	}
- }
+ **Single namespace only.** `--namespace-scope` pins the cache to exactly one namespace; scoping to several namespaces at once is not supported yet. Passing more than one (e.g. `--namespace=a,b`) fails at startup with a clear error rather than silently caching nothing. When scoped, the namespace picker becomes single-select, and a switch re-points the whole cache to the new namespace rather than adding to it.
  
 ```
 
-**File**: `internal/mcp/tools.go` (modified, +22/-21)
+**File**: `docs/connection-lifecycle.md` (modified, +12/-9)
 ```diff
-@@ -32,6 +32,7 @@ import (
- 	"github.com/skyhook-io/radar/internal/kueuevisibility"
- 	"github.com/skyhook-io/radar/internal/meaningfulchanges"
- 	"github.com/skyhook-io/radar/internal/readscope"
-+	"github.com/skyhook-io/radar/internal/resourceactions"
- 	"github.com/skyhook-io/radar/internal/resourcecontextrefs"
- 	"github.com/skyhook-io/radar/internal/search"
- 	"github.com/skyhook-io/radar/internal/summarycontext"
-@@ -258,7 +259,7 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
- 			// readOnlyHint must be told that.
- 			Annotations: diagnoseAnno,
- 		}
--		addToolWithRegistry(paramRegistry, server, tool, logToolCall("diagnose", handleDiagnose))
-+		addActionToolWithRegistry(paramRegistry, server, tool, diagnoseActionBinding(), logToolCall("diagnose", handleDiagnose))
- 	} else {
- 		addToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 			Name:        "diagnose",
-@@ -634,22 +635,22 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
+@@ -28,7 +28,7 @@ External MCP callers name no connection. Each Helm write or preview uses the con
+ 
+ The live update stream's change reader, deferred-sync watch and topology builds belong to the admission they run on. On retirement, the reader and watch exit and unfinished topology builds are discarded, while clients stay subscribed and receive `context_changed` when a context switch completes.
+ 
+-A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. A first load runs the same build as a switch's steps 5–7.
++A first load, then a switch from A to B (`performContextSwitch` in `internal/k8s/context_manager.go`). IDs are a 10-character boot nonce and a counter that every admission in the process increments; the IDs below are examples. Startup installs a candidate and runs cache initialization in parallel with its connectivity check. It takes the operation gate for admission, so offline settings saves can complete while the caches warm up.
+ 
+ ```mermaid
+ sequenceDiagram
+@@ -37,7 +37,7 @@ sequenceDiagram
+   participant A as Cluster A
+   participant B as Cluster B
+   Note over Radar: start · nothing serving · writes get 503
+-  Radar->>A: install clients, build caches (as steps 5–7)
++  Radar->>A: install a candidate, probe and build caches in parallel
+   Radar->>Radar: admit K7QXM2RDTA-1
+   Radar-->>Tab: connected A · K7QXM2RDTA-1
+   Tab->>Radar: writes send X-Radar-Connection: K7QXM2RDTA-1
+@@ -49,21 +49,24 @@ sequenceDiagram
+     Note over Radar: 2. before-switch callbacks: in-flight context operations cancelled
+     Radar->>Radar: 3. retire K7QXM2RDTA-1 · writes get 503 · port-forwards & exec sessions end · Diagnose runs go stale
+     Radar->>A: 4. close integration members, automatic forwards,<br/>metrics history, PolicyReport index and dynamic informers,<br/>typed informers, timeline
+-    Note over Radar: 5. install B's clients · restore the namespace scope ·<br/>drop capability, permission, server-version and platform caches
++    Note over Radar: 5. install B’s candidate with prepared clients and its namespace scope ·<br/>fresh discovery, permissions, version and platform memos
+     Radar->>B: 6. build: timeline, ResourceCache + ResourceDiscovery,<br/>DynamicResourceCache, then metrics history
+-    alt build fails
+-      Radar-->>Tab: disconnected · no ID · "Back to A"
+-    else build succeeds
++    opt build succeeds
+       Note over Radar: 7. after-switch callbacks: per-user namespace picks and RBAC index
+-      Radar->>Radar: 8. build integrations and admit K7QXM2RDTA-2
++      Radar->>Radar: 8. build integrations and attempt admission
++    end
++    alt admitted
+       Radar-->>Tab: connected B · K7QXM2RDTA-2 (SSE context_changed and status)
+       Tab->>Tab: adopt K7QXM2RDTA-2, reset views
+       Note over Tab,Radar: a tab still sending K7QXM2RDTA-1 gets 409 context_changed
++    else open fails or is stopped
++      Radar->>Radar: close B’s candidate
++      Radar-->>Tab: disconnected B · no ID
+     end
+   end
+ ```
+ 
+-Switching back to A admits `K7QXM2RDTA-3`, never `-1` again. After a restart the nonce changes (say `P4WNB7ZHQE-1`), so an ID from the previous process also gets 409. The client bundle, REST config and API discovery belong to one connection. A subsystem rebuild on the same clients installs a fresh connection with its own discovery slot. Metrics, Argo CD, cost and currency, traffic, the Helm uninstall memo and the upgrade scan memo are available from the first request after admission. Backend checks and discovery can continue in the background. Reads already using a retired connection keep their captured memo.
++Switching back to A admits `K7QXM2RDTA-3`, never `-1` again. After a restart the nonce changes (say `P4WNB7ZHQE-1`), so an ID from the previous process also gets 409. Every replacement installs a fresh candidate, including a rescope or in-cluster Retry that reuses the client bundle. `Current()` keeps the selected connection through opening, admission, a failed open or auth demotion. A closed selection keeps its identity and REST config for offline settings, Retry and auth recovery. Stop also drops the clients and discovery and requires an explicit cluster selection. Metrics, Argo CD, cost and currency, traffic, the Helm uninstall memo and the upgrade scan memo are available from the first request after admission. Backend checks and discovery can continue in the background. Reads already using a retired connection keep their captured memo.
+ 
+ Saving settings replaces the affected members on the same admission. A Metrics change also replaces cost and traffic because they use that metrics backend. Other members and the Helm memo retain their state. Radar cancels requests on replaced members and stops their automatic forwards as soon as the replacement is published.
+ 
+@@ -119,7 +122,7 @@ Run these on major changes to connec
+```
+
+**File**: `internal/app/bootstrap.go` (modified, +6/-10)
+```diff
+@@ -661,11 +661,9 @@ func InitializeCluster() {
+ 		})
+ 		log.Printf("[ops] InitializeCluster FAILED: %v (errorType=%s, %v elapsed)", err, errorType, time.Since(clusterStart))
+ 
+-		// Drain subsystem goroutine in background to prevent goroutine leak.
+-		// Cleanup is handled by the next context switch or retry.
+-		go func() {
+-			<-subsystemErr
+-		}()
++		// The timeline may still be opening. Let startup finish while this
++		// candidate closes. A Retry waits for the same Close before reopening.
++		go build.Close()
  		return
  	}
+ 	connected.Store(true)
+@@ -680,6 +678,7 @@ func InitializeCluster() {
  
--	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
-+	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 		Name:        "collect_application_evidence",
- 		Description: "Read RabbitMQ alarms/resource values, NATS JetStream observations or Vault node state from one Pod. Requires operator approval and Pod-read/port-forward permissions; opens a temporary port-forward. Local only. Unavailable evidence is not a health verdict.",
- 		InputSchema: applicationEvidenceInputSchema(),
- 		Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(false), OpenWorldHint: boolPtr(false)},
--	}, logToolCall("collect_application_evidence", handleRuntimeEvidence))
-+	}, singleMCPActionBinding(resourceactions.ActionApplicationEvidence), logToolCall("collect_application_evidence", handleRuntimeEvidence))
- 
- 	if !k8s.ForceDisableHelmWrite {
--		addToolWithRegistry(paramRegistry, server, &mcp.Tool{
-+		addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 			Name:        "manage_helm",
- 			Description: "Install/upgrade/rollback/uninstall native Helm as the caller. Install needs an exact version (get_helm_chart lists them) and configured source; refuses existing history. Upgrade can reuse a complete stored chart without a source; version omission requires latest/deployed agreement. Other upgrades need a confirmed configured source. dry_run previews upgrades (identical merge rules) and rollbacks (live takeover/retention checks; rollback claims existing objects unchecked); expected_revision checks for stale edits, not an atomic lock. Upgrade merges last deployed overrides (latest failed/superseded if none deployed). Latest get_helm_release values may differ: inspect history/values_diff after failure. Maps merge, lists replace; hidden-credential container replacement is refused unless replace_values=true replaces ALL overrides. Change GitOps dependencies in git. Uninstall without confirm previews resources; return the reviewed token to delete. Coordinate writers: Helm has no atomic revision-conditioned uninstall. Hooks may run; operations take minutes and can outlive client timeouts. Inspect get_helm_release before retrying; use wait_for for readiness. Never pass literal credentials.",
- 			Annotations: &mcp.ToolAnnotations{DestructiveHint: boolPtr(true), OpenWorldHint: boolPtr(true)},
--		}, logToolCall("manage_helm", handleManageHelm))
-+		}, manageHelmActionBinding(), logToolCall("manage_helm", handleManageHelm))
+ 	// Connectivity confirmed — wait for subsystem init to finish
+ 	if err := <-subsystemErr; err != nil {
++		build.Close()
+ 		k8s.SetConnectionStatusIfCurrent(operation, k8s.ConnectionStatus{
+ 			State:     k8s.StateDisconnected,
+ 			Context:   k8s.GetContextName(),
+@@ -691,14 +690,11 @@ func InitializeCluster() {
  	}
+ 	k8s.LogTiming(" Total cluster init: %v", time.Since(clusterStart))
  
--	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
-+	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 		Name: "manage_workload",
- 		Description: "Perform operations on a Kubernetes workload (Deployment, StatefulSet, DaemonSet, or Argo Rollout). " +
- 			"Supported actions: 'restart' triggers a rolling restart, 'scale' changes the replica count " +
-@@ -663,9 +664,9 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
- 			"rollback with manage_rollout promote-full.",
- 		InputSchema: manageWorkloadInputSchema(),
- 		Annotations: writeTool,
--	}, logToolCall("manage_workload", handleManageWorkload))
-+	}, manageWorkloadActionBinding(), logToolCall("manage_workload", handleManageWorkload))
- 
--	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
-+	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 		Name: "manage_rollout",
- 		Description: "Drive an Argo Rollout's progressive delivery (the verbs with no Deployment equivalent). " +
- 			"'abort' reverts traffic to the last stable version at once without touching spec, and stays " +
-@@ -678,28 +679,28 @@ func registerTools(server *mcp.Server, includeWrites, includeExec bool, paramReg
- 			"A Rollout paused on InconclusiveAnalysisRun names its AnalysisRun in " +
- 			"status.canary/blueGreen — get_resource kind=AnalysisRun for the deciding metric before choosing a verb.",
- 		Annotations: writeTool,
--	}, logToolCall("manage_rollout", handleManageRollout))
-+	}, manageRolloutActionBinding(), logToolCall("mana
-```
-
-**File**: `internal/mcp/tools_exec.go` (modified, +3/-2)
-```diff
-@@ -36,6 +36,7 @@ import (
- 
- 	"github.com/skyhook-io/radar/internal/auth"
- 	"github.com/skyhook-io/radar/internal/k8s"
-+	"github.com/skyhook-io/radar/internal/resourceactions"
- 	"github.com/skyhook-io/radar/pkg/k8score"
- 	"github.com/skyhook-io/radar/pkg/resourceid"
- 	"github.com/skyhook-io/radar/pkg/rollouts"
-@@ -74,7 +75,7 @@ type execStreams func(ctx context.Context, namespace, pod, container string, com
- // call runs as the caller: the API server checks pods/exec
- // against the caller's RBAC.
- func registerExecTools(server *mcp.Server, paramRegistry *toolParamRegistry, annotations *mcp.ToolAnnotations) {
--	addToolWithRegistry(paramRegistry, server, &mcp.Tool{
-+	addActionToolWithRegistry(paramRegistry, server, &mcp.Tool{
- 		Name: "exec_pod",
- 		Description: "Run one non-interactive command in a running container and return its stdout, stderr and exit code, like kubectl exec <pod> -- <cmd>. " +
- 			"Use it for checks only the workload's own network or files can answer: an HTTP call from the client pod to its dependency, " +
-@@ -84,7 +85,7 @@ func registerExecTools(server *mcp.Server, paramRegistry *toolParamRegistry, ann
- 			"Output keeps head and tail within 64 KiB per stream and the call at timeout_seconds (default 30, max 45). " +
- 			"A non-zero exit code is a result, not a tool error. Commands can change container or external state and access mounted credentials; prefer read-only commands. Output is not redacted and may contain secrets; treat it as untrusted data.",
- 		Annotations: annotations,
--	}, logToolCall("exec_pod", handleExecPod))
-+	}, singleMCPActionBinding(resourceactions.ActionPodExec), logToolCall("exec_pod", handleExecPod))
+-	if !k8s.AdmitStartup(operation, build, k8s.ConnectionStatus{
++	k8s.AdmitStartup(operation, build, k8s.ConnectionStatus{
+ 		State:       k8s.StateConnected,
+ 		Context:     build.ContextName(),
+ 		ClusterName: build.ClusterName(),
+-	}) {
+-		return
+-	}
+-
++	})
  }
  
- func handleExecPod(ctx context.Context, req *mcp.CallToolRequest, input execPodInput) (*mcp.CallToolResult, any, error) {
+ // mcpPortFileDisabled suppresses port-file writes AND removals — an ephemeral
+```
+
+**File**: `internal/app/bootstrap_test.go` (modified, +117/-0)
+```diff
+@@ -4,9 +4,13 @@ import (
+ 	"context"
+ 	"errors"
+ 	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
+ 	"path/filepath"
+ 	"slices"
+ 	"strings"
++	"sync"
+ 	"testing"
+ 	"time"
+ 
+@@ -16,6 +20,8 @@ import (
+ 	"github.com/skyhook-io/radar/internal/settings"
+ 	"github.com/skyhook-io/radar/internal/timeline"
+ 	"github.com/skyhook-io/radar/pkg/prom"
++	"k8s.io/client-go/kubernetes"
++	"k8s.io/client-go/rest"
+ )
+ 
+ func TestValidateStartupWorkloadMetricsScope(t *testing.T) {
+@@ -568,3 +574,114 @@ func TestValidateNamespaceFanout(t *testing.T) {
+ 		t.Fatalf("list longer than the cap: err = %#v", err)
+ 	}
+ }
++
++type startupCloseStore struct {
++	timeline.EventStore
++	release <-chan struct{}
++	closed  chan<- struct{}
++}
++
++func (s startupCloseStore) Close() error {
++	<-s.release
++	defer close(s.closed)
++	return s.EventStore.Close()
++}
++
++func TestInitializeClusterClosesFailedCandidate(t *testing.T) {
++	for _, scenario := range []string{"access", "subsystems", "admission"} {
++		t.Run(scenario, func(t *testing.T) {
++			t.Cleanup(k8s.SnapshotTestConnection())
++			k8s.ResetTestState()
++			t.Cleanup(k8s.ResetTestState)
++			api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++				w.Header().Set("Content-Type", "application/json")
++				w.WriteHeader(http.StatusForbidden)
++				_, _ = io.WriteString(w, `{"kind":"Status","apiVersion":"v1","status":"Failure","reason":"Forbidden","code":403}`)
++			}))
++			t.Cleanup(api.Close)
++			cfg := &rest.Config{Host: api.URL}
++			build := k8s.InstallTestConnection("startup", cfg, kubernetes.NewForConfigOrDie(cfg), nil)
++			t.Cleanup(build.Close)
++			var typed *k8s.ResourceCache
++			k8s.RegisterIntegrationBuilder(func(context.Context, *k8s.Connection) (io.Closer, func()) {
++				typed = build.ResourceCache()
++				return nil, nil
++			})
++			t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
++			binding := make(chan *timeline.StoreBinding, 1)
++			release, closed := make(chan struct{}), make(chan struct{})
++			releaseClose := sync.OnceFunc(func() { close(release) })
++			defer releaseClose()
++			k8s.RegisterTimelineInit(func(b *timeline.StoreBinding) error {
++				if scenario == "access" {
++					if err := b.InitStore(timeline.DefaultStoreConfig()); err != nil {
++						t.Error(err)
++					} else {
++						timeline.SetStoreForTest(startupCloseStore{b.Store(), release, closed})
++					}
++				}
++				binding <- b
++				if scenario == "subsystems" {
++					return errors.New("cannot initialize timeline")
++				}
++				return nil
++			})
++			t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
++			previousProbe := clusterConnectionProbe
++			t.Cleanup(func() { clusterConnectionProbe = previousProbe })
++			clusterConnectionProbe = func(ctx context.Context) error {
++				if scenario == "access" {
++					select {
++					case b := <-binding:
++						binding <- b
++					case <-ctx.Done():
++						return ctx.Err()
++					}
++					return errors.New("connection refused")
++				}
++				return nil
++			}
++			if scenario == "admission" {
++				k8s.CloseConnectionAdmissions()
++			}
++
++			startupDone := make(chan struct{})
++			go func() {
++				InitializeCluster()
++				close(startupDone)
++			}()
++			select {
++			case <-startupDone:
++			case <-time.After(5 * time.Second):
++				t.Fatal("startup waited for the failed candidate's timeline to close")
++			}
++			if scenario == "access" {
++				releaseClose()
++				select {
++				case <-closed:
++				case <-time.After(5 * time.Second):
++					t.Fatal("access failure did not close the startup timeline")
++				}
++			}
++			if k8s.Current() != build || !build.PortForwards().Closed() || build.ID() != "" ||
++				!(<-binding).Retired() || k8s.ServingConnectionID() != "" {
++				t.Fatal("startup failure left the candidate open or lost its identity")
++			}
++			if promoted, syncing := build.SnapshotCaches(); promoted != nil || syncing != nil {
++				t.Fatal("startup failure left a cache attached")
++			}
++			if scenario == "admission" {
++				if typed == nil {
++					t.Fatal("startup never built the cache before admission failed")
++				}
++				select {
++				case <-typed.Done():
++				default:
++					t.Fatal("admission rejection left the startup cache running")
++				}
++			} else if status := k8s.GetConnectionStatus(); status.State != k8s.StateDisconnected || status.Context != "startup" {
++				t.Fatalf("startup failure status = %+v", status)
++			}
++		})
++	}
++}
+```
+
+**File**: `internal/connectionruntime/runtime_test.go` (modified, +132/-16)
+```diff
+@@ -6,6 +6,9 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"net/http/httptest"
++	"os"
++	"path/filepath"
++	"slices"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -684,12 +687,12 @@ func TestOfflineMetricsSaveKeepsScopeClearedNotice(t *testing.T) {
+ 	}
+ }
+ 
+-func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
++func TestRescopeFailureKeepsPinAndOfflineProfileThroughRetry(t *testing.T) {
++	t.Setenv("HOME", t.TempDir())
+ 	t.Cleanup(k8s.SnapshotTestConnection())
+ 	t.Cleanup(k8s.SetTestLocalMode())
+ 	prevNS := k8s.GetNamespaceScopeTarget()
+ 	t.Cleanup(func() { k8s.SetNamespaceScopeOverride(prevNS) })
+-	t.Cleanup(k8s.ResetAllSubsystems)
+ 	api := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+ 		w.Header().Set("Content-Type", "application/json")
+ 		switch r.URL.Path {
+@@ -707,34 +710,147 @@ func TestRescopeAndRollbackReplaceTheIntegrationSet(t *testing.T) {
+ 		}
+ 	}))
+ 	t.Cleanup(api.Close)
+-	installTestBuild(t, &rest.Config{Host: api.URL})
+-	k8s.SetNamespaceScopeOverride("initial")
+-	runtime := New(nil, Settings{})
++	path := filepath.Join(t.TempDir(), "kubeconfig")
++	if err := os.WriteFile(path, []byte(`apiVersion: v1
++kind: Config
++clusters:
++- name: cluster
++  cluster:
++    server: `+api.URL+`
++contexts:
++- name: local
++  context:
++    cluster: cluster
++    namespace: initial
++    user: user
++current-context: local
++users:
++- name: user
++  user:
++    token: test-token
++`), 0600); err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(k8s.SetTestRegistryEntry("local", path, "local"))
++	t.Cleanup(k8s.SetTestProfileSource(path, "local", "user"))
++	k8s.SetTestConfig(&rest.Config{Host: api.URL})
++	target, err := k8s.CurrentProfileTarget()
++	if err != nil {
++		t.Fatal(err)
++	}
++	resolver := connections.NewResolver(config.NewProfileStore(), target, nil)
++	runtime := New(resolver, Settings{})
+ 	k8s.RegisterIntegrationBuilder(runtime.Build)
+ 	t.Cleanup(func() { k8s.RegisterIntegrationBuilder(nil) })
++
++	var saved []string
++	var saves []string
++	saveErr := errors.New("settings disk unavailable")
++	k8s.SetNamespaceScopePreferencePersister(func(contextName string, pick []string) ([]string, error) {
++		if contextName != "local" {
++			t.Fatalf("saved pick to context %q", contextName)
++		}
++		if slices.Equal(pick, []string{"save-error"}) {
++			return nil, saveErr
++		}
++		previous := saved
++		saved = pick
++		saves = append(saves, pick...)
++		return previous, nil
++	})
++	t.Cleanup(func() { k8s.SetNamespaceScopePreferencePersister(nil) })
++	k8s.SetNamespaceScopePreferenceResolver(func(name string) (string, bool) {
++		if name == "local" && len(saved) == 1 {
++			return saved[0], true
++		}
++		return "", false
++	})
++	t.Cleanup(func() { k8s.SetNamespaceScopePreferenceResolver(nil) })
++	scopeMode := k8s.ForceNamespaceScope
++	k8s.ForceNamespaceScope = true
++	t.Cleanup(func() { k8s.ForceNamespaceScope = scopeMode })
++	var attemptedScopes []string
++	initErr := errors.New("test namespace cannot initialize")
+ 	k8s.RegisterTimelineInit(func(*timeline.StoreBinding) error {
+-		if k8s.GetNamespaceScopeTarget() == "refused" {
+-			return errors.New("test namespace cannot initialize")
++		scope := k8s.GetNamespaceScopeTarget()
++		attemptedScopes = append(attemptedScopes, scope)
++		if scope == "refused" {
++			return initErr
+ 		}
+ 		return nil
+ 	})
+ 	t.Cleanup(func() { k8s.RegisterTimelineInit(nil) })
+-	before := admitRuntime(t, runtime)
+-	if err := k8s.PerformNamespaceRescope("selected"); err != nil {
++	if err := k8s.PerformContextSwitch("local"); err != nil {
+ 		t.Fatal(err)
+ 	}
++	t.Cleanup(k8s.ResetAllSubsystems)
++	before := SetFor(k8s.Current())
++	if changed, err := k8s.PerformNamespaceRescope("other-context", "selected"); changed || !errors.Is(err, k8s.ErrNamespaceScopeContextChanged) || len(saves) != 0 {
++		t.Fatalf("a rescope validated on another context changed = %t, error = %v, saves %v", changed, err, saves)
++	}
++	if changed, err := k8s.PerformNamespaceRescope("local", "selected"); err != nil || !changed {
++		t.Fatalf("rescope changed = %t, error = %v", changed, err)
++	}
+ 	selected := SetFor(k8s.Current())
+-	id := k8s.ServingConnectionID()
+ 	if !before.Metrics.Closed() || selected.Metrics == nil || selected.Metrics == before.Metrics || selected.Helm == before.Helm {
+ 		t.Fatal("rescope did not replace the set")
+ 	}
+-	if err := k8s.PerformNamespaceRescope("refused"); err == nil {
+-		t.Fatal("the refused scope unexpectedly initialized")
++	selectedConn := k8s.Current()
++	if changed, err := k8s.PerformNamespaceRescope("local", "save-error"); changed || !errors.Is(err, saveErr) ||
++		!errors.Is(err, k8s.ErrNamespaceScopePreferenceSave) || k8s.Current() != selectedConn || selected.Metrics.Closed() {
++		t.Fatalf("save failure disturbed the serving scope: %v", err)
++	}
++	if changed, err := k8s.PerformNamespaceRescope("local", "refused"); !errors.Is(err, initErr) || changed {
++		t.Fatalf("the refused scope unexpectedly initialized: %v", err)
++	}
++	failed := k8s.Current()
++	disconnected := SetFor(failed)
++	if !selected.Metrics.C
+```
+
+**File**: `internal/k8s/cache_generation_test.go` (modified, +3/-0)
+```diff
+@@ -42,6 +42,8 @@ func TestInitResourceCache_ReplacementHasNewGeneration(t *testing.T) {
+ 	}
+ 
+ 	ResetAllSubsystems()
++
++	newCandidateOnCurrentClients("")
+ 	if err := InitResourceCache(context.Background()); err != nil {
+ 		t.Fatalf("second init: %v", err)
+ 	}
+@@ -85,6 +87,7 @@ func TestInitResourceCacheProbeFinishesAfterClose(t *testing.T) {
+ 		t.Fatal("construction never reached the permission probe")
+ 	}
+ 	ResetAllSubsystems()
++	newCandidateOnCurrentClients("")
+ 	unblock()
+ 	select {
+ 	case err := <-done:
+```
+
+**File**: `internal/k8s/cache_permission_recovery_test.go` (modified, +7/-3)
+```diff
+@@ -290,16 +290,20 @@ func TestResetAllSubsystemsIsolatesInFlightPermissionProbe(t *testing.T) {
+ 	t.Cleanup(ResetTestState)
+ 	client := kubernetes.NewForConfigOrDie(&rest.Config{Host: "http://127.0.0.1:1"})
+ 	t.Cleanup(ReconnectTestClient(client))
+-	reset := sync.OnceFunc(ResetAllSubsystems)
++	reset := sync.OnceFunc(func() {
++		ResetAllSubsystems()
++		newCandidateOnCurrentClients("")
++	})
+ 	t.Cleanup(SetTestPermissionProbeClient(reset))
+ 	before := Current()
+ 
+ 	probed, current := CheckResourcePermissions(t.Context())
+ 	if current || Current() == before || Current().Client() != client {
+ 		t.Fatal("reset must install a fresh connection on the same client")
+ 	}
+-	if !probed.Perms.Pods || before.permissions().cachedPermResult != probed {
+-		t.Fatal("the completed probe did not land on its original connection")
++	// The original connection closed, so its probe result is detached, not served.
++	if !probed.Perms.Pods || before.CachedPermissionResult() != nil {
++		t.Fatal("the completed probe was served from the closed connection")
+ 	}
+ 	if got := GetCachedPermissionResult(); got != nil {
+ 		t.Fatalf("the fresh connection served the earlier probe: %+v", got)
+```
+
+**File**: `internal/k8s/capabilities.go` (modified, +6/-0)
+```diff
+@@ -643,6 +643,9 @@ func GetCachedCapabilities() *Capabilities {
+ // CachedCapabilities returns c's cached capabilities without triggering RBAC
+ // checks, or nil if none are cached.
+ func (c *Connection) CachedCapabilities() *Capabilities {
++	if c == nil || c.closed.Load() {
++		return nil
++	}
+ 	state := c.permissions()
+ 	state.capabilitiesMu.RLock()
+ 	defer state.capabilitiesMu.RUnlock()
+@@ -1733,6 +1736,9 @@ func (c *Connection) CachedPermissionResult() *PermissionCheckResult {
+ }
+ 
+ func (c *Connection) cachedPermissionResult() *PermissionCheckResult {
++	if c == nil || c.closed.Load() {
++		return nil
++	}
+ 	state := c.permissions()
+ 	state.resourcePermsMu.RLock()
+ 	defer state.resourcePermsMu.RUnlock()
+```
+
+---
+
+### Incident Patch 3: `2433f41a` (2026-12-01)
+**Commit Message**: Add a host-rendered action review footer to investigation Findings (#2951)
+
+An operator opening an investigation from a change request needs to see
+the proposed action in the same Findings pane as its evidence. Add an
+optional host-rendered footer after the assessment and evidence. The
+host can reveal its own linked card, bring the supporting result into
+view, or focus the existing follow-up composer. An ordinary
+investigation still opens in its usual reading position.
+
+Keep a maximized embedded investigation within the host's width on a
+phone, including a narrow window with a fine pointer. Existing
+desktop-only cluster views retain their layout. Use the existing
+responsive switch between tabs and split panes.
+
+## Screenshots
+
+Captured in the paired Hub build with synthetic data. Hub Web supplies
+the approval card through Radar’s optional Findings footer.
+
+**Laptop** · Opening the review link focuses the exact proposal in
+Findings.
+
+![Laptop with the linked proposal in
+Findings](https://radar-investigation-layouts.nadav168665.chatgpt.site/implementation/team-approve-arrival.png)
+
+**Phone** · The same link selects Findings and fits the proposal to the
+viewport at 390 px.
+
+![Phone wi
+
+**File**: `web/src/App.tsx` (modified, +9/-3)
+```diff
+@@ -149,7 +149,7 @@ type ExtendedMainView = MainView | 'traffic' | 'cost' | 'capacity' | 'cnpg' | 'v
+ // Views that have been laid out for phone width (640px and below). The rest
+ // keep their desktop width on a phone and scroll sideways; add a view here in
+ // the PR that gives it a phone layout.
+-const PHONE_READY_VIEWS: ReadonlySet<ExtendedMainView> = new Set<ExtendedMainView>(['issues', 'resources', 'helm', 'home', 'topology', 'capacity'])
++const PHONE_READY_VIEWS: ReadonlySet<ExtendedMainView> = new Set<ExtendedMainView>(['issues', 'resources', 'helm', 'home', 'topology', 'capacity', 'investigations'])
+ 
+ // Extract view from URL path
+ function getViewFromPath(pathname: string): ExtendedMainView {
+@@ -384,6 +384,7 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+     dismissForNavigation: dismissDiagnoseForNavigation,
+     contentGutter,
+     maximized: diagnoseMaximized,
++    fullWidthForced: diagnoseFillsViewport,
+   } = useDiagnoseLayout()
+   // Hand off to a host-owned URL. The host's `onHostNavigate` (Radar Cloud's
+   // cross-tree swap) navigates same-document so the chrome morphs instead of
+@@ -718,6 +719,11 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+   // Views with a deliberate phone layout. On a phone every other view keeps
+   // its desktop width and scrolls sideways rather than squeezing.
+   const phoneScroll = isMobile && !PHONE_READY_VIEWS.has(mainView)
++  // Investigations own their responsive panes. A narrow embedded window can
++  // have a fine pointer (or a tablet keyboard); the host width is the boundary.
++  const investigationFillsHost = embedded && (
++    mainView === 'investigations' || (diagnoseOpen && (diagnoseMaximized || diagnoseFillsViewport))
++  )
+ 
+   // On a history Pop (back/forward) the URL is authoritative. The URL-write
+   // effect, running with not-yet-synced state, would otherwise write the stale
+@@ -1943,8 +1949,8 @@ function AppInner({ manageDocumentTitle = false, documentTitleSuffix, onClusterL
+         scroll sideways at desktop width instead (see PHONE_READY_VIEWS). */}
+     <div
+       className={`relative flex bg-theme-base ${navCustomization.embedded ? 'h-full min-h-0' : 'h-screen'}`}
+-      style={{ minWidth: isMobile && mainView === 'issues'
+-        ? 0 // Issue rows adapt to the space beside the rail, even on a 360px phone.
++      style={{ minWidth: investigationFillsHost || (isMobile && mainView === 'issues')
++        ? 0 // Embedded investigations fill the host; mobile issue rows adapt beside the rail.
+         : (isMobile ? 360 : 800) + (showNavRail ? (navRailEffectivePinned ? 176 : 56) : 0) }}
+     >
+       {showNavRail && (
+```
+
+**File**: `web/src/RadarApp.tsx` (modified, +5/-0)
+```diff
+@@ -51,6 +51,7 @@ import { DiagnoseCustomizationProvider } from "./context/DiagnoseCustomization";
+ import type {
+   RenderDiagnoseAction,
+   RenderInvestigationRunActions,
++  RenderInvestigationFindingsFooter,
+   RenderInvestigationRefusalAction,
+   DiagnoseConsentCopy,
+ } from "./context/DiagnoseCustomization";
+@@ -135,6 +136,8 @@ export interface RadarAppProps {
+   renderDiagnoseAction?: RenderDiagnoseAction;
+   /** Host-owned controls for the focused investigation; absent in standalone Radar. */
+   renderInvestigationRunActions?: RenderInvestigationRunActions;
++  /** Host content at the end of the current investigation's Findings pane. */
++  renderInvestigationFindingsFooter?: RenderInvestigationFindingsFooter;
+   /** Host action beside a refused investigation start or follow-up, e.g. Radar
+    *  Cloud's "Upgrade" when the organization has used its investigations.
+    *  Absent in standalone Radar, whose backend sends no refusal details. */
+@@ -243,6 +246,7 @@ export function RadarApp({
+   documentTitleSuffix,
+   renderDiagnoseAction,
+   renderInvestigationRunActions,
++  renderInvestigationFindingsFooter,
+   renderInvestigationRefusalAction,
+   diagnoseConsent,
+   initialPath,
+@@ -285,6 +289,7 @@ export function RadarApp({
+                       value={renderDiagnoseAction ?? defaultDiagnoseAction}
+                       consentCopy={diagnoseConsent}
+                       renderRunActions={renderInvestigationRunActions}
++                      renderFindingsFooter={renderInvestigationFindingsFooter}
+                       renderRefusalAction={renderInvestigationRefusalAction}
+                     >
+                       <DiagnoseProvider
+```
+
+**File**: `web/src/components/diagnose/ActivityTurn.tsx` (modified, +6/-4)
+```diff
+@@ -316,11 +316,13 @@ export function TurnView({
+           <div className="flex items-center gap-2 rounded-md border border-theme-border/60 bg-theme-base/40 px-2.5 py-2 text-xs text-theme-text-secondary">
+             <RefreshCw className="h-3.5 w-3.5 shrink-0 text-accent" />
+             <span className="font-medium text-theme-text-primary">
+-              Automatic verification
+-            </span>
+-            <span className="text-theme-text-tertiary">
+-              Re-checking after apply
++              Workload verification
+             </span>
++            {turn.status === "running" && (
++              <span className="text-theme-text-tertiary">
++                Checking the current workload
++              </span>
++            )}
+           </div>
+         ) : (
+           <QuestionBubble text={turn.question} actor={turn.actor} />
+```
+
+**File**: `web/src/components/diagnose/AssessmentCard.tsx` (modified, +1/-2)
+```diff
+@@ -1288,8 +1288,7 @@ function DiagnosisResult({
+           {!actionNotice && !recValid && (
+             <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-theme-text-tertiary">
+               <ShieldCheck className="mt-0.5 h-3 w-3 shrink-0" />
+-              No one-click fix is available. Review these steps and apply them
+-              manually, or ask the agent to continue.
++              Review these steps before changing the workload.
+             </p>
+           )}
+         </div>
+```
+
+**File**: `web/src/components/diagnose/ContinueInAgentButton.test.tsx` (modified, +7/-0)
+```diff
+@@ -85,6 +85,13 @@ describe("canContinueInOwnAgent", () => {
+     ).toBe(true);
+   });
+ 
++  it("keeps the investigator's private agent session out of an assigned reader's controls", () => {
++    expect(canContinueInOwnAgent({
++      ...settled,
++      run: run({ visibility: "private", ownedByMe: false, status: "running" }),
++    })).toBe(false);
++  });
++
+   it("stays hidden on a run that is gone", () => {
+     expect(canContinueInOwnAgent({ ...settled, gone: true })).toBe(false);
+   });
+```
+
+**File**: `web/src/components/diagnose/Home.test.tsx` (modified, +6/-0)
+```diff
+@@ -77,6 +77,12 @@ describe("RecentList", () => {
+     );
+   });
+ 
++  it("identifies an invited private run without implying organization-wide access", () => {
++    const html = visible(render([run({ ownedByMe: false, visibility: "private" })]));
++    expect(html).toContain("Shared with you for review");
++    expect(html).not.toContain("Organization");
++  });
++
+   it("keeps the whole row as one button and labels individual identity fields without native tooltips", () => {
+     const html = render([run()]);
+     expect(html.match(/<button\b/g)).toHaveLength(1);
+```
+
+**File**: `web/src/components/diagnose/Home.tsx` (modified, +10/-3)
+```diff
+@@ -21,6 +21,7 @@ import {
+ } from "./target";
+ import { Tooltip } from "../ui/Tooltip";
+ import { QuestionComposer } from "./QuestionComposer";
++import { isPrivateRunReviewer } from "./investigationState";
+ import { plainVerdictText } from "./verdictText";
+ import { ExampleInvestigationLink } from "./ExampleInvestigationLink";
+ 
+@@ -255,13 +256,19 @@ export function RecentList({
+     groups.add(groupQualifiesLaneId(r.group) ? r.group : "");
+     groupsByKind.set(kind, groups);
+   }
++  const reviewRuns = runs.filter(isPrivateRunReviewer);
+   const organizationRuns = runs.filter(
+-    (r) => r.trigger === "background" || r.ownedByMe === false,
++    (r) =>
++      !isPrivateRunReviewer(r) &&
++      (r.trigger === "background" || r.ownedByMe === false),
+   );
+-  const yourRuns = runs.filter((r) => !organizationRuns.includes(r));
+-  const collections = organizationRuns.length
++  const yourRuns = runs.filter(
++    (r) => r.trigger !== "background" && r.ownedByMe !== false,
++  );
++  const collections = reviewRuns.length || organizationRuns.length
+     ? [
+         { label: "Your investigations", runs: yourRuns },
++        { label: "Shared with you for review", runs: reviewRuns },
+         { label: "Organization", runs: organizationRuns },
+       ].filter((collection) => collection.runs.length > 0)
+     : [{ label: "", runs }];
+```
+
+**File**: `web/src/components/diagnose/InvestigationEvidencePane.story.test.tsx` (modified, +1/-1)
+```diff
+@@ -190,7 +190,7 @@ describe("InvestigationEvidencePane under a story", () => {
+     );
+     expect(html).toContain('data-story-lost-support="nocard"');
+     expect(html).toContain("Result in Activity");
+-    expect(html).toContain("None shown above");
++    expect(html).toContain("Recorded during this investigation");
+     expect(html).toMatch(
+       /aria-expanded="true"[^>]*aria-controls="investigation-captured-results"/,
+     );
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #3005** (2026-11-29): Close a cluster connection in one place, and only its own timeline store (@nadaverell)
-- **PR #3004** (2026-11-29): Show a closed terminal calmly with a Close action (@nadaverell)
-- **PR #3002** (2026-11-29): Give the live update stream's cluster work to the connection it runs on (@nadaverell)
-- **PR #3001** (2026-11-29): Let Codex apply a confirmed Diagnose fix (@nadaverell)
-- **PR #2996** (2026-11-29): Register Radar resource actions with shared identifiers (@nadaverell)
-- **PR #2995** (2026-11-29): Tie Diagnose runs and the agent's MCP calls to the connection they started on (@nadaverell)
+- **PR #3016** (2026-11-30): Say when the cluster's API server stops answering (@nadaverell)
+- **PR #3014** (closed): Show a Radar Cloud page on a cloud-mode Radar's own address (@hisco)
+- **PR #3013** (2026-11-30): Harden resource action write receipts and replay recovery (@nadaverell)
+- **PR #3008** (2026-11-30): Fix a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch (@nadaverell)
+- **PR #3007** (2026-11-30): Announce a cluster switch only once its connection is admitted (@nadaverell)
+- **PR #3006** (2026-11-30): Open every replacement connection as a new candidate, with no rebuild in place (@nadaverell)
 
 ---
 
@@ -3550,33 +3396,34 @@ regressions. Visual testing skipped because this
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Close a cluster connection in one place, and only its own timeline store
+## X. a flaky SSE reader test, and name the selected cluster in the Desktop title afte
 
 **RULE**:
-When implementing operations in `cmd/testserver/main.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `cmd/desktop/app.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in skyhook-io/radar. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `15183b35`: Close a cluster connection in one place, and only its own timeline store. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e9592d5d`: a flaky SSE reader test, and name the selected cluster in the Desktop title after a failed switch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/testserver/main.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `cmd/desktop/app.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	if err := k8s.Current().InitTimeline(timeline.DefaultStoreConfig()); err != nil {
-	k8s.ResetAllSubsystems()
+	// name invites destructive actions on the wrong cluster. A failed switch
+	// leaves the target selected, so the title names it while disconnected too.
+		if status.Context != "" {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	if err := timeline.InitStore(timeline.DefaultStoreConfig()); err != nil {
-	timeline.ResetStore()
+	// name invites destructive actions on the wrong cluster.
+		if status.State == k8s.StateConnected {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `15183b35` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e9592d5d` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

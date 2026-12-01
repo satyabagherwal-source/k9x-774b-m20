@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T03:03:45.301Z",
+  "last_updated": "2026-12-01T03:14:15.386Z",
   "total_records": 3056,
   "domains": {
     "A": {
@@ -10422,8 +10422,8 @@
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "repository": "freenet/freenet-core",
-      "content_hash": "47305cdda39d723c032c12b44416fbf687a67ddfe1f7815b3688255c15dd0cf3",
-      "created_at": "2026-11-30T22:44:42.821Z"
+      "content_hash": "1908b5d429d6fb0f5087bad976ae2ab8e843dfe55a13b2778292ee75028248db",
+      "created_at": "2026-12-01T03:14:07.886Z"
     },
     "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-topoteretes-cognee-core-invariants",
@@ -15979,8 +15979,8 @@
       "title": "Architecture Intelligence: skyhook-io/radar Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-architecture-intelligence-skyhook-io-radar-core-invariants.md",
       "repository": "skyhook-io/radar",
-      "content_hash": "59d22e86df3fd5e3765073ebf32e944719fe0d8046a545c1240194eae72d5b5f",
-      "created_at": "2026-11-30T07:54:34.449Z"
+      "content_hash": "3e3e01e0f2b1640d8b31c3efec413460501c23f258562849e2a367223f77fb09",
+      "created_at": "2026-12-01T03:14:05.719Z"
     },
     "DOM-D-694FEEFE": {
       "record_id": "DOM-D-694FEEFE",
@@ -16090,8 +16090,8 @@
       "title": "Architecture Intelligence: skyhook-io-radar-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-skyhook-io-radar-learnings-architecture-intelligence-skyhook-io-radar-learnings-.md",
       "repository": "skyhook-io-radar-learnings",
-      "content_hash": "32e5297ee9d6bd4f06470da19a2d0bc6e4089485ee22211917ff46cb86ef2530",
-      "created_at": "2026-11-30T07:54:38.680Z"
+      "content_hash": "fa3af77ceb3ae92025f3c37973700452b769f8af9a3ca694b5f036587a241290",
+      "created_at": "2026-12-01T03:14:15.386Z"
     },
     "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-qwen-qwen3-vl-8b-instruct-core-invariants",
@@ -22548,8 +22548,8 @@
       "title": "Technical Construction Intelligence: jacklandrin/OnlySwitch Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-technical-construction-intelligence-jacklandrin-onlyswitc.md",
       "repository": "jacklandrin/OnlySwitch",
-      "content_hash": "3ea488583e415fa4b55d9a64b4d115f6129cd199bbded77a4a02be86a734b3f8",
-      "created_at": "2026-11-19T21:08:15.913Z"
+      "content_hash": "723cc32c727bf61d3cdecd93b30d84cfad1e81de16f103c1a52040d1b7d4f669",
+      "created_at": "2026-12-01T03:14:02.973Z"
     },
     "DOM-D-A223FE37": {
       "record_id": "DOM-D-A223FE37",
@@ -22617,8 +22617,8 @@
       "title": "Technical Construction Intelligence: jacklandrin-onlyswitch-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-jacklandrin-onlyswitch-learnings-technical-construction-intelligence-jacklandrin.md",
       "repository": "jacklandrin-onlyswitch-learnings",
-      "content_hash": "3199f63be7efb32bbe452626224cb8de1b1fe0bde4211c7eb33783bc6f8cb538",
-      "created_at": "2026-11-19T21:08:22.805Z"
+      "content_hash": "53b54ba1fb369575828e1288b7b4004a320cc2a90b2446a45f84c4a79b7879ab",
+      "created_at": "2026-12-01T03:14:13.699Z"
     },
     "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-matrixorigin-matrixone-core-invariants",
@@ -40539,8 +40539,8 @@
       "title": "Architecture Intelligence: sxyazi/yazi Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-architecture-intelligence-sxyazi-yazi-core-invariants.md",
       "repository": "sxyazi/yazi",
-      "content_hash": "604b0dbc9e84c01cad2dc8a7c053f7b507ab6844f635c1acbc4e46b93bff2aef",
-      "created_at": "2026-11-29T20:46:40.172Z"
+      "content_hash": "108eb6f1eebd5f862b0a531113ad54ed4147bf7ef73d0d6d025f2a989b5a4c5e",
+      "created_at": "2026-12-01T03:13:56.896Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sxyazi-yazi-learnings-core-invariants",
@@ -50770,8 +50770,8 @@
       "title": "Architecture Intelligence: sxyazi-yazi-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sxyazi-yazi-learnings-architecture-intelligence-sxyazi-yazi-learnings-core-invar.md",
       "repository": "sxyazi-yazi-learnings",
-      "content_hash": "8f0d0db9b161904b29c3a86d6ab7dcc882619f2e70e36e90fb90945e13972911",
-      "created_at": "2026-11-29T20:46:54.687Z"
+      "content_hash": "f2f78c7ceb5617672c7e5be95ce1a37165a14ac5217d37e7b16d5d2e03350ff1",
+      "created_at": "2026-12-01T03:14:12.321Z"
     },
     "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-tw93-mole-core-invariants",
