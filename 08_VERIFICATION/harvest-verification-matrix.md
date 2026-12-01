@@ -14818,3 +14818,5 @@
 | `CYCLE-20261201-RS7B` | `2026-12-01T00:05:49.319Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11467` | Yes (`4ad8d631...`) |
 | `CYCLE-20261201-RXHT` | `2026-12-01T00:05:56.177Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11468` | Yes (`141362f4...`) |
 | `CYCLE-20261201-RYHD` | `2026-12-01T00:05:57.457Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11469` | Yes (`892dfed8...`) |
+| `CYCLE-20261201-3O4N` | `2026-12-01T00:15:03.911Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`154a5a62...`) |
+| `CYCLE-20261201-3QZ3` | `2026-12-01T00:15:07.599Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11470` | Yes (`6c88a292...`) |

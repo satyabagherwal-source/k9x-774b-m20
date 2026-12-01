@@ -14851,3 +14851,5 @@ Every entry in this ledger must capture:
 | `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `07b016e7` | Multi-dimensional audit evidence | 2026-12-01T00:05:49.326Z |
 | `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e073d97d` | Multi-dimensional audit evidence | 2026-12-01T00:05:56.183Z |
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `f3532cfc` | Multi-dimensional audit evidence | 2026-12-01T00:05:57.463Z |
+| `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-01T00:15:03.915Z |
+| `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `bda07c46` | Multi-dimensional audit evidence | 2026-12-01T00:15:07.604Z |

@@ -1465,8 +1465,8 @@
     "sourceUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
     "sourceVersion": "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8",
     "license": "Open-Source",
-    "contentHash": "a4732c51f50ab0d16f589ab6c382847ef2edbddef5d6f753dacc22e034653d92",
-    "lastHarvestedAt": "2026-11-27T07:48:45.925Z",
+    "contentHash": "154a5a6238b78ae436d0f5bb4407b1c63a74e549881b5ca6cfe0589b8e87a32f",
+    "lastHarvestedAt": "2026-12-01T00:15:03.915Z",
     "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8"
   },
   "amplifthq-opentag": {
@@ -7593,10 +7593,10 @@
     "repository": "apache/arrow",
     "platform": "github",
     "sourceUrl": "https://github.com/apache/arrow",
-    "sourceVersion": "6f040e8c",
+    "sourceVersion": "bda07c46",
     "license": "Apache-2.0",
-    "contentHash": "775252a43ed8c1d74d3d81ae87469277c675dd0a67044b4c33c226b2c7db460f",
-    "lastHarvestedAt": "2026-11-29T18:38:27.295Z",
+    "contentHash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
+    "lastHarvestedAt": "2026-12-01T00:15:07.604Z",
     "learningId": "learn-github-apache-arrow"
   },
   "crosspaste-crosspaste-desktop": {

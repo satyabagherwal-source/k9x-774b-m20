@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T00:05:57.474Z",
+  "last_updated": "2026-12-01T00:15:07.613Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2272,14 +2272,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
-      "content_hash": "a4732c51f50ab0d16f589ab6c382847ef2edbddef5d6f753dacc22e034653d92",
-      "verified_at": "2026-11-27T07:48:45.947Z",
+      "content_hash": "154a5a6238b78ae436d0f5bb4407b1c63a74e549881b5ca6cfe0589b8e87a32f",
+      "verified_at": "2026-12-01T00:15:03.923Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T07:48:45.947Z"
+      "last_updated": "2026-12-01T00:15:03.923Z"
     },
     "amplifthq/opentag": {
       "repository": "amplifthq/opentag",
@@ -11436,14 +11436,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-apache-arrow",
-      "content_hash": "775252a43ed8c1d74d3d81ae87469277c675dd0a67044b4c33c226b2c7db460f",
-      "verified_at": "2026-11-29T18:38:27.305Z",
+      "content_hash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
+      "verified_at": "2026-12-01T00:15:07.612Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:38:27.305Z"
+      "last_updated": "2026-12-01T00:15:07.612Z"
     },
     "CrossPaste/crosspaste-desktop": {
       "repository": "CrossPaste/crosspaste-desktop",

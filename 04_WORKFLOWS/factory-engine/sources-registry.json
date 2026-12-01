@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T00:06:01.185Z",
-    "lastVerified": "2026-12-01T00:06:01.185Z",
+    "lastChecked": "2026-12-01T00:15:15.329Z",
+    "lastVerified": "2026-12-01T00:15:15.329Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -262,8 +262,8 @@
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T23:34:48.242Z",
-    "lastVerified": "2026-11-30T23:34:48.242Z",
+    "lastChecked": "2026-12-01T00:15:15.322Z",
+    "lastVerified": "2026-12-01T00:15:15.322Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -1260,9 +1260,9 @@
   "valeriansaliou-sonic": {
     "name": "sonic",
     "officialUrl": "https://github.com/valeriansaliou/sonic",
-    "lastChecked": "2026-11-30T03:34:17.821Z",
+    "lastChecked": "2026-12-01T00:15:12.856Z",
     "revisionIdentifier": "f16560b6",
-    "lastVerified": "2026-11-30T03:34:17.821Z"
+    "lastVerified": "2026-12-01T00:15:12.856Z"
   },
   "watchexec-watchexec": {
     "name": "watchexec",
@@ -1678,8 +1678,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T19:36:02.896Z",
-    "lastVerified": "2026-11-30T19:36:02.896Z",
+    "lastChecked": "2026-12-01T00:15:10.555Z",
+    "lastVerified": "2026-12-01T00:15:10.555Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -1794,9 +1794,9 @@
   "chaos-mesh-chaos-mesh": {
     "name": "chaos-mesh",
     "officialUrl": "https://github.com/chaos-mesh/chaos-mesh",
-    "lastChecked": "2026-11-30T04:56:25.622Z",
+    "lastChecked": "2026-12-01T00:15:07.889Z",
     "revisionIdentifier": "47a14782",
-    "lastVerified": "2026-11-30T04:56:25.622Z"
+    "lastVerified": "2026-12-01T00:15:07.889Z"
   },
   "tailscale-tailscale": {
     "name": "tailscale/tailscale",
@@ -7387,5 +7387,46 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "apache-arrow": {
+    "name": "apache/arrow",
+    "officialUrl": "https://github.com/apache/arrow",
+    "sourceType": "github",
+    "technology": "C++",
+    "lastChecked": "2026-12-01T00:15:06.326Z",
+    "lastVerified": "2026-12-01T00:15:06.326Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-apache-arrow",
+    "contentHash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-dealignai-deepseek-v4.1-flash-uncensored-fp8": {
+    "name": "dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "officialUrl": "https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T00:15:03.180Z",
+    "lastVerified": "2026-12-01T00:15:03.180Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8",
+    "contentHash": "154a5a6238b78ae436d0f5bb4407b1c63a74e549881b5ca6cfe0589b8e87a32f",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gao-sun-eul": {
+    "name": "eul",
+    "officialUrl": "https://github.com/gao-sun/eul",
+    "lastChecked": "2026-12-01T00:15:05.455Z",
+    "revisionIdentifier": "b5c3bd0a",
+    "lastVerified": "2026-12-01T00:15:05.455Z"
   }
 }
