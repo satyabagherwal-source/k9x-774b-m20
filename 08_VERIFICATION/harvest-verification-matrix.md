@@ -15042,3 +15042,5 @@
 | `CYCLE-20261201-SX33` | `2026-12-01T15:58:29.247Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11607` | Yes (`36bdb441...`) |
 | `CYCLE-20261201-53OU` | `2026-12-01T16:07:57.678Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`59526503...`) |
 | `CYCLE-20261201-5F7R` | `2026-12-01T16:08:12.615Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11608` | Yes (`58ec1088...`) |
+| `CYCLE-20261201-KC1W` | `2026-12-01T16:19:48.356Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`72c0f3ef...`) |
+| `CYCLE-20261201-KPGS` | `2026-12-01T16:20:05.740Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`ebfa0516...`) |

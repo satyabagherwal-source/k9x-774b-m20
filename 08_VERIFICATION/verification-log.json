@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-567S",
-    "timestamp": "2026-11-30T03:44:30.904Z",
-    "repository": "prism-ml/Ternary-Bonsai-2-27B-gguf",
-    "learningId": "learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf",
-    "contentHash": "07362d87dd6f8b293f0023c157fda3b99ab1b62ddc3b266bbd69c0dc19643043",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-5CDX",
-    "timestamp": "2026-11-30T03:44:38.901Z",
-    "repository": "react-navigation/react-navigation",
-    "learningId": "learn-github-react-navigation-react-navigation",
-    "contentHash": "370d705b3a42a72b7a7bbd8c7404e03a8328991f1966981ef7718babed41cb36",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-HUJN",
     "timestamp": "2026-11-30T03:54:22.307Z",
     "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
@@ -7490,6 +7460,36 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-KC1W",
+    "timestamp": "2026-12-01T16:19:48.356Z",
+    "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+    "contentHash": "72c0f3efff8182feac4bccaa92bed12860bceca00bdf15c4875ba53d0210f6cb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-KPGS",
+    "timestamp": "2026-12-01T16:20:05.740Z",
+    "repository": "Ontos-AI/knowhere",
+    "learningId": "learn-github-ontos-ai-knowhere",
+    "contentHash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

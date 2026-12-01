@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T16:08:18.502Z",
+  "last_updated": "2026-12-01T16:20:12.516Z",
   "directives": [
     {
       "id": "CD-001",
@@ -1885,11 +1885,11 @@
       "learning_id": "learn-github-bitterbot-ai-bitterbot-desktop"
     },
     {
-      "id": "CD-YDT1",
+      "id": "CD-KTGJ",
       "directive_title": "Empirical Invariant Guard in README.md",
-      "source_repo": "el4cteo-fast-anything-learnings",
+      "source_repo": "ontos-ai-knowhere-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YDT1-empirical-invariant-guard-in-readme-md.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KTGJ-empirical-invariant-guard-in-readme-md.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-5JR9",
+      "id": "CD-KUOZ",
       "directive_title": "Bump version number",
-      "source_repo": "zoontek-react-native-permissions-learnings",
+      "source_repo": "zoontek-react-native-bootsplash-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-5JR9-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-KUOZ-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -90166,6 +90166,24 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-CCD841-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-2B044D",
+      "directive_title": "Empirical Invariant Guard in README.md",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ontos-ai-knowhere",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B044D-empirical-invariant-guard-in-readme-md.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-029D87",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-029D87-bump-version-number.md",
       "staged_date": "2026-12-01"
     }
   ]

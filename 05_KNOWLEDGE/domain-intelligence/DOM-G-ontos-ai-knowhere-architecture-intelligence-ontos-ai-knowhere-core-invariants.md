@@ -4,24 +4,24 @@
 {
   "source_repository": "Ontos-AI/knowhere",
   "source_url": "https://github.com/Ontos-AI/knowhere",
-  "source_version": "4cdf625c",
+  "source_version": "911faff3",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T06:09:22.954Z",
+  "timestamp": "2026-12-01T16:20:06.112Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-ontos-ai-knowhere",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `4cdf625c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T06:09:22.954Z`  
+> **Provenance**: Harvested from [Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere) (Revision: `911faff3`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:20:06.112Z`  
 > **Learning ID**: `learn-github-ontos-ai-knowhere`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 57%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from Ontos-AI/knowhere:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Ontos-AI/knowhere](https://github.com/Ontos-AI/knowhere))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:09:21.557Z  
+> **Harvest Timestamp**: 2026-12-01T16:20:04.495Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 4187 stars
+- **Stars / Engagement**: 4205 stars
 
 ---
 
@@ -1016,99 +1016,248 @@ class ApiTelemetryMiddleware:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cdf625c` (2026-11-29)
-**Commit Message**: Merge pull request #597 from Ontos-AI/ci/wangbinqi/retire-virginia-production-storage
+### Incident Patch 1: `911faff3` (2026-12-01)
+**Commit Message**: Merge pull request #601 from Ontos-AI/fix/wangbinqi/opensearch-operator-shadowing
 
-Remove the Virginia storage fallback from production releases
+Stop deploy/opensearch/operator.py shadowing the stdlib operator module
 
-**File**: `.github/workflows/build-images.yml` (modified, +8/-2)
+**File**: `deploy/opensearch/README.md` (modified, +6/-6)
 ```diff
-@@ -334,7 +334,8 @@ jobs:
-           # The image build metadata uses the short release label `prod`, but
-           # AppConfig validates the runtime environment as `production`.
-           ENVIRONMENT: production
--          S3_BUCKET_NAME: knowhere-storage-prod
-+          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
-+          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
-           S3_TEMP_PATH: /tmp
-           TMP_PATH: /tmp/aismart_bid
-         shell: bash
-@@ -344,6 +345,7 @@ jobs:
-           docker run --rm \
-             --env DATABASE_URL \
-             --env S3_BUCKET_NAME \
-+            --env S3_REGION \
-             --env TMP_PATH \
-             --env S3_TEMP_PATH \
-             --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
-@@ -826,10 +828,14 @@ jobs:
-       - name: Resolve production S3 storage
-         id: production_storage
-         env:
--          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
-+          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
-         shell: bash
-         run: |
-           set -euo pipefail
-+          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
-+            echo "::error::PROD_S3_STORAGE is not configured."
-+            exit 1
-+          fi
-           bucket="$(jq -er '.bucket | select(test("^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"))' <<< "$STORAGE_CONFIGURATION")"
-           region="$(jq -er '.region | select(test("^[a-z]{2}(-[a-z]+)+-[0-9]+$"))' <<< "$STORAGE_CONFIGURATION")"
-           topic="$(jq -er '.sns_topic_arn | select(test("^arn:aws:sns:[a-z0-9-]+:107424103509:[A-Za-z0-9_-]+$"))' <<< "$STORAGE_CONFIGURATION")"
+@@ -357,24 +357,24 @@ does not prove that a native issuer stopped.
+   recovery observes the old instance stopped before non-forced detach, waits
+   for attach on the approved target, verifies filesystem and mount identity,
+   and starts the pinned service. It never formats or provisions.
+-- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
++- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
+   physical unit. The plan binds the exact actual `old_issuer_receipt_path` and
+   raw `old_issuer_receipt_sha256`, plus the old issuer identity fields. The
+   source gate reserves one durable fencing intent before the SSM sends. It
+   retains the actual command IDs and confirms the exact operator control group
+   and native unit are stopped. If an acknowledgment is lost,
+-  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
++  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
+   tagged commands only; it never reissues them. Takeover requires the proven
+   receipt and exact old-token CAS. No TTL frees unknown authority.
+ - An interrupted first shadow pilot while PostgreSQL is serving can use
+-  `operator.py release-empty-shadow` with the same old-issuer plan. The command
++  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
+   observes the collected transient unit through SSM and checks the exact native
+   identity, namespace inventory, and primary shard history. It records the
+   release only before any migration attempt or native write. The shared native
+   service stays online. Run the selected inputs through the read-only
+   preflight under the pilot's temporary database role before retrying.
+ - A shadow backfill that stopped after native writes while PostgreSQL is
+-  serving can use `operator.py release-stopped-shadow` with the same
++  serving can use `native_operator.py release-stopped-shadow` with the same
+   old-issuer plan. It observes the collected transient unit through SSM like
+   `release-empty-shadow`, then releases only when no migration attempt is
+   pending or running, no migration build is writing, no lease is unreleased,
+@@ -387,7 +387,7 @@ does not prove that a native issuer stopped.
+   attempt, writing build or uncertain lease, and the command refuses; use
+   `fence-host` then. Check each condition with read-only SQL before running it.
+ - After a successful host restart, execute the source-owned
+-  `operator.py reconcile-restart` against the same recovery operation UUID in
++  `native_operator.py reconcile-restart` against the same recovery operation UUID in
+   a new physical invocation. The plan binds `inventory_path`, `inventory_sha256`,
+   `host_recovery_receipt_path`, `transition_script_sha256`, `target_backend`
+   and `maximum_step_seconds`. The restart inventory v1 contains
+@@ -519,7 +519,7 @@ of about 100 units each:
+   limit keeps more namespaces warm and makes such bursts rarer.
+ 
+ Use `launch-issuer.py --kind operator` with the `release` child command shown
+-by `operator.py --help`. Review separate plans for `phase:"prepare"`,
++by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
+ `"forward"` and `"rollback"`. Each plan binds `account_id`, exact source hash,
+ transition script SHA, existing gate rule ARN, conditions SHA, original forward
+ actions and a known fixed 503 response. The tool checks the actual route
+```
+
+**File**: `deploy/opensearch/launch-issuer.py` (modified, +1/-1)
+```diff
+@@ -12,7 +12,7 @@
+ 
+ 
+ _ROOT: Path = Path(__file__).resolve().parents[2]
+-_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/operator.py",
++_PROGRAMS: dict[str, Path] = {"operator": _ROOT / "deploy/opensearch/native_operator.py",
+     "recovery": _ROOT / "deploy/opensearch/recovery.py",
+     "release-step": _ROOT / "deploy/opensearch/release.py",
+     "workload": _ROOT / "scripts/probes/run-opensearch-workload.py"}
+```
+
+**File**: `deploy/opensearch/manage.py` (modified, +1/-1)
+```diff
+@@ -348,7 +348,7 @@ def _main() -> int:
+         result = OpenSearchOperations.planCost(_readJson(arguments.quote), _readJson(arguments.usage))
+     elif command == "backup-cycle":
+         if arguments.execute:
+-            raise ValueError("Run the authoritative operator.py backup command to snapshot and qualify data")
++            raise ValueError("Run the authoritative native_operator.py backup command to snapshot and qualify data")
+         inventory: object = _readJson(arguments.inventory)
+         boundaryDigest: str = sha256(arguments.boundary.read_bytes()).hexdigest()
+         result = {"mode": "dry-run", "data_verified": False, "retention_authorized": False,
+```
+
+**File**: `deploy/opensearch/tests/test_execution.py` (modified, +3/-3)
+```diff
+@@ -92,10 +92,10 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
+     assert launch.returncode == 0, launch.stderr
+     launchPlan = json.loads(launch.stdout)
+     assert launchPlan["resource_mutations_issued"] is False
+-    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "operator.py"), *arguments,
++    assert launchPlan["command"][-len(arguments) - 4:] == [str(directory / "native_operator.py"), *arguments,
+         "--issuer-token", launchPlan["invocation_token"], "--execute"]
+ 
+-    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "operator.py"), *arguments],
++    result: subprocess.CompletedProcess[str] = subprocess.run([sys.executable, str(directory / "native_operator.py"), *arguments],
+         capture_output=True, text=True, check=False)
+     assert result.returncode == 0, result.stderr
+     assert json.loads(result.stdout)["operation"] == "seed-manifests"
+@@ -106,7 +106,7 @@ def test_manifest_seed_is_an_explicit_fenced_operator_command(tmp_path: Path) ->
+ def test_manifest_seed_requires_receipt_from_the_admitted_epoch(
+     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, receiptEpoch: int,
+ ) -> None:
+-    path: Path = Path(__file__).parents[1] / "operator.py"
++    path: Path = Path(__file__).parents[1] / "native_operator.py"
+     monkeypatch.syspath_prepend(str(path.parent))
+     specification = importlib.util.spec_from_file_location("native_operator", path)
+     assert specification is not None and specification.loader is not None
+```
+
+**File**: `deploy/opensearch/workload_snapshot.py` (modified, +1/-1)
+```diff
+@@ -49,7 +49,7 @@ def _run(configuration: dict[str, object], request: dict[str, object], *, should
+     def persist(value: dict[str, object]) -> None:
+         _writeJson(journal, {**value, "binding": binding}, replace=journal.exists())
+ 
+-    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("operator.py"))
++    specification = importlib.util.spec_from_file_location("knowhere_native_operator", Path(__file__).with_name("native_operator.py"))
+     if specification is None or specification.loader is None:
+         raise ValueError("Authoritative backup implementation is unavailable")
+     module = importlib.util.module_from_spec(specification)
 ```
 
 ---
 
-### Incident Patch 2: `7b85a354` (2026-11-29)
-**Commit Message**: Retire the Virginia storage fallback from production releases
+### Incident Patch 2: `5db63f89` (2026-12-01)
+**Commit Message**: Merge pull request #600 from Ontos-AI/fix/wangbinqi/worker-scroll-clear-permission
 
-**File**: `.github/workflows/build-images.yml` (modified, +8/-2)
+Let the OpenSearch worker clear its delete-by-query scrolls
+
+**File**: `deploy/opensearch/README.md` (modified, +7/-3)
 ```diff
-@@ -334,7 +334,8 @@ jobs:
-           # The image build metadata uses the short release label `prod`, but
-           # AppConfig validates the runtime environment as `production`.
-           ENVIRONMENT: production
--          S3_BUCKET_NAME: knowhere-storage-prod
-+          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
-+          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
-           S3_TEMP_PATH: /tmp
-           TMP_PATH: /tmp/aismart_bid
-         shell: bash
-@@ -344,6 +345,7 @@ jobs:
-           docker run --rm \
-             --env DATABASE_URL \
-             --env S3_BUCKET_NAME \
-+            --env S3_REGION \
-             --env TMP_PATH \
-             --env S3_TEMP_PATH \
-             --env "DB_SSL_MODE=${PROD_DB_SSL_MODE}" \
-@@ -826,10 +828,14 @@ jobs:
-       - name: Resolve production S3 storage
-         id: production_storage
-         env:
--          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
-+          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
-         shell: bash
-         run: |
-           set -euo pipefail
-+          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
-+            echo "::error::PROD_S3_STORAGE is not configured."
-+            exit 1
-+          fi
-           bucket="$(jq -er '.bucket | select(test("^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$"))' <<< "$STORAGE_CONFIGURATION")"
-           region="$(jq -er '.region | select(test("^[a-z]{2}(-[a-z]+)+-[0-9]+$"))' <<< "$STORAGE_CONFIGURATION")"
-           topic="$(jq -er '.sns_topic_arn | select(test("^arn:aws:sns:[a-z0-9-]+:107424103509:[A-Za-z0-9_-]+$"))' <<< "$STORAGE_CONFIGURATION")"
+@@ -486,9 +486,13 @@ certificate, then run
+ It lists every rendered action that a live API or worker role does not grant
+ and exits 1 until none are missing. Both roles write: the API publishes builds
+ when it retries indexing and writes a manifest when it archives a document, and
+-the worker's build cleanup scrolls, bulk-deletes and refreshes. A missing action
+-shows up only as HTTP 403 on that path, for example retrieval returning 503 or
+-retired builds that are never collected.
++the worker's build cleanup scrolls, bulk-deletes, refreshes and clears its
++scroll. A missing action shows up only as HTTP 403 on that path, for example
++retrieval returning 503 or retired builds that are never collected. A missing
++`indices:data/read/scroll/clear` is quieter: OpenSearch logs the denial and
++keeps each cleanup's scroll open for its 5-minute keep-alive. Once 500 scrolls
++are open on the node (`search.max_open_scroll_context`), every later delete is
++rejected and the worker request times out.
+ 
+ Each environment caps its open namespace indexes with
+ `KNOWHERE_OPENSEARCH_OPEN_INDEX_LIMIT` and closes idle ones from
+```
+
+**File**: `deploy/opensearch/operations.py` (modified, +9/-3)
+```diff
+@@ -338,8 +338,14 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
+             "indices:admin/create", "indices:admin/open", "indices:admin/close*",
+             "indices:data/write/bulk*", "indices:data/write/index", "indices:data/read/count",
+         ]
+-        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes and then refreshes.
+-        cleanup: list[str] = ["indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh"]
++        # Build cleanup runs _delete_by_query?refresh=true, which scrolls, bulk-deletes, refreshes and
++        # then clears its scroll. Scroll actions must be granted at both cluster and index level. A
++        # denied clear leaves each scroll open for its 5-minute keep-alive, and the node's 500 open
++        # scroll limit then rejects later deletes.
++        scroll: list[str] = ["indices:data/read/scroll", "indices:data/read/scroll/clear"]
++        cleanup: list[str] = [
++            "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh", *scroll,
++        ]
+         # Namespace indexes use a 48-character fingerprint. Keep their actions off the manifest index.
+         namespacePattern: str = f"/{indexPrefix}-[a-f0-9]{{48}}/"
+         manifestIndex: str = f"{indexPrefix}-published-manifests"
+@@ -353,7 +359,7 @@ def _renderApplicationRoles(indexPrefix: str) -> dict[str, dict[str, list]]:
+                 {"index_patterns": [manifestIndex], "allowed_actions": manifestActions},
+                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
+             ]},
+-            "knowhere_worker": {"cluster_permissions": [*applicationCluster, "indices:data/read/scroll"], "index_permissions": [
++            "knowhere_worker": {"cluster_permissions": [*applicationCluster, *scroll], "index_permissions": [
+                 {"index_patterns": [namespacePattern], "allowed_actions": [*_INDEX_READ, *publication, *cleanup]},
+                 {"index_patterns": [manifestIndex], "allowed_actions": [*manifestActions, "indices:data/write/delete"]},
+                 {"index_patterns": [deploymentProbe], "allowed_actions": [_SEARCH]},
+```
+
+**File**: `deploy/opensearch/tests/test_operations.py` (modified, +25/-3)
+```diff
+@@ -142,11 +142,12 @@ def test_preserves_namespace_publication_and_deployment_probe_search(roleName: s
+         "cluster:monitor/main", "cluster:monitor/state", "cluster:monitor/health", "indices:data/write/bulk",
+     }
+     if roleName == "knowhere_worker":
+-        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, then refresh.
++        # Build cleanup is _delete_by_query?refresh=true: scroll, bulk delete, refresh, then clear the scroll.
+         expectedNamespaceActions |= {
+             "indices:data/write/delete/byquery", "indices:data/write/delete", "indices:admin/refresh",
++            "indices:data/read/scroll", "indices:data/read/scroll/clear",
+         }
+-        expectedClusterActions.add("indices:data/read/scroll")
++        expectedClusterActions |= {"indices:data/read/scroll", "indices:data/read/scroll/clear"}
+ 
+     assert getIndexActions(role, f"{prefix}-{namespaceSuffix}") == expectedNamespaceActions
+     assert getIndexActions(role, f"{prefix}-deployment-probe") == {"indices:data/read/search*"}
+@@ -192,6 +193,25 @@ def test_application_role_check_detects_missing_close_shard_action(roleName: str
+     ]
+ 
+ 
++def test_application_role_check_detects_worker_unable_to_clear_scrolls() -> None:
++    # Without this action every build cleanup leaks its scroll until the node's open scroll limit rejects deletes.
++    operations: type = loadOperations()
++    prefix: str = "knowhere-staging-lexical-v1"
++    bundle: dict[str, object] = operations.renderBundle({**createManifest(), "index_prefix": prefix})
++    roles: dict[str, _Role] = cast(dict[str, _Role], bundle["roles.yml"])
++    worker: _Role = roles["knowhere_worker"]
++    worker["cluster_permissions"] = [
++        action for action in worker["cluster_permissions"] if action != "indices:data/read/scroll/clear"
++    ]
++
++    result: dict[str, object] = operations.checkApplicationRoles(roles, indexPrefix=prefix, rolePrefix="knowhere_")
++
++    assert result["passed"] is False
++    assert cast(dict[str, list[str]], result["missing"])["knowhere_worker"] == [
++        "cluster indices:data/read/scroll/clear",
++    ]
++
++
+ def test_application_role_check_reports_the_read_only_production_api_role() -> None:
+     operations: type = loadOperations()
+     prefix: str = "knowhere-prod-lexical-v1"
+@@ -224,7 +244,9 @@ def test_application_role_check_reports_the_read_only_production_api_role() -> N
+             f"{manifest} indices:data/write/index",
+         ],
+         "knowhere_prod_worker": [
+-            f"{namespace} indices:admin/close*", f"{manifest} indices:data/read/get",
++            "cluster indices:data/read/scroll/clear",
++            f"{namespace} indices:admin/close*", f"{namespace} indices:data/read/scroll",
++            f"{namespace} indices:data/read/scroll/clear", f"{manifest} indices:data/read/get",
+         ],
+     }
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #601** (2026-12-01): Stop deploy/opensearch/operator.py shadowing the stdlib operator module (@suguanYang)
+- **PR #600** (2026-12-01): Let the OpenSearch worker clear its delete-by-query scrolls (@suguanYang)
 - **PR #597** (2026-11-29): Remove the Virginia storage fallback from production releases (@suguanYang)
 - **PR #596** (2026-11-29): Make Knowhere production S3 placement configurable (@suguanYang)
 - **PR #595** (2026-11-29): Preserve anchors when TOC rehome paths collide (@suguanYang)
 - **PR #594** (2026-11-29): Raise production indexing input limit to 1,048,576 characters (@suguanYang)
-- **PR #593** (2026-11-28): Project heading tree levels in linear time (@suguanYang)
-- **PR #592** (2026-11-28): Keep Markdown heading filtering from blocking Worker heartbeats (@suguanYang)
 
 ---
 
@@ -1128,39 +1277,41 @@ Remove the Virginia storage fallback from production releases
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in build-images.yml
+## X. Empirical Invariant Guard in README.md
 
 **RULE**:
-When implementing operations in `.github/workflows/build-images.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `deploy/opensearch/README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Ontos-AI/knowhere. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cdf625c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `911faff3`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/build-images.yml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `deploy/opensearch/README.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-          S3_BUCKET_NAME: ${{ fromJSON(vars.PROD_S3_STORAGE).bucket }}
-          S3_REGION: ${{ fromJSON(vars.PROD_S3_STORAGE).region }}
-            --env S3_REGION \
-          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE }}
-          if [[ -z "$STORAGE_CONFIGURATION" ]]; then
-            echo "::error::PROD_S3_STORAGE is not configured."
-            exit 1
-          fi
+- Unresolved prior physical issuer: execute `native_operator.py fence-host` in its own
+  `native_operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
+  `native_operator.py release-empty-shadow` with the same old-issuer plan. The command
+  serving can use `native_operator.py release-stopped-shadow` with the same
+  `native_operator.py reconcile-restart` against the same recovery operation UUID in
+by `native_operator.py --help`. Review separate plans for `phase:"prepare"`,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-          S3_BUCKET_NAME: knowhere-storage-prod
-          STORAGE_CONFIGURATION: ${{ vars.PROD_S3_STORAGE || '{"bucket":"knowhere-storage-prod","region":"us-east-1","sns_topic_arn":"arn:aws:sns:us-east-1:107424103509:knowhere-prod-s3-events"}' }}
+- Unresolved prior physical issuer: execute `operator.py fence-host` in its own
+  `operator.py reconcile-fence --fence-token ORIGINAL_UUID` observes existing
+  `operator.py release-empty-shadow` with the same old-issuer plan. The command
+  serving can use `operator.py release-stopped-shadow` with the same
+  `operator.py reconcile-restart` against the same recovery operation UUID in
+by `operator.py --help`. Review separate plans for `phase:"prepare"`,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cdf625c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `911faff3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

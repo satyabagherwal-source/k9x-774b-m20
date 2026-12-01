@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T16:08:12.626Z",
-  "total_cycles_completed": 14256,
-  "total_learnings_persisted": 14256,
-  "total_rules_promoted": 12574,
+  "last_updated": "2026-12-01T16:20:05.753Z",
+  "total_cycles_completed": 14258,
+  "total_learnings_persisted": 14258,
+  "total_rules_promoted": 12575,
   "history": [
-    {
-      "timestamp": "2026-12-01T00:53:50.469Z",
-      "repository": "pyannote/speaker-diarization-community-1",
-      "learningId": "learn-huggingface-pyannote-speaker-diarization-community-1",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T00:53:52.601Z",
-      "repository": "tw93/Pake",
-      "learningId": "learn-github-tw93-pake",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T00:54:00.674Z",
       "repository": "nats-io/nats.go",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T16:08:12.626Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:19:48.369Z",
+      "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
+      "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-1-flash",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:20:05.753Z",
+      "repository": "Ontos-AI/knowhere",
+      "learningId": "learn-github-ontos-ai-knowhere",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

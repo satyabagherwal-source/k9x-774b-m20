@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T16:08:18.977Z",
+  "last_updated": "2026-12-01T16:20:13.130Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -114070,9 +114070,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "02ea944ba8c69531bb2c362f5002daabc512eb9a658d548dbdb0f203b27fb26f",
+      "content_hash": "3300c3cde019ebe2e25338b0a088f0b7b22a51297f774aa3807dfcd2281f4b29",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:09:07.368Z"
+      "persisted_at": "2026-12-01T16:19:48.721Z"
     },
     "candidate_directive-ios-js-timers-when-the-system-clock-changes": {
       "item_id": "candidate_directive-ios-js-timers-when-the-system-clock-changes",
@@ -114142,9 +114142,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
       "source_version": "HEAD",
-      "content_hash": "5baf34f95c64f79351e2342a8bfe834fbd8c9838ef5d2456bda987476790f0a6",
+      "content_hash": "5b6b9e563b04d761c23f89366e5a401f1a1563c68e093108cd5338f8c82f4a14",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:09:26.755Z"
+      "persisted_at": "2026-12-01T16:20:10.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -220725,8 +220725,8 @@
       "slug": "ontos-ai-knowhere",
       "platform": "github",
       "source_url": "https://github.com/Ontos-AI/knowhere",
-      "source_version": "4cdf625c",
-      "content_hash": "0488f8e9f52e453892450f74daee3be1b2436ea750b625efe7d3375b33543eeb",
+      "source_version": "911faff3",
+      "content_hash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
       "dossier_path": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ontos-ai-knowhere-learnings.md",
       "promoted_rules": [
@@ -220791,7 +220791,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:09:22.301Z",
+      "verified_at": "2026-12-01T16:20:05.387Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220833,10 +220833,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "4cdf625c",
-      "content_hash": "fe6f423d5bf1a3d293fca9d7f183f851b9fd3e54d75fe87780d9e171cc15d579",
+      "source_version": "911faff3",
+      "content_hash": "2dab02a9207589fe5b72992103c88420b6a799c13e9ac722ada0ab44cab9553d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:09:23.255Z"
+      "persisted_at": "2026-12-01T16:20:06.408Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere",
@@ -220845,10 +220845,10 @@
       "relative_path": "08_VERIFICATION/ontos-ai-knowhere-verification-protocol-empirical-defect-shield-for-ontos-ai-kno.md",
       "title": "Verification Protocol: Empirical Defect Shield for Ontos-AI/knowhere",
       "repository": "Ontos-AI/knowhere",
-      "source_version": "4cdf625c",
-      "content_hash": "acc3aa695209949154105963e07fd819f9aa18689a73f264b35da83ad381cc24",
+      "source_version": "911faff3",
+      "content_hash": "3f9ec37512896c6dd5ad9e0809f6975283b44522827207f6da180b03ee18ce45",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:09:23.500Z"
+      "persisted_at": "2026-12-01T16:20:06.695Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-meta-llama-3-8b-learnings-core-inv",
@@ -220870,9 +220870,9 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "af0bc2d28a65af7f7540eec4f67f529bae915cbebc00679e3ed4d24e646692e3",
+      "content_hash": "8c2a3ac32e3585fd8c8cb8d4ebef6dca9f05a17ca40f19b82855b336b49240a7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T06:09:27.648Z"
+      "persisted_at": "2026-12-01T16:20:11.232Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ontos-ai-knowhere-learnings",
@@ -220882,9 +220882,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ontos-ai-knowhere-learnings",
       "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "1125555af14d83e706aeaa290f9d3bb18a5834d94f7ab9793c2e31d29a36a68d",
+      "content_hash": "ba92a78d9ebe62b07cae3fb7ec7b803c18840c7500fd14a76bf2c5d5943dd5a8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T06:09:27.940Z"
+      "persisted_at": "2026-12-01T16:20:11.519Z"
     },
     "learn-github-gardener-gardener": {
       "learning_id": "learn-github-gardener-gardener",
@@ -231406,9 +231406,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "27da06dabdd4f50e0f95828bdb72b2cf134853cc4ed986d753049b5b9c54dbdc",
+      "content_hash": "b3cb5bf141045316a91ea04828e1e3ed3f7f6fde9905f8e385a25d53e4588803",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:35:51.580Z"
+      "persisted_at": "2026-12-01T16:20:12.843Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231418,9 +231418,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "1e87b1b6a5fd66221df84b64d4ee9fb00a7edb5fd0f9c6e45aba54084f9aacf6",
+      "content_hash": "67da3043f8e852a764185fea85e7b2bdc2e10a8a6b932520436fd076e505f98d",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:35:51.874Z"
+      "persisted_at": "2026-12-01T16:20:13.130Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -249677,26 +249677,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 7277,
       "title": "Empirical Invariant Guard in README.md",
-      "source_url": "https://github.com/EL4CTEO/fast-anything",
-      "source_version": "53161c9c",
+      "source_url": "https://github.com/Ontos-AI/knowhere",
+      "source_version": "911faff3",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-12-01T02:30:39.537Z"
+      "verified_at": "2026-12-01T16:20:05.387Z"
     },
     "candidate_directive-empirical-invariant-guard-in-readme-md": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-readme-md",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YDT1-empirical-invariant-guard-in-readme-md.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KTGJ-empirical-invariant-guard-in-readme-md.md",
       "title": "Empirical Invariant Guard in README.md",
-      "repository": "el4cteo-fast-anything-learnings",
+      "repository": "ontos-ai-knowhere-learnings",
       "source_version": "HEAD",
-      "content_hash": "17af5f8e7abb088d69b83b912760a8f13a69437554d3e8992706aeee936f4240",
+      "content_hash": "eb0e41510e26a98d029fb5167896a3e0eeadad1350c7af4622f351e72760e94a",
       "domain_letter": "D",
-      "persisted_at": "2026-12-01T02:30:55.339Z"
+      "persisted_at": "2026-12-01T16:20:10.915Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-deepseek-ai-deepseek-v4-1-flash-1017-learning",
@@ -292423,7 +292423,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
       "source_version": "hf-deepseek-ai-deepseek-v4.1-flash",
-      "content_hash": "1624905c4288ac6e0d608c59ee2985b13d09756def899d7212440468b4c08060",
+      "content_hash": "72c0f3efff8182feac4bccaa92bed12860bceca00bdf15c4875ba53d0210f6cb",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md",
       "promoted_rules": [],
@@ -292432,7 +292432,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:09:06.758Z",
+      "verified_at": "2026-12-01T16:19:47.976Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -353690,13 +353690,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5JR9-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-KUOZ-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-permissions-learnings",
+      "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "bbf1bc795028abc23df8f8d5908920f3c5da1f0607b7c6618ba2fe8606d38f2c",
+      "content_hash": "a9f1e6da5ad042958bdb8d7905f8351140e16c83eea9f42105a447ee93f98b8c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T16:08:18.502Z"
+      "persisted_at": "2026-12-01T16:20:12.516Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",

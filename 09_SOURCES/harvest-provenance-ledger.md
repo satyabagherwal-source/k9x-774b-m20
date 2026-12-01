@@ -15075,3 +15075,5 @@ Every entry in this ledger must capture:
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `6fc4dc99` | Multi-dimensional audit evidence | 2026-12-01T15:58:29.254Z |
 | `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-01T16:07:57.683Z |
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `c5ab2bca` | Multi-dimensional audit evidence | 2026-12-01T16:08:12.620Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T16:19:48.362Z |
+| `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `911faff3` | Multi-dimensional audit evidence | 2026-12-01T16:20:05.746Z |

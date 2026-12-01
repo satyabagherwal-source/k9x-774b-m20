@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T16:08:18.758Z",
+  "last_updated": "2026-12-01T16:20:12.843Z",
   "total_records": 3098,
   "domains": {
     "A": {
@@ -10038,8 +10038,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4.1-Flash Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-research-knowledge-intelligence-deepseek-ai-d.md",
       "repository": "deepseek-ai/DeepSeek-V4.1-Flash",
-      "content_hash": "02ea944ba8c69531bb2c362f5002daabc512eb9a658d548dbdb0f203b27fb26f",
-      "created_at": "2026-11-30T06:09:07.368Z"
+      "content_hash": "3300c3cde019ebe2e25338b0a088f0b7b22a51297f774aa3807dfcd2281f4b29",
+      "created_at": "2026-12-01T16:19:48.721Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-react-native-core-invariants",
@@ -10107,8 +10107,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4.1-flash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-1-flash-learnings-research-knowledge-intelligence-hf-.md",
       "repository": "hf-deepseek-ai-deepseek-v4.1-flash-learnings",
-      "content_hash": "5baf34f95c64f79351e2342a8bfe834fbd8c9838ef5d2456bda987476790f0a6",
-      "created_at": "2026-11-30T06:09:26.755Z"
+      "content_hash": "5b6b9e563b04d761c23f89366e5a401f1a1563c68e093108cd5338f8c82f4a14",
+      "created_at": "2026-12-01T16:20:10.150Z"
     },
     "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-efficient-large-model-open-h3-regenerate-2k-core",
@@ -12612,8 +12612,8 @@
       "title": "Architecture Intelligence: Ontos-AI/knowhere Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-architecture-intelligence-ontos-ai-knowhere-core-invariants.md",
       "repository": "Ontos-AI/knowhere",
-      "content_hash": "fe6f423d5bf1a3d293fca9d7f183f851b9fd3e54d75fe87780d9e171cc15d579",
-      "created_at": "2026-11-30T06:09:23.255Z"
+      "content_hash": "2dab02a9207589fe5b72992103c88420b6a799c13e9ac722ada0ab44cab9553d",
+      "created_at": "2026-12-01T16:20:06.408Z"
     },
     "DOM-J-44A35728": {
       "record_id": "DOM-J-44A35728",
@@ -12678,8 +12678,8 @@
       "title": "Architecture Intelligence: ontos-ai-knowhere-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ontos-ai-knowhere-learnings-architecture-intelligence-ontos-ai-knowhere-learning.md",
       "repository": "ontos-ai-knowhere-learnings",
-      "content_hash": "af0bc2d28a65af7f7540eec4f67f529bae915cbebc00679e3ed4d24e646692e3",
-      "created_at": "2026-11-30T06:09:27.648Z"
+      "content_hash": "8c2a3ac32e3585fd8c8cb8d4ebef6dca9f05a17ca40f19b82855b336b49240a7",
+      "created_at": "2026-12-01T16:20:11.232Z"
     },
     "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-gardener-gardener-core-invariants",
@@ -15889,8 +15889,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "27da06dabdd4f50e0f95828bdb72b2cf134853cc4ed986d753049b5b9c54dbdc",
-      "created_at": "2026-12-01T13:35:51.580Z"
+      "content_hash": "b3cb5bf141045316a91ea04828e1e3ed3f7f6fde9905f8e385a25d53e4588803",
+      "created_at": "2026-12-01T16:20:12.843Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
