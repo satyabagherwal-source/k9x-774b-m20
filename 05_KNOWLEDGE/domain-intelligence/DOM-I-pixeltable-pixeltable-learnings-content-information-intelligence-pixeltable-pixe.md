@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T05:19:41.478Z",
+  "timestamp": "2026-12-01T06:16:53.835Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-pixeltable-pixeltable-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [pixeltable-pixeltable-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T05:19:41.478Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T06:16:53.835Z`  
 > **Learning ID**: `LEARN-EVO-pixeltable-pixeltable-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain I (Content & Information Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 65%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 68%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pixeltable-pixeltable-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `704c8dc3`  
+> **Source Version**: `ac871457`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T05:17:18.097Z  
+> **Timestamp**: 2026-12-01T06:16:48.018Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T05:17:18.090Z  
+> **Harvest Timestamp**: 2026-12-01T06:16:47.872Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The backend agents build with - Multimodal database, orchestration, and serving in one file
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 1666 stars
+- **Stars / Engagement**: 1668 stars
 
 ---
 
@@ -1204,235 +1204,80 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `704c8dc3` (2026-11-25)
-**Commit Message**: Stop a failed EXPLAIN from aborting the statement's transaction (#2060)
+### Incident Patch 1: `ac871457` (2026-11-30)
+**Commit Message**: fix: redact bucket credentials in diagnostics (#1926)
 
-Fixes the ConcurrencyError in the nightly pip-install-tests runs of
-test_timestamp_arithmetic and test_timestamp_arithmetic_exprs.
+Fixes #1923
 
-Origin of the ConcurrencyError:
-- With DEBUG logging, which tests always enable, a query runs EXPLAIN on
-its SELECT before executing it, on the same connection and inside the
-same transaction. update() and delete() run EXPLAIN at every log level.
-- The EXPLAIN was compiled with the generic SQL dialect. A fresh `pip
-install pixeltable` installs SQLAlchemy 2.1, and in the generic dialect
-2.1 renders the divisor in add_seconds() as CAST(1000000.0 AS DOUBLE).
-Postgres has no type "double", so the EXPLAIN failed.
-- The failed EXPLAIN aborted the transaction. Its error was only logged
-as a warning, so the statement then ran in the aborted transaction and
-failed with InFailedSqlTransaction, which convert_sql_exc() reports as
-ConcurrencyError.
-- Users of 0.7.26 with SQLAlchemy 2.1 hit this on every update() or
-delete() with timedelta arithmetic, e.g. `t.update({'dt': t.dt +
-timedelta(hours=1)})`. A float('inf') literal causes the same failure
-with any SQLAlchemy version at DEBUG level.
+`GetBucketCredentialsResponse` contains temporary `secret_access_key`
+and `session_token` values. They must remain unchanged in the JSON
+response consumed by storage clients, but should not appear in `repr()`
+or `str()` diagnostics.
 
-F
+Keep both fields as `str` and mark them `Field(repr=False)`. This
+preserves the existing credential builders and JSON representation.
+`access_key_id` remains a regular string because it is an identifier.
 
-**File**: `pixeltable/exec/sql_node.py` (modified, +4/-19)
+The regression test checks that both secrets are absent from `repr()`
+and `str()`, then round-trips `model_dump_json()` through
+`model_validate_json()` and verifies the original credential values.
+
+---------
+
+Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
+
+**File**: `pixeltable/service/pxtfs_protocol.py` (modified, +3/-3)
 ```diff
-@@ -15,6 +15,7 @@
- from pixeltable.query_clauses import JoinClause, JoinType
- from pixeltable.runtime import get_runtime
- from pixeltable.utils.progress_reporter import ProgressReporter
-+from pixeltable.utils.sql import log_explain
+@@ -9,7 +9,7 @@
+ from enum import Enum
+ from typing import Literal
  
- from .data_row_batch import DataRowBatch
- from .exec_node import ExecNode
-@@ -449,22 +450,6 @@ def _check_catalog_locks(self) -> None:
-         for handle in self.tbl.get_tbl_versions():
-             cat.check_rows_read_locked(handle.get())
+-from pydantic import BaseModel
++from pydantic import BaseModel, Field
  
--    def _log_explain(self, stmt: sql.Select) -> None:
--        try:
--            # don't set dialect=Env.get().engine.dialect: x % y turns into x %% y -> syntax error
--            if len(self.bound_args) > 0:
--                # the stmt has bindparams without statement-level values; render SQL with
--                # placeholders and skip EXPLAIN (it would fail type inference on unknown params)
--                stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': False}))
--                _logger.debug(f'SqlScanNode parameterized stmt:\n{stmt_str}')
--                return
--            stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': True}))
--            explain_result = get_runtime().conn.execute(sql.text(f'EXPLAIN {stmt_str}'))
--            explain_str = '\n'.join([str(row) for row in explain_result])
--            _logger.debug(f'SqlScanNode explain:\n{explain_str}')
--        except Exception as e:
--            _logger.warning(f'EXPLAIN failed with error: {e}')
--
-     async def __aiter__(self) -> AsyncGenerator[DataRowBatch, None]:
-         # run the query; do this here rather than in _open(), exceptions are only expected during iteration
-         self._check_catalog_locks()
-@@ -478,10 +463,10 @@ async def __aiter__(self) -> AsyncGenerator[DataRowBatch, None]:
-                 try:
-                     literal_binds = not self.bound_args
-                     stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': literal_binds}))
--                    _logger.debug(f'SqlLookupNode stmt:\n{stmt_str}')
-+                    _logger.debug(f'SqlNode stmt:\n{stmt_str}')
-                 except Exception:
--                    _logger.debug(f'SqlLookupNode proto-stmt:\n{stmt}')
--                self._log_explain(stmt)
-+                    _logger.debug(f'SqlNode proto-stmt:\n{stmt}')
-+                log_explain(_logger, stmt, get_runtime().conn, self.bound_args)
  
-             conn = get_runtime().conn
-             execution_options = {'stream_results': True} if self.stream_results else {}
+ class PixeltableStoreOperationType(str, Enum):
+@@ -35,8 +35,8 @@ class GetBucketCredentialsResponse(BaseModel):
+     """Response containing temporary credentials for bucket access."""
+ 
+     access_key_id: str
+-    secret_access_key: str
+-    session_token: str
++    secret_access_key: str = Field(repr=False)
++    session_token: str = Field(repr=False)
+     endpoint_url: str  # S3-compatible endpoint URL for the storage backend
+     storage_provider: str = 'r2'  # storage backend type; currently only 'r2' is supported
+     resolved_bucket_name: str  # physical bucket name on the storage backend, resolved from the logical bucket name
 ```
 
-**File**: `pixeltable/utils/sql.py` (modified, +22/-7)
+**File**: `tests/test_pxt_store.py` (modified, +19/-0)
 ```diff
-@@ -18,15 +18,30 @@ def log_stmt(logger: logging.Logger, stmt: sql.sql.ClauseElement) -> None:
-     logger.debug(f'executing {stmt.compile(dialect=postgresql.dialect())}')
+@@ -58,6 +58,25 @@ def _bucket_credentials(
+     )
  
  
--def log_explain(logger: logging.Logger, stmt: sql.sql.ClauseElement, conn: sql.engine.Connection) -> None:
-+def log_explain(
-+    logger: logging.Logger,
-+    stmt: sql.sql.ClauseElement,
-+    conn: sql.engine.Connection,
-+    bound_args: dict[str, Any] | None = None,
-+) -> None:
-+    assert conn.in_transaction()
-+    if not logger.isEnabledFor(logging.DEBUG):
-+        return
-+    if bound_args is not None and len(bound_args) > 0:
-+        # literal_binds would render the bindparams as NULL
-+        logger.debug('no EXPLAIN for a stmt with bind parameters')
-+        return
++def test_bucket_credentials_redact_secrets() -> None:
++    response = GetBucketCredentialsResponse(
++        access_key_id='AKIATEST',
++        secret_access_key='super-secret-value',
++        session_token='session-token-value',
++        endpoint_url='https://r2.example.com',
++        resolved_bucket_name='physical-home',
++        ttl_seconds=3600,
++    )
 +
-     try:
--        # don't set dialect=Env.get().engine.dialect: x % y turns into x %% y, which results in a syntax error
--        stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': True}))
--        explain_result = conn.execute(sql.text(f'EXPLAIN {stmt_str}'))
--        explain_str = '\n'.join(str(row) for row in explain_result)
-+        stmt_str = str(stmt.compile(dialect=conn.dialect, compile_kwargs={'literal_binds': True}))
-+        # a failed EXPLAIN would abort the enclosing transaction
-+        with conn.begin_nested():
-+            # sql.text() would turn the compiled %% into %%%%
-+            explain_result = conn.exec_driver_sql(f'EXPLAIN {stmt_str}')
-+            explain_str = '\n'.join(str(row) for row in explain_result)
-         logger.debug(f'SqlScanNode explain:\n{explain_str}')
--    except Exception:
--        logger.warning('EXPLAIN failed')
-+    except Exception as e:
-+        logger.warning(f'EXPLAIN failed with error: {e}')
- 
- 
- def redact_db_url(url: str | URL) -> str:
-```
-
-**File**: `tests/functions/test_timestamp.py` (modified, +10/-0)
-```diff
-@@ -281,6 +281,16 @@ def test_timestamp_arithmetic_exprs(self, uses_db: None) -> None:
-         res = t.select(t.later).order_by(t.id).collect()
-         assert res['later'] == [self.shifted(row['dt'], 3600) for row in rows] + [self.shifted(self.BEFORE_DST, 3600)]
- 
-+        dts = [row['dt'] for row in rows] + [self.BEFORE_DST]
-+        validate_update_status(t.update({'end': t.dt - timedelta(days=1)}), expected_rows=len(dts))
-+        assert t.select(t.end).order_by(t.id).collect()['end'] == [self.shifted(dt, -86400) for dt in dts]
-+        year_end = datetime(2020, 12, 31, tzinfo=timezone.utc)
-+        year_later = [self.shifted(dt, 365 * 86400) for dt in dts]
-+        validate_update_status(
-+            t.where(t.dt + timedelta(days=365) < year_end).delete(),
-+            expected_rows=sum(later is not None and later < year_end for later in year_later),
-+        )
++    secrets = ('super-secret-value', 'session-token-value')
++    texts = (repr(response), str(response))
++    assert all(secret not in text for secret in secrets for text in texts)
 +
-     def test_timestamp_arithmetic_errors(self, uses_db: None) -> None:
-         _, t = self.make_arithmetic_table()
-         seconds_since_hint = r'- is not defined for two Timestamps; `end.seconds_since\(start\)`'
-```
-
-**File**: `tests/test_table.py` (modified, +1/-0)
-```diff
-@@ -2851,6 +2851,7 @@ def test_insert(self, db_root: DatabaseRoot, is_data_versioned: bool, fault_inje
-         c3_vals = t.select(t.c3).collect()['c3']
-         assert any(math.isnan(val) for val in c3_vals)
-         assert math.inf in c3_vals
-+        assert t.where(t.c3 == math.inf).count() == 1
- 
-         # drop column, then add it back; insert still works
-         t.drop_column('c4')
-```
-
----
-
-### Incident Patch 2: `650c2c95` (2026-11-25)
-**Commit Message**: Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (#2059)
-
-Fireworks removed `accounts/fireworks/models/gpt-oss-120b` from
-serverless inference (announced in their 2026-10-19 changelog for
-2026-11-07). Since then `chat_completions()` with that model returns
-`404 Model not found, inaccessible, and/or not deployed`, and
-`TestFireworks::test_fireworks` has failed in the scheduled
-`pip-install-tests` runs since Nov 23 (for example
-https://github.com/pixeltable/pixeltable/actions/runs/45533001480).
-
-This switches the test, the `chat_completions()` docstring example and
-the `working-with-fireworks` notebook to
-`accounts/fireworks/models/deepseek-v4p1-flash`, a cheap model that is
-still on serverless.
-
-Validated with a manual `tests` workflow run limited to the affected
-test and notebook
-(https://github.com/pixeltable/pixeltable/actions/runs/45664156628):
-`test_fireworks` and `working-with-fireworks.ipynb` both pass.
-
-Note: `pip-install-tests` takes its tests from the `release` branch, so
-that job stays red until this reaches `release`.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `docs/release/howto/providers/working-with-fireworks.ipynb` (modified, +1/-1)
-```diff
-@@ -155,7 +155,7 @@
-     "t.add_computed_column(\n",
-     "    output=chat_completions(\n",
-     "        messages=messages,\n",
--    "        model='accounts/fireworks/models/gpt-oss-120b',\n",
-+    "        model='accounts/fireworks/models/deepseek-v4p1-flash',\n",
-     "        model_kwargs={\n",
-     "            # Optional dict with parameters for the Fireworks API\n",
-     "            'max_tokens': 300,\n",
-```
-
-**File**: `pixeltable/functions/fireworks.py` (modified, +2/-2)
-```diff
-@@ -56,13 +56,13 @@ async def chat_completions(
-         A dictionary containing the response and other metadata.
- 
-     Examples:
--        Add a computed column that applies the model `accounts/fireworks/models/gpt-oss-120b`
-+        Add a computed column that applies the model `accounts/fireworks/models/deepseek-v4p1-flash`
-         to an existing Pixeltable column `tbl.prompt` of the table `tbl`:
- 
-         >>> messages = [{'role': 'user', 'content': tbl.prompt}]
-         ... tbl.add_computed_column(
-         ...     response=chat_completions(
--        ...         messages, model='accounts/fireworks/models/gpt-oss-120b'
-+        ...         messages, model='accounts/fireworks/models/deepseek-v4p1-flash'
-         ...     )
-         ... )
-     """
-```
-
-**File**: `tests/functions/test_fireworks.py` (modified, +2/-2)
-```diff
-@@ -19,12 +19,12 @@ def test_fireworks(self, uses_db: None) -> None:
-         t = pxt.create_table('test_tbl', {'input': pxt.String | None})
-         messages = [{'role': 'user', 'content': t.input}]
-         t.add_computed_column(
--            output=chat_completions(messages=messages, model='accounts/fireworks/models/gpt-oss-120b')
-+            output=chat_completions(messages=messages, model='accounts/fireworks/models/deepseek-v4p1-flash')
-         )
-         t.add_computed_column(
-             output_2=chat_completions(
-                 messages=messages,
--                model='accounts/fireworks/models/gpt-oss-120b',
-+                model='accounts/fireworks/models/deepseek-v4p1-flash',
-                 model_kwargs={'max_tokens': 300, 'top_k': 40, 'top_p': 0.9, 'temperature': 0.7},
-             )
-         )
++    restored = GetBucketCredentialsResponse.model_validate_json(response.model_dump_json())
++    assert restored.secret_access_key == 'super-secret-value'
++    assert restored.session_token == 'session-token-value'
++
++
+ def _clips_model(name: str, destination: str) -> Any:
+     """The model base of table `name`, whose one computed column writes to destination."""
+     base = pxt.model_base()
 ```
 
 #### Recent Merged Pull Requests:
@@ -1440,8 +1285,8 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 - **PR #2059** (2026-11-25): Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (@sergey-mkhitaryan)
 - **PR #2054** (closed): Compile EXPLAIN debug statements with the Postgres dialect (SQLAlchemy 2.1) (@claude[bot])
 - **PR #2051** (2026-11-25): [PXT-1604] Show what runs now in pxt usage text output (@sergey-mkhitaryan)
-- **PR #2041** (2026-11-24): Ship agent guides with each release; add pxt guide and pxt lint (@mkornacker)
-- **PR #2039** (2026-11-22): Fix merge queue flakiness: restore Config after the db submission tests (@sergey-mkhitaryan)
+- **PR #2046** (2026-11-30): [PXT-1481] Parse Bool, Date and Timestamp primary keys in pxt get (@sergey-mkhitaryan)
+- **PR #2045** (2026-11-30): [PXT-1688] Redact config var values in /api/config and the health env snapshot (@sergey-mkhitaryan)
 
 ---
 
@@ -1461,52 +1306,35 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Stop a failed EXPLAIN from aborting the statement's transaction
+## X. redact bucket credentials in diagnostics
 
 **RULE**:
-When implementing operations in `pixeltable/exec/sql_node.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/service/pxtfs_protocol.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `704c8dc3`: Stop a failed EXPLAIN from aborting the statement's transaction. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `ac871457`: redact bucket credentials in diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/exec/sql_node.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/service/pxtfs_protocol.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from pixeltable.utils.sql import log_explain
-                    _logger.debug(f'SqlNode stmt:\n{stmt_str}')
-                    _logger.debug(f'SqlNode proto-stmt:\n{stmt}')
-                log_explain(_logger, stmt, get_runtime().conn, self.bound_args)
+from pydantic import BaseModel, Field
+    secret_access_key: str = Field(repr=False)
+    session_token: str = Field(repr=False)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    def _log_explain(self, stmt: sql.Select) -> None:
-        try:
-            # don't set dialect=Env.get().engine.dialect: x % y turns into x %% y -> syntax error
-            if len(self.bound_args) > 0:
-                # the stmt has bindparams without statement-level values; render SQL with
-                # placeholders and skip EXPLAIN (it would fail type inference on unknown params)
-                stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': False}))
-                _logger.debug(f'SqlScanNode parameterized stmt:\n{stmt_str}')
-                return
-            stmt_str = str(stmt.compile(compile_kwargs={'literal_binds': True}))
-            explain_result = get_runtime().conn.execute(sql.text(f'EXPLAIN {stmt_str}'))
-            explain_str = '\n'.join([str(row) for row in explain_result])
-            _logger.debug(f'SqlScanNode explain:\n{explain_str}')
-        except Exception as e:
-            _logger.warning(f'EXPLAIN failed with error: {e}')
-
-                    _logger.debug(f'SqlLookupNode stmt:\n{stmt_str}')
-                    _logger.debug(f'SqlLookupNode proto-stmt:\n{stmt}')
-                self._log_explain(stmt)
+from pydantic import BaseModel
+    secret_access_key: str
+    session_token: str
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `704c8dc3` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `ac871457` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-0R5J",
-    "timestamp": "2026-11-29T18:21:12.439Z",
-    "repository": "higurashi-ai/Haru-4B",
-    "learningId": "learn-huggingface-higurashi-ai-haru-4b",
-    "contentHash": "9e9334ac566f47fbb6e5375982d3deb9d120dc29e5375f91fb9c6a64e77f0a34",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-C9J5",
     "timestamp": "2026-11-29T18:30:09.473Z",
     "repository": "ConceptCountry/qwen-concept-27b",
@@ -7490,6 +7475,21 @@
     "repository": "cachix/devenv",
     "learningId": "learn-github-cachix-devenv",
     "contentHash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-0W5Y",
+    "timestamp": "2026-12-01T06:16:49.366Z",
+    "repository": "pixeltable/pixeltable",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "21e6c59a7ee950b6e869b284546af1d462a55f678dd74a8c7dde44f0a50b7f1c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

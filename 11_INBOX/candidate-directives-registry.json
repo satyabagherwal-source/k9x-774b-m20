@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T06:06:27.005Z",
+  "last_updated": "2026-12-01T06:16:56.473Z",
   "directives": [
     {
       "id": "CD-001",
@@ -54516,11 +54516,11 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-YZHI",
+      "id": "CD-11ND",
       "directive_title": "Bump version number",
       "source_repo": "zoontek-react-native-permissions-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-YZHI-bump-version-number.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-11ND-bump-version-number.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -87908,6 +87908,44 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B5601E-calls-set-timeout-for-all-failed-to-crea.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-0ZQ3",
+      "directive_title": "redact bucket credentials in diagnostics",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0ZQ3-redact-bucket-credentials-in-diagnostics.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-C6CDA6",
+      "directive_title": "redact bucket credentials in diagnostics",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C6CDA6-redact-bucket-credentials-in-diagnostics.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-F36989",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-bootsplash",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F36989-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-5E290D",
+      "directive_title": "Bump version number",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zoontek-react-native-permissions",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-5E290D-bump-version-number.md",
       "staged_date": "2026-12-01"
     }
   ]

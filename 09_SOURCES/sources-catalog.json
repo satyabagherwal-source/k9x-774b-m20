@@ -3713,10 +3713,10 @@
     "repository": "pixeltable/pixeltable",
     "platform": "github",
     "sourceUrl": "https://github.com/pixeltable/pixeltable",
-    "sourceVersion": "704c8dc3",
+    "sourceVersion": "ac871457",
     "license": "Apache-2.0",
-    "contentHash": "1a2aa2a8994db5458a43a6c8223e7b920bf37d65d409f7e0ed78aa8564530880",
-    "lastHarvestedAt": "2026-11-26T05:17:19.500Z",
+    "contentHash": "21e6c59a7ee950b6e869b284546af1d462a55f678dd74a8c7dde44f0a50b7f1c",
+    "lastHarvestedAt": "2026-12-01T06:16:49.371Z",
     "learningId": "learn-github-pixeltable-pixeltable"
   },
   "honojs-hono": {

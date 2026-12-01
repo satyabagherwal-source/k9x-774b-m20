@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T06:06:27.473Z",
+  "last_updated": "2026-12-01T06:16:56.935Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28339,
+  "total_items": 28341,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220127,9 +220127,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "4482a51cdb2166410755c2394f573bb3372d3d136a3ff9e63b3983bbac31ccaf",
+      "content_hash": "04b876af3b5314ace88c98ef99ffb8b58459c9b5b8298c5f28523705fe259717",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:47:21.078Z"
+      "persisted_at": "2026-12-01T06:16:56.698Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220139,9 +220139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ef6a87c593b8469168b2dde6e11d85750880f02c58c8e461e3b98102bf61b2d",
+      "content_hash": "9cc26a9bce0e4df2b08b5ce1df882633626f6ceda8a0a2b62f8e64ba277f4796",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:47:21.367Z"
+      "persisted_at": "2026-12-01T06:16:56.935Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -228075,8 +228075,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "704c8dc3",
-      "content_hash": "1a2aa2a8994db5458a43a6c8223e7b920bf37d65d409f7e0ed78aa8564530880",
+      "source_version": "ac871457",
+      "content_hash": "21e6c59a7ee950b6e869b284546af1d462a55f678dd74a8c7dde44f0a50b7f1c",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -228144,6 +228144,11 @@
           "number": 10602,
           "title": "Stop a failed EXPLAIN from aborting the statement's transaction",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11520,
+          "title": "redact bucket credentials in diagnostics",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228151,7 +228156,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T05:17:19.219Z",
+      "verified_at": "2026-12-01T06:16:49.081Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228205,10 +228210,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "704c8dc3",
-      "content_hash": "83fdb41ef06688aefa4eddb7d0cf8b092b7b8deb734d854740eb6f4ffd8d30f4",
+      "source_version": "ac871457",
+      "content_hash": "8b45f09bbd7c6de04a15511683c683cfa00554943c062ea89f119ca0ee33f989",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T05:17:20.347Z"
+      "persisted_at": "2026-12-01T06:16:50.100Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -228217,10 +228222,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "704c8dc3",
-      "content_hash": "0279adcf66ee6db440e09ec11ed94a0b10a5a1ee0b14206da0e1f0f4e41258e1",
+      "source_version": "ac871457",
+      "content_hash": "f062f37300b6eaac1445e795721ad801c33a723b691f5cf93c1db5789fb1c79f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T05:17:20.547Z"
+      "persisted_at": "2026-12-01T06:16:50.301Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -228278,9 +228283,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "34cf6dd65b35b459e98faa3a4cdb6f1451d989745d2027c4cb7f21b75195c309",
+      "content_hash": "2de07a3201a3451d925769a78cc906c4d47c91f211b54a76966c260303359bb2",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T05:19:42.181Z"
+      "persisted_at": "2026-12-01T06:16:54.437Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -228290,9 +228295,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "4f6332e7080820fb8ab0e25bcdb9aa25e0d7e8ba3d3c6f797c4e302bedca25e1",
+      "content_hash": "18ce7970e4bf87090ba439e69dbae247aaa0b79b2af6cd43ade74fc54430745a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T05:19:42.400Z"
+      "persisted_at": "2026-12-01T06:16:54.635Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -231256,9 +231261,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "622f87784e6b0c031589fe3dfe7a56564190feaeb6e0512a0c969e62c6953878",
+      "content_hash": "3744de9862f97d8e6f48e034fe4fd2fd91f814dceec84953bcf95ca462cc3b12",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T04:59:26.481Z"
+      "persisted_at": "2026-12-01T06:16:55.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-bootsplas",
@@ -231268,9 +231273,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-bootsplash-learnings",
       "repository": "zoontek-react-native-bootsplash-learnings",
       "source_version": "HEAD",
-      "content_hash": "3b4132de5b14a132e7dc1011a84f197b34ae807c167825674f53e95ee56e36e0",
+      "content_hash": "a5204708c0b2ee2ce19d2c3904012f6aa78dc864de58cd9bc31b3f079e6ca600",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T04:59:26.743Z"
+      "persisted_at": "2026-12-01T06:16:55.831Z"
     },
     "learn-github-onehumanbeing-esp32-iphone-agent": {
       "learning_id": "learn-github-onehumanbeing-esp32-iphone-agent",
@@ -255767,10 +255772,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "704c8dc3",
-      "content_hash": "6e465da8bf7a8d01593ee5480cb4adde4896ff67e65ea94fe9a0c9471965dcd3",
+      "source_version": "ac871457",
+      "content_hash": "a03bb04a9775f441f09fce524020504d7980c34270446f3fa1f32bc9fed3b600",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T05:17:20.114Z"
+      "persisted_at": "2026-12-01T06:16:49.872Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -255780,9 +255785,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "f6bde88d0ec2e6f7cd133b07d65437692a5456bce8e8ff97140cccff18bcd059",
+      "content_hash": "dd071e606694505e4b02f819bebe37101f788e61e6f467475aa64f5d8a73e3ee",
       "domain_letter": "I",
-      "persisted_at": "2026-11-26T05:19:41.910Z"
+      "persisted_at": "2026-12-01T06:16:54.218Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -353264,13 +353269,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-YZHI-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-11ND-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "84650d5c9c0d7c7568d36d15d5c6c7126891fef1feb858ee3166098e51a382f1",
+      "content_hash": "4bddbd831de52bf049d17efb607da7553766ac908a89d14d565c96c5705c8b3c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T05:47:20.743Z"
+      "persisted_at": "2026-12-01T06:16:56.473Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -390791,6 +390796,32 @@
       "content_hash": "925cae1d7452f7621669abfe69785fe7e8a462a2174fee1fb75ef91e60e9cd37",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T06:06:24.769Z"
+    },
+    "rule-11520": {
+      "learning_id": "rule-11520",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11520,
+      "title": "redact bucket credentials in diagnostics",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "ac871457",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T06:16:49.081Z"
+    },
+    "candidate_directive-redact-bucket-credentials-in-diagnostics": {
+      "item_id": "candidate_directive-redact-bucket-credentials-in-diagnostics",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-0ZQ3-redact-bucket-credentials-in-diagnostics.md",
+      "title": "redact bucket credentials in diagnostics",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "80ece85b9ca23fc58afc328d87db07e38f08ea3bd3f6514da812f2086835720e",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T06:16:53.980Z"
     }
   },
   "ai-builder-brain": {
