@@ -15095,3 +15095,5 @@
 | `CYCLE-20261201-CKAZ` | `2026-12-01T19:29:43.115Z` | `google-t5/t5-small` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-t5-t5-small-learnings.md` | Yes (`ad0be499...`) |
 | `CYCLE-20261201-CT35` | `2026-12-01T19:29:54.497Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11629` | Yes (`1d28b103...`) |
 | `CYCLE-20261201-CUXG` | `2026-12-01T19:29:56.884Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11630` | Yes (`b46b2911...`) |
+| `CYCLE-20261201-PDUO` | `2026-12-01T19:39:41.280Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`46706652...`) |
+| `CYCLE-20261201-PNUN` | `2026-12-01T19:39:54.239Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11631` | Yes (`a4ced8b1...`) |

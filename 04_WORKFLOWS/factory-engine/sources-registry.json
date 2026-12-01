@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T19:03:04.154Z",
+    "lastChecked": "2026-12-01T19:39:52.555Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T19:03:04.154Z"
+    "lastVerified": "2026-12-01T19:39:52.555Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T19:30:00.298Z",
-    "lastVerified": "2026-12-01T19:30:00.298Z",
+    "lastChecked": "2026-12-01T19:39:57.701Z",
+    "lastVerified": "2026-12-01T19:39:57.701Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1901,12 +1901,12 @@
     "officialUrl": "https://github.com/tailscale/tailscale",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T15:01:24.140Z",
-    "lastVerified": "2026-12-01T15:01:24.140Z",
+    "lastChecked": "2026-12-01T19:39:52.864Z",
+    "lastVerified": "2026-12-01T19:39:52.864Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-tailscale-tailscale",
-    "contentHash": "27ee71b7c4ffcc2644ef182baa5114092404bff1732fb1c02d88ef6807a826e0",
+    "contentHash": "a4ced8b1f63826f6fd4b4a2e6a3cd6600d88acebe6ab9339fa61bba4c387569b",
     "promotedRulesCount": 1,
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
@@ -3403,5 +3403,50 @@
     "lastChecked": "2026-12-01T19:29:52.213Z",
     "revisionIdentifier": "9f03e7de",
     "lastVerified": "2026-12-01T19:29:52.213Z"
+  },
+  "pemistahl-grex": {
+    "name": "grex",
+    "officialUrl": "https://github.com/pemistahl/grex",
+    "lastChecked": "2026-12-01T19:39:37.607Z",
+    "revisionIdentifier": "99cc3477",
+    "lastVerified": "2026-12-01T19:39:37.607Z"
+  },
+  "hf-amazon-chronos-2": {
+    "name": "amazon/chronos-2",
+    "officialUrl": "https://huggingface.co/amazon/chronos-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T19:39:40.539Z",
+    "lastVerified": "2026-12-01T19:39:40.539Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-amazon-chronos-2",
+    "contentHash": "46706652712e205f4bc4533d1abb3e0aff35fc678718ca655d54a0073ce38e44",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-image-picker-react-native-image-picker": {
+    "name": "react-native-image-picker",
+    "officialUrl": "https://github.com/react-native-image-picker/react-native-image-picker",
+    "lastChecked": "2026-12-01T19:39:42.733Z",
+    "revisionIdentifier": "61c0cd41",
+    "lastVerified": "2026-12-01T19:39:42.733Z"
+  },
+  "go-chassis-go-chassis": {
+    "name": "go-chassis",
+    "officialUrl": "https://github.com/go-chassis/go-chassis",
+    "lastChecked": "2026-12-01T19:39:45.097Z",
+    "revisionIdentifier": "6bcf5150",
+    "lastVerified": "2026-12-01T19:39:45.097Z"
+  },
+  "dingodb-dingo": {
+    "name": "dingo",
+    "officialUrl": "https://github.com/dingodb/dingo",
+    "lastChecked": "2026-12-01T19:39:50.071Z",
+    "revisionIdentifier": "bb96a741",
+    "lastVerified": "2026-12-01T19:39:50.071Z"
   }
 }

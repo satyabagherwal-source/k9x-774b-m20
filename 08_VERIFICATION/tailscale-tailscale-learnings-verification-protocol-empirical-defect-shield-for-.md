@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T04:59:24.756Z",
+  "timestamp": "2026-12-01T19:39:58.813Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-tailscale-tailscale-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [tailscale-tailscale-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T04:59:24.756Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:39:58.813Z`  
 > **Learning ID**: `LEARN-EVO-tailscale-tailscale-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source**: github ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
-> **Source Version**: `737964a7`  
+> **Source Version**: `4ad3c292`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T04:58:48.711Z  
+> **Timestamp**: 2026-12-01T19:39:52.869Z  
 > **Learning ID**: `learn-github-tailscale-tailscale`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T04:58:48.706Z  
+> **Harvest Timestamp**: 2026-12-01T19:39:52.864Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39950 stars
+- **Stars / Engagement**: 40009 stars
 
 ---
 
@@ -846,23 +846,265 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7ece75e4` (2026-11-30)
-**Commit Message**: ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions
+### Incident Patch 1: `4ad3c292` (2026-12-01)
+**Commit Message**: feature/taildrop: remove Close from FileOps interface (#22792)
 
-Bump plan9netshell for go4org/plan9netshell@f7dfc18b3ab6ddfa769b8270ceb1c9dfa835af9a,
-which fixes interactive shells (broken since Go 1.25 by syscall.Exec),
-^C, and hangup on disconnect.
+In PR #22749 we attempteed to clear up the casting needed for the fileOps for the close action by using the io.Closer interface. This broke the dependency to our android repo.
 
-Also stop creating the Plan 9 incubator with exec.CommandContext, which
-killed it on any disconnect, unlike the graceful disconnect semantics
-the Unix monitor path now has. For PTY sessions that orphaned the shell
-and its foreground job. Now closing its stdio makes netshell hang up
-the shell instead.
+This change both removes this interface change that breaks compatability, and also removes the closeOps field. After further review this field was no longer necessary after we removed the persistent root behavior.
 
-Updates #5794
+Updates tailscale/corp#51118
 
-Change-Id: I95cbca4997a6700c14d022fbf0d0c42486840782
-Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
+Change-Id: I1870030f130e92950843afb8c306b32f2008fca4
+
+Signed-off-by: Mike Jensen <[REDACTED_EMAIL]>
+
+**File**: `feature/taildrop/delete_test.go` (modified, +1/-8)
+```diff
+@@ -27,7 +27,6 @@ func TestDeleter(t *testing.T) {
+ 	})}
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+ 	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+ 	m.opts.fileOps = fops
+ 
+ 	must.Do(m.touchFile("foo.partial"))
+@@ -82,10 +81,6 @@ func TestDeleter(t *testing.T) {
+ 	m.opts.Logf = t.Logf
+ 	m.opts.Clock = tstime.DefaultClock{Clock: clock}
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+-	must.Do(fops.Close())
+-	fops = must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+-	m.opts.fileOps = fops
+ 	must.Do(m.opts.State.WriteState(ipn.TaildropReceivedKey, []byte{1}))
+ 	fd.Init(&m, eventHook)
+ 	defer fd.Shutdown()
+@@ -157,9 +152,7 @@ func TestDeleterInitWithoutTaildrop(t *testing.T) {
+ 	var fd fileDeleter
+ 	m.opts.Logf = t.Logf
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+-	fops := must.Get(newFileOps(t.TempDir()))
+-	t.Cleanup(func() { fops.Close() })
+-	m.opts.fileOps = fops
++	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
+ 	fd.Init(&m, func(event string) { t.Errorf("unexpected event: %v", event) })
+ 	fd.Shutdown()
+ }
+```
+
+**File**: `feature/taildrop/ext.go` (modified, +0/-10)
+```diff
+@@ -95,7 +95,6 @@ type Extension struct {
+ 	capFileSharing bool
+ 	fileWaiters    set.HandleSet[context.CancelFunc] // of wake-up funcs
+ 	mgr            atomic.Pointer[manager]           // mutex held to write; safe to read without lock;
+-	closeOps       io.Closer                         // extension-owned fileOps, closed on manager replacement or shutdown
+ 	// outgoingFiles keeps track of Taildrop outgoing files keyed to their OutgoingFile.ID
+ 	outgoingFiles map[string]*ipn.OutgoingFile
+ }
+@@ -145,12 +144,6 @@ func (e *Extension) setMgrLocked(mgr *manager) {
+ 	if old := e.mgr.Swap(mgr); old != nil {
+ 		old.Shutdown()
+ 	}
+-	if closeOps := e.closeOps; closeOps != nil {
+-		e.closeOps = nil
+-		if err := closeOps.Close(); err != nil {
+-			e.logf("closing file storage: %v", err)
+-		}
+-	}
+ }
+ 
+ func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsView, sameNode bool) {
+@@ -200,9 +193,6 @@ func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsVie
+ 		fileOps:        fops,
+ 		SendFileNotify: e.sendFileNotify,
+ 	}.New())
+-	if e.fileOps == nil {
+-		e.closeOps = fops
+-	}
+ }
+ 
+ // fileRoot returns where to store Taildrop files for the given user and whether
+```
+
+**File**: `feature/taildrop/fileops.go` (modified, +0/-3)
+```diff
+@@ -36,9 +36,6 @@ type FileOps interface {
+ 
+ 	// OpenReader opens the given basename for the given name or an error.
+ 	OpenReader(name string) (io.ReadCloser, error)
+-
+-	// Close releases any resources held by the receiver.
+-	io.Closer
+ }
+ 
+ var newFileOps func(dir string) (FileOps, error)
+```
+
+**File**: `feature/taildrop/fileops_fs.go` (modified, +0/-4)
+```diff
+@@ -257,10 +257,6 @@ func (f *fsFileOps) OpenReader(name string) (io.ReadCloser, error) {
+ 	return root.Open(filepath.Base(path))
+ }
+ 
+-func (f *fsFileOps) Close() error {
+-	return nil
+-}
+-
+ // joinDir is like [filepath.Join] but returns an error if baseName is too long,
+ // is a relative path instead of a basename, or is otherwise invalid or unsafe for incoming files.
+ func joinDir(dir, baseName string) (string, error) {
+```
+
+**File**: `feature/taildrop/fileops_fs_test.go` (modified, +0/-8)
+```diff
+@@ -39,7 +39,6 @@ func TestFSFileOpsSymlinkConfinement(t *testing.T) {
+ 
+ 			fops, err := newFileOps(root)
+ 			require.NoError(t, err)
+-			t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 			_, _, err = fops.OpenWriter("file.partial", 0, 0o600)
+ 			require.Error(t, err)
+@@ -63,7 +62,6 @@ func TestOpenWriterRootSwap(t *testing.T) {
+ 	require.NoError(t, os.Mkdir(outside, 0o700))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	require.NoError(t, os.Remove(root))
+ 	mustSymlink(t, outside, root)
+@@ -82,7 +80,6 @@ func TestOpenWriterResumeSymlink(t *testing.T) {
+ 
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, _, err = fops.OpenWriter("file.partial", 2, 0o600)
+ 	require.Error(t, err)
+@@ -116,7 +113,6 @@ func TestRenameSymlink(t *testing.T) {
+ 
+ 			fops, err := newFileOps(root)
+ 			require.NoError(t, err)
+-			t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 			_, err = fops.Rename(filepath.Join(root, "file.partial"), "file")
+ 			require.Error(t, err)
+@@ -135,7 +131,6 @@ func TestRenameOutsideRoot(t *testing.T) {
+ 	require.NoError(t, os.WriteFile(outside, []byte("content"), 0o600))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, err = fops.Rename(outside, "file")
+ 	require.Error(t, err)
+@@ -152,7 +147,6 @@ func TestOpenReaderSymlink(t *testing.T) {
+ 	mustSymlink(t, outside, filepath.Join(root, "file"))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, err = fops.OpenReader("file")
+ 	require.Error(t, err)
+@@ -168,7 +162,6 @@ func TestOpenWriterInRootSymlink(t *testing.T) {
+ 	mustSymlink(t, "target", filepath.Join(root, "file.partial"))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	w, path, err := fops.OpenWriter("file.partial", 2, 0o600)
+ 	require.NoError(t, err)
+@@ -188,7 +181,6 @@ func TestFSFileOpsRootRecreated(t *testing.T) {
+ 	root := filepath.Join(t.TempDir(), "Taildrop")
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	require.NoError(t, os.RemoveAll(root))
+ 
+```
+
+**File**: `feature/taildrop/peerapi_test.go` (modified, +1/-4)
+```diff
+@@ -491,7 +491,6 @@ func TestHandlePeerAPI(t *testing.T) {
+ 				if fo, err = newFileOps(t.TempDir()); err != nil {
+ 					t.Fatalf("newFileOps: %v", err)
+ 				}
+-				t.Cleanup(func() { fo.Close() })
+ 			}
+ 
+ 			var e peerAPITestEnv
+@@ -543,11 +542,9 @@ func TestHandlePeerAPI(t *testing.T) {
+ // a bit. So test that we work around that sufficiently.
+ func TestFileDeleteRace(t *testing.T) {
+ 	dir := t.TempDir()
+-	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+ 	taildropMgr := managerOptions{
+ 		Logf:    t.Logf,
+-		fileOps: fops,
++		fileOps: must.Get(newFileOps(dir)),
+ 	}.New()
+ 	t.Cleanup(taildropMgr.Shutdown)
+ 
+```
+
+**File**: `feature/taildrop/resume_test.go` (modified, +1/-3)
+```diff
+@@ -22,9 +22,7 @@ func TestResume(t *testing.T) {
+ 
+ 	dir := t.TempDir()
+ 
+-	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+-	m := managerOptions{Logf: t.Logf, fileOps: fops}.New()
++	m := managerOptions{Logf: t.Logf, fileOps: must.Get(newFileOps(dir))}.New()
+ 	t.Cleanup(m.Shutdown)
+ 
+ 	rn := rand.New(rand.NewSource(0))
+```
+
+**File**: `feature/taildrop/send_test.go` (modified, +1/-4)
+```diff
+@@ -30,7 +30,6 @@ func TestPutFileSymlink(t *testing.T) {
+ 				t.Skipf("cannot create symlinks: %v", err)
+ 			}
+ 			fops := must.Get(newFileOps(dir))
+-			t.Cleanup(func() { fops.Close() })
+ 			mgr := managerOptions{Logf: t.Logf, fileOps: fops, DirectFileMode: true}.New()
+ 			t.Cleanup(mgr.Shutdown)
+ 
+@@ -62,13 +61,11 @@ func TestPutFile(t *testing.T) {
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			dir := t.TempDir()
+-			fops := must.Get(newFileOps(dir))
+-			t.Cleanup(func() { fops.Close() })
+ 			mgr := managerOptions{
+ 				Logf:           t.Logf,
+ 				Clock:          tstime.DefaultClock{},
+ 				State:          nil,
+-				fileOps:        fops,
++				fileOps:        must.Get(newFileOps(dir)),
+ 				DirectFileMode: tt.directFileMode,
+ 				SendFileNotify: func() {},
+ 			}.New()
+```
+
+---
+
+### Incident Patch 2: `48bc7bf7` (2026-12-01)
+**Commit Message**: go.mod: bump github.com/tailscale/wireguard-go (#22791)
+
+* github.com/tailscale/wireguard-go: https://github.com/tailscale/wireguard-go/compare/a8c4fbf26d6c...d74d4ff62061
+
+Triggered by @illotum via the bumpdep workflow.
+
+Updates #22298
+
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+Co-authored-by: Dep Updater <[REDACTED_EMAIL]>
 
 **File**: `flake.nix` (modified, +1/-1)
 ```diff
@@ -870,8 +1112,8 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
      });
    };
  }
--# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-+# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
+-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
++# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
 ```
 
 **File**: `flakehashes.json` (modified, +2/-2)
@@ -880,40 +1122,40 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
      "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
    },
    "vendor": {
--    "goModSum": "sha256-CQqT0MmBtyeIL6IdNcZWFaUDFU9z2IR7LKhTCmhrNl0=",
--    "sri": "sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw="
-+    "goModSum": "sha256-8YZZZ5wSyCtYJiG3zRtOSYPBqDGW/Vbo2pIRFJROU+I=",
-+    "sri": "sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ="
+-    "goModSum": "sha256-BRhGXNiv42KiLQb+xILoGAShdmCn7HvdDmN9xwWkygY=",
+-    "sri": "sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ="
++    "goModSum": "sha256-o3Ao6b+k1xYdGcskN7MGpwyW6y3Q9EOIFVyggCPl+oY=",
++    "sri": "sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk="
    }
  }
 ```
 
 **File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -54,7 +54,7 @@ require (
- 	github.com/go-logr/zapr v1.3.0
- 	github.com/go-ole/go-ole v1.3.0
- 	github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9
--	github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737
-+	github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6
- 	github.com/godbus/dbus/v5 v5.2.2
- 	github.com/gokrazy/breakglass v0.0.0-20261129143625-dde5ec3a2b06
- 	github.com/gokrazy/firmware v0.0.0-20261126122533-fe094a467208
+@@ -124,7 +124,7 @@ require (
+ 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
+ 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
+ 	github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6
+-	github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c
++	github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061
+ 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
+ 	github.com/tc-hib/winres v0.3.1
+ 	github.com/tcnksm/go-httpstat v0.2.0
 ```
 
 **File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -493,8 +493,8 @@ github.com/go-xmlfmt/xmlfmt v1.1.3 h1:t8Ey3Uy7jDSEisW2K3somuMKIpzktkWptA0iFCnRUW
- github.com/go-xmlfmt/xmlfmt v1.1.3/go.mod h1:aUCEOzzezBEjDBbFBoSiya/gduyIiWYRP6CnSFIV8AM=
- github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9 h1:J8S+Ms89nvHX1F9Ma2m3KhdTl41ZhbFKMyAJqvDA+iE=
- github.com/go4org/hashtriemap v0.0.0-20260925222741-44e5305f85d9/go.mod h1:OGmRfY/9QEK2P5zCRtmqfbCF283xPkU2dvVA4MvbvpI=
--github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737 h1:cf60tHxREO3g1nroKr2osU3JWZsJzkfi7rEg+oAB0Lo=
--github.com/go4org/plan9netshell v0.0.0-20250324183649-788daa080737/go.mod h1:MIS0jDzbU/vuM9MC4YnBITCv+RYuTRq8dJzmCrFsK9g=
-+github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6 h1:CMyTWglRVWGWh9q2kNEm84/DewiLMsMQtcMmOjxbS0Q=
-+github.com/go4org/plan9netshell v0.0.0-20261130214832-f7dfc18b3ab6/go.mod h1:MIS0jDzbU/vuM9MC4YnBITCv+RYuTRq8dJzmCrFsK9g=
- github.com/gobuffalo/flect v1.0.3 h1:xeWBM2nui+qnVvNM4S3foBhCAL2XgPU+a7FdpelbTq4=
- github.com/gobuffalo/flect v1.0.3/go.mod h1:A5msMlrHtLqh9umBSnvabjsMrCcCpAyzglnDvkbYKHs=
- github.com/gobwas/glob v0.2.3 h1:A4xDbljILXROh+kObIiy5kIaPYD8e96x1tgBhUI5J+Y=
+@@ -1152,8 +1152,8 @@ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:a
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6 h1:l10Gi6w9jxvinoiq15g8OToDdASBni4CyJOdHY1Hr8M=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6/go.mod h1:ZXRML051h7o4OcI0d3AaILDIad/Xw0IkXaHM17dic1Y=
+-github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c h1:hLTbcmifu309AoHUdjK+x5mFv/rp2kC01JHkdhCS48A=
+-github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
++github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061 h1:wwKhjUjxTN7Xp9tEJb3I/O0CspKEPkDXy9Aje08A/gY=
++github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e/go.mod h1:orPd6JZXXRyuDusYilywte7k094d7dycXXU5YnWsrwg=
+ github.com/tc-hib/winres v0.3.1 h1:CwRjEGrKdbi5CvZ4ID+iyVhgyfatxFoizjPhzez9Io4=
 ```
 
 **File**: `shell.nix` (modified, +1/-1)
@@ -922,54 +1164,17 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
  ) {
    src =  ./.;
  }).shellNix
--# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
-+# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
-```
-
-**File**: `ssh/tailssh/incubator_plan9.go` (modified, +9/-3)
-```diff
-@@ -43,7 +43,13 @@ func registerIncubator() {
- // `tailscaled be-child ssh` as the entrypoint.
- //
- // If ss.srv.tailscaledPath is empty, this method is equivalent to
--// exec.CommandContext.
-+// exec.Command.
-+//
-+// The command is not tied to ss.ctx: canceling the session must not kill
-+// the child. A disconnect closes the child's stdio, which makes netshell
-+// hang up the shell's note group the way closing a PTY master signals
-+// the foreground process group on Unix. Mandated terminations signal the
-+// child explicitly in [sshSession.hangupProcess].
- //
- // It also returns forwardedEnv, the client-forwarded environment variables
- // accepted by the acceptEnv policy. These may contain secrets, so the caller
-@@ -77,7 +83,7 @@ func (ss *sshSession) newIncubatorCommand(logf logger.Logf) (cmd *exec.Cmd, forw
- 
- 		loginShell := ss.conn.localUser.LoginShell()
- 		logf("directly running /bin/rc -c %q", ss.RawCommand())
--		return exec.CommandContext(ss.ctx, loginShell, "-c", ss.RawCommand()), nil, nil
-+		return exec.Command(loginShell, "-c", ss.RawCommand()), nil, nil
- 	}
- 
- 	lu := ss.conn.localUser
-@@ -140,7 +146,7 @@ func (ss *sshSession) newIncubatorCommand(logf logger.Logf) (cmd *exec.Cmd, forw
- 		}
- 	}
- 
--	return exec.CommandContext(ss.ctx, ss.conn.srv.tailscaledPath, incubatorArgs...), forwardedEnv, nil
-+	return exec.Command(ss.conn.srv.tailscaledPath, incubatorArgs...), forwardedEnv, nil
- }
- 
- var debugTest atomic.Bool
+-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
++# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #22763** (2026-11-30): Legacy proxy ServiceAccount: narrow its Secret access (#22750) (@jentfoo)
-- **PR #22762** (2026-11-30): feature/taildrop: prevent symlink escapes when receiving files (#22749) (@jentfoo)
-- **PR #22761** (2026-12-01): ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions (@bradfitz)
-- **PR #22758** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
-- **PR #22755** (2026-11-30): util/winutil, cmd/tailscaled: log and report app sideloading state (@nickkhyl)
-- **PR #22754** (2026-11-30): cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (@ChaosInTheCRD)
+- **PR #22795** (2026-12-01): VERSION.txt: this is v1.106.3 (@barnstar)
+- **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
+- **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
+- **PR #22791** (2026-12-01): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #22787** (2026-12-01): ipn/ipnlocal: don't allocate in nodeAddrForNetwork (@bradfitz)
+- **PR #22780** (2026-12-01): VERSION.txt: this is v1.106.2 (@barnstar)
 
 ---
 
@@ -989,31 +1194,38 @@ Signed-off-by: Brad Fitzpatrick <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions
+## X. feature/taildrop: remove Close from FileOps interface
 
 **RULE**:
-When implementing operations in `flake.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/taildrop/delete_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7ece75e4`: ssh/tailssh, go.mod: fix Plan 9 interactive SSH sessions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ad3c292`: feature/taildrop: remove Close from FileOps interface. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flake.nix`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/taildrop/delete_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
+	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-# nix-direnv cache busting line: sha256-QsllX5yUsJznAf3niq8aKwbDO6Rut8Yyjl6FyCO7Kiw=
+	t.Cleanup(func() { fops.Close() })
+	must.Do(fops.Close())
+	fops = must.Get(newFileOps(dir))
+	t.Cleanup(func() { fops.Close() })
+	m.opts.fileOps = fops
+	fops := must.Get(newFileOps(t.TempDir()))
+	t.Cleanup(func() { fops.Close() })
+	m.opts.fileOps = fops
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7ece75e4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ad3c292` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

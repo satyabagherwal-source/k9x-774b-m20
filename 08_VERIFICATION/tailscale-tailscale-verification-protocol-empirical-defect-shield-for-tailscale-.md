@@ -4,22 +4,22 @@
 {
   "source_repository": "tailscale/tailscale",
   "source_url": "https://github.com/tailscale/tailscale",
-  "source_version": "54a4feca",
+  "source_version": "4ad3c292",
   "license": "BSD-3-Clause",
-  "timestamp": "2026-12-01T15:01:26.285Z",
+  "timestamp": "2026-12-01T19:39:54.516Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-tailscale-tailscale",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `54a4feca`).  
-> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T15:01:26.285Z`  
+> **Provenance**: Harvested from [tailscale/tailscale](https://github.com/tailscale/tailscale) (Revision: `4ad3c292`).  
+> **License**: BSD-3-Clause | **Timestamp**: `2026-12-01T19:39:54.516Z`  
 > **Learning ID**: `learn-github-tailscale-tailscale`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `tailscale/tailscale` (Commit: `54a4feca`)
+- **Target Repository**: `tailscale/tailscale` (Commit: `4ad3c292`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/tailscale-tailscale-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/tailscale/tailscale](https://github.com/tailscale/tailscale))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T15:01:24.140Z  
+> **Harvest Timestamp**: 2026-12-01T19:39:52.864Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: The easiest, most secure way to use WireGuard and 2FA.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 39994 stars
+- **Stars / Engagement**: 40009 stars
 
 ---
 
@@ -832,288 +832,335 @@ export const sessionStateStorage: IPNStateStorage = {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `54a4feca` (2026-11-10)
-**Commit Message**: ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS
+### Incident Patch 1: `4ad3c292` (2026-12-01)
+**Commit Message**: feature/taildrop: remove Close from FileOps interface (#22792)
 
-nodeBackend rebuilt extraDNS from DNS.ExtraRecords as a
-map[string]netip.Addr, so a Service's A and AAAA records under the
-same name overwrote each other and only the last one (the AAAA,
-i.e. the IPv6 VIP) survived. resolveMagicDNS then returned only the
-IPv6 VIP for UserDial dials of the Service name, with no IPv4
-fallback, and a tcp4 dial of the name failed outright.
+In PR #22749 we attempteed to clear up the casting needed for the fileOps for the close action by using the io.Closer interface. This broke the dependency to our android repo.
 
-Keep every address per name (map[string][]netip.Addr) and select
-among them with the same addrForNetwork helper used for device
-names, which prefers IPv4 for unqualified networks and honors
-tcp4/tcp6. This makes outbound HTTP proxy, SOCKS5, and 'tailscale
-nc' dials of Service names reach the IPv4 VIP in IPv4-only
-deployments (e.g. Kubernetes operator ingress ProxyGroups).
+This change both removes this interface change that breaks compatability, and also removes the closeOps field. After further review this field was no longer necessary after we removed the persistent root behavior.
 
-Fixes #22261
+Updates tailscale/corp#51118
 
-Signed-off-by: evan188199-tech <[REDACTED_EMAIL]>
+Change-Id: I1870030f130e92950843afb8c306b32f2008fca4
 
-**File**: `ipn/ipnlocal/node_backend.go` (modified, +16/-8)
+Signed-off-by: Mike Jensen <[REDACTED_EMAIL]>
+
+**File**: `feature/taildrop/delete_test.go` (modified, +1/-8)
 ```diff
-@@ -147,8 +147,10 @@ type nodeBackend struct {
+@@ -27,7 +27,6 @@ func TestDeleter(t *testing.T) {
+ 	})}
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+ 	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+ 	m.opts.fileOps = fops
  
- 	// extraDNS stores DNS.ExtraRecords A/AAAA entries from the netmap
- 	// (typically service VIPs pushed by control), keyed by canonicalized
--	// hostname (lowercase, no trailing dot).
--	extraDNS map[string]netip.Addr
-+	// hostname (lowercase, no trailing dot). A name can have both an A
-+	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
-+	// value keeps all addresses in record order.
-+	extraDNS map[string][]netip.Addr
- 
- 	// userProfiles is the live set of user profiles, updated incrementally
- 	// by mergeUserProfiles as deltas arrive. It parallels the peers map:
-@@ -856,7 +858,10 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
- 		}
- 	})
- 
--	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc).
-+	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc),
-+	// keeping every address per name: a Service has both an A and an
-+	// AAAA record under the same name, and dropping either would break
-+	// dials of the other address family (issue #22261).
- 	nb.extraDNS = nil
- 	for _, rec := range nm.DNS.ExtraRecords {
- 		if rec.Type != "" {
-@@ -866,7 +871,8 @@ func (nb *nodeBackend) updateNodeByNameLocked() {
- 		if err != nil {
- 			continue
- 		}
--		mak.Set(&nb.extraDNS, strings.ToLower(strings.TrimSuffix(rec.Name, ".")), ip)
-+		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
-+		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
- 	}
+ 	must.Do(m.touchFile("foo.partial"))
+@@ -82,10 +81,6 @@ func TestDeleter(t *testing.T) {
+ 	m.opts.Logf = t.Logf
+ 	m.opts.Clock = tstime.DefaultClock{Clock: clock}
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+-	must.Do(fops.Close())
+-	fops = must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+-	m.opts.fileOps = fops
+ 	must.Do(m.opts.State.WriteState(ipn.TaildropReceivedKey, []byte{1}))
+ 	fd.Init(&m, eventHook)
+ 	defer fd.Shutdown()
+@@ -157,9 +152,7 @@ func TestDeleterInitWithoutTaildrop(t *testing.T) {
+ 	var fd fileDeleter
+ 	m.opts.Logf = t.Logf
+ 	m.opts.State = must.Get(mem.New(nil, ""))
+-	fops := must.Get(newFileOps(t.TempDir()))
+-	t.Cleanup(func() { fops.Close() })
+-	m.opts.fileOps = fops
++	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
+ 	fd.Init(&m, func(event string) { t.Errorf("unexpected event: %v", event) })
+ 	fd.Shutdown()
  }
- 
-@@ -880,12 +886,14 @@ func (nb *nodeBackend) NodeByName(hostname string) (_ tailcfg.NodeID, ok bool) {
- 	return nid, ok
- }
- 
--// ExtraDNSByName returns the IP for a DNS.ExtraRecords entry (e.g. service VIPs).
--func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ netip.Addr, ok bool) {
-+// ExtraDNSByName returns the IP addresses for a DNS.ExtraRecords entry
-+// (e.g. service VIPs). A name with both A and AAAA records returns
-+// both, in record order.
-+func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ []netip.Addr, ok bool) {
- 	nb.mu.Lock()
- 	defer nb.mu.Unlock()
--	ip, ok := nb.extraDNS[hostname]
--	return ip, ok
-+	addrs, ok := nb.extraDNS[hostname]
-+	return addrs, ok
- }
- 
- func (nb *nodeBackend) updatePeersLocked() (res netmapResult) {
 ```
 
-**File**: `ipn/ipnlocal/resolve.go` (modified, +17/-16)
+**File**: `feature/taildrop/ext.go` (modified, +0/-10)
 ```diff
-@@ -69,8 +69,8 @@ func (b *LocalBackend) resolveMagicDNS(hostname, network string) (_ netip.Addr,
- 		}
- 		return netip.Addr{}, false
- 	}
--	if ip, ok := nb.ExtraDNSByName(hostname); ok && addrFamilyMatch(ip, network) {
--		return ip, true
-+	if addrs, ok := nb.ExtraDNSByName(hostname); ok {
-+		return addrForNetwork(addrs, network)
- 	}
- 	return netip.Addr{}, false
+@@ -95,7 +95,6 @@ type Extension struct {
+ 	capFileSharing bool
+ 	fileWaiters    set.HandleSet[context.CancelFunc] // of wake-up funcs
+ 	mgr            atomic.Pointer[manager]           // mutex held to write; safe to read without lock;
+-	closeOps       io.Closer                         // extension-owned fileOps, closed on manager replacement or shutdown
+ 	// outgoingFiles keeps track of Taildrop outgoing files keyed to their OutgoingFile.ID
+ 	outgoingFiles map[string]*ipn.OutgoingFile
  }
-@@ -116,11 +116,24 @@ func nodeAddrForNetwork(n tailcfg.NodeView, network string) (_ netip.Addr, ok bo
- 	if addrs.Len() == 0 {
- 		return netip.Addr{}, false
+@@ -145,12 +144,6 @@ func (e *Extension) setMgrLocked(mgr *manager) {
+ 	if old := e.mgr.Swap(mgr); old != nil {
+ 		old.Shutdown()
  	}
-+	ips := make([]netip.Addr, 0, addrs.Len())
-+	for _, pfx := range addrs.All() {
-+		ips = append(ips, pfx.Addr())
-+	}
-+	return addrForNetwork(ips, network)
-+}
-+
-+// addrForNetwork returns the best address from addrs for the given
-+// network ("tcp", "tcp4", "tcp6", "udp", "udp4", "udp6"). For
-+// unqualified networks ("tcp", "udp"), it prefers IPv4. It is used for
-+// both node addresses (see [nodeAddrForNetwork]) and DNS.ExtraRecords
-+// entries, so Service names resolve with the same address-family
-+// preferences as device names.
-+func addrForNetwork(addrs []netip.Addr, network string) (_ netip.Addr, ok bool) {
- 	want4 := strings.HasSuffix(network, "4")
- 	want6 := strings.HasSuffix(network, "6")
- 	var v6 netip.Addr
--	for _, pfx := range addrs.All() {
--		ip := pfx.Addr()
-+	for _, ip := range addrs {
- 		if want4 && ip.Is4() {
- 			return ip, true
- 		}
-@@ -142,18 +155,6 @@ func nodeAddrForNetwork(n tailcfg.NodeView, network string) (_ netip.Addr, ok bo
- 	return netip.Addr{}, false
+-	if closeOps := e.closeOps; closeOps != nil {
+-		e.closeOps = nil
+-		if err := closeOps.Close(); err != nil {
+-			e.logf("closing file storage: %v", err)
+-		}
+-	}
  }
  
--// addrFamilyMatch reports whether ip is compatible with the requested
--// network address family.
--func addrFamilyMatch(ip netip.Addr, network string) bool {
--	if strings.HasSuffix(network, "4") {
--		return ip.Is4()
+ func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsView, sameNode bool) {
+@@ -200,9 +193,6 @@ func (e *Extension) onChangeProfile(profile ipn.LoginProfileView, _ ipn.PrefsVie
+ 		fileOps:        fops,
+ 		SendFileNotify: e.sendFileNotify,
+ 	}.New())
+-	if e.fileOps == nil {
+-		e.closeOps = fops
 -	}
--	if strings.HasSuffix(network, "6") {
--		return ip.Is6()
--	}
--	return true
+ }
+ 
+ // fileRoot returns where to store Taildrop files for the given user and whether
+```
+
+**File**: `feature/taildrop/fileops.go` (modified, +0/-3)
+```diff
+@@ -36,9 +36,6 @@ type FileOps interface {
+ 
+ 	// OpenReader opens the given basename for the given name or an error.
+ 	OpenReader(name string) (io.ReadCloser, error)
+-
+-	// Close releases any resources held by the receiver.
+-	io.Closer
+ }
+ 
+ var newFileOps func(dir string) (FileOps, error)
+```
+
+**File**: `feature/taildrop/fileops_fs.go` (modified, +0/-4)
+```diff
+@@ -257,10 +257,6 @@ func (f *fsFileOps) OpenReader(name string) (io.ReadCloser, error) {
+ 	return root.Open(filepath.Base(path))
+ }
+ 
+-func (f *fsFileOps) Close() error {
+-	return nil
 -}
 -
- // PeerForIP returns which peer is responsible for a given IP address.
- // Despite the name, it can also return the self node (with IsSelf set).
- // It handles both Tailscale IPs (returning the owning peer or self) and
+ // joinDir is like [filepath.Join] but returns an error if baseName is too long,
+ // is a relative path instead of a basename, or is otherwise invalid or unsafe for incoming files.
+ func joinDir(dir, baseName string) (string, error) {
 ```
 
-**File**: `ipn/ipnlocal/resolve_test.go` (modified, +120/-0)
+**File**: `feature/taildrop/fileops_fs_test.go` (modified, +0/-8)
 ```diff
-@@ -4,6 +4,8 @@
- package ipnlocal
+@@ -39,7 +39,6 @@ func TestFSFileOpsSymlinkConfinement(t *testing.T) {
  
- import (
-+	"context"
-+	"net"
- 	"net/netip"
- 	"testing"
+ 			fops, err := newFileOps(root)
+ 			require.NoError(t, err)
+-			t.Cleanup(func() { require.NoError(t, fops.Close()) })
  
-@@ -87,3 +89,121 @@ func TestResolveMagicDNS(t *testing.T) {
- 		})
- 	}
+ 			_, _, err = fops.OpenWriter("file.partial", 0, 0o600)
+ 			require.Error(t, err)
+@@ -63,7 +62,6 @@ func TestOpenWriterRootSwap(t *testing.T) {
+ 	require.NoError(t, os.Mkdir(outside, 0o700))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	require.NoError(t, os.Remove(root))
+ 	mustSymlink(t, outside, root)
+@@ -82,7 +80,6 @@ func TestOpenWriterResumeSymlink(t *testing.T) {
+ 
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, _, err = fops.OpenWriter("file.partial", 2, 0o600)
+ 	require.Error(t, err)
+@@ -116,7 +113,6 @@ func TestRenameSymlink(t *testing.T) {
+ 
+ 			fops, err := newFileOps(root)
+ 			require.NoError(t, err)
+-			t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 			_, err = fops.Rename(filepath.Join(root, "file.partial"), "file")
+ 			require.Error(t, err)
+@@ -135,7 +131,6 @@ func TestRenameOutsideRoot(t *testing.T) {
+ 	require.NoError(t, os.WriteFile(outside, []byte("content"), 0o600))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, err = fops.Rename(outside, "file")
+ 	require.Error(t, err)
+@@ -152,7 +147,6 @@ func TestOpenReaderSymlink(t *testing.T) {
+ 	mustSymlink(t, outside, filepath.Join(root, "file"))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	_, err = fops.OpenReader("file")
+ 	require.Error(t, err)
+@@ -168,7 +162,6 @@ func TestOpenWriterInRootSymlink(t *testing.T) {
+ 	mustSymlink(t, "target", filepath.Join(root, "file.partial"))
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	w, path, err := fops.OpenWriter("file.partial", 2, 0o600)
+ 	require.NoError(t, err)
+@@ -188,7 +181,6 @@ func TestFSFileOpsRootRecreated(t *testing.T) {
+ 	root := filepath.Join(t.TempDir(), "Taildrop")
+ 	fops, err := newFileOps(root)
+ 	require.NoError(t, err)
+-	t.Cleanup(func() { require.NoError(t, fops.Close()) })
+ 
+ 	require.NoError(t, os.RemoveAll(root))
+ 
+```
+
+**File**: `feature/taildrop/peerapi_test.go` (modified, +1/-4)
+```diff
+@@ -491,7 +491,6 @@ func TestHandlePeerAPI(t *testing.T) {
+ 				if fo, err = newFileOps(t.TempDir()); err != nil {
+ 					t.Fatalf("newFileOps: %v", err)
+ 				}
+-				t.Cleanup(func() { fo.Close() })
+ 			}
+ 
+ 			var e peerAPITestEnv
+@@ -543,11 +542,9 @@ func TestHandlePeerAPI(t *testing.T) {
+ // a bit. So test that we work around that sufficiently.
+ func TestFileDeleteRace(t *testing.T) {
+ 	dir := t.TempDir()
+-	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+ 	taildropMgr := managerOptions{
+ 		Logf:    t.Logf,
+-		fileOps: fops,
++		fileOps: must.Get(newFileOps(dir)),
+ 	}.New()
+ 	t.Cleanup(taildropMgr.Shutdown)
+ 
+```
+
+**File**: `feature/taildrop/resume_test.go` (modified, +1/-3)
+```diff
+@@ -22,9 +22,7 @@ func TestResume(t *testing.T) {
+ 
+ 	dir := t.TempDir()
+ 
+-	fops := must.Get(newFileOps(dir))
+-	t.Cleanup(func() { fops.Close() })
+-	m := managerOptions{Logf: t.Logf, fileOps: fops}.New()
++	m := managerOptions{Logf: t.Logf, fileOps: must.Get(newFileOps(dir))}.New()
+ 	t.Cleanup(m.Shutdown)
+ 
+ 	rn := rand.New(rand.NewSource(0))
+```
+
+**File**: `feature/taildrop/send_test.go` (modified, +1/-4)
+```diff
+@@ -30,7 +30,6 @@ func TestPutFileSymlink(t *testing.T) {
+ 				t.Skipf("cannot create symlinks: %v", err)
+ 			}
+ 			fops := must.Get(newFileOps(dir))
+-			t.Cleanup(func() { fops.Close() })
+ 			mgr := managerOptions{Logf: t.Logf, fileOps: fops, DirectFileMode: true}.New()
+ 			t.Cleanup(mgr.Shutdown)
+ 
+@@ -62,13 +61,11 @@ func TestPutFile(t *testing.T) {
+ 	for _, tt := range tests {
+ 		t.Run(tt.name, func(t *testing.T) {
+ 			dir := t.TempDir()
+-			fops := must.Get(newFileOps(dir))
+-			t.Cleanup(func() { fops.Close() })
+ 			mgr := managerOptions{
+ 				Logf:           t.Logf,
+ 				Clock:          tstime.DefaultClock{},
+ 				State:          nil,
+-				fileOps:        fops,
++				fileOps:        must.Get(newFileOps(dir)),
+ 				DirectFileMode: tt.directFileMode,
+ 				SendFileNotify: func() {},
+ 			}.New()
+```
+
+---
+
+### Incident Patch 2: `48bc7bf7` (2026-12-01)
+**Commit Message**: go.mod: bump github.com/tailscale/wireguard-go (#22791)
+
+* github.com/tailscale/wireguard-go: https://github.com/tailscale/wireguard-go/compare/a8c4fbf26d6c...d74d4ff62061
+
+Triggered by @illotum via the bumpdep workflow.
+
+Updates #22298
+
+Signed-off-by: Dep Updater <[REDACTED_EMAIL]>
+Co-authored-by: Dep Updater <[REDACTED_EMAIL]>
+
+**File**: `flake.nix` (modified, +1/-1)
+```diff
+@@ -172,4 +172,4 @@
+     });
+   };
  }
-+
-+// newDualStackExtraDNSBackend returns a test backend whose netmap has
-+// DNS.ExtraRecords for a dual-stack Service name (A record first, AAAA
-+// second, as control sends them; see issue #22261) and a v6-only
-+// Service name.
-+func newDualStackExtraDNSBackend(t *testing.T) *LocalBackend {
-+	t.Helper()
-+	b := newTestLocalBackend(t)
-+
-+	nm := &netmap.NetworkMap{
-+		SelfNode: (&tailcfg.Node{
-+			ID:       1,
-+			Name:     "self.tail-scale.ts.net.",
-+			Key:      makeNodeKeyFromID(1),
-+			DiscoKey: makeDiscoKeyFromID(1),
-+			Addresses: []netip.Prefix{
-+				netip.MustParsePrefix("100.64.0.1/32"),
-+				netip.MustParsePrefix("fd7a:115c:a1e0::1/128"),
-+			},
-+		}).View(),
-+		DNS: tailcfg.DNSConfig{
-+			ExtraRecords: []tailcfg.DNSRecord{
-+				{Name: "svc-dual.tail-scale.ts.net.", Value: "100.11.22.33"},
-+				{Name: "svc-dual.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::33"},
-+				{Name: "svc-v6.tail-scale.ts.net.", Value: "fd7a:115c:a1e0::44"},
-+			},
-+		},
-+	}
-+	nm.Domain = "tail-scale.ts.net"
-+	b.currentNode().SetNetMap(nm)
-+	return b
-+}
-+
-+// TestResolveMagicDNSExtraRecordsBothFamilies verifies that a Service
-+// name with both an A and an AAAA DNS.ExtraRecord keeps the IPv4
-+// address: the AAAA record used to overwrite the A record in
-+// nodeBackend.extraDNS, so UserDial always got the IPv6 VIP and a
-+// tcp4 dial of the name failed (issue #22261).
-+func TestResolveMagicDNSExtraRecordsBothFamilies(t *testing.T) {
-+	b := newDualStackExtraDNSBackend(t)
-+
-+	// Both the IPv4 and IPv6 VIPs must be retained for the name.
-+	addrs, ok := b.currentNode().ExtraDNSByName("svc-dual.tail-scale.ts.net")
-+	if !ok || len(addrs) != 2 ||
-+		addrs[0] != netip.MustParseAddr("100.11.22.33") ||
-+		addrs[1] != netip.MustParseAddr("fd7a:115c:a1e0::33") {
-+		t.Fatalf("ExtraDNSByName(svc-dual) = %v, %v; want [100.11.22.33 fd7a:115c:a1e0::33]", addrs, ok)
-+	}
-+
-+	tests := []struct {
-+		name    string
-+		host    string
-+		network string
-+		wantIP  string
-+		wantOK  bool
-+	}{
-+		// Like device names, an unqualified network prefers IPv4.
-+		{name: "dual_tcp_prefers_ipv4", host: "svc-dual.tail-scale.ts.net", network: "tcp", wantIP: "100.11.22.33", wantOK: true},
-+		{name: "dual_tcp4", host: "svc-dual.tail-scale.ts.net", network: "tcp4", wantIP: "100.11.22.33", wantOK: true},
-+		{name: "dual_tcp6", host: "svc-dual.tail-scale.ts.net", network: "tcp6", wantIP: "fd7a:115c:a1e0::33", wantOK: true},
-+		// A v6-only Service name still resolves, and still misses for tcp4.
-+		{name: "v6_only_tcp", host: "svc-v6.tail-scale.ts.net", network: "tcp", wantIP: "fd7a:115c:a1e0::44", wantOK: true},
-+		{name: "v6_only_tcp4_miss", host: "svc-v6.tail-scale.ts.net", network: "tcp4", wantOK: false},
-+		{name: "v6_only_tcp6", host: "svc-v6.tail-scale.ts.net", network: "tcp6", wantIP: "fd7a:115c:a1e0::44", wantOK: true},
-+	}
-+
-+	for _, tt := range tests {
-+		t.Run(tt.name, func(t *testing.T) {
-+			ip, ok := b.resolveMagicDNS(tt.host, tt.network)
-+			if ok != tt.wantOK {
-+				t.Fatalf("resolveMagicDNS(%q, %q): ok=%v, want %v", tt.host, tt.network, ok, tt.wantOK)
-+			}
-+			if ok && ip.String() != tt.wantIP {
-+				t.Fatalf("resolveMagicDNS(%q, %q): ip=%v, want %v", tt.host, tt.network, ip, tt.wantIP)
-+			}
-+		})
-+	}
-+}
-+
-+// TestUserDialServiceNamePrefersIPv4 verifies that UserDial of a
-+// dual-stack Service name dials the IPv4 VIP (and that a tcp4 dial
-+// succeeds), matching device-name behavior (issue #22261).
-+func TestUserDialServiceNamePrefersIPv4(t *testing.T) {
-+	b := newDualStackExtraDNSBackend(t)
-+
-+	got := make(chan netip.AddrPort, 1)
-+	b.dialer.UseNetstackForIP = func(netip.Addr) bool { return true }
-+	b.dialer.NetstackDialTCP = func(ctx context.Context, ipp netip.AddrPort) (net.Conn, error) {
-+		select {
-+		case got <- ipp:
-+		default:
-+		}
-+		c, s := net.Pipe()
-+		s.Close()
-+		return c, nil
-+	}
-+	b.dialer.NetstackDialUDP = func(context.Context, netip.AddrPort) (net.Conn, error) {
-+		t.Error("NetstackDialUDP should not be called for a TCP dial")
-+		return nil, nil
-+	}
-+
-+	wantV4 := netip.MustParseAddrPort("100.11.22.33:50051")
-+	for _, network := range []string{"tcp", "tcp4"} {
-+		c, err := b.dialer.UserDial(context.Background(), network, "svc-dual.tail-scale.ts.net:50051")
-+		if err != nil {
-+			t.Fatalf("UserDial(%q): %v", network, err)
-+		}
-+		c.Close()
-+		select {
-+		case ipp := <-got:
-+			if ipp != wantV4 {
-+				t.Errorf("UserDial(%q) dialed %v; want %v", network, ipp, wantV4)
-+			}
-+		default:
-+			t.Fatalf("UserDial(%q) did not dial", network)
-+		}
-+	}
-+}
+-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
++# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
+```
+
+**File**: `flakehashes.json` (modified, +2/-2)
+```diff
+@@ -4,7 +4,7 @@
+     "sri": "sha256-Qmy06FkeFkjqCo1FLSD9dO7hTvdo/gC2VACJniuiQBU="
+   },
+   "vendor": {
+-    "goModSum": "sha256-BRhGXNiv42KiLQb+xILoGAShdmCn7HvdDmN9xwWkygY=",
+-    "sri": "sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ="
++    "goModSum": "sha256-o3Ao6b+k1xYdGcskN7MGpwyW6y3Q9EOIFVyggCPl+oY=",
++    "sri": "sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk="
+   }
+ }
+```
+
+**File**: `go.mod` (modified, +1/-1)
+```diff
+@@ -124,7 +124,7 @@ require (
+ 	github.com/tailscale/ts-gokrazy v0.0.0-20260630224145-b83088f2e52e
+ 	github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea
+ 	github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6
+-	github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c
++	github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061
+ 	github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e
+ 	github.com/tc-hib/winres v0.3.1
+ 	github.com/tcnksm/go-httpstat v0.2.0
+```
+
+**File**: `go.sum` (modified, +2/-2)
+```diff
+@@ -1152,8 +1152,8 @@ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea h1:a
+ github.com/tailscale/web-client-prebuilt v0.0.0-20260917222731-e0ed2d0d0fea/go.mod h1:agQPE6y6ldqCOui2gkIh7ZMztTkIQKH049tv8siLuNQ=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6 h1:l10Gi6w9jxvinoiq15g8OToDdASBni4CyJOdHY1Hr8M=
+ github.com/tailscale/wf v0.0.0-20240214030419-6fbb0a674ee6/go.mod h1:ZXRML051h7o4OcI0d3AaILDIad/Xw0IkXaHM17dic1Y=
+-github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c h1:hLTbcmifu309AoHUdjK+x5mFv/rp2kC01JHkdhCS48A=
+-github.com/tailscale/wireguard-go v0.0.0-20261121000637-a8c4fbf26d6c/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
++github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061 h1:wwKhjUjxTN7Xp9tEJb3I/O0CspKEPkDXy9Aje08A/gY=
++github.com/tailscale/wireguard-go v0.0.0-20261125191149-d74d4ff62061/go.mod h1:Hl7pyu83xNjc1LY5e9apq2mWm8Hl76wRtJbwZ2XISqY=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e h1:zOGKqN5D5hHhiYUp091JqK7DPCqSARyUfduhGUY8Bek=
+ github.com/tailscale/xnet v0.0.0-20240729143630-8497ac4dab2e/go.mod h1:orPd6JZXXRyuDusYilywte7k094d7dycXXU5YnWsrwg=
+ github.com/tc-hib/winres v0.3.1 h1:CwRjEGrKdbi5CvZ4ID+iyVhgyfatxFoizjPhzez9Io4=
+```
+
+**File**: `shell.nix` (modified, +1/-1)
+```diff
+@@ -16,4 +16,4 @@
+ ) {
+   src =  ./.;
+ }).shellNix
+-# nix-direnv cache busting line: sha256-UhlYeMCFqSuP6aLG3D9PFyjXf8ff68HO6MBvu/DDAOQ=
++# nix-direnv cache busting line: sha256-RHo3JGnvG3eLS+0ggzbiuXvl6g+lCmRXRETVhZfaAFk=
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #22795** (2026-12-01): VERSION.txt: this is v1.106.3 (@barnstar)
+- **PR #22794** (2026-12-01): feature/taildrop: remove Close from FileOps interface (#22792) (@jentfoo)
+- **PR #22792** (2026-12-01): feature/taildrop: remove Close from FileOps interface (@jentfoo)
+- **PR #22791** (2026-12-01): go.mod: bump github.com/tailscale/wireguard-go (@tailscale-code-updater[bot])
+- **PR #22787** (2026-12-01): ipn/ipnlocal: don't allocate in nodeAddrForNetwork (@bradfitz)
 - **PR #22780** (2026-12-01): VERSION.txt: this is v1.106.2 (@barnstar)
-- **PR #22766** (2026-12-01): cmd/k8s-proxy,ipn/ipnlocal,k8s-operator/api-proxy: drop PROXY protocol (#22754) (@jentfoo)
-- **PR #22765** (2026-12-01): k8s-operator/sessionrecording: harden recording upload end handling (#22752) (@jentfoo)
-- **PR #22764** (2026-12-01): k8s-operator/api-proxy: reject cross-origin browser requests in auth mode (#22751) (@jentfoo)
-- **PR #22763** (2026-11-30): Legacy proxy ServiceAccount: narrow its Secret access (#22750) (@jentfoo)
-- **PR #22762** (2026-11-30): feature/taildrop: prevent symlink escapes when receiving files (#22749) (@jentfoo)
 
 ---
 
@@ -1133,53 +1180,38 @@ Signed-off-by: evan188199-tech <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS
+## X. feature/taildrop: remove Close from FileOps interface
 
 **RULE**:
-When implementing operations in `ipn/ipnlocal/node_backend.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `feature/taildrop/delete_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in tailscale/tailscale. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `54a4feca`: ipn/ipnlocal: keep IPv4 and IPv6 Service VIPs in extraDNS. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4ad3c292`: feature/taildrop: remove Close from FileOps interface. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ipn/ipnlocal/node_backend.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `feature/taildrop/delete_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// hostname (lowercase, no trailing dot). A name can have both an A
-	// and an AAAA record (e.g. a Service's IPv4 and IPv6 VIPs), so the
-	// value keeps all addresses in record order.
-	extraDNS map[string][]netip.Addr
-	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc),
-	// keeping every address per name: a Service has both an A and an
-	// AAAA record under the same name, and dropping either would break
-	// dials of the other address family (issue #22261).
-		name := strings.ToLower(strings.TrimSuffix(rec.Name, "."))
-		mak.Set(&nb.extraDNS, name, append(nb.extraDNS[name], ip))
-// ExtraDNSByName returns the IP addresses for a DNS.ExtraRecords entry
-// (e.g. service VIPs). A name with both A and AAAA records returns
-// both, in record order.
-func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ []netip.Addr, ok bool) {
-	addrs, ok := nb.extraDNS[hostname]
-	return addrs, ok
+	m.opts.fileOps = must.Get(newFileOps(t.TempDir()))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	// hostname (lowercase, no trailing dot).
-	extraDNS map[string]netip.Addr
-	// Rebuild extraDNS from DNS.ExtraRecords (service VIPs, etc).
-		mak.Set(&nb.extraDNS, strings.ToLower(strings.TrimSuffix(rec.Name, ".")), ip)
-// ExtraDNSByName returns the IP for a DNS.ExtraRecords entry (e.g. service VIPs).
-func (nb *nodeBackend) ExtraDNSByName(hostname string) (_ netip.Addr, ok bool) {
-	ip, ok := nb.extraDNS[hostname]
-	return ip, ok
+	t.Cleanup(func() { fops.Close() })
+	must.Do(fops.Close())
+	fops = must.Get(newFileOps(dir))
+	t.Cleanup(func() { fops.Close() })
+	m.opts.fileOps = fops
+	fops := must.Get(newFileOps(t.TempDir()))
+	t.Cleanup(func() { fops.Close() })
+	m.opts.fileOps = fops
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `54a4feca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4ad3c292` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

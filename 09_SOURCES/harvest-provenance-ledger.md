@@ -15128,3 +15128,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-google-t5-t5-small` | `https://huggingface.co/google-t5/t5-small` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T19:29:43.119Z |
 | `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `cdfc7a01` | Multi-dimensional audit evidence | 2026-12-01T19:29:54.501Z |
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `e32e7455` | Multi-dimensional audit evidence | 2026-12-01T19:29:56.887Z |
+| `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-01T19:39:41.286Z |
+| `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `4ad3c292` | Multi-dimensional audit evidence | 2026-12-01T19:39:54.243Z |

@@ -795,8 +795,8 @@
     "sourceUrl": "https://huggingface.co/amazon/chronos-2",
     "sourceVersion": "hf-amazon-chronos-2",
     "license": "Open-Source",
-    "contentHash": "d9cab420ee9523b83cd4157817c4fa6e0eff4d69eb80d998f29d4ac36338c025",
-    "lastHarvestedAt": "2026-11-30T10:24:59.811Z",
+    "contentHash": "46706652712e205f4bc4533d1abb3e0aff35fc678718ca655d54a0073ce38e44",
+    "lastHarvestedAt": "2026-12-01T19:39:41.286Z",
     "learningId": "learn-huggingface-amazon-chronos-2"
   },
   "hf-compvis-stable-diffusion-v1-4": {
@@ -3583,10 +3583,10 @@
     "repository": "tailscale/tailscale",
     "platform": "github",
     "sourceUrl": "https://github.com/tailscale/tailscale",
-    "sourceVersion": "54a4feca",
+    "sourceVersion": "4ad3c292",
     "license": "BSD-3-Clause",
-    "contentHash": "27ee71b7c4ffcc2644ef182baa5114092404bff1732fb1c02d88ef6807a826e0",
-    "lastHarvestedAt": "2026-12-01T15:01:25.905Z",
+    "contentHash": "a4ced8b1f63826f6fd4b4a2e6a3cd6600d88acebe6ab9339fa61bba4c387569b",
+    "lastHarvestedAt": "2026-12-01T19:39:54.243Z",
     "learningId": "learn-github-tailscale-tailscale"
   },
   "dingodb-dingo": {

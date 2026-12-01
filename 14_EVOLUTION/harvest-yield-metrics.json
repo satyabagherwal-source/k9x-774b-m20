@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T19:29:56.892Z",
-  "total_cycles_completed": 14304,
-  "total_learnings_persisted": 14304,
-  "total_rules_promoted": 12600,
+  "last_updated": "2026-12-01T19:39:54.249Z",
+  "total_cycles_completed": 14306,
+  "total_learnings_persisted": 14306,
+  "total_rules_promoted": 12601,
   "history": [
-    {
-      "timestamp": "2026-12-01T04:10:51.590Z",
-      "repository": "iii-hq/iii",
-      "learningId": "learn-github-iii-hq-iii",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T04:10:53.890Z",
-      "repository": "vanniktech/gradle-maven-publish-plugin",
-      "learningId": "learn-github-vanniktech-gradle-maven-publish-plugin",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T04:21:04.754Z",
       "repository": "Automattic/harper",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T19:29:56.892Z",
       "repository": "trufflesecurity/trufflehog",
       "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T19:39:41.291Z",
+      "repository": "amazon/chronos-2",
+      "learningId": "learn-huggingface-amazon-chronos-2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T19:39:54.249Z",
+      "repository": "tailscale/tailscale",
+      "learningId": "learn-github-tailscale-tailscale",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
