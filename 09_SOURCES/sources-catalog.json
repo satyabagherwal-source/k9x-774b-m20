@@ -8503,10 +8503,10 @@
     "repository": "rainbow-me/rainbow",
     "platform": "github",
     "sourceUrl": "https://github.com/rainbow-me/rainbow",
-    "sourceVersion": "02bfff09",
+    "sourceVersion": "f9528b7c",
     "license": "GPL-3.0",
-    "contentHash": "fa59e9443583735f8b3a7b2adb03ef14889ec7dfd60d43402b0a52ff2136954a",
-    "lastHarvestedAt": "2026-11-23T05:51:37.864Z",
+    "contentHash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
+    "lastHarvestedAt": "2026-12-01T09:17:34.464Z",
     "learningId": "learn-github-rainbow-me-rainbow"
   },
   "zoontek-react-native-permissions": {

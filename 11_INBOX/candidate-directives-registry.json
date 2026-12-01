@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T09:06:13.552Z",
+  "last_updated": "2026-12-01T09:17:42.336Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-OHGT",
+      "id": "CD-HH2R",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-OHGT-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HH2R-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -82548,11 +82548,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-S1DJ",
+      "id": "CD-HIDB",
       "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S1DJ-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-HIDB-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88668,6 +88668,44 @@
       "source_repo": "zoontek-react-native-permissions",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7FD5AE-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-HFYF",
+      "directive_title": "Show the underlying stock name for tokenized stocks in the wallet list",
+      "source_repo": "rainbow-me-rainbow-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-HFYF-show-the-underlying-stock-name-for-tokenized-stocks-in-the-wallet-list.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F36988",
+      "directive_title": "Show the underlying stock name for tokenized stocks in the wallet list",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rainbow-me-rainbow",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F36988-show-the-underlying-stock-name-for-token.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-B816BE",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B816BE-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-92D834",
+      "directive_title": "calls: Set timeout for all \"Failed to create video call\" errors.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-92D834-calls-set-timeout-for-all-failed-to-crea.md",
       "staged_date": "2026-12-01"
     }
   ]

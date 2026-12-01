@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T09:06:09.445Z",
-    "lastVerified": "2026-12-01T09:06:09.445Z",
+    "lastChecked": "2026-12-01T09:17:38.385Z",
+    "lastVerified": "2026-12-01T09:17:38.385Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -113,8 +113,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T08:30:25.478Z",
-    "lastVerified": "2026-12-01T08:30:25.478Z",
+    "lastChecked": "2026-12-01T09:17:38.060Z",
+    "lastVerified": "2026-12-01T09:17:38.060Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1814,8 +1814,8 @@
     "officialUrl": "https://github.com/projectdiscovery/nuclei",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T04:39:44.795Z",
-    "lastVerified": "2026-12-01T04:39:44.795Z",
+    "lastChecked": "2026-12-01T09:17:32.959Z",
+    "lastVerified": "2026-12-01T09:17:32.959Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-projectdiscovery-nuclei",
@@ -2532,9 +2532,9 @@
   "xampprocky-tokei": {
     "name": "tokei",
     "officialUrl": "https://github.com/XAMPPRocky/tokei",
-    "lastChecked": "2026-11-30T06:37:36.018Z",
+    "lastChecked": "2026-12-01T09:17:22.882Z",
     "revisionIdentifier": "c14f7447",
-    "lastVerified": "2026-11-30T06:37:36.018Z"
+    "lastVerified": "2026-12-01T09:17:22.882Z"
   },
   "hf-xiaomimimo-mimo-v2.6-pro-rl": {
     "name": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -4575,9 +4575,9 @@
   "orbitinghail-sqlsync": {
     "name": "sqlsync",
     "officialUrl": "https://github.com/orbitinghail/sqlsync",
-    "lastChecked": "2026-11-30T13:52:14.691Z",
+    "lastChecked": "2026-12-01T09:17:35.734Z",
     "revisionIdentifier": "7dc1af6b",
-    "lastVerified": "2026-11-30T13:52:14.691Z"
+    "lastVerified": "2026-12-01T09:17:35.734Z"
   },
   "ekzhang-rustpad": {
     "name": "rustpad",
@@ -5017,12 +5017,12 @@
     "lastVerified": "2026-11-30T15:18:47.213Z"
   },
   "goss-org-goss": {
-    "name": "goss-org/goss",
+    "name": "goss",
     "officialUrl": "https://github.com/goss-org/goss",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-11-30T15:18:55.598Z",
-    "lastVerified": "2026-11-30T15:18:55.598Z",
+    "lastChecked": "2026-12-01T09:17:30.392Z",
+    "lastVerified": "2026-12-01T09:17:30.392Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-goss-org-goss",
@@ -5031,7 +5031,8 @@
     "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4a57a5f9"
   },
   "apple-foundationdb": {
     "name": "foundationdb",
@@ -9013,5 +9014,29 @@
     "lastChecked": "2026-12-01T09:05:51.181Z",
     "revisionIdentifier": "c637ad7d",
     "lastVerified": "2026-12-01T09:05:51.181Z"
+  },
+  "matthews-wong-structured-data-validator": {
+    "name": "structured-data-validator",
+    "officialUrl": "https://github.com/matthews-wong/structured-data-validator",
+    "lastChecked": "2026-12-01T09:17:25.368Z",
+    "revisionIdentifier": "e85df7a4",
+    "lastVerified": "2026-12-01T09:17:25.368Z"
+  },
+  "rainbow-me-rainbow": {
+    "name": "rainbow-me/rainbow",
+    "officialUrl": "https://github.com/rainbow-me/rainbow",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-01T09:17:32.549Z",
+    "lastVerified": "2026-12-01T09:17:32.549Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rainbow-me-rainbow",
+    "contentHash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

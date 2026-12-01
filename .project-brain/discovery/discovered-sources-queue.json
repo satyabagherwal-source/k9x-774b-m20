@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T09:06:10.118Z",
+  "updated_at": "2026-12-01T09:17:38.746Z",
   "stats": {
-    "total_discovered": 12218,
-    "approved_pending_harvest": 11593,
+    "total_discovered": 12219,
+    "approved_pending_harvest": 11594,
     "harvested_count": 0,
     "rejected_count": 625,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11624,
+      "COMMUNITY_AND_EXPERT": 11625,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -264450,6 +264450,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-850F31AF26E5": {
+      "id": "SRC-850F31AF26E5",
+      "url": "https://rainbowme-res.cloudinary.com/image/upload/underlying-assets/us67066g1040.png",
+      "title": "https://rainbowme-res.cloudinary.com/image/upload/underlying-assets/us67066g1040.png",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T09:17:38.746Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rainbow-me-rainbow-learnings.md",
+        "fileName": "rainbow-me-rainbow-learnings.md"
       }
     }
   }
