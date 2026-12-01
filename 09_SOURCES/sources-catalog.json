@@ -4043,10 +4043,10 @@
     "repository": "GitoxideLabs/gitoxide",
     "platform": "github",
     "sourceUrl": "https://github.com/GitoxideLabs/gitoxide",
-    "sourceVersion": "43687a6c",
+    "sourceVersion": "3c55237a",
     "license": "Apache-2.0",
-    "contentHash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
-    "lastHarvestedAt": "2026-11-30T07:16:27.558Z",
+    "contentHash": "16d8b7af84dd6973da713727fb8dfeaf3df2f97496080d5e2b0b9482ccfae082",
+    "lastHarvestedAt": "2026-12-01T10:08:54.203Z",
     "learningId": "learn-github-gitoxidelabs-gitoxide"
   },
   "devhubapp-devhub": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "c3628c65",
+    "sourceVersion": "e956bf39",
     "license": "Apache-2.0",
-    "contentHash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
-    "lastHarvestedAt": "2026-11-29T21:39:59.072Z",
+    "contentHash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
+    "lastHarvestedAt": "2026-12-01T10:09:06.154Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {

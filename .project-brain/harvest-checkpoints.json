@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T09:43:40.427Z",
+  "last_updated": "2026-12-01T10:09:06.165Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6186,14 +6186,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-gitoxidelabs-gitoxide",
-      "content_hash": "9dc05f52a513bf29511671bc84b30b48575e365c8cf885ebe7eab24253643ec5",
-      "verified_at": "2026-11-30T07:16:27.568Z",
+      "content_hash": "16d8b7af84dd6973da713727fb8dfeaf3df2f97496080d5e2b0b9482ccfae082",
+      "verified_at": "2026-12-01T10:08:54.214Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T07:16:27.568Z"
+      "last_updated": "2026-12-01T10:08:54.214Z"
     },
     "devhubapp/devhub": {
       "repository": "devhubapp/devhub",
@@ -7281,14 +7281,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-etcd-io-etcd",
-      "content_hash": "40023d78c56eac8261c69480a8ee399673ffe3a80a4e4dd5fbaaf79c11d82197",
-      "verified_at": "2026-11-29T21:39:59.078Z",
+      "content_hash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
+      "verified_at": "2026-12-01T10:09:06.164Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T21:39:59.078Z"
+      "last_updated": "2026-12-01T10:09:06.164Z"
     },
     "wasm-bindgen/wasm-pack": {
       "repository": "wasm-bindgen/wasm-pack",

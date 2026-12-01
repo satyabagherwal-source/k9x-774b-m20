@@ -14932,3 +14932,5 @@
 | `CYCLE-20261201-TZYG` | `2026-12-01T09:27:25.000Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11543` | Yes (`96affa0d...`) |
 | `CYCLE-20261201-EQYT` | `2026-12-01T09:43:33.125Z` | `CrawlCove/hreflang-checker` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11544` | Yes (`ec6f8fc2...`) |
 | `CYCLE-20261201-EWL7` | `2026-12-01T09:43:40.411Z` | `sfu-db/connector-x` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11545` | Yes (`efefd346...`) |
+| `CYCLE-20261201-BCMU` | `2026-12-01T10:08:54.198Z` | `GitoxideLabs/gitoxide` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11546` | Yes (`16d8b7af...`) |
+| `CYCLE-20261201-BLUT` | `2026-12-01T10:09:06.149Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11547` | Yes (`c5ddb5f1...`) |

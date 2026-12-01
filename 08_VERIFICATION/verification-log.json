@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-7S1N",
-    "timestamp": "2026-11-29T20:46:38.267Z",
-    "repository": "MoonMath-ai/DeepSeek-V4.1-Flash-1017-uncensored",
-    "learningId": "learn-huggingface-moonmath-ai-deepseek-v4-1-flash-1017-uncensored",
-    "contentHash": "95ab0852b1e8752c2bf1948258fa7aad49c6b4882ffcf81366f10ca77a7c2e7c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-7T5Z",
-    "timestamp": "2026-11-29T20:46:39.719Z",
-    "repository": "sxyazi/yazi",
-    "learningId": "learn-github-sxyazi-yazi",
-    "contentHash": "72679db84515a27999ab09051f16a5a8318c44e46158a7b35b343edc1f2a783a",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-81EG",
     "timestamp": "2026-11-29T20:46:50.392Z",
     "repository": "rustls/rustls",
@@ -7490,6 +7460,36 @@
     "repository": "sfu-db/connector-x",
     "learningId": "learn-github-sfu-db-connector-x",
     "contentHash": "efefd3468f1b5e4fea2a7dc80f812ff669965e62d50f919a37fb7f6ce2c45822",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BCMU",
+    "timestamp": "2026-12-01T10:08:54.198Z",
+    "repository": "GitoxideLabs/gitoxide",
+    "learningId": "learn-github-gitoxidelabs-gitoxide",
+    "contentHash": "16d8b7af84dd6973da713727fb8dfeaf3df2f97496080d5e2b0b9482ccfae082",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BLUT",
+    "timestamp": "2026-12-01T10:09:06.149Z",
+    "repository": "etcd-io/etcd",
+    "learningId": "learn-github-etcd-io-etcd",
+    "contentHash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

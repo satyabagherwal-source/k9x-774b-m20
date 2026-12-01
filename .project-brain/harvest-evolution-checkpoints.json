@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T09:57:26.501Z",
+  "last_updated": "2026-12-01T10:09:15.402Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T09:57:25.079Z",
@@ -253,7 +253,7 @@
       "staged_for_review": 1
     },
     "zoontek-react-native-bootsplash-learnings.md": {
-      "processed_at": "2026-12-01T09:06:11.446Z",
+      "processed_at": "2026-12-01T10:09:13.912Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -643,7 +643,7 @@
       "staged_for_review": 0
     },
     "gitoxidelabs-gitoxide-learnings.md": {
-      "processed_at": "2026-11-30T07:16:36.008Z",
+      "processed_at": "2026-12-01T10:09:10.177Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -683,7 +683,7 @@
       "staged_for_review": 1
     },
     "etcd-io-etcd-learnings.md": {
-      "processed_at": "2026-11-29T21:40:03.125Z",
+      "processed_at": "2026-12-01T10:09:11.955Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4178,7 +4178,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6429,
+  "total_dossiers_evaluated": 6432,
   "total_canonical_promoted": 652,
-  "total_staged_for_review": 4835
+  "total_staged_for_review": 4838
 }

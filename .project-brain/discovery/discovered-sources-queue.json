@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T09:43:47.252Z",
+  "updated_at": "2026-12-01T10:09:10.487Z",
   "stats": {
-    "total_discovered": 12228,
-    "approved_pending_harvest": 11603,
+    "total_discovered": 12229,
+    "approved_pending_harvest": 11604,
     "harvested_count": 0,
     "rejected_count": 625,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11634,
+      "COMMUNITY_AND_EXPERT": 11635,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -264670,6 +264670,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sfu-db-connector-x-learnings.md",
         "fileName": "sfu-db-connector-x-learnings.md"
+      }
+    },
+    "SRC-60F862068B8F": {
+      "id": "SRC-60F862068B8F",
+      "url": "https://github.com/zizmorcore/zizmor-action",
+      "title": "https://github.com/zizmorcore/zizmor-action",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:09:10.487Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/gitoxidelabs-gitoxide-learnings.md",
+        "fileName": "gitoxidelabs-gitoxide-learnings.md"
       }
     }
   }

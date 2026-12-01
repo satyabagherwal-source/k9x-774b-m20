@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T09:43:40.422Z",
-  "total_cycles_completed": 14154,
-  "total_learnings_persisted": 14154,
-  "total_rules_promoted": 12507,
+  "last_updated": "2026-12-01T10:09:06.161Z",
+  "total_cycles_completed": 14156,
+  "total_learnings_persisted": 14156,
+  "total_rules_promoted": 12509,
   "history": [
-    {
-      "timestamp": "2026-11-30T19:05:58.758Z",
-      "repository": "envoyproxy/envoy",
-      "learningId": "learn-github-envoyproxy-envoy",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:06:01.021Z",
-      "repository": "zama-ai/tfhe-rs",
-      "learningId": "learn-github-zama-ai-tfhe-rs",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T19:06:05.416Z",
       "repository": "dragonflydb/dragonfly",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T09:43:40.422Z",
       "repository": "sfu-db/connector-x",
       "learningId": "learn-github-sfu-db-connector-x",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:08:54.210Z",
+      "repository": "GitoxideLabs/gitoxide",
+      "learningId": "learn-github-gitoxidelabs-gitoxide",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:09:06.161Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

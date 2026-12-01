@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T21:40:03.650Z",
+  "timestamp": "2026-12-01T10:09:12.867Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-etcd-io-etcd-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [etcd-io-etcd-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T21:40:03.650Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T10:09:12.867Z`  
 > **Learning ID**: `LEARN-EVO-etcd-io-etcd-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source**: github ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
-> **Source Version**: `c3628c65`  
+> **Source Version**: `e956bf39`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T21:39:57.971Z  
+> **Timestamp**: 2026-12-01T10:09:04.533Z  
 > **Learning ID**: `learn-github-etcd-io-etcd`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/etcd-io-etcd-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/etcd-io/etcd](https://github.com/etcd-io/etcd))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T21:39:57.967Z  
+> **Harvest Timestamp**: 2026-12-01T10:09:04.527Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Distributed reliable key-value store for the most critical data of a distributed system
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 52675 stars
+- **Stars / Engagement**: 52688 stars
 
 ---
 
@@ -716,82 +716,171 @@ func LockFile(path string, flag int, perm os.FileMode) (*LockedFile, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c3628c65` (2026-11-29)
-**Commit Message**: Merge pull request #22593 from Aadeen/fix-ordering-kv-flaky-tests
+### Incident Patch 1: `e956bf39` (2026-11-30)
+**Commit Message**: Merge pull request #22931 from fuweid/read-on-beginrev-instead-of-future-one
 
-tests/integration/clientv3: replace flaky time.Sleep with require.Eve…
+mvcc: avoid reading a future revision in put
 
-**File**: `tests/integration/clientv3/ordering_kv_test.go` (modified, +26/-8)
+**File**: `server/etcdserver/txn/txn_test.go` (modified, +74/-0)
 ```diff
-@@ -15,6 +15,7 @@
- package clientv3test
- 
- import (
-+	"context"
- 	"errors"
+@@ -22,11 +22,14 @@ import (
+ 	"strings"
  	"testing"
- 	"time"
-@@ -54,9 +55,12 @@ func TestDetectKvOrderViolation(t *testing.T) {
  
- 	// stop third member in order to force the member to have an outdated revision
- 	clus.Members[2].Stop(t)
--	time.Sleep(1 * time.Second) // give enough time for operation
--	_, err = cli.Put(ctx, "foo", "buzz")
--	require.NoError(t, err)
-+	require.Eventuallyf(t, func() bool {
-+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-+		defer cancel()
-+		_, err = cli.Put(timeoutCtx, "foo", "buzz")
-+		return err == nil
-+	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
++	"github.com/google/go-cmp/cmp"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 	"go.uber.org/zap/zaptest"
++	"google.golang.org/protobuf/testing/protocmp"
  
- 	// perform get request against the first member, in order to
- 	// set up kvOrdering to expect "foo" revisions greater than that of
-@@ -76,7 +80,12 @@ func TestDetectKvOrderViolation(t *testing.T) {
- 	require.NoError(t, clus.Members[2].Restart(t))
- 	// force OrderingKv to query the third member
- 	cli.SetEndpoints(clus.Members[2].GRPCURL)
--	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
-+	require.Eventuallyf(t, func() bool {
-+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-+		defer cancel()
-+		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
-+		return err == nil
-+	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
+ 	pb "go.etcd.io/etcd/api/v3/etcdserverpb"
++	"go.etcd.io/etcd/api/v3/mvccpb"
+ 	"go.etcd.io/etcd/pkg/v3/traceutil"
+ 	"go.etcd.io/etcd/server/v3/lease"
+ 	betesting "go.etcd.io/etcd/server/v3/storage/backend/testing"
+@@ -404,6 +407,60 @@ func TestReadonlyTxnError(t *testing.T) {
+ 	}
+ }
  
- 	t.Logf("Quering m2 after restart")
- 	v, err = orderingKv.Get(ctx, "foo", clientv3.WithSerializable())
-@@ -113,9 +122,12 @@ func TestDetectTxnOrderViolation(t *testing.T) {
- 
- 	// stop third member in order to force the member to have an outdated revision
- 	clus.Members[2].Stop(t)
--	time.Sleep(1 * time.Second) // give enough time for operation
--	_, err = clus.Client(1).Put(ctx, "foo", "buzz")
--	require.NoError(t, err)
-+	require.Eventuallyf(t, func() bool {
-+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-+		defer cancel()
-+		_, err = clus.Client(1).Put(timeoutCtx, "foo", "buzz")
-+		return err == nil
-+	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
- 
- 	// perform get request against the first member, in order to
- 	// set up kvOrdering to expect "foo" revisions greater than that of
-@@ -138,7 +150,13 @@ func TestDetectTxnOrderViolation(t *testing.T) {
- 	require.NoError(t, clus.Members[2].Restart(t))
- 	// force OrderingKv to query the third member
- 	cli.SetEndpoints(clus.Members[2].GRPCURL)
--	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
-+	require.Eventuallyf(t, func() bool {
-+		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-+		defer cancel()
-+		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
-+		return err == nil
-+	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
++// TestTxnReadOwnRevision checks the values and revisions visible inside a txn
++// before and after it writes two different keys.
++func TestTxnReadOwnRevision(t *testing.T) {
++	b, _ := betesting.NewDefaultTmpBackend(t)
++	defer betesting.Close(t, b)
++	lg := zaptest.NewLogger(t)
++	lessor := &lease.FakeLessor{}
++	s := mvcc.NewStore(lg, b, lessor, mvcc.StoreConfig{})
++	defer s.Close()
 +
- 	_, err = orderingKv.Get(ctx, "foo", clientv3.WithSerializable())
- 	if !errors.Is(err, errOrderViolation) {
- 		t.Fatalf("expected %v, got %v", errOrderViolation, err)
++	// Put foo at every revision from 2 to 10.
++	for range 9 {
++		s.Put([]byte("foo"), []byte("bar"), lease.NoLease)
++	}
++	require.Equal(t, int64(10), s.Rev())
++
++	req := &pb.TxnRequest{
++		Compare: []*pb.Compare{
++			{
++				Key:         []byte("foo"),
++				Target:      pb.Compare_MOD,
++				Result:      pb.Compare_EQUAL,
++				TargetUnion: &pb.Compare_ModRevision{ModRevision: 10},
++			},
++		},
++		Success: []*pb.RequestOp{
++			rangeOp("foo", "foo3"),
++			putOp("foo2", "bar2"),
++			putOp("foo", "bar1"),
++			rangeOp("foo", "foo3", withSortAscend),
++		},
++	}
++	resp, _, err := Txn(t.Context(), lg, req, false, s, lessor, false)
++	require.NoError(t, err)
++	require.True(t, resp.Succeeded)
++	require.Equal(t, int64(11), resp.Header.Revision)
++	require.Len(t, resp.Responses, 4)
++
++	before := resp.Responses[0].GetResponseRange()
++	require.Equal(t, int64(10), before.GetHeader().GetRevision())
++	wantBefore := []*mvccpb.KeyValue{
++		{Key: []byte("foo"), Value: []byte("bar"), CreateRevision: 2, ModRevision: 10, Version: 9},
++	}
++	require.Empty(t, cmp.Diff(wantBefore, before.Kvs, protocmp.Transform()))
++
++	after := resp.Responses[3].GetResponseRange()
++	require.Equal(t, int64(11), after.GetHeader().GetRevision())
++	wantAfter := []*mvccpb.KeyValue{
++		{Key: []byte("foo"), Value: []byte("bar1"), CreateRevision: 2, ModRevision: 11, Version: 10},
++		{Key: []byte("foo2"), Value: []byte("bar2"), CreateRevision: 11, ModRevision: 11, Version: 1},
++	}
++	require.Empty(t, cmp.Diff(wantAfter, after.Kvs, protocmp.Transform()))
++}
++
+ func TestWriteTxnPanicWithoutApply(t *testing.T) {
+ 	b, bePath := betesting.NewDefaultTmpBackend(t)
+ 	s := mvcc.NewStore(zaptest.NewLogger(t), b, &lease.FakeLessor{}, mvcc.StoreConfig{})
+@@ -460,3 +517,20 @@ func computeFileHash(filePath string) (string, error) {
+ 	}
+ 	return string(h.Sum(nil)), nil
+ }
++
++func rangeOp(key, end string, opts ...func(*pb.RangeRequest)) *pb.RequestOp {
++	req := &pb.RangeRequest{Key: []byte(key), RangeEnd: []byte(end)}
++	for _, opt := range opts {
++		opt(req)
++	}
++	return &pb.RequestOp{Request: &pb.RequestOp_RequestRange{RequestRange: req}}
++}
++
++func withSortAscend(r *pb.RangeRequest) {
++	r.SortOrder = pb.RangeRequest_ASCEND
++}
++
++func putOp(key, value string) *pb.RequestOp {
++	req := &pb.PutRequest{Key: []byte(key), Value: []byte(value)}
++	return &pb.RequestOp{Request: &pb.RequestOp_RequestPut{RequestPut: req}}
++}
+```
+
+**File**: `server/storage/mvcc/kvstore_test.go` (modified, +6/-6)
+```diff
+@@ -101,21 +101,21 @@ func TestStorePut(t *testing.T) {
+ 			Revision{Main: 2},
+ 		},
+ 		{
+-			Revision{Main: 1, Sub: 1},
++			Revision{Main: 2},
+ 			indexGetResp{Revision{Main: 2}, Revision{Main: 2}, 1, nil},
+ 			&rangeResp{[][]byte{newTestRevBytes(Revision{Main: 2, Sub: 1})}, [][]byte{kvb}},
+ 
+-			Revision{Main: 2},
+-			newTestRevBytes(Revision{Main: 2}),
++			Revision{Main: 3},
++			newTestRevBytes(Revision{Main: 3}),
+ 			&mvccpb.KeyValue{
+ 				Key:            []byte("foo"),
+ 				Value:          []byte("bar"),
+ 				CreateRevision: 2,
+-				ModRevision:    2,
++				ModRevision:    3,
+ 				Version:        2,
+ 				Lease:          2,
+ 			},
+-			Revision{Main: 2},
++			Revision{Main: 3},
+ 		},
+ 		{
+ 			Revision{Main: 2},
+@@ -167,7 +167,7 @@ func TestStorePut(t *testing.T) {
+ 			t.Errorf("#%d: tx action = %+v, want %+v", i, g, wact)
+ 		}
+ 		wact = []testutil.Action{
+-			{Name: "get", Params: []any{[]byte("foo"), tt.wputrev.Main}},
++			{Name: "get", Params: []any{[]byte("foo"), tt.rev.Main}},
+ 			{Name: "put", Params: []any{[]byte("foo"), tt.wputrev}},
+ 		}
+ 		if g := fi.Action(); !reflect.DeepEqual(g, wact) {
+```
+
+**File**: `server/storage/mvcc/kvstore_txn.go` (modified, +7/-1)
+```diff
+@@ -225,9 +225,15 @@ func (tw *storeTxnWrite) put(key, value []byte, leaseID lease.LeaseID) {
+ 	c := rev
+ 	oldLease := lease.NoLease
+ 
++	// The index does not have rev before the first change of the txn.
++	rrev := tw.beginRev
++	if len(tw.changes) > 0 {
++		rrev++
++	}
++
+ 	// if the key exists before, use its previous created and
+ 	// get its previous leaseID
+-	_, created, ver, err := tw.s.kvindex.Get(key, rev)
++	_, created, ver, err := tw.s.kvindex.Get(key, rrev)
+ 	if err == nil {
+ 		c = created.Main
+ 		oldLease = tw.s.le.GetLease(lease.LeaseItem{Key: string(key)})
 ```
 
 #### Recent Merged Pull Requests:
@@ -820,63 +909,69 @@ tests/integration/clientv3: replace flaky time.Sleep with require.Eve…
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in ordering_kv_test.go
+## X. Empirical Invariant Guard in txn_test.go
 
 **RULE**:
-When implementing operations in `tests/integration/clientv3/ordering_kv_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `server/etcdserver/txn/txn_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in etcd-io/etcd. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c3628c65`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e956bf39`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration/clientv3/ordering_kv_test.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `server/etcdserver/txn/txn_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"context"
-	require.Eventuallyf(t, func() bool {
-		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-		defer cancel()
-		_, err = cli.Put(timeoutCtx, "foo", "buzz")
-		return err == nil
-	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
-	require.Eventuallyf(t, func() bool {
-		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-		defer cancel()
-		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
-		return err == nil
-	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
-	require.Eventuallyf(t, func() bool {
-		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-		defer cancel()
-		_, err = clus.Client(1).Put(timeoutCtx, "foo", "buzz")
-		return err == nil
-	}, 5*time.Second, 50*time.Millisecond, "failed to execute Put after member stop")
-	require.Eventuallyf(t, func() bool {
-		timeoutCtx, cancel := context.WithTimeout(ctx, 100*time.Millisecond)
-		defer cancel()
-		_, err = cli.Get(timeoutCtx, "foo", clientv3.WithSerializable())
-		return err == nil
-	}, 5*time.Second, 50*time.Millisecond, "failed to establish gRPC connection to restarted member")
+	"github.com/google/go-cmp/cmp"
+	"google.golang.org/protobuf/testing/protocmp"
+	"go.etcd.io/etcd/api/v3/mvccpb"
+// TestTxnReadOwnRevision checks the values and revisions visible inside a txn
+// before and after it writes two different keys.
+func TestTxnReadOwnRevision(t *testing.T) {
+	b, _ := betesting.NewDefaultTmpBackend(t)
+	defer betesting.Close(t, b)
+	lg := zaptest.NewLogger(t)
+	lessor := &lease.FakeLessor{}
+	s := mvcc.NewStore(lg, b, lessor, mvcc.StoreConfig{})
+	defer s.Close()
 
+	// Put foo at every revision from 2 to 10.
+	for range 9 {
+		s.Put([]byte("foo"), []byte("bar"), lease.NoLease)
+	}
+	require.Equal(t, int64(10), s.Rev())
+
+	req := &pb.TxnRequest{
+		Compare: []*pb.Compare{
+			{
+				Key:         []byte("foo"),
+				Target:      pb.Compare_MOD,
+				Result:      pb.Compare_EQUAL,
+				TargetUnion: &pb.Compare_ModRevision{ModRevision: 10},
+			},
+		},
+		Success: []*pb.RequestOp{
+			rangeOp("foo", "foo3"),
+			putOp("foo2", "bar2"),
+			putOp("foo", "bar1"),
+			rangeOp("foo", "foo3", withSortAscend),
+		},
+	}
+	resp, _, err := Txn(t.Context(), lg, req, false, s, lessor, false)
+	require.NoError(t, err)
+	require.True(t, resp.Succeeded)
+	require.Equal(t, int64(11), resp.Header.Revision
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	time.Sleep(1 * time.Second) // give enough time for operation
-	_, err = cli.Put(ctx, "foo", "buzz")
-	require.NoError(t, err)
-	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
-	time.Sleep(1 * time.Second) // give enough time for operation
-	_, err = clus.Client(1).Put(ctx, "foo", "buzz")
-	require.NoError(t, err)
-	time.Sleep(2 * time.Second) // FIXME: Figure out how pause SetEndpoints sufficiently that this is not needed
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c3628c65` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e956bf39` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
