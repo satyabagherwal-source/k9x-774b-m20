@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source**: github ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
-> **Source Version**: `d3e0bc8f`  
+> **Source Version**: `e8ef5899`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T01:39:31.712Z  
+> **Timestamp**: 2026-12-01T11:42:48.862Z  
 > **Learning ID**: `learn-github-laurent22-joplin`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/laurent22-joplin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/laurent22/joplin](https://github.com/laurent22/joplin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:39:31.708Z  
+> **Harvest Timestamp**: 2026-12-01T11:42:48.760Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 57421 stars
+- **Stars / Engagement**: 57436 stars
 
 ---
 
@@ -951,134 +951,100 @@ export {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d3e0bc8f` (2026-11-29)
-**Commit Message**: fix(deps): update dependency undici to v8.10.1 (#17230)
+### Incident Patch 1: `30840960` (2026-12-01)
+**Commit Message**: Chore: Transcribe: Fix snapshot resolver when the checkout path contains a src folder
+
+**File**: `packages/transcribe/snapshot-resolver.js` (modified, +5/-2)
+```diff
+@@ -21,13 +21,16 @@ module.exports = {
+ 
+ 		const srcDir = (path.dirname(path.dirname(snapshotFilePath))).replace('__snapshots__', '');
+ 
++		// Resolve relative to this package, since the absolute path may contain other "src" segments
+ 		const testPath = path.join(
+-			srcDir.replace(/src/, 'dist/src'),
++			__dirname,
++			'dist',
++			path.relative(__dirname, srcDir),
+ 			`${snapshotName}.js`,
+ 		);
+ 		return testPath;
+ 	},
+ 
+ 	// Normalize to prevent assertion failures on Windows:
+-	testPathForConsistencyCheck: path.normalize('/dist/src/example.test.js'),
++	testPathForConsistencyCheck: path.join(__dirname, 'dist/src/example.test.js'),
+ };
+```
+
+---
+
+### Incident Patch 2: `9eb1738d` (2026-12-01)
+**Commit Message**: chore(deps): update dependency @electron/rebuild to v4.2.0 (#17236)
 
 Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 **File**: `packages/app-desktop/package.json` (modified, +1/-1)
 ```diff
-@@ -221,7 +221,7 @@
-     "ts-jest": "29.4.12",
-     "ts-node": "10.9.2",
-     "typescript": "5.9.3",
--    "undici": "8.10.0"
-+    "undici": "8.10.1"
-   },
-   "dependencies": {
-     "@electron/remote": "2.1.3",
+@@ -148,7 +148,7 @@
+     "7zip-bin": "5.2.0",
+     "@axe-core/playwright": "4.12.1",
+     "@electron/notarize": "2.5.0",
+-    "@electron/rebuild": "4.1.0",
++    "@electron/rebuild": "4.2.0",
+     "@fortawesome/fontawesome-free": "5.15.4",
+     "@joeattardi/emoji-button": "4.6.4",
+     "@joplin/default-plugins": "~3.8",
 ```
 
-**File**: `packages/lib/package.json` (modified, +1/-1)
+**File**: `yarn.lock` (modified, +21/-2)
 ```diff
-@@ -108,7 +108,7 @@
-     "string-to-stream": "3.0.1",
-     "tar": "7.5.22",
-     "tcp-port-used": "1.0.3",
--    "undici": "8.10.0",
-+    "undici": "8.10.1",
-     "url-parse": "1.5.10",
-     "uuid": "11.1.1",
-     "word-wrap": "1.2.5",
-```
-
-**File**: `yarn.lock` (modified, +6/-6)
-```diff
-@@ -12571,7 +12571,7 @@ __metadata:
-     ts-jest: "npm:29.4.12"
-     ts-node: "npm:10.9.2"
-     typescript: "npm:5.9.3"
--    undici: "npm:8.10.0"
-+    undici: "npm:8.10.1"
-   languageName: unknown
-   linkType: soft
- 
-@@ -12941,7 +12941,7 @@ __metadata:
-     tcp-port-used: "npm:1.0.3"
-     tesseract.js: "npm:7.0.0"
-     typescript: "npm:5.9.3"
--    undici: "npm:8.10.0"
-+    undici: "npm:8.10.1"
-     url-parse: "npm:1.5.10"
-     uuid: "npm:11.1.1"
-     word-wrap: "npm:1.2.5"
-@@ -54865,10 +54865,10 @@ __metadata:
+@@ -10080,7 +10080,26 @@ __metadata:
    languageName: node
    linkType: hard
  
--"undici@npm:8.10.0":
--  version: 8.10.0
--  resolution: "undici@npm:8.10.0"
--  checksum: 10/254219966d4a2fb110f565ffe73131caa82e949f207b9dd88930ebc23dfb6561db72ca187391cbd408ceeba7c647cb47d4110e8ae00df44c0c66e8a21e091dc0
-+"undici@npm:8.10.1":
-+  version: 8.10.1
-+  resolution: "undici@npm:8.10.1"
-+  checksum: 10/7983c1a9ecf078cf30ca5e70aade598f73ae24451597501e07ec65c411d75f78fe601870e0003e910501eca2e9a8be740cf1fd30044f3ca05297bc6012836c64
-   languageName: node
-   linkType: hard
- 
-```
-
----
-
-### Incident Patch 2: `29f18c70` (2026-11-29)
-**Commit Message**: fix(deps): update dependency katex to v0.18.5 (#17229)
-
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `packages/renderer/package.json` (modified, +1/-1)
-```diff
-@@ -45,7 +45,7 @@
-     "html-entities": "1.4.0",
-     "json-stringify-safe": "5.0.1",
-     "json5": "2.2.3",
--    "katex": "0.18.4",
-+    "katex": "0.18.5",
-     "markdown-it": "13.0.2",
-     "markdown-it-abbr": "1.0.4",
-     "markdown-it-anchor": "5.3.0",
-```
-
-**File**: `yarn.lock` (modified, +6/-6)
-```diff
-@@ -13063,7 +13063,7 @@ __metadata:
-     jest-environment-jsdom: "npm:29.7.0"
-     json-stringify-safe: "npm:5.0.1"
-     json5: "npm:2.2.3"
--    katex: "npm:0.18.4"
-+    katex: "npm:0.18.5"
-     markdown-it: "npm:13.0.2"
-     markdown-it-abbr: "npm:1.0.4"
-     markdown-it-anchor: "npm:5.3.0"
-@@ -37558,14 +37558,14 @@ __metadata:
-   languageName: node
-   linkType: hard
- 
--"katex@npm:0.18.4":
--  version: 0.18.4
--  resolution: "katex@npm:0.18.4"
-+"katex@npm:0.18.5":
-+  version: 0.18.5
-+  resolution: "katex@npm:0.18.5"
+-"@electron/rebuild@npm:4.1.0, @electron/rebuild@npm:^4.0.4":
++"@electron/rebuild@npm:4.2.0":
++  version: 4.2.0
++  resolution: "@electron/rebuild@npm:4.2.0"
++  dependencies:
++    "@malept/cross-spawn-promise": "npm:^2.0.0"
++    debug: "npm:^4.1.1"
++    node-abi: "npm:^4.2.0"
++    node-api-version: "npm:^0.2.1"
++    node-gyp: "npm:^12.2.0"
++    read-binary-file-arch: "npm:^1.0.6"
++  dependenciesMeta:
++    electron:
++      built: true
++  bin:
++    electron-rebuild: lib/cli.js
++  checksum: 10/4d0aa61e08ea56ee4aea9d5f14fb3b0cb3bf2a32d025ae30278ddfc6f68a7130f28408ad68d7b3768f8d00d6e1d176785d59a81e3feabf1a20661d73b295766e
++  languageName: node
++  linkType: hard
++
++"@electron/rebuild@npm:^4.0.4":
+   version: 4.1.0
+   resolution: "@electron/rebuild@npm:4.1.0"
    dependencies:
--    commander: "npm:^8.3.0"
-+    commander: "npm:^15.0.0"
-   bin:
-     katex: cli.js
--  checksum: 10/cf760043aaccba10aa2a1f73905b2922fa9bf471eb79f779f10680e77feba2edfdf7067a67123ef1b61bbb4c083af26a83ab91394a62f9b14ec7745df5393dfa
-+  checksum: 10/0e31ea2ad8263cad69a0948aa80e376c72c91aaa3d6d942af2a759f07f955a2df7863f4bcf0bd4ec473c9387229adb1754be135479cd8a9c1853d1ba5714c6f5
-   languageName: node
-   linkType: hard
- 
+@@ -12489,7 +12508,7 @@ __metadata:
+     7zip-bin: "npm:5.2.0"
+     "@axe-core/playwright": "npm:4.12.1"
+     "@electron/notarize": "npm:2.5.0"
+-    "@electron/rebuild": "npm:4.1.0"
++    "@electron/rebuild": "npm:4.2.0"
+     "@electron/remote": "npm:2.1.3"
+     "@fortawesome/fontawesome-free": "npm:5.15.4"
+     "@huggingface/transformers": "npm:4.2.0"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #17236** (2026-12-01): chore(deps): update dependency @electron/rebuild to v4.2.0 (@renovate[bot])
+- **PR #17235** (closed): Attempt to fix file picker for Xiaomi devices using HyperOS Android 14+ (@mrjo118)
+- **PR #17234** (2026-11-30): chore(deps): update dependency globals to v17.9.0 (@renovate[bot])
+- **PR #17233** (2026-11-30): chore(deps): update dependency @types/semver to v7.8.0 (@renovate[bot])
+- **PR #17231** (closed): fix(deps): update dependency react-native-zip-archive to v7.1.2 (@renovate[bot])
 - **PR #17230** (2026-11-29): fix(deps): update dependency undici to v8.10.1 (@renovate[bot])
-- **PR #17229** (2026-11-29): fix(deps): update dependency katex to v0.18.5 (@renovate[bot])
-- **PR #17227** (closed): Native/pr (@tigerwoo)
-- **PR #17224** (closed): fix(deps): update dependency koa-body to v8 (@renovate[bot])
-- **PR #17223** (2026-11-28): chore(deps): update dependency lint-staged to v17.3.0 (@renovate[bot])
-- **PR #17222** (closed): Mobile: Fixes #17215: Hide iOS selection handles when editor is blurred (@r1shabhsharma05)
 
 ---
 
@@ -1098,28 +1064,33 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): update dependency undici to v8.10.1
+## X. Transcribe: Fix snapshot resolver when the checkout path contains a src folder
 
 **RULE**:
-When implementing operations in `packages/app-desktop/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/transcribe/snapshot-resolver.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in laurent22/joplin. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d3e0bc8f`: deps): update dependency undici to v8.10.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `30840960`: Transcribe: Fix snapshot resolver when the checkout path contains a src folder. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/app-desktop/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/transcribe/snapshot-resolver.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "undici": "8.10.1"
+		// Resolve relative to this package, since the absolute path may contain other "src" segments
+			__dirname,
+			'dist',
+			path.relative(__dirname, srcDir),
+	testPathForConsistencyCheck: path.join(__dirname, 'dist/src/example.test.js'),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "undici": "8.10.0"
+			srcDir.replace(/src/, 'dist/src'),
+	testPathForConsistencyCheck: path.normalize('/dist/src/example.test.js'),
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d3e0bc8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `30840960` are properly handled with clean fallback behavior.

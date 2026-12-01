@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T11:32:24.357Z",
+  "last_updated": "2026-12-01T11:43:32.362Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -126,14 +126,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-small-en-v1-5",
-      "content_hash": "9caaa684d2bc3414698b1cbf16956aa99d646d4a3bb183b9cf89f034496c23e7",
-      "verified_at": "2026-11-30T01:39:25.843Z",
+      "content_hash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
+      "verified_at": "2026-12-01T11:43:32.361Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:39:25.843Z"
+      "last_updated": "2026-12-01T11:43:32.361Z"
     },
     "hasaneyldrm/exercises-dataset": {
       "repository": "hasaneyldrm/exercises-dataset",
@@ -9996,14 +9996,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-vectifyai-pageindex",
-      "content_hash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
-      "verified_at": "2026-11-30T22:25:38.152Z",
+      "content_hash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
+      "verified_at": "2026-12-01T11:42:58.211Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T22:25:38.152Z"
+      "last_updated": "2026-12-01T11:42:58.211Z"
     },
     "dalance/procs": {
       "repository": "dalance/procs",
@@ -15486,14 +15486,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-laurent22-joplin",
-      "content_hash": "0259d960ff501855d2c54bbf3c7d4803e4c34ea7ca15384e7076b74dc8ff3eaa",
-      "verified_at": "2026-11-30T01:39:32.989Z",
+      "content_hash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
+      "verified_at": "2026-12-01T11:42:50.272Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T01:39:32.989Z"
+      "last_updated": "2026-12-01T11:42:50.272Z"
     },
     "appwrite/appwrite": {
       "repository": "appwrite/appwrite",

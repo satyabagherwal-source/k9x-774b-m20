@@ -14953,3 +14953,6 @@
 | `CYCLE-20261201-AKIN` | `2026-12-01T11:32:16.607Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11554` | Yes (`bff3e7ae...`) |
 | `CYCLE-20261201-AMBF` | `2026-12-01T11:32:18.939Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`2dd13f94...`) |
 | `CYCLE-20261201-AQHJ` | `2026-12-01T11:32:24.343Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11555` | Yes (`254f2b2f...`) |
+| `CYCLE-20261201-O5G2` | `2026-12-01T11:42:50.258Z` | `laurent22/joplin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11556` | Yes (`f647d599...`) |
+| `CYCLE-20261201-OBKL` | `2026-12-01T11:42:58.197Z` | `VectifyAI/PageIndex` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11557` | Yes (`fff2e809...`) |
+| `CYCLE-20261201-P1X7` | `2026-12-01T11:43:32.347Z` | `BAAI/bge-small-en-v1.5` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11558, Rule 11559, Rule 11560` | Yes (`21d09040...`) |

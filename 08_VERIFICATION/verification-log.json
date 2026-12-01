@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-TNIM",
-    "timestamp": "2026-11-29T21:59:38.062Z",
-    "repository": "skyhook-io/radar",
-    "learningId": "learn-github-skyhook-io-radar",
-    "contentHash": "91d16bc3ee2714427e1d0a11857ce9f8b111576a621296175ff354debbff66b7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-TRN3",
-    "timestamp": "2026-11-29T21:59:43.407Z",
-    "repository": "apache/shardingsphere",
-    "learningId": "learn-github-apache-shardingsphere",
-    "contentHash": "e034d49f1eabf0641f2a68f2d7f8f7d8244584941b8d119bb1be1d769661be40",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-59B9",
-    "timestamp": "2026-11-29T22:08:39.525Z",
-    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
-    "contentHash": "febc7d5e66443f0bceb0ec59f5dc081f0c06d220a50e100327df46d24e7a038c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-5K2H",
     "timestamp": "2026-11-29T22:08:53.465Z",
     "repository": "rqlite/rqlite",
@@ -7492,6 +7447,51 @@
     "contentHash": "254f2b2f6fb4510466dc11cec124353d61cdf5665db35e2c0f34f01e55cf2291",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-O5G2",
+    "timestamp": "2026-12-01T11:42:50.258Z",
+    "repository": "laurent22/joplin",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-OBKL",
+    "timestamp": "2026-12-01T11:42:58.197Z",
+    "repository": "VectifyAI/PageIndex",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-P1X7",
+    "timestamp": "2026-12-01T11:43:32.347Z",
+    "repository": "BAAI/bge-small-en-v1.5",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 3,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

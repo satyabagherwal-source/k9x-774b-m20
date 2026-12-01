@@ -165,8 +165,8 @@
     "sourceUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
     "sourceVersion": "hf-baai-bge-small-en-v1.5",
     "license": "Open-Source",
-    "contentHash": "9caaa684d2bc3414698b1cbf16956aa99d646d4a3bb183b9cf89f034496c23e7",
-    "lastHarvestedAt": "2026-11-30T01:39:25.835Z",
+    "contentHash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
+    "lastHarvestedAt": "2026-12-01T11:43:32.352Z",
     "learningId": "learn-huggingface-baai-bge-small-en-v1-5"
   },
   "hf-autotrust-glm5.3-flash-e224-dgx-spark": {
@@ -6613,10 +6613,10 @@
     "repository": "VectifyAI/PageIndex",
     "platform": "github",
     "sourceUrl": "https://github.com/VectifyAI/PageIndex",
-    "sourceVersion": "40aaee01",
+    "sourceVersion": "01e1ef37",
     "license": "MIT",
-    "contentHash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
-    "lastHarvestedAt": "2026-11-30T22:25:38.143Z",
+    "contentHash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
+    "lastHarvestedAt": "2026-12-01T11:42:58.202Z",
     "learningId": "learn-github-vectifyai-pageindex"
   },
   "epicweb-dev-advanced-react-patterns": {
@@ -10313,10 +10313,10 @@
     "repository": "laurent22/joplin",
     "platform": "github",
     "sourceUrl": "https://github.com/laurent22/joplin",
-    "sourceVersion": "d3e0bc8f",
+    "sourceVersion": "e8ef5899",
     "license": "NOASSERTION",
-    "contentHash": "0259d960ff501855d2c54bbf3c7d4803e4c34ea7ca15384e7076b74dc8ff3eaa",
-    "lastHarvestedAt": "2026-11-30T01:39:32.981Z",
+    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
+    "lastHarvestedAt": "2026-12-01T11:42:50.263Z",
     "learningId": "learn-github-laurent22-joplin"
   },
   "appwrite-appwrite": {

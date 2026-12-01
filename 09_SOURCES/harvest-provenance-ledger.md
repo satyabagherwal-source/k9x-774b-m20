@@ -14986,3 +14986,6 @@ Every entry in this ledger must capture:
 | `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c2b67ea4` | Multi-dimensional audit evidence | 2026-12-01T11:32:16.611Z |
 | `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `2cd44631` | Multi-dimensional audit evidence | 2026-12-01T11:32:18.944Z |
 | `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `c75c899c` | Multi-dimensional audit evidence | 2026-12-01T11:32:24.348Z |
+| `learn-github-laurent22-joplin` | `https://github.com/laurent22/joplin` | `e8ef5899` | Multi-dimensional audit evidence | 2026-12-01T11:42:50.263Z |
+| `learn-github-vectifyai-pageindex` | `https://github.com/VectifyAI/PageIndex` | `01e1ef37` | Multi-dimensional audit evidence | 2026-12-01T11:42:58.202Z |
+| `learn-huggingface-baai-bge-small-en-v1-5` | `https://huggingface.co/BAAI/bge-small-en-v1.5` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-01T11:43:32.352Z |

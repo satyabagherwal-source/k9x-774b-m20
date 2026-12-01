@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T11:32:33.271Z",
-  "total_records": 3079,
+  "last_updated": "2026-12-01T11:43:40.218Z",
+  "total_records": 3081,
   "domains": {
     "A": {
       "total": 29,
@@ -2888,7 +2888,7 @@
       ]
     },
     "K": {
-      "total": 211,
+      "total": 213,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3100,7 +3100,9 @@
         "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-crate-crate-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-flox-flox-core-invariants",
-        "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants"
+        "domain_intelligence-quality-verification-intelligence-flox-flox-learnings-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar"
       ]
     },
     "L": {
@@ -10436,8 +10438,8 @@
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "repository": "laurent22/joplin",
-      "content_hash": "ae59da61958bf73409b9257edf0b3563b09b9d772834e497b018c8c5891fcaa3",
-      "created_at": "2026-11-30T01:39:33.460Z"
+      "content_hash": "8cc6d2fe4c02941af9d343170503d71b22c9bd3e2a1183fb58cffaa5a678896b",
+      "created_at": "2026-12-01T11:42:50.807Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-core-invariants",
@@ -10514,8 +10516,8 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-learnings-technical-construction-intelligence-laurent22-joplin-.md",
       "repository": "laurent22-joplin-learnings",
-      "content_hash": "4a52fd579868fef0a559248ac4743b03c299bf083407b171dcd590724ad48715",
-      "created_at": "2026-11-30T01:39:44.808Z"
+      "content_hash": "1ead57a29d246f9f59a68eb5bb5de619bf11f6f66b2b0f77029df0eaa7faa4d2",
+      "created_at": "2026-12-01T11:43:38.899Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "record_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -20269,8 +20271,8 @@
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "repository": "VectifyAI/PageIndex",
-      "content_hash": "d446c0fdc67b09813a92de688e6797cff40fbb5d8c64c75d9c6e194fe77d47aa",
-      "created_at": "2026-11-30T22:25:38.733Z"
+      "content_hash": "94aafedfbc8799344a3a1d62cd137eccf52ca5b4d780deaadbb66f4d21fb3601",
+      "created_at": "2026-12-01T11:42:58.729Z"
     },
     "DOM-D-1DE3F011": {
       "record_id": "DOM-D-1DE3F011",
@@ -34296,8 +34298,8 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-learnings-technical-construction-intelligence-vectifyai-page.md",
       "repository": "vectifyai-pageindex-learnings",
-      "content_hash": "93744ea7697d76d4298c276f38501a1880c9d0f7d8abab6ee7e3657d0008a756",
-      "created_at": "2026-11-30T01:39:45.762Z"
+      "content_hash": "596c7e48821fa4f9e85d5302b76a588aae2074951d0c0c5f28a11e04adcc1ae0",
+      "created_at": "2026-12-01T11:43:40.218Z"
     },
     "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-topoteretes-cognee-core-invariants",
@@ -52763,6 +52765,24 @@
       "repository": "run-llama-llama_index-learnings",
       "content_hash": "da8a1591f9791b652370de0376fb3290bd88f01200d0851b1604c52f0d1797e6",
       "created_at": "2026-12-01T11:20:39.628Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-baai-bge-small-en-v1-5-quality-verification-intelligence-baai-bge-small-en-v1.md",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "content_hash": "c6cc588a62b5e6783226bda845c0ddd813060f72d31ee04c0c26e244b1245f53",
+      "created_at": "2026-12-01T11:43:33.001Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-baai-bge-small-en-v1-5-learnings-quality-verification-intelligence-hf-baai-bg.md",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "content_hash": "3a7ec4aa40df2ee17255b84b0827d8515036fc1002c8c4e4cf6aae9435e5db32",
+      "created_at": "2026-12-01T11:43:37.608Z"
     }
   }
 }

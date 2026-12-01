@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T11:32:32.584Z",
+  "updated_at": "2026-12-01T11:43:39.650Z",
   "stats": {
-    "total_discovered": 12296,
-    "approved_pending_harvest": 11670,
+    "total_discovered": 12298,
+    "approved_pending_harvest": 11671,
     "harvested_count": 0,
-    "rejected_count": 626,
+    "rejected_count": 627,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11701,
+      "COMMUNITY_AND_EXPERT": 11703,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -266160,6 +266160,43 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
         "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-31A0F2AC63B5": {
+      "id": "SRC-31A0F2AC63B5",
+      "url": "https://api.pageindex.ai/doc",
+      "title": "https://api.pageindex.ai/doc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:43:39.554Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
+        "fileName": "vectifyai-pageindex-learnings.md"
+      }
+    },
+    "SRC-C537136C8B2E": {
+      "id": "SRC-C537136C8B2E",
+      "url": "http://127.0.0.1:{server.server_address[1",
+      "title": "http://127.0.0.1:{server.server_address[1",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T11:43:39.650Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
+        "fileName": "vectifyai-pageindex-learnings.md"
       }
     }
   }

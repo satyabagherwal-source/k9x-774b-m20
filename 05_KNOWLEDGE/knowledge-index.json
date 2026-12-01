@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T11:32:33.527Z",
+  "last_updated": "2026-12-01T11:43:40.455Z",
   "total_verified_learnings": 9175,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28451,
+  "total_items": 28467,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114621,10 +114621,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-laurent22-joplin-technical-construction-intelligence-laurent22-joplin-core-invar.md",
       "title": "Technical Construction Intelligence: laurent22/joplin Core Invariants",
       "repository": "laurent22/joplin",
-      "source_version": "d3e0bc8f",
-      "content_hash": "ae59da61958bf73409b9257edf0b3563b09b9d772834e497b018c8c5891fcaa3",
+      "source_version": "e8ef5899",
+      "content_hash": "8cc6d2fe4c02941af9d343170503d71b22c9bd3e2a1183fb58cffaa5a678896b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:39:33.460Z"
+      "persisted_at": "2026-12-01T11:42:50.807Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin",
@@ -114633,10 +114633,10 @@
       "relative_path": "08_VERIFICATION/laurent22-joplin-verification-protocol-empirical-defect-shield-for-laurent22-jop.md",
       "title": "Verification Protocol: Empirical Defect Shield for laurent22/joplin",
       "repository": "laurent22/joplin",
-      "source_version": "d3e0bc8f",
-      "content_hash": "92706305e59b9c2bd37329c2af7dfd0d485aee3c8d26b8db41b925fefd1a0353",
+      "source_version": "e8ef5899",
+      "content_hash": "c1e2a0383cc61c8d73542d90572ec952551a745da7f303fc72b421f702101584",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:39:33.659Z"
+      "persisted_at": "2026-12-01T11:42:51.039Z"
     },
     "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker": {
       "item_id": "candidate_directive-test-a-lost-virtualtime-wakeup-and-drive_on_threads-advancing-over-busy-worker",
@@ -114730,9 +114730,9 @@
       "title": "Technical Construction Intelligence: laurent22-joplin-learnings Core Invariants",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "4a52fd579868fef0a559248ac4743b03c299bf083407b171dcd590724ad48715",
+      "content_hash": "1ead57a29d246f9f59a68eb5bb5de619bf11f6f66b2b0f77029df0eaa7faa4d2",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:39:44.808Z"
+      "persisted_at": "2026-12-01T11:43:38.899Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-laurent22-joplin-learnings",
@@ -114742,9 +114742,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for laurent22-joplin-learnings",
       "repository": "laurent22-joplin-learnings",
       "source_version": "HEAD",
-      "content_hash": "f2019cad1d206ba9bf0b55aa4233f058db018b3d038fca0a7f67797053ca2473",
+      "content_hash": "7ac4b3e9fdc46bc3b0cd885e2da03f79791dd1bac327cd68e6c3d89e023bb086",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:39:45.007Z"
+      "persisted_at": "2026-12-01T11:43:39.129Z"
     },
     "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian": {
       "item_id": "domain_intelligence-technical-construction-intelligence-freenet-freenet-core-learnings-core-invarian",
@@ -247524,8 +247524,8 @@
       "slug": "vectifyai-pageindex",
       "platform": "github",
       "source_url": "https://github.com/VectifyAI/PageIndex",
-      "source_version": "40aaee01",
-      "content_hash": "7b3409d8797987422fe8e391c2a77d7c9a6723ef5024f95ededd4be2b43e5726",
+      "source_version": "01e1ef37",
+      "content_hash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
       "dossier_path": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vectifyai-pageindex-learnings.md",
       "promoted_rules": [
@@ -247588,6 +247588,11 @@
           "number": 11450,
           "title": "version 0.8.3, with PageSplitClient",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11557,
+          "title": "a file upload waits at most 600 s for its answer once sent, instead of w",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -247595,7 +247600,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:25:37.843Z",
+      "verified_at": "2026-12-01T11:42:57.898Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -247637,10 +247642,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-vectifyai-pageindex-technical-construction-intelligence-vectifyai-pageindex-core.md",
       "title": "Technical Construction Intelligence: VectifyAI/PageIndex Core Invariants",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "40aaee01",
-      "content_hash": "d446c0fdc67b09813a92de688e6797cff40fbb5d8c64c75d9c6e194fe77d47aa",
+      "source_version": "01e1ef37",
+      "content_hash": "94aafedfbc8799344a3a1d62cd137eccf52ca5b4d780deaadbb66f4d21fb3601",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:25:38.733Z"
+      "persisted_at": "2026-12-01T11:42:58.729Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vectifyai-pageindex",
@@ -247649,10 +247654,10 @@
       "relative_path": "08_VERIFICATION/vectifyai-pageindex-verification-protocol-empirical-defect-shield-for-vectifyai-.md",
       "title": "Verification Protocol: Empirical Defect Shield for VectifyAI/PageIndex",
       "repository": "VectifyAI/PageIndex",
-      "source_version": "40aaee01",
-      "content_hash": "cacb12c701f668e1d609dc832ac53afae966b5ac147943e615e746b543445338",
+      "source_version": "01e1ef37",
+      "content_hash": "6a7a3d05855f1c81d1f602a302f80d0031f983138ba37e617bf62d50b1410bea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:25:38.985Z"
+      "persisted_at": "2026-12-01T11:42:58.965Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-3-image-klein-learning",
@@ -264397,9 +264402,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vectifyai-pageindex-learnings",
       "repository": "vectifyai-pageindex-learnings",
       "source_version": "HEAD",
-      "content_hash": "0ef0b29cf013196eeaf71805febee7e0b7e3b9d3b6d1172e3fbf6fc643cc1342",
+      "content_hash": "92463081b04b031a394d05eab6410692f4f503b1a23ad9e9414164c845473fcf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:39:45.977Z"
+      "persisted_at": "2026-12-01T11:43:40.455Z"
     },
     "rule-8746": {
       "learning_id": "rule-8746",
@@ -277975,8 +277980,8 @@
       "slug": "laurent22-joplin",
       "platform": "github",
       "source_url": "https://github.com/laurent22/joplin",
-      "source_version": "d3e0bc8f",
-      "content_hash": "0259d960ff501855d2c54bbf3c7d4803e4c34ea7ca15384e7076b74dc8ff3eaa",
+      "source_version": "e8ef5899",
+      "content_hash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
       "dossier_path": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/laurent22-joplin-learnings.md",
       "promoted_rules": [
@@ -278009,6 +278014,11 @@
           "number": 11310,
           "title": "update dependency undici to v8.10.1",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11556,
+          "title": "Fix snapshot resolver when the checkout path contains a src folder",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278016,7 +278026,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T01:39:32.719Z",
+      "verified_at": "2026-12-01T11:42:49.955Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288319,16 +288329,32 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
       "source_version": "hf-baai-bge-small-en-v1.5",
-      "content_hash": "9caaa684d2bc3414698b1cbf16956aa99d646d4a3bb183b9cf89f034496c23e7",
+      "content_hash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-small-en-v1.5-learnings.md",
-      "promoted_rules": [],
+      "promoted_rules": [
+        {
+          "number": 11558,
+          "title": "Enforce CLS Extraction Over Mean Pooling in Asymmetric Bi-Encoders",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11559,
+          "title": "Isolate Asymmetric Query-Passage Prefix Contamination",
+          "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11560,
+          "title": "Absolute Position Clamping & Boundary Truncation Invariant",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
       "status": "VERIFIED_LEARNING",
       "verification_status": "VERIFIED_LEARNING",
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T01:39:25.572Z",
+      "verified_at": "2026-12-01T11:43:32.048Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -304197,9 +304223,9 @@
       "title": "Technical Construction Intelligence: vectifyai-pageindex-learnings Core Invariants",
       "repository": "vectifyai-pageindex-learnings",
       "source_version": "HEAD",
-      "content_hash": "93744ea7697d76d4298c276f38501a1880c9d0f7d8abab6ee7e3657d0008a756",
+      "content_hash": "596c7e48821fa4f9e85d5302b76a588aae2074951d0c0c5f28a11e04adcc1ae0",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T01:39:45.762Z"
+      "persisted_at": "2026-12-01T11:43:40.218Z"
     },
     "rule-9375": {
       "learning_id": "rule-9375",
@@ -392439,6 +392465,208 @@
       "content_hash": "ab1a1273589d12ac7c2f9057b9d53bd9c64a754403bf6be66a5705589d1f1ded",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T11:32:24.735Z"
+    },
+    "rule-11556": {
+      "learning_id": "rule-11556",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11556,
+      "title": "Fix snapshot resolver when the checkout path contains a src folder",
+      "source_url": "https://github.com/laurent22/joplin",
+      "source_version": "e8ef5899",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T11:42:49.955Z"
+    },
+    "candidate_directive-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder": {
+      "item_id": "candidate_directive-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-O5O2-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder.md",
+      "title": "Fix snapshot resolver when the checkout path contains a src folder",
+      "repository": "laurent22/joplin",
+      "source_version": "e8ef5899",
+      "content_hash": "ece94afd1972527987db5cc1e7ece71fa0882614a05e4534d7efd6dd346295f3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T11:42:50.547Z"
+    },
+    "rule-11557": {
+      "learning_id": "rule-11557",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11557,
+      "title": "a file upload waits at most 600 s for its answer once sent, instead of w",
+      "source_url": "https://github.com/VectifyAI/PageIndex",
+      "source_version": "01e1ef37",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T11:42:57.898Z"
+    },
+    "candidate_directive-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w": {
+      "item_id": "candidate_directive-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-OBSK-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w.md",
+      "title": "a file upload waits at most 600 s for its answer once sent, instead of w",
+      "repository": "VectifyAI/PageIndex",
+      "source_version": "01e1ef37",
+      "content_hash": "e468c566590b093573542068b796487db7a9483d8db3cd09e5e54ec180179b84",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T11:42:58.488Z"
+    },
+    "rule-11558": {
+      "learning_id": "rule-11558",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11558,
+      "title": "Enforce CLS Extraction Over Mean Pooling in Asymmetric Bi-Encoders",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T11:43:32.048Z"
+    },
+    "rule-11559": {
+      "learning_id": "rule-11559",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11559,
+      "title": "Isolate Asymmetric Query-Passage Prefix Contamination",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T11:43:32.048Z"
+    },
+    "rule-11560": {
+      "learning_id": "rule-11560",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11560,
+      "title": "Absolute Position Clamping & Boundary Truncation Invariant",
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T11:43:32.048Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-baai-bge-small-en-v1-5-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-baai-bge-small-en-v1-5-quality-verification-intelligence-baai-bge-small-en-v1.md",
+      "title": "Quality & Verification Intelligence: BAAI/bge-small-en-v1.5 Core Invariants",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "content_hash": "c6cc588a62b5e6783226bda845c0ddd813060f72d31ee04c0c26e244b1245f53",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:33.001Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-baai-bge-small-en-v1-5": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-baai-bge-small-en-v1-5",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-baai-bge-small-en-v1-5-verification-protocol-empirical-defect-shield-for-baai.md",
+      "title": "Verification Protocol: Empirical Defect Shield for BAAI/bge-small-en-v1.5",
+      "repository": "BAAI/bge-small-en-v1.5",
+      "source_version": "hf-baai-bge-small-en-v1.5",
+      "content_hash": "aa9f0aaa14cf7417254638a82cfc6baccfa3136d95ef8bf70a7515680027c9e3",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:33.233Z"
+    },
+    "candidate_directive-enforce-cls-extraction-over-mean-pooling-in-asymmetric-bi-encoders": {
+      "item_id": "candidate_directive-enforce-cls-extraction-over-mean-pooling-in-asymmetric-bi-encoders",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P5EV-enforce-cls-extraction-over-mean-pooling-in-asymmetric-bi-encoders.md",
+      "title": "Enforce CLS Extraction Over Mean Pooling in Asymmetric Bi-Encoders",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dc2576b4d538e3292de01c761eafd7b3cea7a6eb2deef3522e5a30a2d4be4020",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:36.873Z"
+    },
+    "candidate_directive-isolate-asymmetric-query-passage-prefix-contamination": {
+      "item_id": "candidate_directive-isolate-asymmetric-query-passage-prefix-contamination",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P5EW-isolate-asymmetric-query-passage-prefix-contamination.md",
+      "title": "Isolate Asymmetric Query-Passage Prefix Contamination",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "56ac9443307f48af275bafffeb9d944d77e04c91bd50cbef2f49612adcea0b7a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:37.111Z"
+    },
+    "candidate_directive-absolute-position-clamping-boundary-truncation-invariant": {
+      "item_id": "candidate_directive-absolute-position-clamping-boundary-truncation-invariant",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P5EW-absolute-position-clamping-boundary-truncation-invariant.md",
+      "title": "Absolute Position Clamping & Boundary Truncation Invariant",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3ea86bff1d2cddbc6dde47f22553d8c7a278a374838b6f5a06b471bbe05f3eb8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T11:43:37.368Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-hf-baai-bge-small-en-v1-5-learnings-core-invar",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-hf-baai-bge-small-en-v1-5-learnings-quality-verification-intelligence-hf-baai-bg.md",
+      "title": "Quality & Verification Intelligence: hf-baai-bge-small-en-v1.5-learnings Core Invariants",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "3a7ec4aa40df2ee17255b84b0827d8515036fc1002c8c4e4cf6aae9435e5db32",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:37.608Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-hf-baai-bge-small-en-v1-5-lear": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-hf-baai-bge-small-en-v1-5-lear",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/hf-baai-bge-small-en-v1-5-learnings-verification-protocol-empirical-defect-shiel.md",
+      "title": "Verification Protocol: Empirical Defect Shield for hf-baai-bge-small-en-v1.5-learnings",
+      "repository": "hf-baai-bge-small-en-v1.5-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8a204f139b30a616e998669fcaa5a33b430440578dcebbe71f5b65052ffd3d3a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T11:43:37.849Z"
+    },
+    "candidate_directive-transcribe-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder": {
+      "item_id": "candidate_directive-transcribe-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P6S3-transcribe-fix-snapshot-resolver-when-the-checkout-path-contains-a-src-folder.md",
+      "title": "Transcribe: Fix snapshot resolver when the checkout path contains a src folder",
+      "repository": "laurent22-joplin-learnings",
+      "source_version": "HEAD",
+      "content_hash": "afa765176520086d5e06ae0cb5e1d1254423bdf13dee137bbf3d9569a0ef33bd",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T11:43:38.647Z"
+    },
+    "candidate_directive-cloud-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w": {
+      "item_id": "candidate_directive-cloud-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-P7SL-cloud-a-file-upload-waits-at-most-600-s-for-its-answer-once-sent-instead-of-w.md",
+      "title": "cloud): a file upload waits at most 600 s for its answer once sent, instead of w",
+      "repository": "vectifyai-pageindex-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1306c53cfb635e6e2b9834a71c6f4cae2913277cb282775a947c2a1ed013017e",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T11:43:39.961Z"
     }
   },
   "ai-builder-brain": {

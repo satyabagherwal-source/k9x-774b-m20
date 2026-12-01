@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T11:32:28.013Z",
-    "lastVerified": "2026-12-01T11:32:28.013Z",
+    "lastChecked": "2026-12-01T11:43:36.384Z",
+    "lastVerified": "2026-12-01T11:43:36.384Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T10:56:30.011Z",
+    "lastChecked": "2026-12-01T11:42:55.089Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T10:56:30.011Z"
+    "lastVerified": "2026-12-01T11:42:55.089Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -413,6 +413,78 @@
     "contentHash": "254f2b2f6fb4510466dc11cec124353d61cdf5665db35e2c0f34f01e55cf2291",
     "promotedRulesCount": 1,
     "recentFixesCount": 10,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "tabbyml-tabby": {
+    "name": "tabby",
+    "officialUrl": "https://github.com/TabbyML/tabby",
+    "lastChecked": "2026-12-01T11:42:40.096Z",
+    "revisionIdentifier": "21b29048",
+    "lastVerified": "2026-12-01T11:42:40.096Z"
+  },
+  "hf-baai-bge-small-en-v1.5": {
+    "name": "BAAI/bge-small-en-v1.5",
+    "officialUrl": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T11:42:42.645Z",
+    "lastVerified": "2026-12-01T11:42:42.645Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-small-en-v1-5",
+    "contentHash": "21d09040c93810a380d9179846b6c874a3dd04b8e07e112abd9b5c34195244f3",
+    "promotedRulesCount": 3,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "laurent22-joplin": {
+    "name": "laurent22/joplin",
+    "officialUrl": "https://github.com/laurent22/joplin",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-01T11:42:48.760Z",
+    "lastVerified": "2026-12-01T11:42:48.760Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-laurent22-joplin",
+    "contentHash": "f647d599c97affc3667a4ff4db1700be273f03da2e1a19d4896d4f133732764a",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "open-policy-agent-gatekeeper": {
+    "name": "gatekeeper",
+    "officialUrl": "https://github.com/open-policy-agent/gatekeeper",
+    "lastChecked": "2026-12-01T11:42:47.634Z",
+    "revisionIdentifier": "a2bac802",
+    "lastVerified": "2026-12-01T11:42:47.634Z"
+  },
+  "nolabs-ai-nono": {
+    "name": "nono",
+    "officialUrl": "https://github.com/nolabs-ai/nono",
+    "lastChecked": "2026-12-01T11:42:50.108Z",
+    "revisionIdentifier": "7e3a269c",
+    "lastVerified": "2026-12-01T11:42:50.108Z"
+  },
+  "vectifyai-pageindex": {
+    "name": "VectifyAI/PageIndex",
+    "officialUrl": "https://github.com/VectifyAI/PageIndex",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-01T11:42:56.745Z",
+    "lastVerified": "2026-12-01T11:42:56.745Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-vectifyai-pageindex",
+    "contentHash": "fff2e809317210669772c82b9f19e022424b9cf93faa3247becbf219d4c36c52",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
