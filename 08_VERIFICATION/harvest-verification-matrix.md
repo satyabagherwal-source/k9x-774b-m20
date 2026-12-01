@@ -15063,3 +15063,5 @@
 | `CYCLE-20261201-GZIT` | `2026-12-01T17:41:10.997Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-coder-gguf-learnings.md` | Yes (`3a8a8f19...`) |
 | `CYCLE-20261201-HA0R` | `2026-12-01T17:41:24.603Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 3992` | Yes (`4d675f34...`) |
 | `CYCLE-20261201-HCLY` | `2026-12-01T17:41:27.958Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11616` | Yes (`36c4af39...`) |
+| `CYCLE-20261201-TO1K` | `2026-12-01T17:51:02.648Z` | `ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md` | Yes (`b420398d...`) |
+| `CYCLE-20261201-TY0Y` | `2026-12-01T17:51:15.586Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11617` | Yes (`b3bef321...`) |

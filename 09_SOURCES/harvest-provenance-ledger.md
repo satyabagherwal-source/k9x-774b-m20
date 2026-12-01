@@ -15096,3 +15096,5 @@ Every entry in this ledger must capture:
 | `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-coder-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-Coder-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-01T17:41:11.002Z |
 | `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `869b8d64` | Multi-dimensional audit evidence | 2026-12-01T17:41:24.609Z |
 | `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `81d82d7a` | Multi-dimensional audit evidence | 2026-12-01T17:41:27.964Z |
+| `learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf` | `https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF` | `hf-ista-da` | Multi-dimensional audit evidence | 2026-12-01T17:51:02.653Z |
+| `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `88bea1dc` | Multi-dimensional audit evidence | 2026-12-01T17:51:15.591Z |

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T17:41:27.969Z",
-  "total_cycles_completed": 14275,
-  "total_learnings_persisted": 14275,
-  "total_rules_promoted": 12584,
+  "last_updated": "2026-12-01T17:51:15.597Z",
+  "total_cycles_completed": 14277,
+  "total_learnings_persisted": 14277,
+  "total_rules_promoted": 12585,
   "history": [
-    {
-      "timestamp": "2026-12-01T01:52:40.973Z",
-      "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T01:52:43.340Z",
-      "repository": "Folkbench/folkbench",
-      "learningId": "learn-github-folkbench-folkbench",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T01:52:55.760Z",
       "repository": "paradedb/paradedb",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T17:41:27.969Z",
       "repository": "lioensky/VCPToolBox",
       "learningId": "learn-github-lioensky-vcptoolbox",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T17:51:02.659Z",
+      "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+      "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T17:51:15.597Z",
+      "repository": "freenet/freenet-core",
+      "learningId": "learn-github-freenet-freenet-core",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

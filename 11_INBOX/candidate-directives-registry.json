@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T17:41:34.046Z",
+  "last_updated": "2026-12-01T17:51:21.689Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-7D7C",
+      "id": "CD-U2QB",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-7D7C-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-U2QB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -90422,6 +90422,37 @@
       "source_repo": "lioensky-vcptoolbox",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D5A576-docs-tvstxt-vchatrendering-agent-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-TY9R",
+      "directive_title": "require release signatures and fail closed in Docker and installers",
+      "source_repo": "freenet/freenet-core",
+      "source_commit": "88bea1dc",
+      "staged_file": "11_INBOX/candidate-directives/CD-TY9R-require-release-signatures-and-fail-closed-in-docker-and-installers.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-U1S4",
+      "directive_title": "update): require release signatures and fail closed in Docker and installers",
+      "source_repo": "freenet-freenet-core-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-U1S4-update-require-release-signatures-and-fail-closed-in-docker-and-installers.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "L"
+    },
+    {
+      "id": "CD-REV-2B8F88",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-2B8F88-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-01"
     }
   ]

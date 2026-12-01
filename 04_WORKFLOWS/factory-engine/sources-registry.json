@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T17:41:31.442Z",
-    "lastVerified": "2026-12-01T17:41:31.442Z",
+    "lastChecked": "2026-12-01T17:51:19.253Z",
+    "lastVerified": "2026-12-01T17:51:19.253Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T17:10:48.422Z",
-    "lastVerified": "2026-12-01T17:10:48.422Z",
+    "lastChecked": "2026-12-01T17:51:14.182Z",
+    "lastVerified": "2026-12-01T17:51:14.182Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1067,14 +1067,14 @@
     "officialUrl": "https://github.com/freenet/freenet-core",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T13:03:33.551Z",
-    "lastVerified": "2026-12-01T13:03:33.551Z",
+    "lastChecked": "2026-12-01T17:51:14.146Z",
+    "lastVerified": "2026-12-01T17:51:14.146Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-freenet-freenet-core",
-    "contentHash": "55d6e965f994dad21ac9aa3c170427a8fe4718e8055abf098217f73c7f79d756",
+    "contentHash": "b3bef32101b2a3ede932c7317dfcfc9bce5ca3652e1d0beab40903ea99236264",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 5,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2776,5 +2776,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "o2sh-onefetch": {
+    "name": "onefetch",
+    "officialUrl": "https://github.com/o2sh/onefetch",
+    "lastChecked": "2026-12-01T17:50:59.174Z",
+    "revisionIdentifier": "e470f444",
+    "lastVerified": "2026-12-01T17:50:59.174Z"
+  },
+  "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf": {
+    "name": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T17:51:01.699Z",
+    "lastVerified": "2026-12-01T17:51:01.699Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf",
+    "contentHash": "b420398d4e8ebf8a1c3615b7d416917ff661fdcdba069c300f84fe55e981bc73",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "devhubapp-devhub": {
+    "name": "devhub",
+    "officialUrl": "https://github.com/devhubapp/devhub",
+    "lastChecked": "2026-12-01T17:51:04.350Z",
+    "revisionIdentifier": "1d0d66a3",
+    "lastVerified": "2026-12-01T17:51:04.350Z"
+  },
+  "aliyuncontainerservice-pouch": {
+    "name": "pouch",
+    "officialUrl": "https://github.com/AliyunContainerService/pouch",
+    "lastChecked": "2026-12-01T17:51:06.696Z",
+    "revisionIdentifier": "ba854f2d",
+    "lastVerified": "2026-12-01T17:51:06.696Z"
+  },
+  "vearch-vearch": {
+    "name": "vearch",
+    "officialUrl": "https://github.com/vearch/vearch",
+    "lastChecked": "2026-12-01T17:51:11.682Z",
+    "revisionIdentifier": "bae78b18",
+    "lastVerified": "2026-12-01T17:51:11.682Z"
   }
 }

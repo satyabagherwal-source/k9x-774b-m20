@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T17:41:34.522Z",
+  "last_updated": "2026-12-01T17:51:22.254Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28606,
+  "total_items": 28609,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "ff4b2089b4612f735550708177f1164313fb7225fa286fbdf5b6a9f96c51801b",
+      "content_hash": "85573943fa5ffbea656ea73cba0786c117f4ebf7f530161e2b4c2ea26c68bb20",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:45:44.696Z"
+      "persisted_at": "2026-12-01T17:51:21.989Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "aea5bb9a462e4c0843c172ad6cef6831aeffaee920f0439638094df20c2b39b0",
+      "content_hash": "a01bdb2d5c44a94583d8d2bfead3067890778a275a37c3935adbd1686a272207",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:45:44.929Z"
+      "persisted_at": "2026-12-01T17:51:22.254Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -114657,10 +114657,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-freenet-freenet-core-technical-construction-intelligence-freenet-freenet-core-co.md",
       "title": "Technical Construction Intelligence: freenet/freenet-core Core Invariants",
       "repository": "freenet/freenet-core",
-      "source_version": "5c52ebd5",
-      "content_hash": "966cc3ccbb40d96b4175a950ee79924a9eae7ae7f95a5e5ab433e2e426f805d2",
+      "source_version": "88bea1dc",
+      "content_hash": "a4d9a43a783d46b2a460a1a762a5d75d4a1cbefa104657902948cb4367635d42",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:03:35.603Z"
+      "persisted_at": "2026-12-01T17:51:16.164Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core",
@@ -114669,10 +114669,10 @@
       "relative_path": "08_VERIFICATION/freenet-freenet-core-verification-protocol-empirical-defect-shield-for-freenet-f.md",
       "title": "Verification Protocol: Empirical Defect Shield for freenet/freenet-core",
       "repository": "freenet/freenet-core",
-      "source_version": "5c52ebd5",
-      "content_hash": "58f9a2bf44e675685192cc57c02c9ec326c3ac28cb58ff93885471c128d56fa2",
+      "source_version": "88bea1dc",
+      "content_hash": "59aa15620310c3f40cc35bf716713f147fca6543c61533777ebdcee87d4257a3",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:03:35.940Z"
+      "persisted_at": "2026-12-01T17:51:16.410Z"
     },
     "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674": {
       "item_id": "candidate_directive-update-remove-stored-files-no-document-points-at-sdk-1541-6674",
@@ -114754,9 +114754,9 @@
       "title": "Technical Construction Intelligence: freenet-freenet-core-learnings Core Invariants",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "b12d4fc1ebe22633adc6298b4bb03463eae21b201fedea8496db00fe62cc4af8",
+      "content_hash": "afc243b0d8785b628524194005f013b0bc2aa68e6e0fb3d8dc4d2aec89f39495",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T07:35:00.953Z"
+      "persisted_at": "2026-12-01T17:51:20.715Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-freenet-freenet-core-learnings",
@@ -114766,9 +114766,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for freenet-freenet-core-learnings",
       "repository": "freenet-freenet-core-learnings",
       "source_version": "HEAD",
-      "content_hash": "4dbb176cc53184369607dc2f954057ec79201bfd15c37ed4f1f4b3c446715c94",
+      "content_hash": "d6a0456338392799dda3a6296221188c76b6ea7e270e311cd67ff0aa8c1dd66e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T07:35:01.155Z"
+      "persisted_at": "2026-12-01T17:51:20.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-cyber-27b-uncensored-gguf-c",
@@ -213369,7 +213369,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "66d7261317364d017e2da6f417f59f8ac6226373b3d5ff5074c36078ba8c7113",
+      "content_hash": "b420398d4e8ebf8a1c3615b7d416917ff661fdcdba069c300f84fe55e981bc73",
       "dossier_path": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings.md",
       "promoted_rules": [
@@ -213389,7 +213389,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:34:52.764Z",
+      "verified_at": "2026-12-01T17:51:02.259Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213406,9 +213406,9 @@
       "title": "Research & Knowledge Intelligence: ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF Core Invariants",
       "repository": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
       "source_version": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf",
-      "content_hash": "acaf955217e5bd7caabc45f46428344f32f050df7e1db87f075cfa597a60d062",
+      "content_hash": "d806b6942b4bf5edb4ace9843bc908c6d64f301c00646365f177581579a6daca",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:34:53.252Z"
+      "persisted_at": "2026-12-01T17:51:02.951Z"
     },
     "learn-github-nervjs-taro": {
       "learning_id": "learn-github-nervjs-taro",
@@ -214062,9 +214062,9 @@
       "title": "Research & Knowledge Intelligence: hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ista-daslab-qwen3.8-flash-next-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "6f620f89ec3564b5082014eebc0f9b57833fdcc48af8c49a3e903125852bf606",
+      "content_hash": "daf7b34a0fc9eb08e6432faef999a7031f4e250fb35c2d6c1b0e732e3d1c440d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:35:09.990Z"
+      "persisted_at": "2026-12-01T17:51:19.778Z"
     },
     "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli": {
       "item_id": "candidate_directive-taro-components-advanced-avoid-updating-state-while-virtualwaterfall-virtualli",
@@ -221981,8 +221981,8 @@
       "slug": "freenet-freenet-core",
       "platform": "github",
       "source_url": "https://github.com/freenet/freenet-core",
-      "source_version": "5c52ebd5",
-      "content_hash": "55d6e965f994dad21ac9aa3c170427a8fe4718e8055abf098217f73c7f79d756",
+      "source_version": "88bea1dc",
+      "content_hash": "b3bef32101b2a3ede932c7317dfcfc9bce5ca3652e1d0beab40903ea99236264",
       "dossier_path": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/freenet-freenet-core-learnings.md",
       "promoted_rules": [
@@ -222270,6 +222270,11 @@
           "number": 11573,
           "title": "version-gated streamed large broadcast deltas",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11617,
+          "title": "require release signatures and fail closed in Docker and installers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -222277,7 +222282,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T13:03:34.686Z",
+      "verified_at": "2026-12-01T17:51:15.261Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -364668,13 +364673,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7D7C-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-U2QB-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "d0f4de80753b2a98f7af752106f65f8a31ba3d8f171856f3594db7bd331e4bf8",
+      "content_hash": "2a5247aa255827207dac75f50c8f7f0f674d254a4347504649a1548e095e051a",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T14:45:44.476Z"
+      "persisted_at": "2026-12-01T17:51:21.689Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -394722,6 +394727,44 @@
       "content_hash": "5304d3798f2aa8a7d723b1987a6b8501fb7524c0e97e467c386b9a0bd28bd779",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T17:41:34.046Z"
+    },
+    "rule-11617": {
+      "learning_id": "rule-11617",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11617,
+      "title": "require release signatures and fail closed in Docker and installers",
+      "source_url": "https://github.com/freenet/freenet-core",
+      "source_version": "88bea1dc",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T17:51:15.261Z"
+    },
+    "candidate_directive-require-release-signatures-and-fail-closed-in-docker-and-installers": {
+      "item_id": "candidate_directive-require-release-signatures-and-fail-closed-in-docker-and-installers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-TY9R-require-release-signatures-and-fail-closed-in-docker-and-installers.md",
+      "title": "require release signatures and fail closed in Docker and installers",
+      "repository": "freenet/freenet-core",
+      "source_version": "88bea1dc",
+      "content_hash": "5186cf95aabab41374c0f25cdae6067d211818b50bb7a388b9dd7071f3cca682",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-01T17:51:15.909Z"
+    },
+    "candidate_directive-update-require-release-signatures-and-fail-closed-in-docker-and-installers": {
+      "item_id": "candidate_directive-update-require-release-signatures-and-fail-closed-in-docker-and-installers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-U1S4-update-require-release-signatures-and-fail-closed-in-docker-and-installers.md",
+      "title": "update): require release signatures and fail closed in Docker and installers",
+      "repository": "freenet-freenet-core-learnings",
+      "source_version": "HEAD",
+      "content_hash": "e25131f96e506842ea626fc077b30e1763b42d3df5b3a827f61987f6eecc7b2d",
+      "domain_letter": "L",
+      "persisted_at": "2026-12-01T17:51:20.458Z"
     }
   },
   "ai-builder-brain": {
