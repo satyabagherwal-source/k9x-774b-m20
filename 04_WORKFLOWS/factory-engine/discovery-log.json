@@ -22717,5 +22717,20 @@
     "qualityScore": 78232,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-01T03:48:28.044Z"
+  },
+  {
+    "name": "tradingmcp",
+    "fullName": "atilaahmettaner/tradingmcp",
+    "url": "https://github.com/atilaahmettaner/tradingmcp",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "MCP server for market analysis in AI assistants: screeners, multi-timeframe technical analysis, backtests and sentiment for crypto, stocks, forex and futures. 39 tools. Self-host free, or use the hosted version, TradingMCP.",
+    "stars": 5359,
+    "forks": 1040,
+    "openIssues": 9,
+    "language": "Python",
+    "qualityScore": 3260,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-01T03:57:44.556Z"
   }
 ]

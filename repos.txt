@@ -5538,3 +5538,7 @@ https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T03:51:57.989Z] ---
 # [AI-AGENTS] garrytan/gstack (78232 score) - Ship agent-written code you can trust: review, QA, a destructive-command guard a
 https://github.com/garrytan/gstack
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T04:01:10.259Z] ---
+# [AI-AGENTS] atilaahmettaner/tradingmcp (3260 score) - MCP server for market analysis in AI assistants: screeners, multi-timeframe tech
+https://github.com/atilaahmettaner/tradingmcp

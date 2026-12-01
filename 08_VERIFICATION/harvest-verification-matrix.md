@@ -14876,3 +14876,5 @@
 | `CYCLE-20261201-TSF5` | `2026-12-01T03:23:20.225Z` | `okteto/okteto` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/okteto-okteto-learnings.md` | Yes (`2a213be5...`) |
 | `CYCLE-20261201-J4N5` | `2026-12-01T03:43:02.465Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11501` | Yes (`e1f7149a...`) |
 | `CYCLE-20261201-UQWD` | `2026-12-01T03:52:04.525Z` | `garrytan/gstack` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11502` | Yes (`e1913cb3...`) |
+| `CYCLE-20261201-6KX4` | `2026-12-01T04:01:16.649Z` | `atilaahmettaner/tradingmcp` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11503` | Yes (`0d64e68a...`) |
+| `CYCLE-20261201-6ZG3` | `2026-12-01T04:01:35.475Z` | `lioensky/VCPToolBox` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11504` | Yes (`56c58d00...`) |

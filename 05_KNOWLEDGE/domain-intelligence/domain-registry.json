@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T03:52:21.869Z",
-  "total_records": 3058,
+  "last_updated": "2026-12-01T04:01:42.226Z",
+  "total_records": 3060,
   "domains": {
     "A": {
       "total": 29,
@@ -1344,7 +1344,7 @@
       ]
     },
     "G": {
-      "total": 512,
+      "total": 514,
       "record_ids": [
         "DOM-G-D1C40B63",
         "domain_intelligence-architecture-intelligence-zulip-zulip-learnings-core-invariants",
@@ -1857,7 +1857,9 @@
         "domain_intelligence-architecture-intelligence-spree-spree-learnings-core-invariants",
         "domain_intelligence-architecture-intelligence-goss-org-goss-core-invariants",
         "domain_intelligence-architecture-intelligence-goss-org-goss-learnings-core-invariants",
-        "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants"
+        "domain_intelligence-architecture-intelligence-citusdata-citus-learnings-core-invariants",
+        "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants",
+        "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants"
       ]
     },
     "H": {
@@ -32502,8 +32504,8 @@
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "repository": "lioensky/VCPToolBox",
-      "content_hash": "c4edb8faf408804f707c60a22c207c5f17e01a0afefade29a2d1500d7feafc55",
-      "created_at": "2026-11-27T17:01:54.371Z"
+      "content_hash": "82fba55661f087caf707913865aec7dca57b9e371dde22ae3dee242619c50484",
+      "created_at": "2026-12-01T04:01:35.981Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -32511,8 +32513,8 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-learnings-content-information-intelligence-lioensky-vcptoolb.md",
       "repository": "lioensky-vcptoolbox-learnings",
-      "content_hash": "52a220b7f8de1afc6584324117d1e4aee744dd49da707cc338268e3fd6a406e4",
-      "created_at": "2026-11-27T17:02:00.036Z"
+      "content_hash": "aee94a3285350357246ad33834135d664cfa0b947bcc1c2da7f1d5707f73dfec",
+      "created_at": "2026-12-01T04:01:40.976Z"
     },
     "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-briaai-rmbg-3-0-core-invariants",
@@ -34188,8 +34190,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "e432cf0a1b3aba869762dfc268fcb1cad8447f97a1d5d3ad56b367ed25314cc4",
-      "created_at": "2026-12-01T01:23:27.139Z"
+      "content_hash": "4e229cc07327acdd8ead8cf333bc566edfe3f3b44964200ecea8f96fa52caa0d",
+      "created_at": "2026-12-01T04:01:42.226Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -52365,6 +52367,24 @@
       "repository": "garrytan-gstack-learnings",
       "content_hash": "fd18a17afbdb3ab17640d184a71600a2561ebaa76f4f88283bf8d9370ea326f0",
       "created_at": "2026-12-01T03:52:19.777Z"
+    },
+    "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: atilaahmettaner/tradingmcp Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atilaahmettaner-tradingmcp-architecture-intelligence-atilaahmettaner-tradingmcp-.md",
+      "repository": "atilaahmettaner/tradingmcp",
+      "content_hash": "dfef4b6b8859327cafec227c408665d26d2a781d56029c6e03e4bff945554971",
+      "created_at": "2026-12-01T04:01:17.143Z"
+    },
+    "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants": {
+      "record_id": "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants",
+      "domain_letter": "G",
+      "title": "Architecture Intelligence: atilaahmettaner-tradingmcp-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atilaahmettaner-tradingmcp-learnings-architecture-intelligence-atilaahmettaner-t.md",
+      "repository": "atilaahmettaner-tradingmcp-learnings",
+      "content_hash": "13640f43ec6d3225118fa679d7bc3355c770adb9f972cf4b888e0ccc0064ccb5",
+      "created_at": "2026-12-01T04:01:39.998Z"
     }
   }
 }

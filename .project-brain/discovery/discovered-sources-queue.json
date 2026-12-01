@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T03:52:19.233Z",
+  "updated_at": "2026-12-01T04:01:39.463Z",
   "stats": {
-    "total_discovered": 12074,
-    "approved_pending_harvest": 11461,
+    "total_discovered": 12079,
+    "approved_pending_harvest": 11466,
     "harvested_count": 0,
     "rejected_count": 613,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11492,
+      "COMMUNITY_AND_EXPERT": 11497,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -261366,6 +261366,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/garrytan-gstack-learnings.md",
         "fileName": "garrytan-gstack-learnings.md"
+      }
+    },
+    "SRC-DA3DFDFB67EF": {
+      "id": "SRC-DA3DFDFB67EF",
+      "url": "https://github.com/atilaahmettaner/tradingmcp",
+      "title": "https://github.com/atilaahmettaner/tradingmcp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:01:39.115Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+        "fileName": "atilaahmettaner-tradingmcp-learnings.md"
+      }
+    },
+    "SRC-A92D291D920B": {
+      "id": "SRC-A92D291D920B",
+      "url": "https://api.coingecko.com/api/v3/global",
+      "title": "https://api.coingecko.com/api/v3/global",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:01:39.201Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+        "fileName": "atilaahmettaner-tradingmcp-learnings.md"
+      }
+    },
+    "SRC-9B0B4F4A4A16": {
+      "id": "SRC-9B0B4F4A4A16",
+      "url": "https://api.coingecko.com/api/v3/simple/price",
+      "title": "https://api.coingecko.com/api/v3/simple/price",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:01:39.290Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+        "fileName": "atilaahmettaner-tradingmcp-learnings.md"
+      }
+    },
+    "SRC-7A7296D7666E": {
+      "id": "SRC-7A7296D7666E",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart",
+      "title": "https://query1.finance.yahoo.com/v8/finance/chart",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:01:39.380Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+        "fileName": "atilaahmettaner-tradingmcp-learnings.md"
+      }
+    },
+    "SRC-1635E135F9B5": {
+      "id": "SRC-1635E135F9B5",
+      "url": "https://github.com/user-attachments/assets/4c288180-6869-4c86-9fb5-30580f90674c",
+      "title": "https://github.com/user-attachments/assets/4c288180-6869-4c86-9fb5-30580f90674c",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:01:39.463Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+        "fileName": "atilaahmettaner-tradingmcp-learnings.md"
       }
     }
   }

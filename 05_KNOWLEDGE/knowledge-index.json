@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T03:52:22.079Z",
-  "total_verified_learnings": 9170,
+  "last_updated": "2026-12-01T04:01:42.604Z",
+  "total_verified_learnings": 9171,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28284,
+  "total_items": 28293,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e10562966e022edc1ff6d01b43febb7a4d59d32e0a53cafd6275ac32f44b516a",
+      "content_hash": "0050905bfc307b4efd0058e8b7e898f71401b455042b1415a529ad515a78f79e",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:23:27.364Z"
+      "persisted_at": "2026-12-01T04:01:42.424Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "072d763b317b0292c618b69bc73a57087a224dca1b3f58d6fd0df8aaadaad813",
+      "content_hash": "10789087e0d60043c0891dc71c94b74dda9aad4e0933a94ace4331e09f454536",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:23:27.553Z"
+      "persisted_at": "2026-12-01T04:01:42.604Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -223469,8 +223469,8 @@
       "slug": "lioensky-vcptoolbox",
       "platform": "github",
       "source_url": "https://github.com/lioensky/VCPToolBox",
-      "source_version": "c0e0f1ef",
-      "content_hash": "7f262d9f08cc21f6c710f49fd96f1f28b304b8e2a4ed157118d44060d7e31fe1",
+      "source_version": "9de9efee",
+      "content_hash": "56c58d0080648107efcc84eaa3f4f51e71a0e7f0ac41fb07e7d480402a427d53",
       "dossier_path": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lioensky-vcptoolbox-learnings.md",
       "promoted_rules": [
@@ -223548,6 +223548,11 @@
           "number": 11241,
           "title": "槽位租约化并发加固 + 探针防重入锁修复",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11504,
+          "title": "Empirical Invariant Guard in AgentAssistant.js",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -223555,7 +223560,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:26:39.569Z",
+      "verified_at": "2026-12-01T04:01:35.208Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223609,10 +223614,10 @@
       "relative_path": "08_VERIFICATION/lioensky-vcptoolbox-verification-protocol-empirical-defect-shield-for-lioensky-v.md",
       "title": "Verification Protocol: Empirical Defect Shield for lioensky/VCPToolBox",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "c0e0f1ef",
-      "content_hash": "c4bdaccd6880ac6c3a78d804dbe618c93d9ad6923a367a580469ceb603e36cee",
+      "source_version": "9de9efee",
+      "content_hash": "b9cb46fddc21d18c2975b3ff9c47c1c8c5c062461712b709f9c3012e9812b246",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:26:40.837Z"
+      "persisted_at": "2026-12-01T04:01:36.184Z"
     },
     "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false": {
       "item_id": "candidate_directive-gnd-don-t-unset-nullable-primitive-fields-set-to-0-or-false",
@@ -253821,9 +253826,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lioensky-vcptoolbox-learnings",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "270686ea6b822e49e0cec0fc02fd76e99727a2c0888c44eebc2e5fa213d31be0",
+      "content_hash": "80ce1c1a463514297514ac954d95de1480d20d98b4c298a5fde07cfe787d26b2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T07:26:48.086Z"
+      "persisted_at": "2026-12-01T04:01:41.201Z"
     },
     "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf": {
       "learning_id": "learn-huggingface-unsloth-nvidia-nemotron-3-5-bolt-e4b-gguf",
@@ -298369,10 +298374,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-lioensky-vcptoolbox-content-information-intelligence-lioensky-vcptoolbox-core-in.md",
       "title": "Content & Information Intelligence: lioensky/VCPToolBox Core Invariants",
       "repository": "lioensky/VCPToolBox",
-      "source_version": "699ed4b3",
-      "content_hash": "c4edb8faf408804f707c60a22c207c5f17e01a0afefade29a2d1500d7feafc55",
+      "source_version": "9de9efee",
+      "content_hash": "82fba55661f087caf707913865aec7dca57b9e371dde22ae3dee242619c50484",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T17:01:54.371Z"
+      "persisted_at": "2026-12-01T04:01:35.981Z"
     },
     "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-lioensky-vcptoolbox-learnings-core-invariants",
@@ -298382,9 +298387,9 @@
       "title": "Content & Information Intelligence: lioensky-vcptoolbox-learnings Core Invariants",
       "repository": "lioensky-vcptoolbox-learnings",
       "source_version": "HEAD",
-      "content_hash": "52a220b7f8de1afc6584324117d1e4aee744dd49da707cc338268e3fd6a406e4",
+      "content_hash": "aee94a3285350357246ad33834135d664cfa0b947bcc1c2da7f1d5707f73dfec",
       "domain_letter": "I",
-      "persisted_at": "2026-11-27T17:02:00.036Z"
+      "persisted_at": "2026-12-01T04:01:40.976Z"
     },
     "rule-9254": {
       "learning_id": "rule-9254",
@@ -303733,9 +303738,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "e432cf0a1b3aba869762dfc268fcb1cad8447f97a1d5d3ad56b367ed25314cc4",
+      "content_hash": "4e229cc07327acdd8ead8cf333bc566edfe3f3b44964200ecea8f96fa52caa0d",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:23:27.139Z"
+      "persisted_at": "2026-12-01T04:01:42.226Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -365706,13 +365711,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JM14-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-74H7-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "ea1bafc9f57dde41182c442b22ce7fb8c32f14e1e86ff183e15a3ae7d56ab325",
+      "content_hash": "506c7b9dc4de61c107795979fc712d0a86b13c6979863552541c4e0bb96679ec",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:23:26.921Z"
+      "persisted_at": "2026-12-01T04:01:41.996Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -389966,6 +389971,139 @@
       "content_hash": "8b4235d4639b3df224d046c160908a967f5bc68224f71ff5701a939b83b30e1b",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T03:52:19.990Z"
+    },
+    "learn-github-atilaahmettaner-tradingmcp": {
+      "learning_id": "learn-github-atilaahmettaner-tradingmcp",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "atilaahmettaner/tradingmcp",
+      "repository": "atilaahmettaner/tradingmcp",
+      "slug": "atilaahmettaner-tradingmcp",
+      "platform": "github",
+      "source_url": "https://github.com/atilaahmettaner/tradingmcp",
+      "source_version": "e107ad69",
+      "content_hash": "0d64e68a5b2d2ff461abfeaf05634e3f5c71486bd2e5d39a6ffad35e95db3dc2",
+      "dossier_path": "07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/atilaahmettaner-tradingmcp-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11503,
+          "title": "measure the pre-market change from the last regular close before the open",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T04:01:16.373Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11503": {
+      "learning_id": "rule-11503",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11503,
+      "title": "measure the pre-market change from the last regular close before the open",
+      "source_url": "https://github.com/atilaahmettaner/tradingmcp",
+      "source_version": "e107ad69",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:01:16.373Z"
+    },
+    "candidate_directive-measure-the-pre-market-change-from-the-last-regular-close-before-the-open": {
+      "item_id": "candidate_directive-measure-the-pre-market-change-from-the-last-regular-close-before-the-open",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-72RC-measure-the-pre-market-change-from-the-last-regular-close-before-the-open.md",
+      "title": "measure the pre-market change from the last regular close before the open",
+      "repository": "atilaahmettaner-tradingmcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18fc27654d299821814d14907e34a72f6c7086a8fdc44f202db7f273a9cb2cfb",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T04:01:39.772Z"
+    },
+    "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atilaahmettaner-tradingmcp-architecture-intelligence-atilaahmettaner-tradingmcp-.md",
+      "title": "Architecture Intelligence: atilaahmettaner/tradingmcp Core Invariants",
+      "repository": "atilaahmettaner/tradingmcp",
+      "source_version": "e107ad69",
+      "content_hash": "dfef4b6b8859327cafec227c408665d26d2a781d56029c6e03e4bff945554971",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T04:01:17.143Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atilaahmettaner-tradingmcp": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atilaahmettaner-tradingmcp",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/atilaahmettaner-tradingmcp-verification-protocol-empirical-defect-shield-for-ati.md",
+      "title": "Verification Protocol: Empirical Defect Shield for atilaahmettaner/tradingmcp",
+      "repository": "atilaahmettaner/tradingmcp",
+      "source_version": "e107ad69",
+      "content_hash": "342dd181d1193fed22d12b46247771be0a6a6a6206ae618a5259c2b9468abfbf",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T04:01:17.358Z"
+    },
+    "rule-11504": {
+      "learning_id": "rule-11504",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11504,
+      "title": "Empirical Invariant Guard in AgentAssistant.js",
+      "source_url": "https://github.com/lioensky/VCPToolBox",
+      "source_version": "9de9efee",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:01:35.208Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-agentassistant-js": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-agentassistant-js",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-73IU-empirical-invariant-guard-in-agentassistant-js.md",
+      "title": "Empirical Invariant Guard in AgentAssistant.js",
+      "repository": "lioensky-vcptoolbox-learnings",
+      "source_version": "HEAD",
+      "content_hash": "19a0e6972e984eebc85b19993baa44a28875aa000bedfaf564ccae836c56bf5a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T04:01:40.762Z"
+    },
+    "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants": {
+      "item_id": "domain_intelligence-architecture-intelligence-atilaahmettaner-tradingmcp-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-atilaahmettaner-tradingmcp-learnings-architecture-intelligence-atilaahmettaner-t.md",
+      "title": "Architecture Intelligence: atilaahmettaner-tradingmcp-learnings Core Invariants",
+      "repository": "atilaahmettaner-tradingmcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "13640f43ec6d3225118fa679d7bc3355c770adb9f972cf4b888e0ccc0064ccb5",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T04:01:39.998Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-atilaahmettaner-tradingmcp-lea": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-atilaahmettaner-tradingmcp-lea",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/atilaahmettaner-tradingmcp-learnings-verification-protocol-empirical-defect-shie.md",
+      "title": "Verification Protocol: Empirical Defect Shield for atilaahmettaner-tradingmcp-learnings",
+      "repository": "atilaahmettaner-tradingmcp-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2683b194c17674e576db2a6e1cdee82ffc30711c5396a24ff9a80e168c9d5483",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T04:01:40.208Z"
     }
   },
   "ai-builder-brain": {

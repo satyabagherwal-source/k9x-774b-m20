@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T03:52:04.537Z",
-  "total_cycles_completed": 14102,
-  "total_learnings_persisted": 14102,
-  "total_rules_promoted": 12459,
+  "last_updated": "2026-12-01T04:01:35.485Z",
+  "total_cycles_completed": 14104,
+  "total_learnings_persisted": 14104,
+  "total_rules_promoted": 12461,
   "history": [
-    {
-      "timestamp": "2026-11-30T15:53:46.433Z",
-      "repository": "DNSControl/dnscontrol",
-      "learningId": "learn-github-dnscontrol-dnscontrol",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T16:02:49.356Z",
-      "repository": "BAAI/bge-reranker-v2-m3",
-      "learningId": "learn-huggingface-baai-bge-reranker-v2-m3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T16:03:05.594Z",
       "repository": "citusdata/citus",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T03:52:04.537Z",
       "repository": "garrytan/gstack",
       "learningId": "learn-github-garrytan-gstack",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:01:16.660Z",
+      "repository": "atilaahmettaner/tradingmcp",
+      "learningId": "learn-github-atilaahmettaner-tradingmcp",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:01:35.485Z",
+      "repository": "lioensky/VCPToolBox",
+      "learningId": "learn-github-lioensky-vcptoolbox",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

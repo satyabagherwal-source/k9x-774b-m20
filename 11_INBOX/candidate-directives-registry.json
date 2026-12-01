@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T03:52:21.637Z",
+  "last_updated": "2026-12-01T04:01:41.996Z",
   "directives": [
     {
       "id": "CD-001",
@@ -49829,11 +49829,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-JM14",
+      "id": "CD-74H7",
       "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-JM14-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-74H7-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -87345,6 +87345,55 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-B4EFBD-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-72RC",
+      "directive_title": "measure the pre-market change from the last regular close before the open",
+      "source_repo": "atilaahmettaner-tradingmcp-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-72RC-measure-the-pre-market-change-from-the-last-regular-close-before-the-open.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-73IU",
+      "directive_title": "Empirical Invariant Guard in AgentAssistant.js",
+      "source_repo": "lioensky-vcptoolbox-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-73IU-empirical-invariant-guard-in-agentassistant-js.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-REV-1CD96F",
+      "directive_title": "measure the pre-market change from the last regular close before the open",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "atilaahmettaner-tradingmcp",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1CD96F-measure-the-pre-market-change-from-the-l.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-120649",
+      "directive_title": "Empirical Invariant Guard in AgentAssistant.js",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "lioensky-vcptoolbox",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-120649-empirical-invariant-guard-in-agentassist.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-C8E857",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-C8E857-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-12-01"
     }
   ]

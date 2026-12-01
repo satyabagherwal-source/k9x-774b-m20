@@ -14909,3 +14909,5 @@ Every entry in this ledger must capture:
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `f407f2bf` | Multi-dimensional audit evidence | 2026-12-01T03:23:20.229Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `081213c7` | Multi-dimensional audit evidence | 2026-12-01T03:43:02.470Z |
 | `learn-github-garrytan-gstack` | `https://github.com/garrytan/gstack` | `3b9730d8` | Multi-dimensional audit evidence | 2026-12-01T03:52:04.530Z |
+| `learn-github-atilaahmettaner-tradingmcp` | `https://github.com/atilaahmettaner/tradingmcp` | `e107ad69` | Multi-dimensional audit evidence | 2026-12-01T04:01:16.653Z |
+| `learn-github-lioensky-vcptoolbox` | `https://github.com/lioensky/VCPToolBox` | `9de9efee` | Multi-dimensional audit evidence | 2026-12-01T04:01:35.480Z |

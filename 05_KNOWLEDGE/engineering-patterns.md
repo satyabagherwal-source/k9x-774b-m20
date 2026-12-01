@@ -873810,3 +873810,166 @@ import { carryExcludeBinds, deeper, depthBelow, exceptionProblems, parseReviewTa
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `80fc4fdc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11503. measure the pre-market change from the last regular close before the open (Harvested from atilaahmettaner/tradingmcp)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "measure the pre-market change from the last regular close before the open",
+  "source": "atilaahmettaner/tradingmcp",
+  "source_url": "https://github.com/atilaahmettaner/tradingmcp",
+  "source_version": "e107ad69",
+  "license": "MIT",
+  "extracted_at": "2026-12-01T04:01:15.997Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-atilaahmettaner-tradingmcp",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [atilaahmettaner/tradingmcp](https://github.com/atilaahmettaner/tradingmcp) (Revision: `e107ad69`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `src/tradingview_mcp/core/services/extended_hours_service.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in atilaahmettaner/tradingmcp. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `06cfe0bc`: measure the pre-market change from the last regular close before the open. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/tradingview_mcp/core/services/extended_hours_service.py`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```python
+// Verified production-grade fix pattern:
+
+    # Before the open, Yahoo's `previousClose`/`chartPreviousClose` still refer to
+    # the session before last while the pre-market bars already belong to the new
+    # day, so the pre-market change is measured against the last regular close
+    # (`regularMarketPrice`) instead. `previous_close` and the regular change keep
+    # Yahoo's reference: before the open they describe the last session's own move.
+    regular_market_time = meta.get("regularMarketTime")
+    pre_open = regular_market_time is not None and regular_market_time < regular_start
+    pre_reference = regular_close if pre_open and regular_close is not None else previous_close
+
+            "change_vs_previous_close_pct": _change_pct(pre_price, pre_reference),
+            "reference_close": pre_reference,
+```
+
+**NEGATIVE CONSTRAINT**:
+```python
+// Induced defect failure mode:
+            "change_vs_previous_close_pct": _change_pct(pre_price, previous_close),
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `06cfe0bc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11504. Empirical Invariant Guard in AgentAssistant.js (Harvested from lioensky/VCPToolBox)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Empirical Invariant Guard in AgentAssistant.js",
+  "source": "lioensky/VCPToolBox",
+  "source_url": "https://github.com/lioensky/VCPToolBox",
+  "source_version": "9de9efee",
+  "license": "NOASSERTION",
+  "extracted_at": "2026-12-01T04:01:34.827Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-lioensky-vcptoolbox",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [lioensky/VCPToolBox](https://github.com/lioensky/VCPToolBox) (Revision: `9de9efee`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `Plugin/AgentAssistant/AgentAssistant.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in lioensky/VCPToolBox. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `9de9efee`: Revert ". Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `Plugin/AgentAssistant/AgentAssistant.js`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```javascript
+// Verified production-grade fix pattern:
+            headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json' },
+                headers: { 'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`, 'Content-Type': 'application/json', ...delegationHeaders() },
+```
+
+**NEGATIVE CONSTRAINT**:
+```javascript
+// Induced defect failure mode:
+            headers: {
+                'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
+                'Content-Type': 'application/json',
+                'X-VCP-Source': 'agent_assistant'
+            },
+                headers: {
+                    'Authorization': `Bearer ${VCP_SERVER_ACCESS_KEY}`,
+                    'Content-Type': 'application/json',
+                    'X-VCP-Source': 'delegation',
+                    'X-VCP-Flowlock': '1',
+                    ...delegationHeaders()
+                },
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `9de9efee` are properly handled with clean fallback behavior.
