@@ -635,8 +635,8 @@
     "sourceUrl": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF",
     "sourceVersion": "hf-unsloth-qwen3.8-27b-gguf",
     "license": "Open-Source",
-    "contentHash": "ed50871d50626fbe26dfd82eafc82f26cca21b13dfb7a08f0fb7ec2e8d36f86a",
-    "lastHarvestedAt": "2026-11-30T07:45:19.704Z",
+    "contentHash": "fc0145927fed28f3632d102f385214f62a4bbb5228e4e120a77f895d0eaee45a",
+    "lastHarvestedAt": "2026-12-01T18:01:43.070Z",
     "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf"
   },
   "hf-davidau-qwen3.8-27b-turbo-fable-cold-fusion-735-882-heretic-uncensored-neo-coder-max-mtp-gguf": {

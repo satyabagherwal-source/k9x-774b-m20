@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-3H7H",
-    "timestamp": "2026-11-30T05:35:10.301Z",
-    "repository": "akhilaaa3/Jev-Omni",
-    "learningId": "learn-huggingface-akhilaaa3-jev-omni",
-    "contentHash": "c64890777bedad79da8e50cfe95639b88e3d9c1a0058a17460404a0858bb576a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-3TCS",
     "timestamp": "2026-11-30T05:35:26.044Z",
     "repository": "infiniflow/infinity",
@@ -7492,6 +7477,21 @@
     "contentHash": "b3bef32101b2a3ede932c7317dfcfc9bce5ca3652e1d0beab40903ea99236264",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-7E6X",
+    "timestamp": "2026-12-01T18:01:43.065Z",
+    "repository": "unsloth/Qwen3.8-27B-GGUF",
+    "learningId": "learn-huggingface-unsloth-qwen3-8-27b-gguf",
+    "contentHash": "fc0145927fed28f3632d102f385214f62a4bbb5228e4e120a77f895d0eaee45a",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

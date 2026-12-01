@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T17:51:21.989Z",
+  "last_updated": "2026-12-01T18:01:57.972Z",
   "total_records": 3100,
   "domains": {
     "A": {
@@ -8915,8 +8915,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "07b03addbbe5b96fa7367169fe5e1f42f4f611bda3dd823ce96772223fabad8f",
-      "created_at": "2026-12-01T17:32:03.513Z"
+      "content_hash": "64be12fee26bc5ebda7fee2c73c77c4b3d97343e98c7a1ff69e6fceb6b29a087",
+      "created_at": "2026-12-01T18:01:56.232Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -11123,8 +11123,8 @@
       "title": "Research & Knowledge Intelligence: unsloth/Qwen3.8-27B-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-research-knowledge-intelligence-unsloth-qwen3-8-27b-.md",
       "repository": "unsloth/Qwen3.8-27B-GGUF",
-      "content_hash": "c2c28725f210991375dc90e791a57a4e5d5bfe44165404cc198f08ba5cac0f83",
-      "created_at": "2026-11-30T07:45:20.032Z"
+      "content_hash": "4d8de0a8d0df737a0f3075dcb5ebfa45207a8d3dc0a997cfd0d4811c4afc8fcd",
+      "created_at": "2026-12-01T18:01:43.423Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-core-invariants",
@@ -11192,8 +11192,8 @@
       "title": "Research & Knowledge Intelligence: hf-unsloth-qwen3.8-27b-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-unsloth-qwen3-8-27b-gguf-learnings-research-knowledge-intelligence-hf-unsloth.md",
       "repository": "hf-unsloth-qwen3.8-27b-gguf-learnings",
-      "content_hash": "c333d32ae313fad2fa8cb206952663aff9d303a10244b84ae0f72a09d3506e08",
-      "created_at": "2026-11-30T07:45:31.331Z"
+      "content_hash": "3cf4c0b543865998f20e372b07a4cb3aab4cc0565fac7643404f50c524838255",
+      "created_at": "2026-12-01T18:01:54.767Z"
     },
     "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-open-policy-agent-opa-learnings-core-invaria",
@@ -34230,8 +34230,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "600fb95c74014f7b9587a3b009dc2be7052b4f254bd2d4b2527def2e17f879f5",
-      "created_at": "2026-12-01T17:32:04.821Z"
+      "content_hash": "0298b082e07de70c5bae20a24c81c8824f4d9635307e0bd236d16f8973375b51",
+      "created_at": "2026-12-01T18:01:57.972Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
