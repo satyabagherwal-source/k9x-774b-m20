@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T17:10:54.708Z",
+  "last_updated": "2026-12-01T17:22:33.463Z",
   "total_records": 3100,
   "domains": {
     "A": {
@@ -8915,8 +8915,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "3678cbf8c18ff5adb41b82049f6d4c3fcd0b6d67b6cd2a560756f7658cd90e4d",
-      "created_at": "2026-12-01T17:10:54.708Z"
+      "content_hash": "01765c4d6b60f493c6e29b94e40b3c18b117a39863275dc7ae2904aa9025e016",
+      "created_at": "2026-12-01T17:22:33.463Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10694,8 +10694,8 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-research-knowledge-intelligence-uki.md",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-      "content_hash": "ac86166949ac89b58ff0c308b257d219ad3c1220b377364b4a51cf4def1dddfa",
-      "created_at": "2026-11-30T07:07:10.556Z"
+      "content_hash": "679cd4bacde9638047de7ec2ca786bf878192d41f6f6d4db4f2ec13d7f069c7f",
+      "created_at": "2026-12-01T17:22:08.657Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-hook-form-react-hook-form-core-invaria",
@@ -10754,8 +10754,8 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf-learnings-research-knowledge-intell.md",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
-      "content_hash": "90e843490a3b403291e8df8e27095b719e2b4649fa12030e92dea43f7b007525",
-      "created_at": "2026-11-30T07:07:23.395Z"
+      "content_hash": "1f939585452db770f603eb58fd19eb135c998dc5363551c4351671e93b5d1887",
+      "created_at": "2026-12-01T17:22:28.880Z"
     },
     "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-psrben-visionhope-core-invariants",
@@ -25358,8 +25358,8 @@
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "repository": "rustls/rustls",
-      "content_hash": "9998c691b5b159eb8f43acc75aafdf0a74a8635f029b2c8e76d5896ab8de802f",
-      "created_at": "2026-11-30T22:16:12.823Z"
+      "content_hash": "239dc23dc6e2df5545e2b141b9f43111b2610ddd6e9175ab3c99ae810d77155e",
+      "created_at": "2026-12-01T17:22:25.111Z"
     },
     "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nginx-kubernetes-ingress-learnings-core-invariants",
@@ -25376,8 +25376,8 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-learnings-technical-construction-intelligence-rustls-rustls-learni.md",
       "repository": "rustls-rustls-learnings",
-      "content_hash": "cb810b2f6ce3e9bada6839f1418f4f577b68b321bd9eaa349f0491a7e1e7786b",
-      "created_at": "2026-11-30T22:16:18.446Z"
+      "content_hash": "d1b12b7f9c5e53043099312dacf6d9cc4893420c302fd1dfe4839c1a06e67eb5",
+      "created_at": "2026-12-01T17:22:31.593Z"
     },
     "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-lxml-lxml-core-invariants",

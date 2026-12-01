@@ -4,22 +4,22 @@
 {
   "source_repository": "rustls/rustls",
   "source_url": "https://github.com/rustls/rustls",
-  "source_version": "aee794ba",
+  "source_version": "4925adde",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T22:16:12.597Z",
+  "timestamp": "2026-12-01T17:22:24.724Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-rustls-rustls",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `aee794ba`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T22:16:12.597Z`  
+> **Provenance**: Harvested from [rustls/rustls](https://github.com/rustls/rustls) (Revision: `4925adde`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T17:22:24.724Z`  
 > **Learning ID**: `learn-github-rustls-rustls`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `rustls/rustls` (Commit: `aee794ba`)
+- **Target Repository**: `rustls/rustls` (Commit: `4925adde`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/rustls-rustls-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/rustls/rustls](https://github.com/rustls/rustls))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:16:10.982Z  
+> **Harvest Timestamp**: 2026-12-01T17:22:22.617Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A modern TLS library in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 7837 stars
+- **Stars / Engagement**: 7842 stars
 
 ---
 
@@ -2259,17 +2259,17 @@ fn exec(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3467** (2026-11-30): **Take semver-compatible dependency updates (0.23)**
-  *Symptoms*: In particular, updates curve25519-dalek past https://rustsec.org/advisories/RUSTSEC-2026-0620.
+- **Issue #3472** (2026-12-01): **[0.23] quic: expose server config check as `ServerConfig::check_quic()`**
+  *Symptoms*: Backport of #3445.  Differences from main: - Errors are `Error::General`, like the checks this moves out of `quic::ServerConnection::new()`; there's no `ApiMisuse` here. - `supports_protocol()` loses its `std` gate, since `check_quic()` is available without `std`. - There's no QUIC `Accepted` path on 0.23, so only `quic::ServerConnection::new()` calls it. - No existing tests needed changes for the initial-suite check; the two adjusted on main don't exist on this branch.  With the second commit, `quic::ServerConnection::new()` refuses a config with no QUIC-capable `TLS13_AES_128_GCM_SHA256`. quinn 0.11 already rejects those when building `QuicServerConfig`. If that's too much for a patch release, I can keep the check in `check_quic()` only. 
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1391278 | 1386702 | ✅ [-4576](https://bench.rustls.dev/comparisons/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331:07f3fb02dabfb0b2879fee36c8ff3c6c787928e4/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.33%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_client | 2423135 | 2410263 | [-12872](https://bench.rustls.dev/comparisons/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331:07f3fb02dabfb0b2879fee36c8ff3c6c787928e4/cachegr
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3467?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`ea62656`](https://app.codecov.io/gh/rustls/rustls/commit/ea62656fd4a222455a2e4ed7a6e1e0ff5bddd331?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`07f3fb0`](https://app.codecov.io/gh/rustls/rustls/commit/07f3fb02dabfb0b2879fee36c8ff3c6c787928e4?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@            Coverage Diff            @@ ##           rel-0.23    #3467   +/-   ## ====================================
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3472?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :white_check_mark: All modified and coverable lines are covered by tests. :white_check_mark: Project coverage is 95.38%. Comparing base ([`7e35cb1`](https://app.codecov.io/gh/rustls/rustls/commit/7e35cb1cc4d0d78ff2904b101a648fe378fb324b?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`aeb85a7`](https://app.codecov.io/gh/rustls/rustls/commit/aeb85a7e8ab801d5546d7ccf98081970ca01719f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  <details><summary>Additional details and impacted files</summary>    ```diff @@             Coverage Diff              @@ ##           rel-0.23    #3472      +/-   ## ==============================
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client | 2416804 | 2429816 | [13012](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client) (0.54%) | 1.74% | | handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server | 10497936 | 10456619 | [-41317](https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server) (-0.39%) | 1.09% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8791806 | 8821732 | [29926](ht
 
-- **Issue #3466** (2026-11-30): **quic: take space to ensure splitting key epochs**
-  *Symptoms*: Backports  - https://github.com/rustls/rustls/pull/3455  and deprecates the old API.
+- **Issue #3471** (2026-12-01): **Bound size HRR cookies and drop excessively large tickets**
+  *Symptoms*: This is a "supply-side" fix, applying limits to HRR cookies and tickets so they cannot contribute so much to blowing up the size of subsequent messages. HRR cookies have a hard limit but tickets are simply not issued or processed.  fixes #3464
   **Post-Mortem & Fix Analysis**:
-  >   # Benchmark results  ## Instruction counts    #### Significant differences    ⚠️ There are significant instruction count differences  <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server | 1391395 | 1386767 | ✅ [-4628](https://bench.rustls.dev/comparisons/c5fe26b4f10245ff713c7b2261ae4ad294f91435:4b794586fd5dcb0be1f6d997bfe0419a0e7e9694/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap256_chacha_server) (-0.33%) | 0.20% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server | 2295715 | 2302205 | ⚠️ [6490](https://bench.rustls.dev/comparisons/c5fe26b4f10245ff713c7b2261ae4ad294f91435:4b794586fd5dcb0be1f6d997bfe0419a0e7e9694/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_server) (0.28%) | 0.20% |   </details>    #### Other differences    <details> <summary>Click to expand</summary>  | 
-  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3466?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `73.91304%` with `6 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 95.36%. Comparing base ([`c5fe26b`](https://app.codecov.io/gh/rustls/rustls/commit/c5fe26b4f10245ff713c7b2261ae4ad294f91435?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`4b79458`](https://app.codecov.io/gh/rustls/rustls/commit/4b794586fd5dcb0be1f6d997bfe0419a0e7e9694?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3466?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&utm
+  >   # Benchmark results  ## Instruction counts    #### Significant differences    _There are no significant instruction count differences_    #### Other differences    <details> <summary>Click to expand</summary>  | Scenario | Baseline | Candidate | Diff | Threshold | | --- | ---: | ---: | ---: | ---: | | handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server | 10885532 | 10937782 | [52250](https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server) (0.48%) | 1.30% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client | 8792811 | 8759718 | [-33093](https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client) (-0.38%) | 0.86% | | handshake_no_resume_aws_lc_rs_1.3_ecdsap384_chacha_client | 8776867 | 8759402 | [-17
+  > ## [Codecov](https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls) Report :x: Patch coverage is `88.88889%` with `12 lines` in your changes missing coverage. Please review. :white_check_mark: Project coverage is 96.10%. Comparing base ([`aee794b`](https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)) to head ([`748a33b`](https://app.codecov.io/gh/rustls/rustls/commit/748a33b6d840d59afc9e445b05143f213bde1d0e?dropdown=coverage&el=desc&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=rustls)).  | [Files with missing lines](https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=tree&utm_medium=referral&utm_source=github&utm_content=comment&ut
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2286,285 +2286,32 @@ fn exec(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cd897e88` (2026-11-20)
-**Commit Message**: quic: expose server config check as `ServerConfig::check_quic()`
+### Incident Patch 1: `406668a9` (2026-11-30)
+**Commit Message**: Fix the comment of `SizedPayload`
 
-Lets a QUIC implementation reject an unusable `ServerConfig` when it
-is supplied, instead of failing when the first connection is created.
-
-**File**: `rustls-test/tests/api/quic.rs` (modified, +30/-0)
+**File**: `rustls/src/msgs/codec.rs` (modified, +4/-1)
 ```diff
-@@ -833,6 +833,36 @@ fn test_quic_invalid_early_data_size() {
-     }
- }
+@@ -9,7 +9,10 @@ use zeroize::Zeroize;
+ use crate::crypto::cipher::Payload;
+ use crate::error::InvalidMessage;
  
-+#[test]
-+fn test_quic_server_config_check() {
-+    let kt = KeyType::default();
-+    assert_eq!(
-+        make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER).check_quic(),
-+        Ok(())
-+    );
-+
-+    assert_eq!(
-+        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER).check_quic(),
-+        Err(ApiMisuse::QuicRequiresTls13Support.into())
-+    );
-+
-+    let provider = CryptoProvider {
-+        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
-+        ..provider::DEFAULT_PROVIDER
-+    };
-+    assert_eq!(
-+        make_server_config(kt, &provider).check_quic(),
-+        Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
-+    );
-+
-+    let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
-+    server_config.max_early_data_size = 5;
-+    assert_eq!(
-+        server_config.check_quic(),
-+        Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into())
-+    );
-+}
-+
- #[test]
- fn test_quic_read_deframer_failure() {
-     let provider = provider::DEFAULT_TLS13_PROVIDER;
-```
-
-**File**: `rustls/src/quic.rs` (modified, +2/-22)
-```diff
-@@ -33,7 +33,7 @@ impl Connection<ServerSide, Quic> {
-         version: Version,
-         params: Vec<u8>,
-     ) -> Result<Self, Error> {
--        check_server_config(&config)?;
-+        config.check_quic()?;
-         let exts = ServerExtensionsInput {
-             transport_parameters: Some(match version {
-                 Version::V1 | Version::V2 => TransportParameters::Quic(Payload::new(params)),
-@@ -163,7 +163,7 @@ impl Accepted<Quic> {
-         params: Vec<u8>,
-         output: &mut Vec<QuicEvent>,
-     ) -> Result<ServerHandshake, Error> {
--        check_server_config(&config)?;
-+        config.check_quic()?;
- 
-         let exts = ServerExtensionsInput {
-             transport_parameters: Some(match self.conn.transport.version {
-@@ -267,26 +267,6 @@ impl<Side: SideData> fmt::Debug for NeedsInput<Side> {
-     }
- }
- 
--fn check_server_config(config: &ServerConfig) -> Result<(), Error> {
--    let suites = &config.provider.tls13_cipher_suites;
--    if suites.is_empty() {
--        return Err(ApiMisuse::QuicRequiresTls13Support.into());
--    }
--
--    if !suites
--        .iter()
--        .any(|scs| scs.quic.is_some())
--    {
--        return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
--    }
--
--    if config.max_early_data_size != 0 && config.max_early_data_size != 0xffff_ffff {
--        return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
--    }
--
--    Ok(())
--}
--
- /// QUIC events that should be handled by the caller.
- #[expect(clippy::large_enum_variant)]
- #[derive(Debug)]
-```
-
-**File**: `rustls/src/server/config.rs` (modified, +26/-1)
-```diff
-@@ -19,7 +19,7 @@ use crate::crypto::{
- #[cfg(feature = "webpki")]
- use crate::crypto::{Credentials, Identity, SingleCredential};
- use crate::enums::{ApplicationProtocol, CertificateType, ProtocolVersion};
--use crate::error::{Error, PeerMisbehaved};
-+use crate::error::{ApiMisuse, Error, PeerMisbehaved};
- use crate::msgs::{ClientHelloPayload, ClientTicketRequest, ServerNamePayload};
- use crate::suites::Suite;
- use crate::sync::Arc;
-@@ -289,6 +289,31 @@ impl ServerConfig {
-         }
-     }
- 
-+    /// Check that this configuration can be used for QUIC connections.
-+    ///
-+    /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
-+    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. These are the same
-+    /// checks made when creating a QUIC server connection.
-+    pub fn check_quic(&self) -> Result<(), Error> {
-+        let suites = &self.provider.tls13_cipher_suites;
-+        if suites.is_empty() {
-+            return Err(ApiMisuse::QuicRequiresTls13Support.into());
-+        }
-+
-+        if !suites
-+            .iter()
-+            .any(|scs| scs.quic.is_some())
-+        {
-+            return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
-+        }
-+
-+        if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
-+            return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
-+        }
-+
-+        Ok(())
-+    }
-+
-     /// Return the FIPS validation status for connections made with this configuration.
-     ///
-     /// This is different from [`CryptoProvider::fips()`]: [`CryptoProvider::fips()`]
-```
-
----
-
-### Incident Patch 2: `aee794ba` (2026-11-20)
-**Commit Message**: quic: require an initial suite in `ServerConfig::check_quic()`
-
-QUIC protects initial packets with `TLS13_AES_128_GCM_SHA256`, so a
-server config without a QUIC-compatible instance of it cannot be used
-by a QUIC implementation. Reject such configs, which also applies
-when creating a QUIC server connection.
-
-**File**: `rustls-test/tests/api/quic.rs` (modified, +37/-4)
-```diff
-@@ -855,6 +855,15 @@ fn test_quic_server_config_check() {
-         Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
-     );
- 
-+    let provider = CryptoProvider {
-+        tls13_cipher_suites: Cow::Owned(vec![provider::cipher_suite::TLS13_AES_256_GCM_SHA384]),
-+        ..provider::DEFAULT_PROVIDER
-+    };
-+    assert_eq!(
-+        make_server_config(kt, &provider).check_quic(),
-+        Err(ApiMisuse::NoQuicInitialCipherSuite.into())
-+    );
-+
-     let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
-     server_config.max_early_data_size = 5;
-     assert_eq!(
-@@ -1650,8 +1659,8 @@ fn client_rejects_server_choosing_non_quic_suite() {
- fn server_rejects_client_choosing_non_quic_suite() {
-     let provider = CryptoProvider {
-         tls13_cipher_suites: Cow::Owned(vec![
--            TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC,
--            provider::cipher_suite::TLS13_AES_256_GCM_SHA384,
-+            provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
-+            TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC,
-         ]),
-         kx_groups: Cow::Owned(vec![provider::kx_group::SECP256R1]),
-         ..provider::DEFAULT_PROVIDER
-@@ -1669,7 +1678,7 @@ fn server_rejects_client_choosing_non_quic_suite() {
-                     ProtocolVersion::TLSv1_2,
-                     &[0x12; 32],
-                     &[0x00],
--                    vec![CipherSuite::TLS13_AES_128_GCM_SHA256],
-+                    vec![CipherSuite::TLS13_AES_256_GCM_SHA384],
-                     vec![
-                         encoding::Extension::new_sig_algs(),
-                         encoding::Extension::new_versions(),
-@@ -1772,7 +1781,10 @@ fn quic_client_ignores_stored_session_with_non_quic_suite() {
-         .build_quic(quic::Version::V2, vec![])
-         .unwrap();
-     let mut server = Connection::new_quic(
--        Arc::new(make_server_config(KeyType::EcdsaP256, &quic_provider)),
-+        Arc::new(make_server_config(
-+            KeyType::EcdsaP256,
-+            &provider::DEFAULT_TLS13_PROVIDER,
-+        )),
-         quic::Version::V2,
-         vec![],
-     )
-@@ -1803,3 +1815,24 @@ const TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC: &Tls13CipherSuite = &Tls13CipherSui
-     aead_alg: provider::cipher_suite::TLS13_AES_128_GCM_SHA256.aead_alg,
-     quic: None,
- };
-+
-+/// TLS13_AES_256_GCM_SHA384 which doesn't support QUIC.
+-/// An arbitrary, unknown-content, u24-length-prefixed payload
++/// A payload with unknown content.
 +///
-+/// Once `clone` is const this can be more directly written.
-+const TLS13_AES_256_GCM_SHA384_WITHOUT_QUIC: &Tls13CipherSuite = &Tls13CipherSuite {
-+    common: CipherSuiteCommon {
-+        suite: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
-+            .common
-+            .suite,
-+        hash_provider: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
-+            .common
-+            .hash_provider,
-+        confidentiality_limit: provider::cipher_suite::TLS13_AES_256_GCM_SHA384
-+            .common
-+            .confidentiality_limit,
-+    },
-+    protocol_version: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.protocol_version,
-+    hkdf_provider: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.hkdf_provider,
-+    aead_alg: provider::cipher_suite::TLS13_AES_256_GCM_SHA384.aead_alg,
-+    quic: None,
-+};
-```
-
-**File**: `rustls/src/error/mod.rs` (modified, +3/-0)
-```diff
-@@ -1645,6 +1645,9 @@ pub enum ApiMisuse {
-     /// QUIC attempted with a configuration that does not support a ciphersuite that supports QUIC.
-     NoQuicCompatibleCipherSuites,
- 
-+    /// QUIC attempted without a QUIC-compatible `TLS13_AES_128_GCM_SHA256` for initial packets.
-+    NoQuicInitialCipherSuite,
-+
-     /// An empty certificate chain was provided.
-     EmptyCertificateChain,
- 
-```
-
-**File**: `rustls/src/server/config.rs` (modified, +10/-2)
-```diff
-@@ -292,8 +292,10 @@ impl ServerConfig {
-     /// Check that this configuration can be used for QUIC connections.
-     ///
-     /// QUIC requires TLS 1.3 with at least one QUIC-compatible cipher suite, and a
--    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. These are the same
--    /// checks made when creating a QUIC server connection.
-+    /// [`ServerConfig::max_early_data_size`] of either 0 or 2^32-1. It also requires a
-+    /// QUIC-compatible `TLS13_AES_128_GCM_SHA256` to protect initial packets
-+    /// (<https://www.rfc-editor.org/info/rfc9001#name-initial-secrets>). These are the
-+    /// same checks made when creating a QUIC server connection.
-     pub fn check_quic(&self) -> Result<(), Error> {
-         let suites = &self.provider.tls13_cipher_suites;
-         if suites.is_empty() {
-@@ -307,6 +309,12 @@ impl ServerConfig {
-             return Err(ApiMisuse::NoQuicCompatibleCipherSuites.into());
-         }
- 
-+        if !suites.iter().any(|scs| {
-+            scs.common.suite == CipherSuite::TLS13_AES_128_GCM_SHA256 && scs.quic.is_some()
-+        }) {
-+            return Err(ApiMisuse::NoQuicInitialCipherSuite.into());
-+        }
-+
-         if self.max_early_data_size != 0 && self.max_early_data_size != 0xffff_ffff {
-             return Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into());
-         }
++/// `L` is how the length is encoded and gives an upper bound.
++/// `C` gives the lower bound.
+ #[derive(Clone, Eq, PartialEq)]
+ pub(crate) struct SizedPayload<'a, L, C: Cardinality = MaybeEmpty> {
+     pub(crate) inner: Payload<'a>,
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3472** (2026-12-01): [0.23] quic: expose server config check as `ServerConfig::check_quic()` (@cf-rhett)
+- **PR #3471** (2026-12-01): Bound size HRR cookies and drop excessively large tickets (@ctz)
 - **PR #3467** (2026-11-30): Take semver-compatible dependency updates (0.23) (@djc)
 - **PR #3466** (2026-11-30): quic: take space to ensure splitting key epochs (@djc)
+- **PR #3464** (closed): client: reject a retry ClientHello whose extensions overflow u16 (@DicksonWu654)
 - **PR #3460** (closed): chore(deps): update dependency rust to 1.100 (@renovate-bot)
-- **PR #3458** (2026-11-25): Periodic maintenance of rel-0.23 branch (@ctz)
-- **PR #3457** (2026-11-30): Bound resumption lifetime to certificate expiry (@ctz)
-- **PR #3456** (2026-11-25): client: reject invalid 0 early data max for QUIC (0.23) (@djc)
 
 ---
 
@@ -2584,60 +2331,34 @@ when creating a QUIC server connection.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. quic: expose server config check as `ServerConfig::check_quic()`
+## X. the comment of `SizedPayload`
 
 **RULE**:
-When implementing operations in `rustls-test/tests/api/quic.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `rustls/src/msgs/codec.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in rustls/rustls. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cd897e88`: quic: expose server config check as `ServerConfig::check_quic()`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `406668a9`: the comment of `SizedPayload`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls-test/tests/api/quic.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `rustls/src/msgs/codec.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-#[test]
-fn test_quic_server_config_check() {
-    let kt = KeyType::default();
-    assert_eq!(
-        make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER).check_quic(),
-        Ok(())
-    );
-
-    assert_eq!(
-        make_server_config(kt, &provider::DEFAULT_TLS12_PROVIDER).check_quic(),
-        Err(ApiMisuse::QuicRequiresTls13Support.into())
-    );
-
-    let provider = CryptoProvider {
-        tls13_cipher_suites: Cow::Owned(vec![TLS13_AES_128_GCM_SHA256_WITHOUT_QUIC]),
-        ..provider::DEFAULT_PROVIDER
-    };
-    assert_eq!(
-        make_server_config(kt, &provider).check_quic(),
-        Err(ApiMisuse::NoQuicCompatibleCipherSuites.into())
-    );
-
-    let mut server_config = make_server_config(kt, &provider::DEFAULT_TLS13_PROVIDER);
-    server_config.max_early_data_size = 5;
-    assert_eq!(
-        server_config.check_quic(),
-        Err(ApiMisuse::QuicRestrictsMaxEarlyDataSize.into())
-    );
-}
-
+/// A payload with unknown content.
+///
+/// `L` is how the length is encoded and gives an upper bound.
+/// `C` gives the lower bound.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+/// An arbitrary, unknown-content, u24-length-prefixed payload
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cd897e88` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `406668a9` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

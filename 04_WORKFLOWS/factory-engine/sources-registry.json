@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T17:10:52.022Z",
-    "lastVerified": "2026-12-01T17:10:52.022Z",
+    "lastChecked": "2026-12-01T17:22:28.263Z",
+    "lastVerified": "2026-12-01T17:22:28.263Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T16:39:19.568Z",
+    "lastChecked": "2026-12-01T17:22:19.533Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T16:39:19.568Z"
+    "lastVerified": "2026-12-01T17:22:19.533Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -846,11 +846,21 @@
     "lastVerified": "2026-12-01T12:33:20.991Z"
   },
   "rustls-rustls": {
-    "name": "rustls",
+    "name": "rustls/rustls",
     "officialUrl": "https://github.com/rustls/rustls",
-    "lastChecked": "2026-12-01T12:33:23.606Z",
-    "revisionIdentifier": "aee794ba",
-    "lastVerified": "2026-12-01T12:33:23.606Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T17:22:22.617Z",
+    "lastVerified": "2026-12-01T17:22:22.617Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-rustls-rustls",
+    "contentHash": "a78d3974f3c80a6d6da57166742056215b830f815e8ae332d6b411f2ad252236",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 1,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2610,5 +2620,50 @@
     "lastChecked": "2026-12-01T17:10:45.906Z",
     "revisionIdentifier": "8b08b4bd",
     "lastVerified": "2026-12-01T17:10:45.906Z"
+  },
+  "xampprocky-tokei": {
+    "name": "tokei",
+    "officialUrl": "https://github.com/XAMPPRocky/tokei",
+    "lastChecked": "2026-12-01T17:22:04.592Z",
+    "revisionIdentifier": "c14f7447",
+    "lastVerified": "2026-12-01T17:22:04.592Z"
+  },
+  "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf": {
+    "name": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "officialUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T17:22:07.241Z",
+    "lastVerified": "2026-12-01T17:22:07.241Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
+    "contentHash": "f5d46a46b4b497b9a958cb9b1294574d232edad02f690f4235bb3ae4cdd631ef",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "leecade-react-native-swiper": {
+    "name": "react-native-swiper",
+    "officialUrl": "https://github.com/leecade/react-native-swiper",
+    "lastChecked": "2026-12-01T17:22:09.731Z",
+    "revisionIdentifier": "98cc9060",
+    "lastVerified": "2026-12-01T17:22:09.731Z"
+  },
+  "taubyte-tau": {
+    "name": "tau",
+    "officialUrl": "https://github.com/taubyte/tau",
+    "lastChecked": "2026-12-01T17:22:12.230Z",
+    "revisionIdentifier": "59816f6f",
+    "lastVerified": "2026-12-01T17:22:12.230Z"
+  },
+  "xerj-org-xerj": {
+    "name": "xerj",
+    "officialUrl": "https://github.com/xerj-org/xerj",
+    "lastChecked": "2026-12-01T17:22:17.154Z",
+    "revisionIdentifier": "95751de9",
+    "lastVerified": "2026-12-01T17:22:17.154Z"
   }
 }

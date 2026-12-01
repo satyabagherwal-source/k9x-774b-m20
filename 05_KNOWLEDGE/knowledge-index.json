@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T17:10:54.952Z",
+  "last_updated": "2026-12-01T17:22:33.823Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28602,
+  "total_items": 28604,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3678cbf8c18ff5adb41b82049f6d4c3fcd0b6d67b6cd2a560756f7658cd90e4d",
+      "content_hash": "01765c4d6b60f493c6e29b94e40b3c18b117a39863275dc7ae2904aa9025e016",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:10:54.708Z"
+      "persisted_at": "2026-12-01T17:22:33.463Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "09144c5ace27fcbb90a765b6e59c54ea8a82e10f92d66d26d3d1f7d8d3483111",
+      "content_hash": "1335b3944a8d023d036bd2ee71a805c867782f677542cf1b990b06e6e3ff0567",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:10:54.952Z"
+      "persisted_at": "2026-12-01T17:22:33.823Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -115066,9 +115066,9 @@
       "title": "Research & Knowledge Intelligence: ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF Core Invariants",
       "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "ac86166949ac89b58ff0c308b257d219ad3c1220b377364b4a51cf4def1dddfa",
+      "content_hash": "679cd4bacde9638047de7ec2ca786bf878192d41f6f6d4db4f2ec13d7f069c7f",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:07:10.556Z"
+      "persisted_at": "2026-12-01T17:22:08.657Z"
     },
     "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto": {
       "item_id": "candidate_directive-fix-reset-keep-mounted-field-names-with-keepfieldsref-so-later-resets-resto",
@@ -266733,8 +266733,8 @@
       "slug": "rustls-rustls",
       "platform": "github",
       "source_url": "https://github.com/rustls/rustls",
-      "source_version": "aee794ba",
-      "content_hash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
+      "source_version": "4925adde",
+      "content_hash": "a78d3974f3c80a6d6da57166742056215b830f815e8ae332d6b411f2ad252236",
       "dossier_path": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/rustls-rustls-learnings.md",
       "promoted_rules": [
@@ -266802,6 +266802,11 @@
           "number": 11447,
           "title": "expose server config check as `ServerConfig::check_quic()`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11615,
+          "title": "the comment of `SizedPayload`",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -266809,7 +266814,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T22:16:12.038Z",
+      "verified_at": "2026-12-01T17:22:23.964Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -266851,10 +266856,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-rustls-rustls-technical-construction-intelligence-rustls-rustls-core-invariants.md",
       "title": "Technical Construction Intelligence: rustls/rustls Core Invariants",
       "repository": "rustls/rustls",
-      "source_version": "aee794ba",
-      "content_hash": "9998c691b5b159eb8f43acc75aafdf0a74a8635f029b2c8e76d5896ab8de802f",
+      "source_version": "4925adde",
+      "content_hash": "239dc23dc6e2df5545e2b141b9f43111b2610ddd6e9175ab3c99ae810d77155e",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:16:12.823Z"
+      "persisted_at": "2026-12-01T17:22:25.111Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls",
@@ -266863,10 +266868,10 @@
       "relative_path": "08_VERIFICATION/rustls-rustls-verification-protocol-empirical-defect-shield-for-rustls-rustls.md",
       "title": "Verification Protocol: Empirical Defect Shield for rustls/rustls",
       "repository": "rustls/rustls",
-      "source_version": "aee794ba",
-      "content_hash": "865b60acdd68c9c50f3a28908c2f7c486e5c437c3332804c61c3b893e93a70f9",
+      "source_version": "4925adde",
+      "content_hash": "7477cd6d7af04b66ae42a48105d00622d950e8414786bfa6fe4366d75cde5153",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:16:13.048Z"
+      "persisted_at": "2026-12-01T17:22:25.431Z"
     },
     "rule-8768": {
       "learning_id": "rule-8768",
@@ -266926,9 +266931,9 @@
       "title": "Technical Construction Intelligence: rustls-rustls-learnings Core Invariants",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "cb810b2f6ce3e9bada6839f1418f4f577b68b321bd9eaa349f0491a7e1e7786b",
+      "content_hash": "d1b12b7f9c5e53043099312dacf6d9cc4893420c302fd1dfe4839c1a06e67eb5",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T22:16:18.446Z"
+      "persisted_at": "2026-12-01T17:22:31.593Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-rustls-rustls-learnings",
@@ -266938,9 +266943,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for rustls-rustls-learnings",
       "repository": "rustls-rustls-learnings",
       "source_version": "HEAD",
-      "content_hash": "4ca8fe721c8fa54232513454ec816ad8f400bc85c3342bb5516cf9221bc53fe3",
+      "content_hash": "6e07a4500b504d4a0e17d1c55291cc0977de09b4e00c09b84afa77321d672cce",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T22:16:18.667Z"
+      "persisted_at": "2026-12-01T17:22:31.922Z"
     },
     "candidate_directive-sql-respect-query-block-scope-in-sql-completion": {
       "item_id": "candidate_directive-sql-respect-query-block-scope-in-sql-completion",
@@ -293346,7 +293351,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
       "source_version": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
-      "content_hash": "77105a54d869fae59e0dcd229e79d2a547af47cfa133ab78ab1642b28876d345",
+      "content_hash": "f5d46a46b4b497b9a958cb9b1294574d232edad02f690f4235bb3ae4cdd631ef",
       "dossier_path": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md",
       "promoted_rules": [],
@@ -293355,7 +293360,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T07:07:09.956Z",
+      "verified_at": "2026-12-01T17:22:07.839Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293372,9 +293377,9 @@
       "title": "Research & Knowledge Intelligence: hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings Core Invariants",
       "repository": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings",
       "source_version": "HEAD",
-      "content_hash": "90e843490a3b403291e8df8e27095b719e2b4649fa12030e92dea43f7b007525",
+      "content_hash": "1f939585452db770f603eb58fd19eb135c998dc5363551c4351671e93b5d1887",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T07:07:23.395Z"
+      "persisted_at": "2026-12-01T17:22:28.880Z"
     },
     "candidate_directive-move-the-calendar-widget-to-ratatui-calendar": {
       "item_id": "candidate_directive-move-the-calendar-widget-to-ratatui-calendar",
@@ -393480,13 +393485,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-E1VP-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-T0XZ-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "3ee870be6ddb60f5be8add3044ee104035e2f03bae7119875a9a983508a54bad",
+      "content_hash": "0b8ab21f411ba1a99b9942069dbc9153e61f56efdbbb869348fc82af2b9eff55",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:10:54.469Z"
+      "persisted_at": "2026-12-01T17:22:33.095Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",
@@ -394660,6 +394665,32 @@
       "content_hash": "d47c64ed89be4a0f53dba04f9540ccd959f4d3e16c7a5a3a35a9c86b1d60e369",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T17:10:53.176Z"
+    },
+    "rule-11615": {
+      "learning_id": "rule-11615",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11615,
+      "title": "the comment of `SizedPayload`",
+      "source_url": "https://github.com/rustls/rustls",
+      "source_version": "4925adde",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T17:22:23.964Z"
+    },
+    "candidate_directive-the-comment-of-sizedpayload": {
+      "item_id": "candidate_directive-the-comment-of-sizedpayload",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SZIC-the-comment-of-sizedpayload.md",
+      "title": "the comment of `SizedPayload`",
+      "repository": "rustls-rustls-learnings",
+      "source_version": "HEAD",
+      "content_hash": "206e0c24b1f0773f34b9a1b7033326c676d2c5dad0b2c327782a86326de04787",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T17:22:31.239Z"
     }
   },
   "ai-builder-brain": {

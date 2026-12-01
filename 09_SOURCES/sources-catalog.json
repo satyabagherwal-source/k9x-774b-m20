@@ -575,8 +575,8 @@
     "sourceUrl": "https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
     "sourceVersion": "hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf",
     "license": "Open-Source",
-    "contentHash": "77105a54d869fae59e0dcd229e79d2a547af47cfa133ab78ab1642b28876d345",
-    "lastHarvestedAt": "2026-11-30T07:07:10.281Z",
+    "contentHash": "f5d46a46b4b497b9a958cb9b1294574d232edad02f690f4235bb3ae4cdd631ef",
+    "lastHarvestedAt": "2026-12-01T17:22:08.315Z",
     "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf"
   },
   "hf-nerkyor-qwen3.8-27b-coder390-efficientthink-opus5.5-gpt6astra-grok4.7-dsv4pro-k3-sft-rloo-mtp-dflash2": {
@@ -2693,10 +2693,10 @@
     "repository": "rustls/rustls",
     "platform": "github",
     "sourceUrl": "https://github.com/rustls/rustls",
-    "sourceVersion": "aee794ba",
+    "sourceVersion": "4925adde",
     "license": "NOASSERTION",
-    "contentHash": "5bd1042c513c15f87e38d823f2c3842cbf044aacea46e8735166bf33b90588ca",
-    "lastHarvestedAt": "2026-11-30T22:16:12.323Z",
+    "contentHash": "a78d3974f3c80a6d6da57166742056215b830f815e8ae332d6b411f2ad252236",
+    "lastHarvestedAt": "2026-12-01T17:22:24.386Z",
     "learningId": "learn-github-rustls-rustls"
   },
   "liyupi-yu-ai-agent": {

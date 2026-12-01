@@ -15057,3 +15057,5 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T17:00:55.956Z` | `software-mansion-react-native-reanimated` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-6CD72FC1` [Domain K] | Yes (`8c94a7e6...`) |
 | `CYCLE-20261201-DO6Y` | `2026-12-01T17:10:36.730Z` | `Alissonerdx/BFS-Best-Face-Swap` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-alissonerdx-bfs-best-face-swap-learnings.md` | Yes (`2d0bd37e...`) |
 | `CYCLE-20261201-DXBH` | `2026-12-01T17:10:48.557Z` | `beclab/Olares` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11614` | Yes (`6ac1bdad...`) |
+| `CYCLE-20261201-SHTG` | `2026-12-01T17:22:08.308Z` | `ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-ukisai-swift-1.5-qwen3.8-27b-gsq-rco-gguf-learnings.md` | Yes (`f5d46a46...`) |
+| `CYCLE-20261201-SU7T` | `2026-12-01T17:22:24.377Z` | `rustls/rustls` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11615` | Yes (`a78d3974...`) |

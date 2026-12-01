@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T17:00:56.396Z",
+  "updated_at": "2026-12-01T17:22:30.843Z",
   "stats": {
-    "total_discovered": 12393,
-    "approved_pending_harvest": 11762,
+    "total_discovered": 12404,
+    "approved_pending_harvest": 11773,
     "harvested_count": 0,
     "rejected_count": 631,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11794,
+      "COMMUNITY_AND_EXPERT": 11805,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -268259,6 +268259,248 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/software-mansion-react-native-reanimated-learnings.md",
         "fileName": "software-mansion-react-native-reanimated-learnings.md"
+      }
+    },
+    "SRC-4E8B6EF36398": {
+      "id": "SRC-4E8B6EF36398",
+      "url": "https://app.codecov.io/gh/rustls/rustls/pull/3472?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/rustls/rustls/pull/3472?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:29.538Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-40EE7D3EF801": {
+      "id": "SRC-40EE7D3EF801",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/7e35cb1cc4d0d78ff2904b101a648fe378fb324b?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/7e35cb1cc4d0d78ff2904b101a648fe378fb324b?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:29.665Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-050D5C55CDF5": {
+      "id": "SRC-050D5C55CDF5",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/aeb85a7e8ab801d5546d7ccf98081970ca01719f?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/aeb85a7e8ab801d5546d7ccf98081970ca01719f?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:29.791Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-2EFE722E85BC": {
+      "id": "SRC-2EFE722E85BC",
+      "url": "https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client",
+      "title": "https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_chacha_client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:29.918Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-4B4D4FFF7C25": {
+      "id": "SRC-4B4D4FFF7C25",
+      "url": "https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server",
+      "title": "https://bench.rustls.dev/comparisons/7e35cb1cc4d0d78ff2904b101a648fe378fb324b:aeb85a7e8ab801d5546d7ccf98081970ca01719f/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.2_rsa_aes_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.088Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-E78825C78284": {
+      "id": "SRC-E78825C78284",
+      "url": "https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server",
+      "title": "https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_rsa_aes_server",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.218Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-F544D49CE752": {
+      "id": "SRC-F544D49CE752",
+      "url": "https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client",
+      "title": "https://bench.rustls.dev/comparisons/aee794bac850812124db7c65e564a2535d27126f:748a33b6d840d59afc9e445b05143f213bde1d0e/cachegrind-diff/handshake_no_resume_aws_lc_rs_1.3_ecdsap384_aes_client",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.343Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-C992103F15BC": {
+      "id": "SRC-C992103F15BC",
+      "url": "https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.466Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-259A68F00A20": {
+      "id": "SRC-259A68F00A20",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/aee794bac850812124db7c65e564a2535d27126f?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.591Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-C2DCC325F6A7": {
+      "id": "SRC-C2DCC325F6A7",
+      "url": "https://app.codecov.io/gh/rustls/rustls/commit/748a33b6d840d59afc9e445b05143f213bde1d0e?dropdown=coverage&el=desc",
+      "title": "https://app.codecov.io/gh/rustls/rustls/commit/748a33b6d840d59afc9e445b05143f213bde1d0e?dropdown=coverage&el=desc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.716Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
+      }
+    },
+    "SRC-BDFB15770092": {
+      "id": "SRC-BDFB15770092",
+      "url": "https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=tree&ut=",
+      "title": "https://app.codecov.io/gh/rustls/rustls/pull/3471?dropdown=coverage&src=pr&el=tree&ut=",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T17:22:30.843Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/rustls-rustls-learnings.md",
+        "fileName": "rustls-rustls-learnings.md"
       }
     }
   }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T17:10:54.469Z",
+  "last_updated": "2026-12-01T17:22:33.095Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89543,11 +89543,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-E1VP",
+      "id": "CD-T0XZ",
       "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-E1VP-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-T0XZ-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -90337,6 +90337,35 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-DE76AD-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-SZIC",
+      "directive_title": "the comment of `SizedPayload`",
+      "source_repo": "rustls-rustls-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-SZIC-the-comment-of-sizedpayload.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-1C62E5",
+      "directive_title": "the comment of `SizedPayload`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "rustls-rustls",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-1C62E5-the-comment-of-sizedpayload-.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-416C83",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-416C83-send-custom-email-fix-crash-when-sending.md",
       "staged_date": "2026-12-01"
     }
   ]
