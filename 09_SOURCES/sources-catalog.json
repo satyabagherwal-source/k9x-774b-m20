@@ -455,8 +455,8 @@
     "sourceUrl": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
     "sourceVersion": "hf-taichuai-zdtaichu5.0-9b",
     "license": "Open-Source",
-    "contentHash": "708fd80c2abdf920a9d085f33266e1f223295230e9c11cc8e7787c10912d58d8",
-    "lastHarvestedAt": "2026-11-30T05:14:40.187Z",
+    "contentHash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
+    "lastHarvestedAt": "2026-12-01T15:22:08.099Z",
     "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b"
   },
   "hf-phocinae-phocinae-largha-150m-v1": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "30ad12b0",
+    "sourceVersion": "cfe80a93",
     "license": "Apache-2.0",
-    "contentHash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
-    "lastHarvestedAt": "2026-12-01T14:35:58.341Z",
+    "contentHash": "21ea640f0474b48c256dab79e8145df75fe4bece910499ba7b781b7b57d5b640",
+    "lastHarvestedAt": "2026-12-01T15:22:27.334Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "e73a235b",
+    "sourceVersion": "7f704117",
     "license": "AGPL-3.0",
-    "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
-    "lastHarvestedAt": "2026-12-01T01:52:55.754Z",
+    "contentHash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
+    "lastHarvestedAt": "2026-12-01T15:22:25.535Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {

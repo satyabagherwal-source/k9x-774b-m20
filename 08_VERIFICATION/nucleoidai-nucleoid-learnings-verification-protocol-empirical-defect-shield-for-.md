@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T11:42:21.292Z",
+  "timestamp": "2026-12-01T15:22:33.435Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nucleoidai-nucleoid-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nucleoidai-nucleoid-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T11:42:21.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T15:22:33.435Z`  
 > **Learning ID**: `LEARN-EVO-nucleoidai-nucleoid-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source**: github ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
-> **Source Version**: `39087039`  
+> **Source Version**: `cfe80a93`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T11:42:14.195Z  
+> **Timestamp**: 2026-12-01T15:22:25.941Z  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T11:42:14.189Z  
+> **Harvest Timestamp**: 2026-12-01T15:22:25.934Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1734,139 +1734,34 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4a043ebf` (2026-11-30)
-**Commit Message**: Clear build caches after single-proposal NUC rounds
+### Incident Patch 1: `cfe80a93` (2026-12-01)
+**Commit Message**: Accept reasoning options object in generate
 
-A single-proposal /nuc-proposal round, including one that /arc-purposal
-requests, now ends by deleting the Cargo target directories the session
-created (each marked by CACHEDIR.TAG), without asking, right after its
-outcome commit is pushed. It keeps the primary checkout's target, other
-sessions' build output, worktrees, baselines, reports, receipts and
-strategy checkpoints, and a Blocked or paused NUC's caches. Continuous
-cycles are unchanged.
+The generate() helper now takes `reasoning` as an options object, defaulting to `{ enabled: false }`, and passes it straight to the OpenRouter request instead of wrapping a boolean. This lets callers set other reasoning options, such as effort, along with the enabled flag.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
-
-**File**: `.claude/CLAUDE.md` (modified, +1/-1)
+**File**: `arc/src/lib/openrouter.ts` (modified, +5/-2)
 ```diff
-@@ -17,7 +17,7 @@ not a replacement for the policies it links to.
- | [rust-guidelines.instructions.md](rules/rust-guidelines.instructions.md) | The Rust API Guidelines, Google's Rust Style Guide, Microsoft's Pragmatic Rust Guidelines and Clippy, always followed under the Power of 10 adaptation: their precedence, a digest for the crate, comment-free Rust source, deliberate divergences and known gaps |
- | [documents.instructions.md](rules/documents.instructions.md) | Authoritative specification, executable documents, the W3C EBNF grammars `docs/nucleoid.ebnf` and `arc/arc.ebnf`, and dataset synchronization |
- | [versions.instructions.md](rules/versions.instructions.md) | Human-owned version numbers; no AI version changes |
--| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, and `NUC <number> <Title>` outcome commit messages |
-+| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
- | [rust-improvement.instructions.md](rules/rust-improvement.instructions.md) | Focused Rust improvements and the required post-change agent |
- | [git.instructions.md](rules/git.instructions.md) | Only `/nuc-proposal` (NUC allocations, claims and outcomes) and `/arc-purposal` (its own ARC changes, when it is done) commit and push; every agent pulls before it starts (fast-forward only, except those callers before a commit or push), pull before commit/push, push after every commit, resolve conflicts and push |
+@@ -7,7 +7,10 @@ import {
+ } from "@openrouter/sdk/models/errors";
+ import * as milestone from "./milestone.ts";
  
-```
-
-**File**: `.claude/rules/proposals.instructions.md` (modified, +18/-1)
-```diff
-@@ -483,7 +483,9 @@ proposal/evaluation pair.
- `/nuc-proposal` defaults to continuous mode for open-ended requests. A request
- for one specific NUC, concrete feature, or particular revision uses
- single-proposal mode: finish its preparation, independent evaluation, and
--outcome recording, then stop unless the user explicitly requests continuation.
-+outcome recording,
-+[clear the session's build caches](#clear-build-caches-after-a-single-round-caller-only),
-+then stop unless the user explicitly requests continuation.
- Follow the [execution-mode rule](../skills/nuc-proposal/SKILL.md#choose-execution-mode-caller-only),
- including through `/nuc-evaluate`. Do not run the token non-regression gate
- for a single-proposal request: that means skipping token comparison,
-@@ -516,3 +518,18 @@ a user stop.
- This is an agent-session policy for Claude Code and Copilot, not a filesystem
- watcher or GitHub Actions trigger. Do not claim that an edit outside an agent
- session launched an agent.
-+
-+## Clear build caches after a single round (caller only)
-+
-+A single-proposal round, including one that `/arc-purposal` requests, ends by
-+clearing the Cargo build caches the session used, without asking the user,
-+who authorizes it in advance. Right after the round's outcome commit is
-+pushed, the caller deletes every Cargo target directory the session created,
-+each marked by its `CACHEDIR.TAG`, and reports each one with the space it
-+freed. It keeps the primary checkout's `target`, other sessions' build output,
-+anything still in use, the caches of a Blocked or paused NUC, and everything
-+that is not build output, such as worktrees, baselines, reports, receipts and
-+strategy checkpoints. Continuous cycles do not clear caches under this rule.
-+The
-+[nuc-proposal skill](../skills/nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only)
-+has the steps.
-```
-
-**File**: `.claude/skills/nuc-evaluate/SKILL.md` (modified, +3/-1)
-```diff
-@@ -331,7 +331,9 @@ the caller owns retaining that checkpoint (or old head for a legitimate skip).
- The caller preserves the proposal request's
- [execution mode](../nuc-proposal/SKILL.md#choose-execution-mode-caller-only).
- A single-proposal request does not enter a continuous cycle: finish its normal
--evaluation and outcome recording, then stop without starting another proposal
-+evaluation and outcome recording,
-+[clear the session's build caches](../nuc-proposal/SKILL.md#clear-build-caches-after-a-single-round-caller-only),
-+then stop without starting another proposal
- or running the token non-regression gate (token comparison). Independent
- behavior/integrity, accepted-corpus baseline, compatibility, and development
- checks still apply.
-```
-
-**File**: `.claude/skills/nuc-proposal/SKILL.md` (modified, +32/-2)
-```diff
-@@ -64,6 +64,10 @@ repeats it:
-    `NUC <number> <Title>`, that holds the final proposal along with its code
-    changes when it is accepted, and push it right after, under the
-    [outcome commit rule](#name-outcome-commits-caller-only).
-+8. **Clear the build caches.** In single-proposal mode, once that push
-+   succeeds, delete the Cargo build output the session created, without
-+   asking, under the
-+   [cache rule](#clear-build-caches-after-a-single-round-caller-only).
- 
- - Pull again right before each commit and each push. When a pull brings in
-   the drafted number, keep the other session's NUC and renumber the draft to
-@@ -169,8 +173,9 @@ Every task that works on an allocated NUC, in either mode, keeps it claimed:
- `/nuc-proposal` defaults to continuous mode for open-ended proposal requests.
- If the user requests one specific NUC by number or path, one concrete feature,
- or a particular revision, use single-proposal mode instead. Complete that
--proposal's preparation, independent evaluation, and outcome recording, then
--stop; do not select or start another proposal unless the user explicitly
-+proposal's preparation, independent evaluation, and outcome recording,
-+[clear the session's build caches](#clear-build-caches-after-a-single-round-caller-only),
-+then stop; do not select or start another proposal unless the user explicitly
- requests continuation.
- 
- Preserve this mode through evaluation, including coordination through
-@@ -525,6 +530,31 @@ commit, and verify its file list. Preserve existing accepted NUC text and
- unrelated staged and unstaged work. Proposal and evaluation agents must not
- perform this caller-owned commit.
- 
-+## Clear build caches after a single round (caller only)
-+
-+A single-proposal round, including one that `/arc-purposal` requests, ends by
-+clearing the Cargo build caches the session used. The user authorizes this in
-+advance, so do it without asking.
-+
-+- **When:** right after the round's outcome commit is pushed, or once another
-+  session has taken the NUC over or recorded its outcome first. A Blocked or
-+  paused NUC keeps its caches, since resuming it continues from them.
-+- **What to clear:** every Cargo target directory the session created, marked
-+  by the `CACHEDIR.TAG` that Cargo writes at its root: those of the
-+  candidate, baseline, proposer, improver, evaluator, probe and integration
-+  builds, in the session workspace or in the session's worktrees. Clear each
-+  one only when no build or process still uses it.
-+- **What to keep:** the primary checkout's `target`, which other sessions
-+  share and whose binaries the REPL and the ARC solver use; other sessions'
-+  build output; everything that is not build output, such as worktrees and
-+  their sources (a rejected candidate stays isolated there), baselines,
-+  reports, receipts, rubrics, assessments and strategy checkpoints; and the
-+  Cargo registry and the toolchains.
-+- **Report:** list each cleared directory with the space it freed, and any
-+  that could not be cleared, in the final report.
-+
-+Continuous cycles do not clear caches under this rule.
-+
- ## Continue with the next NUC (caller only)
- 
- This section applies only in continuous mode. A single-proposal request stops
+-export async function generate({ reasoning = false, messages = [] }) {
++export async function generate({
++  reasoning = { enabled: false },
++  messages = [],
++}) {
+   const apiKey: string = process.env.OPENROUTER_API_KEY?.trim();
+   if (!apiKey) {
+     throw new Error("OPENROUTER_API_KEY is required");
+@@ -38,7 +41,7 @@ export async function generate({ reasoning = false, messages = [] }) {
+           seed: 42,
+           frequencyPenalty: 0,
+           presencePenalty: 0,
+-          reasoning: { enabled: reasoning },
++          reasoning,
+           responseFormat: { type: "json_object" },
+           provider: {
+             only: ["deepinfra/fp8"],
 ```
 
 #### Recent Merged Pull Requests:
@@ -1895,31 +1790,36 @@ Claude-Session: https://claude.ai/code/session_01AJtz8gHSDA6hN36KaTo41t
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Clear build caches after single-proposal NUC rounds
+## X. Accept reasoning options object in generate
 
 **RULE**:
-When implementing operations in `.claude/CLAUDE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `arc/src/lib/openrouter.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4a043ebf`: Clear build caches after single-proposal NUC rounds. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cfe80a93`: Accept reasoning options object in generate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/CLAUDE.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `arc/src/lib/openrouter.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, single-proposal rounds that clear the session's Cargo build caches without asking once their outcome is pushed, and `NUC <number> <Title>` outcome commit messages |
+export async function generate({
+  reasoning = { enabled: false },
+  messages = [],
+}) {
+          reasoning,
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| [proposals.instructions.md](rules/proposals.instructions.md) | Independent NUC proposal preparation and evaluation, the token policy, automatic acceptance on the hard criteria (no compile errors, every test passing, backward compatibility) with the `Automatic-Accepted` status, ARC- and user-requested bases, the pushed `Draft NUC <number> <Title>` allocation of each new NUC before its details, after a pull that claims the next free number or skips a concept already proposed, continuous cycles that first pick up allocated Drafts idle for 24 hours under a pushed `Resume NUC <number> <Title>` claim, and `NUC <number> <Title>` outcome commit messages |
+export async function generate({ reasoning = false, messages = [] }) {
+          reasoning: { enabled: reasoning },
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4a043ebf` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cfe80a93` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-C70H",
-    "timestamp": "2026-11-30T02:25:59.681Z",
-    "repository": "stabilityai/stable-diffusion-xl-base-1.0",
-    "learningId": "learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0",
-    "contentHash": "14c9aa608b3fa72383829563433126988a394bfbeb66c2b4ed3dc3d01556a5a8",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-CDJI",
-    "timestamp": "2026-11-30T02:26:08.142Z",
-    "repository": "mattermost/mattermost",
-    "learningId": "learn-github-mattermost-mattermost",
-    "contentHash": "ac04b9b41f5ecc3141ea669c23588d3fe35351806c3d868eb04d7755a91a681e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-CKVE",
-    "timestamp": "2026-11-30T02:26:17.642Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "ebc3e0109c6b924f5df6ec6a6bb7eadbe7631cf78561e07ae766bbf7def23f81",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-O0J0",
     "timestamp": "2026-11-30T02:35:11.148Z",
     "repository": "meta-llama/Llama-3.1-8B-Instruct",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "09afa7cf16a790ca8c1d34bf72a5655a1f350752e2900b80af87fafa034d59ed",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-I63I",
+    "timestamp": "2026-12-01T15:22:08.094Z",
+    "repository": "TaichuAI/ZDTaichu5.0-9B",
+    "learningId": "learn-huggingface-taichuai-zdtaichu5-0-9b",
+    "contentHash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-IJJV",
+    "timestamp": "2026-12-01T15:22:25.531Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-IKXT",
+    "timestamp": "2026-12-01T15:22:27.329Z",
+    "repository": "NucleoidAI/Nucleoid",
+    "learningId": "learn-github-nucleoidai-nucleoid",
+    "contentHash": "21ea640f0474b48c256dab79e8145df75fe4bece910499ba7b781b7b57d5b640",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

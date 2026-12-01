@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T15:11:45.752Z",
+  "last_updated": "2026-12-01T15:22:34.070Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28561,
+  "total_items": 28565,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113386,9 +113386,9 @@
       "title": "Research & Knowledge Intelligence: TaichuAI/ZDTaichu5.0-9B Core Invariants",
       "repository": "TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "af220cf9a248d4319b745f30444deecc0573f0e2525f83a797a8521e70fd09ae",
+      "content_hash": "3d1e429e45ded9c2467bcfa2b85d8fab62e231fc5725c8ed801129189b90e883",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:14:40.430Z"
+      "persisted_at": "2026-12-01T15:22:08.360Z"
     },
     "candidate_directive-deps-dev-bump-hono-4574": {
       "item_id": "candidate_directive-deps-dev-bump-hono-4574",
@@ -113446,9 +113446,9 @@
       "title": "Research & Knowledge Intelligence: hf-taichuai-zdtaichu5.0-9b-learnings Core Invariants",
       "repository": "hf-taichuai-zdtaichu5.0-9b-learnings",
       "source_version": "HEAD",
-      "content_hash": "85aaaf57524a2a2041a9c1c053023626796fa4b09182fcfc60357693646d0e43",
+      "content_hash": "63ad6654e98c7a503d82e0c08f1f210afa69c988d403b749285bed4975917bdc",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T05:14:52.024Z"
+      "persisted_at": "2026-12-01T15:22:31.288Z"
     },
     "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva": {
       "item_id": "domain_intelligence-architecture-intelligence-microsoft-agent-governance-toolkit-learnings-core-inva",
@@ -219000,8 +219000,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "e73a235b",
-      "content_hash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
+      "source_version": "7f704117",
+      "content_hash": "f7f6d49eb064dc3e94317d0697960914244dd0b825bcda356140cb10cf04e90a",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -219069,6 +219069,11 @@
           "number": 11486,
           "title": "avoid stack overflow when planning row-value `IN` lists",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11598,
+          "title": "require unsafe for PostgreSQL pointer helpers",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -219076,7 +219081,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T01:52:55.458Z",
+      "verified_at": "2026-12-01T15:22:25.248Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219130,10 +219135,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "e73a235b",
-      "content_hash": "c31283022735053ddf4e23c045d9e54cd9e4bd324b9e108a72b00d1873a56339",
+      "source_version": "7f704117",
+      "content_hash": "09cfadf0041e18b3d27e3897761d16ff82421f1b898820027be128fb7be1fe57",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:52:56.558Z"
+      "persisted_at": "2026-12-01T15:22:26.323Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -232486,8 +232491,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "30ad12b0",
-      "content_hash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
+      "source_version": "cfe80a93",
+      "content_hash": "21ea640f0474b48c256dab79e8145df75fe4bece910499ba7b781b7b57d5b640",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -232935,6 +232940,11 @@
           "number": 11481,
           "title": "Draft NUC 182 Destructured List Parameters",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11599,
+          "title": "Accept reasoning options object in generate",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232942,7 +232952,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:35:57.923Z",
+      "verified_at": "2026-12-01T15:22:27.048Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232984,10 +232994,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nucleoidai-nucleoid-architecture-intelligence-nucleoidai-nucleoid-core-invariant.md",
       "title": "Architecture Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "30ad12b0",
-      "content_hash": "104b9539ceabf719218493505ce73a41357a10279692cf3bfaedf4520127bd11",
+      "source_version": "cfe80a93",
+      "content_hash": "8b44e8150adc109545913668db08b4effa9d8e8272c8bb4903da330ca3ea9420",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T14:35:58.701Z"
+      "persisted_at": "2026-12-01T15:22:27.845Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid",
@@ -232996,10 +233006,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "fbdfcd00",
-      "content_hash": "f6adbd1a1695e4d04234090230778e39acdadc53ac1fc4d99363efd0d0fac7b0",
+      "source_version": "cfe80a93",
+      "content_hash": "76d0e9454ece7417cb4b7bf22f64039e2a6d3f5eb3c4b0afb623dc0435fe3707",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:32:40.125Z"
+      "persisted_at": "2026-12-01T15:22:28.075Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234227,9 +234237,9 @@
       "title": "Architecture Intelligence: nucleoidai-nucleoid-learnings Core Invariants",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "44709bfc4c741d04816f2d71e54b502f4f1016f9c24e69596151aa1662b2451b",
+      "content_hash": "e2136b21986f899d38ae9f6783304333ae2ec351fe0dcb99868565344eb0e1eb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T13:14:28.007Z"
+      "persisted_at": "2026-12-01T15:22:33.823Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nucleoidai-nucleoid-learnings",
@@ -234239,9 +234249,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nucleoidai-nucleoid-learnings",
       "repository": "nucleoidai-nucleoid-learnings",
       "source_version": "HEAD",
-      "content_hash": "5c5a2328da024015bc660c3ee230ee57225e9530d1cea6af7dc3e8d33d99b0aa",
+      "content_hash": "e7f7e4af16cecea0d332e629e57a588284161c0c7343c1e11c611e33a94c0e82",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T11:42:22.049Z"
+      "persisted_at": "2026-12-01T15:22:34.070Z"
     },
     "learn-huggingface-qwen-qwen3-8b": {
       "learning_id": "learn-huggingface-qwen-qwen3-8b",
@@ -252670,10 +252680,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-paradedb-paradedb-architecture-intelligence-paradedb-paradedb-core-invariants.md",
       "title": "Architecture Intelligence: paradedb/paradedb Core Invariants",
       "repository": "paradedb/paradedb",
-      "source_version": "965b3e76",
-      "content_hash": "85ec77cd58b2458f5f16f841be5f4e4c0a279c633ccda6c49afcadc04d0aaac6",
+      "source_version": "7f704117",
+      "content_hash": "9a03f1883b152926f2bdc7ac7b4f3f7618805789272e5d3766620ccee700e95f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T10:10:58.416Z"
+      "persisted_at": "2026-12-01T15:22:26.085Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-abiray-minimax-h3-image-gguf-learnings-core-i",
@@ -268874,9 +268884,9 @@
       "title": "Architecture Intelligence: paradedb-paradedb-learnings Core Invariants",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "be2cee84826d51027ceae740d9740b0fc659f8159385224d3d1acd0d0e9c3bb0",
+      "content_hash": "997b4a191243ec6af6cee9b0f4e1586ca55e982461ef4bf9d0b493cd53dd80f5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-24T03:23:15.631Z"
+      "persisted_at": "2026-12-01T15:22:32.374Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-paradedb-paradedb-learnings",
@@ -268886,9 +268896,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cb24851f90f7f9f8909d34a7c756c651889648d324717ad24e1d549706722b2",
+      "content_hash": "3baa114f4b394476eb496621cb79ef765e271a5908277d9ac72b4b12a8c99132",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:53:03.149Z"
+      "persisted_at": "2026-12-01T15:22:32.616Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -291812,7 +291822,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/TaichuAI/ZDTaichu5.0-9B",
       "source_version": "hf-taichuai-zdtaichu5.0-9b",
-      "content_hash": "708fd80c2abdf920a9d085f33266e1f223295230e9c11cc8e7787c10912d58d8",
+      "content_hash": "f0ae6aa15b45482bb23484ddc01322e85e6b70dd78ae3815b1ade8008681a707",
       "dossier_path": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md",
       "promoted_rules": [],
@@ -291821,7 +291831,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T05:14:39.917Z",
+      "verified_at": "2026-12-01T15:22:07.795Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394063,6 +394073,58 @@
       "content_hash": "0c9fecb1e52912399e26ba75505352dc9c747689d535ad97130b1f83421b8633",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T15:11:45.250Z"
+    },
+    "rule-11598": {
+      "learning_id": "rule-11598",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11598,
+      "title": "require unsafe for PostgreSQL pointer helpers",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "7f704117",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:22:25.248Z"
+    },
+    "candidate_directive-require-unsafe-for-postgresql-pointer-helpers": {
+      "item_id": "candidate_directive-require-unsafe-for-postgresql-pointer-helpers",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IONC-require-unsafe-for-postgresql-pointer-helpers.md",
+      "title": "require unsafe for PostgreSQL pointer helpers",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1dfc11142b8be02fd62b52a578fa8702fd1b2038e06b01cbef289cd9e7cbbf7b",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:22:32.140Z"
+    },
+    "rule-11599": {
+      "learning_id": "rule-11599",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11599,
+      "title": "Accept reasoning options object in generate",
+      "source_url": "https://github.com/NucleoidAI/Nucleoid",
+      "source_version": "cfe80a93",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T15:22:27.048Z"
+    },
+    "candidate_directive-accept-reasoning-options-object-in-generate": {
+      "item_id": "candidate_directive-accept-reasoning-options-object-in-generate",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-IPRL-accept-reasoning-options-object-in-generate.md",
+      "title": "Accept reasoning options object in generate",
+      "repository": "nucleoidai-nucleoid-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18226c0455588ed0b8c552e7320a2190240df39a838a7cfe057c587860208567",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T15:22:33.585Z"
     }
   },
   "ai-builder-brain": {

@@ -15059,3 +15059,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-orcarouter-orcasaq-2-27b` | `https://huggingface.co/orcarouter/OrcaSAQ-2-27B` | `hf-orcarou` | Multi-dimensional audit evidence | 2026-12-01T15:10:53.432Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `b327d5ad` | Multi-dimensional audit evidence | 2026-12-01T15:11:09.465Z |
 | `learn-dom-d-7cbb73c6` | `project://hf-ashmotv-h3-style-transfer-lora` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-ashmotv-h3-style-transfer-lora-learnings.md` | 2026-12-01T15:11:43.101Z |
+| `learn-huggingface-taichuai-zdtaichu5-0-9b` | `https://huggingface.co/TaichuAI/ZDTaichu5.0-9B` | `hf-taichua` | Multi-dimensional audit evidence | 2026-12-01T15:22:08.099Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `7f704117` | Multi-dimensional audit evidence | 2026-12-01T15:22:25.535Z |
+| `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `cfe80a93` | Multi-dimensional audit evidence | 2026-12-01T15:22:27.334Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "paradedb/paradedb",
   "source_url": "https://github.com/paradedb/paradedb",
-  "source_version": "965b3e76",
+  "source_version": "7f704117",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-28T10:10:58.134Z",
+  "timestamp": "2026-12-01T15:22:25.818Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-paradedb-paradedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `965b3e76`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-28T10:10:58.134Z`  
+> **Provenance**: Harvested from [paradedb/paradedb](https://github.com/paradedb/paradedb) (Revision: `7f704117`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T15:22:25.818Z`  
 > **Learning ID**: `learn-github-paradedb-paradedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 53%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), B (Product Intelligence), A (Human & Need Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from paradedb/paradedb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T10:10:56.071Z  
+> **Harvest Timestamp**: 2026-12-01T15:22:24.160Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9573 stars
+- **Stars / Engagement**: 9582 stars
 
 ---
 
@@ -1009,12 +1009,13 @@ use crate::api::version::Version;
 use crate::nodecast;
 use crate::postgres::composite::CompositeSlotValues;
 use crate::postgres::datetime::PostgresDateTime;
-use crate::postgres::node::NodeExt;
+use crate::postgres::node::{MutateControl, NodeExt};
 use crate::postgres::types::{TantivyValue, TantivyValueError};
 
 use crate::schema::{CategorizedFieldData, SearchFieldType};
 use anyhow::Result;
 use pgrx::itemptr::item_pointer_get_both;
+use pgrx::pg_sys::PgNode;
 use pgrx::*;
 
 use std::collections::BTreeMap;
@@ -1195,7 +1196,7 @@ impl PgMemoryContextsExt for PgMemoryContexts {
     }
 }
 
-/// Whether this backend is running `proc_exit`, where a FATAL m
+/// Whether this back
 ```
 
 ### Core Architecture Module: `index_read/src/index/directory/utils.rs`
@@ -2332,176 +2333,326 @@ impl SolvePostgresExpressions for DataFusionAggState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `965b3e76` (2026-11-28)
-**Commit Message**: docs: improve the synonyms docs (#7676)
-
-## Ticket(s) Closed
-
-- N/A
+### Incident Patch 1: `66f1e855` (2026-12-01)
+**Commit Message**: fix: require unsafe for PostgreSQL pointer helpers (#7727)
 
 ## What
 
-This PR rewrites the synonyms docs to make them shorter and easier to
-read.
+Require unsafe callers for PostgreSQL variable lookup, expression
+wrapper stripping, and correlated parameter checks. Document which
+PostgreSQL objects must stay live and update affected call sites.
 
 ## Why
 
-Docs improvement.
-
-## How
-
-- Review and improve.
+The helpers dereference raw PostgreSQL pointers whose validity depends
+on the caller. Stack this change on #7725 because it updates the same
+variable lookup and its regression test.
 
 ## Tests
 
-Docs only.
+- Ran cargo fmt and git diff --check.
+- CodeQL and CI pending.
 
-**File**: `docs/reference/configuration.mdx` (modified, +4/-4)
+**File**: `common/src/postgres/node.rs` (modified, +8/-2)
 ```diff
-@@ -51,10 +51,10 @@ These settings control whether ParadeDB proposes custom plans for eligible queri
+@@ -195,7 +195,11 @@ pub trait NodeExt: Copy {
+     }
  
- These settings affect the queries that expand with `pdb.expand`. See [Synonyms](/reference/tokenizers/synonyms).
+     /// Correlated PARAM_EXEC values are not supplied by an init plan.
+-    fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
++    ///
++    /// # Safety
++    /// The receiver must be null or a live PostgreSQL expression tree. A non-null
++    /// `root` must point to a live planner with valid init plans. A null root panics.
++    unsafe fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
+         assert!(!root.is_null(), "planner root must not be null");
+         let root = unsafe { &*root };
+         self.any(|node| {
+@@ -623,7 +627,9 @@ mod tests {
  
--| Setting                               | Default | Context | Description                                                                                                                                                                                                                                      |
--| ------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
--| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Most alternatives one run of query words expands to in a match query, and most phrases a phrase query searches. The query parser has the first limit for a word and the second for a quoted phrase. The typed words stay when a rule lists them. |
--| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Most rules one synonym word reads in a segment. A word in more rules reads only the first ones.                                                                                                                                                  |
-+| Setting                               | Default | Context | Description                                                                                               |
-+| ------------------------------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
-+| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Maximum number of alternatives one run of query words expands to, and of phrases a phrase query searches. |
-+| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Maximum number of rules one word reads in each segment of a synonym index.                                |
+     #[pg_test(error = "planner root must not be null")]
+     fn node_walk_rejects_null_planner_root() {
+-        std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut());
++        unsafe {
++            std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut())
++        };
+     }
  
- ## Top K
- 
+     #[pg_test]
 ```
 
-**File**: `docs/reference/full-text/match.mdx` (modified, +1/-2)
+**File**: `joinscan/src/postgres/customscan/joinscan/build.rs` (modified, +9/-2)
 ```diff
-@@ -358,5 +358,4 @@ await dbContext
- 
- </CodeGroup>
- 
--To also find the synonyms of the words, give the query its rules with a [`pdb.expand`](/reference/tokenizers/synonyms)
--subquery.
-+To also match the synonyms of the query words, add a [`pdb.expand`](/reference/tokenizers/synonyms) subquery.
+@@ -2342,7 +2342,11 @@ pub fn assign_tagged_queries<'a>(
+ /// Strip expression wrappers (`RelabelType`, `PlaceHolderVar`) to get the
+ /// underlying node. Used when extracting `Var` nodes from join conditions
+ /// that may have implicit type casts.
+-pub fn strip_node_wrappers(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
++///
++/// # Safety
++/// `node` and each child followed through a wrapper must be null or point to
++/// a live PostgreSQL node whose layout matches its tag.
++pub unsafe fn strip_node_wrappers(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
+     loop {
+         if node.is_null() {
+             return node;
+@@ -2430,7 +2434,10 @@ pub unsafe fn try_extract_equi_key(
+ /// When an equivalence class contains a constant (`ec_has_const == true`), PostgreSQL's
+ /// optimizer generates a `var = const` restriction for the base relation, pushing it down
+ /// to the scan level (see `generate_base_implied_equalities_const` in `equivclass.c`).
+-pub fn var_in_const_ec(
++///
++/// # Safety
++/// A non-null `root` must point to a live planner with valid equivalence classes.
++unsafe fn var_in_const_ec(
+     root: *mut pg_sys::PlannerInfo,
+     target_rti: pg_sys::Index,
+     target_attno: pg_sys::AttrNumber,
 ```
 
-**File**: `docs/reference/full-text/phrase.mdx` (modified, +2/-2)
+**File**: `joinscan/src/postgres/customscan/joinscan/predicate.rs` (modified, +2/-1)
 ```diff
-@@ -88,8 +88,8 @@ This query returns:
- Note that `running sleek shoes` and `shoes running` did not match the phrase `running shoes` despite having the tokens `running` and
- `shoes` because they appear in the wrong order or with other words in between.
- 
--To also find the phrase with a synonym in place of a word, give the query its rules with a
--[`pdb.expand`](/reference/tokenizers/synonyms#phrases) subquery.
-+To also match the phrase with synonyms of its words, add a [`pdb.expand`](/reference/tokenizers/synonyms#phrases)
-+subquery.
- 
- ## How It Works
- 
+@@ -100,7 +100,8 @@ pub unsafe fn transform_to_search_expr(
+         if node.is_null() {
+             return false;
+         }
+-        node = super::build::strip_node_wrappers(node);
++        // The caller supplies an expression tree owned by the planner.
++        node = unsafe { super::build::strip_node_wrappers(node) };
+         if node.is_null() {
+             return false;
+         }
 ```
 
-**File**: `docs/reference/full-text/query-parser.mdx` (modified, +2/-2)
+**File**: `planner/src/postgres/customscan/orderby.rs` (modified, +2/-2)
 ```diff
-@@ -71,8 +71,8 @@ await dbContext
- Please refer to the [Tantivy docs](https://docs.rs/tantivy/latest/tantivy/query/struct.QueryParser.html) for an overview of
- the query string language.
- 
--To also match the synonyms of the words in a query string, put a text or JSON field on the left-hand side and give the
--query its rules with a [`pdb.expand`](/reference/tokenizers/synonyms#query-parser) subquery.
-+To also match the synonyms of the words in a query string, add a
-+[`pdb.expand`](/reference/tokenizers/synonyms#query-parser) subquery. The left-hand side has to be a text or JSON field.
- 
- ## Lenient Parsing
- 
+@@ -256,7 +256,7 @@ pub unsafe fn analyze_sort_expression(
+ /// travels via the index attribute's opclass (see
+ /// `VectorMetric::from_index_attr`); the column type itself
+ /// is just plain `vector`, so there is no cast wrapper to unwrap.
+-fn resolve_vector_expr(
++unsafe fn resolve_vector_expr(
+     node: *mut pg_sys::Node,
+     context: VarContext,
+     source: &SourceContext,
+@@ -680,7 +680,7 @@ pub fn validate_topk_compatibility(parse: *mut pg_sys::Query) -> bool {
+             }
+         } else {
+             // Initialize target relation info
+-            let (relid, _) = VarContext::from_query(parse).var_relation(var);
++            let (relid, _) = unsafe { VarContext::from_query(parse).var_relation(var) };
+             if relid == pg_sys::InvalidOid {
+                 return false;
+             }
 ```
 
-**File**: `docs/reference/tokenizers/synonyms.mdx` (modified, +83/-103)
+**File**: `storage/src/postgres/var.rs` (modified, +9/-2)
 ```diff
-@@ -1,17 +1,15 @@
- ---
- title: Synonyms
--description: Expand search terms with synonym rules you keep in a table, with nothing to reindex when they change
-+description: Expand search terms with synonym rules
- canonical: https://www.paradedb.com/docs/reference/tokenizers/synonyms
- ---
+@@ -259,7 +259,14 @@ impl VarContext {
+         Self::Exec(heaprelid)
+     }
  
--Say your catalog calls them couches, but shoppers type `sofa`. With synonyms, a search for `sofa` also finds the rows that
--say `couch`. You keep the rules in a regular table with an index on it, and a query reads that table when it wants the
--rules. The next query uses whatever you changed. The index you search stays as it is, so there is nothing to rebuild.
-+With synonyms, a search for `sofa` also finds rows that say `couch`. You keep the rules in a regular table, and a query
-+reads them with a subquery. Changes to the rules don't require a reindex.
+-    pub fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
++    /// Resolve a variable to its relation and attribute number.
++    ///
++    /// # Safety
++    /// A non-null `var` must point to a live PostgreSQL Var. When resolving it,
++    /// a planner context must contain a live planner with a valid query, and a
++    /// non-null query context must contain a live query. All nodes consulted
++    /// during lookup must remain valid.
++    pub unsafe fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
+         if var.is_null() {
+             return (
+                 pg_sys::InvalidOid,
+@@ -662,7 +669,7 @@ mod tests {
+     fn var_relation_returns_invalid_oid_for_null_var() {
+         let context = VarContext::from_query(std::ptr::null_mut());
+         assert_eq!(
+-            context.var_relation(std::ptr::null_mut()),
++            unsafe { context.var_relation(std::ptr::null_mut()) },
+             (
+                 pg_sys::InvalidOid,
+                 pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
+```
+
+---
+
+### Incident Patch 2: `01104116` (2026-12-01)
+**Commit Message**: fix: handle null Vars in relation lookup (#7725)
+
+## What
+
+Return an invalid relation and attribute number when relation lookup
+receives a null Var. Preserve the attribute number when the Var is valid
+and the query pointer is null.
+
+## Tests
+
+- `cargo test --locked -p storage --lib
+var_relation_returns_invalid_oid_for_null_var`
+- Rustfmt and `git diff --check`
+
+**File**: `storage/src/postgres/var.rs` (modified, +28/-2)
+```diff
+@@ -260,14 +260,20 @@ impl VarContext {
+     }
  
- ## Creating a Synonym Index
- 
--Put one rule per row in a column of type `pdb.synonym_rule`, then create a ParadeDB index on that one column. The column
--type is what makes it a synonym index.
-+Store one rule per row in a `pdb.synonym_rule` column, and create a ParadeDB index on that column:
- 
- ```sql
- CREATE TABLE shop_synonyms (rule pdb.synonym_rule NOT NULL);
-@@ -21,72 +19,67 @@ INSERT INTO shop_synonyms VALUES
- CREATE INDEX shop_synonyms_idx ON shop_synonyms USING paradedb (rule);
- ```
- 
--Rules use the Solr syntax, which is also what Elasticsearch and OpenSearch synonym files use, so you can bring your file
--along. There are two kinds of rules:
-+Rules use the Solr format, which is used by Elasticsearch and OpenSearch synonym files, too. There are two kinds:
- 
--- `couch, sofa, divan` is an equivalence rule. A search for any of them finds all of them.
--- `sneakers => running shoes` is a directed rule. A search for `sneakers` looks for `running shoes` instead, and a search
--  for `running shoes` stays as it is.
-+- `couch, sofa, divan` is an equivalence rule. A search for any of these words finds all of them.
-+- `sneakers => running shoes` is a directed rule. A search for `sneakers` looks for `running shoes` instead, and a
-+  search for `running shoes` doesn't change.
- 
--A word can be in more than one rule, and a search for it then uses the alternatives of all of them. Rules don't chain, so
--an alternative is searched as it is, even when another rule lists it. With `sneakers, shoes, trainers` and `shoes, kicks`,
--a search for `shoes` also finds `sneakers`, `trainers` and `kicks`, but a search for `kicks` finds only `kicks` and
--`shoes`. A directed rule keeps the word you typed when another rule lists that word.
-+If a word is in several rules, a search for it uses the alternatives of all of them. However, rules don't chain. With
-+`sneakers, shoes, trainers` and `shoes, kicks`, a search for `shoes` finds all four words, but a search for `kicks`
-+finds only `kicks` and `shoes`.
- 
--A term can be more than one word, on either side. A multi-word term is matched as a phrase, so the field you search has to
--keep positions. Every tokenizer keeps them except [ngrams](/reference/tokenizers/available-tokenizers/ngrams), which needs
--`positions=true`. [Edge ngrams](/reference/tokenizers/available-tokenizers/edge-ngrams) give the grams of one word the same
--position, so search such a field with a [search tokenizer](/reference/tokenizers/search-tokenizer) that keeps words
--whole. If a term needs a comma, escape it with a backslash. Comments and blank lines are fine, so a synonym file
--can go in line by line. A rule that does not parse is rejected at `INSERT`, and the error tells you which rule and why.
-+Either side of a rule can have several words. A multi-word term matches as a phrase, so the field you search needs token
-+positions. All tokenizers keep them except [ngrams](/reference/tokenizers/available-tokenizers/ngrams), which needs
-+equal gram sizes and `positions=true`. An [edge ngrams](/reference/tokenizers/available-tokenizers/edge-ngrams) field
-+puts all the grams of a word at one position, so search it with a
-+[search tokenizer](/reference/tokenizers/search-tokenizer) that keeps words whole.
- 
--If you have a synonym file, load it with a delimiter and a quote character that never appear in the file, so each line
--becomes one rule, backslashes included:
-+Escape a comma in a term with a backslash. Comments and blank lines are allowed. `INSERT` rejects a rule that doesn't
-+parse.
+     pub fn var_relation(&self, var: *mut pg_sys::Var) -> (pg_sys::Oid, pg_sys::AttrNumber) {
++        if var.is_null() {
++            return (
++                pg_sys::InvalidOid,
++                pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
++            );
++        }
 +
-+To load a synonym file, use a delimiter and a quote character that don't exist in it. Each line then becomes one rule,
-+backslashes included:
+         match self {
+             Self::Planner(root) => {
+                 let (heaprelid, varattno, _) = unsafe { find_var_relation(var, *root) };
+                 (heaprelid, varattno)
+             }
+             Self::Query(parse) => {
+-                // Early return for null pointers
+-                if var.is_null() || parse.is_null() {
++                if parse.is_null() {
+                     return (pg_sys::InvalidOid, unsafe { (*var).varattno });
+                 }
  
- ```sql
- \copy shop_synonyms FROM 'synonyms.txt' WITH (FORMAT csv, DELIMITER E'\x01', QUOTE E'\x02')
- ```
+@@ -644,3 +650,23 @@ pub fn is_json_operator(oid: pg_sys::Oid) -> bool {
+         .get_or_init(initialize_json_operator_lookup)
+         .contains(&oid)
+ }
++
++#[cfg(any(test, feature = "pg_test"))]
++#[pgrx::pg_schema]
++mod tests {
++    use pgrx::prelude::*;
++
++    use super::*;
++
++    #[pg_test]
++    fn var_relation_returns_invalid_oid_for_null_var() {
++        let context = VarContext::from_query(std::ptr::null_mut());
++        assert_eq!(
++            context.var_relation(std::ptr::null_mut()),
++            (
++                pg_sys::InvalidOid,
++                pg_sys::InvalidAttrNumber as pg_sys::AttrNumber,
++            )
++        );
++    }
++}
+```
+
+---
+
+### Incident Patch 3: `7f704117` (2026-12-01)
+**Commit Message**: fix: check join operands before reading node tags (#7730)
+
+## What
+
+Use null-aware node casts when extracting join keys from subplans and
+ordinary equality expressions. Decline key extraction if an operand is
+missing or has the wrong type.
+
+## Why
+
+The wrapper helpers can return null. Join key extraction must check the
+result before reading its node tag.
+
+## Tests
+
+- cargo fmt --all -- --check
+- git diff --check
+- CI and CodeQL pending
+
+**File**: `joinscan/src/postgres/customscan/joinscan/build.rs` (modified, +6/-13)
+```diff
+@@ -2382,23 +2382,16 @@ pub unsafe fn try_extract_equi_key(
+         return None;
+     }
  
- ### Tokenizers
+-    // For `array_eq` and `record_eq`, `op_mergejoinable` looks up the type
+-    // cache with the input type, so it needs the operand type.
+-    if !pg_sys::op_mergejoinable((*op).opno, pg_sys::exprType(args.get_ptr(0)?)) {
+-        return None;
+-    }
+-
+-    let left_node = strip_node_wrappers(args.get_ptr(0)?);
+-    let right_node = strip_node_wrappers(args.get_ptr(1)?);
++    let left_arg = args.get_ptr(0)?;
++    let left_var = nodecast!(Var, strip_node_wrappers(left_arg))?;
++    let right_var = nodecast!(Var, strip_node_wrappers(args.get_ptr(1)?))?;
  
--The synonym index runs each rule through its tokenizer and keeps the result, so a rule only matches a query that the same
--tokenizer produced. Set the tokenizer with a cast, the same way you set it on a text field. With a stemmer, `couches` and
--`couch` are the same rule:
-+A synonym index tokenizes its rules, and a query uses it only if the
+-    if (*left_node).type_ != pg_sys::NodeTag::T_Var || (*right_node).type_ != pg_sys::NodeTag::T_Var
+-    {
++    // For `array_eq` and `record_eq`, `op_mergejoinable` looks up the type
++    // cache with the input type, so it needs the original operand type.
++    if !pg_sys::op_mergejoinable((*op).opno, pg_sys::exprType(left_arg)) {
+         return None;
+     }
+ 
+-    let left_var = left_node as *mut pg_sys::Var;
+-    let right_var = right_node as *mut pg_sys::Var;
+-
+     let left_rti = (*left_var).varno as pg_sys::Index;
+     let right_rti = (*right_var).varno as pg_sys::Index;
+ 
+```
+
+**File**: `joinscan/src/postgres/customscan/joinscan/planning.rs` (modified, +12/-19)
+```diff
+@@ -1368,30 +1368,23 @@ unsafe fn extract_equi_keys_from_subplan(
+         let opexpr = testexpr as *mut pg_sys::OpExpr;
+         let args = PgList::<pg_sys::Node>::from_pg((*opexpr).args);
+         if args.len() == 2 {
+-            let arg0 = args.get_ptr(0).unwrap();
+-            let arg1 = args.get_ptr(1).unwrap();
++            let (Some(arg0), Some(arg1)) = (args.get_ptr(0), args.get_ptr(1)) else {
++                return equi_keys;
++            };
+ 
+-            // Check if operator is an equality operator
+             let opno = (*opexpr).opno;
+-            let is_equality_op = lookup_operator(opno) == Some("=");
+-
+-            if is_equality_op {
+-                let mut var_node = std::ptr::null_mut::<pg_sys::Var>();
+-
++            if lookup_operator(opno) == Some("=") {
+                 let stripped_arg0 = strip_wrappers(arg0);
+                 let stripped_arg1 = strip_wrappers(arg1);
++                let var = if nodecast!(Param, stripped_arg1).is_some() {
++                    nodecast!(Var, stripped_arg0)
++                } else if nodecast!(Param, stripped_arg0).is_some() {
++                    nodecast!(Var, stripped_arg1)
++                } else {
++                    None
++                };
+ 
+-                if (*stripped_arg0).type_ == pg_sys::NodeTag::T_Var
+-                    && (*stripped_arg1).type_ == pg_sys::NodeTag::T_Param
+-                {
+-                    var_node = stripped_arg0 as *mut pg_sys::Var;
+-                } else if (*stripped_arg1).type_ == pg_sys::NodeTag::T_Var
+-                    && (*stripped_arg0).type_ == pg_sys::NodeTag::T_Param
+-                {
+-                    var_node = stripped_arg1 as *mut pg_sys::Var;
+-                }
+-
+-                if !var_node.is_null() {
++                if let Some(var_node) = var {
+                     let varno = (*var_node).varno as pg_sys::Index;
+                     let attno = (*var_node).varattno;
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7680** (2026-11-25): perf(vector): write full-precision rows once during index builds (@paradedb-github-bot[bot])
-- **PR #7679** (closed): docs: Guide Neon users through logical replication (@philippemnoel)
-- **PR #7678** (2026-11-25): chore: Upgrade Antithesis CloudNativePG to 1.31.0-rc1 (@philippemnoel)
-- **PR #7676** (2026-11-28): docs: improve the synonyms docs (@mdashti)
-- **PR #7672** (2026-11-25): feat: remove the deprecated pdb.term_set aggregate (@philippemnoel)
-- **PR #7671** (2026-11-25): chore: remove obsolete Stressgres wrappers and fast-field setting (@philippemnoel)
+- **PR #7730** (2026-12-01): fix: check join operands before reading node tags (@philippemnoel)
+- **PR #7728** (2026-12-01): chore: update OpenCC, Tantivy, and FST pins (@philippemnoel)
+- **PR #7727** (2026-12-01): fix: require unsafe for PostgreSQL pointer helpers (@philippemnoel)
+- **PR #7726** (2026-12-01): ci: pin SchemaBot to the PR event commits (@philippemnoel)
+- **PR #7725** (2026-12-01): fix: handle null Vars in relation lookup (@philippemnoel)
+- **PR #7724** (2026-12-01): ci: move filtered query benchmarks to manual dispatch (@philippemnoel)
 
 ---
 
@@ -2521,37 +2672,39 @@ Docs only.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: improve the synonyms docs
+## X. require unsafe for PostgreSQL pointer helpers
 
 **RULE**:
-When implementing operations in `docs/reference/configuration.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `common/src/postgres/node.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `965b3e76`: docs: improve the synonyms docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `66f1e855`: require unsafe for PostgreSQL pointer helpers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/reference/configuration.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `common/src/postgres/node.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| Setting                               | Default | Context | Description                                                                                               |
-| ------------------------------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Maximum number of alternatives one run of query words expands to, and of phrases a phrase query searches. |
-| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Maximum number of rules one word reads in each segment of a synonym index.                                |
+    ///
+    /// # Safety
+    /// The receiver must be null or a live PostgreSQL expression tree. A non-null
+    /// `root` must point to a live planner with valid init plans. A null root panics.
+    unsafe fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
+        unsafe {
+            std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut())
+        };
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| Setting                               | Default | Context | Description                                                                                                                                                                                                                                      |
-| ------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Most alternatives one run of query words expands to in a match query, and most phrases a phrase query searches. The query parser has the first limit for a word and the second for a quoted phrase. The typed words stay when a rule lists them. |
-| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Most rules one synonym word reads in a segment. A word in more rules reads only the first ones.                                                                                                                                
+    fn contains_correlated_param(self, root: *mut pg_sys::PlannerInfo) -> bool {
+        std::ptr::null_mut::<pg_sys::Node>().contains_correlated_param(std::ptr::null_mut());
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `965b3e76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `66f1e855` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

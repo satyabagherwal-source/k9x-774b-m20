@@ -15026,3 +15026,6 @@
 | `CYCLE-20261201-3PIR` | `2026-12-01T15:10:53.427Z` | `orcarouter/OrcaSAQ-2-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-orcarouter-orcasaq-2-27b-learnings.md` | Yes (`02db314d...`) |
 | `CYCLE-20261201-41W3` | `2026-12-01T15:11:09.459Z` | `databendlabs/databend` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11597` | Yes (`09afa7cf...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T15:11:43.101Z` | `hf-ashmotv-h3-style-transfer-lora` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-7CBB73C6` [Domain D] | Yes (`ce40a772...`) |
+| `CYCLE-20261201-I63I` | `2026-12-01T15:22:08.094Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`f0ae6aa1...`) |
+| `CYCLE-20261201-IJJV` | `2026-12-01T15:22:25.531Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11598` | Yes (`f7f6d49e...`) |
+| `CYCLE-20261201-IKXT` | `2026-12-01T15:22:27.329Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11599` | Yes (`21ea640f...`) |
