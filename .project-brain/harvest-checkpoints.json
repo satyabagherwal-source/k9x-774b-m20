@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T19:03:03.594Z",
+  "last_updated": "2026-12-01T19:11:46.045Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -935,14 +935,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-baai-bge-m3",
-      "content_hash": "eb5eb7feb04bbb0fba2fb88c04ac566e9834f03579789111381d7a6b229864b1",
-      "verified_at": "2026-11-30T09:33:28.170Z",
+      "content_hash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
+      "verified_at": "2026-12-01T19:11:31.449Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:33:28.170Z"
+      "last_updated": "2026-12-01T19:11:31.449Z"
     },
     "Qwen/Qwen3-0.6B": {
       "repository": "Qwen/Qwen3-0.6B",
@@ -5136,14 +5136,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cilium-cilium",
-      "content_hash": "a7ebd03afea93c62b1be311bcc7700fb1749bd53941c488ce835a7bd5976bb81",
-      "verified_at": "2026-12-01T14:24:47.996Z",
+      "content_hash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
+      "verified_at": "2026-12-01T19:11:46.044Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T14:24:47.996Z"
+      "last_updated": "2026-12-01T19:11:46.044Z"
     },
     "SeekStorm/SeekStorm": {
       "repository": "SeekStorm/SeekStorm",

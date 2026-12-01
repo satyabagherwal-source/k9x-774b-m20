@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-DSG4",
-    "timestamp": "2026-11-30T07:07:10.276Z",
-    "repository": "ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF",
-    "learningId": "learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf",
-    "contentHash": "77105a54d869fae59e0dcd229e79d2a547af47cfa133ab78ab1642b28876d345",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-DSQN",
-    "timestamp": "2026-11-30T07:07:10.655Z",
-    "repository": "o2sh/onefetch",
-    "learningId": "learn-github-o2sh-onefetch",
-    "contentHash": "c11cbd584dbc6b6d4df44c8ed29815921bfa591f8ae124ad070a5ac52170a090",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-POAH",
     "timestamp": "2026-11-30T07:16:24.761Z",
     "repository": "PSRben/VisionHOPE",
@@ -7490,6 +7460,36 @@
     "repository": "dosco/deeporg",
     "learningId": "learn-github-dosco-deeporg",
     "contentHash": "f450dd557a6a69ab0f9369205e4892c789ac10b0a530b7e05714a19614847845",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-P5YM",
+    "timestamp": "2026-12-01T19:11:31.438Z",
+    "repository": "BAAI/bge-m3",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-PH81",
+    "timestamp": "2026-12-01T19:11:46.033Z",
+    "repository": "cilium/cilium",
+    "learningId": "learn-github-cilium-cilium",
+    "contentHash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

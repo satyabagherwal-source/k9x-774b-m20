@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T19:03:10.418Z",
+  "last_updated": "2026-12-01T19:12:16.751Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -111993,10 +111993,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "repository": "cilium/cilium",
-      "source_version": "ca16e358",
-      "content_hash": "78fceee46c53cda1abc15c03ff17030810d397b77564f458f8006576e0cae7da",
+      "source_version": "63b8a362",
+      "content_hash": "528a1d993dbac8a003dc2acfca7cba65ce81880b3375e9a1d6179f2fca528b15",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T14:24:48.484Z"
+      "persisted_at": "2026-12-01T19:11:46.492Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium",
@@ -112005,10 +112005,10 @@
       "relative_path": "08_VERIFICATION/cilium-cilium-verification-protocol-empirical-defect-shield-for-cilium-cilium.md",
       "title": "Verification Protocol: Empirical Defect Shield for cilium/cilium",
       "repository": "cilium/cilium",
-      "source_version": "ca16e358",
-      "content_hash": "789bc40fa4d2c0272e3e3cf0826b7540e2033eab7c3a2030341de4696d8feeb5",
+      "source_version": "63b8a362",
+      "content_hash": "2eb2fc7aae5e72106652c8bfef6ef84fb314084ab480cf82550f481bbe923c87",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:24:48.707Z"
+      "persisted_at": "2026-12-01T19:11:46.680Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -112030,9 +112030,9 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "652c7eae334639a173badeb31254fe6307069e732a7dd921fbc54418d9964a12",
+      "content_hash": "032f63dd0a60fb7ca030674863957907faa00bcc8e84b94e87f896e082799c55",
       "domain_letter": "B",
-      "persisted_at": "2026-12-01T14:24:55.419Z"
+      "persisted_at": "2026-12-01T19:12:14.832Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cilium-cilium-learnings",
@@ -112042,9 +112042,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cilium-cilium-learnings",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "3cc2fe0df7b874165ed6050495c3adc2a1f245f7d1fd7f6dbf75e7236d99a4ee",
+      "content_hash": "1ed2bbb23ded34097c183549cdefefcaea5f18047ba9772ce307e3ef29366389",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T14:24:55.641Z"
+      "persisted_at": "2026-12-01T19:12:15.058Z"
     },
     "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394": {
       "item_id": "candidate_directive-engine-restore-text-fallback-for-unknown-file-extensions-394",
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "83af2743aeed32dfb3b1eea1e53b3591a6e463ac171798fe81e204c534ee4dbc",
+      "content_hash": "9db34018adb84889397933b514e1a0d47575e8cbe13ae8b5320a503cf49698e3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:01:58.266Z"
+      "persisted_at": "2026-12-01T19:12:16.539Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "edc322257414ee209304731b6621ef58903c9d623b0f44b9873e551fc3a62016",
+      "content_hash": "2919c2ba82d4345c0b02b5ef6c254b0dbc995d537a2f97ce828d5ae4610e9135",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T18:01:58.525Z"
+      "persisted_at": "2026-12-01T19:12:16.751Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -214597,8 +214597,8 @@
       "slug": "cilium-cilium",
       "platform": "github",
       "source_url": "https://github.com/cilium/cilium",
-      "source_version": "ca16e358",
-      "content_hash": "a7ebd03afea93c62b1be311bcc7700fb1749bd53941c488ce835a7bd5976bb81",
+      "source_version": "63b8a362",
+      "content_hash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
       "dossier_path": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cilium-cilium-learnings.md",
       "promoted_rules": [
@@ -214609,7 +214609,7 @@
         },
         {
           "number": "EXISTING",
-          "title": "update all go dependencies main",
+          "title": "update cilium-{runtime,builder}",
           "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
@@ -214793,7 +214793,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T14:24:47.703Z",
+      "verified_at": "2026-12-01T19:11:45.743Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217363,7 +217363,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "eb5eb7feb04bbb0fba2fb88c04ac566e9834f03579789111381d7a6b229864b1",
+      "content_hash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
       "dossier_path": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md",
       "promoted_rules": [
@@ -217388,7 +217388,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T09:33:27.783Z",
+      "verified_at": "2026-12-01T19:11:31.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217405,9 +217405,9 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "repository": "BAAI/bge-m3",
       "source_version": "hf-baai-bge-m3",
-      "content_hash": "eefdfa46c0c9b18215782a05c3716a3f1bd8b6d49d83886b4cd012aa746bd0aa",
+      "content_hash": "98a9fe524b131b06d7fc1e750ee87f716646179a25c4ecdd4b2440d39298c46d",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:33:28.452Z"
+      "persisted_at": "2026-12-01T19:11:31.682Z"
     },
     "learn-github-nvidia-cuda-rust": {
       "learning_id": "learn-github-nvidia-cuda-rust",
@@ -217988,9 +217988,9 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "repository": "hf-baai-bge-m3-learnings",
       "source_version": "HEAD",
-      "content_hash": "35d209d919e1e0a10e20263b6907279d5d09b35b588959fc3cd5cf6e0594633a",
+      "content_hash": "4e451537a1ee0dedafe19e1749cb41fa617969f5ff211d334e7da2db3fe02305",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T09:37:45.012Z"
+      "persisted_at": "2026-12-01T19:11:49.829Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -265489,13 +265489,13 @@
       "item_id": "candidate_directive-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IT1X-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-PHF4-update-cilium-runtime-builder.md",
       "title": "update cilium-{runtime,builder}",
       "repository": "cilium/cilium",
-      "source_version": "21fc4bdb",
-      "content_hash": "2da10a0e11c3d0a2df39b398f6c33f777e12d937175d352ccbc6fd6c1deee8c0",
+      "source_version": "63b8a362",
+      "content_hash": "1f6ba85e73b673c98924f4488244d5daea02df9a9e46584c299178ba5e4cc381",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T13:20:38.038Z"
+      "persisted_at": "2026-12-01T19:11:46.289Z"
     },
     "learn-github-weaviate-weaviate": {
       "learning_id": "learn-github-weaviate-weaviate",
@@ -304294,9 +304294,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "0298b082e07de70c5bae20a24c81c8824f4d9635307e0bd236d16f8973375b51",
+      "content_hash": "01b359c074288b2845709eef6493714a1ddee194d060f08ab8dafdb02ba6db7a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:01:57.972Z"
+      "persisted_at": "2026-12-01T19:12:16.305Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -330260,13 +330260,13 @@
       "item_id": "candidate_directive-images-update-cilium-runtime-builder",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-IX1W-images-update-cilium-runtime-builder.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q39V-images-update-cilium-runtime-builder.md",
       "title": "images: update cilium-{runtime,builder}",
       "repository": "cilium-cilium-learnings",
       "source_version": "HEAD",
-      "content_hash": "bfe7b003dfe685391b2075e79e4a5613c4292e1a0da5d8f567d5423607b48627",
+      "content_hash": "34ab8d36af9452b8627530320ce7a44c8ee1e5bba296c9513bc3d8aa3328545b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-25T13:20:43.221Z"
+      "persisted_at": "2026-12-01T19:12:14.611Z"
     },
     "rule-9965": {
       "learning_id": "rule-9965",
@@ -366307,13 +366307,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-7PGA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-Q4DA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "63310cc215eca6de3915f61aded57c15dc3e8592b6cb22049a2c913bcd3f6171",
+      "content_hash": "7ca8eaeaf5c703a8719c8d6534cc74a99eecf7e9957a2bfe281f2739d594b680",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T18:01:57.658Z"
+      "persisted_at": "2026-12-01T19:12:16.031Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",

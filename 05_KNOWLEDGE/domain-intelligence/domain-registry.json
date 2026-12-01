@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T19:03:10.168Z",
-  "total_records": 3106,
+  "last_updated": "2026-12-01T19:12:16.305Z",
+  "total_records": 3107,
   "domains": {
     "A": {
       "total": 29,
@@ -1888,7 +1888,7 @@
       ]
     },
     "H": {
-      "total": 760,
+      "total": 761,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2649,7 +2649,8 @@
         "DOM-H-C0C8C455",
         "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria",
         "DOM-H-8DE659EC",
-        "DOM-H-A21967DF"
+        "DOM-H-A21967DF",
+        "DOM-H-91A47097"
       ]
     },
     "I": {
@@ -8849,8 +8850,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "78fceee46c53cda1abc15c03ff17030810d397b77564f458f8006576e0cae7da",
-      "created_at": "2026-12-01T14:24:48.484Z"
+      "content_hash": "528a1d993dbac8a003dc2acfca7cba65ce81880b3375e9a1d6179f2fca528b15",
+      "created_at": "2026-12-01T19:11:46.492Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8867,8 +8868,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "652c7eae334639a173badeb31254fe6307069e732a7dd921fbc54418d9964a12",
-      "created_at": "2026-12-01T14:24:55.419Z"
+      "content_hash": "032f63dd0a60fb7ca030674863957907faa00bcc8e84b94e87f896e082799c55",
+      "created_at": "2026-12-01T19:12:14.832Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -11825,8 +11826,8 @@
       "title": "Research & Knowledge Intelligence: BAAI/bge-m3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-research-knowledge-intelligence-baai-bge-m3-core-invariants.md",
       "repository": "BAAI/bge-m3",
-      "content_hash": "eefdfa46c0c9b18215782a05c3716a3f1bd8b6d49d83886b4cd012aa746bd0aa",
-      "created_at": "2026-11-30T09:33:28.452Z"
+      "content_hash": "98a9fe524b131b06d7fc1e750ee87f716646179a25c4ecdd4b2440d39298c46d",
+      "created_at": "2026-12-01T19:11:31.682Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-core-invariants",
@@ -11921,8 +11922,8 @@
       "title": "Research & Knowledge Intelligence: hf-baai-bge-m3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baai-bge-m3-learnings-research-knowledge-intelligence-hf-baai-bge-m3-learning.md",
       "repository": "hf-baai-bge-m3-learnings",
-      "content_hash": "35d209d919e1e0a10e20263b6907279d5d09b35b588959fc3cd5cf6e0594633a",
-      "created_at": "2026-11-30T09:37:45.012Z"
+      "content_hash": "4e451537a1ee0dedafe19e1749cb41fa617969f5ff211d334e7da2db3fe02305",
+      "created_at": "2026-12-01T19:11:49.829Z"
     },
     "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infinitered-reactotron-learnings-core-invariants",
@@ -34236,8 +34237,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "0298b082e07de70c5bae20a24c81c8824f4d9635307e0bd236d16f8973375b51",
-      "created_at": "2026-12-01T18:01:57.972Z"
+      "content_hash": "01b359c074288b2845709eef6493714a1ddee194d060f08ab8dafdb02ba6db7a",
+      "created_at": "2026-12-01T19:12:16.305Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",
@@ -53375,6 +53376,48 @@
       "repository": "hf-amazon-fmr-ergo-learnings",
       "content_hash": "52a8e8ec97d63f6b479a69af1662c954d21f9d2fe35c68d965efb7495318b509",
       "created_at": "2026-12-01T18:53:26.540Z"
+    },
+    "DOM-H-91A47097": {
+      "record_id": "DOM-H-91A47097",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        }
+      ],
+      "title": "images: update cilium-{runtime,builder}",
+      "content": "When implementing operations in `.github/actions/set-runtime-image/runtime-image.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "547a9150bd34eb2fb45e0b9aada6315dd90df11c54f4b0b051f7e75eda4bcd7f",
+      "summary": "Prevents defects observed in production commit `26a7a286`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtim -> When implementing operations in `.github/actions/set-runtime-image/runtime-image.txt`, engineers MUST enforce rigorous boundary validation, ",
+      "provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "63b8a362",
+        "observed_at": "2026-12-01T19:11:45.218Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of cilium-cilium"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.81,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T19:12:13.345Z"
     }
   }
 }

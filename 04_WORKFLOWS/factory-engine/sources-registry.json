@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T19:03:07.242Z",
-    "lastVerified": "2026-12-01T19:03:07.242Z",
+    "lastChecked": "2026-12-01T19:11:49.407Z",
+    "lastVerified": "2026-12-01T19:11:49.407Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T18:32:42.417Z",
-    "lastVerified": "2026-12-01T18:32:42.417Z",
+    "lastChecked": "2026-12-01T19:11:43.201Z",
+    "lastVerified": "2026-12-01T19:11:43.201Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1665,14 +1665,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T14:24:46.640Z",
-    "lastVerified": "2026-12-01T14:24:46.640Z",
+    "lastChecked": "2026-12-01T19:11:45.213Z",
+    "lastVerified": "2026-12-01T19:11:45.213Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "a7ebd03afea93c62b1be311bcc7700fb1749bd53941c488ce835a7bd5976bb81",
+    "contentHash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -3248,5 +3248,50 @@
     "lastChecked": "2026-12-01T19:03:01.206Z",
     "revisionIdentifier": "4bb74f4c",
     "lastVerified": "2026-12-01T19:03:01.206Z"
+  },
+  "nasiko-labs-nasiko": {
+    "name": "nasiko",
+    "officialUrl": "https://github.com/Nasiko-Labs/nasiko",
+    "lastChecked": "2026-12-01T19:11:28.108Z",
+    "revisionIdentifier": "b831ab1c",
+    "lastVerified": "2026-12-01T19:11:28.108Z"
+  },
+  "hf-baai-bge-m3": {
+    "name": "BAAI/bge-m3",
+    "officialUrl": "https://huggingface.co/BAAI/bge-m3",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T19:11:30.725Z",
+    "lastVerified": "2026-12-01T19:11:30.725Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-baai-bge-m3",
+    "contentHash": "037a8376f0bca68172eda15e0fdd3f7724d5fca87f6975b00bd940e67bec6ba6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "gorhom-react-native-bottom-sheet": {
+    "name": "react-native-bottom-sheet",
+    "officialUrl": "https://github.com/gorhom/react-native-bottom-sheet",
+    "lastChecked": "2026-12-01T19:11:33.249Z",
+    "revisionIdentifier": "9bfbeb52",
+    "lastVerified": "2026-12-01T19:11:33.249Z"
+  },
+  "alibaba-sentinel-golang": {
+    "name": "sentinel-golang",
+    "officialUrl": "https://github.com/alibaba/sentinel-golang",
+    "lastChecked": "2026-12-01T19:11:35.562Z",
+    "revisionIdentifier": "f7a7f957",
+    "lastVerified": "2026-12-01T19:11:35.562Z"
+  },
+  "supervc-stack-vectorchord": {
+    "name": "VectorChord",
+    "officialUrl": "https://github.com/supervc-stack/VectorChord",
+    "lastChecked": "2026-12-01T19:11:40.613Z",
+    "revisionIdentifier": "0768657e",
+    "lastVerified": "2026-12-01T19:11:40.613Z"
   }
 }

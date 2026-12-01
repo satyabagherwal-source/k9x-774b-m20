@@ -15086,3 +15086,6 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T18:53:26.164Z` | `hf-amazon-fmr-ergo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FC46EB35` [Domain D] | Yes (`b3a53ff2...`) |
 | `CYCLE-20261201-E1F3` | `2026-12-01T19:02:52.335Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`db6478ca...`) |
 | `CYCLE-20261201-EA3E` | `2026-12-01T19:03:03.578Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11626` | Yes (`f450dd55...`) |
+| `CYCLE-20261201-P5YM` | `2026-12-01T19:11:31.438Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`037a8376...`) |
+| `CYCLE-20261201-PH81` | `2026-12-01T19:11:46.033Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`422acbd0...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T19:12:13.388Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-91A47097` [Domain H] | Yes (`547a9150...`) |

@@ -15119,3 +15119,6 @@ Every entry in this ledger must capture:
 | `learn-dom-d-fc46eb35` | `project://hf-amazon-fmr-ergo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | 2026-12-01T18:53:26.164Z |
 | `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T19:02:52.340Z |
 | `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `d483118a` | Multi-dimensional audit evidence | 2026-12-01T19:03:03.583Z |
+| `learn-huggingface-baai-bge-m3` | `https://huggingface.co/BAAI/bge-m3` | `hf-baai-bg` | Multi-dimensional audit evidence | 2026-12-01T19:11:31.441Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `63b8a362` | Multi-dimensional audit evidence | 2026-12-01T19:11:46.037Z |
+| `learn-dom-h-91a47097` | `project://cilium-cilium` | `63b8a362` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md` | 2026-12-01T19:12:13.388Z |

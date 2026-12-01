@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-12-01T14:24:55.039Z",
+  "timestamp": "2026-12-01T19:12:14.495Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-cilium-cilium-learnings",
@@ -14,13 +14,13 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [cilium-cilium-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-12-01T14:24:55.039Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:12:14.495Z`  
 > **Learning ID**: `LEARN-EVO-cilium-cilium-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain B (Product Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), L (Deployment & Operations Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
 - **Confidence Rating**: 83%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -28,10 +28,10 @@ The following architectural invariants have been empirically discovered and reco
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `ca16e358`  
+> **Source Version**: `63b8a362`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T14:24:46.645Z  
+> **Timestamp**: 2026-12-01T19:11:45.218Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T14:24:46.640Z  
+> **Harvest Timestamp**: 2026-12-01T19:11:45.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25949 stars
+- **Stars / Engagement**: 25950 stars
 
 ---
 
@@ -1287,13 +1287,13 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #50372** (2026-12-01): **v1.18 Backports 2026-12-01**
-  *Symptoms*:  * [ ] #50157 (@pippolo84) :warning: resolved conflicts  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50157 ``` 
+- **Issue #50385** (2026-12-01): **chore(deps): update dependency cilium/little-vm-helper to v0.0.35 (v1.20)**
+  *Symptoms*: This PR contains the following updates:  | Package | Type | Update | Change | |---|---|---|---| | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `v0.0.34` → `v0.0.35` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) |  | patch | `"v0.0.34"` → `v0.0.35` | | [cilium/little-vm-helper](https://redirect.github.com/cilium/little-vm-helper) | action | patch | `v0.0.34` → `v0.0.35` |  ---  ### Release Notes  <details> <summary>cilium/little-vm-helper</summary>  ### [`v0.0.35`](https://redirect.github.com/cilium/little-vm-helper/releases/tag/v0.0.35)  [Compare Source](https://redirect.github.com/cilium/little-vm-helper/compare/v0.0.34...v0.0.35)  #### What's Changed  - chore(deps): update golang:1.27.4 docker digest to [`5f1b98f`](https://redirect.github.com/cilium/little-vm-helper/commit/5f1b98f) by [@&#8203;renovate](https://redirect.github.com/renovate)\[bot] in [#&#8203;760](https://redirect.github.com/cilium/little-vm-helper/pull/760) - action: Make caching of the VM image and kernel optional by [@&#8203;aleksanderkrauze](https://redirect.github.com/aleksanderkrauze) in [#&#8203;734](https://redirect.github.com/cilium/little-vm-helper/pull/734) - action: Drop apt mirrors that do not answer by [@&#8203;aanm](https://redirect.github.com/aanm) in [#&#8203;761](https://redirect.github.com/cilium/little-vm-helper/pull/761)  #### New Contributors  - [@&#8203;aleksanderkrauze](https://redirect.github.com/alek
   **Post-Mortem & Fix Analysis**:
   > /test
 
-- **Issue #50369** (2026-12-01): **gha: retry cert-manager CRD download in conformance clustermesh workflow**
-  *Symptoms*: Since yesterday, GitHub started returning HTTP 618 errors (jwt:expired) during release downloads \[1], in turn causing the Conformance Cluster Mesh workflow to fail while downloading the cert-manager CRDs. Let's try to workaround this by moving the download to a separate step, with retries enabled. This would also help in case of all other temporary failures that happen from time to time.  \[1]: https://github.com/orgs/community/discussions/214425  AIL: 2
+- **Issue #50381** (2026-12-01): **v1.18 Backports 2026-12-01**
+  *Symptoms*:  * [x] #50369 (@giorio94)  Once this PR is merged, a GitHub action will update the labels of these PRs: ```upstream-prs  50369 ``` 
   **Post-Mortem & Fix Analysis**:
   > /test
 
@@ -1312,593 +1312,73 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ca16e358` (2026-11-12)
-**Commit Message**: network driver: use PCI address to discover VFs
+### Incident Patch 1: `26a7a286` (2026-11-30)
+**Commit Message**: images: update cilium-{runtime,builder}
 
-ad VF name is not stable. it can get
-renamed in the pod, and the kernel picks a
-new name when a pod netns is deleted with the VF
-still inside it.
-looking up by interface name is not reliable, so
-we use the PCI address to rename vfs.
-added an optional linkFinder interface, so
-devicemanagers may implement different ways
-of locating their devices.
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-AIL 3
-
-Signed-off-by: Bernardo Soares <[REDACTED_EMAIL]>
-
-**File**: `pkg/networkdriver/nri.go` (modified, +34/-15)
+**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
 ```diff
-@@ -192,7 +192,7 @@ func (driver *Driver) RunPodSandbox(ctx context.Context, podSandbox *api.PodSand
- 				// The RX queue was leased to the existing interface created by CNI.
- 				continue
- 			}
--			l, err := safenetlink.LinkByName(a.Device.KernelIfName())
-+			l, err := deviceLink(a.Device)
- 			if err != nil {
- 				// A node reboot removes the pod netns and any on-demand link moved
- 				// into it, while restore reconstructs the allocation from the
-@@ -212,7 +212,7 @@ func (driver *Driver) RunPodSandbox(ctx context.Context, podSandbox *api.PodSand
- 					return err
- 				}
- 
--				l, err = safenetlink.LinkByName(a.Device.KernelIfName())
-+				l, err = deviceLink(a.Device)
- 				if err != nil {
- 					return fmt.Errorf("device %s still not found after re-creating it on demand: %w", a.Device.KernelIfName(), err)
- 				}
-@@ -335,13 +335,7 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
- 					continue
- 				}
- 
--				// Determine the interface name in the pod namespace
--				ifName := a.Device.KernelIfName()
--				if a.Config.PodIfName != "" {
--					ifName = a.Config.PodIfName
--				}
--
--				l, err := safenetlink.LinkByName(ifName)
-+				l, err := podLink(a)
- 				if err != nil {
- 					return err
- 				}
-@@ -354,16 +348,16 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
- 					return err
- 				}
- 
--				// Rename back to original kernel name before moving to root namespace
--				l, err = configureIfName(l, a.Device.KernelIfName())
--				if err != nil {
-+				// Rename back to original kernel name before moving to root
-+				// namespace. Move it back even if this fails: the device is
-+				// found by other means than its name.
-+				if renamed, err := configureIfName(l, a.Device.KernelIfName()); err != nil {
- 					driver.logger.ErrorContext(
- 						ctx, "failed to restore interface name",
- 						logfields.Error, err,
- 					)
--
--					// we want to continue here to clean up the remaining, even if this one failed
--					continue
-+				} else {
-+					l = renamed
- 				}
- 
- 				// Always try to move back to root netns
-@@ -386,6 +380,31 @@ func (driver *Driver) StopPodSandbox(ctx context.Context, podSandbox *api.PodSan
- 	return err
- }
- 
-+// linkFinder is implemented by devices whose netdev cannot be found by name,
-+// such as SR-IOV VFs: their name changes once they have been in a pod.
-+type linkFinder interface {
-+	// FindLink returns the device's netdev in the caller's network namespace.
-+	FindLink() (netlink.Link, error)
-+}
-+
-+// deviceLink returns d's netdev in the caller's network namespace.
-+func deviceLink(d types.Device) (netlink.Link, error) {
-+	if f, ok := d.(linkFinder); ok {
-+		return f.FindLink()
-+	}
-+	return safenetlink.LinkByName(d.KernelIfName())
-+}
-+
-+// podLink returns the allocation's netdev in the pod network namespace (the
-+// caller's): by its podIfName, which the driver set, or else as deviceLink
-+// finds it.
-+func podLink(a allocation) (netlink.Link, error) {
-+	if a.Config.PodIfName != "" {
-+		return safenetlink.LinkByName(a.Config.PodIfName)
-+	}
-+	return deviceLink(a.Device)
-+}
-+
- // getNetworkNamespace resolves the pod's network namespace path.
- //
- // On containerd >= 2.1 the NRI PodSandbox carries the OCI namespaces directly, so the
+@@ -1 +1 @@
+-quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
+\ No newline at end of file
++quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+\ No newline at end of file
 ```
 
-**File**: `pkg/networkdriver/nri_privileged_test.go` (added, +276/-0)
+**File**: `images/cilium/Dockerfile` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,276 @@
-+// SPDX-License-Identifier: Apache-2.0
-+// Copyright Authors of Cilium
-+
-+package networkdriver
-+
-+import (
-+	"encoding/json"
-+	"fmt"
-+	"os"
-+	"path/filepath"
-+	"testing"
-+
-+	"github.com/cilium/hive/hivetest"
-+	"github.com/containerd/nri/pkg/api"
-+	"github.com/stretchr/testify/require"
-+	"github.com/vishvananda/netlink"
-+	"golang.org/x/sys/unix"
-+	"k8s.io/dynamic-resource-allocation/kubeletplugin"
-+
-+	"github.com/cilium/cilium/pkg/datapath/linux/safenetlink"
-+	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
-+	"github.com/cilium/cilium/pkg/netns"
-+	"github.com/cilium/cilium/pkg/networkdriver/types"
-+	"github.com/cilium/cilium/pkg/testutils"
-+)
-+
-+// hostLinkDevice stands in for an sr-iov VF: a dummy link whose name may
-+// change, located by its alias (like a VF by its PCI address) instead.
-+type hostLinkDevice struct {
-+	*trackedDevice
-+	// alias identifies the link independently of its name, like a VF's PCI
-+	// address.
-+	alias string
-+}
-+
-+func (d *hostLinkDevice) FindLink() (netlink.Link, error) {
-+	links, err := safenetlink.LinkList()
-+	if err != nil {
-+		return nil, err
-+	}
-+	for _, l := range links {
-+		if l.Attrs().Alias == d.alias {
-+			return l, nil
-+		}
-+	}
-+	return nil, fmt.Errorf("alias %s: %w", d.alias, types.ErrLinkNotFound)
-+}
-+
-+// privNRIEnv is a driver with one prepared allocation for a device backed by
-+// a real link, plus a pod netns pinned under a temp podNetNSPath.
-+type privNRIEnv struct {
-+	driver  *Driver
-+	dev     *hostLinkDevice
-+	sandbox *api.PodSandbox
-+	podNs   *netns.NetNS
-+	claim   kubeletplugin.NamespacedObject
-+}
-+
-+func setupPrivNRIEnv(t *testing.T) *privNRIEnv {
-+	return setupPrivNRIEnvIfName(t, "mydevice")
-+}
-+
-+// setupPrivNRIEnvIfName is setupPrivNRIEnv with the claim's podIfName set to
-+// podIfName, or unset if empty.
-+func setupPrivNRIEnvIfName(t *testing.T, podIfName string) *privNRIEnv {
-+	t.Helper()
-+	testutils.PrivilegedTest(t)
-+
-+	// Isolate the test from the host: the "root" netns is a fresh netns and
-+	// pod netns paths resolve under a temp dir.
-+	hostNs, err := netns.New()
-+	require.NoError(t, err)
-+	t.Cleanup(func() { hostNs.Close() })
-+
-+	podNs, err := netns.New()
-+	require.NoError(t, err)
-+	t.Cleanup(func() { podNs.Close() })
-+
-+	dir := t.TempDir()
-+	hostPin := filepath.Join(dir, "host")
-+	podPin := filepath.Join(dir, "pod")
-+	pinNetNS(t, hostNs, hostPin)
-+	pinNetNS(t, podNs, podPin)
-+
-+	oldPod, oldRoot := podNetNSPath, rootNetNSPath
-+	podNetNSPath, rootNetNSPath = dir, hostPin
-+	t.Cleanup(func() { podNetNSPath, rootNetNSPath = oldPod, oldRoot })
-+
-+	const kernelName = "vf0"
-+	require.NoError(t, hostNs.Do(func() error {
-+		l := &netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: kernelName}}
-+		if err := netlink.LinkAdd(l); err != nil {
-+			return err
-+		}
-+		// LinkAdd does not set the alias.
-+		return netlink.LinkSetAlias(l, "pci-0000:17:00.2")
-+	}))
-+
-+	cs, _ := k8sClient.NewFakeClientset(hivetest.Logger(t))
-+	td := &trackedDevice{name: prepTestDev0, kernelIfName: kernelName}
-+	claim := buildPrepClaim(prepTestDev0)
-+	params := map[string]string{}
-+	if podIfName != "" {
-+		params["podIfName"] = podIfName
-+	}
-+	raw, err := json.Marshal(params)
-+	require.NoError(t, err)
-+	claim.Status.Allocation.Devices.Config[0].Opaque.Parameters.Raw = raw
-+	createPrepClaim(t, cs, claim)
-+
-+	dev := &hostLinkDevice{trackedDevice: td, alias: "pci-0000:17:00.2"}
-+	td.prepared = dev
-+	td.recoverFunc = func(types.DeviceAllocation) (types.Device, error) {
-+		t.Error("Recover must not be called: the link exists on the host")
-+		return dev, nil
-+	}
-+	driver := buildPrepDriver(t, cs, td)
-+	clear(driver.podNetns)
-+	require.NoError(t, prepOne(t, driver, claim).Err)
-+
-+	sandbox := &api.PodSandbox{
-+		Uid: string(prepTestPodUID),
-+		Linux: &api.LinuxPodSandbox{
-+			Namespaces: []*api.LinuxNamespace{{Type: "network", Path: podPin}},
-+		},
-+	}
-+
-+	return &privNRIEnv{
-+		driver:  driver,
-+		dev:     dev,
-+		sandbox: sandbox,
-+		podNs:   podNs,
-+		claim:   namedObject(prepTestClaimNS, prepTestClaimName, prepTestClaimUID),
-+	}
-+}
-+
-+// pinNetNS bind-mounts ns at path, like the container runtime pins pod netns.
-+func pinNetNS(t *testing.T, ns *netns.NetNS, path string) {
-+	t.Helper()
-+	require.NoError(t, os.WriteFile(path, nil, 0o444))
-+	src := fmt.Sprintf("/proc/self/fd/%d", ns.FD())
-+	require.NoError(t, unix.Mount(src, path, "", unix.MS_BIND, ""))
-+	t.Cleanup(func() { unix.Unmount(path, unix.MNT_DETACH) })
-+}
-+
-+func linkNames(t *testing.T, ns *netns.NetNS) []string {
-+	t.Helper()
-+	var names []string
-+	require.NoError(t, ns.Do(func() error {
-+		links, err := safenetlink.LinkList()
-+		for _, l := range links {
-+			if l.Attrs().Name != "lo" {
-+				names = append(names, l.Attrs().Name)
-+			}
-+		}
-+		return err
-+	}))
-+	return names
-+}
-+
-+func TestPrivilegedStopPodSandboxRenamesBack(t *testing.T) {
-+	env := setupPrivNRIEnv(t)
-+	hostNs, err := netns.OpenPinned(rootNetNSPath)
-+	require.NoError(t, err)
-+	defer hostNs.Close()
-+
-+	require.NoError(t, hostNs.Do(fun
-```
-
-**File**: `pkg/networkdriver/sriov/sriov.go` (modified, +16/-0)
-```diff
-@@ -114,6 +114,22 @@ func (d *PciDevice) Merge(old types.Device) {
- 	}
- }
+@@ -4,7 +4,7 @@
+ # SPDX-License-Identifier: Apache-2.0
  
-+// FindLink returns the VF's netdev in the caller's network namespace, found
-+// by the VF's PCI address: its name changes once it has been in a pod.
-+func (d *PciDevice) FindLink() (netlink.Link, error) {
-+	links, err := d.nl.LinkList()
-+	if err != nil {
-+		return nil, err
-+	}
-+	for _, l := range links {
-+		if l.Attrs().ParentDev == d.Addr {
-+			return l, nil
-+		}
-+	}
-+	// Not netlink.LinkNotFoundError{}: its zero value panics in Error().
-+	return nil, fmt.Errorf("VF %s: %w", d.Addr, types.ErrLinkNotFound)
-+}
-+
- // GetCapacity returns no consumable capacity because an SR-IOV VF is allocated
- // as a single, indivisible device.
- func (p PciDevice) GetCapacity() map[resourceapi.QualifiedName]resourceapi.DeviceCapacity {
-```
-
-**File**: `pkg/networkdriver/sriov/sriov_test.go` (modified, +25/-0)
-```diff
-@@ -77,6 +77,8 @@ type fakeNetlinkOps struct {
- 	linkSetVfVlanErr error
- 	// linkByNameErr, if set, is returned by every LinkByName call.
- 	linkByNameErr error
-+	// linkListErr, if set, is returned by every LinkList call.
-+	linkListErr error
- }
- 
- // vlanCall records a single LinkSetVfVlan invocation.
-@@ -96,6 +98,9 @@ func (f *fakeNetlinkOps) addLink(l netlink.Link) {
- }
- 
- func (f *fakeNetlinkOps) LinkList() ([]netlink.Link, error) {
-+	if f.linkListErr != nil {
-+		return nil, f.linkListErr
-+	}
- 	return f.links, nil
- }
- 
-@@ -732,6 +737,26 @@ func TestPciDevice_SetupFree(t *testing.T) {
- // sriov-test.sh's TC-8.
- // ----------------------------------------------------------------------------
- 
-+func TestPciDevice_FindLink(t *testing.T) {
-+	nl := newFakeNetlink()
-+	nl.addLink(newFakeLink("mypf", "0000:02:00.0", nil))
-+	// The VF is found by PCI address whatever its name.
-+	nl.addLink(newFakeLink("net1", "0000:02:00.1", nil))
-+	nl.addLink(newFakeLink("lo", "", nil))
-+
-+	l, err := (&PciDevice{Addr: "0000:02:00.1", KernelIfaceName: "myvf", nl: nl}).FindLink()
-+	require.NoError(t, err)
-+	require.Equal(t, "net1", l.Attrs().Name)
-+
-+	_, err = (&PciDevice{Addr: "0000:02:00.2", nl: nl}).FindLink()
-+	require.ErrorIs(t, err, types.ErrLinkNotFound)
-+	require.ErrorContains(t, err, "0000:02:00.2")
-+
-+	nl.linkListErr = fmt.Errorf("boom")
-+	_, err = (&PciDevice{Addr: "0000:02:00.1", nl: nl}).FindLink()
-+	require.ErrorContains(t, err, "boom")
-+}
-+
- func TestPciDevice_Merge(t *testing.T) {
- 	t.Run("carries KernelIfName forward when fresh scan found none", func(t *testing.T) {
- 		old := &PciDevice{KernelIfaceName: "ens1f1v0"}
-```
-
-**File**: `pkg/networkdriver/types/types.go` (modified, +4/-0)
-```diff
-@@ -65,6 +65,10 @@ const (
- 
- var (
- 	errUnknownDeviceManagerType = errors.New("unknown device manager type")
-+
-+	// ErrLinkNotFound is returned when a device's netdev is not in the
-+	// caller's network namespace.
-+	ErrLinkNotFound = errors.New("link not found")
- )
- 
- // Interface name validation constants
+ ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
+-ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
++ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+ #
+ # cilium-envoy from github.com/cilium/proxy
+ #
 ```
 
 ---
 
-### Incident Patch 2: `0bdd5e5c` (2026-11-25)
-**Commit Message**: bpf: tests: cover NO_SNAT endpoints with ip-masq-agent and SNAT exclusion
+### Incident Patch 2: `57656e11` (2026-11-30)
+**Commit Message**: ci: update docs-builder
 
-`snat_v{4,6}_needs_masquerade()` skips SNAT for a pod packet when,
-among other cases:
+Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
-- the destination is in the SNAT exclusion CIDR, usually the native
-  routing CIDR
-- the source endpoint has the `NO_SNAT` flag
-- ip-masq-agent is enabled and the destination is in its CIDR list
-
-The exclusion CIDR and ip-masq-agent are turned on by config values
-(`ipv{4,6}_snat_exclusion` and `enable_ip_masq_agent_ipv{4,6}`). No
-test file turns them on, so the `NO_SNAT` tests never run with the
-other two checks active.
-
-Add `host_bpf_masq_exclusions.c`, which turns both on and sends UDP
-packets from a `NO_SNAT` endpoint and from a regular endpoint to a
-destination that is outside the exclusion CIDR and not in the
-ip-masq-agent list. Neither check skips SNAT for that destination, so
-only the `NO_SNAT` flag decides: the `NO_SNAT` endpoint keeps its
-source IP and the regular endpoint is masqueraded.
-
-Signed-off-by: Leonardo Di Giovanna <[REDACTED_EMAIL]>
-
-**File**: `bpf/tests/host_bpf_masq_exclusions.c` (added, +250/-0)
+**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,250 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/* Copyright Authors of Cilium */
-+
-+/* NO_SNAT and regular endpoints sending to a destination outside the SNAT
-+ * exclusion CIDR and not in the ip-masq-agent map, with both of these checks
-+ * turned on. Neither check skips SNAT for this destination, so only the
-+ * NO_SNAT flag decides whether the packet is SNATed.
-+ */
-+
-+#include <bpf/ctx/skb.h>
-+#include "common.h"
-+#include "pktgen.h"
-+
-+/* Enable code paths under test */
-+#define ENABLE_IPV4			1
-+#define ENABLE_IPV6			1
-+
-+#define NODE_IP				v4_node_one
-+
-+#define SERVER_IP			v4_ext_one
-+#define SERVER_IP_V6			v6_ext_node_one
-+#define SERVER_PORT			bpf_htons(80)
-+
-+/* Set port ranges to have deterministic source port selection */
-+#include "nodeport_defaults.h"
-+
-+static volatile const __u8 *node_mac = mac_one;
-+static volatile const __u8 *server_mac = mac_two;
-+
-+#include "lib/bpf_host.h"
-+
-+ASSIGN_CONFIG(union v4addr, nat_ipv4_masquerade, { .be32 = NODE_IP})
-+ASSIGN_CONFIG(union v6addr, nat_ipv6_masquerade, { .addr = v6_node_one_addr})
-+ASSIGN_CONFIG(bool, enable_masquerade_ipv6, true)
-+
-+ASSIGN_CONFIG(bool, enable_ipv4, true)
-+ASSIGN_CONFIG(bool, enable_ipv6, true)
-+ASSIGN_CONFIG(bool, enable_masquerade_ipv4, true)
-+ASSIGN_CONFIG(bool, enable_nodeport, true)
-+
-+ASSIGN_CONFIG(bool, enable_ip_masq_agent_ipv4, true)
-+ASSIGN_CONFIG(bool, enable_ip_masq_agent_ipv6, true)
-+
-+ASSIGN_CONFIG(struct ipv4_snat_exclusion_prefix, ipv4_snat_exclusion, {
-+	.dst_addr = { .be32 = IPV4(192, 168, 0, 0) },
-+	.bits = 16,
-+	.enabled = true,
-+})
-+
-+ASSIGN_CONFIG(struct ipv6_snat_exclusion_prefix, ipv6_snat_exclusion, {
-+	.dst_addr = { .addr = { 0xfd, 0x04 } },
-+	.dst_mask = { .addr = { 0xff, 0xff } },
-+	.enabled = true,
-+})
-+
-+#include "lib/endpoint.h"
-+
-+static __always_inline int udp_pod_to_server_v4(struct __ctx_buff *ctx)
-+{
-+	struct pktgen builder;
-+	struct udphdr *udp;
-+
-+	pktgen__init(&builder, ctx);
-+
-+	udp = pktgen__push_ipv4_udp_packet(&builder,
-+					   (__u8 *)node_mac, (__u8 *)server_mac,
-+					   v4_pod_one, SERVER_IP,
-+					   bpf_htons(12345), SERVER_PORT);
-+	if (!udp)
-+		return TEST_ERROR;
-+
-+	pktgen__finish(&builder);
-+	return 0;
-+}
-+
-+static __always_inline int udp_pod_to_server_v6(struct __ctx_buff *ctx)
-+{
-+	struct pktgen builder;
-+	struct udphdr *udp;
-+
-+	pktgen__init(&builder, ctx);
-+
-+	udp = pktgen__push_ipv6_udp_packet(&builder,
-+					   (__u8 *)node_mac, (__u8 *)server_mac,
-+					   (__u8 *)v6_pod_one, (__u8 *)SERVER_IP_V6,
-+					   bpf_htons(12345), SERVER_PORT);
-+	if (!udp)
-+		return TEST_ERROR;
-+
-+	pktgen__finish(&builder);
-+	return 0;
-+}
-+
-+static __always_inline int src_ip_check_v4(const struct __ctx_buff *ctx,
-+					   __be32 expected)
-+{
-+	void *data, *data_end;
-+	__u32 *status_code;
-+
-+	test_init();
-+
-+	endpoint_v4_del_entry(v4_pod_one);
-+
-+	data = (void *)(long)ctx_data(ctx);
-+	data_end = (void *)(long)ctx->data_end;
-+	if (data + sizeof(__u32) > data_end)
-+		test_fatal("status code out of bounds");
-+	status_code = data;
-+	assert(*status_code == CTX_ACT_OK);
-+
-+	data += sizeof(__u32);
-+	if (data + sizeof(struct ethhdr) > data_end)
-+		test_fatal("ctx doesn't fit ethhdr");
-+	data += sizeof(struct ethhdr);
-+	if (data + sizeof(struct iphdr) > data_end)
-+		test_fatal("ctx doesn't fit iphdr");
-+	struct iphdr *ip4 = data;
-+
-+	assert(ip4->saddr == expected);
-+	test_finish();
-+}
-+
-+static __always_inline int src_ip_check_v6(const struct __ctx_buff *ctx,
-+					   const __u8 *expected)
-+{
-+	void *data, *data_end;
-+	__u32 *status_code;
-+
-+	test_init();
-+
-+	endpoint_v6_del_entry((union v6addr *)v6_pod_one);
-+
-+	data = (void *)(long)ctx_data(ctx);
-+	data_end = (void *)(long)ctx->data_end;
-+	if (data + sizeof(__u32) > data_end)
-+		test_fatal("status code out of bounds");
-+	status_code = data;
-+	assert(*status_code == CTX_ACT_OK);
-+
-+	data += sizeof(__u32);
-+	if (data + sizeof(struct ethhdr) > data_end)
-+		test_fatal("ctx doesn't fit ethhdr");
-+	data += sizeof(struct ethhdr);
-+	if (data + sizeof(struct ipv6hdr) > data_end)
-+		test_fatal("ctx doesn't fit ipv6hdr");
-+	struct ipv6hdr *ip6 = data;
-+
-+	assert(!memcmp(&ip6->saddr, expected, 16));
-+	test_finish();
-+}
-+
-+/* NO_SNAT endpoints should not be masqueraded */
-+PKTGEN(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
-+int host_bpf_masq_exclusions_v4_1_no_snat_ep_pktgen(struct __ctx_buff *ctx)
-+{
-+	return udp_pod_to_server_v4(ctx);
-+}
-+
-+SETUP(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
-+int host_bpf_masq_exclusions_v4_1_no_snat_ep_setup(struct __ctx_buff *ctx)
-+{
-+	/* mark the source IP as a local endpoint with NO_SNAT flag */
-+	endpoint_v4_add_entry(v4_pod_one, 0, 0, ENDPOINT_F_NO_SNAT_V4, 0, 0, NULL, NULL);
-+
-+	return netdev_send_packet(ctx);
-+}
-+
-+CHECK(PROG_TYPE, "host_bpf_masq_exclusions_v4_1_no_snat_ep")
-+int host_bpf_masq_exclusions_v4_1_no_snat_ep_check(const struct __ctx_buff *ctx)
-+{
-+	/* source IP should stay the same */
-+	return src_ip_check_v4(ctx, v4_pod_one);
-+}
-+
-+PKTGEN(PROG_TYPE, "host_bp
+@@ -72,7 +72,7 @@ jobs:
+         uses: ./.github/actions/disk-cleanup
+ 
+       - name: Build HTML
+-        uses: docker://quay.io/cilium/docs-builder:2eb8d1105065246f2a708a65ef0000d68acebd36@sha256:590bf3487639f1828ddaed8cf3cbe0fdb8cd14bb40db0e3cb98804d2eb504240
++        uses: docker://quay.io/cilium/docs-builder:7f6c5bc172ef7aedc64c7282b72d156e4bf40416@sha256:6b97d880a6c7b2b6fdadc1f0897238ffdb957eb5e552b7992a1b6621f916b7c7
+         with:
+           entrypoint: ./Documentation/check-build.sh
+           args: html
+```
+
+**File**: `Documentation/Makefile` (modified, +1/-1)
+```diff
+@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
+ 
+ .PHONY: default clean help cilium-build cmdref epub latex html
+ 
+-DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:2eb8d1105065246f2a708a65ef0000d68acebd36@sha256:590bf3487639f1828ddaed8cf3cbe0fdb8cd14bb40db0e3cb98804d2eb504240
++DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:7f6c5bc172ef7aedc64c7282b72d156e4bf40416@sha256:6b97d880a6c7b2b6fdadc1f0897238ffdb957eb5e552b7992a1b6621f916b7c7
+ 
+ .PHONY: update-docs-builder-image
+ update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #50372** (2026-12-01): v1.18 Backports 2026-12-01 (@pippolo84)
-- **PR #50369** (2026-12-01): gha: retry cert-manager CRD download in conformance clustermesh workflow (@giorio94)
-- **PR #50359** (2026-12-01): v1.18 Backports 2026-11-30 (@ajmmm)
-- **PR #50357** (2026-11-30): datapath: make cluster-aware addressing and inter-cluster sNAT overridable (@ekoops)
-- **PR #50352** (2026-11-30): v1.19 Backports 2026-11-30 (@ajmmm)
-- **PR #50347** (2026-11-30): datapath: turn `LB_MAGLEV_LUT_SIZE` into runtime config (@ekoops)
+- **PR #50385** (2026-12-01): chore(deps): update dependency cilium/little-vm-helper to v0.0.35 (v1.20) (@cilium-renovate[bot])
+- **PR #50381** (2026-12-01): v1.18 Backports 2026-12-01 (@giorio94)
+- **PR #50380** (2026-12-01): v1.19 Backports 2026-12-01 (@giorio94)
+- **PR #50379** (2026-12-01): v1.20 Backports 2026-12-01 (@giorio94)
+- **PR #50377** (2026-12-01): ipam: test pod IP pool table updates and deletion and option validation (@ekoops)
+- **PR #50375** (2026-12-01): [v1.19] tunnel: set correct underlay protocol if disabled (@rgo3)
 
 ---
 
@@ -1918,74 +1398,31 @@ Signed-off-by: Leonardo Di Giovanna <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. network driver: use PCI address to discover VFs
+## X. images: update cilium-{runtime,builder}
 
 **RULE**:
-When implementing operations in `pkg/networkdriver/nri.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/actions/set-runtime-image/runtime-image.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ca16e358`: network driver: use PCI address to discover VFs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `26a7a286`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/networkdriver/nri.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/set-runtime-image/runtime-image.txt`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-			l, err := deviceLink(a.Device)
-				l, err = deviceLink(a.Device)
-				l, err := podLink(a)
-				// Rename back to original kernel name before moving to root
-				// namespace. Move it back even if this fails: the device is
-				// found by other means than its name.
-				if renamed, err := configureIfName(l, a.Device.KernelIfName()); err != nil {
-				} else {
-					l = renamed
-// linkFinder is implemented by devices whose netdev cannot be found by name,
-// such as SR-IOV VFs: their name changes once they have been in a pod.
-type linkFinder interface {
-	// FindLink returns the device's netdev in the caller's network namespace.
-	FindLink() (netlink.Link, error)
-}
-
-// deviceLink returns d's netdev in the caller's network namespace.
-func deviceLink(d types.Device) (netlink.Link, error) {
-	if f, ok := d.(linkFinder); ok {
-		return f.FindLink()
-	}
-	return safenetlink.LinkByName(d.KernelIfName())
-}
-
-// podLink returns the allocation's netdev in the pod network namespace (the
-// caller's): by its podIfName, which the driver set, or else as deviceLink
-// finds it.
-func podLink(a allocation) (netlink.Link, error) {
-	if a.Config.PodIfName != "" {
-		return safenetlink.LinkByName(a.Config.PodIfNam
+quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-			l, err := safenetlink.LinkByName(a.Device.KernelIfName())
-				l, err = safenetlink.LinkByName(a.Device.KernelIfName())
-				// Determine the interface name in the pod namespace
-				ifName := a.Device.KernelIfName()
-				if a.Config.PodIfName != "" {
-					ifName = a.Config.PodIfName
-				}
-
-				l, err := safenetlink.LinkByName(ifName)
-				// Rename back to original kernel name before moving to root namespace
-				l, err = configureIfName(l, a.Device.KernelIfName())
-				if err != nil {
-
-					// we want to continue here to clean up the remaining, even if this one failed
-					continue
+quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ca16e358` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `26a7a286` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

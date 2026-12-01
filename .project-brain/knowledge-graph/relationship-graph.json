@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T18:53:26.161Z",
+  "updated_at": "2026-12-01T19:12:13.373Z",
   "statistics": {
-    "total_nodes": 668,
-    "total_edges": 259,
+    "total_nodes": 669,
+    "total_edges": 260,
     "domain_distribution": {
       "D": 390,
       "M": 1,
-      "H": 139,
+      "H": 140,
       "J": 23,
       "K": 44,
       "L": 10,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 252,
+      "CONSTRAINED_BY_ARCHITECTURE": 253,
       "VERIFIED_BY_TEST": 3,
       "STYLED_BY_DESIGN": 4
     }
@@ -14901,6 +14901,29 @@
       ],
       "created_at": "2026-12-01T18:53:26.160Z",
       "updated_at": "2026-12-01T18:53:26.160Z"
+    },
+    "DOM-H-91A47097": {
+      "id": "DOM-H-91A47097",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "images: update cilium-{runtime,builder}",
+      "summary": "Prevents defects observed in production commit `26a7a286`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtim -> When implementing operations in `.github/actions/set-runtime-image/runtime-image.txt`, engineers MUST enforce rigorous boundary validation, ",
+      "confidence": 0.81,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://cilium-cilium/cilium-cilium-learnings.md",
+        "source_version": "63b8a362",
+        "observed_at": "2026-12-01T19:11:45.218Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (cilium-cilium)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-01T19:12:13.373Z",
+      "updated_at": "2026-12-01T19:12:13.373Z"
     }
   },
   "edges": [
@@ -17493,6 +17516,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-FC46EB35 [D] with Domain M",
       "created_at": "2026-12-01T18:53:26.161Z"
+    },
+    {
+      "id": "EDGE-DF6663F09E6E",
+      "sourceId": "DOM-H-91A47097",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-91A47097 [H] with Domain G",
+      "created_at": "2026-12-01T19:12:13.373Z"
     }
   ]
 }
