@@ -1,65 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-M0SK",
-    "timestamp": "2026-11-29T20:57:42.788Z",
-    "repository": "abue-ammar/tinycast",
-    "learningId": "learn-github-abue-ammar-tinycast",
-    "contentHash": "d82c046385d9beadc544e31ca4377b23644f5187227abfdb1ce026ce2ebe003d",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-YO7W",
-    "timestamp": "2026-11-29T21:07:33.020Z",
-    "repository": "apple/FastFrames-L",
-    "learningId": "learn-huggingface-apple-fastframes-l",
-    "contentHash": "7a88c942c1fcc0f8e6f75a5b692005bd46f05ab5c8a4174262f3e9cf4c29ee6a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-YPGP",
-    "timestamp": "2026-11-29T21:07:34.633Z",
-    "repository": "lapce/lapce",
-    "learningId": "learn-github-lapce-lapce",
-    "contentHash": "1089d349e42af69123627a635e7cdef74e35a17497f7f92c9419c0e970576f28",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-A4TX",
-    "timestamp": "2026-11-29T21:16:27.765Z",
-    "repository": "tencent/Hy4-flash",
-    "learningId": "learn-huggingface-tencent-hy4-flash",
-    "contentHash": "b51fa00e91144fefa1babedd1370bd97b692c7caff13a11543bd753a5168e1ba",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-A98M",
     "timestamp": "2026-11-29T21:16:33.478Z",
     "repository": "arkivanov/Decompose",
@@ -7492,6 +7432,66 @@
     "contentHash": "dd19913501da97fd0619947575579d14aa7389b33342ffe45709c5d8e4d6895d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JTD0",
+    "timestamp": "2026-12-01T10:43:28.740Z",
+    "repository": "netease-youdao/LobsterAI",
+    "learningId": "learn-github-netease-youdao-lobsterai",
+    "contentHash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JUWZ",
+    "timestamp": "2026-12-01T10:43:30.755Z",
+    "repository": "convaiinnovations/laya",
+    "learningId": "learn-huggingface-convaiinnovations-laya",
+    "contentHash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-K1MM",
+    "timestamp": "2026-12-01T10:43:39.454Z",
+    "repository": "react/react-native",
+    "learningId": "learn-github-react-react-native",
+    "contentHash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-K827",
+    "timestamp": "2026-12-01T10:43:47.791Z",
+    "repository": "dathere/qsv",
+    "learningId": "learn-github-dathere-qsv",
+    "contentHash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:32:51.865Z",
+  "last_updated": "2026-12-01T10:44:22.850Z",
   "directives": [
     {
       "id": "CD-001",
@@ -88950,6 +88950,39 @@
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-D5F96B-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-JTKJ",
+      "directive_title": "resolve CodeQL alerts across DSH bundles and renderer",
+      "source_repo": "netease-youdao/LobsterAI",
+      "source_commit": "781a7aae",
+      "staged_file": "11_INBOX/candidate-directives/CD-JTKJ-resolve-codeql-alerts-across-dsh-bundles-and-renderer.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KZ3P",
+      "directive_title": "[iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o",
+      "source_repo": "react-react-native-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KZ3P-ios-fix-nan-passed-to-coregraphics-for-outset-boxshadow-with-negative-spread-o.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-KB2Y",
+      "directive_title": "security): resolve CodeQL alerts across DSH bundles and renderer",
+      "source_repo": "netease-youdao-lobsterai-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-KB2Y-security-resolve-codeql-alerts-across-dsh-bundles-and-renderer.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
     }
   ]
 }

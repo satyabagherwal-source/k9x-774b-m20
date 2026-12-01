@@ -22756,5 +22756,20 @@
     "downloads": 0,
     "qualityScore": 1170,
     "discoveredAt": "2026-12-01T05:54:00.786Z"
+  },
+  {
+    "name": "LobsterAI",
+    "fullName": "netease-youdao/LobsterAI",
+    "url": "https://github.com/netease-youdao/LobsterAI",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Open-source, local-first desktop AI agent powered by DeepSeek Harness (DSH) — native Office editing, browser & computer use, multi-agent, MCP, plugins & scheduled tasks, controllable via WeChat, WeCom, Feishu, DingTalk, QQ, Telegram & Discord.",
+    "stars": 6231,
+    "forks": 987,
+    "openIssues": 169,
+    "language": "TypeScript",
+    "qualityScore": 3762,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-01T10:39:49.638Z"
   }
 ]

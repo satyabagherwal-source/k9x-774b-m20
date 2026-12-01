@@ -115,8 +115,8 @@
     "sourceUrl": "https://huggingface.co/convaiinnovations/laya",
     "sourceVersion": "hf-convaiinnovations-laya",
     "license": "Open-Source",
-    "contentHash": "a1a3788bf1dae4939fbb9cf5b6896a4066bb81ce427c706b8fb3c58c35421cdb",
-    "lastHarvestedAt": "2026-11-30T00:47:49.878Z",
+    "contentHash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
+    "lastHarvestedAt": "2026-12-01T10:43:30.760Z",
     "learningId": "learn-huggingface-convaiinnovations-laya"
   },
   "hf-edge0-audio8-asr-infinite": {
@@ -2363,10 +2363,10 @@
     "repository": "dathere/qsv",
     "platform": "github",
     "sourceUrl": "https://github.com/dathere/qsv",
-    "sourceVersion": "c54c0668",
+    "sourceVersion": "bac7b498",
     "license": "NOASSERTION",
-    "contentHash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
-    "lastHarvestedAt": "2026-11-30T20:34:58.759Z",
+    "contentHash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
+    "lastHarvestedAt": "2026-12-01T10:43:47.796Z",
     "learningId": "learn-github-dathere-qsv"
   },
   "assistant-ui-assistant-ui": {
@@ -10273,10 +10273,10 @@
     "repository": "react/react-native",
     "platform": "github",
     "sourceUrl": "https://github.com/react/react-native",
-    "sourceVersion": "868828f0",
+    "sourceVersion": "03a67659",
     "license": "MIT",
-    "contentHash": "d72f3f33a29a631395cedccd2dc517a0b4583f13fffcf626f12c039e36d8b8b9",
-    "lastHarvestedAt": "2026-11-30T00:47:57.308Z",
+    "contentHash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
+    "lastHarvestedAt": "2026-12-01T10:43:39.459Z",
     "learningId": "learn-github-react-react-native"
   },
   "faker-js-faker": {
@@ -13808,5 +13808,15 @@
     "contentHash": "cac17bb66182f1a28ec8aa2a6d611a7d539e28f3ad7627af9004a1b4d98f75bb",
     "lastHarvestedAt": "2026-12-01T05:56:15.491Z",
     "learningId": "learn-huggingface-harness-hub-inkling-2-mini-pi-adapted"
+  },
+  "netease-youdao-lobsterai": {
+    "repository": "netease-youdao/LobsterAI",
+    "platform": "github",
+    "sourceUrl": "https://github.com/netease-youdao/LobsterAI",
+    "sourceVersion": "781a7aae",
+    "license": "MIT",
+    "contentHash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
+    "lastHarvestedAt": "2026-12-01T10:43:28.745Z",
+    "learningId": "learn-github-netease-youdao-lobsterai"
   }
 }

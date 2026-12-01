@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T10:32:50.003Z",
+  "updated_at": "2026-12-01T10:43:51.416Z",
   "stats": {
-    "total_discovered": 12232,
-    "approved_pending_harvest": 11607,
+    "total_discovered": 12237,
+    "approved_pending_harvest": 11612,
     "harvested_count": 0,
     "rejected_count": 625,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11638,
+      "COMMUNITY_AND_EXPERT": 11643,
       "OFFICIAL_DOCUMENTATION": 336,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -264758,6 +264758,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/android-kotlin-multiplatform-samples-learnings.md",
         "fileName": "android-kotlin-multiplatform-samples-learnings.md"
+      }
+    },
+    "SRC-12919814A601": {
+      "id": "SRC-12919814A601",
+      "url": "https://github.com/netease-youdao/LobsterAI",
+      "title": "https://github.com/netease-youdao/LobsterAI",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:43:51.032Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+        "fileName": "netease-youdao-lobsterai-learnings.md"
+      }
+    },
+    "SRC-D25ED7D24E44": {
+      "id": "SRC-D25ED7D24E44",
+      "url": "https://github.com/user-attachments/assets/456861e4-cfc9-491c-9fa7-8c84742bb835",
+      "title": "https://github.com/user-attachments/assets/456861e4-cfc9-491c-9fa7-8c84742bb835",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:43:51.163Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+        "fileName": "netease-youdao-lobsterai-learnings.md"
+      }
+    },
+    "SRC-386230C0015C": {
+      "id": "SRC-386230C0015C",
+      "url": "https://discord.com/api/v10",
+      "title": "https://discord.com/api/v10",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:43:51.248Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+        "fileName": "netease-youdao-lobsterai-learnings.md"
+      }
+    },
+    "SRC-63B088281C45": {
+      "id": "SRC-63B088281C45",
+      "url": "https://bots.qq.com/app/getAppAccessToken",
+      "title": "https://bots.qq.com/app/getAppAccessToken",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:43:51.332Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+        "fileName": "netease-youdao-lobsterai-learnings.md"
+      }
+    },
+    "SRC-E6B3A382DD7C": {
+      "id": "SRC-E6B3A382DD7C",
+      "url": "https://api.sgroup.qq.com/",
+      "title": "https://api.sgroup.qq.com/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T10:43:51.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+        "fileName": "netease-youdao-lobsterai-learnings.md"
       }
     }
   }

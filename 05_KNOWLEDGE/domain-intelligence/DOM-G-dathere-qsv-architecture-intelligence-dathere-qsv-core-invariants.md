@@ -4,24 +4,24 @@
 {
   "source_repository": "dathere/qsv",
   "source_url": "https://github.com/dathere/qsv",
-  "source_version": "9b4d6a5e",
+  "source_version": "bac7b498",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T16:30:38.494Z",
+  "timestamp": "2026-12-01T10:43:48.054Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dathere-qsv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `9b4d6a5e`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T16:30:38.494Z`  
+> **Provenance**: Harvested from [dathere/qsv](https://github.com/dathere/qsv) (Revision: `bac7b498`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T10:43:48.054Z`  
 > **Learning ID**: `learn-github-dathere-qsv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence), I (Content & Information Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dathere/qsv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dathere-qsv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dathere/qsv](https://github.com/dathere/qsv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:30:36.846Z  
+> **Harvest Timestamp**: 2026-12-01T10:43:47.132Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Blazing-fast, Neuro-symbolic Data-Wrangling toolkit
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 3897 stars
+- **Stars / Engagement**: 3904 stars
 
 ---
 
@@ -2293,65 +2293,145 @@ mod tests;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c0e5f40a` (2026-11-30)
-**Commit Message**: fix(viz gallery): size Data Schematic grid cells to each panel's height [skip ci] (#5151)
+### Incident Patch 1: `fe54cf4b` (2026-12-01)
+**Commit Message**: chore: remove RUSTSEC-2026-0620 cargo audit exception and workarounds
 
-Inline Data Schematic panels carry an explicit layout.height, which Plotly
-honors over the cell's fixed 340px. The 540px tile maps (and a 420px violin)
-overflowed into the row below, and a map's MapLibre attribution floated over
-the neighboring panel. Size each cell from the panel's layout.height instead,
-falling back to 340px.
+now that we upgraded self_update and zipsign
 
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+[skip ci]
 
-**File**: `examples/viz/gallery.html` (modified, +2/-2)
+**File**: `.cargo/audit.toml` (modified, +0/-14)
 ```diff
-@@ -240,10 +240,10 @@ <h1>qsv viz gallery <i>(An Interactive Viz is worth a Million Rows)</i></h1>
-   --dict-info --dictionary allegheny_dogs_dict.schema.json --geojson allegheny_zip_boundaries.geojson \
-   --feature-id-key properties.ZIP -o smart_data_schematic_smarter_curated_dictionary_region_code_zip_choropleth.html</code></pre></div></figcaption><iframe src="smart_allegheny_dogs.html" class="dash" scrolling="no" loading="lazy" allowfullscreen allow="fullscreen" title="smart Data Schematic (--smarter, curated --dictionary, region-code zip choropleth)"></iframe></figure>
- <figure class="cell full" id="fig-smart-data-schematic-denominator-aware-region-rate"><figcaption><span class="t">smart Data Schematic (denominator-aware region rate)</span><span class="d">Auto Data Schematic for district_requests: the same region map, drawn twice. A choropleth colored by raw row <b>counts</b> is largely a population map — the district with the most people files the most requests — so <b>Riverside</b> (240k residents, 480 requests) leads the count panel purely on size. The <b>rate</b> panel beside it divides by each district's population and inverts the ranking: <b>Old&nbsp;Quarter</b> tops it at 6.0 requests per 1,000 residents on 40% of Riverside's volume. The denominator is <b>declared, never guessed</b> — here by <code>x-qsv.denominator: {&quot;column&quot;: &quot;population&quot;, &quot;level&quot;: &quot;geo.county&quot;}</code> on the region column in the curated dictionary. The <b>level</b> declares which geography those values describe, and is checked against the region column's own concept: a denominator describing a <i>different</i> geography from the one the map is keyed by is refused rather than charted. The case that motivates it is a <i>coarser</i> one — state populations against county regions — which is constant within each region and positive, so it passes every data-derived check while charting a confidently wrong rate. A hint that declares no level still charts, and says so in its subtitle. <code>--denominator-key properties.POP2020</code> would instead read it from the boundary file, and <code>viz choropleth --denominator</code> turns a standalone map into a rate map. The scale (per 1,000 / 10,000 / 100,000) is chosen from the MEDIAN rate, so one freak district can't rescale the map, and hover keeps the raw count and the named denominator beside the rate — with <b>no</b> share-of-total line, since a rate is intensive. A region map with no denominator available instead says so in its subtitle. The districts are <b>synthetic</b>, laid out on a grid at the geographic centre of the contiguous US; only the shape of the fallacy is real.</span><div class="cmdbox"><button class="copy" type="button" title="Copy" aria-label="Copy command to clipboard" data-cmd="qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html"><svg class="ci-copy" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z"></path><path d="M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z"></path></svg><svg class="ci-check" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L1.72 9.78a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 11.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"></path></svg></button><pre class="cmd"><code>qsv viz smart district_requests.csv --dict-info --dictionary district_requests_dict.schema.json \
--  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
-+  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
+@@ -66,20 +66,6 @@ ignore = [
+     # forks without exec. reqwest's cookie is already the patched 0.18.3. Clears when
+     # webdriver (0.54.0 is still the latest) moves to cookie >=0.18.3. See dathere/qsv#5109.
+     "RUSTSEC-2026-0594",
+-
+-    # RUSTSEC-2026-0620: curve25519-dalek AVX-512 backend scalar-multiplication bug.
+-    #   qsv (self_update) -> self_update 1.3.3 -> zipsign-api 0.2.2
+-    #       -> ed25519-dalek 2.2.0 -> curve25519-dalek 4.1.3
+-    # 4.1.x only selects the AVX-512 backend when built with a NIGHTLY compiler and run
+-    # on an avx512ifma+avx512vl CPU, so stable-built releases are unaffected. The
+-    # qsv-nightly x86_64 prebuilts force the serial backend
+-    # (`--cfg curve25519_dalek_backend="serial"` in publish-nightly.yml and
+-    # test-publish-nightly.yml). Even on the
+-    # buggy backend, the advisory's worst case for ed25519 is a valid signature under
+-    # an attacker-chosen public key being rejected; self_update only verifies against
+-    # qsv's embedded key. Clears when zipsign-api moves to ed25519-dalek 3
+-    # (curve25519-dalek >= 5.1.0); zipsign-api 0.2.2 is still the latest.
+-    "RUSTSEC-2026-0620",
+ ]
+ 
+ [yanked]
 ```
 
-**File**: `examples/viz/gen_gallery.py` (modified, +11/-1)
+**File**: `.github/workflows/publish-nightly.yml` (modified, +2/-2)
 ```diff
-@@ -1872,6 +1872,12 @@ def grid_cols(args):
-     return 2
+@@ -43,7 +43,7 @@ jobs:
+             default-features:
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
++            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
+           - os: windows-latest
+             os-name: windows
+             target: x86_64-pc-windows-msvc
+@@ -53,7 +53,7 @@ jobs:
+             default-features: --no-default-features
+             addl-qsvlite-features:
+             addl-qsvdp-features:
+-            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort --cfg curve25519_dalek_backend="serial"
++            addl-rustflags: -C target-cpu=x86-64-v3 -Z unstable-options -C panic=immediate-abort
  
+     steps:
+     - name: Installing Rust toolchain
+```
+
+**File**: `.github/workflows/test-publish-nightly.yml` (modified, +3/-3)
+```diff
+@@ -77,21 +77,21 @@ jobs:
+     #     sudo ln -s /usr/bin/g++ /usr/bin/musl-g++        
+     - name: Build qsv-nightly
+       env:
+-        RUSTFLAGS: --emit=asm --cfg curve25519_dalek_backend="serial"
++        RUSTFLAGS: --emit=asm
+       # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+       # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+       shell: bash
+       run: cargo +${{ matrix.rust }} build --profile ${{ contains(matrix.job.addl-build-args, 'luau') && 'release-luau' || 'release' }} --bin qsv -Z build-std=std --target ${{ matrix.job.target }} ${{ matrix.job.addl-build-args }},feature_capable ${{ matrix.job.default-features }}
+     - name: Build qsvlite-nightly
+       env:
+-        RUSTFLAGS: --emit=asm --cfg curve25519_dalek_backend="serial"
++        RUSTFLAGS: --emit=asm
+       # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+       # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+       shell: bash
+       run: cargo +${{ matrix.rust }} build --release --bin qsvlite -Z build-std=std,panic_abort -Z build-std-features=panic_immediate_abort ${{ matrix.job.addl-qsvlite-features != '' && format('--features=lite,self_update,{0}', matrix.job.addl-qsvlite-features) || '--features=lite,self_update' }} --target ${{ matrix.job.target }} ${{ matrix.job.default-features }}
+     - name: Build qsvdp-nightly
+       env:
+-        RUSTFLAGS: --emit=asm --cfg curve25519_dalek_backend="serial"
++        RUSTFLAGS: --emit=asm
+       # actions-rs/cargo is archived/Node20-deprecated (qsv #4002); invoke cargo directly.
+       # `+${{ matrix.rust }}` pins the toolchain vs a stale per-directory rustup override on self-hosted runners.
+       shell: bash
+```
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ ### Changed
  
-+def panel_height(panel, default=340):
-+    """A Data Schematic panel's layout.height in px, or `default` when it sets none."""
-+    height = (panel.get("layout") or {}).get("height")
-+    return int(height) if isinstance(height, (int, float)) and height > 0 else default
-+
-+
- def cleanup_sidecars():
-     # `viz smart` writes a stats cache next to the CSV; `--smarter` (via its internal
-     # `moarstats --advanced`) also auto-creates an `.idx` index; `--bivariate` additionally
-@@ -2508,8 +2514,12 @@ def main():
-             panels = result["panels"]
-             figs.append(panels)
-             cols = grid_cols(args)
-+            # size each cell to its panel's own layout.height: Plotly honors an explicit height
-+            # over the div's, so a 540px map in a fixed 340px cell overflows into the row below
-+            # (taking its MapLibre attribution with it).
-             cells = "".join(
--                f'<div id="{gid}-p{k}" style="height:340px"></div>' for k in range(len(panels)))
-+                f'<div id="{gid}-p{k}" style="height:{panel_height(panel)}px"></div>'
-+                for k, panel in enumerate(panels))
-             fig_divs.append(
-                 f'<figure class="cell full" id="{anchor}">{figcaption_html(title, desc, args)}'
-                 f'<div style="display:grid;grid-template-columns:repeat({cols},minmax(0,1fr));'
+ - CARTO maps keep the OpenStreetMap and CARTO credits visible after panning, including smart dashboards and the gallery, with or without a key ([#5149](https://github.com/dathere/qsv/pull/5149)).
++- **Security:** `self_update` 1.3.4 now uses `curve25519-dalek` 5.1.0, which fixes [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). `cargo audit` no longer ignores that advisory, and the `qsv-nightly` x86_64 builds no longer force `curve25519-dalek`'s serial backend.
+ 
+ ## [30.0.0] - 2026-11-30 🧬 The "Data Twins & Time Buckets" Release ⏱️
+ 
+```
+
+---
+
+### Incident Patch 2: `bac7b498` (2026-12-01)
+**Commit Message**: build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (#5152)
+
+Bumps [cross-spawn](https://github.com/moxystudio/node-cross-spawn) from 7.0.6 to 7.1.2.
+- [Release notes](https://github.com/moxystudio/node-cross-spawn/releases)
+- [Changelog](https://github.com/moxystudio/node-cross-spawn/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/moxystudio/node-cross-spawn/compare/v7.0.6...v7.1.2)
+
+---
+updated-dependencies:
+- dependency-name: cross-spawn
+  dependency-version: 7.1.2
+  dependency-type: indirect
+...
+
+Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+
+**File**: `.claude/skills/package-lock.json` (modified, +3/-3)
+```diff
+@@ -764,9 +764,9 @@
+       }
+     },
+     "node_modules/cross-spawn": {
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+       "license": "MIT",
+       "dependencies": {
+         "path-key": "^3.1.0",
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5152** (2026-12-01): build(deps): bump cross-spawn from 7.0.6 to 7.1.2 in /.claude/skills (@dependabot[bot])
 - **PR #5151** (2026-11-30): fix(viz gallery): size Data Schematic grid cells to each panel's height (@jqnatividad)
 - **PR #5150** (2026-11-30): benchmarks: make the luau --no-globals filter benchmarks filter (bm 10.4.0) (@jqnatividad)
+- **PR #5149** (2026-11-30): feat(viz): support deployment-owned CARTO basemap keys (@KingEmma7)
 - **PR #5148** (2026-11-30): docs(benchmarks): publish the 30.0.0 run (@jqnatividad)
 - **PR #5147** (2026-11-30): build(deps): bump anthropics/claude-code-action from 1.0.289 to 1.0.290 (@dependabot[bot])
-- **PR #5146** (2026-11-30): build(deps): bump github/codeql-action from 4.39.4 to 4.39.5 (@dependabot[bot])
-- **PR #5145** (2026-11-30): bench: add timebucketp benchmarks (benchmarks.sh 10.3.0) (@jqnatividad)
 
 ---
 
@@ -2365,37 +2445,6 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
-
-
----
-
-## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
-
-## X. viz gallery): size Data Schematic grid cells to each panel's height [skip ci]
-
-**RULE**:
-When implementing operations in `examples/viz/gallery.html`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dathere/qsv. All inputs crossing module boundaries must be explicitly verified before state persistence.
-
-**WHY**:
-Prevents defects observed in production commit `c0e5f40a`: viz gallery): size Data Schematic grid cells to each panel's height [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
-
-**WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/viz/gallery.html`.
-
-**VERIFIED IMPLEMENTATION PATTERN**:
-```rust
-// Verified production-grade fix pattern:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:230px"></div><div id="g54-p1" style="height:540px"></div><div id="g54-p2" style="height:540px"></div><div id="g54-p3" style="height:540px"></div><div id="g54-p4" style="height:420px"></div><div id="g54-p5" style="height:
-```
-
-**NEGATIVE CONSTRAINT**:
-```rust
-// Induced defect failure mode:
-  --geojson district_boundaries.geojson -o smart_data_schematic_denominator_aware_region_rate.html</code></pre></div></figcaption><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px"><div id="g54-p0" style="height:340px"></div><div id="g54-p1" style="height:340px"></div><div id="g54-p2" style="height:340px"></div><div id="g54-p3" style="height:340px"></div><div id="g54-p4" style="height:340px"></div><div id="g54-p5" style="height:340px"></div><div id="g54-p6" style="height:340px"></div><div id="g54-p7" style="height:340px"></div></div></figure>
-```
-
-**VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c0e5f40a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

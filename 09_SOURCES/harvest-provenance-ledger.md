@@ -14969,3 +14969,8 @@ Every entry in this ledger must capture:
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `e956bf39` | Multi-dimensional audit evidence | 2026-12-01T10:09:06.154Z |
 | `learn-github-android-kotlin-multiplatform-samples` | `https://github.com/android/kotlin-multiplatform-samples` | `6c1890ea` | Multi-dimensional audit evidence | 2026-12-01T10:32:38.728Z |
 | `learn-github-apache-shardingsphere` | `https://github.com/apache/shardingsphere` | `47cd8f0e` | Multi-dimensional audit evidence | 2026-12-01T10:32:46.107Z |
+| `learn-github-netease-youdao-lobsterai` | `https://github.com/netease-youdao/LobsterAI` | `781a7aae` | Multi-dimensional audit evidence | 2026-12-01T10:43:28.745Z |
+| `learn-huggingface-convaiinnovations-laya` | `https://huggingface.co/convaiinnovations/laya` | `hf-convaii` | Multi-dimensional audit evidence | 2026-12-01T10:43:30.760Z |
+| `learn-github-react-react-native` | `https://github.com/react/react-native` | `03a67659` | Multi-dimensional audit evidence | 2026-12-01T10:43:39.459Z |
+| `learn-github-dathere-qsv` | `https://github.com/dathere/qsv` | `bac7b498` | Multi-dimensional audit evidence | 2026-12-01T10:43:47.796Z |
+| `learn-dom-h-b391af29` | `project://react-react-native` | `03a67659` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/react-react-native-learnings.md` | 2026-12-01T10:44:22.073Z |

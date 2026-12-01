@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T10:32:52.979Z",
-  "total_verified_learnings": 9174,
+  "last_updated": "2026-12-01T10:44:23.342Z",
+  "total_verified_learnings": 9175,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28425,
+  "total_items": 28437,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114093,10 +114093,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-react-react-native-technical-construction-intelligence-react-react-native-core-i.md",
       "title": "Technical Construction Intelligence: react/react-native Core Invariants",
       "repository": "react/react-native",
-      "source_version": "868828f0",
-      "content_hash": "05765cce6ee717dfd37737739cfc3750b151ffc4bc14e6bf409cd42f0014b6f4",
+      "source_version": "03a67659",
+      "content_hash": "4bc34158099e6fb19823c314a689e98f2ffec117fce315abd7a6d46c67fc532b",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T00:47:57.787Z"
+      "persisted_at": "2026-12-01T10:43:39.925Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native",
@@ -114105,10 +114105,10 @@
       "relative_path": "08_VERIFICATION/react-react-native-verification-protocol-empirical-defect-shield-for-react-react.md",
       "title": "Verification Protocol: Empirical Defect Shield for react/react-native",
       "repository": "react/react-native",
-      "source_version": "868828f0",
-      "content_hash": "c0512ce31b78bb4ba3f1586fb433f2860feadc70d3d68d16b9c698f43e4da5e3",
+      "source_version": "03a67659",
+      "content_hash": "6024bc0a733786bd8e776a311f3812ce5c7e5b0eff6e3be591a3ca0c37881438",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:47:57.998Z"
+      "persisted_at": "2026-12-01T10:43:40.130Z"
     },
     "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mixelpixx-kicad-mcp-server-learnings-core-invariants",
@@ -221199,8 +221199,8 @@
       "slug": "dathere-qsv",
       "platform": "github",
       "source_url": "https://github.com/dathere/qsv",
-      "source_version": "c54c0668",
-      "content_hash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
+      "source_version": "bac7b498",
+      "content_hash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
       "dossier_path": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dathere-qsv-learnings.md",
       "promoted_rules": [
@@ -221555,7 +221555,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T20:34:58.410Z",
+      "verified_at": "2026-12-01T10:43:47.498Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222812,10 +222812,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-dathere-qsv-architecture-intelligence-dathere-qsv-core-invariants.md",
       "title": "Architecture Intelligence: dathere/qsv Core Invariants",
       "repository": "dathere/qsv",
-      "source_version": "9b4d6a5e",
-      "content_hash": "2be9728507ebfd2ae411da0af77f31e59504cf1abd7dfa1113385f925d85aa1b",
+      "source_version": "bac7b498",
+      "content_hash": "2141b330742ba2580703ce7585b72b66702e9a7c6793da3c82e499f829f85506",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:30:38.725Z"
+      "persisted_at": "2026-12-01T10:43:48.059Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-minimaxai-minimax-h3-learnings-core-invariant",
@@ -276940,8 +276940,8 @@
       "slug": "react-react-native",
       "platform": "github",
       "source_url": "https://github.com/react/react-native",
-      "source_version": "868828f0",
-      "content_hash": "d72f3f33a29a631395cedccd2dc517a0b4583f13fffcf626f12c039e36d8b8b9",
+      "source_version": "03a67659",
+      "content_hash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
       "dossier_path": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/react-react-native-learnings.md",
       "promoted_rules": [
@@ -276984,6 +276984,11 @@
           "number": 11304,
           "title": "Add OkHttp 3 compatibility CI for ReactAndroid",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11551,
+          "title": "[iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -276991,7 +276996,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:47:57.043Z",
+      "verified_at": "2026-12-01T10:43:39.194Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -277082,9 +277087,9 @@
       "title": "Technical Construction Intelligence: react-react-native-learnings Core Invariants",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "1cc0719e7ab36ff55efcbf8cd2bd88ead4ba25efac9e70f469701ba126650dfe",
+      "content_hash": "b2b143e825ffda60762b1df656f4aa1c91b014a6b41016f0145098529841e6c8",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T00:48:39.136Z"
+      "persisted_at": "2026-12-01T10:44:23.093Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-react-react-native-learnings",
@@ -277094,9 +277099,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for react-react-native-learnings",
       "repository": "react-react-native-learnings",
       "source_version": "HEAD",
-      "content_hash": "716ddd7ee9cb03c19eebca6393ef634931a42051f101d187b40e0f97dc95e02e",
+      "content_hash": "7d1166e817185712208ecb34d504c39e967683fe0529f8ebf2dca9de6e34c6e6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T00:48:39.383Z"
+      "persisted_at": "2026-12-01T10:44:23.342Z"
     },
     "learn-github-mswjs-msw": {
       "learning_id": "learn-github-mswjs-msw",
@@ -287536,7 +287541,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "a1a3788bf1dae4939fbb9cf5b6896a4066bb81ce427c706b8fb3c58c35421cdb",
+      "content_hash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
       "dossier_path": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md",
       "promoted_rules": [
@@ -287561,7 +287566,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T00:47:49.594Z",
+      "verified_at": "2026-12-01T10:43:30.469Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -287578,9 +287583,9 @@
       "title": "Research & Knowledge Intelligence: convaiinnovations/laya Core Invariants",
       "repository": "convaiinnovations/laya",
       "source_version": "hf-convaiinnovations-laya",
-      "content_hash": "7c1fa10ab9ee0f4152a89eb885772d4f2758d9b9bdb37925971fc1b4be78112a",
+      "content_hash": "580cbb70e68c563f00e2173f431dd2d67ec2d19f2db219a832974eeadd88cfd0",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:47:50.118Z"
+      "persisted_at": "2026-12-01T10:43:31.008Z"
     },
     "rule-9054": {
       "learning_id": "rule-9054",
@@ -287704,9 +287709,9 @@
       "title": "Research & Knowledge Intelligence: hf-convaiinnovations-laya-learnings Core Invariants",
       "repository": "hf-convaiinnovations-laya-learnings",
       "source_version": "HEAD",
-      "content_hash": "3d8dc848859077faa3c2ab250daf5427e5bf58b93f872784bf24c93992abb9c5",
+      "content_hash": "6ad31f9ca8caa7d33c2de0b0934509072faa9fe1abdebc93c67107ebefb7afb4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T00:48:09.934Z"
+      "persisted_at": "2026-12-01T10:43:52.816Z"
     },
     "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case": {
       "item_id": "candidate_directive-ext-auth-align-domain-rule-matching-for-ascii-case",
@@ -392059,6 +392064,175 @@
       "content_hash": "20eafe732e3cd50914af2f050acf8b21f9c60ef45b6a8f1218410af0c32ad6cc",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T10:32:50.500Z"
+    },
+    "learn-github-netease-youdao-lobsterai": {
+      "learning_id": "learn-github-netease-youdao-lobsterai",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "netease-youdao/LobsterAI",
+      "repository": "netease-youdao/LobsterAI",
+      "slug": "netease-youdao-lobsterai",
+      "platform": "github",
+      "source_url": "https://github.com/netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "content_hash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
+      "dossier_path": "07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/netease-youdao-lobsterai-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11550,
+          "title": "resolve CodeQL alerts across DSH bundles and renderer",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T10:43:28.470Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11550": {
+      "learning_id": "rule-11550",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11550,
+      "title": "resolve CodeQL alerts across DSH bundles and renderer",
+      "source_url": "https://github.com/netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T10:43:28.470Z"
+    },
+    "candidate_directive-resolve-codeql-alerts-across-dsh-bundles-and-renderer": {
+      "item_id": "candidate_directive-resolve-codeql-alerts-across-dsh-bundles-and-renderer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-JTKJ-resolve-codeql-alerts-across-dsh-bundles-and-renderer.md",
+      "title": "resolve CodeQL alerts across DSH bundles and renderer",
+      "repository": "netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "content_hash": "181f249eabe1dc7a05ae87885233735dad0374d0a156cfd4d7225220ddf425e1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:29.015Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-netease-youdao-lobsterai-technical-construction-intelligence-netease-youdao-lobs.md",
+      "title": "Technical Construction Intelligence: netease-youdao/LobsterAI Core Invariants",
+      "repository": "netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "content_hash": "52d83477d77caa7afa8be533d68fed5181d68bd18aeca86140a29d0082b40682",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:29.281Z"
+    },
+    "agent_contract-agent-contract-netease-youdao-lobsterai-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-netease-youdao-lobsterai-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/netease-youdao-lobsterai-agent-contract-netease-youdao-lobsterai-autonomous-spec.md",
+      "title": "Agent Contract: netease-youdao/LobsterAI Autonomous Specialist Persona",
+      "repository": "netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "content_hash": "a7cf532e44082251b354fb9a584212b7252053794c697625611a4ed2e9d58ca1",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:29.508Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-netease-youdao-lobsterai": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-netease-youdao-lobsterai",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/netease-youdao-lobsterai-verification-protocol-empirical-defect-shield-for-netea.md",
+      "title": "Verification Protocol: Empirical Defect Shield for netease-youdao/LobsterAI",
+      "repository": "netease-youdao/LobsterAI",
+      "source_version": "781a7aae",
+      "content_hash": "6c48185eab6a227fda1776784c6dc7eacc868a57193ead9caa1a4cb69c37f65d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T10:43:29.708Z"
+    },
+    "rule-11551": {
+      "learning_id": "rule-11551",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11551,
+      "title": "[iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o",
+      "source_url": "https://github.com/react/react-native",
+      "source_version": "03a67659",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T10:43:39.194Z"
+    },
+    "candidate_directive-ios-fix-nan-passed-to-coregraphics-for-outset-boxshadow-with-negative-spread-o": {
+      "item_id": "candidate_directive-ios-fix-nan-passed-to-coregraphics-for-outset-boxshadow-with-negative-spread-o",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KZ3P-ios-fix-nan-passed-to-coregraphics-for-outset-boxshadow-with-negative-spread-o.md",
+      "title": "[iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o",
+      "repository": "react-react-native-learnings",
+      "source_version": "HEAD",
+      "content_hash": "dfeaff2ab78bdafc67245b677c65ed25b44f20933c6d436818886b4f2b7fe253",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:44:22.850Z"
+    },
+    "candidate_directive-security-resolve-codeql-alerts-across-dsh-bundles-and-renderer": {
+      "item_id": "candidate_directive-security-resolve-codeql-alerts-across-dsh-bundles-and-renderer",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-KB2Y-security-resolve-codeql-alerts-across-dsh-bundles-and-renderer.md",
+      "title": "security): resolve CodeQL alerts across DSH bundles and renderer",
+      "repository": "netease-youdao-lobsterai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "40f904ca9edf80712d041f2530fa61b448a91a648cf62833ec69e2ef4b4ae651",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:51.710Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-learnings-core-inva": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-learnings-core-inva",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-netease-youdao-lobsterai-learnings-technical-construction-intelligence-netease-y.md",
+      "title": "Technical Construction Intelligence: netease-youdao-lobsterai-learnings Core Invariants",
+      "repository": "netease-youdao-lobsterai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bc33c25941cc9eac5e284ca666bbdd02159e0bfbb15be93d9217352452767f46",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:51.943Z"
+    },
+    "agent_contract-agent-contract-netease-youdao-lobsterai-learnings-autonomous-specialist-persona": {
+      "item_id": "agent_contract-agent-contract-netease-youdao-lobsterai-learnings-autonomous-specialist-persona",
+      "artifact_type": "agent_contract",
+      "target_folder": "02_AGENT_INTELLIGENCE",
+      "relative_path": "02_AGENT_INTELLIGENCE/netease-youdao-lobsterai-learnings-agent-contract-netease-youdao-lobsterai-learn.md",
+      "title": "Agent Contract: netease-youdao-lobsterai-learnings Autonomous Specialist Persona",
+      "repository": "netease-youdao-lobsterai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "30a07ea2c5edb09566e612f916faa2252f958c5ac1eb29c1ca6ec39a614b6aa3",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T10:43:52.154Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-netease-youdao-lobsterai-learn": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-netease-youdao-lobsterai-learn",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/netease-youdao-lobsterai-learnings-verification-protocol-empirical-defect-shield.md",
+      "title": "Verification Protocol: Empirical Defect Shield for netease-youdao-lobsterai-learnings",
+      "repository": "netease-youdao-lobsterai-learnings",
+      "source_version": "HEAD",
+      "content_hash": "bf545076bb1a3099b67144ccbef6540f1f9c79cf525474bf16155a0e9b46161c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T10:43:52.338Z"
     }
   },
   "ai-builder-brain": {

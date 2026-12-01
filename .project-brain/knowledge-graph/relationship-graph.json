@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T08:32:07.395Z",
+  "updated_at": "2026-12-01T10:44:22.070Z",
   "statistics": {
-    "total_nodes": 656,
-    "total_edges": 248,
+    "total_nodes": 657,
+    "total_edges": 249,
     "domain_distribution": {
       "D": 384,
       "M": 1,
-      "H": 135,
+      "H": 136,
       "J": 23,
       "K": 43,
       "L": 10,
@@ -22,7 +22,7 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 243,
+      "CONSTRAINED_BY_ARCHITECTURE": 244,
       "VERIFIED_BY_TEST": 2,
       "STYLED_BY_DESIGN": 3
     }
@@ -14626,6 +14626,29 @@
       ],
       "created_at": "2026-12-01T08:32:07.395Z",
       "updated_at": "2026-12-01T08:32:07.395Z"
+    },
+    "DOM-H-B391AF29": {
+      "id": "DOM-H-B391AF29",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "[iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o",
+      "summary": "Prevents defects observed in production commit `0fcf6ecc`: [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread on -> When implementing operations in `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm`, engineers MUST enforce rigorous boundary validat",
+      "confidence": 0.86,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://react-react-native/react-react-native-learnings.md",
+        "source_version": "03a67659",
+        "observed_at": "2026-12-01T10:43:38.168Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (react-react-native)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G"
+      ],
+      "created_at": "2026-12-01T10:44:22.070Z",
+      "updated_at": "2026-12-01T10:44:22.070Z"
     }
   },
   "edges": [
@@ -17108,6 +17131,16 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-D-76B1EA89 [D] with Domain M",
       "created_at": "2026-12-01T04:59:23.747Z"
+    },
+    {
+      "id": "EDGE-43EA081CD796",
+      "sourceId": "DOM-H-B391AF29",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-B391AF29 [H] with Domain G",
+      "created_at": "2026-12-01T10:44:22.070Z"
     }
   ]
 }

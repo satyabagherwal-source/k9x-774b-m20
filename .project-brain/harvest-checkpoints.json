@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T10:32:46.120Z",
+  "last_updated": "2026-12-01T10:43:47.805Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -37,14 +37,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-convaiinnovations-laya",
-      "content_hash": "a1a3788bf1dae4939fbb9cf5b6896a4066bb81ce427c706b8fb3c58c35421cdb",
-      "verified_at": "2026-11-30T00:47:49.885Z",
+      "content_hash": "84e38edfa669a898c945880bc97cc79e9ef1eee34b020a101eecae25e4f84506",
+      "verified_at": "2026-12-01T10:43:30.768Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:47:49.885Z"
+      "last_updated": "2026-12-01T10:43:30.768Z"
     },
     "Edge0/Audio8-ASR-Infinite": {
       "repository": "Edge0/Audio8-ASR-Infinite",
@@ -3681,14 +3681,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-dathere-qsv",
-      "content_hash": "a36977c0b7c83fd38e223aadb9726ae3b09cb92650e0167df7e3165fccab96e4",
-      "verified_at": "2026-11-30T20:34:58.769Z",
+      "content_hash": "2b27c298ef385b748807144151a44b6b61efaa77689b8e7e6695d12f3e7b7a89",
+      "verified_at": "2026-12-01T10:43:47.804Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T20:34:58.769Z"
+      "last_updated": "2026-12-01T10:43:47.804Z"
     },
     "assistant-ui/assistant-ui": {
       "repository": "assistant-ui/assistant-ui",
@@ -15426,14 +15426,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-react-react-native",
-      "content_hash": "d72f3f33a29a631395cedccd2dc517a0b4583f13fffcf626f12c039e36d8b8b9",
-      "verified_at": "2026-11-30T00:47:57.316Z",
+      "content_hash": "96bda96f157bbe1ef277314c2ab5d26d8de35a11624e9cb8f9ab47ddba5a3d93",
+      "verified_at": "2026-12-01T10:43:39.467Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T00:47:57.316Z"
+      "last_updated": "2026-12-01T10:43:39.467Z"
     },
     "faker-js/faker": {
       "repository": "faker-js/faker",
@@ -20879,6 +20879,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T05:56:15.500Z"
+    },
+    "netease-youdao/LobsterAI": {
+      "repository": "netease-youdao/LobsterAI",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-netease-youdao-lobsterai",
+      "content_hash": "f3fdcfc0da672376f712364873e395b76d30eeb83b2221cdfdcb96dbbe36f149",
+      "verified_at": "2026-12-01T10:43:28.754Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-01T10:43:28.754Z"
     }
   },
   "repos": {

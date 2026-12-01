@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:32:46.116Z",
-  "total_cycles_completed": 14158,
-  "total_learnings_persisted": 14158,
-  "total_rules_promoted": 12511,
+  "last_updated": "2026-12-01T10:43:47.801Z",
+  "total_cycles_completed": 14162,
+  "total_learnings_persisted": 14162,
+  "total_rules_promoted": 12513,
   "history": [
-    {
-      "timestamp": "2026-11-30T19:15:43.327Z",
-      "repository": "duckdb/duckdb",
-      "learningId": "learn-github-duckdb-duckdb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:24:45.468Z",
-      "repository": "ccore/Inkling-2-Mini-3D-Coder",
-      "learningId": "learn-huggingface-ccore-inkling-2-mini-3d-coder",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:24:48.094Z",
-      "repository": "autotrust/AutoTrust-Decider-Pro-Vision-27B",
-      "learningId": "learn-huggingface-autotrust-jev-27b-vl",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T19:24:57.072Z",
-      "repository": "prometheus/prometheus",
-      "learningId": "learn-github-prometheus-prometheus",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T19:25:01.332Z",
       "repository": "cilium/cilium",
@@ -1403,6 +1375,34 @@
       "repository": "apache/shardingsphere",
       "learningId": "learn-github-apache-shardingsphere",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:43:28.752Z",
+      "repository": "netease-youdao/LobsterAI",
+      "learningId": "learn-github-netease-youdao-lobsterai",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:43:30.765Z",
+      "repository": "convaiinnovations/laya",
+      "learningId": "learn-huggingface-convaiinnovations-laya",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:43:39.465Z",
+      "repository": "react/react-native",
+      "learningId": "learn-github-react-react-native",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T10:43:47.801Z",
+      "repository": "dathere/qsv",
+      "learningId": "learn-github-dathere-qsv",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

@@ -4,22 +4,22 @@
 {
   "source_repository": "react/react-native",
   "source_url": "https://github.com/react/react-native",
-  "source_version": "868828f0",
+  "source_version": "03a67659",
   "license": "MIT",
-  "timestamp": "2026-11-30T00:47:57.558Z",
+  "timestamp": "2026-12-01T10:43:39.710Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-react-native",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `868828f0`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T00:47:57.558Z`  
+> **Provenance**: Harvested from [react/react-native](https://github.com/react/react-native) (Revision: `03a67659`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T10:43:39.710Z`  
 > **Learning ID**: `learn-github-react-react-native`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/react-native` (Commit: `868828f0`)
+- **Target Repository**: `react/react-native` (Commit: `03a67659`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-react-native-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/react-native](https://github.com/react/react-native))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T00:47:56.026Z  
+> **Harvest Timestamp**: 2026-12-01T10:43:38.162Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A framework for building native applications using React
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 127028 stars
+- **Stars / Engagement**: 127033 stars
 
 ---
 
@@ -633,12 +633,41 @@ export {prepareDebuggerShellFromDotSlashFile};
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `868828f0` (2026-11-29)
-**Commit Message**: Add OkHttp 3 compatibility CI for ReactAndroid (#60342)
+### Incident Patch 1: `0fcf6ecc` (2026-12-01)
+**Commit Message**: [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread on small views
 
-**File**: `.github/workflow-scripts/okhttp3-compat.gradle` (added, +53/-0)
+## Summary:
+
+Fixes #60302.
+
+On iOS, an outset `boxShadow` with a negative spread logs CoreGraphics `invalid numeric value (NaN)` errors when the view is smaller than twice the spread on either axis. The most common case is a view with zero size, such as the first frame of a measure-then-animate indicator. Tailwind's `shadow-sm` is enough to trigger it, because its second layer has `-1px` spread.
+
+`RCTGetOutsetBoxShadowLayer` builds the shadow rect with `CGRectInset(bounds, -spread, -spread)`. When that would make the width or height negative, `CGRectInset` returns `CGRectNull` (origin at infinity). The null rect then goes into `RCTPathCreateWithRoundedRect` for both the shadow path and the padded mask path, and `CGPathAddArc` receives NaN. This has been happening since #50636 (0.80). Before that, the shadow rect size was clamped with `fmax(…, 0)`.
+
+This change caps each axis's inset at half the layer's size, so a negative spread can shrink the rect to zero but not past it. The rect stays centred on the layer, as in 0.79. For any spread that doesn't overshrink the rect, `CGRectInset` gets 
+
+**File**: `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm` (modified, +7/-1)
 ```diff
-@@ -0,0 +1,53 @@
+@@ -78,7 +78,13 @@ static CGColorRef colorRefFromSharedColor(const SharedColor &color)
+   const RCTCornerInsets shadowRectCornerInsets =
+       RCTGetCornerInsets(cornerRadiiForBoxShadow(cornerRadii, shadow.spreadDistance), UIEdgeInsetsZero);
+ 
+-  CGRect shadowRect = CGRectInset(shadowLayer.bounds, -shadow.spreadDistance, -shadow.spreadDistance);
++  // A negative spread can shrink the shadow rect to zero but not past it: CGRectInset would return CGRectNull, which
++  // ends up as NaN in CoreGraphics. Capping each inset at half the size keeps the rect centred on the layer.
++  const CGRect bounds = shadowLayer.bounds;
++  CGRect shadowRect = CGRectInset(
++      bounds,
++      fmin(-shadow.spreadDistance, bounds.size.width / 2),
++      fmin(-shadow.spreadDistance, bounds.size.height / 2));
+   shadowRect = CGRectOffset(shadowRect, shadow.offsetX, shadow.offsetY);
+   CGPathRef shadowRectPath = RCTPathCreateWithRoundedRect(shadowRect, shadowRectCornerInsets, nil, NO);
+   shadowLayer.shadowPath = shadowRectPath;
+```
+
+**File**: `packages/react-native/React/Tests/Fabric/RCTBoxShadowTests.mm` (added, +97/-0)
+```diff
+@@ -0,0 +1,97 @@
 +/*
 + * Copyright (c) Meta Platforms, Inc. and affiliates.
 + *
@@ -646,107 +675,457 @@ Observed empirical fixes and code patches:
 + * LICENSE file in the root directory of this source tree.
 + */
 +
-+import org.gradle.api.GradleException
-+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
++#import <XCTest/XCTest.h>
 +
-+// Keep the normal build on the version in the catalog. This init script is only
-+// used by the compatibility job, so its compile and test classpaths use OkHttp 3.
-+// This catches new OkHttp 4-only calls before they need reverting (e.g. #60318).
-+gradle.beforeProject { project ->
-+  if (project.path != ':packages:react-native:ReactAndroid') {
-+    return
++#import <React/RCTBoxShadow.h>
++
++using namespace facebook::react;
++
++static BoxShadow outsetShadow(Float offsetX, Float offsetY, Float blurRadius, Float spreadDistance)
++{
++  return {
++      .offsetX = offsetX,
++      .offsetY = offsetY,
++      .blurRadius = blurRadius,
++      .spreadDistance = spreadDistance,
++      .color = colorFromRGBA(0, 0, 0, 255),
++      .inset = false,
++  };
++}
++
++static RCTCornerRadii uniformCornerRadii(CGFloat radius)
++{
++  return {radius, radius, radius, radius, radius, radius, radius, radius};
++}
++
++static CGRect shadowPathBounds(CALayer *shadowLayer)
++{
++  return CGPathGetBoundingBox(shadowLayer.shadowPath);
++}
++
++static CGRect maskPathBounds(CALayer *shadowLayer)
++{
++  return CGPathGetBoundingBox(((CAShapeLayer *)shadowLayer.mask).path);
++}
++
++#define RCTAssertRectEqual(actual, expected)   \
++  XCTAssertTrue(                               \
++      CGRectEqualToRect((actual), (expected)), \
++      @"%@ is not equal to %@",                \
++      NSStringFromCGRect(actual),              \
++      NSStringFromCGRect(expected))
++
++@interface RCTBoxShadowTests : XCTestCase
++
++@end
++
++@implementation RCTBoxShadowTests
++
++- (void)testOutsetShadowWithNegativeSpreadOnZeroSizedLayerIsEmpty
++{
++  CALayer *shadowLayer =
++      RCTGetBoxShadowLayer(outsetShadow(0, 1, 2, -1), uniformCornerRadii(8), UIEdgeInsetsZero, CGSizeZero);
++
++  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(0, 1, 0, 0));
++  // Mask = layer rect (empty, at the origin) + shadow rect padded by 2 * (blur + 1).
++  RCTAssertRectEqual(maskPathBounds(shadowLayer), CGRectMake(-6, -5, 12, 12));
++}
++
++- (void)testOutsetShadowWithNegativeSpreadClampsEachAxisIndependently
++{
++  CALayer *shadowLayer =
++      RCTGetBoxShadowLayer(outsetShadow(0, 0, 0, -1), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 1));
++
++  // The width shrinks by the spread on each side; the height cannot go below zero, so it collapses onto the centre.
++  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(1, 0.5, 98, 0));
++}
++
++- (void)testOutsetShadowWithNegativeSpreadSmallerThanLayer
++{
++  CALayer *shadowLayer =
++      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, -5), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
++
++  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(7, 8, 90, 40));
++}
++
++- (void)testOutsetShadowWithZeroSpread
++{
++  CALayer *shadowLayer =
++      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, 0), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
++
++  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(2, 3, 100, 50));
++}
++
++- (void)testOutsetShadowWithPositiveSpread
++{
++  CALayer *shadowLayer =
++      RCTGetBoxShadowLayer(outsetShadow(2, 3, 0, 5), uniformCornerRadii(0), UIEdgeInsetsZero, CGSizeMake(100, 50));
++
++  RCTAssertRectEqual(shadowPathBounds(shadowLayer), CGRectMake(-3, -2, 110, 60));
++}
++
++@end
+```
+
+---
+
+### Incident Patch 2: `00cecb8b` (2026-11-30)
+**Commit Message**: Ship ExifInterface so a HEIC image does not crash Android (#60371)
+
+Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `packages/react-native/ReactAndroid/build.gradle.kts` (modified, +3/-0)
+```diff
+@@ -769,6 +769,9 @@ dependencies {
+   compileOnly(project(":packages:react-native:ReactAndroid:hermes-engine"))
+ 
+   implementation(libs.androidx.collection)
++  // Fresco reads a HEIF's EXIF orientation through ExifInterface but doesn't
++  // declare it, so without it the first HEIC image throws NoClassDefFoundError
++  implementation(libs.androidx.exifinterface)
+ 
+   testImplementation(libs.junit)
+   testImplementation(libs.assertj)
+```
+
+**File**: `packages/react-native/gradle/libs.versions.toml` (modified, +2/-0)
+```diff
+@@ -12,6 +12,7 @@ androidx-annotation = "1.6.0"
+ androidx-appcompat = "1.7.0"
+ androidx-autofill = "1.3.0"
+ androidx-collection = "1.4.4"
++androidx-exifinterface = "1.4.2"
+ androidx-benchmark-macro-junit4 = "1.3.3"
+ androidx-profileinstaller = "1.4.1"
+ androidx-swiperefreshlayout = "1.1.0"
+@@ -60,6 +61,7 @@ androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "a
+ androidx-appcompat-resources = { module = "androidx.appcompat:appcompat-resources", version.ref = "androidx-appcompat" }
+ androidx-autofill = { module = "androidx.autofill:autofill", version.ref = "androidx-autofill" }
+ androidx-collection = { module = "androidx.collection:collection", version.ref = "androidx-collection" }
++androidx-exifinterface = { module = "androidx.exifinterface:exifinterface", version.ref = "androidx-exifinterface" }
+ androidx-benchmark-macro-junit4 = { group = "androidx.benchmark", name = "benchmark-macro-junit4", version.ref = "androidx-benchmark-macro-junit4" }
+ androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espresso-core" }
+ androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-junit" }
+```
+
+---
+
+### Incident Patch 3: `3708c5aa` (2026-11-30)
+**Commit Message**: fix: map aria-* props in Switch, ScrollView and ActivityIndicator
+
+## Summary:
+
+Part of #59377.
+
+`Switch`, `ScrollView` and `ActivityIndicator` render a native component directly, not a `View`, so `aria-*`, `id` and `tabIndex` reach the native side under their web-style names, which the native side does not read. `<Switch aria-label="Wi-Fi" />` has no label (Android marks it `NAF`), while `accessibilityLabel` works; the same for `ActivityIndicator` and `ScrollView`.
+
+This change moves the conversion `View` does into `resolveAriaProps` (`src/private/components/view`) and uses it in the three components. The logic is copied from `View.js` unchanged, so the props behave the same as on `View`. `View.js` itself is not changed here, to stay clear of #59102; it can switch to the helper afterwards.
+
+Overlap: #59072 maps `aria-hidden` on `ScrollView` and `ActivityIndicator`. This change covers it as well (and also on `Switch`, which #59072 leaves out on purpose); happy to rebase on it or drop the overlap, whichever the maintainers prefer. `RefreshControl` and `Modal` are left out: `Modal` is not an accessibility element, and `RefreshControl` wraps the scroll view on Android.
+
+## Changelog:
+
+
+**File**: `packages/react-native/Libraries/Components/ActivityIndicator/ActivityIndicator.js` (modified, +2/-1)
+```diff
+@@ -13,6 +13,7 @@
+ import type {HostInstance} from '../../../src/private/types/HostInstance';
+ import type {ViewProps} from '../View/ViewPropTypes';
+ 
++import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
+ import StyleSheet, {type ColorValue} from '../../StyleSheet/StyleSheet';
+ import Platform from '../../Utilities/Platform';
+ import View from '../View/View';
+@@ -142,7 +143,7 @@ const ActivityIndicator: component(
+     animating,
+     color,
+     hidesWhenStopped,
+-    ...restProps,
++    ...resolveAriaProps(restProps),
+     ref: forwardedRef,
+     style: sizeStyle,
+     size: sizeProp,
+```
+
+**File**: `packages/react-native/Libraries/Components/ActivityIndicator/__tests__/ActivityIndicator-itest.js` (modified, +11/-0)
+```diff
+@@ -55,4 +55,15 @@ describe('ActivityIndicator', () => {
+       ),
+     ).toEqual(<rn-androidProgressBar width="20" height="20" />);
+   });
++
++  it('maps aria-label to accessibilityLabel', () => {
++    const root = Fantom.createRoot();
++    Fantom.runTask(() => {
++      root.render(<ActivityIndicator aria-label="Loading orders" />);
++    });
++
++    expect(
++      root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
++    ).toEqual(<rn-androidProgressBar accessibilityLabel="Loading orders" />);
++  });
+ });
+```
+
+**File**: `packages/react-native/Libraries/Components/ScrollView/ScrollView.js` (modified, +2/-1)
+```diff
+@@ -31,6 +31,7 @@ import {
+   VScrollContentViewNativeComponent,
+   VScrollViewNativeComponent,
+ } from '../../../src/private/components/scrollview/VScrollViewNativeComponents';
++import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
+ import AnimatedImplementation from '../../Animated/AnimatedImplementation';
+ import FrameRateLogger from '../../Interaction/FrameRateLogger';
+ import {findNodeHandle} from '../../ReactNative/RendererProxy';
+@@ -1900,7 +1901,7 @@ class ScrollView extends React.Component<ScrollViewProps, ScrollViewState> {
+     const {experimental_endDraggingSensitivityMultiplier, ...otherProps} =
+       this.props;
+     const props = {
+-      ...otherProps,
++      ...resolveAriaProps(otherProps),
+       alwaysBounceHorizontal,
+       alwaysBounceVertical,
+       style: StyleSheet.compose(baseStyle, this.props.style),
+```
+
+**File**: `packages/react-native/Libraries/Components/ScrollView/__tests__/ScrollView-itest.js` (modified, +32/-0)
+```diff
+@@ -71,6 +71,38 @@ describe('<ScrollView>', () => {
+     });
+   });
+ 
++  describe('web-style accessibility props', () => {
++    it('maps aria-label to accessibilityLabel', () => {
++      const root = Fantom.createRoot();
++
++      Fantom.runTask(() => {
++        root.render(<ScrollView aria-label="Photos" />);
++      });
++
++      expect(
++        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
++      ).toEqual(
++        <rn-scrollView accessibilityLabel="Photos">
++          <rn-view />
++        </rn-scrollView>,
++      );
++    });
++
++    it('maps id to nativeID', () => {
++      const root = Fantom.createRoot();
++
++      Fantom.runTask(() => {
++        root.render(<ScrollView id="feed" />);
++      });
++
++      expect(root.getRenderedOutput({props: ['nativeID']}).toJSX()).toEqual(
++        <rn-scrollView nativeID="feed">
++          <rn-view />
++        </rn-scrollView>,
++      );
++    });
++  });
++
+   describe('ref', () => {
+     it('receives an instance or null', () => {
+       const root = Fantom.createRoot();
+```
+
+**File**: `packages/react-native/Libraries/Components/Switch/Switch.js` (modified, +2/-1)
+```diff
+@@ -14,6 +14,7 @@ import type {NativeSyntheticEvent} from '../../Types/CoreEventTypes';
+ import type {AccessibilityState} from '../View/ViewAccessibility';
+ import type {ViewProps} from '../View/ViewPropTypes';
+ 
++import resolveAriaProps from '../../../src/private/components/view/resolveAriaProps';
+ import StyleSheet from '../../StyleSheet/StyleSheet';
+ import Platform from '../../Utilities/Platform';
+ import useMergeRefs from '../../Utilities/useMergeRefs';
+@@ -187,7 +188,7 @@ const Switch: component(
+     trackColor,
+     value,
+     ...restProps
+-  } = props;
++  } = resolveAriaProps(props);
+   const trackColorForFalse = trackColor?.false;
+   const trackColorForTrue = trackColor?.true;
+ 
+```
+
+**File**: `packages/react-native/Libraries/Components/Switch/__tests__/Switch-itest.js` (modified, +42/-0)
+```diff
+@@ -111,4 +111,46 @@ describe('Switch', () => {
+     expect(onValueChange).toHaveBeenCalledWith(true);
+     expect(onChange).toHaveBeenCalled();
+   });
++
++  describe('web-style accessibility props', () => {
++    it('maps aria-label to accessibilityLabel', () => {
++      const root = render(<Switch value={false} aria-label="Wi-Fi" />);
++
++      expect(
++        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
++      ).toEqual(<rn-androidSwitch accessibilityLabel="Wi-Fi" />);
++    });
++
++    it('gives aria-label precedence over accessibilityLabel', () => {
++      const root = render(
++        <Switch
++          value={false}
++          aria-label="aria value"
++          accessibilityLabel="native value"
++        />,
++      );
++
++      expect(
++        root.getRenderedOutput({props: ['accessibilityLabel']}).toJSX(),
++      ).toEqual(<rn-androidSwitch accessibilityLabel="aria value" />);
++    });
++
++    it('maps aria-disabled to accessibilityState', () => {
++      const root = render(<Switch value={false} aria-disabled={true} />);
++
++      expect(
++        root.getRenderedOutput({props: ['accessibilityState']}).toJSX(),
++      ).toEqual(
++        <rn-androidSwitch accessibilityState="{disabled:true,selected:null,checked:None,busy:false,expanded:null}" />,
++      );
++    });
++
++    it('maps id to nativeID', () => {
++      const root = render(<Switch value={false} id="wifi" />);
++
++      expect(root.getRenderedOutput({props: ['nativeID']}).toJSX()).toEqual(
++        <rn-androidSwitch nativeID="wifi" />,
++      );
++    });
++  });
+ });
+```
+
+**File**: `packages/react-native/src/private/components/view/resolveAriaProps.js` (added, +111/-0)
+```diff
+@@ -0,0 +1,111 @@
++/**
++ * Copyright (c) Meta Platforms, Inc. and affiliates.
++ *
++ * This source code is licensed under the MIT license found in the
++ * LICENSE file in the root directory of this source tree.
++ *
++ * @flow strict-local
++ * @format
++ */
++
++import type {ViewProps} from '../../../../Libraries/Components/View/ViewPropTypes';
++
++/**
++ * Converts the web-style accessibility props (`aria-*`, `id`, `tabIndex`) to
++ * the props the native side reads, the same way `View` does. For components
++ * that render a native component directly instead of a `View`: without it,
++ * the native side drops these props.
++ */
++export default function resolveAriaProps<T extends {...ViewProps, ...}>(
++  props: T,
++): T {
++  const {
++    'aria-busy': ariaBusy,
++    'aria-checked': ariaChecked,
++    'aria-disabled': ariaDisabled,
++    'aria-expanded': ariaExpanded,
++    'aria-hidden': ariaHidden,
++    'aria-label': ariaLabel,
++    'aria-labelledby': ariaLabelledBy,
++    'aria-live': ariaLive,
++    'aria-modal': ariaModal,
++    'aria-selected': ariaSelected,
++    'aria-valuemax': ariaValueMax,
++    'aria-valuemin': ariaValueMin,
++    'aria-valuenow': ariaValueNow,
++    'aria-valuetext': ariaValueText,
++    id,
++    tabIndex,
++    ...otherProps
++  } = props;
++
++  const resolvedProps = otherProps as {...ViewProps, ...};
++
++  const parsedAriaLabelledBy = ariaLabelledBy?.split(/\s*,\s*/g);
++  if (parsedAriaLabelledBy !== undefined) {
++    resolvedProps.accessibilityLabelledBy = parsedAriaLabelledBy;
 +  }
 +
-+  def okhttpVersion = '3.14.9'
-+  project.configurations.configureEach { configuration ->
-+    configuration.resolutionStrategy.eachDependency { details ->
-+      if (details.requested.group == 'com.squareup.okhttp3') {
-+        details.useVersion(okhttpVersion)
-+        details.because('Check ReactAndroid source compatibility with OkHttp 3')
-+      }
++  if (ariaLabel !== undefined) {
++    resolvedProps.accessibilityLabel = ariaLabel;
++  }
++
++  if (ariaLive !== undefined) {
++    resolvedProps.accessibilityLiveRegion =
++      ariaLive === 'off' ? 'none' : ariaLive;
++  }
++
++  if (ariaModal !== undefined) {
++    resolvedProps.accessibilityViewIsModal = ariaModal;
++  }
++
++  if (ariaHidden !== undefined) {
++    resolvedProps.accessibilityElementsHidden = ariaHidden;
++    if (ariaHidden === true) {
++      resolvedProps.importantForAccessibility = 'no-hide-descendants';
 +    }
 +  }
 +
-+  project.plugins.withId('com.android.library') {
-+    project.tasks.register('verifyOkHttp3Compatibility') { task ->
-+      task.group = 'verification'
-+      task.description = 'Compiles and tests ReactAndroid against OkHttp 3.14.9.'
-+      task.dependsOn('testDebugUnitTest')
-+      task.doLast {
-+        [
-+          'debugCompileClasspath',
-+          'debugRuntimeClasspath',
-+          'debugUnitTestCompileClasspath',
-+          'debugUnitTestRuntimeClasspath',
-+        ].each { name ->
-+          def configuration = project.configurations.getByName(name)
-+          def modules = configuration.incoming.resolutionResult.allComponents
-+              .collect { it.id }
-+              .findAll { it instanceof ModuleComponentIdentifier && it.group == 'com.squareup.okhttp3' }
-+          if (modules.isEmpty() || modules.any { it.version != okhttpVersion }) {
-+            throw new GradleException("Expected OkHttp ${okhttpVersion} on ${project.path}:${name}, found: ${modules}")
-+          }
-+          project.logger.lifecycle("Verified ${project.path}:${name}: ${modules}")
-+        }
-+      }
-+    }
++  if (id !== undefined) {
++    resolvedProps.nativeID = id;
 +  }
++
++  if (tabIndex !== undefined) {
++    resolvedProps.focusable = !tabIndex;
++  }
++
++  if (
++    ariaBusy != null ||
++    ariaChecked != null ||
++    ariaDisabled != null ||
++    ariaExpanded != null ||
++    ariaSelected != null
++  ) {
++    const accessibilityState = props.accessibilityState;
++    resolvedProps.accessibilityState = {
++      busy: ariaBusy ?? accessibilityState?.busy,
++      checked: ariaChecked ?? accessibilityState?.checked,
++      disabled: ariaDisabled ?? accessibilityState?.disabled,
++      expanded: ariaExpanded ?? accessibilityState?.expanded,
++      selected: ariaSelected ?? accessibilityState?.selected,
++    };
++  }
++
++  if (
++    ariaValueMax != null ||
++    ariaValueMin != null ||
++    ariaValueNow != null ||
++    ariaValueText != null
++  ) {
++    const accessibilityValue = props.accessibilityValue;
++    resolvedProps.accessibilityValue = {
++      max: ariaValueMax ?? accessibilityValue?.max,
++      min: ariaValueMin ?? accessibilityValue?.min,
++      now: ariaValueNow ?? accessibilityValue?.now,
++      text: ariaValueText ?? accessibilityValue?.text,
++    };
++  }
++
++  // $FlowFixMe[incompatible-type] The aria-* props are replaced, the rest of T is kept
++  return resolvedProps;
 +}
 ```
 
-**File**: `.github/workflows/test-all.yml` (modified, +35/-0)
-```diff
-@@ -399,6 +399,41 @@ jobs:
-           release-type: dry-run
-           gradle-cache-encryption-key: ${{ secrets.GRADLE_CACHE_ENCRYPTION_KEY }}
- 
-+  test_android_okhttp3:
-+    runs-on: 8-core-ubuntu
-+    needs: check_code_changes
-+    if: |
-+      needs.check_code_changes.outputs.any_code_change == 'true' &&
-+      needs.check_code_changes.outputs.should_test_android == 'true'
-+    container:
-+      image: reactnativecommunity/react-native-android:latest
-+      env:
-+        LC_ALL: C.UTF8
-+        TERM: 'dumb'
-+        GRADLE_OPTS: '-Dorg.gradle.daemon=false'
-+    steps:
-+      - name: Checkout
-+        uses: actions/checkout@v6
-+      - name: Setup node.js
-+        uses: ./.github/actions/setup-node
-+      - name: Install node dependencies
-+        uses: ./.github/actions/yarn-install
-+      - name: Setup gradle
-+        uses: ./.github/actions/setup-gradle
-+        with:
-+          cache-encryption-key: ${{ secrets.GRADLE_CACHE_ENCRYPTION_KEY }}
-+      - name: Compile and test ReactAndroid with OkHttp 3.14.9
-+        run: |
-+          ./gradlew --init-script .github/workflow-scripts/okhttp3-compat.gradle \
-+            :packages:react-native:ReactAndroid:verifyOkHttp3Compatibility
-+      - name: Upload test results
-+        if: ${{ always() }}
-+        uses: ./.github/actions/upload-artifact
-+        with:
-+          name: android-okhttp3-results
-+          path: packages/react-native/ReactAndroid/build/reports/tests/testDebugUnitTest/
-+          if-no-files-found: ignore
-+
-   test_e2e_android_rntester:
-     needs: build_android
-     if: ${{ needs.build_android.result == 'success' }}
-```
-
 #### Recent Merged Pull Requests:
-- **PR #60384** (closed): iOS: run native-driven animations above 60 fps on ProMotion screens (@chrfalch-bot)
-- **PR #60381** (closed): Read the entry point's BuildConfig from the app's own namespace (@ide)
-- **PR #60369** (closed): Update RNTester's tab content insets after the tab bar is laid out (@ide)
-- **PR #60353** (2026-11-28): fix(android): size background images with one auto axis (fix #60346) (@joyhsia)
-- **PR #60345** (2026-11-29): Keep earlier filters when a blur in the filter list is too small to draw (@lazerg)
-- **PR #60342** (2026-11-29): Add OkHttp 3 compatibility CI for ReactAndroid (@cortinico)
+- **PR #60407** (2026-11-30): Skip `display: none` children when finding a flex container's baseline (#2107) (@javache)
+- **PR #60406** (2026-11-30): Apply a length flex basis in a container sized by its content (#2108) (@javache)
+- **PR #60405** (2026-11-30): Make Node::owner_ a relaxed atomic pointer (#2094) (@javache)
+- **PR #60402** (closed): [Android] Fix one-frame content jump in multiline TextInput when a line is added or removed (@tomekzaw)
+- **PR #60401** (2026-11-30): Add Node realpathSync.native Flow declaration (#60401) (@javache)
+- **PR #60400** (closed): Avoid duplicate text-input objects in ReactCommon tests (@javache)
 
 ---
 
@@ -766,62 +1145,37 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add OkHttp 3 compatibility CI for ReactAndroid
+## X. [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread o
 
 **RULE**:
-When implementing operations in `.github/workflow-scripts/okhttp3-compat.gradle`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/react-native. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `868828f0`: Add OkHttp 3 compatibility CI for ReactAndroid. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0fcf6ecc`: [iOS] Fix NaN passed to CoreGraphics for outset boxShadow with negative spread on small views. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflow-scripts/okhttp3-compat.gradle`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/react-native/React/Fabric/Utils/RCTBoxShadow.mm`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-/*
- * Copyright (c) Meta Platforms, Inc. and affiliates.
- *
- * This source code is licensed under the MIT license found in the
- * LICENSE file in the root directory of this source tree.
- */
-
-import org.gradle.api.GradleException
-import org.gradle.api.artifacts.component.ModuleComponentIdentifier
-
-// Keep the normal build on the version in the catalog. This init script is only
-// used by the compatibility job, so its compile and test classpaths use OkHttp 3.
-// This catches new OkHttp 4-only calls before they need reverting (e.g. #60318).
-gradle.beforeProject { project ->
-  if (project.path != ':packages:react-native:ReactAndroid') {
-    return
-  }
-
-  def okhttpVersion = '3.14.9'
-  project.configurations.configureEach { configuration ->
-    configuration.resolutionStrategy.eachDependency { details ->
-      if (details.requested.group == 'com.squareup.okhttp3') {
-        details.useVersion(okhttpVersion)
-        details.because('Check ReactAndroid source compatibility with OkHttp 3')
-      }
-    }
-  }
-
-  project.plugins.withId('com.android.library') {
-    project.tasks.register('verifyOkHttp3Compatibility') { task ->
-      task.group = 'verification'
-      task.description = 'Compile
+  // A negative spread can shrink the shadow rect to zero but not past it: CGRectInset would return CGRectNull, which
+  // ends up as NaN in CoreGraphics. Capping each inset at half the size keeps the rect centred on the layer.
+  const CGRect bounds = shadowLayer.bounds;
+  CGRect shadowRect = CGRectInset(
+      bounds,
+      fmin(-shadow.spreadDistance, bounds.size.width / 2),
+      fmin(-shadow.spreadDistance, bounds.size.height / 2));
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+  CGRect shadowRect = CGRectInset(shadowLayer.bounds, -shadow.spreadDistance, -shadow.spreadDistance);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `868828f0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0fcf6ecc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

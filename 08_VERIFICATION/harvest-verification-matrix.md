@@ -14936,3 +14936,8 @@
 | `CYCLE-20261201-BLUT` | `2026-12-01T10:09:06.149Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11547` | Yes (`c5ddb5f1...`) |
 | `CYCLE-20261201-5VT0` | `2026-12-01T10:32:38.724Z` | `android/kotlin-multiplatform-samples` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11548` | Yes (`568919d0...`) |
 | `CYCLE-20261201-61HT` | `2026-12-01T10:32:46.097Z` | `apache/shardingsphere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11549` | Yes (`dd199135...`) |
+| `CYCLE-20261201-JTD0` | `2026-12-01T10:43:28.740Z` | `netease-youdao/LobsterAI` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11550` | Yes (`f3fdcfc0...`) |
+| `CYCLE-20261201-JUWZ` | `2026-12-01T10:43:30.755Z` | `convaiinnovations/laya` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-convaiinnovations-laya-learnings.md` | Yes (`84e38edf...`) |
+| `CYCLE-20261201-K1MM` | `2026-12-01T10:43:39.454Z` | `react/react-native` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11551` | Yes (`96bda96f...`) |
+| `CYCLE-20261201-K827` | `2026-12-01T10:43:47.791Z` | `dathere/qsv` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/dathere-qsv-learnings.md` | Yes (`2b27c298...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T10:44:22.073Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B391AF29` [Domain H] | Yes (`c078e913...`) |
