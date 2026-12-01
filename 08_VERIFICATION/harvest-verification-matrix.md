@@ -14861,3 +14861,5 @@
 | `CYCLE-20261201-M4ZF` | `2026-12-01T02:21:24.027Z` | `apache/maka` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11490` | Yes (`24a5c434...`) |
 | `CYCLE-20261201-Y1W9` | `2026-12-01T02:30:39.897Z` | `EL4CTEO/fast-anything` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`9b4aec30...`) |
 | `CYCLE-20261201-YAKQ` | `2026-12-01T02:30:51.146Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11491` | Yes (`76c48796...`) |
+| `CYCLE-20261201-A9WE` | `2026-12-01T02:40:10.142Z` | `indexable-inc/blaze` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11492` | Yes (`f25b7277...`) |
+| `CYCLE-20261201-ABZI` | `2026-12-01T02:40:12.846Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11493` | Yes (`684279af...`) |

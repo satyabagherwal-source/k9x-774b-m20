@@ -4,17 +4,17 @@
 {
   "source_repository": "indexable-inc/blaze",
   "source_url": "https://github.com/indexable-inc/blaze",
-  "source_version": "74c13a89",
+  "source_version": "6ccd12aa",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-29T04:34:38.845Z",
+  "timestamp": "2026-12-01T02:40:10.475Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-indexable-inc-blaze",
   "canonical_classification": "architecture_decision"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `74c13a89`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-29T04:34:38.845Z`  
+> **Provenance**: Harvested from [indexable-inc/blaze](https://github.com/indexable-inc/blaze) (Revision: `6ccd12aa`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:40:10.475Z`  
 > **Learning ID**: `learn-github-indexable-inc-blaze`
 
 
@@ -30,7 +30,7 @@ During deep inspection of indexable-inc/blaze, modular boundaries, performance c
 > **Canonical Artifact**: `07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/indexable-inc/blaze](https://github.com/indexable-inc/blaze))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T04:34:37.278Z  
+> **Harvest Timestamp**: 2026-12-01T02:40:08.533Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -40,7 +40,7 @@ During deep inspection of indexable-inc/blaze, modular boundaries, performance c
 - **Description**: Incremental rust builds up to 92x faster than cargo/rustc. Backed by Y Combinator (F26).
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: pyproject.toml, Cargo.toml, README.md
-- **Stars / Engagement**: 3012 stars
+- **Stars / Engagement**: 3041 stars
 
 ---
 
@@ -2053,430 +2053,945 @@ pub(crate) fn prepare_typed_in<'a, A: Allocator + Copy>(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `74c13a89` (2026-11-29)
-**Commit Message**: Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's build script checks); Arc::default into a dyn-holding type (#2898)
+### Incident Patch 1: `63ac2ecc` (2026-11-29)
+**Commit Message**: blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and cached/in-body foreign statics (#2901)
 
-Restores valid Rust that main's type checker refuses since #2889 and
-#2835, and fixes the test callers the dedup merge left on old
-signatures.
+* blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and cached/in-body foreign statics
 
-- **#2889 (CoerceMany, unconstrained expected type):** later elements of
-an array lost their hint, so a tuple element got no field-wise coercion
-(`[(b"abcde", &v), (b"xy", &w)]`, fn items to fn pointers, `&String` to
-`&str`): E0308 `IncompatibleArms`. It broke `ring`'s build script
-(compiled by blaze), so `ring` and `rustls` had no names and 16,203
-bodies of blaze's own tree were unchecked. Fix: while the site's
-expected type is an unbound variable, the hint is the merged type so far
-(arrays, `break`, `return`, `become`). #2889's own case still widens.
-- **#2835 (wait when the target reaches a `dyn`):** now waits only when
-the unresolved spot faces a `dyn` or a pointer one step above one; `let
-x: Arc<Mutex<Option<Retained<ProtocolObject<dyn ..>>>>> =
-Arc::default()` is decided again.
-- Rows reduced from each real failure in `front2_coerce_many_lub.rs`,
-with controls that stay E0308.
-- Test calle
+1. Fix 7416f35a3 #[linkage] regression: blaze_lower stores Attr { meta: AttrMeta::KeyValue, args }
+   with the leading '=' already stripped (the expression after '='). linkage_of previously called
+   strip_prefix('='), causing every #[linkage = ".."] (including std's extern_weak __dso_handle
+   and statx, and compiler_builtins' weak math intrinsics) to fail as Malformed.
+   - Split into parse_linkage(AttrMeta, &str) + linkage_of_for(AttrMeta, &str, is_wasm) as the
+     one home across program.rs, statics.rs, export_shim.rs, and run/wasm64.rs.
+   - Keep Linkge::Weak honestly refused on native (where blaze-export emits STB_GLOBAL/N_EXT),
+     and genuinely carry Linkage::Weak on target_family = "wasm" where run/wasm64.rs's
+     closed-world module linker tracks weak exports and resolves strong definitions over weak
+     ones (covering compiler_builtins' round/libm wrappers and std's cabi_realloc).
 
-**File**: `crates/blaze-expand/tests/kept.rs` (modified, +1/-1)
+2. Fix cached/in-body foreign statics (std::sys::env::unix
+
+**File**: `crates/blaze-ladder/src/front2/export_shim.rs` (modified, +1/-1)
 ```diff
-@@ -266,7 +266,7 @@ fn cfg_version_read_is_recorded_and_invalidated_on_toggle() {
-     assert_eq!(exp_on.reads.askable(), Ok(()));
- 
-     // Round-trip through kept entry bytes and check `hold` against both enabled and disabled hosts.
--    let bytes = write_entry(&Asked::new_in(alloc), &exp_on, &same_maps(), alloc).expect("entry writes");
-+    let bytes = write_entry(blaze_own::testing::arena(), &Asked::new_in(alloc), &exp_on, &same_maps()).expect("entry writes");
-     let aligned = Aligned::copy_from(&bytes);
-     let entry = KeptEntry::open(&aligned).expect("entry opens");
-     let reopened = entry.expansion(alloc).expect("expansion reads back");
+@@ -292,7 +292,7 @@ fn exports_symbol<'n, 'a, S: NamesSource<'n>>(
+             }
+             "linkage" => {
+                 let args = v.text_at(a.args).map_err(|_| attrs_err())?;
+-                if args.trim().trim_start_matches('=').trim().trim_matches('"') == "weak" {
++                if super::program::parse_linkage(a.meta, args) == Ok(super::program::Linkage::Weak) {
+                     weak = true;
+                 }
+             }
 ```
 
-**File**: `crates/blaze-ladder/src/front2/heads.rs` (modified, +1/-1)
+**File**: `crates/blaze-ladder/src/front2/foreign_locals.rs` (modified, +8/-0)
 ```diff
-@@ -9397,7 +9397,7 @@ pub type AliasUserRefusal = [u8; { non_const_fn() + 1 }];
-         let solved = resolve_crates(&[input], Sysroot::default(), &Mem(SRC), &blaze_scope::task::Serial, bump)
-             .unwrap_or_else(|e| panic!("resolve fixture: {e:?}"));
-         let c = &solved.crates()[0];
--        let names_bytes = blaze_scope::resolve::aligned(&blaze_scope::names_record::encode(c, g).expect("names record"), bump);
-+        let names_bytes = blaze_scope::resolve::aligned(&blaze_scope::names_record::encode(blaze_own::Arena::of(bump), c).expect("names record"), bump);
-         let items_bytes = blaze_scope::resolve::aligned(&blaze_scope::items_record::encode(c, g).expect("items record"), bump);
-         let load: &MissingExpansionsLoad<'_> = frame.alloc(MissingExpansionsLoad { names: names_bytes, items: items_bytes });
-         let crate_keys: &[blaze_id::CrateItemKey] = frame.alloc_slice_copy(&[crate_key]);
-```
-
-**File**: `crates/blaze-ladder/tests/front2_coerce_many_lub.rs` (modified, +96/-1)
-```diff
-@@ -1,6 +1,8 @@
- //! End-to-end front2 checks for `CoerceMany` when expected is an unconstrained outer type
- //! variable (e.g. `with_label_values(&[&s, "lit"])` where `fn with_labels<V: AsRef<str>>(&[V])`),
--//! alongside concrete-expected and incompatible-element negative controls.
-+//! alongside concrete-expected and incompatible-element negative controls; the hint a later
-+//! source takes from the merged type (arrays, `break`); and unsizing of an unresolved source
-+//! toward a `dyn` (`faces_dyn`, rules/coerce.rs).
- 
- use blaze_ladder::crates::{DirShelf, Inputs, Toolchain, UserCrate};
- use blaze_ladder::front2::project::{BodyRef, ProjectWorld};
-@@ -68,6 +70,87 @@ fn neg_incompatible_elements(s: String) {
-     with_labels(&[&s, &42i32]);
- }
- 
-+// An array of tuples with no expected element type: each later tuple is checked with the
-+// site's merged type as its hint, so its fields coerce field-wise (rustc `check_expr_array`).
-+// blaze-c `RenderKey::of`: `&[u8; 5]` unsizes to the first tuple's `&[u8]`.
-+fn pos_tuple_field_unsize(v: Vec<u8>, w: Vec<u8>) {
-+    for (_label, _list) in [(b"allow" as &[u8], &v), (b"block", &w)] {}
-+}
-+
-+// blaze-leb128 `dwarf_tables`: integer literals take `u64`, `&[127]` unsizes to `&[u8]`.
-+fn pos_tuple_int_and_slice() {
-+    for (_value, _bytes) in [(2u64, &[2u8][..]), (127, &[127]), (128, &[0x80, 1])] {}
-+}
-+
-+fn add(a: f64, b: f64) -> f64 {
-+    a + b
-+}
-+fn sub(a: f64, b: f64) -> f64 {
-+    a - b
-+}
-+
-+// blaze-emit `float_arithmetic_crosses_in_vector_registers`: a fn item and a closure in a later
-+// tuple coerce to the first tuple's `fn(f64, f64) -> f64` (the closure's signature from it).
-+fn pos_tuple_fn_pointers() {
-+    for (_op, _f) in [(1u8, add as fn(f64, f64) -> f64), (2, sub), (3, |a, b| a * b)] {}
-+}
-+
-+// blaze-fmt `qualified_paths_run_from_the_innermost_qualifier`: `Option<_>` decided by a later
-+// tuple, `&[&str; N]` unsizing to `&[&str]`.
-+fn pos_tuple_option_slice() {
-+    let _xs = [(None, &["a"][..]), (None, &["a", "b", "c"]), (Some(1usize), &["z"])];
-+}
-+
-+// ring 0.17.14 build.rs:477: `&String` deref-coerces to `&str`, `&[]` unsizes to `&[String]`.
-+fn pos_tuple_deref_and_empty(name: &str, srcs: Vec<String>) {
-+    let _libs = [(name, &srcs[..], &srcs[..]), (&(String::from(name) + "_test"), &srcs[..], &[])];
-+}
-+
-+// The same shapes under an annotated element type (each tuple gets the expected fields).
-+fn pos_tuple_annotated() {
-+    let _xs: [(u64, &[u8]); 2] = [(1, &[1]), (2, &[2, 3])];
-+}
-+
-+// `break` values share the same hint (rustc `check_expr_break`: `coerce.expected_ty()`, bound
-+// by the first `break`): the second tuple's `&[u8; 3]` unsizes to `&[u8]`.
-+fn pos_break_tuple_unsize(c: bool) {
-+    take(loop {
-+        if c {
-+            break (b"ab" as &[u8], 1u8);
-+        }
-+        break (b"xyz", 2);
-+    });
-+}
-+
-+// harness-native-render media/shader.rs: `Arc<?T>` to an `Arc` whose argument is a SIZED type that
-+// only reaches a `dyn` deep inside: `?T` is that type (no unsizing is possible), so `Arc<?T>:
-+// Default` is decided. Before rules/coerce.rs `faces_dyn`: E0283 on `Arc<?T>: Default`.
-+fn pos_default_into_sized_wrapper_of_dyn() {
-+    let _built: std::sync::Arc<std::sync::Mutex<Option<Box<dyn Tr>>>> = std::sync::Arc::default();
-+}
-+
-+fn takes_display(_d: &dyn core::fmt::Display) {}
-+
-+// What #2835 was for, kept: `&?E` (`?E` = `<?F as FromStr>::Err`, unresolved inside the closure)
-+// to `&dyn Display` is an unsizing deferred until `?F = u32`, not `?E = dyn Display`.
-+fn pos_parse_map_err_to_dyn(s: &str) -> Result<u32, ()> {
-+    s.parse().map_err(|e| takes_display(&e))
-+}
-+
-+// Controls that stay errors: the hint never makes incompatible tuples agree.
-+fn neg_tuple_int_kinds() {
-+    let _xs = [(1u8, "a"), (2u16, "b")];
-+}
-+
-+fn neg_tuple_arity() {
-+    let _xs = [(1u8, "a"), (2u8, "b", 3u8)];
-+}
-+
-+// No unsizing target in the first tuple: `&[u8; 3]` does not coerce to `&[u8; 2]`.
-+fn neg_tuple_array_lengths() {
-+    let _xs = [(b"ab", 1u8), (b"xyz", 2u8)];
-+}
-+
- fn main() {}
- "#;
- 
-@@ -113,6 +196,18 @@ fn coerce_many_unconstrained_expected_positive_and_negative_controls() {
-         ("pos_diverging_rpit_if", none),
-         ("neg_concrete_string_slice", &["E0308"][..]),
-         ("neg_incompatible_elements", &["E0308"][..]),
-+        ("pos_tuple_field_unsize", none),
-+        ("pos_tuple_int_and_slice", none),
-+        ("pos_tuple_fn_pointers", none),
-+        ("pos_tuple_option_slice", none),
-+        ("pos_tuple_deref_and_empty", none),
-+        ("pos_tuple_annotated", none),
-+        ("pos_break_tuple_unsize", none),
-+        ("pos_default_into_sized_wrapper_of_dyn", none),
-+        ("pos_parse_map_err_to_dyn", none),
-+        ("neg_tuple_int_kinds", &["E0308"][..]),
-+        ("neg_tuple_arity", &["E0308"][..]),
-+        ("neg_tuple_array_lengths", &["E0308"][..]),
-     ] {
-         let matching: Vec<BodyRef<'_>> = bodies
-             .iter()
-```
-
-**File**: `crates/blaze-ladder/tests/front2_head_consts.rs` (modified, +1/-1)
-```diff
-@@ -1901,7 +1901,7 @@ fn main() {}
-     let mut crate_names = blaze_own::AVec::new_in(alloc);
-     for i in 0..solved.crates().len() {
-         let k = solved.krate(i);
--        let nb = aligned(&encode_names(k, alloc).expect("encode names"), bump);
-+        let nb = aligned(&encode_names(blaze_own::Arena::of(bump), k).expect("encode names"), bump);
-         let ib = aligned(&encode_items(k, alloc).expect("encode items"), bump);
-         loaded.push((nb, ib));
-         crate_keys.push(k.key);
-```
-
-**File**: `crates/blaze-ladder/tests/front2_token_mark_bodies.rs` (modified, +2/-2)
-```diff
-@@ -1219,7 +1219,7 @@ dep::make_body_macro_fn!();
-     }
- 
-     let (records, frame) = reader(keys, crate_names, kept_of(&names));
--    let mut front = Front2::from_records(records, frame, &[0, 1, 2]).unwrap_or_else(|e| panic!("front2 over records: {e}"));
-+    let mut front = Front2::from_records(records, frame, &[0, 1, 2], blaze_own::testing::heap().alloc()).unwrap_or_else(|e| panic!("front2 over records: {e}"));
-     let prepared = Prepares::new_in(bump);
-     let mut store = Store::new(front.index.lang("sized"), front.frame, test_alloc);
-     store.sources = Some(body_sources);
-@@ -1373,7 +1373,7 @@ varint_same_arm!(i32, bad_int32);
-     }
- 
-     let (records, frame) = reader(keys, crate_names, kept_of(&names));
--    let mut front = Front2::from_records(records, frame, &[0]).unwrap_or_else(|e| panic!("front2 over records: {e}"));
-+    let mut front = Front2::from_records(records, frame, &[0], blaze_own::testing::heap().alloc()).unwrap_or_else(|e| panic!("front2 over records: {e}"));
-     let over_records = rows(records, &front.index, &mut front.keys, front.frame, front.index.lang("sized"), &positive_fns, &mut failed);
-     let prepared = Prepares::new_in(blaze_own::testing::bump());
-     let mut store = Store::new(front.index.lang("sized"), front.frame, test_alloc);
-```
-
-**File**: `crates/blaze-lower/src/tests.rs` (modified, +4/-4)
-```diff
-@@ -430,15 +430,15 @@ fn postfix_do_lowers_to_typeck_expr_do() {
-             Ok(0)
+@@ -149,6 +149,14 @@ pub fn declared<'t, 'a>(block: &'t str, edition: Edition, cfg: &mut dyn Cfg, all
+             written.strip_prefix("extern").unwrap_or(written).trim()
          }
-     }
--    let mut tys = PortableTys::new_in(Alloc::global());
-+    let mut tys = PortableTys::new_in(blaze_own::testing::heap().alloc());
-     for (text, want_dos) in [
-         ("fn f(x: R) { x.do; }", 1usize),
-         ("fn f(dir: D, opts: O) { dir.open_write(opts).do.flush().do; }", 2usize),
-         ("fn f(a: R) { let _ = a.do.b; }", 1usize),
-     ] {
-         let l = body(text);
-         assert!(l.view().diags.is_empty(), "{text}: {:?}", l.view().diags);
--        let b = to_typeck(&l.view(), blaze_typeck::ItemKey(0), &mut tys, &mut U8, Alloc::global()).expect(text);
-+        let b = to_typeck(&l.view(), blaze_typeck::ItemKey(0), &mut tys, &mut U8, blaze_own::testing::heap().alloc()).expect(text);
-         let dos = b.exprs.iter().filter(|e| matches!(e, blaze_typeck::Expr::Do(_))).count();
-         assert_eq!(dos, want_dos, "{text}: exprs={:?}", b.exprs);
-         assert_eq!(b.coroutine, None, "{text}: `.do` does not wrap in async coroutine");
-@@ -464,11 +464,11 @@ fn defer_block_lowers_to_typeck_expr_defer() {
-             Ok(0)
-         }
-     }
--    let mut tys = PortableTys::new_in(Alloc::global());
-+    let mut tys = PortableTys::new_in(blaze_own::testing::heap().alloc());
-     let text = "fn f(x: R) { defer { x.do; }; }";
-     let l = body(text);
-     assert!(l.view().diags.is_empty(), "{text}: {:?}", l.view().diags);
--    let b = to_typeck(&l.view(), blaze_typeck::ItemKey(0), &mut tys, &mut U8, Alloc::global()).expect(text);
-+    let b = to_typeck(&l.view(), blaze_typeck::ItemKey(0), &mut tys, &mut U8, blaze_own::testing::heap().alloc()).expect(text);
-     let defers = b.exprs.iter().filter(|e| matches!(e, blaze_typeck::Expr::Defer(_))).count();
-     let dos = b.exprs.iter().filter(|e| matches!(e, blaze_typeck::Expr::Do(_))).count();
-     assert_eq!((defers, dos), (1, 1), "{text}: exprs={:?}", b.exprs);
-```
-
-**File**: `crates/blaze-lower/src/typeck_tests.rs` (modified, +1/-1)
-```diff
-@@ -1876,7 +1876,7 @@ fn braced_pointer_sized_literals_delegate_to_types_while_fixed_width_fast_path()
-     f::<{ 1u8 }>();
-     f::<{ true }>();
- }";
--    let alloc = Alloc::global();
-+    let alloc = blaze_own::testing::heap().alloc();
-     let lowered = match lower_body(text, Edition::E2024, &mut NoCfg, &mut crate::NoModule, alloc) {
-         Ok(l) => l,
-         Err(need) => panic!("{text}: needs {:?}", need.atoms),
-```
-
-**File**: `crates/blaze-run/src/sim/plan.rs` (modified, +3/-3)
-```diff
-@@ -530,8 +530,8 @@ fn cold_tests_start_in_asked_order_preserving_suite_grouping() {
-         filter: Filter::All,
-         skip: &NO_SKIP,
      };
--    let mut plan = Plan::new(config, Alloc::global()).expect("plan");
--    let mut out = Own::new_in(Alloc::global());
-+    let mut plan = Plan::new(config, blaze_own::testing::heap().alloc()).expect("plan");
-+    let mut out = Own::new_in(blaze_own::testing::heap().alloc());
-     plan.decide(&asked, &[], &[], &Postings::EMPTY, Nanos(0), &mut out).expect("cold decide");
-     let mut started: Vec<TestId> = Vec::new();
-     for step in 0..3u64 {
-@@ -564,7 +564,7 @@ fn cold_tests_start_in_asked_order_preserving_suite_grouping() {
-     kept.sort_by_key(|row| row.test);
-     let mut warm = Plan::new(
-         Config { width: 1, ..config },
--        Alloc::global(),
-+        blaze_own::testing::heap().alloc(),
-     )
-     .expect("warm plan");
-     out.clear();
-```
-
----
-
-### Incident Patch 2: `aabf82ef` (2026-11-28)
-**Commit Message**: merge fix: engine_names.rs passes the macro_module read to failure_reads on the panicked-scope path; names.rs annotates the dedup closure's error type (uncompiled)
-
-**File**: `crates/blaze-cli/src/engine_names.rs` (modified, +1/-1)
-```diff
-@@ -2504,7 +2504,7 @@ impl Job<'_, '_> {
-             // allocator refused (names/scope.rs `resolve_metered`).
-             Resolution::Panicked { used, words } => {
-                 return Ok(WorkerAnswer {
--                    done: crate::engine_tasks::failed_with(task, failure_reads(self.deps, snap_ref, script_input.map(|s| (s, false)), alloc), alloc),
-+                    done: crate::engine_tasks::failed_with(task, failure_reads(self.deps, snap_ref, script_input.map(|s| (s, false)), self.macro_module, alloc), alloc),
-                     result: Err((TaskFailure { name, why: Why::Panicked { used, limit: crate::names::SCOPE_FRAME as u64 } }, Some(blaze_own::String::from_str_in(&words, alloc)))),
-                     scope_bytes,
-                 });
-```
-
-**File**: `crates/blaze-cli/src/names.rs` (modified, +1/-1)
-```diff
-@@ -2059,7 +2059,7 @@ fn make_world<'f>(
-         script_units(world.crates.iter().map(|krate| krate.origin), |unit| graph.units[unit.index()].build_script),
-         graph.units.len(),
-         &script_scratch,
--        |script_id| {
-+        |script_id| -> Result<ComputedScript, NamesError> {
-             let ran_as = crate::scripts::placement(Some(home), graph, script_id, heap);
-             let script = &graph.units[script_id.index()];
-             let features: &'static [&'static str] = {
-```
-
----
-
-### Incident Patch 3: `73ddb5fa` (2026-11-29)
-**Commit Message**: blaze-typeck: an unresolved source defers unsizing only when it faces a dyn or a pointer one step above one (faces_dyn), not any type that reaches a dyn deep inside: #2835 deferred Arc<?T>: CoerceUnsized<Arc<Mutex<..Retained<ProtocolObject<dyn ..>>..>>>, never bound ?T, and Arc::default() was E0283 (harness-native-render media/shader.rs:341); front2 rows for it and for #2835's parse().map_err shape (uncompiled)
-
-**File**: `crates/blaze-ladder/tests/front2_coerce_many_lub.rs` (modified, +20/-1)
-```diff
-@@ -1,6 +1,8 @@
- //! End-to-end front2 checks for `CoerceMany` when expected is an unconstrained outer type
- //! variable (e.g. `with_label_values(&[&s, "lit"])` where `fn with_labels<V: AsRef<str>>(&[V])`),
--//! alongside concrete-expected and incompatible-element negative controls.
-+//! alongside concrete-expected and incompatible-element negative controls; the hint a later
-+//! source takes from the merged type (arrays, `break`); and unsizing of an unresolved source
-+//! toward a `dyn` (`faces_dyn`, rules/coerce.rs).
- 
- use blaze_ladder::crates::{DirShelf, Inputs, Toolchain, UserCrate};
- use blaze_ladder::front2::project::{BodyRef, ProjectWorld};
-@@ -120,6 +122,21 @@ fn pos_break_tuple_unsize(c: bool) {
-     });
- }
- 
-+// harness-native-render media/shader.rs: `Arc<?T>` to an `Arc` whose argument is a SIZED type that
-+// only reaches a `dyn` deep inside: `?T` is that type (no unsizing is possible), so `Arc<?T>:
-+// Default` is decided. Before rules/coerce.rs `faces_dyn`: E0283 on `Arc<?T>: Default`.
-+fn pos_default_into_sized_wrapper_of_dyn() {
-+    let _built: std::sync::Arc<std::sync::Mutex<Option<Box<dyn Tr>>>> = std::sync::Arc::default();
-+}
-+
-+fn takes_display(_d: &dyn core::fmt::Display) {}
-+
-+// What #2835 was for, kept: `&?E` (`?E` = `<?F as FromStr>::Err`, unresolved inside the closure)
-+// to `&dyn Display` is an unsizing deferred until `?F = u32`, not `?E = dyn Display`.
-+fn pos_parse_map_err_to_dyn(s: &str) -> Result<u32, ()> {
-+    s.parse().map_err(|e| takes_display(&e))
-+}
-+
- // Controls that stay errors: the hint never makes incompatible tuples agree.
- fn neg_tuple_int_kinds() {
-     let _xs = [(1u8, "a"), (2u16, "b")];
-@@ -186,6 +203,8 @@ fn coerce_many_unconstrained_expected_positive_and_negative_controls() {
-         ("pos_tuple_deref_and_empty", none),
-         ("pos_tuple_annotated", none),
-         ("pos_break_tuple_unsize", none),
-+        ("pos_default_into_sized_wrapper_of_dyn", none),
-+        ("pos_parse_map_err_to_dyn", none),
-         ("neg_tuple_int_kinds", &["E0308"][..]),
-         ("neg_tuple_arity", &["E0308"][..]),
-         ("neg_tuple_array_lengths", &["E0308"][..]),
-```
-
-**File**: `crates/blaze-typeck/src/rules/coerce.rs` (modified, +36/-3)
-```diff
-@@ -455,9 +455,42 @@ impl<W: World, C: TypeCtx> Machine<'_, '_, '_, '_, W, C> {
-         false
-     }
- 
-+    /// Whether an unresolved source position facing `y` can be an unsizing to a `dyn`: `y` is
-+    /// the object itself (`?V: Unsize<dyn U>`), or a pointer one step above it (`&dyn U`,
-+    /// `*const dyn U`, an ADT with a `dyn U` argument such as `Box<dyn U>`: the `Pin<?P>` to
-+    /// `Pin<Box<dyn U>>` case, `?P: CoerceUnsized<Box<dyn U>>`). Anything deeper is not: an
-+    /// `Unsize` target is unsized, so `?T` facing a sized `Mutex<Option<Retained<ProtocolObject<
-+    /// dyn U>>>>` can only be that type (rustc's `coerce_unsized` defers only `?V: Unsize<dyn ..>`
-+    /// and otherwise falls to unification). Before this, `let b: Arc<Mutex<..dyn..>> =
-+    /// Arc::default();` deferred `Arc<?T>: CoerceUnsized<..>`, never bound `?T`, and was E0283 on
-+    /// `Arc<?T>: Default` (harness-native-render media/shader.rs).
-+    fn faces_dyn(&mut self, y: Ty) -> bool {
-+        let y = self.ty.shallow_resolve(y);
-+        match self.view(y) {
-+            TyView::Dynamic(_) => true,
-+            TyView::Ref(_, p) | TyView::Ptr(_, p) => {
-+                let p = self.ty.shallow_resolve(p);
-+                matches!(self.view(p), TyView::Dynamic(_))
++    let block_text = slice(block, item.range)?;
++    for a in outline.attrs(item) {
++        if !a.inner && matches!(a.kind, AttrKind::Cfg | AttrKind::CfgAttr) {
++            if !attr_keeps(slice(block_text, a.range)?, a.kind, edition, cfg, alloc)? {
++                return Ok((abi, AVec::new_in(alloc)));
 +            }
-+            TyView::Adt(_, args) => {
-+                let n = self.ty.list_len(args);
-+                for i in 0..n {
-+                    let arg = self.ty.list_get(args, i);
-+                    let arg = self.ty.shallow_resolve(arg);
-+                    if matches!(self.view(arg), TyView::Dynamic(_)) {
-+                        return true;
-+                    }
-+                }
-+                false
-+            }
-+            _ => false,
 +        }
 +    }
+     let mut out = AVec::new_in(alloc);
+     for (_, child) in outline.children(Some(at)) {
+         // A form the reading refuses is refused only when the cfg keeps it ([cfg.attr.effect]:
+```
+
+**File**: `crates/blaze-ladder/src/front2/nested_exports.rs` (modified, +136/-5)
+```diff
+@@ -267,6 +267,11 @@ struct Walker<'a, 'c> {
+     /// [`walk_every`]: every fn, static and const of every block is listed and every body
+     /// walked into, not only the texts that can hold an export.
+     every: bool,
++    /// [`walk_in_body_exports`]: collecting block-local `#[no_mangle]` / `#[export_name]`
++    /// definitions for whole-program linking; skip unrelated `extern` blocks that cannot be read
++    /// (foreign types, unwritten-block macro calls) and unreadable sibling items instead of
++    /// aborting the whole body and dropping its exports.
++    export_scan: bool,
+     /// The top body's (item, checker key) its locals are derived under ([`body_key`]), when
+     /// it is not the top's own library key and its checker key: a member's body is derived
+     /// under its container and the member's key (locals.rs `Enclosing`).
+@@ -276,20 +281,38 @@ struct Walker<'a, 'c> {
+ 
+ /// Every export declared inside `top`, by a work list over the texts in it (module comment).
+ pub fn walk<'a, 'c>(top: Top<'a>, reading: Reading<'a, 'c>) -> Result<Walk<'a>, NestedRefusal<'a>> {
+-    walk_in(top, reading, false, None)
++    walk_in(top, reading, false, false, None)
++}
 +
-     /// Whether `a` has an unresolved type variable, unnormalized alias, or opaque type at any
--    /// position where `b` is (or reaches) a trait object `dyn ..`, walking through matching ADTs,
--    /// references, and raw pointers (BFS bounded by `MAX_PAIRS`, rule 18).
-+    /// position where `b` is a trait object `dyn ..` or a pointer one step above one
-+    /// ([`Self::faces_dyn`]), walking through matching ADTs, references, and raw pointers (BFS
-+    /// bounded by `MAX_PAIRS`, rule 18).
-     ///
-     /// Identical subtrees (`x == y`) are skipped in O(1) and visited `(x, y)` pairs are
-     /// deduplicated so DAG-shared types never inflate the walk count. When `b` reaches no
-@@ -492,7 +525,7 @@ impl<W: World, C: TypeCtx> Machine<'_, '_, '_, '_, W, C> {
-                     | TyView::Alias { .. },
-                     _,
-                 ) => {
--                    if self.ty_reaches_dyn(y) {
-+                    if self.faces_dyn(y) {
-                         return true;
-                     }
++/// Every block-local export (`#[no_mangle]` / `#[export_name]`) declared inside `top`, with
++/// optional `top_body` for a member item's body (`(container_lib, member_checker_key)`).
++/// Unrelated unreadable `extern` blocks (e.g. foreign types or macro calls in unwritten blocks)
++/// and unreadable sibling items are skipped so they never discard exports in the same body.
++pub(crate) fn walk_in_body_exports<'a, 'c>(
++    top: Top<'a>,
++    top_body: Option<(LibKey, ItemKey)>,
++    reading: Reading<'a, 'c>,
++) -> Result<Walk<'a>, NestedRefusal<'a>> {
++    walk_in(top, reading, false, true, top_body)
+ }
+ 
+ /// Every fn, static and const declared inside `top` ([`Walk::locals`], each keyed by the rule
+ /// `Locals::keep` keys it by, or [`Unkeyed`] saying why the text cannot), and its exports, by
+ /// the same work list into every body. `top_body`: for a member's body, its container's library
+ /// key and the member's checker key (the body key's inputs); `None` for a free item's.
+ pub fn walk_every<'a, 'c>(top: Top<'a>, top_body: Option<(LibKey, ItemKey)>, reading: Reading<'a, 'c>) -> Result<Walk<'a>, NestedRefusal<'a>> {
+-    walk_in(top, reading, true, top_body)
++    walk_in(top, reading, true, false, top_body)
+ }
+ 
+-fn walk_in<'a, 'c>(top: Top<'a>, reading: Reading<'a, 'c>, every: bool, top_body: Option<(LibKey, ItemKey)>) -> Result<Walk<'a>, NestedRefusal<'a>> {
++fn walk_in<'a, 'c>(
++    top: Top<'a>,
++    reading: Reading<'a, 'c>,
++    every: bool,
++    export_scan: bool,
++    top_body: Option<(LibKey, ItemKey)>,
++) -> Result<Walk<'a>, NestedRefusal<'a>> {
+     let alloc = reading.alloc;
+-    let mut w = Walker { reading, library: top.library, every, top_body, out: Walk { bodies: AVec::new_in(alloc), exports: AVec::new_in(alloc), locals: AVec::new_in(alloc) } };
++    let mut w = Walker { reading, library: top.library, every, export_scan, top_body, out: Walk { bodies: AVec::new_in(alloc), exports: AVec::new_in(alloc), locals: AVec::new_in(alloc) } };
+     if !every && !mentions(top.text) {
+         return Ok(w.out);
+     }
+@@ -482,6 +505,7 @@ impl<'a, 'c> Walker<'a, 'c> {
+                     let symbol = match self.read(item_text, entry) {
+                         Ok(Read::Off) => continue,
+                         Ok(Read::On { symbol }) => symbol,
++                        Err(_) if self.export_scan => continue,
+                         Err(bad) => return Err(self.refuse(at, name, bad)),
+                     };
+                     let ordinal = rows.iter().filter(|r| r.0 == kind && r.1 == name).count() as u32;
+@@ -524,20 +548,44 @@ impl<'a, 'c> Walker<'a, 'c> {
                  }
+                 NestedKind::ExternBlock => {
+                     // Its fns and statics are rows of this block (locals.rs `Locals::keep`):
+-                    // counted for the ordinals; a foreign item is never an export.
++                    // counted for the ordinals and indexed by `walk_every` (`self.every`) so cold
++                    // `locate_local` finds body-local foreign statics/fns (e.g. `std`'s in-body
++                    // `extern "C" { static mut environ; }`); a foreign item is never an export.
++                    // `foreign_locals::declared` evaluates the extern block's own outer `#[cfg]` /
++                    // `#[cfg_attr]` attributes before inspecting its children, returning an empty
++                    // list for cfg-disabled blocks.
+                     let decls = match super::foreign_locals::declared(item_text, self.reading.edition, &mut CrateCfg::with_version(self.reading.atoms, self.reading.cfg_version), alloc) {
+                         Ok((_, decls)) => decls,
++                        // Mirror `locals.rs::Locals::keep`: a macro call inside an extern block
++                        // in a written block module (e.g. ring's `
+```
+
+**File**: `crates/blaze-ladder/src/front2/program.rs` (modified, +76/-37)
+```diff
+@@ -1837,20 +1837,36 @@ impl Linkage {
+         }
+     }
+ 
+-    /// Whether blaze's code and link model carries this linkage, so an item that writes it is
+-    /// built as Rust builds it. blaze-code's records carry two bindings: a strong external
+-    /// definition (every fn and static blaze makes) and a weak UNDEFINED reference
+-    /// (`Space::WeakOutside`, null when nothing defines it). `external` is the first (what an
+-    /// item without the attribute already is: visible by its symbol); `extern_weak` the second
+-    /// (a foreign static's only; the item forms refuse it elsewhere). The seven others bind a
+-    /// DEFINITION weakly, once per program, locally or not at all (`weak`, `weak_odr`,
+-    /// `linkonce`, `linkonce_odr`, `common`, `internal`, `available_externally`): no record
+-    /// carries that (blaze-export writes every definition `STB_GLOBAL`/`N_EXT`), so building one
+-    /// would be a different program (a `weak` definition that must lose to a strong one would
+-    /// clash or win instead).
++    /// Whether blaze's code and link model carries this linkage on native targets, so an item
++    /// that writes it is built as Rust builds it. blaze-code's records carry two bindings: a
++    /// strong external definition (every fn and static blaze makes) and a weak UNDEFINED
++    /// reference (`Space::WeakOutside`, null when nothing defines it). `external` is the first
++    /// (what an item without the attribute already is: visible by its symbol); `extern_weak`
++    /// the second (a foreign static's only; the item forms refuse it elsewhere). The seven
++    /// others bind a DEFINITION weakly, once per program, locally or not at all (`weak`,
++    /// `weak_odr`, `linkonce`, `linkonce_odr`, `common`, `internal`, `available_externally`):
++    /// no native record carries that (blaze-export writes every definition `STB_GLOBAL`/`N_EXT`),
++    /// so building one on native would be a different program (a `weak` definition that must
++    /// lose to a strong one would clash or win instead).
+     pub const fn carried(self) -> bool {
+         matches!(self, Linkage::External | Linkage::ExternWeak)
+     }
++
++    /// Whether blaze carries this linkage on the given target: native and `wasm32` targets carry
++    /// [`Self::carried`]; only the closed-world `wasm64` (`memory64`) backend
++    /// (`target_arch = "wasm64"`, `run/wasm64.rs`) also carries `Linkage::Weak`, resolving any
++    /// strong definition over a weak one for both C-symbol and direct Rust calls (covering
++    /// `compiler_builtins`'s `#[linkage = "weak"]` math/soft-float wrappers and `std`'s
++    /// `cabi_realloc`) with no external ELF/Mach-O symbol table to clash against.
++    pub const fn carried_for(self, is_wasm64: bool) -> bool {
++        self.carried() || (is_wasm64 && matches!(self, Linkage::Weak))
++    }
++}
++
++/// Whether `atoms` targets the closed-world `wasm64` (`memory64`) backend (`target_arch = "wasm64"`),
++/// excluding `wasm32` targets whose weak linkage is not carried.
++pub(crate) fn is_wasm64_target(atoms: &[(&str, Option<&str>)]) -> bool {
++    atoms.iter().any(|&(name, value)| name == "target_arch" && value == Some("wasm64"))
+ }
+ 
+ /// Why a `#[linkage]` attribute is refused: never read as absent (rule 3).
+@@ -1879,29 +1895,50 @@ impl core::fmt::Display for LinkageRefused {
+     }
+ }
+ 
+-/// Reads a `#[linkage]` attribute's arguments (`args`: the text after the path, `= "weak"`)
+-/// into a value blaze builds as Rust does, or refuses it: an unknown or malformed value, or one
+-/// blaze's records cannot carry ([`Linkage::carried`]).
+-pub fn linkage_of(args: &str) -> Result<Linkage, LinkageRefused> {
+-    let malformed = || LinkageRefused::Malformed { written: Box::from(args) };
+-    let lit = args.trim().strip_prefix('=').ok_or_else(malformed)?.trim();
+-    // A plain string, or a raw one (`r"weak"`, `r#"weak"#`); a value with escapes is no linkage
+-    // name, so it is Unknown below once unquoted, never stripped of its backslashes.
+-    let quoted = match lit.strip_prefix('r') {
+-        Some(raw) => {
+-            let opened = raw.trim_start_matches('#');
+-            let hashes = raw.len() - opened.len();
+-            let body_len = opened.len().checked_sub(hashes).ok_or_else(malformed)?;
+-            if !opened.as_bytes()[body_len..].iter().all(|&b| b == b'#') {
+-                return Err(malformed());
+-            }
+-            &opened[..body_len]
+-        }
+-        None => lit,
++/// Parses a `#[linkage]` attribute's lowering (`meta` and `args`, where `blaze_lower` stores
++/// `AttrMeta::KeyValue` with `args` already stripped of the leading `=`) into one of the nine
++/// [`Linkage`] values Rust reads, or refuses an unknown or malformed attribute.
++pub fn parse_linkage(meta: blaze_lower::AttrMeta, args: &str) -> Result<Linkage, LinkageRefused> {
++    if meta != blaze_lower::AttrMeta::KeyValue {
++        return Err(LinkageRefused::Malformed { written: args.into() });
++    }
++    let lit = args.trim();
++   
+```
+
+**File**: `crates/blaze-ladder/src/front2/program/lazy/fill.rs` (modified, +74/-34)
+```diff
+@@ -1173,48 +1173,88 @@ impl<'n, S: PositionSource<'n>> LazyProgram<'n, S> {
+     }
+ 
+ 
+-    /// Make static `item`'s value and kind available for its run record (code_records.rs
+-    /// `statics`): the one this program made when a body named it, or evaluated now, alone
+-    /// (statics.rs `one_static`; the statics its value points at are the walk's own rows, each
+-    /// asked by its record, never here). A refusal names the static.
++    fn static_refusal(&self, item: ItemKey, why: &str) -> LazyRefusal {
++        let static_ = self.static_shown(item);
++        let function = (&*static_).into();
++        LazyRefusal::Row { function, refusal: Box::new(Front2Refusal::Static { static_, why: why.into() }) }
++    }
++
++    /// Make static `item`'s value (or C symbol, when an `extern` block declares it) and kind
++    /// available for its run record (code_records.rs `statics`) and cached-record verification
++    /// (make_one.rs `verify_today`): foreign statics record their C symbol and kind via the shared
++    /// `statics::foreign_static_of` without evaluating a constant body; Rust statics evaluate via
++    /// `statics::one_static`. A refusal names the static.
+     pub fn make_static_value(&mut self, item: ItemKey) -> Result<blaze_build::StaticItem, LazyRefusal> {
+         if let Some(kind) = self.statics.kind(item) {
+-            Ok(kind)
+-        } else {
+-            let shared = self.shared();
+-            if let Some(ref shared) = shared
+-                && let Some((record, kind)) = shared.get_pure_static(item)
+-            {
+-                if let Err(at) = self.statics.values.binary_search_by_key(&item, |(x, _)| *x) {
+-                    self.statics.values.insert(at, (item, record));
+-                }
+-                if let Err(at) = self.statics.kinds.binary_search_by_key(&item, |(x, _)| *x) {
+-                    self.statics.kinds.insert(at, (item, kind));
+-                }
+-                return Ok(kind);
+-            }
+-            // Locate the static first so body-local statics (e.g. `static X: OnceLock<..>`
+-            // inside a cached function whose enclosing body was not lowered in this run) are
+-            // registered in `self.front.keys` before `one_static` evaluates them.
+-            self.locate(item)?;
+-            let made = {
+-                let mut r = self.records(true);
+-                crate::front2::statics::one_static(&mut r, item)
+-            };
+-            let (record, kind) = made.map_err(|why| {
+-                let static_ = self.static_shown(item);
+-                LazyRefusal::Row { function: static_.clone(), refusal: Box::new(Front2Refusal::Static { static_, why }) }
+-            })?;
+-            if let Some(ref shared) = shared {
+-                shared.put_pure_static(item, &record, kind);
+-            }
++            return Ok(kind);
++        }
++        let shared = self.shared();
++        if let Some(ref shared) = shared
++            && let Some((record, kind)) = shared.get_pure_static(item)
++        {
+             if let Err(at) = self.statics.values.binary_search_by_key(&item, |(x, _)| *x) {
+                 self.statics.values.insert(at, (item, record));
+             }
+             if let Err(at) = self.statics.kinds.binary_search_by_key(&item, |(x, _)| *x) {
+                 self.statics.kinds.insert(at, (item, kind));
+             }
+-            Ok(kind)
++            return Ok(kind);
++        }
++        // Locate the static first so body-local statics (both Rust `static X: OnceLock<..>`
++        // and in-body foreign `extern "C" { static mut environ; }` inside a cached function
++        // whose enclosing body was not lowered in this run) are registered in `self.front.keys`
++        // and `self.store.locals` before `foreign_static_of` / `one_static` inspects them.
++        self.locate(item)?;
++        if let Some(kind) = self.ensure_foreign_static_located(item)? {
++            return Ok(kind);
++        }
++        let made = {
++            let mut r = self.records(true);
++            crate::front2::statics::one_static(&mut r, item)
++        };
++        let (record, kind) = made.map_err(|why| self.static_refusal(item, &why))?;
++        if let Some(ref shared) = shared {
++            shared.put_pure_static(item, &record, kind);
++        }
++        if let Err(at) = self.statics.values.binary_search_by_key(&item, |(x, _)| *x) {
++            self.statics.values.insert(at, (item, record));
++        }
++        if let Err(at) = self.statics.kinds.binary_search_by_key(&item, |(x, _)| *x) {
++            self.statics.kinds.insert(at, (item, kind));
++        }
++        Ok(kind)
++    }
++
++    /// Ensures static `item`'s foreign C symbol and kind are filed in `self.statics` when an
++    /// `extern` block declares it, without evaluating a Rust static's initializer (used by
++    /// `make_one.rs::static_over` for `DataTarget::Static` relocations on fresh workers).
++    pub fn ensure_foreign_static(&mut self, item: ItemKey) -> Result<(), LazyRefusal> {
++       
+```
+
+**File**: `crates/blaze-ladder/src/front2/program/lazy/mod.rs` (modified, +28/-0)
+```diff
+@@ -1027,6 +1027,34 @@ impl<'n, S: PositionSource<'n>> LazyProgram<'n, S> {
+         &self.front
+     }
+ 
++    /// For a block-local fn or static (`LibKey::INNER` set), lazily locates its enclosing body if
++    /// needed and returns `(krate, text)` when its text mentions both `linkage` and an export
++    /// attribute (`no_mangle` / `export_name`).
++    pub(crate) fn local_weak_export_text(&mut self, key: ItemKey) -> Option<(usize, &str)> {
++        if key.0.to_be_bytes().get(8).is_none_or(|&b| b & LibKey::INNER == 0) {
++            return None;
++        }
++        if self.store.locals.head(key).is_none() && !self.store.fns.contains_key(&key) {
++            let _ = self.locate(key);
++        }
++        let (lib, text) = if let Some(local) = self.store.locals.head(key) {
++            (local.lib, local.text)
++        } else {
++            let head = self.store.fns.get(&key)?;
++            (head.lib, head.text)
++        };
++        if !lib.is_inner() {
++            return None;
++        }
++        if !text.contains("linkage")
++            || !(text.contains("no_mangle") || text.contains("export_name"))
++        {
++            return None;
++        }
++        let krate = self.front.names.crate_of(lib)?;
++        Some((krate, text))
++    }
++
+     /// The checker's records over this program's parts: one borrow, as `const_at` makes them.
+     fn records(&mut self, consts: bool) -> Records<'_, 'n, S> {
+         Records {
+```
+
+**File**: `crates/blaze-ladder/src/front2/program/linkage_tests.rs` (modified, +105/-18)
+```diff
+@@ -22,6 +22,7 @@
+ 
+ use blaze_expand::seen::SeenRoot;
+ use blaze_id::{ContentId, CrateItemKey};
++use blaze_lower::AttrMeta;
+ use blaze_own::Alloc;
+ use blaze_scope::crate_env::{CrateEnv, EnvFacts};
+ use blaze_scope::graph::Sysroot;
+@@ -30,36 +31,58 @@ use blaze_scope::task::Serial;
+ use blaze_surface::Edition;
+ use blaze_unit_graph::{Implicit, Prelude, StdIs};
+ 
+-use super::{Front2Refusal, Linkage, LinkageRefused, linkage_of};
++use super::{Front2Refusal, Linkage, LinkageRefused, linkage_of, linkage_of_for};
+ 
+ #[test]
+ fn carried_values_are_honoured() {
+-    assert_eq!(linkage_of(" = \"external\""), Ok(Linkage::External));
+-    assert_eq!(linkage_of("= \"extern_weak\""), Ok(Linkage::ExternWeak));
+-    assert_eq!(linkage_of("= r\"extern_weak\""), Ok(Linkage::ExternWeak));
+-    assert_eq!(linkage_of("= r#\"external\"#"), Ok(Linkage::External));
+-    std::println!("linkage: external and extern_weak are read");
++    assert_eq!(linkage_of(AttrMeta::KeyValue, " \"external\""), Ok(Linkage::External));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"extern_weak\""), Ok(Linkage::ExternWeak));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "r\"extern_weak\""), Ok(Linkage::ExternWeak));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "r#\"external\"#"), Ok(Linkage::External));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"\\x65xtern_weak\""), Ok(Linkage::ExternWeak));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"\\u{65}xternal\""), Ok(Linkage::External));
++    assert_eq!(linkage_of_for(AttrMeta::KeyValue, "\"weak\"", true), Ok(Linkage::Weak));
++    assert_eq!(linkage_of_for(AttrMeta::KeyValue, "\"\\x77eak\"", true), Ok(Linkage::Weak));
++    assert_eq!(linkage_of_for(AttrMeta::KeyValue, "\"\\u{77}eak\"", true), Ok(Linkage::Weak));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"\\x77eak\""), Err(LinkageRefused::Unsupported { value: Linkage::Weak }));
++    std::println!("linkage: external and extern_weak (including escaped string literals) are read (and weak on wasm64)");
+ }
+ 
+ #[test]
+ fn values_blaze_does_not_carry_are_refused_by_name() {
+     let refused = [Linkage::AvailableExternally, Linkage::Common, Linkage::Internal, Linkage::LinkOnce, Linkage::LinkOnceOdr, Linkage::Weak, Linkage::WeakOdr];
+-    assert!(Linkage::ALL.into_iter().filter(|l| !l.carried()).eq(refused), "the values blaze does not carry");
++    assert!(Linkage::ALL.into_iter().filter(|l| !l.carried()).eq(refused), "the values blaze does not carry on native");
+     for value in refused {
+-        let args = std::format!("= \"{}\"", value.written());
+-        assert_eq!(linkage_of(&args), Err(LinkageRefused::Unsupported { value }), "{args}");
++        let args = std::format!("\"{}\"", value.written());
++        assert_eq!(linkage_of(AttrMeta::KeyValue, &args), Err(LinkageRefused::Unsupported { value }), "{args}");
++        if value == Linkage::Weak {
++            assert_eq!(linkage_of_for(AttrMeta::KeyValue, &args, true), Ok(Linkage::Weak), "{args} on wasm");
++        } else {
++            assert_eq!(linkage_of_for(AttrMeta::KeyValue, &args, true), Err(LinkageRefused::Unsupported { value }), "{args} on wasm");
++        }
+     }
+     let said = std::format!("{}", LinkageRefused::Unsupported { value: Linkage::Weak });
+     assert!(said.starts_with("`#[linkage = \"weak\"]` is not supported yet"), "{said}");
+-    std::println!("linkage: the seven definition linkages are refused by name");
++    std::println!("linkage: the seven definition linkages are refused by name on native (six on wasm)");
+ }
+ 
+ #[test]
+ fn unknown_and_malformed_values_are_refused() {
+-    assert_eq!(linkage_of("= \"private\""), Err(LinkageRefused::Unknown { written: "private".into() }));
+-    assert_eq!(linkage_of("= \"wek\""), Err(LinkageRefused::Unknown { written: "wek".into() }));
+-    for bad in ["(\"weak\")", "= weak", "= \"weak", "", "= r#\"weak\"", "= \""] {
+-        assert!(matches!(linkage_of(bad), Err(LinkageRefused::Malformed { .. })), "{bad:?}: {:?}", linkage_of(bad));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"private\""), Err(LinkageRefused::Unknown { written: "private".into() }));
++    assert_eq!(linkage_of(AttrMeta::KeyValue, "\"wek\""), Err(LinkageRefused::Unknown { written: "wek".into() }));
++    for (meta, bad) in [
++        (AttrMeta::Tokens, "(\"weak\")"),
++        (AttrMeta::Path, ""),
++        (AttrMeta::Unsafe, "\"weak\""),
++        (AttrMeta::KeyValue, "weak"),
++        (AttrMeta::KeyValue, "1"),
++        (AttrMeta::KeyValue, "\"weak"),
++        (AttrMeta::KeyValue, ""),
++        (AttrMeta::KeyValue, "r#\"weak\""),
++        (AttrMeta::KeyValue, "\""),
++        (AttrMeta::KeyValue, "\"a\" \"b\""),
++    ] {
++        assert!(matches!(linkage_of(meta, bad), Err(LinkageRefused::Malformed { .. })), "({meta:?}, {bad:?}): {:?}", linkage_of(meta, bad));
+     }
+     std::println!("linkage: unknown and malformed values are refused");
+ }
+@@ -85,8 +108,8 @@ fn a() -> Alloc<'static> {
+     blaze_own::testing::heap().alloc()
+ }
+ 
+-/// `text` solved as a `no
+```
+
+**File**: `crates/blaze-ladder/src/front2/statics.rs` (modified, +62/-32)
+```diff
+@@ -110,37 +110,16 @@ pub fn static_values<'c, 'n, S: NamesSource<'n>>(r: &mut Records<'_, 'n, S>, bod
+             refused.push((k, format!("more than {MOST_STATICS} statics reached (the work list's bound)").into_boxed_str()));
+             break;
+         }
+-        if let Err(err) = ensure_static_head(r, k) {
+-            let mut msg = blaze_own::String::new_in(r.store.work_alloc());
+-            match err {
+-                StaticHeadError::Want(e) => {
+-                    let _ = core::fmt::write(&mut msg, format_args!("{e}"));
+-                }
+-                StaticHeadError::Ensure(want, super::program::WantError::Const { key: c, error: e }) => {
+-                    let _ = core::fmt::write(&mut msg, format_args!("static head asked {want:?}: the constant {c:x} its head names: {e:?}"));
+-                }
+-                StaticHeadError::Ensure(want, super::program::WantError::Head(e)) => {
+-                    let shown = super::item_shown::head_error_shown(r.names, &e);
+-                    let _ = core::fmt::write(&mut msg, format_args!("static head asked {want:?}: {shown}"));
+-                }
+-            }
+-            refused.push((k, msg.as_str().into()));
+-            continue;
+-        }
+-        match super::program::foreign_static_symbol(r.names, &*r.keys, &*r.store, k) {
+-            Ok(Some(symbol)) => {
+-                match foreign_kind(r, k) {
+-                    Ok(kind) => {
+-                        kinds.push((k, kind));
+-                        foreign.push((k, symbol));
+-                    }
+-                    Err(why) => refused.push((k, why)),
+-                }
++        let mut out = blaze_own::String::new_in(lists);
++        match foreign_static_of(r, k, &mut out) {
++            Ok(Some(kind)) => {
++                kinds.push((k, kind));
++                foreign.push((k, out.as_str().into()));
+                 continue;
+             }
+             Ok(None) => {}
+-            Err(why) => {
+-                refused.push((k, why));
++            Err(()) => {
++                refused.push((k, out.as_str().into()));
+                 continue;
+             }
+         }
+@@ -172,6 +151,49 @@ enum StaticHeadError {
+     Ensure(super::heads::Want, super::program::WantError),
+ }
+ 
++/// The ONE home for deciding whether static `k` is declared in an `extern` block (module-level
++/// or inside a body; shared by [`static_values`], `LazyProgram::make_static_value`, and
++/// `LazyProgram::ensure_foreign_static`). Ensures `k`'s head is filed first:
++/// - `Ok(Some(kind))`: `k` is a foreign static; its C symbol is written into `out` (never
++///   evaluated as a Rust constant body).
++/// - `Ok(None)`: `k` is a Rust static (`out` untouched).
++/// - `Err(())`: `k`'s head or attributes were refused; the refusal words are written into `out`.
++pub(crate) fn foreign_static_of<'n, 'a, S: NamesSource<'n>>(r: &mut Records<'_, 'n, S>, k: ItemKey, out: &mut blaze_own::String<Alloc<'a>>) -> Result<Option<StaticItem>, ()> {
++    out.clear();
++    if let Err(err) = ensure_static_head(r, k) {
++        match err {
++            StaticHeadError::Want(e) => {
++                let _ = core::fmt::write(out, format_args!("{e}"));
++            }
++            StaticHeadError::Ensure(want, super::program::WantError::Const { key: c, error: e }) => {
++                let _ = core::fmt::write(out, format_args!("static head asked {want:?}: the constant {c:x} its head names: {e:?}"));
++            }
++            StaticHeadError::Ensure(want, super::program::WantError::Head(e)) => {
++                let shown = super::item_shown::head_error_shown(r.names, &e);
++                let _ = core::fmt::write(out, format_args!("static head asked {want:?}: {shown}"));
++            }
++        }
++        return Err(());
++    }
++    match super::program::foreign_static_symbol(r.names, &*r.keys, &*r.store, k) {
++        Ok(Some(symbol)) => match foreign_kind(r, k) {
++            Ok(kind) => {
++                out.push_str(&symbol);
++                Ok(Some(kind))
++            }
++            Err(why) => {
++                out.push_str(&why);
++                Err(())
++            }
++        },
++        Ok(None) => Ok(None),
++        Err(why) => {
++            out.push_str(&why);
++            Err(())
++        }
++    }
++}
++
+ /// Ensures static `k`'s head is filed in `r.store.fns` and `r.store.statics` (including for
+ /// cold cached-`Typed` runs and transitive `DataTarget::Static` relocations pointing to foreign
+ /// statics whose heads were never loaded by `check_body`), via the shared [`super::program::ensure_want`].
+@@ -250,22 +272,30 @@ fn static_attrs_of<'n, S: NamesSource<'n>>(r: &Records<'_, 'n, S>, k: ItemKey) -
+     let v = sig.view();
+     let mut thread_local = false;
+     let mut extern_weak = false;
++    let mut weak = false;
+     let text = |r| v.text_at(r).map_err(|e| refuse(format!("{e:?}")));
+     for &n in v.rows(v.list(head::ATTRS)).map_err(|e| refuse(format!("{e:?}")))? {
+         let a = v.attr(n).map_err(|e| r
+```
+
+---
+
+### Incident Patch 2: `6950339f` (2026-11-29)
+**Commit Message**: tests consume must-handle store errors: engine_bodies' DST schedule carries each store error in Broke (moved in, printed by the seed's panic) and matches the fail_syncs commit's LentError::Store by variant; take.rs and scripts.rs controls match their error by variant (LATE_MAP as Place(Lent(Store(Lost))), PinnedProbe by why) through bstd::test::expect_err; take_tests reports the take's error with a harness fault and ends the oracle's with ignored(InOracleText); engine_check_tests' LATE_MAP controls read the error by its words (words_of) (uncompiled)
+
+**File**: `crates/blaze-cli/src/engine_bodies.rs` (modified, +94/-50)
+```diff
+@@ -10417,6 +10417,46 @@ mod worker_frame_caps_tests {
+             x
+         }
+ 
++        /// Why one schedule stopped: the oracle's words, and the store's own error when a store
++        /// call is what failed, moved in whole (the store's errors are must-handle: never
++        /// dropped unread; a failing seed's panic prints it).
++        #[derive(Debug)]
++        struct Broke {
++            at: &'static str,
++            cause: Option<StoreCause>,
++        }
++
++        /// The store error that stopped a schedule, by the type its call returns.
++        #[derive(Debug)]
++        enum StoreCause {
++            Cli(crate::CliError),
++            Lent(blaze_cas::plain::LentError),
++            Snapshot(blaze_cas::plain::SnapshotError),
++        }
++
++        impl Broke {
++            fn oracle(at: &'static str) -> Broke {
++                Broke { at, cause: None }
++            }
++            fn cli(at: &'static str, e: crate::CliError) -> Broke {
++                Broke { at, cause: Some(StoreCause::Cli(e)) }
++            }
++            fn lent(at: &'static str, e: blaze_cas::plain::LentError) -> Broke {
++                Broke { at, cause: Some(StoreCause::Lent(e)) }
++            }
++            fn snapshot(at: &'static str, e: blaze_cas::plain::SnapshotError) -> Broke {
++                Broke { at, cause: Some(StoreCause::Snapshot(e)) }
++            }
++        }
++
++        /// A failure that carries no error of its own (a refused size conversion, a missing
++        /// simulated handle): the `?` of `.map_err(|_| "..")` on errors that are not must-handle.
++        impl From<&'static str> for Broke {
++            fn from(at: &'static str) -> Broke {
++                Broke::oracle(at)
++            }
++        }
++
+         let heap = blaze_own::testing::heap();
+         let alloc = heap.alloc();
+         let ed = blaze_surface::Edition::E2021;
+@@ -10459,7 +10499,7 @@ mod worker_frame_caps_tests {
+             rec
+         };
+ 
+-        let run_schedule = |seed: u64, plant: DepFilesPlant| -> Result<(), &'static str> {
++        let run_schedule = |seed: u64, plant: DepFilesPlant| -> Result<(), Broke> {
+             let mut rng = seed.wrapping_mul(0x9E37_79B9_7F4A_7C15) | 1;
+             let durable = (seed % 2) == 0;
+             let io = Io::simulated(SimWorld::new(seed, Limits::USUAL));
+@@ -10470,9 +10510,9 @@ mod worker_frame_caps_tests {
+             let mut boot = 1u64;
+             let mut nonce = seed.wrapping_mul(100);
+ 
+-            let open_store = |boot_id: u64, n: u64| -> Result<_, &'static str> {
+-                let home = Home::of(&cx, &io.need_fs().map_err(|_| "fs")?, Some("/h")).map_err(|_| "home")?;
+-                let lent = home.open_store(&settings, Facts { boot: Some(boot_id), nonce: n }, alloc).map_err(|_| "open_store")?;
++            let open_store = |boot_id: u64, n: u64| -> Result<_, Broke> {
++                let home = Home::of(&cx, &io.need_fs().map_err(|_| "fs")?, Some("/h")).map_err(|e| Broke::cli("home", e))?;
++                let lent = home.open_store(&settings, Facts { boot: Some(boot_id), nonce: n }, alloc).map_err(|e| Broke::cli("open_store", e))?;
+                 if durable {
+                     lent.set_commit_durability(blaze_cas::plain::CommitDurability::Full);
+                 }
+@@ -10483,9 +10523,9 @@ mod worker_frame_caps_tests {
+             nonce += 1;
+             let lent0 = open_store(boot, nonce)?;
+             let mut store0 = CommandStore::new(&cx, &lent0, false, 0, None, io.need_clock().map_err(|_| "clock")?, &err, alloc)
+-                .map_err(|_| "store0")?;
+-            store0.put(&cx, fixtures[2].key, &conflict_record).map_err(|_| "put conflict seed")?;
+-            let snap0 = store0.commit_for_body_reads().map_err(|_| "commit0")?;
++                .map_err(|e| Broke::cli("store0", e))?;
++            store0.put(&cx, fixtures[2].key, &conflict_record).map_err(|e| Broke::cli("put conflict seed", e))?;
++            let snap0 = store0.commit_for_body_reads().map_err(|e| Broke::cli("commit0", e))?;
+ 
+             let frame = Frame::new(bstd::mem::Tag::Other).map_err(|_| "frame")?;
+             let erased = blaze_own::Erased::new(&frame);
+@@ -10546,52 +10586,52 @@ mod worker_frame_caps_tests {
+                                 match w.expect {
+                                     WorkerExpect::Match => {
+                                         if file.surface != f.surface || file.view.file() != f.digest || file.view.len() != f.items_len {
+-                                            return Err("matching lookup returned wrong file items");
++                                            return Err(Broke::oracle("matching lookup returned wrong file items"));
+                                         }
+                                     }
+                                     WorkerExpect::MismatchRace { .. } => {
+                                         // A slot hit for a mismatched caller MUST fail with FileItemsSurfaceConflict!
+-                                
+```
+
+**File**: `crates/blaze-cli/src/scripts.rs` (modified, +22/-30)
+```diff
+@@ -3274,16 +3274,14 @@ mod shared_command_probes_dst {
+             &SharedCommandProbes::new(),
+             frame,
+         );
+-        assert!(
+-            matches!(
+-                res_missing,
+-                Err(crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
+-                    why: crate::engine_check::PinnedProbeWhy::RecordMissing,
+-                    ..
+-                }))
+-            ),
+-            "missing pinned MacroModule record must return Err instead of falling back to live probes"
+-        );
++        // Matched by variant: the error is consumed, and any other answer fails by name.
++        match bstd::test::expect_err(res_missing) {
++            crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
++                why: crate::engine_check::PinnedProbeWhy::RecordMissing,
++                ..
++            }) => {}
++            other => panic!("missing pinned MacroModule record must return Err(PinnedProbe RecordMissing) instead of falling back to live probes, got {other:?}"),
++        }
+ 
+         // 2. Corrupt/malformed CAS record bytes -> MUST return Err(PinnedProbe).
+         let corrupt_bytes = b"not a valid blaze_drive record";
+@@ -3303,16 +3301,13 @@ mod shared_command_probes_dst {
+             &SharedCommandProbes::new(),
+             frame,
+         );
+-        assert!(
+-            matches!(
+-                res_corrupt,
+-                Err(crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
+-                    why: crate::engine_check::PinnedProbeWhy::RecordMalformed,
+-                    ..
+-                }))
+-            ),
+-            "malformed pinned MacroModule record must return Err"
+-        );
++        match bstd::test::expect_err(res_corrupt) {
++            crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
++                why: crate::engine_check::PinnedProbeWhy::RecordMalformed,
++                ..
++            }) => {}
++            other => panic!("malformed pinned MacroModule record must return Err(PinnedProbe RecordMalformed), got {other:?}"),
++        }
+ 
+         // 3. Non-empty malformed probe payload -> MUST return Err(PinnedProbe).
+         let bad_payload_bytes = blaze_drive::record::write_plain(
+@@ -3339,16 +3334,13 @@ mod shared_command_probes_dst {
+             &SharedCommandProbes::new(),
+             frame,
+         );
+-        assert!(
+-            matches!(
+-                res_bad,
+-                Err(crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
+-                    why: crate::engine_check::PinnedProbeWhy::PayloadMalformed,
+-                    ..
+-                }))
+-            ),
+-            "non-empty malformed probe payload must return Err"
+-        );
++        match bstd::test::expect_err(res_bad) {
++            crate::CliError::EngineCheck(crate::engine_check::EngineCheckError::PinnedProbe {
++                why: crate::engine_check::PinnedProbeWhy::PayloadMalformed,
++                ..
++            }) => {}
++            other => panic!("non-empty malformed probe payload must return Err(PinnedProbe PayloadMalformed), got {other:?}"),
++        }
+ 
+         // 4. Legitimate empty payload (probe-free MacroModule) -> Ok(None).
+         let empty_payload_bytes = blaze_drive::record::write_plain(
+```
+
+**File**: `crates/blaze-cli/src/store/take.rs` (modified, +21/-10)
+```diff
+@@ -1380,6 +1380,21 @@ mod pipeline_tests {
+             }
+         }
+ 
++        /// `LATE_MAP` (blaze-cas core/probe.rs `ask_map`: a map asked past the grace of the
++        /// open) as `take_from` returns it: `map_existing` -> `PlaceError::Lent` ->
++        /// `LentError::Store { why: StoreError::Lost }`. Matched by variant, so the error is
++        /// consumed and any other refusal fails the control by name.
++        #[track_caller]
++        fn assert_late_map(err: super::TakeError) {
++            match err {
++                super::TakeError::Place(super::PlaceError::Lent(blaze_cas::plain::LentError::Store {
++                    why: super::StoreError::Lost { what, .. },
++                    ..
++                })) => assert!(what.contains("more than the grace period after the open"), "expected LATE_MAP, got: {what}"),
++                other => panic!("expected LATE_MAP (TakeError::Place(Lent(Store(Lost)))), got: {other}"),
++            }
++        }
++
+         let past_grace = Duration::from_nanos(GRACE_NS + 5_000_000_000);
+         let pub_key = Signer::from_seed(&SEED).public();
+         let world = world(91);
+@@ -1410,12 +1425,10 @@ mod pipeline_tests {
+                 delay: past_grace,
+                 mapped_at_prefix: None,
+             };
+-            let err = take_from(&mut origin, &[pub_key], set_id(), &lent, TOOLCHAIN, &clock, TakePlant { map_after_prefix: true, ..TakePlant::NONE })
+-                .err()
+-                .expect("planted map_after_prefix must fail with LATE_MAP when prefix exceeds GRACE_NS");
++            // The planted map_after_prefix must fail with LATE_MAP when the prefix exceeds GRACE_NS.
++            let err = bstd::test::expect_err(take_from(&mut origin, &[pub_key], set_id(), &lent, TOOLCHAIN, &clock, TakePlant { map_after_prefix: true, ..TakePlant::NONE }));
+             assert_eq!(origin.mapped_at_prefix, Some((0, 1)), "planted control left segment unmapped during prefix read");
+-            let msg = format!("{err}");
+-            assert!(msg.contains("more than the grace period after the open"), "expected LATE_MAP, got: {msg}");
++            assert_late_map(err);
+         }
+ 
+         // Positive: mapping before `Object::Prefix` maps existing segments inside `GRACE_NS` and succeeds.
+@@ -1465,13 +1478,11 @@ mod pipeline_tests {
+                 delay: past_grace,
+                 mapped_at_prefix: None,
+             };
+-            let err = take_from(&mut origin, &[pub_key], set_id(), &lent, TOOLCHAIN, &clock, TakePlant { map_after_prefix: true, ..TakePlant::NONE })
+-                .err()
+-                .expect("planted map_after_prefix on rooted upgrade must fail with LATE_MAP");
++            // The planted map_after_prefix on a rooted upgrade must fail with LATE_MAP.
++            let err = bstd::test::expect_err(take_from(&mut origin, &[pub_key], set_id(), &lent, TOOLCHAIN, &clock, TakePlant { map_after_prefix: true, ..TakePlant::NONE }));
+             let (mapped_at_prefix, named_at_prefix) = origin.mapped_at_prefix.expect("prefix was fetched");
+             assert!(mapped_at_prefix < named_at_prefix, "planted control left segment(s) unmapped at prefix fetch ({mapped_at_prefix}/{named_at_prefix})");
+-            let msg = format!("{err}");
+-            assert!(msg.contains("more than the grace period after the open"), "expected LATE_MAP, got: {msg}");
++            assert_late_map(err);
+         }
+ 
+         // Positive on rooted generation upgrade:
+```
+
+**File**: `crates/blaze-cli/src/store/take_tests.rs` (modified, +20/-8)
+```diff
+@@ -223,7 +223,13 @@ fn a_set_signed_by_a_key_blaze_does_not_carry_is_refused_with_no_key_named() {
+ }
+ 
+ fn harness(what: &str, error: impl core::fmt::Display) -> Broke {
+-    Broke::Harness(format!("{what}: {error}"))
++    Broke::Harness(said(what, error))
++}
++
++/// `what: error` as text, the error taken by value and ended with it: the words a harness
++/// failure is told in, where it is kept before it can be returned (an `Origin`'s `fault_err`).
++fn said(what: &str, error: impl core::fmt::Display) -> std::string::String {
++    format!("{what}: {error}")
+ }
+ 
+ /// Forge a `BZS1` wire object for `raw_segment` with one payload byte flipped while preserving
+@@ -360,20 +366,20 @@ fn interrupted(tape: &Tape, root_each_segment: bool, map_after_prefix: bool) ->
+                     let mut p2 = PlainPlace::new(&lent2, false);
+                     let conc_key = Key(ContentId([0xC2; 32]));
+                     if let Err(e) = p2.put(conc_key, false, b"concurrent writer record") {
+-                        self.fault_err = Some(format!("concurrent put: {e}"));
++                        self.fault_err = Some(said("concurrent put", e));
+                     } else if let Err(e) = p2.pin("test.concurrent.live", &[conc_key]) {
+-                        self.fault_err = Some(format!("concurrent pin: {e}"));
++                        self.fault_err = Some(said("concurrent pin", e));
+                     } else {
+                         lent2.release_lease();
+                         if let Err(e) = p2.commit() {
+-                            self.fault_err = Some(format!("concurrent commit: {e}"));
++                            self.fault_err = Some(said("concurrent commit", e));
+                         } else if let Err(e) = lent2.compact_foreground(8) {
+-                            self.fault_err = Some(format!("concurrent compact 1: {e}"));
++                            self.fault_err = Some(said("concurrent compact 1", e));
+                         } else {
+                             if self.io.with_sim(|sim| sim.advance(Duration::from_nanos(GRACE_NS + 5_000_000_000))).is_none() {
+                                 self.fault_err = Some(format!("the world is not simulated: the grace window cannot be advanced"));
+                             } else if let Err(e) = lent2.compact_foreground(8) {
+-                                self.fault_err = Some(format!("concurrent compact 2: {e}"));
++                                self.fault_err = Some(said("concurrent compact 2", e));
+                             }
+                         }
+                     }
+@@ -469,12 +475,18 @@ fn interrupted(tape: &Tape, root_each_segment: bool, map_after_prefix: bool) ->
+             TakePlant { root_each_segment, stop_after: stop, map_after_prefix, ..TakePlant::NONE },
+         );
+         if let Some(fault) = origin.fault_err {
+-            return Err(Broke::Harness(fault));
++            // The harness broke; the take's own error, when it has one, is told with it.
++            return Err(match outcome {
++                Ok(_) => Broke::Harness(fault),
++                Err(why) => harness(&fault, why),
++            });
+         }
+         match outcome {
+             Ok(_) => {}
+             Err(why) if !fail_syncs && stop.is_none() => {
+-                return Err(Broke::Oracle(format!("interleaved take failed without crash or sync fault: {why}")));
++                let finding = format!("interleaved take failed without crash or sync fault: {why}");
++                bstd::error::ignored(why, TestIgnore::InOracleText);
++                return Err(Broke::Oracle(finding));
+             }
+             // A failed sync or drawn stop halts the take where it is, as the crash does: either
+             // outcome is this case's, and the oracle below reads the store, not the answer.
+```
+
+**File**: `crates/blaze-cli/src/tests/engine_check_tests.rs` (modified, +13/-6)
+```diff
+@@ -2776,6 +2776,15 @@ fn scoped_check_after_whole_reuses_heads_and_bodies() {
+     assert_eq!(s5.entered, 0, "0 tasks entered when certifying filtered VIEW error");
+ }
+ 
++/// The words of a planted control's error, the error taken by value and ended with them. The
++/// `LATE_MAP` controls below assert on its words (blaze-cas core/probe.rs `LATE_MAP`, which
++/// names `Driven::map_all`): it reaches `engine_check::check` through more than one wrapping (a
++/// pool task's first `put`, a `Store::map_all` past the certificate), so it is read by what it
++/// says rather than matched by one nesting of variants.
++fn words_of(error: impl core::fmt::Display) -> std::string::String {
++    error.to_string()
++}
++
+ /// Cold `blaze check` (`last.is_none()`, e.g. `--fresh` or a new checkout sharing an existing
+ /// home store with committed segments) MUST call `Store::map_all` past the certificate fast paths
+ /// BEFORE `layout`/`plan`/pool tasks run:
+@@ -2843,10 +2852,8 @@ fn cold_check_maps_all_segments_before_slow_plan_past_grace() {
+     let planted_fresh = engine_check::with_plan_delay_before_layout(past_grace, || {
+         engine_check::with_skip_map_all_before_plan(|| run_check_result(WS, true))
+     });
+-    let err_msg = planted_fresh
+-        .err()
+-        .expect("planted control without Store::map_all must fail with LATE_MAP past GRACE_NS")
+-        .to_string();
++    // The planted control without Store::map_all must fail with LATE_MAP past GRACE_NS.
++    let err_msg = words_of(bstd::test::expect_err(planted_fresh));
+     assert!(
+         err_msg.contains("more than the grace period after the open"),
+         "expected LATE_MAP grace-period error, got: {err_msg}"
+@@ -2904,7 +2911,7 @@ fn cold_check_maps_all_segments_before_slow_plan_past_grace() {
+         engine_check::with_skip_map_all_before_plan(|| run_check_result(WS, false))
+     });
+     let cold_err_msg = match planted_cold_non_fresh {
+-        Err(err) => err.to_string(),
++        Err(err) => words_of(err),
+         Ok((_, checked)) => panic!(
+             "planted control on non-fresh cold check must fail with LATE_MAP past GRACE_NS (got Ok: certified={}, from_last={}, entered={}, store_segments={:?})",
+             checked.certified, checked.from_last, checked.entered, checked.store_segments,
+@@ -3069,7 +3076,7 @@ fn stale_stored_answer_slow_sweep_past_grace_maps_all_before_sweep() {
+         engine_check::with_skip_map_all_before_sweep(|| run_check_result(WS))
+     });
+     let err_msg = match planted {
+-        Err(err) => err.to_string(),
++        Err(err) => words_of(err),
+         Ok((_, checked)) => panic!(
+             "planted control without pre-sweep Store::map_all must fail with LATE_MAP past GRACE_NS (got Ok: certified={}, from_last={}, entered={}, store_segments={:?})",
+             checked.certified, checked.from_last, checked.entered, checked.store_segments,
+```
+
+---
+
+### Incident Patch 3: `448942bd` (2026-11-29)
+**Commit Message**: feature requests: or-pattern linear move read as a drop (bgit machine.rs:477), no planted-leak hatch for Lock outside blaze-core (machine.rs:215), by-value generic parameter as an unchecked must-handle sink
+
+**File**: `agents/feature-requests.md` (modified, +13/-0)
+```diff
+@@ -344,3 +344,16 @@ Each row: a mistake blaze accepted or hid, found only by running. Model: claude-
+ ## 2026-11-28 — `PartialEq for CStr` (`SlicePartialEq<[i8]>` with `poly::OpaqueThin`) SIGSEGV in `blaze test`
+ - **Observed**: Comparing `&CStr == c"..."` inside `blaze-sys::macos::tests::set_process_name_updates_proc_name_and_getprogname` under `blaze test` triggered SIGSEGV in `core::slice::cmp::SlicePartialEq::equal_same_length [Int(I8), poly::OpaqueThin]` (while `prog.to_bytes() == b"..."` over `[u8]` passed cleanly).
+ - **Request**: Fix polymorphic `SlicePartialEq` / `BytewiseEq` lowering for `[i8]` (`CStr::eq`) so `&CStr == &CStr` executes cleanly under `blaze run` / `blaze test`.
++
++## 2026-11-28 — linear check: an or-pattern that moves a linear binding out of each alternative is read as dropping the later alternative's field (suspected false positive)
++- **Observed**: `crates/bgit/src/machine.rs:477` `State::Init { oid_buf, .. } | State::Locking { oid_buf, .. } => { oid_buf.release(); .. }` (both variants hold `oid_buf: DmaBuf<'a>`, `#[blaze::linear]`, beside non-linear `FileName`s) is refused at the SECOND alternative's `..` (col 68: "a linear value is dropped here"); the first alternative's identical shape is not. The front2_linear `or_binding` rows bind a `Copy` payload only.
++- **Reduced**: `#[blaze::linear] struct Buf; impl Buf { #[blaze::consumes] fn release(self) {} } enum S { A { b: Buf, n: u8 }, B { b: Buf, n: u8 } } fn f(s: S) { match s { S::A { b, .. } | S::B { b, .. } => b.release() } }` should be clean.
++- **Request**: in blaze-flow-lower linear.rs, clear the moved rows of the alternative the binding switch's edge proves (each edge `i` its own alternative's field), and add the moving or-binding row with a control (the second alternative's `b` left unmoved by a guard) to tests/front2_linear.rs.
++
++## 2026-11-28 — no consuming way for a planted-bug control to leak a linear `Lock<'io>` outside blaze-core
++- **Observed**: `crates/bgit/src/machine.rs:215` `RefUpdatePlant::SkipUnlockOnError` leaks the lock on purpose with `drop(lock)` so the driver reports `LeakedHandles`; the checker refuses `drop` of a linear value, and the only consuming method, `Lock::into_id`, is `pub(crate)` (blaze-core's own tests use it for the same control).
++- **Request**: a named, greppable consuming hatch on the handle types for planted leaks (for example `#[blaze::consumes] pub fn leak_planted(self, why: impl bstd::error::Why) -> LockId<'io>`, recorded like `bstd::error::ignored`), then port bgit's plant to it.
++
++## 2026-11-28 — a by-value generic parameter is an unchecked sink for must-handle errors
++- **Observed**: `fn harness(what: &str, error: impl Display) -> Broke` (blaze-cli store/take_tests.rs) and `words_of(error: impl Display)` (tests/engine_check_tests.rs) end a must-handle `CliError`/`TakeError` without `bstd::error::ignored`, and the check accepts it: the generic body's `E` is no marked ADT, and the call site counts the move into the argument as consumed.
++- **Request**: decide whether a generic callee whose parameter's type is a type parameter (no `#[blaze::consumes]`, no bound that consumes) ends a must-handle value at the instantiation; if it should not, refuse it there with a fix naming `ignored`, and give tests a `bstd::test` sink that takes a reason.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2898** (2026-11-29): Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's build script checks); Arc::default into a dyn-holding type (@andrewgazelka)
-- **PR #2896** (2026-11-28): Merge dedup-1127: no silent fallbacks, errors that cannot be dropped, toward bstd, and what running blaze's own tests exposed (@andrewgazelka)
-- **PR #2892** (2026-11-28): fix(typeck): deref-coerce format_args! width/precision counts as &arg -> &usize (@mteacher360)
-- **PR #2890** (2026-11-28): fix(scope): plumb macro-expanded #[macro_use] extern crate into prelude (@mteacher360)
-- **PR #2889** (2026-11-28): fix(typeck): defer binding unconstrained expected ty var in CoerceMany (@mteacher360)
-- **PR #2888** (2026-11-28): fix(typeck): elaborate supertraits for closure signature hints (@mteacher360)
+- **PR #2913** (2026-11-29): docs(rules): clarify Rule 48—sketch blueprint then immediately write in parallel in one dir (@andrewgazelka)
+- **PR #2912** (2026-11-29): docs(rules): require direct same-dir parallel writes (no blueprint/piecemeal passes) in Rule 48 (@andrewgazelka)
+- **PR #2911** (2026-11-29): docs(rules): specify generative_ui <agent-embed src=file:///...> syntax in AGENTS.md (@andrewgazelka)
+- **PR #2910** (2026-11-29): docs(rules): remove afplay chime instruction from AGENTS.md (@andrewgazelka)
+- **PR #2907** (2026-11-29): docs(rules): require true-to-scale color-coded time visuals in AGENTS.md (@andrewgazelka)
+- **PR #2906** (2026-11-29): docs(rules): codify answer-first high-level response style in AGENTS.md (@andrewgazelka)
 
 ---
 
@@ -2496,31 +3011,31 @@ with controls that stay E0308.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's 
+## X. blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and c
 
 **RULE**:
-When implementing operations in `crates/blaze-expand/tests/kept.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/blaze-ladder/src/front2/export_shim.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in indexable-inc/blaze. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `74c13a89`: Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's build script checks); Arc::default into a dyn-holding type. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `63ac2ecc`: blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and cached/in-body foreign statics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-expand/tests/kept.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/blaze-ladder/src/front2/export_shim.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    let bytes = write_entry(blaze_own::testing::arena(), &Asked::new_in(alloc), &exp_on, &same_maps()).expect("entry writes");
+                if super::program::parse_linkage(a.meta, args) == Ok(super::program::Linkage::Weak) {
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    let bytes = write_entry(&Asked::new_in(alloc), &exp_on, &same_maps(), alloc).expect("entry writes");
+                if args.trim().trim_start_matches('=').trim().trim_matches('"') == "weak" {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `74c13a89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `63ac2ecc` are properly handled with clean fallback behavior.
 
 
 ## Consequences

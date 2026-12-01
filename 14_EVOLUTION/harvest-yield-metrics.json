@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T02:30:51.156Z",
-  "total_cycles_completed": 14088,
-  "total_learnings_persisted": 14088,
-  "total_rules_promoted": 12447,
+  "last_updated": "2026-12-01T02:40:12.857Z",
+  "total_cycles_completed": 14090,
+  "total_learnings_persisted": 14090,
+  "total_rules_promoted": 12449,
   "history": [
-    {
-      "timestamp": "2026-11-30T15:09:21.572Z",
-      "repository": "ntex-rs/ntex",
-      "learningId": "learn-github-ntex-rs-ntex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T15:09:33.573Z",
-      "repository": "rqlite/rqlite",
-      "learningId": "learn-github-rqlite-rqlite",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T15:18:45.562Z",
       "repository": "Venastine-Research/Xing4.0-29B-A4B-GGUF",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T02:30:51.156Z",
       "repository": "crate/crate",
       "learningId": "learn-github-crate-crate",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:40:10.153Z",
+      "repository": "indexable-inc/blaze",
+      "learningId": "learn-github-indexable-inc-blaze",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T02:40:12.857Z",
+      "repository": "MelnixDev/seo-crawl-audit",
+      "learningId": "learn-github-melnixdev-seo-crawl-audit",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

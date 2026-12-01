@@ -1,9 +1,9 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T02:30:58.836Z",
+  "last_updated": "2026-12-01T02:40:22.262Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
-      "processed_at": "2026-12-01T01:23:25.180Z",
+      "processed_at": "2026-12-01T02:40:20.939Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -2928,7 +2928,7 @@
       "staged_for_review": 1
     },
     "melnixdev-seo-crawl-audit-learnings.md": {
-      "processed_at": "2026-11-27T10:52:02.161Z",
+      "processed_at": "2026-12-01T02:40:18.222Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -3833,7 +3833,7 @@
       "staged_for_review": 1
     },
     "indexable-inc-blaze-learnings.md": {
-      "processed_at": "2026-11-29T04:34:48.894Z",
+      "processed_at": "2026-12-01T02:40:16.822Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -4153,7 +4153,7 @@
       "staged_for_review": 0
     }
   },
-  "total_dossiers_evaluated": 6300,
+  "total_dossiers_evaluated": 6303,
   "total_canonical_promoted": 647,
-  "total_staged_for_review": 4711
+  "total_staged_for_review": 4714
 }

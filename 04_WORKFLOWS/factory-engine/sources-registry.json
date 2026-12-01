@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:30:54.716Z",
-    "lastVerified": "2026-12-01T02:30:54.716Z",
+    "lastChecked": "2026-12-01T02:40:16.647Z",
+    "lastVerified": "2026-12-01T02:40:16.647Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -181,9 +181,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T02:02:12.171Z",
+    "lastChecked": "2026-12-01T02:40:16.637Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T02:02:12.171Z"
+    "lastVerified": "2026-12-01T02:40:16.637Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -831,12 +831,12 @@
     "lastVerified": "2026-11-30T21:54:45.018Z"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T22:16:10.982Z",
-    "lastVerified": "2026-11-30T22:16:10.982Z",
+    "lastChecked": "2026-12-01T02:40:12.107Z",
+    "lastVerified": "2026-12-01T02:40:12.107Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -845,7 +845,8 @@
     "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "aee794ba"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -2258,12 +2259,12 @@
     "lastVerified": "2026-12-01T01:23:16.936Z"
   },
   "ontos-ai-knowhere": {
-    "name": "Ontos-AI/knowhere",
+    "name": "knowhere",
     "officialUrl": "https://github.com/Ontos-AI/knowhere",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-30T06:09:21.557Z",
-    "lastVerified": "2026-11-30T06:09:21.557Z",
+    "lastChecked": "2026-12-01T02:40:14.388Z",
+    "lastVerified": "2026-12-01T02:40:14.388Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-ontos-ai-knowhere",
@@ -2272,7 +2273,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4cdf625c"
   },
   "orange-opensource-hurl": {
     "name": "Orange-OpenSource/hurl",
@@ -2714,9 +2716,9 @@
   "cdk-team-cdk": {
     "name": "CDK",
     "officialUrl": "https://github.com/cdk-team/CDK",
-    "lastChecked": "2026-11-30T07:26:29.726Z",
+    "lastChecked": "2026-12-01T02:40:09.025Z",
     "revisionIdentifier": "69da22ad",
-    "lastVerified": "2026-11-30T07:26:29.726Z"
+    "lastVerified": "2026-12-01T02:40:09.025Z"
   },
   "lioensky-vcptoolbox": {
     "name": "lioensky/VCPToolBox",
@@ -8035,5 +8037,46 @@
     "lastChecked": "2026-12-01T02:30:38.701Z",
     "revisionIdentifier": "ddf68494",
     "lastVerified": "2026-12-01T02:30:38.701Z"
+  },
+  "indexable-inc-blaze": {
+    "name": "indexable-inc/blaze",
+    "officialUrl": "https://github.com/indexable-inc/blaze",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T02:40:08.533Z",
+    "lastVerified": "2026-12-01T02:40:08.533Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 14,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "melnixdev-seo-crawl-audit": {
+    "name": "MelnixDev/seo-crawl-audit",
+    "officialUrl": "https://github.com/MelnixDev/seo-crawl-audit",
+    "sourceType": "github",
+    "technology": "JavaScript",
+    "lastChecked": "2026-12-01T02:40:11.405Z",
+    "lastVerified": "2026-12-01T02:40:11.405Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 4,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "github-copilotforxcode": {
+    "name": "CopilotForXcode",
+    "officialUrl": "https://github.com/github/CopilotForXcode",
+    "lastChecked": "2026-12-01T02:40:06.554Z",
+    "revisionIdentifier": "258d4577",
+    "lastVerified": "2026-12-01T02:40:06.554Z"
   }
 }

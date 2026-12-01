@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T02:30:58.366Z",
+  "last_updated": "2026-12-01T02:40:21.808Z",
   "total_records": 3053,
   "domains": {
     "A": {
@@ -8868,8 +8868,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "e354738e76a05f3c49051fdc15ee39bbdce665b828aa8aa244c1b0e3e94bc939",
-      "created_at": "2026-12-01T01:23:25.885Z"
+      "content_hash": "938338ca7a3dfcd45d585479419b98a834d2bf2a6c8d7cbf0350debe669cb46b",
+      "created_at": "2026-12-01T02:40:21.808Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -34852,8 +34852,8 @@
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "repository": "MelnixDev/seo-crawl-audit",
-      "content_hash": "8cacdc5ff0d3926dad3969fff15c8815dc452ed0dc9f99f37c8c9714b75c27c3",
-      "created_at": "2026-11-27T10:51:56.575Z"
+      "content_hash": "7dd4f4fe8276be5f738c88a0592e5d990a7ae831b1cbfaa0aee1f50ac4995de6",
+      "created_at": "2026-12-01T02:40:13.410Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-core-invariants",
@@ -34870,8 +34870,8 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-learnings-search-distribution-intelligence-melnixdev-s.md",
       "repository": "melnixdev-seo-crawl-audit-learnings",
-      "content_hash": "8a5bd8ba3dd8e6561d3690fe43ef9ef7b615217e1805cea8319f2a2f3f71a8e8",
-      "created_at": "2026-11-27T10:52:02.727Z"
+      "content_hash": "f53954fcc17ff1026d720ac451e2cdf3fe45113ce5f3811e7bfb121383679dd1",
+      "created_at": "2026-12-01T02:40:20.456Z"
     },
     "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-siteline-swiftui-introspect-learnings-core-invariants",
@@ -43270,8 +43270,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "repository": "indexable-inc/blaze",
-      "content_hash": "16c363185190e161672326fc88dd0b0295b4aa58b7bccb7bfa6a8dd2560dbd27",
-      "created_at": "2026-11-29T04:34:39.063Z"
+      "content_hash": "a2f5c959089fc1a02701ba9bac35717202e3657ab33ec0f328a929bfde0b9316",
+      "created_at": "2026-12-01T02:40:10.765Z"
     },
     "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-indexable-inc-blaze-learnings-core-invariants",
@@ -43279,8 +43279,8 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-learnings-quality-verification-intelligence-indexable-inc-bl.md",
       "repository": "indexable-inc-blaze-learnings",
-      "content_hash": "1f9147bc542d6d260b3a758c7d9aa1ad7949140d0a91ed7189b0288cf6cf532c",
-      "created_at": "2026-11-29T04:34:49.415Z"
+      "content_hash": "29e20c7418c85455a939d49a70342efa86c597ffe2b5a41bf98cb62e819cccbd",
+      "created_at": "2026-12-01T02:40:17.424Z"
     },
     "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-higress-group-higress-core-invariants",

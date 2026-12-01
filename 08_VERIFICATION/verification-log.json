@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-0YY8",
-    "timestamp": "2026-11-29T14:37:25.616Z",
-    "repository": "lioensky/VCPToolBox",
-    "learningId": "learn-github-lioensky-vcptoolbox",
-    "contentHash": "37fd2be98a16ed220b6ea1877094275506635c04dfc15acd8495128a52af64b4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-JLVD",
-    "timestamp": "2026-11-29T14:51:55.129Z",
-    "repository": "Cactus-Compute/mirage",
-    "learningId": "learn-huggingface-cactus-compute-mirage",
-    "contentHash": "d4a84e28c73b2da50eade4f9d7e169c926080b5caa17554bf7c30d50adb6a36a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-JMYG",
     "timestamp": "2026-11-29T14:51:56.536Z",
     "repository": "zenbu-labs/terminal-browser",
@@ -7490,6 +7460,36 @@
     "repository": "crate/crate",
     "learningId": "learn-github-crate-crate",
     "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-A9WE",
+    "timestamp": "2026-12-01T02:40:10.142Z",
+    "repository": "indexable-inc/blaze",
+    "learningId": "learn-github-indexable-inc-blaze",
+    "contentHash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ABZI",
+    "timestamp": "2026-12-01T02:40:12.846Z",
+    "repository": "MelnixDev/seo-crawl-audit",
+    "learningId": "learn-github-melnixdev-seo-crawl-audit",
+    "contentHash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

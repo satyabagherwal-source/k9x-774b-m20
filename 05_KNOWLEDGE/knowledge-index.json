@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T02:30:58.618Z",
+  "last_updated": "2026-12-01T02:40:22.047Z",
   "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28246,
+  "total_items": 28251,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "e354738e76a05f3c49051fdc15ee39bbdce665b828aa8aa244c1b0e3e94bc939",
+      "content_hash": "938338ca7a3dfcd45d585479419b98a834d2bf2a6c8d7cbf0350debe669cb46b",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:23:25.885Z"
+      "persisted_at": "2026-12-01T02:40:21.808Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "ed4bec1b4374e6bf9eedc96581ddda9295d24f6cb0c57149e629cc709c4af442",
+      "content_hash": "8be5958e7245924ddd8995bd871ca52aaf3214f658f782b3a48fe3a8bedaaba1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T01:23:26.105Z"
+      "persisted_at": "2026-12-01T02:40:22.047Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -251108,8 +251108,8 @@
       "slug": "melnixdev-seo-crawl-audit",
       "platform": "github",
       "source_url": "https://github.com/MelnixDev/seo-crawl-audit",
-      "source_version": "c4836429",
-      "content_hash": "0df35ec31eda24f2f610c18ed555e43d129a988245ca4aef2e3559ee32c38ed0",
+      "source_version": "15818e3e",
+      "content_hash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
       "dossier_path": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/melnixdev-seo-crawl-audit-learnings.md",
       "promoted_rules": [
@@ -251137,6 +251137,11 @@
           "number": 10882,
           "title": "deploy Pages after the artifact build job",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11493,
+          "title": "showcase the published npm regression demo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -251144,7 +251149,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T10:51:55.804Z",
+      "verified_at": "2026-12-01T02:40:12.554Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -251250,10 +251255,10 @@
       "relative_path": "08_VERIFICATION/melnixdev-seo-crawl-audit-verification-protocol-empirical-defect-shield-for-meln.md",
       "title": "Verification Protocol: Empirical Defect Shield for MelnixDev/seo-crawl-audit",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "3e173529",
-      "content_hash": "8ce2edabe4f2eaddcd13db5d3b94af0adebade2b3154f5977603a921ef744bd1",
+      "source_version": "15818e3e",
+      "content_hash": "63588fc022f5ac1723d3a056d568ae53546f578236b565fda16562c50db9bd13",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T19:39:02.850Z"
+      "persisted_at": "2026-12-01T02:40:13.704Z"
     },
     "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values": {
       "item_id": "candidate_directive-gix-config-reject-extra-tokens-after-implicit-values",
@@ -251311,9 +251316,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for melnixdev-seo-crawl-audit-learnings",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "fb2251a22f0cbaf01a6331ffc2b9dbaee6792505dff82b354c7f5449e959c45c",
+      "content_hash": "3cebe2f76a40755294c8d2eb6dfb69061a7131310ed40fab74105bf57f2fd960",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T10:52:02.927Z"
+      "persisted_at": "2026-12-01T02:40:20.694Z"
     },
     "rule-8600": {
       "learning_id": "rule-8600",
@@ -306330,9 +306335,9 @@
       "title": "Search & Distribution Intelligence: melnixdev-seo-crawl-audit-learnings Core Invariants",
       "repository": "melnixdev-seo-crawl-audit-learnings",
       "source_version": "HEAD",
-      "content_hash": "8a5bd8ba3dd8e6561d3690fe43ef9ef7b615217e1805cea8319f2a2f3f71a8e8",
+      "content_hash": "f53954fcc17ff1026d720ac451e2cdf3fe45113ce5f3811e7bfb121383679dd1",
       "domain_letter": "J",
-      "persisted_at": "2026-11-27T10:52:02.727Z"
+      "persisted_at": "2026-12-01T02:40:20.456Z"
     },
     "candidate_directive-test-add-introspection-benchmarks": {
       "item_id": "candidate_directive-test-add-introspection-benchmarks",
@@ -343770,8 +343775,8 @@
       "slug": "indexable-inc-blaze",
       "platform": "github",
       "source_url": "https://github.com/indexable-inc/blaze",
-      "source_version": "74c13a89",
-      "content_hash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
+      "source_version": "6ccd12aa",
+      "content_hash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
       "dossier_path": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/indexable-inc-blaze-learnings.md",
       "promoted_rules": [
@@ -343799,6 +343804,11 @@
           "number": 11199,
           "title": "Merge typeck-coerce-hint-1128: arrays of tuples coerce field-wise again (ring's",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11492,
+          "title": "blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and c",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -343806,7 +343816,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T04:34:38.316Z",
+      "verified_at": "2026-12-01T02:40:09.816Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -343848,10 +343858,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-indexable-inc-blaze-quality-verification-intelligence-indexable-inc-blaze-core-i.md",
       "title": "Quality & Verification Intelligence: indexable-inc/blaze Core Invariants",
       "repository": "indexable-inc/blaze",
-      "source_version": "74c13a89",
-      "content_hash": "16c363185190e161672326fc88dd0b0295b4aa58b7bccb7bfa6a8dd2560dbd27",
+      "source_version": "6ccd12aa",
+      "content_hash": "a2f5c959089fc1a02701ba9bac35717202e3657ab33ec0f328a929bfde0b9316",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:39.063Z"
+      "persisted_at": "2026-12-01T02:40:10.765Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze",
@@ -343860,10 +343870,10 @@
       "relative_path": "12_DECISIONS/ADR-indexable-inc-blaze-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-b.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "74c13a89",
-      "content_hash": "0e9a4d8d1bbd5ae6337404a2e0f63bf913e0887e0b57af83482086cf9a0e7ba5",
+      "source_version": "6ccd12aa",
+      "content_hash": "1375549ed7a171ecb5365245c1479ed7c961061dc81f27995fd89d30249d247f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:39.285Z"
+      "persisted_at": "2026-12-01T02:40:11.083Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze",
@@ -343872,10 +343882,10 @@
       "relative_path": "08_VERIFICATION/indexable-inc-blaze-verification-protocol-empirical-defect-shield-for-indexable-.md",
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc/blaze",
       "repository": "indexable-inc/blaze",
-      "source_version": "74c13a89",
-      "content_hash": "9b27adc8404034a0741f626a45f18e5544775daa56ae570b8c2a16c222c29983",
+      "source_version": "6ccd12aa",
+      "content_hash": "42fb3e4dc669fbbf4f27163a603c64ee4adbaeb424b5fde7c27b4af844626db6",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:39.488Z"
+      "persisted_at": "2026-12-01T02:40:11.317Z"
     },
     "rule-10309": {
       "learning_id": "rule-10309",
@@ -343911,9 +343921,9 @@
       "title": "Quality & Verification Intelligence: indexable-inc-blaze-learnings Core Invariants",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f9147bc542d6d260b3a758c7d9aa1ad7949140d0a91ed7189b0288cf6cf532c",
+      "content_hash": "29e20c7418c85455a939d49a70342efa86c597ffe2b5a41bf98cb62e819cccbd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:49.415Z"
+      "persisted_at": "2026-12-01T02:40:17.424Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-indexable-inc-blaze-learnings",
@@ -343923,9 +343933,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "315876fbeeae852a7d5364d4df9d6c0647d990764bbbe6201a4f254470918320",
+      "content_hash": "70fa79dce7c1905bd067c7f63768856f09a5ad385cb21d8c8fb4cb7aead298b8",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:49.634Z"
+      "persisted_at": "2026-12-01T02:40:17.760Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-indexable-inc-blaze-learnings",
@@ -343935,9 +343945,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for indexable-inc-blaze-learnings",
       "repository": "indexable-inc-blaze-learnings",
       "source_version": "HEAD",
-      "content_hash": "6527b07aab6a97dfad866faa14505b289c2838a8cd8c3090bf6f3aa88da44014",
+      "content_hash": "e26acb27300cc375ea139193c5e0a57da8edd71d56b01e2515f0d7349cad7303",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T04:34:49.841Z"
+      "persisted_at": "2026-12-01T02:40:17.976Z"
     },
     "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo": {
       "item_id": "candidate_directive-media-default-openai-transcription-to-gpt-transcribe-ahead-of-the-model-shutdo",
@@ -366945,10 +366955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-J-melnixdev-seo-crawl-audit-search-distribution-intelligence-melnixdev-seo-crawl-a.md",
       "title": "Search & Distribution Intelligence: MelnixDev/seo-crawl-audit Core Invariants",
       "repository": "MelnixDev/seo-crawl-audit",
-      "source_version": "c4836429",
-      "content_hash": "8cacdc5ff0d3926dad3969fff15c8815dc452ed0dc9f99f37c8c9714b75c27c3",
+      "source_version": "15818e3e",
+      "content_hash": "7dd4f4fe8276be5f738c88a0592e5d990a7ae831b1cbfaa0aee1f50ac4995de6",
       "domain_letter": "J",
-      "persisted_at": "2026-11-27T10:51:56.575Z"
+      "persisted_at": "2026-12-01T02:40:13.410Z"
     },
     "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1": {
       "item_id": "candidate_directive-arrow_up-bump-com-helger-ph-css-from-8-4-0-to-8-4-1",
@@ -383091,13 +383101,13 @@
       "item_id": "candidate_directive-calls-set-timeout-for-all-failed-to-create-video-call-errors",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JL1U-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-AINN-calls-set-timeout-for-all-failed-to-create-video-call-errors.md",
       "title": "calls: Set timeout for all \"Failed to create video call\" errors.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "95b37431e01c169297ca769654b0646b9cd76e14d3d2a828b5ce60012e2cf1d2",
+      "content_hash": "1a46e82314bf61cf43fecc414e12bd5e1e8a6fbcce62f3ab637e92bc62a1e5c9",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T01:23:25.651Z"
+      "persisted_at": "2026-12-01T02:40:21.492Z"
     },
     "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency": {
       "item_id": "candidate_directive-deps-sync-duckdb-driver-lockfile-with-dbx-core-hmac-dependency",
@@ -389397,6 +389407,70 @@
       "content_hash": "a502548b51f423d004013913084b73534200f713527a9861bb875759a633de11",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T02:30:57.135Z"
+    },
+    "rule-11492": {
+      "learning_id": "rule-11492",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11492,
+      "title": "blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and c",
+      "source_url": "https://github.com/indexable-inc/blaze",
+      "source_version": "6ccd12aa",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T02:40:09.816Z"
+    },
+    "candidate_directive-blaze-ladder-front2-fix-linkage-attrmeta-parsing-wasm64-weak-linkage-and-c": {
+      "item_id": "candidate_directive-blaze-ladder-front2-fix-linkage-attrmeta-parsing-wasm64-weak-linkage-and-c",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AFBQ-blaze-ladder-front2-fix-linkage-attrmeta-parsing-wasm64-weak-linkage-and-c.md",
+      "title": "blaze-ladder front2: fix #[linkage] AttrMeta parsing, wasm64 weak linkage, and c",
+      "repository": "indexable-inc-blaze-learnings",
+      "source_version": "HEAD",
+      "content_hash": "79db0b67bc98c349e0eddaaedd510280b3cbf868a42d1638f9ebe853c6e2ea76",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T02:40:17.182Z"
+    },
+    "rule-11493": {
+      "learning_id": "rule-11493",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11493,
+      "title": "showcase the published npm regression demo",
+      "source_url": "https://github.com/MelnixDev/seo-crawl-audit",
+      "source_version": "15818e3e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T02:40:12.554Z"
+    },
+    "candidate_directive-showcase-the-published-npm-regression-demo": {
+      "item_id": "candidate_directive-showcase-the-published-npm-regression-demo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AC87-showcase-the-published-npm-regression-demo.md",
+      "title": "showcase the published npm regression demo",
+      "repository": "MelnixDev/seo-crawl-audit",
+      "source_version": "15818e3e",
+      "content_hash": "e9678a3387528d2c86b1b8bd81002b7b902da9cb6d89f1cca49bf188f168e43c",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T02:40:13.165Z"
+    },
+    "candidate_directive-docs-showcase-the-published-npm-regression-demo": {
+      "item_id": "candidate_directive-docs-showcase-the-published-npm-regression-demo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-AHM0-docs-showcase-the-published-npm-regression-demo.md",
+      "title": "docs: showcase the published npm regression demo",
+      "repository": "melnixdev-seo-crawl-audit-learnings",
+      "source_version": "HEAD",
+      "content_hash": "81984734a61d2461734bb198d2c8038215ea46a3837d7fd84d78ba09b85db95a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T02:40:20.141Z"
     }
   },
   "ai-builder-brain": {

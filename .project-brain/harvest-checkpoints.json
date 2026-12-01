@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T02:30:51.160Z",
+  "last_updated": "2026-12-01T02:40:12.861Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2781,14 +2781,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-melnixdev-seo-crawl-audit",
-      "content_hash": "0df35ec31eda24f2f610c18ed555e43d129a988245ca4aef2e3559ee32c38ed0",
-      "verified_at": "2026-11-27T10:51:56.113Z",
+      "content_hash": "684279af3b8785b0c90353fed3ba50698f1e209c11e653ff2f4cbbdbe2f17981",
+      "verified_at": "2026-12-01T02:40:12.860Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T10:51:56.113Z"
+      "last_updated": "2026-12-01T02:40:12.860Z"
     },
     "ISTIFANO/seo-auditor": {
       "repository": "ISTIFANO/seo-auditor",
@@ -20151,14 +20151,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-indexable-inc-blaze",
-      "content_hash": "5d6ebbb1a84585c9f86843cd9209a2bc31ad7553a85aa0cc83a9c2ee8a67b27b",
-      "verified_at": "2026-11-29T04:34:38.591Z",
+      "content_hash": "f25b7277e24b14eba4ffead291f4affd1739d3f8a456fcb5e215970570e1c5cd",
+      "verified_at": "2026-12-01T02:40:10.156Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T04:34:38.591Z"
+      "last_updated": "2026-12-01T02:40:10.156Z"
     },
     "Aleph-Alpha/Kolibri-1.1": {
       "repository": "Aleph-Alpha/Kolibri-1.1",
