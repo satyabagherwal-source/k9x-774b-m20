@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T15:58:33.489Z",
-    "lastVerified": "2026-12-01T15:58:33.489Z",
+    "lastChecked": "2026-12-01T16:08:16.075Z",
+    "lastVerified": "2026-12-01T16:08:16.075Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -267,12 +267,12 @@
     "lastVerified": "2026-12-01T11:07:00.548Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T15:22:25.934Z",
-    "lastVerified": "2026-12-01T15:22:25.934Z",
+    "lastChecked": "2026-12-01T16:08:09.392Z",
+    "lastVerified": "2026-12-01T16:08:09.392Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -281,7 +281,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "cfe80a93"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -324,9 +325,9 @@
   "openziti-zrok": {
     "name": "zrok",
     "officialUrl": "https://github.com/openziti/zrok",
-    "lastChecked": "2026-12-01T11:19:56.106Z",
+    "lastChecked": "2026-12-01T16:08:04.404Z",
     "revisionIdentifier": "d8e5316d",
-    "lastVerified": "2026-12-01T11:19:56.106Z"
+    "lastVerified": "2026-12-01T16:08:04.404Z"
   },
   "run-llama-llama_index": {
     "name": "run-llama/llama_index",
@@ -2222,6 +2223,61 @@
     "contentHash": "36bdb441773ae94807aee4d30fbdafac7811383cfa2be8099993912aaae9fe29",
     "promotedRulesCount": 1,
     "recentFixesCount": 11,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zeronsh-zeron": {
+    "name": "zeron",
+    "officialUrl": "https://github.com/zeronsh/zeron",
+    "lastChecked": "2026-12-01T16:07:54.386Z",
+    "revisionIdentifier": "7ac34e0b",
+    "lastVerified": "2026-12-01T16:07:54.386Z"
+  },
+  "hf-inclusionai-ming-image-0.1-design": {
+    "name": "inclusionAI/Ming-Image-0.1-Design",
+    "officialUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T16:07:56.927Z",
+    "lastVerified": "2026-12-01T16:07:56.927Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+    "contentHash": "595265037166310f185d1ffaa50734b45af0fded6f04f33bb9998e9289b3130a",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "boardgameio-boardgame.io": {
+    "name": "boardgame.io",
+    "officialUrl": "https://github.com/boardgameio/boardgame.io",
+    "lastChecked": "2026-12-01T16:07:59.543Z",
+    "revisionIdentifier": "47adef2b",
+    "lastVerified": "2026-12-01T16:07:59.543Z"
+  },
+  "permify-permify": {
+    "name": "permify",
+    "officialUrl": "https://github.com/Permify/permify",
+    "lastChecked": "2026-12-01T16:08:01.943Z",
+    "revisionIdentifier": "18fcfdda",
+    "lastVerified": "2026-12-01T16:08:01.943Z"
+  },
+  "crate-crate": {
+    "name": "crate/crate",
+    "officialUrl": "https://github.com/crate/crate",
+    "sourceType": "github",
+    "technology": "Java",
+    "lastChecked": "2026-12-01T16:08:11.292Z",
+    "lastVerified": "2026-12-01T16:08:11.292Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-crate-crate",
+    "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 3,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"

@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T15:58:29.262Z",
-  "total_cycles_completed": 14254,
-  "total_learnings_persisted": 14254,
-  "total_rules_promoted": 12573,
+  "last_updated": "2026-12-01T16:08:12.626Z",
+  "total_cycles_completed": 14256,
+  "total_learnings_persisted": 14256,
+  "total_rules_promoted": 12574,
   "history": [
-    {
-      "timestamp": "2026-12-01T00:34:41.148Z",
-      "repository": "tailscale/tailscale",
-      "learningId": "learn-github-tailscale-tailscale",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T00:44:41.721Z",
-      "repository": "black-forest-labs/flux-3-image-klein",
-      "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T00:53:50.469Z",
       "repository": "pyannote/speaker-diarization-community-1",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T15:58:29.262Z",
       "repository": "CaviraOSS/LongMemory",
       "learningId": "learn-github-caviraoss-longmemory",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:07:57.689Z",
+      "repository": "inclusionAI/Ming-Image-0.1-Design",
+      "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T16:08:12.626Z",
+      "repository": "crate/crate",
+      "learningId": "learn-github-crate-crate",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

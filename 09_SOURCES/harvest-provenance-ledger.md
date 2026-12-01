@@ -15073,3 +15073,5 @@ Every entry in this ledger must capture:
 | `learn-github-goodrain-rainbond` | `https://github.com/goodrain/rainbond` | `94bf84ee` | Multi-dimensional audit evidence | 2026-12-01T15:58:23.713Z |
 | `learn-github-microsoft-agent-governance-toolkit` | `https://github.com/microsoft/agent-governance-toolkit` | `fcb9590f` | Multi-dimensional audit evidence | 2026-12-01T15:58:24.764Z |
 | `learn-github-caviraoss-longmemory` | `https://github.com/CaviraOSS/LongMemory` | `6fc4dc99` | Multi-dimensional audit evidence | 2026-12-01T15:58:29.254Z |
+| `learn-huggingface-inclusionai-ming-image-0-1-design` | `https://huggingface.co/inclusionAI/Ming-Image-0.1-Design` | `hf-inclusi` | Multi-dimensional audit evidence | 2026-12-01T16:07:57.683Z |
+| `learn-github-crate-crate` | `https://github.com/crate/crate` | `c5ab2bca` | Multi-dimensional audit evidence | 2026-12-01T16:08:12.620Z |

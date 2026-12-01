@@ -20,7 +20,7 @@
     "policy": "ALL_HARVESTED_REPOSITORIES_ENQUEUED_FOR_NEXT_LEARNING",
     "description": "All 1,423 harvested repositories placed in continuous FIFO line for upstream upgrades and differential learning."
   },
-  "lastUpdated": "2026-12-01T15:58:26.257Z",
+  "lastUpdated": "2026-12-01T16:08:10.665Z",
   "updatedBy": "agent:auto-healer",
   "compliance": {
     "rateLimitStrategy": "RESPECTFUL_EXPONENTIAL_BACKOFF",
@@ -188,7 +188,7 @@
         "domain": "ai-agents",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:05.702Z",
+        "lastActiveAt": "2026-12-01T16:07:51.872Z",
         "lastHarvestedAt": "2026-12-01T10:43:32.423Z",
         "totalHarvested": 1183,
         "lastError": null
@@ -198,7 +198,7 @@
         "domain": "fullstack-ui",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:08.110Z",
+        "lastActiveAt": "2026-12-01T16:07:54.921Z",
         "lastHarvestedAt": "2026-11-24T20:04:16.920Z",
         "totalHarvested": 1438,
         "lastError": null
@@ -208,7 +208,7 @@
         "domain": "high-perf-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:22.539Z",
+        "lastActiveAt": "2026-12-01T16:07:54.391Z",
         "lastHarvestedAt": "2026-12-01T15:58:22.539Z",
         "totalHarvested": 3016,
         "lastError": null
@@ -218,9 +218,9 @@
         "domain": "huggingface-ai-models",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:14.586Z",
-        "lastHarvestedAt": "2026-12-01T15:58:14.586Z",
-        "totalHarvested": 7753,
+        "lastActiveAt": "2026-12-01T16:08:00.687Z",
+        "lastHarvestedAt": "2026-12-01T16:08:00.687Z",
+        "totalHarvested": 7754,
         "lastError": null
       },
       {
@@ -228,7 +228,7 @@
         "domain": "mobile-cross-platform",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:12.978Z",
+        "lastActiveAt": "2026-12-01T16:07:59.548Z",
         "lastHarvestedAt": "2026-12-01T15:36:39.505Z",
         "totalHarvested": 2579,
         "lastError": null
@@ -238,7 +238,7 @@
         "domain": "devops-cloud-infrastructure",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:27.634Z",
+        "lastActiveAt": "2026-12-01T16:08:01.947Z",
         "lastHarvestedAt": "2026-12-01T15:58:27.634Z",
         "totalHarvested": 2666,
         "lastError": null
@@ -248,7 +248,7 @@
         "domain": "cybersecurity-defenses",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:29.044Z",
+        "lastActiveAt": "2026-12-01T16:08:04.409Z",
         "lastHarvestedAt": "2026-12-01T15:58:29.044Z",
         "totalHarvested": 1985,
         "lastError": null
@@ -258,9 +258,9 @@
         "domain": "database-storage-engines",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:33.486Z",
-        "lastHarvestedAt": "2026-12-01T15:58:33.486Z",
-        "totalHarvested": 2907,
+        "lastActiveAt": "2026-12-01T16:08:16.074Z",
+        "lastHarvestedAt": "2026-12-01T16:08:16.074Z",
+        "totalHarvested": 2908,
         "lastError": null
       },
       {
@@ -268,7 +268,7 @@
         "domain": "cognitive-neuroscience-systems",
         "status": "ACTIVE",
         "cooldownUntil": null,
-        "lastActiveAt": "2026-12-01T15:58:22.794Z",
+        "lastActiveAt": "2026-12-01T16:08:09.397Z",
         "lastHarvestedAt": "2026-12-01T15:22:30.813Z",
         "totalHarvested": 1619,
         "lastError": null
@@ -294,7 +294,7 @@
     "GITHUB_REST_API": {
       "service": "GITHUB_REST_API",
       "status": "HEALTHY",
-      "remaining": 5000,
+      "remaining": 4932,
       "resetEpoch": 0,
       "resetAt": null,
       "trippedAt": null,
@@ -303,15 +303,13 @@
     },
     "GITHUB_SEARCH_API": {
       "service": "GITHUB_SEARCH_API",
-      "status": "EXHAUSTED",
-      "remaining": 0,
-      "resetEpoch": 1796140755530,
-      "resetAt": "2026-12-01T15:59:15.530Z",
-      "trippedAt": "2026-12-01T15:58:00.531Z",
-      "reason": "Primary rate limit exhausted (HTTP 200 | Remaining: 0 | Resource: search | URL: https://api.github.com/search/repositories?q=topic%3Acryptography%20language%3Arust%20stars%3A%3E1500%20sort%3Astars&per_page=15&page=2)",
-      "consecutiveBlocks": 1,
-      "isSecondaryRateLimit": false,
-      "resource": "search"
+      "status": "HEALTHY",
+      "remaining": 9,
+      "resetEpoch": 0,
+      "resetAt": null,
+      "trippedAt": null,
+      "reason": null,
+      "consecutiveBlocks": 0
     },
     "GITHUB_ACTIONS": {
       "service": "GITHUB_ACTIONS",

@@ -505,8 +505,8 @@
     "sourceUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
     "sourceVersion": "hf-inclusionai-ming-image-0.1-design",
     "license": "Open-Source",
-    "contentHash": "13b559d11e2e4bb4affd399aa240d8a41c742ef2cbaa82e61f7ce6110f639023",
-    "lastHarvestedAt": "2026-11-30T06:00:04.284Z",
+    "contentHash": "595265037166310f185d1ffaa50734b45af0fded6f04f33bb9998e9289b3130a",
+    "lastHarvestedAt": "2026-12-01T16:07:57.683Z",
     "learningId": "learn-huggingface-inclusionai-ming-image-0-1-design"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash": {
@@ -2223,10 +2223,10 @@
     "repository": "crate/crate",
     "platform": "github",
     "sourceUrl": "https://github.com/crate/crate",
-    "sourceVersion": "08f06b74",
+    "sourceVersion": "c5ab2bca",
     "license": "Apache-2.0",
-    "contentHash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
-    "lastHarvestedAt": "2026-12-01T02:30:51.150Z",
+    "contentHash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
+    "lastHarvestedAt": "2026-12-01T16:08:12.620Z",
     "learningId": "learn-github-crate-crate"
   },
   "nucleoidai-nucleoid": {

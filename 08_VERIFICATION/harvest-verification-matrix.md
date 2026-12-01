@@ -15040,3 +15040,5 @@
 | `CYCLE-20261201-SST7` | `2026-12-01T15:58:23.707Z` | `goodrain/rainbond` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11605` | Yes (`56d51092...`) |
 | `CYCLE-20261201-STME` | `2026-12-01T15:58:24.758Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11606` | Yes (`2a9fefdf...`) |
 | `CYCLE-20261201-SX33` | `2026-12-01T15:58:29.247Z` | `CaviraOSS/LongMemory` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11607` | Yes (`36bdb441...`) |
+| `CYCLE-20261201-53OU` | `2026-12-01T16:07:57.678Z` | `inclusionAI/Ming-Image-0.1-Design` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md` | Yes (`59526503...`) |
+| `CYCLE-20261201-5F7R` | `2026-12-01T16:08:12.615Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11608` | Yes (`58ec1088...`) |

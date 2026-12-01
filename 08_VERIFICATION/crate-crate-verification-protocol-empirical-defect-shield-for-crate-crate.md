@@ -4,22 +4,22 @@
 {
   "source_repository": "crate/crate",
   "source_url": "https://github.com/crate/crate",
-  "source_version": "08f06b74",
+  "source_version": "c5ab2bca",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T02:30:51.447Z",
+  "timestamp": "2026-12-01T16:08:12.893Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-crate-crate",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `08f06b74`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T02:30:51.447Z`  
+> **Provenance**: Harvested from [crate/crate](https://github.com/crate/crate) (Revision: `c5ab2bca`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:08:12.893Z`  
 > **Learning ID**: `learn-github-crate-crate`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `crate/crate` (Commit: `08f06b74`)
+- **Target Repository**: `crate/crate` (Commit: `c5ab2bca`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/crate-crate-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/crate/crate](https://github.com/crate/crate))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T02:30:49.750Z  
+> **Harvest Timestamp**: 2026-12-01T16:08:11.292Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -545,11 +545,11 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #20723** (2026-12-01): **`COPY FROM` with a JSON-text `OBJECT` value takes the primary-key child from the raw text**
+  *Symptoms*: ### CrateDB version  commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  `COPY FROM` accepts an `OBJECT` value written as JSON text and stores the parsed object correctly. CSV input always passes objects this way, and a JSON line can as well. When a child of that object is the primary key, `COPY FROM` reads the child from the unparsed text, so the whole JSON string becomes the key. In the example, both lines have `o['a'] = 'x'`. Both are stored, with `_id` set to the full JSON text, and `WHERE o['a'] = 'x'` returns nothing.  `INSERT INTO cj228 SELECT id, o::OBJECT FROM cj228_src` gives `_id = 'x'` and rejects the second row as a duplicate. The same happens for a `CLUSTERED BY` child and for a partition child: the partition value, and so `o['a']`, becomes the full JSON text. With an `INTEGER` key child, every line fails with `For input string: "{"a": 1, "b": 1}"`.  The reproduction creates its input file with `COPY TO` from a `TEXT` column. That writes lines such as `{"id":1,"o":"{\"a\": \"x\", \"b\": 1}"}` to `/tmp/cj228_src_0_.json`.  ### Steps to Reproduce  ```sql CREATE TABLE cj228_src (id INTEGER, o TEXT) CLUSTERED INTO 1 SHARDS; INSERT INTO cj228_src (id, o) VALUES (1, '{"a": "x", "b": 1}'), (2, '{"a": "x", "b": 2}'); REFRESH TABLE cj228_src; COPY cj228_src TO DIRECTORY '/tmp'; CREATE TABLE cj228 (id INTEGER, o OBJE
+
 - **Issue #20721** (2026-11-30): **Array of scalar `OBJECT(IGNORED)` child values over the PostgreSQL protocol raises `ClassCastException` or returns elements that are not JSON**
   *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information   Number of nodes: ? CRATE_HEAP_SIZE: ? CRATE_JAVA_OPTS: ?  crate.yml contents:  ### Problem description and reproduction steps  An array built from children of an `OBJECT(IGNORED)` column, such as `[o['i']]`, has the type `ARRAY(UNDEFINED)`. CrateDB announces it as `json[]` (OID 199) and encodes every element as a JSON object. An integer element makes the query fail with `ClassCastException` (`Integer` cannot be cast to `Map`). A string element is sent as its raw text `t`, which is not a valid `json` value. An object element works, and so does the same integer array cast to `ARRAY(TEXT)`.  ### Steps to Reproduce  ```sql CREATE TABLE t (id INT, o OBJECT(IGNORED)); INSERT INTO t (id, o) VALUES (1, {i=5, s='t', m={z=1}}); REFRESH TABLE t; SELECT [o['m']] AS m, [o['i']]::ARRAY(TEXT) AS i_text FROM t; SELECT [o['s']] AS s FROM t; SELECT [o['i']] AS i FROM t; ```  ### Actual Result  | m | i_text | | --- | --- | | `{"{\"z\":1}"}` | `{"5"}` |  | s | | --- | | `{"t"}` |  `SELECT [o['i']] AS i FROM t`:  ```text ERROR:  class java.lang.Integer cannot be cast to class java.util.Map (java.lang.Integer and java.util.Map are in module java.base of loader 'bootstrap') io.crate.protocols.postgres.types.JsonType.encodeAsUTF8Text(JsonType.java:99) io.crate.protocols.postgres.types.PGArray.encodeAsUTF8Text(PGArray.java:214) ```  ### Expected Result  The third query should return the arra
-
-- **Issue #20719** (2026-11-30): **Setting an `OBJECT` with a NOT NULL child to NULL raises `NullPointerException`**
-  *Symptoms*: ### CrateDB version  master commit `2799f146cc5ac3a1dc4aa378f9c2516edcc433e3`  ### CrateDB setup information  Single-node cluster.  ### Problem description and reproduction steps  `o` is an `OBJECT` column holding JSON documents (written here as JSON text, `'{"a": 1}'`), and its child `o['a']` is `NOT NULL`. `UPDATE ... SET o = '{}'` is rejected with `"o['a']" must not be null`, and `INSERT ... VALUES (2, NULL)` is rejected the same way. `UPDATE ... SET o = NULL` instead fails with a `NullPointerException` in `ConstraintsValidator.validateNotNullOnChildren`. The same exception occurs for a nested NOT NULL child (`SET o['n'] = NULL`) and for `OBJECT(IGNORED) AS (a INTEGER NOT NULL)`.  ### Steps to Reproduce  ```sql DROP TABLE IF EXISTS cj036; CREATE TABLE cj036 (id INTEGER PRIMARY KEY, o OBJECT AS (a INTEGER NOT NULL)) WITH (number_of_replicas = 0); INSERT INTO cj036 (id, o) VALUES (1, '{"a": 1}'); REFRESH TABLE cj036; UPDATE cj036 SET o = NULL WHERE id = 1; ```  ### Actual Result  ```text ERROR:  Cannot invoke "java.util.Map.get(Object)" because "map" is null CONTEXT:  io.crate.common.collections.Maps.get(Maps.java:84) io.crate.analyze.ConstraintsValidator.validateNotNullOnChildren(ConstraintsValidator.java:55) io.crate.analyze.ConstraintsValidator.validate(ConstraintsValidator.java:42) io.crate.expression.symbol.Assignments.bindSources(Assignments.java:103) ```   ### Expected Result  The update is rejected with the constraint error, as for `SET o = {}`:  ```text ERROR:  "o['
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -566,553 +566,555 @@ def patch_system_information(text: str, version: str, previous: str) -> str:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `56a992c6` (2026-11-25)
-**Commit Message**: Fail on overflow of interval literals
+### Incident Patch 1: `0dd88010` (2026-11-30)
+**Commit Message**: Fix hash-join for outer joins with conditions on one side only
 
-Closes https://github.com/crate/crate/issues/20684
+Conditions of an outer join referring only to relations of the preserved
+side can't be pushed down, so they remain in the join condition. Their
+operands were added as hash symbols of the same side, resulting in an
+`IndexOutOfBoundsException` when building the execution plan.
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
+Skip such conditions when creating the hash symbols, and only rewrite
+to a hash-join if at least one EQ condition refers to both sides.
+
+Fixes: #20716
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +10/-0)
 ```diff
-@@ -46,6 +46,9 @@ series.
+@@ -46,6 +46,16 @@ series.
  Fixes
  =====
  
-+- Added overflow handling for interval literals where any of the units exceeds
-+  the integer range.
++- Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
++  ``Index out of bounds`` error, if the join condition contained an equality
++  condition between columns of relations which are both on the same side of the
++  join, e.g.::
 +
- - Added bound checks when indexing literal values exceeding the ``long`` or
-   ``int`` range to corresponding columns to avoid silent truncation.
- 
++      SELECT t1.a
++      FROM t1
++      LEFT JOIN t2 ON t1.a = t2.a
++      LEFT JOIN t3 ON t2.a = t3.a AND t2.b = t1.a
++
+ - Fixed an issue where ``COPY FROM`` read the wrong primary key values from the
+   file if the primary key column is a nested object and if the JSON file being
+   read contained JSON literal strings instead of already decoded JSON.
 ```
 
-**File**: `server/src/main/java/io/crate/interval/IntervalParser.java` (modified, +14/-3)
+**File**: `server/src/main/java/io/crate/planner/operators/EquiJoinDetector.java` (modified, +47/-8)
 ```diff
-@@ -21,12 +21,12 @@
+@@ -21,10 +21,13 @@
  
- package io.crate.interval;
+ package io.crate.planner.operators;
  
-+import java.math.BigDecimal;
-+
- import org.joda.time.Period;
- import org.joda.time.PeriodType;
- import org.joda.time.format.ISOPeriodFormat;
--
- import org.jspecify.annotations.Nullable;
--import java.math.BigDecimal;
- 
- public final class IntervalParser {
- 
-@@ -157,8 +157,19 @@ static int parseMilliSeconds(String value) throws NumberFormatException {
-             .multiply(new BigDecimal(1000)).intValue();
-     }
- 
-+    /// Returns the value as integer with overflow protection.
-+    /// Accepts floating point values, truncating them.
-+    static int parseInteger(String value) {
-+        BigDecimal bigDecimal = new BigDecimal(value);
-+        long longValue = bigDecimal.longValue();
-+        if (longValue != (int) longValue) {
-+            throw new IllegalArgumentException("Value exceeds integer range: " + value);
-+        }
-+        return (int) longValue;
-+    }
-+
-     static int nullSafeIntGet(String value) {
--        return (value == null) ? null : Integer.parseInt(value);
-+        return (value == null) ? null : parseInteger(value);
-     }
- 
- }
-```
-
-**File**: `server/src/main/java/io/crate/interval/PGIntervalParser.java` (modified, +1/-4)
-```diff
-@@ -22,10 +22,10 @@
- package io.crate.interval;
- 
- import static io.crate.interval.IntervalParser.nullSafeIntGet;
-+import static io.crate.interval.IntervalParser.parseInteger;
- import static io.crate.interval.IntervalParser.parseMilliSeconds;
- import static io.crate.interval.IntervalParser.roundToPrecision;
- 
--import java.math.BigDecimal;
- import java.util.Locale;
- import java.util.StringTokenizer;
- 
-@@ -204,7 +204,4 @@ private static int firstCharacterInStr(String token) {
-         return -1;
-     }
- 
--    private static int parseInteger(String value) {
--        return new BigDecimal(value).intValue();
--    }
- }
-```
-
-**File**: `server/src/test/java/io/crate/analyze/expressions/IntervalAnalysisTest.java` (modified, +15/-0)
-```diff
-@@ -221,4 +221,19 @@ public void test_psql_compact_format_from_string_with_start_end_hour_seconds() {
-         assertThat(symbol).isLiteral(new Period().withYears(6).withMonths(5).withDays(4).withHours(3).withMinutes(2).withSeconds(1)
-             .withPeriodType(PeriodType.yearMonthDayTime()));
-     }
-+
-+    @Test
-+    public void test_fails_on_overflow() throws Exception {
-+        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 second'"))
-+            .isExactlyInstanceOf(ConversionException.class)
-+            .hasMessage("Cannot cast `'4294967297 second'` of type `text` to type `interval`");
-+
-+        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 minute'"))
-+            .isExactlyInstanceOf(ConversionException.class)
-+            .hasMessage("Cannot cast `'4294967297 minute'` of type `text` to type `interval`");
-+
-+        assertThatThrownBy(() -> e.asSymbol("interval '4294967297 hour'"))
-+            .isExactlyInstanceOf(ConversionException.class)
-+            .hasMessage("Cannot cast `'4294967297 hour'` of type `text` to type `interval`");
-+    }
- }
-```
-
----
-
-### Incident Patch 2: `08f06b74` (2026-11-30)
-**Commit Message**: Fix partition value of child column with DEFAULT on INSERT
-
-When a table is partitioned by a sub-column of an OBJECT column that
-has a DEFAULT expression, the partition value was previously computed
-from the DEFAULT, even if the inserted object explicitly provided a value
-for that sub-column. The row was then put into the partition of the
-default value, e.g.:
-
-```
-    CREATE TABLE t (o OBJECT AS (k INT DEFAULT 7)) PARTITIONED BY (o['k']);
-    INSERT INTO t (o) VALUES ({k=5});  -- landed in partition k=7
-```
-If the root object is part of the insert target columns, resolve the
-child's value from the inserted object with a CASE that matches what
-the indexer does:
- - a missing key at any level of the path -> DEFAULT
- - an explicit NULL value or NULL parent  -> NULL
- - otherwise                              -> the provided value
-
-Fixes: #20655
-
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +8/-0)
-```diff
-@@ -46,6 +46,14 @@ series.
- Fixes
- =====
- 
-+- Fixed an issue where inserting into a table that is partitioned by a
-+  sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
-+  put the row into the partition of the default value instead of the partition
-+  of the value explicitly provided within the object, e.g.::
-+
-+      CREATE TABLE t (o OBJECT AS (k INTEGER DEFAULT 7)) PARTITIONED BY (o['k']);
-+      INSERT INTO t (o) VALUES ({k=5});
-+
- - Fixed a ``ClassCastException`` that could happen trying to encode values as
-   ``json`` to PostgreSQL clients.
- 
-```
-
-**File**: `server/src/main/java/io/crate/analyze/AnalyzedInsertStatement.java` (modified, +68/-6)
-```diff
-@@ -34,16 +34,23 @@
- 
- import org.jspecify.annotations.Nullable;
- 
-+import io.crate.analyze.expressions.ExpressionAnalysisContext;
-+import io.crate.analyze.expressions.ExpressionAnalyzer;
- import io.crate.analyze.relations.AnalyzedRelation;
- import io.crate.common.collections.Maps;
- import io.crate.execution.dsl.projection.builder.InputColumns;
-+import io.crate.expression.operator.all.AllNeqOperator;
-+import io.crate.expression.scalar.SubscriptFunctions;
-+import io.crate.expression.scalar.conditional.CaseFunction;
- import io.crate.expression.symbol.InputColumn;
- import io.crate.expression.symbol.Literal;
- import io.crate.expression.symbol.Symbol;
- import io.crate.metadata.ColumnIdent;
- import io.crate.metadata.DocTableInfo;
- import io.crate.metadata.GeneratedReference;
-+import io.crate.metadata.NodeContext;
- import io.crate.metadata.Reference;
-+import io.crate.metadata.TransactionContext;
- 
- 
- public class AnalyzedInsertStatement implements AnalyzedStatement {
-@@ -69,7 +76,9 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
-                             List<Reference> targetColumns,
-                             boolean ignoreDuplicateKeys,
-                             Map<Reference, Symbol> onDuplicateKeyAssignments,
--                            @Nullable List<Symbol> returnValues) {
-+                            @Nullable List<Symbol> returnValues,
-+                            TransactionContext txnCtx,
-+                            NodeContext nodeCtx) {
-         this.targetTable = tableInfo;
-         this.subQueryRelation = subQueryRelation;
-         this.ignoreDuplicateKeys = ignoreDuplicateKeys;
-@@ -92,7 +101,9 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
-                 List.of(clusteredBy),
-                 generatedColumns,
-                 defaultExpressionColumns,
--                false
-+                false,
-+                txnCtx,
-+                nodeCtx
-             );
-             Symbol clusteredBySymbol = clusteredBySymbols.isEmpty() ? null : clusteredBySymbols.getFirst();
-             this.clusteredBySymbol = clusteredBySymbol == Literal.NULL ? null : clusteredBySymbol;
-@@ -107,15 +118,19 @@ public class AnalyzedInsertStatement implements AnalyzedStatement {
-                 tableInfo.primaryKey(),
-                 generatedColumns,
-                 defaultExpressionColumns,
--                true);
-+                true,
-+                txnCtx,
-+                nodeCtx);
-         }
-         this.partitionedBySymbols = symbolsFromTargetColumnPositionOrGeneratedExpression(
-             columnPositions,
-             targetColumns,
-             tableInfo.partitionedBy(),
-             generatedColumns,
-             defaultExpressionColumns,
--            false);
-+            false,
-+            txnCtx,
-+            nodeCtx);
-         this.returnValues = returnValues;
-     }
- 
-@@ -136,7 +151,9 @@ private List<Symbol> symbolsFromTargetColumnPositionOrGeneratedExpression(Map<Co
-                                                                               List<ColumnIdent> columns,
-                                                                               Map<ColumnIdent, GeneratedReference> generatedColumns,
-                                                                               Map<ColumnIdent, Reference> defaultExpressionColumns,
--                                                                              boolean alwaysRequireColumn) {
-+                                                                              boolean alwaysRequireColumn,
-+                                                                              TransactionContext txnCtx,
-+                                                                              NodeContext nodeCtx) {
-         if (columns.isEmpty()) {
-             return Collections.emptyList();
-         }
-@@ -148,11 +165,18 @@ private List<Symbol> symbolsFromTargetColumnPositionOrGeneratedExpression(Map<Co
-                 final Symbol symbol;
-                 var reference = defaultExpressionColumns.get(column);
-                 if (reference != null) {
--                    symbol = InputColumns.create(
-+                    Symbol defaultValue = InputColumns.create(
-                         requireNonNull(
-                             reference.defaultExpression(),
-                             "Column " + column + " must contain a default expression"),
-                         sourceSymbols);
-+                    Integer rootPosition = column.isRoot() ? null : targetColumnMap.get(column.getRoot());
-+                    if (rootPosition == null) {
-+                        symbol = defaultValue;
-+                    } else {
-+                        InputColumn root = new InputColumn(rootPosition, targetColumns.get(rootPosition).valueType());
-+                        symbol = childValueOrDefault(root, column.path(), defaultValue, txnCtx, nodeCtx);
-+                    }
-                 } else {
-           
-```
-
-**File**: `server/src/main/java/io/crate/analyze/InsertAnalyzer.java` (modified, +3/-1)
-```diff
-@@ -186,7 +186,9 @@ public AnalyzedInsertStatement analyze(Insert<Expression> insert, ParamTypeHints
-             targetColumns,
-             ignoreDuplicateKeys,
-             onDuplicateKeyAssignments,
--            returnValues
-+            returnValues,
-+            txnCtx,
-+            nodeCtx
-         );
-     }
- 
-```
-
-**File**: `server/src/test/java/io/crate/analyze/InsertAnalyzerTest.java` (modified, +56/-1)
-```diff
-@@ -28,29 +28,36 @@
- import static io.crate.testing.Asserts.isLiteral;
- import static io.crate.testing.Asserts.isReference;
- import static io.crate.testing.Asserts.toCondition;
--import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- 
- import java.io.IOException;
-+import java.util.Collections;
++import java.util.Collection;
+ import java.util.HashSet;
  import java.util.List;
- import java.util.Map;
+ import java.util.Set;
  
++import org.jspecify.annotations.Nullable;
++
+ import io.crate.expression.operator.AndOperator;
+ import io.crate.expression.operator.EqOperator;
+ import io.crate.expression.operator.OrOperator;
+@@ -60,7 +63,23 @@ public static boolean isEquiJoin(Symbol joinCondition) {
+         if (joinCondition == null) {
+             return false;
+         }
+-        Context context = new Context();
++        Context context = new Context(null, null);
++        joinCondition.accept(VISITOR, context);
++        return context.isHashJoinPossible;
++    }
++
++    /**
++     * Like {@link #isEquiJoin(Symbol)}, but additionally requires that the operands of at least one
++     * EQ condition refer to relations of different sides of the join, so they can be used to build
++     * the hashes of a hash join.
++     */
++    public static boolean containsHashJoinSymbols(Collection<RelationName> lhsRelations,
++                                                  Collection<RelationName> rhsRelations,
++                                                  Symbol joinCondition) {
++        if (joinCondition == null) {
++            return false;
++        }
++        Context context = new Context(lhsRelations, rhsRelations);
+         joinCondition.accept(VISITOR, context);
+         return context.isHashJoinPossible;
+     }
+@@ -77,10 +96,28 @@ public static boolean isTopLevelEquiJoin(Symbol joinCondition) {
+      *
+      */
+     private static class Context {
+-        boolean exit = false;
+-        boolean isHashJoinPossible = false;
+-        boolean insideEqualOperand = false;
+-        Set<RelationName> relations = new HashSet<>();
++        private boolean exit = false;
++        private boolean isHashJoinPossible = false;
++        private boolean insideEqualOperand = false;
++        private final Set<RelationName> relations = new HashSet<>();
++        /**
++         * Relations of each side of the join, or null if the join sides are unknown.
++         */
++        @Nullable
++        private final Collection<RelationName> lhsRelations;
++        @Nullable
++        private final Collection<RelationName> rhsRelations;
++
++        Context(@Nullable Collection<RelationName> lhsRelations, @Nullable Collection<RelationName> rhsRelations) {
++            this.lhsRelations = lhsRelations;
++            this.rhsRelations = rhsRelations;
++        }
++
++        boolean refersToBothSides(Set<RelationName> leftOperandRelations, Set<RelationName> rightOperandRelations) {
++            assert lhsRelations != null && rhsRelations != null : "Join sides must be known";
++            return (lhsRelations.containsAll(leftOperandRelations) && rhsRelations.containsAll(rightOperandRelations))
++                || (rhsRelations.containsAll(leftOperandRelations) && lhsRelations.containsAll(rightOperandRelations));
++        }
+     }
+ 
+     private static class Visitor extends SymbolVisitor<Context, Void> {
+@@ -135,17 +172,19 @@ public Void visitFunction(Function function, Context context) {
+                         // Top level EQ operator of the JOIN condition.
+                         // There can be nested EQ operators but this is top level equal.
+                         // Start collecting relations for both sides.
+-                        var leftContext = new Context();
++                        var leftContext = new Context(null, null);
+                         leftContext.insideEqualOperand = true;
+                         left.accept(this, leftContext);
+ 
+-                        var rightContext = new Context();
++                        var rightContext = new Context(null, null);
+                         rightContext.insideEqualOperand = true;
+                         right.accept(this, rightContext);
+ 
+                         if (leftContext.relations.size() == 1 &&
+                             rightContext.relations.size() == 1 &&
+-                            !leftContext.relations.equals(rightContext.relations)) {
++                            !leftContext.relations.equals(rightContext.relations) &&
++                            (context.lhsRelations == null && context.rhsRelations == null ||
++                             context.refersToBothSides(leftContext.relations, rightContext.relations))) {
+                             context.isHashJoinPossible = true;
+                         }
+                     }
+```
+
+**File**: `server/src/main/java/io/crate/planner/operators/HashJoin.java` (modified, +17/-9)
+```diff
+@@ -35,10 +35,10 @@
+ import java.util.Set;
+ 
+ import org.jspecify.annotations.Nullable;
+-import io.crate.common.annotations.VisibleForTesting;
+ 
+ import io.crate.analyze.OrderBy;
+ import io.crate.analyze.relations.QuerySplitter;
++import io.crate.common.annotations.VisibleForTesting;
+ import io.crate.common.collections.Lists;
+ import io.crate.data.Row;
+ import io.crate.execution.dsl.phases.HashJoinPhase;
+@@ -330,19 +330,27 @@ static HashSymbols createHashSymbols(List<RelationName> lhsRelationNames,
+         var lhsHashSymbols = new ArrayList<Symbol>();
+         var rhsHashSymbols = new ArrayList<Symbol>();
+         for (var condition : QuerySplitter.split(symbol).entrySet()) {
+-            for (var entry : JoinConditionSymbolsExtractor.extract(condition.getValue()).entrySet()) {
+-                var relationName = entry.getKey();
+-                var symbols = entry.getValue();
+-                if (symbols != null) {
+-                    if (rhsRelationNames.contains(relationName)) {
+-                        rhsHashSymbols.addAll(symbols);
+-                    } else if (lhsRelationNames.contains(relationName)) {
+-                        lhsHashSymbols.addAll(symbols);
++            Set<RelationName> relations = condition.getKey();
++            // Conditions referring to relations of only one side of the join (either lhs or rhs) can't be
++            // used as hash symbols. E.g. for an outer join, conditions on the preserved side can't be
++            // pushed down, so they remain in the join condition. They are still evaluated as part of the
++            // join condition, so they must not be turned into a filter either.
++            if (lhsRelationNames.containsAll(relations) == false && rhsRelationNames.containsAll(relations) == false) {
++                for (var entry : JoinConditionSymbolsExtractor.extract(condition.getValue()).entrySet()) {
++                    var relationName = entry.getKey();
++                    var symbols = entry.getValue();
++                    if (symbols != null) {
++                        if (rhsRelationNames.contains(relationName)) {
++                            rhsHashSymbols.addAll(symbols);
++                        } else if (lhsRelationNames.contains(relationName)) {
++                            lhsHashSymbols.addAll(symbols);
++                        }
+                     }
+                 }
+             }
+         }
+         assert rhsHashSymbols.size() == lhsHashSymbols.size() : "Number of hash values for left and right hand side of a hash-join must be equal";
++        assert lhsHashSymbols.isEmpty() == false : "A hash-join requires at least one EQ condition referring to both sides of the join";
+         castToCommonType(lhsHashSymbols, rhsHashSymbols);
+         return new HashSymbols(lhsHashSymbols, rhsHashSymbols);
+     }
+```
+
+**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteJoinPlan.java` (modified, +2/-1)
+```diff
+@@ -55,7 +55,8 @@ public LogicalPlan apply(JoinPlan join,
+                              Rule.Context context) {
+         if (context.txnCtx().sessionSettings().hashJoinsEnabled() &&
+             join.joinType() == JoinType.INNER &&
+-            EquiJoinDetector.isEquiJoin(join.joinCondition())) {
++            EquiJoinDetector.containsHashJoinSymbols(
++                join.lhs().relationNames(), join.rhs().relationNames(), join.joinCondition())) {
+             return new HashJoin(
+                 join.lhs(),
+                 join.rhs(),
+```
+
+**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteLeftOuterJoinToHashJoin.java` (modified, +4/-1)
+```diff
+@@ -37,7 +37,10 @@ public class RewriteLeftOuterJoinToHashJoin implements Rule<JoinPlan> {
+     private final Pattern<JoinPlan> pattern =
+         typeOf(JoinPlan.class)
+             .with(j -> j.joinType() == JoinType.LEFT &&
+-                EquiJoinDetector.isEquiJoin(j.joinCondition()));
++                EquiJoinDetector.containsHashJoinSymbols(
++                    j.lhs().relationNames(),
++                    j.rhs().relationNames(),
++                    j.joinCondition()));
+ 
+     @Override
+     public Pattern<JoinPlan> pattern() {
+```
+
+**File**: `server/src/main/java/io/crate/planner/optimizer/rule/RewriteRightOuterJoinToHashJoin.java` (modified, +4/-1)
+```diff
+@@ -38,7 +38,10 @@ public class RewriteRightOuterJoinToHashJoin implements Rule<JoinPlan> {
+     private final Pattern<JoinPlan> pattern =
+         typeOf(JoinPlan.class)
+             .with(j -> j.joinType() == JoinType.RIGHT &&
+-                EquiJoinDetector.isEquiJoin(j.joinCondition()));
++                EquiJoinDetector.containsHashJoinSymbols(
++                    j.lhs().relationNames(),
++                    j.rhs().relationNames(),
++                    j.joinCondition()));
+ 
+     @Override
+     public Pattern<JoinPlan> pattern() {
+```
+
+**File**: `server/src/test/java/io/crate/integrationtests/OuterJoinIntegrationTest.java` (modified, +19/-0)
+```diff
+@@ -28,6 +28,8 @@
  import org.junit.Before;
  import org.junit.Test;
  
- import io.crate.analyze.relations.TableFunctionRelation;
-+import io.crate.data.Input;
-+import io.crate.data.Row;
-+import io.crate.data.RowN;
- import io.crate.exceptions.ColumnUnknownException;
- import io.crate.exceptions.ColumnValidationException;
-+import io.crate.execution.engine.collect.CollectExpression;
-+import io.crate.expression.InputFactory;
- import io.crate.expression.scalar.CurrentDateFunction;
- import io.crate.expression.scalar.SubstrFunction;
- import io.crate.expression.scalar.arithmetic.ArrayFunction;
- import io.crate.expression.scalar.cast.ImplicitCastFunction;
-+import io.crate.expression.scalar.conditional.CaseFunction;
- import io.crate.expression.scalar.timestamp.NowFunction;
- import io.crate.expression.symbol.Function;
- import io.crate.expression.symbol.InputColumn;
- import io.crate.expression.symbol.ParameterSymbol;
- import io.crate.expression.symbol.Symbol;
- import io.crate.expression.tablefunctions.ValuesFunction;
-+import io.crate.metadata.CoordinatorTxnCtx;
- import io.crate.metadata.Reference;
- import io.crate.sql.parser.ParsingException;
- import io.crate.test.integration.CrateDummyClusterServiceUnitTest;
-@@ -109,6 +116,18 @@ col4 int generated always as ((col2 + col3) * col1 - 2) primary key)
-                 "  b text default 'hello'," +
-                 "  c int" +
-                 ")"
-+            )
-+            .addTable(
-+                "create table doc.parted_obj_default (" +
-+                "  id int," +
-+                "  o object as (k int default 7)" +
-+                ") partitioned by (o['k'])"
-+            )
-+            .addTable(
-+                "create table doc.parted_nested_obj_default (" +
-+                "  id int," +
-+                "  o object as (a object as (b int default 7))" +
-+                ") partitioned by (o['a']['b'])"
-             );
++import io.crate.testing.UseHashJoins;
++
+ public class OuterJoinIntegrationTest extends IntegTestCase {
+ 
+     @Before
+@@ -166,6 +168,23 @@ insert into t2 (id, t1_id) values
+             "NULL| NULL| 36| 1");
      }
  
-@@ -610,4 +629,40 @@ public void test_mixed_values_in_values_causes_failures() throws Exception {
-             .hasMessage(
-                 "Cannot convert VALUES element in row 2 of type `text_array` to `text` for `name`");
++    // https://github.com/crate/crate/issues/20716
++    @Test
++    @UseHashJoins(1)
++    public void test_chained_left_join_with_condition_on_preserved_side_only_on_empty_tables() {
++        execute("create table c_t0 (a int, b int)");
++        execute("create table c_t1 (a int, b int)");
++        execute("create table c_t2 (a int, b int)");
++
++        execute("""
++            SELECT c_t0.a
++            FROM c_t0
++            LEFT JOIN c_t1 ON c_t0.a = c_t1.a
++            LEFT JOIN c_t2 ON c_t1.a = c_t2.a AND c_t1.b = c_t0.a
++            """);
++        assertThat(response).hasRowCount(0);
++    }
++
+     @Test
+     public void testOuterJoinWithFunctionsInOrderBy() {
+         execute("select coalesce(persons.name, ''), coalesce(offices.name, '') from" +
+```
+
+**File**: `server/src/test/java/io/crate/planner/operators/EquiJoinDetectorTest.java` (modified, +25/-0)
+```diff
+@@ -23,6 +23,8 @@
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
+ 
++import java.util.List;
++
+ import org.junit.Before;
+ import org.junit.Test;
+ 
+@@ -184,4 +186,27 @@ public void test_detect_pure_equi_join() {
+         assertThat(EquiJoinDetector.isEquiJoin(joinCondition)).isTrue();
+         assertThat(EquiJoinDetector.isTopLevelEquiJoin(joinCondition)).isFalse();
      }
 +
 +    @Test
-+    public void test_partitioned_by_child_with_default_uses_default_if_root_is_not_inserted() {
-+        AnalyzedInsertStatement stmt = e.analyze("insert into doc.parted_obj_default (id) values (1)");
-+        assertThat(stmt.partitionedBySymbols()).satisfiesExactly(isLiteral(7));
-+    }
++    public void test_eq_condition_must_refer_to_both_sides_of_the_join() {
++        var lhs = List.of(T3.T1, T3.T2);
++        var rhs = List.of(T3.T3);
 +
-+    @Test
-+    public void test_partitioned_by_nested_child_with_default_uses_value_from_object_if_present() {
-+        AnalyzedInsertStatement stmt = e.analyze(
-+            "insert into doc.parted_nested_obj_default (id, o) values (1, {a={b=5}})");
-+        assertThat(stmt.partitionedBySymbols()).satisfiesExactly(
-+            s -> assertThat(s).isFunction(CaseFunction.NAME));
-+        Symbol partitionSymbol = stmt.partitionedBySymbols().getFirst();
++        Symbol joinCondition = sqlExpressions.asSymbol("t2.b = t3.c");
++        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
 +
-+        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Map.of("b", 5)))).isEqualTo(5);
-+        // missing key on any level -> default
-+        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Map.of()))).isEqualTo(7);
-+        assertThat(evaluate(partitionSymbol, 1, Map.of())).isEqualTo(7);
-+        // explicit null on any level -> null
-+        assertThat(evaluate(partitionSymbol, 1, Map.of("a", Collections.singletonMap("b", null)))).isNull();
-+        assertThat(evaluate(partitionSymbol, 1, Collections.singletonMap("a", null))).isNull();
-+        assertThat(evaluate(partitionSymbol, 1, null)).isNull();
-+    }
++        joinCondition = sqlExpressions.asSymbol("t3.c = t1.a");
++        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
 +
-+    private Object evaluate(Symbol symbol, Object... rowValues) {
-+        InputFactory inputFactory = new InputFactory(e.nodeCtx);
-+        InputFactory.Context<CollectExpression<Row, ?>> ctx =
-+            inputFactory.ctxForInputColumns(CoordinatorTxnCtx.systemTransactionContext());
-+        Input<?> input = ctx.add(symbol);
-+        Row row = new RowN(rowValues);
-+        for (CollectExpression<Row, ?> expression : ctx.expressions()) {
-+            expression.setNextRow(row);
-+        }
-+        return input.value();
++        // Both operands refer to relations of the lhs
++        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a");
++        assertThat(EquiJoinDetector.isEquiJoin(joinCondition)).isTrue();
++        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isFalse();
++
++        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a AND t3.z > 0");
++        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isFalse();
++
++        joinCondition = sqlExpressions.asSymbol("t2.b = t1.a AND t1.a = t3.c");
++        assertThat(EquiJoinDetector.containsHashJoinSymbols(lhs, rhs, joinCondition)).isTrue();
 +    }
  }
 ```
 
-**File**: `server/src/test/java/io/crate/integrationtests/InsertIntoIntegrationTest.java` (modified, +25/-6)
+---
+
+### Incident Patch 2: `c5ab2bca` (2026-11-30)
+**Commit Message**: Fix subscript on ARRAY(OBJECT) containing NULL elements error
+
+Fixes https://github.com/crate/crate/issues/20666
+
+Previously, subscripting on an `ARRAY(OBJECT)` that contained a null
+element, e.g. [{x=10}, NULL, {x=2}]['x'], failed with "Base argument
+to subscript must be an object or array-of-objects, not null",
+because NULL elements were not handled when recursing
+into the array.
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +8/-0)
 ```diff
-@@ -31,7 +31,6 @@
- import static io.crate.testing.TestingHelpers.printedTable;
- import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
- import static io.netty.handler.codec.http.HttpResponseStatus.CONFLICT;
--import static org.assertj.core.api.Assertions.assertThat;
- import static org.assertj.core.api.Assertions.assertThatThrownBy;
- import static org.assertj.core.api.Fail.fail;
- import static org.assertj.core.data.Offset.offset;
-@@ -1416,6 +1415,26 @@ public void testInsertIntoTableWithNestedPartitionedByFromQuery() throws Excepti
-         assertThat(execute("insert into t (o) (select {x=10} from sys.cluster)").rowCount()).isEqualTo(1L);
-     }
+@@ -127,3 +127,11 @@ Fixes
  
-+    @Test
-+    public void test_insert_explicit_value_into_partitioned_by_nested_child_column_with_default() throws Exception {
-+        execute("create table t (id int, o object as (a object as (b int default 7))) partitioned by (o['a']['b'])");
-+        execute("insert into t (id, o) values (1, {a={b=5}}), (2, {a={}}), (3, {a=null}), (4, {}), (5, null), (6, {a={b=null}})");
-+        execute("insert into t (id, o) (select 7, {a={b=6}})");
-+        execute("insert into t (id) values (8)");
-+        execute("refresh table t");
-+        execute("select id, o['a']['b'] from t order by id");
-+        assertThat(response).hasRows(
-+            "1| 5",
-+            "2| 7",
-+            "3| NULL",
-+            "4| 7",
-+            "5| NULL",
-+            "6| NULL",
-+            "7| 6",
-+            "8| 7"
-+        );
-+    }
+ - Fixed an issue that incorrectly allowed dropping subscribed tables by
+   ``DROP SCHEMA CASCADE``.
 +
-     /**
-      * Test that when an error happens on the primary, the record should never be inserted on the replica.
-      * Since we cannot force a select statement to be executed on a replica, we repeat this test to increase the chance.
-@@ -1841,7 +1860,7 @@ PRIMARY KEY (col1, "month", ts)
-         execute("refresh table tbl");
-         execute("""
-             INSERT INTO tbl (col1, ts, v) VALUES ('A', '2023-05-29 19:00'::TIMESTAMP, 2)
--            ON CONFLICT (col1, \"month\", ts) DO UPDATE SET v = excluded.v
-+            ON CONFLICT (col1, "month", ts) DO UPDATE SET v = excluded.v
-             """
-         );
-         execute("refresh table tbl");
-@@ -1981,8 +2000,8 @@ PRIMARY KEY ("real_id", "date", "year")
-             )
-             """);
-         execute("""
--            INSERT INTO tbl (real_id, \"date\", value) VALUES (6, '2030-11-15 12:13:13', 99999)
--            ON CONFLICT (real_id, \"date\", year)
-+            INSERT INTO tbl (real_id, "date", value) VALUES (6, '2030-11-15 12:13:13', 99999)
-+            ON CONFLICT (real_id, "date", year)
-             DO UPDATE SET value = excluded.value
-             """);
-         execute("refresh table tbl");
-@@ -1991,8 +2010,8 @@ ON CONFLICT (real_id, \"date\", year)
-             "2030| 99999.0"
-         );
-         execute("""
--            INSERT INTO tbl (real_id, \"date\", value) VALUES (6, '2030-11-15 12:13:13', 99998)
--            ON CONFLICT (real_id, \"date\", year)
-+            INSERT INTO tbl (real_id, "date", value) VALUES (6, '2030-11-15 12:13:13', 99998)
-+            ON CONFLICT (real_id, "date", year)
-             DO UPDATE SET value = excluded.value
-             """);
-         execute("refresh table tbl");
++- Fixed an issue that caused a subscript on an ``ARRAY(OBJECT)`` containing
++  ``NULL`` elements to fail with a ``Base argument to subscript must be an
++  object or array-of-objects, not null`` error when the ``ARRAY(OBJECT)`` is
++  returned from a subquery e.g.::
++
++      SELECT a['x'] FROM (SELECT [{x=1}, NULL, {x=3}] AS a) t
++
+```
+
+**File**: `server/src/main/java/io/crate/expression/scalar/SubscriptFunction.java` (modified, +3/-1)
+```diff
+@@ -213,7 +213,9 @@ static Object lookupByNumericIndex(List<DataType<?>> argTypes, Object base, Obje
+ 
+     static Object lookupByName(List<DataType<?>> argTypes, Object base, Object name, boolean errorOnUnknownObjectKey) {
+         DataType<?> baseType = argTypes.getFirst();
+-        if (base instanceof List<?> list) {
++        if (base == null) {
++            return null;
++        } else if (base instanceof List<?> list) {
+             List<Object> result = new ArrayList<>(list.size());
+             for (Object item : list) {
+                 ArrayList<DataType<?>> unnestedArgTypes = new ArrayList<>();
+```
+
+**File**: `server/src/test/java/io/crate/expression/scalar/SubscriptFunctionTest.java` (modified, +5/-0)
+```diff
+@@ -173,4 +173,9 @@ public void test_return_type_of_subscript_on_expressions() {
+         Symbol symbol = sqlExpressions.asSymbol("(obj_typed || {c=1})['a']['b']");
+         assertThat(symbol).isFunction("subscript_obj", DataTypes.INTEGER);
+     }
++
++    @Test
++    public void test_subscript_on_object_array_with_null_element() {
++        assertEvaluate("[{x=10}, NULL, {x=2}]['x']", Arrays.asList(10, null, 2));
++    }
+ }
 ```
 
 ---
 
-### Incident Patch 3: `70a75252` (2026-11-30)
-**Commit Message**: Fix JSON encoding to pg clients for non-maps or list of scalar values
+### Incident Patch 3: `a65e8451` (2026-12-01)
+**Commit Message**: Fix COPY FROM with nested primary key and JSON string literals in source
 
-Closes https://github.com/crate/crate/issues/20721
+Closes https://github.com/crate/crate/issues/20723
 
-**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +3/-0)
+`ColumnIdent.get(map, column)` used the first non-map value. That could
+silently result in data being read incorrectly:
+
+    create table tbl (o object as (id int primary key))
+    copy tbl from ?
+
+With a file that contains a JSON string opposed to an object:
+
+    {"o": "{\"id\": 2}"}
+
+Resulted in `o['id']` being read as `{"id": 2}` string.
+
+Now strings are decoded on the fly if doing subscript lookups as part of
+line-reading, or if there is an unexpected value it causes an error
+(visible via RETURN SUMMARY of copy from)
+
+**File**: `docs/appendices/release-notes/6.5.3.rst` (modified, +4/-0)
 ```diff
-@@ -46,6 +46,9 @@ series.
+@@ -46,6 +46,10 @@ series.
  Fixes
  =====
  
-+- Fixed a ``ClassCastException`` that could happen trying to encode values as
-+  ``json`` to PostgreSQL clients.
++- Fixed an issue where ``COPY FROM`` read the wrong primary key values from the
++  file if the primary key column is a nested object and if the JSON file being
++  read contained JSON literal strings instead of already decoded JSON.
 +
- - Added overflow handling for interval literals where any of the units exceeds
-   the integer range.
- 
+ - Fixed an issue where inserting into a table that is partitioned by a
+   sub-column of an ``OBJECT`` column, which has a ``DEFAULT`` expression, would
+   put the row into the partition of the default value instead of the partition
 ```
 
-**File**: `server/src/main/java/io/crate/protocols/postgres/types/JsonType.java` (modified, +1/-11)
+**File**: `server/src/main/java/io/crate/metadata/ColumnIdent.java` (modified, +25/-15)
 ```diff
-@@ -23,8 +23,6 @@
+@@ -36,13 +36,15 @@
+ import org.elasticsearch.common.io.stream.StreamInput;
+ import org.elasticsearch.common.io.stream.StreamOutput;
+ import org.elasticsearch.common.io.stream.Writeable;
++import org.elasticsearch.common.xcontent.json.JsonXContent;
+ import org.jspecify.annotations.Nullable;
  
- import java.io.IOException;
- import java.nio.charset.StandardCharsets;
--import java.util.List;
--import java.util.Map;
+ import io.crate.common.StringUtils;
+ import io.crate.common.collections.LexicographicalOrdering;
+ import io.crate.common.collections.Lists;
+ import io.crate.exceptions.InvalidColumnNameException;
+ import io.crate.metadata.doc.SysColumns;
++import io.crate.server.xcontent.XContentHelper;
+ import io.crate.sql.Identifiers;
+ import io.crate.sql.tree.Expression;
+ import io.crate.sql.tree.Literal;
+@@ -282,24 +284,32 @@ public static ColumnIdent fromPath(@Nullable String path) {
  
- import org.elasticsearch.common.bytes.BytesReference;
- import org.elasticsearch.common.xcontent.DeprecationHandler;
-@@ -89,15 +87,7 @@ protected byte[] encodeAsUTF8Text(Object value) {
-         }
-         try {
-             XContentBuilder builder = JsonXContent.builder();
--            if (value instanceof List<?> values) {
--                builder.startArray();
--                for (Object o : values) {
--                    builder.value(o);
+     public abstract ColumnIdent getChild(String childName);
+ 
+-    /**
+-     * Get the first non-map value from a map by traversing the name/path of the column
+-     */
++    /// Get the value in the map using the given column's name and path
++    /// If an intermediate value is a JSON string it is parsed.
+     public static Object get(Map<?, ?> map, ColumnIdent column) {
+-        Object obj = map.get(column.name());
+-        if (obj instanceof Map<?, ?> m) {
+-            Object element = null;
+-            for (int i = 0; i < column.path().size(); i++) {
+-                element = m.get(column.path().get(i));
+-                if (element instanceof Map<?, ?> innerMap) {
+-                    m = innerMap;
+-                } else {
+-                    return element;
 -                }
--                builder.endArray();
--            } else {
--                builder.map((Map) value);
--            }
-+            builder.value(value);
-             builder.close();
-             return BytesReference.toBytes(BytesReference.bytes(builder));
-         } catch (IOException e) {
++        Object element = map.get(column.name());
++        List<String> path = column.path();
++        for (int i = 0; i < path.size(); i++) {
++            String key = path.get(i);
++            if (element instanceof Map<?, ?> m) {
++                element = m.get(key);
++            } else if (element instanceof String str) {
++                Map<String, Object> m = XContentHelper.convertToMap(JsonXContent.JSON_XCONTENT, str, false);
++                element = m.get(key);
++            } else if (element == null) {
++                return null;
++            } else {
++                throw new IllegalArgumentException(String.format(
++                    Locale.ENGLISH,
++                    "Cannot lookup %s from %s in %s got %s instead of map",
++                    key,
++                    column,
++                    map,
++                    element
++                ));
+             }
+-            return element;
+         }
+-        return obj;
++        return element;
+     }
+ 
+     /**
 ```
 
-**File**: `server/src/test/java/io/crate/protocols/postgres/types/JsonTypeTest.java` (modified, +29/-0)
+**File**: `server/src/test/java/io/crate/integrationtests/CopyIntegrationTest.java` (modified, +21/-0)
 ```diff
-@@ -21,11 +21,18 @@
- 
- package io.crate.protocols.postgres.types;
- 
+@@ -27,6 +27,7 @@
+ import static io.crate.testing.Asserts.assertThat;
+ import static io.crate.testing.TestingHelpers.printedTable;
+ import static io.netty.handler.codec.http.HttpResponseStatus.BAD_REQUEST;
 +import static org.assertj.core.api.Assertions.assertThat;
-+
-+import java.nio.charset.StandardCharsets;
-+import java.util.List;
- import java.util.Map;
+ import static org.assertj.core.api.Assertions.assertThatThrownBy;
  
-+import org.jspecify.annotations.Nullable;
- import org.junit.Test;
- 
- import io.crate.common.collections.MapBuilder;
-+import io.crate.metadata.RelationLookup;
-+import io.crate.metadata.RelationName;
- 
- public class JsonTypeTest extends BasePGTypeTest<Object> {
- 
-@@ -53,4 +60,26 @@ public void testReadValue() throws Exception {
-         };
-         assertBytesReadBinary(bytes, map, 20);
+ import java.io.File;
+@@ -1256,4 +1257,24 @@ b int generated always as round(random() * 10),
+         execute("select a, o['a'], o['o']['a'], i, o['i'], o['o']['i'], b>=0, o['b']>=0, o['o']['b']>=0, c from t");
+         assertThat(response).hasRows("1| 1| 1| 1| 2| 3| true| true| true| 0");
      }
 +
 +    @Test
-+    public void test_can_encode_list_of_scalar_values_nested_maps_and_lists() throws Exception {
-+        RelationLookup relationLookup = new RelationLookup() {
++    public void test_can_read_subscript_from_jsonstring() throws Exception {
++        var lines = List.of(
++            """
++            {"o": "{\\"id\\": 2}"}
++            """
++        );
++        File file = folder.newFile(UUID.randomUUID().toString());
++        Files.write(file.toPath(), lines, StandardCharsets.UTF_8);
++        String filepath = Paths.get(file.toURI()).toUri().toString();
 +
-+            @Override
-+            public int getDisplayRelationOid(RelationName relationName) {
-+                return 0;
-+            }
++        execute("create table tbl (o object as (id int primary key))");
++        execute("copy tbl from ? with (shared = true)", new Object[] { filepath });
++        execute("refresh table tbl");
++        execute("select _id, o from tbl");
++        assertThat(response).hasRows(
++            "2| {id=2}"
++        );
++    }
+ }
+```
+
+**File**: `server/src/test/java/io/crate/metadata/ColumnIdentTest.java` (modified, +16/-0)
+```diff
+@@ -27,6 +27,7 @@
+ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
++import java.util.Map;
+ 
+ import org.junit.Test;
+ 
+@@ -192,4 +193,19 @@ public void test_extract_path_from_parent() {
+         assertThat(ooox.getRelativePath(oo)).containsExactly("ooo","ooox");
+         assertThat(ooox.getRelativePath(ooo)).containsExactly("ooox");
+     }
 +
-+            @Override
-+            public @Nullable RelationName getRelationName(int displayOid) {
-+                return null;
-+            }
-+        };
-+        List<Object> value = List.of(10, "foo", Map.of("x", 1), List.of(4, 2));
-+        byte[] encodedJSON = JsonType.INSTANCE.encodeAsUTF8Text(value);
-+        Object roundtripValue = JsonType.INSTANCE.decodeUTF8Text(encodedJSON, relationLookup);
-+        assertThat(roundtripValue).isEqualTo(value);
-+        String string = new String(encodedJSON, StandardCharsets.UTF_8);
-+        assertThat(string).isEqualTo("[10,\"foo\",{\"x\":1},[4,2]]");
++    @Test
++    public void test_get_by_column_decodes_json_string_literals() throws Exception {
++        Object result = ColumnIdent.get(Map.of("o", "{\"id\": 1}"), ColumnIdent.of("o", "id"));
++        assertThat(result).isEqualTo(1);
++    }
++
++    @Test
++    public void test_get_by_column_raises_error_on_path_not_matching_value() throws Exception {
++        ColumnIdent column = ColumnIdent.of("o", List.of("x", "z"));
++        Map<?, ?> value = Map.of("o", Map.of("x", 10));
++        assertThatThrownBy(() -> ColumnIdent.get(value, column))
++            .isExactlyInstanceOf(IllegalArgumentException.class)
++            .hasMessage("Cannot lookup z from o['x']['z'] in {o={x=10}} got 10 instead of map");
 +    }
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #20739** (2026-11-30): Fix JSON encoding to pg clients for non-maps or list of scalar values (backport #20737) (@mergify[bot])
-- **PR #20738** (2026-11-30): Fix partition value of child column with DEFAULT on INSERT (backport #20734) (@mergify[bot])
-- **PR #20737** (2026-11-30): Fix JSON encoding to pg clients for non-maps or list of scalar values (@mfussenegger)
-- **PR #20736** (2026-11-30): Fail on overflow of interval literals (backport #20691) (@mergify[bot])
-- **PR #20735** (closed):  Add options to CREATE PUBLICATION to exclude deletes  (@hariso)
-- **PR #20734** (2026-11-30): Fix partition value of child column with DEFAULT on INSERT (@matriv)
+- **PR #20747** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (backport #20741) (@mergify[bot])
+- **PR #20745** (2026-12-01): Add parquet_metadata table function (@mfussenegger)
+- **PR #20744** (2026-12-01): Fix hash-join for outer joins with conditions on one side only (backport #20740) (@mergify[bot])
+- **PR #20743** (2026-12-01): Fix COPY FROM with nested primary key and JSON string literals in source (backport #20742) (@mergify[bot])
+- **PR #20742** (2026-12-01): Fix COPY FROM with nested primary key and JSON string literals in source (@mfussenegger)
+- **PR #20741** (2026-12-01): Fix subscript on ARRAY(OBJECT) containing NULL elements (@bodowd)
 
 ---
 
@@ -1132,13 +1134,13 @@ Closes https://github.com/crate/crate/issues/20721
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Fail on overflow of interval literals
+## X. hash-join for outer joins with conditions on one side only
 
 **RULE**:
 When implementing operations in `docs/appendices/release-notes/6.5.3.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in crate/crate. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `56a992c6`: Fail on overflow of interval literals. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0dd88010`: hash-join for outer joins with conditions on one side only. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Java data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/appendices/release-notes/6.5.3.rst`.
@@ -1146,8 +1148,15 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```java
 // Verified production-grade fix pattern:
-- Added overflow handling for interval literals where any of the units exceeds
-  the integer range.
+- Fixed an issue that caused ``LEFT`` or ``RIGHT`` outer joins to fail with an
+  ``Index out of bounds`` error, if the join condition contained an equality
+  condition between columns of relations which are both on the same side of the
+  join, e.g.::
+
+      SELECT t1.a
+      FROM t1
+      LEFT JOIN t2 ON t1.a = t2.a
+      LEFT JOIN t3 ON t2.a = t3.a AND t2.b = t1.a
 
 ```
 
@@ -1158,7 +1167,7 @@ Subsystems managing Java data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `56a992c6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0dd88010` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

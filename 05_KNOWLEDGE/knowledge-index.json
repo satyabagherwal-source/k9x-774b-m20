@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T15:58:37.852Z",
+  "last_updated": "2026-12-01T16:08:18.977Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28583,
+  "total_items": 28587,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113914,9 +113914,9 @@
       "title": "Research & Knowledge Intelligence: inclusionAI/Ming-Image-0.1-Design Core Invariants",
       "repository": "inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "3e3d1454715d23494bb5f202d602760bb6f39abe5c02fe70c1f7c846a9f7aa6d",
+      "content_hash": "0754fee675264b136f61174689005f006c0f778d2dffad1cc54381af6d01b54a",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:00:04.612Z"
+      "persisted_at": "2026-12-01T16:07:57.946Z"
     },
     "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox": {
       "item_id": "candidate_directive-fix-fix-what-the-local-stores-campaign-found-in-maildir-and-mbox",
@@ -114022,9 +114022,9 @@
       "title": "Research & Knowledge Intelligence: hf-inclusionai-ming-image-0.1-design-learnings Core Invariants",
       "repository": "hf-inclusionai-ming-image-0.1-design-learnings",
       "source_version": "HEAD",
-      "content_hash": "dddba944b124df48bc6e61c20bc8a1d9fb43ee9b04f48fffd6be4cbf873dc5e0",
+      "content_hash": "2cf65223d55eff27acaab0ab9edf557c1d009549487a1a775398e9d8cc16efdf",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:00:18.761Z"
+      "persisted_at": "2026-12-01T16:08:16.559Z"
     },
     "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones": {
       "item_id": "candidate_directive-record-the-board-signature-after-autoroute-import_ses-and-refill_zones",
@@ -220202,9 +220202,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "3048b88810962c9ea288394da29dfe810f1725d926f0becac0f2fc0cfbe370bf",
+      "content_hash": "971d90796aad36e66e9d45bb83533cde0ea3990ee79e491e5d163a4a90c2ea0d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:35:53.074Z"
+      "persisted_at": "2026-12-01T16:08:18.758Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220214,9 +220214,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "786fd72debfe2b7030809c846d64d0d23650928c6ab677bee7c51bb28e88562d",
+      "content_hash": "730a989865e09727c479f5a5f0c09a4905bca4285352cd7f8d31e6b80f0d1092",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T13:35:53.376Z"
+      "persisted_at": "2026-12-01T16:08:18.977Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -220476,8 +220476,8 @@
       "slug": "crate-crate",
       "platform": "github",
       "source_url": "https://github.com/crate/crate",
-      "source_version": "08f06b74",
-      "content_hash": "76c4879661845c7cf7054f04ac55da7533284882c43ee974daaa61c9ec2e26b4",
+      "source_version": "c5ab2bca",
+      "content_hash": "58ec10886b251b5481bd865a6de595fd3eaff6a3a855cc901b29d6dfee0eeda5",
       "dossier_path": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/crate-crate-learnings.md",
       "promoted_rules": [
@@ -220535,6 +220535,11 @@
           "number": 11491,
           "title": "Fail on overflow of interval literals",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11608,
+          "title": "hash-join for outer joins with conditions on one side only",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -220542,7 +220547,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T02:30:50.820Z",
+      "verified_at": "2026-12-01T16:08:12.338Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -220596,10 +220601,10 @@
       "relative_path": "08_VERIFICATION/crate-crate-verification-protocol-empirical-defect-shield-for-crate-crate.md",
       "title": "Verification Protocol: Empirical Defect Shield for crate/crate",
       "repository": "crate/crate",
-      "source_version": "08f06b74",
-      "content_hash": "8660be4ff5e813c3bdddc6ea3857ed1dda89f655aac977ecb140ddfe20476901",
+      "source_version": "c5ab2bca",
+      "content_hash": "ad83a8954fab96903bbee4c10bc96965f57c1546e835b5b2abf1df9cc152bdfb",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:30:51.965Z"
+      "persisted_at": "2026-12-01T16:08:13.343Z"
     },
     "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action": {
       "item_id": "candidate_directive-ci-add-risc-v-64-kernel-and-ovmf-binaries-docker-push-action",
@@ -292379,7 +292384,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/inclusionAI/Ming-Image-0.1-Design",
       "source_version": "hf-inclusionai-ming-image-0.1-design",
-      "content_hash": "13b559d11e2e4bb4affd399aa240d8a41c742ef2cbaa82e61f7ce6110f639023",
+      "content_hash": "595265037166310f185d1ffaa50734b45af0fded6f04f33bb9998e9289b3130a",
       "dossier_path": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-inclusionai-ming-image-0.1-design-learnings.md",
       "promoted_rules": [],
@@ -292388,7 +292393,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:00:03.797Z",
+      "verified_at": "2026-12-01T16:07:57.384Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -298319,9 +298324,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for crate-crate-learnings",
       "repository": "crate-crate-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ab85fb13121b45cada4f1c9b16bbe2586fafe72ea014315f3b79f4f29e1623c",
+      "content_hash": "a4f4aeb963724874cb8aa853ea8fe9d7d93d60aa2c2576adf349b3da3fd625a8",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T02:30:57.374Z"
+      "persisted_at": "2026-12-01T16:08:17.880Z"
     },
     "rule-9245": {
       "learning_id": "rule-9245",
@@ -353685,13 +353690,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-PIUC-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-5JR9-bump-version-number.md",
       "title": "Bump version number",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c6b6d197fd20a5c36b26dbbead79c2f2550afbae89b344dca9464ba54a238313",
+      "content_hash": "bbf1bc795028abc23df8f8d5908920f3c5da1f0607b7c6618ba2fe8606d38f2c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T13:35:52.741Z"
+      "persisted_at": "2026-12-01T16:08:18.502Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -394383,6 +394388,56 @@
       "content_hash": "5bd17eb9dfdd50058fde3be609fb1d5d283cad075e3a527ee16161fef1740de6",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T15:58:30.311Z"
+    },
+    "rule-11608": {
+      "learning_id": "rule-11608",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11608,
+      "title": "hash-join for outer joins with conditions on one side only",
+      "source_url": "https://github.com/crate/crate",
+      "source_version": "c5ab2bca",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T16:08:12.338Z"
+    },
+    "candidate_directive-hash-join-for-outer-joins-with-conditions-on-one-side-only": {
+      "item_id": "candidate_directive-hash-join-for-outer-joins-with-conditions-on-one-side-only",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-5IXZ-hash-join-for-outer-joins-with-conditions-on-one-side-only.md",
+      "title": "hash-join for outer joins with conditions on one side only",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "d3ccbb2ce62301fe29eeea68da6be6358667d9fa2de7d188c6f5c7451048f70c",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T16:08:17.447Z"
+    },
+    "domain_intelligence-content-information-intelligence-crate-crate-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-crate-crate-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crate-crate-content-information-intelligence-crate-crate-core-invariants.md",
+      "title": "Content & Information Intelligence: crate/crate Core Invariants",
+      "repository": "crate/crate",
+      "source_version": "c5ab2bca",
+      "content_hash": "e594ee9388c1ab286848cecf592c01e4a4775d2c03b94ecb13617eb9bb86f4a8",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T16:08:13.124Z"
+    },
+    "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants": {
+      "item_id": "domain_intelligence-content-information-intelligence-crate-crate-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-crate-crate-learnings-content-information-intelligence-crate-crate-learnings-cor.md",
+      "title": "Content & Information Intelligence: crate-crate-learnings Core Invariants",
+      "repository": "crate-crate-learnings",
+      "source_version": "HEAD",
+      "content_hash": "ad74c61bbf43d46a7ff668dac292f609a653ca29fe0a97419f9605a84b7d5fca",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T16:08:17.668Z"
     }
   },
   "ai-builder-brain": {
