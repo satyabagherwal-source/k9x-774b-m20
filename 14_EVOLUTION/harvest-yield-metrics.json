@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T21:05:27.002Z",
-  "total_cycles_completed": 14323,
-  "total_learnings_persisted": 14323,
+  "last_updated": "2026-12-01T21:14:52.189Z",
+  "total_cycles_completed": 14324,
+  "total_learnings_persisted": 14324,
   "total_rules_promoted": 12610,
   "history": [
-    {
-      "timestamp": "2026-12-01T05:56:29.381Z",
-      "repository": "zarf-dev/zarf",
-      "learningId": "learn-github-zarf-dev-zarf",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T06:06:13.129Z",
       "repository": "cachix/devenv",
@@ -1402,6 +1395,13 @@
       "timestamp": "2026-12-01T21:05:27.002Z",
       "repository": "MiniMaxAI/MiniMax-H3",
       "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T21:14:52.189Z",
+      "repository": "Qwen/Qwen3.8-Flash-Next",
+      "learningId": "learn-huggingface-qwen-qwen3-8-flash-next",
       "promotedRulesCount": 0,
       "status": "PROMOTED"
     }

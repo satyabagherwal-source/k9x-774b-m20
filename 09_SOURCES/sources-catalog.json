@@ -875,8 +875,8 @@
     "sourceUrl": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next",
     "sourceVersion": "hf-qwen-qwen3.8-flash-next",
     "license": "Open-Source",
-    "contentHash": "5d47ad63a59336f39904e593603c4a501eb3bfe2a1f342d7ea7fc2b5250043c4",
-    "lastHarvestedAt": "2026-11-30T12:07:16.406Z",
+    "contentHash": "611736c9244e638e1db67b98f7b16d97d52a455373558a7006a49995349e6bae",
+    "lastHarvestedAt": "2026-12-01T21:14:52.184Z",
     "learningId": "learn-huggingface-qwen-qwen3-8-flash-next"
   },
   "hf-deepseek-ai-deepseek-v4-pro": {
