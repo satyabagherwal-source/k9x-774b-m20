@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T18:32:45.989Z",
-  "total_cycles_completed": 14287,
-  "total_learnings_persisted": 14287,
-  "total_rules_promoted": 12590,
+  "last_updated": "2026-12-01T18:43:15.930Z",
+  "total_cycles_completed": 14289,
+  "total_learnings_persisted": 14289,
+  "total_rules_promoted": 12591,
   "history": [
-    {
-      "timestamp": "2026-12-01T02:30:51.156Z",
-      "repository": "crate/crate",
-      "learningId": "learn-github-crate-crate",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T02:40:10.153Z",
-      "repository": "indexable-inc/blaze",
-      "learningId": "learn-github-indexable-inc-blaze",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T02:40:12.857Z",
       "repository": "MelnixDev/seo-crawl-audit",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T18:32:45.989Z",
       "repository": "matrixorigin/matrixone",
       "learningId": "learn-github-matrixorigin-matrixone",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:43:06.432Z",
+      "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T18:43:15.930Z",
+      "repository": "PeerDB-io/peerdb",
+      "learningId": "learn-github-peerdb-io-peerdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

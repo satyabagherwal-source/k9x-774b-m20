@@ -15076,3 +15076,5 @@
 | `CYCLE-20261201-AZOG` | `2026-12-01T18:32:30.496Z` | `Cloudflare/clef-flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cloudflare-clef-flash-learnings.md` | Yes (`58b04db3...`) |
 | `CYCLE-20261201-B595` | `2026-12-01T18:32:37.721Z` | `aws-amplify/amplify-js` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11620` | Yes (`f98de2a8...`) |
 | `CYCLE-20261201-BBMJ` | `2026-12-01T18:32:45.979Z` | `matrixorigin/matrixone` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11621` | Yes (`39499da7...`) |
+| `CYCLE-20261201-OMD0` | `2026-12-01T18:43:06.420Z` | `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-paraphrase-multilingual-minilm-l12-v2-learnings.md` | Yes (`d4f9fb5a...`) |
+| `CYCLE-20261201-OTOT` | `2026-12-01T18:43:15.917Z` | `PeerDB-io/peerdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11622` | Yes (`bd575aaa...`) |

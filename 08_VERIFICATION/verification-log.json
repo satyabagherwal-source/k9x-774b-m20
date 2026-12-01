@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-N998",
-    "timestamp": "2026-11-30T06:18:32.732Z",
-    "repository": "karmada-io/karmada",
-    "learningId": "learn-github-karmada-io-karmada",
-    "contentHash": "020188a41ace231d3e92178e74ff454a1b9deea60c4cc01f995a7070799bdec9",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-YSLW",
-    "timestamp": "2026-11-30T06:27:31.028Z",
-    "repository": "unsloth/Qwen-Image-2.1-GGUF",
-    "learningId": "learn-huggingface-unsloth-qwen-image-2-1-gguf",
-    "contentHash": "503850564dee2b9e51cf9057964f6a7451abd44beedb25d4f4dfa92340c25353",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-BUA9",
     "timestamp": "2026-11-30T06:37:39.729Z",
     "repository": "XiaomiMiMo/MiMo-V2.6-Pro-RL",
@@ -7490,6 +7460,36 @@
     "repository": "matrixorigin/matrixone",
     "learningId": "learn-github-matrixorigin-matrixone",
     "contentHash": "39499da7016538195a23a6d79caa99135a29872fdec77f5dc4d2ec8870cb5dfc",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-OMD0",
+    "timestamp": "2026-12-01T18:43:06.420Z",
+    "repository": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+    "learningId": "learn-huggingface-sentence-transformers-paraphrase-multilingual-minilm-l12-v2",
+    "contentHash": "d4f9fb5ae0bbf5a605317172b4633d02e1b062c88e440fc5bf0f7c911ae51a54",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-OTOT",
+    "timestamp": "2026-12-01T18:43:15.917Z",
+    "repository": "PeerDB-io/peerdb",
+    "learningId": "learn-github-peerdb-io-peerdb",
+    "contentHash": "bd575aaa1a591d781d4eaa90d2ad2d16b1a6064d2b152c8e590c31c514326e0c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

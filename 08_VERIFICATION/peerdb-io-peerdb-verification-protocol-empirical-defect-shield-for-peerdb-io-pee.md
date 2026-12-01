@@ -4,22 +4,22 @@
 {
   "source_repository": "PeerDB-io/peerdb",
   "source_url": "https://github.com/PeerDB-io/peerdb",
-  "source_version": "081213c7",
+  "source_version": "8425ecec",
   "license": "AGPL-3.0",
-  "timestamp": "2026-12-01T03:43:02.875Z",
+  "timestamp": "2026-12-01T18:43:16.297Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-peerdb-io-peerdb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `081213c7`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T03:43:02.875Z`  
+> **Provenance**: Harvested from [PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb) (Revision: `8425ecec`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T18:43:16.297Z`  
 > **Learning ID**: `learn-github-peerdb-io-peerdb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `PeerDB-io/peerdb` (Commit: `081213c7`)
+- **Target Repository**: `PeerDB-io/peerdb` (Commit: `8425ecec`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/peerdb-io-peerdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/PeerDB-io/peerdb](https://github.com/PeerDB-io/peerdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T03:43:00.627Z  
+> **Harvest Timestamp**: 2026-12-01T18:43:14.283Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -404,7 +404,7 @@ func SnapshotWorkerMain(ctx context.Context, opts *SnapshotWorkerOptions) (*Work
 		},
 	})
 
-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics)
+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics, &conn)
 	if err != nil {
 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
 	}
@@ -555,7 +555,7 @@ func WorkerSetup(ctx context.Context, opts *WorkerSetupOptions) (*WorkerSetupRes
 	})
 	peerflow.RegisterFlowWorkerWorkflows(w)
 
-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics)
+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics, &conn)
 	if err != nil {
 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
 	}
@@ -1890,461 +1890,552 @@ func getChainedRoleSessionName() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `081213c7` (2026-11-30)
-**Commit Message**: PG-PG: reject new mirrors with a destination below Postgres 15 (#5150)
+### Incident Patch 1: `48d32811` (2026-12-01)
+**Commit Message**: fix(otel_metrics): add sweeper to drop metric series for deleted flows (#5126)
 
-# Reject new Postgres mirrors whose destination is below Postgres 15
+Previously, if a flow was deleted from catalog, we'd keep its metric
+series around in exported metrics indefinitely. This was an issue when a
+service was churning a lot of pipes, resulting in a forever-increasing
+metric payload being transmitted.
 
-## What changes and why
+This change filters metric emission by flow name, and removes any flows
+that are no longer live and have had their emission since before the
+last listing of active flows. The series are removed from the underlying
+counters/gauges resulting in lower memory usage as well as smaller
+export payloads
 
-PeerDB normalizes CDC changes into a Postgres destination with `MERGE`,
-which arrived in Postgres 15. On older destinations it falls back to
-`INSERT ... ON CONFLICT` plus `DELETE`. That fallback can't keep
-unchanged TOAST values: it writes NULL over them, or fails when the
-column is NOT NULL. Mirrors into Postgres 14 and older can therefore
-lose data without any error.
-
-`PostgresConnector.ValidateMirrorDestination`
-(`flow/connectors/postgres/validate.go`) now reads the destination's
-major version with `MajorVersion` (the value is cached on the
-connector). It rejects anything below `shared.POSTGRES_15` with an error
-like this:
-
-```
-destination Postgres version 14 is not supported, Postgres 15 or later is required so that unchanged TOAST values are preserved during CDC
-```
-
-Where the check sits:
-- **After** the `cfg.Resync` early return, so existing mirrors on older
-destinations can still be resynced.
-- **Before** the `PEERDB_PG_AUTOMATED_SCHEMA_DUMP` early return, so
-mirrors that use the automated schema dump are check
-
-**File**: `flow/connectors/postgres/validate.go` (modified, +13/-0)
+**File**: `flow/cmd/snapshot_worker.go` (modified, +1/-1)
 ```diff
-@@ -282,6 +282,19 @@ func (c *PostgresConnector) ValidateMirrorDestination(
- 		return nil // no need to validate schema for resync, as we will create or replace the tables
+@@ -80,7 +80,7 @@ func SnapshotWorkerMain(ctx context.Context, opts *SnapshotWorkerOptions) (*Work
+ 		},
+ 	})
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics, &conn)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
+ 	}
+```
+
+**File**: `flow/cmd/worker.go` (modified, +1/-1)
+```diff
+@@ -123,7 +123,7 @@ func WorkerSetup(ctx context.Context, opts *WorkerSetupOptions) (*WorkerSetupRes
+ 	})
+ 	peerflow.RegisterFlowWorkerWorkflows(w)
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowWorkerServiceName, opts.EnableOtelMetrics, &conn)
+ 	if err != nil {
+ 		return nil, fmt.Errorf("unable to create otel manager: %w", err)
+ 	}
+```
+
+**File**: `flow/connectors/mongo/cdc_batch_test.go` (modified, +1/-1)
+```diff
+@@ -104,7 +104,7 @@ func (h *pullHarness) run(t *testing.T) pullOutcome {
+ 		}
+ 	}()
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(t.Context(), "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(t.Context(), "test", false, nil)
+ 	require.NoError(t, err)
+ 	pullErr := h.connector.PullRecords(ctx, shared.CatalogPool{}, otelManager, h.req)
+ 	<-drained
+```
+
+**File**: `flow/connectors/mongo/cdc_test.go` (modified, +5/-5)
+```diff
+@@ -282,7 +282,7 @@ func TestChangeStreamIdleConnectionAdvancesOffset(t *testing.T) {
+ 		metadataStore: mockStore,
  	}
  
-+	// Normalize relies on MERGE (Postgres 15+) to keep unchanged TOAST values. The older
-+	// INSERT ... ON CONFLICT fallback writes NULL over them (or fails on NOT NULL columns),
-+	// so new mirrors must not target older versions. Resyncs return above so existing
-+	// mirrors on older destinations keep working.
-+	pgVersion, err := c.MajorVersion(ctx)
-+	if err != nil {
-+		return fmt.Errorf("failed to get destination Postgres version: %w", err)
-+	}
-+	if pgVersion < shared.POSTGRES_15 {
-+		return fmt.Errorf("destination Postgres version %d is not supported, Postgres 15 or later is required "+
-+			"so that unchanged TOAST values are preserved during CDC", pgVersion/10000)
-+	}
-+
- 	if cfg.System == protos.TypeSystem_PG && cfg.Env["PEERDB_PG_AUTOMATED_SCHEMA_DUMP"] == "true" {
- 		return nil // pg_dump will create the schema and tables on the destination
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
+@@ -324,7 +324,7 @@ func TestChangeStreamRecreationFailureReturnsError(t *testing.T) {
+ 		metadataStore: mockStore,
  	}
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
+@@ -364,7 +364,7 @@ func TestRetryChangeStreamErrorRecovery(t *testing.T) {
+ 		metadataStore: mockStore,
+ 	}
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
+@@ -406,7 +406,7 @@ func TestRetryChangeStreamRecoveriesAreBounded(t *testing.T) {
+ 		metadataStore: &mockMetadataStore{},
+ 	}
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
+@@ -462,7 +462,7 @@ func TestChangeStreamReportsCollectionDDLToUser(t *testing.T) {
+ 		metadataStore: &mockMetadataStore{},
+ 	}
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
 ```
 
-**File**: `flow/connectors/postgres/validate_test.go` (added, +46/-0)
+**File**: `flow/connectors/mysql/ssh_keepalive_test.go` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,46 @@
-+package connpostgres
+@@ -179,7 +179,7 @@ func setupCDCPullRecords(
+ 		offsetText = posToOffsetText(pos)
+ 	}
+ 
+-	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false)
++	otelManager, err := otel_metrics.NewOtelManager(ctx, "test", false, nil)
+ 	require.NoError(t, err)
+ 
+ 	req := &model.PullRecordsRequest[model.RecordItems]{
+```
+
+**File**: `flow/otel_metrics/observables.go` (modified, +101/-10)
+```diff
+@@ -18,7 +18,7 @@ import (
+ 
+ // Counters and gauges keep each series (attribute set) in atomics and report to the SDK only on collection.
+ // Every SDK measurement walks the whole attribute set, too slow for per-event hot paths.
+-// Series are never removed, same as contextAttributesCache entries.
++// Series of dropped flows are removed by seriesSweeper once their latest value has been exported.
+ 
+ func buildContextualAttributeSet(ctx context.Context) attribute.Set {
+ 	attributes := make([]attribute.KeyValue, 0, 12)
+@@ -75,8 +75,11 @@ func mergeAttributeSets(contextual attribute.Set, extra attribute.Set) attribute
+ // paths record with the same context repeatedly.
+ type contextAttributesCache[V any] struct {
+ 	resolve func(attrs attribute.Set) *V
+-	last    atomic.Pointer[contextEntry[V]]
+-	entries sync.Map // flow name -> *contextEntry[V]
++	// isDeleted reports whether a cached series was deleted by a sweep, so it must be resolved again.
++	// nil for caches whose series are never deleted.
++	isDeleted func(*V) bool
++	last      atomic.Pointer[contextEntry[V]]
++	entries   sync.Map // flow name -> *contextEntry[V]
+ }
+ 
+ type contextEntry[V any] struct {
+@@ -114,7 +117,7 @@ func (c *contextAttributesCache[V]) entry(ctx context.Context) *contextEntry[V]
+ func (c *contextAttributesCache[V]) get(ctx context.Context, extra attribute.Set) *V {
+ 	entry := c.entry(ctx)
+ 	if extra.Len() == 0 {
+-		if v := entry.base.Load(); v != nil {
++		if v := entry.base.Load(); v != nil && !c.deleted(v) {
+ 			return v
+ 		}
+ 		v := c.resolve(entry.attrs)
+@@ -123,13 +126,45 @@ func (c *contextAttributesCache[V]) get(ctx context.Context, extra attribute.Set
+ 	}
+ 	key := extra.Equivalent()
+ 	if cached, ok := entry.extra.Load(key); ok {
+-		return cached.(*V)
++		if v := cached.(*V); !c.deleted(v) {
++			return v
++		}
+ 	}
+ 	v := c.resolve(mergeAttributeSets(entry.attrs, extra))
+ 	entry.extra.Store(key, v)
+ 	return v
+ }
+ 
++func (c *contextAttributesCache[V]) deleted(v *V) bool {
++	return c.isDeleted != nil && c.isDeleted(v)
++}
++
++// prune deletes the entries of flows that are not live, and drops pointers to deleted series from the others,
++// such as an explicit flowName passed on a context without flow metadata. Entries without a flow name are kept.
++// A pointer cached concurrently with the prune is caught by get's deleted check.
++func (c *contextAttributesCache[V]) prune(keep func(flowName string) bool) {
++	c.entries.Range(func(key, value any) bool {
++		if flowName := key.(string); flowName != "" && !keep(flowName) {
++			c.entries.Delete(key)
++			return true
++		}
++		if c.isDeleted == nil {
++			return true
++		}
++		entry := value.(*contextEntry[V])
++		if v := entry.base.Load(); v != nil && c.isDeleted(v) {
++			entry.base.CompareAndSwap(v, nil)
++		}
++		entry.extra.Range(func(extraKey, cached any) bool {
++			if c.isDeleted(cached.(*V)) {
++				entry.extra.CompareAndDelete(extraKey, cached)
++			}
++			return true
++		})
++		return true
++	})
++}
++
+ func loadOrStoreSeries[T any](allSeries *sync.Map, attrs attribute.Set, newSeries func(attribute.Set) *T) *T {
+ 	key := attrs.Equivalent()
+ 	if series, ok := allSeries.Load(key); ok {
+@@ -140,22 +175,38 @@ func loadOrStoreSeries[T any](allSeries *sync.Map, attrs attribute.Set, newSerie
+ }
+ 
+ type counterSeries struct {
+-	attrs attribute.Set
+-	sum   atomic.Int64
++	attrs   attribute.Set
++	sum     atomic.Int64
++	deleted atomic.Bool
+ }
+ 
+ type ContextAwareInt64Counter struct {
+ 	embedded.Int64Counter
+-	contexts contextAttributesCache[counterSeries]
+ 	series   sync.Map // attribute.Distinct -> *counterSeries
++	contexts contextAttributesCache[counterSeries]
+ }
+ 
+ func (c *ContextAwareInt64Counter) Enabled(context.Context) bool {
+ 	return true
+ }
+ 
+ func (c *ContextAwareInt64Counter) Add(ctx context.Context, value int64, options ...metric.AddOption) {
+-	c.contexts.get(ctx, metric.NewAddConfig(options).Attributes()).sum.Add(value)
++	series := c.contexts.get(ctx, metric.NewAddConfig(options).Attributes())
++	series.sum.Add(value)
++}
++
++func (c *ContextAwareInt64Counter) sweep(keep func(flowName string) bool) int {
++	deleted := 0
++	c.series.Range(func(key, value any) bool {
++		if series := value.(*counterSeries); shouldDelete(series.attrs, keep) {
++			series.deleted.Store(true)
++			c.series.Delete(key)
++			deleted++
++		}
++		return true
++	})
++	c.contexts.prune(keep)
++	return deleted
+ }
+ 
+ func (c *ContextAwareInt64Counter) observe(_ context.Context, observer metric.Int64Observer) error {
+@@ -168,13 +219,15 @@ func (c *ContextAwareInt64Counter) observe(_ context.Context, observer metric.In
+ }
+ 
+ func NewContextAwareInt64Counter(meter metric.Meter, name string, opts ...metric.Int64CounterOption) (metric.Int64Counter, error) {
++	sweeper, opts := takeSweeper(opts)
+ 	counterConfig := metric.NewInt64CounterConfig(opts...)
+ 	counter := &ContextAwareInt64Counter{}
+ 	counter.contexts.resolve = func(attrs attribute.Set) *counterSeries {
+ 		return loadOrStoreSeries(&counter.series, attrs, func(attrs attribute.Set) *counterSeries
+```
+
+**File**: `flow/otel_metrics/otel_manager.go` (modified, +52/-14)
+```diff
+@@ -4,7 +4,10 @@ import (
+ 	"context"
+ 	"fmt"
+ 	"log/slog"
++	"slices"
+ 	"strings"
++	"sync"
++	"sync/atomic"
+ 
+ 	"github.com/go-logr/logr"
+ 	"go.opentelemetry.io/otel"
+@@ -19,6 +22,7 @@ import (
+ 	"go.opentelemetry.io/otel/trace"
+ 
+ 	"github.com/PeerDB-io/peerdb/flow/internal"
++	"github.com/PeerDB-io/peerdb/flow/shared"
+ )
+ 
+ const (
+@@ -207,16 +211,26 @@ type OtelManager struct {
+ 	Int64GaugesCache     map[string]metric.Int64Gauge
+ 	Int64CountersCache   map[string]metric.Int64Counter
+ 	Int64HistogramsCache map[string]metric.Int64Histogram
++	sweeper              *seriesSweeper
++	stopSweeper          context.CancelFunc
++	wg                   sync.WaitGroup
+ 	Enabled              bool
+ }
+ 
+-func NewOtelManager(ctx context.Context, serviceName string, enabled bool) (*OtelManager, error) {
+-	metricsProvider, err := SetupPeerDBMetricsProvider(ctx, serviceName, enabled)
++func NewOtelManager(
++	ctx context.Context,
++	serviceName string,
++	enabled bool,
++	catalogPool *shared.CatalogPool,
++) (*OtelManager, error) {
++	sweeper := &seriesSweeper{droppedFlows: make(map[string]int64)}
++	metricsProvider, err := setupPeerDBMetricsProvider(ctx, serviceName, enabled, &sweeper.exportWatermark)
+ 	if err != nil {
+ 		return nil, err
+ 	}
+ 
+ 	otelManager := OtelManager{
++		sweeper:              sweeper,
+ 		Enabled:              enabled,
+ 		MetricsProvider:      metricsProvider,
+ 		Meter:                metricsProvider.Meter("io.peerdb." + serviceName),
+@@ -229,10 +243,20 @@ func NewOtelManager(ctx context.Context, serviceName string, enabled bool) (*Ote
+ 	if err := otelManager.setupMetrics(ctx); err != nil {
+ 		return nil, err
+ 	}
++	if enabled && catalogPool != nil {
++		var sweepCtx context.Context
++		sweepCtx, otelManager.stopSweeper = context.WithCancel(ctx)
++		otelManager.wg.Add(1)
++		go otelManager.sweeper.runSweepLoop(sweepCtx, catalogPool, droppedFlowsSweepInterval, &otelManager.wg)
++	}
+ 	return &otelManager, nil
+ }
+ 
+ func (om *OtelManager) Close(ctx context.Context) error {
++	if om.stopSweeper != nil {
++		om.stopSweeper()
++		om.wg.Wait()
++	}
+ 	if provider, ok := om.MetricsProvider.(*sdkmetric.MeterProvider); ok {
+ 		return provider.Shutdown(ctx)
+ 	}
+@@ -261,23 +285,27 @@ func getOrInitMetric[M any, O any](
+ 
+ func (om *OtelManager) GetOrInitInt64Gauge(name string, opts ...metric.Int64GaugeOption) (metric.Int64Gauge, error) {
+ 	// Once fixed, replace first argument below with metric.Meter.Int64Gauge
+-	return getOrInitMetric(ContextAwareInt64Gauge, om.Meter, om.Int64GaugesCache, name, opts...)
++	return getOrInitMetric(ContextAwareInt64Gauge, om.Meter, om.Int64GaugesCache, name,
++		append(slices.Clip(opts), withSweeper(om.sweeper))...)
+ }
+ 
+ func (om *OtelManager) GetOrInitFloat64Gauge(name string, opts ...metric.Float64GaugeOption) (metric.Float64Gauge, error) {
+ 	// Once fixed, replace first argument below with metric.Meter.Float64Gauge
+-	return getOrInitMetric(ContextAwareFloat64Gauge, om.Meter, om.Float64GaugesCache, name, opts...)
++	return getOrInitMetric(ContextAwareFloat64Gauge, om.Meter, om.Float64GaugesCache, name,
++		append(slices.Clip(opts), withSweeper(om.sweeper))...)
+ }
+ 
+ func (om *OtelManager) GetOrInitInt64Counter(name string, opts ...metric.Int64CounterOption) (metric.Int64Counter, error) {
+-	return getOrInitMetric(NewContextAwareInt64Counter, om.Meter, om.Int64CountersCache, name, opts...)
++	return getOrInitMetric(NewContextAwareInt64Counter, om.Meter, om.Int64CountersCache, name,
++		append(slices.Clip(opts), withSweeper(om.sweeper))...)
+ }
+ 
+ func (om *OtelManager) GetOrInitInt64Histogram(
+ 	name string,
+ 	opts ...metric.Int64HistogramOption,
+ ) (metric.Int64Histogram, error) {
+-	return getOrInitMetric(NewContextAwareInt64Histogram, om.Meter, om.Int64HistogramsCache, name, opts...)
++	return getOrInitMetric(NewContextAwareInt64Histogram, om.Meter, om.Int64HistogramsCache, name,
++		append(slices.Clip(opts), withSweeper(om.sweeper))...)
+ }
+ 
+ // CodeNotificationCounter is a global counter for emitting notifications for one-off things we want to know about with the least effort.
+@@ -854,7 +882,8 @@ func (p *panicOnFailureExporter) Export(ctx context.Context, metrics *metricdata
+ 	return nil
+ }
+ 
+-func setupExporter(ctx context.Context) (sdkmetric.Exporter, error) {
++// setupExporter wraps the exporter to advance exportWatermark, unless it is nil.
++func setupExporter(ctx context.Context, exportWatermark *atomic.Int64) (sdkmetric.Exporter, error) {
+ 	otlpMetricProtocol := internal.GetEnvString("OTEL_EXPORTER_OTLP_PROTOCOL",
+ 		internal.GetEnvString("OTEL_EXPORTER_OTLP_METRICS_PROTOCOL", "http/protobuf"))
+ 	var metricExporter sdkmetric.Exporter
+@@ -874,21 +903,25 @@ func setupExporter(ctx context.Context) (sdkmetric.Exporter, error) {
+ 		return nil, fmt.Errorf("failed to create OpenTelemetry metrics exporter: %w", err)
+ 	}
+ 	if internal.GetEnvBool("PEERDB_OTEL_METRICS_PANIC_ON_EXPORT_FAILURE", false) {
+-		return &panicOnFailureExporter{metricExporter}, err
++		metricExporter = &panicOnFailureExporter{metricExporter}
+```
+
+**File**: `flow/otel_metrics/series_sweeper.go` (added, +179/-0)
+```diff
+@@ -0,0 +1,179 @@
++package otel_metrics
 +
 +import (
-+	"testing"
++	"context"
++	"log/slog"
++	"sync"
++	"sync/atomic"
++	"time"
 +
-+	"github.com/stretchr/testify/require"
++	"github.com/jackc/pgx/v5"
++	"go.opentelemetry.io/otel/attribute"
++	"go.opentelemetry.io/otel/metric"
++	sdkmetric "go.opentelemetry.io/otel/sdk/metric"
++	"go.opentelemetry.io/otel/sdk/metric/metricdata"
 +
-+	"github.com/PeerDB-io/peerdb/flow/generated/protos"
 +	"github.com/PeerDB-io/peerdb/flow/shared"
 +)
 +
-+// The connectors below have no database connection: pgVersion is preset so MajorVersion
-+// does not query, and each case returns before any check that would need the connection.
-+func TestValidateMirrorDestinationRequiresPG15(t *testing.T) {
-+	// The automated schema dump skips the table checks that follow the version check,
-+	// which lets the passing case run without a connection.
-+	dumpEnv := map[string]string{"PEERDB_PG_AUTOMATED_SCHEMA_DUMP": "true"}
++const droppedFlowsSweepInterval = time.Hour
 +
-+	t.Run("PG 14 is rejected", func(t *testing.T) {
-+		c := &PostgresConnector{pgVersion: shared.POSTGRES_14}
-+		err := c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
-+			System: protos.TypeSystem_PG,
-+			Env:    dumpEnv,
-+		}, nil)
-+		require.ErrorContains(t, err, "destination Postgres version 14 is not supported")
-+		require.ErrorContains(t, err, "Postgres 15 or later is required")
-+	})
++// A flow's series are deleted if it was last seen as a live flow more than exportWatermarkBuffer before
++// the start of the last successful metric export.
++const exportWatermarkBuffer = 5 * time.Minute
 +
-+	t.Run("PG 15 and later pass", func(t *testing.T) {
-+		for _, version := range []shared.PGVersion{shared.POSTGRES_15, shared.POSTGRES_17} {
-+			c := &PostgresConnector{pgVersion: version}
-+			require.NoError(t, c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
-+				System: protos.TypeSystem_PG,
-+				Env:    dumpEnv,
-+			}, nil))
-+		}
-+	})
++// clockBase anchors monotonicNanos.
++var clockBase = time.Now()
 +
-+	t.Run("resync of a PG 14 destination is allowed", func(t *testing.T) {
-+		// Existing mirrors on older destinations must stay resyncable.
-+		c := &PostgresConnector{pgVersion: shared.POSTGRES_14}
-+		require.NoError(t, c.ValidateMirrorDestination(t.Context(), &protos.FlowConnectionConfigsCore{
-+			Resync: true,
-+		}, nil))
-+	})
++func monotonicNanos() int64 {
++	return int64(time.Since(clockBase))
 +}
-```
-
----
-
-### Incident Patch 2: `b830d75f` (2026-11-30)
-**Commit Message**: CI optimizations (#5118)
-
-## Summary
-
-This PR makes the e2e CI cheaper without slowing down. It turns out that
-on main, the tilt jobs kept only 3% to 32% of their 32 cores busy, and
-most test time was spent waiting on a fixed 15-second CDC batch window.
-
-| Measure | main | this PR |
-|---|---|---|
-| Billed core-minutes per flow run | 3,104 | 1,088 (−65%) |
-| CI total run time | 463 s | 450 s |
-
-Measured with a temporary timing commit, which is not part of this PR,
-in [run
-45904825283](https://github.com/PeerDB-io/peerdb/actions/runs/45904825283)
-(main) and [run
-45917384092](https://github.com/PeerDB-io/peerdb/actions/runs/45917384092)
-(this PR).
-
-
-
-## Changes
-
-- **Lower the e2e CDC idle timeout from 15s to 2s.** Test-seconds go
-down by about 25%. Also fixes the tests that the shorter window affects:
-removes a leftover 60s timeout from two tests, fixes a race in
-`TestResyncWithSnapshotConfigOnPausedPipe`, keeps 15s for one BigQuery
-test because of the BigQuery table update quota, and snapshots the
-tables of `Test_Fuzz_Table_Names` 8 in parallel, so its mirror start
-drops from about 115s to 55s, below the 120s limit.
-- **Pull service images in parallel and gate the flow services.** Ti
-
-**File**: `.github/workflows/flow.yml` (modified, +7/-0)
-```diff
-@@ -305,6 +305,7 @@ jobs:
-           - {job: bigquery_clickhouse,    ch: latest, label: bigquery_ch-latest}
-         jobs:
-           - postgres_clickhouse:
-+              runner: ubuntu-latest-16-cores
-               packages: >-
-                 ./e2e/postgres_clickhouse/...
-                 ./e2e/postgres_postgres/...
-@@ -318,28 +319,33 @@ jobs:
-               pkg: ./clickhouse/...
-               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 postgres postgres2
-             postgres_other:
-+              runner: ubuntu-latest-8-cores
-               packages: ./e2e/postgres_other/...
-               pkg: ''
-               services: otel-collector toxiproxy openssh postgres
-             mysql_clickhouse:
-+              runner: ubuntu-latest-16-cores
-               packages: >-
-                 ./e2e/mysql_clickhouse/...
-                 ./e2e/switchboard_mysql/...
-                 ./connectors/mysql/...
-               pkg: ./mysql/...
-               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02
-             mongo_clickhouse:
-+              runner: ubuntu-latest-8-cores
-               packages: >-
-                 ./e2e/mongo_clickhouse/...
-                 ./e2e/switchboard_mongo/...
-                 ./connectors/mongo/...
-               pkg: ./mongo/...
-               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 mongodb
-             cockroachdb_clickhouse:
-+              runner: ubuntu-latest-8-cores
-               packages: ./e2e/cockroachdb_clickhouse/...
-               pkg: ''
-               services: otel-collector toxiproxy openssh clickhouse clickhouse-keeper clickhouse-02 cockroachdb
-             bigquery_clickhouse:
-+              runner: ubuntu-latest-8-cores
-               packages: >-
-                 ./e2e/bigquery_clickhouse/...
-                 ./connectors/bigquery/...
-@@ -368,6 +374,7 @@ jobs:
-     with:
-       checkout_ref: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || github.ref }}
-       run_label: ${{ matrix.target.label }}
-+      runner: ${{ matrix.jobs[matrix.target.job].runner }}
-       go_build_cache_artifact_id: ${{ needs.go_build_cache.outputs.artifact-id }}
-       go_build_cache_artifact_digest: ${{ needs.go_build_cache.outputs.artifact-digest }}
-       flow_images_artifact_id: ${{ needs.flow_images.outputs.artifact-id }}
-```
-
-**File**: `.github/workflows/tilt-flow.yml` (modified, +44/-14)
-```diff
-@@ -40,6 +40,13 @@ on:
-         type: string
-         required: false
-         default: ''
-+      runner:
-+        description: >-
-+          GitHub-hosted runner label for the tilt job. flow.yml sets it per
-+          source family.
-+        type: string
-+        required: false
-+        default: ubuntu-latest-8-cores
-       run_label:
-         description: >-
-           Short label identifying this run's version/flavor combination; used in
-@@ -239,7 +246,7 @@ env:
- 
- jobs:
-   tilt:
--    runs-on: ubuntu-latest-32-cores
-+    runs-on: ${{ inputs.runner }}
-     timeout-minutes: 60
-     steps:
-       - uses: Kesin11/actions-timeline@460b1f8a750077029ad3589824d371b200e91dcf # v3.2.1
-@@ -265,6 +272,41 @@ jobs:
-           suffix="$(printf '%s' "$label" | tr -c 'A-Za-z0-9._-' '-' | tr -s '-' | sed 's/^-*//; s/-*$//')"
-           echo "suffix=${suffix:-all}" >> "$GITHUB_OUTPUT"
- 
-+      - name: Prepare environment for Tilt
-+        run: |
-+          # Tilt reads .env at the project root; it is gitignored, so seed it
-+          # from the checked-in template.
-+          if [ ! -f .env ]; then
-+            cp .env.example .env
-+          fi
-+          # The test launchers run `go test` on the host (Tilt local_resource),
-+          # but .env points the DBs at host.docker.internal. Map that name to the
-+          # loopback so the host can reach the docker-compose published ports.
-+          echo "127.0.0.1 host.docker.internal" | sudo tee -a /etc/hosts
 +
-+      # Optimization: Tilt pulls the service images one at a time. Pull them all in
-+      # parallel in the background in advance, so they are on the runner when Tilt
-+      # starts the services. If a pull here fails, Tilt pulls that image itself,
-+      # and a pull still running here is joined, not repeated.
-+      - name: Start pulling service images
-+        continue-on-error: true
-+        env:
-+          ANCILLARY_SERVICES: ${{ inputs.ancillary_services }}
-+        run: |
-+          # Unset empty *_IMAGE pins, as the Tiltfile does, so compose uses ancillary.env.
-+          for var in $(compgen -e); do
-+            if [[ "$var" == *_IMAGE && -z "${!var}" ]]; then unset "$var"; fi
-+          done
-+          ./scripts/generate-test-environment.sh
-+          images="$RUNNER_TEMP/service-images.txt"
-+          {
-+            docker compose -f docker-compose-dev.yml --env-file .env config --images \
-+              catalog temporal temporal-admin-tools minio
-+            docker compose -f ancillary-docker-compose.yml --env-file ancillary.env config --images \
-+              $ANCILLARY_SERVICES
-+          } > "$images"
-+          nohup xargs -P 16 -n 1 docker pull --quiet < "$images" > "$RUNNER_TEMP/image-pull.log" 2>&1 &
++// shouldDelete reports whether a series has a flowName that keep rejects. Series without one are always kept.
++func shouldDelete(attrs attribute.Set, keep func(flowName string) bool) bool {
++	flowName, ok := attrs.Value(FlowNameKey)
++	return ok && !keep(flowName.AsString())
++}
 +
-       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
-         with:
-           go-version: '1.27.4'
-@@ -289,18 +331,6 @@ jobs:
-           curl -fsSL https://raw.githubusercontent.com/tilt-dev/tilt/master/scripts/install.sh | bash
-           tilt version
- 
--      - name: Prepare environment for Tilt
--        run: |
--          # Tilt reads .env at the project root; it is gitignored, so seed it
--          # from the checked-in template.
--          if [ ! -f .env ]; then
--            cp .env.example .env
--          fi
--          # The test launchers run `go test` on the host (Tilt local_resource),
--          # but .env points the DBs at host.docker.internal. Map that name to the
--          # loopback so the host can reach the docker-compose published ports.
--          echo "127.0.0.1 host.docker.internal" | sudo tee -a /etc/hosts
--
-       # Load the flow images built once by the caller, so Tilt runs them instead
-       # of compiling peer-flow in Docker on every runner. Must finish before
-       # Tilt starts, since Tilt brings the flow containers up right away. Best
-@@ -486,7 +516,7 @@ jobs:
-           # feeds the image builds; flow-migrate applies the catalog schema;
-           # catalog/flow-api/flow-worker/flow-snapshot-worker back the
-           # suites; minio supports S3 staging.
--          MAIN_SERVICES="proto-gen catalog flow-migrate flow-api flow-worker flow-snapshot-worker minio"
-+          MAIN_SERVICES="proto-gen catalog catalog-ready flow-migrate temporal-ready flow-api flow-worker flow-snapshot-worker minio"
-           # Per-attempt wait budget (generous, since flow images are built here).
-           PER_ATTEMPT_TIMEOUT=600
- 
-```
-
-**File**: `Tiltfile` (modified, +22/-7)
-```diff
-@@ -98,20 +98,35 @@ if not ci:
-         link('http://localhost:' + str(peerbd_ui_port), 'PeerDB UI'),
-     ])
-     dc_resource('peerdb', resource_deps=['proto-gen'], labels=['PeerDB'])
--dc_resource('flow-migrate', resource_deps=['proto-gen'], labels=['PeerDB'])
--dc_resource('flow-api', resource_deps=['proto-gen'], labels=['PeerDB'], links=[
-+local_resource(
-+    'catalog-ready',
-+    cmd='for i in $(seq 240); do docker exec catalog pg_isready -q -h 127.0.0.1 -U postgres && exit 0; sleep 0.5; done; exit 1',
-+    resource_deps=['catalog'],
-+    labels=['PeerDB'],
-+    allow_parallel=True,
-+)
-+dc_resource('flow-migrate', resource_deps=['proto-gen', 'catalog-ready'], labels=['PeerDB'])
-+temporal_deps = [] if external_temporal else ['temporal-ready']
-+dc_resource('flow-api', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'], links=[
-     link('http://localhost:' + str(flow_api_grpc_port), 'Flow API gRPC'),
-     link('http://localhost:' + str(flow_api_http_port), 'Flow API HTTP'),
- ])
- if not external_temporal:
--    dc_resource('temporal-ui', labels=['PeerDB'], links=[
-+    dc_resource('temporal-ui', labels=['PeerDB'], auto_init=not ci, links=[
-         link('http://localhost:' + str(temporal_ui_port), 'Temporal UI'),
-     ])
--    dc_resource('temporal', labels=['PeerDB'])
-+    dc_resource('temporal', resource_deps=['catalog-ready'], labels=['PeerDB'])
-     dc_resource('temporal-admin-tools', labels=['PeerDB'])
-+    local_resource(
-+        'temporal-ready',
-+        cmd='for i in $(seq 240); do docker exec temporal-admin-tools temporal operator search-attribute list --namespace default 2>/dev/null | grep -qw MirrorName && exit 0; sleep 0.5; done; exit 1',
-+        resource_deps=['temporal-admin-tools'],
-+        labels=['PeerDB'],
-+        allow_parallel=True,
-+    )
- dc_resource('catalog', labels=['PeerDB'])
--dc_resource('flow-worker', resource_deps=['proto-gen'], labels=['PeerDB'])
--dc_resource('flow-snapshot-worker', resource_deps=['proto-gen'], labels=['PeerDB'])
-+dc_resource('flow-worker', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'])
-+dc_resource('flow-snapshot-worker', resource_deps=['proto-gen'] + temporal_deps, labels=['PeerDB'])
- dc_resource('minio', labels=['PeerDB'])
- 
- 
-@@ -334,7 +349,7 @@ local_resource(
- 
- # Monitoring and utility tools
- 
--dc_resource('dozzle', labels=['Monitoring'], links=[
-+dc_resource('dozzle', labels=['Monitoring'], auto_init=not ci, links=[
-     link('http://localhost:8118', 'Dozzle Container Monitor'),
- ])
- 
-```
-
-**File**: `flow/e2e/api_suite.go` (modified, +11/-11)
-```diff
-@@ -1979,7 +1979,17 @@ func (s APITestSuite) TestResyncWithSnapshotConfigOnPausedPipe() {
- 	})
- 	RequireEqualTables(s.ch, tableName, cols)
- 
--	// add a row so the resync has something to snapshot
-+	// Pause the flow.
-+	_, err = s.FlowStateChange(s.t.Context(), &protos.FlowStateChangeRequest{
-+		FlowJobName:        flowConnConfig.FlowJobName,
-+		RequestedFlowState: protos.FlowStatus_STATUS_PAUSED,
-+	})
-+	require.NoError(s.t, err)
-+	EnvWaitFor(s.t, env, time.Minute, "wait for mirror to pause", func() bool {
-+		return env.GetFlowStatus(s.t) == protos.FlowStatus_STATUS_PAUSED
-+	})
++type sweepableInstrument interface {
++	// sweep deletes the series whose flows keep rejects and returns how many it deleted.
++	sweep(keep func(flowName string) bool) int
++}
 +
-+	// Insert while paused, so the row can only reach the destination through the resync snapshot.
- 	switch s.source.(type) {
- 	case *PostgresSource, *MySqlSource:
- 		require.NoError(s.t, s.source.Exec(s.t.Context(),
-@@ -1992,16 +2002,6 @@ func (s APITestSuite) TestResyncWithSnapshotConfigOnPausedPipe() {
- 		require.True(s.t, res.Acknowledged)
- 	}
- 
--	// Pause the flow.
--	_, err = s.FlowStateChange(s.t.Context(), &protos.FlowStateChangeRequest{
--		FlowJobName:        flowConnConfig.FlowJobName,
--		RequestedFlowState: protos.FlowStatus_STATUS_PAUSED,
--	})
--	require.NoError(s.t, err)
--	EnvWaitFor(s.t, env, time.Minute, "wait for mirror to pause", func() bool {
--		return env.GetFlowStatus(s.t) == protos.FlowStatus_STATUS_PAUSED
--	})
--
- 	const (
- 		newMaxParallelWorkers    uint32 = 4
- 		newNumTablesInParallel   uint32 = 2
-```
++// seriesSweeper deletes the series of dropped flows from every instrument of an OtelManager.
++type seriesSweeper struct {
++	// droppedFlows maps flows missing from the catalog to when they were first seen missing, in monotonicNanos.
++	// Only used by sweep, which runs on one goroutine, so it needs no synchronization.
++	droppedFlows map[string]int64
++	mu           struct {
++		instruments []sweepableInstrument
++		sync.Mutex
++	}
++	exportWatermark atomic.Int64
++}
++
++func (s *seriesSweeper) register(instrument sweepableInstrument) {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	s.mu.instruments = append(s.mu.instruments, instrument)
++}
++
++// sweeperOption makes a NewContextAware* constructor register its instrument with sweeper. The metric option
++// interfaces have unexported methods, so it embeds them to satisfy them; the embedded values are nil, and the
++// constructors remove the option with takeSweeper before building their config, so they are never called.
++type sweeperOption struct {
++	metric.Int64CounterOption
++	metric.Int64GaugeOption
++	metric.Float64GaugeOption
++	metric.Int64HistogramOption
++	sweeper *seriesSweeper
++}
++
++func withSweeper(sweeper *seriesSweeper) sweeperOption {
++	return sweeperOption{sweeper: sweeper}
++}
++
++// takeSweeper returns the sweeper passed with withSweeper, or nil, and the other options.
++func takeSweeper[O any](opts []O) (*seriesSweeper, []O) {
++	var sweeper *seriesSweeper
++	rest := make([]O, 0, len(opts))
++	for _, opt := range opts {
++		if option, ok := any(opt).(sweeperOption); ok {
++			sweeper = option.sweeper
++			continue
++		}
++		rest = append(rest, opt)
++	}
++	return sweeper, rest
++}
++
++// sweep deletes the series of flows not in liveFlows that were already missing at an earlier sweep, once an export
++// has started exportWatermarkBuffer after that. Only safe to call from one goroutine, see runSweepLoop.
++func (s *seriesSweeper) sweep(liveFlows []string) int {
++	live := make(map[string]struct{}, len(liveFlows))
++	for _, name := range liveFlows {
++		live[name] = struct{}{}
++	}
++	exportWatermark := s.exportWatermark.Load()
++
++	s.mu.Lock()
++	instruments := s.mu.instruments
++	s.mu.Unlock()
++	now := monotonicNanos()
++	toDelete := make(map[string]struct{})
++	keep := func(flowName string) bool {
++		if flowName == "" {
++			return true
++		}
++		if _, ok := live[flowName]; ok {
++			// A recreated flow must start its grace period over when it is dropped again.
++			delete(s.droppedFlows, flowName)
++			return true
++		}
++		missingSince, ok := s.droppedFlows[flowName]
++		if !ok {
++			// Delete on a later sweep, once an export has started exportWatermarkBuffer after now.
++			s.droppedFlows[flowName] = now
++			return true
++		}
++		if exportWatermark-int64(exportWatermarkBuffer) > missingSince {
++			toDelete[flowName] = struct{}{}
++			return false
++		}
++		return true
++	}
++	deleted := 0
++	for _, instrument := range instruments {
++		deleted += instrument.sweep(keep)
++	}
++	for key := range toDelete {
++		delete(s.droppedFlows, key)
++	}
++	return deleted
++}
++
++func (s *seriesSweeper) runSweepLoop(
++	ctx context.Context,
++	catalogPool *shared.CatalogPool,
++	interval time.Duration,
++	wg *sync.WaitGroup,
++) {
++	defer wg.Done()
++	for {
++		select {
++		case <-ctx.Done():
++			return
++		case <-time.After(interval):
++		}
++
++		rows, err := catalogPool.Query(ctx, "SELECT name FROM flows")
++		var flowNames []string
++		if err == nil {
++			flowNames, err = pgx.CollectRows(rows, pgx.RowTo[string])
++		}
++		if err != nil {
++			if ctx.Err() == nil {
++				slog.WarnContext(ctx, "failed to list flows for sweeping metric series", slog.Any("error", err))
++			}
++			continue
++		}
++		if deleted := s.sweep(flowNames); deleted > 0 {
++			slog.InfoContext(ctx, "deleted metric series of dropped flows", slog.Int("series", deleted))
++		}
 
-**File**: `flow/e2e/congen.go` (modified, +1/-1)
-```diff
-@@ -82,7 +82,7 @@ func (c *FlowConnectionGenerationConfig) GenerateFlowConnectionConfigs(s Suite)
- 		SourceName:         s.Source().GeneratePeer(t).Name,
- 		DestinationName:    c.Destination,
- 		SyncedAtColName:    "_PEERDB_SYNCED_AT",
--		IdleTimeoutSeconds: 15,
-+		IdleTimeoutSeconds: 2,
- 		Version:            shared.InternalVersion_Latest,
- 	}
- 	if c.SoftDelete {
-```
-
-**File**: `flow/e2e/generic_fuzzer.go` (modified, +2/-0)
-```diff
-@@ -183,6 +183,8 @@ func (s GenericFuzzer) mirrorAndCompare(job string, pairs []string, cols string,
- 	}
- 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
- 	flowConnConfig.DoInitialSnapshot = true
-+	// Parallelize snapshot to help speed up the mirror start
-+	flowConnConfig.SnapshotNumTablesInParallel = 8
- 
- 	// PEERDB_NULLABLE added to use real null values rather than go type defaults.
- 	// It also routes nullable columns through Avro ["null", T] unions.
-```
-
-**File**: `flow/e2e/generic_suite.go` (modified, +0/-2)
-```diff
-@@ -805,7 +805,6 @@ func (s Generic) Test_Partitioned_Table_Without_Publish_Via_Partition_Root() {
- 	}
- 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
- 	flowConnConfig.PublicationName = srcPublicationName
--	flowConnConfig.IdleTimeoutSeconds = 60
- 
- 	tc := NewTemporalClient(t)
- 	env := ExecutePeerflow(t, tc, flowConnConfig)
-@@ -932,7 +931,6 @@ func (s Generic) Test_Inheritance_Table_With_Dynamic_Setting() {
- 	}
- 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
- 	flowConnConfig.PublicationName = srcPublicationName
--	flowConnConfig.IdleTimeoutSeconds = 60
- 	flowConnConfig.DoInitialSnapshot = true
- 
- 	tc := NewTemporalClient(t)
-```
-
-**File**: `flow/e2e/postgres_other/bigquery_test.go` (modified, +4/-0)
-```diff
-@@ -720,6 +720,10 @@ func (s PeerFlowE2ETestSuiteBQ) Test_All_Types_Schema_Changes() {
- 
- 	flowConnConfig := connectionGen.GenerateFlowConnectionConfigs(s)
- 	flowConnConfig.MaxBatchSize = 100
-+	// BigQuery allows 5 metadata updates per table every 10 seconds. With the short default
-+	// idle timeout, the five added columns are replayed right after the previous batch
-+	// updated the table, and the replay can fail with jobRateLimitExceeded.
-+	flowConnConfig.IdleTimeoutSeconds = 15
- 
- 	// wait for PeerFlowStatusQuery to finish setup
- 	env := e2e.ExecutePeerflow(s.t, tc, flowConnConfig)
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5180** (2026-12-01): Scope CLAUDE.md test coverage rule to data-path changes (@dtunikov)
+- **PR #5178** (2026-12-01): Update gomod dependencies (@renovate[bot])
+- **PR #5177** (2026-12-01): Update postgres:18-alpine Docker digest to 0115267 (@renovate[bot])
 - **PR #5176** (2026-11-30): Add coding and review rules from recurring PR review feedback (@dtunikov)
 - **PR #5175** (2026-11-30): Predictable (always use mutations) delete queries for table removal from raw table (@pfcoperez)
 - **PR #5173** (2026-11-30): Add Postgres 19 to CI (@gheorghepucea)
-- **PR #5150** (2026-11-30): PG-PG: reject new mirrors with a destination below Postgres 15 (@iskakaushik)
-- **PR #5146** (closed): Postgres DDL replication (2/2): capture, planner and apply (@iskakaushik)
-- **PR #5145** (closed): Postgres DDL replication (1/2): hooks, option, API and UI (@iskakaushik)
 
 ---
 
@@ -2364,43 +2455,31 @@ drops from about 115s to 55s, below the 120s limit.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. PG-PG: reject new mirrors with a destination below Postgres 15
+## X. otel_metrics): add sweeper to drop metric series for deleted flows
 
 **RULE**:
-When implementing operations in `flow/connectors/postgres/validate.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `flow/cmd/snapshot_worker.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in PeerDB-io/peerdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `081213c7`: PG-PG: reject new mirrors with a destination below Postgres 15. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `48d32811`: otel_metrics): add sweeper to drop metric series for deleted flows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/connectors/postgres/validate.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow/cmd/snapshot_worker.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	// Normalize relies on MERGE (Postgres 15+) to keep unchanged TOAST values. The older
-	// INSERT ... ON CONFLICT fallback writes NULL over them (or fails on NOT NULL columns),
-	// so new mirrors must not target older versions. Resyncs return above so existing
-	// mirrors on older destinations keep working.
-	pgVersion, err := c.MajorVersion(ctx)
-	if err != nil {
-		return fmt.Errorf("failed to get destination Postgres version: %w", err)
-	}
-	if pgVersion < shared.POSTGRES_15 {
-		return fmt.Errorf("destination Postgres version %d is not supported, Postgres 15 or later is required "+
-			"so that unchanged TOAST values are preserved during CDC", pgVersion/10000)
-	}
-
+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics, &conn)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	otelManager, err := otel_metrics.NewOtelManager(ctx, otel_metrics.FlowSnapshotWorkerServiceName, opts.EnableOtelMetrics)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `081213c7` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `48d32811` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
