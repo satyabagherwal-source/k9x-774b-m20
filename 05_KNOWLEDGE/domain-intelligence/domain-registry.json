@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T09:17:42.645Z",
+  "last_updated": "2026-12-01T09:27:32.120Z",
   "total_records": 3072,
   "domains": {
     "A": {
@@ -8887,8 +8887,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "efb461adc84c222ec61c66cc3f1e56d21be7c3994eabe7a7bdfbe10d8f838b15",
-      "created_at": "2026-12-01T09:17:42.645Z"
+      "content_hash": "da96fcf90a3f0820ab722aed8e27ec2aa9bfacdae45878612ddbd098e0d070e2",
+      "created_at": "2026-12-01T09:27:32.120Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9805,8 +9805,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "6839afd2e79903570edb8ac2c5f6a2992ef555dc5faa1ae8c4b1fbd46d2e95fe",
-      "created_at": "2026-12-01T09:17:40.971Z"
+      "content_hash": "c090b8f9fa9508ed7725c19e0622d4e969d9039493f9d023c4fa4e0cd7f945dd",
+      "created_at": "2026-12-01T09:27:30.973Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -13786,8 +13786,8 @@
       "title": "Architecture Intelligence: trufflesecurity/trufflehog Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-architecture-intelligence-trufflesecurity-trufflehog-.md",
       "repository": "trufflesecurity/trufflehog",
-      "content_hash": "08b1aa13ff37c6adb8b7671bec7742f83b6810d00ad6c7ecef0db0fa61e333b0",
-      "created_at": "2026-11-24T23:58:50.517Z"
+      "content_hash": "553908bf2509e5122d0aef975a2ac0f6272237b387d0385b6a4c9ffab01e11d2",
+      "created_at": "2026-12-01T09:27:25.500Z"
     },
     "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-matrixorigin-matrixone-core-invariants",
@@ -23530,8 +23530,8 @@
       "title": "Architecture Intelligence: trufflesecurity-trufflehog-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-trufflesecurity-trufflehog-learnings-architecture-intelligence-trufflesecurity-t.md",
       "repository": "trufflesecurity-trufflehog-learnings",
-      "content_hash": "3329cf0c5bf0aae9ed56847cb6649dffa83d46daf2acdfab647f852310be285d",
-      "created_at": "2026-11-24T19:10:47.616Z"
+      "content_hash": "18bf1546def32b63ff698c5d595048c67da9be8c07fd3ecd9801d1c86324a3bd",
+      "created_at": "2026-12-01T09:27:29.947Z"
     },
     "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-microsoft-florence-2-base-core-invariants",

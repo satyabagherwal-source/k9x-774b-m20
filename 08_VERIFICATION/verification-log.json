@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-KO2U",
-    "timestamp": "2026-11-29T20:28:40.038Z",
-    "repository": "Folkbench/folkbench",
-    "learningId": "learn-github-folkbench-folkbench",
-    "contentHash": "8e6d2dae29d258f916fcc9238d0f810968ded7c7d1ddb196be96edb0067772a3",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-W715",
     "timestamp": "2026-11-29T20:37:37.817Z",
     "repository": "sensenova/SenseNova-Loop-9B",
@@ -7490,6 +7475,21 @@
     "repository": "rainbow-me/rainbow",
     "learningId": "learn-github-rainbow-me-rainbow",
     "contentHash": "28763e6dfd179bedffeae86bd174e2481c6d36e7b61f8f2b156888c28245ae3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-TZYG",
+    "timestamp": "2026-12-01T09:27:25.000Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "96affa0dd2ccebe0d7ee879ad3370dec3e60c84bc2c60a94af8805f869f4bdc2",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

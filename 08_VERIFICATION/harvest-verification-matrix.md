@@ -14929,3 +14929,4 @@
 | `CYCLE-20261201-OBQ1` | `2026-12-01T08:55:00.697Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11540` | Yes (`3c2e7f6e...`) |
 | `CYCLE-20261201-2KTC` | `2026-12-01T09:06:05.664Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11541` | Yes (`8dd428d8...`) |
 | `CYCLE-20261201-HCAI` | `2026-12-01T09:17:34.458Z` | `rainbow-me/rainbow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11542` | Yes (`28763e6d...`) |
+| `CYCLE-20261201-TZYG` | `2026-12-01T09:27:25.000Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11543` | Yes (`96affa0d...`) |

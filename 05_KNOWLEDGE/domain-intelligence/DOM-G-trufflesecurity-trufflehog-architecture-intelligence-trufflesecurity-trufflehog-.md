@@ -4,24 +4,24 @@
 {
   "source_repository": "trufflesecurity/trufflehog",
   "source_url": "https://github.com/trufflesecurity/trufflehog",
-  "source_version": "23255461",
+  "source_version": "39720911",
   "license": "AGPL-3.0",
-  "timestamp": "2026-11-24T23:58:50.250Z",
+  "timestamp": "2026-12-01T09:27:25.273Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-trufflesecurity-trufflehog",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `23255461`).  
-> **License**: AGPL-3.0 | **Timestamp**: `2026-11-24T23:58:50.250Z`  
+> **Provenance**: Harvested from [trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog) (Revision: `39720911`).  
+> **License**: AGPL-3.0 | **Timestamp**: `2026-12-01T09:27:25.273Z`  
 > **Learning ID**: `learn-github-trufflesecurity-trufflehog`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 69%
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 75%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from trufflesecurity/trufflehog:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/trufflesecurity-trufflehog-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/trufflesecurity/trufflehog](https://github.com/trufflesecurity/trufflehog))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T23:58:49.100Z  
+> **Harvest Timestamp**: 2026-12-01T09:27:23.541Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Find, verify, and analyze leaked credentials
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 29622 stars
+- **Stars / Engagement**: 29821 stars
 
 ---
 
@@ -1154,396 +1154,116 @@ func (s Scanner) Description() string {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `23255461` (2026-11-24)
-**Commit Message**: Duo: only treat 200 as verified and 40103 as invalid; everything else is indeterminate (#5586)
+### Incident Patch 1: `39720911` (2026-12-01)
+**Commit Message**: fix(s3): report bucket region and list failures (#5617)
 
-* Stop treating Duo 403 responses as verified
+- Report region lookup and unexpected listing failures through ChunkErr so the bucket is recorded as a failed unit
+- Skip reporting when the scan was cancelled, so a pause or stop is not saved as a unit error
+- Add ChunkUnit tests for a failed, a successful, and a cancelled listing
 
-* changed this to verify as rotated only on 40103
-
-* fixed whitespace and typo
-
-**File**: `pkg/detectors/duo/duo.go` (modified, +74/-61)
+**File**: `pkg/sources/s3/s3.go` (modified, +16/-5)
 ```diff
-@@ -6,6 +6,8 @@ import (
- 	"crypto/sha1"
- 	"encoding/base64"
- 	"encoding/hex"
-+	"encoding/json"
-+	"errors"
- 	"fmt"
- 	"io"
- 	"net/http"
-@@ -40,6 +42,22 @@ var (
- 	apiHost = regexp.MustCompile(`\b([a-z0-9-]{6,}\.duosecurity\.com)\b`)
- )
+@@ -475,7 +475,13 @@ func (s *Source) scanBucket(
  
-+const (
-+	adminAPIPath = "/admin/v1/info/summary" // https://duo.com/docs/adminapi#account-info
-+	authAPIPath  = "/auth/v2/check"         // https://duo.com/docs/authapi#check
-+
-+	adminApplication = "Admin API"
-+	authApplication  = "Auth API"
-+
-+	duoCodeInvalidSignature = 40103
-+	duoCodeAccessForbidden  = 40301
-+)
-+
-+type duoReply struct {
-+	status int
-+	code   int
-+}
-+
- // Keywords are used for efficiently pre-filtering chunks.
- // Use identifiers in the secret preferably, or the provider name.
- func (s Scanner) Keywords() []string {
-@@ -53,7 +71,7 @@ func (s Scanner) getClient() *http.Client {
- 	return defaultClient
- }
+ 	regionalClient, err := s.getRegionalClientForBucket(ctx, client, role, bucket)
+ 	if err != nil {
+-		ctx.Logger().Error(err, "could not get regional client for bucket")
++		if ctx.Err() != nil {
++			ctx.Logger().V(4).Info("Skipping bucket", "reason", "scan cancelled")
++			return 0
++		}
++		// Reported rather than logged so the bucket counts as a failed unit
++		// instead of the scan finishing as if it had been scanned.
++		_ = reporter.ChunkErr(ctx, fmt.Errorf("could not get regional client for bucket %q: %w", bucket, err))
+ 		return 0
+ 	}
  
--// FromData will find and optionally verify DeepSeek secrets in a given set of bytes.
-+// FromData will find and optionally verify Duo secrets in a given set of bytes.
- func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (results []detectors.Result, err error) {
- 	dataStr := string(data)
- 
-@@ -77,31 +95,19 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
- 					Raw:          []byte(apiKey),
- 					RawV2:        []byte(fmt.Sprintf("%s:%s:%s", host, apiKey, apiSecret)),
- 					ExtraData: map[string]string{
--						"application": "Admin API",
-+						"application": adminApplication,
- 					},
- 					SecretParts: map[string]string{
- 						"host":        host,
- 						"ikey":        apiKey,
- 						"skey":        apiSecret,
--						"application": "Admin API",
-+						"application": adminApplication,
- 					},
- 				}
- 				if verify {
--					verified, verificationErr := VerifyAdminToken(ctx, s.getClient(), host, apiKey, apiSecret)
--					// we will try auth api verification if admin api verification fails without error,
--					// which is in the case of it returning 401 unauthorized due to invalid credentials.
--					if !verified && verificationErr == nil {
--						var authStatusCode int
--						verified, authStatusCode, verificationErr = VerifyAuthToken(ctx, s.getClient(), host, apiKey, apiSecret)
--						// The Auth API responds 403 (not 401) when ikey/skey are
--						// structurally valid Admin API keys, active or not. That still
--						// counts as verified, but the keys remain Admin API keys, so
--						// only relabel to Auth API when the check actually succeeded (200).
--						if authStatusCode != http.StatusForbidden {
--							s1.ExtraData["application"] = "Auth API"
--							s1.SecretParts["application"] = "Auth API"
--						}
--					}
-+					verified, application, verificationErr := verifyMatch(ctx, s.getClient(), host, apiKey, apiSecret)
-+					s1.ExtraData["application"] = application
-+					s1.SecretParts["application"] = application
- 					s1.SetVerificationError(verificationErr, host, apiKey, apiSecret)
- 					s1.Verified = verified
- 				}
-@@ -112,49 +118,56 @@ func (s Scanner) FromData(ctx context.Context, verify bool, data []byte) (result
- 	return results, nil
- }
- 
--// returns verified=true if credentials are valid and belong to auth api, false if creds are invalid, and error if creds belong to auth api or for anything else (e.g., network error).
--// The HTTP status code is also returned so callers can distinguish a genuine 200 from a
--// 403, which the Auth API returns for structurally valid Admin API keys (active or not).
--func VerifyAuthToken(
-+// verifyMatch checks the credentials against the Admin API, then the Auth API, and
-+// returns whether they are valid and which application they belong to.
-+//
-+// Only a 200 from either API proves the credentials valid, and only error code 40103
-+// (invalid signature) from either API proves them invalid: that API recognized the
-+// integration key and rejected the secret key. Other responses are reported as a verification error.
-+func verifyMatch(
- 	ctx context.Context,
- 	client *http.Client,
- 	host, ikey, skey string,
--) (bool, int, error) {
--	// Docs: https://duo.com/docs/authapi#check
--	return verifyDuoRequest(
--		ctx,
--		client,
--		host,
--		ikey,
--		skey,
--		"/auth/v2/check",
--	)
--}
-+) (bool, string, error) {
-+	admin, adminErr := duoRequest(ctx, client, host, ikey, skey, adminAPIPath)
-+	if adminErr == nil && admin.status == http.StatusOK {
-+		return true, adminApplication, nil
-+	}
- 
--// returns 401 unauthorized if credentials are invalid, 200 OK if valid, and error for anything else
--func VerifyAdminToken(
--	ctx context.Context,
--	client *http.Client,
--	host, ikey, skey string,
--) (bool, error) {
--	// Docs: https://duo.com/docs/adminapi#account-info
--	verified, _, err := verifyDuoRequest(
--		ctx,
--		client,
--		host,
--		ikey,
--		skey,
--		"/admin/v1/info/summary",
-+	auth, authErr := duoRequest(ctx, client, host, ikey, skey, authAPIPath)
-+	if authErr == nil && auth.status == http.StatusOK {
-+		return true, authApplication, nil
-+	}
-+
-+	if (adminErr == nil && admin.code ==
+@@ -500,17 +506,22 @@ func (s *Source) scanBucket(
+ 	for paginator.HasMorePages() {
+ 		output, err := paginator.NextPage(ctx)
+ 		if err != nil {
+-			if s.listErrorsAreExpected(role) {
++			switch {
++			case ctx.Err() != nil:
++				// A pause or stop cuts the listing off; that is not a failure of the bucket.
++				ctx.Logger().V(4).Info("Skipping bucket", "reason", "scan cancelled")
++			case s.listErrorsAreExpected(role):
+ 				// Our documentation blesses specifying a role to assume without specifying buckets to scan, which will
+ 				// often cause this to happen a lot (because in that case the scanner tries to scan every bucket in the
+ 				// account, but the role probably doesn't have access to all of them). This makes it expected behavior
+ 				// and therefore not an error.
+ 				ctx.Logger().V(4).Info("Skipping bucket", "reason", "role cannot list objects", "error", err)
+-			} else {
++			default:
+ 				// This can also be a failure to assume the role itself: role credentials
+ 				// are resolved lazily, so the first request that needs them surfaces the
+-				// STS error here rather than at client construction.
+-				ctx.Logger().Error(err, "could not list objects in bucket")
++				// STS error here rather than at client construction. It is reported
++				// rather than logged so the bucket counts as a failed unit.
++				_ = reporter.ChunkErr(ctx, fmt.Errorf("could not list objects in bucket %q: %w", bucket, err))
+ 			}
+ 			s.metricsCollector.RecordBucketListError(bucket, role)
+ 			listFailed = true
 ```
 
-**File**: `pkg/detectors/duo/duo_integration_test.go` (modified, +12/-3)
+**File**: `pkg/sources/s3/s3_test.go` (modified, +42/-0)
 ```diff
-@@ -166,8 +166,11 @@ func TestDuo_FromChunk(t *testing.T) {
- 			ignoreOpts := cmpopts.IgnoreFields(
- 				detectors.Result{},
- 				"ExtraData",
-+				"SecretParts",
- 				"verificationError",
- 				"primarySecret",
-+				"chunkOffset",
-+				"chunkOffsetSet",
- 			)
- 
- 			if diff := cmp.Diff(got, tt.want, ignoreOpts, cmpopts.IgnoreUnexported(detectors.Result{})); diff != "" {
-@@ -210,7 +213,9 @@ func TestDuo_FromChunk_AdminAPI(t *testing.T) {
- 		wantVerificationErr bool
- 	}{
- 		{
--			name: "admin key, verified",
-+			// Duo answers this integration with 403 from both APIs, the same responses it
-+			// gives for a bogus secret key, so the credentials cannot be confirmed either way.
-+			name: "admin key, indeterminate (403 from both APIs)",
- 			s:    Scanner{},
- 			args: args{
- 				ctx: context.Background(),
-@@ -224,14 +229,15 @@ func TestDuo_FromChunk_AdminAPI(t *testing.T) {
- 			want: []detectors.Result{
- 				{
- 					DetectorType: detector_typepb.DetectorType_Duo,
--					Verified:     true,
-+					Verified:     false,
- 					Raw:          []byte(adminIKey),
- 					RawV2:        []byte(fmt.Sprintf("%s:%s:%s", host, adminIKey, adminSKey)),
- 					ExtraData: map[string]string{
- 						"application": "Admin API",
- 					},
- 				},
- 			},
-+			wantVerificationErr: true,
- 		},
- 		{
- 			name: "admin key, unverified (invalid secret)",
-@@ -252,7 +258,7 @@ func TestDuo_FromChunk_AdminAPI(t *testing.T) {
- 					Raw:          []byte(inactiveIKey),
- 					RawV2:        []byte(fmt.Sprintf("%s:%s:%s", host, inactiveIKey, inactiveSKey)),
- 					ExtraData: map[string]string{
--						"application": "Auth API",
-+						"application": "Admin API",
- 					},
- 				},
- 			},
-@@ -282,8 +288,11 @@ func TestDuo_FromChunk_AdminAPI(t *testing.T) {
- 
- 			ignoreOpts := cmpopts.IgnoreFields(
- 				detectors.Result{},
-+				"SecretParts",
- 				"verificationError",
- 				"primarySecret",
-+				"chunkOffset",
-+				"chunkOffsetSet",
- 			)
- 
- 			if diff := cmp.Diff(got, tt.want, ignoreOpts, cmpopts.IgnoreUnexported(detectors.Result{})); diff != "" {
-```
-
-**File**: `pkg/detectors/duo/duo_verify_test.go` (added, +354/-0)
-```diff
-@@ -0,0 +1,354 @@
-+package duo
+@@ -726,3 +726,45 @@ func TestSource_DebugLogging(t *testing.T) {
+ 		logtest.CheckNoDebugLines(t, runSource(t, false))
+ 	})
+ }
 +
-+import (
-+	"context"
-+	"encoding/base64"
-+	"errors"
-+	"fmt"
-+	"io"
-+	"net/http"
-+	"strings"
-+	"sync"
-+	"testing"
++func TestSource_ChunkUnit_ReportsBucketFailures(t *testing.T) {
++	fake := &fakeS3{buckets: map[string]fakeBucket{
++		"bucket": {objects: map[string]string{"a.txt": "a"}},
++		"slow":   {objects: map[string]string{"a.txt": "a"}, countDelay: time.Minute},
++	}}
++	server := httptest.NewServer(fake)
++	t.Cleanup(server.Close)
 +
-+	"github.com/trufflesecurity/trufflehog/v3/pkg/common"
-+)
-+
-+const (
-+	testHost = "api-1a2b3c4d.duosecurity.com"
-+	testIKey = "DIABCDEFGHIJ12345678"
-+	testSKey = "abcdefghijABCDEFGHIJ0123456789abcdefghij"
-+)
-+
-+// Messages Duo sends with each error code, as seen from live responses.
-+var duoMessages = map[int]string{
-+	40101: "Missing request credentials",
-+	40102: "Invalid identity in request credentials",
-+	40103: "Invalid signature in request credentials",
-+	40301: "Access forbidden",
-+}
-+
-+var errNetwork = errors.New("network unreachable")
-+
-+// duoResponse is the fake answer for one API path. A nil value means the transport
-+// fails for that path.
-+type duoResponse *fakeReply
-+
-+type fakeReply struct {
-+	status int
-+	body   string
-+}
-+
-+// duoError answers with a Duo error body; the HTTP status is its first three digits.
-+func duoError(c int) duoResponse {
-+	return &fakeReply{
-+		status: c / 100,
-+		body:   fmt.Sprintf(`{"code": %d, "message": %q, "stat": "FAIL"}`, c, duoMessages[c]),
++	newSource := func(t *testing.T) *Source {
++		conn, err := anypb.New(&sourcespb.S3{
++			Credential: &sourcespb.S3_Unauthenticated{},
++			Endpoint:   server.URL,
++		})
++		require.NoError(t, err)
++		s := &Source{}
++		require.NoError(t, s.Init(context.Background(), "s3 test source", 0, 0, false, conn, 1))
++		return s
 +	}
++
++	t.Run("listing failure is reported", func(t *testing.T) {
++		reporter := sourcestest.TestReporter{}
++		require.NoError(t, newSource(t).ChunkUnit(context.Background(), S3SourceUnit{Bucket: "missing"}, &reporter))
++		require.Len(t, reporter.ChunkErrs, 1)
++		assert.Contains(t, reporter.ChunkErrs[0].Error(), `could not list objects in bucket "missing"`)
++	})
++
++	t.Run("successful listing reports nothing", func(t *testing.T) {
++		reporter := sourcestest.TestReporter{}
++		require.NoError(t, newSource(t).ChunkUnit(context.Background(), S3SourceUnit{Bucket: "bucket"}, &reporter))
++		assert.Empty(t, reporter.ChunkErrs)
++		assert.NotEmpty(t, reporter.Chunks)
++	})
++
++	t.Run("listing cut off by cancellation is not reported", func(t *testing.T) {
++		ctx, cancel := context.WithTimeout(context.Background(), 100*time.Millisecond)
++		t.Cleanup(cancel)
++		reporter := sourcestest.TestReporter{}
++		require.NoError(t, newSource(t).ChunkUnit(ctx, S3SourceUnit{Bucket: "slow"}, &reporter))
++		assert.Empty(t, reporter.ChunkErrs)
++	})
 +}
-+
-+// raw answers with a status and a body that is not a Duo error.
-+func raw(status int, body string) duoResponse { return &fakeReply{status: status, body: body} }
-+
-+var okReply = raw(http.StatusOK, `{"stat": "OK", "response": {}}`)
-+
-+type fakeDuo struct {
-+	mu       sync.Mutex
-+	requests map[string]*http.Request
-+}
-+
-+func newFakeDuoClient(t *testing.T, admin, auth duoResponse) (*http.Client, *fakeDuo) {
-+	t.Helper()
-+	fake := &fakeDuo{requests: map[string]*http.Request{}}
-+	responses := map[string]duoResponse{adminAPIPath: admin, authAPIPath: auth}
-+	client := &http.Client{
-+		Transport: common.FakeTransport{
-+			CreateResponse: func(req *http.Request) (*http.Response, error) {
-+				fake.mu.Lock()
-+				fake.requests[req.URL.Path] = req
-+				fake.mu.Unlock()
-+
-+				resp, found := responses[req.URL.Path]
-+				if !found {
-+					t.Errorf("unexpected request path %s", req.URL.Path)
-+					return nil, errNetwork
-+				}
-+				if resp == nil {
-+					return nil, errNetwork
-+				}
-+				return &http.Response{
-+					Request:    req,
-+					StatusCode: resp.status,
-+					Body:       io.NopCloser(strings.NewReader(resp.body)),
-+				}, nil
-+			},
-+		},
-+	}
-+	return client, fake
-+}
-+
-+func (f *fakeDuo) called(path string) bool {
-+	f.mu.Lock()
-+	defer f.mu.Unlock()
-+	_, found := f.requests[path]
-+	return found
-+}
-+
-+func testData() []byte {
-+	return []byte("DUO_APIHOST=" + testHost + " DUO_IKEY=" + testIKey + " DUO_SKEY=" + testSKey)
-+}
-+
-+func TestDuo_Verification_Outcomes(t *testing.T) {
-+	tests := []struct {
-+		name            string
-+		admin           duoResponse
-+		auth            duoResponse
-+		wantVerified    bool
-+		wantApplication string
-+		wantErr         bool
-+		wantAuthCalled  bool
-+	}{
-+		// Verified: an API accepted the credentials.
-+		{
-+			name:  "admin 200 verifies an Admin API key",
-+			admin: okReply, auth: duoError(40301),
-+			wantVerified: true, wantApplication: adminApplication,
-+		},
-+		{
-+			name:  "admin 40102, auth 200 verifies an Auth API key",
-+			admin: duoError(40102), auth: okReply,
-+			wantVerified: true, wantApplication: authApplication, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin 40301, auth 200 verifies an Auth API key",
-+			admin: duoError(40301), auth: okReply,
-+			wantVerified: true, wantApplication: authApplication, wantAuthCalled: true,
-+		},
-+
-+		// Invalid: an API recognized the integration key and rejected the secret key.
-+		{
-+			name:  "admin 40103, auth 40301 is an Admin API key with a wrong secret",
-+			admin: duoError(40103), auth: duoError(40301),
-+			wantApplication: adminApplication, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin 40102, auth 40103 is an Auth API key with a wrong secret",
-+			admin: duoError(40102), auth: duoError(40103),
-+			wantApplication: adminApplication, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin network error, auth 40103 is invalid",
-+			admin: nil, auth: duoError(40103),
-+			wantApplication: adminApplication, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin 40103, auth network error is invalid",
-+			admin: duoError(40103), auth: nil,
-+			wantApplication: adminApplication, wantAuthCalled: true,
-+		},
-+
-+		// Indeterminate: no response judged the secret key.
-+		{
-+			name:  "admin 40102, auth 40301 is another integration type",
-+			admin: duoError(40102), auth: duoError(40301),
-+			wantApplication: adminApplication, wantErr: true, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin 40102, auth 40102 is unknown to both APIs",
-+			admin: duoError(40102), auth: duoError(40102),
-+			wantApplication: adminApplication, wantErr: true, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "admin 40301, auth 40301 is an Admin API key without permission",
-+			admin: duoError(40301), auth: duoError(40301),
-+			wantApplication: adminApplication, wantErr: true, wantAuthCalled: true,
-+		},
-+		{
-+			name:  "40101 m
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5617** (2026-12-01): Report S3 bucket region and list failures (@Ahmer-Zuberi)
 - **PR #5599** (2026-11-24): Stop detector integration tests from panicking (@kashifkhan0771)
 - **PR #5593** (2026-11-23): Update github-actions (@renovate[bot])
 - **PR #5586** (2026-11-24): Duo: only treat 200 as verified and 40103 as invalid; everything else is indeterminate (@jordanTunstill)
 - **PR #5582** (2026-11-19): only treat HubSpot MISSING_SCOPES 403s as live tokens (@jordanTunstill)
 - **PR #5581** (2026-11-19): Saucelabs: verify via identity endpoint so proxy 403s aren't reported as live (@jordanTunstill)
-- **PR #5566** (2026-11-16): Add upsert_error to AWSSecretsManager source metadata (@Ahmer-Zuberi)
 
 ---
 
@@ -1563,80 +1283,50 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Duo: only treat 200 as verified and 40103 as invalid; everything else is indeter
+## X. s3): report bucket region and list failures
 
 **RULE**:
-When implementing operations in `pkg/detectors/duo/duo.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/sources/s3/s3.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in trufflesecurity/trufflehog. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `23255461`: Duo: only treat 200 as verified and 40103 as invalid; everything else is indeterminate. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `39720911`: s3): report bucket region and list failures. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/detectors/duo/duo.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/sources/s3/s3.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	"encoding/json"
-	"errors"
-const (
-	adminAPIPath = "/admin/v1/info/summary" // https://duo.com/docs/adminapi#account-info
-	authAPIPath  = "/auth/v2/check"         // https://duo.com/docs/authapi#check
-
-	adminApplication = "Admin API"
-	authApplication  = "Auth API"
-
-	duoCodeInvalidSignature = 40103
-	duoCodeAccessForbidden  = 40301
-)
-
-type duoReply struct {
-	status int
-	code   int
-}
-
-// FromData will find and optionally verify Duo secrets in a given set of bytes.
-						"application": adminApplication,
-						"application": adminApplication,
-					verified, application, verificationErr := verifyMatch(ctx, s.getClient(), host, apiKey, apiSecret)
-					s1.ExtraData["application"] = application
-					s1.SecretParts["application"] = application
-// verifyMatch checks the credentials against the Admin API, then the Auth API, and
-// returns whether they are valid and which application they belong to.
-//
-// Only a 200 from either API proves the credentials valid, and only error code 40103
-// (invalid signature) from either API proves them invalid: that API recognized the
-// integration key and rejected the secret key. Other responses are reported as a verification error.
-func verifyMatch(
-) (bool
+		if ctx.Err() != nil {
+			ctx.Logger().V(4).Info("Skipping bucket", "reason", "scan cancelled")
+			return 0
+		}
+		// Reported rather than logged so the bucket counts as a failed unit
+		// instead of the scan finishing as if it had been scanned.
+		_ = reporter.ChunkErr(ctx, fmt.Errorf("could not get regional client for bucket %q: %w", bucket, err))
+			switch {
+			case ctx.Err() != nil:
+				// A pause or stop cuts the listing off; that is not a failure of the bucket.
+				ctx.Logger().V(4).Info("Skipping bucket", "reason", "scan cancelled")
+			case s.listErrorsAreExpected(role):
+			default:
+				// STS error here rather than at client construction. It is reported
+				// rather than logged so the bucket counts as a failed unit.
+				_ = reporter.ChunkErr(ctx, fmt.Errorf("could not list objects in bucket %q: %w", bucket, err))
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// FromData will find and optionally verify DeepSeek secrets in a given set of bytes.
-						"application": "Admin API",
-						"application": "Admin API",
-					verified, verificationErr := VerifyAdminToken(ctx, s.getClient(), host, apiKey, apiSecret)
-					// we will try auth api verification if admin api verification fails without error,
-					// which is in the case of it returning 401 unauthorized due to invalid credentials.
-					if !verified && verificationErr == nil {
-						var authStatusCode int
-						verified, authStatusCode, verificationErr = VerifyAuthToken(ctx, s.getClient(), host, apiKey, apiSecret)
-						// The Auth API responds 403 (not 401) when ikey/skey are
-						// structurally valid Admin API keys, active or not. That still
-						// counts as verified, but the keys remain Admin API keys, so
-						// only relabel to Auth API when the check actually succeeded (200).
-						if authStatusCode != http.StatusForbidden {
-							s1.ExtraData["application"] = "Auth API"
-							s1.SecretParts["application"] = "Auth API"
-						}
-					}
-// returns verified=true if credentials are valid and belong to auth api, false if creds are invalid, and error if creds belong to auth api or fo
+		ctx.Logger().Error(err, "could not get regional client for bucket")
+			if s.listErrorsAreExpected(role) {
+			} else {
+				// STS error here rather than at client construction.
+				ctx.Logger().Error(err, "could not list objects in bucket")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `23255461` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `39720911` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
