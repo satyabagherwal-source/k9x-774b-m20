@@ -22834,5 +22834,17 @@
     "qualityScore": 2201,
     "verifiedOrg": false,
     "discoveredAt": "2026-12-01T22:38:26.567Z"
+  },
+  {
+    "name": "google/cellgemma-e4b",
+    "fullName": "google/cellgemma-e4b",
+    "url": "https://huggingface.co/google/cellgemma-e4b",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: google/cellgemma-e4b (120 likes, 36 downloads)",
+    "likes": 120,
+    "downloads": 36,
+    "qualityScore": 1236,
+    "discoveredAt": "2026-12-01T23:22:21.285Z"
   }
 ]

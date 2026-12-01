@@ -5574,3 +5574,7 @@ https://huggingface.co/Amazon-FMR/Ergo
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T22:41:47.516Z] ---
 # [AI-AGENTS] gary23w/f-ck_data_brokers (2201 score) - f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and
 https://github.com/gary23w/f-ck_data_brokers
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T23:24:29.717Z] ---
+# [HUGGINGFACE-AI-MODELS] google/cellgemma-e4b (1236 score) - Verified Hugging Face Model: google/cellgemma-e4b (120 likes, 36 downloads)
+https://huggingface.co/google/cellgemma-e4b

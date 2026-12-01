@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T23:13:50.647Z",
-  "total_verified_learnings": 9180,
+  "last_updated": "2026-12-01T23:25:40.098Z",
+  "total_verified_learnings": 9181,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28702,
+  "total_items": 28710,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112894,9 +112894,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for meshery-meshery-learnings",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "66c71b04f50226834ec6c2b59e6fc75e324d6c544cd8bf211d60b5bf86f37e6b",
+      "content_hash": "0cf58cff385082d2a39e0420953a9a89fdd968538d6d2015f764db7621a26053",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:16:37.539Z"
+      "persisted_at": "2026-12-01T23:25:40.098Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hemmingwayai-hemmingway-1-core-invariants",
@@ -228073,7 +228073,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "5e0b83bbe6c0e26c3bd64d265b733912c1a603349f677f9ff78d8b5a50c11972",
+      "content_hash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
       "dossier_path": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md",
       "promoted_rules": [],
@@ -228082,7 +228082,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:31:07.205Z",
+      "verified_at": "2026-12-01T23:24:38.703Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228099,9 +228099,9 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "repository": "baidu/Unlimited-OCR",
       "source_version": "hf-baidu-unlimited-ocr",
-      "content_hash": "e2df6f7e20ff2cd46293f0d24a275e668335c57459dcaeb78e75a641755c22eb",
+      "content_hash": "67e464c8fa0678e166a311c92dffc9813754342053a4bfc2e3d937f96d0b63d5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:31:07.755Z"
+      "persisted_at": "2026-12-01T23:24:39.428Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-baidu-unlimited-ocr-learnings-core-invariants",
@@ -228111,9 +228111,9 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "repository": "hf-baidu-unlimited-ocr-learnings",
       "source_version": "HEAD",
-      "content_hash": "98627e83c892d7e3a951986041b11f0f5676e8fd3410ed2ee85f0a011cd33eba",
+      "content_hash": "e661fed5ed500c859d118291d2b1e5cb51b8e3799262af909f49e469307487da",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:31:28.917Z"
+      "persisted_at": "2026-12-01T23:25:37.877Z"
     },
     "learn-huggingface-aleph-alpha-kolibri-1": {
       "learning_id": "learn-huggingface-aleph-alpha-kolibri-1",
@@ -242455,8 +242455,8 @@
       "slug": "meshery-meshery",
       "platform": "github",
       "source_url": "https://github.com/meshery/meshery",
-      "source_version": "ff75949c",
-      "content_hash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
+      "source_version": "6e0af6c7",
+      "content_hash": "5537181da028f204f22e8f6e30345a825c3b179c6a60b4d863e96ca27686edc0",
       "dossier_path": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/meshery-meshery-learnings.md",
       "promoted_rules": [
@@ -242549,6 +242549,11 @@
           "number": 11532,
           "title": "stabilize YAMLEditor wrapper and preserve edits",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11652,
+          "title": "guard Redux reducers and fix FormatId timer/clipboard issues",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242556,7 +242561,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:16:27.809Z",
+      "verified_at": "2026-12-01T23:24:49.365Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242610,10 +242615,10 @@
       "relative_path": "08_VERIFICATION/meshery-meshery-verification-protocol-empirical-defect-shield-for-meshery-mesher.md",
       "title": "Verification Protocol: Empirical Defect Shield for meshery/meshery",
       "repository": "meshery/meshery",
-      "source_version": "ff75949c",
-      "content_hash": "b2f6e53e6315cba7328974303bf0c30752788adb004ce368d2b6c192dd944173",
+      "source_version": "6e0af6c7",
+      "content_hash": "0dffad741bab8b4d67db9702b5a8a274a44b66080c781f9d23fa826a6f3d8265",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:16:29.155Z"
+      "persisted_at": "2026-12-01T23:24:50.777Z"
     },
     "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker": {
       "item_id": "candidate_directive-compose-supervise-vm-workers-from-their-log-stream-instead-of-polling-worker",
@@ -280738,10 +280743,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "repository": "meshery/meshery",
-      "source_version": "ad378523",
-      "content_hash": "c01523756575a95f71df513d952efff7b3c762099a695e5910016e810be7b2be",
+      "source_version": "6e0af6c7",
+      "content_hash": "fbc966fed3dfe74dbe5ce81b451e73f4778d1afc5665255b474c3adde6c6d00c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:31:21.767Z"
+      "persisted_at": "2026-12-01T23:24:50.457Z"
     },
     "rule-8954": {
       "learning_id": "rule-8954",
@@ -280813,9 +280818,9 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "repository": "meshery-meshery-learnings",
       "source_version": "HEAD",
-      "content_hash": "2be8023252ce0c29c4b9ffb60f59f53a37c2966857e71b69902f1639fcb7a6b9",
+      "content_hash": "56249c626c8f66c01fc6d9872f9076eb7d3c1bf50f2fd70bb4aa6ee4601911a6",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:31:30.507Z"
+      "persisted_at": "2026-12-01T23:25:39.747Z"
     },
     "rule-8955": {
       "learning_id": "rule-8955",
@@ -293745,8 +293750,8 @@
       "slug": "sqlpage-sqlpage",
       "platform": "github",
       "source_url": "https://github.com/sqlpage/SQLPage",
-      "source_version": "304a377c",
-      "content_hash": "183f34b0df67406f53c552744e010d6dfdc45ec60c42d5def98799ea80f5b6a7",
+      "source_version": "1a8aa900",
+      "content_hash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
       "dossier_path": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md",
       "promoted_rules": [
@@ -293799,6 +293804,11 @@
           "number": 11377,
           "title": "Restore the default info color of alerts",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11653,
+          "title": "Test browser behavior and audit SQL fixtures with axe",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -293806,7 +293816,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:31:23.025Z",
+      "verified_at": "2026-12-01T23:24:52.930Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -293848,10 +293858,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "repository": "sqlpage/SQLPage",
-      "source_version": "304a377c",
-      "content_hash": "58ada7f0baf592dfdc10a4ceb6a420d334f76d9c4e89e91625e81557dadcdc20",
+      "source_version": "1a8aa900",
+      "content_hash": "1631e181c30daecc8ef5c3f1f023c7bd0deae159f479fab4b0ae197292f6686e",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T14:31:23.799Z"
+      "persisted_at": "2026-12-01T23:24:54.019Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpage",
@@ -293860,10 +293870,10 @@
       "relative_path": "08_VERIFICATION/sqlpage-sqlpage-verification-protocol-empirical-defect-shield-for-sqlpage-sqlpag.md",
       "title": "Verification Protocol: Empirical Defect Shield for sqlpage/SQLPage",
       "repository": "sqlpage/SQLPage",
-      "source_version": "304a377c",
-      "content_hash": "0d3275663d9bc815460c19c7191b54f782a9082151d330042d6635382577e20b",
+      "source_version": "1a8aa900",
+      "content_hash": "ce8f721a0912f0c3e359222e2c05a6d4cf44bb16af477dffdb6198ad419068cc",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:31:24.027Z"
+      "persisted_at": "2026-12-01T23:24:54.339Z"
     },
     "rule-9143": {
       "learning_id": "rule-9143",
@@ -396168,6 +396178,121 @@
       "content_hash": "bc61e86edae2eba12e26aca1d6f2337e4be595702afafdcbd7e68be40adf8124",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T23:13:48.901Z"
+    },
+    "learn-huggingface-google-cellgemma-e4b": {
+      "learning_id": "learn-huggingface-google-cellgemma-e4b",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "google/cellgemma-e4b",
+      "repository": "google/cellgemma-e4b",
+      "slug": "hf-google-cellgemma-e4b",
+      "platform": "huggingface",
+      "source_url": "https://huggingface.co/google/cellgemma-e4b",
+      "source_version": "hf-google-cellgemma-e4b",
+      "content_hash": "60b124b2fa6337e3455383a80eb36f7c94cc3c6f04bd949fc78f974291fc031e",
+      "dossier_path": "07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md",
+      "promoted_rules": [],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T23:24:36.086Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
+      "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
+      "repository": "google/cellgemma-e4b",
+      "source_version": "hf-google-cellgemma-e4b",
+      "content_hash": "0e8b4390469cfaba14449617a36069509b00f2b991d75d2e689824597141ec7b",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T23:24:36.881Z"
+    },
+    "rule-11652": {
+      "learning_id": "rule-11652",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11652,
+      "title": "guard Redux reducers and fix FormatId timer/clipboard issues",
+      "source_url": "https://github.com/meshery/meshery",
+      "source_version": "6e0af6c7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:24:49.365Z"
+    },
+    "candidate_directive-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues": {
+      "item_id": "candidate_directive-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-QXBY-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues.md",
+      "title": "guard Redux reducers and fix FormatId timer/clipboard issues",
+      "repository": "meshery/meshery",
+      "source_version": "6e0af6c7",
+      "content_hash": "7f532bb49a5284c5c76502a7eb9845cf232220dca1f3798a9adc62d58bb682f4",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T23:24:50.115Z"
+    },
+    "rule-11653": {
+      "learning_id": "rule-11653",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11653,
+      "title": "Test browser behavior and audit SQL fixtures with axe",
+      "source_url": "https://github.com/sqlpage/SQLPage",
+      "source_version": "1a8aa900",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:24:52.930Z"
+    },
+    "candidate_directive-test-browser-behavior-and-audit-sql-fixtures-with-axe": {
+      "item_id": "candidate_directive-test-browser-behavior-and-audit-sql-fixtures-with-axe",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-R02I-test-browser-behavior-and-audit-sql-fixtures-with-axe.md",
+      "title": "Test browser behavior and audit SQL fixtures with axe",
+      "repository": "sqlpage/SQLPage",
+      "source_version": "1a8aa900",
+      "content_hash": "2587971075cac7f3aaad3ba0f67b70262c6f74287e8183919c80ee00b34b2684",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T23:24:53.663Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant": {
+      "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
+      "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
+      "repository": "hf-google-cellgemma-e4b-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f14fd4b06e6b176fa1d83b5d1b7fb6ecb8cca520a6717cfa3bc6099b8e4ea57d",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T23:25:37.063Z"
+    },
+    "candidate_directive-ui-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues": {
+      "item_id": "candidate_directive-ui-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZCC-ui-guard-redux-reducers-and-fix-formatid-timer-clipboard-issues.md",
+      "title": "ui): guard Redux reducers and fix FormatId timer/clipboard issues",
+      "repository": "meshery-meshery-learnings",
+      "source_version": "HEAD",
+      "content_hash": "25d328e4cd4d1fd63f37cf5512bc8b7919c531d596f68ef849af068d44734bd7",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T23:25:39.373Z"
     }
   },
   "ai-builder-brain": {

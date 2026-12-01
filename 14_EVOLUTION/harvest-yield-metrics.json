@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T23:13:04.498Z",
-  "total_cycles_completed": 14352,
-  "total_learnings_persisted": 14352,
-  "total_rules_promoted": 12624,
+  "last_updated": "2026-12-01T23:24:53.322Z",
+  "total_cycles_completed": 14356,
+  "total_learnings_persisted": 14356,
+  "total_rules_promoted": 12626,
   "history": [
-    {
-      "timestamp": "2026-12-01T09:43:33.137Z",
-      "repository": "CrawlCove/hreflang-checker",
-      "learningId": "learn-github-crawlcove-hreflang-checker",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T09:43:40.422Z",
-      "repository": "sfu-db/connector-x",
-      "learningId": "learn-github-sfu-db-connector-x",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T10:08:54.210Z",
-      "repository": "GitoxideLabs/gitoxide",
-      "learningId": "learn-github-gitoxidelabs-gitoxide",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T10:09:06.161Z",
-      "repository": "etcd-io/etcd",
-      "learningId": "learn-github-etcd-io-etcd",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T10:32:38.733Z",
       "repository": "android/kotlin-multiplatform-samples",
@@ -1402,6 +1374,34 @@
       "timestamp": "2026-12-01T23:13:04.498Z",
       "repository": "crossplane/crossplane",
       "learningId": "learn-github-crossplane-crossplane",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:24:36.561Z",
+      "repository": "google/cellgemma-e4b",
+      "learningId": "learn-huggingface-google-cellgemma-e4b",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:24:39.104Z",
+      "repository": "baidu/Unlimited-OCR",
+      "learningId": "learn-huggingface-baidu-unlimited-ocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:24:49.776Z",
+      "repository": "meshery/meshery",
+      "learningId": "learn-github-meshery-meshery",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:24:53.322Z",
+      "repository": "sqlpage/SQLPage",
+      "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

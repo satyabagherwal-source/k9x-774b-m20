@@ -15146,3 +15146,8 @@
 | `CYCLE-20261201-BP2U` | `2026-12-01T23:12:59.574Z` | `lingodotdev/lingo.dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | Yes (`f38cf139...`) |
 | `CYCLE-20261201-BSV9` | `2026-12-01T23:13:04.485Z` | `crossplane/crossplane` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11374` | Yes (`1c485995...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T23:13:47.511Z` | `lingodotdev-lingo.dev` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-58DF545F` [Domain D] | Yes (`a15f7ff0...`) |
+| `CYCLE-20261201-QMV6` | `2026-12-01T23:24:36.546Z` | `google/cellgemma-e4b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | Yes (`60b124b2...`) |
+| `CYCLE-20261201-QOTV` | `2026-12-01T23:24:39.091Z` | `baidu/Unlimited-OCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-ocr-learnings.md` | Yes (`d3ccbbd7...`) |
+| `CYCLE-20261201-QX2A` | `2026-12-01T23:24:49.762Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11652` | Yes (`5537181d...`) |
+| `CYCLE-20261201-QZSS` | `2026-12-01T23:24:53.308Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11653` | Yes (`9eb8e4eb...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T23:25:36.537Z` | `hf-google-cellgemma-e4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-53652A48` [Domain D] | Yes (`d00e8bff...`) |

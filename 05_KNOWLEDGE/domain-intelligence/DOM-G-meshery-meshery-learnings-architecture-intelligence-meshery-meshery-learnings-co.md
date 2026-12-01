@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T14:31:30.144Z",
+  "timestamp": "2026-12-01T23:25:39.193Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-meshery-meshery-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [meshery-meshery-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T14:31:30.144Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T23:25:39.193Z`  
 > **Learning ID**: `LEARN-EVO-meshery-meshery-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 64%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from meshery-meshery-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source**: github ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
-> **Source Version**: `ad378523`  
+> **Source Version**: `6e0af6c7`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T14:31:19.998Z  
+> **Timestamp**: 2026-12-01T23:24:48.072Z  
 > **Learning ID**: `learn-github-meshery-meshery`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/meshery-meshery-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/meshery/meshery](https://github.com/meshery/meshery))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:31:19.992Z  
+> **Harvest Timestamp**: 2026-12-01T23:24:48.065Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Meshery, the cloud native manager
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 12378 stars
+- **Stars / Engagement**: 12391 stars
 
 ---
 
@@ -832,11 +832,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #24722** (2026-11-30): **fix(mesheryctl): reject whitespace-only token names**
-  *Symptoms*: ## Intent  Address pontusringblom's review on mesheryctl system token: document in the create and delete help text that token names are stored and matched exactly as typed including surrounding spaces, report empty or whitespace-only names accurately in the checkTokenName error, and add a regression test proving a whitespace-only token create leaves the meshconfig unchanged.  ## What Changed  - Reject empty and whitespace-only token names, and update the validation error to describe both cases. - Document that create stores token names exactly as typed and delete matches them exactly, including surrounding spaces. - Add regression coverage for blank-name validation and confirm a whitespace-only create leaves the meshconfig unchanged.  ## Risk Assessment  ✅ Low: The change is limited to token-name validation, help text, and executable regression coverage; the behavior matches the stated intent and introduces no material risk.  ## Testing  The focused regression tests passed. Live CLI runs confirmed the updated help and error text, unchanged config after whitespace-only create, and exact preservation and deletion of a name with surrounding spaces. Captured command output and config-state checks in the evidence artifact; no visual artifact applies to this CLI change.  - Live validation: ✅ go - 3 of 3 scenarios driven live against the product  | Scenario | Result | Live | Evidence | | --- | --- | --- | --- | | Run create and delete help; both explain that token names preserve or 
+- **Issue #24805** (2026-12-01): **docs: fix broken Hugo ref targets in extensibility API and compatibility docs**
+  *Symptoms*: **Notes for Reviewers**  This PR fixes 3 broken Hugo `{{< ref >}}` targets found in `docs/content/en/`:  ### Changes - `docs/content/en/reference/extensibility/api.md`: Update `{{< ref "providers/index.md" >}}` to `{{< ref "reference/extensibility/providers/index.md" >}}` (matching the other two provider links earlier in the same file). - `docs/content/en/project/compatibility-matrix/needs-rewitten.md`: Update both occurrences of `{{< ref "guides/troubleshooting/installation.md" >}}` to `{{< ref "guides/troubleshooting/installation/index.md" >}}` so they resolve to the existing troubleshooting page.  ### Verification - Verified all `{{< ref >}}` and `{{< relref >}}` targets across `docs/content/en/**/*.md` resolve to existing files (0 broken refs).  **[Signed off](https://docs.meshery.io/project/contributing/contributing-git#signing-off-on-commits)**  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the installation troubleshooting links in the compatibility matrix to point to the correct guide.   * Corrected the Remote Providers link in the API reference.   * These changes help readers reach the relevant troubleshooting and provider documentation from their respective pages.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
-- **Issue #24720** (2026-11-30): **[Docs] Fix invalid README markup and accessibility**
-  *Symptoms*: Fixes #24717.  **Notes for Reviewers**  - Repair unclosed/orphaned paragraphs and invalid heading nesting. - Replace invalid image `vertical-align` attributes with CSS and remove the duplicate width attribute. - Correct the Slack icon alt text and grammar.  **[Signed commits](https://docs.meshery.io/project/contributing#general-contribution-flow)** - [x] Yes, I signed my commits.  ## Validation - `git diff --check` - Targeted README assertions passed for paragraph balance, duplicate image attributes, invalid alignment attributes, and the reported text fixes.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Refreshed the README’s presentation of feature accordions, the MeshMate community section, badges, and supported platforms; listed platforms and support statuses are unchanged.   * Added a description of dry-run deployments.   * Removed the CLI description from a commented-out section.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+- **Issue #24793** (2026-12-01): **[Docs] Fix misplaced description, extension key, and phrasing in UI extensibility guide**
+  *Symptoms*: ## Summary  Fixes factual and phrasing issues in `docs/content/en/reference/extensibility/ui.md`:  - Remove the misplaced adapter sentence (`"Meshery offers support for more adapters than any other project or product in the world."`) from the `Extensibility: UI` frontmatter `description`. - Update the extension point key name from `` `user_account` `` to `` `account` `` to match the UI schema validator (`ExtensionPointSchemaValidator('account')(providerCapabilities?.extensions?.account)` in `ui/components/User.tsx`). - Fix grammar in `"allowing to inspect the props and changing the behaviour based on them"` -> `"allowing you to inspect the props and change the behavior based on them"`.  ## Verification  - Verified `account` extension key usage against `ui/components/User.tsx`. - Validated YAML frontmatter and inspected the Markdown diff.  <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Documentation**   * Updated the UI extensibility guide to use the current extension name and clarify how the RJSF wrapper supports inspecting props and adapting behavior.   * Removed an unsubstantiated comparison about adapter support.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -853,15 +853,193 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66792736` (2026-11-30)
-**Commit Message**: Merge pull request #24200 from Swatantra-66/fix/registry-generate-nil-panic
+### Incident Patch 1: `4b08d164` (2026-11-28)
+**Commit Message**: fix(ui): guard Redux reducers and fix FormatId timer/clipboard issues
 
-[mesheryctl] Prevent nil pointer dereference and silent success in registry generate
+Closes #24487
 
-**File**: `mesheryctl/internal/cli/root/registry/error.go` (modified, +18/-11)
+- updateLoadTestPref: clone payload instead of mutating action payload
+  in-place (fixes TypeError in strict/frozen-object mode), add nullish
+  guard so undefined/null loadTestPref is a no-op.
+- updateLoadTest: add nullish guard so undefined/null loadTest is a no-op.
+- updateResultsSelection: guard against null/undefined results (avoids
+  Object.keys TypeError) and against a null, non-finite or non numeric
+  string page, so a boolean or object page cannot become a
+  results_selection key.
+
+- FormatId copyToClipboard: store setTimeout ID in a ref and clear it on
+  each new click (fixes premature flip-off on rapid clicks), guard
+  navigator.clipboard availability before calling writeText, and set the
+  copied state plus the reset timer only after writeText resolves, so a
+  rejected write stays on Copy. A write that resolves after unmount is
+  ignored, and clearTimeout still runs on unmount via useEffect cleanup.
+- FormatId tests: Copied! shows after a successful write, and the
+  tooltip stays on Copy when the write rejects.
+- prefTest tests: boolean, object and NaN pages write no key, and a
+  string
+
+**File**: `ui/components/data-formatter/index.test.tsx` (modified, +22/-1)
 ```diff
-@@ -24,58 +24,65 @@ var (
- 	ErrPurgeUnsafePathCode       = "mesheryctl-1252"
+@@ -1,5 +1,5 @@
+ import React from 'react';
+-import { render, screen, fireEvent } from '@testing-library/react';
++import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+ import { beforeEach, describe, expect, it, vi } from 'vitest';
+ 
+ vi.mock('@sistent/sistent', () => ({
+@@ -126,6 +126,27 @@ describe('FormatId', () => {
+ 
+     expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz');
+   });
++
++  it('shows Copied! only after the clipboard write succeeds', async () => {
++    render(<FormatId id="abc-xyz" />);
++
++    fireEvent.click(screen.getByTestId('icon-button'));
++
++    await waitFor(() =>
++      expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copied!'),
++    );
++  });
++
++  it('keeps the Copy tooltip when the clipboard write is rejected', async () => {
++    writeTextSpy.mockRejectedValueOnce(new Error('denied'));
++    render(<FormatId id="abc-xyz" />);
++
++    fireEvent.click(screen.getByTestId('icon-button'));
++
++    await waitFor(() => expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz'));
++    await new Promise((resolve) => setTimeout(resolve, 0));
++    expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copy');
++  });
+ });
+ 
+ describe('createColumnUiSchema', () => {
+```
+
+**File**: `ui/components/data-formatter/index.tsx` (modified, +23/-7)
+```diff
+@@ -101,14 +101,30 @@ export const FormatId = ({ id }) => {
+   const [copied, setCopied] = React.useState(false);
+   const theme = useTheme();
+   // truncates the id to 15 characters and adds an ellipsis and adds a clipboard copy button
++  const timerRef = React.useRef(null);
++  const unmountedRef = React.useRef(false);
++  React.useEffect(() => {
++    unmountedRef.current = false;
++    return () => {
++      unmountedRef.current = true;
++      if (timerRef.current) clearTimeout(timerRef.current);
++    };
++  }, []);
+   const copyToClipboard = (e) => {
+     e.stopPropagation();
+-    navigator.clipboard.writeText(id);
+-    setCopied(true);
+-
+-    setTimeout(() => {
+-      setCopied(false);
+-    }, 2000);
++    if (!id || !navigator.clipboard) return;
++    navigator.clipboard
++      .writeText(id)
++      .then(() => {
++        if (unmountedRef.current) return;
++        if (timerRef.current) clearTimeout(timerRef.current);
++        setCopied(true);
++        timerRef.current = setTimeout(() => {
++          setCopied(false);
++          timerRef.current = null;
++        }, 2000);
++      })
++      .catch(() => {});
+   };
+ 
+   const truncatedId = _.truncate(id, { length: 15 });
+@@ -199,7 +215,7 @@ export const TextWithLinks = ({ text, ...typographyProps }) => {
+   const elements = parts.map((part, idx) => {
+     if (part.match(linkRegex)) {
+       // If the part is a link, wrap it in a Link component
+-      return getFormattedLink(part);
++      return <React.Fragment key={idx}>{getFormattedLink(part)}</React.Fragment>;
+     } else {
+       return <span key={idx}>{part}</span>;
+     }
+```
+
+**File**: `ui/store/slices/__tests__/prefTest.test.ts` (modified, +16/-0)
+```diff
+@@ -214,6 +214,22 @@ describe('prefTest slice', () => {
+       state = prefTestReducer(state, updateResultsSelection({ page: 2, results: { b: 2 } }));
+       expect(state.results_selection).toEqual({ 1: { a: 1 }, 2: { b: 2 } });
+     });
++
++    it('ignores boolean and object pages instead of stringifying them into keys', () => {
++      let state = prefTestReducer(undefined, { type: 'init' } as any);
++      state = prefTestReducer(state, updateResultsSelection({ page: true, results: { a: 1 } }));
++      state = prefTestReducer(state, updateResultsSelection({ page: {}, results: { b: 2 } }));
++      state = prefTestReducer(state, updateResultsSelection({ page: NaN, results: { c: 3 } }));
++      expect(state.results_selection).toEqual({});
++    });
++
++    it('keeps a string page as its key', () => {
++      const state = prefTestReducer(
++        prefTestReducer(undefined, { type: 'init' } as any),
++        updateResultsSelection({ page: 'page-2', results: { a: 1 } }),
++      );
++      expect(state.results_selection).toEqual({ 'page-2': { a: 1 } });
++    });
+   });
+ 
+   describe('clearResultsSelection', () => {
+```
+
+**File**: `ui/store/slices/prefTest.ts` (modified, +5/-5)
+```diff
+@@ -45,15 +45,15 @@ const prefTestSlice = createSlice({
+       if (!isPlainObject(payload)) {
+         return;
+       }
+-      state.loadTestPref =
+-        payload.ts instanceof Date ? { ...payload, ts: payload.ts.getTime() } : payload;
++      const ts = payload.ts instanceof Date ? payload.ts.getTime() : payload.ts;
++      state.loadTestPref = { ...payload, ts };
+     },
+     updateLoadTest: (state, action) => {
+       const payload = action.payload?.loadTest;
+       if (!isPlainObject(payload)) {
+         return;
+       }
+-      state.loadTest = payload;
++      state.loadTest = { ...payload };
+     },
+     updateResultsSelection: (state, action) => {
+       const page = action.payload?.page;
+@@ -62,9 +62,9 @@ const prefTestSlice = createSlice({
+       }
+       const results = action.payload?.results;
+       if (isPlainObject(results) && Object.keys(results).length > 0) {
+-        state.results_selection[page] = results;
++        state.results_selection[String(page)] = { ...results };
+       } else {
+-        delete state.results_selection[page];
++        delete state.results_selection[String(page)];
+       }
+     },
+     clearResultsSelection: (state) => {
+```
+
+---
+
+### Incident Patch 2: `e01a3d6e` (2026-12-01)
+**Commit Message**: Merge pull request #24727 from Swatantra-66/fix/relationship-generate-panic-and-assertions
+
+[mesheryctl] Prevent nil pointer panic and naked type assertions in relationship generate
+
+**File**: `mesheryctl/internal/cli/root/relationships/error.go` (modified, +9/-2)
+```diff
+@@ -13,12 +13,19 @@ const (
+ 	errInvalidArg = "only one argument must be provided and needs to be enclosed by double quotes if it contains spaces (eg. \"model name\", modelName)"
  )
  
 +func errString(err error) string {
@@ -871,651 +1049,380 @@ Observed empirical fixes and code patches:
 +	return err.Error()
 +}
 +
- func ErrUpdateRegistry(err error, path string) error {
--	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{err.Error()}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
-+	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{errString(err)}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
- }
- 
- func ErrGenerateModel(err error, modelName string) error {
--	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, err.Error())}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
-+	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, errString(err))}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
- }
- 
- func ErrGenerateComponent(err error, modelName, compName string) error {
--	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{err.Error()}, []string{}, []string{})
-+	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{errString(err)}, []string{}, []string{})
- }
- 
- func ErrUpdateModel(err error, modelName string) error {
--	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []string{err.Error()}, []string{"Model does not exist"}, []string{"Ensure existence of model, check for typo in model name"})
-+	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []string{errString(err)}, []string{"Model does not exist"}, []string{"Ensure existence of model, check for typo in model name"})
- }
- 
- func ErrUpdateComponent(err error, modelName, compName string) error {
--	return errors.New(ErrUpdateComponentCode, errors.Alert, []string{fmt.Sprintf("error updating component %s of model %s ", compName, modelName)}, []string{err.Error()}, []string{"Component does not exist", "Component definition is corrupted"}, []string{"Ensure existence of component, check for typo in component name", "Regenerate corrupted component"})
-+	return errors.New(ErrUpdateComponentCode, errors.Alert, []string{fmt.Sprintf("error updating component %s of model %s ", compName, modelName)}, []string{errString(err)}, []string{"Component does not exist", "Component definition is corrupted"}, []string{"Ensure existence of component, check for typo in component name", "Regenerate corrupted component"})
- }
- 
- func ErrParsingSheet(err error, obj string) error {
--	return errors.New(ErrParsingSheetCode, errors.Alert, []string{fmt.Sprintf("error parsing %s sheet", obj)}, []string{fmt.Sprintf("while parsing the %s sheet encountered an error: %s", obj, err)}, []string{"provided sheet id for %s might be incorrect"}, []string{"ensure the sheet id is correct"})
-+	return errors.New(ErrParsingSheetCode, errors.Alert, []string{fmt.Sprintf("error parsing %s sheet", obj)}, []string{fmt.Sprintf("while parsing the %s sheet encountered an error: %s", obj, errString(err))}, []string{"provided sheet id for %s might be incorrect"}, []string{"ensure the sheet id is correct"})
- }
- 
- func ErrGenerationTimeout(duration time.Duration) error {
- 	return errors.New(ErrGenerationTimeoutCode, errors.Alert, []string{fmt.Sprintf("model generation timed out after %v", duration)}, []string{fmt.Sprintf("The model generation process exceeded the maximum allowed time of %v", duration)}, []string{"The model source may be unresponsive", "Network connectivity issues", "Large number of components to generate"}, []string{"Try gen
+ func ErrEmptySheetData(err error) error {
+ 	return errors.New(
+ 		ErrEmptySheetDataCode,
+ 		errors.Alert,
+ 		[]string{"Invalid or empty spreadsheet provided"},
+-		[]string{err.Error()},
++		[]string{errString(err)},
+ 		[]string{"The spreadsheet must contain valid relationship entries with the required headers."},
+ 		[]string{"Ensure the spreadsheet contains at least two headers and corresponding values for it's headers. Refer to the Meshery relationship csv for the expected spreadsheet format \"https://github.com/meshery/meshery/blob/master/mesheryctl/templates/template-csvs/Relationships.csv\""},
+ 	)
+@@ -29,7 +36,7 @@ func ErrEmptyCSVData(err error) error {
+ 		ErrEmptyCSVDataCode,
+ 		errors.Alert,
+ 		[]string{"Invalid or empty CSV file provided"},
+-		[]string{err.Error()},
++		[]string{errString(err)},
+ 		[]string{"The CSV file must contain valid relationship entries with the required headers."},
+ 		[]string{"Ensure the CSV file contains two header rows and at least one data row with a minimum of 15 columns. Refer to the Meshery relationship CSV template: \"https://github.com/meshery/meshery/blob/master/mesheryctl/templates/template-csvs/Relationships.csv\""},
+ 	)
 ```
 
-**File**: `mesheryctl/internal/cli/root/registry/error_format_test.go` (modified, +42/-0)
+**File**: `mesheryctl/internal/cli/root/relationships/generate.go` (modified, +47/-18)
 ```diff
-@@ -2,10 +2,12 @@ package registry
+@@ -93,6 +93,14 @@ mesheryctl relationship generate --spreadsheet-id [Spreadsheet ID] --spreadsheet
+ 			return err
+ 		}
+ 
++		if resp == nil {
++			return ErrEmptySheetData(fmt.Errorf("request to Google Spreadsheet returned empty response"))
++		}
++
++		if resp.HTTPStatusCode != 200 {
++			return ErrEmptySheetData(fmt.Errorf("request to Google Spreadsheet returned HTTP status %d", resp.HTTPStatusCode))
++		}
++
+ 		if len(resp.Values) <= 2 {
+ 			return ErrEmptySheetData(fmt.Errorf("no relationship data found in sheet"))
+ 		}
+@@ -163,37 +171,58 @@ func generateRelationshipsFromCSV(filePath string) ([]CustomValueRange, error) {
+ 	return customResp, nil
+ }
+ 
++func cellToString(val interface{}) string {
++	if val == nil {
++		return ""
++	}
++	switch v := val.(type) {
++	case string:
++		return v
++	case fmt.Stringer:
++		return v.String()
++	default:
++		return fmt.Sprintf("%v", v)
++	}
++}
++
+ func processSheetData(resp *sheets.ValueRange, jsonFilePath string) error {
+ 	var customResp []CustomValueRange
+ 
+ 	for _, row := range resp.Values[2:] {
+-		if len(row) >= minRelationshipCSVColumns && row[0] != "" {
++		if len(row) >= minRelationshipCSVColumns && cellToString(row[0]) != "" {
+ 			customResp = append(customResp, CustomValueRange{
+-				Model:                row[0].(string),
+-				Version:              row[1].(string),
+-				Kind:                 row[2].(string),
+-				Type:                 row[3].(string),
+-				SubType:              row[4].(string),
+-				MetadataDescription:  row[5].(string),
+-				Docs:                 row[6].(string),
+-				MetadataStyles:       row[7].(string),
+-				EvalPolicy:           row[8].(string),
+-				SelectorsDenyFrom:    row[9].(string),
+-				SelectorsDenyTo:      row[10].(string),
+-				SelectorsAllowFrom:   row[11].(string),
+-				SelectorsAllowTo:     row[12].(string),
+-				CompleteDefinition:   row[13].(string),
+-				VisualizationExample: row[14].(string),
++				Model:                cellToString(row[0]),
++				Version:              cellToString(row[1]),
++				Kind:                 cellToString(row[2]),
++				Type:                 cellToString(row[3]),
++				SubType:              cellToString(row[4]),
++				MetadataDescription:  cellToString(row[5]),
++				Docs:                 cellToString(row[6]),
++				MetadataStyles:       cellToString(row[7]),
++				EvalPolicy:           cellToString(row[8]),
++				SelectorsDenyFrom:    cellToString(row[9]),
++				SelectorsDenyTo:      cellToString(row[10]),
++				SelectorsAllowFrom:   cellToString(row[11]),
++				SelectorsAllowTo:     cellToString(row[12]),
++				CompleteDefinition:   cellToString(row[13]),
++				VisualizationExample: cellToString(row[14]),
+ 			})
+ 		}
+ 	}
+ 
++	if len(customResp) == 0 {
++		return ErrEmptySheetData(fmt.Errorf("no valid relationship rows found in sheet"))
++	}
++
+ 	return saveRelationshipsJSON(customResp, jsonFilePath)
+ }
+ 
+ func saveRelationshipsJSON(data []CustomValueRange, jsonFilePath string) error {
+-	jsonFormatter := display.NewJSONOutputFormatter(data).(*display.JSONOutputFormatter[[]CustomValueRange])
+-	saver := display.NewJSONOutputFormatterSaver(*jsonFormatter)
++	formatter, ok := display.NewJSONOutputFormatter(data).(*display.JSONOutputFormatter[[]CustomValueRange])
++	if !ok || formatter == nil {
++		return fmt.Errorf("failed to create JSON output formatter for relationships")
++	}
++	saver := display.NewJSONOutputFormatterSaver(*formatter)
+ 	return saver.
+ 		WithFilePath(jsonFilePath).
+ 		Save()
+```
+
+**File**: `mesheryctl/internal/cli/root/relationships/generate_test.go` (modified, +219/-2)
+```diff
+@@ -2,7 +2,6 @@ package relationships
  
  import (
- 	"errors"
-+	"fmt"
- 	"strings"
- 	"testing"
- 
- 	meshkiterrors "github.com/meshery/meshkit/errors"
-+	"github.com/stretchr/testify/assert"
+ 	"encoding/json"
+-	"fmt"
+ 	"os"
+ 	"path/filepath"
+ 	"runtime"
+@@ -11,8 +10,10 @@ import (
+ 	"github.com/google/go-cmp/cmp"
+ 	mesheryctlflags "github.com/meshery/meshery/mesheryctl/internal/cli/pkg/flags"
+ 	"github.com/meshery/meshery/mesheryctl/pkg/utils"
++	meshkiterrors "github.com/meshery/meshkit/errors"
+ 	"github.com/spf13/pflag"
+ 	"github.com/stretchr/testify/assert"
++	"google.golang.org/api/googleapi"
+ 	"google.golang.org/api/sheets/v4"
  )
  
- // TestErrGenerateComponentFormat is a regression test for issue #22681: the
-@@ -36,3 +38,43 @@ func TestErrGenerateComponentFormat(t *testing.T) {
- 		t.Errorf("short description %q still contains a literal format verb", sdesc)
+@@ -45,7 +46,6 @@ func TestGenerateErrorOutput(t *testing.T) {
+ 			Args:           []string{"generate", "--file", "/nonexistent/file.csv"},
+ 			ExpectError:    true,
+ 			ErrorSubstring: "File read error",
+-			ExpectedError:  utils.ErrFileRead(fmt.Errorf("open /nonexistent/file.csv: no such file or directory")),
+ 		},
+ 		{
+ 			Name:           "Given both file and spreadsheet-id, when generate runs, then it errors with mutually exclusive flags",
+@@ -75,6 +75,9 @@ func TestGenerateErrorOutput(t *testing.T) {
+ 					if tt.ExpectedError != nil {
+ 						utils.AssertMeshkitErrorsEqual(t, err, tt.ExpectedError)
+ 					}
++					if tt.ErrorSubstring != "" {
++						assert.Contains(t, err.Error(), tt.ErrorSubstring)
++					}
+ 					return
+ 				}
+ 				t.Fatal(err)
+@@ -149,6 +152,9 @@ func TestGenerateDataOutput(t *testing.T) {
+ 
+ 			fetchSheetValues = func(id, cred string) (*sheets.ValueRange, error) {
+ 				return &sheets.ValueRange{
++					ServerResponse: googleapi.ServerResponse{
++						HTTPStatusCode: 200,
++					},
+ 					MajorDimension: "ROWS",
+ 					Range:          "Relationships!A1:O1000",
+ 					Values: [][]interface{}{
+@@ -282,3 +288,214 @@ func TestGenerateCSVDataOutput(t *testing.T) {
+ 		t.Log("Generate CSV relationship test passed")
  	}
  }
 +
-+func TestRegistryErrors_NilErrorPanicGuards(t *testing.T) {
++func TestCellToString(t *testing.T) {
 +	tests := []struct {
-+		name string
-+		fn   func() error
++		name     string
++		input    interface{}
++		expected string
 +	}{
-+		{"ErrUpdateRegistry with nil error", func() error { return ErrUpdateRegistry(nil, "./models") }},
-+		{"ErrGenerateModel with nil error", func() error { return ErrGenerateModel(nil, "my-model") }},
-+		{"ErrGenerateComponent with nil error", func() error { return ErrGenerateComponent(nil, "my-model", "my-comp") }},
-+		{"ErrUpdateModel with nil error", func() error { return ErrUpdateModel(nil, "my-model") }},
-+		{"ErrUpdateComponent with nil error", func() error { return ErrUpdateComponent(nil, "my-model", "my-comp") }},
-+		{"ErrParsingSheet with nil error", func() error { return ErrParsingSheet(nil, "models") }},
-+		{"ErrParsingRelationship with nil error", func() error { return ErrParsingRelationship(nil, "my-model") }},
-+		{"ErrPublish with nil error", func() error { return ErrPublish(nil, "website") }},
-+		{"ErrModelGenerationFailed with nil error", func() error { return ErrModelGenerationFailed("my-model", nil) }},
-+		{"ErrPurgeReadModelsDir with nil error", func() error { return ErrPurgeReadModelsDir(nil, "./models") }},
-+		{"ErrPurgeRemove with nil error", func() error { return ErrPurgeRemove(nil, "./models/v1.0.0") }},
++		{
++			name:     "nil value returns empty string",
++			input:    nil,
++			expected: "",
++		},
++		{
++			name:     "string value returned as-is",
++			input:    "relationship-model",
++			expected: "relationship-model",
++		},
++		{
++			name:     "float64 formatted as string",
++			input:    float64(1.5),
++			expected: "1.5",
++		},
++		{
++			name:     "int formatted as string",
++			input:    int(42),
++			expected: "42",
++		},
++		{
++			name:     "boolean true formatted as string",
++			input:    true,
++			expected: "true",
++		},
++		{
++			name:     "boolean false formatted as string",
++			input:    false,
++			expected: "false",
++		},
 +	}
 +
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
-+			assert.NotPanics(t, func() {
-+				err := tt.fn()
-+				assert.NotNil(t, err)
-+			})
++			res := cellToString(tt.input)
++			assert.Equal(t, tt.expected, res)
 +		})
 +	}
 +}
 +
-+func TestErrUpdateRegistry_NilAndCustomErrors(t *testing.T) {
-+	// Assert nil error does not panic and returns non-nil error
-+	errNil := ErrUpdateRegistry(nil, "./models")
-+	assert.NotNil(t, errNil)
-+
-+	// Assert custom error is captured
-+	customErr := fmt.Errorf("request to Google Spreadsheet returned HTTP status 500")
-+	errCustom := ErrUpdateRegistry(customErr, "./models")
-+	assert.NotNil(t, errCustom)
-+	assert.Contains(t, errCustom.Error(), "500")
-+}
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/generate.go` (modified, +18/-2)
-```diff
-@@ -203,8 +203,9 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 			}
- 
- 			resp, err := srv.Spreadsheets.Get(spreadsheeetID).Fields().Do()
--			if err != nil || resp.HTTPStatusCode != 200 {
--				utils.Log.Error(ErrUpdateRegistry(err, outputLocation))
-+			if err != nil || resp == nil || resp.HTTPStatusCode != 200 {
-+				err = handleSpreadsheetResponseError(resp, err, outputLocation)
-+				utils.Log.Error(err)
- 				return err
- 			}
- 			fmt.Println("✅ Connected to spreadsheet successfully")
-@@ -254,6 +255,21 @@ mesheryctl registry generate --spreadsheet-id "1DZHnzxYWOlJ69Oguz4LkRVTFM79kC2tu
- 	},
- }
- 
-+// handleSpreadsheetResponseError processes Google Spreadsheet request failures,
-+// ensuring non-nil errors, preserving request diagnostics, and wrapping them with ErrUpdateRegistry.
-+func handleSpreadsheetResponseError(resp *sheets.Spreadsheet, err error, location string) error {
-+	if err == nil {
-+		if resp != nil {
-+			err = fmt.Errorf("request to Google Spreadsheet returned HTTP status %d", resp.HTTPStatusCode)
-+		} else {
-+			err = fmt.Errorf("request to Google Spreadsheet returned empty response")
-+		}
-+	} else if resp != nil && resp.HTTPStatusCode != 0 {
-+		err = fmt.Errorf("%w (HTTP status %d)", err, resp.HTTPStatusCode)
-+	}
-+	return ErrUpdateRegistry(err, location)
-+}
-+
- func init() {
- 	generateCmd.PersistentFlags().StringVar(&spreadsheeetID, "spreadsheet-id", "", "spreadsheet ID for the integration spreadsheet")
- 	generateCmd.PersistentFlags().StringVar(&spreadsheeetCred, "spreadsheet-cred", "", "base64 encoded credential to download the spreadsheet")
-```
-
-**File**: `mesheryctl/internal/cli/root/registry/generate_test.go` (modified, +100/-0)
-```diff
-@@ -1,13 +1,17 @@
- package registry
- 
- import (
-+	"fmt"
- 	"testing"
- 	"time"
- 
-+	meshkiterrors "github.com/meshery/meshkit/errors"
- 	meshkitRegistryUtils "github.com/meshery/meshkit/registry"
-+	"github.com/meshery/meshery/mesheryctl/pkg/utils"
- 	"github.com/spf13/cobra"
- 	"github.com/spf13/pflag"
- 	"github.com/stretchr/testify/assert"
-+	"google.golang.org/api/sheets/v4"
- )
- 
- // resetGenerateFlags resets all flags to their default values
-@@ -371,3 +375,99 @@ func TestGenerateCmdArgs(t *testing.T) {
- 		})
- 	}
- }
-+
-+func TestGenerateCmd_InvalidCredentials(t *testing.T) {
-+	prevLog := utils.Log
-+	t.Cleanup(func() { utils.Log = prevLog })
-+	utils.SetupMeshkitLoggerTesting(t, false)
-+
-+	origCred := spreadsheeetCred
-+	origID := spreadsheeetID
-+	origCSVDir := csvDirectory
-+	origOutputLocation := outputLocation
-+	origRegistryLocation := registryLocation
-+	defer func() {
-+		spreadsheeetCred = origCred
-+		spreadsheeetID = origID
-+		csvDirectory = origCSVDir
-+		outputLocation = origOutputLocation
-+		registryLocation = origRegistryLocation
-+	}()
-+
-+	spreadsheeetCred = "invalid-token"
-+	spreadsheeetID = "some-id"
-+	csvDirectory = ""
-+
-+	err := generateCmd.RunE(generateCmd, []string{})
-+	assert.Error(t, err, "generateCmd.RunE must return an error when credentials are invalid")
-+	assert.Contains(t, err.Error(), "Invalid JWT Token")
-+}
-+
-+func TestHandleSpreadsheetResponseError(t *testing.T) {
-+	const testLocation = "./models"
-+
++func TestGenerateCmd_SheetNilAndHTTPErrorHandling(t *testing.T) {
 +	tests := []struct {
-+		name         string
-+		resp         *sheets.Spreadsheet
-+		err          error
-+		expectedCode string
-+		containsDiag string
++		name        string
++		mockResp    *sheets.ValueRange
++		mockErr     error
++		expectCode  string
++		containDiag string
 +	}{
 +		{
-+			name:         "Direct network or request error preserved",
-+			resp:         nil,
-+			err:          fmt.Errorf("connection refused"),
-+			expectedCode: ErrUpdateRegistryCode,
-+			containsDiag: "connection refused",
++			name:        "Nil response returns ErrEmptySheetData with empty response diagnostic",
++			mockResp:    nil,
++			mockErr:     nil,
++			expectCode:  ErrEmptySheetDataCode,
++			containDiag: "empty response",
 +		},
 +		{
-+			name: "Non-200 HTTP status code 403 preserved",
-+			resp: func() *sheets.Spreadsheet {
-+				r := &sheets.Spreadsheet{}
++			name: "Non-200 HTTP 403 status returns ErrEmptySheetData with status code diagnostic",
++			mockResp: func() *sheets.ValueRange {
++				r := &sheets.ValueRange{}
 +				r.HTTPStatusCode = 403
 +				return r
 +			}(),
-+			err:          nil,
-+			expectedCode: ErrUpdateRegistryCode,
-+			containsDiag: "HTTP status 403",
++			mockErr:     nil,
++			expectCode:  ErrEmptySheetDataCode,
++			containDiag: "HTTP status 403",
 +		},
 +		{
-+			name: "Non-200 HTTP status code 404 preserved",
-+			resp: func() *sheets.Spreadsheet {
-+				r := &sheets.Spreadsheet{}
++			name: "Non-200 HTTP 404 status returns ErrEmptySheetData with status code diagnostic",
++			mockResp: func() *sheets.ValueRange {
++				r := &sheets.ValueRange{}
 +				r.HTTPStatusCode = 404
 +				return r
 +			}(),
-+			err:          nil,
-+			expectedCode: ErrUpdateRegistryCode,
-+			containsDiag: "HTTP status 404",
++			mockErr:     nil,
++			expectCode:  ErrEmptySheetDataCode,
++			containDiag: "HTTP status 404",
 +		},
 +		{
-+			name:         "Nil response with nil error formats empty response diagnostic",
-+			resp:         nil,
-+			err:          nil,
-+			expectedCode: ErrUpdateRegistryCode,
-+			containsDiag: "empty response",
-+		},
-+		{
-+			name: "Non-nil error with non-200 HTTP status code appends status",
-+			resp: func() *sheets.Spreadsheet {
-+				r := &sheets.Spreadsheet{}
-+				r.HTTPStatusCode = 404
++			name: "Response with 2 or fewer rows returns ErrEmptySheetData with no relationship data diagnostic",
++			mockResp: func() *sheets.ValueRange {
++				r := &sheets.ValueRange{
++					Values: [][]interface{}{
++						{"header1"},
++						{"header2"},
++					},
++				}
++				r.HTTPStatusCode = 200
 +				return r
 +			}(),
-+			err:          fmt.Errorf("spreadsheet not found on remote"),
-+			expectedCode: ErrUpdateRegistryCode,
-+			containsDiag: "spreadsheet not found on remote (HTTP status 404)",
++			mockErr:     nil,
++			expectCode:  ErrEmptySheetDataCode,
++			containDiag: "no relationship data found in sheet",
 +		},
 +	}
 +
 +	for _, tt := range tests {
 +		t.Run(tt.name, func(t *testing.T) {
-+			resErr := handleSpreadsheetResponseError(tt.resp, tt.err, testLocation)
-+			assert.Error(t, resErr)
-+			assert.Equal(t, tt.expectedCode, meshkiterrors.GetCode(resErr))
-+			assert.Contains(t, resErr.Error(), tt.containsDiag)
++			origFetch := fetchSheetValues
++			defer func() { fetchSheetValues = origFetch }()
++
++			fetchSheetValues = func(id, cred string) (*sheets.ValueRange, error) {
++				return tt.mockResp, tt.mockErr
++			}
++
++			relationshipGenerateFlag = cmdRelationshipGenerateFlag{
++				SpreadsheetID:   "test-id",
++				SpreadsheetCred: "test-cred",
++			}
++			defer func() { relationshipGenerateFlag = cmdRelationshipGenerateFlag{} }()
++
++			err := generateCmd.RunE(generateCmd, []string{})
++			assert.Error(t, err)
++			assert.Equal(t, tt.expectCode, meshkiterrors.GetCode(err))
++			assert.Contains(t, err.Error(), tt.containDiag)
 +		})
 +	}
 +}
++
++func TestProcessSheetData_MixedTypesAndEmpty(t *testing.T) {
++	prevLog := utils.Log
++	t.Cl
 ```
 
 ---
 
-### Incident Patch 2: `e707db4f` (2026-11-30)
-**Commit Message**: Merge branch 'master' into fix/registry-generate-nil-panic
+### Incident Patch 3: `767fa5e1` (2026-12-01)
+**Commit Message**: Merge branch 'master' into fix/relationship-generate-panic-and-assertions
 
-**File**: `docs/catalog/deployment/efb9258a-773e-4fce-8f62-a444299eaf1f.md` (added, +21/-0)
+**File**: `docs/content/en/project/compatibility-matrix/needs-rewitten.md` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,21 @@
-+---
-+layout: item
-+name: Atharva - WordPress Kubernetes Architecture
-+publishedVersion: 0.0.4
-+userId: 23499e29-f28a-49a8-a95b-a876859f2b5f
-+userName: Atharva Dharmare
-+userAvatarURL: https://avatars.githubusercontent.com/u/223110007?v=4
-+type: deployment
-+compatibility:
-+    - kubernetes-secret-generator
-+patternId: efb9258a-773e-4fce-8f62-a444299eaf1f
-+image: /assets/images/logos/service-mesh-pattern.svg
-+patternInfo: |
-+  WordPress%20and%20MySQL%20Kubernetes%20architecture%20with%20Ingress%2C%20ConfigMap%2C%20Secret%2C%20PersistentVolumeClaim%2C%20and%20NetworkPolicy.
-+patternCaveats: |
-+  None.
-+createdAt: 2026-11-30T08:05:01Z
-+permalink: catalog/deployment/atharva-wordpress-kubernetes-architecture-efb9258a-773e-4fce-8f62-a444299eaf1f.html
-+URL: 'https://raw.githubusercontent.com/meshery/meshery.io/master/catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/design.yml'
-+downloadLink: efb9258a-773e-4fce-8f62-a444299eaf1f/design.yml
-+---
-\ No newline at end of file
+@@ -56,7 +56,7 @@ Docker is enough to run Meshery locally and use many of its features. A Kubernet
+ - For Docker-based installs, use a current Docker Engine or Docker Desktop release that includes Compose support and can run the Meshery container set reliably. See [Install Meshery on Docker]({{< ref "installation/docker/_index.md" >}}).
+ - The Docker Extension path applies when Docker Desktop supports extensions and Kubernetes is enabled in Docker Desktop. See [Install Docker Extension for Meshery]({{< ref "installation/docker/docker-extension/index.md" >}}).
+ - Standard Meshery installation does not require local Go or Node.js runtimes. Those are contributor dependencies for [building Meshery from source]({{< ref "project/contributing/_index.md" >}}).
+-- If you plan to run Meshery out-of-cluster against Kubernetes, ensure the host running Meshery can reach the Kubernetes API and any broker endpoints exposed by your cluster. If connectivity fails, start with [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation.md" >}}).
++- If you plan to run Meshery out-of-cluster against Kubernetes, ensure the host running Meshery can reach the Kubernetes API and any broker endpoints exposed by your cluster. If connectivity fails, start with [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md" >}}).
+ 
+ ## Release Channel Guidance
+ 
+@@ -103,4 +103,4 @@ For rollout planning after initial installation, continue with [Upgrading Mesher
+ - [Build & Release (CI)]({{< ref "project/contributing/build-and-release.md" >}})
+ - [Upgrading Meshery]({{< ref "installation/upgrades/index.md" >}})
+ - [Running system checks using Meshery CLI]({{< ref "guides/mesheryctl/running-system-checks-using-mesheryctl.md" >}})
+-- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation.md" >}})
++- [Troubleshooting Meshery Installations]({{< ref "guides/troubleshooting/installation/index.md" >}})
 ```
 
-**File**: `docs/content/en/concepts/architecture/meshsync.md` (modified, +4/-6)
+**File**: `docs/content/en/reference/extensibility/api.md` (modified, +1/-1)
 ```diff
-@@ -80,11 +80,9 @@ In operator (broker) mode, MeshSync publishes resource events to the NATS subjec
- When it starts, MeshSync serves two HTTP endpoints on port `11000`:
+@@ -80,7 +80,7 @@ The request will be sent to the Meshery API using the configured cookies for aut
  
- - `GET /healthz` - liveness; always returns `200` while the process is alive.
--- `GET /readyz` - readiness; returns `200` once MeshSync has established its connection to the Broker (broker mode), and `503` before that.
--
--{{% alert color="info" title="Readiness caveat" %}}
--`/readyz` reflects that MeshSync has <strong>connected to the Broker</strong>, not that its informer caches have finished syncing. A <code>200</code> from <code>/readyz</code> therefore means "connected", not necessarily "cluster snapshot fully primed".
--{{% /alert %}}
-+- `GET /readyz` - startup readiness; see the
-+  [Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health-endpoints-and-probes" >}})
-+  for its semantics.
+ Each of the API endpoints are exposed through [server.go](https://github.com/meshery/meshery/blob/master/server/router/server.go). Endpoints are grouped by function (e.g. `/api/mesh` or `/api/perf`).
  
- # Scalability and Performance
+-Alternatively, [Remote Providers]({{< ref "providers/index.md" >}}) can extend Meshery's endpoints behind the `/api/extensions/` endpoint.
++Alternatively, [Remote Providers]({{< ref "reference/extensibility/providers/index.md" >}}) can extend Meshery's endpoints behind the `/api/extensions/` endpoint.
  
-@@ -164,7 +162,7 @@ kubectl -n meshery rollout status deploy/meshery-meshsync
- ```bash
- kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
- curl -sS http://127.0.0.1:11000/healthz   # liveness: "ok"
--curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 once connected to Broker
-+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 after initial Broker connection
- ```
+ ## Authorization
  
- **Verify which Broker MeshSync is connected to:**
 ```
 
-**File**: `docs/content/en/guides/configuration-management/importing-models/index.md` (modified, +1/-1)
+**File**: `docs/content/en/reference/extensibility/ui.md` (modified, +3/-3)
 ```diff
-@@ -41,4 +41,4 @@ A URL must point at the file itself, not at a web page that shows it.
-     - **CSV Import**: step through uploading the model, component, and relationship CSV files. Each step offers a template to download.
- 4. Click **Import**. The model appears in the **Models** list.
+@@ -1,6 +1,6 @@
+ ---
+ title: "Extensibility: UI"
+-description: Meshery offers support for more adapters than any other project or product in the world. Meshery UI has a number of extension points that allow users to customize their experience with third-party plugins.
++description: Meshery UI has a number of extension points that allow users to customize their experience with third-party plugins.
+ categories: [extensibility]
+ aliases:
+ - /extensibility/ui
+@@ -37,7 +37,7 @@ See this [RJSF Component](https://github.com/meshery/meshery/blob/0bc68d1cd0ba80
  
--<a href="./images/ImportModel.gif"><img alt="Import-Model" style="width:500px;height:auto;" src="./images/ImportModel.gif" /></a>
-+<a href="./images/ImportModel.gif"><img alt="Import-Model" style="width:100%;max-width:600px;height:auto;" src="./images/ImportModel.gif" /></a>
-```
-
-**File**: `docs/content/en/guides/infrastructure-management/configuring-operator-meshsync-broker.md` (modified, +14/-4)
-```diff
-@@ -241,23 +241,33 @@ The `MeshSync` resource's `status` reports where MeshSync is publishing (`publis
- MeshSync serves two HTTP endpoints on port `11000` from the moment the process starts:
+ ### Extensibility: User Accounts
  
- - `GET /healthz` - liveness. Returns `200` while the process is alive, even before (or without) a Broker connection.
--- `GET /readyz` - readiness. Returns `503` until MeshSync has established its Broker connection, then `200`.
-+- `GET /readyz` - startup readiness; see below for its semantics.
+-Meshery Server uses [Providers]({{< ref "reference/extensibility/providers/index.md" >}}) for identity management. Providers can implement the `user_account` extension to handle custom user management scenarios. The user avatar behavior, which changes based on the user's status, can be customized by extending the [User Component](https://github.com/meshery/meshery/blob/7de49ef4928f114080f923f2ad261f4433ca91d6/ui/components/User.js#L46).
++Meshery Server uses [Providers]({{< ref "reference/extensibility/providers/index.md" >}}) for identity management. Providers can implement the `account` extension to handle custom user management scenarios. The user avatar behavior, which changes based on the user's status, can be customized by extending the [User Component](https://github.com/meshery/meshery/blob/7de49ef4928f114080f923f2ad261f4433ca91d6/ui/components/User.js#L46).
  
- ```bash
- kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
- curl -sS http://127.0.0.1:11000/healthz
- curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
- ```
  
--`/readyz` means "connected to the Broker", not "informer caches fully primed". Right after a restart, MeshSync can be ready while its cluster snapshot is still filling in.
-+`/readyz` means "initial Broker connection established", not "currently
-+connected to the Broker" or "informer caches fully primed". After the initial
-+connection, NATS reconnects are handled independently. Use the connection's
-+**Diagnostics** section and MeshSync/Meshery Server logs to check current
-+Broker connectivity.
+ ###  Build-Time UI Extensibility
+@@ -159,7 +159,7 @@ namespace={namespace}
  
- The operator-managed Deployment currently ships an exec-based liveness probe (it periodically runs `./meshery-meshsync -h`) and intentionally no readiness probe, since no Kubernetes Service routes traffic to MeshSync. If you run MeshSync under your own management (outside the Operator), wire HTTP probes to port `11000`: `/healthz` for liveness and, if you want Broker-connection state surfaced in pod conditions, `/readyz` for readiness.
+ Meshery UI's RJSF form accepts two props:
  
- The port is fixed at `11000` and is not configurable.
+-- `RJSFWrapperComponent`: The wrapper component gets all of the props that are passed to the underlying form, allowing to inspect the props and changing the behaviour based on them.
++- `RJSFWrapperComponent`: The wrapper component gets all of the props that are passed to the underlying form, allowing you to inspect the props and change the behavior based on them.
+ - `RJSFFormChildComponent`: This component will customize the internals of the RJSF form.
  
- ### Broker connectivity at startup
- 
--Before opening its NATS connection, MeshSync verifies the Broker is reachable by polling the Broker's HTTP monitoring endpoint, `http://<broker-host>:8222/connz`, once per second for up to 5 minutes (each probe times out after 5 seconds). While this retry loop runs, `/readyz` reports `503`. If the Broker never becomes reachable, MeshSync exits with an error; in operator mode, Kubernetes restarts the pod with backoff, so a Broker that comes up late is tolerated.
-+Before opening its NATS connection, MeshSync verifies the Broker is reachable
-+by polling its HTTP monitoring endpoint,
-+`http://<broker-host>:8222/connz`, once per second for up to 5 minutes (each
-+probe times out after 5 seconds). While this initial retry loop runs, `/readyz`
-+reports `503`. If the Broker never becomes reachable, MeshSync exits with an
-+error; in operator mode, Kubernetes restarts the pod with backoff, so a Broker
-+that comes up late is tolerated.
- 
- After a successful connection, reconnection is handled by the NATS client automatically (2-second reconnect intervals, up to 60 attempts). None of these timings are configurable.
- 
-@@ -378,7 +388,7 @@ mesheryctl system check --operator
- kubectl -n meshery get broker meshery-broker -o jsonpath='{.status.conditions}{"\n"}'
- kubectl -n meshery get meshsync meshery-meshsync -o jsonpath='{.status.conditions}{"\n"}'
- 
--# MeshSync readiness (connected to Broker)
-+# MeshSync startup readiness (after initial Broker connection)
- kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
- curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
- ```
-```
-
-**File**: `docs/content/en/guides/troubleshooting/meshery-operator-meshsync.md` (modified, +54/-2)
-```diff
-@@ -88,6 +88,56 @@ Some common failure situations that Meshery users might face are described below
-       - The Meshery Database is stale. Meshery Server's database is a cache of cluster state, and you can reset it from Meshery UI.
-       - MeshSync and Broker are orphaned: Meshery Operator is gone, but MeshSync and Broker are still running.
-       - **Broker unreachable / not authenticated (out-of-cluster Meshery):** the Broker is `ClusterIP`-only and unreachable, or Meshery is not presenting the NATS token. See [Out-of-Cluster Deployment](#out-of-cluster-deployment); the connection's [Diagnostics](#diagnostics-in-the-connection-detail-view) will report `broker_unreachable` with remediation.
-+
-+1. **Situation:** A MeshSync flush/resync operation fails because the Broker is
-+   disconnected, or resources do not reappear after a successful flush.
-+   1. **Probable causes:**
-+      - The MeshSync handler is unavailable or the Broker is disconnected, so
-+        Meshery Server cannot publish the resync request. In this case, the
-+        cache is not flushed.
-+      - A resync request was published and the cache flush succeeded, but
-+        resources have not yet repopulated. Allow discovery time to complete
-+        before triggering another resync.
-+   2. **Diagnostics:**
-+      - Open the Kubernetes connection's **Diagnostics** section in Meshery UI
-+        and check the Operator, MeshSync, and Broker connectivity status.
-+
-+      - Inspect MeshSync logs:
-+
-+        ```bash
-+        kubectl -n meshery logs deploy/meshery-meshsync
-+        ```
-+
-+      - Check MeshSync startup readiness with `/readyz` (see the
-+        [Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health-endpoints-and-probes" >}})).
-+        For current connectivity, check the connection's **Diagnostics**
-+        section in Meshery and inspect MeshSync and Meshery Server logs:
-+
-+        ```bash
-+        kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000
-+        curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
-+        ```
-+
-+      - Inspect Meshery Server logs for Broker disconnection or resync
-+        publication errors.
-+
-+   3. **Remediation and verification:**
-+      - Restore Broker connectivity. For out-of-cluster deployments, verify
-+        Broker reachability and NATS authentication as described in
-+        [Out-of-Cluster Deployment](#out-of-cluster-deployment).
-+      - Confirm current MeshSync and Broker connectivity in the connection's
-+        **Diagnostics** section.
-+      - If a previous flush succeeded but resources remain absent after
-+        allowing discovery time, trigger a fresh discovery by restarting
-+        MeshSync:
-+
-+        ```bash
-+        kubectl -n meshery rollout restart deploy/meshery-meshsync
-+        ```
-+
-+      - Allow discovery time to complete, then verify that cluster resources
-+        reappear in Meshery.
-+
- 1. **Situation:** The `meshery-nats` (Broker) pod is in `CrashLoopBackOff` and never becomes ready.
-    1. **Probable cause:** Some Meshery Operator versions inject the NATS token into `nats.conf` **unquoted** (`token: $NATS_TOKEN`). When the generated token happens to look like a number, the NATS config parser rejects it and the pod crash-loops. Confirm with `kubectl logs -n meshery meshery-nats-0 -c nats` (look for a `variable reference for 'NATS_TOKEN' ... could not be parsed` error). The fix belongs in the Operator (quote it: `token: "$NATS_TOKEN"`); redeploying often generates a token that parses.
- 1. **Situation:** The `meshery-operator` pod never becomes ready after connecting a cluster. Its `kube-rbac-proxy` container is in `ImagePullBackOff`, and/or its `manager` container crash-loops with `open /tmp/k8s-webhook-server/serving-certs/tls.crt: no such file or directory`.
-@@ -291,11 +341,13 @@ kubectl -n meshery set env deploy/meshery-meshsync DEBUG=true
- ```bash
- kubectl -n meshery port-forward deploy/meshery-meshsync 11000:11000 &
- curl -sS http://127.0.0.1:11000/healthz    # liveness
--curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz   # 200 == connected to Broker
-+curl -sS -o /dev/null -w '%{http_code}\n' http://127.0.0.1:11000/readyz
- ```
- 
- {{% alert color="info" title="What readiness does and does not mean" %}}
--<code>/readyz</code> returns <code>200</code> once MeshSync has connected to the Broker, <strong>not</strong> once its informer caches have finished priming. Immediately after a (re)start MeshSync may report ready while its cluster snapshot is still filling in. If Meshery shows a partial cluster right after a restart, give discovery a moment or trigger a fresh discovery with <code>kubectl -n meshery rollout restart deploy/meshery-meshsync</code>.
-+For `/readyz` semantics and how to check current Broker connectivity, see the
-+[Broker configuration guide]({{< ref "guides/infrastructure-management/configuring-operator-meshsync-broker.md#health
-```
-
-**File**: `docs/content/en/project/contributing/contributing-controllers-config.md` (modified, +10/-7)
-```diff
-@@ -419,11 +419,13 @@ rules govern it:
-   (`server/models/broker_supervisor.go`). Once the connection has been down for
-   `brokerStaleAfter` it re-reads the endpoint and token, and when either changed
-   it rebuilds the handler in place under `meshsyncMutex` with the inputs the
--  original was built from, and stops the old one only once the replacement is
--  attached; a rebuild that attaches nothing keeps the old handler and its
--  supervisor, which retries on the next tick. A merely-down Broker (same
--  endpoint and token), a token not provisioned yet, an endpoint that cannot be
--  resolved (even alongside a new token), and a live connection are left alone.
-+  original was built from, and stops the old one only once the replacement
-+  reports `IsConnected()` after re-acquiring `meshsyncMutex`; a rebuild that
-+  attaches nothing or whose replacement is disconnected at that recheck rolls
-+  back to the old handler and its supervisor, which retries on the next tick.
-+  A merely-down Broker (same endpoint and token), a token not provisioned yet,
-+  an endpoint that cannot be resolved (even alongside a new token), and a live
-+  connection are left alone.
-   A changed endpoint counts only if it answers a TCP dial (`brokerReachable`):
-   `GetPublicEndpoint` returns the first published candidate that answers and
-   falls back to the internal one when none does, so a down Broker reached
-@@ -605,8 +607,9 @@ Unit coverage that exists today:
-   rebuild (merely down, live connection, token not provisioned, no endpoint),
-   the outage clock resetting on reconnect, a removed handler ending its
-   supervisor, the real ticker driving a rebuild, a failed rebuild keeping the
--  old handler and retrying, and a handler that fails to start closing its
--  broker connection.
-+  old handler and retrying, the live `IsConnected()` check deciding whether to
-+  accept or roll back a replacement after re-acquiring `meshsyncMutex`, and a
-+  handler that fails to start closing its broker connection.
- - `server/models/operator_chart_version_test.go` - `operator.version` selecting
-   the operator Helm chart version, the layering it resolves through, and the
-   cases where a chart-version reconcile must not touch the cluster.
-```
-
-**File**: `docs/content/en/reference/mesheryctl/environment/list.md` (modified, +16/-5)
-```diff
-@@ -67,15 +67,26 @@ mesheryctl environment list --orgId [orgId] --pagesize [pagesize]
- </div>
- </pre> 
- 
-+List environments as JSON for use in scripts
-+<pre class='codeblock-pre'>
-+<div class='codeblock'>
-+<div class='clipboardjs'>
-+mesheryctl environment list --orgId [orgId] --output-format json
-+
-+</div>
-+</div>
-+</pre> 
-+
- ## Options
- 
- <pre class='codeblock-pre'>
- <div class='codeblock'>
--  -c, --count          (optional) Display count only
--  -h, --help           help for list
--      --orgId string   Organization ID
--      --page int       (optional) Page number of paginated results (default 1)
--      --pagesize int   (optional) Number of results per page (default 10)
-+  -c, --count                  (optional) Display count only
-+  -h, --help                   help for list
-+      --orgId string           Organization ID
-+  -o, --output-format string   (optional) format to display in [table|json|yaml] (default "table")
-+      --page int               (optional) Page number of paginated results (default 1)
-+      --pagesize int           (optional) Number of results per page (default 10)
- 
- </div>
- </pre>
-```
-
-**File**: `docs/data/catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/artifacthub-pkg.yml` (added, +20/-0)
-```diff
-@@ -0,0 +1,20 @@
-+version: 0.0.4
-+name: atharva---wordpress-kubernetes-architecture
-+displayName: Atharva - WordPress Kubernetes Architecture
-+createdAt: "2026-11-30T08:05:01Z"
-+description: WordPress and MySQL Kubernetes architecture with Ingress, ConfigMap, Secret, PersistentVolumeClaim, and NetworkPolicy.
-+logoURL: https://raw.githubusercontent.com/meshery/meshery.io/0b8585231c6e2b3251d38f749259360491c9ee6b/assets/images/brand/meshery-logo.svg
-+license: Apache-2.0
-+homeURL: https://docs.meshery.io/concepts/logical/designs
-+links:
-+    - name: download
-+      url: ../../catalog/efb9258a-773e-4fce-8f62-a444299eaf1f/0.0.4/design.yml
-+    - name: Meshery Catalog
-+      url: https://meshery.io/catalog
-+readme: "None. \n ##h4 Caveats and Consideration \n"
-+install: mesheryctl design import -f
-+provider:
-+    name: 23499e29-f28a-49a8-a95b-a876859f2b5f
-+screenshots:
-+    - title: Meshery Project
-+      url: https://raw.githubusercontent.com/meshery/meshery.io/master/assets/images/logos/meshery-gradient.png
-```
-
----
-
-### Incident Patch 3: `f345aabf` (2026-11-30)
-**Commit Message**: fix(mesheryctl): clarify token name storage and error text
-
-Document that token names are stored and matched exactly as typed, including
-surrounding spaces, and report empty/whitespace-only names in the validation
-error. Add a regression test proving a whitespace-only create leaves the
-meshconfig untouched.
-
-Addresses review feedback on #24722.
-
-Signed-off-by: sapnasingh4852-source <[REDACTED_EMAIL]>
-
-**File**: `mesheryctl/internal/cli/root/system/token.go` (modified, +3/-3)
-```diff
-@@ -55,7 +55,7 @@ var tokenCmd = &cobra.Command{
- func checkTokenName(n int) cobra.PositionalArgs {
- 	return func(cmd *cobra.Command, args []string) error {
- 		if len(args) != n || strings.TrimSpace(args[0]) == "" {
--			return fmt.Errorf("token name is required in command, accepts %d arg(s), received %d or empty string", n, len(args))
-+			return fmt.Errorf("token name is required in command, accepts %d arg(s), received %d or empty/whitespace-only string", n, len(args))
- 		}
- 		return nil
- 	}
-@@ -64,7 +64,7 @@ func checkTokenName(n int) cobra.PositionalArgs {
- var createTokenCmd = &cobra.Command{
- 	Use:   "create <token-name>",
- 	Short: "Create a token in your meshconfig",
--	Long: `Create the token with provided token name (optionally token path) to your meshconfig tokens. The token name must not be empty or contain only whitespace.
-+	Long: `Create the token with provided token name (optionally token path) to your meshconfig tokens. The token name must not be empty or contain only whitespace, and it is stored exactly as typed, so surrounding spaces become part of the name.
- 	Find more information at: https://docs.meshery.io/reference/mesheryctl/system/token/create`,
- 	Example: `
- mesheryctl system token create my-token -f [token-path]
-@@ -102,7 +102,7 @@ mesheryctl system token create my-token -f [token-path] --set
- var deleteTokenCmd = &cobra.Command{
- 	Use:   "delete <token-name>",
- 	Short: "Delete a token from your meshconfig",
--	Long:  "Delete the token with provided token name from your meshconfig tokens. The token name must not be empty or contain only whitespace. A token that a context still uses cannot be deleted; set another token on that context first.",
-+	Long:  "Delete the token with provided token name from your meshconfig tokens. The token name must not be empty or contain only whitespace, and it is matched exactly as stored, including surrounding spaces. A token that a context still uses cannot be deleted; set another token on that context first.",
- 	Example: `
- mesheryctl system token delete my-token
- 	`,
-```
-
-**File**: `mesheryctl/internal/cli/root/system/token_test.go` (modified, +38/-0)
-```diff
-@@ -45,6 +45,44 @@ func TestCheckTokenNameRejectsBlankName(t *testing.T) {
- 	}
- }
- 
-+func TestTokenCreateWhitespaceNameLeavesConfigUnchanged(t *testing.T) {
-+	configPath := filepath.Join(t.TempDir(), "config.yaml")
-+	original := `contexts:
-+  local:
-+    endpoint: http://localhost:9081
-+    token: default
-+current-context: local
-+tokens:
-+  - location: auth.json
-+    name: default
-+`
-+	if err := os.WriteFile(configPath, []byte(original), 0o644); err != nil {
-+		t.Fatal(err)
-+	}
-+
-+	originalCfgFile := utils.CfgFile
-+	originalDefaultConfigPath := utils.DefaultConfigPath
-+	t.Cleanup(func() {
-+		utils.CfgFile = originalCfgFile
-+		utils.DefaultConfigPath = originalDefaultConfigPath
-+		viper.Reset()
-+		BreakupFunc()
-+	})
-+
-+	utils.SetupCustomContextEnv(t, configPath)
-+
-+	b := utils.SetupMeshkitLoggerTesting(t, false)
-+	SystemCmd.SetOut(b)
-+	SystemCmd.SetArgs([]string{"token", "create", "   "})
-+	err := SystemCmd.Execute()
-+	require.Error(t, err)
-+	assert.Contains(t, err.Error(), "token name is required")
-+
-+	after, readErr := os.ReadFile(configPath)
-+	require.NoError(t, readErr)
-+	assert.Equal(t, original, string(after), "whitespace-only create must leave the meshconfig unchanged")
-+}
-+
- func TestTokenCreateCmd(t *testing.T) {
- 	// get current directory
- 	_, filename, _, ok := runtime.Caller(0)
+ With both of these props, Remote Providers can customize the wrapper and can also customize the body of the form. This allows full customization of the form.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #24722** (2026-11-30): fix(mesheryctl): reject whitespace-only token names (@sapnasingh4852-source)
-- **PR #24720** (2026-11-30): [Docs] Fix invalid README markup and accessibility (@AtharvaKulkarniIT)
-- **PR #24718** (closed): [Server] Prevent embedded MeshSync restart from reattaching handlers during Kubernetes disconnect (@Prakhar1Ojha)
-- **PR #24710** (closed): [Server] Add pageSize forwarding tests and handlers for nested Workspace resources (#24690) (@Prakhar1Ojha)
-- **PR #24703** (2026-11-30): [UI] Fix inverted fullscreen tooltip, mismatched action labels, and keyboard dismissal in YAMLDialog (#24702) (@Prakhar1Ojha)
-- **PR #24686** (2026-11-30): fix(ui): defensively guard event targets and file type detection in performance handlers (@madhavzanwar)
+- **PR #24805** (2026-12-01): docs: fix broken Hugo ref targets in extensibility API and compatibility docs (@anjalimishra-0007)
+- **PR #24793** (2026-12-01): [Docs] Fix misplaced description, extension key, and phrasing in UI extensibility guide (@purnimaraj864-star)
+- **PR #24787** (2026-12-01): [Docs] Add missing alt attributes on integration test table icons (@ag6393163475-lab)
+- **PR #24786** (2026-12-01): [Docs] Guard document.currentScript against null in terminal.js (@ag6393163475-lab)
+- **PR #24783** (2026-12-01): [Docs] Replace undefined --col-gap variable in _helpers.scss (@ag6393163475-lab)
+- **PR #24782** (2026-12-01): [Docs] Fix invalid gradient value in scrollbar-color in _layout.scss (@ag6393163475-lab)
 
 ---
 
@@ -1535,44 +1442,52 @@ Signed-off-by: sapnasingh4852-source <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in error.go
+## X. ui): guard Redux reducers and fix FormatId timer/clipboard issues
 
 **RULE**:
-When implementing operations in `mesheryctl/internal/cli/root/registry/error.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `ui/components/data-formatter/index.test.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in meshery/meshery. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66792736`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4b08d164`: ui): guard Redux reducers and fix FormatId timer/clipboard issues. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `mesheryctl/internal/cli/root/registry/error.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `ui/components/data-formatter/index.test.tsx`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-func errString(err error) string {
-	if err == nil {
-		return ""
-	}
-	return err.Error()
-}
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 
-	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{errString(err)}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
-	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, errString(err))}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
-	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{errString(err)}, []string{}, []string{})
-	retu
+  it('shows Copied! only after the clipboard write succeeds', async () => {
+    render(<FormatId id="abc-xyz" />);
+
+    fireEvent.click(screen.getByTestId('icon-button'));
+
+    await waitFor(() =>
+      expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copied!'),
+    );
+  });
+
+  it('keeps the Copy tooltip when the clipboard write is rejected', async () => {
+    writeTextSpy.mockRejectedValueOnce(new Error('denied'));
+    render(<FormatId id="abc-xyz" />);
+
+    fireEvent.click(screen.getByTestId('icon-button'));
+
+    await waitFor(() => expect(writeTextSpy).toHaveBeenCalledWith('abc-xyz'));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(screen.getAllByTestId('tooltip')[1].getAttribute('data-title')).toBe('Copy');
+  });
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	return errors.New(ErrUpdateRegistryCode, errors.Alert, []string{"error updating registry at ", path}, []string{err.Error()}, []string{"Provided spreadsheet ID is incorrect", "Provided credential is incorrect"}, []string{"Ensure correct spreadsheet ID is provided", "Ensure correct credential is used"})
-	return errors.New(ErrGenerateModelCode, errors.Alert, []string{fmt.Sprintf("error generating model: %s", modelName)}, []string{fmt.Sprintf("Error generating model: %s\n %s", modelName, err.Error())}, []string{"Registrant used for the model is not supported", "Verify the model's source URL.", "Failed to create a local directory in the filesystem for this model."}, []string{"Ensure that each kind of registrant used is a supported kind.", "Ensure correct model source URL is provided and properly formatted.", "Ensure sufficient permissions to allow creation of model directory."})
-	return errors.New(ErrGenerateComponentCode, errors.Alert, []string{"Error generating component", fmt.Sprintf("component %s of model %s", compName, modelName)}, []string{err.Error()}, []string{}, []string{})
-	return errors.New(ErrUpdateModelCode, errors.Alert, []string{"error updating model ", modelName}, []str
+import { render, screen, fireEvent } from '@testing-library/react';
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66792736` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4b08d164` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

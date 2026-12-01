@@ -15179,3 +15179,8 @@ Every entry in this ledger must capture:
 | `learn-github-lingodotdev-lingo-dev` | `https://github.com/lingodotdev/lingo.dev` | `b6dc2a7c` | Multi-dimensional audit evidence | 2026-12-01T23:12:59.579Z |
 | `learn-github-crossplane-crossplane` | `https://github.com/crossplane/crossplane` | `8fb9c618` | Multi-dimensional audit evidence | 2026-12-01T23:13:04.491Z |
 | `learn-dom-d-58df545f` | `project://lingodotdev-lingo.dev` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lingodotdev-lingo.dev-learnings.md` | 2026-12-01T23:13:47.511Z |
+| `learn-huggingface-google-cellgemma-e4b` | `https://huggingface.co/google/cellgemma-e4b` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T23:24:36.553Z |
+| `learn-huggingface-baidu-unlimited-ocr` | `https://huggingface.co/baidu/Unlimited-OCR` | `hf-baidu-u` | Multi-dimensional audit evidence | 2026-12-01T23:24:39.097Z |
+| `learn-github-meshery-meshery` | `https://github.com/meshery/meshery` | `6e0af6c7` | Multi-dimensional audit evidence | 2026-12-01T23:24:49.768Z |
+| `learn-github-sqlpage-sqlpage` | `https://github.com/sqlpage/SQLPage` | `1a8aa900` | Multi-dimensional audit evidence | 2026-12-01T23:24:53.314Z |
+| `learn-dom-d-53652a48` | `project://hf-google-cellgemma-e4b` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md` | 2026-12-01T23:25:36.537Z |

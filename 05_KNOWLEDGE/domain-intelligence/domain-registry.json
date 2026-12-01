@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T23:13:50.342Z",
-  "total_records": 3113,
+  "last_updated": "2026-12-01T23:25:39.747Z",
+  "total_records": 3116,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1137,
+      "total": 1140,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1219,7 +1219,10 @@
         "DOM-D-FC46EB35",
         "domain_intelligence-research-knowledge-intelligence-hf-amazon-fmr-ergo-learnings-core-invariants",
         "DOM-D-B9B5E9BA",
-        "DOM-D-58DF545F"
+        "DOM-D-58DF545F",
+        "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
+        "DOM-D-53652A48",
+        "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant"
       ]
     },
     "E": {
@@ -14734,8 +14737,8 @@
       "title": "Research & Knowledge Intelligence: baidu/Unlimited-OCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-research-knowledge-intelligence-baidu-unlimited-ocr-core-.md",
       "repository": "baidu/Unlimited-OCR",
-      "content_hash": "e2df6f7e20ff2cd46293f0d24a275e668335c57459dcaeb78e75a641755c22eb",
-      "created_at": "2026-11-30T14:31:07.755Z"
+      "content_hash": "67e464c8fa0678e166a311c92dffc9813754342053a4bfc2e3d937f96d0b63d5",
+      "created_at": "2026-12-01T23:24:39.428Z"
     },
     "DOM-D-2A203D84": {
       "record_id": "DOM-D-2A203D84",
@@ -14785,8 +14788,8 @@
       "title": "Research & Knowledge Intelligence: hf-baidu-unlimited-ocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-baidu-unlimited-ocr-learnings-research-knowledge-intelligence-hf-baidu-unlimi.md",
       "repository": "hf-baidu-unlimited-ocr-learnings",
-      "content_hash": "98627e83c892d7e3a951986041b11f0f5676e8fd3410ed2ee85f0a011cd33eba",
-      "created_at": "2026-11-30T14:31:28.917Z"
+      "content_hash": "e661fed5ed500c859d118291d2b1e5cb51b8e3799262af909f49e469307487da",
+      "created_at": "2026-12-01T23:25:37.877Z"
     },
     "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-aleph-alpha-kolibri-1-core-invariants",
@@ -28055,8 +28058,8 @@
       "title": "Architecture Intelligence: meshery/meshery Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-architecture-intelligence-meshery-meshery-core-invariants.md",
       "repository": "meshery/meshery",
-      "content_hash": "c01523756575a95f71df513d952efff7b3c762099a695e5910016e810be7b2be",
-      "created_at": "2026-11-30T14:31:21.767Z"
+      "content_hash": "fbc966fed3dfe74dbe5ce81b451e73f4778d1afc5665255b474c3adde6c6d00c",
+      "created_at": "2026-12-01T23:24:50.457Z"
     },
     "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-yugabyte-yugabyte-db-core-invariants",
@@ -28082,8 +28085,8 @@
       "title": "Architecture Intelligence: meshery-meshery-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-meshery-meshery-learnings-architecture-intelligence-meshery-meshery-learnings-co.md",
       "repository": "meshery-meshery-learnings",
-      "content_hash": "2be8023252ce0c29c4b9ffb60f59f53a37c2966857e71b69902f1639fcb7a6b9",
-      "created_at": "2026-11-30T14:31:30.507Z"
+      "content_hash": "56249c626c8f66c01fc6d9872f9076eb7d3c1bf50f2fd70bb4aa6ee4601911a6",
+      "created_at": "2026-12-01T23:25:39.747Z"
     },
     "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-zulip-zulip-core-invariants",
@@ -31036,8 +31039,8 @@
       "title": "Architecture Intelligence: sqlpage/SQLPage Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-sqlpage-sqlpage-architecture-intelligence-sqlpage-sqlpage-core-invariants.md",
       "repository": "sqlpage/SQLPage",
-      "content_hash": "58ada7f0baf592dfdc10a4ceb6a420d334f76d9c4e89e91625e81557dadcdc20",
-      "created_at": "2026-11-30T14:31:23.799Z"
+      "content_hash": "1631e181c30daecc8ef5c3f1f023c7bd0deae159f479fab4b0ae197292f6686e",
+      "created_at": "2026-12-01T23:24:54.019Z"
     },
     "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-": {
       "record_id": "domain_intelligence-technical-construction-intelligence-ista-daslab-qwen3-8-flash-next-gsq-rco-gguf-",
@@ -53583,6 +53586,66 @@
       "repository": "lingodotdev-lingo.dev-learnings",
       "content_hash": "bc61e86edae2eba12e26aca1d6f2337e4be595702afafdcbd7e68be40adf8124",
       "created_at": "2026-12-01T23:13:48.901Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-google-cellgemma-e4b-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: google/cellgemma-e4b Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-research-knowledge-intelligence-google-cellgemma-e4b-cor.md",
+      "repository": "google/cellgemma-e4b",
+      "content_hash": "0e8b4390469cfaba14449617a36069509b00f2b991d75d2e689824597141ec7b",
+      "created_at": "2026-12-01T23:24:36.881Z"
+    },
+    "DOM-D-53652A48": {
+      "record_id": "DOM-D-53652A48",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "M",
+          "id": "feedback_evolution",
+          "name": "Feedback & Evolution Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): google/cellgemma-e4b",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/google/cellgemma-e4b](https://huggingface.co/google/cellgemma-e4b))  \n> **Source Version**: `hf-google-ce`  \n> **License**: Open-Source  \n> **Synthesized",
+      "content_hash": "d00e8bff6d89beed54a5187c929bf3e1f1c0aef709d1f2cd2dc96791fce1b97c",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md`  \n> **Source**: huggingface ([https://huggingf -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-google-cellgemma-e4b-learnings.md`  \n> **Source**: huggingface ([https://huggingf",
+      "provenance": {
+        "source_uri": "project://hf-google-cellgemma-e4b/hf-google-cellgemma-e4b-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T23:24:57.385Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-google-cellgemma-e4b)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-google-cellgemma-e4b"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "M"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.75,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T23:25:36.482Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-google-cellgemma-e4b-learnings-core-invariant",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-google-cellgemma-e4b-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-cellgemma-e4b-learnings-research-knowledge-intelligence-hf-google-cell.md",
+      "repository": "hf-google-cellgemma-e4b-learnings",
+      "content_hash": "f14fd4b06e6b176fa1d83b5d1b7fb6ecb8cca520a6717cfa3bc6099b8e4ea57d",
+      "created_at": "2026-12-01T23:25:37.063Z"
     }
   }
 }

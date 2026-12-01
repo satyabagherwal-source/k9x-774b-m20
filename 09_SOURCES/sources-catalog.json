@@ -1005,8 +1005,8 @@
     "sourceUrl": "https://huggingface.co/baidu/Unlimited-OCR",
     "sourceVersion": "hf-baidu-unlimited-ocr",
     "license": "Open-Source",
-    "contentHash": "5e0b83bbe6c0e26c3bd64d265b733912c1a603349f677f9ff78d8b5a50c11972",
-    "lastHarvestedAt": "2026-11-30T14:31:07.500Z",
+    "contentHash": "d3ccbbd7623b4e042b7c36e58eec79a248bfb263f2b284a5b048f1597974bc04",
+    "lastHarvestedAt": "2026-12-01T23:24:39.097Z",
     "learningId": "learn-huggingface-baidu-unlimited-ocr"
   },
   "hf-aleph-alpha-kolibri-1": {
@@ -4723,10 +4723,10 @@
     "repository": "sqlpage/SQLPage",
     "platform": "github",
     "sourceUrl": "https://github.com/sqlpage/SQLPage",
-    "sourceVersion": "304a377c",
+    "sourceVersion": "1a8aa900",
     "license": "MIT",
-    "contentHash": "183f34b0df67406f53c552744e010d6dfdc45ec60c42d5def98799ea80f5b6a7",
-    "lastHarvestedAt": "2026-11-30T14:31:23.295Z",
+    "contentHash": "9eb8e4ebacad4dc78a711f7032ee05e2121665f672f441f0c655944e2db90f2d",
+    "lastHarvestedAt": "2026-12-01T23:24:53.314Z",
     "learningId": "learn-github-sqlpage-sqlpage"
   },
   "douyinfe-semi-design": {
@@ -5003,10 +5003,10 @@
     "repository": "meshery/meshery",
     "platform": "github",
     "sourceUrl": "https://github.com/meshery/meshery",
-    "sourceVersion": "ff75949c",
+    "sourceVersion": "6e0af6c7",
     "license": "Apache-2.0",
-    "contentHash": "caee04720348baa3d40ca8b1d848f9631d65ea3d2c22fa04ab294eaaed8966a2",
-    "lastHarvestedAt": "2026-12-01T08:16:28.151Z",
+    "contentHash": "5537181da028f204f22e8f6e30345a825c3b179c6a60b4d863e96ca27686edc0",
+    "lastHarvestedAt": "2026-12-01T23:24:49.768Z",
     "learningId": "learn-github-meshery-meshery"
   },
   "arangodb-arangodb": {
@@ -13868,5 +13868,15 @@
     "contentHash": "32225c7b97c606c4b92e0a9806026c04a76a749ebc42e96fbbf0280eecc77f1b",
     "lastHarvestedAt": "2026-12-01T22:41:53.401Z",
     "learningId": "learn-github-gary23w-f-ck_data_brokers"
+  },
+  "hf-google-cellgemma-e4b": {
+    "repository": "google/cellgemma-e4b",
+    "platform": "huggingface",
+    "sourceUrl": "https://huggingface.co/google/cellgemma-e4b",
+    "sourceVersion": "hf-google-cellgemma-e4b",
+    "license": "Open-Source",
+    "contentHash": "60b124b2fa6337e3455383a80eb36f7c94cc3c6f04bd949fc78f974291fc031e",
+    "lastHarvestedAt": "2026-12-01T23:24:36.553Z",
+    "learningId": "learn-huggingface-google-cellgemma-e4b"
   }
 }

@@ -4,22 +4,22 @@
 {
   "source_repository": "sqlpage/SQLPage",
   "source_url": "https://github.com/sqlpage/SQLPage",
-  "source_version": "304a377c",
+  "source_version": "1a8aa900",
   "license": "MIT",
-  "timestamp": "2026-11-30T14:31:23.555Z",
+  "timestamp": "2026-12-01T23:24:53.662Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-sqlpage-sqlpage",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `304a377c`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T14:31:23.555Z`  
+> **Provenance**: Harvested from [sqlpage/SQLPage](https://github.com/sqlpage/SQLPage) (Revision: `1a8aa900`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T23:24:53.662Z`  
 > **Learning ID**: `learn-github-sqlpage-sqlpage`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `sqlpage/SQLPage` (Commit: `304a377c`)
+- **Target Repository**: `sqlpage/SQLPage` (Commit: `1a8aa900`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/sqlpage-sqlpage-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/sqlpage/SQLPage](https://github.com/sqlpage/SQLPage))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:31:21.955Z  
+> **Harvest Timestamp**: 2026-12-01T23:24:51.633Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Fast SQL-only data application builder. Automatically build a UI on top of SQL queries. 
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 2588 stars
+- **Stars / Engagement**: 2589 stars
 
 ---
 
@@ -1093,226 +1093,173 @@ export function initExperience(root) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `304a377c` (2026-11-30)
-**Commit Message**: Restore the default info color of alerts (#1698)
+### Incident Patch 1: `d2766f66` (2026-12-01)
+**Commit Message**: Test browser behavior and audit SQL fixtures with axe (#1701)
 
-* Update CHANGELOG.md
+* Test observable browser behavior and audit SQL fixtures with axe
 
-* Restore the default info color of alerts
+* Omit empty shell home links and use readable fixture colors
 
-The default value " info" had a leading space, so an alert without color got the classes "alert-" and "info" instead of "alert-info" and was grey.
-The role attribute had the same leading space.
+* Improve contrast for alert descriptions
 
-* Add alert default color fixture page
+**File**: `.github/workflows/ci.yml` (modified, +1/-1)
+```diff
+@@ -259,7 +259,7 @@ jobs:
+       - name: Run Playwright tests
+         run: |
+           chmod +x "${{ runner.temp }}/sqlpage-bin/sqlpage"
+-          SQLPAGE_BINARY="${{ runner.temp }}/sqlpage-bin/sqlpage" npx playwright test
++          AXE_FIXTURES=1 SQLPAGE_BINARY="${{ runner.temp }}/sqlpage-bin/sqlpage" npx playwright test
+       - uses: actions/upload-artifact@v7
+         if: ${{ !cancelled() }}
+         with:
+```
 
-* Test the default color and the role of alerts
+**File**: `AGENTS.md` (modified, +3/-3)
+```diff
+@@ -32,9 +32,9 @@ reference material in the official documentation site. Do not duplicate it here.
+ 
+ ## Changes and validation
+ 
+-Keep changes scoped to the task, including formatting. Reuse existing tests and
+-parameterize repeated setup without removing assertions or scenarios. Run the
+-relevant tests and the formatting/lint checks in CONTRIBUTING.md before stopping.
++Keep edits and formatting scoped. Reuse test setup and preserve distinct scenarios.
++Test observable behavior through public interfaces. Avoid internal markup and state.
++Run the relevant tests and formatting/lint checks in CONTRIBUTING.md.
+ Report unavailable checks and failures accurately; a test summary followed by a
+ hung process is a failure.
+ 
+```
 
----------
-
-Co-authored-by: Ophir LOJKINE <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `CHANGELOG.md` (modified, +2/-0)
 ```diff
 @@ -2,6 +2,7 @@
  
  ## unreleased
  
-+- An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
++- Standard alert descriptions have higher text contrast.
+ - An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
  - New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
  - The `table` component can fetch and display HTML fragments in selected columns using `embed`.
- - New `navbar_toggle_label` property on the `shell` and `close_label` property on the `alert` component, to translate the accessible names of the menu toggle button and of the alert close button. ([#1632](https://github.com/sqlpage/SQLPage/issues/1632))
+@@ -15,6 +16,7 @@
+ - Disabled buttons expose their state to assistive technology and cannot be activated.
+ - Tracking blocks without links now expose their titles to screen readers.
+ - The `shell` sidebar now uses `navbar_title` and preserves the colors of the supplied logo in dark mode.
++- Keyboard users no longer encounter empty home links in the `shell` navigation. Logo-only home links have an accessible name.
+ - Chart export menus, tooltips, and series colors now follow the theme surrounding each chart, including in custom shells. Chart labels on colored marks have a contrasting outline that carries over to SVG downloads.
+ - Map marker popups follow the surrounding theme so their titles and links stay readable. Map attribution links are underlined.
+ - Each `login` component’s labels target its own fields. Set `false AS autofocus` to keep the username field from taking focus when the page opens.
 ```
 
-**File**: `sqlpage/templates/alert.handlebars` (modified, +2/-2)
+**File**: `CONTRIBUTING.md` (modified, +2/-0)
 ```diff
-@@ -1,5 +1,5 @@
--<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color " info"}} {{class}} {{~#if dismissible}}
--  alert-dismissible{{/if~}} {{~#if important}} alert-important{{/if~}} " role=" alert">
-+<div {{~#if id}} id="{{id}}" {{/if}} class="alert alert-{{default color "info"}} {{class}} {{~#if dismissible}}
-+  alert-dismissible{{/if~}} {{~#if important}} alert-important{{/if~}} " role="alert">
+@@ -74,6 +74,8 @@ template properties.
+ Run `npx playwright test --grep @accessibility` from `tests/end-to-end` to audit
+ the official site's component documentation and its live examples in SQLPage's
+ stock light and dark themes with axe-core. The normal Playwright suite also runs it.
++CI also audits each browser fixture's initial page once. Run that project locally
++with `AXE_FIXTURES=1 npx playwright test --project=fixture-accessibility`.
  
-   {{~#if icon~}}
-   <div class="icon alert-icon">
-```
-
-**File**: `tests/end-to-end/fixtures/alert-default-color/index.sql` (added, +2/-0)
-```diff
-@@ -0,0 +1,2 @@
-+SELECT 'alert' AS component, 'Default color' AS title, 'No color property.' AS description;
-+SELECT 'alert' AS component, 'Explicit color' AS title, 'red' AS color;
-```
-
-**File**: `tests/end-to-end/fixtures/alert-default-color/test.ts` (added, +9/-0)
-```diff
-@@ -0,0 +1,9 @@
-+import { expect, test } from "../../fixture.ts";
-+
-+test("an alert without color uses the info color", async ({ page }) => {
-+  await expect(page.locator(".alert").first()).toHaveClass(/\balert-info\b/);
-+});
-+
-+test("the role attribute of every alert is exactly alert", async ({ page }) => {
-+  await expect(page.locator('.alert[role="alert"]')).toHaveCount(2);
-+});
-```
-
----
-
-### Incident Patch 2: `035fa61e` (2026-11-30)
-**Commit Message**: Add create_new_text and no_results_text, and announce the create row of searchable selects (#1700)
-
-* Render the create row and the no-results text of searchable selects
-
-Pass render.option_create and render.no_results to Tom Select, with the texts from data-create_new_text and data no_results_text and the current English texts as default. The create row also gets role="option" and an id:
-Tom Select gives both only to regular options, so screen readers did not announce the create row when it was the active option.
-
-* Pass create_new_text and no_results_text to the select dropdown
-
-* Document create_new_text and no_results_text
-
-* Add changelog entry for the select dropdown texts
-
-* Add select dropdown texts fixture page
-
-* Test the dropdown texts and the active create row
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
-```diff
-@@ -2,6 +2,7 @@
+ To show that an issue exists before you fix it, put the reproduction in a fixture and run it against releases with one command, such as `nix run .#reproduce -- repro_721 postgres v0.35.0 v0.36.1 tree`. The second argument is `sqlite` or `postgres`, and `tree` is your working tree. It prints Playwright's output for each version, then a table you can paste into the issue or pull request. Releases run from their Docker images, from v0.29.0 onwards, and Postgres from `docker compose`. Without Nix, run `npm run reproduce --` in `tests/end-to-end` instead.
  
- ## unreleased
- 
-+- New `create_new_text` and `no_results_text` properties on `select` fields translate the dropdown texts "Add …" and "No results found". The row that creates a new value is now announced by screen readers when it is the active option. ([#1699](https://github.com/sqlpage/SQLPage/issues/1699))
- - The `table` component can fetch and display HTML fragments in selected columns using `embed`.
- - New `navbar_toggle_label` property on the `shell` and `close_label` property on the `alert` component, to translate the accessible names of the menu toggle button and of the alert close button. ([#1632](https://github.com/sqlpage/SQLPage/issues/1632))
- - Updated Rust and browser dependencies, including SQLite, ApexCharts, and Tabler.
 ```
 
-**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +2/-0)
+**File**: `examples/official-site/sqlpage/migrations/01_documentation.sql` (modified, +1/-1)
 ```diff
-@@ -317,6 +317,8 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
-     ('searchable', 'For select and multiple-select elements, displays them with a nice dropdown that allows searching for options.', 'BOOLEAN', FALSE, TRUE),
-     ('dropdown', 'An alias for "searchable".', 'BOOLEAN', FALSE, TRUE),
-     ('create_new', 'In a select with a dropdown (`searchable`, `dropdown` or `options_source`), this option allows the user to enter new values, that are not in the list of options. Works for single selects and for multiselects.', 'BOOLEAN', FALSE, TRUE),
-+    ('create_new_text', 'Text shown before the typed value in the dropdown row that creates a new value, when `create_new` is set. Replaces the default "Add", for instance to translate it.', 'TEXT', FALSE, TRUE),
-+    ('no_results_text', 'Text shown in a select with a dropdown when the search matches no option. Replaces the default "No results found", for instance to translate it.', 'TEXT', FALSE, TRUE),
-     ('step', 'The increment of values in an input of type number. Set to 1 to allow only integers.', 'REAL', FALSE, TRUE),
-     ('description', 'A helper text to display near the input field.', 'TEXT', FALSE, TRUE),
-     ('description_md', 'A helper text to display near the input field - formatted using markdown.', 'TEXT', FALSE, TRUE),
+@@ -1549,7 +1549,7 @@ INSERT INTO parameter(component, name, description, type, top_level, optional) S
+     ('theme', 'Set to "dark" to use a dark theme.', 'TEXT', TRUE, TRUE),
+     ('footer', 'Muted text to display in the footer of the page. This can be used to display a link to the terms and conditions of your application, for instance. By default, shows "Built with SQLPage". Supports links with markdown.', 'TEXT', TRUE, TRUE),
+     ('preview_image', 'The URL of an image to display as a link preview when the page is shared on social media', 'URL', TRUE, TRUE),
+-    ('navbar_title', 'The title shown in the navigation bar or sidebar. Defaults to the page title. Set an empty string to show just the logo.', 'TEXT', TRUE, TRUE),
++    ('navbar_title', 'The title shown in the navigation bar or sidebar. Defaults to the page title. Set an empty string to show just the logo, if configured. With neither a navigation title nor a logo, there is no home link in the navigation bar.', 'TEXT', TRUE, TRUE),
+     ('target', 'Where the menu items should open: "_blank" for a new tab, "_self" for the same tab, "_parent" for the parent frame, or "_top" for the full body of the window. Set it inside a "menu_item" json object; it has no effect when set directly on the shell.', 'TEXT', TRUE, TRUE),
+     ('class', 'class attribute added to the page''s html element. It can be used to apply custom styling to the whole page through css.', 'TEXT', TRUE, TRUE)
+ ) x;
 ```
 
-**File**: `frontend/src/tomselect.ts` (modified, +19/-0)
+**File**: `examples/official-site/sqlpage/migrations/03_alert_component.sql` (modified, +1/-1)
 ```diff
-@@ -16,13 +16,23 @@ function sqlpage_select_dropdown(root: InitRoot) {
-   }
+@@ -32,7 +32,7 @@ VALUES (
+     (
+         'alert',
+         'color',
+-        'The color theme for the alert message.',
++        'The color theme for the alert message. The default is `info`.',
+         'COLOR',
+         TRUE,
+         TRUE
+```
+
+**File**: `frontend/src/sqlpage.css` (modified, +4/-0)
+```diff
+@@ -3,6 +3,10 @@
+   --tblr-navbar-color: rgba(var(--tblr-body-color-rgb), 0.8);
  }
  
-+let create_option_count = 0;
-+
- function sqlpage_select_dropdown_individual(s: HTMLSelectElement) {
-   s.removeAttribute("data-pre-init");
-   // See: https://github.com/orchidjs/tom-select/issues/716
-   // By default, TomSelect will not retain the focus if s is already focused
-   // This is a workaround to fix that
-   const is_focused = s === document.activeElement;
- 
-+  const create_text = s.dataset.create_new_text ?? "Add";
-+  const no_results_text = s.dataset.no_results_text ?? "No results found";
-+  // Tom Select gives role="option" and an id only to regular options. Without
-+  // them, screen readers do not announce the row that creates a new value when
-+  // it is the active option, because aria-activedescendant has nothing to name.
-+  create_option_count += 1;
-+  const create_id = `${s.id || "sqlpage-select"}-create-${create_option_count}`;
-+
-   const tom = new TomSelect(s, {
-     load: sqlpage_load_options_source(s.dataset.options_source),
-     valueField: "value",
-@@ -32,6 +42,15 @@ function sqlpage_select_dropdown_individual(s: HTMLSelectElement) {
-     maxOptions: null,
-     closeAfterSelect: !s.multiple,
-     clearAfterSelect: true,
-+    render: {
-+      option_create: (
-+        data: { input: string },
-+        html: (text: string) => string,
-+      ) =>
-+        `<div class="create" role="option" id="${html(create_id)}">${html(create_text)} <strong>${html(data.input)}</strong>&hellip;</div>`,
-+      no_results: (_data: unknown, html: (text: string) => string) =>
-+        `<div class="no-results">${html(no_results_text)}</div>`,
-+    },
-   });
-   if (is_focused) tom.focus();
-   s.form?.addEventListener("reset", async () => {
-```
-
-**File**: `sqlpage/templates/form.handlebars` (modified, +2/-0)
-```diff
-@@ -103,6 +103,8 @@
-                                 {{~#if options_source}} data-options_source="{{options_source}}" {{/if~}}
-                                 {{~#if placeholder}} placeholder="{{placeholder}}" {{/if~}}
-                                 {{~#if create_new}} data-create_new={{create_new}} {{/if~}}
-+                                {{~#if create_new_text}} data-create_new_text="{{create_new_text}}" {{/if~}}
-+                                {{~#if no_results_text}} data-no_results_text="{{no_results_text}}" {{/if~}}
-                                 >
-                                 {{#if empty_option}}<option value="">{{empty_option}}</option>{{/if}}
-                                 {{#each (parse_json options)}}
-```
-
-**File**: `tests/end-to-end/fixtures/select-create-text/index.sql` (added, +6/-0)
-```diff
-@@ -0,0 +1,6 @@
-+SELECT 'form' AS component;
-+SELECT 'translated' AS name, 'select' AS type, 1 AS searchable, 1 AS create_new,
-+    'Neu anlegen:' AS create_new_text, 'Keine Treffer' AS no_results_text,
-+    '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' AS options;
-+SELECT 'default' AS name, 'select' AS type, 1 AS searchable, 1 AS create_new,
-+    '[{"label": "Red", "value": "red"}, {"label": "Blue", "value": "blue"}]' AS options;
-```
-
-**File**: `tests/end-to-end/fixtures/select-create-text/test.ts` (added, +32/-0)
-```diff
-@@ -0,0 +1,32 @@
-+import { expect, type Page, test } from "../../fixture.ts";
-+
-+async function search(page: Page, name: string, text: string) {
-+  const field = page
-+    .locator("label")
-+    .filter({ has: page.locator(`select[name="${name}"]`) });
-+  const input = field.locator('input[role="combobox"]');
-+  await field.locator(".ts-control").click();
-+  await input.fill(text);
-+  return { input, dropdown: field.getByRole("listbox") };
++.alert-description {
++  color: var(--tblr-body-color);
 +}
 +
-+test("translated texts, and the create row is the active option", async ({
-+  page,
-+}) => {
-+  const { input, dropdown } = await search(page, "translated", "Gruen");
-+  const create = dropdown.getByRole("option", { name: "Neu anlegen: Gruen…" });
-+  await expect(create).toBeVisible();
-+  await expect(input).toHaveAttribute(
-+    "aria-activedescendant",
-+    (await create.getAttribute("id")) ?? "",
-+  );
-+  await expect(dropdown.getByText("Keine Treffer")).toBeVisible();
-+});
-+
-+test("without the properties, the texts stay the same", async ({ page }) => {
-+  const { dropdown } = await search(page, "default", "Gruen");
-+  await expect(
-+    dropdown.getByRole("option", { name: "Add Gruen…" }),
-+  ).toBeVisible();
-+  await expect(dropdown.getByText("No results found")).toBeVisible();
-+});
+ [data-bs-theme="dark"] .alert:not(.alert-important) {
+   /* See https://github.com/tabler/tabler/issues/1607 */
+   background-color: var(--tblr-bg-surface);
+```
+
+**File**: `sqlpage/templates/shell.handlebars` (modified, +10/-4)
+```diff
+@@ -174,15 +174,17 @@
+                 <button class="navbar-toggler collapsed" type="button" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" data-bs-toggle="collapse" aria-expanded="false" aria-label="{{default navbar_toggle_label 'Toggle navigation'}}">
+                     <span class="navbar-toggler-icon"></span>
+                 </button>
+-                <a class="navbar-brand d-inline ps-2 text-truncate" href="{{#if link}}{{link}}{{else}}/{{/if}}">
++                {{#if (any image icon (default navbar_title title))}}
++                <a class="navbar-brand d-inline ps-2 text-truncate" href="{{#if link}}{{link}}{{else}}/{{/if}}"{{#unless (default navbar_title title)}} aria-label="{{#if title}}{{title}}{{else}}Home{{/if}}"{{/unless}}>
+                     {{#if image}}
+-                        <img src="{{image}}" alt="{{#unless (default navbar_title title)}}{{default title 'Home'}}{{/unless}}" height="32" class="navbar-brand-image">
++                        <img src="{{image}}" alt="" height="32" class="navbar-brand-image">
+                     {{/if}}
+                     {{#if icon}}
+                         {{~icon_img icon~}}
+                     {{/if}}
+                     <span class="pe-2 pe-lg-0 align-middle">{{default navbar_title title}}</span>
+                 </a>
++                {{/if}}
+                 <div class="navbar-collapse collapse" id="sidebar-menu">
+                     {{> menu-items menu_item=menu_item}}
+                 </div>
+@@ -191,16 +193,20 @@
+         {{else}}
+         <nav class="navbar navbar-expand-md navbar-light{{#if fixed_top_menu}} fixed-top{{/if}}">
+             <div class="container-fluid gap-2 justify-content-start" style="min-width:0">
+-                <a class="navbar-brand" href="{{#if link}}{{link}}{{else}}/{{/if}}">
++                {{#if (any image icon)}}
++                <a class="navbar-brand" href="{{#if link}}{{link}}{{else}}/{{/if}}" aria-label="{{#if title}}{{title}}{{else}}Home{{/if}}">
+                     {{#if image}}
+-                        <img src="{{image}}" alt="{{title}}" width="32" height="32" class="navbar-brand-image">
++                        <img src="{{image}}" alt="" width="32" height="32" class="navbar-brand-image">
+                     {{/if}}
+                     {{#if icon}}
+                         {{~icon_img icon~}}
+                     {{/if}}
+                 </a>
++                {{/if}}
+                 <span class="mb-0 fs-2 text-truncate flex-grow-1" style="flex-basis:0">
++                    {{#if (default navbar_title title)}}
+                     <a class="text-decoration-none text-body" href="{{#if link}}{{link}}{{else}}/{{/if}}">{{default navbar_title title}}</a>
++                    {{/if}}
+                 </span>
+                 {{#if (or menu_item search_target)}}
+                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu" aria-controls="navbar-menu" aria-expanded="false" aria-label="{{default navbar_toggle_label 'Toggle navigation'}}">
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #1701** (2026-12-01): Test browser behavior and audit SQL fixtures with axe (@lovasoa)
 - **PR #1700** (2026-11-30): Add create_new_text and no_results_text, and announce the create row of searchable selects (@mkerz-masfg)
 - **PR #1698** (2026-11-30): Restore the default info color of alerts (@mkerz-masfg)
+- **PR #1696** (2026-12-01): Refresh dependencies and document user-visible changes (@lovasoa)
 - **PR #1694** (2026-11-29): Fix embedded page URLs and credit the map tiles (@lovasoa)
 - **PR #1693** (2026-11-29): Fix chart types and explain the table and layout examples (@lovasoa)
-- **PR #1692** (2026-11-29): Correct the cookie round trip and streaming response examples (@lovasoa)
-- **PR #1691** (2026-11-29): Clarify request inputs, Basic Auth, paths, and URL fragments (@lovasoa)
 
 ---
 
@@ -1332,31 +1279,31 @@ Tom Select gives both only to regular options, so screen readers did not announc
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Restore the default info color of alerts
+## X. Test browser behavior and audit SQL fixtures with axe
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in sqlpage/SQLPage. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `304a377c`: Restore the default info color of alerts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d2766f66`: Test browser behavior and audit SQL fixtures with axe. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- An `alert` without `color` uses the info color again, and its `role` attribute no longer starts with a space. ([#1697](https://github.com/sqlpage/SQLPage/issues/1697))
+          AXE_FIXTURES=1 SQLPAGE_BINARY="${{ runner.temp }}/sqlpage-bin/sqlpage" npx playwright test
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+          SQLPAGE_BINARY="${{ runner.temp }}/sqlpage-bin/sqlpage" npx playwright test
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `304a377c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d2766f66` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
