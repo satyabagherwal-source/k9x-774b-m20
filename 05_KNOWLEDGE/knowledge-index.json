@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T03:43:11.748Z",
-  "total_verified_learnings": 9169,
+  "last_updated": "2026-12-01T03:52:22.079Z",
+  "total_verified_learnings": 9170,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28277,
+  "total_items": 28284,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "8e4467e65ad60b457fd347328bff8d17499055786a038052c0526c4fc8988bda",
+      "content_hash": "765489b9aadd666a6684c444fe9392d98e6f6f375262ef41dcef5928c8b2132b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:23:26.358Z"
+      "persisted_at": "2026-12-01T03:52:21.869Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "167893097fcf75fba38c92a2d2147909581ec7fe520583ebf8b5aa0411361cd8",
+      "content_hash": "4c0f57b5e5fa833052b3dbc464909d4a1ed0367d71f0984f4e0d7b8706edf16e",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:23:26.573Z"
+      "persisted_at": "2026-12-01T03:52:22.079Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -220127,9 +220127,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "f5289e85fd8ce68f2fcb92dae138b507b2b857e4dfb74d4b1f84bdb1d2553481",
+      "content_hash": "c5676b29b33075cdd3b0ee690455467509b275c6cb6fa9eb834eedad75cca64b",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:32:39.071Z"
+      "persisted_at": "2026-12-01T03:52:20.830Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220139,9 +220139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "54a5c2aaec866d651e602f6b7792acc69fdb84e9b8f7329c02fe4df6ee7ea338",
+      "content_hash": "e7dfc44f13f4500495712fcead6140c7124404cb325287059920b9ce988b26c7",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:32:39.296Z"
+      "persisted_at": "2026-12-01T03:52:21.052Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -353189,13 +353189,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-JBCF-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V3B7-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "940e38660844864dcedfbe40d0de1d535f8da4a7ec13c1b1b9fd13e278d8cb8a",
+      "content_hash": "7c6e7de2359c9fede5ac55430adba4d8b64a99225abf34a9d8d2fccb9ef2fb61",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:43:11.152Z"
+      "persisted_at": "2026-12-01T03:52:20.612Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -364122,13 +364122,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-TWZ4-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-V43M-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "588855ad6d0ab30d37b9dca3994aa39be0e3f528d7f60a7cb3a9377288abf8cc",
+      "content_hash": "e30d96650ea07d4e5c8b38891151109a91ba2d9e6fc51340830499fc61470004",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:23:26.131Z"
+      "persisted_at": "2026-12-01T03:52:21.637Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -389859,6 +389859,113 @@
       "content_hash": "d66a1a2eda0d64d1a71f77c787e903e7d667fa5ecd920e0af0ce882e4f8e678b",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T03:43:07.580Z"
+    },
+    "learn-github-garrytan-gstack": {
+      "learning_id": "learn-github-garrytan-gstack",
+      "category": "HARVESTED_INTELLIGENCE_DOSSIER",
+      "source": "garrytan/gstack",
+      "repository": "garrytan/gstack",
+      "slug": "garrytan-gstack",
+      "platform": "github",
+      "source_url": "https://github.com/garrytan/gstack",
+      "source_version": "3b9730d8",
+      "content_hash": "e1913cb3cb64a17411cadf48ea5bf190103104439d9b7c5a5bc0e889a1734f56",
+      "dossier_path": "07_PROJECT_LEARNING/garrytan-gstack-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/garrytan-gstack-learnings.md",
+      "promoted_rules": [
+        {
+          "number": 11502,
+          "title": "The targeted money and security review survives a main merge that only adds main",
+          "status": "PROMOTED_AND_VERIFIED"
+        }
+      ],
+      "status": "VERIFIED_LEARNING",
+      "verification_status": "VERIFIED_LEARNING",
+      "brain_readback": true,
+      "historical_duplicate_count": 1,
+      "historical_learning_ids": [],
+      "verified_at": "2026-12-01T03:52:04.249Z",
+      "verification_barriers": {
+        "storage_written": true,
+        "read_back_verified": true,
+        "content_hash_verified": true,
+        "rules_verified": true,
+        "index_read_back_verified": true
+      }
+    },
+    "rule-11502": {
+      "learning_id": "rule-11502",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11502,
+      "title": "The targeted money and security review survives a main merge that only adds main",
+      "source_url": "https://github.com/garrytan/gstack",
+      "source_version": "3b9730d8",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T03:52:04.250Z"
+    },
+    "candidate_directive-the-targeted-money-and-security-review-survives-a-main-merge-that-only-adds-main": {
+      "item_id": "candidate_directive-the-targeted-money-and-security-review-survives-a-main-merge-that-only-adds-main",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-V2HI-the-targeted-money-and-security-review-survives-a-main-merge-that-only-adds-main.md",
+      "title": "The targeted money and security review survives a main merge that only adds main",
+      "repository": "garrytan-gstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "61d7d6f0b1fd7c047cfd25efeb49a8823902340dd37541ae5ce9fdb269c1d8d9",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T03:52:19.546Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-garrytan-gstack-technical-construction-intelligence-garrytan-gstack-core-invaria.md",
+      "title": "Technical Construction Intelligence: garrytan/gstack Core Invariants",
+      "repository": "garrytan/gstack",
+      "source_version": "3b9730d8",
+      "content_hash": "eac422684cf36fe61fcb0e639d9f11bbdde909b5534a32791262b76de3d217c0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T03:52:05.054Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-garrytan-gstack": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-garrytan-gstack",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/garrytan-gstack-verification-protocol-empirical-defect-shield-for-garrytan-gstac.md",
+      "title": "Verification Protocol: Empirical Defect Shield for garrytan/gstack",
+      "repository": "garrytan/gstack",
+      "source_version": "3b9730d8",
+      "content_hash": "d4f61719342d9d08d79d78df8acf964ceb1a440bdd5686009a006ab9e6d8e665",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T03:52:05.274Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-garrytan-gstack-learnings-core-invariants": {
+      "item_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-garrytan-gstack-learnings-technical-construction-intelligence-garrytan-gstack-le.md",
+      "title": "Technical Construction Intelligence: garrytan-gstack-learnings Core Invariants",
+      "repository": "garrytan-gstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fd18a17afbdb3ab17640d184a71600a2561ebaa76f4f88283bf8d9370ea326f0",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T03:52:19.777Z"
+    },
+    "verification_contract-verification-protocol-empirical-defect-shield-for-garrytan-gstack-learnings": {
+      "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-garrytan-gstack-learnings",
+      "artifact_type": "verification_contract",
+      "target_folder": "08_VERIFICATION",
+      "relative_path": "08_VERIFICATION/garrytan-gstack-learnings-verification-protocol-empirical-defect-shield-for-garr.md",
+      "title": "Verification Protocol: Empirical Defect Shield for garrytan-gstack-learnings",
+      "repository": "garrytan-gstack-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8b4235d4639b3df224d046c160908a967f5bc68224f71ff5701a939b83b30e1b",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T03:52:19.990Z"
     }
   },
   "ai-builder-brain": {

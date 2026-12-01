@@ -22702,5 +22702,20 @@
     "downloads": 0,
     "qualityScore": 720,
     "discoveredAt": "2026-12-01T03:00:36.428Z"
+  },
+  {
+    "name": "gstack",
+    "fullName": "garrytan/gstack",
+    "url": "https://github.com/garrytan/gstack",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+    "stars": 143120,
+    "forks": 21107,
+    "openIssues": 45,
+    "language": "TypeScript",
+    "qualityScore": 78232,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-01T03:48:28.044Z"
   }
 ]

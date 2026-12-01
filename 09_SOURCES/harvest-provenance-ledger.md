@@ -14908,3 +14908,4 @@ Every entry in this ledger must capture:
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `09180a27` | Multi-dimensional audit evidence | 2026-12-01T03:14:07.228Z |
 | `learn-github-okteto-okteto` | `https://github.com/okteto/okteto` | `f407f2bf` | Multi-dimensional audit evidence | 2026-12-01T03:23:20.229Z |
 | `learn-github-peerdb-io-peerdb` | `https://github.com/PeerDB-io/peerdb` | `081213c7` | Multi-dimensional audit evidence | 2026-12-01T03:43:02.470Z |
+| `learn-github-garrytan-gstack` | `https://github.com/garrytan/gstack` | `3b9730d8` | Multi-dimensional audit evidence | 2026-12-01T03:52:04.530Z |

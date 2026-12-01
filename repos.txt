@@ -5534,3 +5534,7 @@ https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B
 # --- Automatically Discovered by AI Scout Engine [2026-12-01T03:02:44.510Z] ---
 # [HUGGINGFACE-AI-MODELS] poseljacob/Inkling-2-Mini-tweet-v5 (720 score) - Verified Hugging Face Model: poseljacob/Inkling-2-Mini-tweet-v5 (72 likes, 0 dow
 https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5
+
+# --- Automatically Discovered by AI Scout Engine [2026-12-01T03:51:57.989Z] ---
+# [AI-AGENTS] garrytan/gstack (78232 score) - Ship agent-written code you can trust: review, QA, a destructive-command guard a
+https://github.com/garrytan/gstack

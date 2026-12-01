@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T03:43:11.461Z",
-  "total_records": 3056,
+  "last_updated": "2026-12-01T03:52:21.869Z",
+  "total_records": 3058,
   "domains": {
     "A": {
       "total": 29,
@@ -1861,7 +1861,7 @@
       ]
     },
     "H": {
-      "total": 750,
+      "total": 752,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2612,7 +2612,9 @@
         "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",
         "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants",
         "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-core-invariants",
-        "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-learnings-core-invariants"
+        "domain_intelligence-technical-construction-intelligence-momenbasel-puremac-learnings-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-garrytan-gstack-learnings-core-invariants"
       ]
     },
     "I": {
@@ -9789,8 +9791,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "8e4467e65ad60b457fd347328bff8d17499055786a038052c0526c4fc8988bda",
-      "created_at": "2026-12-01T03:23:26.358Z"
+      "content_hash": "765489b9aadd666a6684c444fe9392d98e6f6f375262ef41dcef5928c8b2132b",
+      "created_at": "2026-12-01T03:52:21.869Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12447,8 +12449,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "f5289e85fd8ce68f2fcb92dae138b507b2b857e4dfb74d4b1f84bdb1d2553481",
-      "created_at": "2026-12-01T03:32:39.071Z"
+      "content_hash": "c5676b29b33075cdd3b0ee690455467509b275c6cb6fa9eb834eedad75cca64b",
+      "created_at": "2026-12-01T03:52:20.830Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -52345,6 +52347,24 @@
       "repository": "hf-poseljacob-inkling-2-mini-tweet-v5-learnings",
       "content_hash": "cd2a4fbfd4f8b3be2e6108171dd2df1e4df6d6c2d26b5152e0aec2801f8af6f9",
       "created_at": "2026-12-01T03:03:41.355Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: garrytan/gstack Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-garrytan-gstack-technical-construction-intelligence-garrytan-gstack-core-invaria.md",
+      "repository": "garrytan/gstack",
+      "content_hash": "eac422684cf36fe61fcb0e639d9f11bbdde909b5534a32791262b76de3d217c0",
+      "created_at": "2026-12-01T03:52:05.054Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-garrytan-gstack-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-garrytan-gstack-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: garrytan-gstack-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-garrytan-gstack-learnings-technical-construction-intelligence-garrytan-gstack-le.md",
+      "repository": "garrytan-gstack-learnings",
+      "content_hash": "fd18a17afbdb3ab17640d184a71600a2561ebaa76f4f88283bf8d9370ea326f0",
+      "created_at": "2026-12-01T03:52:19.777Z"
     }
   }
 }

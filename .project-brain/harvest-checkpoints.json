@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T03:43:02.486Z",
+  "last_updated": "2026-12-01T03:52:04.540Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -20819,6 +20819,21 @@
       "brain_readback": true,
       "knowledge_index_updated": true,
       "last_updated": "2026-12-01T03:02:51.164Z"
+    },
+    "garrytan/gstack": {
+      "repository": "garrytan/gstack",
+      "pipeline_mode": "CLOUD_HARVEST",
+      "stage": "VERIFIED",
+      "status": "VERIFIED_LEARNING",
+      "learning_id": "learn-github-garrytan-gstack",
+      "content_hash": "e1913cb3cb64a17411cadf48ea5bf190103104439d9b7c5a5bc0e889a1734f56",
+      "verified_at": "2026-12-01T03:52:04.540Z",
+      "extracted": true,
+      "validated": true,
+      "brain_write": true,
+      "brain_readback": true,
+      "knowledge_index_updated": true,
+      "last_updated": "2026-12-01T03:52:04.540Z"
     }
   },
   "repos": {

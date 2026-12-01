@@ -13768,5 +13768,15 @@
     "contentHash": "4349f11b119996be8f8678d903f0d6e61044acb87dfe35116fd8fd7ad457bdea",
     "lastHarvestedAt": "2026-12-01T03:02:51.155Z",
     "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5"
+  },
+  "garrytan-gstack": {
+    "repository": "garrytan/gstack",
+    "platform": "github",
+    "sourceUrl": "https://github.com/garrytan/gstack",
+    "sourceVersion": "3b9730d8",
+    "license": "MIT",
+    "contentHash": "e1913cb3cb64a17411cadf48ea5bf190103104439d9b7c5a5bc0e889a1734f56",
+    "lastHarvestedAt": "2026-12-01T03:52:04.530Z",
+    "learningId": "learn-github-garrytan-gstack"
   }
 }
