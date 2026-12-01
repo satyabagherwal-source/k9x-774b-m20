@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T16:20:13.130Z",
+  "last_updated": "2026-12-01T16:29:50.562Z",
   "total_verified_learnings": 9177,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28587,
+  "total_items": 28590,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113769,10 +113769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-nolabs-ai-nono-architecture-intelligence-nolabs-ai-nono-core-invariants.md",
       "title": "Architecture Intelligence: nolabs-ai/nono Core Invariants",
       "repository": "nolabs-ai/nono",
-      "source_version": "7e3a269c",
-      "content_hash": "357dab5ed3bdef6fde21bbcf0ad3f4c991a3952faf6faf45f518d018c35f5f71",
+      "source_version": "4e72d480",
+      "content_hash": "12124e4feaaf59951d3ce38e3aad2ece569394fef651f7aada88bb24180701eb",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T21:26:23.501Z"
+      "persisted_at": "2026-12-01T16:29:43.911Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono",
@@ -113781,10 +113781,10 @@
       "relative_path": "12_DECISIONS/ADR-nolabs-ai-nono-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "7e3a269c",
-      "content_hash": "b16c7b7afb68348ff9428c34e1ae9af19f0f537d066cfe3a4c8a1acdb6e64990",
+      "source_version": "4e72d480",
+      "content_hash": "6bdb9598546306c6a96019a50ae2ff594f626cd7a1c585bec964a67f4c96134d",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T21:26:23.727Z"
+      "persisted_at": "2026-12-01T16:29:44.138Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono",
@@ -113793,10 +113793,10 @@
       "relative_path": "08_VERIFICATION/nolabs-ai-nono-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono.md",
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai/nono",
       "repository": "nolabs-ai/nono",
-      "source_version": "7e3a269c",
-      "content_hash": "643549d7c56303269ee062013baa42a685f78ff63879d09b969a6e673c3e9def",
+      "source_version": "4e72d480",
+      "content_hash": "e25f38b271c9d53a1fc29c030ea9366a480055e6bfee7a484d75a762ca15e988",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:26:23.928Z"
+      "persisted_at": "2026-12-01T16:29:44.340Z"
     },
     "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner": {
       "item_id": "candidate_directive-merge-pull-request-6734-from-meilisearch-switch-macos-runner",
@@ -113854,9 +113854,9 @@
       "title": "Architecture Intelligence: nolabs-ai-nono-learnings Core Invariants",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "7c19402ec71e8f5161f112661e0784055a67d2e209bec5dbd2a39a6dc2ad7957",
+      "content_hash": "b331224849ede4f511fe195f14d646bf7efaac0006662f2ded6b1ddf3055c9f4",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:49:20.663Z"
+      "persisted_at": "2026-12-01T16:29:48.552Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-nolabs-ai-nono-learnings",
@@ -113866,9 +113866,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "e5b619d9d5faca82f90b8931208abbf2be344f45357cc06535ba715c3d55f8f4",
+      "content_hash": "d1f1272b8e2a53dbbf258fa6cb6937d2f94f42d5787d5f8b301ef6e2c5cf917c",
       "domain_letter": "G",
-      "persisted_at": "2026-11-30T16:49:20.873Z"
+      "persisted_at": "2026-12-01T16:29:48.773Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-nolabs-ai-nono-learnings",
@@ -113878,9 +113878,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for nolabs-ai-nono-learnings",
       "repository": "nolabs-ai-nono-learnings",
       "source_version": "HEAD",
-      "content_hash": "7220d5b3c066c467ca4135a93fa7485a2d738fbd999099a3507a4306c23f7b85",
+      "content_hash": "bd839ee324f357258551871feaab3c9264562cba8fda7a0b3736939c3a14ebbd",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T16:49:21.064Z"
+      "persisted_at": "2026-12-01T16:29:48.971Z"
     },
     "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar": {
       "item_id": "domain_intelligence-technical-construction-intelligence-meilisearch-meilisearch-learnings-core-invar",
@@ -114238,9 +114238,9 @@
       "title": "Research & Knowledge Intelligence: akatz-ai/MiniMax-H3-Character-Swap-LoRA Core Invariants",
       "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "fafcce81d54e3def85549b357aaac066896262e313e085536fa477b140538791",
+      "content_hash": "88429546a8216c5451e5e7c672ec503e3237e5f00b09e6462fa4a2c0c2b1a8c9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:18:22.600Z"
+      "persisted_at": "2026-12-01T16:29:28.970Z"
     },
     "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash": {
       "item_id": "candidate_directive-ecosystem-qa-redact-the-run-result-in-a-step-of-its-own-also-after-a-crash",
@@ -114298,9 +114298,9 @@
       "title": "Research & Knowledge Intelligence: hf-akatz-ai-minimax-h3-character-swap-lora-learnings Core Invariants",
       "repository": "hf-akatz-ai-minimax-h3-character-swap-lora-learnings",
       "source_version": "HEAD",
-      "content_hash": "583666068bc686b3a17d6e25fe47c78f00dbe9a55481351da9081d3bfee34316",
+      "content_hash": "65eb094357846aac1342546e93f559ca6715aea9cfab55890e5b4bf34e9ba96b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T06:18:38.398Z"
+      "persisted_at": "2026-12-01T16:29:47.566Z"
     },
     "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-storybookjs-storybook-learnings-core-invaria",
@@ -241561,9 +241561,9 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "repository": "zleap-ai-sag-learnings",
       "source_version": "HEAD",
-      "content_hash": "bc3d0f775e63c22bbb413feb6e8806f4ca5fb3a9bee659da55e75c80276e17b8",
+      "content_hash": "e0fbfd3023e7d913f17caee732f026c81d9412d5d042c360ea2705625041c29d",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T12:53:41.587Z"
+      "persisted_at": "2026-12-01T16:29:50.562Z"
     },
     "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b": {
       "learning_id": "learn-huggingface-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b",
@@ -245175,8 +245175,8 @@
       "slug": "nolabs-ai-nono",
       "platform": "github",
       "source_url": "https://github.com/nolabs-ai/nono",
-      "source_version": "7e3a269c",
-      "content_hash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
+      "source_version": "4e72d480",
+      "content_hash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
       "dossier_path": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md",
       "promoted_rules": [
@@ -245259,6 +245259,11 @@
           "number": 11442,
           "title": "support command-backed token stores",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11609,
+          "title": "resolve file-open approvals concurrently on Linux",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245266,7 +245271,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:26:22.707Z",
+      "verified_at": "2026-12-01T16:29:43.116Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -292743,7 +292748,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
       "source_version": "hf-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "03a43b29e651a0886181586dbf4c7284ff14ef350a1a36d3bfb62c736b6f2853",
+      "content_hash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
       "dossier_path": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md",
       "promoted_rules": [],
@@ -292752,7 +292757,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T06:18:22.037Z",
+      "verified_at": "2026-12-01T16:29:28.404Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -394438,6 +394443,44 @@
       "content_hash": "ad74c61bbf43d46a7ff668dac292f609a653ca29fe0a97419f9605a84b7d5fca",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T16:08:17.668Z"
+    },
+    "rule-11609": {
+      "learning_id": "rule-11609",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11609,
+      "title": "resolve file-open approvals concurrently on Linux",
+      "source_url": "https://github.com/nolabs-ai/nono",
+      "source_version": "4e72d480",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T16:29:43.116Z"
+    },
+    "candidate_directive-resolve-file-open-approvals-concurrently-on-linux": {
+      "item_id": "candidate_directive-resolve-file-open-approvals-concurrently-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X3EK-resolve-file-open-approvals-concurrently-on-linux.md",
+      "title": "resolve file-open approvals concurrently on Linux",
+      "repository": "nolabs-ai/nono",
+      "source_version": "4e72d480",
+      "content_hash": "c0dc0ac3154e699c6bac9df18d5dc527ec6c143b12c5b9bd957e2d0c3429f423",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T16:29:43.681Z"
+    },
+    "candidate_directive-cli-resolve-file-open-approvals-concurrently-on-linux": {
+      "item_id": "candidate_directive-cli-resolve-file-open-approvals-concurrently-on-linux",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-X6ZA-cli-resolve-file-open-approvals-concurrently-on-linux.md",
+      "title": "cli): resolve file-open approvals concurrently on Linux",
+      "repository": "nolabs-ai-nono-learnings",
+      "source_version": "HEAD",
+      "content_hash": "18261984a359b8cc6a5b0872dfbef154c495574e8de48efa206eac62cf8bd99a",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T16:29:48.313Z"
     }
   },
   "ai-builder-brain": {

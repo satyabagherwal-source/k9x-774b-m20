@@ -4,24 +4,24 @@
 {
   "source_repository": "nolabs-ai/nono",
   "source_url": "https://github.com/nolabs-ai/nono",
-  "source_version": "7e3a269c",
+  "source_version": "4e72d480",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T21:26:23.268Z",
+  "timestamp": "2026-12-01T16:29:43.676Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nolabs-ai-nono",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `7e3a269c`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T21:26:23.268Z`  
+> **Provenance**: Harvested from [nolabs-ai/nono](https://github.com/nolabs-ai/nono) (Revision: `4e72d480`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T16:29:43.676Z`  
 > **Learning ID**: `learn-github-nolabs-ai-nono`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 63%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence)
+- **Confidence Rating**: 64%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from nolabs-ai/nono:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:26:21.636Z  
+> **Harvest Timestamp**: 2026-12-01T16:29:42.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5166 stars
+- **Stars / Engagement**: 5173 stars
 
 ---
 
@@ -2973,15 +2973,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2379** (2026-11-30): **fix(proxy): allow ambiguous paths for catch-all endpoint rules**
-  *Symptoms*: Refactor the CLI query logic to use the proxy's compiled rule engine, ensuring that `nono why` results stay in sync with actual enforcement. This replaces the manual glob matching in the CLI with the proxy's own normalization and validation logic.  Update the endpoint rule matcher to permit ambiguous paths—such as those containing encoded separators or dots—whenever the verdict for a method is path-independent. This specifically enables catch-all rules (`/**`) to work with scoped npm packages and GitLab project IDs that were previously rejected as ambiguous.  This change also improves observability by providing specific reasons for endpoint denials in logs and CLI output, distinguishing between path ambiguity refusals and standard rule mismatches.  Closes: #1956   Signed-off-by: Luke Hinds <lukehinds@gmail.com>
+- **Issue #2390** (2026-12-01): **fix(proxy): raise single header line limit to 32 KiB**
+  *Symptoms*: ## Linked Issue  Closes #2389  ## Summary  The proxy rejected any single request, status, or header line over 8 KiB, even though the cumulative header block is allowed up to 64 KiB. Products that send large encrypted state or token headers (and OAuth authorization URLs with a large `state` parameter) failed on HTTP/1.1, and on HTTP/2 clients via their `CONNECT` request head.  This adds `MAX_HEADER_LINE_SIZE` (32 KiB) and uses it for request, status, and header lines in `server.rs`, `external.rs`, `tls_intercept/handle.rs`, and `tls_intercept/websocket.rs`. The 64 KiB cumulative header cap is unchanged, so total buffered head size per connection does not grow. Chunk-size and trailer lines keep the 8 KiB `MAX_LINE_SIZE`. Oversized lines still fail closed.  ## Agent Disclosure  An AI agent (Claude Code) drafted this PR at the contributor's direction. The contributor reviews it and submits it. Consulted `crates/nono-proxy/src/line_reader.rs`, `server.rs`, `external.rs`, `tls_intercept/handle.rs`, `tls_intercept/websocket.rs`, AGENTS.md, and the PR template. The change follows repository requirements: no `unwrap`/`expect` outside tests, and a conventional commit with DCO sign-off.  ## Test Plan  - New unit tests in `line_reader.rs`: a line above 8 KiB is accepted under the header-line cap, and a line at the cap is rejected. - Existing websocket oversized-line tests updated to the new constant. - `cargo test -p nono-proxy` and `cargo clippy -p nono-proxy --all-targets -- -D warning
   **Post-Mortem & Fix Analysis**:
-  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +770 | | Lines removed | -95 | | Total changed | 865 | | **Classification** | **Large (> 300 lines)** |  ### Affected crates  - **crates/nono-proxy** — **downstream consumers depend on this crate**. API or behaviour changes will affect external callers; treat any breaking change with extra scrutiny. - **crates/nono-cli** — CLI changes. Verify argument parsing, flag documentation, and UX behaviour across supported platforms.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
+  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +44 | | Lines removed | -16 | | Total changed | 60 | | **Classification** | **Medium (50–300 lines)** |  ### Affected crates  - **crates/nono-proxy** — **downstream consumers depend on this crate**. API or behaviour changes will affect external callers; treat any breaking change with extra scrutiny.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
 
-- **Issue #2378** (2026-11-30): **fix(profile): resolve advisory platform inheritance**
-  *Symptoms*: ## Linked Issue  Maintainer-directed follow-up to #2373.  ## Summary  Resolve `@platform` in profile validation, inspection, draft promotion, and `why` using a fresh verified Advisory assignment. Offline validation fails for platform-dependent profiles. Signed bundle export continues to require self-contained sources.  ## Test Plan  Live local enterprise platform (temporary paths omitted):  ```text $ nono profile validate poc-claude   [ok]  JSON syntax valid   [ok]  All 18 group references valid   Result: valid  $ nono profile show poc-claude nono profile: profile 'poc-claude'   Extends:      @platform       …/baseline.txt       …/b.txt       …/a.txt ```  With the platform stopped, the same validation exited 1 with `Connection refused`. `make ci` and the Linux managed-policy suite passed.  ## Checklist  - [x] Maintainer-directed routine work - [x] DCO sign-off - [x] Regression tests and protocol documentation 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +410 | | Lines removed | -76 | | Total changed | 486 | | **Classification** | **Large (> 300 lines)** |  ### Affected crates  - **crates/nono-cli** — CLI changes. Verify argument parsing, flag documentation, and UX behaviour across supported platforms.  ### Blast radius — Moderate  This PR touches: **source code,documentation**  --- <sub>Updated automatically on each push to this PR.</sub>
+- **Issue #2389** (2026-12-01): **proxy single header or request line over 8 KiB is rejected**
+  *Symptoms*: ### What happened?  The proxy rejects any single HTTP request, status, or header line longer than 8 KiB, and the connection is dropped with a read error instead of a `431`. This happens on HTTP/1.1 directly. It also happens for HTTP/2 clients, because they reach the proxy through an HTTP/1.1 `CONNECT` and that request head is read with the same limit.  This breaks products that send large encrypted state or token headers, and OAuth authorization requests with a large encrypted `state` query parameter.  ### What did you expect to happen?  A single header or request line up to a sensible fraction of the 64 KiB header-block budget is accepted and forwarded. A line over the limit still fails closed.  ### Steps to reproduce  1. Start the proxy with any route or tunnel that forwards to an HTTP/1.1 upstream. 2. Send a request with one header line larger than 8 KiB. 3. The connection is closed without a response.   ### Relevant output or logs  ```shell  ```  ### nono version  0.82.0  ### Operating system  macOS  ### OS version / distro  macOS  ### Kernel version (Linux only)  _No response_  ### Profile (if relevant)  ```json  ```  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2998,367 +2996,788 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7e3a269c` (2026-11-30)
-**Commit Message**: feat(oauth): support command-backed token stores (#2372)
+### Incident Patch 1: `4e72d480` (2026-12-01)
+**Commit Message**: feat(cli): resolve file-open approvals concurrently on Linux (#2388)
 
-* feat(proxy): support pluggable OAuth token stores
+* feat(cli): resolve file-open approvals concurrently on Linux
 
-Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
+When the default approval backend cannot reach the terminal prompt (a
+webhook, or a chain made only of webhooks), handle seccomp file-open
+approvals on background worker threads up to a limit of 64 concurrent
+in-flight requests.
 
-* feat(cli): configure token stores
+This ensures that one slow approval request does not block the main
+supervisor event loop or stall other file operations taking place inside
+the sandbox. Terminal prompts and other approval types remain serial to
+prevent TTY interleaving.
 
-Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
+Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
 
-* docs(cli): document token stores
+* feat(cli): cancel pending approval workers on supervisor shutdown
 
-Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
+Add cancellation flags to approval backends and runtime to prevent hanging workers when sessions end early. Release the PTY prompt gate when PTY relay I/O stops so prompts can complete without waiting for a relay pause that will never arrive.
 
----------
+- Introduce `with_approval_cancellation` thread-local state checked by webhooks and chain steps
+- Add `cancel_workers` call when `ConcurrentApprovals` drops or abandons pending requests
+- Implement `stop_pty_relay` and `release_relay` to
 
-Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
-
-**File**: `crates/nono-cli/Cargo.toml` (modified, +1/-1)
+**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +181/-0)
 ```diff
-@@ -70,7 +70,7 @@ keyring = { version = "4", features = ["v1"], optional = true, default-features
- 
- # Keyless (Sigstore/Fulcio/Rekor) signing for instruction file attestation
- sigstore-sign.workspace = true
--tokio = { version = "1", features = ["io-std", "macros", "rt-multi-thread", "signal"] }
-+tokio = { version = "1", features = ["io-std", "macros", "process", "rt-multi-thread", "signal"] }
- tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "rustls-tls-native-roots"] }
- # Explicit provider for the terminal WebSocket: both rustls providers are in
- # the graph, so rustls has no process default (see connect_client.rs).
-```
-
-**File**: `crates/nono-cli/data/nono-profile.schema.json` (modified, +5/-0)
-```diff
-@@ -379,6 +379,11 @@
-           ],
-           "description": "Format applied to the resolved credential before injection; {} is replaced by the token. Defaults to \"Bearer {}\". Use \"{}\" alone for a raw token (e.g. Vault)."
-         },
-+        "store": {
-+          "type": ["string", "null"],
-+          "pattern": "^cmd://[A-Za-z0-9_]+$",
-+          "description": "Credential capture provider that handles OAuth token capture, resolution, and refresh."
-+        },
-         "credential_store": {
-           "oneOf": [
-             { "$ref": "#/$defs/CredentialProviderStore" },
-```
-
-**File**: `crates/nono-cli/data/profile-authoring-guide.md` (modified, +7/-3)
-```diff
-@@ -812,12 +812,16 @@ generated trust bundle.
- | `api_hosts`          | array           | yes      | HTTPS API URL origins where this provider's phantom tokens may be resolved on egress. |
- | `response_fields`    | array           | yes      | Token response fields to rewrite. Each entry declares a `path` and a visible phantom `kind` of `opaque` or `jwt`; use `jwt` only for locally parsed fields, not bearer tokens resent upstream. An optional `format` (e.g. `"sk-ant-oat01-{}"`, `kind: opaque` only) shapes the visible phantom — `{}` is a random body — so a client that classifies a credential by its literal prefix recognises it; the template is stripped on egress. |
- | `request_body`       | string          | no       | Token request body format for refresh/exchange rewriting: `auto`, `json`, or `form`. |
-+| `store`              | string          | no       | `cmd://<name>` reference to a `credential_capture` entry with `provider.command` implementing OAuth `put`, `resolve`, and `refresh`. |
- | `credential_store`   | object          | no       | Optional session/logout detection, such as a keychain JSON record or file JSON record with fields expected to contain phantoms. |
- | `helpers`            | object          | no       | Optional status, login, and logout commands for humans or CLI workflows. Commands are arrays and are not run through a shell. |
- 
--The OAuth capture store lives under nono's state directory with owner-only
--permissions. It retains real token material for phantom resolution for up to 90
--days, capped at 4096 phantoms.
-+The default OAuth capture store lives under nono's state directory with
-+owner-only permissions. It retains token material for up to 90 days, capped at
-+4096 phantoms. A provider with `store` delegates custody to the host helper.
-+Use `cache_ttl_secs` on the capture entry to bound memory caching for resolved
-+tokens. See the sandboxed OAuth logins guide for the provider request and reply
-+format.
- 
- Unmatched capture-host responses are inspected for common OAuth token field
- names as a fail-closed backstop. Providers that use unusual token field names
-```
-
-**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +20/-15)
-```diff
-@@ -26,26 +26,31 @@ mod unix_transport;
- /// which nono only accepts when it names a command.
- pub(crate) fn build_proxy_approval_registry(
-     config: Option<&CommandPoliciesConfig>,
--    network_fallback: Option<(&BTreeMap<String, ApprovalBackendConfig>, Option<String>)>,
-+    network_fallback: Option<(&BTreeMap<String, ApprovalBackendConfig>, Option<&str>)>,
-     session_id: &str,
- ) -> Result<Option<nono_proxy::approval::ApprovalBackendRegistry>> {
--    let (backends, default_backend) = match config {
--        Some(config) if !config.approval_backends.is_empty() => (
--            &config.approval_backends,
--            config.approval_defaults.backend.clone(),
--        ),
--        _ => match network_fallback {
--            Some((backends, default_backend)) if !backends.is_empty() => {
--                (backends, default_backend)
--            }
--            _ => return Ok(None),
--        },
-+    let Some((backends, default_backend)) = proxy_approval_config(config, network_fallback) else {
-+        return Ok(None);
-     };
-     Ok(Some(
--        build_approval_registry_from(backends, default_backend)?.with_session_id(session_id),
-+        build_approval_registry_from(backends, default_backend.map(str::to_owned))?
-+            .with_session_id(session_id),
-     ))
+@@ -94,6 +94,65 @@ pub(crate) fn resolve_supervised_approval_backend(
+     Ok(Some(backend))
  }
  
-+pub(crate) fn proxy_approval_config<'a>(
-+    config: Option<&'a CommandPoliciesConfig>,
-+    network_fallback: Option<(&'a BTreeMap<String, ApprovalBackendConfig>, Option<&'a str>)>,
-+) -> Option<(&'a BTreeMap<String, ApprovalBackendConfig>, Option<&'a str>)> {
-+    match config {
-+        Some(config) if !config.approval_backends.is_empty() => Some((
-+            &config.approval_backends,
-+            config.approval_defaults.backend.as_deref(),
-+        )),
-+        _ => network_fallback.filter(|(backends, _)| !backends.is_empty()),
-+    }
++thread_local! {
++    static APPROVAL_CANCELLED: std::cell::RefCell<Option<Arc<std::sync::atomic::AtomicBool>>> =
++        const { std::cell::RefCell::new(None) };
 +}
 +
- pub(crate) fn build_approval_registry(
-     config: &CommandPoliciesConfig,
- ) -> Result<nono_proxy::approval::ApprovalBackendRegistry> {
-@@ -1288,9 +1293,9 @@ mod tests {
-     #[test]
-     fn endpoint_registry_prefers_command_policies_then_network_backends() {
-         let network = BTreeMap::from([("net".to_string(), webhook("https://net.example"))]);
--        let fallback = Some((&network, Some("net".to_string())));
-+        let fallback = Some((&network, Some("net")));
- 
--        let registry = build_proxy_approval_registry(None, fallback.clone(), "sess-1")
-+        let registry = build_proxy_approval_registry(None, fallback, "sess-1")
-             .unwrap()
-             .expect("network backends answer endpoint approvals without command policies");
-         let (name, _) = registry.resolve(None).unwrap();
-```
-
-**File**: `crates/nono-cli/src/profile/credential_provider.rs` (modified, +47/-1)
-```diff
-@@ -24,6 +24,9 @@ pub struct CredentialProviderDef {
-     /// token. Defaults to `Bearer {}`. Use `{}` for a raw token (e.g. Vault).
-     #[serde(default)]
-     pub credential_format: Option<String>,
-+    /// cmd:// credential provider that owns token capture, resolution, and refresh.
-+    #[serde(default, skip_serializing_if = "Option::is_none")]
-+    pub store: Option<String>,
-     /// Optional provider-specific logout/session detection.
-     #[serde(default)]
-     pub credential_store: Option<CredentialProviderStore>,
-@@ -323,7 +326,49 @@ fn validate_credential_provider_references(profile: &Profile) -> Result<()> {
- 
- pub(super) fn validate_credential_provider_resolved(profile: &Profile) -> Result<()> {
-     validate_credential_provider_entries(profile)?;
--    validate_credential_provider_references(profile)
-+    validate_credential_provider_references(profile)?;
-+    for (provider, config) in &profile.credential_providers {
-+        if let Some(reference) = &config.store {
-+            let name = oauth_store_name(reference)?;
-+            let entry = profile.credential_capture.get(name).ok_or_else(|| {
-+                NonoError::ProfileParse(format!(
-+                    "credential_providers.{provider}.store references unknown credential_capture entry '{name}'"
-+                ))
-+            })?;
-+            validate_token_store_entry(name, entry)?;
++/// Run `decide` with `cancelled` as this thread's approval cancellation flag.
++///
++/// Set the flag once nobody will apply the decision (the supervisor gave up
++/// on it). The backends in this module check it before each request they
++/// send, chain step or platform poll, and stop contacting reviewers.
++#[cfg(any(target_os = "linux", test))]
++pub(crate) fn with_approval_cancellation<T>(
++    cancelled: Arc<std::sync::atomic::AtomicBool>,
++    decide: impl FnOnce() -> T,
++) -> T {
++    struct Restore(Option<Arc<std::sync::atomic::AtomicBool>>);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            let previous = self.0.take();
++            APPROVAL_CANCELLED.with(|flag| *flag.borrow_mut() = previous);
 +        }
 +    }
-+    Ok(())
++    let _restore = Restore(APPROVAL_CANCELLED.with(|flag| flag.replace(Some(cancelled))));
++    decide()
 +}
 +
-+pub(crate) fn oauth_store_name(reference: &str) -> Result<&str> {
-+    nono::keystore::validate_cmd_uri(reference).map_err(|_| {
-+        NonoError::ProfileParse(
-+            "OAuth store must be a valid cmd:// credential_capture reference".into(),
-+        )
-+    })?;
-+    reference
-+        .strip_prefix("cmd://")
-+        .ok_or_else(|| NonoError::ProfileParse("OAuth store must use cmd://".into()))
++/// True once the caller of the approval running on this thread has
++/// cancelled it.
++pub(crate) fn approval_cancelled() -> bool {
++    APPROVAL_CANCELLED.with(|flag| {
++        flag.borrow()
++            .as_ref()
++            .is_some_and(|f| f.load(std::sync::atomic::Ordering::SeqCst))
++    })
 +}
 +
-+pub(crate) fn validate_token_store_entry<'a>(
-+    name: &str,
-+    entry: &'a super::CredentialCaptureEntry,
-+) -> Result<&'a super::CredentialCaptureProvider> {
-+    if let Some(provider) = &entry.provider
-+        && !provider.command.is_empty()
-+        && entry.command.is_empty()
-+        && entry.interaction.is_none()
-+        && entry.stdin == super::CredentialCaptureStdinMode::Null
-+        && entry.output == super::CredentialCaptureOutput::default()
-+        && entry.cache_path_regex.is_none()
-+    {
-+        return Ok(provider);
++/// The decision a backend returns, without contacting anyone, once its
++/// caller has cancelled the request. Nobody applies it.
++fn cancelled_decision() -> Option<ApprovalDecision> {
++    approval_cancelled().then(|| ApprovalDecision::Denied {
++        reason: "approval cancelled: session ended before a decision".to_string(),
++    })
++}
++
++/// Whether the backend [`resolve_supervised_approval_backend`] picks for
++/// `default_backend_name` may decide several requests at once.
++///
++/// True only when that backend cannot reach the terminal prompt: prompts
++/// share one TTY and pause the PTY relay, so they must stay serial. A
++/// webhook, or a chain made only of webhooks, can answer concurrently.
++pub(crate) fn supervised_backend_is_concurrent(
++    backends: &BTreeMap<String, ApprovalBackendConfig>,
++    default_backend_name: Option<&str>,
++) -> bool {
++    default_backend_name.is_some_and(|name| {
++        backends.contains_key(name) && !backend_reaches_terminal(backends, name)
++    })
++}
++
+ /// Whether the backend `name` is the terminal prompt or a chain that can
+ /// reach it. Used to warn when there is no terminal to prompt on.
+ pub(crate) fn backend_reaches_terminal(
+@@ -484,6 +543,11 @@ impl WebhookApproval {
+     /// The request gets only what is left of this backend's timeout, both as
+     /// its HTTP timeout and as the server hold hint.
+     fn request_unsigned(&self, body: &[u8], started: Instant) -> Result<ApprovalDecision> {
++        // Checked here as well as on entry: the status notice before this can
++        // block on a redirected stderr while the session ends.
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         let remaining = self.timeout.saturating_sub(started.elapsed());
+         if remaining.is_zero() {
+             return Ok(ApprovalDecision::Timeout);
+@@ -541,6 +605,9 @@ impl WebhookApproval {
+     ) -> Result<ApprovalDecision> {
+         let mut submitted = false;
+         loop {
++            if let Some(cancelled) = cancelled_decision() {
++                return Ok(cancelled);
++            }
+             let remaining = self.timeout.saturating_sub(elapsed());
+             if remaining.is_zero() {
+                 return Ok(ApprovalDecision::Timeout);
+@@ -711,6 +778,9 @@ impl ApprovalBackend for WebhookApproval {
+     }
+ 
+     fn request_approval(&self, request: &ApprovalRequest) -> Result<ApprovalDecision> {
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         let body = serde_json::to_vec(&WebhookApprovalRequest {
+             backend: &self.name,
+             request,
+@@ -816,6 +886,9 @@ impl ChainApproval {
+         request: &ApprovalRequest,
+         deadline: Option<Instant>,
+     ) -> Result<ApprovalDecision> {
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         match deadline {
+             Some(end) if Instant::now() >= end => Ok(ApprovalDecision::Timeout),
+             Some(end) => backend.request_approval_with_deadline(request, end),
+@@ -869,6 +942,9 @@ impl ChainApproval {
+     ) -> ApprovalDecision {
+         let mut reasons = Vec::new();
+         for backend in &self.backends {
++            if let Some(cancelled) = cancelled_decision() {
++                return cancelled;
++            }
+             match Self::request_child(backend, request, deadline) {
+                 Ok(ApprovalDecision::Granted) => return ApprovalDecision::Granted,
+                 Ok(ApprovalDecision::Grante
+```
+
+**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +161/-59)
+```diff
+@@ -372,6 +372,12 @@ pub struct SupervisorConfig<'a> {
+     pub deny_paths: &'a [std::path::PathBuf],
+     /// Backend for approval decisions (terminal prompt, webhook, policy engine)
+     pub approval_backend: &'a dyn ApprovalBackend,
++    /// The same backend as `approval_backend`, present only when it may decide
++    /// several requests at once. The Linux supervisor then decides file-open
++    /// approvals on worker threads, so one slow decision does not stall every
++    /// other trapped open in the sandbox.
++    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++    pub concurrent_approval_backend: Option<Arc<dyn ApprovalBackend>>,
+     /// Session identifier used for audit correlation.
+     pub session_id: &'a str,
+     /// Whether the launching terminal should be attached immediately.
+@@ -2231,67 +2237,70 @@ fn wait_for_child_with_pty(
+         }
+     };
+     let startup_deadline = startup_timeout.map(|cfg| (Instant::now() + cfg.timeout, cfg));
++    // False once the relay's I/O has failed. The child may still run after
++    // closing its terminal, so the loop goes on without the relay: a required
++    // recording must stay monitored until the child exits.
++    let mut relay_live = true;
+ 
+     loop {
+-        let (master_fd, client_fd, attach_fd, resize_fd) = pty.poll_fds();
+-        let mut pfds = [
+-            libc::pollfd {
+-                fd: master_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: client_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: attach_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: resize_fd,
++        if relay_live {
++            let (master_fd, client_fd, attach_fd, resize_fd) = pty.poll_fds();
++            let mut pfds = [master_fd, client_fd, attach_fd, resize_fd].map(|fd| libc::pollfd {
++                fd,
+                 events: libc::POLLIN,
+                 revents: 0,
+-            },
+-        ];
++            });
+ 
+-        let ret = unsafe { libc::poll(pfds.as_mut_ptr(), 4, 200) };
++            // SAFETY: pfds holds four initialized pollfd values for the
++            // duration of the call.
++            let ret = unsafe { libc::poll(pfds.as_mut_ptr(), 4, 200) };
+ 
+-        if ret > 0 {
+-            if !handle_pty_poll_events(
+-                pty,
+-                pfds[0].revents,
+-                pfds[1].revents,
+-                pfds[2].revents,
+-                pfds[3].revents,
+-                "PTY wait loop",
+-            ) {
+-                break;
+-            }
+-        } else if ret < 0 {
+-            let err = std::io::Error::last_os_error();
+-            if err.kind() != std::io::ErrorKind::Interrupted {
+-                warn!("poll() error in PTY wait loop: {}", err);
+-                break;
++            if ret > 0 {
++                if !handle_pty_poll_events(
++                    pty,
++                    pfds[0].revents,
++                    pfds[1].revents,
++                    pfds[2].revents,
++                    pfds[3].revents,
++                    "PTY wait loop",
++                ) {
++                    stop_pty_relay(pty);
++                    relay_live = false;
++                }
++            } else if ret < 0 {
++                let err = std::io::Error::last_os_error();
++                if err.kind() != std::io::ErrorKind::Interrupted {
++                    // waitpid below still ends the loop when the child exits.
++                    warn!("poll() error in PTY wait loop: {}", err);
++                    std::thread::sleep(Duration::from_millis(50));
++                }
+             }
++        } else {
++            std::thread::sleep(Duration::from_millis(200));
+         }
+ 
+-        let pause_requested = drain_pause_pipe();
+-        if pause_requested {
+-            pty.sync_current_terminal_winsize();
++        if relay_live {
++            let pause_requested = drain_pause_pipe();
++            if pause_requested {
++                pty.sync_current_terminal_winsize();
++            }
++            let in_band_detach_requested = pty.take_detach_request();
++            handle_pty_detach_request(Some(pty), pause_requested, in_band_detach_requested);
++            handle_pty_signal_relay(Some(pty));
++            handle_pty_suspension(Some(pty), child);
+         }
+-        let in_band_detach_requested = pty.take_detach_request();
+-        handle_pty_detach_request(Some(pty), pause_requested, in_band_detach_requested);
+-        handle_pty_signal_relay(Some(pty));
+-        handle_pty_suspension(Some(pty), child);
+         handle_pty_capture(Some(pty), child);
+-        service_off_thread_prompts(Some(pty));
++        if relay_live {
++            service_off_thread_prompts(Some(pty));
++        }
+ 
+         match waitpid(child, Some(WaitPidFlag::WNOHANG)) {
+             Ok(Wai
+```
+
+**File**: `crates/nono-cli/src/exec_strategy/clone_files/tests.rs` (modified, +3/-0)
+```diff
+@@ -136,6 +136,7 @@ fn supervise_with_backend(
+         protected_roots: &[],
+         deny_paths: &[],
+         approval_backend: backend,
++        concurrent_approval_backend: None,
+         session_id: "clone-test",
+         attach_initial_client: false,
+         detach_sequence: None,
+@@ -210,6 +211,7 @@ fn supervise_with_backend(
+                     trust_interceptor: None,
+                     pty: None,
+                     unix_socket_decisions: &mut Default::default(),
++                    approvals: None,
+                 },
+                 &mut network_throttle,
+                 &mut ipc_denials,
+@@ -887,6 +889,7 @@ fn full_cli_supervisor_combined_path() -> Result<()> {
+             protected_roots: &[],
+             deny_paths: &[],
+             approval_backend: &Deny,
++            concurrent_approval_backend: None,
+             session_id: "clone-test",
+             attach_initial_client: false,
+             detach_sequence: None,
+```
+
+**File**: `crates/nono-cli/src/exec_strategy/supervisor_linux.rs` (modified, +481/-10)
+```diff
+@@ -123,6 +123,180 @@ pub(super) struct SeccompNotificationState<'a> {
+     pub(super) trust_interceptor: Option<&'a mut TrustInterceptor>,
+     pub(super) pty: Option<&'a mut crate::pty_proxy::PtyProxy>,
+     pub(super) unix_socket_decisions: &'a mut UnixSocketSessionDecisions,
++    /// Present when the approval backend can decide concurrently: file-open
++    /// approvals are then decided on worker threads instead of this one.
++    pub(super) approvals: Option<&'a mut ConcurrentApprovals>,
++}
++
++/// Most file-open approvals decided on worker threads at once. Past this, new
++/// requests are denied: deciding them on the supervisor thread instead would
++/// stall every other trapped open again.
++pub(super) const MAX_CONCURRENT_APPROVALS: usize = 64;
++
++/// A file-open approval sent to the backend. Everything needed to act on the
++/// decision stays here, on the supervisor thread; a worker only gets a copy of
++/// the request.
++struct PendingFsApproval {
++    notify_fd: std::os::fd::RawFd,
++    notif_id: u64,
++    path: std::path::PathBuf,
++    canonicalized: std::path::PathBuf,
++    access: AccessMode,
++    procfs_context: ProcfsAccessContext,
++    verified_digest: Option<String>,
++    request: nono::supervisor::ApprovalRequest,
++    decision_started: Instant,
++}
++
++type ApprovalOutcome = (u64, Result<ApprovalDecision>);
++
++/// File-open approvals decided off the supervisor thread.
++///
++/// Only the backend call runs on a worker. The worker sends its result over a
++/// channel and wakes the supervisor's `poll()` through a socket pair; the
++/// supervisor thread then records, audits and acts on it in
++/// [`finish_fs_approval`], exactly as for a synchronous decision. Workers never
++/// touch the seccomp notify fd.
++pub(super) struct ConcurrentApprovals {
++    backend: Arc<dyn ApprovalBackend>,
++    pending: std::collections::HashMap<u64, PendingFsApproval>,
++    next_ticket: u64,
++    results_tx: std::sync::mpsc::Sender<ApprovalOutcome>,
++    results_rx: std::sync::mpsc::Receiver<ApprovalOutcome>,
++    wake_rx: std::os::unix::net::UnixStream,
++    wake_tx: Arc<std::os::unix::net::UnixStream>,
++    /// Set once pending decisions are abandoned; workers still deciding stop
++    /// contacting reviewers (see `with_approval_cancellation`).
++    cancelled: Arc<std::sync::atomic::AtomicBool>,
++}
++
++impl ConcurrentApprovals {
++    pub(super) fn new(backend: Arc<dyn ApprovalBackend>) -> Result<Self> {
++        let wake_error =
++            |e: std::io::Error| NonoError::SandboxInit(format!("approval wake socket: {e}"));
++        let (wake_rx, wake_tx) = std::os::unix::net::UnixStream::pair().map_err(wake_error)?;
++        // Neither end may block: the supervisor drains whatever is there, and
++        // a worker facing a full buffer can skip its byte because a wake-up is
++        // already queued.
++        wake_rx.set_nonblocking(true).map_err(wake_error)?;
++        wake_tx.set_nonblocking(true).map_err(wake_error)?;
++        let (results_tx, results_rx) = std::sync::mpsc::channel();
++        Ok(Self {
++            backend,
++            pending: std::collections::HashMap::new(),
++            next_ticket: 0,
++            results_tx,
++            results_rx,
++            wake_rx,
++            wake_tx: Arc::new(wake_tx),
++            cancelled: Arc::new(std::sync::atomic::AtomicBool::new(false)),
++        })
 +    }
-+    Err(NonoError::ProfileParse(format!(
-+        "OAuth store credential_capture.{name} requires provider.command and supports timeout and cache TTL settings"
-+    )))
++
++    /// Readable when a worker has finished; poll it to apply decisions promptly.
++    pub(super) fn wake_fd(&self) -> std::os::fd::RawFd {
++        self.wake_rx.as_raw_fd()
++    }
++
++    /// Decide `pending` on a worker thread. Gives it back when the in-flight
++    /// cap is reached or no worker can start; the caller must then deny it.
++    fn submit(
++        &mut self,
++        pending: Box<PendingFsApproval>,
++    ) -> std::result::Result<(), Box<PendingFsApproval>> {
++        if self.pending.len() >= MAX_CONCURRENT_APPROVALS {
++            return Err(pending);
++        }
++        let ticket = self.next_ticket;
++        self.next_ticket = self.next_ticket.wrapping_add(1);
++        let backend = Arc::clone(&self.backend);
++        let request = pending.request.clone();
++        let results = self.results_tx.clone();
++        let wake = Arc::clone(&self.wake_tx);
++        let cancelled = Arc::clone(&self.cancelled);
++        let spawned = std::thread::Builder::new()
++            .name("approval".into())
++            .spawn(move || {
++                let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                    crate::approval_runtime::with_approval_cancellation(cancelled, || {
++                        backend.request_approval(&request)
++                    })
++                }))
++                .unwrap_or_else(|_| {
++                    Err(NonoError::SandboxInit(
++                        "approval worker panicked".to_string(),
++                    ))
++                });
++                // Both fail only once the supervisor has gone, and then no
++                // o
+```
+
+**File**: `crates/nono-cli/src/execution_runtime.rs` (modified, +10/-4)
+```diff
+@@ -853,12 +853,17 @@ pub(crate) fn execute_sandboxed(plan: LaunchPlan) -> Result<()> {
+             // be built or picked, error out — never quietly drop back to the
+             // terminal prompt. Nothing configured returns `None`, keeping the
+             // prompt.
++            let default_approval_backend = flags
++                .approval_defaults
++                .as_ref()
++                .and_then(|d| d.backend.clone());
++            let concurrent_approvals = crate::approval_runtime::supervised_backend_is_concurrent(
++                &flags.approval_backends,
++                default_approval_backend.as_deref(),
++            );
+             let approval_backend = crate::approval_runtime::resolve_supervised_approval_backend(
+                 &flags.approval_backends,
+-                flags
+-                    .approval_defaults
+-                    .as_ref()
+-                    .and_then(|d| d.backend.clone()),
++                default_approval_backend,
+             )?;
+             let exit_result = execute_supervised_runtime(SupervisedRuntimeContext {
+                 session_socket_auth: flags.session_socket_auth,
+@@ -875,6 +880,7 @@ pub(crate) fn execute_sandboxed(plan: LaunchPlan) -> Result<()> {
+                 audit_signer: audit_signer.as_ref(),
+                 redaction_policy: &flags.redaction_policy,
+                 approval_backend,
++                concurrent_approvals,
+                 #[cfg(target_os = "linux")]
+                 network_denial_audit: flags.network_denial_audit,
+                 silent: flags.silent,
+```
+
+**File**: `crates/nono-cli/src/pty_proxy.rs` (modified, +5/-0)
+```diff
+@@ -627,6 +627,11 @@ impl PtyProxy {
+     }
+ 
+     /// Whether the child process is currently using the alternate screen buffer.
++    /// True while a terminal or socket client is attached.
++    pub(crate) fn has_client(&self) -> bool {
++        self.client.is_some()
++    }
++
+     pub fn in_alt_screen(&self) -> bool {
+         self.screen.alternate_screen_active()
+     }
+```
+
+**File**: `crates/nono-cli/src/relay_prompt_gate.rs` (modified, +36/-4)
+```diff
+@@ -36,10 +36,7 @@ pub(crate) struct RelayRegistration<'a> {
+ 
+ impl Drop for RelayRegistration<'_> {
+     fn drop(&mut self) {
+-        let mut state = self.gate.lock();
+-        state.owner = None;
+-        state.paused = false;
+-        self.gate.changed.notify_all();
++        self.gate.release();
+     }
  }
  
- fn validate_credential_provider_store(
-@@ -520,6 +565,7 @@ mod tests {
-                 api_hosts: vec!["https://vault.example.com".to_string()],
-                 inject_header: inject_header.map(str::to_string),
-                 credential_format: credential_format.map(str::to_string),
-+                store: None,
-                 credential_store: None,
-                 helpers: None,
-             },
-```
-
-**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +20/-1)
-```diff
-@@ -6,7 +6,7 @@
- 
- pub(crate) mod builtin;
- pub(crate) mod bundle;
--mod credential_provider;
-+pub(crate) mod credential_provider;
- pub(crate) mod inspection;
- 
- pub use credential_provider::{
-@@ -11607,6 +11607,9 @@ mod tests {
-     fn test_profile_parses_oauth_capture_credential_provider() {
-         let json = r#"{
-             "meta": { "name": "provider-oauth-capture" },
-+            "credential_capture": {
-+                "oauth_vault": { "provider": { "command": ["/usr/local/bin/oauth-vault"] }, "timeout_secs": 5 }
-+            },
-             "credential_providers": {
-                 "claude_code": {
-                     "type": "oauth_capture",
-@@ -11622,6 +11625,7 @@ mod tests {
-                         }
-                     ],
-                     "api_hosts": ["https://api.anthropic.com"],
-+                    "store": "cmd://oauth_vault",
-                     "credential_store": {
-                         "type": "keychain_json",
-                         "service": "Claude Code-credentials",
-@@ -11651,6 +11655,7 @@ mod tests {
-                 }
-             ]
-         }"#;
-+        validate_against_schema(json).expect("provider token store is in the schema");
-         let profile = parse_profile_bytes(json.as_bytes()).expect("provider profile parses");
-         let provider = profile
-             .credential_providers
-@@ -11661,6 +11666,20 @@ mod tests {
-             provider.token_endpoints[0].host,
-             "https://platform.claude.com"
-         );
-+        assert_eq!(provider.store.as_deref(), Some("cmd://oauth_vault"));
-+        validate_credential_provider_resolved(&profile).expect("token store reference is valid");
-+        let mut missing_reference = profile.clone();
-+        missing_reference.credential_capture.clear();
-+        assert!(validate_credential_provider_resolved(&missing_reference).is_err());
-+        let wrong_protocol = json.replace("cmd://oauth_vault", "file://oauth_vault");
-+        assert!(validate_against_schema(&wrong_protocol).is_err());
-+        let mut command_only = profile.clone();
-+        let entry = command_only
-+            .credential_capture
-+            .get_mut("oauth_vault")
-+            .unwrap();
-+        entry.command = entry.provider.take().unwrap().command;
-+        assert!(validate_credential_provider_resolved(&command_only).is_err());
-         assert_eq!(provider.api_hosts, vec!["https://api.anthropic.com"]);
-         assert_eq!(profile.credential_routes[0].provider, "claude_code");
-     }
-```
-
-**File**: `crates/nono-cli/src/profile_runtime.rs` (modified, +2/-0)
-```diff
-@@ -1353,6 +1353,7 @@ mod tests {
-                 api_hosts: Vec::new(),
-                 inject_header: None,
-                 credential_format: None,
-+                store: None,
-                 credential_store: Some(profile::CredentialProviderStore::FileJson {
-                     path: "$HOME/.codex-nono-oauth/auth.json".to_string(),
-                     phantom_fields: vec!["tokens.access_token".to_string()],
-@@ -1408,6 +1409,7 @@ mod tests {
-                 api_hosts: Vec::new(),
-                 inject_header: None,
-                 credential_format: None,
-+                store: None,
-                 credential_store: Some(profile::CredentialProviderStore::FileJson {
-                     path: "$HOME/.codex-nono-oauth/auth.json".to_string(),
-                     phantom_fields: vec!["tokens.access_token".to_string()],
-```
-
-**File**: `crates/nono-cli/src/proxy_command.rs` (modified, +19/-3)
-```diff
-@@ -38,6 +38,11 @@ pub(crate) fn run_proxy(args: ProxyArgs, silent: bool) -> Result<()> {
- 
-     let proxy = build_launch_options(&args)?;
-     let mut proxy_config = build_proxy_config_from_flags(&proxy)?;
-+    crate::proxy_runtime::oauth_store::configure(
-+        &mut proxy_config,
-+        &proxy,
-+        &nono::CapabilitySet::default(),
-+    )?;
- 
-     // Bind + auth settings come from the standalone flags, not the profile.
-     proxy_config.bind_addr = args.listen;
-@@ -114,7 +119,7 @@ pub(crate) fn run_proxy(args: ProxyArgs, silent: bool) -> Result<()> {
-             proxy
-                 .network_approval_defaults
-                 .as_ref()
--                .and_then(|defaults| defaults.backend.clone()),
-+                .and_then(|defaults| defaults.backend.as_deref()),
-         )),
-         &proxy.session_id,
-     )?;
-@@ -833,6 +838,7 @@ mod tests {
+@@ -78,6 +75,14 @@ impl RelayPromptGate {
+         self.state.lock().unwrap_or_else(PoisonError::into_inner)
      }
  
++    /// End the relay's claim on the terminal and wake prompts waiting for it.
++    fn release(&self) {
++        let mut state = self.lock();
++        state.owner = None;
++        state.paused = false;
++        self.changed.notify_all();
++    }
++
+     fn register(&self) -> RelayRegistration<'_> {
+         let mut state = self.lock();
+         state.owner = Some(std::thread::current().id());
+@@ -157,6 +162,13 @@ pub(crate) fn register_relay() -> RelayRegistration<'static> {
+     GATE.register()
+ }
+ 
++/// End the relay's claim before its registration drops, when the relay's
++/// I/O has stopped but the session continues. Off-thread prompts then run
++/// without waiting for a pause.
++pub(crate) fn release_relay() {
++    GATE.release();
++}
++
+ pub(crate) fn relay_active() -> bool {
+     GATE.lock().owner.is_some()
+ }
+@@ -227,6 +239,26 @@ mod tests {
+         assert!(!state.paused);
+     }
+ 
++    #[test]
++    fn releasing_a_stopped_relay_lets_waiting_prompts_run() {
++        let gate = leak_gate();
++        let registration = gate.register();
++        let requester = std::thread::spawn(move || {
++            gate.run_paused(Instant::now() + Duration::from_secs(5), || 7)
++        });
++        while gate.lock().pending == 0 {
++            std::thread::sleep(Duration::from_millis(1));
++        }
++
++        // The relay's I/O stopped; the supervisor loop never pauses it again.
++        gate.release();
++        assert_eq!(requester.join().expect("join requester"), Some(7));
++        // New prompts no longer wait, and the later drop is harmless.
++        assert_eq!(gate.run_paused(Instant::now(), || 8), Some(8));
++        drop(registration);
++        assert!(gate.lock().owner.is_none());
++    }
++
      #[test]
-+    #[cfg(unix)]
-     fn profile_credential_provider_and_route_carry_through()
-     -> std::result::Result<(), Box<dyn std::error::Error>> {
-         let _lock = ENV_LOCK
-@@ -845,6 +851,9 @@ mod tests {
-             &profile_path,
-             r#"{
-                 "meta": { "name": "provider-test" },
-+                "credential_capture": {
-+                    "oauth_vault": { "provider": { "command": ["/usr/bin/true"] } }
-+                },
-                 "credential_providers": {
-                     "example": {
-                         "type": "oauth_capture",
-@@ -853,7 +862,8 @@ mod tests {
-                             "path": "/oauth/token",
-                             "response_fields": [{ "path": "access_token" }]
-                         }],
--                        "api_hosts": ["https://api.example.com"]
-+                        "api_hosts": ["https://api.example.com"],
-+                        "store": "cmd://oauth_vault"
-                     }
-                 },
-                 "credential_routes": [{
-@@ -874,7 +884,13 @@ mod tests {
-         assert_eq!(opts.credential_routes[0].name, "example");
-         assert_eq!(opts.credential_routes[0].provider, "example");
+     fn off_thread_prompt_fails_closed_when_pause_never_arrives() {
+         let gate = leak_gate();
+```
+
+**File**: `crates/nono-cli/src/supervised_runtime.rs` (modified, +9/-0)
+```diff
+@@ -43,6 +43,10 @@ pub(crate) struct SupervisedRuntimeContext<'a> {
+     /// resolved from the profile `security.approval_backends`. `None` falls
+     /// back to the terminal in local/advisory mode and denies in enforced mode.
+     pub(crate) approval_backend: Option<Arc<dyn nono::ApprovalBackend>>,
++    /// Whether `approval_backend` may decide several requests at once (it
++    /// cannot reach the terminal prompt). See
++    /// [`crate::approval_runtime::supervised_backend_is_concurrent`].
++    pub(crate) concurrent_approvals: bool,
+     /// Budget for recording denied network syscalls individually.
+     #[cfg(target_os = "linux")]
+     pub(crate) network_denial_audit: crate::profile::NetworkDenialAuditLimits,
+@@ -237,6 +241,7 @@ pub(crate) fn execute_supervised_runtime(ctx: SupervisedRuntimeContext<'_>) -> R
+         audit_signer,
+         redaction_policy,
+         approval_backend: configured_approval_backend,
++        concurrent_approvals,
+         #[cfg(target_os = "linux")]
+         network_denial_audit,
+         silent,
+@@ -374,6 +379,10 @@ pub(crate) fn execute_supervised_runtime(ctx: SupervisedRuntimeContext<'_>) -> R
+         protected_roots: protected_roots.as_paths(),
+         deny_paths: &supervisor_deny_paths,
+         approval_backend,
++        concurrent_approval_backend: configured_approval_backend
++            .as_ref()
++            .filter(|_| concurrent_approvals)
++            .map(Arc::clone),
+         session_id: &supervisor_session_id,
+         attach_initial_client: !session.detached_start,
+         detach_sequence: session.detach_sequence.as_deref(),
+```
+
+---
+
+### Incident Patch 2: `784eb13d` (2026-12-01)
+**Commit Message**: fix(proxy): raise single header line limit to 32 KiB (#2390)
+
+Request, status, and header lines were capped at 8 KiB while the cumulative
+header block allows 64 KiB, rejecting large encrypted state/token headers and
+long OAuth authorization URLs. Add MAX_HEADER_LINE_SIZE (32 KiB) for those
+lines; the 64 KiB total and the 8 KiB chunk-size/trailer cap are unchanged.
+
+Signed-off-by: Leonardo Zanivan <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-proxy/src/external.rs` (modified, +2/-2)
+```diff
+@@ -66,7 +66,7 @@ pub async fn connect_via_proxy(
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut response_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await
+     .map_err(|e| {
+@@ -90,7 +90,7 @@ pub async fn connect_via_proxy(
+         line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await
+         .map_err(|e| {
+```
+
+**File**: `crates/nono-proxy/src/line_reader.rs` (modified, +29/-1)
+```diff
+@@ -6,9 +6,14 @@
  
--        let config = build_proxy_config_from_flags(&opts)?;
-+        let mut config = build_proxy_config_from_flags(&opts)?;
-+        crate::proxy_runtime::oauth_store::configure(
-+            &mut config,
-+            &opts,
-+            &nono::CapabilitySet::default(),
-+        )?;
-+        assert!(config.oauth_capture_command_stores.contains_key("example"));
-         assert_eq!(config.oauth_capture.len(), 1);
-         assert_eq!(config.oauth_capture[0].provider, "example");
-         assert_eq!(config.routes.len(), 1);
+ use tokio::io::{AsyncBufRead, AsyncBufReadExt};
+ 
+-/// Cap on a single line read via [`read_line_limited`] / [`read_line_limited_string`].
++/// Cap on a chunk-size or trailer line read via [`read_line_limited`] / [`read_line_limited_string`].
+ pub(crate) const MAX_LINE_SIZE: usize = 8 * 1024;
+ 
++/// Cap on a single request/status/header line: half of the 64 KiB cumulative
++/// header-block budget so one large header (cookies, JWTs) is not rejected
++/// below it.
++pub(crate) const MAX_HEADER_LINE_SIZE: usize = 32 * 1024;
++
+ /// Read one line from `reader`, erroring once `max_len` bytes buffer without a
+ /// newline. `Ok(None)` on clean EOF; otherwise mirrors `read_line`'s semantics.
+ pub(crate) async fn read_line_limited<R>(
+@@ -140,4 +145,27 @@ mod tests {
+                 .is_err()
+         );
+     }
++
++    #[tokio::test]
++    async fn header_line_cap_accepts_lines_above_chunk_line_cap() {
++        let mut line = vec![b'a'; MAX_LINE_SIZE * 2];
++        line.extend_from_slice(b"\r\n");
++        let mut reader = tokio::io::BufReader::new(&line[..]);
++        let got = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
++            .await
++            .unwrap();
++        assert_eq!(got.unwrap().len(), MAX_LINE_SIZE * 2 + 2);
++    }
++
++    #[tokio::test]
++    async fn header_line_cap_rejects_line_over_limit() {
++        let mut line = vec![b'a'; MAX_HEADER_LINE_SIZE];
++        line.extend_from_slice(b"\r\n");
++        let mut reader = tokio::io::BufReader::new(&line[..]);
++        assert!(
++            read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
++                .await
++                .is_err()
++        );
++    }
+ }
+```
+
+**File**: `crates/nono-proxy/src/server.rs` (modified, +4/-4)
+```diff
+@@ -1734,7 +1734,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut first_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await?;
+ 
+@@ -1749,7 +1749,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+         let n = line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await?;
+         if n == 0 || line.trim().is_empty() {
+@@ -1886,7 +1886,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+                                     line_reader::read_line_limited_string(
+                                         &mut buf_reader,
+                                         &mut retry_line,
+-                                        line_reader::MAX_LINE_SIZE,
++                                        line_reader::MAX_HEADER_LINE_SIZE,
+                                     )
+                                     .await?;
+                                     if retry_line.is_empty() {
+@@ -1898,7 +1898,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+                                         let n = line_reader::read_line_limited_string(
+                                             &mut buf_reader,
+                                             &mut line,
+-                                            line_reader::MAX_LINE_SIZE,
++                                            line_reader::MAX_HEADER_LINE_SIZE,
+                                         )
+                                         .await?;
+                                         if n == 0 || line.trim().is_empty() {
+```
+
+**File**: `crates/nono-proxy/src/tls_intercept/handle.rs` (modified, +2/-2)
+```diff
+@@ -417,7 +417,7 @@ where
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut first_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await?;
+     if first_line.is_empty() {
+@@ -430,7 +430,7 @@ where
+         let n = line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await?;
+         if n == 0 || line.trim().is_empty() {
+```
+
+**File**: `crates/nono-proxy/src/tls_intercept/websocket.rs` (modified, +7/-7)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ use super::http1::{self, HeaderField};
+ use crate::error::{ProxyError, Result};
+-use crate::line_reader::{MAX_LINE_SIZE, read_line_limited};
++use crate::line_reader::{MAX_HEADER_LINE_SIZE, read_line_limited};
+ use crate::reverse;
+ use base64::Engine as _;
+ use sha1::{Digest, Sha1};
+@@ -39,7 +39,7 @@ where
+ {
+     let read = async {
+         let mut reader = BufReader::new(&mut *upstream);
+-        let status_line_bytes = read_line_limited(&mut reader, MAX_LINE_SIZE)
++        let status_line_bytes = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
+             .await?
+             .ok_or_else(|| ProxyError::UpstreamConnect {
+                 host: host.to_string(),
+@@ -51,7 +51,7 @@ where
+         let status = parse_status_line(&status_line)?;
+         let mut header_bytes = Vec::new();
+         loop {
+-            let line = read_line_limited(&mut reader, MAX_LINE_SIZE)
++            let line = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
+                 .await?
+                 .ok_or_else(|| ProxyError::UpstreamConnect {
+                     host: host.to_string(),
+@@ -131,9 +131,9 @@ mod tests {
+     // unbounded buffer until the 30s connect timeout (or OOM) kicks in.
+     #[tokio::test]
+     async fn read_response_rejects_unterminated_status_line() {
+-        let (mut client, server) = tokio::io::duplex(MAX_LINE_SIZE * 2);
++        let (mut client, server) = tokio::io::duplex(MAX_HEADER_LINE_SIZE * 2);
+         client
+-            .write_all(&vec![b'a'; MAX_LINE_SIZE + 1])
++            .write_all(&vec![b'a'; MAX_HEADER_LINE_SIZE + 1])
+             .await
+             .unwrap();
+         client.flush().await.unwrap();
+@@ -148,13 +148,13 @@ mod tests {
+     // though it's still under the cumulative MAX_HEADER_SIZE budget.
+     #[tokio::test]
+     async fn read_response_rejects_unterminated_header_line() {
+-        let (mut client, server) = tokio::io::duplex(MAX_LINE_SIZE * 2);
++        let (mut client, server) = tokio::io::duplex(MAX_HEADER_LINE_SIZE * 2);
+         client
+             .write_all(b"HTTP/1.1 101 Switching Protocols\r\n")
+             .await
+             .unwrap();
+         client
+-            .write_all(&vec![b'a'; MAX_LINE_SIZE + 1])
++            .write_all(&vec![b'a'; MAX_HEADER_LINE_SIZE + 1])
+             .await
+             .unwrap();
+         client.flush().await.unwrap();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2390** (2026-12-01): fix(proxy): raise single header line limit to 32 KiB (@panga)
+- **PR #2388** (2026-12-01): feat(cli): resolve file-open approvals concurrently on Linux (@lukehinds)
 - **PR #2385** (2026-11-30): chore(deps): bump the routine-rust group across 1 directory with 10 updates (@dependabot[bot])
 - **PR #2384** (2026-11-30): chore(deps): bump jsonschema from 0.61.2 to 0.63.2 (@dependabot[bot])
 - **PR #2383** (closed): chore(deps): bump the routine-rust group with 11 updates (@dependabot[bot])
 - **PR #2382** (2026-11-30): chore(deps): bump cachix/install-nix-action from 31.11.5 to 32.1.0 (@dependabot[bot])
-- **PR #2381** (2026-11-30): chore(deps): bump the routine-actions group with 2 updates (@dependabot[bot])
-- **PR #2380** (2026-11-30): chore(deps): bump the sigstore group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -3378,31 +3797,62 @@ Signed-off-by: Kurtis Charnock <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. oauth): support command-backed token stores
+## X. cli): resolve file-open approvals concurrently on Linux
 
 **RULE**:
-When implementing operations in `crates/nono-cli/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/approval_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7e3a269c`: oauth): support command-backed token stores. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e72d480`: cli): resolve file-open approvals concurrently on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/Cargo.toml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/approval_runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-tokio = { version = "1", features = ["io-std", "macros", "process", "rt-multi-thread", "signal"] }
+thread_local! {
+    static APPROVAL_CANCELLED: std::cell::RefCell<Option<Arc<std::sync::atomic::AtomicBool>>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Run `decide` with `cancelled` as this thread's approval cancellation flag.
+///
+/// Set the flag once nobody will apply the decision (the supervisor gave up
+/// on it). The backends in this module check it before each request they
+/// send, chain step or platform poll, and stop contacting reviewers.
+#[cfg(any(target_os = "linux", test))]
+pub(crate) fn with_approval_cancellation<T>(
+    cancelled: Arc<std::sync::atomic::AtomicBool>,
+    decide: impl FnOnce() -> T,
+) -> T {
+    struct Restore(Option<Arc<std::sync::atomic::AtomicBool>>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            let previous = self.0.take();
+            APPROVAL_CANCELLED.with(|flag| *flag.borrow_mut() = previous);
+        }
+    }
+    let _restore = Restore(APPROVAL_CANCELLED.with(|flag| flag.replace(Some(cancelled))));
+    decide()
+}
+
+/// True once the caller of the approval running on this thread has
+/// cancelled it.
+pub(crate) fn approval_cancelled() -> bool {
+    APPROVAL_CANCELLED.with(|flag| {
+        flag.borrow()
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-tokio = { version = "1", features = ["io-std", "macros", "rt-multi-thread", "signal"] }
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7e3a269c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e72d480` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

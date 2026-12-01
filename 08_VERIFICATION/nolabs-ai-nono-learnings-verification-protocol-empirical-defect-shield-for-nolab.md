@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T16:49:20.287Z",
+  "timestamp": "2026-12-01T16:29:48.153Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-nolabs-ai-nono-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [nolabs-ai-nono-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T16:49:20.287Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T16:29:48.153Z`  
 > **Learning ID**: `LEARN-EVO-nolabs-ai-nono-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source**: github ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
-> **Source Version**: `c95ddd89`  
+> **Source Version**: `4e72d480`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T16:49:10.050Z  
+> **Timestamp**: 2026-12-01T16:29:42.020Z  
 > **Learning ID**: `learn-github-nolabs-ai-nono`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nolabs-ai-nono-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/nolabs-ai/nono](https://github.com/nolabs-ai/nono))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:49:10.044Z  
+> **Harvest Timestamp**: 2026-12-01T16:29:42.014Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: agent runtime security - zero trust, zero setup, zero latency agent sandboxing
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 5161 stars
+- **Stars / Engagement**: 5173 stars
 
 ---
 
@@ -2984,15 +2984,13 @@ mod tests {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2379** (2026-11-30): **fix(proxy): allow ambiguous paths for catch-all endpoint rules**
-  *Symptoms*: Refactor the CLI query logic to use the proxy's compiled rule engine, ensuring that `nono why` results stay in sync with actual enforcement. This replaces the manual glob matching in the CLI with the proxy's own normalization and validation logic.  Update the endpoint rule matcher to permit ambiguous paths—such as those containing encoded separators or dots—whenever the verdict for a method is path-independent. This specifically enables catch-all rules (`/**`) to work with scoped npm packages and GitLab project IDs that were previously rejected as ambiguous.  This change also improves observability by providing specific reasons for endpoint denials in logs and CLI output, distinguishing between path ambiguity refusals and standard rule mismatches.  Closes: #1956   Signed-off-by: Luke Hinds <lukehinds@gmail.com>
+- **Issue #2390** (2026-12-01): **fix(proxy): raise single header line limit to 32 KiB**
+  *Symptoms*: ## Linked Issue  Closes #2389  ## Summary  The proxy rejected any single request, status, or header line over 8 KiB, even though the cumulative header block is allowed up to 64 KiB. Products that send large encrypted state or token headers (and OAuth authorization URLs with a large `state` parameter) failed on HTTP/1.1, and on HTTP/2 clients via their `CONNECT` request head.  This adds `MAX_HEADER_LINE_SIZE` (32 KiB) and uses it for request, status, and header lines in `server.rs`, `external.rs`, `tls_intercept/handle.rs`, and `tls_intercept/websocket.rs`. The 64 KiB cumulative header cap is unchanged, so total buffered head size per connection does not grow. Chunk-size and trailer lines keep the 8 KiB `MAX_LINE_SIZE`. Oversized lines still fail closed.  ## Agent Disclosure  An AI agent (Claude Code) drafted this PR at the contributor's direction. The contributor reviews it and submits it. Consulted `crates/nono-proxy/src/line_reader.rs`, `server.rs`, `external.rs`, `tls_intercept/handle.rs`, `tls_intercept/websocket.rs`, AGENTS.md, and the PR template. The change follows repository requirements: no `unwrap`/`expect` outside tests, and a conventional commit with DCO sign-off.  ## Test Plan  - New unit tests in `line_reader.rs`: a line above 8 KiB is accepted under the header-line cap, and a line at the cap is rejected. - Existing websocket oversized-line tests updated to the new constant. - `cargo test -p nono-proxy` and `cargo clippy -p nono-proxy --all-targets -- -D warning
   **Post-Mortem & Fix Analysis**:
-  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +770 | | Lines removed | -95 | | Total changed | 865 | | **Classification** | **Large (> 300 lines)** |  ### Affected crates  - **crates/nono-proxy** — **downstream consumers depend on this crate**. API or behaviour changes will affect external callers; treat any breaking change with extra scrutiny. - **crates/nono-cli** — CLI changes. Verify argument parsing, flag documentation, and UX behaviour across supported platforms.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
+  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +44 | | Lines removed | -16 | | Total changed | 60 | | **Classification** | **Medium (50–300 lines)** |  ### Affected crates  - **crates/nono-proxy** — **downstream consumers depend on this crate**. API or behaviour changes will affect external callers; treat any breaking change with extra scrutiny.  ### Blast radius — Contained  This PR touches: **source code**  --- <sub>Updated automatically on each push to this PR.</sub>
 
-- **Issue #2378** (2026-11-30): **fix(profile): resolve advisory platform inheritance**
-  *Symptoms*: ## Linked Issue  Maintainer-directed follow-up to #2373.  ## Summary  Resolve `@platform` in profile validation, inspection, draft promotion, and `why` using a fresh verified Advisory assignment. Offline validation fails for platform-dependent profiles. Signed bundle export continues to require self-contained sources.  ## Test Plan  Live local enterprise platform (temporary paths omitted):  ```text $ nono profile validate poc-claude   [ok]  JSON syntax valid   [ok]  All 18 group references valid   Result: valid  $ nono profile show poc-claude nono profile: profile 'poc-claude'   Extends:      @platform       …/baseline.txt       …/b.txt       …/a.txt ```  With the platform stopped, the same validation exited 1 with `Connection refused`. `make ci` and the Linux managed-policy suite passed.  ## Checklist  - [x] Maintainer-directed routine work - [x] DCO sign-off - [x] Regression tests and protocol documentation 
-  **Post-Mortem & Fix Analysis**:
-  > <!-- pr-review-summary -->  ## PR Review Summary  ### Size  | Metric | Value | |--------|-------| | Lines added | +410 | | Lines removed | -76 | | Total changed | 486 | | **Classification** | **Large (> 300 lines)** |  ### Affected crates  - **crates/nono-cli** — CLI changes. Verify argument parsing, flag documentation, and UX behaviour across supported platforms.  ### Blast radius — Moderate  This PR touches: **source code,documentation**  --- <sub>Updated automatically on each push to this PR.</sub>
+- **Issue #2389** (2026-12-01): **proxy single header or request line over 8 KiB is rejected**
+  *Symptoms*: ### What happened?  The proxy rejects any single HTTP request, status, or header line longer than 8 KiB, and the connection is dropped with a read error instead of a `431`. This happens on HTTP/1.1 directly. It also happens for HTTP/2 clients, because they reach the proxy through an HTTP/1.1 `CONNECT` and that request head is read with the same limit.  This breaks products that send large encrypted state or token headers, and OAuth authorization requests with a large encrypted `state` query parameter.  ### What did you expect to happen?  A single header or request line up to a sensible fraction of the 64 KiB header-block budget is accepted and forwarded. A line over the limit still fails closed.  ### Steps to reproduce  1. Start the proxy with any route or tunnel that forwards to an HTTP/1.1 upstream. 2. Send a request with one header line larger than 8 KiB. 3. The connection is closed without a response.   ### Relevant output or logs  ```shell  ```  ### nono version  0.82.0  ### Operating system  macOS  ### OS version / distro  macOS  ### Kernel version (Linux only)  _No response_  ### Profile (if relevant)  ```json  ```  ### Additional context  _No response_
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -3009,1080 +3007,788 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c95ddd89` (2026-11-30)
-**Commit Message**: fix(proxy): allow ambiguous paths for catch-all endpoint rules (#2379)
+### Incident Patch 1: `4e72d480` (2026-12-01)
+**Commit Message**: feat(cli): resolve file-open approvals concurrently on Linux (#2388)
 
-* fix(proxy): allow ambiguous paths for catch-all endpoint rules
+* feat(cli): resolve file-open approvals concurrently on Linux
 
-Refactor the CLI query logic to use the proxy's compiled rule engine, ensuring that `nono why` results stay in sync with actual enforcement. This replaces the manual glob matching in the CLI with the proxy's own normalization and validation logic.
+When the default approval backend cannot reach the terminal prompt (a
+webhook, or a chain made only of webhooks), handle seccomp file-open
+approvals on background worker threads up to a limit of 64 concurrent
+in-flight requests.
 
-Update the endpoint rule matcher to permit ambiguous paths—such as those containing encoded separators or dots—whenever the verdict for a method is path-independent. This specifically enables catch-all rules (`/**`) to work with scoped npm packages and GitLab project IDs that were previously rejected as ambiguous.
-
-This change also improves observability by providing specific reasons for endpoint denials in logs and CLI output, distinguishing between path ambiguity refusals and standard rule mismatches.
+This ensures that one slow approval request does not block the main
+supervisor event loop or stall other file operations taking place inside
+the sandbox. Terminal prompts and other approval types remain serial to
+prevent TTY interleaving.
 
 Signed-off-by: Luke Hinds <[REDACTED_EMAIL]>
 
-* refactor(proxy): refine ambiguous path reporting and safety
+* feat(cli): cancel pending approval workers on supervisor shutdown
 
-The proxy and CLI now distinguish between requests refused because no rule matched versus those refused due to path ambiguity. This provides clearer feedback when using the `nono why` command an
+Add cancellation flags to approval backends and runtime to prevent hanging workers when sessions end early. Release the PTY prompt gate when PTY relay I/O stops so prompts can complete without waiting for a relay pause that will never arrive.
 
-**File**: `crates/nono-cli/src/query_ext.rs` (modified, +153/-26)
+- Introduce `with_approval_cancellation` thread-local state checked by webhooks and chain steps
+- Add `cancel_workers` call when `ConcurrentApprovals` drops or abandons pending requests
+- Implement `stop_pty_relay` and `release_relay` to
+
+**File**: `crates/nono-cli/src/approval_runtime.rs` (modified, +181/-0)
 ```diff
-@@ -539,19 +539,6 @@ fn parse_host_input(input: &str) -> (String, Option<String>) {
-     }
+@@ -94,6 +94,65 @@ pub(crate) fn resolve_supervised_approval_backend(
+     Ok(Some(backend))
  }
  
--/// Normalize a URL path for endpoint rule matching (mirrors proxy behavior).
--fn normalize_path(path: &str) -> String {
--    let path = path.split('?').next().unwrap_or(path);
--    let binary = urlencoding::decode_binary(path.as_bytes());
--    let decoded = String::from_utf8_lossy(&binary);
--    let segments: Vec<&str> = decoded.split('/').filter(|s| !s.is_empty()).collect();
--    if segments.is_empty() {
--        "/".to_string()
--    } else {
--        format!("/{}", segments.join("/"))
--    }
--}
--
- /// `nono why` has no request method, so endpoint policies are evaluated for
- /// the method a plain fetch uses.
- const QUERY_ENDPOINT_METHOD: &str = "GET";
-@@ -585,12 +572,16 @@ fn endpoint_path_result(
++thread_local! {
++    static APPROVAL_CANCELLED: std::cell::RefCell<Option<Arc<std::sync::atomic::AtomicBool>>> =
++        const { std::cell::RefCell::new(None) };
++}
++
++/// Run `decide` with `cancelled` as this thread's approval cancellation flag.
++///
++/// Set the flag once nobody will apply the decision (the supervisor gave up
++/// on it). The backends in this module check it before each request they
++/// send, chain step or platform poll, and stop contacting reviewers.
++#[cfg(any(target_os = "linux", test))]
++pub(crate) fn with_approval_cancellation<T>(
++    cancelled: Arc<std::sync::atomic::AtomicBool>,
++    decide: impl FnOnce() -> T,
++) -> T {
++    struct Restore(Option<Arc<std::sync::atomic::AtomicBool>>);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            let previous = self.0.take();
++            APPROVAL_CANCELLED.with(|flag| *flag.borrow_mut() = previous);
++        }
++    }
++    let _restore = Restore(APPROVAL_CANCELLED.with(|flag| flag.replace(Some(cancelled))));
++    decide()
++}
++
++/// True once the caller of the approval running on this thread has
++/// cancelled it.
++pub(crate) fn approval_cancelled() -> bool {
++    APPROVAL_CANCELLED.with(|flag| {
++        flag.borrow()
++            .as_ref()
++            .is_some_and(|f| f.load(std::sync::atomic::Ordering::SeqCst))
++    })
++}
++
++/// The decision a backend returns, without contacting anyone, once its
++/// caller has cancelled the request. Nobody applies it.
++fn cancelled_decision() -> Option<ApprovalDecision> {
++    approval_cancelled().then(|| ApprovalDecision::Denied {
++        reason: "approval cancelled: session ended before a decision".to_string(),
++    })
++}
++
++/// Whether the backend [`resolve_supervised_approval_backend`] picks for
++/// `default_backend_name` may decide several requests at once.
++///
++/// True only when that backend cannot reach the terminal prompt: prompts
++/// share one TTY and pause the PTY relay, so they must stay serial. A
++/// webhook, or a chain made only of webhooks, can answer concurrently.
++pub(crate) fn supervised_backend_is_concurrent(
++    backends: &BTreeMap<String, ApprovalBackendConfig>,
++    default_backend_name: Option<&str>,
++) -> bool {
++    default_backend_name.is_some_and(|name| {
++        backends.contains_key(name) && !backend_reaches_terminal(backends, name)
++    })
++}
++
+ /// Whether the backend `name` is the terminal prompt or a chain that can
+ /// reach it. Used to warn when there is no terminal to prompt on.
+ pub(crate) fn backend_reaches_terminal(
+@@ -484,6 +543,11 @@ impl WebhookApproval {
+     /// The request gets only what is left of this backend's timeout, both as
+     /// its HTTP timeout and as the server hold hint.
+     fn request_unsigned(&self, body: &[u8], started: Instant) -> Result<ApprovalDecision> {
++        // Checked here as well as on entry: the status notice before this can
++        // block on a redirected stderr while the session ends.
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         let remaining = self.timeout.saturating_sub(started.elapsed());
+         if remaining.is_zero() {
+             return Ok(ApprovalDecision::Timeout);
+@@ -541,6 +605,9 @@ impl WebhookApproval {
+     ) -> Result<ApprovalDecision> {
+         let mut submitted = false;
+         loop {
++            if let Some(cancelled) = cancelled_decision() {
++                return Ok(cancelled);
++            }
+             let remaining = self.timeout.saturating_sub(elapsed());
+             if remaining.is_zero() {
+                 return Ok(ApprovalDecision::Timeout);
+@@ -711,6 +778,9 @@ impl ApprovalBackend for WebhookApproval {
+     }
+ 
+     fn request_approval(&self, request: &ApprovalRequest) -> Result<ApprovalDecision> {
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         let body = serde_json::to_vec(&WebhookApprovalRequest {
+             backend: &self.name,
+             request,
+@@ -816,6 +886,9 @@ impl ChainApproval {
+         request: &ApprovalRequest,
+         deadline: Option<Instant>,
+     ) -> Result<ApprovalDecision> {
++        if let Some(cancelled) = cancelled_decision() {
++            return Ok(cancelled);
++        }
+         match deadline {
+             Some(end) if Instant::now() >= end => Ok(ApprovalDecision::Timeout),
+             Some(end) => backend.request_approval_with_deadline(request, end),
+@@ -869,6 +942,9 @@ impl ChainApproval {
+     ) -> ApprovalDecision {
+         let mut reasons = Vec::new();
+         for backend in &self.backends {
++            if let Some(cancelled) = cancelled_decision() {
++                return cancelled;
++            }
+             match Self::request_child(backend, request, deadline) {
+                 Ok(ApprovalDecision::Granted) => return ApprovalDecision::Granted,
+                 Ok(ApprovalDecision::Grante
+```
+
+**File**: `crates/nono-cli/src/exec_strategy.rs` (modified, +161/-59)
+```diff
+@@ -372,6 +372,12 @@ pub struct SupervisorConfig<'a> {
+     pub deny_paths: &'a [std::path::PathBuf],
+     /// Backend for approval decisions (terminal prompt, webhook, policy engine)
+     pub approval_backend: &'a dyn ApprovalBackend,
++    /// The same backend as `approval_backend`, present only when it may decide
++    /// several requests at once. The Linux supervisor then decides file-open
++    /// approvals on worker threads, so one slow decision does not stall every
++    /// other trapped open in the sandbox.
++    #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
++    pub concurrent_approval_backend: Option<Arc<dyn ApprovalBackend>>,
+     /// Session identifier used for audit correlation.
+     pub session_id: &'a str,
+     /// Whether the launching terminal should be attached immediately.
+@@ -2231,67 +2237,70 @@ fn wait_for_child_with_pty(
+         }
      };
+     let startup_deadline = startup_timeout.map(|cfg| (Instant::now() + cfg.timeout, cfg));
++    // False once the relay's I/O has failed. The child may still run after
++    // closing its terminal, so the loop goes on without the relay: a required
++    // recording must stay monitored until the child exits.
++    let mut relay_live = true;
  
-     let Some(policy) = &de.endpoint_policy else {
--        return if path_matches_endpoint_rules(path, &de.endpoints) {
-+        let verdict = endpoint_rules_verdict(path, &de.endpoints);
-+        return if verdict == EndpointRulesVerdict::Allowed {
-             allowed()
-         } else {
-+            let cause = nono_proxy::config::endpoint_rules_denial_cause(
-+                verdict == EndpointRulesVerdict::AmbiguousPath,
+     loop {
+-        let (master_fd, client_fd, attach_fd, resize_fd) = pty.poll_fds();
+-        let mut pfds = [
+-            libc::pollfd {
+-                fd: master_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: client_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: attach_fd,
+-                events: libc::POLLIN,
+-                revents: 0,
+-            },
+-            libc::pollfd {
+-                fd: resize_fd,
++        if relay_live {
++            let (master_fd, client_fd, attach_fd, resize_fd) = pty.poll_fds();
++            let mut pfds = [master_fd, client_fd, attach_fd, resize_fd].map(|fd| libc::pollfd {
++                fd,
+                 events: libc::POLLIN,
+                 revents: 0,
+-            },
+-        ];
++            });
+ 
+-        let ret = unsafe { libc::poll(pfds.as_mut_ptr(), 4, 200) };
++            // SAFETY: pfds holds four initialized pollfd values for the
++            // duration of the call.
++            let ret = unsafe { libc::poll(pfds.as_mut_ptr(), 4, 200) };
+ 
+-        if ret > 0 {
+-            if !handle_pty_poll_events(
+-                pty,
+-                pfds[0].revents,
+-                pfds[1].revents,
+-                pfds[2].revents,
+-                pfds[3].revents,
+-                "PTY wait loop",
+-            ) {
+-                break;
+-            }
+-        } else if ret < 0 {
+-            let err = std::io::Error::last_os_error();
+-            if err.kind() != std::io::ErrorKind::Interrupted {
+-                warn!("poll() error in PTY wait loop: {}", err);
+-                break;
++            if ret > 0 {
++                if !handle_pty_poll_events(
++                    pty,
++                    pfds[0].revents,
++                    pfds[1].revents,
++                    pfds[2].revents,
++                    pfds[3].revents,
++                    "PTY wait loop",
++                ) {
++                    stop_pty_relay(pty);
++                    relay_live = false;
++                }
++            } else if ret < 0 {
++                let err = std::io::Error::last_os_error();
++                if err.kind() != std::io::ErrorKind::Interrupted {
++                    // waitpid below still ends the loop when the child exits.
++                    warn!("poll() error in PTY wait loop: {}", err);
++                    std::thread::sleep(Duration::from_millis(50));
++                }
+             }
++        } else {
++            std::thread::sleep(Duration::from_millis(200));
+         }
+ 
+-        let pause_requested = drain_pause_pipe();
+-        if pause_requested {
+-            pty.sync_current_terminal_winsize();
++        if relay_live {
++            let pause_requested = drain_pause_pipe();
++            if pause_requested {
++                pty.sync_current_terminal_winsize();
++            }
++            let in_band_detach_requested = pty.take_detach_request();
++            handle_pty_detach_request(Some(pty), pause_requested, in_band_detach_requested);
++            handle_pty_signal_relay(Some(pty));
++            handle_pty_suspension(Some(pty), child);
+         }
+-        let in_band_detach_requested = pty.take_detach_request();
+-        handle_pty_detach_request(Some(pty), pause_requested, in_band_detach_requested);
+-        handle_pty_signal_relay(Some(pty));
+-        handle_pty_suspension(Some(pty), child);
+         handle_pty_capture(Some(pty), child);
+-        service_off_thread_prompts(Some(pty));
++        if relay_live {
++            service_off_thread_prompts(Some(pty));
++        }
+ 
+         match waitpid(child, Some(WaitPidFlag::WNOHANG)) {
+             Ok(Wai
+```
+
+**File**: `crates/nono-cli/src/exec_strategy/clone_files/tests.rs` (modified, +3/-0)
+```diff
+@@ -136,6 +136,7 @@ fn supervise_with_backend(
+         protected_roots: &[],
+         deny_paths: &[],
+         approval_backend: backend,
++        concurrent_approval_backend: None,
+         session_id: "clone-test",
+         attach_initial_client: false,
+         detach_sequence: None,
+@@ -210,6 +211,7 @@ fn supervise_with_backend(
+                     trust_interceptor: None,
+                     pty: None,
+                     unix_socket_decisions: &mut Default::default(),
++                    approvals: None,
+                 },
+                 &mut network_throttle,
+                 &mut ipc_denials,
+@@ -887,6 +889,7 @@ fn full_cli_supervisor_combined_path() -> Result<()> {
+             protected_roots: &[],
+             deny_paths: &[],
+             approval_backend: &Deny,
++            concurrent_approval_backend: None,
+             session_id: "clone-test",
+             attach_initial_client: false,
+             detach_sequence: None,
+```
+
+**File**: `crates/nono-cli/src/exec_strategy/supervisor_linux.rs` (modified, +481/-10)
+```diff
+@@ -123,6 +123,180 @@ pub(super) struct SeccompNotificationState<'a> {
+     pub(super) trust_interceptor: Option<&'a mut TrustInterceptor>,
+     pub(super) pty: Option<&'a mut crate::pty_proxy::PtyProxy>,
+     pub(super) unix_socket_decisions: &'a mut UnixSocketSessionDecisions,
++    /// Present when the approval backend can decide concurrently: file-open
++    /// approvals are then decided on worker threads instead of this one.
++    pub(super) approvals: Option<&'a mut ConcurrentApprovals>,
++}
++
++/// Most file-open approvals decided on worker threads at once. Past this, new
++/// requests are denied: deciding them on the supervisor thread instead would
++/// stall every other trapped open again.
++pub(super) const MAX_CONCURRENT_APPROVALS: usize = 64;
++
++/// A file-open approval sent to the backend. Everything needed to act on the
++/// decision stays here, on the supervisor thread; a worker only gets a copy of
++/// the request.
++struct PendingFsApproval {
++    notify_fd: std::os::fd::RawFd,
++    notif_id: u64,
++    path: std::path::PathBuf,
++    canonicalized: std::path::PathBuf,
++    access: AccessMode,
++    procfs_context: ProcfsAccessContext,
++    verified_digest: Option<String>,
++    request: nono::supervisor::ApprovalRequest,
++    decision_started: Instant,
++}
++
++type ApprovalOutcome = (u64, Result<ApprovalDecision>);
++
++/// File-open approvals decided off the supervisor thread.
++///
++/// Only the backend call runs on a worker. The worker sends its result over a
++/// channel and wakes the supervisor's `poll()` through a socket pair; the
++/// supervisor thread then records, audits and acts on it in
++/// [`finish_fs_approval`], exactly as for a synchronous decision. Workers never
++/// touch the seccomp notify fd.
++pub(super) struct ConcurrentApprovals {
++    backend: Arc<dyn ApprovalBackend>,
++    pending: std::collections::HashMap<u64, PendingFsApproval>,
++    next_ticket: u64,
++    results_tx: std::sync::mpsc::Sender<ApprovalOutcome>,
++    results_rx: std::sync::mpsc::Receiver<ApprovalOutcome>,
++    wake_rx: std::os::unix::net::UnixStream,
++    wake_tx: Arc<std::os::unix::net::UnixStream>,
++    /// Set once pending decisions are abandoned; workers still deciding stop
++    /// contacting reviewers (see `with_approval_cancellation`).
++    cancelled: Arc<std::sync::atomic::AtomicBool>,
++}
++
++impl ConcurrentApprovals {
++    pub(super) fn new(backend: Arc<dyn ApprovalBackend>) -> Result<Self> {
++        let wake_error =
++            |e: std::io::Error| NonoError::SandboxInit(format!("approval wake socket: {e}"));
++        let (wake_rx, wake_tx) = std::os::unix::net::UnixStream::pair().map_err(wake_error)?;
++        // Neither end may block: the supervisor drains whatever is there, and
++        // a worker facing a full buffer can skip its byte because a wake-up is
++        // already queued.
++        wake_rx.set_nonblocking(true).map_err(wake_error)?;
++        wake_tx.set_nonblocking(true).map_err(wake_error)?;
++        let (results_tx, results_rx) = std::sync::mpsc::channel();
++        Ok(Self {
++            backend,
++            pending: std::collections::HashMap::new(),
++            next_ticket: 0,
++            results_tx,
++            results_rx,
++            wake_rx,
++            wake_tx: Arc::new(wake_tx),
++            cancelled: Arc::new(std::sync::atomic::AtomicBool::new(false)),
++        })
++    }
++
++    /// Readable when a worker has finished; poll it to apply decisions promptly.
++    pub(super) fn wake_fd(&self) -> std::os::fd::RawFd {
++        self.wake_rx.as_raw_fd()
++    }
++
++    /// Decide `pending` on a worker thread. Gives it back when the in-flight
++    /// cap is reached or no worker can start; the caller must then deny it.
++    fn submit(
++        &mut self,
++        pending: Box<PendingFsApproval>,
++    ) -> std::result::Result<(), Box<PendingFsApproval>> {
++        if self.pending.len() >= MAX_CONCURRENT_APPROVALS {
++            return Err(pending);
++        }
++        let ticket = self.next_ticket;
++        self.next_ticket = self.next_ticket.wrapping_add(1);
++        let backend = Arc::clone(&self.backend);
++        let request = pending.request.clone();
++        let results = self.results_tx.clone();
++        let wake = Arc::clone(&self.wake_tx);
++        let cancelled = Arc::clone(&self.cancelled);
++        let spawned = std::thread::Builder::new()
++            .name("approval".into())
++            .spawn(move || {
++                let result = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                    crate::approval_runtime::with_approval_cancellation(cancelled, || {
++                        backend.request_approval(&request)
++                    })
++                }))
++                .unwrap_or_else(|_| {
++                    Err(NonoError::SandboxInit(
++                        "approval worker panicked".to_string(),
++                    ))
++                });
++                // Both fail only once the supervisor has gone, and then no
++                // o
+```
+
+**File**: `crates/nono-cli/src/execution_runtime.rs` (modified, +10/-4)
+```diff
+@@ -853,12 +853,17 @@ pub(crate) fn execute_sandboxed(plan: LaunchPlan) -> Result<()> {
+             // be built or picked, error out — never quietly drop back to the
+             // terminal prompt. Nothing configured returns `None`, keeping the
+             // prompt.
++            let default_approval_backend = flags
++                .approval_defaults
++                .as_ref()
++                .and_then(|d| d.backend.clone());
++            let concurrent_approvals = crate::approval_runtime::supervised_backend_is_concurrent(
++                &flags.approval_backends,
++                default_approval_backend.as_deref(),
 +            );
-             denied(
-                 "endpoint_restricted",
--                format!("{domain} is allowed but {path} does not match any endpoint rule"),
-+                format!("{domain} is allowed but {path} is refused by its endpoint rules: {cause}"),
-                 Some(format!("--allow-domain https://{}{}", domain, path)),
-             )
-         };
-@@ -628,24 +619,69 @@ fn endpoint_path_result(
+             let approval_backend = crate::approval_runtime::resolve_supervised_approval_backend(
+                 &flags.approval_backends,
+-                flags
+-                    .approval_defaults
+-                    .as_ref()
+-                    .and_then(|d| d.backend.clone()),
++                default_approval_backend,
+             )?;
+             let exit_result = execute_supervised_runtime(SupervisedRuntimeContext {
+                 session_socket_auth: flags.session_socket_auth,
+@@ -875,6 +880,7 @@ pub(crate) fn execute_sandboxed(plan: LaunchPlan) -> Result<()> {
+                 audit_signer: audit_signer.as_ref(),
+                 redaction_policy: &flags.redaction_policy,
+                 approval_backend,
++                concurrent_approvals,
+                 #[cfg(target_os = "linux")]
+                 network_denial_audit: flags.network_denial_audit,
+                 silent: flags.silent,
+```
+
+**File**: `crates/nono-cli/src/pty_proxy.rs` (modified, +5/-0)
+```diff
+@@ -627,6 +627,11 @@ impl PtyProxy {
+     }
+ 
+     /// Whether the child process is currently using the alternate screen buffer.
++    /// True while a terminal or socket client is attached.
++    pub(crate) fn has_client(&self) -> bool {
++        self.client.is_some()
++    }
++
+     pub fn in_alt_screen(&self) -> bool {
+         self.screen.alternate_screen_active()
+     }
+```
+
+**File**: `crates/nono-cli/src/relay_prompt_gate.rs` (modified, +36/-4)
+```diff
+@@ -36,10 +36,7 @@ pub(crate) struct RelayRegistration<'a> {
+ 
+ impl Drop for RelayRegistration<'_> {
+     fn drop(&mut self) {
+-        let mut state = self.gate.lock();
+-        state.owner = None;
+-        state.paused = false;
+-        self.gate.changed.notify_all();
++        self.gate.release();
      }
  }
  
-+use nono_proxy::config::EndpointRulesVerdict;
+@@ -78,6 +75,14 @@ impl RelayPromptGate {
+         self.state.lock().unwrap_or_else(PoisonError::into_inner)
+     }
+ 
++    /// End the relay's claim on the terminal and wake prompts waiting for it.
++    fn release(&self) {
++        let mut state = self.lock();
++        state.owner = None;
++        state.paused = false;
++        self.changed.notify_all();
++    }
 +
-+/// `true` if the proxy would allow `path` for at least one method.
-+#[cfg(test)]
- fn path_matches_endpoint_rules(
-     path: &str,
-     rules: &[crate::sandbox_state::EndpointRuleState],
- ) -> bool {
-+    endpoint_rules_verdict(path, rules) == EndpointRulesVerdict::Allowed
+     fn register(&self) -> RelayRegistration<'_> {
+         let mut state = self.lock();
+         state.owner = Some(std::thread::current().id());
+@@ -157,6 +162,13 @@ pub(crate) fn register_relay() -> RelayRegistration<'static> {
+     GATE.register()
+ }
+ 
++/// End the relay's claim before its registration drops, when the relay's
++/// I/O has stopped but the session continues. Off-thread prompts then run
++/// without waiting for a pause.
++pub(crate) fn release_relay() {
++    GATE.release();
 +}
 +
-+/// The proxy's verdict for `path` across methods: `Allowed` if at least one
-+/// method is allowed, otherwise why it is refused. `nono why` has no request
-+/// method here, so the check stays method-agnostic, but each method is
-+/// evaluated by the proxy's own matcher so the answer matches enforcement
-+/// (including ambiguous-path refusal).
-+fn endpoint_rules_verdict(
-+    path: &str,
-+    rules: &[crate::sandbox_state::EndpointRuleState],
-+) -> EndpointRulesVerdict {
-     if rules.is_empty() {
--        return true;
-+        return EndpointRulesVerdict::Allowed;
-     }
--    let normalized = normalize_path(path);
--    rules.iter().any(|r| {
--        let Ok(glob) = globset::GlobBuilder::new(&r.path)
--            .literal_separator(true)
--            .build()
--        else {
--            return false;
-+    let to_proxy_rule =
-+        |r: &crate::sandbox_state::EndpointRuleState| nono_proxy::config::EndpointRule {
-+            method: r.method.clone(),
-+            path: r.path.clone(),
-         };
--        let matcher = glob.compile_matcher();
--        matcher.is_match(&normalized)
--    })
-+    let all_rules: Vec<_> = rules.iter().map(to_proxy_rule).collect();
-+    // The rules seen by a method no rule names: the `*` rules alone.
-+    // Evaluated on their own so no probe method name can collide with a
-+    // method a rule does name.
-+    let wildcard_rules: Vec<_> = rules
-+        .iter()
-+        .filter(|r| r.method == "*")
-+        .map(to_proxy_rule)
-+        .collect();
-+    // Rules that do not compile authorize nothing.
-+    let (Ok(compiled), Ok(wildcard_only)) = (
-+        nono_proxy::config::CompiledEndpointRules::compile(&all_rules),
-+        nono_proxy::config::CompiledEndpointRules::compile(&wildcard_rules),
-+    ) else {
-+        return EndpointRulesVerdict::NoRuleMatched;
-+    };
-+    // Methods fall into classes with one verdict each: every method a rule
-+    // names, plus all the methods that only `*` rules apply to. The second
-+    // class matters: with `* /**` and `GET /x`, an ambiguous path is refused
-+    // for GET but allowed for HEAD.
-+    let mut verdicts: Vec<EndpointRulesVerdict> = rules
-+        .iter()
-+        .filter(|r| r.method != "*")
-+        .map(|r| compiled.check(&r.method, path))
-+        .collect();
-+    if !wildcard_only.is_empty() {
-+        verdicts.push(wildcard_only.check("*", path));
-+    }
-+    if verdicts.contains(&EndpointRulesVerdict::Allowed) {
-+        EndpointRulesVerdict::Allowed
-+    } else if verdicts.contains(&EndpointRulesVerdict::AmbiguousPath) {
-+        EndpointRulesVerdict::AmbiguousPath
-+    } else {
-+        EndpointRulesVerdict::NoRuleMatched
-+    }
+ pub(crate) fn relay_active() -> bool {
+     GATE.lock().owner.is_some()
  }
- 
- /// Query whether a Landlock scope is requested and enforced.
-@@ -1608,6 +1644,97 @@ mod tests {
-         assert!(matches!(result, QueryResult::Allowed { .. }));
+@@ -227,6 +239,26 @@ mod tests {
+         assert!(!state.paused);
      }
  
-+    // #1956: `nono why` must agree with the proxy on encoded separators.
 +    #[test]
-+    fn test_query_network_endpoint_rules_ambiguous_pat
-```
-
-**File**: `crates/nono-proxy/src/config.rs` (modified, +353/-19)
-```diff
-@@ -1246,6 +1246,8 @@ pub struct CompiledEndpointRules {
- struct CompiledRule {
-     method: String,
-     matcher: globset::GlobMatcher,
-+    /// The pattern is the catch-all `/**` (see [`is_catch_all_path`]).
-+    catch_all: bool,
- }
- 
- /// Compiled explicit endpoint policy for the request hot path.
-@@ -1261,6 +1263,8 @@ struct CompiledPolicyRule {
-     method: String,
-     path: EndpointPath,
-     matcher: globset::GlobMatcher,
-+    /// The pattern is the catch-all `/**` (see [`is_catch_all_path`]).
-+    catch_all: bool,
-     backend: Option<String>,
-     reason: Option<String>,
-     timeout_secs: Option<u64>,
-@@ -1294,6 +1298,21 @@ pub struct EndpointRequest<'a> {
- /// Operation name used when the AWS operation cannot be determined.
- pub const UNKNOWN_OPERATION: &str = "Unknown";
- 
-+/// `rule_label` of the denial for a path refused as ambiguous.
-+pub const AMBIGUOUS_PATH_RULE_LABEL: &str = "endpoint_policy.ambiguous_path";
++    fn releasing_a_stopped_relay_lets_waiting_prompts_run() {
++        let gate = leak_gate();
++        let registration = gate.register();
++        let requester = std::thread::spawn(move || {
++            gate.run_paused(Instant::now() + Duration::from_secs(5), || 7)
++        });
++        while gate.lock().pending == 0 {
++            std::thread::sleep(Duration::from_millis(1));
++        }
 +
-+/// Verdict of a legacy endpoint allow-list for one method and path.
-+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-+pub enum EndpointRulesVerdict {
-+    /// A rule allows the request, or no rules are defined.
-+    Allowed,
-+    /// No rule for the method matches the path.
-+    NoRuleMatched,
-+    /// A path-specific rule applies to the method and the path is ambiguous,
-+    /// so it was refused before matching.
-+    AmbiguousPath,
-+}
-+
- /// Result of evaluating a compiled endpoint policy.
- #[derive(Debug)]
- pub enum EndpointPolicyOutcome<'a> {
-@@ -1390,6 +1409,7 @@ impl CompiledEndpointRules {
-             compiled.push(CompiledRule {
-                 method: rule.method.clone(),
-                 matcher: glob.compile_matcher(),
-+                catch_all: is_catch_all_path(&rule.path),
-             });
-         }
-         Ok(Self { rules: compiled })
-@@ -1402,20 +1422,42 @@ impl CompiledEndpointRules {
-     }
- 
-     /// `true` if method+path matches a rule, or if no rules are defined.
--    /// Ambiguous paths (see [`path_is_ambiguous`]) never match.
-+    /// Ambiguous paths (see [`path_is_ambiguous`]) never match, unless every
-+    /// rule for `method` is the catch-all `/**`: the verdict is then the same
-+    /// for every reading of the path, so there is no boundary to bypass.
-     #[must_use]
-     pub fn is_allowed(&self, method: &str, path: &str) -> bool {
-+        self.check(method, path) == EndpointRulesVerdict::Allowed
++        // The relay's I/O stopped; the supervisor loop never pauses it again.
++        gate.release();
++        assert_eq!(requester.join().expect("join requester"), Some(7));
++        // New prompts no longer wait, and the later drop is harmless.
++        assert_eq!(gate.run_paused(Instant::now(), || 8), Some(8));
++        drop(registration);
++        assert!(gate.lock().owner.is_none());
 +    }
 +
-+    /// Like [`Self::is_allowed`], but says why a request is refused.
-+    #[must_use]
-+    pub fn check(&self, method: &str, path: &str) -> EndpointRulesVerdict {
-         if self.rules.is_empty() {
--            return true;
-+            return EndpointRulesVerdict::Allowed;
-+        }
-+        let mut for_method = self
-+            .rules
-+            .iter()
-+            .filter(|r| method_applies(&r.method, method))
-+            .peekable();
-+        if for_method.peek().is_none() {
-+            return EndpointRulesVerdict::NoRuleMatched;
-+        }
-+        if for_method.all(|r| r.catch_all) {
-+            return EndpointRulesVerdict::Allowed;
-         }
-         if path_is_ambiguous(path) {
--            return false;
-+            return EndpointRulesVerdict::AmbiguousPath;
-         }
-         let normalized = normalize_path(path);
--        self.rules.iter().any(|r| {
--            (r.method == "*" || r.method.eq_ignore_ascii_case(method))
--                && r.matcher.is_match(&normalized)
--        })
-+        if self.rules.iter().any(|r| {
-+            method_applies(&r.method, method) && (r.catch_all || r.matcher.is_match(&normalized))
-+        }) {
-+            EndpointRulesVerdict::Allowed
-+        } else {
-+            EndpointRulesVerdict::NoRuleMatched
-+        }
-     }
- }
- 
-@@ -1465,7 +1507,7 @@ impl CompiledEndpointPolicy {
- 
-     /// Evaluate method+path using deny, approve, allow, default precedence.
-     /// Ambiguous paths (see [`path_is_ambiguous`]) are denied whenever the
--    /// policy constrains endpoints at all.
-+    /// policy's outcome for the method can depend on the path.
-     #[must_use]
-     pub fn evaluate<'a>(&'a self, method: &str, path: &str) -> EndpointPolicyOutcome<'a> {
-         self.evaluate_request(&EndpointRequest {
-@@ -1502,6 +1544,49 @@ impl CompiledEndpointPolicy {
-         self.default.decision == EndpointPolicyDecision::Allow
-     }
- 
-+    /// `true` when the outcome for `method` is the same for every possible
-+    /// path, so no reading of an ambiguous path can change it: every rule
-+    /// that applies to the method is an unconditional catch-all `/**`, or no
-+    /// rule applies and the default allows or denies. Rules with `operations`
-+    /// and the `approve` default are excluded because their outcome or
-+    /// approval scope can still depend on the request.
-+    fn verdict_ignores_path(&self, method: &str) -> bool {
-+        let mut any_rule = false;
-+        for rule in self.deny.iter().chain(&self.approve).chain(&self.allow) {
-+            if !method_applies(&rule.method, method) {
-+         
+     #[test]
+     fn off_thread_prompt_fails_closed_when_pause_never_arrives() {
+         let gate = leak_gate();
 ```
 
-**File**: `crates/nono-proxy/src/server.rs` (modified, +9/-2)
+**File**: `crates/nono-cli/src/supervised_runtime.rs` (modified, +9/-0)
 ```diff
-@@ -2640,6 +2640,7 @@ async fn enforce_forward_http_endpoint_rules(
- 
-     let mut has_endpoint_only_route = false;
-     let mut endpoint_authorized = false;
-+    let mut ambiguous_path_refused = false;
-     for (prefix, route) in &candidates {
-         if route.endpoint_policy.allows_all_without_l7() {
-             // Catch-all route for this host: no L7 constraint.
-@@ -2671,6 +2672,8 @@ async fn enforce_forward_http_endpoint_rules(
-                 if !route.endpoint_policy.is_explicit() {
-                     if !route.requires_managed_credential {
-                         has_endpoint_only_route = true;
-+                        ambiguous_path_refused |=
-+                            rule_label == crate::config::AMBIGUOUS_PATH_RULE_LABEL;
-                     }
-                     continue;
-                 }
-@@ -2689,8 +2692,12 @@ async fn enforce_forward_http_endpoint_rules(
-     // `select_intercept_route`).
-     if has_endpoint_only_route && !endpoint_authorized {
-         let reason = format!(
--            "endpoint rules denied {} {}: no rule matched on {}:{}",
--            method, path, host, port
-+            "endpoint rules denied {} {}: {} on {}:{}",
-+            method,
-+            path,
-+            crate::config::endpoint_rules_denial_cause(ambiguous_path_refused),
-+            host,
-+            port
-         );
-         log_forward_endpoint_denial(state, host, port, None, &reason).await;
-         return true;
-```
-
-**File**: `crates/nono-proxy/src/tls_intercept/handle.rs` (modified, +255/-48)
-```diff
-@@ -536,8 +536,20 @@ pub(crate) async fn select_intercept_route<'a>(
-     let mut catchall_passthrough: Vec<(&str, &crate::route::LoadedRoute)> = Vec::new();
-     let mut has_endpoint_only_route = false;
-     let mut endpoint_authorized = false;
-+    let mut ambiguous_path_refused = false;
-     let mut endpoint_approvals: Vec<crate::endpoint_approval::PendingApproval<'_>> = Vec::new();
-     let mut credential_approvals: Vec<crate::endpoint_approval::PendingApproval<'_>> = Vec::new();
-+    // The catch-all exemption for ambiguous paths is decided per route, but
-+    // which route is selected decides everything forwarded with the request:
-+    // a managed credential, redeemed phantoms, approvals, rate limits. A
-+    // route that refuses this path as ambiguous might match under another
-+    // reading of it and change that selection, whether or not it forwards a
-+    // credential itself. So the exemption holds only when no route on this
-+    // upstream refuses the path; otherwise every endpoint-constrained route
-+    // refuses it, exactly as before the exemption existed.
-+    let path_refused_as_ambiguous = candidates
-+        .iter()
-+        .any(|(_, route)| route.endpoint_policy.refuses_ambiguous_path(method, path));
-     for (prefix, route) in &candidates {
-         if request
-             .websocket_path
-@@ -565,13 +577,18 @@ pub(crate) async fn select_intercept_route<'a>(
-             .operation
-             .filter(|_| resolves_operation)
-             .map(|op| op.protocol.as_str());
--        match route
--            .endpoint_policy
--            .evaluate_request(&crate::config::EndpointRequest {
--                method,
--                path,
--                operation: operation_name,
--            }) {
-+        let outcome = if path_refused_as_ambiguous {
-+            crate::config::CompiledEndpointPolicy::ambiguous_path_denial()
-+        } else {
-+            route
-+                .endpoint_policy
-+                .evaluate_request(&crate::config::EndpointRequest {
-+                    method,
-+                    path,
-+                    operation: operation_name,
-+                })
-+        };
-+        match outcome {
-             EndpointPolicyOutcome::Allow { rule_label } => {
-                 audit::log_l7_policy_decision(
-                     audit_log,
-@@ -681,6 +698,8 @@ pub(crate) async fn select_intercept_route<'a>(
-                 if !route.endpoint_policy.is_explicit() {
-                     if !route.requires_managed_credential {
-                         has_endpoint_only_route = true;
-+                        ambiguous_path_refused |=
-+                            rule_label == crate::config::AMBIGUOUS_PATH_RULE_LABEL;
-                     }
-                     continue;
-                 }
-@@ -718,8 +737,12 @@ pub(crate) async fn select_intercept_route<'a>(
-     // gated the request but failed authorization. Mirrors `route::select_route`.
-     if has_endpoint_only_route && !endpoint_authorized {
-         let reason = format!(
--            "endpoint rules denied {} {}: no rule matched on {}:{}",
--            method, path, host, port
-+            "endpoint rules denied {} {}: {} on {}:{}",
-+            method,
-+            path,
-+            crate::config::endpoint_rules_denial_cause(ambiguous_path_refused),
-+            host,
-+            port
-         );
-         warn!("tls_intercept: {}", reason);
-         audit::log_denied(
-@@ -2868,50 +2891,234 @@ mod tests {
-     /// Two managed-credential routes sharing one upstream with disjoint
-     /// `endpoint_rules` must each authorize their own path and inject their own
-     /// credential; a path covered by neither is an un-credentialed passthrough.
--    /// Regression test: a sibling route's legacy default-deny must not
--    /// hard-deny (403) a request another route on the same upstream allows.
-+    fn cred_route(prefix: &str, path: &str) -> crate::config::RouteConfig {
-+        crate::config::RouteConfig {
-+            redeem_phantoms: Vec::new(),
-+            prefix: prefix.to_string(),
-+            upstream: "https://example.com".to_string(),
-+            credential_key: Some(format!("env://{}_TOKEN", prefix.to_uppercase())),
-+            inject_mode: crate::config::InjectMode::Header,
-+            inject_header: "Authorization".to_string(),
-+            credential_format: Some("Bearer {}".to_string()),
-+            path_pattern: None,
-+            path_replacement: None,
-+            query_param_name: None,
-+            proxy: None,
-+            env_var: None,
-+            phantom_format: None,
-+            endpoint_rules: vec![crate::config::EndpointRule {
-+                method: "GET".to_string(),
-+                path: path.into(),
-+            }],
-+            tls_ca: None,
-+            tls_client_cert: None,
-+            tls_client_key: None,
-+            oauth2: None,
-+            aws_auth: None,
-+            endpoint_policy: None,
-+            spiffe: None,
-+            upgrades: vec![],
-+            rate_limit: 
+@@ -43,6 +43,10 @@ pub(crate) struct SupervisedRuntimeContext<'a> {
+     /// resolved from the profile `security.approval_backends`. `None` falls
+     /// back to the terminal in local/advisory mode and denies in enforced mode.
+     pub(crate) approval_backend: Option<Arc<dyn nono::ApprovalBackend>>,
++    /// Whether `approval_backend` may decide several requests at once (it
++    /// cannot reach the terminal prompt). See
++    /// [`crate::approval_runtime::supervised_backend_is_concurrent`].
++    pub(crate) concurrent_approvals: bool,
+     /// Budget for recording denied network syscalls individually.
+     #[cfg(target_os = "linux")]
+     pub(crate) network_denial_audit: crate::profile::NetworkDenialAuditLimits,
+@@ -237,6 +241,7 @@ pub(crate) fn execute_supervised_runtime(ctx: SupervisedRuntimeContext<'_>) -> R
+         audit_signer,
+         redaction_policy,
+         approval_backend: configured_approval_backend,
++        concurrent_approvals,
+         #[cfg(target_os = "linux")]
+         network_denial_audit,
+         silent,
+@@ -374,6 +379,10 @@ pub(crate) fn execute_supervised_runtime(ctx: SupervisedRuntimeContext<'_>) -> R
+         protected_roots: protected_roots.as_paths(),
+         deny_paths: &supervisor_deny_paths,
+         approval_backend,
++        concurrent_approval_backend: configured_approval_backend
++            .as_ref()
++            .filter(|_| concurrent_approvals)
++            .map(Arc::clone),
+         session_id: &supervisor_session_id,
+         attach_initial_client: !session.detached_start,
+         detach_sequence: session.detach_sequence.as_deref(),
 ```
 
 ---
 
-### Incident Patch 2: `bac1a84b` (2026-11-30)
-**Commit Message**: fix(profile): resolve advisory platform inheritance (#2378)
+### Incident Patch 2: `784eb13d` (2026-12-01)
+**Commit Message**: fix(proxy): raise single header line limit to 32 KiB (#2390)
 
-Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
+Request, status, and header lines were capped at 8 KiB while the cumulative
+header block allows 64 KiB, rejecting large encrypted state/token headers and
+long OAuth authorization URLs. Add MAX_HEADER_LINE_SIZE (32 KiB) for those
+lines; the 64 KiB total and the 8 KiB chunk-size/trailer cap are unchanged.
 
-**File**: `crates/nono-cli/src/platform_policy.rs` (modified, +36/-12)
+Signed-off-by: Leonardo Zanivan <[REDACTED_EMAIL]>
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `crates/nono-proxy/src/external.rs` (modified, +2/-2)
 ```diff
-@@ -441,6 +441,37 @@ pub(crate) fn refresh(state: &PlatformState) -> Result<Option<AssignmentClaims>>
-     refresh_inner(state, true).map_err(RefreshFailure::error)
- }
- 
-+pub(crate) fn load_advisory_base() -> Result<profile::bundle::ManagedProfile> {
-+    let Some(state) = platform_client::load_policy_state()? else {
-+        return Err(NonoError::ProfileInheritance(
-+            "'@platform' requires an enrolled device with a fresh advisory assignment".into(),
-+        ));
-+    };
-+    let claims = refresh_inner(&state, false).map_err(RefreshFailure::error)?;
-+    let assignment = claims
-+        .as_ref()
-+        .filter(|claims| claims.management_mode == "advisory")
-+        .and_then(|claims| claims.policy.as_ref())
-+        .ok_or_else(|| {
-+            NonoError::ProfileInheritance(
-+                "'@platform' requires advisory mode and a fresh verified platform assignment"
-+                    .into(),
-+            )
-+        })?;
-+    load_assigned_base(&state, assignment)
-+}
-+
-+fn load_assigned_base(
-+    state: &PlatformState,
-+    assignment: &AssignedBundle,
-+) -> Result<profile::bundle::ManagedProfile> {
-+    let root = load(state)?
-+        .trust_root
-+        .ok_or_else(|| NonoError::ConfigParse("missing policy trust root".into()))?;
-+    let (profile, policy) = profile::bundle::parse_sources(&policy_sources(assignment, &root)?)?;
-+    Ok(profile::bundle::ManagedProfile { profile, policy })
-+}
-+
- pub(crate) fn cached(state: &PlatformState) -> Result<Option<AssignmentClaims>> {
-     let cache = load(state)?;
-     match (&cache.response, &cache.trust_root) {
-@@ -571,20 +602,13 @@ fn prepare_start_inner(args: &mut SandboxArgs, silent: bool) -> Result<()> {
-                         .into(),
-                 )
-             })?;
--        let root = load(&state)?
--            .trust_root
--            .ok_or_else(|| NonoError::ConfigParse("missing policy trust root".into()))?;
--        let (assigned, policy) = profile::bundle::parse_sources(&policy_sources(policy, &root)?)?;
-+        let profile::bundle::ManagedProfile {
-+            profile: assigned,
-+            policy,
-+        } = load_assigned_base(&state, policy)?;
-         let local_name = args.profile.clone().unwrap_or_default();
--        let mut layered =
-+        let layered =
-             profile::load_profile_over_assigned(&local_name, &args.extends, &assigned, &policy)?;
--        if !layered.packs.is_empty() {
--            return Err(NonoError::ProfileParse(
--                "a local layer over the platform policy cannot depend on packs".into(),
--            ));
--        }
--        // Local hooks follow the same inert rule as delivered hooks.
--        profile::bundle::disable_hooks(&mut layered);
-         session.policy_source = "platform+local".into();
-         args.managed_profile = Some(profile::bundle::ManagedProfile {
-             profile: layered,
+@@ -66,7 +66,7 @@ pub async fn connect_via_proxy(
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut response_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await
+     .map_err(|e| {
+@@ -90,7 +90,7 @@ pub async fn connect_via_proxy(
+         line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await
+         .map_err(|e| {
 ```
 
-**File**: `crates/nono-cli/src/profile/bundle.rs` (modified, +5/-0)
+**File**: `crates/nono-proxy/src/line_reader.rs` (modified, +29/-1)
 ```diff
-@@ -95,6 +95,11 @@ impl Collector {
-         }
-         let mut references = Vec::new();
-         for name in raw.extends.unwrap_or_default() {
-+            if name == super::PLATFORM_ASSIGNED_BASE {
-+                return Err(NonoError::ProfileInheritance(
-+                    "'@platform' depends on a device assignment and cannot be exported in a policy bundle".into(),
-+                ));
-+            }
-             let (base, base_path, identity) =
-                 match load_base_profile_raw(&name, source.and_then(Path::parent), source)? {
-                     ResolvedBase::Sibling(_, path) => {
-```
-
-**File**: `crates/nono-cli/src/profile/inspection.rs` (added, +74/-0)
-```diff
-@@ -0,0 +1,74 @@
-+use std::{cell::OnceCell, path::Path};
-+
-+use nono::{NonoError, Result};
-+
-+use super::{
-+    Profile, ResolvedBase, bundle::ManagedProfile, finalize_platform_layer, finalize_profile,
-+    parse_file_backed_profile, platform_base_loader, resolve_named_profile, resolve_profile_source,
-+    with_missing_package_prompt,
-+};
-+use crate::policy::Policy;
-+
-+/// Resolve at most one fresh assignment across all profiles in a command.
-+#[derive(Default)]
-+pub(crate) struct Inspection {
-+    assignment: OnceCell<std::result::Result<ManagedProfile, String>>,
-+}
-+
-+impl Inspection {
-+    pub(crate) fn named(
-+        &self,
-+        name: &str,
-+        extends: &[String],
-+    ) -> Result<(Profile, Option<&Policy>)> {
-+        self.resolve(|loader| {
-+            resolve_named_profile(name, extends, loader)?
-+                .ok_or_else(|| NonoError::ProfileNotFound(name.to_string()))
-+        })
-+    }
-+
-+    pub(crate) fn path(&self, path: &Path) -> Result<(Profile, Option<&Policy>)> {
-+        let (profile, path) = parse_file_backed_profile(path)?;
-+        self.source(ResolvedBase::Sibling(profile, path))
-+    }
-+
-+    pub(crate) fn draft(&self, profile: Profile) -> Result<(Profile, Option<&Policy>)> {
-+        self.source(ResolvedBase::Global(profile))
-+    }
-+
-+    fn source(&self, source: ResolvedBase) -> Result<(Profile, Option<&Policy>)> {
-+        self.resolve(|loader| resolve_profile_source(source, &[], loader))
-+    }
-+
-+    fn resolve(
-+        &self,
-+        resolve: impl FnOnce(&mut BaseLoader<'_>) -> Result<Profile>,
-+    ) -> Result<(Profile, Option<&Policy>)> {
-+        let mut policy = None;
-+        let profile = with_missing_package_prompt(false, || {
-+            let mut load = platform_base_loader(|| {
-+                let assignment = self
-+                    .assignment
-+                    .get_or_init(|| {
-+                        crate::platform_policy::load_advisory_base().map_err(|error| match error {
-+                            NonoError::ProfileInheritance(reason)
-+                            | NonoError::ActionRequired(reason) => reason,
-+                            error => error.to_string(),
-+                        })
-+                    })
-+                    .as_ref()
-+                    .map_err(|error| NonoError::ProfileInheritance(error.clone()))?;
-+                policy = Some(&assignment.policy);
-+                Ok(assignment.profile.clone())
-+            });
-+            resolve(&mut load)
-+        })?;
-+        let profile = match policy {
-+            Some(policy) => finalize_platform_layer(profile, policy)?,
-+            None => finalize_profile(profile)?,
-+        };
-+        Ok((profile, policy))
-+    }
-+}
-+
-+type BaseLoader<'a> = dyn FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + 'a;
-```
-
-**File**: `crates/nono-cli/src/profile/mod.rs` (modified, +61/-37)
-```diff
-@@ -7,6 +7,7 @@
- pub(crate) mod builtin;
- pub(crate) mod bundle;
- mod credential_provider;
-+pub(crate) mod inspection;
+@@ -6,9 +6,14 @@
  
- pub use credential_provider::{
-     CredentialProviderDef, CredentialProviderRequestBodyFormat,
-@@ -3441,11 +3442,8 @@ fn load_profile_impl(name_or_path: &str, cli_extends: &[String]) -> Result<Profi
-     })
- }
+ use tokio::io::{AsyncBufRead, AsyncBufReadExt};
  
--/// Same precedence as `load_profile` but never triggers the auto-pull
--/// migration prompt — neither for the top-level miss nor for missing
--/// `extends:` bases. Inspection commands (`profile show`, `profile diff`,
--/// `profile validate`) use this so reading what's there never surprises
--/// the user with a network operation.
-+/// Load without an assignment or an auto-pull prompt.
-+#[cfg(test)]
- pub fn load_profile_no_migrate(name_or_path: &str) -> Result<Profile> {
-     with_missing_package_prompt(false, || {
-         if let Some(profile) = load_profile_inner(name_or_path, &[])? {
-@@ -3482,14 +3480,27 @@ fn missing_package_prompt_enabled() -> bool {
- /// (which then runs the migration prompt) and `load_profile_no_migrate`
- /// (which surfaces a not-found error directly).
- fn load_profile_inner(name_or_path: &str, cli_extends: &[String]) -> Result<Option<Profile>> {
-+    resolve_named_profile(name_or_path, cli_extends, &mut load_base_profile_raw)?
-+        .map(finalize_profile)
-+        .transpose()
-+}
+-/// Cap on a single line read via [`read_line_limited`] / [`read_line_limited_string`].
++/// Cap on a chunk-size or trailer line read via [`read_line_limited`] / [`read_line_limited_string`].
+ pub(crate) const MAX_LINE_SIZE: usize = 8 * 1024;
+ 
++/// Cap on a single request/status/header line: half of the 64 KiB cumulative
++/// header-block budget so one large header (cookies, JWTs) is not rejected
++/// below it.
++pub(crate) const MAX_HEADER_LINE_SIZE: usize = 32 * 1024;
 +
-+fn resolve_named_profile<F>(
-+    name_or_path: &str,
-+    cli_extends: &[String],
-+    loader: &mut F,
-+) -> Result<Option<Profile>>
-+where
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
-+{
-     let Some(source) = load_profile_source(name_or_path)? else {
-         return Ok(None);
-     };
--    let mut profile = resolve_profile_source(source, cli_extends, &mut load_base_profile_raw)?;
-+    let mut profile = resolve_profile_source(source, cli_extends, loader)?;
-     if is_registry_ref(name_or_path) {
-         resolve_store_pack_session_hooks(&mut profile, name_or_path)?;
+ /// Read one line from `reader`, erroring once `max_len` bytes buffer without a
+ /// newline. `Ok(None)` on clean EOF; otherwise mirrors `read_line`'s semantics.
+ pub(crate) async fn read_line_limited<R>(
+@@ -140,4 +145,27 @@ mod tests {
+                 .is_err()
+         );
      }
--    finalize_profile(profile).map(Some)
-+    Ok(Some(profile))
- }
- 
- /// Load the selected source without inheritance or finalization. Keep source
-@@ -3637,20 +3648,9 @@ fn ensure_pack_profile_available(name: &str) -> Result<PathBuf> {
- ///
- /// The path must exist and point to a valid JSON profile file.
- /// Base groups are merged automatically.
-+#[cfg(test)]
- pub fn load_profile_from_path(path: &Path) -> Result<Profile> {
--    load_profile_from_path_impl(path, &[])
--}
--
--fn load_profile_from_path_impl(path: &Path, cli_extends: &[String]) -> Result<Profile> {
--    if !path.exists() {
--        return Err(NonoError::ProfileRead {
--            path: path.to_path_buf(),
--            source: std::io::Error::new(std::io::ErrorKind::NotFound, "profile file not found"),
--        });
--    }
--
--    tracing::info!("Loading profile from path: {}", path.display());
--    finalize_profile(load_from_file(path, cli_extends)?)
-+    finalize_profile(load_from_file(path, &[])?)
- }
- 
- /// Load a raw profile from a direct file path without resolving inheritance.
-@@ -3870,6 +3870,7 @@ pub(crate) fn parse_profile_bytes(content: &[u8]) -> Result<Profile> {
- /// base and make `show`/`validate` disagree with post-`promote` resolution
- /// (#1565). Drafts resolve `extends` the same way as `resolve_and_finalize_profile`
- /// (user profiles → packs → builtins).
-+#[cfg(test)]
- fn load_from_file(path: &Path, cli_extends: &[String]) -> Result<Profile> {
-     let (profile, source_path) = parse_file_backed_profile(path)?;
-     resolve_profile_source(
-@@ -3885,7 +3886,7 @@ fn resolve_profile_source<F>(
-     loader: &mut F,
- ) -> Result<Profile>
- where
--    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase>,
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
- {
-     let (mut profile, source_path) = match source {
-         ResolvedBase::Sibling(profile, path) => (profile, Some(path)),
-@@ -3972,7 +3973,7 @@ fn resolve_extends_with<F>(
-     loader: &mut F,
- ) -> Result<Profile>
- where
--    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase>,
-+    F: FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> + ?Sized,
- {
-     let base_names = match child.extends {
-         Some(ref names) => names.clone(),
-@@ -4045,6 +4046,18 @@ enum ResolvedBase {
- /// prefix is reserved for future built-in extenders.
- pub(crate) const PLATFORM_ASSIGNED_BASE: &str = "@platform";
- 
-+fn platform_base_loader(
-+    mut load_assigned: impl FnMut() -> Result<Profile>,
-+) -> impl FnMut(&str, Option<&Path>, Option<&Path>) -> Result<ResolvedBase> {
-+    move |name, context, source| {
-+        if name == PLATFORM_ASSIGNED_BASE {
-+            load_assigned().map(ResolvedBase::Global)
-+        } else {
-+            load_base_profile_raw(name, context, source)
-+        }
++
++    #[tokio::test]
++    async fn header_line_cap_accepts_lines_above_chunk_line_cap() {
++        let mut line = vec![b'a'; MAX_LINE_SIZE * 2];
++        line.extend_from_slice(b"\r\n");
++        let mut reader = tokio::io::BufReader::new(&line[..]);
++        let got = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
++            .await
++            .unwrap();
++        assert_eq!(got.unwrap().len(), MAX_LINE_SIZE * 2 + 2);
 +    }
-+}
 +
- /// Inspect the normal inheritance graph without installing packages. Errors are
- /// left to the launch loader; this preview only selects platform-layered loading.
- pub(crate
-```
-
-**File**: `crates/nono-cli/src/profile_cmd.rs` (modified, +34/-20)
-```diff
-@@ -11,11 +11,13 @@ use crate::cli::{
- };
- use crate::config::embedded;
- use crate::policy::{self, AllowOps, DenyOps, Group};
-+use crate::profile::inspection::Inspection;
- use crate::profile::{self, Profile, WorkdirAccess};
- use crate::theme;
- use colored::Colorize;
- use nono::{NonoError, Result};
- use sha2::{Digest, Sha256};
-+use std::borrow::Cow;
- use std::collections::BTreeSet;
- use std::fs;
- use std::io::{Read, Write};
-@@ -123,9 +125,9 @@ fn cmd_init(args: ProfileInitArgs) -> Result<()> {
-         }
-     }
- 
--    // Validate --extends against user profiles, fully-qualified installed
--    // packages, and built-ins.
-+    // A generated layer can be authored before a device is enrolled.
-     if let Some(ref base) = args.extends
-+        && base != profile::PLATFORM_ASSIGNED_BASE
-         && !profile_exists(base)
-     {
-         return Err(NonoError::ProfileParse(extends_target_not_found_message(
-@@ -692,6 +694,7 @@ fn profile_source(name: &str) -> &'static str {
- 
- pub(crate) fn cmd_list(args: ProfileListArgs) -> Result<()> {
-     let builtin_names = profile::builtin::list_builtin();
-+    let inspection = Inspection::default();
-     let all_names = profile::list_profiles();
-     let pack_profiles: std::collections::HashSet<String> = profile::list_pack_store_profiles()
-         .into_iter()
-@@ -703,10 +706,7 @@ pub(crate) fn cmd_list(args: ProfileListArgs) -> Result<()> {
-     let mut pack_entries: Vec<(String, Result<Profile>)> = Vec::new();
- 
-     for name in &all_names {
--        // Use the no-migrate loader so listing never triggers an
--        // install prompt for pack-provided profiles whose pack happens
--        // to be installed via the resolver self-heal path.
--        let p = profile::load_profile_no_migrate(name);
-+        let p = inspection.named(name, &[]).map(|(profile, _)| profile);
-         // Categorize by actual source. Bare user profiles may override
-         // built-ins; fully-qualified package names cannot be shadowed.
-         if profile::is_user_override(name) {
-@@ -896,13 +896,14 @@ pub(crate) fn cmd_show(args: ProfileShowArgs) -> Result<()> {
-     // DO NOT swap or merge these two calls without preserving that
-     // suppression scope, or warnings will double-emit.
-     let raw_extends = profile::load_profile_extends(&args.profile);
--    let profile = profile::load_profile_no_migrate(&args.profile)?;
-+    let inspection = Inspection::default();
-+    let (profile, assigned_policy) = inspection.named(&args.profile, &[])?;
- 
-     if matches!(args.format, Some(crate::cli::ProfileShowFormat::Manifest)) {
-         let workdir = std::env::current_dir().map_err(|e| {
-             NonoError::ConfigParse(format!("cannot determine working directory: {e}"))
-         })?;
--        let manifest = resolve_to_manifest(&profile, &workdir)?;
-+        let manifest = resolve_to_manifest(&profile, &workdir, assigned_policy)?;
-         let json = manifest.to_json()?;
-         println!("{json}");
-         return Ok(());
-@@ -1506,8 +1507,9 @@ fn profile_to_json(
- 
- #[allow(deprecated)] // reads commands.{allow,deny} (deprecated v0.33.0)
- pub(crate) fn cmd_diff(args: ProfileDiffArgs) -> Result<()> {
--    let p1 = profile::load_profile_no_migrate(&args.profile1)?;
--    let p2 = profile::load_profile_no_migrate(&args.profile2)?;
-+    let inspection = Inspection::default();
-+    let (p1, _) = inspection.named(&args.profile1, &[])?;
-+    let (p2, _) = inspection.named(&args.profile2, &[])?;
- 
-     if args.json {
-         let val = diff_to_json(&args.profile1, &args.profile2, &p1, &p2);
-@@ -2515,7 +2517,6 @@ fn resolve_validate_draft_target(input: &std::path::Path) -> Result<std::path::P
- }
- 
- pub(crate) fn cmd_validate(args: ProfileValidateArgs) -> Result<()> {
--    let pol = policy::load_embedded_policy()?;
-     let mut errors: Vec<String> = Vec::new();
-     let mut warnings: Vec<String> = Vec::new();
- 
-@@ -2539,15 +2540,17 @@ pub(crate) fn cmd_validate(args: ProfileValidateArgs) -> Result<()> {
-     // matches exactly the number of deprecation lines printed — no
-     // dedupe or state walking required.
-     let guard = crate::deprecation_warnings::WarningCounterGuard::begin();
--    let profile = match profile::load_profile_from_path(&target_path) {
--        Ok(p) => Some(p),
-+    let inspection = Inspection::default();
-+    let (profile, assigned_policy) = match inspection.path(&target_path) {
-+        Ok((p, policy)) => (Some(p), policy),
-         Err(e) => {
-             let label = classify_profile_error(&e);
-             errors.push(format!("{}: {}", label, e));
--            None
-+            (None, None)
-         }
-     };
-     let deprecation_count = guard.finish();
-+    let pol = policy_for_inspection(assigned_policy)?;
- 
-     if let Some(ref profile) = profile {
-         // Step 2: Check group references
-@@ -2723,8 +2726,12 @@ pub(crate) fn cmd_promote(args: ProfilePromoteArgs) -> Result<()> {
-             raw_profile.meta.name, args.name
-         )));
-     }
--    let resolved_profile = profile:
-```
-
-**File**: `crates/nono-cli/src/why_runtime.rs` (modified, +31/-7)
-```diff
-@@ -128,6 +128,15 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-     use query_ext::{QueryResult, print_result, query_network, query_path, query_scope};
-     use sandbox_state::load_sandbox_state;
- 
-+    let inspection = profile::inspection::Inspection::default();
-+    let load_profile = |name: &str| {
-+        if profile::extends_platform_assigned(name, &args.extends) {
-+            inspection.named(name, &args.extends)
-+        } else {
-+            profile::load_profile_with_extends(name, &args.extends).map(|profile| (profile, None))
-+        }
-+    };
-+
-     // When running inside a sandbox, the state file records the inode each
-     // file-level grant resolved to at sandbox start. Landlock rules bind to
-     // that inode, so a grant whose file was since replaced is enforced against
-@@ -156,13 +165,13 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-         let path = args.path.as_deref().ok_or_else(|| {
-             NonoError::ConfigParse("--lexical-profile-path requires --path".into())
-         })?;
--        let profile = profile::load_profile_with_extends(profile_name, &args.extends)?;
-+        let (profile, assigned_policy) = load_profile(profile_name)?;
-         let requested = match args.op {
-             Some(WhyOp::Read) | None => AccessMode::Read,
-             Some(WhyOp::Write) => AccessMode::Write,
-             Some(WhyOp::ReadWrite) => AccessMode::ReadWrite,
-         };
--        let result = query_profile_path_lexically(path, requested, &profile);
-+        let result = query_profile_path_lexically(path, requested, &profile, assigned_policy);
-         if args.json {
-             let json = serde_json::to_string_pretty(&result)
-                 .map_err(|e| NonoError::ConfigParse(format!("JSON serialization failed: {e}")))?;
-@@ -220,14 +229,19 @@ pub(crate) fn run_why(args: WhyArgs) -> Result<()> {
-             }
-         }
-     } else if let Some(ref profile_name) = args.profile {
--        let profile = profile::load_profile_with_extends(profile_name, &args.extends)?;
-+        let (profile, assigned_policy) = load_profile(profile_name)?;
-         let workdir = args
-             .workdir
-             .clone()
-             .or_else(|| std::env::current_dir().ok())
-             .unwrap_or_else(|| std::path::PathBuf::from("."));
- 
--        let sandbox_args = sandbox_args_from_why(&args);
-+        let mut sandbox_args = sandbox_args_from_why(&args);
-+        sandbox_args.managed_profile =
-+            assigned_policy.map(|policy| profile::bundle::ManagedProfile {
-+                profile: profile.clone(),
-+                policy: policy.clone(),
-+            });
- 
-         let allowed_domains =
-             merge_cli_allow_domains(resolve_allowed_domains(&profile)?, &args.allow_proxy)?;
-@@ -439,6 +453,7 @@ fn query_profile_path_lexically(
-     path: &std::path::Path,
-     requested: AccessMode,
-     profile: &profile::Profile,
-+    assigned_policy: Option<&policy::Policy>,
- ) -> query_ext::QueryResult {
-     use query_ext::QueryResult;
- 
-@@ -452,9 +467,18 @@ fn query_profile_path_lexically(
-     };
-     let overridden = bypass_paths.iter().any(|entry| path.starts_with(entry));
-     if !overridden {
--        let policy = match crate::policy::load_embedded_policy() {
--            Ok(policy) => policy,
--            Err(_) => return lexical_path_pending("embedded path policy could not be loaded"),
-+        let embedded;
-+        let policy = match assigned_policy {
-+            Some(policy) => policy,
-+            None => {
-+                embedded = match policy::load_embedded_policy() {
-+                    Ok(policy) => policy,
-+                    Err(_) => {
-+                        return lexical_path_pending("embedded path policy could not be loaded");
-+                    }
-+                };
-+                &embedded
-+            }
-         };
-         let mut deny_rules = fs.deny.clone();
-         for group_name in &profile.groups.include {
-```
-
-**File**: `crates/nono-cli/tests/managed_policy.rs` (modified, +165/-0)
-```diff
-@@ -2112,6 +2112,146 @@ fn advisory_local_layer_extends_the_assigned_profile_and_fails_closed_offline()
-     assert!(String::from_utf8_lossy(&offline.stderr).contains("could not be refreshed"));
- }
- 
-+#[test]
-+fn profile_commands_inspect_one_verified_advisory_assignment() {
-+    let mut client = Client::with_sources(
-+        Some(json!({"meta":{"name":"assigned"}, "groups":{"include":["tenant-required"]}})),
-+        false,
-+        json!({"tenant-required":{
-+            "description":"required platform protection",
-+            "required":true,
-+            "deny":{"access":["/mnt/tenant-deny"]}
-+        }}),
-+    );
-+    let config = client.test.home().join(".config/nono");
-+    let profiles = config.join("profiles");
-+    let drafts = config.join("profile-drafts");
-+    fs::create_dir_all(&profiles).expect("profiles");
-+    fs::create_dir_all(&drafts).expect("drafts");
-+    let layer = r#"{"meta":{"name":"thin"},"extends":"@platform"}"#;
-+    fs::write(profiles.join("thin.json"), layer).expect("layer");
-+    fs::write(profiles.join("nested.json"), r#"{"extends":"thin"}"#).expect("nested layer");
-+    let command = |args: &[&str]| client.test.command().args(args).output().expect("command");
-+    let inspect = |args: &[&str]| {
-+        let before = client.platform.requests.load(Ordering::SeqCst);
-+        let output = command(args);
++    #[tokio::test]
++    async fn header_line_cap_rejects_line_over_limit() {
++        let mut line = vec![b'a'; MAX_HEADER_LINE_SIZE];
++        line.extend_from_slice(b"\r\n");
++        let mut reader = tokio::io::BufReader::new(&line[..]);
 +        assert!(
-+            output.status.success(),
-+            "{}",
-+            String::from_utf8_lossy(&output.stderr)
++            read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
++                .await
++                .is_err()
 +        );
-+        assert_eq!(client.platform.requests.load(Ordering::SeqCst), before + 1);
-+        serde_json::from_slice::<serde_json::Value>(&output.stdout).expect("command JSON")
-+    };
-+    assert_eq!(
-+        inspect(&["profile", "validate", "thin", "--json"])["valid"],
-+        true
-+    );
-+    let shown = inspect(&["profile", "show", "nested", "--json"]);
-+    assert!(
-+        shown
-+            .to_string()
-+            .contains(client.allowed.to_str().expect("allowed path"))
-+    );
-+    inspect(&["profile", "diff", "thin", "nested", "--json"]);
-+    let listed = inspect(&["profile", "list", "--json"]);
-+    let nested = listed
-+        .as_array()
-+        .expect("profiles")
-+        .iter()
-+        .find(|entry| entry["name"] == "nested")
-+        .expect("nested profile");
-+    assert!(nested.get("error").is_none(), "{nested}");
-+    let manifest = inspect(&["profile", "show", "thin", "--format", "manifest"]);
-+    assert!(manifest.to_string().contains("/mnt/tenant-deny"));
-+    let allowed = client.allowed.to_str().expect("allowed path");
-+    assert_eq!(
-+        inspect(&["why", "--profile", "thin", "--json", "--path", allowed])["status"],
-+        "allowed"
-+    );
-+    assert_eq!(
-+        inspect(&[
-+            "why",
-+            "--profile",
-+            "nested",
-+            "--json",
-+            "--path",
-+            "/mnt/tenant-deny",
-+            "--lexical-profile-path"
-+        ])["status"],
-+        "denied"
-+    );
-+
-+    let draft = layer.replace("\"thin\"", "\"promoted\"");
-+    fs::write(drafts.join("promoted.json"), &draft).expect("draft");
-+    assert_eq!(
-+        inspect(&["profile", "validate", "--draft", "promoted", "--json"])["valid"],
-+        true
-+    );
-+    let promoted = command(&["profile", "promote", "promoted", "--yes"]);
-+    assert!(
-+        promoted.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&promoted.stderr)
-+    );
-+    assert_eq!(
-+        fs::read_to_string(profiles.join("promoted.json")).expect("promoted"),
-+        draft
-+    );
-+    let generated = command(&[
-+        "profile",
-+        "init",
-+        "generated-layer",
-+        "--extends",
-+        "@platform",
-+    ]);
-+    assert!(
-+        generated.status.success(),
-+        "{}",
-+        String::from_utf8_lossy(&generated.stderr)
-+    );
-+    assert_eq!(
-+        inspect(&["profile", "validate", "generated-layer", "--json"])["valid"],
-+        true
-+    );
-+    let before = client.platform.requests.load(Ordering::SeqCst);
-+    let bundle = command(&[
-+        "profile",
-+        "show",
-+        profiles.join("thin.json").to_str().expect("path"),
-+        "--format",
-+        "bundle",
-+    ]);
-+    assert!(!bundle.status.success());
-+    assert!(String::from_utf8_lossy(&bundle.stderr).contains("cannot be exported"));
-+    assert_eq!(client.platform.requests.load(Ordering::SeqCst), before);
-+
-+    client
-+        .platform
-+        .corrupt_response
-+        .store(true, Ordering::SeqCst);
-+    let invalid = command(&["profile", "validate", "thin", "--json"]);
-+    assert!(!invalid.status.success());
-+    assert!(String::from_utf8_lossy(&invalid.stdout).contains("signature"));
-+    client
-+        .platform
-+        .corrupt_response
-+        .store(false, Ordering::SeqCst);
-+    client.platform.stop();
-+    let offline = command(&["profile", "validate", "thin", "--json"]);
-+    assert!(!offline.status.success());
-+    assert_eq!(
-+        serde_json::from_slice::<serde_json::Value>(&offline.s
++    }
+ }
 ```
 
-**File**: `docs/protocols/managed-policy-v2.md` (modified, +4/-0)
+**File**: `crates/nono-proxy/src/server.rs` (modified, +4/-4)
 ```diff
-@@ -50,6 +50,10 @@ bases precede the profile's declared bases. A local base may itself extend
- `@platform`; the same rules apply throughout the inheritance graph. Local launch
- settings, including `binary` and `command_args`, keep their normal meaning.
+@@ -1734,7 +1734,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut first_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await?;
  
-+Profile inspection and draft promotion use a fresh verified advisory assignment
-+when inheritance reaches `@platform`. Policy bundle exports require
-+self-contained sources and reject this device-specific reference.
-+
- * `@` is a reserved namespace for built-in bases and cannot be a profile name;
-   `@platform` is the only one defined, and any other `@` name is an error.
- * Advisory mode only. An unenrolled client, a missing assignment or `audit_only`
+@@ -1749,7 +1749,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+         let n = line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await?;
+         if n == 0 || line.trim().is_empty() {
+@@ -1886,7 +1886,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+                                     line_reader::read_line_limited_string(
+                                         &mut buf_reader,
+                                         &mut retry_line,
+-                                        line_reader::MAX_LINE_SIZE,
++                                        line_reader::MAX_HEADER_LINE_SIZE,
+                                     )
+                                     .await?;
+                                     if retry_line.is_empty() {
+@@ -1898,7 +1898,7 @@ async fn handle_connection(mut stream: tokio::net::TcpStream, state: &ProxyState
+                                         let n = line_reader::read_line_limited_string(
+                                             &mut buf_reader,
+                                             &mut line,
+-                                            line_reader::MAX_LINE_SIZE,
++                                            line_reader::MAX_HEADER_LINE_SIZE,
+                                         )
+                                         .await?;
+                                         if n == 0 || line.trim().is_empty() {
+```
+
+**File**: `crates/nono-proxy/src/tls_intercept/handle.rs` (modified, +2/-2)
+```diff
+@@ -417,7 +417,7 @@ where
+     line_reader::read_line_limited_string(
+         &mut buf_reader,
+         &mut first_line,
+-        line_reader::MAX_LINE_SIZE,
++        line_reader::MAX_HEADER_LINE_SIZE,
+     )
+     .await?;
+     if first_line.is_empty() {
+@@ -430,7 +430,7 @@ where
+         let n = line_reader::read_line_limited_string(
+             &mut buf_reader,
+             &mut line,
+-            line_reader::MAX_LINE_SIZE,
++            line_reader::MAX_HEADER_LINE_SIZE,
+         )
+         .await?;
+         if n == 0 || line.trim().is_empty() {
+```
+
+**File**: `crates/nono-proxy/src/tls_intercept/websocket.rs` (modified, +7/-7)
+```diff
+@@ -2,7 +2,7 @@
+ 
+ use super::http1::{self, HeaderField};
+ use crate::error::{ProxyError, Result};
+-use crate::line_reader::{MAX_LINE_SIZE, read_line_limited};
++use crate::line_reader::{MAX_HEADER_LINE_SIZE, read_line_limited};
+ use crate::reverse;
+ use base64::Engine as _;
+ use sha1::{Digest, Sha1};
+@@ -39,7 +39,7 @@ where
+ {
+     let read = async {
+         let mut reader = BufReader::new(&mut *upstream);
+-        let status_line_bytes = read_line_limited(&mut reader, MAX_LINE_SIZE)
++        let status_line_bytes = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
+             .await?
+             .ok_or_else(|| ProxyError::UpstreamConnect {
+                 host: host.to_string(),
+@@ -51,7 +51,7 @@ where
+         let status = parse_status_line(&status_line)?;
+         let mut header_bytes = Vec::new();
+         loop {
+-            let line = read_line_limited(&mut reader, MAX_LINE_SIZE)
++            let line = read_line_limited(&mut reader, MAX_HEADER_LINE_SIZE)
+                 .await?
+                 .ok_or_else(|| ProxyError::UpstreamConnect {
+                     host: host.to_string(),
+@@ -131,9 +131,9 @@ mod tests {
+     // unbounded buffer until the 30s connect timeout (or OOM) kicks in.
+     #[tokio::test]
+     async fn read_response_rejects_unterminated_status_line() {
+-        let (mut client, server) = tokio::io::duplex(MAX_LINE_SIZE * 2);
++        let (mut client, server) = tokio::io::duplex(MAX_HEADER_LINE_SIZE * 2);
+         client
+-            .write_all(&vec![b'a'; MAX_LINE_SIZE + 1])
++            .write_all(&vec![b'a'; MAX_HEADER_LINE_SIZE + 1])
+             .await
+             .unwrap();
+         client.flush().await.unwrap();
+@@ -148,13 +148,13 @@ mod tests {
+     // though it's still under the cumulative MAX_HEADER_SIZE budget.
+     #[tokio::test]
+     async fn read_response_rejects_unterminated_header_line() {
+-        let (mut client, server) = tokio::io::duplex(MAX_LINE_SIZE * 2);
++        let (mut client, server) = tokio::io::duplex(MAX_HEADER_LINE_SIZE * 2);
+         client
+             .write_all(b"HTTP/1.1 101 Switching Protocols\r\n")
+             .await
+             .unwrap();
+         client
+-            .write_all(&vec![b'a'; MAX_LINE_SIZE + 1])
++            .write_all(&vec![b'a'; MAX_HEADER_LINE_SIZE + 1])
+             .await
+             .unwrap();
+         client.flush().await.unwrap();
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2390** (2026-12-01): fix(proxy): raise single header line limit to 32 KiB (@panga)
+- **PR #2388** (2026-12-01): feat(cli): resolve file-open approvals concurrently on Linux (@lukehinds)
 - **PR #2385** (2026-11-30): chore(deps): bump the routine-rust group across 1 directory with 10 updates (@dependabot[bot])
 - **PR #2384** (2026-11-30): chore(deps): bump jsonschema from 0.61.2 to 0.63.2 (@dependabot[bot])
 - **PR #2383** (closed): chore(deps): bump the routine-rust group with 11 updates (@dependabot[bot])
 - **PR #2382** (2026-11-30): chore(deps): bump cachix/install-nix-action from 31.11.5 to 32.1.0 (@dependabot[bot])
-- **PR #2381** (2026-11-30): chore(deps): bump the routine-actions group with 2 updates (@dependabot[bot])
-- **PR #2380** (2026-11-30): chore(deps): bump the sigstore group with 2 updates (@dependabot[bot])
 
 ---
 
@@ -4102,80 +3808,62 @@ Signed-off-by: Aleksy Siek <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. proxy): allow ambiguous paths for catch-all endpoint rules
+## X. cli): resolve file-open approvals concurrently on Linux
 
 **RULE**:
-When implementing operations in `crates/nono-cli/src/query_ext.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/nono-cli/src/approval_runtime.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in nolabs-ai/nono. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c95ddd89`: proxy): allow ambiguous paths for catch-all endpoint rules. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e72d480`: cli): resolve file-open approvals concurrently on Linux. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/query_ext.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/nono-cli/src/approval_runtime.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        let verdict = endpoint_rules_verdict(path, &de.endpoints);
-        return if verdict == EndpointRulesVerdict::Allowed {
-            let cause = nono_proxy::config::endpoint_rules_denial_cause(
-                verdict == EndpointRulesVerdict::AmbiguousPath,
-            );
-                format!("{domain} is allowed but {path} is refused by its endpoint rules: {cause}"),
-use nono_proxy::config::EndpointRulesVerdict;
-
-/// `true` if the proxy would allow `path` for at least one method.
-#[cfg(test)]
-    endpoint_rules_verdict(path, rules) == EndpointRulesVerdict::Allowed
+thread_local! {
+    static APPROVAL_CANCELLED: std::cell::RefCell<Option<Arc<std::sync::atomic::AtomicBool>>> =
+        const { std::cell::RefCell::new(None) };
 }
 
-/// The proxy's verdict for `path` across methods: `Allowed` if at least one
-/// method is allowed, otherwise why it is refused. `nono why` has no request
-/// method here, so the check stays method-agnostic, but each method is
-/// evaluated by the proxy's own matcher so the answer matches enforcement
-/// (including ambiguous-path refusal).
-fn endpoint_rules_verdict(
-    path: &str,
-    rules: &[crate::sandbox_state::EndpointRuleState],
-) -> EndpointRulesVerdict {
-        return EndpointRulesVerdict::Allowed;
-    let to_proxy_rule =
-        |r: &crate::sandbox_state::EndpointRuleState| nono_proxy::config::End
+/// Run `decide` with `cancelled` as this thread's approval cancellation flag.
+///
+/// Set the flag once nobody will apply the decision (the supervisor gave up
+/// on it). The backends in this module check it before each request they
+/// send, chain step or platform poll, and stop contacting reviewers.
+#[cfg(any(target_os = "linux", test))]
+pub(crate) fn with_approval_cancellation<T>(
+    cancelled: Arc<std::sync::atomic::AtomicBool>,
+    decide: impl FnOnce() -> T,
+) -> T {
+    struct Restore(Option<Arc<std::sync::atomic::AtomicBool>>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            let previous = self.0.take();
+            APPROVAL_CANCELLED.with(|flag| *flag.borrow_mut() = previous);
+        }
+    }
+    let _restore = Restore(APPROVAL_CANCELLED.with(|flag| flag.replace(Some(cancelled))));
+    decide()
+}
+
+/// True once the caller of the approval running on this thread has
+/// cancelled it.
+pub(crate) fn approval_cancelled() -> bool {
+    APPROVAL_CANCELLED.with(|flag| {
+        flag.borrow()
+     
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// Normalize a URL path for endpoint rule matching (mirrors proxy behavior).
-fn normalize_path(path: &str) -> String {
-    let path = path.split('?').next().unwrap_or(path);
-    let binary = urlencoding::decode_binary(path.as_bytes());
-    let decoded = String::from_utf8_lossy(&binary);
-    let segments: Vec<&str> = decoded.split('/').filter(|s| !s.is_empty()).collect();
-    if segments.is_empty() {
-        "/".to_string()
-    } else {
-        format!("/{}", segments.join("/"))
-    }
-}
-
-        return if path_matches_endpoint_rules(path, &de.endpoints) {
-                format!("{domain} is allowed but {path} does not match any endpoint rule"),
-        return true;
-    let normalized = normalize_path(path);
-    rules.iter().any(|r| {
-        let Ok(glob) = globset::GlobBuilder::new(&r.path)
-            .literal_separator(true)
-            .build()
-        else {
-            return false;
-        let matcher = glob.compile_matcher();
-        matcher.is_match(&normalized)
-    })
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c95ddd89` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e72d480` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

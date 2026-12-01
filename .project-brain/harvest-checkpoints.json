@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T16:20:05.757Z",
+  "last_updated": "2026-12-01T16:29:43.411Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -650,14 +650,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
-      "content_hash": "03a43b29e651a0886181586dbf4c7284ff14ef350a1a36d3bfb62c736b6f2853",
-      "verified_at": "2026-11-30T06:18:22.351Z",
+      "content_hash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
+      "verified_at": "2026-12-01T16:29:28.725Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T06:18:22.351Z"
+      "last_updated": "2026-12-01T16:29:28.725Z"
     },
     "unsloth/Qwen-Image-2.1-GGUF": {
       "repository": "unsloth/Qwen-Image-2.1-GGUF",
@@ -3666,14 +3666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-nolabs-ai-nono",
-      "content_hash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
-      "verified_at": "2026-11-30T21:26:23.001Z",
+      "content_hash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
+      "verified_at": "2026-12-01T16:29:43.410Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T21:26:23.001Z"
+      "last_updated": "2026-12-01T16:29:43.410Z"
     },
     "dathere/qsv": {
       "repository": "dathere/qsv",

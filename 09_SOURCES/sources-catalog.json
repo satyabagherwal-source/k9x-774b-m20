@@ -525,8 +525,8 @@
     "sourceUrl": "https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA",
     "sourceVersion": "hf-akatz-ai-minimax-h3-character-swap-lora",
     "license": "Open-Source",
-    "contentHash": "03a43b29e651a0886181586dbf4c7284ff14ef350a1a36d3bfb62c736b6f2853",
-    "lastHarvestedAt": "2026-11-30T06:18:22.343Z",
+    "contentHash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
+    "lastHarvestedAt": "2026-12-01T16:29:28.717Z",
     "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora"
   },
   "hf-unsloth-qwen-image-2.1-gguf": {
@@ -2353,10 +2353,10 @@
     "repository": "nolabs-ai/nono",
     "platform": "github",
     "sourceUrl": "https://github.com/nolabs-ai/nono",
-    "sourceVersion": "7e3a269c",
+    "sourceVersion": "4e72d480",
     "license": "Apache-2.0",
-    "contentHash": "6a200092b7788c5d8029c7747908519a6d5b59a4324e0847100694e058d06d91",
-    "lastHarvestedAt": "2026-11-30T21:26:22.993Z",
+    "contentHash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
+    "lastHarvestedAt": "2026-12-01T16:29:43.402Z",
     "learningId": "learn-github-nolabs-ai-nono"
   },
   "dathere-qsv": {

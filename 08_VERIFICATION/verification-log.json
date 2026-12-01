@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-HUJN",
-    "timestamp": "2026-11-30T03:54:22.307Z",
-    "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-    "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-    "contentHash": "e543373d510988ca512392071aafaa38ab3ee52f2c00fc5f7cca1f3621cbf433",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-HZJN",
-    "timestamp": "2026-11-30T03:54:28.787Z",
-    "repository": "pubkey/rxdb",
-    "learningId": "learn-github-pubkey-rxdb",
-    "contentHash": "3149889a80c7fdb8ebdefdb4966016cdb85fdc34ff8f461cfd3fd4254a744a68",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-Z0ZQ",
     "timestamp": "2026-11-30T04:07:43.814Z",
     "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -7490,6 +7460,36 @@
     "repository": "Ontos-AI/knowhere",
     "learningId": "learn-github-ontos-ai-knowhere",
     "contentHash": "ebfa05162588492e45b463e0b3b7dacab2819d0dfebdfdf23a0bfe0b55f04a3f",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-WRUW",
+    "timestamp": "2026-12-01T16:29:28.712Z",
+    "repository": "akatz-ai/MiniMax-H3-Character-Swap-LoRA",
+    "learningId": "learn-huggingface-akatz-ai-minimax-h3-character-swap-lora",
+    "contentHash": "283c6726f8817eaedd70dcaa28a6c1f89f15ed4bf8ef8530f8a773ee04eabb59",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-X36S",
+    "timestamp": "2026-12-01T16:29:43.396Z",
+    "repository": "nolabs-ai/nono",
+    "learningId": "learn-github-nolabs-ai-nono",
+    "contentHash": "dfd4f70e10bf5bc8dea5115ba29606ae4735c6466e633cbac1b065fe8330ea98",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

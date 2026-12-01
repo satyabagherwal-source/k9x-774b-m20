@@ -15077,3 +15077,5 @@ Every entry in this ledger must capture:
 | `learn-github-crate-crate` | `https://github.com/crate/crate` | `c5ab2bca` | Multi-dimensional audit evidence | 2026-12-01T16:08:12.620Z |
 | `learn-huggingface-deepseek-ai-deepseek-v4-1-flash` | `https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T16:19:48.362Z |
 | `learn-github-ontos-ai-knowhere` | `https://github.com/Ontos-AI/knowhere` | `911faff3` | Multi-dimensional audit evidence | 2026-12-01T16:20:05.746Z |
+| `learn-huggingface-akatz-ai-minimax-h3-character-swap-lora` | `https://huggingface.co/akatz-ai/MiniMax-H3-Character-Swap-LoRA` | `hf-akatz-a` | Multi-dimensional audit evidence | 2026-12-01T16:29:28.717Z |
+| `learn-github-nolabs-ai-nono` | `https://github.com/nolabs-ai/nono` | `4e72d480` | Multi-dimensional audit evidence | 2026-12-01T16:29:43.402Z |

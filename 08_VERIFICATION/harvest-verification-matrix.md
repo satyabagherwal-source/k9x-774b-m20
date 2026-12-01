@@ -15044,3 +15044,5 @@
 | `CYCLE-20261201-5F7R` | `2026-12-01T16:08:12.615Z` | `crate/crate` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11608` | Yes (`58ec1088...`) |
 | `CYCLE-20261201-KC1W` | `2026-12-01T16:19:48.356Z` | `deepseek-ai/DeepSeek-V4.1-Flash` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4.1-flash-learnings.md` | Yes (`72c0f3ef...`) |
 | `CYCLE-20261201-KPGS` | `2026-12-01T16:20:05.740Z` | `Ontos-AI/knowhere` | Commit diff / Patch analysis | `VERIFIED` | `Rule 7277` | Yes (`ebfa0516...`) |
+| `CYCLE-20261201-WRUW` | `2026-12-01T16:29:28.712Z` | `akatz-ai/MiniMax-H3-Character-Swap-LoRA` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-akatz-ai-minimax-h3-character-swap-lora-learnings.md` | Yes (`283c6726...`) |
+| `CYCLE-20261201-X36S` | `2026-12-01T16:29:43.396Z` | `nolabs-ai/nono` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11609` | Yes (`dfd4f70e...`) |
