@@ -15107,3 +15107,4 @@
 | `CYCLE-20261201-RV36` | `2026-12-01T20:09:36.546Z` | `CompVis/stable-diffusion-v1-4` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-compvis-stable-diffusion-v1-4-learnings.md` | Yes (`e0d69bd7...`) |
 | `CYCLE-20261201-S6WX` | `2026-12-01T20:09:51.873Z` | `risingwavelabs/risingwave` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11636` | Yes (`b80653b6...`) |
 | `CYCLE-20261201-S8H6` | `2026-12-01T20:09:53.898Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11637` | Yes (`3539e7de...`) |
+| `CYCLE-20261201-5NX4` | `2026-12-01T20:20:20.440Z` | `hexgrad/Kokoro-82M` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-hexgrad-kokoro-82m-learnings.md` | Yes (`5147776c...`) |

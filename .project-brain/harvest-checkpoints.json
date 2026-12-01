@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T20:09:53.913Z",
+  "last_updated": "2026-12-01T20:20:20.457Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1070,14 +1070,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
-      "content_hash": "3bf2127ef4ba05d13fb052dadebb369720b5739e8ba01e4b573d32e7d518bf24",
-      "verified_at": "2026-11-30T11:06:28.540Z",
+      "content_hash": "5147776cc7662988123f7f0ed7b45c72d4e59922634bd77d79e56e66f398353e",
+      "verified_at": "2026-12-01T20:20:20.456Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:06:28.540Z"
+      "last_updated": "2026-12-01T20:20:20.456Z"
     },
     "openai/whisper-large-v3": {
       "repository": "openai/whisper-large-v3",

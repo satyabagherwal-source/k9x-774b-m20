@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-PFHZ",
-    "timestamp": "2026-11-30T09:08:11.831Z",
-    "repository": "zama-ai/tfhe-rs",
-    "learningId": "learn-github-zama-ai-tfhe-rs",
-    "contentHash": "2e537a736e3a66b3caa7c59f02937b45a250f1b4c59b8ffae9b38f82457007c7",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-PGVG",
     "timestamp": "2026-11-30T09:08:13.612Z",
     "repository": "doobidoo/mcp-memory-service",
@@ -7492,6 +7477,21 @@
     "contentHash": "3539e7deb17fbfcc3d89c334a22a0f5e690919512c9e424568164b3f7ec4ff38",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-5NX4",
+    "timestamp": "2026-12-01T20:20:20.440Z",
+    "repository": "hexgrad/Kokoro-82M",
+    "learningId": "learn-huggingface-hexgrad-kokoro-82m",
+    "contentHash": "5147776cc7662988123f7f0ed7b45c72d4e59922634bd77d79e56e66f398353e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

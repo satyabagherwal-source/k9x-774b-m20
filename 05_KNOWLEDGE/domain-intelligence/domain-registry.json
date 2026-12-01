@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T20:10:00.624Z",
+  "last_updated": "2026-12-01T20:20:35.063Z",
   "total_records": 3107,
   "domains": {
     "A": {
@@ -8922,8 +8922,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "fd6502709938161de410a6f52072b6d4fcf84cc2c31f3e5c81f066ddfa537d4d",
-      "created_at": "2026-12-01T18:43:23.250Z"
+      "content_hash": "2f3e1c40febf88b42383e27d938782622f439cea0620c69208e3132b663eeb3f",
+      "created_at": "2026-12-01T20:20:35.063Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9840,8 +9840,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "097c6b4cb9a3fa26e33a4ecdda3e419e02879532b723be96d3ccdcc7d293d771",
-      "created_at": "2026-12-01T19:40:00.257Z"
+      "content_hash": "fd227b22ecd3466c782474c9e0fd70eaf8f417c9d4d68567b48f93930725bbf3",
+      "created_at": "2026-12-01T20:20:33.349Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12507,8 +12507,8 @@
       "title": "Research & Knowledge Intelligence: hexgrad/Kokoro-82M Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-research-knowledge-intelligence-hexgrad-kokoro-82m-core-in.md",
       "repository": "hexgrad/Kokoro-82M",
-      "content_hash": "6b118e97d6a552c0c5b6bfe5294dafb395111ace59f83e4a40263dfd37828c01",
-      "created_at": "2026-11-30T11:06:28.783Z"
+      "content_hash": "1d4eb5f7fb88e9a9fc28b1380f0cf4cf150bf4e293f31388380ae8647e89f4e9",
+      "created_at": "2026-12-01T20:20:20.812Z"
     },
     "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-u-root-u-root-core-invariants",
@@ -12594,8 +12594,8 @@
       "title": "Research & Knowledge Intelligence: hf-hexgrad-kokoro-82m-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-hexgrad-kokoro-82m-learnings-research-knowledge-intelligence-hf-hexgrad-kokor.md",
       "repository": "hf-hexgrad-kokoro-82m-learnings",
-      "content_hash": "28ffddfbd4aade21ca01930c9cc3a2719649bb6acad76096e10d9026b53b711b",
-      "created_at": "2026-11-30T11:06:40.452Z"
+      "content_hash": "9438df5bfcb2ac3939359e62cacaf28b6e2c0a9e75a169595c6c668a8ce0b0c1",
+      "created_at": "2026-12-01T20:20:32.175Z"
     },
     "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-openreplay-openreplay-learnings-core-invaria",
