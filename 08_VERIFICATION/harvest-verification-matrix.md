@@ -14974,3 +14974,5 @@
 | `CYCLE-20261201-TZG6` | `2026-12-01T12:43:21.654Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`8b9b5d90...`) |
 | `CYCLE-20261201-U5A4` | `2026-12-01T12:43:29.212Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11570` | Yes (`473aa8a3...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T12:44:02.254Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8DE659EC` [Domain H] | Yes (`e95980c9...`) |
+| `CYCLE-20261201-6S1F` | `2026-12-01T12:53:18.580Z` | `XingChen-AGI/TeleOCR` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-teleocr-learnings.md` | Yes (`ce625109...`) |
+| `CYCLE-20261201-74T1` | `2026-12-01T12:53:35.125Z` | `clockworklabs/SpacetimeDB` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11571` | Yes (`66988d5e...`) |

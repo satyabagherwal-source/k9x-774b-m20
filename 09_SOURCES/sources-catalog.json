@@ -305,8 +305,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/TeleOCR",
     "sourceVersion": "hf-xingchen-agi-teleocr",
     "license": "Open-Source",
-    "contentHash": "67b81d5ef013403c0c604e5898cd24b879dfd75e19107216c210430340086a4a",
-    "lastHarvestedAt": "2026-11-30T02:45:24.462Z",
+    "contentHash": "ce625109ff916728d4786e390db9b9f65f54b9ce03e1763b2e9b4c5def2672a8",
+    "lastHarvestedAt": "2026-12-01T12:53:18.584Z",
     "learningId": "learn-huggingface-xingchen-agi-teleocr"
   },
   "hf-qwen-qwen-image-2.1": {
@@ -7053,10 +7053,10 @@
     "repository": "clockworklabs/SpacetimeDB",
     "platform": "github",
     "sourceUrl": "https://github.com/clockworklabs/SpacetimeDB",
-    "sourceVersion": "9a0c0f02",
+    "sourceVersion": "6f92a362",
     "license": "NOASSERTION",
-    "contentHash": "de4f6bfa1fd9e05db1874ea3fd789a623c96c499bf419632dc9f0f9ca099bbdc",
-    "lastHarvestedAt": "2026-11-30T23:34:50.678Z",
+    "contentHash": "66988d5edb2ed94debc97577b4cdb5f31a7522f282719858de8bdd81ee853651",
+    "lastHarvestedAt": "2026-12-01T12:53:35.130Z",
     "learningId": "learn-github-clockworklabs-spacetimedb"
   },
   "apollographql-apollo-kotlin": {

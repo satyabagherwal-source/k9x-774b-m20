@@ -4,22 +4,22 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "9a0c0f02",
+  "source_version": "6f92a362",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T23:34:50.978Z",
+  "timestamp": "2026-12-01T12:53:35.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `9a0c0f02`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T23:34:50.978Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `6f92a362`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T12:53:35.391Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `9a0c0f02`)
+- **Target Repository**: `clockworklabs/SpacetimeDB` (Commit: `6f92a362`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T23:34:49.302Z  
+> **Harvest Timestamp**: 2026-12-01T12:53:33.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25576 stars
+- **Stars / Engagement**: 25577 stars
 
 ---
 
@@ -841,11 +841,146 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9a0c0f02` (2026-11-30)
-**Commit Message**: Local tier pinning (#6582)
+### Incident Patch 1: `6f92a362` (2026-12-01)
+**Commit Message**: Stop 'spacetime init' copying a broken generate script into TypeScript projects (#6709)
 
-Propagates TableCachePolicy::RequiredOnDisk by counting pin
-contributions on the backing ownership object introduced in #6581.
+# Description of Changes
+
+Projects scaffolded with `spacetime init` from any of the twelve
+TypeScript client templates no longer get a `generate` script that
+cannot run.
+
+Each template's `package.json` has a `generate` script that calls `cargo
+run -p gen-bindings`:
+
+```json
+"generate": "pnpm --dir spacetimedb install && cargo run -p gen-bindings -- --out-dir src/module_bindings --module-path spacetimedb && prettier --write src/module_bindings"
+```
+
+`gen-bindings` is a crate in this repo's Cargo workspace, which the
+templates use to regenerate their checked-in bindings (and which CI
+calls through this script). Outside the monorepo there is no such crate,
+and usually no Cargo at all, so a user who runs `npm run generate` after
+changing their module gets a failure. The script that works for them,
+`spacetime:generate`, sits a line below it, but the broken one has the
+name people reach for.
+
+It went unnoticed because it works for everyone who maintains the
+templates. `spacetime init` copies each `package.json` unchanged apart
+from the name and the `spacetimedb` version, and the template smoketests
+o
+
+**File**: `crates/cli/src/subcommands/init.rs` (modified, +79/-0)
+```diff
+@@ -1093,6 +1093,23 @@ fn to_major_minor_patch_wildcard(version: &str) -> String {
+     }
+ }
+ 
++/// Templates keep a `generate` script that regenerates their checked-in
++/// bindings with `cargo run -p gen-bindings`. That tool only exists inside the
++/// SpacetimeDB repository, so in a user's project the script can only fail.
++/// Users regenerate bindings with `spacetime generate` (or the template's
++/// `spacetime:generate` script) instead.
++const MONOREPO_ONLY_SCRIPT_MARKER: &str = "gen-bindings";
++
++fn remove_monorepo_only_scripts(package: &mut serde_json::Value) {
++    if let Some(scripts) = package.get_mut("scripts").and_then(|s| s.as_object_mut()) {
++        scripts.retain(|_, command| {
++            !command
++                .as_str()
++                .is_some_and(|command| command.contains(MONOREPO_ONLY_SCRIPT_MARKER))
++        });
++    }
++}
++
+ fn update_package_json(dir: &Path, package_name: &str) -> anyhow::Result<()> {
+     let package_path = dir.join("package.json");
+     if !package_path.exists() {
+@@ -1111,6 +1128,8 @@ fn update_package_json(dir: &Path, package_name: &str) -> anyhow::Result<()> {
+         deps["spacetimedb"] = json!(to_major_minor_patch_wildcard(get_spacetimedb_typescript_version()));
+     }
+ 
++    remove_monorepo_only_scripts(&mut package);
++
+     let updated_content = serde_json::to_string_pretty(&package)?;
+     fs::write(package_path, updated_content)?;
+ 
+@@ -2471,6 +2490,66 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_update_package_json_removes_monorepo_only_scripts_from_every_template() {
++        let mut templates_with_monorepo_scripts = 0;
++        for (source, files) in embedded::get_template_files() {
++            let Some(original) = files.get("package.json") else {
++                continue;
++            };
++            let original: serde_json::Value = serde_json::from_str(original).unwrap();
++            let original_scripts = original["scripts"].as_object().cloned().unwrap_or_default();
++            if original_scripts
++                .values()
++                .any(|command| command.as_str().unwrap_or("").contains("gen-bindings"))
++            {
++                templates_with_monorepo_scripts += 1;
++            }
++
++            let temp = tempfile::TempDir::new().unwrap();
++            let package_json = temp.path().join("package.json");
++            std::fs::write(&package_json, serde_json::to_string(&original).unwrap()).unwrap();
++            update_package_json(temp.path(), "my-app").unwrap();
++            let updated: serde_json::Value =
++                serde_json::from_str(&std::fs::read_to_string(&package_json).unwrap()).unwrap();
++            let updated_scripts = updated["scripts"].as_object().cloned().unwrap_or_default();
++
++            for (name, command) in &original_scripts {
++                let command = command.as_str().unwrap_or("");
++                if command.contains("gen-bindings") {
++                    assert!(
++                        !updated_scripts.contains_key(name),
++                        "{source}: script `{name}` needs the SpacetimeDB repo but was kept"
++                    );
++                } else {
++                    assert_eq!(
++                        updated_scripts.get(name).and_then(|c| c.as_str()),
++                        Some(command),
++                        "{source}: script `{name}` should be kept unchanged"
++                    );
++                }
++            }
++        }
++        // Guard against the marker going stale: if no template uses it any
++        // more, this test no longer checks anything.
++        assert!(
++            templates_with_monorepo_scripts > 0,
++            "no embedded template has a gen-bindings script; update MONOREPO_ONLY_SCRIPT_MARKER"
++        );
++    }
++
++    #[test]
++    fn test_update_package_json_keeps_package_without_scripts() {
++        let temp = tempfile::TempDir::new().unwrap();
++        let package_json = temp.path().join("package.json");
++        std::fs::write(&package_json, r#"{ "name": "old-name" }"#).unwrap();
++
++        update_package_json(temp.path(), "new-name").unwrap();
++
++        let parsed: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(package_json).unwrap()).unwrap();
++        assert_eq!(parsed, serde_json::json!({ "name": "new-name" }));
++    }
++
+     #[test]
+     fn test_update_cargo_toml_rewrites_spacetimedb_deps_to_patch_wildcards() {
+         let temp = tempfile::TempDir::new().unwrap();
+```
+
+---
+
+### Incident Patch 2: `9626e832` (2026-12-01)
+**Commit Message**: Reclamation queue (#6597)
+
+Avoid traversing the catalog for each reclamation pass, instead enqueue
+objects on drop.
 
 # API and ABI breaking changes
 
@@ -861,477 +996,311 @@ N/A
 
 # Testing
 
-Yes
+Existing + new
 
 ---------
 
 Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
 
-**File**: `crates/bench/benches/special.rs` (modified, +1/-1)
+**File**: `crates/table/proptest-regressions/tiered/storage/tests/model.txt` (added, +7/-0)
 ```diff
-@@ -142,7 +142,7 @@ fn serialize_benchmarks<
-         Arc::new(table_schema),
-         spacetimedb_table::indexes::SquashedOffset::COMMITTED_STATE,
-         PageManager::new_for_test().into(),
--        EvictionPolicy::NeverEvict,
-+        EvictionPolicy::Never,
-     );
-     let blob_store = spacetimedb_table::tiered::BlobSet::new_for_test();
- 
+@@ -0,0 +1,7 @@
++# Seeds for failure cases proptest has generated in the past. It is
++# automatically read and these particular cases re-run before any
++# novel cases are generated.
++#
++# It is recommended to check this file in to source control so that
++# everyone who runs the test benefits from these saved cases.
++cc 383181a5fa91b3c04bd826efb66293accce6495509e75ba2e13f24b3db7d63f5 # shrinks to bytes = [0], actions = [Release(0), Write, Release(0), ReclaimWithFailedRemoval, Clone(0)]
 ```
 
-**File**: `crates/datastore/src/db_metrics/mod.rs` (modified, +11/-0)
+**File**: `crates/table/src/tiered/storage.rs` (modified, +162/-69)
 ```diff
-@@ -357,6 +357,17 @@ Each HTTP request performed by a database will be counted either here, in `space
-         #[labels(database_identity: Identity, replica_id: u64, outcome: str)]
-         #[buckets(0.00001, 0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 30.0)]
-         pub page_cache_reclamation_time: HistogramVec,
-+
-+        #[name = spacetime_page_cache_ensure_local_duration_seconds]
-+        #[help = "Time spent promoting objects from remote to local storage."]
-+        #[labels(database_identity: Identity, replica_id: u64, object_type: str, outcome: str)]
-+        #[buckets(0.00001, 0.0001, 0.001, 0.005, 0.01, 0.05, 0.1, 0.5, 1.0, 5.0, 30.0)]
-+        pub page_cache_ensure_local_time: HistogramVec,
-+
-+        #[name = spacetime_page_cache_ensure_local_promoted_bytes_total]
-+        #[help = "Total number of bytes installed to disk from remote storage."]
-+        #[labels(database_identity: Identity, replica_id: u64, object_type: str)]
-+        pub page_cache_ensure_local_bytes: IntCounterVec,
-     }
- );
- 
-```
-
-**File**: `crates/datastore/src/db_metrics/page_cache.rs` (modified, +50/-1)
-```diff
-@@ -3,7 +3,8 @@ use prometheus::{Histogram, IntCounter, IntGauge};
- use spacetimedb_lib::Identity;
- use spacetimedb_table::tiered::{
-     metrics::{
--        CacheTier, DiskOperation, EvictionDirection, FaultSource, Metrics, ObjectType, OperationMetrics, StorageMetrics,
-+        CacheTier, DiskOperation, EnsureLocalOutcome, EvictionDirection, FaultSource, Metrics, ObjectType,
-+        OperationMetrics, StorageMetrics,
-     },
-     TieredDatabaseStorage,
- };
-@@ -27,6 +28,7 @@ struct ObjectCacheMetrics {
-     memory_to_disk: EvictionCounters,
-     disk_to_remote: EvictionCounters,
-     reclaimed: OnceLock<ReclaimedCounters>,
-+    ensure_local: EnsureLocalMetrics,
+@@ -1,6 +1,6 @@
+ use super::metrics::{CacheTier, EvictionDirection, FaultSource, Metrics};
+ use std::{
+-    fmt,
++    fmt, iter, mem,
+     num::NonZeroU64,
+     sync::{
+         atomic::{AtomicBool, AtomicU64, Ordering},
+@@ -357,9 +357,7 @@ pub struct DiskObject {
+     key: ObjectKey,
+     slot: SharedCatalogEntry,
+     pins: u64,
+-    // Shared with [TieredStorage], so the object can signal pending
+-    // reclamation.
+-    should_reclaim: Arc<AtomicBool>,
++    pending_reclaims: Arc<ReclamationQueue>,
  }
  
- #[derive(Debug, Default)]
-@@ -96,6 +98,49 @@ struct EvictionCounters {
-     bytes: OnceLock<IntCounter>,
- }
- 
-+#[derive(Debug, Default)]
-+struct EnsureLocalMetrics {
-+    local_hit: OnceLock<Histogram>,
-+    concurrent_hit: OnceLock<Histogram>,
-+    promoted: OnceLock<Histogram>,
-+    failed: OnceLock<Histogram>,
-+    promoted_bytes: OnceLock<IntCounter>,
-+}
-+
-+impl EnsureLocalMetrics {
-+    fn record(&self, metrics: &StorageMetrics, object: ObjectType, outcome: EnsureLocalOutcome, nanos: u64) {
-+        let duration = match &outcome {
-+            EnsureLocalOutcome::LocalHit => &self.local_hit,
-+            EnsureLocalOutcome::ConcurrentHit => &self.concurrent_hit,
-+            EnsureLocalOutcome::Promoted { .. } => &self.promoted,
-+            EnsureLocalOutcome::Failed => &self.failed,
-+        };
-+
-+        duration
-+            .get_or_init(|| {
-+                DB_METRICS.page_cache_ensure_local_time.with_label_values(
-+                    &metrics.database,
-+                    &metrics.replica,
-+                    object.as_str(),
-+                    outcome.as_str(),
-+                )
-+            })
-+            .observe(nanos as f64 / 1e9);
-+
-+        if let EnsureLocalOutcome::Promoted { bytes } = outcome {
-+            self.promoted_bytes
-+                .get_or_init(|| {
-+                    DB_METRICS.page_cache_ensure_local_bytes.with_label_values(
-+                        &metrics.database,
-+                        &metrics.replica,
-+                        object.as_str(),
-+                    )
-+                })
-+                .inc_by(bytes);
-+        }
-+    }
-+}
-+
- impl PageCacheMetrics {
-     fn object_metrics(&self, object: ObjectType) -> &ObjectCacheMetrics {
-         match object {
-@@ -177,6 +222,10 @@ impl PageCacheMetrics {
-             OperationMetrics::Reclamation { nanos, success } => {
-                 self.reclamation.record(stats, nanos, success);
-             }
-+            OperationMetrics::EnsureLocal { object, outcome, nanos } => self
-+                .object_metrics(object)
-+                .ensure_local
-+                .record(stats, object, outcome, nanos),
+ impl DiskObject {
+@@ -406,7 +404,7 @@ impl Clone for DiskObject {
+             key: self.key,
+             slot: self.slot.clone(),
+             pins: self.pins,
+-            should_reclaim: self.should_reclaim.clone(),
++            pending_reclaims: self.pending_reclaims.clone(),
          }
      }
  }
-```
-
-**File**: `crates/datastore/src/error.rs` (modified, +1/-0)
-```diff
-@@ -74,6 +74,7 @@ impl DatastoreError {
-                         BlobError::MemoryLimitExceeded(error) => Some(error.as_ref()),
-                         _ => None,
-                     },
-+                    table::TableError::Storage(_) => None,
-                 }
-             }
-             _ => None,
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/committed_state.rs` (modified, +73/-11)
-```diff
-@@ -55,6 +55,7 @@ use spacetimedb_schema::{
-     table_name::TableName,
- };
- use spacetimedb_table::{
-+    blob_store::BlobHash,
-     indexes::{RowPointer, SquashedOffset},
-     table::{self, PreparedBlobRelease, PreparedEvictionPolicy, ReadEviction, RowRef, Table, TableAndIndex},
-     tiered::{BlobHandle, BlobSet, EvictionPolicy, PreparedCommit, TieredDatabaseStorage},
-@@ -641,6 +642,18 @@ impl CommittedState {
-             }
+@@ -415,7 +413,10 @@ impl Drop for DiskObject {
+     fn drop(&mut self) {
+         let mut state = self.slot.state.lock();
+         if state.ownership.release(self.pins) {
+-            self.should_reclaim.store(true, Ordering::Release);
++            self.pending_reclaims.push(ReclamationCandidate {
++                key: self.key,
++                slot: self.slot.clone(),
++            });
          }
- 
-+        // Collect tables for which the cache policy is about to be changed.
-+        // For those, we'll need to collect blob references.
-+        let policy_tables: IntSet<TableId> = tx_state
-+            .pending_schema_changes
-+            .iter()
-+            .filter_map(|change| match change {
-+                PendingSchemaChange::TableAlterCachePolicy(id, _) => Some(*id),
-+                _ => None,
-+            })
-+            .collect();
-+        let mut blob_ref_changes = BTreeMap::new();
-+
-         // Prepare per-table deletions and insertions.
-         for TxTable {
-             id: table_id,
-@@ -663,20 +676,47 @@ impl CommittedState {
-                 Some(tx_delete_table) => Either::Left(tx_delete_table.iter()),
-                 None => Either::Right(iter::empty()),
-             };
-+            let should_collect_blob_refs = policy_tables.contains(&table_id)
-+                // Interestingly, we allow cache policy changes on event tables,
-+                // even though they have no effect because we only emit the
-+                // changes. We don't need to collect blob refs, though.
-+                && !commit_table.get_schema().is_event;
-+            let mut inserted_refs = Vec::new();
-             let inserts = match maybe_inserts {
--                Some(tx_insert_table) => Either::Left(
--                    tx_insert_table
--                        .scan_rows(&tx_state.blob_store)
--                        .map(|row| row.map(|row| commit_table.prepare_insert(row))),
--                ),
-+                Some(tx_insert_table) => Either::Left(tx_insert_table.scan_rows(&tx_state.blob_store).map(|row| {
-+                    row.map(|row| {
-+                        if should_collect_blob_refs {
-+                            row.for_each_blob_ref(|hash| inserted_refs.push(hash));
-+                        }
-+                        commit_table.prepare_insert(row)
-+                    })
-+                })),
-                 None => Either::Right(iter::empty()),
-             };
- 
--            let commit = commit_table.prepare_commit(self.storage.blobs(), deletes, inserts)?;
-+            let commit = if should_collect_blob_refs {
-+                let mut deleted_refs = Vec::new();
-+                let commit = commit_table.prepare_commit_with_blob_refs(
-+                    self.storage.blobs(),
-+                    deletes,
-+                    inserts,
-+                    Some(&mut deleted_refs),
-+                )?;
-+                blob_ref_changes.insert(
-+                    table_id,
-+                    BlobRefChanges {
-+                        deleted: deleted_refs,
-+                        inserted: inserted_refs,
-+                    },
-+                );
-+                commit
-+            } else {
-+                commit_table.prepare_commit(self.storage.blobs(), deletes, inserts)?
-+            };
-             prepared.insert(table_id, commit);
-         }
- 
--        prepared.policy_changes = self.prepare_cache_policy_changes(tx_state)?;
-+        prepared.policy_changes = self.prepare_cache_policy_changes(tx_state, &blob_ref_changes)?;
- 
-         Ok(prepared)
      }
-@@ -686,7 +726,11 @@ impl CommittedState {
-     /// rows have changed. Preparation leaves page ownership and blob pin counts
-     /// unchanged, so failure needs no reverse conversion: dropping the plans
-     /// releases their temporary pins, and rollback restores the policy metadata.
--    fn prepare_cache_policy_changes(&self, tx_state: &TxState) -> Result<BTreeMap<TableId, PreparedEvictionPolicy>> {
-+    fn prepare_cache_policy_changes(
-+        &self,
-+        tx_state: &TxState,
-+        blob_ref_changes: &BTreeMap<TableId, BlobRefChanges>,
-+    ) -> Result<BTreeMap<TableId, PreparedEvictionPolicy>> {
-         let mut changes = BTreeMap::new();
-         for change in &tx_state.pending_schema_changes {
-             let PendingSchemaChange::TableAlterCachePolicy(table_id, _) = change else {
-@@ -702,7 +746,15 @@ impl CommittedState {
-                 continue;
-             };
-             let policy = self.page_eviction_policy(table.get_schema());
--            entry.insert(table.prepare_eviction_policy(self.storage.blobs(), policy)?);
-+            let delta = blob_ref_changes.get(table_id);
-+            let deleted = delta.map(|delta| delta.deleted.as_slice()).unwrap_or_default();
-+            let inserted = delta.map(|delta| delta.inserted.as_slice()).unwrap_or_default();
-+            entry.insert(table.prepare_eviction_policy_with_blob_refs(
-+                self.storage.blobs(),
-+
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/datastore.rs` (modified, +159/-2)
-```diff
-@@ -3737,8 +3737,16 @@ pub(crate) mod tests {
+ }
+@@ -426,7 +427,7 @@ pub struct TieredStorage {
+     remote: Option<RemoteBackingStore>,
+     access_epoch: AtomicU64,
+     catalog: RwLock<ObjectMap<SharedCatalogEntry>>,
+-    should_reclaim: Arc<AtomicBool>,
++    pending_reclaims: Arc<ReclamationQueue>,
+ }
  
-     #[test]
-     fn dropped_tables_release_repeated_blob_references_with_their_own_policy() -> ResultTest<()> {
--        for dropped_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
--            for retained_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
-+        for dropped_policy in [
-+            TableCachePolicy::RequiredInMemory,
-+            TableCachePolicy::RequiredOnDisk,
-+            TableCachePolicy::NoRequirement,
-+        ] {
-+            for retained_policy in [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ] {
-                 let datastore = get_datastore()?;
-                 let mut tx = begin_mut_tx(&datastore);
-                 let baseline_bytes = tx.committed_state_write_lock.storage.resident_bytes_used_by_blobs();
-@@ -5299,6 +5307,155 @@ pub(crate) mod tests {
- 
-         Ok(())
+ impl TieredStorage {
+@@ -436,7 +437,7 @@ impl TieredStorage {
+             remote,
+             access_epoch: 1.into(),
+             catalog: <_>::default(),
+-            should_reclaim: Arc::new(false.into()),
++            pending_reclaims: <_>::default(),
+         }
      }
-+
-+    proptest::proptest! {
-+        #![proptest_config(proptest::test_runner::Config::with_cases(32))]
-+
-+        #[test]
-+        fn policy_blob_refs_follow_commit_row_changes(
-+            old in 0usize..3,
-+            step in 1usize..3,
-+            removed in proptest::collection::vec(proptest::prelude::any::<bool>(), 1..6),
-+            inserted_count in 0u64..6,
-+            revert_policy in proptest::prelude::any::<bool>(),
-+        ) {
-+            let policies = [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ];
-+            let config = TieredStorageConfig::new_for_test();
-+            let local_budget = config.local_store.budget.clone();
-+            let datastore = Locking::bootstrap(Identity::ZERO, config).unwrap();
-+            let mut tx = begin_mut_tx(&datastore);
-+            let mut schema = TableSchema::from_product_type([
-+                AlgebraicType::U64, AlgebraicType::String, AlgebraicType::String,
-+            ].into());
-+            schema.cache_policy = policies[old];
-+            let id = datastore.create_table_mut_tx(&mut tx, schema).unwrap();
-+            let value = "shared".repeat(512);
-+            let hash = BlobHash::hash_from_bytes(value.as_bytes());
-+            let inserted_value = "inserted".repeat(512);
-+            let inserted_hash = BlobHash::hash_from_bytes(inserted_value.as_bytes());
-+            let rows: Vec<_> = removed.iter().enumerate()
-+                .map(|(n, _)| product![n as u64, value.clone(), value.clone()]).collect();
-+            for row in &rows {
-+                insert(&datastore, &mut tx, id, row).unwrap();
-+            }
-+            commit(&datastore, tx).unwrap();
-+
-+            // Policy and row changes share one transaction; source hashes are already stored.
-+            let mut tx = begin_mut_tx(&datastore);
-+            tx.alter_table_cache_policy(id, policies[(old + step) % policies.len()]).unwrap();
-+            if revert_policy {
-+                tx.alter_table_cache_policy(id, policies[old]).unwrap();
-+            }
-+            let mut expected: Vec<_> = rows.iter().zip(&removed)
-+                .filter_map(|(row, remove)| (!remove).then_some(row.clone())).collect();
-+            for (row, remove) in rows.iter().zip(&removed) {
-+                if *remove {
-+                    assert!(tx.delete_by_row_value(id, row).unwrap());
-+                }
-+            }
-+            for n in 0..inserted_count {
-+                let row = product![n + removed.len() as u64, inserted_value.clone(), value.clone()];
-+                insert(&datastore, &mut tx, id, &row).unwrap();
-+                expected.push(row);
-+            }
-+            commit(&datastore, tx).unwrap();
-+
-+            // Every surviving field contributes a reference, even when content is shared.
-+            let mut tx = begin_mut_tx(&datastore);
-+            let mut actual = all_rows(&datastore, &tx, id);
-+            actual.sort();
-+            expected.sort();
-+            proptest::prop_assert_eq!(&actual, &expected);
-+            let blobs = tx.committed_state_write_lock.storage.blobs();
-+            let surviving_refs = removed.iter().filter(|remove| !**remove).count() * 2;
-+            proptest::prop_assert_eq!(blobs.uses(hash.into()).unwrap_or_default(), surviving_refs + inserted_count as usize);
-+            proptest::prop_assert_eq!(blobs.uses(inserted_hash.into()).unwrap_or_default(), inserted_count as usize);
-+
-+            // Dropping the last table must release every permanent pin and backing owner.
-+            tx.drop_table(id).unwrap();
-+            commit(&datastore, tx).unwrap();
-+            proptest::prop_assert_eq!(local_budget.usage().accounted_bytes, 0);
-+        }
-+    }
-+
-+    #[test]
-+    fn policy_blob_refs_exclude_event_inserts() -> ResultTest<()> {
-+        let datastore = get_datastor
-```
-
-**File**: `crates/datastore/src/locking_tx_datastore/replay.rs` (modified, +10/-2)
-```diff
-@@ -1532,8 +1532,16 @@ mod tests {
-             Ok(())
-         }
  
--        for dropped_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
--            for retained_policy in [TableCachePolicy::RequiredInMemory, TableCachePolicy::NoRequirement] {
-+        for dropped_policy in [
-+            TableCachePolicy::RequiredInMemory,
-+            TableCachePolicy::RequiredOnDisk,
-+            TableCachePolicy::NoRequirement,
-+        ] {
-+            for retained_policy in [
-+                TableCachePolicy::RequiredInMemory,
-+                TableCachePolicy::RequiredOnDisk,
-+                TableCachePolicy::NoRequirement,
-+            ] {
-                 go(dropped_policy, retained_policy)?;
+@@ -520,7 +521,7 @@ impl TieredStorage {
+                 key,
+                 slot,
+                 pins,
+-                should_reclaim: self.should_reclaim.clone(),
++                pending_reclaims: self.pending_reclaims.clone(),
              }
-         }
-```
-
-**File**: `crates/snapshot/src/lib.rs` (modified, +1/-1)
-```diff
-@@ -1712,7 +1712,7 @@ mod tests {
-                 schema.into(),
-                 SquashedOffset::COMMITTED_STATE,
-                 storage.pages().clone(),
--                EvictionPolicy::Evictable,
-+                EvictionPolicy::Memory,
-             )
-         });
-         tables[0].insert(storage.blobs(), &product![11_u64])?;
-```
-
----
-
-### Incident Patch 2: `d3a205e0` (2026-11-30)
-**Commit Message**: Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (#6726)
-
-# Disclaimer: AI Usage
-
-- Code changes are generated by AI.
-- I reviewed all changes.
-- The commit and its message are generated by AI.
-- Pull request description is written mostly by AI, but I rewrote and
-shortened some stuff.
-
-# Description of Changes
-
-The repo's flake blocks two root CAs through an overlay of nixpkgs'
-`cacert` since #6366. Through that the store path of every package that
-depends on `cacert` is changed. Therefore cache.nixos.org holds none of
-them, and `nix develop` builds 211 derivations from source, which takes
-hours.
-
-This PR blocks the two roots in a `cacert` of the dev shell's own, which
-`SSL_CERT_FILE` and `NIX_SSL_CERT_FILE` name, as before, and leaves
-nixpkgs' `cacert` as it is. `nix develop` then builds 34 derivations and
-fetches the rest from the binary cache.
-
-What the narrowing keeps and what it gives up:
-
-- The dev shell's tools, and Nix's downloads within the dev shell, use
-the filtered bundle, as before.
-
-- None of the 120 store paths that the dev shell fetches references
-nixpkgs' unfiltered `cacert`, so no tool in the dev shell ha
-
-**File**: `flake.nix` (modified, +11/-9)
-```diff
-@@ -22,18 +22,20 @@
-           inherit system;
-           overlays = [
-             (import rust-overlay)
--            (final: prev: {
--              cacert = prev.cacert.override {
--                # Block both roots because the compromised eMudhra intermediate CAs
--                # can chain to either emSign's root or Comodo's AAA root.
--                blacklist = [ "emSign ECC Root CA - G3" "Comodo AAA Services root" ];
--              };
--            })
-           ];
          };
  
-         inherit (pkgs) lib;
+@@ -767,65 +768,84 @@ impl TieredStorage {
+     ///
+     /// Returns the total number of bytes reclaimed.
+     pub fn reclaim(&self) -> Result<u64, ObjectStoreError> {
+-        if !self.should_reclaim.swap(false, Ordering::AcqRel) {
+-            return Ok(0);
++        let timer = self.metrics().timer();
++        let mut bytes_freed = 0;
++        let mut candidates = self.pending_reclaims.take();
++        if candidates.is_empty() {
++            return Ok(bytes_freed);
+         }
  
-+        # Block both roots because the compromised eMudhra intermediate CAs
-+        # can chain to either emSign's root or Comodo's AAA root.
-+        # Only the dev shell's CA bundle blocks them: an overlay of nixpkgs' `cacert` would change
-+        # the store path of every package that depends on it, which the binary cache then lacks,
-+        # so that Nix would build them all from source.
-+        filteredCacert = pkgs.cacert.override {
-+          blacklist = [ "emSign ECC Root CA - G3" "Comodo AAA Services root" ];
-+        };
+-        let timer = self.metrics().timer();
+-        let result = self
+-            .reclaim_inner()
+-            .inspect_err(|_| self.should_reclaim.store(true, Ordering::Release));
+-        self.metrics().reclamation(timer.nanos(), result.is_ok());
+-        result
++        // Impose a stable removal order for fault injection.
++        candidates
++            .sort_unstable_by_key(|candidate| (matches!(candidate.key, ObjectKey::Blob(_)), *candidate.key.as_bytes()));
 +
-         # Inject git commit in an env var around the build so that we can embed it in the binary
-         # without calling into `git` during our build.
-         # Note that `self.rev` is not set for builds with a dirty worktree, in which case we instead use `self.dirtyRev`.
-@@ -193,8 +195,8 @@
-             #                   from src/pac.c:1:
-             CFLAGS = "-O";
-             # Make development tools and Nix downloads use the filtered CA bundle.
--            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
--            NIX_SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
-+            SSL_CERT_FILE = "${filteredCacert}/etc/ssl/certs/ca-bundle.crt";
-+            NIX_SSL_CERT_FILE = "${filteredCacert}/etc/ssl/certs/ca-bundle.crt";
++        {
++            let mut remaining = candidates.drain(..);
++            while let Some(candidate) = remaining.next() {
++                match self.reclaim_one(&candidate) {
++                    Ok(ReclamationAttempt::Done(bytes)) => bytes_freed += bytes,
++                    Ok(ReclamationAttempt::Retry) => self.pending_reclaims.push(candidate),
++                    Err(e) => {
++                        self.pending_reclaims.extend(iter::once(candidate).chain(remaining));
++                        self.pending_reclaims.recycle(candidates);
++                        self.metrics().reclamation(timer.nanos(), false);
++
++                        return Err(e);
++                    }
++                }
++            }
++        }
++        self.pending_reclaims.recycle(candidates);
++        self.metrics().reclamation(timer.nanos(), true);
++
++        Ok(bytes_freed)
+     }
  
-             packages = [
-               rustStable
+-    fn reclaim_inner(&self) -> Result<u64, ObjectStoreError> {
++    fn reclaim_one(&self, candidate: &ReclamationCandidate) -> Result<ReclamationAttempt, ObjectStoreError> {
+         let mut catalog = self.catalog.write();
+-        let mut slots = catalog
+-            .iter()
+-            .filter_map(|(key, slot)| {
+-                if slot.registering.load(Ordering::Acquire) == 0
+-                    && let Some(state) = slot.state.try_lock()
+-                {
+-                    matches!(state.ownership, ObjectOwnership::Unreferenced).then_some((*key, slot.clone()))
+-                } else {
+-                    // If we skipped an object, register a retry.
+-                    self.should_reclaim.store(true, Ordering::Release);
+-                    None
+-                }
+-            })
+-            .collect::<Vec<_>>();
+-        // Impose a stable removal order for fault injection.
+-        slots.sort_unstable_by_key(|(key, _)| (matches!(key, ObjectKey::Blob(_)), *key.as_bytes()));
+ 
+-        let mut freed = 0;
+-        for (key, slot) in slots {
+-            let Some(mut entry) = slot.state.try_lo
+```
+
+**File**: `crates/table/src/tiered/storage/tests/ownership.rs` (modified, +3/-3)
+```diff
+@@ -198,15 +198,15 @@ proptest! {
+         proptest::prop_assert_eq!(counts(), (owners + 1, pins));
+         pinned_clone.set_pins(0);
+         proptest::prop_assert_eq!(counts(), (owners + 1, 0));
+-        proptest::prop_assert!(!storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(!storage.reclaim_pending());
+ 
+         // Only the final handle release may request reclamation.
+         drop(pinned_clone);
+         drop(unpinned_clones);
+         proptest::prop_assert_eq!(counts(), (1, 0));
+-        proptest::prop_assert!(!storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(!storage.reclaim_pending());
+         drop(owner);
+         proptest::prop_assert_eq!(counts(), (0, 0));
+-        proptest::prop_assert!(storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(storage.reclaim_pending());
+     }
+ }
+```
+
+**File**: `crates/table/src/tiered/storage/tests/races.rs` (modified, +17/-7)
+```diff
+@@ -3,8 +3,12 @@ use super::*;
+ #[test]
+ fn pending_writer_prevents_slot_reclamation() {
+     let storage = Arc::new(TieredStorage::new_for_test());
+-    let key = ObjectKey::from(BlobHashWrapper::hash_from_bytes(b"aaaa"));
+-    let slot = storage.catalog.write().entry(key).or_default().clone();
++
++    // Queue the slot through its last owner's release before pausing a new writer.
++    let owner = storage.write(object(b"aaaa"), DiskRetention::Required).unwrap();
++    let key = owner.key();
++    let slot = storage.catalog.read().get(&key).unwrap().clone();
++    drop(owner);
+     let state = slot.state.lock();
+ 
+     // Pause registration before it can acquire ownership of an otherwise unowned slot.
+@@ -13,9 +17,8 @@ fn pending_writer_prevents_slot_reclamation() {
+     wait_for_pending_writer(&slot);
+ 
+     // Collection must skip the reservation without waiting for its object lock.
+-    storage.should_reclaim.store(true, Ordering::Release);
+     assert_eq!(storage.reclaim().unwrap(), 0);
+-    assert!(storage.should_reclaim.load(Ordering::Acquire));
++    assert!(storage.reclaim_pending());
+     assert!(Arc::ptr_eq(storage.catalog.read().get(&key).unwrap(), &slot));
+     drop(state);
+ 
+@@ -122,22 +125,29 @@ fn write_during_reclamation_uses_replacement_slot() {
+ 
+ #[test]
+ fn pending_registration_protects_an_unlocked_slot() {
+-    let storage = TieredStorage::new_for_test();
++    let local = Arc::new(TestStore::default());
++    let storage = storage(local.clone(), <_>::default(), ByteBudget::unlimited());
+     let garbage = storage.write(object(b"garbage"), DiskRetention::Evictable).unwrap();
+     drop(garbage);
+ 
++    // A failed write queues an empty slot without retaining an owner.
++    local.fail_writes.store(true, Ordering::Relaxed);
++    assert!(storage.write(object(b"pending"), DiskRetention::Required).is_err());
++    local.fail_writes.store(false, Ordering::Relaxed);
++
+     // Pause a writer immediately after catalog lookup, before it takes the slot lock.
+     let key = ObjectKey::from(BlobHashWrapper::hash_from_bytes(b"pending"));
+     let pending = {
+-        let mut catalog = storage.catalog.write();
+-        let slot = catalog.entry(key).or_default().clone();
++        let catalog = storage.catalog.write();
++        let slot = catalog.get(&key).unwrap().clone();
+         slot.registering.fetch_add(1, Ordering::Relaxed);
+         slot
+     };
+ 
+     // The slot is unowned and unlocked; only the pending registration protects its identity.
+     assert!(pending.state.try_lock().is_some());
+     assert_eq!(storage.reclaim().unwrap(), 7);
++    assert!(storage.reclaim_pending());
+     assert!(storage
+         .catalog
+         .read()
+```
+
+**File**: `crates/table/src/tiered/storage/tests/reclamation.rs` (modified, +36/-1)
+```diff
+@@ -112,6 +112,41 @@ proptest! {
+     }
+ }
+ 
++proptest! {
++    #[test]
++    fn failed_removal_requeues_the_entire_batch(
++        bytes in proptest::collection::vec(any::<u8>(), 1..128),
++    ) {
++        let local = Arc::new(TestStore::default());
++        let storage = storage(local.clone(), Arc::default(), ByteBudget::unlimited());
++
++        // Different lengths guarantee two distinct objects in the same batch.
++        let mut other_bytes = bytes.clone();
++        other_bytes.push(0);
++        let first = storage.write(object(&bytes), DiskRetention::Required).unwrap();
++        let second = storage.write(object(&other_bytes), DiskRetention::Required).unwrap();
++        let keys = [first.key(), second.key()];
++        let expected_bytes = (bytes.len() + other_bytes.len()) as u64;
++        drop((first, second));
++
++        // The failed candidate and the unprocessed candidate both need a retry.
++        local.fail_remove.store(true, Ordering::Relaxed);
++        prop_assert!(storage.reclaim().is_err());
++        prop_assert!(storage.reclaim_pending());
++        prop_assert_eq!(storage.local.budget.usage().accounted_bytes, expected_bytes);
++
++        // Retry directly, without a new owner release signaling more work.
++        local.fail_remove.store(false, Ordering::Relaxed);
++        prop_assert_eq!(storage.reclaim().unwrap(), expected_bytes);
++        prop_assert!(!storage.reclaim_pending());
++        prop_assert!(storage.catalog.read().is_empty());
++        prop_assert_eq!(storage.local.budget.usage().accounted_bytes, 0);
++        for key in keys {
++            prop_assert!(local.stat(key).unwrap().is_none());
++        }
++    }
++}
++
+ #[test]
+ fn busy_slots_are_retried_after_unlock() {
+     let storage = Arc::new(TieredStorage::new_for_test());
+@@ -127,7 +162,7 @@ fn busy_slots_are_retried_after_unlock() {
+     let collector = thread::spawn(move || sender.send(collecting.reclaim()).unwrap());
+     assert_eq!(receiver.recv_timeout(TIMEOUT).unwrap().unwrap(), 0);
+     collector.join().unwrap();
+-    assert!(storage.should_reclaim.load(Ordering::Acquire));
++    assert!(storage.reclaim_pending());
+     assert!(Arc::ptr_eq(storage.catalog.read().get(&key).unwrap(), &slot));
+     drop(state);
+ 
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 - **PR #6714** (2026-11-30): Bump versions to 2.17.0 (@rekhoff)
 - **PR #6710** (closed): Let pnpm run the bun package's install script in the bun-ts template (@krisajenkins)
+- **PR #6709** (2026-12-01): Stop 'spacetime init' copying a broken generate script into TypeScript projects (@krisajenkins)
 - **PR #6707** (closed): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
 - **PR #6693** (2026-11-26): Upgrade Wasmtime from 39 to 48.0.7 (@cloutiertyler)
-- **PR #6690** (2026-11-25): Update dependencies to clear Dependabot alerts and make pnpm the only package manager (@cloutiertyler)
 
 ---
 
@@ -1351,31 +1320,57 @@ nixpkgs' unfiltered `cacert`, so no tool in the dev shell ha
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Local tier pinning
+## X. Stop 'spacetime init' copying a broken generate script into TypeScript projects
 
 **RULE**:
-When implementing operations in `crates/bench/benches/special.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/subcommands/init.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9a0c0f02`: Local tier pinning. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f92a362`: Stop 'spacetime init' copying a broken generate script into TypeScript projects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/bench/benches/special.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/subcommands/init.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        EvictionPolicy::Never,
+/// Templates keep a `generate` script that regenerates their checked-in
+/// bindings with `cargo run -p gen-bindings`. That tool only exists inside the
+/// SpacetimeDB repository, so in a user's project the script can only fail.
+/// Users regenerate bindings with `spacetime generate` (or the template's
+/// `spacetime:generate` script) instead.
+const MONOREPO_ONLY_SCRIPT_MARKER: &str = "gen-bindings";
+
+fn remove_monorepo_only_scripts(package: &mut serde_json::Value) {
+    if let Some(scripts) = package.get_mut("scripts").and_then(|s| s.as_object_mut()) {
+        scripts.retain(|_, command| {
+            !command
+                .as_str()
+                .is_some_and(|command| command.contains(MONOREPO_ONLY_SCRIPT_MARKER))
+        });
+    }
+}
+
+    remove_monorepo_only_scripts(&mut package);
+
+    #[test]
+    fn test_update_package_json_removes_monorepo_only_scripts_from_every_template() {
+        let mut templates_with_monorepo_scripts = 0;
+        for (source, files) in embedded::get_template_files() {
+            let Some(original) = files.get("package.json") else {
+                continue;
+            };
+            let original: serde_json::Value = serde_json::from_str(original)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-        EvictionPolicy::NeverEvict,
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9a0c0f02` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f92a362` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

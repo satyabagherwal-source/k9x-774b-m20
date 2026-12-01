@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T12:43:29.223Z",
-  "total_cycles_completed": 14192,
-  "total_learnings_persisted": 14192,
-  "total_rules_promoted": 12535,
+  "last_updated": "2026-12-01T12:53:35.135Z",
+  "total_cycles_completed": 14194,
+  "total_learnings_persisted": 14194,
+  "total_rules_promoted": 12536,
   "history": [
-    {
-      "timestamp": "2026-11-30T21:26:12.636Z",
-      "repository": "agent-of-empires/agent-of-empires",
-      "learningId": "learn-github-agent-of-empires-agent-of-empires",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T21:26:14.336Z",
-      "repository": "Qwen/Qwen3-4B",
-      "learningId": "learn-huggingface-qwen-qwen3-4b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T21:26:19.373Z",
       "repository": "kube-rs/kube",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T12:43:29.223Z",
       "repository": "NervJS/taro",
       "learningId": "learn-github-nervjs-taro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:53:18.590Z",
+      "repository": "XingChen-AGI/TeleOCR",
+      "learningId": "learn-huggingface-xingchen-agi-teleocr",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:53:35.135Z",
+      "repository": "clockworklabs/SpacetimeDB",
+      "learningId": "learn-github-clockworklabs-spacetimedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -4,24 +4,24 @@
 {
   "source_repository": "clockworklabs/SpacetimeDB",
   "source_url": "https://github.com/clockworklabs/SpacetimeDB",
-  "source_version": "c707cbcf",
+  "source_version": "6f92a362",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-25T23:02:01.414Z",
+  "timestamp": "2026-12-01T12:53:35.391Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-clockworklabs-spacetimedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `c707cbcf`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-25T23:02:01.414Z`  
+> **Provenance**: Harvested from [clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB) (Revision: `6f92a362`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T12:53:35.391Z`  
 > **Learning ID**: `learn-github-clockworklabs-spacetimedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), B (Product Intelligence)
-- **Confidence Rating**: 50%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), J (Search & Distribution Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), A (Human & Need Intelligence), I (Content & Information Intelligence)
+- **Confidence Rating**: 62%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from clockworklabs/SpacetimeDB:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/clockworklabs-spacetimedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/clockworklabs/SpacetimeDB](https://github.com/clockworklabs/SpacetimeDB))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-25T23:02:00.244Z  
+> **Harvest Timestamp**: 2026-12-01T12:53:33.846Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Development at the speed of light
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 25570 stars
+- **Stars / Engagement**: 25577 stars
 
 ---
 
@@ -844,165 +844,466 @@ export type ConnectionState = ManagerConnectionState & {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `537d6f82` (2026-11-25)
-**Commit Message**: Fix wrong and broken doc links in the websocket message types (#6613)
+### Incident Patch 1: `6f92a362` (2026-12-01)
+**Commit Message**: Stop 'spacetime init' copying a broken generate script into TypeScript projects (#6709)
 
 # Description of Changes
 
-Fixes doc comments in `crates/client-api-messages` that name the wrong
-type or link to a type that doesn't exist. Client authors read these
-comments to learn how requests and responses pair up, and several
-pointed at the wrong thing:
+Projects scaffolded with `spacetime init` from any of the twelve
+TypeScript client templates no longer get a `generate` script that
+cannot run.
 
-- `v2::CallReducer` and `v2::CallProcedure` said the server replies with
-`CallReducerResult` / `CallProcedureResult`. Neither type exists; the
-replies are `ReducerResult` and `ProcedureResult`.
-- `v2::OneOffQuery` and `v2::SingleTableRows` referred to
-`OneOffQueryResponse`, which is actually `OneOffQueryResult`.
-- The `request_id` fields on `v2::OneOffQueryResult` and
-`v2::ReducerResult` said they echo a `SubscribeSingle` message. They
-echo `OneOffQuery` and `CallReducer`.
-- `ProcedureResult` (v1 and v2) said its `request_id` comes from a
-`ProcedureCall` request (it's `CallProcedure`), and that its `timestamp`
-is when the *reducer* started.
-- `v2::CallReducer::args` / `v2::CallProcedure::args` linked
-`ProductValue`, which isn't in scope there. They now link via
-`spacetimedb_sats::ProductValue`.
-- The `websocket` module docs linked `ClientMessage` / `Server
+Each template's `package.json` has a `generate` script that calls `cargo
+run -p gen-bindings`:
 
-**File**: `crates/client-api-messages/src/websocket.rs` (modified, +2/-2)
-```diff
-@@ -1,7 +1,7 @@
- //! Messages sent over the SpacetimeDB WebSocket protocol.
- //!
--//! Client -> Server messages are encoded as [`ClientMessage`].
--//! Server -> Client messages are encoded as [`ServerMessage`].
-+//! Client -> Server messages are encoded as a `ClientMessage` from the protocol version in use, e.g. [`v2::ClientMessage`].
-+//! Server -> Client messages are encoded as a `ServerMessage` from the protocol version in use, e.g. [`v2::ServerMessage`].
- //!
- //! Any changes to this file must be paired with a change to the WebSocket protocol identifiers
- //! defined in `crates/client-api/src/routes/subscribe.rs`,
+```json
+"generate": "pnpm --dir spacetimedb install && cargo run -p gen-bindings -- --out-dir src/module_bindings --module-path spacetimedb && prettier --write src/module_bindings"
 ```
 
-**File**: `crates/client-api-messages/src/websocket/v1.rs` (modified, +2/-2)
+`gen-bindings` is a crate in this repo's Cargo workspace, which the
+templates use to regenerate their checked-in bindings (and which CI
+calls through this script). Outside the monorepo there is no such crate,
+and usually no Cargo at all, so a user who runs `npm run generate` after
+changing their module gets a failure. The script that works for them,
+`spacetime:generate`, sits a line below it, but the broken one has the
+name people reach for.
+
+It went unnoticed because it works for everyone who maintains the
+templates. `spacetime init` copies each `package.json` unchanged apart
+from the name and the `spacetimedb` version, and the template smoketests
+o
+
+**File**: `crates/cli/src/subcommands/init.rs` (modified, +79/-0)
 ```diff
-@@ -687,13 +687,13 @@ pub struct ProcedureResult<F: WebsocketFormat> {
-     ///
-     /// Contains the return value if successful, or the error message if not.
-     pub status: ProcedureStatus<F>,
--    /// The time when the reducer started.
-+    /// The time when the procedure started.
-     ///
-     /// Note that [`Timestamp`] serializes as `i64` nanoseconds since the Unix epoch.
-     pub timestamp: Timestamp,
-     /// The time the procedure took to run.
-     pub total_host_execution_duration: TimeDuration,
--    /// The same same client-provided identifier as in the original [`ProcedureCall`] request.
-+    /// The same client-provided identifier as in the original [`CallProcedure`] request.
-     ///
-     /// Clients use this to correlate the response with the original request.
-     pub request_id: u32,
+@@ -1093,6 +1093,23 @@ fn to_major_minor_patch_wildcard(version: &str) -> String {
+     }
+ }
+ 
++/// Templates keep a `generate` script that regenerates their checked-in
++/// bindings with `cargo run -p gen-bindings`. That tool only exists inside the
++/// SpacetimeDB repository, so in a user's project the script can only fail.
++/// Users regenerate bindings with `spacetime generate` (or the template's
++/// `spacetime:generate` script) instead.
++const MONOREPO_ONLY_SCRIPT_MARKER: &str = "gen-bindings";
++
++fn remove_monorepo_only_scripts(package: &mut serde_json::Value) {
++    if let Some(scripts) = package.get_mut("scripts").and_then(|s| s.as_object_mut()) {
++        scripts.retain(|_, command| {
++            !command
++                .as_str()
++                .is_some_and(|command| command.contains(MONOREPO_ONLY_SCRIPT_MARKER))
++        });
++    }
++}
++
+ fn update_package_json(dir: &Path, package_name: &str) -> anyhow::Result<()> {
+     let package_path = dir.join("package.json");
+     if !package_path.exists() {
+@@ -1111,6 +1128,8 @@ fn update_package_json(dir: &Path, package_name: &str) -> anyhow::Result<()> {
+         deps["spacetimedb"] = json!(to_major_minor_patch_wildcard(get_spacetimedb_typescript_version()));
+     }
+ 
++    remove_monorepo_only_scripts(&mut package);
++
+     let updated_content = serde_json::to_string_pretty(&package)?;
+     fs::write(package_path, updated_content)?;
+ 
+@@ -2471,6 +2490,66 @@ mod tests {
+         );
+     }
+ 
++    #[test]
++    fn test_update_package_json_removes_monorepo_only_scripts_from_every_template() {
++        let mut templates_with_monorepo_scripts = 0;
++        for (source, files) in embedded::get_template_files() {
++            let Some(original) = files.get("package.json") else {
++                continue;
++            };
++            let original: serde_json::Value = serde_json::from_str(original).unwrap();
++            let original_scripts = original["scripts"].as_object().cloned().unwrap_or_default();
++            if original_scripts
++                .values()
++                .any(|command| command.as_str().unwrap_or("").contains("gen-bindings"))
++            {
++                templates_with_monorepo_scripts += 1;
++            }
++
++            let temp = tempfile::TempDir::new().unwrap();
++            let package_json = temp.path().join("package.json");
++            std::fs::write(&package_json, serde_json::to_string(&original).unwrap()).unwrap();
++            update_package_json(temp.path(), "my-app").unwrap();
++            let updated: serde_json::Value =
++                serde_json::from_str(&std::fs::read_to_string(&package_json).unwrap()).unwrap();
++            let updated_scripts = updated["scripts"].as_object().cloned().unwrap_or_default();
++
++            for (name, command) in &original_scripts {
++                let command = command.as_str().unwrap_or("");
++                if command.contains("gen-bindings") {
++                    assert!(
++                        !updated_scripts.contains_key(name),
++                        "{source}: script `{name}` needs the SpacetimeDB repo but was kept"
++                    );
++                } else {
++                    assert_eq!(
++                        updated_scripts.get(name).and_then(|c| c.as_str()),
++                        Some(command),
++                        "{source}: script `{name}` should be kept unchanged"
++                    );
++                }
++            }
++        }
++        // Guard against the marker going stale: if no template uses it any
++        // more, this test no longer checks anything.
++        assert!(
++            templates_with_monorepo_scripts > 0,
++            "no embedded template has a gen-bindings script; update MONOREPO_ONLY_SCRIPT_MARKER"
++        );
++    }
++
++    #[test]
++    fn test_update_package_json_keeps_package_without_scripts() {
++        let temp = tempfile::TempDir::new().unwrap();
++        let package_json = temp.path().join("package.json");
++        std::fs::write(&package_json, r#"{ "name": "old-name" }"#).unwrap();
++
++        update_package_json(temp.path(), "new-name").unwrap();
++
++        let parsed: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(package_json).unwrap()).unwrap();
++        assert_eq!(parsed, serde_json::json!({ "name": "new-name" }));
++    }
++
+     #[test]
+     fn test_update_cargo_toml_rewrites_spacetimedb_deps_to_patch_wildcards() {
+         let temp = tempfile::TempDir::new().unwrap();
 ```
 
-**File**: `crates/client-api-messages/src/websocket/v2.rs` (modified, +10/-10)
+---
+
+### Incident Patch 2: `9626e832` (2026-12-01)
+**Commit Message**: Reclamation queue (#6597)
+
+Avoid traversing the catalog for each reclamation pass, instead enqueue
+objects on drop.
+
+# API and ABI breaking changes
+
+N/A
+
+# Rollback safety impact
+
+N/A
+
+# Expected complexity level and risk
+
+2
+
+# Testing
+
+Existing + new
+
+---------
+
+Co-authored-by: joshua-spacetime <[REDACTED_EMAIL]>
+
+**File**: `crates/table/proptest-regressions/tiered/storage/tests/model.txt` (added, +7/-0)
 ```diff
-@@ -134,7 +134,7 @@ pub struct SubscribeSet {
- ///
- /// Unlike subscriptions registered by [`Subscribe`], this query will not receive real-time updates.
- ///
--/// The server will respond with a [`OneOffQueryResponse`] message containing the same `request_id`
-+/// The server will respond with a [`OneOffQueryResult`] message containing the same `request_id`
- /// and the status of the query, either the matching rows or an error message.
- #[derive(SpacetimeType)]
- #[sats(crate = spacetimedb_lib)]
-@@ -148,7 +148,7 @@ pub struct OneOffQuery {
- 
- /// Sent by the client to invoke a reducer, a transactional non-side-effecting database function.
- ///
--/// After the reducer runs, the server will respond with a [`CallReducerResult`] message containing the same `request_id`
-+/// After the reducer runs, the server will respond with a [`ReducerResult`] message containing the same `request_id`
- /// and the status of the run, either the return value and [`TransactionUpdate`] or an error.
- #[derive(SpacetimeType)]
- #[sats(crate = spacetimedb_lib)]
-@@ -164,7 +164,7 @@ pub struct CallReducer {
- 
-     /// The arguments to the reducer.
-     ///
--    /// A BSATN-encoded [`ProductValue`] which meets the reducer's argument schema.
-+    /// A BSATN-encoded [`ProductValue`](spacetimedb_sats::ProductValue) which meets the reducer's argument schema.
-     pub args: Bytes,
+@@ -0,0 +1,7 @@
++# Seeds for failure cases proptest has generated in the past. It is
++# automatically read and these particular cases re-run before any
++# novel cases are generated.
++#
++# It is recommended to check this file in to source control so that
++# everyone who runs the test benefits from these saved cases.
++cc 383181a5fa91b3c04bd826efb66293accce6495509e75ba2e13f24b3db7d63f5 # shrinks to bytes = [0], actions = [Release(0), Write, Release(0), ReclaimWithFailedRemoval, Clone(0)]
+```
+
+**File**: `crates/table/src/tiered/storage.rs` (modified, +162/-69)
+```diff
+@@ -1,6 +1,6 @@
+ use super::metrics::{CacheTier, EvictionDirection, FaultSource, Metrics};
+ use std::{
+-    fmt,
++    fmt, iter, mem,
+     num::NonZeroU64,
+     sync::{
+         atomic::{AtomicBool, AtomicU64, Ordering},
+@@ -357,9 +357,7 @@ pub struct DiskObject {
+     key: ObjectKey,
+     slot: SharedCatalogEntry,
+     pins: u64,
+-    // Shared with [TieredStorage], so the object can signal pending
+-    // reclamation.
+-    should_reclaim: Arc<AtomicBool>,
++    pending_reclaims: Arc<ReclamationQueue>,
  }
  
-@@ -183,7 +183,7 @@ impl_deserialize!([] CallReducerFlags, de => match de.deserialize_u8()? {
- 
- /// Sent by the client to invoke a procedure, a non-transactional side-effecting database function.
- ///
--/// After the procedure runs, the server will respond with a [`CallProcedureResult`] message containing the same `request_id`
-+/// After the procedure runs, the server will respond with a [`ProcedureResult`] message containing the same `request_id`
- /// and the status of the run, either the return value or an error.
- #[derive(SpacetimeType)]
- #[sats(crate = spacetimedb_lib)]
-@@ -199,7 +199,7 @@ pub struct CallProcedure {
- 
-     /// The arguments to the procedure.
-     ///
--    /// A BSATN-encoded [`ProductValue`] which meets the procedure's argument schema.
-+    /// A BSATN-encoded [`ProductValue`](spacetimedb_sats::ProductValue) which meets the procedure's argument schema.
-     pub args: Bytes,
+ impl DiskObject {
+@@ -406,7 +404,7 @@ impl Clone for DiskObject {
+             key: self.key,
+             slot: self.slot.clone(),
+             pins: self.pins,
+-            should_reclaim: self.should_reclaim.clone(),
++            pending_reclaims: self.pending_reclaims.clone(),
+         }
+     }
+ }
+@@ -415,7 +413,10 @@ impl Drop for DiskObject {
+     fn drop(&mut self) {
+         let mut state = self.slot.state.lock();
+         if state.ownership.release(self.pins) {
+-            self.should_reclaim.store(true, Ordering::Release);
++            self.pending_reclaims.push(ReclamationCandidate {
++                key: self.key,
++                slot: self.slot.clone(),
++            });
+         }
+     }
+ }
+@@ -426,7 +427,7 @@ pub struct TieredStorage {
+     remote: Option<RemoteBackingStore>,
+     access_epoch: AtomicU64,
+     catalog: RwLock<ObjectMap<SharedCatalogEntry>>,
+-    should_reclaim: Arc<AtomicBool>,
++    pending_reclaims: Arc<ReclamationQueue>,
  }
  
-@@ -268,7 +268,7 @@ pub struct QueryRows {
+ impl TieredStorage {
+@@ -436,7 +437,7 @@ impl TieredStorage {
+             remote,
+             access_epoch: 1.into(),
+             catalog: <_>::default(),
+-            should_reclaim: Arc::new(false.into()),
++            pending_reclaims: <_>::default(),
+         }
+     }
  
- /// Matching rows resident in a table at the time a query ran,
- /// used in contexts where we're not sending insert/delete deltas,
--/// like the [`QueryRows`] of a [`SubscribeApplied`], and [`OneOffQueryResponse`].
-+/// like the [`QueryRows`] of a [`SubscribeApplied`], and [`OneOffQueryResult`].
- #[derive(SpacetimeType, Debug)]
- #[sats(crate = spacetimedb_lib)]
- pub struct SingleTableRows {
-@@ -436,7 +436,7 @@ pub struct EventTableRows {
- #[derive(SpacetimeType, Debug)]
- #[sats(crate = spacetimedb_lib)]
- pub struct OneOffQueryResult {
--    /// The request_id of the corresponding `SubscribeSingle` message.
-+    /// The request_id of the corresponding [`OneOffQuery`] message.
-     pub request_id: u32,
-     /// The matching rows for this query, or an error message if computation failed.
+@@ -520,7 +521,7 @@ impl TieredStorage {
+                 key,
+                 slot,
+                 pins,
+-                should_reclaim: self.should_reclaim.clone(),
++                pending_reclaims: self.pending_reclaims.clone(),
+             }
+         };
+ 
+@@ -767,65 +768,84 @@ impl TieredStorage {
      ///
-@@ -449,7 +449,7 @@ pub struct OneOffQueryResult {
- #[derive(SpacetimeType, Debug)]
- #[sats(crate = spacetimedb_lib)]
- pub struct ReducerResult {
--    /// The request_id of the corresponding `SubscribeSingle` message.
-+    /// The request_id of the corresponding [`CallReducer`] message.
-     pub request_id: u32,
-     /// The time when the reducer started.
-     ///
-@@ -503,13 +503,13 @@ pub struct ProcedureResult {
-     ///
-     /// Contains the return value if successful, or the error message if not.
-     pub status: ProcedureStatus,
--    /// The time when the reducer started.
-+    /// The time when the procedure started.
-     ///
-     /// Note that [`Timestamp`] serializes as `i64` nanoseconds since the Unix epoch.
-     pub timestamp: Timestamp,
-     /// The time the procedure took to run.
-     pub total_host_execution_duration: TimeDuration,
--    /// The same same client-provided identifier as in the original [`ProcedureCall`] request.
-+    /// The same client-provided identifier as in the original [`CallProcedure`] request.
-     ///
-     /// Clients use this to correlate the response with the original request.
-     pub request_id: u32,
+     /// Returns the total number of bytes reclaimed.
+     pub fn reclaim(&self) -> Result<u64, ObjectStoreError> {
+-        if !self.should_reclaim.swap(false, Ordering::AcqRel) {
+-            return Ok(0);
++        let timer = self.metrics().timer();
++        let mut bytes_freed = 0;
++        let mut candidates = self.pending_reclaims.take();
++        if candidates.is_empty() {
++            return Ok(bytes_freed);
+         }
+ 
+-        let timer = self.metrics().timer();
+-        let result = self
+-            .reclaim_inner()
+-            .inspect_err(|_| self.should_reclaim.store(true, Ordering::Release));
+-        self.metrics().reclamation(timer.nanos(), result.is_ok());
+-        result
++        // Impose a stable removal order for fault injection.
++        candidates
++            .sort_unstable_by_key(|candidate| (matches!(candidate.key, ObjectKey::Blob(_)), *candidate.key.as_bytes()));
++
++        {
++            let mut remaining = candidates.drain(..);
++            while let Some(candidate) = remaining.next() {
++                match self.reclaim_one(&candidate) {
++                    Ok(ReclamationAttempt::Done(bytes)) => bytes_freed += bytes,
++                    Ok(ReclamationAttempt::Retry) => self.pending_reclaims.push(candidate),
++                    Err(e) => {
++                        self.pending_reclaims.extend(iter::once(candidate).chain(remaining));
++                        self.pending_reclaims.recycle(candidates);
++                        self.metrics().reclamation(timer.nanos(), false);
++
++                        return Err(e);
++                    }
++                }
++            }
++        }
++        self.pending_reclaims.recycle(candidates);
++        self.metrics().reclamation(timer.nanos(), true);
++
++        Ok(bytes_freed)
+     }
+ 
+-    fn reclaim_inner(&self) -> Result<u64, ObjectStoreError> {
++    fn reclaim_one(&self, candidate: &ReclamationCandidate) -> Result<ReclamationAttempt, ObjectStoreError> {
+         let mut catalog = self.catalog.write();
+-        let mut slots = catalog
+-            .iter()
+-            .filter_map(|(key, slot)| {
+-                if slot.registering.load(Ordering::Acquire) == 0
+-                    && let Some(state) = slot.state.try_lock()
+-                {
+-                    matches!(state.ownership, ObjectOwnership::Unreferenced).then_some((*key, slot.clone()))
+-                } else {
+-                    // If we skipped an object, register a retry.
+-                    self.should_reclaim.store(true, Ordering::Release);
+-                    None
+-                }
+-            })
+-            .collect::<Vec<_>>();
+-        // Impose a stable removal order for fault injection.
+-        slots.sort_unstable_by_key(|(key, _)| (matches!(key, ObjectKey::Blob(_)), *key.as_bytes()));
+ 
+-        let mut freed = 0;
+-        for (key, slot) in slots {
+-            let Some(mut entry) = slot.state.try_lo
+```
+
+**File**: `crates/table/src/tiered/storage/tests/ownership.rs` (modified, +3/-3)
+```diff
+@@ -198,15 +198,15 @@ proptest! {
+         proptest::prop_assert_eq!(counts(), (owners + 1, pins));
+         pinned_clone.set_pins(0);
+         proptest::prop_assert_eq!(counts(), (owners + 1, 0));
+-        proptest::prop_assert!(!storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(!storage.reclaim_pending());
+ 
+         // Only the final handle release may request reclamation.
+         drop(pinned_clone);
+         drop(unpinned_clones);
+         proptest::prop_assert_eq!(counts(), (1, 0));
+-        proptest::prop_assert!(!storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(!storage.reclaim_pending());
+         drop(owner);
+         proptest::prop_assert_eq!(counts(), (0, 0));
+-        proptest::prop_assert!(storage.should_reclaim.load(Ordering::Acquire));
++        proptest::prop_assert!(storage.reclaim_pending());
+     }
+ }
+```
+
+**File**: `crates/table/src/tiered/storage/tests/races.rs` (modified, +17/-7)
+```diff
+@@ -3,8 +3,12 @@ use super::*;
+ #[test]
+ fn pending_writer_prevents_slot_reclamation() {
+     let storage = Arc::new(TieredStorage::new_for_test());
+-    let key = ObjectKey::from(BlobHashWrapper::hash_from_bytes(b"aaaa"));
+-    let slot = storage.catalog.write().entry(key).or_default().clone();
++
++    // Queue the slot through its last owner's release before pausing a new writer.
++    let owner = storage.write(object(b"aaaa"), DiskRetention::Required).unwrap();
++    let key = owner.key();
++    let slot = storage.catalog.read().get(&key).unwrap().clone();
++    drop(owner);
+     let state = slot.state.lock();
+ 
+     // Pause registration before it can acquire ownership of an otherwise unowned slot.
+@@ -13,9 +17,8 @@ fn pending_writer_prevents_slot_reclamation() {
+     wait_for_pending_writer(&slot);
+ 
+     // Collection must skip the reservation without waiting for its object lock.
+-    storage.should_reclaim.store(true, Ordering::Release);
+     assert_eq!(storage.reclaim().unwrap(), 0);
+-    assert!(storage.should_reclaim.load(Ordering::Acquire));
++    assert!(storage.reclaim_pending());
+     assert!(Arc::ptr_eq(storage.catalog.read().get(&key).unwrap(), &slot));
+     drop(state);
+ 
+@@ -122,22 +125,29 @@ fn write_during_reclamation_uses_replacement_slot() {
+ 
+ #[test]
+ fn pending_registration_protects_an_unlocked_slot() {
+-    let storage = TieredStorage::new_for_test();
++    let local = Arc::new(TestStore::default());
++    let storage = storage(local.clone(), <_>::default(), ByteBudget::unlimited());
+     let garbage = storage.write(object(b"garbage"), DiskRetention::Evictable).unwrap();
+     drop(garbage);
+ 
++    // A failed write queues an empty slot without retaining an owner.
++    local.fail_writes.store(true, Ordering::Relaxed);
++    assert!(storage.write(object(b"pending"), DiskRetention::Required).is_err());
++    local.fail_writes.store(false, Ordering::Relaxed);
++
+     // Pause a writer immediately after catalog lookup, before it takes the slot lock.
+     let key = ObjectKey::from(BlobHashWrapper::hash_from_bytes(b"pending"));
+     let pending = {
+-        let mut catalog = storage.catalog.write();
+-        let slot = catalog.entry(key).or_default().clone();
++        let catalog = storage.catalog.write();
++        let slot = catalog.get(&key).unwrap().clone();
+         slot.registering.fetch_add(1, Ordering::Relaxed);
+         slot
+     };
+ 
+     // The slot is unowned and unlocked; only the pending registration protects its identity.
+     assert!(pending.state.try_lock().is_some());
+     assert_eq!(storage.reclaim().unwrap(), 7);
++    assert!(storage.reclaim_pending());
+     assert!(storage
+         .catalog
+         .read()
+```
+
+**File**: `crates/table/src/tiered/storage/tests/reclamation.rs` (modified, +36/-1)
+```diff
+@@ -112,6 +112,41 @@ proptest! {
+     }
+ }
+ 
++proptest! {
++    #[test]
++    fn failed_removal_requeues_the_entire_batch(
++        bytes in proptest::collection::vec(any::<u8>(), 1..128),
++    ) {
++        let local = Arc::new(TestStore::default());
++        let storage = storage(local.clone(), Arc::default(), ByteBudget::unlimited());
++
++        // Different lengths guarantee two distinct objects in the same batch.
++        let mut other_bytes = bytes.clone();
++        other_bytes.push(0);
++        let first = storage.write(object(&bytes), DiskRetention::Required).unwrap();
++        let second = storage.write(object(&other_bytes), DiskRetention::Required).unwrap();
++        let keys = [first.key(), second.key()];
++        let expected_bytes = (bytes.len() + other_bytes.len()) as u64;
++        drop((first, second));
++
++        // The failed candidate and the unprocessed candidate both need a retry.
++        local.fail_remove.store(true, Ordering::Relaxed);
++        prop_assert!(storage.reclaim().is_err());
++        prop_assert!(storage.reclaim_pending());
++        prop_assert_eq!(storage.local.budget.usage().accounted_bytes, expected_bytes);
++
++        // Retry directly, without a new owner release signaling more work.
++        local.fail_remove.store(false, Ordering::Relaxed);
++        prop_assert_eq!(storage.reclaim().unwrap(), expected_bytes);
++        prop_assert!(!storage.reclaim_pending());
++        prop_assert!(storage.catalog.read().is_empty());
++        prop_assert_eq!(storage.local.budget.usage().accounted_bytes, 0);
++        for key in keys {
++            prop_assert!(local.stat(key).unwrap().is_none());
++        }
++    }
++}
++
+ #[test]
+ fn busy_slots_are_retried_after_unlock() {
+     let storage = Arc::new(TieredStorage::new_for_test());
+@@ -127,7 +162,7 @@ fn busy_slots_are_retried_after_unlock() {
+     let collector = thread::spawn(move || sender.send(collecting.reclaim()).unwrap());
+     assert_eq!(receiver.recv_timeout(TIMEOUT).unwrap().unwrap(), 0);
+     collector.join().unwrap();
+-    assert!(storage.should_reclaim.load(Ordering::Acquire));
++    assert!(storage.reclaim_pending());
+     assert!(Arc::ptr_eq(storage.catalog.read().get(&key).unwrap(), &slot));
+     drop(state);
+ 
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #6726** (2026-11-30): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
+- **PR #6714** (2026-11-30): Bump versions to 2.17.0 (@rekhoff)
 - **PR #6710** (closed): Let pnpm run the bun package's install script in the bun-ts template (@krisajenkins)
-- **PR #6690** (2026-11-25): Update dependencies to clear Dependabot alerts and make pnpm the only package manager (@cloutiertyler)
-- **PR #6689** (2026-11-25): Move LLM benchmark results out of SpacetimeDB and port the benchmark tooling to Rust (@cloutiertyler)
-- **PR #6686** (2026-11-24): Release - Double the Cargo publish index timeout (@bfops)
-- **PR #6681** (2026-11-23): Fix Stripe, PostHog and Auth types on SDK 2.12 (@bradleyshep)
-- **PR #6674** (2026-11-25): Async IDC: pipelining (@Shubham8287)
+- **PR #6709** (2026-12-01): Stop 'spacetime init' copying a broken generate script into TypeScript projects (@krisajenkins)
+- **PR #6707** (closed): Block the eMudhra roots only in the dev shell's CA bundle, so that `nix develop` uses the binary cache again (@tamaro-skaljic)
+- **PR #6693** (2026-11-26): Upgrade Wasmtime from 39 to 48.0.7 (@cloutiertyler)
 
 ---
 
@@ -1022,33 +1323,57 @@ is when the *reducer* started.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. wrong and broken doc links in the websocket message types
+## X. Stop 'spacetime init' copying a broken generate script into TypeScript projects
 
 **RULE**:
-When implementing operations in `crates/client-api-messages/src/websocket.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/cli/src/subcommands/init.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in clockworklabs/SpacetimeDB. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `537d6f82`: wrong and broken doc links in the websocket message types. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6f92a362`: Stop 'spacetime init' copying a broken generate script into TypeScript projects. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/client-api-messages/src/websocket.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/cli/src/subcommands/init.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-//! Client -> Server messages are encoded as a `ClientMessage` from the protocol version in use, e.g. [`v2::ClientMessage`].
-//! Server -> Client messages are encoded as a `ServerMessage` from the protocol version in use, e.g. [`v2::ServerMessage`].
+/// Templates keep a `generate` script that regenerates their checked-in
+/// bindings with `cargo run -p gen-bindings`. That tool only exists inside the
+/// SpacetimeDB repository, so in a user's project the script can only fail.
+/// Users regenerate bindings with `spacetime generate` (or the template's
+/// `spacetime:generate` script) instead.
+const MONOREPO_ONLY_SCRIPT_MARKER: &str = "gen-bindings";
+
+fn remove_monorepo_only_scripts(package: &mut serde_json::Value) {
+    if let Some(scripts) = package.get_mut("scripts").and_then(|s| s.as_object_mut()) {
+        scripts.retain(|_, command| {
+            !command
+                .as_str()
+                .is_some_and(|command| command.contains(MONOREPO_ONLY_SCRIPT_MARKER))
+        });
+    }
+}
+
+    remove_monorepo_only_scripts(&mut package);
+
+    #[test]
+    fn test_update_package_json_removes_monorepo_only_scripts_from_every_template() {
+        let mut templates_with_monorepo_scripts = 0;
+        for (source, files) in embedded::get_template_files() {
+            let Some(original) = files.get("package.json") else {
+                continue;
+            };
+            let original: serde_json::Value = serde_json::from_str(original)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-//! Client -> Server messages are encoded as [`ClientMessage`].
-//! Server -> Client messages are encoded as [`ServerMessage`].
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `537d6f82` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6f92a362` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

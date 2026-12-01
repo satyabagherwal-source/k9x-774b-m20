@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T12:44:04.232Z",
+  "last_updated": "2026-12-01T12:53:41.587Z",
   "total_records": 3083,
   "domains": {
     "A": {
@@ -10860,8 +10860,8 @@
       "title": "Architecture Intelligence: clockworklabs/SpacetimeDB Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-architecture-intelligence-clockworklabs-spacetimedb-co.md",
       "repository": "clockworklabs/SpacetimeDB",
-      "content_hash": "6fc29d07d7b2e8a5f69bf3949620f306117d18294fa88add1025271b25f89376",
-      "created_at": "2026-11-25T23:02:01.563Z"
+      "content_hash": "5518403b688aa6e8f4949417f824d403a2bf449f5c8ff5b49a7057c37760a100",
+      "created_at": "2026-12-01T12:53:35.627Z"
     },
     "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-grpc-grpc-rust-learnings-core-invariants",
@@ -18733,8 +18733,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "c5ba08789e0352c6f72ea685b84dfbc98030a8089c52a1233e0a3d49821aea65",
-      "created_at": "2026-12-01T10:32:52.979Z"
+      "content_hash": "bc3d0f775e63c22bbb413feb6e8806f4ca5fb3a9bee659da55e75c80276e17b8",
+      "created_at": "2026-12-01T12:53:41.587Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -30254,8 +30254,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/TeleOCR Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-research-knowledge-intelligence-xingchen-agi-teleocr-cor.md",
       "repository": "XingChen-AGI/TeleOCR",
-      "content_hash": "2f05ef102ebab95ebb8aaa0d6d0f894b554d8ddbada8d67c7d6b349b777c76a7",
-      "created_at": "2026-11-30T02:45:24.822Z"
+      "content_hash": "9ed1186806dc40ff17b75615699ba032d5ec5c6cb50ca3c4e37dd2924016d503",
+      "created_at": "2026-12-01T12:53:18.829Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-xingchen-agi-teleocr-learnings-core-invariant",
@@ -30263,8 +30263,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-teleocr-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-teleocr-learnings-research-knowledge-intelligence-hf-xingchen-ag.md",
       "repository": "hf-xingchen-agi-teleocr-learnings",
-      "content_hash": "df3b4ac323c8f1112c6cb7ea4e45806c0d9027cb64851df0c17c26e7cf245a02",
-      "created_at": "2026-11-30T02:45:36.347Z"
+      "content_hash": "6c76b96e163faca8b456efc44c60e07812923f72df6113c91f6d3f4e23e566cb",
+      "created_at": "2026-12-01T12:53:39.006Z"
     },
     "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-qwen-qwen-image-2-1-core-invariants",
@@ -34354,8 +34354,8 @@
       "title": "Architecture Intelligence: clockworklabs-spacetimedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-clockworklabs-spacetimedb-learnings-architecture-intelligence-clockworklabs-spac.md",
       "repository": "clockworklabs-spacetimedb-learnings",
-      "content_hash": "5161bfb3de4c8507041d73ed7770ca47e1d6071e3f3bc2b3a80de78063bcc796",
-      "created_at": "2026-11-19T14:28:42.842Z"
+      "content_hash": "2bd39ad2e2c995e633c3b14ebcfa3d31949aa80f36556dba24feaba715b1964c",
+      "created_at": "2026-12-01T12:53:39.857Z"
     },
     "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants": {
       "record_id": "domain_intelligence-design-intelligence-mrkai77-loop-core-invariants",

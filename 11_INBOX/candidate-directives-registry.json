@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T12:44:03.974Z",
+  "last_updated": "2026-12-01T12:53:40.294Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89392,6 +89392,35 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-90A51E-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-789Z",
+      "directive_title": "Stop 'spacetime init' copying a broken generate script into TypeScript projects",
+      "source_repo": "clockworklabs-spacetimedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-789Z-stop-spacetime-init-copying-a-broken-generate-script-into-typescript-projects.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E27800",
+      "directive_title": "Stop 'spacetime init' copying a broken generate script into TypeScript projects",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "clockworklabs-spacetimedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E27800-stop-spacetime-init-copying-a-broken-gen.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-4B3400",
+      "directive_title": "Forensic Learning Record (Deep Inspection): Zleap-AI/SAG",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zleap-ai-sag",
+      "domain_letter": "M",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-4B3400-forensic-learning-record-deep-inspection.md",
       "staged_date": "2026-12-01"
     }
   ]
