@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T15:22:33.823Z",
+  "last_updated": "2026-12-01T15:36:47.619Z",
   "total_records": 3096,
   "domains": {
     "A": {
@@ -9655,8 +9655,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/Qwen-Image-2.1 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-research-knowledge-intelligence-comfy-org-qwen-image.md",
       "repository": "Comfy-Org/Qwen-Image-2.1",
-      "content_hash": "29bdaa6e4ea8abe838efebf6f34fe0412deb90b084808427721402e11fc04f10",
-      "created_at": "2026-11-30T05:25:07.580Z"
+      "content_hash": "b258523850ee61f3a8a246933dd03ee0cfd9254899b42fd0f31f9062858bdace",
+      "created_at": "2026-12-01T15:36:26.499Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-core-invariants",
@@ -9724,8 +9724,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-qwen-image-2.1-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-qwen-image-2-1-learnings-research-knowledge-intelligence-hf-comfy-o.md",
       "repository": "hf-comfy-org-qwen-image-2.1-learnings",
-      "content_hash": "f5fff2ca9d3c1b9cf8a024711e5c155cb19b08ad9df901eab43a35e77f19e12c",
-      "created_at": "2026-11-30T05:25:20.651Z"
+      "content_hash": "1de59ec30bc7fa8b10dab2383e43055b1b96d248909235b85dfd9ae09020bc0c",
+      "created_at": "2026-12-01T15:36:44.887Z"
     },
     "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-makecindy-cindy-learnings-core-invariants",
@@ -12514,8 +12514,8 @@
       "title": "Technical Construction Intelligence: openreplay/openreplay Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-technical-construction-intelligence-openreplay-openreplay-.md",
       "repository": "openreplay/openreplay",
-      "content_hash": "75317c6e7a1ff199c290f7aec63507d67a1ea576db826a22a325781d25b30c16",
-      "created_at": "2026-11-26T19:25:27.221Z"
+      "content_hash": "540e1cf41598b86364f8df4191ee5c2173ad3070d2040ed23f422a7ed96fa097",
+      "created_at": "2026-12-01T15:36:36.350Z"
     },
     "domain_intelligence-architecture-intelligence-crate-crate-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-crate-crate-core-invariants",
@@ -12592,8 +12592,8 @@
       "title": "Technical Construction Intelligence: openreplay-openreplay-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-openreplay-openreplay-learnings-technical-construction-intelligence-openreplay-o.md",
       "repository": "openreplay-openreplay-learnings",
-      "content_hash": "e23206ab540c0825d0dbf358f24d6f5768f8ab933693da804a3fd42a59e7a86a",
-      "created_at": "2026-11-26T19:25:31.367Z"
+      "content_hash": "be02bb2718875bff945ff8c41d72a510cd6d66c52be844950fe70230f6b67bcd",
+      "created_at": "2026-12-01T15:36:45.977Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meta-llama-meta-llama-3-8b-core-invariants",
@@ -26008,8 +26008,8 @@
       "title": "Technical Construction Intelligence: authzed/spicedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-technical-construction-intelligence-authzed-spicedb-core-invaria.md",
       "repository": "authzed/spicedb",
-      "content_hash": "5f13f046cd6e683a1517bf42f76c54cfadb4cfe54b94bb822398bc953ab49a3e",
-      "created_at": "2026-11-27T23:04:17.362Z"
+      "content_hash": "30900896292d04a1908ea6a5b88c37f2ba0f1a41d470554268fc8fc09549a8fb",
+      "created_at": "2026-12-01T15:36:41.109Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xtools-at-deepseek-v4-pro-qwen3-5-9b-uncensored-",
@@ -26044,8 +26044,8 @@
       "title": "Technical Construction Intelligence: authzed-spicedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-authzed-spicedb-learnings-technical-construction-intelligence-authzed-spicedb-le.md",
       "repository": "authzed-spicedb-learnings",
-      "content_hash": "68f39ce0e599ac9e48fe08cefd707e0634b2e1afaaf6d134acb8d64d8361159d",
-      "created_at": "2026-11-27T23:04:21.270Z"
+      "content_hash": "ef53d38d09d138101023c869bacd5f0980d5d6c6a2786f64318115fb5873dde9",
+      "created_at": "2026-12-01T15:36:47.619Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nousresearch-arete-27b-core-invariants",

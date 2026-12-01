@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T15:22:27.339Z",
-  "total_cycles_completed": 14243,
-  "total_learnings_persisted": 14243,
-  "total_rules_promoted": 12565,
+  "last_updated": "2026-12-01T15:36:40.447Z",
+  "total_cycles_completed": 14246,
+  "total_learnings_persisted": 14246,
+  "total_rules_promoted": 12567,
   "history": [
-    {
-      "timestamp": "2026-12-01T00:05:44.257Z",
-      "repository": "pola-rs/polars",
-      "learningId": "learn-github-pola-rs-polars",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T00:05:49.333Z",
-      "repository": "thaw-app/Thaw",
-      "learningId": "learn-github-thaw-app-thaw",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T00:05:56.190Z",
-      "repository": "cilium/cilium",
-      "learningId": "learn-github-cilium-cilium",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T00:05:57.470Z",
       "repository": "t8y2/dbx",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-01T15:22:27.339Z",
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T15:36:26.134Z",
+      "repository": "Comfy-Org/Qwen-Image-2.1",
+      "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T15:36:35.673Z",
+      "repository": "openreplay/openreplay",
+      "learningId": "learn-github-openreplay-openreplay",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T15:36:40.447Z",
+      "repository": "authzed/spicedb",
+      "learningId": "learn-github-authzed-spicedb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

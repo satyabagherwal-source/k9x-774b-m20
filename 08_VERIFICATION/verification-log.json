@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-O0J0",
-    "timestamp": "2026-11-30T02:35:11.148Z",
-    "repository": "meta-llama/Llama-3.1-8B-Instruct",
-    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
-    "contentHash": "57f401b8dbca0a864b617180d53e597545704103df4a81ae67023bdb39e681d5",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-O6BJ",
-    "timestamp": "2026-11-30T02:35:18.655Z",
-    "repository": "NervJS/taro",
-    "learningId": "learn-github-nervjs-taro",
-    "contentHash": "e22f9262530d084a4fc0fab1cfffbc888f131b050c53fbeee27c58525081fa77",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-15RC",
-    "timestamp": "2026-11-30T02:45:24.456Z",
-    "repository": "XingChen-AGI/TeleOCR",
-    "learningId": "learn-huggingface-xingchen-agi-teleocr",
-    "contentHash": "67b81d5ef013403c0c604e5898cd24b879dfd75e19107216c210430340086a4a",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-D01K",
     "timestamp": "2026-11-30T02:54:36.920Z",
     "repository": "Qwen/Qwen-Image-2.1",
@@ -7490,6 +7445,51 @@
     "repository": "NucleoidAI/Nucleoid",
     "learningId": "learn-github-nucleoidai-nucleoid",
     "contentHash": "21ea640f0474b48c256dab79e8145df75fe4bece910499ba7b781b7b57d5b640",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-0K5M",
+    "timestamp": "2026-12-01T15:36:26.122Z",
+    "repository": "Comfy-Org/Qwen-Image-2.1",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-0RIJ",
+    "timestamp": "2026-12-01T15:36:35.659Z",
+    "repository": "openreplay/openreplay",
+    "learningId": "learn-github-openreplay-openreplay",
+    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-0V77",
+    "timestamp": "2026-12-01T15:36:40.435Z",
+    "repository": "authzed/spicedb",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

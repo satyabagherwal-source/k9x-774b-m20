@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-27T23:04:20.904Z",
+  "timestamp": "2026-12-01T15:36:47.119Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-authzed-spicedb-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [authzed-spicedb-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-27T23:04:20.904Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T15:36:47.119Z`  
 > **Learning ID**: `LEARN-EVO-authzed-spicedb-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source**: github ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
-> **Source Version**: `9116c889`  
+> **Source Version**: `7e8b190d`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-27T23:04:15.581Z  
+> **Timestamp**: 2026-12-01T15:36:38.739Z  
 > **Learning ID**: `learn-github-authzed-spicedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/authzed-spicedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/authzed/spicedb](https://github.com/authzed/spicedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T23:04:15.442Z  
+> **Harvest Timestamp**: 2026-12-01T15:36:38.733Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Open Source, Google Zanzibar-inspired database for scalably storing and querying fine-grained authorization data
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 7245 stars
+- **Stars / Engagement**: 7252 stars
 
 ---
 
@@ -1111,11 +1111,13 @@ func inputMessagesForService[S any](
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #3544** (2026-12-01): **test: deflake TestGenerateVariantWithMutationKindWeight**
+  *Symptoms*: `TestGenerateVariantWithMutationKindWeight` fails on about one CI run in six, e.g. on #3538:  ``` "98" is not greater than "100" expected most variants to add a union child ```  ## Why  The test gives `AddUnionChild` a weight of 50 against ten kinds of weight 1, and asserts it is chosen for most variants. The generator implements a weight by repeating the kind in the list it samples from. However, rapid's `SampledFrom` does not draw uniformly: it favors the first elements of the list. So the weighted kind is chosen about half the time, not five sixths of it.  Over 1000 runs of the test, 100 cases each:  | | Failures | |---|---| | Current assertion: chosen for most variants | 173 | | New assertion: chosen more often than any other kind | 0 (smallest lead: 24 cases) |  In one sample of 1000 variants, the first mutation was: - `add-union-child` 535 times; - `add-definition` and `remove-definition`, the first two kinds in the list, 113 times each; - every other kind 18–59 times.  ## Change  The test now asserts that the weighted kind is chosen more often than any other kind. That is what the weight reliably achieves. The generator is unchanged.  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
+  **Post-Mortem & Fix Analysis**:
+  > ## [Codecov](https://app.codecov.io/gh/authzed/spicedb/pull/3544?dropdown=coverage&src=pr&el=h1&utm_medium=referral&utm_source=github&utm_content=comment&utm_campaign=pr+comments&utm_term=authzed) Report :white_check_mark: All modified and coverable lines are covered by tests.  :loudspeaker: Thoughts on this report? [Let us know!](https://github.com/codecov/feedback/issues/255)
+
 - **Issue #3530** (2026-11-27): **docs(serve): explain preshared key ordering for dispatch**
   *Symptoms*: ## Summary  Updates the `--grpc-preshared-key` help text. It now says that SpiceDB accepts any configured key, but sends only the **first** key when dispatching to other SpiceDB nodes, so list order matters when rotating keys.  Today the help text only says the keys "must be provided by clients", so nothing tells users that a rotated key placed first can break dispatch. A node restarted with the new key first will send it to peers that don't accept it yet, and those dispatches fail with `PermissionDenied`. This has caused dispatch failures during key rotation in a customer environment.  The help text syncs to the command reference on the docs site through the existing "Update Docs Repo" workflow. The full rotation procedure is in authzed/docs#611.  ## Changes  - `pkg/cmd/serve.go`: expanded flag description - `docs/spicedb.md`: regenerated with `go run ./cmd/docs`  ## Test plan  - [x] `go build ./pkg/cmd/...` - [x] `go run ./cmd/docs` regenerates `docs/spicedb.md` with the new text  🤖 Generated with [Claude Code](https://claude.com/claude-code) 
-
-- **Issue #3524** (2026-11-23): **chore(lint): add ctxkeycheck analyzer and migrate context keys to ctxkey**
-  *Symptoms*: ## Description  Review of #3473 caught a new context key declared as a bare `struct{}` type instead of using `github.com/authzed/ctxkey`. This adds an analyzer so that lint catches it.  - **`ctxkeycheck`**: reports every call to `context.WithValue`. The callee is resolved through type information, so a renamed `context` import is caught and a local `WithValue` function or method is not. Reading with `ctx.Value` is not reported. - **`allowed-key-types` flag**: exempts keys owned by another module. Lint sets it to `github.com/authzed/consistent.ctxKey`, because the hashring balancer reads that key itself. - **Migration**: the ten existing `context.WithValue` callers now use `ctxkey`, so lint needs no skip list. This covers the dispatcher and consistency middleware handles, the interceptor-order bookkeeping, the development warnings relation key, the CRDB `CtxDisableRetries` key, and `migrate.BackfillBatchSize`.  ## Breaking change for embedders  `migrate.BackfillBatchSize` in `pkg/migrate` is now a `*ctxkey.Key[uint64]` and `migrate.MigrationVariable` is removed. Code that runs migrations itself must call `migrate.BackfillBatchSize.Set(ctx, size)`. A value set with `context.WithValue(ctx, migrate.BackfillBatchSize, size)` still compiles but is no longer read; the Postgres backfill migration now returns an error when the batch size is missing instead of panicking on a type assertion.  ## Testing  - `ctxkeycheck` has analysistest coverage for flagged and allowed cases. - The full
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1132,72 +1134,62 @@ func inputMessagesForService[S any](
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9116c889` (2026-11-27)
-**Commit Message**: docs(serve): explain preshared key ordering for dispatch (#3530)
+### Incident Patch 1: `7e8b190d` (2026-12-01)
+**Commit Message**: test: deflake TestGenerateVariantWithMutationKindWeight (#3544)
 
-* docs(serve): explain preshared key ordering for dispatch
+The test asserted that a kind with a weight of 50, against ten kinds of
+weight 1, is chosen for most variants. rapid's draws favor the first
+elements of the list a kind is sampled from, so the weighted kind is
+chosen only about half of the time: over 1000 runs of 100 cases, the
+assertion failed 173 times.
 
-The --grpc-preshared-key help text did not mention that the first
-configured key is the one SpiceDB sends when dispatching to other nodes,
-while any configured key is accepted. That ordering determines whether a
-key rotation interrupts dispatch, so call it out in the flag help (which
-is synced to the docs site's command reference).
+Assert instead that the weighted kind is chosen more often than any
+other kind, which held in all 1000 runs, by at least 24 cases.
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-* docs(changelog): note preshared key help text update
-
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
----------
-
-Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
-
-**File**: `CHANGELOG.md` (modified, +1/-0)
+**File**: `pkg/schema/v2/testing/variant_generate_test.go` (modified, +12/-6)
 ```diff
-@@ -12,6 +12,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
- - LookupResources: the v1 `LookupResources` stream can now pack several resources into one response. A client sets `optional_response_batch_size` on the request, and the server returns batched messages carrying up to that many resources with a single resume cursor per batch, instead of one message (and one cursor) per resource, cutting per-message gRPC overhead and cursor-token payload for high-cardinality lookups. `0`, the default, keeps one resource per message. A request whose `optional_response_batch_size` exceeds `--max-lookup-resources-response-batch-size` (default 1000) is rejected. Requires the LR3 LookupResources engine. (https://github.com/authzed/spicedb/pull/3517)
+@@ -377,20 +377,26 @@ func TestGenerateVariantWithMutationCount(t *testing.T) {
+ }
  
- ### Changed
-+- Server: the `--grpc-preshared-key` help text now explains that any configured key is accepted, but only the first is used to authenticate dispatch requests sent to other SpiceDB nodes, so the order of keys matters when rotating them. Behavior is unchanged. (https://github.com/authzed/spicedb/pull/3530)
- - Migrations: `migrate.BackfillBatchSize` in `pkg/migrate` is now a typed `ctxkey` key and the `migrate.MigrationVariable` type is removed. Programs that embed SpiceDB and run migrations themselves must set the batch size with `migrate.BackfillBatchSize.Set(ctx, size)`; a value set with `context.WithValue` is no longer read. (https://github.com/authzed/spicedb/pull/3524)
- - Server: `--experimental-lookup-resources-version` now defaults to `lr3`, enabling the LR3 LookupResources engine by default. Set it to an empty value to opt back out. (https://github.com/authzed/spicedb/pull/3517)
- - Dispatch: when the primary fails a Check with an error that may be transient, such as being unavailable, the Check now waits for the secondary dispatchers and returns a secondary's answer if one succeeds, as LookupResources and LookupSubjects already did. Errors caused by the request itself are still returned at once. A Check that every dispatcher fails is no longer counted under `handler_name="$primary"` in `spicedb_dispatch_remote_dispatch_handler_total`. (https://github.com/authzed/spicedb/pull/3468)
-```
-
-**File**: `docs/spicedb.md` (modified, +1/-1)
-```diff
-@@ -635,7 +635,7 @@ spicedb serve [flags]
-       --grpc-max-conn-age-grace duration                                                how long a connection serving gRPC stays open after its max age for the in-flight requests it carries. 0 waits for them forever
-       --grpc-max-workers uint32                                                         set the number of workers for this server (0 value means 1 worker per request)
-       --grpc-network string                                                             network type to serve gRPC ("tcp", "tcp4", "tcp6", "unix", "unixpacket") (default "tcp")
--      --grpc-preshared-key strings                                                      (required) preshared key(s) that must be provided by clients to authenticate requests
-+      --grpc-preshared-key strings                                                      (required) preshared key(s) that must be provided by clients to authenticate requests. Any configured key is accepted; the first key is also used to authenticate dispatch requests sent to other SpiceDB nodes, so list order matters when rotating keys
-       --grpc-shutdown-drain-delay duration                                              the lame duck period between SpiceDB's health service reporting NOT_SERVING and server shutdown; used to signal to load balancers that SpiceDB is going out of service. configure according to your load balancer's health check behavior.
-       --grpc-shutdown-grace-period duration                                             time limit given to the server to shutdown gracefully after it receives SIGINT or SIGTERM. A value of zero means no limit (default 5s)
-       --grpc-tls-cert-path string                                                       local path to the TLS certificate used to serve gRPC
-```
-
-**File**: `pkg/cmd/serve.go` (modified, +1/-1)
-```diff
-@@ -80,7 +80,7 @@ func RegisterServeFlags(cmd *cobra.Command, config *server.Config) error {
+ func TestGenerateVariantWithMutationKindWeight(t *testing.T) {
+-	weighted, total := 0, 0
++	counts := map[MutationKind]int{}
  
- 	// Flags for the gRPC API server
- 	util.RegisterGRPCServerFlags(grpcFlagSet, &config.GRPCServer, "grpc", "gRPC", ":50051", true)
--	grpcFlagSet.StringSliceVar(&config.PresharedSecureKey, PresharedKeyFlag, []string{}, "(required) preshared key(s) that must be provided by clients to authenticate requests")
-+	grpcFlagSet.StringSliceVar(&config.PresharedSecureKey, PresharedKeyFlag, []string{}, "(required) preshared key(s) that must be provided by clients to authenticate requests. Any configured key is accepted; the first key is also used to authenticate dispatch requests sent to other SpiceDB nodes, so list order matters when rotating keys")
- 	if err := cobra.MarkFlagRequired(grpcFlagSet, PresharedKeyFlag); err != nil {
- 		return fmt.Errorf("failed to mark flag as required: %w", err)
- 	}
+ 	rapid.Check(t, func(t *rapid.T) {
+ 		base, _ := GenerateSchema(t)
+ 		v := GenerateVariant(t, base, WithMutationKindWeight(AddUnionChild, 50), WithMutationCount(1, 1))
+ 		requireVariantProperties(t, v)
+ 
+-		total++
+-		if v.Mutations[0].Kind == AddUnionChild {
+-			weighted++
+-		}
++		counts[v.Mutations[0].Kind]++
+ 	})
+ 
+-	require.Greater(t, weighted*2, total, "expected most variants to add a union child")
++	// rapid's draws favor the first elements of the list a kind is sampled from, so a weight
++	// makes a kind more likely without making its share proportional: against ten kinds of
++	// weight 1, a weight of 50 gets AddUnionChild chosen about half of the time, not five
++	// sixths. A test that it is chosen most of the time fails on about one run in six, so test
++	// instead that it is chosen more often than any other kind.
++	for kind, count := range counts {
++		if kind != AddUnionChild {
++			require.Greater(t, counts[AddUnionChild], count, "expected more variants to add a union child than to %s", kind)
++		}
++	}
+ }
+ 
+ func TestGenerateVariantWithMutationKindWeightOfZero(t *testing.T) {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3544** (2026-12-01): test: deflake TestGenerateVariantWithMutationKindWeight (@ostafen)
 - **PR #3530** (2026-11-27): docs(serve): explain preshared key ordering for dispatch (@julianleonard123)
 - **PR #3524** (2026-11-23): chore(lint): add ctxkeycheck analyzer and migrate context keys to ctxkey (@josephschorr)
 - **PR #3523** (2026-11-24): chore(deps): bump the go-mod group across 2 directories with 39 updates (@dependabot[bot])
 - **PR #3522** (2026-11-23): fix(lookupsubjects): stop combining found subjects into a shared slice (@mazdakb)
 - **PR #3519** (closed): chore(deps): bump the go-mod group across 2 directories with 38 updates (@dependabot[bot])
-- **PR #3517** (2026-11-20): feat: batched streaming responses for LookupResources (@ostafen)
 
 ---
 
@@ -1217,31 +1209,47 @@ Co-authored-by: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs(serve): explain preshared key ordering for dispatch
+## X. test: deflake TestGenerateVariantWithMutationKindWeight
 
 **RULE**:
-When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/schema/v2/testing/variant_generate_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in authzed/spicedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9116c889`: docs(serve): explain preshared key ordering for dispatch. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `7e8b190d`: test: deflake TestGenerateVariantWithMutationKindWeight. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/schema/v2/testing/variant_generate_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-- Server: the `--grpc-preshared-key` help text now explains that any configured key is accepted, but only the first is used to authenticate dispatch requests sent to other SpiceDB nodes, so the order of keys matters when rotating them. Behavior is unchanged. (https://github.com/authzed/spicedb/pull/3530)
+	counts := map[MutationKind]int{}
+		counts[v.Mutations[0].Kind]++
+	// rapid's draws favor the first elements of the list a kind is sampled from, so a weight
+	// makes a kind more likely without making its share proportional: against ten kinds of
+	// weight 1, a weight of 50 gets AddUnionChild chosen about half of the time, not five
+	// sixths. A test that it is chosen most of the time fails on about one run in six, so test
+	// instead that it is chosen more often than any other kind.
+	for kind, count := range counts {
+		if kind != AddUnionChild {
+			require.Greater(t, counts[AddUnionChild], count, "expected more variants to add a union child than to %s", kind)
+		}
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	weighted, total := 0, 0
+		total++
+		if v.Mutations[0].Kind == AddUnionChild {
+			weighted++
+		}
+	require.Greater(t, weighted*2, total, "expected most variants to add a union child")
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9116c889` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `7e8b190d` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

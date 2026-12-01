@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T15:11:44.914Z",
+  "updated_at": "2026-12-01T15:36:46.830Z",
   "stats": {
-    "total_discovered": 12385,
-    "approved_pending_harvest": 11754,
+    "total_discovered": 12386,
+    "approved_pending_harvest": 11755,
     "harvested_count": 0,
     "rejected_count": 631,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11786,
+      "COMMUNITY_AND_EXPERT": 11787,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -268083,6 +268083,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/databendlabs-databend-learnings.md",
         "fileName": "databendlabs-databend-learnings.md"
+      }
+    },
+    "SRC-77E7804B857F": {
+      "id": "SRC-77E7804B857F",
+      "url": "https://app.codecov.io/gh/authzed/spicedb/pull/3544?dropdown=coverage&src=pr&el=h1",
+      "title": "https://app.codecov.io/gh/authzed/spicedb/pull/3544?dropdown=coverage&src=pr&el=h1",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T15:36:46.830Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/authzed-spicedb-learnings.md",
+        "fileName": "authzed-spicedb-learnings.md"
       }
     }
   }

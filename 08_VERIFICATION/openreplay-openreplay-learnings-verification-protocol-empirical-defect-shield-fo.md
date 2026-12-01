@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-26T19:25:31.018Z",
+  "timestamp": "2026-12-01T15:36:45.484Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-openreplay-openreplay-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [openreplay-openreplay-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-26T19:25:31.018Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T15:36:45.484Z`  
 > **Learning ID**: `LEARN-EVO-openreplay-openreplay-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source**: github ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
-> **Source Version**: `80414abf`  
+> **Source Version**: `7a3e864c`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-26T19:25:25.495Z  
+> **Timestamp**: 2026-12-01T15:36:33.978Z  
 > **Learning ID**: `learn-github-openreplay-openreplay`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/openreplay-openreplay-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/openreplay/openreplay](https://github.com/openreplay/openreplay))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T19:25:25.490Z  
+> **Harvest Timestamp**: 2026-12-01T15:36:33.971Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Session replay, cobrowsing and product analytics you can self-host. Best for reproducing issues and iterating on your product.
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 13193 stars
+- **Stars / Engagement**: 13211 stars
 
 ---
 
@@ -1080,11 +1080,11 @@ def api_key_authorizer(token):
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #5247** (2026-11-30): **tracker-assist: remote control can't type into <textarea> (TypeError: Illegal invocation)**
+  *Symptoms*: ### Bug  With remote control enabled, text the agent types into a `<textarea>` never reaches the user's page. `<input>` fields work fine.  **Version:** `@openreplay/tracker-assist` 11.0.23 (latest), `@openreplay/tracker` 19.1.3.  ### Cause  `RemoteControl.js` caches the `value` setter from `HTMLInputElement.prototype` and calls it on any focused input **or textarea**:  ```js let setInputValue = function (value) { this.value = value; }; const nativeInputValueDescriptor = typeof window !== 'undefined' && Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value'); if (nativeInputValueDescriptor && nativeInputValueDescriptor.set) {     setInputValue = nativeInputValueDescriptor.set; } // ... this.input = (id, value) => {     // ...     if (this.focused instanceof HTMLTextAreaElement         || this.focused instanceof HTMLInputElement         || this.focused.tagName === 'INPUT'         || this.focused.tagName === 'TEXTAREA') {         setInputValue.call(this.focused, value); // <- throws on a textarea ```  Calling the `HTMLInputElement` setter with a `HTMLTextAreaElement` as `this` throws `TypeError: Illegal invocation`. The value isn't set and the `input` event isn't dispatched.  ### Repro  1. Start a live session with `@openreplay/tracker-assist` and accept remote control. 2. As the agent, click into a `<textarea>` and type. 3. Nothing appears on the user's side. The console shows `TypeError: Illegal invocation`.  ### Fix we're using (pnpm patch, `lib/` and `cjs
+
 - **Issue #5184** (2026-11-20): **[tracker-reactnative][iOS] Crash in RntrackerTouchView.handlePan when a swipe ends at a negative coordinate (UInt64 conversion)**
   *Symptoms*: ### Summary  On iOS, `@openreplay/react-native` crashes the app with `EXC_BREAKPOINT (SIGTRAP)` inside `RntrackerTouchView.handlePan(_:)` when a pan gesture ends at a negative x or y coordinate relative to the tracking view.  ### Environment  - `@openreplay/react-native`: 0.7.15 (also reproduced on 0.7.14) - React Native 0.88.1, Expo SDK 58 (New Architecture) - iOS 27.0.1, iPhone 13 Pro, Release build  ### Steps to reproduce  1. Wrap a navigation section in `ORTouchTrackingView` (for example the root of a nested native stack), with tracking active. 2. Push that section on top of a parent native stack screen. 3. Use the iOS edge swipe-back gesture to pop the section.  The whole `ORTouchTrackingView` moves to the right during the interactive pop. When the gesture ends, the finger's position relative to the view is negative, and the app terminates.  ### Crash (main thread)  ``` EXC_BREAKPOINT (SIGTRAP) 0  RntrackerTouchView.handlePan(_:) 1  @objc RntrackerTouchView.handlePan(_:) 2  -[UIGestureRecognizerTarget _sendActionWithGestureRecognizer:] ...    UIWindow.or_sendEvent(_:)        (Openreplay)    -[UIApplication sendEvent:] ```  ### Cause  `ios/ReactNativeORTouchViewManager.swift` converts the touch location with `UInt64(_:)`:  ```swift Analytics.shared.sendSwipe(label: "React-Native View", x: UInt64(endPoint.x), y: UInt64(endPoint.y), direction: direction) ```  `UInt64(_:)` traps at runtime for negative, NaN or infinite `CGFloat` values. `recognizer.location(in: self)` can re
-
-- **Issue #5177** (2026-11-18): **Replay drops DOM messages between ~15 s and ~30 s after session start**
-  *Symptoms*: ### Versions  Self-hosted 1.28.5 (helm), tracker 19.1.2, default `PROTOCOL_VERSION` (2) and `FILE_SPLIT_TIME` (15 s). The code below is the same on `main` and `tracker-19.x.x`.  ### What happens  When a page changes a lot of DOM in the first ~30 s of a session, the replay misses everything created between ~15 s and the end of that window. Elements stay missing for the rest of the page; a `<canvas>` created there stays empty (`CanvasManager: Node <id> not found`). The player console logs hundreds of:  ``` Trying to append message with the less time then the list tail: 16350 vs 29998 ```  ### Cause  1. **Tracker worker** (`BatchWriter.pushTo`): with protocol 2, URL-based messages (`SetNodeAttributeURLBased`, i.e. every `style`/`href`/`src` attribute, `SetCSSDataURLBased`, `AdoptedSS*URLBased`) go to `assetBuilder`, the rest to `playerBuilder`. When `assetBuilder` hits the soft budget, the player builder is flushed first. When `playerBuilder` hits it (every few seconds while a page renders), only the player builder is flushed, so `assetBuilder` keeps its messages until the next `finaliseBatch` (30 s `flushInterval`). One assets batch can span 0.9 s → 30 s. 2. **Sink** (`sessionwriter/mobwriter.go`, `HandleBatch`): a batch goes to `dom.mobs` if `DataTimestamp() - startTime <= FILE_SPLIT_TIME`, else to `dom.mobe`. `DataTimestamp` is the batch's first timestamp, so that assets batch lands in `dom.mobs` while ending at 30 s. 3. **Player** (`MessageLoader`): each file is sorted on it
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1101,354 +1101,132 @@ def api_key_authorizer(token):
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `bcaf9197` (2026-11-26)
-**Commit Message**: fix(helm): resume clickhouse migration from markers (#5235)
+### Incident Patch 1: `11bb0755` (2026-12-01)
+**Commit Message**: chore(deps): update dependency i18next to v26 [security] (#5214)
 
-A failed ClickHouse migration left the openreplay-version ConfigMap
-untouched, so the rerun got the same version list and resumed the
-first version at openreplay_migration_state()+1, even when that step
-counter belonged to a later version. Steps of the wrong version ran,
-the interrupted version was skipped and the job still completed
-(OR-4040, shiphawk-us).
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-The version list now starts from ClickHouse's own markers: resume the
-in-progress version, then every newer folder. The requested list is
-only used before markers exist (pre 1.22). An in-progress version
-missing from the release fails the job instead of guessing.
-
-test_clickhouse_migrate.sh replays the cases with a stub client that
-enforces the step guards. Verified on ClickHouse 26.8: v1.22 to 2.0.0
-with a failure at 1.24.0/4, rerun, catalog identical to a clean run.
-
-**File**: `scripts/helmcharts/openreplay/files/clickhouse.sh` (modified, +31/-1)
+**File**: `frontend/package.json` (modified, +1/-1)
 ```diff
-@@ -67,9 +67,39 @@ function run_numbered_migration() {
-     echo "Migration for version $version completed successfully"
- }
- 
-+# Versions to migrate. ClickHouse's own markers decide where to start; the
-+# requested list (built from the openreplay-version ConfigMap, which only moves
-+# after a fully successful upgrade) is used only when there are no markers yet.
-+function migration_versions_from_markers() {
-+    local requested=$1 state db_version base v
-+    $ch_client -q "CREATE FUNCTION IF NOT EXISTS openreplay_migration_state AS() -> -1;"
-+    $ch_client -q "CREATE FUNCTION IF NOT EXISTS openreplay_version AS() -> 'v0.0.0';"
-+    state=$($ch_client -q "SELECT openreplay_migration_state()" | tr -d '[:space:]')
-+    db_version=$($ch_client -q "SELECT openreplay_version()" | tr -d '[:space:]')
-+    migration_versions=()
-+    if [[ "$db_version" == "v0.0.0" ]]; then
-+        IFS=',' read -r -a migration_versions <<< "$requested"
-+        return 0
-+    fi
-+    base="${db_version#v}"
-+    if [[ "$state" != "-1" ]]; then
-+        if [[ ! -d "${clickhousedir}/${base}" ]]; then
-+            echo "ERROR: ClickHouse is mid-migration at ${db_version} step ${state}, but this release has no ${base} migration."
-+            exit 1
-+        fi
-+        migration_versions+=("$base")
-+    fi
-+    for v in $(ls "$clickhousedir" | grep -v '^create$' | sort -V); do
-+        if [[ "$v" != "$base" && "$(printf '%s\n%s\n' "$base" "$v" | sort -V | tail -n1)" == "$v" ]]; then
-+            migration_versions+=("$v")
-+        fi
-+    done
-+    echo "ClickHouse markers ${db_version}/${state}; requested ${requested}; migrating ${migration_versions[*]:-nothing}"
-+}
-+
- function migrate() {
-     echo "Starting clickhouse migration"
--    IFS=',' read -r -a migration_versions <<< "$1"
-+    migration_versions_from_markers "$1"
-     for version in ${migration_versions[*]}; do
-         echo "Migrating clickhouse version $version"
-         if [[ -f "${clickhousedir}/${version}/${version}.sql" ]]; then
+@@ -48,7 +48,7 @@
+     "fflate": "^0.8.3",
+     "fzstd": "^0.1.1",
+     "html-to-image": "^1.11.13",
+-    "i18next": "^24.2.3",
++    "i18next": "^26.0.0",
+     "i18next-browser-languagedetector": "^8.2.0",
+     "i18next-resources-to-backend": "^1.2.3",
+     "jspdf": "4.2.1",
 ```
 
-**File**: `scripts/helmcharts/test_clickhouse_migrate.sh` (added, +164/-0)
+**File**: `frontend/yarn.lock` (modified, +7/-9)
 ```diff
-@@ -0,0 +1,164 @@
-+#!/usr/bin/env bash
-+# Guards OR-4040: after a failed ClickHouse migration, a rerun must resume
-+# from ClickHouse's own markers (openreplay_version / openreplay_migration_state),
-+# not from the openreplay-version ConfigMap, which only moves after a fully
-+# successful upgrade. Resuming from the ConfigMap ran steps of the wrong
-+# version, skipped the interrupted one, and still reported success.
-+#
-+# A stub clickhouse-client keeps the two markers in files, records which SQL
-+# files run, and enforces the throwIf guards the real step files carry. It
-+# runs against the real migration tree in scripts/schema.
-+# Run: bash test_clickhouse_migrate.sh   (Linux, bash)
-+set -u
-+HERE="$(cd "$(dirname "$0")" && pwd)"
-+SCRIPT="${HERE}/openreplay/files/clickhouse.sh"
-+CHDIR="$(cd "${HERE}/../schema/db/init_dbs/clickhouse" && pwd)"
-+
-+fails=0
-+pass() { echo "PASS: $1"; }
-+fail() { echo "FAIL: $1"; fails=$((fails + 1)); }
-+
-+WORK="$(mktemp -d)"
-+trap 'rm -rf "$WORK"' EXIT
-+mkdir -p "$WORK/bin"
-+
-+# Script under test, pointed at the real migration tree.
-+sed "s#^clickhousedir=.*#clickhousedir=${CHDIR}#" "$SCRIPT" >"$WORK/clickhouse.sh"
-+
-+cat >"$WORK/bin/clickhouse-client" <<'STUB'
-+#!/usr/bin/env bash
-+# Markers live in $CH_STUB/v and $CH_STUB/s. Executed files go to $CH_STUB/ran.
-+q=""
-+while [ $# -gt 0 ]; do
-+  case "$1" in -q) q="$2"; shift ;; esac
-+  shift
-+done
-+if [ -n "$q" ]; then
-+  case "$q" in
-+    *"SELECT openreplay_migration_state()"*) cat "$CH_STUB/s" ;;
-+    *"SELECT openreplay_version()"*) cat "$CH_STUB/v" ;;
-+  esac
-+  exit 0
-+fi
-+file="$(readlink /proc/$$/fd/0)"
-+echo "${file#"$CH_ROOT"/}" >>"$CH_STUB/ran"
-+if [ -n "${CH_STUB_FAIL:-}" ] && [ "${file#"$CH_ROOT"/}" = "$CH_STUB_FAIL" ]; then
-+  echo "stub: injected failure at $CH_STUB_FAIL" >&2; exit 1
-+fi
-+sql="$(tr '\n' ' ' | tr -s ' ')"
-+re_need_v="throwIf\(\(SELECT openreplay_version\(\)\) != '([^']+)'"
-+re_need_done="throwIf\(\(SELECT openreplay_migration_state\(\)\) > -1"
-+re_need_s="throwIf\(\(SELECT openreplay_migration_state\(\)\) != (-?[0-9]+)"
-+re_set_v="CREATE OR REPLACE FUNCTION openreplay_version AS\(\) ?-> ?'([^']+)'"
-+re_set_s="CREATE OR REPLACE FUNCTION openreplay_migration_state AS\(\) ?-> ?\(?(-?[0-9]+)"
-+IFS=';' read -r -d '' -a stmts <<<"$sql"
-+for st in "${stmts[@]}"; do
-+  v="$(cat "$CH_STUB/v")"; s="$(cat "$CH_STUB/s")"
-+  if [[ $st =~ $re_need_v ]] && [ "$v" != "${BASH_REMATCH[1]}" ]; then
-+    echo "stub: version $v != ${BASH_REMATCH[1]}" >&2; exit 1; fi
-+  if [[ $st =~ $re_need_done ]] && [ "$s" -gt -1 ]; then
-+    echo "stub: previous migration not finished ($v/$s)" >&2; exit 1; fi
-+  if [[ $st =~ $re_need_s ]] && [ "$s" != "${BASH_REMATCH[1]}" ]; then
-+    echo "stub: state $s != ${BASH_REMATCH[1]}" >&2; exit 1; fi
-+  if [[ $st =~ $re_set_v ]]; then echo "${BASH_REMATCH[1]}" >"$CH_STUB/v"; fi
-+  if [[ $st =~ $re_set_s ]]; then echo "${BASH_REMATCH[1]}" >"$CH_STUB/s"; fi
-+done
-+exit 0
-+STUB
-+chmod +x "$WORK/bin/clickhouse-client"
-+
-+versions="$(ls "$CHDIR" | grep -v '^create$' | sort -V)"
-+top="v$(tail -n1 <<<"$versions")"
-+
-+# Versions dbops.sh passes when the ConfigMap says $1 (every folder above it).
-+requested() {
-+  local from="${1#v}" v out=()
-+  for v in $versions; do
-+    [ "$v" != "$from" ] && [ "$(printf '%s\n%s\n' "$v" "$from" | sort -V | tail -n1)" = "$v" ] && out+=("$v")
-+  done
-+  (IFS=,; echo "${out[*]}")
-+}
-+
-+# Fresh stub with markers $1/$2. Sets $STUB.
-+new_stub() {
-+  STUB="$(mktemp -d -p "$WORK")"
-+  echo "$1" >"$STUB/v"; echo "$2" >"$STUB/s"; : >"$STUB/ran"
-+}
-+
-+# Run migrate with the version list $1 against $STUB. Sets $RC and $OUT.
-+run_migrate() {
-+  OUT="$(env PATH="$WORK/bin:$PATH" CH_STUB="$STUB" CH_ROOT="$CHDIR" \
-+    CH_HOST=h CH_PORT=9000 CH_USERNAME=u CH_PASSWORD= "${@:2}" \
-+    bash "$WORK/clickhouse.sh" migrate "$1" 2>&1)"
-+  RC=$?
-+}
-+
-+markers() { echo "$(cat "$STUB/v")/$(cat "$STUB/s")"; }
-+ran_any() { grep -q "^$1/" "$STUB/ran"; }
-+first_ran() { head -n1 "$STUB/ran"; }
-+
-+# C1: failure mid-version, rerun with the unchanged ConfigMap list.
-+# Every step of every version runs exactly once across both runs.
-+new_stub v1.22.0 -1
-+list="$(requested v1.22.0)"
-+run_migrate "$list" CH_STUB_FAIL=1.24.0/4.sql
-+if [ "$RC" -ne 0 ] && [ "$(markers)" = "v1.24.0/3" ]; then pass "C1 run 1 stops at 1.24.0/4 with markers v1.24.0/3"; else
-+  fail "C1 run 1 want rc!=0 and v1.24.0/3, got rc=$RC markers=$(markers)"; fi
-+cp "$STUB/ran" "$STUB/ran1"; : >"$STUB/ran"
-+run_migrate "$list"
-+dups="$(grep -v '^1.24.0/4.sql$' "$STUB/ran1" | cat - "$STUB/ran" | sort | uniq -d)"
-+want="$(cd "$CHDIR" && for v in $(tr , ' ' <<<"$list"); do
-+  if [ -f "$v/$v.sql" ]; then echo "$v/$v.sql"; else ls "$v" | sort -V | sed "s#^#$v/#"; fi; done | sort)"
-+got="$(grep -v '^1.24.0/4.sql$' "$STUB/ran1" | cat - "$STUB/ran" | sort -u)"
-+if [ "$RC" -eq 0 ] && [ "$(markers)" = "$top/-1" ] && [ -z "$dups" ] && [ "$want" = "$got" ]; then
-+  pass "C1 rerun resumes at 1.24.0/4 and finishes at $top, each step once"; else
-+ 
+@@ -1552,7 +1552,7 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.12.0, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.24.4, @babel/runtime@npm:^7.24.7, @babel/runtime@npm:^7.26.10, @babel/runtime@npm:^7.27.6, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
++"@babel/runtime@npm:^7.10.1, @babel/runtime@npm:^7.11.1, @babel/runtime@npm:^7.12.0, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.0, @babel/runtime@npm:^7.18.3, @babel/runtime@npm:^7.20.0, @babel/runtime@npm:^7.23.2, @babel/runtime@npm:^7.24.4, @babel/runtime@npm:^7.24.7, @babel/runtime@npm:^7.27.6, @babel/runtime@npm:^7.28.4, @babel/runtime@npm:^7.28.6, @babel/runtime@npm:^7.29.2, @babel/runtime@npm:^7.5.5, @babel/runtime@npm:^7.8.7, @babel/runtime@npm:^7.9.2":
+   version: 7.29.7
+   resolution: "@babel/runtime@npm:7.29.7"
+   checksum: 10c1/337357500e14981de1b44dfd301bc01f2f66f29066e582cab0a5ff3c38066b1f7c5715391fd4dc78e60e940900c20956cbd905d0df55f6ada1ac41ccb067b0b3
+@@ -7773,17 +7773,15 @@ __metadata:
+   languageName: node
+   linkType: hard
+ 
+-"i18next@npm:^24.2.3":
+-  version: 24.2.3
+-  resolution: "i18next@npm:24.2.3"
+-  dependencies:
+-    "@babel/runtime": "npm:^7.26.10"
++"i18next@npm:^26.0.0":
++  version: 26.7.2
++  resolution: "i18next@npm:26.7.2"
+   peerDependencies:
+-    typescript: ^5
++    typescript: ^5 || ^6 || ^7
+   peerDependenciesMeta:
+     typescript:
+       optional: true
+-  checksum: 10c1/9e093ddcb4948aac156f178d27dc67ebdae2aacebfacdac82352b9e76756e0ee3178281d5b029eba94b40bb53f9683594c39ba31dac4c841aadec9477c7eb691
++  checksum: 10c1/c0aff5fb7368f334bf439944ee39f81609aa72d2a282bab2a36a3c45d23f88b8788a3cebf45d3de800b4bc05f519f5a1d4ff33c10ede619ffee69293f9e1118c
+   languageName: node
+   linkType: hard
+ 
+@@ -10579,7 +10577,7 @@ __metadata:
+     fzstd: "npm:^0.1.1"
+     globals: "npm:^16.5.0"
+     html-to-image: "npm:^1.11.13"
+-    i18next: "npm:^24.2.3"
++    i18next: "npm:^26.0.0"
+     i18next-browser-languagedetector: "npm:^8.2.0"
+     i18next-resources-to-backend: "npm:^1.2.3"
+     jest: "npm:^29.7.0"
 ```
 
 ---
 
-### Incident Patch 2: `80414abf` (2026-11-26)
-**Commit Message**: ui: slimmer e2e CI artifacts (#5240)
+### Incident Patch 2: `40a2138c` (2026-12-01)
+**Commit Message**: chore(deps): update dependency react-router to v7.18.4 [security] (#5272)
 
-**File**: `.github/workflows/ui-tests.js.yml` (modified, +2/-3)
-```diff
-@@ -101,6 +101,5 @@ jobs:
-         uses: actions/upload-artifact@v5
-         with:
-           name: 'playwright-report'
--          path: |
--            frontend/playwright-report
--            frontend/test-results
-+          path: frontend/test-results
-+          retention-days: 7
-```
+Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
-**File**: `frontend/.gitignore` (modified, +1/-0)
+**File**: `frontend/yarn.lock` (modified, +6/-3)
 ```diff
-@@ -18,6 +18,7 @@ logs
- !.yarn/versions
- *.env.json
- test-results/
-+test-results-login/
- playwright-report/
- tests/playwright/auth-state.json
- coverage
-```
-
-**File**: `frontend/playwright.config.ts` (modified, +24/-6)
-```diff
-@@ -1,17 +1,23 @@
- import 'dotenv/config';
- import { defineConfig, devices } from '@playwright/test';
+@@ -11701,18 +11701,21 @@ __metadata:
+   linkType: hard
  
-+const CI = !!process.env.CI;
-+
-+/* CI uploads only test-results: real-backend runs keep no traces or
-+   screenshots there, and the login specs write elsewhere. */
-+const realBackend = CI ? ({ trace: 'off', screenshot: 'off' } as const) : {};
-+const loginOutput = 'test-results-login';
-+
- /**
-  * See https://playwright.dev/docs/test-configuration.
-  */
+ "react-router@npm:^7.18.2":
+-  version: 7.18.2
+-  resolution: "react-router@npm:7.18.2"
++  version: 7.18.7
++  resolution: "react-router@npm:7.18.7"
+   dependencies:
+     cookie: "npm:^1.0.1"
+     set-cookie-parser: "npm:^2.6.0"
+   peerDependencies:
++    "@types/react": ">=18"
+     react: ">=18"
+     react-dom: ">=18"
+   peerDependenciesMeta:
++    "@types/react":
++      optional: true
+     react-dom:
+       optional: true
+-  checksum: 10c1/3ac6f1ad2546debc8f78f785742b7fd1dc35fedfe6672da1017fbeb9ea116cc080953de172d97bbd0d1035bb9cad90fa523d6e52979394c00e416a4116e1f839
++  checksum: 10c1/35d58356fffb4ce01ede49388b6db2b69a0bcc6c2aba5f577519a62e4399c73309653119257083ae733558a4f9ac897f7fd14b6ae9ace205747ea2eaa2f08866
+   languageName: node
+   linkType: hard
  
- export default defineConfig({
-   testDir: './tests/playwright',
-   fullyParallel: true,
--  retries: process.env.CI ? 1 : 0,
-+  retries: CI ? 1 : 0,
-   workers: 1,
--  // html only in CI, where the report is uploaded as a failure artifact
--  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
-+  reporter: 'list',
-   use: {
-     baseURL: 'http://localhost:3333',
-     trace: 'on-first-retry',
-@@ -20,11 +26,23 @@ export default defineConfig({
- 
-   /* Configure projects for major browsers */
-   projects: [
--    { name: 'setup', testMatch: /.*\.setup\.ts/ },
--
-+    {
-+      name: 'setup',
-+      testMatch: /.*\.setup\.ts/,
-+      outputDir: loginOutput,
-+      use: realBackend,
-+    },
-+    {
-+      name: 'sign-in',
-+      testMatch: /sign-in\.spec\.ts/,
-+      outputDir: loginOutput,
-+      use: { ...devices['Desktop Chrome'], ...realBackend },
-+      dependencies: ['setup'],
-+    },
-     {
-       name: 'chromium',
--      use: { ...devices['Desktop Chrome'] },
-+      use: { ...devices['Desktop Chrome'], ...realBackend },
-+      testIgnore: /sign-in\.spec\.ts/,
-       dependencies: ['setup'],
-     },
-   ],
 ```
 
 ---
 
-### Incident Patch 3: `d7e2bec9` (2026-11-26)
-**Commit Message**: ui: funnel step drill excludes the next step (#5237)
+### Incident Patch 3: `0eda7840` (2026-12-01)
+**Commit Message**: fix(chalice): fixed 422 payload exception
 
-Clicking a funnel step filters sessions by the steps up to it plus the
-next step with its properties negated (is/contains/on/= to
-isNot/notContains/notOn/!=), so the list shows sessions that stopped
-there. Steps whose operators have no negative twin are left out.
-
-**File**: `frontend/app/components/Funnels/FunnelWidget/FunnelWidget.tsx` (modified, +33/-1)
+**File**: `api/or_dependencies.py` (modified, +3/-1)
 ```diff
-@@ -1,5 +1,6 @@
- import { useStore } from '@/mstore';
- import Filter from '@/mstore/types/filter';
-+import FilterItem from '@/mstore/types/filterItem';
- import { Tag, Tooltip } from 'antd';
- import cn from 'classnames';
- import { observer } from 'mobx-react-lite';
-@@ -36,6 +37,36 @@ interface Props {
-   compData: FunnelData;
- }
- 
-+// the backend reads an event whose properties are all negative as one the
-+// session must not have; operators without a negative twin can't be excluded
-+const NEGATED: Record<string, string> = {
-+  is: 'isNot',
-+  contains: 'notContains',
-+  on: 'notOn',
-+  '=': '!=',
-+};
-+
-+/** the step negated, so a drill stops at the step before it */
-+function excludeStep(step?: FilterItem): FilterItem | null {
-+  if (!step?.isEvent) return null;
-+  // the properties toJson sends
-+  const props = (step.filters ?? []).filter(
-+    (p) =>
-+      p.operator === 'isAny' ||
-+      p.value?.some((v) => v !== '' && v !== null && v !== undefined),
-+  );
-+  if (!props.length || props.some((p) => !NEGATED[p.operator || 'is'])) {
-+    return null;
-+  }
-+  return new FilterItem({
-+    ...JSON.parse(JSON.stringify(step)),
-+    filters: props.map((p) => ({
-+      ...JSON.parse(JSON.stringify(p)),
-+      operator: NEGATED[p.operator || 'is'],
-+    })),
-+  });
-+}
-+
- function FunnelWidget(props: Props) {
-   const { t } = useTranslation();
-   const { dashboardStore, metricStore, filterStore } = useStore();
-@@ -60,8 +91,9 @@ function FunnelWidget(props: Props) {
-   const metricFilters = metric?.series[0]?.filter.filters || [];
- 
-   const applyDrillDown = (index: number, isComp?: boolean) => {
-+    const next = index > -1 ? excludeStep(metricFilters[index + 1]) : null;
-     const filter = {
--      filters: metricFilters.slice(0, index + 1),
-+      filters: [...metricFilters.slice(0, index + 1), ...(next ? [next] : [])],
-     };
-     const periodTimestamps =
-       isComp && index > -1
+@@ -36,7 +36,9 @@ async def custom_route_handler(request: Request) -> Response:
+                 # 422 validation exception
+                 logger.warning(
+                     f"!!! 422 exception when calling: {sanitize(request.method, max_length=16)} {sanitize(str(request.url))}")
+-                logger.warning(exc.errors())
++                # "input"/"ctx" hold the raw request payload (before SecretStr wrapping), never log them
++                logger.warning([{k: v for k, v in e.items() if k not in ("input", "ctx")}
++                                for e in exc.errors()])
+                 for e in exc.errors():
+                     if e.get("msg", "").endswith("must be alphanumeric"):
+                         return JSONResponse(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #5240** (2026-11-26): ui: slimmer e2e CI artifacts (@nick-delirium)
-- **PR #5239** (2026-11-26): ui: e2e specs follow the new side nav, session table and date picker;… (@nick-delirium)
-- **PR #5238** (2026-11-26): Updated patch build from main d7e2bec9319781f3a97113cdc77a0f14cba479c9 (@estradino)
-- **PR #5237** (2026-11-26): ui: funnel step drill excludes the next step (@nick-delirium)
-- **PR #5236** (2026-11-26): ui: funnel step drill excludes the next step (@nick-delirium)
-- **PR #5235** (2026-11-26): fix(helm): resume clickhouse migration from markers (@rjshrjndrn)
+- **PR #5281** (2026-12-01): refactor(chalice): upgraded dependencies (@tahayk)
+- **PR #5280** (2026-12-01): ui: cards owner filter, spot owner counts (@nick-delirium)
+- **PR #5279** (2026-12-01): Backend security patches (@zavorotynskiy)
+- **PR #5278** (2026-12-01): feat(api): cards mine filter (@shekarsiri)
+- **PR #5277** (2026-12-01): Updated patch build from main 11bb075540f06a6d0e8f4ac4d4ed8cabb5296bc2 (@estradino)
+- **PR #5276** (2026-12-01): fix(chalice): fixed 422 payload exception (@tahayk)
 
 ---
 
@@ -1468,53 +1246,31 @@ there. Steps whose operators have no negative twin are left out.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. helm): resume clickhouse migration from markers
+## X. deps): update dependency i18next to v26 [security]
 
 **RULE**:
-When implementing operations in `scripts/helmcharts/openreplay/files/clickhouse.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `frontend/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in openreplay/openreplay. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `bcaf9197`: helm): resume clickhouse migration from markers. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `11bb0755`: deps): update dependency i18next to v26 [security]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/helmcharts/openreplay/files/clickhouse.sh`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `frontend/package.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-# Versions to migrate. ClickHouse's own markers decide where to start; the
-# requested list (built from the openreplay-version ConfigMap, which only moves
-# after a fully successful upgrade) is used only when there are no markers yet.
-function migration_versions_from_markers() {
-    local requested=$1 state db_version base v
-    $ch_client -q "CREATE FUNCTION IF NOT EXISTS openreplay_migration_state AS() -> -1;"
-    $ch_client -q "CREATE FUNCTION IF NOT EXISTS openreplay_version AS() -> 'v0.0.0';"
-    state=$($ch_client -q "SELECT openreplay_migration_state()" | tr -d '[:space:]')
-    db_version=$($ch_client -q "SELECT openreplay_version()" | tr -d '[:space:]')
-    migration_versions=()
-    if [[ "$db_version" == "v0.0.0" ]]; then
-        IFS=',' read -r -a migration_versions <<< "$requested"
-        return 0
-    fi
-    base="${db_version#v}"
-    if [[ "$state" != "-1" ]]; then
-        if [[ ! -d "${clickhousedir}/${base}" ]]; then
-            echo "ERROR: ClickHouse is mid-migration at ${db_version} step ${state}, but this release has no ${base} migration."
-            exit 1
-        fi
-        migration_versions+=("$base")
-    fi
-    for v in $(ls "$clickhousedir" | grep -v '^cre
+    "i18next": "^26.0.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    IFS=',' read -r -a migration_versions <<< "$1"
+    "i18next": "^24.2.3",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `bcaf9197` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `11bb0755` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

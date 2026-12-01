@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T14:45:37.265Z",
+    "lastChecked": "2026-12-01T15:36:37.802Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T14:45:37.265Z"
+    "lastVerified": "2026-12-01T15:36:37.802Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T15:22:30.814Z",
-    "lastVerified": "2026-12-01T15:22:30.814Z",
+    "lastChecked": "2026-12-01T15:36:44.255Z",
+    "lastVerified": "2026-12-01T15:36:44.255Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -96,9 +96,9 @@
   "gravitl-netmaker": {
     "name": "netmaker",
     "officialUrl": "https://github.com/gravitl/netmaker",
-    "lastChecked": "2026-12-01T10:43:37.074Z",
+    "lastChecked": "2026-12-01T15:36:32.486Z",
     "revisionIdentifier": "26c04faf",
-    "lastVerified": "2026-12-01T10:43:37.074Z"
+    "lastVerified": "2026-12-01T15:36:32.486Z"
   },
   "mintplex-labs-anything-llm": {
     "name": "anything-llm",
@@ -2020,5 +2020,70 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flox-flox": {
+    "name": "flox",
+    "officialUrl": "https://github.com/flox/flox",
+    "lastChecked": "2026-12-01T15:36:22.574Z",
+    "revisionIdentifier": "c634afb6",
+    "lastVerified": "2026-12-01T15:36:22.574Z"
+  },
+  "hf-comfy-org-qwen-image-2.1": {
+    "name": "Comfy-Org/Qwen-Image-2.1",
+    "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T15:36:25.126Z",
+    "lastVerified": "2026-12-01T15:36:25.126Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-comfy-org-qwen-image-2-1",
+    "contentHash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "openreplay-openreplay": {
+    "name": "openreplay/openreplay",
+    "officialUrl": "https://github.com/openreplay/openreplay",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-01T15:36:33.971Z",
+    "lastVerified": "2026-12-01T15:36:33.971Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-openreplay-openreplay",
+    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "authzed-spicedb": {
+    "name": "authzed/spicedb",
+    "officialUrl": "https://github.com/authzed/spicedb",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T15:36:38.733Z",
+    "lastVerified": "2026-12-01T15:36:38.733Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-authzed-spicedb",
+    "contentHash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "volcengine-minecontext": {
+    "name": "MineContext",
+    "officialUrl": "https://github.com/volcengine/MineContext",
+    "lastChecked": "2026-12-01T15:36:35.134Z",
+    "revisionIdentifier": "171c7a9e",
+    "lastVerified": "2026-12-01T15:36:35.134Z"
   }
 }

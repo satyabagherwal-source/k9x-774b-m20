@@ -475,8 +475,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
     "sourceVersion": "hf-comfy-org-qwen-image-2.1",
     "license": "Open-Source",
-    "contentHash": "502323c8b61aab176a8f135551752caf77e08519cb38a3c139d6febcdf451e45",
-    "lastHarvestedAt": "2026-11-30T05:25:07.249Z",
+    "contentHash": "f68ad8025d3f07485180f20a2d123237b18580d38231f81e9d24425dc4159992",
+    "lastHarvestedAt": "2026-12-01T15:36:26.127Z",
     "learningId": "learn-huggingface-comfy-org-qwen-image-2-1"
   },
   "hf-akhilaaa3-jev-omni": {
@@ -2503,10 +2503,10 @@
     "repository": "authzed/spicedb",
     "platform": "github",
     "sourceUrl": "https://github.com/authzed/spicedb",
-    "sourceVersion": "9116c889",
+    "sourceVersion": "7e8b190d",
     "license": "Apache-2.0",
-    "contentHash": "3ff5263217bc3db095e79e6cac7ebfc57ffced8801b82165b7472cec7939fb70",
-    "lastHarvestedAt": "2026-11-27T23:04:16.877Z",
+    "contentHash": "38ce66ee15bc48e0eaa151e267edb0e9fee762e96c6b0400fa017453a8265338",
+    "lastHarvestedAt": "2026-12-01T15:36:40.440Z",
     "learningId": "learn-github-authzed-spicedb"
   },
   "hashicorp-boundary": {
@@ -3323,10 +3323,10 @@
     "repository": "openreplay/openreplay",
     "platform": "github",
     "sourceUrl": "https://github.com/openreplay/openreplay",
-    "sourceVersion": "80414abf",
+    "sourceVersion": "7a3e864c",
     "license": "NOASSERTION",
-    "contentHash": "8bdd40c89fe13ccbcd72501fca944224fd86911b2468fab590a5c7199ae53a36",
-    "lastHarvestedAt": "2026-11-26T19:25:26.745Z",
+    "contentHash": "0b019d4e999c5dc00015be6b47c9c95a3f7a95454dfa9e6f3c6a4a4dcd80acf9",
+    "lastHarvestedAt": "2026-12-01T15:36:35.665Z",
     "learningId": "learn-github-openreplay-openreplay"
   },
   "kumahq-kuma": {

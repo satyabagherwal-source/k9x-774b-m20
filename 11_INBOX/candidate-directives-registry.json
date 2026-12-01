@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T15:22:33.585Z",
+  "last_updated": "2026-12-01T15:36:47.301Z",
   "directives": [
     {
       "id": "CD-001",
@@ -89990,6 +89990,50 @@
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-FC0B1F-accept-reasoning-options-object-in-gener.md",
       "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-0RT0",
+      "directive_title": "update dependency i18next to v26 [security]",
+      "source_repo": "openreplay/openreplay",
+      "source_commit": "7a3e864c",
+      "staged_file": "11_INBOX/candidate-directives/CD-0RT0-update-dependency-i18next-to-v26-security.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0VHB",
+      "directive_title": "deflake TestGenerateVariantWithMutationKindWeight",
+      "source_repo": "authzed/spicedb",
+      "source_commit": "7e8b190d",
+      "staged_file": "11_INBOX/candidate-directives/CD-0VHB-deflake-testgeneratevariantwithmutationkindweight.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-0Z86",
+      "directive_title": "deps): update dependency i18next to v26 [security]",
+      "source_repo": "openreplay-openreplay-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-0Z86-deps-update-dependency-i18next-to-v26-security.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-10HW",
+      "directive_title": "test: deflake TestGenerateVariantWithMutationKindWeight",
+      "source_repo": "authzed-spicedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-10HW-test-deflake-testgeneratevariantwithmutationkindweight.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
     }
   ]
 }

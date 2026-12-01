@@ -15029,3 +15029,6 @@
 | `CYCLE-20261201-I63I` | `2026-12-01T15:22:08.094Z` | `TaichuAI/ZDTaichu5.0-9B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-taichuai-zdtaichu5.0-9b-learnings.md` | Yes (`f0ae6aa1...`) |
 | `CYCLE-20261201-IJJV` | `2026-12-01T15:22:25.531Z` | `paradedb/paradedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11598` | Yes (`f7f6d49e...`) |
 | `CYCLE-20261201-IKXT` | `2026-12-01T15:22:27.329Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11599` | Yes (`21ea640f...`) |
+| `CYCLE-20261201-0K5M` | `2026-12-01T15:36:26.122Z` | `Comfy-Org/Qwen-Image-2.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-qwen-image-2.1-learnings.md` | Yes (`f68ad802...`) |
+| `CYCLE-20261201-0RIJ` | `2026-12-01T15:36:35.659Z` | `openreplay/openreplay` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11600` | Yes (`0b019d4e...`) |
+| `CYCLE-20261201-0V77` | `2026-12-01T15:36:40.435Z` | `authzed/spicedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11601` | Yes (`38ce66ee...`) |
