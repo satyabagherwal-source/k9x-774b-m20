@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T13:50:56.806Z",
+  "last_updated": "2026-12-01T14:06:30.511Z",
   "total_verified_learnings": 9176,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28519,
+  "total_items": 28525,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112102,9 +112102,9 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
       "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
-      "content_hash": "e3c53bb6056fc0f01036ed472fdb1a787ccb248f6e058f42cdd92e0d63adffbf",
+      "content_hash": "06d1c9c46b2c1c3fe327e3ad35196c418dc116d9bb4db726b051788a948441cd",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:07:44.098Z"
+      "persisted_at": "2026-12-01T14:06:06.980Z"
     },
     "candidate_directive-docs-fix-sqlp-and-polars-schema-file-name-in-usage-5046": {
       "item_id": "candidate_directive-docs-fix-sqlp-and-polars-schema-file-name-in-usage-5046",
@@ -112150,9 +112150,9 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
       "source_version": "HEAD",
-      "content_hash": "766b48b561bdf4b403c7c7b45895d81993e4ff53e89b0c2b90a44439a28decc5",
+      "content_hash": "c2c590b0c49412fe4d27797e02bad610941eb4509c1cccbb38077cee89cc3188",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T04:07:55.672Z"
+      "persisted_at": "2026-12-01T14:06:27.141Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants",
@@ -213676,8 +213676,8 @@
       "slug": "zama-ai-tfhe-rs",
       "platform": "github",
       "source_url": "https://github.com/zama-ai/tfhe-rs",
-      "source_version": "1231d188",
-      "content_hash": "4fc1612825d19f1a8828f4b0d942d42b2a191dc1165ea4b64f987794975d3c86",
+      "source_version": "19dd7e1a",
+      "content_hash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
       "dossier_path": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md",
       "promoted_rules": [
@@ -213800,6 +213800,11 @@
           "number": 11420,
           "title": "bitwise ops with noisy inputs and narrow signed scalars",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11582,
+          "title": "activate zk gpu test workflows",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -213807,7 +213812,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T19:06:00.680Z",
+      "verified_at": "2026-12-01T14:06:20.890Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -213849,10 +213854,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1231d188",
-      "content_hash": "ee1f8ecb0142b9d1f5360d7febd85e6dae3b317557ad8afa89b1d4af98002383",
+      "source_version": "19dd7e1a",
+      "content_hash": "1ce1d9ced739f19e921e3e62dca87b7aec3047f19582d9798436c75db2404bb3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T19:06:01.679Z"
+      "persisted_at": "2026-12-01T14:06:22.015Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs",
@@ -213861,10 +213866,10 @@
       "relative_path": "08_VERIFICATION/zama-ai-tfhe-rs-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-r.md",
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai/tfhe-rs",
       "repository": "zama-ai/tfhe-rs",
-      "source_version": "1231d188",
-      "content_hash": "f0388aa1b3aaa1c7d3a2bbb2274303de31f3a935c1e63ffa971bd3d7b462b9b0",
+      "source_version": "19dd7e1a",
+      "content_hash": "8f907f56807f71bd09311b34a3fc3a704b2fca62c13665fdf7bcc4c36b742197",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T19:06:01.960Z"
+      "persisted_at": "2026-12-01T14:06:22.323Z"
     },
     "learn-github-tursodatabase-turso": {
       "learning_id": "learn-github-tursodatabase-turso",
@@ -216206,10 +216211,10 @@
       "relative_path": "08_VERIFICATION/alibaba-zvec-verification-protocol-empirical-defect-shield-for-alibaba-zvec.md",
       "title": "Verification Protocol: Empirical Defect Shield for alibaba/zvec",
       "repository": "alibaba/zvec",
-      "source_version": "2b1e274d",
-      "content_hash": "f9b16df9b6a9d03322e4e1329dc2e38545417c7eae49a4bdccb484eb0668a4f0",
+      "source_version": "5f63cc20",
+      "content_hash": "e1127b40bba11dfb78683b5f89c2b601a810ec4b399b4d6f8517fac24671a99d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T13:36:54.479Z"
+      "persisted_at": "2026-12-01T14:06:23.731Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-paraphrase-multilingual",
@@ -224192,8 +224197,8 @@
       "slug": "loft-sh-vcluster",
       "platform": "github",
       "source_url": "https://github.com/loft-sh/vcluster",
-      "source_version": "b3dffdaa",
-      "content_hash": "0409c0d93d4c33b2d9905965954cc7210fda52157a8db93bad58e80883f54a9b",
+      "source_version": "b6dee459",
+      "content_hash": "cadbce49e0f26cae4929899a29c63c22b0e2bb020dadb6998c8f115cb81944f6",
       "dossier_path": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/loft-sh-vcluster-learnings.md",
       "promoted_rules": [
@@ -224236,6 +224241,11 @@
           "number": 11459,
           "title": "bump coredns and etcd, move docker load balancer to moby client",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11581,
+          "title": "use scoped tokens for ServiceMonitor scrapes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -224243,7 +224253,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T23:25:20.445Z",
+      "verified_at": "2026-12-01T14:06:16.794Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -224285,10 +224295,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "repository": "loft-sh/vcluster",
-      "source_version": "b3dffdaa",
-      "content_hash": "2eeae1055d4248d2beecf10964903918ce3267e2e418ebc3ba248edd9f4ef216",
+      "source_version": "b6dee459",
+      "content_hash": "90ca6e032ffc1bb71c8489aeb7f88fc2179280cce9b9ab7c1710d84cf354dcb6",
       "domain_letter": "L",
-      "persisted_at": "2026-11-30T23:25:21.475Z"
+      "persisted_at": "2026-12-01T14:06:17.870Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster",
@@ -224297,10 +224307,10 @@
       "relative_path": "08_VERIFICATION/loft-sh-vcluster-verification-protocol-empirical-defect-shield-for-loft-sh-vclus.md",
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh/vcluster",
       "repository": "loft-sh/vcluster",
-      "source_version": "b3dffdaa",
-      "content_hash": "1537c837d754d9f4139d60c20e4a8efc24e635b978b747a0cd0f5f5823530876",
+      "source_version": "b6dee459",
+      "content_hash": "57d90046402ff392ac5d2e5a157aced458940c8cedbe44e2f02bd572c5570fa5",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:25:22.008Z"
+      "persisted_at": "2026-12-01T14:06:18.480Z"
     },
     "learn-github-neuron-core-neuron-ai": {
       "learning_id": "learn-github-neuron-core-neuron-ai",
@@ -224447,9 +224457,9 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "a38d156e053d0885b310ef7fe293255c8dfa577cf9b7f066ec100dc990c45ffa",
+      "content_hash": "bccc8cd4ddc04a5af5a6aa5601b14fca370cb297f8e68bd0b80871a6cf1ad274",
       "domain_letter": "L",
-      "persisted_at": "2026-11-30T23:25:29.498Z"
+      "persisted_at": "2026-12-01T14:06:28.501Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-loft-sh-vcluster-learnings",
@@ -224459,9 +224469,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for loft-sh-vcluster-learnings",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "303693abeea66d234d2a8c023e76a8f5797941b3f125bb563dede26f0029a636",
+      "content_hash": "576ed3fd96c89e4d9fd04660f545044500aebc0afa8f5df24f614219248bc7ed",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T23:25:30.067Z"
+      "persisted_at": "2026-12-01T14:06:29.064Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "item_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -267559,10 +267569,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "repository": "alibaba/zvec",
-      "source_version": "2b1e274d",
-      "content_hash": "324cd018ae5272975092a6e7ad567425cb27b2638a70d0fdcc67362ce9e24572",
+      "source_version": "5f63cc20",
+      "content_hash": "500d68fa5fc042958b96d3786f0067d6a39cadec2642acf47a92167ee92de259",
       "domain_letter": "H",
-      "persisted_at": "2026-11-27T13:36:54.276Z"
+      "persisted_at": "2026-12-01T14:06:23.435Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -280669,9 +280679,9 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "7cfd30785254f5381f3d8e256cba5392abd3e89335b15eaf3f14cb37357b6d3f",
+      "content_hash": "debc3e36fc159a97241f0e144ac72af184f1612d084b0f2b4dab6f8463c7b745",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T14:31:32.074Z"
+      "persisted_at": "2026-12-01T14:06:30.210Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zama-ai-tfhe-rs-learnings",
@@ -280681,9 +280691,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zama-ai-tfhe-rs-learnings",
       "repository": "zama-ai-tfhe-rs-learnings",
       "source_version": "HEAD",
-      "content_hash": "e3d738f595d6ee4239ac6006f93ea67061dddf8bc3a1a76d4669bef66df01ffa",
+      "content_hash": "83b57ba03d5bc4486d71a2504828c02952e8ad2e1f1a1a45c59bd065b37a18ca",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T14:31:32.277Z"
+      "persisted_at": "2026-12-01T14:06:30.511Z"
     },
     "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6": {
       "learning_id": "learn-huggingface-meituan-longcat-longcat-video-avatar-1-6",
@@ -290997,7 +291007,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
       "source_version": "hf-xingchen-agi-xing4.0-29b-a4b",
-      "content_hash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
+      "content_hash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
       "dossier_path": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md",
       "promoted_rules": [],
@@ -291006,7 +291016,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:07:43.436Z",
+      "verified_at": "2026-12-01T14:06:06.219Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -370746,10 +370756,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/loft-sh-vcluster-agent-contract-loft-sh-vcluster-autonomous-specialist-persona.md",
       "title": "Agent Contract: loft-sh/vcluster Autonomous Specialist Persona",
       "repository": "loft-sh/vcluster",
-      "source_version": "b3dffdaa",
-      "content_hash": "d8aa6a9b99889cc3858a1fead0278c59d6fd1a9853224cf35427f6f57c68920a",
+      "source_version": "b6dee459",
+      "content_hash": "7602c8e631f6a04a717c067f53186e54fd0f2b65efc49476fd7eee8a2baa4f16",
       "domain_letter": "L",
-      "persisted_at": "2026-11-30T23:25:21.757Z"
+      "persisted_at": "2026-12-01T14:06:18.200Z"
     },
     "rule-10972": {
       "learning_id": "rule-10972",
@@ -370797,9 +370807,9 @@
       "title": "Agent Contract: loft-sh-vcluster-learnings Autonomous Specialist Persona",
       "repository": "loft-sh-vcluster-learnings",
       "source_version": "HEAD",
-      "content_hash": "f7e50f0e342857666542c952dee5f4e971cde3ca312e71ade73704d38e7daaed",
+      "content_hash": "08464553898700e68d1b78c8dfbc17b82a0e8046ee64cc9ece6c06fbb525e163",
       "domain_letter": "L",
-      "persisted_at": "2026-11-30T23:25:29.802Z"
+      "persisted_at": "2026-12-01T14:06:28.799Z"
     },
     "rule-10973": {
       "learning_id": "rule-10973",
@@ -393439,6 +393449,82 @@
       "content_hash": "08ac191bf92ae9a95a55ed87eb8911a2962f5ae9da765e92c6912348622836cf",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T13:50:53.398Z"
+    },
+    "rule-11581": {
+      "learning_id": "rule-11581",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11581,
+      "title": "use scoped tokens for ServiceMonitor scrapes",
+      "source_url": "https://github.com/loft-sh/vcluster",
+      "source_version": "b6dee459",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T14:06:16.794Z"
+    },
+    "candidate_directive-use-scoped-tokens-for-servicemonitor-scrapes": {
+      "item_id": "candidate_directive-use-scoped-tokens-for-servicemonitor-scrapes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SV35-use-scoped-tokens-for-servicemonitor-scrapes.md",
+      "title": "use scoped tokens for ServiceMonitor scrapes",
+      "repository": "loft-sh-vcluster-learnings",
+      "source_version": "HEAD",
+      "content_hash": "fee9a409e1ef70124fe718f25734393ccb66d33cdf43de442fd1d6bc065a67e9",
+      "domain_letter": "F",
+      "persisted_at": "2026-12-01T14:06:28.193Z"
+    },
+    "rule-11582": {
+      "learning_id": "rule-11582",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11582,
+      "title": "activate zk gpu test workflows",
+      "source_url": "https://github.com/zama-ai/tfhe-rs",
+      "source_version": "19dd7e1a",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T14:06:20.890Z"
+    },
+    "candidate_directive-activate-zk-gpu-test-workflows": {
+      "item_id": "candidate_directive-activate-zk-gpu-test-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SQ2T-activate-zk-gpu-test-workflows.md",
+      "title": "activate zk gpu test workflows",
+      "repository": "zama-ai/tfhe-rs",
+      "source_version": "19dd7e1a",
+      "content_hash": "0944b90389aa0115c57a0229b08e8b46d3697635aaf919051062b899c75aca6a",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T14:06:21.703Z"
+    },
+    "candidate_directive-retire-raw-blocks-when-dropping-quantized-vector-indexes": {
+      "item_id": "candidate_directive-retire-raw-blocks-when-dropping-quantized-vector-indexes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SR5F-retire-raw-blocks-when-dropping-quantized-vector-indexes.md",
+      "title": "retire raw blocks when dropping quantized vector indexes",
+      "repository": "alibaba/zvec",
+      "source_version": "5f63cc20",
+      "content_hash": "d37645ce61934aa68a725b2d5dc70e837a712473651719302ece9cc24b4d4119",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T14:06:23.092Z"
+    },
+    "candidate_directive-ci-activate-zk-gpu-test-workflows": {
+      "item_id": "candidate_directive-ci-activate-zk-gpu-test-workflows",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-SWEN-ci-activate-zk-gpu-test-workflows.md",
+      "title": "ci): activate zk gpu test workflows",
+      "repository": "zama-ai-tfhe-rs-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8f608bc39024fbcb0d1a42a1a7e2ef4fe99e97cfb3dda72157e20f7d41e8efa9",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T14:06:29.904Z"
     }
   },
   "ai-builder-brain": {

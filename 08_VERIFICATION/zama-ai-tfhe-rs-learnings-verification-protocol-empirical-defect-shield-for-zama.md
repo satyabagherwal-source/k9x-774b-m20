@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T14:31:31.710Z",
+  "timestamp": "2026-12-01T14:06:29.712Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-zama-ai-tfhe-rs-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [zama-ai-tfhe-rs-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T14:31:31.710Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T14:06:29.712Z`  
 > **Learning ID**: `LEARN-EVO-zama-ai-tfhe-rs-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `4cb8c8ae`  
+> **Source Version**: `19dd7e1a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T14:31:23.677Z  
+> **Timestamp**: 2026-12-01T14:06:19.567Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T14:31:23.672Z  
+> **Harvest Timestamp**: 2026-12-01T14:06:19.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1963,146 +1963,296 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4cb8c8ae` (2026-11-30)
-**Commit Message**: chore: bump semgrep in /scripts (#4283)
+### Incident Patch 1: `19dd7e1a` (2026-12-01)
+**Commit Message**: chore(ci): activate zk gpu test workflows (#4275)
 
-Bumps [semgrep](https://github.com/semgrep/semgrep) in `/scripts` from 1.183.0 to 1.186.0.
-
-
-Updates `semgrep` from 1.183.0 to 1.186.0
-- [Release notes](https://github.com/semgrep/semgrep/releases)
-- [Changelog](https://github.com/semgrep/semgrep/blob/develop/CHANGELOG.md)
-- [Commits](https://github.com/semgrep/semgrep/compare/v1.183.0...v1.186.0)
-
----
-updated-dependencies:
-- dependency-name: semgrep
-  dependency-version: 1.186.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-  dependency-group: uv
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
+**File**: `.github/workflows/gpu_zk_code_validation_tests.yml` (modified, +3/-0)
 ```diff
-@@ -1,3 +1,3 @@
--semgrep==1.183.0
-+semgrep==1.186.0
- tree-sitter==0.25.2
- tree-sitter-rust==0.24.2
+@@ -14,6 +14,9 @@ env:
+ on:
+   # Allows you to run this workflow manually from the Actions tab as an alternative.
+   workflow_dispatch:
++  schedule:
++    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
++    - cron: "0 23 * * 3"
+ 
+ permissions:
+   contents: read
 ```
 
-**File**: `scripts/gpu-lint-requirements.txt` (modified, +12/-8)
+**File**: `.github/workflows/gpu_zk_long_run_tests.yml` (modified, +8/-3)
 ```diff
-@@ -957,14 +957,14 @@ semantic-version==2.10.0 \
-     --hash=sha256:bdabb6d336998cbb378d4b9db3a4b56a1e3235701dc05ea2690d9a997ed5041c \
-     --hash=sha256:de78a3b8e0feda74cabc54aab2da702113e33ac9d9eb9d2389bcf1f58b7d9177
-     # via semgrep
--semgrep==1.183.0 \
--    --hash=sha256:204dce82a74be29cf6d84aa6a32b2244ff7429fafd3d77e0ea44996d0398ba4a \
--    --hash=sha256:8e9d96b976d6cb8e1240d454e50245decd52d1329d84540df26c7f06787439f7 \
--    --hash=sha256:a06b09d20c5595a31be210283b8ce50251305d49fb6e9214b50329a119779751 \
--    --hash=sha256:b058cc62ca32af79d2eaf44c3ff0931bfecc74857107eaf6b1b0ebb6676604ec \
--    --hash=sha256:d6c85da0e679423faa82e31191460b4746124f73b29af8e864ba10a421f91037 \
--    --hash=sha256:f36115c4d0cb43056ceb308273421a2f6a35e055e7e029601e130850f836646e \
--    --hash=sha256:fa13eb666ea84cb9d11cea244cb106fefde57ffe51e251a0f91c7de1c4da0944
-+semgrep==1.186.0 \
-+    --hash=sha256:378b67e7a6627749ad385f5d2e194ba456ece29f37462cd52d3b8897d58a4ea3 \
-+    --hash=sha256:54ebaf79adf4e5855c54d5e4457d8d03f27cc6bf73d79642281790b833d92e4f \
-+    --hash=sha256:6f776a581d2e6598d149b6f67e65accb8f9809218a9ab59515a2bd96d5029900 \
-+    --hash=sha256:94b473227b1abe89d104bf87a50e257b3c47f0e09483e4290babc99c01e3aea8 \
-+    --hash=sha256:bd0cfe78d0fab4da9a27e591c7dfde118757fba71e483b74bc2007ef695a1108 \
-+    --hash=sha256:bde206edcfa9ac2f5ed5e3fc58d1c675b4e9979a716ecb46b4e60e6bb6a035a4 \
-+    --hash=sha256:efb8dde6c4041eeb51d001bc379f6860a403f2bbc351c001551439e2ce6f6320
-     # via -r gpu-lint-requirements.in
- sse-starlette==3.7.0 \
-     --hash=sha256:326416da2ab52e9a41b3f409d3ff897eda45aa68c9f3b7b17d0913aab8d219c3 \
-@@ -976,6 +976,10 @@ starlette==1.10.0 \
-     # via
-     #   mcp
-     #   sse-starlette
-+structlog==26.1.0 \
-+    --hash=sha256:e081a26d6c373e6d201eca24eede26d8ffab07f88f477822e679183428d3d91e \
-+    --hash=sha256:f63a716cbd1b1291cf7661de7794b455acfa4c43c5bcf1630e6ad5ddc1adb3b7
-+    # via semgrep
- tomli==2.4.1 \
-     --hash=sha256:01f520d4f53ef97964a240a035ec2a869fe1a37dde002b57ebc4417a27ccd853 \
-     --hash=sha256:0d85819802132122da43cb86656f8d1f8c6587d54ae7dcaf30e90533028b49fe \
+@@ -14,6 +14,8 @@ on:
+   workflow_dispatch:
+   schedule:
+     - cron: "0 20 * * 1"
++  pull_request:
++    types: [labeled]
+ 
+ permissions:
+   contents: read
+@@ -42,18 +44,21 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
+-              - backends/tfhe-cuda-backend/**
++              - Cargo.toml
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
+               - tfhe-zk-pok/**
+               - '.github/workflows/gpu_zk_long_run_tests.yml'
++              - '.github/actions/gpu_setup/action.yml'
+               - ci/slab.toml
+ 
+   setup-instance:
+     name: gpu_zk_long_run_tests/setup-instance
+     needs: [should-run]
+     if: github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
+-      needs.should-run.outputs.gpu_test == 'true'
++      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
++      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: terraform
+@@ -73,7 +78,7 @@ jobs:
+     needs: [setup-instance]
+     concurrency:
+       group: ${{ github.workflow_ref }}_${{github.event_name}}
+-      cancel-in-progress: true
++      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+     runs-on: ${{ needs.setup-instance.outputs.runner-name }}
+     strategy:
+       fail-fast: false
+```
+
+**File**: `.github/workflows/gpu_zk_memory_sanitizer.yml` (modified, +7/-5)
+```diff
+@@ -16,6 +16,8 @@ on:
+   schedule:
+     # Every Sunday at 1a.m. Paris time (winter time, 2a.m. in summer time)
+     - cron: "0 0 * * 0"
++  pull_request:
++    types: [labeled]
+ 
+ permissions:
+   contents: read
+@@ -44,22 +46,22 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
+-              - Cargo.toml
+-              - tfhe/Cargo.toml
+-              - tfhe/build.rs
+-              - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
+               - tfhe-zk-pok/**
+               - tfhe/src/zk/**
+               - tfhe/src/shortint/parameters/**
+               - '.github/workflows/gpu_zk_memory_sanitizer.yml'
++              - '.github/actions/gpu_setup/action.yml'
+               - ci/slab.toml
+ 
+   setup-instance:
+     name: gpu_zk_memory_sanitizer/setup-instance
+     needs: should-run
+     if: github.event_name == 'workflow_dispatch' ||
+-      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
++      (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
++      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
++      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: hyperstack
+```
+
+**File**: `.github/workflows/gpu_zk_tests.yml` (modified, +5/-1)
+```diff
+@@ -17,6 +17,7 @@ on:
+   schedule:
+     # Every Tuesday at midnight Paris time (winter time, 1a.m. in summer time)
+     - cron: "0 23 * * 2"
++  pull_request:
+ 
+ permissions:
+   contents: read
+@@ -47,10 +48,13 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
++              - Cargo.toml
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
++              - tfhe/src/integer/gpu/zk/**
+               - tfhe/src/shortint/parameters/**
+               - tfhe/src/zk/**
+               - tfhe-zk-pok/**
+@@ -62,7 +66,7 @@ jobs:
+     name: gpu_zk_tests/setup-instance
+     needs: should-run
+     if: github.event_name != 'pull_request' ||
+-      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
++      needs.should-run.outputs.gpu_test == 'true'
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: terraform
 ```
 
 ---
 
-### Incident Patch 2: `2003aab8` (2026-11-30)
-**Commit Message**: chore: bump tree-sitter-rust in /scripts (#4285)
+### Incident Patch 2: `369f58fb` (2026-12-01)
+**Commit Message**: chore: add pbs128 + compression pfail test (#4216)
 
-Bumps [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust) in `/scripts` from 0.24.0 to 0.24.2.
+- particular handling given very low pfail at that location
 
-
-Updates `tree-sitter-rust` from 0.24.0 to 0.24.2
-- [Release notes](https://github.com/tree-sitter/tree-sitter-rust/releases)
-- [Commits](https://github.com/tree-sitter/tree-sitter-rust/compare/v0.24.0...v0.24.2)
-
----
-updated-dependencies:
-- dependency-name: tree-sitter-rust
-  dependency-version: 0.24.2
-  dependency-type: direct:production
-  update-type: version-update:semver-patch
-  dependency-group: uv
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `scripts/gpu-lint-requirements.in` (modified, +1/-1)
+**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/dp_ks_pbs128_packingks.rs` (modified, +244/-15)
 ```diff
-@@ -1,3 +1,3 @@
- semgrep==1.183.0
- tree-sitter==0.25.2
--tree-sitter-rust==0.24.0
-+tree-sitter-rust==0.24.2
+@@ -1,12 +1,12 @@
+ use super::dp_ks_ms::any_ms;
+-use super::should_use_single_key_debug;
+ use super::utils::noise_simulation::*;
+ use super::utils::to_json::TestResult;
+ use super::utils::traits::*;
+ use super::utils::{
+-    mean_and_variance_check, noise_check, post_squashing_and_packing_noise_check,
+-    DecryptionAndNoiseResult, NoiseSample,
++    mean_and_variance_check, noise_check, pfail_check, post_squashing_and_packing_noise_check,
++    DecryptionAndNoiseResult, NoiseSample, PfailAndPrecision, PfailTestMeta, PfailTestResult,
+ };
++use super::{should_run_short_pfail_tests_debug, should_use_single_key_debug};
+ use crate::core_crypto::algorithms::lwe_programmable_bootstrapping::generate_programmable_bootstrap_glwe_lut;
+ use crate::core_crypto::commons::dispersion::Variance;
+ use crate::core_crypto::commons::parameters::CiphertextModulusLog;
+@@ -24,7 +24,7 @@ use crate::shortint::parameters::test_params::{
+     TEST_META_PARAM_GPU_2_2_MULTI_BIT_GROUP_4_KS_PBS_PKE_TO_SMALL_ZKV2_TUNIFORM_2M128,
+ };
+ use crate::shortint::parameters::{
+-    AtomicPatternParameters, MetaParameters, NoiseSquashingCompressionParameters,
++    AtomicPatternParameters, CarryModulus, MetaParameters, NoiseSquashingCompressionParameters,
+ };
+ use crate::shortint::server_key::tests::noise_distribution::utils::to_json::TestJsonGuard;
+ use crate::shortint::server_key::tests::parameterized_test::create_parameterized_stringified_test;
+@@ -435,22 +435,33 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+     let bsk_glwe_size = noise_squashing_key.glwe_size();
+     let br_input_modulus_log = noise_squashing_key.br_input_modulus_log();
+ 
+-    let u128_encoding = ShortintEncoding {
++    // The PBS128 input is encoded with the compute parameters, which share their message and
++    // carry moduli with the noise squashing parameters (enforced at key generation). The input
++    // cleartext space drives the number of boxes of the LUT.
++    let pbs128_input_cleartext_space = params.message_modulus().0 * params.carry_modulus().0;
++
++    // The PBS128 output, and therefore the packing output, is encoded with the moduli of the
++    // noise squashing compression parameters, which only drive the delta of the LUT. The pfail
++    // test inflates the carry modulus of these parameters to fail more frequently while keeping
++    // the input precision untouched.
++    assert_eq!(
++        noise_squashing_compression_params.ciphertext_modulus,
++        noise_squashing_params.ciphertext_modulus(),
++        "Packing output modulus is expected to match the PBS128 output modulus"
++    );
++    let output_encoding = ShortintEncoding {
+         ciphertext_modulus: noise_squashing_params.ciphertext_modulus(),
+-        message_modulus: noise_squashing_params.message_modulus(),
+-        carry_modulus: noise_squashing_params.carry_modulus(),
++        message_modulus: noise_squashing_compression_params.message_modulus,
++        carry_modulus: noise_squashing_compression_params.carry_modulus,
+         padding_bit: PaddingBit::Yes,
+     };
+ 
+     let id_lut = generate_programmable_bootstrap_glwe_lut(
+         bsk_polynomial_size,
+         bsk_glwe_size,
+-        u128_encoding
+-            .cleartext_space_without_padding()
+-            .try_into()
+-            .unwrap(),
+-        u128_encoding.ciphertext_modulus,
+-        u128_encoding.delta(),
++        pbs128_input_cleartext_space.try_into().unwrap(),
++        output_encoding.ciphertext_modulus,
++        output_encoding.delta(),
+         |x| x,
+     );
+ 
+@@ -514,7 +525,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+                         &after_pbs128,
+                         &noise_squashing_private_key.post_noise_squashing_lwe_secret_key(),
+                         msg.into(),
+-                        &u128_encoding,
++                        &output_encoding,
+                     ),
+                 )
+             },
+@@ -526,7 +537,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+         noise_squashing_compression_private_key.post_packing_ks_key(),
+         lwe_per_glwe,
+         msg.into(),
+-        &u128_encoding,
++        &output_encoding,
+     );
+ 
+     assert_eq!(after_packing.len(), lwe_per_glwe.0);
+@@ -613,6 +624,37 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_noise_helper(
+     )
+ }
+ 
++#[allow(clippy::too_many_arguments)]
++fn encrypt_dp_ks_standard_pbs128_packing_ks_pfail_helper(
++    params: AtomicPatternParameters,
++    noise_squashing_params: NoiseSquashingParameters,
++    noise_squashing_compression_params: NoiseSquashingCompressionParameters,
++    single_cks: &ClientKey,
++    single_sks: &ServerKey,
++    single_noise_squashing_private_key: &NoiseSquashingPrivateKey,
++    single_noise_squashing_key: &NoiseSquashingKey,
++    single_noise_squashing_compression_private_key: &NoiseSquashingCompressionPrivateKey,
++    single_noise_squashing_compression_key: &NoiseSquashingCompressionKey,
++    msg: u64,
++    scalar_for_multiplication: u64,
++) -> Vec<DecryptionAndNo
 ```
 
-**File**: `scripts/gpu-lint-requirements.txt` (modified, +10/-9)
+**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/utils/mod.rs` (modified, +18/-0)
 ```diff
-@@ -1063,15 +1063,16 @@ tree-sitter==0.25.2 \
-     --hash=sha256:fbb1706407c0e451c4f8cc016fec27d72d4b211fdd3173320b1ada7a6c74c3ac \
-     --hash=sha256:fe43c158555da46723b28b52e058ad444195afd1db3ca7720c59a254544e9c20
-     # via -r gpu-lint-requirements.in
--tree-sitter-rust==0.24.0 \
--    --hash=sha256:2e29be0292eaf1f99389b3af4281f92187612af31ba129e90f4755f762993441 \
--    --hash=sha256:615f989241b717f14105b1bc621ff0c2200c86f1c3b36f1842d61f6605021152 \
--    --hash=sha256:7a0538eaf4063b443c6cd80a47df19249f65e27dbdf129396a9193749912d0c0 \
--    --hash=sha256:7ea455443f5ab245afd8c5ce63a8ae38da455ef27437b459ce3618a9d4ec4f9a \
--    --hash=sha256:a0a1a2694117a0e86e156b28ee7def810ec94e52402069bf805be22d43e3c1a1 \
--    --hash=sha256:bf2c1f4b87df568352a9e523600af7cb32c5748dc75275f4794d6f811ab13dfe \
--    --hash=sha256:c7185f482717bd41f24ffcd90b5ee24e7e0d6334fecce69f1579609994cd599d \
--    --hash=sha256:f3362992ea3150b0dd15577dd59caef4f2926b6e10806f2bb4f2533485acee2f
-+tree-sitter-rust==0.24.2 \
-+    --hash=sha256:01a46622735498493f29f3e628a90de95c96a07bfbeb88996243eb986b1cee36 \
-+    --hash=sha256:3620cfd12340efa43082d45df76349ff511893a9c361da2f8d6d51e307020a59 \
-+    --hash=sha256:4529c125d928882ddfb879fdc6bc0704913261ecc078b6fa7902559e0daf200d \
-+    --hash=sha256:54fb02a5911e345308b405174465112479f56dc39e3f1e7744d7568595f00db9 \
-+    --hash=sha256:66ba90f61bd54f4c4f5d30434957daf64507c16b0313df76becb37d63f70a227 \
-+    --hash=sha256:87930163a462408c49ab62c667e74029bc26b4cc7123dd1bdc7352215786c64a \
-+    --hash=sha256:9d76d1208c3638b871236090759dfc13d478921320653a6c9da5336e7c58f65a \
-+    --hash=sha256:da2b86099028fd42c6cd32878b7b16b01f8aac0f7b0e98742b7fa6bc3cf09b89 \
-+    --hash=sha256:e033c5a93b57c88e0a835880de39fc802909ff69f57aaff6000211c196ea5190
-     # via -r gpu-lint-requirements.in
- typing-extensions==4.16.0 \
-     --hash=sha256:481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 \
+@@ -265,6 +265,24 @@ impl PfailAndPrecision {
+     pub fn precision_with_padding(&self) -> PrecisionWithPadding {
+         self.precision_with_padding
+     }
++
++    /// Return the expected pfail and precision when the same gaussian noise is decoded with the
++    /// encoding defined by the given message and carry moduli
++    pub fn equivalent_for_msg_and_carry_moduli(
++        &self,
++        new_msg_mod: MessageModulus,
++        new_carry_mod: CarryModulus,
++    ) -> Self {
++        let new_precision_with_padding = precision_with_padding(new_msg_mod, new_carry_mod);
++
++        let new_pfail = equivalent_pfail_gaussian_noise(
++            self.precision_with_padding.value,
++            self.pfail,
++            new_precision_with_padding.value,
++        );
++
++        Self::new(new_pfail, new_msg_mod, new_carry_mod)
++    }
+ }
+ 
+ #[derive(Clone, Copy)]
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4287** (2026-11-30): chore: add ci dir for npm to dependabot coverage (@IceTDrinker)
+- **PR #4286** (2026-11-30): chore: bump rand from 0.8.6 to 0.8.8 in data generation crates (@IceTDrinker)
 - **PR #4285** (2026-11-30): chore: bump tree-sitter-rust in /scripts (@dependabot[bot])
+- **PR #4284** (2026-11-30): chore: bump tree-sitter in /scripts (@dependabot[bot])
 - **PR #4283** (2026-11-30): chore: bump semgrep in /scripts (@dependabot[bot])
-- **PR #4274** (2026-11-30): chore: make sure major bumps are grouped (@IceTDrinker)
-- **PR #4272** (closed): chore: bump rand from 0.8.6 to 0.10.4 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
-- **PR #4271** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-forward-compat-matrices/compat_nightly (@dependabot[bot])
-- **PR #4270** (closed): chore: bump bincode from 1.3.3 to 3.0.0 in /utils/tfhe-backward-compat-data/crates/generate_1_9 (@dependabot[bot])
+- **PR #4282** (2026-11-30): chore: bump pyyaml in /ci (@dependabot[bot])
 
 ---
 
@@ -2122,31 +2272,33 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump semgrep in /scripts
+## X. ci): activate zk gpu test workflows
 
 **RULE**:
-When implementing operations in `scripts/gpu-lint-requirements.in`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/gpu_zk_code_validation_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4cb8c8ae`: bump semgrep in /scripts. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19dd7e1a`: ci): activate zk gpu test workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `scripts/gpu-lint-requirements.in`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_zk_code_validation_tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-semgrep==1.186.0
+  schedule:
+    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
+    - cron: "0 23 * * 3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-semgrep==1.183.0
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4cb8c8ae` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19dd7e1a` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

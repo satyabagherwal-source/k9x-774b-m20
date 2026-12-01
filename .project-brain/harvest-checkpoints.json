@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T13:50:48.918Z",
+  "last_updated": "2026-12-01T14:06:22.731Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -455,14 +455,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b",
-      "content_hash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
-      "verified_at": "2026-11-30T04:07:43.826Z",
+      "content_hash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
+      "verified_at": "2026-12-01T14:06:06.619Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T04:07:43.826Z"
+      "last_updated": "2026-12-01T14:06:06.619Z"
     },
     "SupersonicLabs/Julia-1": {
       "repository": "SupersonicLabs/Julia-1",
@@ -5046,14 +5046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-zama-ai-tfhe-rs",
-      "content_hash": "4fc1612825d19f1a8828f4b0d942d42b2a191dc1165ea4b64f987794975d3c86",
-      "verified_at": "2026-11-30T19:06:01.025Z",
+      "content_hash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
+      "verified_at": "2026-12-01T14:06:21.284Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T19:06:01.025Z"
+      "last_updated": "2026-12-01T14:06:21.284Z"
     },
     "doobidoo/mcp-memory-service": {
       "repository": "doobidoo/mcp-memory-service",
@@ -10986,14 +10986,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-alibaba-zvec",
-      "content_hash": "8ae27b8b5c05997a346eaac0862735e7eb3e9066b5c4c814944e49872d8616cf",
-      "verified_at": "2026-11-27T13:36:53.819Z",
+      "content_hash": "753a635f23f7082501981e379dd81f71d21ae41b3b96222f9816a8f6e6b452a4",
+      "verified_at": "2026-12-01T14:06:22.730Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T13:36:53.819Z"
+      "last_updated": "2026-12-01T14:06:22.730Z"
     },
     "zenbu-labs/terminal-browser": {
       "repository": "zenbu-labs/terminal-browser",
@@ -11046,14 +11046,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-loft-sh-vcluster",
-      "content_hash": "0409c0d93d4c33b2d9905965954cc7210fda52157a8db93bad58e80883f54a9b",
-      "verified_at": "2026-11-30T23:25:20.799Z",
+      "content_hash": "cadbce49e0f26cae4929899a29c63c22b0e2bb020dadb6998c8f115cb81944f6",
+      "verified_at": "2026-12-01T14:06:17.169Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T23:25:20.799Z"
+      "last_updated": "2026-12-01T14:06:17.169Z"
     },
     "arkivanov/Decompose": {
       "repository": "arkivanov/Decompose",

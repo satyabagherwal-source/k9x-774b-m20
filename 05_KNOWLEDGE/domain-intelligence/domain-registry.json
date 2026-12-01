@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T13:50:56.429Z",
+  "last_updated": "2026-12-01T14:06:30.210Z",
   "total_records": 3089,
   "domains": {
     "A": {
@@ -8868,8 +8868,8 @@
       "title": "Research & Knowledge Intelligence: XingChen-AGI/Xing4.0-29B-A4B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-research-knowledge-intelligence-xingchen-agi-xin.md",
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
-      "content_hash": "e3c53bb6056fc0f01036ed472fdb1a787ccb248f6e058f42cdd92e0d63adffbf",
-      "created_at": "2026-11-30T04:07:44.098Z"
+      "content_hash": "06d1c9c46b2c1c3fe327e3ad35196c418dc116d9bb4db726b051788a948441cd",
+      "created_at": "2026-12-01T14:06:06.980Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-core-invariants",
@@ -8886,8 +8886,8 @@
       "title": "Research & Knowledge Intelligence: hf-xingchen-agi-xing4.0-29b-a4b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-xingchen-agi-xing4-0-29b-a4b-learnings-research-knowledge-intelligence-hf-xin.md",
       "repository": "hf-xingchen-agi-xing4.0-29b-a4b-learnings",
-      "content_hash": "766b48b561bdf4b403c7c7b45895d81993e4ff53e89b0c2b90a44439a28decc5",
-      "created_at": "2026-11-30T04:07:55.672Z"
+      "content_hash": "c2c590b0c49412fe4d27797e02bad610941eb4509c1cccbb38077cee89cc3188",
+      "created_at": "2026-12-01T14:06:27.141Z"
     },
     "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-dathere-qsv-learnings-core-invariants",
@@ -10938,8 +10938,8 @@
       "title": "Technical Construction Intelligence: zama-ai/tfhe-rs Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-technical-construction-intelligence-zama-ai-tfhe-rs-core-invaria.md",
       "repository": "zama-ai/tfhe-rs",
-      "content_hash": "ee1f8ecb0142b9d1f5360d7febd85e6dae3b317557ad8afa89b1d4af98002383",
-      "created_at": "2026-11-30T19:06:01.679Z"
+      "content_hash": "1ce1d9ced739f19e921e3e62dca87b7aec3047f19582d9798436c75db2404bb3",
+      "created_at": "2026-12-01T14:06:22.015Z"
     },
     "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-embassy-rs-embassy-learnings-core-invariants",
@@ -13698,8 +13698,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh/vcluster Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-deployment-operations-intelligence-loft-sh-vcluster-core-invari.md",
       "repository": "loft-sh/vcluster",
-      "content_hash": "2eeae1055d4248d2beecf10964903918ce3267e2e418ebc3ba248edd9f4ef216",
-      "created_at": "2026-11-30T23:25:21.475Z"
+      "content_hash": "90ca6e032ffc1bb71c8489aeb7f88fc2179280cce9b9ab7c1710d84cf354dcb6",
+      "created_at": "2026-12-01T14:06:17.870Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-core-invariants",
@@ -13767,8 +13767,8 @@
       "title": "Deployment & Operations Intelligence: loft-sh-vcluster-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-L-loft-sh-vcluster-learnings-deployment-operations-intelligence-loft-sh-vcluster-l.md",
       "repository": "loft-sh-vcluster-learnings",
-      "content_hash": "a38d156e053d0885b310ef7fe293255c8dfa577cf9b7f066ec100dc990c45ffa",
-      "created_at": "2026-11-30T23:25:29.498Z"
+      "content_hash": "bccc8cd4ddc04a5af5a6aa5601b14fca370cb297f8e68bd0b80871a6cf1ad274",
+      "created_at": "2026-12-01T14:06:28.501Z"
     },
     "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria": {
       "record_id": "domain_intelligence-technical-construction-intelligence-neuron-core-neuron-ai-learnings-core-invaria",
@@ -25464,8 +25464,8 @@
       "title": "Technical Construction Intelligence: alibaba/zvec Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-alibaba-zvec-technical-construction-intelligence-alibaba-zvec-core-invariants.md",
       "repository": "alibaba/zvec",
-      "content_hash": "324cd018ae5272975092a6e7ad567425cb27b2638a70d0fdcc67362ce9e24572",
-      "created_at": "2026-11-27T13:36:54.276Z"
+      "content_hash": "500d68fa5fc042958b96d3786f0067d6a39cadec2642acf47a92167ee92de259",
+      "created_at": "2026-12-01T14:06:23.435Z"
     },
     "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fb55-htmlparser2-learnings-core-invariants",
@@ -28085,8 +28085,8 @@
       "title": "Technical Construction Intelligence: zama-ai-tfhe-rs-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zama-ai-tfhe-rs-learnings-technical-construction-intelligence-zama-ai-tfhe-rs-le.md",
       "repository": "zama-ai-tfhe-rs-learnings",
-      "content_hash": "7cfd30785254f5381f3d8e256cba5392abd3e89335b15eaf3f14cb37357b6d3f",
-      "created_at": "2026-11-30T14:31:32.074Z"
+      "content_hash": "debc3e36fc159a97241f0e144ac72af184f1612d084b0f2b4dab6f8463c7b745",
+      "created_at": "2026-12-01T14:06:30.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-meituan-longcat-longcat-video-avatar-1-6-core-in",

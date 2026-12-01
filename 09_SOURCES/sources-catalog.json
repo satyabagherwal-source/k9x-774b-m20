@@ -385,8 +385,8 @@
     "sourceUrl": "https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B",
     "sourceVersion": "hf-xingchen-agi-xing4.0-29b-a4b",
     "license": "Open-Source",
-    "contentHash": "de98c2bb202a23ae0615698644f047995e14a8ad96470a33feb35d4145bdf30e",
-    "lastHarvestedAt": "2026-11-30T04:07:43.818Z",
+    "contentHash": "887ca5c76c1d7c0091eb80310eacf69ab8ded41dedd3f3991c262c2d1e4438f1",
+    "lastHarvestedAt": "2026-12-01T14:06:06.608Z",
     "learningId": "learn-huggingface-xingchen-agi-xing4-0-29b-a4b"
   },
   "hf-supersoniclabs-julia-1": {
@@ -3283,10 +3283,10 @@
     "repository": "zama-ai/tfhe-rs",
     "platform": "github",
     "sourceUrl": "https://github.com/zama-ai/tfhe-rs",
-    "sourceVersion": "1231d188",
+    "sourceVersion": "19dd7e1a",
     "license": "NOASSERTION",
-    "contentHash": "4fc1612825d19f1a8828f4b0d942d42b2a191dc1165ea4b64f987794975d3c86",
-    "lastHarvestedAt": "2026-11-30T19:06:01.015Z",
+    "contentHash": "9a062bb3ef0fa7d2706dbcfc0022240f3d490454b6096e6914a49f1c80955e4f",
+    "lastHarvestedAt": "2026-12-01T14:06:21.271Z",
     "learningId": "learn-github-zama-ai-tfhe-rs"
   },
   "doobidoo-mcp-memory-service": {
@@ -7293,10 +7293,10 @@
     "repository": "alibaba/zvec",
     "platform": "github",
     "sourceUrl": "https://github.com/alibaba/zvec",
-    "sourceVersion": "2b1e274d",
+    "sourceVersion": "5f63cc20",
     "license": "Apache-2.0",
-    "contentHash": "8ae27b8b5c05997a346eaac0862735e7eb3e9066b5c4c814944e49872d8616cf",
-    "lastHarvestedAt": "2026-11-27T13:36:53.807Z",
+    "contentHash": "753a635f23f7082501981e379dd81f71d21ae41b3b96222f9816a8f6e6b452a4",
+    "lastHarvestedAt": "2026-12-01T14:06:22.720Z",
     "learningId": "learn-github-alibaba-zvec"
   },
   "zenbu-labs-terminal-browser": {
@@ -7333,10 +7333,10 @@
     "repository": "loft-sh/vcluster",
     "platform": "github",
     "sourceUrl": "https://github.com/loft-sh/vcluster",
-    "sourceVersion": "b3dffdaa",
+    "sourceVersion": "b6dee459",
     "license": "Apache-2.0",
-    "contentHash": "0409c0d93d4c33b2d9905965954cc7210fda52157a8db93bad58e80883f54a9b",
-    "lastHarvestedAt": "2026-11-30T23:25:20.789Z",
+    "contentHash": "cadbce49e0f26cae4929899a29c63c22b0e2bb020dadb6998c8f115cb81944f6",
+    "lastHarvestedAt": "2026-12-01T14:06:17.158Z",
     "learningId": "learn-github-loft-sh-vcluster"
   },
   "arkivanov-decompose": {

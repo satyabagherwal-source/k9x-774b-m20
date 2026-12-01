@@ -4,22 +4,22 @@
 {
   "source_repository": "alibaba/zvec",
   "source_url": "https://github.com/alibaba/zvec",
-  "source_version": "2b1e274d",
+  "source_version": "5f63cc20",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-27T13:36:54.065Z",
+  "timestamp": "2026-12-01T14:06:23.092Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-alibaba-zvec",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `2b1e274d`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-27T13:36:54.065Z`  
+> **Provenance**: Harvested from [alibaba/zvec](https://github.com/alibaba/zvec) (Revision: `5f63cc20`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T14:06:23.092Z`  
 > **Learning ID**: `learn-github-alibaba-zvec`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `alibaba/zvec` (Commit: `2b1e274d`)
+- **Target Repository**: `alibaba/zvec` (Commit: `5f63cc20`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/alibaba-zvec-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/alibaba/zvec](https://github.com/alibaba/zvec))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T13:36:52.577Z  
+> **Harvest Timestamp**: 2026-12-01T14:06:20.963Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: A lightweight, lightning-fast, in-process vector database
 - **Primary Language / Ecosystem**: C++
 - **Discovered Manifests / Configurations**: pyproject.toml, README.md
-- **Stars / Engagement**: 16298 stars
+- **Stars / Engagement**: 16311 stars
 
 ---
 
@@ -1107,885 +1107,96 @@ inline const std::string MULTI_CHUNK_CLUSTER_MARKOV_CHAIN_LENGTH =
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2b1e274d` (2026-11-27)
-**Commit Message**: fix(diskann): separate read workspace from the page cache budget (#936)
+### Incident Patch 1: `5f63cc20` (2026-12-01)
+**Commit Message**: fix(index): retire raw blocks when dropping quantized vector indexes (#927)
 
-**File**: `src/ailego/buffer/block_eviction_queue.cc` (modified, +25/-8)
+**File**: `src/db/index/segment/segment.cc` (modified, +1/-5)
 ```diff
-@@ -1540,7 +1540,11 @@ size_t BlockEvictionQueue::cleanup_dead_entries(size_t max_attempts) {
- bool BlockEvictionQueue::add_single_block(const BlockType &block,
-                                           int queue_index) {
-   if (queue_index < 0 || queue_index >= static_cast<int>(kQueueCount)) {
--    LOG_ERROR("invalid eviction priority: %d", queue_index);
-+    try {
-+      LOG_ERROR("invalid eviction priority: %d", queue_index);
-+    } catch (...) {
-+      // A diagnostic must not interrupt the caller's queue recovery.
-+    }
-     return false;
-   }
-   BlockType queued = block;
-@@ -1552,7 +1556,8 @@ bool BlockEvictionQueue::add_single_block(const BlockType &block,
-   if (!ok) {
-     approximate_queue_sizes_[queue_index].fetch_sub(1,
-                                                     std::memory_order_relaxed);
--    LOG_DEBUG("Eviction queue enqueue rejected under allocation pressure.");
-+    // Queue admission failed under memory pressure. Return that failure
-+    // without allocating again to log it.
-     return false;
-   }
-   return true;
-@@ -1833,7 +1838,11 @@ MemoryLimitPool::PageAllocation MemoryLimitPool::acquire_slab_buffer(
-   AlignedSlabMapping mapping = reserve_aligned_slab(page_size);
-   if (mapping.base == nullptr) {
-     release_fixed(page_size, &metadata_used_size_, Backing::kPending);
--    LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-+    try {
-+      LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-+    } catch (...) {
-+      // The caller must still cancel its payload reservation.
-+    }
-     return {nullptr, true};
-   }
-   ReclaimableSlab *slab = new (mapping.base) ReclaimableSlab(
-@@ -2384,6 +2393,16 @@ bool MemoryLimitPool::try_acquire_buffer(size_t buffer_size, char *&buffer,
-     return false;
+@@ -1844,9 +1844,6 @@ Status SegmentImpl::drop_vector_index(
+     return Status::OK();
    }
  
-+  bool backing_reserved = false;
-+  bool attempted_backing = true;
-+  const auto rollback = ScopeGuard::Make([&] {
-+    if (buffer) return;
-+    if (backing_reserved) {
-+      cancel_buffer_reservation(buffer_size, attempted_backing);
-+    } else {
-+      release_buffer(nullptr, buffer_size);
-+    }
-+  });
-   if (cacheable) {
-     buffer = pop_reusable_buffer(pick_shard(), buffer_size);
-     if (buffer) {
-@@ -2397,21 +2416,19 @@ bool MemoryLimitPool::try_acquire_buffer(size_t buffer_size, char *&buffer,
-     // size, all currently visible free buffers were already checked above.
-     trim_free_buffers(buffer_size);
-     if (!try_reserve_committed(buffer_size, Backing::kPending)) {
--      release_buffer(nullptr, buffer_size);
-       high_watermark_hits_.fetch_add(1, std::memory_order_relaxed);
-       return false;
-     }
-   }
-+  backing_reserved = true;
-   const auto allocation =
-       cacheable ? acquire_slab_buffer()
-                 : PageAllocation{static_cast<char *>(ailego_aligned_malloc(
-                                      buffer_size, kMinimumPageBytes)),
-                                  true};
-+  attempted_backing = allocation.attempted_backing;
-   buffer = allocation.buffer;
--  if (!buffer) {
--    cancel_buffer_reservation(buffer_size, allocation.attempted_backing);
--    return false;
--  }
-+  if (!buffer) return false;
-   if (!cacheable) process_rss_.finish_reservation(buffer_size, true);
-   alloc_from_slab_.fetch_add(1, std::memory_order_relaxed);
-   return true;
+-  auto vector_index_params =
+-      std::dynamic_pointer_cast<VectorIndexParams>(field->index_params());
+-
+   auto block_id = allocate_block_id();
+ 
+   auto field_with_default_index = std::make_shared<FieldSchema>(*field);
+@@ -1867,8 +1864,7 @@ Status SegmentImpl::drop_vector_index(
+   CHECK_RETURN_STATUS(s);
+ 
+   (*vector_indexers)[column] = new_vector_indexer;
+-  new_segment_meta->remove_vector_persisted_block(
+-      column, vector_index_params->quantize_type() != QuantizeType::UNDEFINED);
++  new_segment_meta->remove_vector_persisted_block(column);
+ 
+   BlockMeta block;
+   block.set_id(block_id);
 ```
 
-**File**: `src/ailego/buffer/vector_page_table.cc` (modified, +54/-43)
+**File**: `tests/db/collection_test.cc` (modified, +54/-0)
 ```diff
-@@ -21,6 +21,7 @@
- #include <cstring>
- #include <iterator>
- #include <thread>
-+#include <utility>
- #include <ailego/pattern/defer.h>
- #include <ailego/pattern/scope_guard.h>
- #include <ailego/utility/memory_helper.h>
-@@ -713,12 +714,12 @@ char *VectorPageTable::publish_claimed_block(block_id_t block_id, char *buffer,
-   assert(buffer != nullptr);
-   Entry &entry = entry_at(block_id);
-   if (entry.ref_count.load(std::memory_order_acquire) != kLoadingRefCount) {
-+    MemoryLimitPool::get_instance().release_buffer(buffer, kVectorPageSize);
-     LOG_ERROR(
-         "publish_claimed_block: block_id=%zu is not owned by a loader, "
-         "state=%d",
-         static_cast<size_t>(block_id),
-         entry.ref_count.load(std::memory_order_relaxed));
--    MemoryLimitPool::get_instance().release_buffer(buffer, kVectorPageSize);
-     return nullptr;
-   }
- 
-@@ -2190,15 +2191,17 @@ VecBufferPool::ReadPageClaim VecBufferPool::claim_read_page(block_id_t id,
-   const auto claim = page_table_.try_claim_block_load(id);
-   if (claim != VectorPageTable::LoadClaimResult::kClaimed)
-     return ReadPageClaim::kJoin;
-+  bool claimed = false;
-+  const auto rollback = ScopeGuard::Make([&] {
-+    if (!claimed) cancel_read_page(id, std::exchange(buffer, nullptr));
-+  });
-   auto &memory = MemoryLimitPool::get_instance();
-   if (!memory.try_acquire_buffer(kVectorPageSize, buffer)) {
-     BlockEvictionQueue::get_instance().batch_recycle(1);
-     (void)memory.try_acquire_buffer(kVectorPageSize, buffer);
-   }
--  if (!buffer) {
--    (void)page_table_.cancel_block_load(id);
--    return ReadPageClaim::kBypass;
--  }
-+  if (!buffer) return ReadPageClaim::kBypass;
-+  claimed = true;
-   miss_count_.fetch_add(1, std::memory_order_relaxed);
-   return ReadPageClaim::kClaimed;
- }
-@@ -2214,10 +2217,7 @@ void VecBufferPool::complete_read_page(block_id_t id, char *buffer,
-   std::memcpy(buffer, data, kVectorPageSize);
-   char *page =
-       page_table_.publish_claimed_block(id, buffer, id * kVectorPageSize);
--  if (page)
--    page_table_.release_block(id);
--  else
--    cancel_read_page(id, buffer);
-+  if (page) page_table_.release_block(id);
+@@ -2754,6 +2754,60 @@ TEST_F(CollectionTest, Feature_DropIndex_Vector) {
+   func("sparse_fp32");
  }
  
- bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-@@ -2227,20 +2227,20 @@ bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-   if (!page_ids || !pages) return false;
- 
-   std::fill_n(pages, count, nullptr);
-+  bool acquired_all = false;
-+  const auto release_on_failure = ScopeGuard::Make([&] {
-+    if (acquired_all) return;
-+    for (size_t i = 0; i < count; ++i) {
-+      if (std::exchange(pages[i], nullptr))
-+        page_table_.release_block(page_ids[i]);
-+    }
-+  });
-   std::array<block_id_t, kBlockingAioBatchSize> miss_batch{};
-   size_t miss_count = 0;
- 
-   // Pin hits before I/O so eviction cannot reclaim them before delivery.
-   for (size_t i = 0; i < count; ++i) {
--    if (page_ids[i] >= page_table_.entry_num()) {
--      for (size_t j = 0; j < i; ++j) {
--        if (pages[j]) {
--          page_table_.release_block(page_ids[j]);
--          pages[j] = nullptr;
--        }
--      }
--      return false;
--    }
-+    if (page_ids[i] >= page_table_.entry_num()) return false;
-     pages[i] = try_acquire_buffer(page_ids[i]);
-     if (!pages[i]) {
-       miss_batch[miss_count++] = page_ids[i];
-@@ -2265,16 +2265,9 @@ bool VecBufferPool::acquire_pages_impl(const block_id_t *page_ids, size_t count,
-     // leave the page in kLoadingRefCount while scanning the global queue.
-     pages[i] = acquire_buffer(page_ids[i], retry, /*record_reuse=*/false,
-                               allocation_failed);
--    if (!pages[i]) {
--      for (size_t j = 0; j < count; ++j) {
--        if (pages[j]) {
--          page_table_.release_block(page_ids[j]);
--          pages[j] = nullptr;
--        }
--      }
--      return false;
--    }
-+    if (!pages[i]) return false;
-   }
-+  acquired_all = true;
-   return true;
- }
- 
-@@ -3409,14 +3402,24 @@ VecBufferPool::PrepareResult VecBufferPool::prepare_pages_if_fits(
-           VectorPageTable::LoadClaimResult::kClaimed)
-         continue;
-       char *buffer = nullptr;
--      if (!budget.try_acquire_buffer(kVectorPageSize, buffer)) {
--        (void)page_table_.cancel_block_load(id);
-+      bool owns_claim = true;
-+      const auto rollback = ScopeGuard::Make([&] {
-+        if (owns_claim) cancel_read_page(id, buffer);
-+      });
-+      bool acquired = false;
-+      try {
-+        acquired = budget.try_acquire_buffer(kVectorPageSize, buffer);
-+      } catch (const std::bad_alloc &) {
-+        // Optional preparation can fall back to foreground reads.
-+      }
-+      if (!acquired) {
-         result.status = PrepareStatus::kPressure;
-         break;
-       }
-       std::memcpy(buffer, scratch.data() + (id - first) * kVectorPageSize,
-                   kVectorPageSize);
-       page_table_.promote_evict_priority(id, priority);
-+      owns_claim = false;
-       if (!page_table_.publish_claimed_block(id, buffer,
-                           
-```
-
-**File**: `src/ailego/io/iouring_loader.cc` (modified, +171/-1)
-```diff
-@@ -26,6 +26,7 @@
- #include <ailego/io/iouring_loader.h>
- #include <ailego/pattern/scope_guard.h>
- #include <zvec/ailego/buffer/block_eviction_queue.h>
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
- #include <zvec/ailego/buffer/budgeted_mapped_buffer.h>
- #include <zvec/ailego/logger/logger.h>
- 
-@@ -36,6 +37,18 @@ namespace ailego {
- // returning EAGAIN/EBUSY (100 us sleep per retry, about one second total).
- static constexpr size_t kIoUringDrainRetries = 10000;
- 
-+struct IoUringRing::AsyncReads {
-+  MemoryReservation memory;
-+  struct Slot {
-+    IoUringRead request;
-+    size_t offset;
-+    bool seen{false};
-+  };
-+  OptionalBudgetedVector<Slot> slots;
-+  size_t submitted{0};
-+  size_t completed{0};
-+};
++TEST_F(CollectionTest, DroppedQuantizedIndexReopensWithBothVectorColumns) {
++  CollectionSchema schema("vectors");
++  auto quantized = std::make_shared<HnswIndexParams>(MetricType::IP, 16, 200,
++                                                     QuantizeType::FP16);
++  for (const auto *name : {"target", "other"}) {
++    ASSERT_TRUE(
++        schema
++            .add_field(std::make_shared<FieldSchema>(
++                name, DataType::VECTOR_FP32, uint32_t{2}, false, quantized))
++            .ok());
++  }
++  ASSERT_NO_FATAL_FAILURE(create(schema));
++  const std::vector<float> a{1, 0}, b{0, 1};
++  Doc first, second;
++  first.set_pk("first");
++  first.set("target", a);
++  first.set("other", b);
++  second.set_pk("second");
++  second.set("target", b);
++  second.set("other", a);
++  std::vector<Doc> docs{first, second};
++  ASSERT_NO_FATAL_FAILURE(expect_write(collection_->insert(docs), 2));
++  ASSERT_TRUE(collection_->optimize().ok());
 +
- IoUringRing::IoUringRing() = default;
- 
- int IoUringRing::enter(unsigned submit, unsigned minimum, unsigned flags) {
-@@ -44,6 +57,160 @@ int IoUringRing::enter(unsigned submit, unsigned minimum, unsigned flags) {
-                                   minimum, flags, nullptr, size_t{0}));
- }
- 
-+bool IoUringRing::has_pending_reads() const {
-+  return async_reads_ != nullptr;
-+}
++  auto manager = VersionManager::Recovery(col_path);
++  ASSERT_TRUE(manager.has_value());
++  const auto version = manager.value()->get_current_version();
++  ASSERT_EQ(1u, version.persisted_segment_metas().size());
++  const auto &blocks =
++      version.persisted_segment_metas().front()->persisted_blocks();
++  for (auto type :
++       {BlockType::VECTOR_INDEX, BlockType::VECTOR_INDEX_QUANTIZE}) {
++    ASSERT_TRUE(
++        std::any_of(blocks.begin(), blocks.end(), [&](const auto &block) {
++          return block.type() == type && block.contain_column("target");
++        }));
++  }
++  ASSERT_TRUE(collection_->drop_index("target").ok());
++  ASSERT_NO_FATAL_FAILURE(reopen());
 +
-+int IoUringRing::submit_reads(int fd, const IoUringRead *reads, size_t count) {
-+  if (async_reads_ || !is_valid() || !reads || count == 0 ||
-+      count > std::min<size_t>(sq_entries_, kIoUringMaxBatch))
-+    return -1;
-+  try {
-+    MemoryReservation memory;
-+    std::unique_ptr<AsyncReads> state;
-+    memory.add_for_allocation<false>(
-+        sizeof(AsyncReads), [&] { state = std::make_unique<AsyncReads>(); });
-+    state->memory.swap(memory);
-+    state->slots.reserve(count);
-+    size_t bytes = 0;
-+    for (size_t i = 0; i < count; ++i) {
-+      const auto &read = reads[i];
-+      if (!read.buf || !read.len || read.offset % 512 || read.len % 512 ||
-+          reinterpret_cast<uintptr_t>(read.buf) % 512 ||
-+          read.len > std::numeric_limits<uint32_t>::max() ||
-+          read.expected_len > read.len)
-+        return -1;
-+      const size_t size =
-+          (read.len + kIoUringStagingAlign - 1) & ~(kIoUringStagingAlign - 1);
-+      if (bytes > SIZE_MAX - size) return -1;
-+      state->slots.push_back({read, bytes, false});
-+      bytes += size;
-+    }
-+    if (!ensure_staging(bytes)) return -1;
-+    const unsigned tail = __atomic_load_n(sq_tail_, __ATOMIC_ACQUIRE);
-+    const unsigned mask = *sq_ring_mask_;
-+    for (size_t i = 0; i < count; ++i) {
-+      auto *sqe = &sqes_[sq_array_[(tail + i) & mask]];
-+      io_uring_prep_read(sqe, fd, staging_ + state->slots[i].offset,
-+                         static_cast<uint32_t>(reads[i].len), reads[i].offset);
-+      sqe->user_data = i;
-+    }
-+    async_reads_ = std::move(state);
-+    __atomic_store_n(sq_tail_, tail + static_cast<unsigned>(count),
-+                     __ATOMIC_RELEASE);
-+    size_t retries = 0;
-+    while (async_reads_->submitted < count) {
-+      const unsigned remaining = count - async_reads_->submitted;
-+      const int ret = enter(remaining, 0, 0);
-+      if (ret > 0 && static_cast<unsigned>(ret) <= remaining) {
-+        async_reads_->submitted += ret;
-+        retries = 0;
-+        continue;
-+      }
-+      if ((ret == 0 || errno == EINTR || errno == EAGAIN || errno == EBUSY) &&
-+          retries++ < 8)
-+        continue;
-+      // Remove the unsubmitted suffix before retiring accepted requests.
-+      __atomic_store_n(sq_tail_, tail + async_reads_->submitted,
-+                       __ATOMIC_RELEASE);
-+      if (ret > 0) {
-+        abandon_staging();
-+        async_reads_.reset();
-+        teardown();
-+      } else {
-+        cancel_reads();
-+      }
-+      return -1;
-+    }
-+    return 0;
-+  } catch (const std::bad_alloc &) {
-+    return -1;
++  SearchQuery query;
++  query.topk_ = 1;
++  query.target_.set_vector(std::string(reinterpret_cast<const char *>(a.data()),
++                                       a.size() * sizeof(float)));
++  for (const auto *column : {"target", "other"}) {
++    query.target_.field_name_ = column;
++    auto hits = collection_->query(query);
++    ASSERT_TRUE(hits.has_value()) << hits.error().message();
++    ASSERT_EQ(1u, hits->size());
++    EXPECT_EQ(query.target_.field_name_ == "target" ? "first" : "second",
++              hits->front()->pk());
 +  }
 +}
 +
-+int IoUringRing::reap_reads(size_t minimum, uint32_t *indices, size_t capacity,
-+                            bool deliver) {
-+  if (!async_reads_ || (capacity && !indices)) return -1;
-+  auto &state = *async_reads_;
-+  minimum = std::min({minimum, capacity, state.submitted - state.completed});
-+  size_t count = 0;
-+  for (;;) {
-+    unsigned head = __atomic_load_n(cq_head_, __ATOMIC_ACQUIRE);
-+    const unsigned tail = __atomic_load_n(cq_tail_, __ATOMIC_ACQUIRE);
-+    while (head != tail && count < capacity) {
-+      const auto event = cqes_[head & *cq_ring_mask_];
-+      const size_t id = event.user_data;
-+      if (id >= state.submitted || state.slots[id].seen) {
-+        abandon_staging();
-+        async_reads_.reset();
-+        teardown();
-+        return -1;
-+      }
-+      auto &slot = state.slots[id];
-+      slot.seen = true;
-+      ++state.completed;
-+      ++head;
-+      __atomic_store_n(cq_head_, head, __ATOMIC_RELEASE);
-+      const auto &request = slot.request;
-+      const size_t expected =
-+          request.expected_len ? request.expected_len : request.len;
-+      if (deliver &&
-+          (event.res < 0 || static_cast<size_t>(event.res) != expected)) {
-+        cancel_reads();
-+        return -1;
-+      }
-+      if (deliver) {
-+        std::memcpy(request.buf, staging_ + slot.offset, 
-```
-
-**File**: `src/ailego/io/iouring_loader.h` (modified, +13/-0)
-```diff
-@@ -31,6 +31,7 @@
- #include <cstddef>
- #include <cstdint>
- #include <cstdlib>
-+#include <memory>
- #include <vector>
- #include <ailego/io/iouring_def.h>
- #include <zvec/ailego/buffer/process_rss_budget.h>
-@@ -140,6 +141,14 @@ class IoUringRing {
-     return execute(fd, read_reqs.data(), read_reqs.size());
-   }
- 
-+  // One bounded batch may remain in flight while the caller computes.
-+  // Requests are copied and the kernel only sees charged ring-owned staging.
-+  // Destinations must remain alive until completion or cancel_reads().
-+  int submit_reads(int fd, const IoUringRead *reads, size_t count);
-+  int get_completed_reads(size_t minimum, uint32_t *indices, size_t capacity);
-+  void cancel_reads();
-+  bool has_pending_reads() const;
-+
-   // Execute a batch of aligned writes via io_uring. The call blocks until all
-   // accepted requests have completed, but the requests execute concurrently
-   // in the kernel. A quarantined write can still modify the file after return.
-@@ -156,6 +165,10 @@ class IoUringRing {
-   bool release_staging();
-   int execute_impl(int fd, const IoUringRead *read_reqs,
-                    const IoUringWrite *write_reqs, size_t count);
-+  struct AsyncReads;
-+  std::unique_ptr<AsyncReads> async_reads_;
-+  int reap_reads(size_t minimum, uint32_t *indices, size_t capacity,
-+                 bool deliver);
-   int enter(unsigned submit, unsigned minimum, unsigned flags);
-   int (*enter_override_)(int, unsigned, unsigned, unsigned){nullptr};
- 
-```
-
-**File**: `src/core/algorithm/diskann/diskann_context.cc` (modified, +191/-48)
-```diff
-@@ -16,6 +16,7 @@
- #include <chrono>
- #include <new>
- #include "diskann_params.h"
-+#include "diskann_result_payloads.h"
- #include "diskann_util.h"
- 
- namespace zvec {
-@@ -29,20 +30,182 @@ DiskAnnContext::DiskAnnContext(const IndexMeta &meta,
-       dc_(entity.get(), meta, measure, data_quantizer),
-       entity_{entity} {}
- 
-+DiskAnnContext::SearchResults::SearchResults(DiskAnnContext &context)
-+    : context_(context) {
-+  context_.clear_scratch();
-+  context_.staged_results_ = this;
-+}
-+
-+DiskAnnContext::SearchResults::~SearchResults() {
-+  context_.staged_results_ = nullptr;
-+  if (committed_) {
-+    context_.release_result_scratch();
-+  } else {
-+    context_.clear_scratch(/*discard_slots=*/true);
-+  }
-+}
-+
-+void DiskAnnContext::SearchResults::commit() {
-+  const auto publish = [](auto &current, auto &staged) {
-+    // Grow before publishing any document. Swap individual lists so a caller
-+    // that holds result(i) across searches can still use that reference.
-+    current.resize(staged.size());
-+    for (size_t i = 0; i < staged.size(); ++i) current[i].swap(staged[i]);
-+  };
-+  if (context_.group_by_search()) {
-+    publish(context_.group_results_, group_results_);
-+    for (auto &result : context_.results_) result.clear();
-+  } else {
-+    publish(context_.results_, results_);
-+    for (auto &result : context_.group_results_) result.clear();
-+  }
-+  committed_ = true;
-+}
-+
-+void DiskAnnContext::clear_scratch(bool discard_slots) {
-+  const size_t capacity = candidate_vectors_.capacity();
-+  release_result_scratch(
-+      discard_slots ||
-+      (capacity &&
-+       (capacity / 2 > topk_ ||
-+        ailego::MemoryLimitPool::get_instance().under_process_rss_pressure())));
-+  best_list_nodes_.clear();
-+  expanded_nodes_.clear();
-+  visit_filter_.clear();
-+  error_code_ = 0;
-+}
-+
-+void DiskAnnContext::release_result_scratch(bool discard_slots) {
-+  release_candidates();
-+  topk_heap_.clear();
-+  // Keep small allocations for reuse when the context returns to the pool.
-+  constexpr size_t kRetainedEntries = 256;
-+  auto &entries = topk_heap_.mutable_container();
-+  if (entries.capacity() > kRetainedEntries) {
-+    std::decay_t<decltype(entries)>{}.swap(entries);
-+  }
-+  if (discard_slots || candidate_vectors_.capacity() > kRetainedEntries) {
-+    decltype(candidate_vectors_){}.swap(candidate_vectors_);
-+  }
-+  group_topk_heaps_.clear();
-+}
-+
-+void DiskAnnContext::prepare_vector_candidates() {
-+  // Prepay at most one sector of small result vectors. Under RSS pressure,
-+  // or if the batch does not fit, allocate each slot only when needed.
-+  const size_t bytes_per_slot = size_t{element_size_} + 1;
-+  const size_t count =
-+      std::min<size_t>(topk_, DiskAnnUtil::kSectorSize / bytes_per_slot);
-+  auto &pool = ailego::MemoryLimitPool::get_instance();
-+  if (count < 2 || element_size_ <= std::string{}.capacity() ||
-+      pool.under_process_rss_pressure())
-+    return;
-+
-+  const size_t maximum = 2 * count * bytes_per_slot;
-+  if (!pool.try_reserve_process_backing(maximum)) return;
-+  size_t bytes = 0;
-+  try {
-+    candidate_vectors_.resize(count);
-+    for (auto &candidate : candidate_vectors_) {
-+      candidate.bytes.resize(element_size_);
-+      const size_t allocated = candidate.bytes.capacity() + 1;
-+      if (allocated > maximum - bytes) throw std::bad_alloc();
-+      bytes += allocated;
-+    }
-+  } catch (const std::bad_alloc &) {
-+    candidate_vectors_.clear();
-+    pool.finish_process_backing(maximum, false);
-+    return;
-+  }
-+  const auto stamp = pool.finish_reserved_process_backing(maximum, bytes);
-+  for (auto &candidate : candidate_vectors_) {
-+    candidate.memory.adopt(candidate.bytes.capacity() + 1, stamp);
-+  }
-+}
-+
-+void DiskAnnContext::emplace_vector_candidate(diskann_id_t id, float score,
-+                                              const void *src) {
-+  if (topk_heap_.full() && !(score < topk_heap_.front().second.dist_)) return;
-+  diskann_id_t slot =
-+      topk_heap_.full() ? topk_heap_.front().second.vector_slot_ : kInvalidId;
-+  if (slot == kInvalidId) {
-+    if (candidate_vectors_.empty()) prepare_vector_candidates();
-+    slot = candidate_slots_used_;
-+    if (slot == candidate_vectors_.size()) {
-+      auto &candidate = candidate_vectors_.emplace_back();
-+      candidate.memory.resize(candidate.bytes, element_size_);
-+    }
-+    ++candidate_slots_used_;
-+  }
-+  std::memcpy(candidate_vectors_[slot].bytes.data(), src, element_size_);
-+  topk_heap_.emplace(id, VectorInfo(score, slot));
-+}
-+
-+void DiskAnnContext::topk_to_result(uint32_t idx) {
-+  using Builder = TopkResultBuilder<DiskAnnContext, TopkHeap>;
-+  if (!use_vector_candidates()) {
-+    Builder::topk_to_result(idx);
-+    return;
-+  }
-+  auto release = ailego::ScopeGuard::Make([&] { release_candidates(); });
-+  candidate_vectors_.resize(candidate_slots_used_);
-+  Builder::topk_to_single_result(
-+      idx, [&](IndexDocumentList &docs, TopkHeap &heap, uint32_t size) {
-+        uint32_t accepted = 0;
-+        while (acc
-```
-
-**File**: `src/core/algorithm/diskann/diskann_context.h` (modified, +101/-45)
-```diff
-@@ -13,6 +13,7 @@
- // limitations under the License.
- #pragma once
- 
-+#include <zvec/ailego/buffer/budgeted_buffer.h>
- #include <zvec/core/framework/index_context.h>
- #include "utility/topk_result_builder.h"
- #include "diskann_dist_calculator.h"
-@@ -62,7 +63,8 @@ class DiskAnnContext : public IndexContext,
-   //! Create a lightweight context for reading vectors by id.
-   static Pointer create_fetch_context(const IndexMeta &meta,
-                                       const IndexMetric::Pointer &measure,
--                                      const DiskAnnEntity::Pointer &entity);
-+                                      const DiskAnnEntity::Pointer &entity,
-+                                      int *status = nullptr);
- 
-  public:
-   //! Init
-@@ -75,14 +77,37 @@ class DiskAnnContext : public IndexContext,
-                      const DiskAnnEntity::Pointer &entity, uint32_t magic_num,
-                      const turbo::Quantizer::Pointer &data_quantizer = nullptr);
- 
-+  class SearchResults {
-+   public:
-+    explicit SearchResults(DiskAnnContext &context);
-+    ~SearchResults();
-+    SearchResults(const SearchResults &) = delete;
-+    SearchResults &operator=(const SearchResults &) = delete;
-+
-+    void commit();
-+
-+   private:
-+    friend class DiskAnnContext;
-+    DiskAnnContext &context_;
-+    std::vector<IndexDocumentList> results_;
-+    std::vector<IndexGroupDocumentList> group_results_;
-+    bool committed_{false};
-+  };
-+
-+  void swap_results(DiskAnnContext &other) noexcept {
-+    results_.swap(other.results_);
-+    group_results_.swap(other.group_results_);
-+  }
-+
-   //! Retrieve search result
-   const IndexDocumentList &result() const override {
--    return results_[0];
-+    return result(0);
-   }
- 
-   //! Retrieve search result
-   const IndexDocumentList &result(size_t idx) const override {
--    return results_[idx];
-+    static const IndexDocumentList empty;
-+    return idx < results_.size() ? results_[idx] : empty;
-   }
- 
-   //! Retrieve result object for output
-@@ -93,12 +118,13 @@ class DiskAnnContext : public IndexContext,
- 
-   //! Retrieve search group result with index
-   const IndexGroupDocumentList &group_result() const override {
--    return group_results_[0];
-+    return group_result(0);
-   }
- 
-   //! Retrieve search group result with index
-   const IndexGroupDocumentList &group_result(size_t idx) const override {
--    return group_results_[idx];
-+    static const IndexGroupDocumentList empty;
-+    return idx < group_results_.size() ? group_results_[idx] : empty;
-   }
- 
-   IndexGroupDocumentList *mutable_group_result() override {
-@@ -143,7 +169,8 @@ class DiskAnnContext : public IndexContext,
-   //! Set topk of search result
-   void set_topk(uint32_t val) override {
-     topk_ = val;
--    topk_heap_.limit(val);
-+    topk_heap_.clear();
-+    topk_heap_.limit_on_demand(val);
-   }
- 
-   void set_list_size(uint32_t list_size) {
-@@ -154,6 +181,10 @@ class DiskAnnContext : public IndexContext,
-     fetch_vector_ = v;
-   }
- 
-+  bool fetch_vector() const override {
-+    return fetch_vector_;
-+  }
-+
-   //! Get topk
-   inline uint32_t topk() const override {
-     return topk_;
-@@ -186,12 +217,14 @@ class DiskAnnContext : public IndexContext,
-     return coord_buffer_;
-   }
- 
-+  int ensure_sector_buffer(size_t sectors);
-+
-   inline void *sector_buffer() {
--    return sector_buffer_;
-+    return sector_buffer_.data();
-   }
- 
-   inline size_t sector_buffer_size() const {
--    return sector_buffer_size_;
-+    return sector_buffer_.size();
-   }
- 
-   inline IOContext &io_ctx() {
-@@ -204,43 +237,39 @@ class DiskAnnContext : public IndexContext,
- 
-   inline void resize_results(size_t size) {
-     if (group_by_search()) {
--      group_results_.resize(size);
-+      mutable_group_results().resize(size);
-     } else {
--      results_.resize(size);
-+      mutable_results().resize(size);
-     }
-   }
- 
-   inline bool error() const {
--    return has_error_;
-+    return error_code_ != 0;
-   }
- 
-   inline void set_error(bool err) {
--    has_error_ = err;
-+    error_code_ = err ? IndexError_Runtime : 0;
-   }
- 
--  inline void clear() {
--    for (auto &it : results_) {
--      it.clear();
--    }
--    for (auto &it : group_results_) {
--      it.clear();
--    }
-+  int error_code() const {
-+    return error_code_;
-+  }
- 
--    best_list_nodes_.clear();
--    expanded_nodes_.clear();
--    visit_filter_.clear();
--    group_topk_heaps_.clear();
--    has_error_ = false;
-+  void set_error_code(int status) {
-+    error_code_ = status;
-+  }
-+
-+  inline void clear() {
-+    clear_scratch();
-+    for (auto &it : results_) it.clear();
-+    for (auto &it : group_results_) it.clear();
-   }
- 
-   //! Preserve query-time options when replacing an incompatible pooled
--  //! context. Search scratch space and previous results are intentionally not
--  //! copied.
-+  //! context. Search scratch space is always owned by the original context.
-   void copy_query_options_from(const DiskAnnContext &rhs) {
-     copy_common_query_options_from(rhs);
--    
-```
-
-**File**: `src/core/algorithm/diskann/diskann_dist_calculator.h` (modified, +61/-8)
-```diff
-@@ -15,12 +15,16 @@
- 
- #include <memory>
- #include <vector>
-+#include <ailego/pattern/scope_guard.h>
- #include <turbo/quantizer/quantizer.h>
- #include <zvec/ailego/utility/float_helper.h>
- #include <zvec/core/framework/index_context.h>
- #include <zvec/core/framework/index_factory.h>
- #include <zvec/core/framework/index_meta.h>
- #include "diskann_entity.h"
-+#include "diskann_pq_read_batch.h"
-+#include "diskann_resident_pq_batch.h"
-+#include "diskann_visit_filter.h"
- 
- namespace zvec {
- namespace core {
-@@ -118,29 +122,74 @@ class DistCalculator {
-     return dist(vec);
-   }
- 
--  inline void bind_quantizer(const turbo::Quantizer *quantizer,
--                             const uint8_t *codes, uint32_t code_size) {
-+  void bind_quantizer(const turbo::Quantizer *quantizer, const uint8_t *codes,
-+                      uint32_t code_size,
-+                      IndexStorage::Segment::Pointer paged_codes = nullptr,
-+                      ailego::VecBufferPool *pool = nullptr) {
-     quantizer_ = quantizer;
-     quant_codes_ = codes;
-     quant_code_size_ = code_size;
-+    paged_codes_ = std::move(paged_codes);
-+    pq_pool_ = pool;
-   }
- 
--  int quantize_query(const void *query_rotated) {
-+  int quantize_query(const void *query_rotated) try {
-     if (!quantizer_ || !query_rotated) return IndexError_InvalidArgument;
-     quant_query_scratch_.resize(quantizer_->quantized_query_vector_length());
-     quantizer_->quantize_query(query_rotated, quant_query_scratch_.data());
-     quant_dist_impl_ = quantizer_->distance(quant_query_scratch_.data(),
-                                             quantizer_->quantized_query_meta());
-     return quant_dist_impl_.valid() ? 0 : IndexError_Unsupported;
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-   }
- 
--  void quantized_dist(const diskann_id_t *ids, uint32_t n, float *dists) {
-+  int quantized_dist(const diskann_id_t *ids, uint32_t n, float *dists) try {
-+    if (n == 0) return 0;
-+    auto release =
-+        ailego::ScopeGuard::Make([&] { resident_pq_batch_.release(); });
-     quant_dp_list_.resize(n);
-     for (uint32_t i = 0; i < n; ++i) {
--      quant_dp_list_[i] =
--          quant_codes_ + static_cast<size_t>(ids[i]) * quant_code_size_;
-+      if (entity_ && ids[i] >= entity_->doc_cnt())
-+        return IndexError_InvalidFormat;
-+      if (!paged_codes_) {
-+        if (!quant_codes_) return IndexError_NoReady;
-+        quant_dp_list_[i] =
-+            quant_codes_ + static_cast<size_t>(ids[i]) * quant_code_size_;
-+      }
-+    }
-+    if (paged_codes_ &&
-+        !(pq_pool_ && pq_pool_->cache_enabled() &&
-+          resident_pq_batch_.read(*pq_pool_, *paged_codes_, ids, n,
-+                                  quant_code_size_, quant_dp_list_, true))) {
-+      const int status =
-+          ReadPagedQuantizedCodes(*paged_codes_, ids, n, quant_code_size_,
-+                                  quant_code_scratch_, quant_dp_list_.data());
-+      if (status != 0) return status;
-     }
-     quant_dist_impl_.batch(quant_dp_list_.data(), n, dists);
-+    return 0;
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-+  }
-+
-+  int quantized_dist_unvisited(const diskann_id_t *ids, uint32_t n,
-+                               DiskAnnSearchVisitFilter &visited,
-+                               DiskAnnReadVector<diskann_id_t> &unvisited,
-+                               DiskAnnReadVector<float> &distances) try {
-+    unvisited.clear();
-+    for (uint32_t i = 0; i < n; ++i) {
-+      if (entity_ && ids[i] >= entity_->doc_cnt())
-+        return IndexError_InvalidFormat;
-+      if (!visited.visited(ids[i])) {
-+        visited.set_visited(ids[i]);
-+        unvisited.push_back(ids[i]);
-+      }
-+    }
-+    distances.resize(unvisited.size());
-+    return quantized_dist(unvisited.data(), unvisited.size(), distances.data());
-+  } catch (const std::bad_alloc &) {
-+    return IndexError_NoMemory;
-   }
- 
-   inline void clear() {
-@@ -248,8 +297,12 @@ class DistCalculator {
- 
-   turbo::DistanceImpl quant_dist_impl_{};
- 
--  std::vector<const void *> quant_dp_list_;
--  std::vector<uint8_t> quant_query_scratch_;
-+  DiskAnnReadVector<const void *> quant_dp_list_;
-+  DiskAnnReadVector<uint8_t> quant_query_scratch_;
-+  DiskAnnReadVector<uint8_t> quant_code_scratch_;
-+  IndexStorage::Segment::Pointer paged_codes_;
-+  ailego::VecBufferPool *pq_pool_{nullptr};
-+  ResidentPqBatch resident_pq_batch_;
- };
- 
- }  // namespace core
-```
-
-**File**: `src/core/algorithm/diskann/diskann_entity.h` (modified, +20/-2)
-```diff
-@@ -15,6 +15,7 @@
- 
- #include <utility>
- #include <zvec/core/framework/index_framework.h>
-+#include "diskann_read_memory.h"
- 
- namespace zvec {
- namespace core {
-@@ -28,9 +29,11 @@ constexpr diskann_key_t kInvalidKey = static_cast<diskann_key_t>(-1);
- 
- struct VectorInfo {
-   float dist_;
-+  diskann_id_t vector_slot_{kInvalidId};
-   std::string vec_;
- 
-   VectorInfo() = default;
-+  VectorInfo(float dist, diskann_id_t slot) : dist_{dist}, vector_slot_{slot} {}
-   VectorInfo(float dist, const std::string &vec) : dist_{dist}, vec_{vec} {}
-   VectorInfo(float dist, std::string &&vec)
-       : dist_{dist}, vec_{std::move(vec)} {}
-@@ -51,8 +54,10 @@ struct KeyValueVectorHeapComparer {
- 
- /*! Key Value Vector Heap
-  */
--using TopkHeap = ailego::Heap<std::pair<diskann_id_t, VectorInfo>,
--                              KeyValueVectorHeapComparer>;
-+using TopkHeap =
-+    ailego::Heap<std::pair<diskann_id_t, VectorInfo>,
-+                 KeyValueVectorHeapComparer,
-+                 DiskAnnReadVector<std::pair<diskann_id_t, VectorInfo>>>;
- 
- struct DiskAnnMetaHeader {
-  public:
-@@ -173,6 +178,19 @@ class DiskAnnEntity {
-   //! Get primary key of the node id
-   virtual diskann_key_t get_key(diskann_id_t id) const = 0;
- 
-+  virtual int read_key(diskann_id_t id, diskann_key_t *key) const {
-+    if (!key || id >= doc_cnt()) return IndexError_InvalidArgument;
-+    *key = get_key(id);
-+    return 0;
-+  }
-+
-+  virtual int find_id(diskann_key_t key, diskann_id_t *id) const {
-+    if (!id) return IndexError_InvalidArgument;
-+    *id = get_id(key);
-+    return 0;
-+  }
-+
-+
-  public:
-   uint64_t max_node_size() const {
-     return meta_header_.max_node_size;
+ TEST_F(CollectionTest, Feature_DropIndex_Scalar) {
+ #ifdef __ANDROID__
+   GTEST_SKIP() << "Skipped on Android: emulator filesystem lacks hardlink "
 ```
 
 #### Recent Merged Pull Requests:
@@ -2014,62 +1225,35 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. diskann): separate read workspace from the page cache budget
+## X. index): retire raw blocks when dropping quantized vector indexes
 
 **RULE**:
-When implementing operations in `src/ailego/buffer/block_eviction_queue.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/db/index/segment/segment.cc`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in alibaba/zvec. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2b1e274d`: diskann): separate read workspace from the page cache budget. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5f63cc20`: index): retire raw blocks when dropping quantized vector indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/ailego/buffer/block_eviction_queue.cc`.
+Subsystems managing C++ data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/db/index/segment/segment.cc`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```c++
 // Verified production-grade fix pattern:
-    try {
-      LOG_ERROR("invalid eviction priority: %d", queue_index);
-    } catch (...) {
-      // A diagnostic must not interrupt the caller's queue recovery.
-    }
-    // Queue admission failed under memory pressure. Return that failure
-    // without allocating again to log it.
-    try {
-      LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-    } catch (...) {
-      // The caller must still cancel its payload reservation.
-    }
-  bool backing_reserved = false;
-  bool attempted_backing = true;
-  const auto rollback = ScopeGuard::Make([&] {
-    if (buffer) return;
-    if (backing_reserved) {
-      cancel_buffer_reservation(buffer_size, attempted_backing);
-    } else {
-      release_buffer(nullptr, buffer_size);
-    }
-  });
-  backing_reserved = true;
-  attempted_backing = allocation.attempted_backing;
-  if (!buffer) return false;
+  new_segment_meta->remove_vector_persisted_block(column);
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```c++
 // Induced defect failure mode:
-    LOG_ERROR("invalid eviction priority: %d", queue_index);
-    LOG_DEBUG("Eviction queue enqueue rejected under allocation pressure.");
-    LOG_ERROR("MemoryLimitPool: failed to reserve an aligned slab");
-      release_buffer(nullptr, buffer_size);
-  if (!buffer) {
-    cancel_buffer_reservation(buffer_size, allocation.attempted_backing);
-    return false;
-  }
+  auto vector_index_params =
+      std::dynamic_pointer_cast<VectorIndexParams>(field->index_params());
+
+  new_segment_meta->remove_vector_persisted_block(
+      column, vector_index_params->quantize_type() != QuantizeType::UNDEFINED);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2b1e274d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5f63cc20` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

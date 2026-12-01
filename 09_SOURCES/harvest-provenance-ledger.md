@@ -15030,3 +15030,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-01T13:50:42.141Z |
 | `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `50b339ba` | Multi-dimensional audit evidence | 2026-12-01T13:50:43.423Z |
 | `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `3429a00f` | Multi-dimensional audit evidence | 2026-12-01T13:50:48.910Z |
+| `learn-huggingface-xingchen-agi-xing4-0-29b-a4b` | `https://huggingface.co/XingChen-AGI/Xing4.0-29B-A4B` | `hf-xingche` | Multi-dimensional audit evidence | 2026-12-01T14:06:06.608Z |
+| `learn-github-loft-sh-vcluster` | `https://github.com/loft-sh/vcluster` | `b6dee459` | Multi-dimensional audit evidence | 2026-12-01T14:06:17.158Z |
+| `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `19dd7e1a` | Multi-dimensional audit evidence | 2026-12-01T14:06:21.271Z |
+| `learn-github-alibaba-zvec` | `https://github.com/alibaba/zvec` | `5f63cc20` | Multi-dimensional audit evidence | 2026-12-01T14:06:22.720Z |

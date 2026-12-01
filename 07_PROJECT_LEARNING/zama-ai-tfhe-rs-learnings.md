@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source**: github ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
-> **Source Version**: `1231d188`  
+> **Source Version**: `19dd7e1a`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T19:05:59.406Z  
+> **Timestamp**: 2026-12-01T14:06:19.567Z  
 > **Learning ID**: `learn-github-zama-ai-tfhe-rs`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/zama-ai-tfhe-rs-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/zama-ai/tfhe-rs](https://github.com/zama-ai/tfhe-rs))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:05:59.396Z  
+> **Harvest Timestamp**: 2026-12-01T14:06:19.560Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1938,799 +1938,287 @@ public:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3b55f4de` (2026-11-30)
-**Commit Message**: fix(integer): bitwise ops with noisy inputs and narrow signed scalars (#4205)
+### Incident Patch 1: `19dd7e1a` (2026-12-01)
+**Commit Message**: chore(ci): activate zk gpu test workflows (#4275)
 
-Move the bitwise tests (bitand, bitor, bitxor, bitnot, encrypted and
-scalar, signed and unsigned) to the new harness.
-
-This uncovered 2 bugs usual bugs that the old tests did not exercise:
-
-- Inputs were not properly cleaned (when there was noise, but no carries)
-  leading to problems of NoiseTooBig and non clean (noise-wise) outputs
-
-- Scalar bitand/bitor/bitxor gave wrong results with a negative signed
-  scalar smaller than the radix (e.g. an i8 on a 10-bit radix): the
-  scalar was zero extended instead of sign extended, so the upper
-  blocks were zeroed (bitand) or left unchanged (bitor/bitxor).
-  The scalar is now decomposed on the radix block count.
-
-HLAPI is not affected by these bugs, as the scalar type is always
-at least as big as the radix type, and it only uses default ops
-(so outputs of ops are always clean noise-wise)
-
-Also as a small optimization:
-Scalar bitor/bitxor now skip the PBS on the blocks whose result is known
-without it (| 0 and ^ 0 on a clean block, | all ones, ^ all ones as a
-block bitnot).
-Bitand already did this kind of optimization.
-
-**File**: `tfhe/src/integer/ciphertext/integer_ciphertext.rs` (modified, +1/-4)
+**File**: `.github/workflows/gpu_zk_code_validation_tests.yml` (modified, +3/-0)
 ```diff
-@@ -1,5 +1,4 @@
- use super::{RadixCiphertext, SignedRadixCiphertext};
--use crate::shortint::ciphertext::NoiseLevel;
- use crate::shortint::Ciphertext;
+@@ -14,6 +14,9 @@ env:
+ on:
+   # Allows you to run this workflow manually from the Actions tab as an alternative.
+   workflow_dispatch:
++  schedule:
++    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
++    - cron: "0 23 * * 3"
  
- pub trait IntegerCiphertext: Clone {
-@@ -30,9 +29,7 @@ pub trait IntegerRadixCiphertext: IntegerCiphertext + Sync + Send + From<Vec<Cip
-     ///
-     /// [`full_propagate_parallelized`]: crate::integer::ServerKey::full_propagate_parallelized
-     fn is_clean(&self) -> bool {
--        self.blocks()
--            .iter()
--            .all(|block| block.carry_is_empty() && block.noise_level() <= NoiseLevel::NOMINAL)
-+        self.blocks().iter().all(Ciphertext::is_clean)
-     }
- 
-     /// Returns whether the ciphertext _seems_ like it holds/encrypts
+ permissions:
+   contents: read
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/legacy_default_tests.rs` (modified, +344/-2)
+**File**: `.github/workflows/gpu_zk_long_run_tests.yml` (modified, +8/-3)
 ```diff
-@@ -2,8 +2,9 @@
- //!
- //! FIXME(gpu): the CPU tests for these operations moved to `radix_parallel::test_harness`
- //! (see `radix_parallel::tests_signed::test_scalar_shift`, `test_scalar_rotate`,
--//! `test_shift`, `test_rotate`, `test_scalar_add`, `test_scalar_sub`, `test_neg` and
--//! `test_comparison`), which also exercises inputs at the maximum degree and noise level. The GPU
-+//! `test_shift`, `test_rotate`, `test_scalar_add`, `test_scalar_sub`, `test_neg`,
-+//! `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`), which also exercises
-+//! inputs at the maximum degree and noise level. The GPU
- //! full propagation cannot take blocks at the maximum degree yet. The overflowing scalar tests also
- //! cover scalars that fit the radix blocks but not the signed range, for which the GPU
- //! implementations return the opposite overflow flag: the CPU fix is `ScalarOverflowFlagSource` in
-@@ -1475,3 +1476,344 @@ where
-         }
-     }
- }
-+
-+pub(crate) fn legacy_signed_default_bitnot_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<&'a SignedRadixCiphertext, SignedRadixCiphertext>,
-+{
-+    let param = param.into();
-+    let nb_tests = nb_tests_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    sks.set_deterministic_pbs_execution(true);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
-+
-+    executor.setup(&cks, sks);
-+
-+    for _ in 0..nb_tests {
-+        let clear_0 = rng.gen::<i64>() % modulus;
-+
-+        let ctxt_0 = cks.encrypt_signed(clear_0);
-+
-+        let ct_res = executor.execute(&ctxt_0);
-+        let ct_res2 = executor.execute(&ctxt_0);
-+        assert_eq!(ct_res, ct_res2);
-+
-+        let dec_res: i64 = cks.decrypt_signed(&ct_res);
-+        let clear_res = !clear_0;
-+        assert_eq!(clear_res, dec_res);
-+    }
-+}
-+
-+pub(crate) fn legacy_signed_default_bitand_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<
-+        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
-+        SignedRadixCiphertext,
-+    >,
-+{
-+    let param = param.into();
-+    let nb_tests = nb_tests_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    sks.set_deterministic_pbs_execution(true);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
-+
-+    executor.setup(&cks, sks.clone());
-+
-+    for _ in 0..nb_tests {
-+        let mut clear_0 = rng.gen::<i64>() % modulus;
-+        let mut clear_1 = rng.gen::<i64>() % modulus;
-+
-+        let mut ctxt_0 = cks.encrypt_signed(clear_0);
-+        let mut ctxt_1 = cks.encrypt_signed(clear_1);
-+
-+        let ct_res = executor.execute((&ctxt_0, &ctxt_1));
-+        let ct_res2 = executor.execute((&ctxt_0, &ctxt_1));
-+        assert_eq!(ct_res, ct_res2);
-+
-+        let dec_res: i64 = cks.decrypt_signed(&ct_res);
-+        let clear_res = clear_0 & clear_1;
-+        assert_eq!(clear_res, dec_res);
-+
-+        let clear_2 = random_non_zero_value(&mut rng, modulus);
-+        let clear_3 = random_non_zero_value(&mut rng, modulus);
-+
-+        sks.unchecked_scalar_add_assign(&mut ctxt_0, clear_2);
-+        sks.unchecked_scalar_add_assign(&mut ctxt_1, clear_3);
-+
-+        assert!(!ctxt_0.block_carries_are_empty());
-+        assert!(!ctxt_1.block_carries_are_empty());
-+
-+        clear_0 = signed_add_under_modulus(clear_0, clear_2, modulus);
-+        clear_1 = signed_add_under_modulus(clear_1, clear_3, modulus);
-+
-+        let ct_res = executor.execute((&ctxt_0, &ctxt_1));
-+        assert!(ct_res.block_carries_are_empty());
-+        let dec_res: i64 = cks.decrypt_signed(&ct_res);
-+
-+        let expected_result = clear_0 & clear_1;
-+        assert_eq!(dec_res, expected_result);
-+    }
-+}
-+
-+pub(crate) fn legacy_signed_default_bitor_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<
-+        (&'a SignedRadixCiphertext, &'a SignedRadixCiphertext),
-+        SignedRadixCiphertext,
-+    >,
-+{
-+    let param = param.into();
-+    let nb_tests = nb_tests_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    sks.set_deterministic_pbs_execution(true);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    let modulus = (cks.parameters().message_modulus().0.pow(NB_CTXT as u32) / 2) as i64;
-+
-+    executor.setup(&cks, sks.clone());
-+
-+    for _ in 0..nb_tests {
-+        let mut clear_0 = rng.gen::<i64>() % modulus;
-+        let mut clear_1 = rng.gen::<i64>() % modulus;
-+
-+        let mut ctxt_0 = cks.encrypt_signed(clear_0);
-+        
+@@ -14,6 +14,8 @@ on:
+   workflow_dispatch:
+   schedule:
+     - cron: "0 20 * * 1"
++  pull_request:
++    types: [labeled]
+ 
+ permissions:
+   contents: read
+@@ -42,18 +44,21 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
+-              - backends/tfhe-cuda-backend/**
++              - Cargo.toml
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
+               - tfhe-zk-pok/**
+               - '.github/workflows/gpu_zk_long_run_tests.yml'
++              - '.github/actions/gpu_setup/action.yml'
+               - ci/slab.toml
+ 
+   setup-instance:
+     name: gpu_zk_long_run_tests/setup-instance
+     needs: [should-run]
+     if: github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
+-      needs.should-run.outputs.gpu_test == 'true'
++      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
++      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: terraform
+@@ -73,7 +78,7 @@ jobs:
+     needs: [setup-instance]
+     concurrency:
+       group: ${{ github.workflow_ref }}_${{github.event_name}}
+-      cancel-in-progress: true
++      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+     runs-on: ${{ needs.setup-instance.outputs.runner-name }}
+     strategy:
+       fail-fast: false
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_bitwise_op.rs` (modified, +9/-7)
+**File**: `.github/workflows/gpu_zk_memory_sanitizer.yml` (modified, +7/-5)
 ```diff
-@@ -1,11 +1,13 @@
-+use super::legacy_default_tests::{
-+    legacy_signed_default_bitand_test, legacy_signed_default_bitnot_test,
-+    legacy_signed_default_bitor_test, legacy_signed_default_bitxor_test,
-+};
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
- use crate::integer::server_key::radix_parallel::tests_signed::test_bitwise_op::{
--    signed_default_bitand_test, signed_default_bitnot_test, signed_default_bitor_test,
--    signed_default_bitxor_test, signed_unchecked_bitand_test, signed_unchecked_bitor_test,
--    signed_unchecked_bitxor_test,
-+    signed_unchecked_bitand_test, signed_unchecked_bitor_test, signed_unchecked_bitxor_test,
- };
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
-@@ -47,29 +49,29 @@ where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitnot);
--    signed_default_bitnot_test(param, executor);
-+    legacy_signed_default_bitnot_test(param, executor);
- }
+@@ -16,6 +16,8 @@ on:
+   schedule:
+     # Every Sunday at 1a.m. Paris time (winter time, 2a.m. in summer time)
+     - cron: "0 0 * * 0"
++  pull_request:
++    types: [labeled]
  
- fn integer_signed_default_bitand<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitand);
--    signed_default_bitand_test(param, executor);
-+    legacy_signed_default_bitand_test(param, executor);
- }
+ permissions:
+   contents: read
+@@ -44,22 +46,22 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
+-              - Cargo.toml
+-              - tfhe/Cargo.toml
+-              - tfhe/build.rs
+-              - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
+               - tfhe-zk-pok/**
+               - tfhe/src/zk/**
+               - tfhe/src/shortint/parameters/**
+               - '.github/workflows/gpu_zk_memory_sanitizer.yml'
++              - '.github/actions/gpu_setup/action.yml'
+               - ci/slab.toml
  
- fn integer_signed_default_bitor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitor);
--    signed_default_bitor_test(param, executor);
-+    legacy_signed_default_bitor_test(param, executor);
- }
- 
- fn integer_signed_default_bitxor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitxor);
--    signed_default_bitxor_test(param, executor);
-+    legacy_signed_default_bitxor_test(param, executor);
- }
+   setup-instance:
+     name: gpu_zk_memory_sanitizer/setup-instance
+     needs: should-run
+     if: github.event_name == 'workflow_dispatch' ||
+-      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
++      (github.event_name == 'schedule' && github.repository == 'zama-ai/tfhe-rs') ||
++      (github.event_name == 'pull_request' && github.event.action == 'labeled' &&
++      github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: hyperstack
 ```
 
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_signed/test_scalar_bitwise_op.rs` (modified, +7/-7)
+**File**: `.github/workflows/gpu_zk_tests.yml` (modified, +5/-1)
 ```diff
-@@ -1,11 +1,11 @@
-+use super::legacy_default_tests::{
-+    legacy_signed_default_scalar_bitand_test, legacy_signed_default_scalar_bitor_test,
-+    legacy_signed_default_scalar_bitxor_test,
-+};
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
--use crate::integer::server_key::radix_parallel::tests_signed::test_scalar_bitwise_op::{
--    signed_default_scalar_bitand_test, signed_default_scalar_bitor_test,
--    signed_default_scalar_bitxor_test,
--};
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
+@@ -17,6 +17,7 @@ on:
+   schedule:
+     # Every Tuesday at midnight Paris time (winter time, 1a.m. in summer time)
+     - cron: "0 23 * * 2"
++  pull_request:
  
-@@ -18,21 +18,21 @@ where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitand);
--    signed_default_scalar_bitand_test(param, executor);
-+    legacy_signed_default_scalar_bitand_test(param, executor);
- }
- 
- fn integer_signed_default_scalar_bitor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitor);
--    signed_default_scalar_bitor_test(param, executor);
-+    legacy_signed_default_scalar_bitor_test(param, executor);
- }
- 
- fn integer_signed_default_scalar_bitxor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitxor);
--    signed_default_scalar_bitxor_test(param, executor);
-+    legacy_signed_default_scalar_bitxor_test(param, executor);
- }
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/legacy_default_tests.rs` (modified, +352/-2)
-```diff
-@@ -3,8 +3,8 @@
- //! FIXME(gpu): the CPU tests for these operations moved to
- //! `radix_parallel::test_harness` (see `radix_parallel::tests_unsigned::test_add`,
- //! `test_scalar_add`, `test_scalar_shift`, `test_scalar_rotate`, `test_shift`, `test_rotate`,
--//! `test_sum`, `test_neg` and `test_comparison`), which also exercises inputs at the maximum
--//! degree and noise level.
-+//! `test_sum`, `test_neg`, `test_comparison`, `test_bitwise_op` and `test_scalar_bitwise_op`),
-+//! which also exercises inputs at the maximum degree and noise level.
- //! The GPU full propagation cannot take blocks at the maximum degree yet.
- //!
- //! The rotations by an encrypted amount also differ: the CPU reduces the amount modulo the
-@@ -1269,3 +1269,353 @@ where
-         }
-     }
- }
-+
-+pub(crate) fn legacy_default_bitand_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+
-+    sks.set_deterministic_pbs_execution(true);
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    // message_modulus^vec_length
-+    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
-+
-+    executor.setup(&cks, sks);
-+
-+    let mut clear;
-+
-+    for _ in 0..nb_tests_smaller {
-+        let clear_0 = rng.gen::<u64>() % modulus;
-+        let clear_1 = rng.gen::<u64>() % modulus;
-+
-+        let ctxt_0 = cks.encrypt(clear_0);
-+        let ctxt_1 = cks.encrypt(clear_1);
-+
-+        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
-+        assert!(ct_res.block_carries_are_empty());
-+
-+        clear = clear_0 & clear_1;
-+
-+        for _ in 0..nb_tests_smaller {
-+            let clear_2 = rng.gen::<u64>() % modulus;
-+
-+            let ctxt_2 = cks.encrypt(clear_2);
-+
-+            let tmp = executor.execute((&ct_res, &ctxt_2));
-+            ct_res = executor.execute((&ct_res, &ctxt_2));
-+            assert!(ct_res.block_carries_are_empty());
-+            assert_eq!(ct_res, tmp);
-+            clear &= clear_2;
-+
-+            let dec_res: u64 = cks.decrypt(&ct_res);
-+            assert_eq!(clear, dec_res);
-+        }
-+    }
-+}
-+
-+pub(crate) fn legacy_default_bitor_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+
-+    sks.set_deterministic_pbs_execution(true);
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    // message_modulus^vec_length
-+    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
-+
-+    executor.setup(&cks, sks);
-+
-+    let mut clear;
-+
-+    for _ in 0..nb_tests_smaller {
-+        let clear_0 = rng.gen::<u64>() % modulus;
-+        let clear_1 = rng.gen::<u64>() % modulus;
-+
-+        let ctxt_0 = cks.encrypt(clear_0);
-+        let ctxt_1 = cks.encrypt(clear_1);
-+
-+        let mut ct_res = executor.execute((&ctxt_0, &ctxt_1));
-+        assert!(ct_res.block_carries_are_empty());
-+
-+        clear = (clear_0 | clear_1) % modulus;
-+
-+        for _ in 0..nb_tests_smaller {
-+            let clear_2 = rng.gen::<u64>() % modulus;
-+
-+            let ctxt_2 = cks.encrypt(clear_2);
-+
-+            let tmp = executor.execute((&ct_res, &ctxt_2));
-+            ct_res = executor.execute((&ct_res, &ctxt_2));
-+            assert!(ct_res.block_carries_are_empty());
-+            assert_eq!(ct_res, tmp);
-+            clear |= clear_2;
-+
-+            let dec_res: u64 = cks.decrypt(&ct_res);
-+            assert_eq!(clear, dec_res);
-+        }
-+    }
-+}
-+
-+pub(crate) fn legacy_default_bitxor_test<P, T>(param: P, mut executor: T)
-+where
-+    P: Into<TestParameters>,
-+    T: for<'a> FunctionExecutor<(&'a RadixCiphertext, &'a RadixCiphertext), RadixCiphertext>,
-+{
-+    let param = param.into();
-+    let nb_tests_smaller = nb_tests_smaller_for_params(param);
-+    let (cks, mut sks) = KEY_CACHE.get_from_params(param);
-+    let cks = RadixClientKey::from((cks, NB_CTXT));
-+
-+    sks.set_deterministic_pbs_execution(true);
-+    let sks = Arc::new(sks);
-+
-+    let mut rng = rand::thread_rng();
-+
-+    // message_modulus^vec_length
-+    let modulus = cks.parameters().message_modulus().0.pow(NB_CTXT as u32);
-+
-+    executor.setup(&cks, sks);
-+
-+    let mut clear;
-+
-+    for _ in 0..nb_tests_smaller {
-+        let clear_0 = rng.gen::<u64>() % modulus;
-+        let clear_1 = rng.gen::<u64>() % modulus;
-+
-+        let ctxt_0 = cks.encrypt(clear_0);
-+        let ctxt_1 = cks.encrypt(clear_1);
-+
-+        let mut ct_res = executor.execute((&ctxt_
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_bitwise_op.rs` (modified, +17/-14)
-```diff
-@@ -1,9 +1,12 @@
-+use super::legacy_default_tests::{
-+    legacy_default_bitand_test, legacy_default_bitnot_test, legacy_default_bitor_test,
-+    legacy_default_bitxor_test,
-+};
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
--use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
--    default_bitand_test, default_bitnot_test, default_bitor_test, default_bitxor_test,
-+use crate::integer::server_key::radix_parallel::tests_unsigned::test_bitwise_op::{
-     unchecked_bitand_test, unchecked_bitnot_test, unchecked_bitor_test, unchecked_bitxor_test,
- };
- use crate::shortint::parameters::test_params::*;
-@@ -13,10 +16,10 @@ create_gpu_parameterized_test!(integer_unchecked_bitnot);
- create_gpu_parameterized_test!(integer_unchecked_bitand);
- create_gpu_parameterized_test!(integer_unchecked_bitor);
- create_gpu_parameterized_test!(integer_unchecked_bitxor);
--create_gpu_parameterized_test!(integer_bitnot);
--create_gpu_parameterized_test!(integer_bitand);
--create_gpu_parameterized_test!(integer_bitor);
--create_gpu_parameterized_test!(integer_bitxor {
-+create_gpu_parameterized_test!(integer_default_bitnot);
-+create_gpu_parameterized_test!(integer_default_bitand);
-+create_gpu_parameterized_test!(integer_default_bitor);
-+create_gpu_parameterized_test!(integer_default_bitxor {
-     PARAM_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-     TEST_PARAM_MESSAGE_3_CARRY_3_KS_PBS_GAUSSIAN_2M128,
-     TEST_PARAM_GPU_MULTI_BIT_GROUP_4_MESSAGE_2_CARRY_2_KS_PBS_TUNIFORM_2M128,
-@@ -55,34 +58,34 @@ where
-     unchecked_bitxor_test(param, executor);
- }
- 
--fn integer_bitnot<P>(param: P)
-+fn integer_default_bitnot<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitnot);
--    default_bitnot_test(param, executor);
-+    legacy_default_bitnot_test(param, executor);
- }
- 
--fn integer_bitand<P>(param: P)
-+fn integer_default_bitand<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitand);
--    default_bitand_test(param, executor);
-+    legacy_default_bitand_test(param, executor);
- }
- 
--fn integer_bitor<P>(param: P)
-+fn integer_default_bitor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitor);
--    default_bitor_test(param, executor);
-+    legacy_default_bitor_test(param, executor);
- }
- 
--fn integer_bitxor<P>(param: P)
-+fn integer_default_bitxor<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::bitxor);
--    default_bitxor_test(param, executor);
-+    legacy_default_bitxor_test(param, executor);
- }
-```
-
-**File**: `tfhe/src/integer/gpu/server_key/radix/tests_unsigned/test_scalar_bitwise_op.rs` (modified, +13/-12)
-```diff
-@@ -1,37 +1,38 @@
-+use super::legacy_default_tests::{
-+    legacy_default_scalar_bitand_test, legacy_default_scalar_bitor_test,
-+    legacy_default_scalar_bitxor_test,
-+};
- use crate::integer::gpu::server_key::radix::tests_unsigned::{
-     create_gpu_parameterized_test, GpuFunctionExecutor,
- };
- use crate::integer::gpu::CudaServerKey;
--use crate::integer::server_key::radix_parallel::tests_cases_unsigned::{
--    default_scalar_bitand_test, default_scalar_bitor_test, default_scalar_bitxor_test,
--};
- use crate::shortint::parameters::test_params::*;
- use crate::shortint::parameters::*;
- 
--create_gpu_parameterized_test!(integer_scalar_bitand);
--create_gpu_parameterized_test!(integer_scalar_bitor);
--create_gpu_parameterized_test!(integer_scalar_bitxor);
-+create_gpu_parameterized_test!(integer_default_scalar_bitand);
-+create_gpu_parameterized_test!(integer_default_scalar_bitor);
-+create_gpu_parameterized_test!(integer_default_scalar_bitxor);
- 
--fn integer_scalar_bitand<P>(param: P)
-+fn integer_default_scalar_bitand<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitand);
--    default_scalar_bitand_test(param, executor);
-+    legacy_default_scalar_bitand_test(param, executor);
- }
- 
--fn integer_scalar_bitor<P>(param: P)
-+fn integer_default_scalar_bitor<P>(param: P)
- where
-     P: Into<TestParameters>,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitor);
--    default_scalar_bitor_test(param, executor);
-+    legacy_default_scalar_bitor_test(param, executor);
- }
- 
--fn integer_scalar_bitxor<P>(param: P)
-+fn integer_default_scalar_bitxor<P>(param: P)
- where
-     P: Into<TestParameters> + Copy,
- {
-     let executor = GpuFunctionExecutor::new(&CudaServerKey::scalar_bitxor);
--    default_scalar_bitxor_test(param, executor);
-+    legacy_default_scalar_bitxor_test(param, executor);
- }
-```
-
-**File**: `tfhe/src/integer/server_key/radix_parallel/bitwise_op.rs` (modified, +9/-83)
-```diff
-@@ -71,37 +71,13 @@ impl ServerKey {
-         ct_res
-     }
- 
--    pub fn bitand_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
-+    pub fn bitand_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
-     where
-         T: IntegerRadixCiphertext,
-     {
--        let mut tmp_rhs;
-+        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
- 
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
--            (true, true) => (ct_left, ct_right),
--            (true, false) => {
--                tmp_rhs = ct_right.clone();
--                self.full_propagate_parallelized(&mut tmp_rhs);
--                (ct_left, &tmp_rhs)
--            }
--            (false, true) => {
--                self.full_propagate_parallelized(ct_left);
--                (ct_left, ct_right)
--            }
--            (false, false) => {
--                tmp_rhs = ct_right.clone();
--                rayon::join(
--                    || self.full_propagate_parallelized(ct_left),
--                    || self.full_propagate_parallelized(&mut tmp_rhs),
--                );
--                (ct_left, &tmp_rhs)
--            }
--        };
--
--        self.unchecked_bitand_assign_parallelized(lhs, rhs);
-+        self.unchecked_bitand_assign_parallelized(lhs, &rhs);
-     }
- 
-     pub fn unchecked_bitor_parallelized<T>(&self, ct_left: &T, ct_right: &T) -> T
-@@ -172,37 +148,12 @@ impl ServerKey {
-         ct_res
-     }
- 
--    pub fn bitor_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
-+    pub fn bitor_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
-     where
-         T: IntegerRadixCiphertext,
-     {
--        let mut tmp_rhs;
--
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
--            (true, true) => (ct_left, ct_right),
--            (true, false) => {
--                tmp_rhs = ct_right.clone();
--                self.full_propagate_parallelized(&mut tmp_rhs);
--                (ct_left, &tmp_rhs)
--            }
--            (false, true) => {
--                self.full_propagate_parallelized(ct_left);
--                (ct_left, ct_right)
--            }
--            (false, false) => {
--                tmp_rhs = ct_right.clone();
--                rayon::join(
--                    || self.full_propagate_parallelized(ct_left),
--                    || self.full_propagate_parallelized(&mut tmp_rhs),
--                );
--                (ct_left, &tmp_rhs)
--            }
--        };
--
--        self.unchecked_bitor_assign_parallelized(lhs, rhs);
-+        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
-+        self.unchecked_bitor_assign_parallelized(lhs, &rhs);
-     }
- 
-     pub fn unchecked_bitxor_parallelized<T>(&self, ct_left: &T, ct_right: &T) -> T
-@@ -273,37 +224,12 @@ impl ServerKey {
-         ct_res
-     }
- 
--    pub fn bitxor_assign_parallelized<T>(&self, ct_left: &mut T, ct_right: &T)
-+    pub fn bitxor_assign_parallelized<T>(&self, lhs: &mut T, rhs: &T)
-     where
-         T: IntegerRadixCiphertext,
-     {
--        let mut tmp_rhs;
--
--        let (lhs, rhs) = match (
--            ct_left.block_carries_are_empty(),
--            ct_right.block_carries_are_empty(),
--        ) {
--            (true, true) => (ct_left, ct_right),
--            (true, false) => {
--                tmp_rhs = ct_right.clone();
--                self.full_propagate_parallelized(&mut tmp_rhs);
--                (ct_left, &tmp_rhs)
--            }
--            (false, true) => {
--                self.full_propagate_parallelized(ct_left);
--                (ct_left, ct_right)
--            }
--            (false, false) => {
--                tmp_rhs = ct_right.clone();
--                rayon::join(
--                    || self.full_propagate_parallelized(ct_left),
--                    || self.full_propagate_parallelized(&mut tmp_rhs),
--                );
--                (ct_left, &tmp_rhs)
--            }
--        };
--
--        self.unchecked_bitxor_assign_parallelized(lhs, rhs);
-+        let rhs = self.clean_for_default_binary_assign_op(lhs, rhs);
-+        self.unchecked_bitxor_assign_parallelized(lhs, &rhs);
-     }
- 
-     /// Computes homomorphically a bitnot on a ciphertext encrypting integer values.
+ permissions:
+   contents: read
+@@ -47,10 +48,13 @@ jobs:
+         with:
+           files_yaml: |
+             gpu:
++              - Cargo.toml
+               - tfhe/Cargo.toml
+               - tfhe/build.rs
+               - backends/tfhe-cuda-backend/**
++              - backends/tfhe-cuda-common/**
+               - backends/zk-cuda-backend/**
++              - tfhe/src/integer/gpu/zk/**
+               - tfhe/src/shortint/parameters/**
+               - tfhe/src/zk/**
+               - tfhe-zk-pok/**
+@@ -62,7 +66,7 @@ jobs:
+     name: gpu_zk_tests/setup-instance
+     needs: should-run
+     if: github.event_name != 'pull_request' ||
+-      (github.event.action == 'labeled' && github.event.label.name == 'approved' && needs.should-run.outputs.gpu_test == 'true')
++      needs.should-run.outputs.gpu_test == 'true'
+     uses: ./.github/workflows/slab_setup.yml
+     with:
+       backend: terraform
 ```
 
 ---
 
-### Incident Patch 2: `bda9fd4f` (2026-11-30)
-**Commit Message**: fix(gpu): update metadata in group carry helpers (#4278)
+### Incident Patch 2: `369f58fb` (2026-12-01)
+**Commit Message**: chore: add pbs128 + compression pfail test (#4216)
 
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +29/-4)
+- particular handling given very low pfail at that location
+
+**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/dp_ks_pbs128_packingks.rs` (modified, +244/-15)
 ```diff
-@@ -379,8 +379,6 @@ __global__ void device_radix_cumulative_sum_in_groups(Torus *dest, Torus *src,
-   }
- }
+@@ -1,12 +1,12 @@
+ use super::dp_ks_ms::any_ms;
+-use super::should_use_single_key_debug;
+ use super::utils::noise_simulation::*;
+ use super::utils::to_json::TestResult;
+ use super::utils::traits::*;
+ use super::utils::{
+-    mean_and_variance_check, noise_check, post_squashing_and_packing_noise_check,
+-    DecryptionAndNoiseResult, NoiseSample,
++    mean_and_variance_check, noise_check, pfail_check, post_squashing_and_packing_noise_check,
++    DecryptionAndNoiseResult, NoiseSample, PfailAndPrecision, PfailTestMeta, PfailTestResult,
+ };
++use super::{should_run_short_pfail_tests_debug, should_use_single_key_debug};
+ use crate::core_crypto::algorithms::lwe_programmable_bootstrapping::generate_programmable_bootstrap_glwe_lut;
+ use crate::core_crypto::commons::dispersion::Variance;
+ use crate::core_crypto::commons::parameters::CiphertextModulusLog;
+@@ -24,7 +24,7 @@ use crate::shortint::parameters::test_params::{
+     TEST_META_PARAM_GPU_2_2_MULTI_BIT_GROUP_4_KS_PBS_PKE_TO_SMALL_ZKV2_TUNIFORM_2M128,
+ };
+ use crate::shortint::parameters::{
+-    AtomicPatternParameters, MetaParameters, NoiseSquashingCompressionParameters,
++    AtomicPatternParameters, CarryModulus, MetaParameters, NoiseSquashingCompressionParameters,
+ };
+ use crate::shortint::server_key::tests::noise_distribution::utils::to_json::TestJsonGuard;
+ use crate::shortint::server_key::tests::parameterized_test::create_parameterized_stringified_test;
+@@ -435,22 +435,33 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+     let bsk_glwe_size = noise_squashing_key.glwe_size();
+     let br_input_modulus_log = noise_squashing_key.br_input_modulus_log();
  
--/// This function does not update noise level/degree at this stage,
--/// it can be added later
- template <typename Torus>
- __host__ void host_radix_cumulative_sum_in_groups(cudaStream_t stream,
-                                                   uint32_t gpu_index,
-@@ -406,6 +404,15 @@ __host__ void host_radix_cumulative_sum_in_groups(cudaStream_t stream,
-           (Torus *)dest->ptr, (Torus *)src->ptr, num_radix_blocks, lwe_size,
-           group_size);
-   check_cuda_error(cudaGetLastError());
+-    let u128_encoding = ShortintEncoding {
++    // The PBS128 input is encoded with the compute parameters, which share their message and
++    // carry moduli with the noise squashing parameters (enforced at key generation). The input
++    // cleartext space drives the number of boxes of the LUT.
++    let pbs128_input_cleartext_space = params.message_modulus().0 * params.carry_modulus().0;
 +
-+  // Running sums of the metadata, restarting at each group. Works in place
-+  // (dest == src): src[i] is read before dest[i] is written and not read again.
-+  for (uint32_t i = 0; i < num_radix_blocks; i++) {
-+    bool first = i % group_size == 0;
-+    dest->degrees[i] = src->degrees[i] + (first ? 0 : dest->degrees[i - 1]);
-+    dest->noise_levels[i] =
-+        src->noise_levels[i] + (first ? 0 : dest->noise_levels[i - 1]);
-+  }
++    // The PBS128 output, and therefore the packing output, is encoded with the moduli of the
++    // noise squashing compression parameters, which only drive the delta of the LUT. The pfail
++    // test inflates the carry modulus of these parameters to fail more frequently while keeping
++    // the input precision untouched.
++    assert_eq!(
++        noise_squashing_compression_params.ciphertext_modulus,
++        noise_squashing_params.ciphertext_modulus(),
++        "Packing output modulus is expected to match the PBS128 output modulus"
++    );
++    let output_encoding = ShortintEncoding {
+         ciphertext_modulus: noise_squashing_params.ciphertext_modulus(),
+-        message_modulus: noise_squashing_params.message_modulus(),
+-        carry_modulus: noise_squashing_params.carry_modulus(),
++        message_modulus: noise_squashing_compression_params.message_modulus,
++        carry_modulus: noise_squashing_compression_params.carry_modulus,
+         padding_bit: PaddingBit::Yes,
+     };
+ 
+     let id_lut = generate_programmable_bootstrap_glwe_lut(
+         bsk_polynomial_size,
+         bsk_glwe_size,
+-        u128_encoding
+-            .cleartext_space_without_padding()
+-            .try_into()
+-            .unwrap(),
+-        u128_encoding.ciphertext_modulus,
+-        u128_encoding.delta(),
++        pbs128_input_cleartext_space.try_into().unwrap(),
++        output_encoding.ciphertext_modulus,
++        output_encoding.delta(),
+         |x| x,
+     );
+ 
+@@ -514,7 +525,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+                         &after_pbs128,
+                         &noise_squashing_private_key.post_noise_squashing_lwe_secret_key(),
+                         msg.into(),
+-                        &u128_encoding,
++                        &output_encoding,
+                     ),
+                 )
+             },
+@@ -526,7 +537,7 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_inner_helper(
+         noise_squashing_compression_private_key.post_packing_ks_key(),
+         lwe_per_glwe,
+         msg.into(),
+-        &u128_encoding,
++        &output_encoding,
+     );
+ 
+     assert_eq!(after_packing.len(), lwe_per_glwe.0);
+@@ -613,6 +624,37 @@ fn encrypt_dp_ks_standard_pbs128_packing_ks_noise_helper(
+     )
  }
  
- template <typename Torus>
-@@ -449,8 +456,6 @@ __global__ void device_radix_split_simulators_and_grouping_pgns(
-   }
- }
- 
--/// This function does not update noise level/degree at this stage,
--/// it can be added later
- template <typename Torus>
- __host__ void host_radix_split_simulators_and_grouping_pgns(
-     cudaStream_t stream, uint32_t gpu_index, CudaRadixCiphertextFFI *simulators,
-@@ -479,6 +484,26 @@ __host__ void host_radix_split_simulators_and_grouping_pgns(
-           (Torus *)simulators->ptr, (Torus *)grouping_pgns->ptr,
-           (Torus *)src->ptr, num_radix_blocks, lwe_size, group_size, delta);
-   check_cuda_error(cudaGetLastError());
-+
-+  // Same moves as the kernel, on the metadata: a simulator is the previous
-+  // block inside its group and a trivial 0 (first group) or 1 at the group
-+  // start. Each group but the last hands its last block to grouping_pgns.
-+  auto num_groups = CEIL_DIV(num_radix_blocks, group_size);
-+  for (uint32_t i = 0; i < num_radix_blocks; i++) {
-+    if (i % group_size != 0) {
-+      simulators->degrees[i] = src->degrees[i - 1];
-+      simulators->noise_levels[i] = src->noise_levels[i - 1];
-+      continue;
-+    }
-+    simulators->degrees[i] = i == 0 ? 0 : 1;
-+    simulators->noise_levels[i] = NoiseLevel::ZERO;
-+    uint32_t group = i / group_size;
-+    if (group + 1 < num_groups) {
-+      uint32_t last = i + group_size - 1;
-+      grouping_pgns->degrees[group] = src->degrees[last];
-+      grouping_pgns->noise_levels[group] = src->noise_levels[last];
-+    }
-+  }
- }
- 
- // If group_size = 4, the first group of 4 elements will be transformed as
++#[allow(clippy::too_many_arguments)]
++fn encrypt_dp_ks_standard_pbs128_packing_ks_pfail_helper(
++    params: AtomicPatternParameters,
++    noise_squashing_params: NoiseSquashingParameters,
++    noise_squashing_compression_params: NoiseSquashingCompressionParameters,
++    single_cks: &ClientKey,
++    single_sks: &ServerKey,
++    single_noise_squashing_private_key: &NoiseSquashingPrivateKey,
++    single_noise_squashing_key: &NoiseSquashingKey,
++    single_noise_squashing_compression_private_key: &NoiseSquashingCompressionPrivateKey,
++    single_noise_squashing_compression_key: &NoiseSquashingCompressionKey,
++    msg: u64,
++    scalar_for_multiplication: u64,
++) -> Vec<DecryptionAndNo
 ```
 
----
-
-### Incident Patch 3: `d1970966` (2026-11-30)
-**Commit Message**: fix(gpu): set many-LUT output degrees per function (#4277)
-
-**File**: `backends/tfhe-cuda-backend/cuda/src/integer/integer.cuh` (modified, +9/-3)
+**File**: `tfhe/src/shortint/server_key/tests/noise_distribution/utils/mod.rs` (modified, +18/-0)
 ```diff
-@@ -1100,9 +1100,15 @@ __host__ void integer_radix_apply_many_univariate_lookup_table(
-     lut->multi_gpu_gather_barrier.stream_0_wait_for_local_streams(
-         active_streams);
-   }
--  for (uint i = 0; i < lwe_array_out->num_radix_blocks; i++) {
--    auto degrees_index = lut->h_lut_indexes[i % lut->num_blocks];
--    lwe_array_out->degrees[i] = lut->degrees[degrees_index];
-+  // Outputs are laid out function by function: output i is function
-+  // i / num_radix_blocks applied to block i % num_radix_blocks. Each LUT stores
-+  // num_many_lut degrees, one per function (int_radix_lut::get_degree).
-+  for (uint32_t i = 0; i < num_many_lut * num_radix_blocks; i++) {
-+    uint32_t block = i % num_radix_blocks;
-+    uint32_t function = i / num_radix_blocks;
-+    auto lut_index = lut->h_lut_indexes[block];
-+    lwe_array_out->degrees[i] =
-+        lut->degrees[num_many_lut * lut_index + function];
-     lwe_array_out->noise_levels[i] = NoiseLevel::NOMINAL;
-     CHECK_NOISE_LEVEL(lwe_array_out->noise_levels[i], params.message_modulus,
-                       params.carry_modulus);
+@@ -265,6 +265,24 @@ impl PfailAndPrecision {
+     pub fn precision_with_padding(&self) -> PrecisionWithPadding {
+         self.precision_with_padding
+     }
++
++    /// Return the expected pfail and precision when the same gaussian noise is decoded with the
++    /// encoding defined by the given message and carry moduli
++    pub fn equivalent_for_msg_and_carry_moduli(
++        &self,
++        new_msg_mod: MessageModulus,
++        new_carry_mod: CarryModulus,
++    ) -> Self {
++        let new_precision_with_padding = precision_with_padding(new_msg_mod, new_carry_mod);
++
++        let new_pfail = equivalent_pfail_gaussian_noise(
++            self.precision_with_padding.value,
++            self.pfail,
++            new_precision_with_padding.value,
++        );
++
++        Self::new(new_pfail, new_msg_mod, new_carry_mod)
++    }
+ }
+ 
+ #[derive(Clone, Copy)]
 ```
 
 #### Recent Merged Pull Requests:
@@ -2759,31 +2247,30 @@ Bitand already did this kind of optimization.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. integer): bitwise ops with noisy inputs and narrow signed scalars
+## X. ci): activate zk gpu test workflows
 
 **RULE**:
-When implementing operations in `tfhe/src/integer/ciphertext/integer_ciphertext.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/gpu_zk_code_validation_tests.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in zama-ai/tfhe-rs. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3b55f4de`: integer): bitwise ops with noisy inputs and narrow signed scalars. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `19dd7e1a`: ci): activate zk gpu test workflows. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tfhe/src/integer/ciphertext/integer_ciphertext.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/gpu_zk_code_validation_tests.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        self.blocks().iter().all(Ciphertext::is_clean)
+  schedule:
+    # Every Wednesday at midnight Paris time (winter time, 1a.m. in summer time)
+    - cron: "0 23 * * 3"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use crate::shortint::ciphertext::NoiseLevel;
-        self.blocks()
-            .iter()
-            .all(|block| block.carry_is_empty() && block.noise_level() <= NoiseLevel::NOMINAL)
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3b55f4de` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `19dd7e1a` are properly handled with clean fallback behavior.

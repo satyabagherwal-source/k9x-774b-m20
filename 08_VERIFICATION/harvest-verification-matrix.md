@@ -14997,3 +14997,7 @@
 | `CYCLE-20261201-8L3T` | `2026-12-01T13:50:42.137Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`f69e229c...`) |
 | `CYCLE-20261201-8M3G` | `2026-12-01T13:50:43.420Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11579` | Yes (`dcf868a6...`) |
 | `CYCLE-20261201-8QBU` | `2026-12-01T13:50:48.906Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11580` | Yes (`95eadc4d...`) |
+| `CYCLE-20261201-SEFE` | `2026-12-01T14:06:06.602Z` | `XingChen-AGI/Xing4.0-29B-A4B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-xingchen-agi-xing4.0-29b-a4b-learnings.md` | Yes (`887ca5c7...`) |
+| `CYCLE-20261201-SMKH` | `2026-12-01T14:06:17.153Z` | `loft-sh/vcluster` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11581` | Yes (`cadbce49...`) |
+| `CYCLE-20261201-SPQP` | `2026-12-01T14:06:21.265Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11582` | Yes (`9a062bb3...`) |
+| `CYCLE-20261201-SQUY` | `2026-12-01T14:06:22.714Z` | `alibaba/zvec` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11583` | Yes (`753a635f...`) |
