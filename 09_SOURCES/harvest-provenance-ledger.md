@@ -15174,3 +15174,4 @@ Every entry in this ledger must capture:
 | `learn-github-react-metro` | `https://github.com/react/metro` | `6ac4534f` | Multi-dimensional audit evidence | 2026-12-01T22:42:06.178Z |
 | `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `74746b68` | Multi-dimensional audit evidence | 2026-12-01T22:42:08.960Z |
 | `learn-huggingface-mistralai-mixtral-8x7b-instruct-v0-1` | `https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1` | `hf-mistral` | Multi-dimensional audit evidence | 2026-12-01T22:52:35.618Z |
+| `learn-huggingface-meta-llama-llama-2-7b` | `https://huggingface.co/meta-llama/Llama-2-7b` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T23:03:09.099Z |

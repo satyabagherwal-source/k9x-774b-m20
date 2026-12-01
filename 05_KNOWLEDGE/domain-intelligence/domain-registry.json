@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T22:52:50.179Z",
+  "last_updated": "2026-12-01T23:03:23.967Z",
   "total_records": 3110,
   "domains": {
     "A": {
@@ -8925,8 +8925,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "182b88c9bf76a954316e4ceca364b6e234716ba0d9997d2306d8c4f7bec80cc4",
-      "created_at": "2026-12-01T22:31:03.080Z"
+      "content_hash": "8c226f757651d81f5a11de3fbb97b4bd5886518c7c71f0c7299b2cda0af814f4",
+      "created_at": "2026-12-01T23:03:23.967Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -9843,8 +9843,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "65cf7584459f47a1fb8985fc92d6092af29e1d3f7e283d022217fd2c66ae2d5a",
-      "created_at": "2026-12-01T22:31:01.929Z"
+      "content_hash": "280e487d8c235b5c93f43015e03cdc228c364759f75b8c2bdca8c001a22b54af",
+      "created_at": "2026-12-01T23:03:22.159Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -33229,8 +33229,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-2-7b Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-research-knowledge-intelligence-meta-llama-llama-2-7b-c.md",
       "repository": "meta-llama/Llama-2-7b",
-      "content_hash": "8a0bdb887108d5035de70ef19bc7886fbc29f9af2b8fb9b9be0aa73e72367609",
-      "created_at": "2026-11-30T14:04:26.683Z"
+      "content_hash": "c1390327503e84562b4897e38184645954e6c8a198c3d4dddb7cf45382ae7a10",
+      "created_at": "2026-12-01T23:03:09.469Z"
     },
     "DOM-J-3CA866B9": {
       "record_id": "DOM-J-3CA866B9",
@@ -33286,8 +33286,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-2-7b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-2-7b-learnings-research-knowledge-intelligence-hf-meta-llama.md",
       "repository": "hf-meta-llama-llama-2-7b-learnings",
-      "content_hash": "7344a8b5bad74bd48a1b7e3451060aa1d3f4425fdd727f420b253cfc4b0d70ac",
-      "created_at": "2026-11-30T14:04:38.440Z"
+      "content_hash": "cdaee9939d165d0d84032b914ae67a55ae26cc44c80a81165226a9a48af409d5",
+      "created_at": "2026-12-01T23:03:20.943Z"
     },
     "DOM-H-DAFF8DAE": {
       "record_id": "DOM-H-DAFF8DAE",

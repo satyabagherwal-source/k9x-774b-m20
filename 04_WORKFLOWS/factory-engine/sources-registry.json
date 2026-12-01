@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T22:22:16.307Z",
+    "lastChecked": "2026-12-01T23:03:20.212Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T22:22:16.307Z"
+    "lastVerified": "2026-12-01T23:03:20.212Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T22:52:46.757Z",
-    "lastVerified": "2026-12-01T22:52:46.757Z",
+    "lastChecked": "2026-12-01T23:03:20.224Z",
+    "lastVerified": "2026-12-01T23:03:20.224Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1357,9 +1357,9 @@
   "lunasec-io-lunasec": {
     "name": "lunasec",
     "officialUrl": "https://github.com/lunasec-io/lunasec",
-    "lastChecked": "2026-12-01T18:32:37.310Z",
+    "lastChecked": "2026-12-01T23:03:15.232Z",
     "revisionIdentifier": "c6bb0762",
-    "lastVerified": "2026-12-01T18:32:37.310Z"
+    "lastVerified": "2026-12-01T23:03:15.232Z"
   },
   "seaql-sea-orm": {
     "name": "sea-orm",
@@ -4506,5 +4506,50 @@
     "lastChecked": "2026-12-01T22:52:44.258Z",
     "revisionIdentifier": "7dc1af6b",
     "lastVerified": "2026-12-01T22:52:44.258Z"
+  },
+  "smol-rs-smol": {
+    "name": "smol",
+    "officialUrl": "https://github.com/smol-rs/smol",
+    "lastChecked": "2026-12-01T23:03:05.236Z",
+    "revisionIdentifier": "41579301",
+    "lastVerified": "2026-12-01T23:03:05.236Z"
+  },
+  "hf-meta-llama-llama-2-7b": {
+    "name": "meta-llama/Llama-2-7b",
+    "officialUrl": "https://huggingface.co/meta-llama/Llama-2-7b",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T23:03:07.958Z",
+    "lastVerified": "2026-12-01T23:03:07.958Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-llama-2-7b",
+    "contentHash": "2c4baba9c8051f3a53122924f59b6cc795711b530e2529ddfb3c66696595b03c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "flipkart-recyclerlistview": {
+    "name": "recyclerlistview",
+    "officialUrl": "https://github.com/Flipkart/recyclerlistview",
+    "lastChecked": "2026-12-01T23:03:10.641Z",
+    "revisionIdentifier": "3485036e",
+    "lastVerified": "2026-12-01T23:03:10.641Z"
+  },
+  "encoredev-encore": {
+    "name": "encore",
+    "officialUrl": "https://github.com/encoredev/encore",
+    "lastChecked": "2026-12-01T23:03:12.851Z",
+    "revisionIdentifier": "4bd01c70",
+    "lastVerified": "2026-12-01T23:03:12.851Z"
+  },
+  "skytable-skytable": {
+    "name": "skytable",
+    "officialUrl": "https://github.com/skytable/skytable",
+    "lastChecked": "2026-12-01T23:03:17.710Z",
+    "revisionIdentifier": "146d8664",
+    "lastVerified": "2026-12-01T23:03:17.710Z"
   }
 }

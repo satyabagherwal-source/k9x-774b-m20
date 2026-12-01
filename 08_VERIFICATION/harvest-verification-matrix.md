@@ -15141,3 +15141,4 @@
 | `CYCLE-20261201-7YZG` | `2026-12-01T22:42:06.172Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11650` | Yes (`03d3d8ca...`) |
 | `CYCLE-20261201-814R` | `2026-12-01T22:42:08.955Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11651` | Yes (`638b380b...`) |
 | `CYCLE-20261201-LGNX` | `2026-12-01T22:52:35.613Z` | `mistralai/Mixtral-8x7B-Instruct-v0.1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-mistralai-mixtral-8x7b-instruct-v0.1-learnings.md` | Yes (`888e33bc...`) |
+| `CYCLE-20261201-Z1GL` | `2026-12-01T23:03:09.093Z` | `meta-llama/Llama-2-7b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-learnings.md` | Yes (`2c4baba9...`) |
