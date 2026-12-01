@@ -4,22 +4,22 @@
 {
   "source_repository": "wcandillon/react-native-skia",
   "source_url": "https://github.com/Shopify/react-native-skia",
-  "source_version": "caa24586",
+  "source_version": "cca0e618",
   "license": "MIT",
-  "timestamp": "2026-11-26T23:41:01.423Z",
+  "timestamp": "2026-12-01T19:51:39.546Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-wcandillon-react-native-skia",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `caa24586`).  
-> **License**: MIT | **Timestamp**: `2026-11-26T23:41:01.423Z`  
+> **Provenance**: Harvested from [wcandillon/react-native-skia](https://github.com/Shopify/react-native-skia) (Revision: `cca0e618`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T19:51:39.546Z`  
 > **Learning ID**: `learn-github-wcandillon-react-native-skia`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `wcandillon/react-native-skia` (Commit: `caa24586`)
+- **Target Repository**: `wcandillon/react-native-skia` (Commit: `cca0e618`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Shopify/react-native-skia](https://github.com/Shopify/react-native-skia))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-26T23:41:00.214Z  
+> **Harvest Timestamp**: 2026-12-01T19:51:37.368Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: High-performance React Native Graphics using Skia
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 8794 stars
+- **Stars / Engagement**: 8798 stars
 
 ---
 
@@ -879,7 +879,9 @@ private:
 #include <TargetConditionals.h>
 #endif
 
+#include <algorithm>
 #include <functional>
+#include <mutex>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -893,6 +895,7 @@ private:
 #include "include/core/SkColorSpace.h"
 #include "include/core/SkColorType.h"
 #include "include/gpu/graphite/dawn/DawnBackendContext.h"
+#include "rnskia/RNDawnFeatureLevel.h"
 #include "rnwgpu/DawnBlobCache.h"
 #include "utils/RNSkLog.h"
 
@@ -1010,6 +1013,84 @@ inline std::string toString(wgpu::StringView view) {
   return std::string(std::string_view(view));
 }
 
+// Dawn's instance-level warnings, which say why it dropped an adapter while
+// enumerating them: a Vulkan loader or instance that failed to initialize, a
+// driver reporting no physical device, or a physical device missing a feature
+// or limit Dawn requires at every feature level (PhysicalDeviceVk.cpp,
+// InitializeImpl). Dawn never returns these from EnumerateAdapters(); it
+// hands each one, once, to the instance logging callback, whose default only
+// writes it to logcat. DawnContext installs onInstanceLog() as that callback,
+// so that describeMissingAdapter() can name the reason in the error raised to
+// JS, where the app's own crash and RUM reporting picks it up.
+//
+// Only the first line of each message is kept: the rest is Dawn's context
+// and backtrace, which still reach the system log through onInstanceLog().
+class InstanceWarnings {
+public:
+  // Leaked on purpose: the Dawn instance logs into it for as long as the
+  // process lives (DawnContext is never destroyed), static destruction
+  // included.
+  static InstanceWarnings &get() {
+    static auto *warnings = new InstanceWarnings();
+    return *warnings;
+  }
+
+  void add(std::string_view message) {
+    auto end = message.find('\n');
+    std::string firstLine(message.substr(0, end));
+    if (firstLine.empty()) {
+      return;
+    }
+    std::lock_guard<std::mutex> lock(_mutex);
+    // Dawn already reports each message once per instance; the bound only
+    // keeps a misbehaving driver from growing the error without limit.
+    if (_messages.size() < kMaxMessages) {
+      _messages.push_back(std::move(firstLine));
+    }
+  }
+
+  std::vector<std::string> messages() const {
+    std::lock_guard<std::mutex> lock(_mutex);
+    return _messages;
+  }
+
+private:
+  static constexpr size_t kMaxMessages = 8;
+
+  InstanceWarnings() = default;
+
+  mutable std::mutex _mutex;
+  std::vector<std::string> _messages;
+};
+
+// The Dawn instance logging callback (see InstanceWarnings), for
+// DawnInstanceDescriptor::loggingCallbackInfo. Everything still goes to the
+// system log, as with Dawn's default callback; warnings and errors are also
+// kept for describeMissingAdapter().
+inline void onInstanceLog(WGPULoggingType type, WGPUStringView message,
+                          void * /* userdata1 */, void * /* userdata2 */) {
+  std::string text = toString(wgpu::StringView(message));
+  const char *level = "info";
+  switch (static_cast<wgpu::LoggingType>(type)) {
+  case wgpu::LoggingType::Verbose:
+    level = "verbose";
+    break;
+  case wgpu::LoggingType::Info:
+    break;
+  case wgpu::LoggingType::Warning:
+    level = "warning";
+    InstanceWarnings::get().add(text);
+    break;
+  case wgpu::LoggingType::Error:
+    level = "error";
+    InstanceWarnings::get().add(text);
+    break;
+  default:
+    break;
+  }
+  RNSkia::RNSkLogger::logToConsole(std::string("Dawn ") + level + ": " + text);
+}
+
 // What an adapter reports about itself, in the terms of GPUAdapterInfo.
 struct AdapterDescription {
   std::string backend;
@@ -1049,100 +1130,18 @@ constexpr auto kPlatformBackendType = wgpu::BackendType::Vulkan;
 
 // Why no adapter was found, for the error raised to JS: every adapter Dawn
 // can see on any backend and at the compatibility feature level, so that the
-// message tells a device without Vulkan apart from one whose driver falls
-// short of the WebGPU core requirements. On Android it names v2, which renders
-// with OpenGL ES on such devices.
+// message tells a device without Vulkan apart from one whose only adapters
+// are on another backend, followed by what Dawn reported while dropping
+// adapters (see InstanceWarnings), which says why a driver is missing from
+// that list. The Null backend is left out: it is Dawn's no-op backend for its
+// own tests, never a GPU, and listed alone it read as if Dawn had found one
+// (#4488). The Dawn build no longer includes it (see
+// scripts/dawn-configuration.ts); this covers binaries that still do. On
+// Android it names v2, which renders with OpenGL ES on such devices.
 inline std::string describeMissingAdapter(dawn::native::Instance *instance) {
   std::string message = "React Native Skia renders with ";
   message += backendTypeName(kPlatformBackendType);
-#ifdef __ANDROID__
-  message += " (Vulkan 1.1 or later)";
-#endif
-  message += " and found no GPU adapter meeting the WebGPU core requirements "
-             "on this device.";
-  wgpu::RequestAdapterOptions options;
-  options.featureLevel = wgpu::FeatureLevel::Compatibility;
-  auto adapters = instance->EnumerateAdapters(&options);
-  if (adapters.empty()) {
-    message += " No adapter is available on any backend.";
-  } else {
-    message += " Adapters found:";
-    for (const auto &adapter : adapters) {
-      auto info = describeAdapter(adapter.Get());
-      message += " [" + info.backend + ": " + info.device;
-      if (!info.description.empty()) {
-        message += ", " + info.description;
-      }
-      message += "]";
-    }
-  }
-#ifdef __ANDROID__
-  message += " v2 (react-native-skia@2) renders with OpenGL ES on devices "
-             "without Vulkan.";
-#endif
-  return message;
-}
-
-// Find the best matching GPU adapter for the current platform.
-// Sorts by adapter type (DiscreteGPU > IntegratedGPU > CPU) and selects the
-// first adapter matching the platform backend (Metal on Apple, Vulkan on
-// Android). Throws std::runtime_error, with a message describing the
-// device, when there is none.
-inline dawn::native::Adapter
-getMatchedAdapter(dawn::native::Instance *instance) {
-  constexpr auto kDefaultBackendType = kPlatformBackendType;
-
-  wgpu::RequestAdapterOptions options;
-  options.backendType = kDefaultBackendType;
-  options.featureLevel = wgpu::FeatureLevel::Core;
-
-  std::vector<dawn::native::Adapter> adapters =
-      instance->EnumerateAdapters(&options);
-  if (adapters.empty()) {
-    throw std::runtime_error(describeMissingAdapter(instance));
-  }
-
-  std::sort(adapters.begin(), adapters.end(),
-            [](dawn::native::Adapter a, dawn::native::Adapter b) {
-              wgpu::Adapter wgpuA = a.Get();
-              wgpu::Adapter wgpuB = b.Get();
-              wgpu::AdapterInfo infoA;
-              wgpu::AdapterInfo infoB;
-              wgpuA.GetInfo(&infoA);
-              wgpuB.GetInfo(&infoB);
-              return std::tuple(infoA.adapterType, infoA.backendType) <
-                     std::tuple(infoB.adapterType, infoB.backendType);
-            });
-
-  for (const auto &adapter : adapters) {
-    wgpu::Adapter wgpuAdapter = adapter.Get();
-    wgpu::AdapterInfo props;
-    wgpuAdapter.GetInfo(&props);
-    if (kDefaultBackendType == props.backendType) {
-      return adapter;
-    }
-  }
-
-  throw std::runtime_error(describeMissingAdapter(instance));
-}
-
-// Where requestDevice() reports what becomes of the device. A loss after
-// creation (a driver reset, the GPU out of memory, a device-level error)
-// goes to onLost with Dawn's reason and message, on whichever thread Dawn
-// detects it: possibly inside a call on the device itself, on the calling
-// thread. A creation failure leaves Dawn's message in creationFailure, for
-// the caller of requestDevice(): that callback runs inside CreateDevice, on
-// the calling thread. The listener must outlive the device.
-struct DeviceLostListener {
-  std::function<void(wgpu::DeviceLostReason reason, const std::string &message)>
-      onLost;
-  std::string creationFailure;
-};
-
-// The name WebGPU gives a loss reason (GPUDeviceLostReason, lower case).
-inline const char *deviceLostReasonName(wgpu::DeviceLostReason reason) {
-  switch (reason) {
-  case wg
+#ifdef 
 ```
 
 ### Core Architecture Module: `packages/skia/cpp/rnskia/RNSkWindowState.h`
@@ -1680,11 +1679,11 @@ private:
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4539** (2026-11-25): **iOS App Store Connect rejects build with ITMS-91063: invalid ".rnskia-skia.signature" and ".rnskia-dawn.signature"**
-  *Symptoms*: ### Description  I submitted my iOS app to App Store review and it was rejected during processing with an **"Invalid Binary"** status. This happened in a production build, so it blocks my release. I did not change any signing setup; the only recent change was adding react-native-skia (v3, prebuilt Skia/Dawn binaries).  Apple's email says: ITMS-91063: Invalid signature - Your app includes the **“.rnskia-skia.signature”** code signature file, which appears to be in an invalid format. If a new app includes a commonly used third-party SDK, or an app update adds a new commonly used third-party SDK, the SDK must include a valid signature file. For details about verifying the code signature for a third-party SDK, visit: https://developer.apple.com/documentation/xcode/verifying-the-origin-of-your-xcframeworks.  ITMS-91063: Invalid signature - Your app includes the **“.rnskia-dawn.signature”** code signature file, which appears to be in an invalid format. If a new app includes a commonly used third-party SDK, or an app update adds a new commonly used third-party SDK, the SDK must include a valid signature file. For details about verifying the code signature for a third-party SDK, visit: https://developer.apple.com/documentation/xcode/verifying-the-origin-of-your-xcframeworks.   ### React Native Skia Version  3.12.0  ### React Native Version  0.88.1  ### Using New Architecture  - [x] Enabled  ### Steps to Reproduce  NA  ### Snack, Code Example, Screenshot, or Link to Repository  NA  ##
+- **Issue #4554** (2026-11-30): **Host tests in `cpp-tests` give one failure message to several checks, so a `FAIL:` line does not say which check failed**
+  *Symptoms*: ### Description  I came across this going over `DeviceUsesTest.cpp`, the host test my PR #4357 adds: I had given one failure message to two of its checks, and once I fixed that there I looked for the same thing in `main`'s host tests. Three of them have it: `IdleTaskScheduleTest.cpp`, `ImageProviderTest.cpp` and `RedrawRequestTest.cpp` give five messages to 16 checks between them. It is a small pain point: it costs nothing until one of those checks fails, and then the `FAIL:` line alone does not say which one did.  Each file's helper prints only the message it is given ([`RedrawRequestTest.cpp#L21-L26`](https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp-tests/RedrawRequestTest.cpp#L21-L26)):  ```cpp void expect(bool condition, const char *what) {   if (!condition) {     std::fprintf(stderr, "FAIL: %s\n", what);     failures++;   } } ```  So `FAIL: the request posts a redraw` can come from any of seven checks in `RedrawRequestTest.cpp`, one of them ([L140](https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp-tests/RedrawRequestTest.cpp#L140)) in `aWindowThatCanPresentAgainAroundTheRedrawGetsOneRedraw`, which `main()` calls five times.  Expected: each check's message is its own, so a `FAIL:` line points at one check. Seen, at `main` `caa24586b`:  ``` react-native-skia caa24586b, Python 3.15.1 […] IdleTaskScheduleTest.cpp: 3 checks share the message "a thread t
 
-- **Issue #4519** (2026-11-24): **Android: wrapper C++ compile takes about 1.4 min per ABI on 2.15.5 (5+ min for four ABIs) Expo SDK 58 - This is a build-time regression, not a runtime bug.**
-  *Symptoms*: ### Description  I hit this myself after upgrading my Expo app from SDK 57 to SDK 58. My Android release builds on EAS went from about 24 minutes to 41-45 minutes, which is over the 45-minute limit of the free plan, so builds started getting cancelled.  I went through the Gradle logs to see where the time went. Most of the increase is in React Native's own app compile step, but react-native-skia is the slowest single library: the :react-native-skia:buildCMakeRelWithDebInfo tasks take about 5 minutes in total across the four ABIs. On @shopify/react-native-skia 2.11.0 with React Native 0.86 the same tasks did not stand out at all (under a minute in total, though that build had a warm ccache, so the comparison is not exact).  I understand the Skia engine itself is prebuilt and it is the wrapper that gets compiled. I expected that part to stay small. Is this compile time expected on 2.15.x, and is there any plan to ship the wrapper prebuilt for Android, or a recommended way to reduce it other than building fewer ABIs?  Earlier, on 2.14.0, the same step was running the EAS worker out of memory with four ABIs; 2.15.5 fixed that for me.  ### React Native Skia Version  2.15.5  ### React Native Version  0.88.1  ### Using New Architecture  - [x] Enabled  ### Steps to Reproduce  1. Expo SDK 58 app (expo 58.0.26), react-native 0.88.1, react-native-skia 2.15.5,    react-native-reanimated 4.7.1, react-native-worklets 0.13.0. 2. Build an Android release for all four ABIs on EAS Build (defau
+- **Issue #4553** (2026-11-30): **Android: an SkImage that wraps no image (`Skia.Image.MakeNull()`, a snapshot outside its surface) ends the app with SIGSEGV on `width()` and `readPixels()`**
+  *Symptoms*: ### Description  I came across this while reviewing the canvas and image readback code for #4356: an `SkImage` can wrap no native image, and its `width()` and `readPixels()` call through that null pointer. `Skia.Image.MakeNull()` makes one, and so does `surface.makeImageSnapshot(bounds)` for bounds outside the surface ([`JsiSkSurface.h#L153-L154`](https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp/api/JsiSkSurface.h#L153-L154): "the image returned is a null one"). On `main`, `width()` or `readPixels()` on such an image ends the app with SIGSEGV, for a GPU and a raster surface's snapshot alike.  Expected: `width()` answers or throws, and `readPixels()` resolves `null` or rejects; its doc says it resolves "to null when nothing could be read" ([`Image.ts#L122-L127`](https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/src/skia/types/Image/Image.ts#L122-L127)). Seen: each of the four cases in the gist's spec ends the app, the top frame of its backtrace `JsiSkImage::width()` or `JsiSkImage::readPixels`. The reproducer's output on a Galaxy S23:  ``` react-native-skia caa24586b, react-native 0.88.1, SM-S911B on Android 14 (arm64-v8a), APK sha256 218b127c127c… device: samsung SM-S911B, Android 14, arm64-v8a case 1: Skia.Image.MakeNull().width()   11-30 18:40:55.525 22413 22449 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x20 in tid 22449 (mqt
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1701,498 +1700,1021 @@ private:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `13bdf30c` (2026-11-25)
-**Commit Message**: fix(🍏): don't name build stamps .signature (ITMS-91063) (#4540)
+### Incident Patch 1: `bde4bf81` (2026-12-01)
+**Commit Message**: fix(🎨): reject an invalid update of a prop that may be unset (#4569)
 
-* fix(🍏): don't name build stamps .signature (ITMS-91063)
+* perf(🎨): keep animated values out of the recorder's commands
 
-Xcode collects *.signature files from build products into the archive,
-so App Store Connect validated our incremental-build stamps as XCFramework
-code signatures and rejected the upload. Use a .stamp extension and remove
-stamps left behind by previous builds.
+Commands are recorded once and no longer change: every prop is a Prop<T>,
+a recorded value or a cell of a block of values. A read of the shared values
+fills its own block and publishes it with a pointer swap, so a replay never
+waits on a lock and the mapper never waits on a replay. What a command derives
+from its props (shaders, filters, paints) is cached per command and rebuilt
+only when one of its values changed.
 
-Fixes #4539
+Recording.h, the commands and the replay no longer include JSI: the JS front
+end stays in RNRecorder.h. This is the step that lets the same recorder be
+compiled for the web.
 
-* test(🍏): guard against *.signature files in Apple build products
+Adds cpp-tests/RecordingTest.cpp (no JSI on the include path, also run under
+the thread sanitizer), cpp-tests/RecorderTest.cpp (Hermes), and a host
+benchmark, yarn bench-cpp.
 
-A unit test runs the assembly and staging steps of the Xcode phase and
-fails if they leave a *.signature file behind, and the iOS CI job checks
-the real build products after xcodebuild.
+* fix(🎨): rename recorder/Recording.h to RNRecording.h
 
-* ci(🍏): skip react-native-webgpu's stamp until it ships the fix
+The name clashed with Skia's include/gpu/graphite/Recording.h, which the duplicate header check in copy-skia-headers rejects (it breaks iOS header maps).
 
-The example installs a react-native-webgpu release that still writes
-.rnwgpu-dawn.signature; wcandillon/react-native-webgpu#655 fixes it.
+* fix(🎨): address the recorder review findings
 
-**File**: `.github/workflows/ci.yml` (modified, +16/-0)
+- readSharedValues returns early
+
+**File**: `packages/skia/cpp-tests/RecorderTest.cpp` (modified, +35/-0)
 ```diff
-@@ -597,6 +597,22 @@ jobs:
-               exit 1
-             }
- 
-+      # Xcode collects *.signature files from build products into the archive,
-+      # and App Store Connect rejects any that is not an XCFramework code
-+      # signature (ITMS-91063, #4539). No build phase may leave one there.
-+      # The react-native-webgpu release the example installs still writes
-+      # .rnwgpu-dawn.signature (fixed in wcandillon/react-native-webgpu#655):
-+      # drop the exclusion once the example is on a release with that fix.
-+      - name: Check build products for *.signature files
-+        run: |
-+          signatures=$(find "$DERIVED_DATA/Build/Products" -name '*.signature' \
-+            -not -path '*/ReactNativeWebGPUBinaries/*')
-+          if [ -n "$signatures" ]; then
-+            echo "::error::Build products contain *.signature files, which App Store Connect rejects (ITMS-91063):"
-+            echo "$signatures"
-+            exit 1
-+          fi
-+
-       # React Native's prebuilt core, which the example installs since 0.88, is
-       # compiled with Metro on 8081: an RCT_METRO_PORT build setting no longer
-       # reaches it.
-```
-
-**File**: `packages/skia/scripts/__tests__/prepare-apple-binaries.spec.ts` (added, +93/-0)
-```diff
-@@ -0,0 +1,93 @@
-+import { execFileSync } from "child_process";
-+import fs from "fs";
-+import os from "os";
-+import path from "path";
-+
-+const script = path.join(__dirname, "..", "prepare-apple-binaries.sh");
-+
-+// Every file below `directory`, relative to it.
-+const walk = (directory: string): string[] =>
-+  fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-+    const file = path.join(directory, entry.name);
-+    return entry.isDirectory()
-+      ? walk(file).map((child) => path.join(entry.name, child))
-+      : [entry.name];
-+  });
-+
-+// Runs the assembly and linker staging steps of the Xcode phase against a
-+// local archive. The macOS-only ditto and plutil are stubbed so the test also
-+// runs on Linux.
-+const prepare = (root: string) =>
-+  execFileSync(
-+    "/bin/bash",
-+    [
-+      "-c",
-+      `set -Eeuo pipefail
-+source "$1"
-+ditto() { mkdir -p "$2"; cp -R "$1"/. "$2"; }
-+json_strings() { echo arm64; }
-+WORK_DIR="$2/work"; mkdir -p "$WORK_DIR"; TEMP_PATHS=()
-+SDK=iphoneos VERSION=0.0.0 SOURCE_SIGNATURE=source MODULE=skia
-+MODULE_LIBRARIES=(libskia.a) META_IDENTIFIER=ios-arm64 META_ARCHS=arm64
-+SOURCE_DIRECTORY="$2/source" CONTAINERS="$2/assembly" OUTPUT="$2/output"
-+assemble_module
-+CONTAINER_ROOT="$CONTAINERS/$MODULE"
-+stage_module`,
-+      "prepare",
-+      script,
-+      root,
-+    ],
-+    { stdio: "pipe" }
-+  );
-+
-+// Xcode collects *.signature files from build products into the archive, and
-+// App Store Connect rejects any that is not an XCFramework code signature
-+// (ITMS-91063, #4539). Build bookkeeping must never use that extension.
-+describe("prepare-apple-binaries.sh", () => {
-+  let root: string;
-+
-+  beforeEach(() => {
-+    root = fs.mkdtempSync(path.join(os.tmpdir(), "rnskia-prepare-"));
-+    fs.mkdirSync(path.join(root, "source"));
-+    fs.writeFileSync(path.join(root, "source", "libskia.a"), "archive");
-+    fs.writeFileSync(
-+      path.join(root, "source", "metadata.json"),
-+      '{"architectures":["arm64"]}'
-+    );
-+  });
-+
-+  afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
-+
-+  const signatures = () =>
-+    ["output", "assembly"].flatMap((directory) =>
-+      walk(path.join(root, directory))
-+        .filter((file) => file.endsWith(".signature"))
-+        .map((file) => path.join(directory, file))
-+    );
-+
-+  it("stages the library without writing *.signature files", () => {
-+    prepare(root);
-+    expect(
-+      fs.readFileSync(path.join(root, "output", "librnskia_skia.a"), "utf8")
-+    ).toBe("archive");
-+    expect(signatures()).toEqual([]);
-+    // An incremental build reuses the stamps and still writes none.
-+    prepare(root);
-+    expect(signatures()).toEqual([]);
-+  });
-+
-+  it("removes the *.signature stamps of earlier releases", () => {
-+    // Archive build folders persist, so 3.12 stamps would still be uploaded.
-+    fs.mkdirSync(path.join(root, "output"));
-+    fs.writeFileSync(path.join(root, "output", ".rnskia-skia.signature"), "");
-+    fs.mkdirSync(path.join(root, "assembly", "skia", ".slices"), {
-+      recursive: true,
-+    });
-+    fs.writeFileSync(
-+      path.join(root, "assembly", "skia", ".slices", "iphoneos.signature"),
-+      ""
-+    );
-+    prepare(root);
-+    expect(signatures()).toEqual([]);
-+  });
-+});
-```
-
-**File**: `packages/skia/scripts/prepare-apple-binaries.sh` (modified, +9/-3)
-```diff
-@@ -212,7 +212,7 @@ copy_library() {
- # The caller holds the assembly lock across both assembly and linker staging.
- assemble_module() {
-   local root="$CONTAINERS/$MODULE" library existing=true temporary previous='' old_archs platform variant ignored deployment
--  local signature_file="$CONTAINERS/$MODULE/.slices/$SDK.signature"
-+  local signature_file="$CONTAINERS/$MODULE/.slices/$SDK.stamp"
-   CONTAINER_ROOT="$root"
-   for library in "${MODULE_LIBRARIES[@]}"; do
-     if [[ ! -f "$root/${library%.a}.xcframework/$META_IDENTIFIER/$library" || ! -f "$root/${library%.a}.xcframework/Info.plist" ]]; then existing=false; fi
-@@ -228,6 +228,7 @@ assemble_module() {
-     previous="$platform-$(printf '%s\n' "$old_archs" | LC_ALL=C sort | paste -sd _ -)${variant:+-$variant}"
-   fi
-   mkdir -p "$temporary/.slices"
-+  rm -f "$temporary/.slices/$SDK.signature"
-   cp "$SOURCE_DIRECTORY/metadata.json" "$temporary/.slices/$SDK.json"
-   for library in "${MODULE_LIBRARIES[@]}"; do
-     local container="$temporary/${library%.a}.xcframework"
-@@ -236,7 +237,7 @@ assemble_module() {
-     copy_library "$SOURCE_DIRECTORY/$library" "$container/$META_IDENTIFIER/$library"
-     write_xcframework_plist "$container" "$library" "$temporary/.slices"
-   done
--  printf '%s\n' "$SOURCE_SIGNATURE" > "$temporary/.slices/$SDK.signature"
-+  printf '%s\n' "$SOURCE_SIGNATURE" > "$temporary/.slices/$SDK.stamp"
-   replace_directory "$temporary" "$root"
-   note "Prepared $SDK XCFramework slices ($(printf '%s' "$META_ARCHS" | tr '\n' ' '))"
+@@ -202,6 +202,40 @@ void testErrors(jsi::Runtime &runtime) {
+   expect(unread.recorder->isReady(), "ready after it");
  }
-@@ -248,10 +249,15 @@ assemble_module() {
- # rather than dynamic frameworks copied into the app's Frameworks directory.
- # Build-product stamps include SDK/version/source identity, avoiding equal-size
- # archives from another platform and unnecessary copies on incremental builds.
-+# Stamps must never use the .signature extension: Xcode collects *.signature
-+# files from build products into the archive, and App Store Connect rejects
-+# them as invalid XCFramework code signatures (ITMS-91063).
- stage_module() {
--  local library destination temporary stamp="$OUTPUT/.rnskia-$MODULE.signature"
-+  local library destination temporary stamp="$OUTPUT/.rnskia-$MODULE.stamp"
-   local signature="$SDK:$VERSION:$SOURCE_SIGNATURE" name
-   mkdir -p "$OUTPUT"
-+  # Archive build folders persist across runs; drop stamps from older releases.
-+  rm -f "$OUTPUT/.rnskia-$MODULE.signature"
-   for library in "${MODULE_LIBRARIES[@]}"; do
-     name="${library#lib}"
-     destination="$OUTPUT/librnskia_$name"
+ 
++// The width of a rectangle may be unset (it can be given as a rect), but an
++// update must not be able to unset it with a value that is not a number.
++const char *kGrowingSquare = R"JS(
++  var width = sv(10);
++  rect({ x: 0, y: 0, width: width, height: 10, color: "red" });
++  return { width: width, values: recorder.getSharedValues() };
++)JS";
++
++void testInvalidOptionalValue(jsi::Runtime &runtime) {
++  Scene scene(runtime, kGrowingSquare);
++  scene.set("width", "30");
++  expect(!scene.read().has_value(), "a size reads");
++  expect(scene.draw(25, 5) == SK_ColorRED, "the size is drawn");
++
++  for (const char *invalid : {"'nope'", "({})"}) {
++    scene.set("width", invalid);
++    expect(scene.read().has_value(), "an invalid size is reported");
++    expect(scene.draw(25, 5) == SK_ColorRED,
++           "an invalid size leaves the property as it was");
++    scene.set("width", "30");
++    scene.read();
++  }
++
++  scene.set("width", "null");
++  expect(!scene.read().has_value(), "null unsets a property that may be unset");
++  bool threw = false;
++  try {
++    scene.draw(25, 5);
++  } catch (const std::runtime_error &error) {
++    threw = std::string(error.what()) == "Invalid properties received for Rect";
++  }
++  expect(threw, "a rectangle without a size says so when it replays");
++}
++
+ void testSelector(jsi::Runtime &runtime) {
+   Scene scene(runtime, R"JS(
+     var position = sv({ x: 20 });
+@@ -362,6 +396,7 @@ int main() {
+   testStaticScene(runtime);
+   testSharedByProps(runtime);
+   testErrors(runtime);
++  testInvalidOptionalValue(runtime);
+   testSelector(runtime);
+   testObjectValues(runtime);
+   testPicture(runtime);
+```
+
+**File**: `packages/skia/cpp/api/recorder/Convertor.h` (modified, +29/-2)
+```diff
+@@ -83,6 +83,33 @@ template <typename T> bool differs(const T &previous, const T &next) {
+   }
+ }
+ 
++template <typename T> struct OptionalOf {
++  static constexpr bool value = false;
++};
++template <typename T> struct OptionalOf<std::optional<T>> {
++  static constexpr bool value = true;
++  using Inner = T;
++};
++
++/**
++ * The value of a shared value for a property of type T. A property that may
++ * be unset is unset by null or undefined, and any other value must be valid:
++ * a recorded prop that cannot be read is dropped (makeOptionalPropertyValue),
++ * but an update that cannot be read must fail, so that the property keeps
++ * its last valid value (see Recorder::readSlot).
++ */
++template <typename T>
++T readAnimatedValue(jsi::Runtime &runtime, const jsi::Value &value) {
++  if constexpr (OptionalOf<T>::value) {
++    if (value.isNull() || value.isUndefined()) {
++      return std::nullopt;
++    }
++    return getPropertyValue<typename OptionalOf<T>::Inner>(runtime, value);
++  } else {
++    return getPropertyValue<T>(runtime, value);
++  }
++}
++
+ /**
+  * Returns whether the value written differs from the one the cell held, for
+  * what a command derived from the previous one (see Command::derive).
+@@ -91,13 +118,13 @@ template <typename T>
+ bool writeValue(jsi::Runtime &runtime, const jsi::Value &value,
+                 ValueBlock &values, int32_t cell) {
+   if constexpr (Prop<T>::kNumeric) {
+-    const T converted = getPropertyValue<T>(runtime, value);
++    const T converted = readAnimatedValue<T>(runtime, value);
+     const bool changed = differs(values.template read<T>(cell), converted);
+     values.write(cell, converted);
+     return changed;
+   } else {
+     auto converted =
+-        std::make_shared<const T>(getPropertyValue<T>(runtime, value));
++        std::make_shared<const T>(readAnimatedValue<T>(runtime, value));
+     const T *previous = values.template object<T>(cell);
+     const bool changed = previous == nullptr || differs(*previous, *converted);
+     values.bind(cell, std::move(converted));
+```
+
+**File**: `packages/skia/cpp/api/recorder/Drawings.h` (modified, +6/-2)
+```diff
+@@ -98,9 +98,13 @@ class RectCmd : public Command {
+     if (const auto rect = props.rect.get(values)) {
+       ctx->canvas->drawRect(rect.value(), ctx->getPaint());
+     } else {
++      const auto width = props.width.get(values);
++      const auto height = props.height.get(values);
++      if (!width.has_value() || !height.has_value()) {
++        throw std::runtime_error("Invalid properties received for Rect");
++      }
+       auto rct = SkRect::MakeXYWH(props.x.get(values), props.y.get(values),
+-                                  props.width.get(values).value(),
+-                                  props.height.get(values).value());
++                                  width.value(), height.value());
+       ctx->canvas->drawRect(rct, ctx->getPaint());
+     }
+   }
 ```
 
 ---
 
-### Incident Patch 2: `d0e4075f` (2026-11-26)
-**Commit Message**: fix(🔤): accept a TypefaceFontProvider wherever a FontMgr is expected (#4541)
+### Incident Patch 2: `c4dc65d4` (2026-12-01)
+**Commit Message**: feat(💾): expose the GPU memory budgets to JS (#4556) (#4557)
 
-Skia.SVG.MakeFromString and MakeFromData document useFonts() as their
-font manager, and SkTypefaceFontProvider extends SkFontMgr in the types,
-on the web and in Skia itself. On iOS and Android, JsiSkFontMgr::fromValue
-only accepted a JsiSkFontMgr, so passing a provider threw "Expected FontMgr
-but got different type".
+Skia.setGpuBudgets({ context, recorder, imageCache }) sets the budgets of the Graphite context, of each drawing recorder and of the image cache, and Skia.getGpuMemory() reads what each holds against its budget ({ bytes, budget }). The defaults are unchanged.
 
-fromValue now also unwraps a JsiSkTypefaceFontProvider; anything else still
-goes through the strict check.
+A recorder belongs to the thread that records on it, so each one adopts a new budget and publishes what it holds on its own thread (RNSkGpuBudgets.h): the calling thread at once, the render threads in their idle task, a worklet runtime at its next draw. The recorder budget caps the size-based budget of offscreen surfaces; upload recorders keep 0. A lowered image cache budget releases the least recently used textures. A replacement device is made with the budgets JS set. No-op stubs on the web.
 
-**File**: `packages/skia/cpp/api/JsiSkFontMgr.h` (modified, +6/-0)
+**File**: `packages/skia/cpp-tests/ImageProviderTest.cpp` (modified, +10/-0)
 ```diff
-@@ -10,6 +10,7 @@
- #include "JsiSkFontStyle.h"
- #include "JsiSkNativeObjects.h"
- #include "JsiSkTypeface.h"
-+#include "JsiSkTypefaceFontProvider.h"
- #include "utils/RNSkLog.h"
- #include <jsi/jsi.h>
- 
-@@ -71,6 +72,11 @@ class JsiSkFontMgr
- 
-   static sk_sp<SkFontMgr> fromValue(jsi::Runtime &runtime,
-                                     const jsi::Value &obj) {
-+    // A TypefaceFontProvider (what useFonts returns) is an SkFontMgr too.
-+    if (auto provider =
-+            tryGetJsiObject<JsiSkTypefaceFontProvider>(runtime, obj)) {
-+      return provider->getObject();
-+    }
-     return objectFromValue(runtime, obj);
+@@ -176,6 +176,16 @@ int main() {
+     return fail("the release listener was told of a release that did not "
+                 "happen");
    }
- 
++  // The budget JS sets (Skia.setGpuBudgets): lowering it on an empty cache
++  // releases nothing.
++  if (ImageProvider::budget() != ImageProvider::kDefaultBudgetInBytes) {
++    return fail("the cache does not start with the default budget");
++  }
++  ImageProvider::setBudget(0);
++  if (ImageProvider::budget() != 0 || releases != 0) {
++    return fail("setting the budget of an empty cache misbehaves");
++  }
++  ImageProvider::setBudget(ImageProvider::kDefaultBudgetInBytes);
+   ImageProvider::setReleaseListener(nullptr);
+   std::printf("ImageProviderTest: passed\n");
+   return 0;
 ```
 
-**File**: `packages/skia/src/renderer/__tests__/e2e/SVG.spec.tsx` (modified, +92/-1)
+**File**: `packages/skia/cpp/api/JsiSkApi.h` (modified, +93/-0)
 ```diff
-@@ -3,7 +3,9 @@ import fs from "fs";
- import React from "react";
+@@ -1,5 +1,7 @@
+ #pragma once
  
- import { checkImage, docPath, itRunsE2eOnly } from "../../../__tests__/setup";
--import { importSkia, surface } from "../setup";
-+import { importSkia, resolveFile, surface } from "../setup";
++#include <cstddef>
++#include <limits>
+ #include <memory>
+ #include <mutex>
+ #include <optional>
+@@ -14,7 +16,10 @@
+ #include "rnskia/RNSkRuntimeScheduler.h"
+ 
+ #include "rnskia/RNDawnContext.h"
++#include "rnskia/RNImageProvider.h"
++#include "rnskia/RNSkGpuBudgets.h"
+ #include "rnskia/RNSkGpuPurge.h"
++#include "rnskia/RNSkThreadPool.h"
+ 
+ #include "JsiSkAnimatedImage.h"
+ #include "JsiSkAnimatedImageFactory.h"
+@@ -175,6 +180,62 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
+     RNSkGpuPurge::request();
+     return jsi::Value::undefined();
+   }
++  JSI_HOST_FUNCTION(setGpuBudgets) {
++    if (count < 1 || !arguments[0].isObject()) {
++      throw RNJsi::NamedError("TypeError",
++                              "setGpuBudgets expects an object of budgets.");
++    }
++    auto budgets = arguments[0].asObject(runtime);
++    // All are checked before any is applied.
++    auto context = readBudget(runtime, budgets, "context");
++    auto recorder = readBudget(runtime, budgets, "recorder");
++    auto imageCache = readBudget(runtime, budgets, "imageCache");
++    if (context) {
++      RNSkGpuBudgets::setContext(*context);
++      // Before the GPU is first used, the context is made with it.
++      if (auto *dawn = DawnContext::peekInstance()) {
++        dawn->setContextBudget(*context);
++      }
++    }
++    if (recorder) {
++      RNSkGpuBudgets::setRecorder(*recorder);
++      // Each recorder adopts it on its own thread: this one now, the render
++      // threads in their idle task, the others at their next use.
++      DawnContext::updateThreadRecorderBudget();
++      if (DawnContext::peekInstance() != nullptr) {
++        RNSkThreadPool::getInstance().requestIdleTask();
++      }
++    }
++    if (imageCache) {
++      ImageProvider::setBudget(*imageCache);
++    }
++    return jsi::Value::undefined();
++  }
++  JSI_HOST_FUNCTION(getGpuMemory) {
++    // This thread's recorder is read as of now, the others as of their
++    // latest use or trim (see RNSkGpuBudgets).
++    DawnContext::updateThreadRecorderBudget();
++    DawnContext::MemoryUsage context{0, RNSkGpuBudgets::context()};
++    if (auto *dawn = DawnContext::peekInstance()) {
++      context = dawn->contextMemory();
++    }
++    auto usage = [&runtime](size_t bytes, size_t budget) {
++      jsi::Object result(runtime);
++      result.setProperty(runtime, "bytes", static_cast<double>(bytes));
++      result.setProperty(runtime, "budget", static_cast<double>(budget));
++      return result;
++    };
++    jsi::Object result(runtime);
++    result.setProperty(runtime, "context",
++                       usage(context.bytes, context.budget));
++    result.setProperty(runtime, "recorders",
++                       usage(RNSkGpuBudgets::recorderBytes(),
++                             RNSkGpuBudgets::recorderBudgets()));
++    result.setProperty(
++        runtime, "imageCache",
++        usage(ImageProvider::bytesUsed(), ImageProvider::budget()));
++    return result;
++  }
+   JSI_HOST_FUNCTION(getNativeDevice) {
+     // Raw WGPUDevice pointer of the Graphite device, as a BigInt. Consumed by
+     // react-native-webgpu's importDevice(), which AddRefs it; the pointer
+@@ -276,6 +337,10 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
+   static void definePrototype(jsi::Runtime &runtime, jsi::Object &prototype) {
+     installHostMethod(runtime, prototype, "purgeGpuResources",
+                       &JsiSkApi::purgeGpuResources);
++    installHostMethod(runtime, prototype, "setGpuBudgets",
++                      &JsiSkApi::setGpuBudgets);
++    installHostMethod(runtime, prototype, "getGpuMemory",
++                      &JsiSkApi::getGpuMemory);
+     installHostMethod(runtime, prototype, "getNativeDevice",
+                       &JsiSkApi::getNativeDevice);
+     installGetterWithRuntime(runtime, prototype, "gpu", &JsiSkApi::getGpu);
+@@ -333,6 +398,34 @@ class JsiSkApi : public JsiSkNativeObject<JsiSkApi> {
+   }
+ 
+ private:
++  /**
++   A budget of Skia.setGpuBudgets(), in bytes: none when the property is
++   undefined, which leaves that budget as it is. Throws for anything but a
++   number at least 0; one too large for size_t is capped.
++   */
++  static std::optional<size_t> readBudget(jsi::Runtime &runtime,
++                                          const jsi::Object &budgets,
++                                          const char *name) {
++    auto value = budgets.getProperty(runtime, name);
++    if (value.isUndefined()) {
++      return std::nullopt;
++    }
++    if (!value.isNumber()) {
++      throw RNJsi::NamedError("TypeError", std::string("setGpuBudgets: ") +
++                                               name + " must be a number.");
++    }
++    const double bytes = value.asNumber();
++    // Also false for NaN.
++    if (!(bytes >= 0)) {
++      throw RNJsi::NamedError("RangeError", std::string("setGpuBudgets: ") +
++                                                name + " must be at least 0.");
++    }
++    if (bytes >= static_cast<double>(std::numeric_lim
+```
+
+**File**: `packages/skia/cpp/rnskia/RNDawnContext.h` (modified, +65/-8)
+```diff
+@@ -26,6 +26,7 @@
+ #include "RNDawnUtils.h"
+ #include "RNImageProvider.h"
+ #include "RNSkGpuActivity.h"
++#include "RNSkGpuBudgets.h"
+ #include "RNSkPipelineWarmup.h"
+ #include "RNSkThreadPool.h"
+ #include "rnwgpu/DawnBlobCache.h"
+@@ -425,7 +426,7 @@ class DawnContext {
+    Throws when no recorder can be made.
+    */
+   skgpu::graphite::Recorder *getRecorder() {
+-    return currentRecorder(threadSlot());
++    return drawingRecorder(threadSlot());
+   }
+ 
+   /** A thread's recorder with the generation it was made for. */
+@@ -442,7 +443,7 @@ class DawnContext {
+    */
+   RecorderRef getThreadRecorder() {
+     auto &slot = threadSlot();
+-    auto *recorder = currentRecorder(slot);
++    auto *recorder = drawingRecorder(slot);
+     return {recorder, slot.generation};
+   }
+ 
+@@ -1028,6 +1029,42 @@ class DawnContext {
+     return dawn::native::ReduceMemoryUsage(device.Get());
+   }
+ 
++  /** What a GPU memory cache holds and its budget, in bytes. */
++  struct MemoryUsage {
++    size_t bytes = 0;
++    size_t budget = 0;
++  };
++
++  /**
++   Gives the Graphite context of the device in use the budget JS set (see
++   RNSkGpuBudgets, which a replacement device reads when made). Lowered, the
++   context frees the oldest of what it keeps. Any thread.
++   */
++  void setContextBudget(size_t bytes) {
++    std::lock_guard<std::mutex> lock(_mutex);
++    _current.load(std::memory_order_acquire)
++        ->context->setMaxBudgetedBytes(bytes);
++  }
++
++  /** What the Graphite context of the device in use holds. Any thread. */
++  MemoryUsage contextMemory() {
++    std::lock_guard<std::mutex> lock(_mutex);
++    auto *context = _current.load(std::memory_order_acquire)->context.get();
++    return {context->currentBudgetedBytes(), context->maxBudgetedBytes()};
++  }
++
++  /**
++   Has the drawing recorder of the calling thread adopt the budget JS set
++   (see RNSkGpuBudgets), now rather than at its next use. Never makes a
++   recorder. Any thread.
++   */
++  static void updateThreadRecorderBudget() {
++    auto &slot = threadSlot();
++    if (slot.recorder != nullptr) {
++      slot.budget.update(*slot.recorder);
++    }
++  }
++
+ private:
+   struct Probe {
+     DawnContext *instance = nullptr;
+@@ -1069,6 +1106,9 @@ class DawnContext {
+     uint64_t generation = 0;
+     // The latest trim (see trimThreadIfDue).
+     std::chrono::steady_clock::time_point lastTrim{};
++    // The drawing recorder's budget (see RNSkGpuBudgets); unused for the
++    // upload recorder.
++    RNSkRecorderBudget budget;
+     ~ThreadRecorder() {
+       if (recorder == nullptr) {
+         return;
+@@ -1293,6 +1333,8 @@ class DawnContext {
+     skgpu::graphite::ContextOptionsPriv contextOptionsPriv;
+     ctxOptions.fOptionsPriv = &contextOptionsPriv;
+     ctxOptions.fOptionsPriv->fStoreContextRefInRecorder = true;
++    // The budget JS set (Skia.setGpuBudgets), on a replacement device too.
++    ctxOptions.fGpuBudgetInBytes = RNSkGpuBudgets::context();
+     // Records the pipelines the frames compile, for the next launch (see
+     // RNSkPipelineWarmup).
+     RNSkPipelineWarmup::getInstance().install(ctxOptions);
+@@ -1333,12 +1375,13 @@ class DawnContext {
+ 
+   /**
+    A recorder for the device in use; `forUploads` for the upload recorder of
+-   a thread (see upload()). Called with the context lock held.
++   a thread (see upload()). A drawing recorder gets the recorder budget JS
++   set, `budget` at most (see RNSkGpuBudgets). Called with the context lock
++   held.
+    */
+-  std::unique_ptr<skgpu::graphite::Recorder> makeRecorderLocked(
+-      bool forUploads = false,
+-      size_t budget =
+-          skgpu::graphite::RecorderOptions::kDefaultRecorderBudget) {
++  std::unique_ptr<skgpu::graphite::Recorder>
++  makeRecorderLocked(bool forUploads = false,
++                     size_t budget = RNSkGpuBudgets::kNoLimit) {
+     auto *current = _current.load(std::memory_order_acquire);
+     if (forUploads) {
+       // Skia's default image provider, and no budget: the textures it makes
+@@ -1351,7 +1394,7 @@ class DawnContext {
+       return current->context->makeRecorder(options);
+     }
+     skgpu::graphite::RecorderOptions options;
+-    options.fGpuBudgetInBytes = budget;
++    options.fGpuBudgetInBytes = RNSkGpuBudgets::recorder(budget);
+     // The provider uploads through upload() (see ImageProvider), and serves
+     // the recorder textures of the device in use only. The context is never
+     // destroyed, so the capture is safe.
+@@ -1423,6 +1466,17 @@ class DawnContext {
+     return slot.recorder.get();
+   }
+ 
++  /**
++   currentRecorder() for the drawing recorder of a thread, with the budget JS
++   set (see RNSkGpuBudgets): applied, and what it holds published, at each
++   use.
++   */
++  skgpu::graphite::Recorder *drawingRecorder(ThreadRecorder &slot) {
++    auto *recorder = currentRecorder(slot);
++    slot.budget.update(*recorder);
++    return recorder;
++  }
++
+   /**
+    The generation a thread's recorder was made for (see currentRecorder); 0
+    for any other recorder. Called with t
+```
+
+**File**: `packages/skia/cpp/rnskia/RNImageProvider.h` (modified, +42/-2)
+```diff
+@@ -89,7 +89,10 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
+    */
+   using Uploader = std::function<Upload(const SkImage *image, bool mipmapped)>;
+ 
+-  /** Bytes of textures the cache keeps before releasing the oldest. */
++  /**
++   Bytes of textures the cache keeps before releasing the oldest, unless JS
++   set another budget (Skia.setGpuBudgets, see setBudget).
++   */
+   static constexpr size_t kDefaultBudgetInBytes = 128 * 1024 * 1024;
+   /** An entry not drawn for that long is released. */
+   static constexpr std::chrono::seconds kMaxUnusedAge{10};
+@@ -151,9 +154,20 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
+     return shared.endUpload(lookup.key, std::move(upload));
+   }
+ 
+-  /** Bytes of textures held, for tests and diagnostics. */
++  /** Bytes of textures held (Skia.getGpuMemory). */
+   static size_t bytesUsed() { return cache().bytesUsed(); }
+ 
++  /** The budget of the cache, in bytes (see kDefaultBudgetInBytes). */
++  static size_t budget() { return cache().budget(); }
++
++  /**
++   Skia.setGpuBudgets(): sets the budget of the cache. Lowered, the textures
++   used least recently are released until the cache is within it, all of
++   them for a budget of 0; what draws them uploads them again, keeping the
++   newest one (see endUpload). Any thread.
++   */
++  static void setBudget(size_t bytes) { cache().setBudget(bytes); }
++
+   /** Number of textures held, for tests and diagnostics. */
+   static size_t count() { return cache().count(); }
+ 
+@@ -329,6 +343,32 @@ class ImageProvider : public skgpu::graphite::ImageProvider {
+       return _bytes;
+     }
+ 
++    size_t budget() {
++      std::lock_guard<std::mutex> lock(_mutex);
++      return _budget;
++    }
++
++    void setBudget(size_t bytes) {
++      // Released outside the lock, and the listener told after, as in
++      // endUpload().
++      std::vector<sk_sp<SkImage>> released;
++      std::function<void()> listener;
++      {
++        std::lock_guard<std::mutex> lock(_mutex);
++        _budget = bytes;
++        while (_bytes > _budget && !_entries.empty()) {
++          eraseLocked(std::prev(_entries.end()), released);
++        }
++        if (!released.empty()) {
++          listener = _releaseListener;
++        }
++      }
++      released.clear();
++      if (listener) {
++        listener();
++      }
++    }
++
+     size_t count() {
+       std::lock_guard<std::mutex> lock(_mutex);
+       return _entries.size();
+```
+
+**File**: `packages/skia/cpp/rnskia/RNSkGpuBudgets.h` (added, +144/-0)
+```diff
+@@ -0,0 +1,144 @@
++#pragma once
++
++#include <algorithm>
++#include <atomic>
++#include <cstddef>
++#include <limits>
++
++#include "include/gpu/graphite/ContextOptions.h"
++#include "include/gpu/graphite/Recorder.h"
++
++namespace RNSkia {
++
++/**
++ * Skia.setGpuBudgets() and Skia.getGpuMemory(): the GPU budgets JS sets, and
++ * what the recorders hold against them.
++ *
++ * A budget is how much GPU memory Graphite keeps cached for reuse before it
++ * frees the oldest: the context's (ContextOptions::fGpuBudgetInBytes), each
++ * drawing recorder's (RecorderOptions::fGpuBudgetInBytes) and the image
++ * cache's (see ImageProvider). The defaults are Graphite's and the image
++ * cache's own.
++ *
++ * A recorder belongs to the thread that records on it: only that thread may
++ * change its budget or read what it holds. So each one does both itself, on
++ * its next use and after a trim (see RNSkRecorderBudget), and publishes what
++ * it holds here: what JS reads is the sum of the latest figures.
++ */
++class RNSkGpuBudgets {
++public:
++  /** The budget of the Graphite context, for the contexts made from now on.
++   */
++  static size_t context() noexcept {
++    return contextBudget().load(std::memory_order_acquire);
++  }
++  static void setContext(size_t bytes) noexcept {
++    contextBudget().store(bytes, std::memory_order_release);
++  }
++
++  /**
++   The budget of a drawing recorder that asks for `limit` at most: an
++   offscreen surface asks for one sized from its pixels (see
++   RNSkSurfaceRecorder), the others for no limit, and get the recorder budget
++   JS set.
++   */
++  static size_t recorder(size_t limit = kNoLimit) noexcept {
++    return std::min(limit, recorderBudget().load(std::memory_order_acquire));
++  }
++  static void setRecorder(size_t bytes) noexcept {
++    recorderBudget().store(bytes, std::memory_order_release);
++  }
++
++  /** What the live drawing recorders hold, and their budgets, summed. */
++  static size_t recorderBytes() noexcept {
++    return totals().bytes.load(std::memory_order_acquire);
++  }
++  static size_t recorderBudgets() noexcept {
++    return totals().budgets.load(std::memory_order_acquire);
++  }
++
++  static constexpr size_t kNoLimit = std::numeric_limits<size_t>::max();
++
++private:
++  friend class RNSkRecorderBudget;
++
++  struct Totals {
++    std::atomic<size_t> bytes{0};
++    std::atomic<size_t> budgets{0};
++  };
++
++  static std::atomic<size_t> &contextBudget() noexcept {
++    static std::atomic<size_t> bytes{
++        skgpu::graphite::ContextOptions::kDefaultContextBudget};
++    return bytes;
++  }
++
++  static std::atomic<size_t> &recorderBudget() noexcept {
++    static std::atomic<size_t> bytes{
++        skgpu::graphite::RecorderOptions::kDefaultRecorderBudget};
++    return bytes;
++  }
++
++  // Never destroyed: a thread's recorder goes with the thread, possibly
++  // during process teardown.
++  static Totals &totals() noexcept {
++    static auto *instance = new Totals();
++    return *instance;
++  }
++
++  // Moves `total` from `from` to `to`.
++  static void adjust(std::atomic<size_t> &total, size_t from,
++                     size_t to) noexcept {
++    if (to > from) {
++      total.fetch_add(to - from, std::memory_order_acq_rel);
++    } else if (from > to) {
++      total.fetch_sub(from - to, std::memory_order_acq_rel);
++    }
++  }
++};
++
++/**
++ * The budget of one drawing recorder, kept beside it: update() adopts the
++ * budget JS set since and publishes what the recorder holds (see
++ * RNSkGpuBudgets). Called by the thread using the recorder, while nothing
++ * else does. What it published is taken back when it goes.
++ */
++class RNSkRecorderBudget {
++public:
++  /** `limit` as for RNSkGpuBudgets::recorder(). */
++  explicit RNSkRecorderBudget(size_t limit = RNSkGpuBudgets::kNoLimit)
++      : _limit(limit) {}
++
++  RNSkRecorderBudget(const RNSkRecorderBudget &) = delete;
++  RNSkRecorderBudget &operator=(const RNSkRecorderBudget &) = delete;
++
++  ~RNSkRecorderBudget() { publish(0, 0); }
++
++  /** The budget to make the recorder with. */
++  size_t budget() const noexcept { return RNSkGpuBudgets::recorder(_limit); }
++
++  void update(skgpu::graphite::Recorder &recorder) {
++    const auto wanted = budget();
++    // Frees the oldest of what the recorder keeps when lowered.
++    if (recorder.maxBudgetedBytes() != wanted) {
++      recorder.setMaxBudgetedBytes(wanted);
++    }
++    publish(recorder.currentBudgetedBytes(), wanted);
++  }
++
++private:
++  void publish(size_t bytes, size_t budget) noexcept {
++    auto &totals = RNSkGpuBudgets::totals();
++    RNSkGpuBudgets::adjust(totals.bytes, _bytes, bytes);
++    RNSkGpuBudgets::adjust(totals.budgets, _budget, budget);
++    _bytes = bytes;
++    _budget = budget;
++  }
++
++  const size_t _limit;
++  // What this recorder last published.
++  size_t _bytes = 0;
++  size_t _budget = 0;
++};
++
++} // namespace RNSkia
+```
+
+**File**: `packages/skia/cpp/rnskia/RNSkGraphiteTarget.h` (modified, +6/-0)
+```diff
+@@ -14,6 +14,7 @@
+ #include "RNDawnContext.h"
+ #include "RNDawnUtils.h"
+ #include "RNSkGpuActivity.h"
++#include "RNSkGpuBudgets.h"
+ #include "RNSkGraphiteTargetInfo.h"
+ #include "RNSkPlatformContext.h"
+ #include "RNSkWindowSurface.h"
+@@ -47,6 +48,8 @@ namespace RNSkia {
+ struct RNSkGraphiteRecorder {
+   std::unique_ptr<skgpu::graphite::Recorder> recorder;
+   uint64_t generation = 0;
++  // Applied and published at each snap (see RNSkGpuBudgets).
++  RNSkRecorderBudget budget;
+ };
+ 
+ /**
+@@ -249,6 +252,9 @@ class RNSkGraphiteTarget {
+     // warmup stays behind (see RNSkGpuActivity).
+     RNSkGpuActivity::Scope activity;
+     auto recording = recorder->snap();
++    if (owner != nullptr) {
++      owner->budget.update(*recorder);
++    }
+     if (recording == nullptr) {
+       throw std::runtime_error(
+           "SkiaGraphiteView: snapping the recording failed.");
+```
+
+**File**: `packages/skia/cpp/rnskia/RNSkSurfaceRecorder.h` (modified, +14/-6)
+```diff
+@@ -10,6 +10,7 @@
+ #include <utility>
+ 
+ #include "RNDawnContext.h"
++#include "RNSkGpuBudgets.h"
+ 
+ #include "include/gpu/graphite/GraphiteTypes.h"
+ #include "include/gpu/graphite/Recorder.h"
+@@ -37,10 +38,10 @@ class RNSkSurfaceRecorder {
+    */
+   static std::shared_ptr<RNSkSurfaceRecorder> Make(int width, int height) {
+     uint64_t generation = 0;
+-    auto recorder = DawnContext::getInstance().makeRecorder(
+-        budgetFor(width, height), &generation);
++    const auto limit = budgetFor(width, height);
++    auto recorder = DawnContext::getInstance().makeRecorder(limit, &generation);
+     return std::shared_ptr<RNSkSurfaceRecorder>(
+-        new RNSkSurfaceRecorder(std::move(recorder), generation));
++        new RNSkSurfaceRecorder(std::move(recorder), generation, limit));
+   }
+ 
+   skgpu::graphite::Recorder *get() const { return _recorder.get(); }
+@@ -98,18 +99,23 @@ class RNSkSurfaceRecorder {
+       _lastTrim = now;
+       _recorder->performDeferredCleanup(DawnContext::kThreadTrimDelay);
+     }
++    _budget.update(*_recorder);
+     DawnContext::trimThreadIfDue();
+   }
+ 
+   RNSkSurfaceRecorder(std::unique_ptr<skgpu::graphite::Recorder> recorder,
+-                      uint64_t generation)
+-      : _recorder(std::move(recorder)), _generation(generation) {}
++                      uint64_t generation, size_t limit)
++      : _recorder(std::move(recorder)), _generation(generation),
++        _budget(limit) {
++    _budget.update(*_recorder);
++  }
+ 
+   /**
+    The GPU budget of the recorder: what it may keep cached for reuse. The
+    layers and blurs of a surface take textures of its size, several at once,
+    hence 8 times its pixels, and no less than 32 MB. Graphite's default (256
+-   MB, made for a thread's whole content) is the most it gets.
++   MB, made for a thread's whole content) is the most it gets, and the
++   recorder budget JS set too (see RNSkGpuBudgets).
+    */
+   static size_t budgetFor(int width, int height) {
+     constexpr uint64_t kMin = 32 * 1024 * 1024;
+@@ -124,6 +130,8 @@ class RNSkSurfaceRecorder {
+   std::unique_ptr<skgpu::graphite::Recorder> _recorder;
+   // The GPU device the recorder was made for (see DawnContext::generation).
+   uint64_t _generation;
++  // Applied and published after each flush (see trimIfDue).
++  RNSkRecorderBudget _budget;
+   // Whether something was drawn and not submitted. A new surface is dirty:
+   // its initial clear is yet to be submitted.
+   bool _dirty = true;
+```
+
+**File**: `packages/skia/src/renderer/__tests__/e2e/GpuBudgets.spec.tsx` (added, +180/-0)
+```diff
+@@ -0,0 +1,180 @@
++import { itRunsE2eOnly } from "../../../__tests__/setup";
 +import { AlphaType, ColorType } from "../../../skia/types";
-+import type { SkFontMgr } from "../../../skia/types";
- import {
-   Blur,
-   ColorMatrix,
-@@ -40,6 +42,14 @@ const tiger = new SVGAsset(
-   800
- );
- 
-+const RobotoRegular = Array.from(
-+  resolveFile("skia/__tests__/assets/Roboto-Regular.ttf")
-+);
++import { surface } from "../setup";
 +
-+const robotoText = `<svg viewBox='0 0 64 32' width="64" height="32" xmlns='http://www.w3.org/2000/svg'>
-+<text x="2" y="26" font-family="Roboto" font-size="24" fill="black">Hi</text>
-+</svg>`;
++const MB = 1024 * 1024;
 +
- const svgWithoutSize = new SVGAsset(
-   `<svg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'>
- <circle cx='10' cy='10' r='10' fill='#00FFFF'/>
-@@ -209,4 +219,85 @@ describe("Displays SVGs", () => {
-     );
-     await checkImage(image, docPath("svg.png"));
-   });
++// Every check puts the defaults back, whatever happens: the app runs the
++// other suites with them.
++describe("GPU budgets", () => {
++  itRunsE2eOnly("reports the default budgets", async () => {
++    const result = await surface.eval((Skia) => {
++      // Uses the GPU, so that the context exists.
++      const offscreen = Skia.Surface.MakeOffscreen(16, 16)!;
++      offscreen.getCanvas().drawColor(Skia.Color("cyan"));
++      offscreen.flush();
++      const memory = Skia.getGpuMemory();
++      offscreen.dispose();
++      return {
++        context: memory.context.budget,
++        imageCache: memory.imageCache.budget,
++        // A live surface has a drawing recorder.
++        recorders: memory.recorders.budget > 0,
++        valid: [memory.context, memory.recorders, memory.imageCache].every(
++          ({ bytes, budget }) =>
++            Number.isFinite(bytes) &&
++            bytes >= 0 &&
++            Number.isFinite(budget) &&
++            budget >= 0
++        ),
++      };
++    });
++    expect(result).toEqual({
++      context: 256 * MB,
++      imageCache: 128 * MB,
++      recorders: true,
++      valid: true,
++    });
++  });
++
++  itRunsE2eOnly("sets the context and image cache budgets", async () => {
++    const result = await surface.eval(
++      (Skia, ctx) => {
++        try {
++          Skia.setGpuBudgets({ context: 64 * ctx.MB, imageCache: 32 * ctx.MB });
++          const set = Skia.getGpuMemory();
++          // A budget left out stays as it is.
++          Skia.setGpuBudgets({});
++          const kept = Skia.getGpuMemory();
++          return [
++            set.context.budget,
++            set.imageCache.budget,
++            kept.context.budget,
++            kept.imageCache.budget,
++          ];
++        } finally {
++          Skia.setGpuBudgets({
++            context: 256 * ctx.MB,
++            imageCache: 128 * ctx.MB,
++          });
++        }
++      },
++      { MB }
++    );
++    expect(result).toEqual([64 * MB, 32 * MB, 64 * MB, 32 * MB]);
++  });
 +
 +  itRunsE2eOnly(
-+    "should accept a TypefaceFontProvider as the font manager",
++    "releases the image cache down to a lowered budget",
 +    async () => {
 +      const result = await surface.eval(
 +        (Skia, ctx) => {
-+          const roboto = Skia.Typeface.MakeFromData(
-+            Skia.Data.fromBytes(new Uint8Array(ctx.RobotoRegular))
-+          )!;
-+          const provider = Skia.TypefaceFontProvider.Make();
-+          provider.registerFont(roboto, "Roboto");
-+          const fromString = Skia.SVG.MakeFromString(ctx.svg, provider)!;
-+          const fromData = Skia.SVG.MakeFromData(
-+            Skia.Data.fromBytes(new Uint8Array(ctx.svgBytes)),
-+            provider
-+          )!;
-+          const fromSystem = Skia.SVG.MakeFromString(
-+            ctx.svg,
-+            Skia.FontMgr.System()
-+          );
-+          const offscreen = Skia.Surface.MakeOffscreen(64, 32)!;
-+          const canvas = offscreen.getCanvas();
-+          canvas.drawColor(Skia.Color("white"));
-+          canvas.drawSvg(fromString);
-+          return canvas
-+            .readPixels(0, 0, {
-+              width: 64,
-+              height: 32,
-+              colorType: ctx.colorType,
-+              alphaType: ctx.alphaType,
-+            })
-+            .then((pixels) => {
-+              let inked = 0;
-+              for (let i = 0; i < pixels!.length; i += 4) {
-+                if (pixels![i] < 128) {
-+                  inked++;
-+                }
-+              }
-+              return {
-+                fromString: [fromString.width(), fromString.height()],
-+                fromData: [fromData.width(), fromData.height()],
-+                fromSystem: fromSystem !== null,
-+                inked,
-+              };
-+            });
++          try {
++            // A CPU image: drawing it on the GPU uploads it to the cache.
++            const size = 256;
++            const pixels = new Uint8Array(size * size * 4).fill(255);
++            const image = Skia.Image.MakeRaster(
++              {
++                width: size,
++                height: size,
++                colorType: ctx.colorType,
++                alphaType: ctx.alphaType,
++              },
++              Skia.Data.fromBytes(pixels),
++              size * 4
++            )!;
++            const offscreen = Skia.Surface.MakeOffscreen(size, size)!;
++            offscreen.getCanvas().drawImage(image, 0, 0);
++            offscreen.flush();
++            const before = Skia.getGpuMemory().imageCache.bytes;
++            Skia.setGpuBudgets({ imageCache: 0 });
++            const after = Skia.getGpuMemory().imageCache.bytes;
++            offscreen.dispose();
++            return { uploaded: before >= size * size * 4, after };
++          } finally {
++            Skia.setGpuBudgets({ imageCache: 128 * ctx.MB });
++          }
 +        },
 +        {
-+          RobotoRegular,
-+          svg: robotoText,
-+          svgBytes: Array.from(Buffer.from(robotoText)),
++          MB,
 +          colorType: ColorType.RGBA_8888,
 +          alphaType: AlphaType.Unpremul,
 +        }
 +      );
-+      expect(result.fromString).toEqual([64, 32]);
-+      expect(result.fromData).toEqual([64, 32]);
-+      expect(result.fromSystem).toBe(true);
-+      expect(result.inked).toBeGreaterThan(0);
++      expect(result).toEqual({ uploaded: true, after: 0 });
 +    }
 +  );
 +
-+  itRunsE2eOnly(
-+    "should reject a font manager of a different type",
-+    async () => {
-+      const message = await surface.eval(
-+        (Skia, ctx) => {
-+          try {
-+            Skia.SVG.MakeFromString(
-+              ctx.svg,
-+              Skia.Paint() as unknown as SkFontMgr
-+            );
-+            return "did not throw";
-+          } catch (e) {
-+            return (e as Error).message;
++  itRunsE2eOnly("draws as before with a recorder budget of 0", async () => {
++    const result = await surface.eval(
++      (Skia, ctx) => {
++        const info = {
++          width: 16,
++          height: 16,
++          colorType: ctx.colorType,
++          alphaType: ctx.alphaType,
++        };
++        try {
++          Skia.setGpuBudgets({ recorder: 0 });
++          const paint = Skia.Paint();
++          paint.setColor(Skia.Color("red"));
++          paint.setMaskFilter(Skia.MaskFilter.MakeBlur(0, 8, true));
++          for (let i = 0; i < 5; i++) {
++            const scratch = Skia.Surface.MakeOffscreen(256, 256)!;
++            scratch.getCanvas().drawCircle(128, 128, 64, paint);
++            scratch.flush();
++            scratch.dispose();
 +          }
-+        },
-+        { svg: robotoText }
-+      );
-+      expect(message).toContain("Expected FontMgr but got different type");
-+    }
-+  );
- });
++          const target = Skia.Surface.MakeOffscreen(16, 16)!;
++          target.getCanvas().drawColor(Skia.Color("lime"));
++          target.flush();
++          // Made with a budget of 0, as the scratch surfaces were.
++          const memory = Skia.getGpuMemory().recorders;
++          return target
++            .getCanvas()
++            .readPixels(0, 0, info)
++            .then((pixels) => ({
++              pixel: pixels ? Array.from(pixels.slice(0, 4)) : null,
++              valid: memory.bytes >= 0 && memory.budget >= 0,
++            }));
++        } finally {
++          Skia.setGpuBudgets(
 ```
 
 ---
 
-### Incident Patch 3: `af44efce` (2026-11-25)
-**Commit Message**: fix(🐛): log lost surface recordings and keep outputImage without a snapshot (#4531)
+### Incident Patch 3: `c9d186ff` (2026-12-01)
+**Commit Message**: feat(⚡️): turn on storage buffers and immediates in the Skia wasm build (#4558)
 
-submitRecording() now logs a recording Graphite could not snap or submit
-(only a rejected insert was logged), and its result accounts for the
-submit. makeImageSnapshot() no longer replaces the content of outputImage
-when no snapshot could be made.
+* feat(⚡️): turn on storage buffers and immediates in the Skia wasm build
 
-**File**: `packages/skia/cpp/api/JsiSkSurface.h` (modified, +3/-1)
+Graphite's Dawn backend turns both off when built with Emscripten. Storage buffers are turned on whenever the device has four per stage, and immediates whenever it reports maxImmediateSize (Chrome 149 and later). Measured in skia-wasm, this takes 10,000 rounded rects from 14.6 to 5.5 ms of main thread per frame on an M5 Max, and from 45 to 17 ms on a Galaxy S25 Edge, ahead of canvaskit-wasm on both. Released as skia-wasm-m158a.
+
+* chore(📝): a missing limit reads as 0, not undefined
+
+emdawnwebgpu writes a limit the browser does not report as 0 (limits[name] ?? 0). The check on maxImmediateSize was already correct; only the comment changes.
+
+**File**: `packages/skia/scripts/skia-patches/graphite-wasm-storage-buffers-immediates.patch` (added, +84/-0)
 ```diff
-@@ -125,7 +125,9 @@ class JsiSkSurface
-     if (auto *recorder = surface->recorder()) {
-       DawnContext::getInstance().submitRecording(recorder);
-     }
--    if (count > 1 && arguments[1].isObject()) {
-+    // Without a snapshot (e.g. bounds outside of the surface), outputImage
-+    // keeps its previous content and the image returned is a null one.
-+    if (image != nullptr && count > 1 && arguments[1].isObject()) {
-       auto jsiImage = getJsiObject<JsiSkImage>(runtime, arguments[1]);
-       jsiImage->setObject(image);
-       return jsi::Value(runtime, arguments[1]);
-```
-
-**File**: `packages/skia/cpp/rnskia/RNDawnContext.h` (modified, +14/-6)
-```diff
-@@ -457,7 +457,8 @@ class DawnContext {
-    generation()) is dropped: nothing can run it, and the device in use would
-    refuse its resources. Called on the recorder's thread. Returns whether
-    the recording runs: false when there was nothing to run, when it was
--   dropped, or when Graphite rejected it (which is logged).
-+   dropped, or when Graphite could not snap, insert or submit it (which is
-+   logged).
-    */
-   bool submitRecording(
-       skgpu::graphite::Recorder *recorder,
-@@ -469,15 +470,17 @@ class DawnContext {
-     // the warmup stays behind (see RNSkGpuActivity), as is the run.
-     RNSkGpuActivity::Scope activity;
-     auto recording = recorder->snap();
--    if (recording == nullptr) {
--      return false;
--    }
-     std::lock_guard<std::mutex> lock(_mutex);
-     auto *current = _current.load(std::memory_order_acquire);
-     if (generationOf(recorder) != current->id ||
-         current->lost.load(std::memory_order_acquire)) {
-       return false;
-     }
-+    // After the check above: a snap failing for a lost device is a drop.
-+    if (recording == nullptr) {
-+      RNSkLogger::logToConsole("Graphite could not snap a recording");
-+      return false;
-+    }
-     skgpu::graphite::InsertRecordingInfo info;
-     info.fRecording = recording.get();
-     auto status = current->context->insertRecording(info);
-@@ -490,8 +493,13 @@ class DawnContext {
-               static_cast<skgpu::graphite::InsertStatus::V>(status)),
-           status.message().c_str());
-     }
--    current->context->submit(syncToCpu);
--    return inserted;
-+    // Submitted either way, for the work other recordings inserted.
-+    const bool submitted = current->context->submit(syncToCpu);
-+    // Unless the device was lost meanwhile: its work is dropped, as above.
-+    if (!submitted && !current->lost.load(std::memory_order_acquire)) {
-+      RNSkLogger::logToConsole("Graphite could not submit a recording");
-+    }
-+    return inserted && submitted;
-   }
- 
-   /**
-```
-
-**File**: `packages/skia/src/renderer/__tests__/e2e/Surfaces.spec.tsx` (modified, +21/-0)
-```diff
-@@ -69,4 +69,25 @@ describe("Surfaces", () => {
-     expect(result.draw).toContain("surface was disposed");
-     expect(result.getCanvas).toContain("disposed object");
-   });
-+
-+  ["GPU", "raster"].forEach((kind) => {
-+    it(`makeImageSnapshot() keeps outputImage without a snapshot (${kind})`, async () => {
-+      const result = await surface.eval(
-+        (Skia, ctx) => {
-+          const sf = ctx.gpu
-+            ? Skia.Surface.MakeOffscreen(16, 16)!
-+            : Skia.Surface.MakeRaster(16, 16)!;
-+          sf.getCanvas().drawColor(Skia.Color("cyan"));
-+          sf.flush();
-+          const output = Skia.Image.MakeNull();
-+          sf.makeImageSnapshot(undefined, output);
-+          // Outside of the surface: there is no snapshot to make.
-+          sf.makeImageSnapshot(Skia.XYWHRect(100, 100, 5, 5), output);
-+          return [output.width(), output.height()];
-+        },
-+        { gpu: kind === "GPU" }
-+      );
-+      expect(result).toEqual([16, 16]);
-+    });
-+  });
- });
-```
-
-**File**: `packages/skia/src/skia/types/Surface/Surface.ts` (modified, +3/-0)
-```diff
-@@ -19,6 +19,9 @@ export interface SkSurface extends SkJSIInstance<"Surface"> {
- 
-       @param bounds A rectangle specifying the subset of the surface that
-    is of interest.
-+      @param outputImage An image to update in place instead of returning a
-+   new one. It keeps its previous content when the snapshot cannot be
-+   created (e.g. `bounds` is outside of the surface).
-       @return  Image initialized with Surface contents
- 
-       example: https://fiddle.skia.org/c/@Surface_makeImageSnapshot
-```
-
-**File**: `packages/skia/src/skia/web/JsiSkSurface.ts` (modified, +4/-1)
-```diff
-@@ -72,7 +72,10 @@ export class JsiSkSurface
-         ? Array.from(JsiSkRect.fromValue(this.CanvasKit, bounds))
-         : undefined
-     );
--    if (outputImage) {
-+    // Typed as non-nullable, but null when Skia cannot make the snapshot
-+    // (e.g. bounds outside of the surface): outputImage then keeps its
-+    // previous content.
-+    if (outputImage && image) {
-       outputImage.ref = image;
-     }
-     return new JsiSkImage(this.CanvasKit, image);
+@@ -0,0 +1,84 @@
++diff --git a/src/gpu/graphite/dawn/DawnCaps.cpp b/src/gpu/graphite/dawn/DawnCaps.cpp
++--- a/src/gpu/graphite/dawn/DawnCaps.cpp
+++++ b/src/gpu/graphite/dawn/DawnCaps.cpp
++@@ -295,7 +295,9 @@
++ #endif // defined(__EMSCRIPTEN__)
++ 
++ #if defined(__EMSCRIPTEN__)
++-    wgpu::Limits limits;
+++    // emdawnwebgpu falls back to the per-stage limits when the browser does not report these.
+++    wgpu::CompatibilityModeLimits compatLimits;
+++    wgpu::Limits limits{.nextInChain = &compatLimits};
++     [[maybe_unused]] wgpu::Status status = backendContext.fDevice.GetLimits(&limits);
++     SkASSERT(status == wgpu::Status::Success);
++ #else
++@@ -338,7 +340,16 @@
++                                                                        : Layout::kStd430;
++     fResourceBindingReqs.fSeparateTextureAndSamplerBinding = true;
++ 
++-#if !defined(__EMSCRIPTEN__)
+++#if defined(__EMSCRIPTEN__)
+++    // Immediates are optional on the web (Chrome 149 and later have them, with the WGSL immediate
+++    // address space). A browser without them does not report maxImmediateSize, and emdawnwebgpu
+++    // reads a missing limit as 0. The WGSL language feature is not queried: emdawnwebgpu reads
+++    // navigator.gpu for it, which WebGPU outside the browser (Node) does not have. Without
+++    // immediates, every change of uniforms creates a new bind group.
+++    fResourceBindingReqs.fUsePushConstantsForIntrinsicConstants =
+++            limits.maxImmediateSize != WGPU_LIMIT_U32_UNDEFINED &&
+++            limits.maxImmediateSize >= DawnGraphicsPipeline::kIntrinsicUniformSize;
+++#else
++     // We need 32 bytes push constant for 2 vectors worth of intrinsic data.
++     fResourceBindingReqs.fUsePushConstantsForIntrinsicConstants =
++             limits.maxImmediateSize >= DawnGraphicsPipeline::kIntrinsicUniformSize;
++@@ -365,10 +376,11 @@
++                             compatLimits.maxStorageBuffersInVertexStage >= 4 &&
++                             compatLimits.maxStorageBuffersInFragmentStage >= 4;
++ #else
++-    // WASM doesn't provide a way to query the backend, so can't tell if we are on a backend that
++-    // needs to have SSBOs disabled. Pessimistically assume we could be. Once the above conditions
++-    // go away in Dawn-native, then we can assume SSBOs are always supported in pure WebGPU too.
++-    fStorageBufferSupport = false;
+++    // WASM can't tell which backend the browser's WebGPU runs on. Measured in Chrome, on Metal
+++    // and on Android's Vulkan alike, SSBOs batch thousands of draws into a few instanced ones and
+++    // cut the CPU cost of a frame by 2x to 3x, so use them whenever the limits allow.
+++    fStorageBufferSupport = compatLimits.maxStorageBuffersInVertexStage >= 4 &&
+++                            compatLimits.maxStorageBuffersInFragmentStage >= 4;
++ #endif
++ 
++     fDrawBufferCanBeMapped = false;
++diff --git a/src/gpu/graphite/dawn/DawnCommandBuffer.cpp b/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
++--- a/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
+++++ b/src/gpu/graphite/dawn/DawnCommandBuffer.cpp
++@@ -1054,15 +1054,10 @@
++ }
++ 
++ bool DawnCommandBuffer::updateIntrinsicUniformsAsPushConstant(UniformDataBlock uniformData) {
++-#if !defined(__EMSCRIPTEN__)
++     SkASSERT(fActiveRenderPassEncoder);
++     SkASSERT(uniformData.size() <= DawnGraphicsPipeline::kIntrinsicUniformSize);
++     fActiveRenderPassEncoder.SetImmediates(0, uniformData.data(), uniformData.size());
++     return true;
++-#else
++-    SkASSERT(false); // No push constant support in WASM yet
++-    return false;
++-#endif
++ }
++ 
++ void DawnCommandBuffer::setViewport(SkIRect viewport) {
++diff --git a/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp b/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
++--- a/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
+++++ b/src/gpu/graphite/dawn/DawnGraphicsPipeline.cpp
++@@ -598,13 +598,11 @@
++         layoutDesc.bindGroupLayoutCount =
++             hasFragmentSamplers ? groupLayouts.size() : groupLayouts.size() - 1;
++         layoutDesc.bindGroupLayouts = groupLayouts.data();
++-#if !defined(__EMSCRIPTEN__)
++         if (sharedContext->caps()
++                     ->resourceBindingRequirements()
++                     .fUsePushConstantsForIntrinsicConstants) {
++             layoutDesc.immediateSize = kIntrinsicUniformSize;
++         }
++-#endif
++         auto layout = device.CreatePipelineLayout(&layoutDesc);
++         if (!layout) {
++             return {};
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4545** (2026-11-26): fix(🌐): throw SkiaSurfaceUnavailableError when the web has no drawing surface (2.x) (@wcandillon)
-- **PR #4542** (2026-11-26): fix(🔤): accept a TypefaceFontProvider wherever a FontMgr is expected (2.x backport of #4541) (@filipemsilv4)
-- **PR #4541** (2026-11-26): fix(🔤): accept a TypefaceFontProvider wherever a FontMgr is expected (@filipemsilv4)
-- **PR #4540** (2026-11-25): fix(🍏): don't name build stamps .signature (ITMS-91063) (@wcandillon)
-- **PR #4533** (2026-11-26): feat(🚨): add named Skia errors and raise them from native code (@wcandillon)
-- **PR #4532** (2026-11-25): feat(🎞️): add Surface.flushAsync() (@wcandillon)
+- **PR #4570** (2026-12-01): test(✅): decode and encode the test images with pngjs (@wcandillon)
+- **PR #4569** (2026-12-01): fix(🎨): reject an invalid update of a prop that may be unset (@wcandillon)
+- **PR #4568** (2026-12-01): fix(🐛): draw every glyph of a <TextPath> that fits on the path (@wcandillon)
+- **PR #4567** (2026-12-01): chore(🕸️): build the wasm archives with setjmp as wasm exceptions (@wcandillon)
+- **PR #4564** (2026-12-01): chore(📚): static content shared between views, third-party video players (@wcandillon)
+- **PR #4563** (2026-12-01): fix(🤖): render at the WebGPU compatibility level when there is no core adapter (@wcandillon)
 
 ---
 
@@ -2212,36 +2734,52 @@ when no snapshot could be made.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 🍏): don't name build stamps .signature (ITMS-91063)
+## X. 🎨): reject an invalid update of a prop that may be unset
 
 **RULE**:
-When implementing operations in `.github/workflows/ci.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/skia/cpp-tests/RecorderTest.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in wcandillon/react-native-skia. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `13bdf30c`: 🍏): don't name build stamps .signature (ITMS-91063). Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bde4bf81`: 🎨): reject an invalid update of a prop that may be unset. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/ci.yml`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/skia/cpp-tests/RecorderTest.cpp`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-      # Xcode collects *.signature files from build products into the archive,
-      # and App Store Connect rejects any that is not an XCFramework code
-      # signature (ITMS-91063, #4539). No build phase may leave one there.
-      # The react-native-webgpu release the example installs still writes
-      # .rnwgpu-dawn.signature (fixed in wcandillon/react-native-webgpu#655):
-      # drop the exclusion once the example is on a release with that fix.
-      - name: Check build products for *.signature files
-        run: |
-          signatures=$(find "$DERIVED_DATA/Build/Products" -name '*.signature' \
-            -not -path '*/ReactNativeWebGPUBinaries/*')
-          if [ -n "$signatures" ]; then
-            echo "::error::Build products contain *.signature files, which App Store Connect rejects (ITMS-91063):"
-            echo "$signatures"
-            exit 1
-          fi
+// The width of a rectangle may be unset (it can be given as a rect), but an
+// update must not be able to unset it with a value that is not a number.
+const char *kGrowingSquare = R"JS(
+  var width = sv(10);
+  rect({ x: 0, y: 0, width: width, height: 10, color: "red" });
+  return { width: width, values: recorder.getSharedValues() };
+)JS";
 
+void testInvalidOptionalValue(jsi::Runtime &runtime) {
+  Scene scene(runtime, kGrowingSquare);
+  scene.set("width", "30");
+  expect(!scene.read().has_value(), "a size reads");
+  expect(scene.draw(25, 5) == SK_ColorRED, "the size is drawn");
+
+  for (const char *invalid : {"'nope'", "({})"}) {
+    scene.set("width", invalid);
+    expect(scene.read().has_value(), "an invalid size is reported");
+    expect(scene.draw(25, 5) == SK_ColorRED,
+           "an invalid size leaves the property as it was");
+    scene.set("width", "30");
+    scene.read();
+  }
+
+  scene.set("width", "null");
+  expect(!scene.read().has_value(), "null unsets a property that may be unset");
+  bool threw = false;
+  try {
+    scene.draw(25, 5);
+  } catch (const std::runtime_error &error) {
+    threw = std::string(error.what()) == "Invalid properties received for Rect";
+  }
+  expect(
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2251,7 +2789,7 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `13bdf30c` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bde4bf81` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

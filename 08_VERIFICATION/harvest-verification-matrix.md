@@ -15097,3 +15097,6 @@
 | `CYCLE-20261201-CUXG` | `2026-12-01T19:29:56.884Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11630` | Yes (`b46b2911...`) |
 | `CYCLE-20261201-PDUO` | `2026-12-01T19:39:41.280Z` | `amazon/chronos-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-amazon-chronos-2-learnings.md` | Yes (`46706652...`) |
 | `CYCLE-20261201-PNUN` | `2026-12-01T19:39:54.239Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11631` | Yes (`a4ced8b1...`) |
+| `CYCLE-20261201-4I19` | `2026-12-01T19:51:26.541Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`88794eed...`) |
+| `CYCLE-20261201-4QE3` | `2026-12-01T19:51:37.371Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11632` | Yes (`4827ced4...`) |
+| `CYCLE-20261201-4RSA` | `2026-12-01T19:51:39.178Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11633` | Yes (`2cd4b597...`) |

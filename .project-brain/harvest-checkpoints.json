@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T19:39:54.252Z",
+  "last_updated": "2026-12-01T19:51:39.194Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -995,14 +995,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-comfy-org-minimax-h3",
-      "content_hash": "a1912d6a254ac61ae0d7dbfa093b087e6d2ad92bd9aa27e3b2cfc1855f5d991b",
-      "verified_at": "2026-11-30T10:34:49.650Z",
+      "content_hash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
+      "verified_at": "2026-12-01T19:51:26.557Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T10:34:49.650Z"
+      "last_updated": "2026-12-01T19:51:26.557Z"
     },
     "timm/mobilenetv3_small_100.lamb_in1k": {
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
@@ -6066,14 +6066,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-argoproj-argo-events",
-      "content_hash": "86cf8a7107dfbba979473fec124df60ed1c119edc0e55348a86553739bf98afd",
-      "verified_at": "2026-11-18T04:20:50.996Z",
+      "content_hash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
+      "verified_at": "2026-12-01T19:51:37.388Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-18T04:20:50.996Z"
+      "last_updated": "2026-12-01T19:51:37.388Z"
     },
     "HelixDB/helix-db": {
       "repository": "HelixDB/helix-db",
@@ -7251,14 +7251,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-wcandillon-react-native-skia",
-      "content_hash": "3467d9736c4f985c6fdcd16873c2c6016ca062e27d03aa36f20bb55b91825578",
-      "verified_at": "2026-11-28T17:00:17.993Z",
+      "content_hash": "2cd4b5970173ff16c9209247610ac656a410d1a16c09007f1a01391880be1b2f",
+      "verified_at": "2026-12-01T19:51:39.194Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T17:00:17.993Z"
+      "last_updated": "2026-12-01T19:51:39.194Z"
     },
     "saltstack/salt": {
       "repository": "saltstack/salt",

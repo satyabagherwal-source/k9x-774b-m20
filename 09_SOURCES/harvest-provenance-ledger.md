@@ -15130,3 +15130,6 @@ Every entry in this ledger must capture:
 | `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `e32e7455` | Multi-dimensional audit evidence | 2026-12-01T19:29:56.887Z |
 | `learn-huggingface-amazon-chronos-2` | `https://huggingface.co/amazon/chronos-2` | `hf-amazon-` | Multi-dimensional audit evidence | 2026-12-01T19:39:41.286Z |
 | `learn-github-tailscale-tailscale` | `https://github.com/tailscale/tailscale` | `4ad3c292` | Multi-dimensional audit evidence | 2026-12-01T19:39:54.243Z |
+| `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-01T19:51:26.547Z |
+| `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `e384c137` | Multi-dimensional audit evidence | 2026-12-01T19:51:37.377Z |
+| `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `cca0e618` | Multi-dimensional audit evidence | 2026-12-01T19:51:39.183Z |

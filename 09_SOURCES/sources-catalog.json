@@ -765,8 +765,8 @@
     "sourceUrl": "https://huggingface.co/Comfy-Org/MiniMax-H3",
     "sourceVersion": "hf-comfy-org-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "a1912d6a254ac61ae0d7dbfa093b087e6d2ad92bd9aa27e3b2cfc1855f5d991b",
-    "lastHarvestedAt": "2026-11-30T10:34:49.641Z",
+    "contentHash": "88794eed76941de181b4a62abc2d6e3e57819215048ae4cdce1dc6c32098d995",
+    "lastHarvestedAt": "2026-12-01T19:51:26.547Z",
     "learningId": "learn-huggingface-comfy-org-minimax-h3"
   },
   "hf-atomicchat-qwen-image-2.1-turbo-uncensored-gguf": {
@@ -3963,10 +3963,10 @@
     "repository": "argoproj/argo-events",
     "platform": "github",
     "sourceUrl": "https://github.com/argoproj/argo-events",
-    "sourceVersion": "727b3155",
+    "sourceVersion": "e384c137",
     "license": "Apache-2.0",
-    "contentHash": "86cf8a7107dfbba979473fec124df60ed1c119edc0e55348a86553739bf98afd",
-    "lastHarvestedAt": "2026-11-18T04:20:50.989Z",
+    "contentHash": "4827ced41ffb8e2cb05c8fae60c00976e639988e4e10d094f84ce20676bd4b26",
+    "lastHarvestedAt": "2026-12-01T19:51:37.377Z",
     "learningId": "learn-github-argoproj-argo-events"
   },
   "helixdb-helix-db": {
@@ -4753,10 +4753,10 @@
     "repository": "wcandillon/react-native-skia",
     "platform": "github",
     "sourceUrl": "https://github.com/Shopify/react-native-skia",
-    "sourceVersion": "caa24586",
+    "sourceVersion": "cca0e618",
     "license": "MIT",
-    "contentHash": "6db611d77c1f5deff593d37bb87bdfa616ccfb19b0a167330d73fe30c03e769f",
-    "lastHarvestedAt": "2026-11-26T23:41:01.107Z",
+    "contentHash": "2cd4b5970173ff16c9209247610ac656a410d1a16c09007f1a01391880be1b2f",
+    "lastHarvestedAt": "2026-12-01T19:51:39.183Z",
     "learningId": "learn-github-wcandillon-react-native-skia"
   },
   "saltstack-salt": {

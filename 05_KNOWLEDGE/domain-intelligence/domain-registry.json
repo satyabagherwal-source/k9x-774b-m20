@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T19:40:00.257Z",
+  "last_updated": "2026-12-01T19:51:47.040Z",
   "total_records": 3107,
   "domains": {
     "A": {
@@ -12288,8 +12288,8 @@
       "title": "Research & Knowledge Intelligence: Comfy-Org/MiniMax-H3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-research-knowledge-intelligence-comfy-org-minimax-h3-cor.md",
       "repository": "Comfy-Org/MiniMax-H3",
-      "content_hash": "22080703783259712fecfca7274b1f120ea9580234890335d36740dfcb10c538",
-      "created_at": "2026-11-30T10:34:49.932Z"
+      "content_hash": "ced8928f6015e202101709e492bfd092e2e79af8714858c6743bbb7cb1248177",
+      "created_at": "2026-12-01T19:51:26.890Z"
     },
     "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-vercel-labs-agent-desktop-core-invariants",
@@ -12366,8 +12366,8 @@
       "title": "Research & Knowledge Intelligence: hf-comfy-org-minimax-h3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-comfy-org-minimax-h3-learnings-research-knowledge-intelligence-hf-comfy-org-m.md",
       "repository": "hf-comfy-org-minimax-h3-learnings",
-      "content_hash": "52ca01278e90d3dfb70a39f18c45339b95359ce5387fcd60b833ce06af2e7f64",
-      "created_at": "2026-11-30T10:35:01.681Z"
+      "content_hash": "a3028b80a1f3916fb2da3630ab51fb0279f73d8dd4992a13a902c782d8974de8",
+      "created_at": "2026-12-01T19:51:43.574Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-learnings-core-invari",
@@ -15023,10 +15023,10 @@
       "record_id": "domain_intelligence-technical-construction-intelligence-wcandillon-react-native-skia-core-invariants",
       "domain_letter": "H",
       "title": "Technical Construction Intelligence: wcandillon/react-native-skia Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-wcandillon-react-native-skia-technical-construction-intelligence-wcandillon-reac.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-technical-construction-intelligence-wcandillon-react-n.md",
       "repository": "wcandillon/react-native-skia",
-      "content_hash": "f8086cb8b70b52dc3368e44f194ff24116359a61e78a71c43d778f5588df4526",
-      "created_at": "2026-11-28T17:00:18.632Z"
+      "content_hash": "5a087238007cfbffeda534d5a62c37fd2c9a57cc13ec87597db4952fa8f4b51c",
+      "created_at": "2026-12-01T19:51:39.873Z"
     },
     "DOM-D-AF708B11": {
       "record_id": "DOM-D-AF708B11",
@@ -15136,8 +15136,8 @@
       "title": "Technical Construction Intelligence: shopify-react-native-skia-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-shopify-react-native-skia-learnings-technical-construction-intelligence-shopify-.md",
       "repository": "shopify-react-native-skia-learnings",
-      "content_hash": "a0ff5f11e775d98f1c453ac6624dba705526e90c223237476507ee1f32d10221",
-      "created_at": "2026-11-26T23:41:09.168Z"
+      "content_hash": "58ce1c12b633053c138f6580353af8d7b628378785e6b024fba5f18aec1f7421",
+      "created_at": "2026-12-01T19:51:45.072Z"
     },
     "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-pablodawson-minimax-h3-360-orbit-lora-core-invar",
@@ -16975,8 +16975,8 @@
       "title": "Architecture Intelligence: argoproj/argo-events Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-architecture-intelligence-argoproj-argo-events-core-invaria.md",
       "repository": "argoproj/argo-events",
-      "content_hash": "5f2c6c8a289a038da79b8cbc548714aedbb6a53a0d3cec892de379a93c5acbc9",
-      "created_at": "2026-11-18T04:20:51.296Z"
+      "content_hash": "18e5918d4e73a206e337fe088a988b99b6fae8ef2a857884d1112fdc636857ae",
+      "created_at": "2026-12-01T19:51:38.095Z"
     },
     "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rqlite-rqlite-core-invariants",
@@ -17104,8 +17104,8 @@
       "title": "Architecture Intelligence: argoproj-argo-events-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-argoproj-argo-events-learnings-architecture-intelligence-argoproj-argo-events-le.md",
       "repository": "argoproj-argo-events-learnings",
-      "content_hash": "41687fa9ae9be7b99d72015b108ef76d65f3ca18bc957c9aef82c552d6d87645",
-      "created_at": "2026-11-18T04:21:22.660Z"
+      "content_hash": "f11a60a5ce87cf2737870fc40705ff5d15397924834af543a2379b7c1e261419",
+      "created_at": "2026-12-01T19:51:47.040Z"
     },
     "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-lilylilith-qi_2-1_anyangle-core-invariants",

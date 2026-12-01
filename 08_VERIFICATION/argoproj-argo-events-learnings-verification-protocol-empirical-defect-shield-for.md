@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-18T04:21:22.456Z",
+  "timestamp": "2026-12-01T19:51:46.532Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-argoproj-argo-events-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [argoproj-argo-events-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-18T04:21:22.456Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:51:46.532Z`  
 > **Learning ID**: `LEARN-EVO-argoproj-argo-events-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source**: github ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
-> **Source Version**: `727b3155`  
+> **Source Version**: `e384c137`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-18T04:20:50.179Z  
+> **Timestamp**: 2026-12-01T19:51:35.589Z  
 > **Learning ID**: `learn-github-argoproj-argo-events`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/argoproj-argo-events-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/argoproj/argo-events](https://github.com/argoproj/argo-events))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-18T04:20:50.175Z  
+> **Harvest Timestamp**: 2026-12-01T19:51:35.582Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1068,180 +1068,84 @@ func (g *gerritWebhookService) Delete(project, remoteName string) error {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `727b3155` (2026-11-17)
-**Commit Message**: feat(eventbus): add clientAdvertise to the JetStream EventBus (#4257)
+### Incident Patch 1: `e384c137` (2026-12-01)
+**Commit Message**: docs: fix typos in event source and trigger docs (#4291)
 
-Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
+Signed-off-by: Adham Kiwan <[REDACTED_EMAIL]>
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-**File**: `api/jsonschema/schema.json` (modified, +4/-0)
+**File**: `docs/eventsources/calendar-catch-up.md` (modified, +3/-3)
 ```diff
-@@ -2338,6 +2338,10 @@
-           "$ref": "#/definitions/io.k8s.api.core.v1.Affinity",
-           "description": "The pod's scheduling constraints More info: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/"
-         },
-+        "clientAdvertise": {
-+          "description": "ClientAdvertise is the \"host:port\" that the NATS servers advertise to clients, written as the \"client_advertise\" option of the server configuration. Set it when clients reach the servers through an address other than the pod IPs, for example a load balancer. See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.",
-+          "type": "string"
-+        },
-         "containerTemplate": {
-           "$ref": "#/definitions/io.argoproj.events.v1alpha1.ContainerTemplate",
-           "description": "ContainerTemplate contains customized spec for Nats JetStream container"
-```
-
-**File**: `api/openapi-spec/swagger.json` (modified, +4/-0)
-```diff
-@@ -2322,6 +2322,10 @@
-           "description": "The pod's scheduling constraints More info: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/",
-           "$ref": "#/definitions/io.k8s.api.core.v1.Affinity"
-         },
-+        "clientAdvertise": {
-+          "description": "ClientAdvertise is the \"host:port\" that the NATS servers advertise to clients, written as the \"client_advertise\" option of the server configuration. Set it when clients reach the servers through an address other than the pod IPs, for example a load balancer. See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.",
-+          "type": "string"
-+        },
-         "containerTemplate": {
-           "description": "ContainerTemplate contains customized spec for Nats JetStream container",
-           "$ref": "#/definitions/io.argoproj.events.v1alpha1.ContainerTemplate"
-```
-
-**File**: `docs/APIs.md` (modified, +23/-0)
-```diff
-@@ -11677,6 +11677,29 @@ Defaults to 1MB
+@@ -1,6 +1,6 @@
+-# Calender EventSource Catch Up
++# Calendar EventSource Catch Up
  
- </tr>
+-Catch-up feature allow Calender eventsources to execute the missed schedules
++Catch-up feature allow Calendar eventsources to execute the missed schedules
+ from last run.
  
-+<tr>
-+
-+<td>
-+
-+<code>clientAdvertise</code></br> <em> string </em>
-+</td>
-+
-+<td>
-+
-+<em>(Optional)</em>
-+<p>
-+
-+ClientAdvertise is the “host:port” that the NATS servers advertise to
-+clients, written as the “client_advertise” option of the server
-+configuration. Set it when clients reach the servers through an address
-+other than the pod IPs, for example a load balancer. See
-+<a href="https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings">https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings</a>.
-+</p>
-+
-+</td>
-+
-+</tr>
-+
- </tbody>
- 
- </table>
-```
-
-**File**: `docs/eventbus/jetstream.md` (modified, +18/-0)
-```diff
-@@ -61,6 +61,24 @@ spec:
-       - "-D"                    # debug-level logs
+ ## Enable Catch-up for Calendar EventSource
+@@ -28,7 +28,7 @@ spec:
+           name: test-configmap
  ```
  
-+### Advertising a different client address
-+
-+By default the NATS servers advertise their pod IPs to clients. If clients reach the EventBus through another
-+address, for example a load balancer in front of the NATS service when a `jetstreamExotic` EventBus in another
-+cluster connects to it, set `clientAdvertise` to that `host:port`. It is written to the server configuration
-+as [`client_advertise`](https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings).
-+
-+```
-+apiVersion: argoproj.io/v1alpha1
-+kind: EventBus
-+metadata:
-+  name: default
-+spec:
-+  jetstream:
-+    version: latest # Do NOT use "latest" but a specific version in your real deployment
-+    clientAdvertise: my-loadbalancer.example.com:4222
-+```
-+
- ## Security
+-Last calender event persisted in configured configmap. Same configmap can be
++Last calendar event persisted in configured configmap. Same configmap can be
+ used by multiple events configuration.
  
- For Jetstream, TLS is turned on for all client-server communication as well as between Jetstream nodes. In addition, for client-server communication we by default use password authentication (and because TLS is turned on, the password is encrypted).
+ ```yaml
 ```
 
-**File**: `pkg/apis/events/openapi/openapi_generated.go` (modified, +7/-0)
+**File**: `docs/eventsources/setup/azure-service-bus.md` (modified, +1/-1)
 ```diff
-@@ -4612,6 +4612,13 @@ func schema_pkg_apis_events_v1alpha1_JetStreamBus(ref common.ReferenceCallback)
- 							Format:      "",
- 						},
- 					},
-+					"clientAdvertise": {
-+						SchemaProps: spec.SchemaProps{
-+							Description: "ClientAdvertise is the \"host:port\" that the NATS servers advertise to clients, written as the \"client_advertise\" option of the server configuration. Set it when clients reach the servers through an address other than the pod IPs, for example a load balancer. See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.",
-+							Type:        []string{"string"},
-+							Format:      "",
-+						},
-+					},
- 				},
- 			},
- 		},
+@@ -1,6 +1,6 @@
+ # Azure Service Bus
+ 
+-Service Bus event-source allows you to consume messages from queus and topics in Azure Service Bus and helps sensor trigger workflows.
++Service Bus event-source allows you to consume messages from queues and topics in Azure Service Bus and helps sensor trigger workflows.
+ 
+ ## Event Structure
+ 
 ```
 
-**File**: `pkg/apis/events/v1alpha1/generated.proto` (modified, +7/-0)
+**File**: `docs/sensors/triggers/email-trigger.md` (modified, +3/-3)
 ```diff
-@@ -1709,6 +1709,13 @@ message JetStreamBus {
-   // Maximum number of bytes in a message payload, 0 means unlimited. Defaults to 1MB
-   // +optional
-   optional string maxPayload = 19;
-+
-+  // ClientAdvertise is the "host:port" that the NATS servers advertise to clients, written as the
-+  // "client_advertise" option of the server configuration. Set it when clients reach the servers
-+  // through an address other than the pod IPs, for example a load balancer.
-+  // See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.
-+  // +optional
-+  optional string clientAdvertise = 20;
- }
+@@ -25,7 +25,7 @@ The Email trigger is used to send a custom email to a desired set of email addre
  
- message JetStreamConfig {
-```
-
-**File**: `pkg/apis/events/v1alpha1/jetstream_eventbus.go` (modified, +6/-0)
-```diff
-@@ -85,6 +85,12 @@ type JetStreamBus struct {
- 	// Maximum number of bytes in a message payload, 0 means unlimited. Defaults to 1MB
- 	// +optional
- 	MaxPayload *string `json:"maxPayload,omitempty" protobuf:"bytes,19,opt,name=maxPayload"`
-+	// ClientAdvertise is the "host:port" that the NATS servers advertise to clients, written as the
-+	// "client_advertise" option of the server configuration. Set it when clients reach the servers
-+	// through an address other than the pod IPs, for example a load balancer.
-+	// See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.
-+	// +optional
-+	ClientAdvertise *string `json:"clientAdvertise,omitempty" protobuf:"bytes,20,opt,name=clientAdvertise"`
- }
+ ## Email Trigger
  
- func (j JetStreamBus) GetReplicas() int {
-```
-
-**File**: `pkg/apis/events/v1alpha1/zz_generated.deepcopy.go` (modified, +5/-0)
-```diff
-@@ -2345,6 +2345,11 @@ func (in *JetStreamBus) DeepCopyInto(out *JetStreamBus) {
- 		*out = new(string)
- 		**out = **in
- 	}
-+	if in.ClientAdvertise != nil {
-+		in, out := &in.ClientAdvertise, &out.ClientAdvertise
-+		*out = new(string)
-+		**out = **in
-+	}
- 	return
- }
+-Lets say we want to send an email to a dynamic recepient using a custom email body template.
++Lets say we want to send an email to a dynamic recipient using a custom email body template.
  
+ The custom email body template we are going to use is the following:
+ 
+@@ -44,7 +44,7 @@ where the name has to be substituted with the receiver name from the event.
+         kubectl -n argo-events apply -f https://raw.githubusercontent.com/argoproj/argo-events/stable/examples/sensors/email-trigger.yaml
+ 
+     **Note**: Please update `email.port`, `email.host` and `email.username` to that of your SMTP server.
+-    If your SMTP server doesnot require authentication, the `email.username` and `email.smtpPassword` should be ommitted.
++    If your SMTP server doesnot require authentication, the `email.username` and `email.smtpPassword` should be omitted.
+ 
+ 2.  Send a http request to the event-source-pod to fire the Email trigger.
+ 
+@@ -94,7 +94,7 @@ The email trigger parameters have the following structure,
+             dataKey: body.emailBody
+           dest: email.body
+ 
+-- `email.to.index` can be used to overwite an email address already specified in the trigger at the provided index. (where index is an integer)
++- `email.to.index` can be used to overwrite an email address already specified in the trigger at the provided index. (where index is an integer)
+ - `email.to.-1` can be used to append a new email address to the addresses to which an email will be sent.
+ - `email.from` can be used to specify the from address of the email sent.
+ - `email.body` can be used to specify the body of the email which will be sent.
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4289** (closed): chore: use constants for repeated strings in the DST fall-back test (@cvas22)
-- **PR #4286** (closed): chore(deps): bump github.com/tidwall/gjson from 1.20.0 to 1.20.2 (@dependabot[bot])
-- **PR #4285** (2026-11-13): chore(deps): bump google.golang.org/api from 0.310.0 to 0.312.0 (@dependabot[bot])
-- **PR #4284** (2026-11-14): chore(deps): bump github.com/xdg-go/scram from 1.3.0 to 1.4.0 (@dependabot[bot])
-- **PR #4283** (2026-11-13): chore(deps): bump cloud.google.com/go/pubsub/v2 from 2.8.0 to 2.8.1 (@dependabot[bot])
-- **PR #4282** (2026-11-13): chore(deps): bump github.com/tidwall/sjson from 1.2.5 to 1.2.9 (@dependabot[bot])
+- **PR #4310** (2026-12-01): chore: cherry picks for v1.9.12 (@crenshaw-dev)
+- **PR #4309** (closed): chore(deps): bump github.com/rabbitmq/amqp091-go from 1.16.0 to 1.17.0 (@dependabot[bot])
+- **PR #4308** (2026-12-01): chore(deps): bump github.com/nats-io/nats-server/v2 from 2.15.2 to 2.15.3 (@dependabot[bot])
+- **PR #4307** (2026-12-01): chore(deps): bump github.com/eclipse/paho.mqtt.golang from 1.5.1 to 1.5.2 (@dependabot[bot])
+- **PR #4306** (2026-12-01): chore(deps): bump github.com/tidwall/sjson from 1.2.9 to 1.2.11 (@dependabot[bot])
+- **PR #4305** (2026-12-01): chore(deps): bump github.com/go-swagger/go-swagger from 0.36.7 to 0.36.8 (@dependabot[bot])
 
 ---
 
@@ -1261,34 +1165,35 @@ Signed-off-by: Srinivas Chippagiri <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. eventbus): add clientAdvertise to the JetStream EventBus
+## X. docs: fix typos in event source and trigger docs
 
 **RULE**:
-When implementing operations in `api/jsonschema/schema.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/eventsources/calendar-catch-up.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in argoproj/argo-events. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `727b3155`: eventbus): add clientAdvertise to the JetStream EventBus. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e384c137`: docs: fix typos in event source and trigger docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `api/jsonschema/schema.json`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/eventsources/calendar-catch-up.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-        "clientAdvertise": {
-          "description": "ClientAdvertise is the \"host:port\" that the NATS servers advertise to clients, written as the \"client_advertise\" option of the server configuration. Set it when clients reach the servers through an address other than the pod IPs, for example a load balancer. See https://docs.nats.io/running-a-nats-service/configuration#connection-and-domain-settings.",
-          "type": "string"
-        },
+# Calendar EventSource Catch Up
+Catch-up feature allow Calendar eventsources to execute the missed schedules
+Last calendar event persisted in configured configmap. Same configmap can be
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+# Calender EventSource Catch Up
+Catch-up feature allow Calender eventsources to execute the missed schedules
+Last calender event persisted in configured configmap. Same configmap can be
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `727b3155` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e384c137` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

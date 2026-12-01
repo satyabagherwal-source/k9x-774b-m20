@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T19:39:58.577Z",
+  "updated_at": "2026-12-01T19:51:46.287Z",
   "stats": {
-    "total_discovered": 12435,
-    "approved_pending_harvest": 11803,
+    "total_discovered": 12439,
+    "approved_pending_harvest": 11807,
     "harvested_count": 0,
     "rejected_count": 632,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11830,
+      "COMMUNITY_AND_EXPERT": 11834,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -269176,6 +269176,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tailscale-tailscale-learnings.md",
         "fileName": "tailscale-tailscale-learnings.md"
+      }
+    },
+    "SRC-390E7E9596FE": {
+      "id": "SRC-390E7E9596FE",
+      "url": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp-tests/RedrawRequestTest.cpp",
+      "title": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp-tests/RedrawRequestTest.cpp",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T19:51:44.115Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+        "fileName": "shopify-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-564F84B648DF": {
+      "id": "SRC-564F84B648DF",
+      "url": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp/api/JsiSkSurface.h",
+      "title": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/cpp/api/JsiSkSurface.h",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T19:51:44.235Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+        "fileName": "shopify-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-EF7B71D4E907": {
+      "id": "SRC-EF7B71D4E907",
+      "url": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/src/skia/types/Image/Image.ts",
+      "title": "https://github.com/wcandillon/react-native-skia/blob/caa24586b523e364c5a401fc3666042c901756a6/packages/skia/src/skia/types/Image/Image.ts",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T19:51:44.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/shopify-react-native-skia-learnings.md",
+        "fileName": "shopify-react-native-skia-learnings.md"
+      }
+    },
+    "SRC-C98DE96A132F": {
+      "id": "SRC-C98DE96A132F",
+      "url": "https://raw.githubusercontent.com/argoproj/argo-events/stable/examples/sensors/email-trigger.yaml",
+      "title": "https://raw.githubusercontent.com/argoproj/argo-events/stable/examples/sensors/email-trigger.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T19:51:46.287Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/argoproj-argo-events-learnings.md",
+        "fileName": "argoproj-argo-events-learnings.md"
       }
     }
   }
