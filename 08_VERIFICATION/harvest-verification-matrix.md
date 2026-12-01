@@ -15135,3 +15135,4 @@
 | `CYCLE-20261201-IB2U` | `2026-12-01T22:22:08.790Z` | `embassy-rs/embassy` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11646` | Yes (`70c19d81...`) |
 | `CYCLE-20261201-IH2T` | `2026-12-01T22:22:16.565Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11647` | Yes (`7a83b8f5...`) |
 | `CYCLE-20261201-IHN0` | `2026-12-01T22:22:17.292Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11648` | Yes (`aef44ea0...`) |
+| `CYCLE-20261201-TGIR` | `2026-12-01T22:30:49.059Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`4ce5a5ad...`) |

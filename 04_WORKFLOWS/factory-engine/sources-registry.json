@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T22:22:20.886Z",
-    "lastVerified": "2026-12-01T22:22:20.886Z",
+    "lastChecked": "2026-12-01T22:31:00.764Z",
+    "lastVerified": "2026-12-01T22:31:00.764Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T21:52:26.462Z",
-    "lastVerified": "2026-12-01T21:52:26.462Z",
+    "lastChecked": "2026-12-01T22:31:00.757Z",
+    "lastVerified": "2026-12-01T22:31:00.757Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -1150,9 +1150,9 @@
   "cryfs-cryfs": {
     "name": "cryfs",
     "officialUrl": "https://github.com/cryfs/cryfs",
-    "lastChecked": "2026-12-01T18:01:49.188Z",
+    "lastChecked": "2026-12-01T22:30:55.602Z",
     "revisionIdentifier": "e2da97b1",
-    "lastVerified": "2026-12-01T18:01:49.188Z"
+    "lastVerified": "2026-12-01T22:30:55.602Z"
   },
   "neondatabase-neon": {
     "name": "neon",
@@ -4341,5 +4341,50 @@
     "lastChecked": "2026-12-01T22:22:13.700Z",
     "revisionIdentifier": "a4ef070b",
     "lastVerified": "2026-12-01T22:22:13.700Z"
+  },
+  "telemt-telemt": {
+    "name": "telemt",
+    "officialUrl": "https://github.com/telemt/telemt",
+    "lastChecked": "2026-12-01T22:30:45.682Z",
+    "revisionIdentifier": "dac7aeee",
+    "lastVerified": "2026-12-01T22:30:45.682Z"
+  },
+  "hf-stabilityai-stable-diffusion-3-medium": {
+    "name": "stabilityai/stable-diffusion-3-medium",
+    "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-3-medium",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T22:30:48.335Z",
+    "lastVerified": "2026-12-01T22:30:48.335Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
+    "contentHash": "4ce5a5adb2a044a068ca6908acb62298621365dbf36360a7591e11bff58cab4c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "react-native-modal-react-native-modal": {
+    "name": "react-native-modal",
+    "officialUrl": "https://github.com/react-native-modal/react-native-modal",
+    "lastChecked": "2026-12-01T22:30:50.745Z",
+    "revisionIdentifier": "3e413c4c",
+    "lastVerified": "2026-12-01T22:30:50.745Z"
+  },
+  "saltstack-salt": {
+    "name": "salt",
+    "officialUrl": "https://github.com/saltstack/salt",
+    "lastChecked": "2026-12-01T22:30:53.417Z",
+    "revisionIdentifier": "6a78a55d",
+    "lastVerified": "2026-12-01T22:30:53.417Z"
+  },
+  "tako8ki-gobang": {
+    "name": "gobang",
+    "officialUrl": "https://github.com/TaKO8Ki/gobang",
+    "lastChecked": "2026-12-01T22:30:58.098Z",
+    "revisionIdentifier": "7b1b5f7e",
+    "lastVerified": "2026-12-01T22:30:58.098Z"
   }
 }

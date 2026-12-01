@@ -15168,3 +15168,4 @@ Every entry in this ledger must capture:
 | `learn-github-embassy-rs-embassy` | `https://github.com/embassy-rs/embassy` | `e6b95f7f` | Multi-dimensional audit evidence | 2026-12-01T22:22:08.795Z |
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `b73f82f4` | Multi-dimensional audit evidence | 2026-12-01T22:22:16.570Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `cff37854` | Multi-dimensional audit evidence | 2026-12-01T22:22:17.296Z |
+| `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-01T22:30:49.063Z |
