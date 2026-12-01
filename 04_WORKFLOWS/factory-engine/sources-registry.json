@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T01:14:06.059Z",
-    "lastVerified": "2026-12-01T01:14:06.059Z",
+    "lastChecked": "2026-12-01T01:23:24.447Z",
+    "lastVerified": "2026-12-01T01:23:24.447Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -181,9 +181,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T00:44:53.227Z",
+    "lastChecked": "2026-12-01T01:23:24.439Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T00:44:53.227Z"
+    "lastVerified": "2026-12-01T01:23:24.439Z"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -234,12 +234,12 @@
     "lastVerified": "2026-11-30T20:34:45.338Z"
   },
   "microsoft-agent-governance-toolkit": {
-    "name": "microsoft/agent-governance-toolkit",
+    "name": "agent-governance-toolkit",
     "officialUrl": "https://github.com/microsoft/agent-governance-toolkit",
     "sourceType": "github",
     "technology": "Python",
-    "lastChecked": "2026-11-30T20:56:15.815Z",
-    "lastVerified": "2026-11-30T20:56:15.815Z",
+    "lastChecked": "2026-12-01T01:23:19.491Z",
+    "lastVerified": "2026-12-01T01:23:19.491Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-microsoft-agent-governance-toolkit",
@@ -248,7 +248,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "f32b7b9e"
   },
   "pathwaycom-llm-app": {
     "name": "llm-app",
@@ -1775,9 +1776,9 @@
   "oramasearch-orama": {
     "name": "orama",
     "officialUrl": "https://github.com/oramasearch/orama",
-    "lastChecked": "2026-11-30T04:47:28.848Z",
+    "lastChecked": "2026-12-01T01:23:21.884Z",
     "revisionIdentifier": "b030e1bd",
-    "lastVerified": "2026-11-30T04:47:28.848Z"
+    "lastVerified": "2026-12-01T01:23:21.884Z"
   },
   "flox-flox": {
     "name": "flox",
@@ -2229,9 +2230,9 @@
   "easegress-io-easegress": {
     "name": "easegress",
     "officialUrl": "https://github.com/easegress-io/easegress",
-    "lastChecked": "2026-11-30T06:09:11.086Z",
+    "lastChecked": "2026-12-01T01:23:16.936Z",
     "revisionIdentifier": "b8d95290",
-    "lastVerified": "2026-11-30T06:09:11.086Z"
+    "lastVerified": "2026-12-01T01:23:16.936Z"
   },
   "ontos-ai-knowhere": {
     "name": "Ontos-AI/knowhere",
@@ -7682,5 +7683,36 @@
     "lastChecked": "2026-12-01T01:13:49.159Z",
     "revisionIdentifier": "e9e0d755",
     "lastVerified": "2026-12-01T01:13:49.159Z"
+  },
+  "matthart1983-netwatch": {
+    "name": "netwatch",
+    "officialUrl": "https://github.com/matthart1983/netwatch",
+    "lastChecked": "2026-12-01T01:23:09.365Z",
+    "revisionIdentifier": "b9c96faa",
+    "lastVerified": "2026-12-01T01:23:09.365Z"
+  },
+  "hf-openbmb-minicpm-v-4.7-35b-a3b-gguf": {
+    "name": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "officialUrl": "https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T01:23:12.286Z",
+    "lastVerified": "2026-12-01T01:23:12.286Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "e3643760a3e73a9bb36af57ac7ed4598c8b506e8a3082427bce4f2c843534959",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "swiftkickmobile-swiftmessages": {
+    "name": "SwiftMessages",
+    "officialUrl": "https://github.com/SwiftKickMobile/SwiftMessages",
+    "lastChecked": "2026-12-01T01:23:14.521Z",
+    "revisionIdentifier": "c0ff6c65",
+    "lastVerified": "2026-12-01T01:23:14.521Z"
   }
 }

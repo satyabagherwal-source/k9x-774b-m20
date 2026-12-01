@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-GZMP",
-    "timestamp": "2026-11-29T09:41:57.217Z",
-    "repository": "infiniflow/infinity",
-    "learningId": "learn-github-infiniflow-infinity",
-    "contentHash": "2e6391e431b99510fc09c8b1b9d87205bd7f9914c0047bf3719dafc0ab43adf8",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-9WEO",
     "timestamp": "2026-11-29T10:04:26.064Z",
     "repository": "Viggle/Viggle-Remake",
@@ -7492,6 +7477,21 @@
     "contentHash": "1fd3f4717c6db4b9dc1be3698b5e35f0322f6234cea63d07ecf62946f00991e0",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-JBBL",
+    "timestamp": "2026-12-01T01:23:13.041Z",
+    "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+    "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+    "contentHash": "e3643760a3e73a9bb36af57ac7ed4598c8b506e8a3082427bce4f2c843534959",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

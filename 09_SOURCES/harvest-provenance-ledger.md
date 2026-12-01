@@ -14870,3 +14870,4 @@ Every entry in this ledger must capture:
 | `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T01:13:47.650Z |
 | `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `43d839c1` | Multi-dimensional audit evidence | 2026-12-01T01:13:48.744Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `b29666cb` | Multi-dimensional audit evidence | 2026-12-01T01:14:02.422Z |
+| `learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf` | `https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | `hf-openbmb` | Multi-dimensional audit evidence | 2026-12-01T01:23:13.046Z |

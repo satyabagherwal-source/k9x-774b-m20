@@ -14837,3 +14837,4 @@
 | `CYCLE-20261201-7726` | `2026-12-01T01:13:47.646Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`c283d1b9...`) |
 | `CYCLE-20261201-77WK` | `2026-12-01T01:13:48.740Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | Yes (`d600c360...`) |
 | `CYCLE-20261201-7IGH` | `2026-12-01T01:14:02.417Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11478` | Yes (`1fd3f471...`) |
+| `CYCLE-20261201-JBBL` | `2026-12-01T01:23:13.041Z` | `openbmb/MiniCPM-V-4.7-35B-A3B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openbmb-minicpm-v-4.7-35b-a3b-gguf-learnings.md` | Yes (`e3643760...`) |

@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T01:14:02.427Z",
-  "total_cycles_completed": 14066,
-  "total_learnings_persisted": 14066,
+  "last_updated": "2026-12-01T01:23:13.051Z",
+  "total_cycles_completed": 14067,
+  "total_learnings_persisted": 14067,
   "total_rules_promoted": 12433,
   "history": [
-    {
-      "timestamp": "2026-11-30T13:43:08.051Z",
-      "repository": "aws/aws-cdk",
-      "learningId": "learn-github-aws-aws-cdk",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T13:43:10.490Z",
       "repository": "RustCrypto/hashes",
@@ -1403,6 +1396,13 @@
       "repository": "lancedb/lancedb",
       "learningId": "learn-github-lancedb-lancedb",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T01:23:13.051Z",
+      "repository": "openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
+      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-35b-a3b-gguf",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]
