@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T10:56:34.126Z",
-  "total_records": 3077,
+  "last_updated": "2026-12-01T11:07:43.307Z",
+  "total_records": 3078,
   "domains": {
     "A": {
       "total": 29,
@@ -1871,7 +1871,7 @@
       ]
     },
     "H": {
-      "total": 756,
+      "total": 757,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2628,7 +2628,8 @@
         "DOM-H-80E0B335",
         "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-core-invariants",
         "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-learnings-core-inva",
-        "DOM-H-B391AF29"
+        "DOM-H-B391AF29",
+        "DOM-H-C0C8C455"
       ]
     },
     "I": {
@@ -9567,8 +9568,8 @@
       "title": "Architecture Intelligence: microsoft/agent-governance-toolkit Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-architecture-intelligence-microsoft-agent-gov.md",
       "repository": "microsoft/agent-governance-toolkit",
-      "content_hash": "9ad59d5a961a388ba85dc69d1cdf4dec959630aea893a939fd5f2d209f0a2725",
-      "created_at": "2026-11-24T11:44:33.916Z"
+      "content_hash": "df639cd266645508d88c36255bb52a85f981ab0426c64a0973c66dbd75f1acaa",
+      "created_at": "2026-12-01T11:07:04.925Z"
     },
     "DOM-D-21095CB7": {
       "record_id": "DOM-D-21095CB7",
@@ -9627,8 +9628,8 @@
       "title": "Architecture Intelligence: microsoft-agent-governance-toolkit-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-microsoft-agent-governance-toolkit-learnings-architecture-intelligence-microsoft.md",
       "repository": "microsoft-agent-governance-toolkit-learnings",
-      "content_hash": "ed9dcfa92d6bd6ccb4519b6ec0acc7d5a03b46892a434880496a4be18d43c6b2",
-      "created_at": "2026-11-24T11:44:38.251Z"
+      "content_hash": "7d743d18f22db514810c0a2021ee5c51d32bd67dc2657e29cdbe3a746a84bdeb",
+      "created_at": "2026-12-01T11:07:43.307Z"
     },
     "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-comfy-org-qwen-image-2-1-core-invariants",
@@ -10182,8 +10183,8 @@
       "title": "Technical Construction Intelligence: storybookjs/storybook Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-technical-construction-intelligence-storybookjs-storybook-.md",
       "repository": "storybookjs/storybook",
-      "content_hash": "92caaf83f2208f158698735fb4304ff7a1b0377b9da621c86338e400d2a9d02d",
-      "created_at": "2026-11-30T01:11:34.195Z"
+      "content_hash": "1ce3b80acbd260bc3987bb9f6f6f34498f229e5df4f5ccfcbe58f7d6f186ddb4",
+      "created_at": "2026-12-01T11:07:04.058Z"
     },
     "DOM-D-33D763C2": {
       "record_id": "DOM-D-33D763C2",
@@ -10242,8 +10243,8 @@
       "title": "Technical Construction Intelligence: storybookjs-storybook-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-storybookjs-storybook-learnings-technical-construction-intelligence-storybookjs-.md",
       "repository": "storybookjs-storybook-learnings",
-      "content_hash": "1270a0b6db8ed0d78489e55adc6001c37cdf4760b294859f19887fd0e5f126c3",
-      "created_at": "2026-11-30T01:11:40.238Z"
+      "content_hash": "e5097862637c534641c52472d730b3109ef74ead2a9de7b24c30e81b81e62731",
+      "created_at": "2026-12-01T11:07:40.975Z"
     },
     "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-foreactlabs-openexecutive-core-invariants",
@@ -19476,10 +19477,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-abenzerps-qwen-image-2-1-turbo-quantized-core-in",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: abenzerps/Qwen-Image-2.1-Turbo-Quantized Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-quantized-research-knowledge-intelligence.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-research-knowledge-intelligence-aben.md",
       "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
-      "content_hash": "3b851d5a763f49e32500d8aac5ec8c5472effa008644b995c15fc2998fc34b00",
-      "created_at": "2026-11-30T23:04:27.126Z"
+      "content_hash": "3a981a69bd5ea3859d23a703fb7a764f1f731738be76a6a58ab1017c5034d402",
+      "created_at": "2026-12-01T11:06:52.550Z"
     },
     "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-dnscontrol-dnscontrol-core-invariants",
@@ -29808,8 +29809,8 @@
       "title": "Research & Knowledge Intelligence: hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-abenzerps-qwen-image-2-1-uncensored-gguf-learnings-research-knowledge-intelli.md",
       "repository": "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings",
-      "content_hash": "9c752c742d1c4aa6c597a1b54e5823020fa0b356c06915c8f6c5df9c329f767b",
-      "created_at": "2026-11-30T01:11:39.414Z"
+      "content_hash": "bbcfb0cf8df0ea6a9b0dcb64379f2186ff2e42dd0b6a2eb6bd7e5abe3dd05eca",
+      "created_at": "2026-12-01T11:07:08.559Z"
     },
     "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-sentence-transformers-all-minilm-l6-v2-core-inva",
@@ -52704,6 +52705,54 @@
       "confidence": 0.86,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T10:44:22.026Z"
+    },
+    "DOM-H-C0C8C455": {
+      "record_id": "DOM-H-C0C8C455",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "K",
+          "id": "quality_verification",
+          "name": "Quality & Verification Intelligence"
+        }
+      ],
+      "title": "CLI: Build the experimental React blocker test from the TypeScript fixture",
+      "content": "When implementing operations in `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "575bf738f18099204a5119e5488c85158815efd0295ebefb472e4a09f76521dd",
+      "summary": "Prevents defects observed in production commit `75f0bf1a`: CLI: Build the experimental React blocker test from the TypeScript fixture. Unval -> When implementing operations in `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`, engineers MUST enforce rigorous ",
+      "provenance": {
+        "source_uri": "project://storybookjs-storybook/storybookjs-storybook-learnings.md",
+        "source_version": "a325b337",
+        "observed_at": "2026-12-01T11:07:02.217Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (storybookjs-storybook)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of storybookjs-storybook"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "K"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.71,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T11:07:40.300Z"
     }
   }
 }

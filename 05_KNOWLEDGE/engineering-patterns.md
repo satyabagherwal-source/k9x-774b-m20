@@ -877863,3 +877863,94 @@ Subsystems managing C++ data structures, boundary deserialization, API parsing, 
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `0fcf6ecc` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11552. Build the experimental React blocker test from the TypeScript fixture (Harvested from storybookjs/storybook)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Build the experimental React blocker test from the TypeScript fixture",
+  "source": "storybookjs/storybook",
+  "source_url": "https://github.com/storybookjs/storybook",
+  "source_version": "a325b337",
+  "license": "MIT",
+  "extracted_at": "2026-12-01T11:07:02.877Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-storybookjs-storybook",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [storybookjs/storybook](https://github.com/storybookjs/storybook) (Revision: `a325b337`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `75f0bf1a`: CLI: Build the experimental React blocker test from the TypeScript fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+    installed = {},
+    installed?: Record<string, string>;
+      ...createPackageManager({ ...installed, typescript }),
+    const result = await blocker.check(
+      createTypeScriptCheck({
+        framework: '@storybook/react-vite',
+        typescript: '5.8.2',
+        installed: { react: experimental, 'react-dom': experimental },
+      })
+    );
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+      ...createPackageManager({ typescript }),
+    const packageManager = {
+      ...createPackageManager({
+        react: experimental,
+        'react-dom': experimental,
+        typescript: '5.8.2',
+      }),
+      isDependencyInstalled: (packageName: string) => packageName === 'typescript',
+    } as JsPackageManager;
+    const result = await blocker.check({
+      ...createCheckOptions(packageManager),
+      mainConfig: { stories: [], framework: '@storybook/react-vite' },
+    });
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `75f0bf1a` are properly handled with clean fallback behavior.

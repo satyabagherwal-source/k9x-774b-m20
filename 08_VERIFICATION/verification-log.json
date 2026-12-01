@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-TC8X",
-    "timestamp": "2026-11-29T21:31:23.841Z",
-    "repository": "Comfy-Org/MiniMax-H3",
-    "learningId": "learn-huggingface-comfy-org-minimax-h3",
-    "contentHash": "112b4de67bccab4b072f9debc39537b601515f8d3fc37b4ae545dee4585263af",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-TIK1",
-    "timestamp": "2026-11-29T21:31:32.017Z",
-    "repository": "tw93/Mole",
-    "learningId": "learn-github-tw93-mole",
-    "contentHash": "9df6fecc250a34fd465fb33b7ba2a202e6e1611cb907ea082fb740ddb58ee51e",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-TO05",
-    "timestamp": "2026-11-29T21:31:39.077Z",
-    "repository": "sqlpage/SQLPage",
-    "learningId": "learn-github-sqlpage-sqlpage",
-    "contentHash": "92214b32eb0d90634096b9ba676a25530cf07daab043bdf32e82d0eacfe2d091",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-41LL",
     "timestamp": "2026-11-29T21:39:43.257Z",
     "repository": "convaiinnovations/laya",
@@ -7492,6 +7447,51 @@
     "contentHash": "04e97ba6420b0beaf630b2ceda66f516885bfba5ac155eb1776e2c8023ca86b8",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-DWCD",
+    "timestamp": "2026-12-01T11:06:52.285Z",
+    "repository": "abenzerps/Qwen-Image-2.1-Turbo-Quantized",
+    "learningId": "learn-huggingface-abenzerps-qwen-image-2-1-uncensored-gguf",
+    "contentHash": "294f824c7b386b92b754720f9796e2900e5a7adf97474ae6aabac1105cadafa1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-E515",
+    "timestamp": "2026-12-01T11:07:03.545Z",
+    "repository": "storybookjs/storybook",
+    "learningId": "learn-github-storybookjs-storybook",
+    "contentHash": "df96fe452f455f5b76420ed14fca7204323b159d05a116fafd3fda03b4615d19",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-E5OZ",
+    "timestamp": "2026-12-01T11:07:04.403Z",
+    "repository": "microsoft/agent-governance-toolkit",
+    "learningId": "learn-github-microsoft-agent-governance-toolkit",
+    "contentHash": "78f9212a8f0739db4d854f64b507a97510f7c7a811c5f3686194c4afde3d6e96",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

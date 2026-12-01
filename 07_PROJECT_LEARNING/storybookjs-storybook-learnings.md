@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source**: github ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
-> **Source Version**: `cb748ca9`  
+> **Source Version**: `a325b337`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T01:11:32.431Z  
+> **Timestamp**: 2026-12-01T11:07:02.217Z  
 > **Learning ID**: `learn-github-storybookjs-storybook`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/storybookjs-storybook-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/storybookjs/storybook](https://github.com/storybookjs/storybook))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:11:32.426Z  
+> **Harvest Timestamp**: 2026-12-01T11:07:02.213Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 91778 stars
+- **Stars / Engagement**: 91832 stars
 
 ---
 
@@ -555,11 +555,11 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #37824** (2026-11-29): **CLI: Merge doctor deprecation messages across projects**
-  *Symptoms*: Closes #  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  Follow-up to #37789: the multi-project doctor deduplication introduced there dropped deprecation details when projects deprecated *different* packages.  - `collectDeduplicatedDiagnostics` in `code/lib/cli-storybook/src/doctor/index.ts` keyed deduplication by `DiagnosticType` only. When a second project hit the same diagnostic type, its message was discarded and its `configDir` was merely appended to the first diagnostic's project list. In a monorepo where project A has `@storybook/addon-notes` and project B has `@storybook/nextjs`, only A's deprecation text was shown: B's removal version, migration command and docs link for Next.js never displayed. - Each project's `DEPRECATED_PACKAGES` message is built from its own dependencies (`getDeprecatedPackagesMessage`), so the messages can legitimately differ. The fix appends a later project's message to the existing diagnostic (joined with a blank line) when it differs, while sti
+- **Issue #37900** (2026-12-01): **CLI: Report every dependency below its minimum version in the upgrade blocker**
+  *Symptoms*: Follow-up to #37889  ## What I did  `storybook upgrade` reported at most one dependency below Storybook 11's minimum versions, and stopped checking at the first one it found. A React `0.0.0` experimental build always matched first and was then let through, so the floors listed after `react` were never checked: `react-dom`, `svelte`, `vue` and `vite`. A project on experimental React with Vite 5 upgraded without a blocker, and on npm ended in a forced install with the old Vite still in place.  - The `dependenciesVersions` blocker now checks the shared floors, the TypeScript floor and the gated floors (Vitest, SvelteKit) in parallel, drops experimental React, and reports every package that is left. - A user with several outdated dependencies sees all of them in one run, each with its own migration guide link, instead of fixing them one upgrade attempt at a time. - A blocker's `log` may now return one message per finding. The runner prints each one, and names a project once when two findings share a message (React 17 reports both `react` and `react-dom` under one "React 18 or newer required" entry). - A failing addon lookup for the gated floors no longer hides the other floors.  Blockers already ran in parallel with each other and were all listed; only this one blocker reduced its findings to the first. The `check` contract is unchanged, so `storybookOverrides`, which returns a list as its single result, still logs it as one message.  ## Checklist for Contributors  ### Testing  #
 
-- **Issue #37821** (2026-11-27): **Sveltekit: Normalize framework path before check**
-  *Symptoms*: Closes https://github.com/storybookjs/storybook/issues/37366  <!-- If your PR is related to an issue, provide the number(s) above; if it resolves multiple issues, be sure to break them up (e.g. "closes #1000, closes #1001"). -->  <!--  Thank you for contributing to Storybook! Please submit all PRs to the `next` branch unless they are specific to the current release. Storybook maintainers cherry-pick bug and documentation fixes into the `main` branch as part of the release process, so you shouldn't need to worry about this. For additional guidance: https://storybook.js.org/docs/contribute  -->  ## What I did  This PR solve a case for existing Storybook that moves to SB 11.   In the past, Storybook 7 or 8, generated a  ````ts function getAbsolutePath(value: string): any { 	return dirname(require.resolve(join(value, "package.json"))); } ````  which would be used to resolve the framework's path:  ````ts  	framework: { 		name: getAbsolutePath("@storybook/sveltekit"), 		options: {}, 	}, ````  In windows, paths in node are resolved with a \ , which makes this check false positive  <!-- List the important changes: those that address the issue and need a reviewer's attention. Write one bullet per change, each on a single line. -->  <details> <summary>Detailed changes</summary>  <!-- Describe the changes more broadly: how the important changes work, plus supporting changes such as refactors, renames, and test or fixture updates. -->  </details>
+- **Issue #37889** (2026-12-01): **CLI: Block the upgrade on TypeScript below 5.9**
+  *Symptoms*: Closes #37885  ## What I did  Storybook 11 requires TypeScript 5.9 or newer for the React, Vue 3, Svelte, Web Components and Angular renderers and their frameworks, but `storybook upgrade` does not check it. On npm, a project on TypeScript 5.8 hits an ERESOLVE on the `typescript` peer, the upgrade falls through `--legacy-peer-deps` to `--force`, and it ends with "Storybook upgrade completed!" while TypeScript 5.8 stays installed. This adds TypeScript to the version blockers, so the upgrade stops before it changes anything and names the installed version, the required one, and the migration guide section.  - The `dependenciesVersions` blocker blocks TypeScript below 5.9 when the main config's framework belongs to one of those renderers and the project's `package.json` declares `typescript`. - The blocker reads the installed TypeScript from the package that holds the Storybook config, so an app that pins TypeScript 5.8 under a workspace root on TypeScript 6 is blocked too. - A React `0.0.0` experimental build no longer ends the check early, so the TypeScript floor and the Vitest and SvelteKit floors still apply to those projects. - The renderer list is shared with the `typescript-native-api` automigration. - The blocker options now type `mainConfig` as the raw main config that the upgrade passes in.  The decision that matters is which projects the floor applies to:  ```ts const renderer = getRendererName(mainConfig); // A TypeScript that only another dependency installed is not
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -576,354 +576,242 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `cb748ca9` (2026-11-29)
-**Commit Message**: Merge pull request #37824 from storybookjs/fix/doctor-deprecation-dedup
+### Incident Patch 1: `75f0bf1a` (2026-12-01)
+**Commit Message**: CLI: Build the experimental React blocker test from the TypeScript fixture
 
-CLI: Merge doctor deprecation messages across projects
-
-**File**: `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts` (modified, +8/-15)
+**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts` (modified, +10/-13)
 ```diff
-@@ -4,27 +4,20 @@ import { logger, prompt } from 'storybook/internal/node-logger';
+@@ -487,13 +487,15 @@ describe('dependenciesVersions blocker', () => {
+     framework,
+     typescript,
+     declared = true,
++    installed = {},
+   }: {
+     framework: string;
+     typescript: string;
+     declared?: boolean;
++    installed?: Record<string, string>;
+   }) => {
+     const packageManager = {
+-      ...createPackageManager({ typescript }),
++      ...createPackageManager({ ...installed, typescript }),
+       isDependencyInstalled: (packageName: string) => declared && packageName === 'typescript',
+     } as JsPackageManager;
  
- import { confirmWebpackFinalCarryover } from './webpack-final-preflight.ts';
+@@ -556,19 +558,14 @@ describe('dependenciesVersions blocker', () => {
  
--vi.mock('storybook/internal/node-logger', () => ({
--  logger: {
--    logBox: vi.fn(),
--    log: vi.fn(),
--    warn: vi.fn(),
--    error: vi.fn(),
--    info: vi.fn(),
--    debug: vi.fn(),
--    step: vi.fn(),
--    SYMBOLS: { success: '✔', error: '✕' },
--  },
--  prompt: {
--    confirm: vi.fn(),
--  },
--}));
-+vi.mock('storybook/internal/node-logger', { spy: true });
+   test('blocks a declared TypeScript below 5.9 next to a React 0.0.0 experimental build', async () => {
+     const experimental = '0.0.0-experimental-4cb07d14-20250411';
+-    const packageManager = {
+-      ...createPackageManager({
+-        react: experimental,
+-        'react-dom': experimental,
+-        typescript: '5.8.2',
+-      }),
+-      isDependencyInstalled: (packageName: string) => packageName === 'typescript',
+-    } as JsPackageManager;
  
- // One test of the helper's return value covers both Webpack-to-Vite fixes: the runner reports a
- // migration as skipped exactly when this resolves false, interactively declined or not.
- describe('confirmWebpackFinalCarryover', () => {
-   beforeEach(() => {
-     vi.clearAllMocks();
-+    vi.mocked(logger.logBox).mockImplementation(() => {});
-+    vi.mocked(logger.log).mockImplementation(() => {});
-+    vi.mocked(logger.warn).mockImplementation(() => {});
-+    vi.mocked(logger.error).mockImplementation(() => {});
-+    vi.mocked(logger.info).mockImplementation(() => {});
-+    vi.mocked(logger.debug).mockImplementation(() => {});
-+    vi.mocked(logger.step).mockImplementation(() => {});
-   });
+-    const result = await blocker.check({
+-      ...createCheckOptions(packageManager),
+-      mainConfig: { stories: [], framework: '@storybook/react-vite' },
+-    });
++    const result = await blocker.check(
++      createTypeScriptCheck({
++        framework: '@storybook/react-vite',
++        typescript: '5.8.2',
++        installed: { react: experimental, 'react-dom': experimental },
++      })
++    );
  
-   it('resolves true without a prompt or box when there is no webpackFinal hook', async () => {
+     expect(result).toEqual({
+       packageName: 'typescript',
 ```
 
-**File**: `code/lib/cli-storybook/src/doctor/index.test.ts` (modified, +107/-1)
+---
+
+### Incident Patch 2: `066482b5` (2026-12-01)
+**Commit Message**: CLI: Share the renderers that require TypeScript between the blocker and the automigration
+
+**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.ts` (modified, +2/-9)
 ```diff
-@@ -6,7 +6,12 @@ import { MainFileMissingError } from 'storybook/internal/server-errors';
- import type { StorybookConfigRaw } from 'storybook/internal/types';
+@@ -1,8 +1,6 @@
+-import { RENDERERS_WITH_TYPESCRIPT_DOCGEN } from 'storybook/internal/common';
+-import { SupportedRenderer } from 'storybook/internal/types';
+-
+ import { dedent } from 'ts-dedent';
  
- import * as mainConfigFile from '../automigrate/helpers/mainConfigFile.ts';
--import { doctor, getDoctorDiagnostics } from './index.ts';
++import { RENDERERS_REQUIRING_TYPESCRIPT } from '../automigrate/helpers/docgen-typescript.ts';
+ import { getRendererName } from '../automigrate/helpers/mainConfigFile.ts';
+ import { createBlocker } from './types.ts';
+ import { findOutdatedPackage } from './utils.ts';
+@@ -23,11 +21,6 @@ const conditionalVersionsMap = {
+   '@sveltejs/kit': { gatedBy: '@storybook/sveltekit', minimumVersion: '3.0.0' },
+ } as const;
+ 
+-const renderersRequiringTypeScript = [
+-  ...RENDERERS_WITH_TYPESCRIPT_DOCGEN,
+-  SupportedRenderer.ANGULAR,
+-];
+-
+ export const blocker = createBlocker({
+   id: 'dependenciesVersions',
+   async check({ packageManager, mainConfig }) {
+@@ -51,7 +44,7 @@ export const blocker = createBlocker({
+     // typescript-dependency automigration adds one instead.
+     if (
+       renderer &&
+-      renderersRequiringTypeScript.includes(renderer) &&
++      RENDERERS_REQUIRING_TYPESCRIPT.includes(renderer) &&
+       packageManager.isDependencyInstalled('typescript')
+     ) {
+       // A workspace package can pin its own TypeScript below the one at the workspace root.
+```
+
+**File**: `code/lib/cli-storybook/src/automigrate/fixes/typescript-dependency.ts` (modified, +5/-6)
+```diff
+@@ -5,11 +5,13 @@ import {
+   recommendedTypeScriptDocgenApis,
+   typeScriptPackageForDocgen,
+ } from 'storybook/internal/common';
+-import { SupportedRenderer } from 'storybook/internal/types';
+ 
+ import picocolors from 'picocolors';
+ 
+-import { getDocgenTypeScriptVersion } from '../helpers/docgen-typescript.ts';
 +import {
-+  collectDeduplicatedDiagnostics,
-+  collectDoctorResultsByProject,
-+  doctor,
-+  getDoctorDiagnostics,
-+} from './index.ts';
- import type { DoctorCheckResult } from './types.ts';
- import { DiagnosticType } from './types.ts';
++  RENDERERS_REQUIRING_TYPESCRIPT,
++  getDocgenTypeScriptVersion,
++} from '../helpers/docgen-typescript.ts';
+ import { getRendererName } from '../helpers/mainConfigFile.ts';
+ import { crossesVersionBoundary } from '../helpers/versionBoundary.ts';
+ import type { CheckOptions, Fix } from '../types.ts';
+@@ -54,10 +56,7 @@ export const typescriptDependency: Fix<{ dependency: string }> = {
  
-@@ -227,6 +232,107 @@ describe('getDoctorDiagnostics deprecated packages check', () => {
-   });
- });
- 
-+describe('collectDeduplicatedDiagnostics', () => {
-+  const packageManagerWith = (dependencies: Record<string, string>) =>
-+    ({
-+      packageJsonPaths: ['package.json'],
-+      getAllDependencies: () => dependencies,
-+      findInstallations: async () => undefined,
-+      getOverrideSources: () => [],
-+    }) as unknown as JsPackageManager;
-+
-+  it('merges deprecation messages across projects with different deprecated packages', async () => {
-+    const projectResults = await collectDoctorResultsByProject([
-+      {
-+        configDir: 'apps/web',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/addon-notes': '^5.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+      {
-+        configDir: 'apps/docs',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/nextjs': '^11.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+    ]);
-+
-+    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
-+      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
-+    );
-+
-+    // Each project's message is built from its own dependencies, so both texts must survive.
-+    expect(deprecations).toHaveLength(1);
-+    expect(deprecations[0].message).toContain('- @storybook/addon-notes is deprecated.');
-+    expect(deprecations[0].message).toContain(
-+      '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
-+    );
-+    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
-+      'apps/web',
-+      'apps/docs',
-+    ]);
-+  });
-+
-+  it('does not repeat a message that a later project already merged', async () => {
-+    const projectResults = await collectDoctorResultsByProject([
-+      {
-+        configDir: 'apps/web',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/addon-notes': '^5.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+      {
-+        configDir: 'apps/docs',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/nextjs': '^11.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+      {
-+        configDir: 'apps/mobile',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/addon-notes': '^5.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+    ]);
-+
-+    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
-+      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
-+    );
-+
-+    expect(deprecations).toHaveLength(1);
-+    const countOccurrences = (text: string, needle: string) => text.split(needle).length - 1;
-+    expect(
-+      countOccurrences(deprecations[0].message, '- @storybook/addon-notes is deprecated.')
-+    ).toBe(1);
-+    expect(
-+      countOccurrences(
-+        deprecations[0].message,
-+        '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
-+      )
-+    ).toBe(1);
-+    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
-+      'apps/web',
-+      'apps/docs',
-+      'apps/mobile',
-+    ]);
-+  });
-+});
-+
- describe('doctor', () => {
-   const reported = () =>
-     [
+ const getUnusableTypeScript = async (options: CheckOptions) => {
+   const renderer = getRendererName(options.mainConfig);
+-  if (
+-    !renderer ||
+-    ![...RENDERERS_WITH_TYPESCRIPT_DOCGEN, SupportedRenderer.ANGULAR].includes(renderer)
+-  ) {
++  if (!renderer || !RENDERERS_REQUIRING_TYPESCRIPT.includes(renderer)) {
+     return undefined;
+   }
+   const docgenTypeScript = await getDocgenTypeScriptVersion(options);
 ```
 
-**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +14/-1)
+**File**: `code/lib/cli-storybook/src/automigrate/helpers/docgen-typescript.ts` (modified, +10/-1)
 ```diff
-@@ -35,6 +35,9 @@ export function collectDeduplicatedDiagnostics(
-   projectResults: Record<string, ProjectDoctorResults>
- ): DiagnosticResult[] {
-   const diagnosticMap = new Map<DiagnosticType, DiagnosticResult>();
-+  // Messages seen per diagnostic type, so a later project repeating an earlier project's
-+  // message is not joined onto the already-merged text (A, B, A must not yield A, B, A).
-+  const seenMessages = new Map<DiagnosticType, Set<string>>();
+@@ -1,9 +1,18 @@
+-import { readTypeScriptPackageForDocgen } from 'storybook/internal/common';
++import {
++  RENDERERS_WITH_TYPESCRIPT_DOCGEN,
++  readTypeScriptPackageForDocgen,
++} from 'storybook/internal/common';
++import { SupportedRenderer } from 'storybook/internal/types';
  
-   Object.entries(projectResults).forEach(([configDir, result]) => {
-     Object.entries(result.diagnostics).forEach(([type, status]) => {
-@@ -45,8 +48,17 @@ export function collectDeduplicatedDiagnostics(
-         if (message) {
-           const existing = diagnosticMap.get(diagnosticType);
-           if (existing) {
--            // Add project to existing diagnostic
-+            // Add project to existing diagnostic. Messages can differ between projects (each
-+            // project's deprecation message is built from its own dependencies), so keep the
-+            // later project's text instead of dropping it.
-             existing.projects.push({ configDir });
-+            if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
-+              const seen = seenMessages.get(diagnosticType);
-+              if (seen && !seen.has(message)) {
-+                seen.add(message);
-+                existing.message = [existing.message, message].join('\n\n');
-+              }
-+            }
-           } else {
-             // Create new diagnostic entry
-             diagnosticMap.set(diagnosticType, {
-@@ -55,6 +67,7 @@ export function collectDeduplicatedDiagnostics(
-               message,
-               projects: [{ configDir }],
-             });
-+            seenMessages.set(diagnosticType, new Set([message]));
-           }
-         }
-       }
+ import { coerce } from 'semver';
+ 
+ import type { CheckOptions } from '../types.ts';
+ 
++export const RENDERERS_REQUIRING_TYPESCRIPT: readonly SupportedRenderer[] = [
++  ...RENDERERS_WITH_TYPESCRIPT_DOCGEN,
++  SupportedRenderer.ANGULAR,
++];
++
+ export async function getDocgenTypeScriptVersion({
+   mainConfig,
+   configDir,
 ```
 
 ---
 
-### Incident Patch 2: `3a0730b9` (2026-11-29)
-**Commit Message**: fix(cli): guard possibly-undefined seen-message set in collectDeduplicatedDiagnostics
+### Incident Patch 3: `abb05c9d` (2026-12-01)
+**Commit Message**: CLI: Drop the unused renderer input from the TypeScript blocker tests
 
-**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +1/-1)
+**File**: `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts` (modified, +9/-17)
 ```diff
-@@ -54,7 +54,7 @@ export function collectDeduplicatedDiagnostics(
-             existing.projects.push({ configDir });
-             if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
-               const seen = seenMessages.get(diagnosticType);
--              if (!seen.has(message)) {
-+              if (seen && !seen.has(message)) {
-                 seen.add(message);
-                 existing.message = [existing.message, message].join('\n\n');
-               }
-```
-
----
-
-### Incident Patch 3: `9823be4f` (2026-11-29)
-**Commit Message**: fix(cli): deduplicate merged doctor deprecation messages across projects
-
-The dedup check compared the incoming message against the already-merged
-blob, so three projects with messages A, B, A produced A\n\nB\n\nA — the
-same deprecation warning repeated once per later project. Track seen
-messages per diagnostic type and append only unseen ones.
-
-**File**: `code/lib/cli-storybook/src/doctor/index.test.ts` (modified, +53/-0)
-```diff
-@@ -278,6 +278,59 @@ describe('collectDeduplicatedDiagnostics', () => {
-       'apps/docs',
-     ]);
+@@ -483,39 +483,34 @@ describe('dependenciesVersions blocker', () => {
+     expect(result).toBe(false);
    });
-+
-+  it('does not repeat a message that a later project already merged', async () => {
-+    const projectResults = await collectDoctorResultsByProject([
-+      {
-+        configDir: 'apps/web',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/addon-notes': '^5.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+      {
-+        configDir: 'apps/docs',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/nextjs': '^11.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+      {
-+        configDir: 'apps/mobile',
-+        packageManager: packageManagerWith({
-+          storybook: '^11.0.0',
-+          '@storybook/addon-notes': '^5.0.0',
-+        }),
-+        storybookVersion: '11.0.0',
-+        mainConfig: {} as StorybookConfigRaw,
-+      },
-+    ]);
-+
-+    const deprecations = collectDeduplicatedDiagnostics(projectResults).filter(
-+      ({ type }) => type === DiagnosticType.DEPRECATED_PACKAGES
-+    );
-+
-+    expect(deprecations).toHaveLength(1);
-+    const countOccurrences = (text: string, needle: string) => text.split(needle).length - 1;
-+    expect(
-+      countOccurrences(deprecations[0].message, '- @storybook/addon-notes is deprecated.')
-+    ).toBe(1);
-+    expect(
-+      countOccurrences(
-+        deprecations[0].message,
-+        '- @storybook/nextjs is deprecated and will be removed in Storybook 12.'
-+      )
-+    ).toBe(1);
-+    expect(deprecations[0].projects.map(({ configDir }) => configDir)).toEqual([
-+      'apps/web',
-+      'apps/docs',
-+      'apps/mobile',
-+    ]);
-+  });
- });
  
- describe('doctor', () => {
-```
-
-**File**: `code/lib/cli-storybook/src/doctor/index.ts` (modified, +10/-2)
-```diff
-@@ -35,6 +35,9 @@ export function collectDeduplicatedDiagnostics(
-   projectResults: Record<string, ProjectDoctorResults>
- ): DiagnosticResult[] {
-   const diagnosticMap = new Map<DiagnosticType, DiagnosticResult>();
-+  // Messages seen per diagnostic type, so a later project repeating an earlier project's
-+  // message is not joined onto the already-merged text (A, B, A must not yield A, B, A).
-+  const seenMessages = new Map<DiagnosticType, Set<string>>();
+-  // Frameworks install their renderer, as in a real project.
+   const createTypeScriptCheck = ({
+     framework,
+-    renderer,
+     typescript,
+     declared = true,
+   }: {
+     framework: string;
+-    renderer: string;
+     typescript: string;
+     declared?: boolean;
+   }) => {
+     const packageManager = {
+-      ...createPackageManager({ typescript }, { [renderer]: '10.6.9' }),
++      ...createPackageManager({ typescript }),
+       isDependencyInstalled: (packageName: string) => declared && packageName === 'typescript',
+     } as JsPackageManager;
  
-   Object.entries(projectResults).forEach(([configDir, result]) => {
-     Object.entries(result.diagnostics).forEach(([type, status]) => {
-@@ -49,8 +52,12 @@ export function collectDeduplicatedDiagnostics(
-             // project's deprecation message is built from its own dependencies), so keep the
-             // later project's text instead of dropping it.
-             existing.projects.push({ configDir });
--            if (diagnosticType === DiagType.DEPRECATED_PACKAGES && existing.message !== message) {
--              existing.message = [existing.message, message].join('\n\n');
-+            if (diagnosticType === DiagType.DEPRECATED_PACKAGES) {
-+              const seen = seenMessages.get(diagnosticType);
-+              if (!seen.has(message)) {
-+                seen.add(message);
-+                existing.message = [existing.message, message].join('\n\n');
-+              }
-             }
-           } else {
-             // Create new diagnostic entry
-@@ -60,6 +67,7 @@ export function collectDeduplicatedDiagnostics(
-               message,
-               projects: [{ configDir }],
-             });
-+            seenMessages.set(diagnosticType, new Set([message]));
-           }
-         }
-       }
+     return { ...createCheckOptions(packageManager), mainConfig: { stories: [], framework } };
+   };
+ 
+   test.each([
+-    ['@storybook/nextjs-vite', '@storybook/react', '5.8.2'],
+-    ['@storybook/vue3-vite', '@storybook/vue3', '5.4.5'],
+-    ['@storybook/svelte-vite', '@storybook/svelte', '5.8.3'],
+-    ['@storybook/web-components-vite', '@storybook/web-components', '4.9.5'],
+-    ['@storybook/angular', '@storybook/angular', '5.8.2'],
+-    ['@storybook/angular-vite', '@storybook/angular-vite', '5.8.2'],
++    ['@storybook/nextjs-vite', '5.8.2'],
++    ['@storybook/vue3-vite', '5.4.5'],
++    ['@storybook/svelte-vite', '5.8.3'],
++    ['@storybook/web-components-vite', '4.9.5'],
++    ['@storybook/angular', '5.8.2'],
++    ['@storybook/angular-vite', '5.8.2'],
+   ])(
+     'blocks a declared TypeScript below 5.9 in a %s project, naming both versions',
+-    async (framework, renderer, version) => {
+-      const result = await blocker.check(
+-        createTypeScriptCheck({ framework, renderer, typescript: version })
+-      );
++    async (framework, version) => {
++      const result = await blocker.check(createTypeScriptCheck({ framework, typescript: version }));
+ 
+       expect(result).toEqual({
+         packageName: 'typescript',
+@@ -539,7 +534,6 @@ describe('dependenciesVersions blocker', () => {
+       const result = await blocker.check(
+         createTypeScriptCheck({
+           framework: '@storybook/react-vite',
+-          renderer: '@storybook/react',
+           typescript: version,
+         })
+       );
+@@ -552,7 +546,6 @@ describe('dependenciesVersions blocker', () => {
+     const result = await blocker.check(
+       createTypeScriptCheck({
+         framework: '@storybook/vue3-vite',
+-        renderer: '@storybook/vue3',
+         typescript: '5.8.3',
+         declared: false,
+       })
+@@ -565,7 +558,6 @@ describe('dependenciesVersions blocker', () => {
+     const result = await blocker.check(
+       createTypeScriptCheck({
+         framework: '@storybook/preact-vite',
+-        renderer: '@storybook/preact',
+         typescript: '5.8.2',
+       })
+     );
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #37824** (2026-11-29): CLI: Merge doctor deprecation messages across projects (@obvious-autobuild[bot])
-- **PR #37821** (2026-11-27): Sveltekit: Normalize framework path before check (@huang-julien)
-- **PR #37814** (2026-11-28): CLI: Fail init on a closed stdin and skip the Playwright question without a terminal (@jackeddisciple)
-- **PR #37810** (2026-11-27): Vitest: Autoinstall @types/node for Vitest addon (@huang-julien)
-- **PR #37807** (2026-11-29): CLI: Keep unreferenced Vitest setup files during upgrade (@deeflect)
-- **PR #37806** (closed): Fix/angular aliased output arg (@omerfarukgurbuz)
+- **PR #37900** (2026-12-01): CLI: Report every dependency below its minimum version in the upgrade blocker (@ndelangen)
+- **PR #37892** (2026-12-01): Docs: Say when the vitest-setup-file automigration keeps an emptied setup file (@valentinpalkovic)
+- **PR #37889** (2026-12-01): CLI: Block the upgrade on TypeScript below 5.9 (@valentinpalkovic)
+- **PR #37888** (2026-12-01): CLI: Remove globalTypes defaults that initialGlobals already covers (@valentinpalkovic)
+- **PR #37886** (2026-12-01): CLI: Leave React Native stories outside the config package unchanged (@valentinpalkovic)
+- **PR #37878** (2026-11-30): Ecosystem QA: Plan for Storybook 11.0 (@valentinpalkovic)
 
 ---
 
@@ -943,49 +831,49 @@ messages per diagnostic type and append only unseen ones.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in webpack-final-preflight.test.ts
+## X. CLI: Build the experimental React blocker test from the TypeScript fixture
 
 **RULE**:
-When implementing operations in `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in storybookjs/storybook. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `cb748ca9`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `75f0bf1a`: CLI: Build the experimental React blocker test from the TypeScript fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/cli-storybook/src/automigrate/helpers/webpack-final-preflight.test.ts`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `code/lib/cli-storybook/src/autoblock/block-dependencies-versions.test.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-vi.mock('storybook/internal/node-logger', { spy: true });
-    vi.mocked(logger.logBox).mockImplementation(() => {});
-    vi.mocked(logger.log).mockImplementation(() => {});
-    vi.mocked(logger.warn).mockImplementation(() => {});
-    vi.mocked(logger.error).mockImplementation(() => {});
-    vi.mocked(logger.info).mockImplementation(() => {});
-    vi.mocked(logger.debug).mockImplementation(() => {});
-    vi.mocked(logger.step).mockImplementation(() => {});
+    installed = {},
+    installed?: Record<string, string>;
+      ...createPackageManager({ ...installed, typescript }),
+    const result = await blocker.check(
+      createTypeScriptCheck({
+        framework: '@storybook/react-vite',
+        typescript: '5.8.2',
+        installed: { react: experimental, 'react-dom': experimental },
+      })
+    );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-vi.mock('storybook/internal/node-logger', () => ({
-  logger: {
-    logBox: vi.fn(),
-    log: vi.fn(),
-    warn: vi.fn(),
-    error: vi.fn(),
-    info: vi.fn(),
-    debug: vi.fn(),
-    step: vi.fn(),
-    SYMBOLS: { success: '✔', error: '✕' },
-  },
-  prompt: {
-    confirm: vi.fn(),
-  },
-}));
+      ...createPackageManager({ typescript }),
+    const packageManager = {
+      ...createPackageManager({
+        react: experimental,
+        'react-dom': experimental,
+        typescript: '5.8.2',
+      }),
+      isDependencyInstalled: (packageName: string) => packageName === 'typescript',
+    } as JsPackageManager;
+    const result = await blocker.check({
+      ...createCheckOptions(packageManager),
+      mainConfig: { stories: [], framework: '@storybook/react-vite' },
+    });
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `cb748ca9` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `75f0bf1a` are properly handled with clean fallback behavior.

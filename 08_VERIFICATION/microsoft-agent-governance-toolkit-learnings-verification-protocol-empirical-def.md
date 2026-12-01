@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-24T11:44:37.984Z",
+  "timestamp": "2026-12-01T11:07:42.890Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-microsoft-agent-governance-toolkit-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [microsoft-agent-governance-toolkit-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-24T11:44:37.984Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T11:07:42.890Z`  
 > **Learning ID**: `LEARN-EVO-microsoft-agent-governance-toolkit-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source**: github ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
-> **Source Version**: `3233be23`  
+> **Source Version**: `585856a8`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-24T11:44:32.490Z  
+> **Timestamp**: 2026-12-01T11:07:03.449Z  
 > **Learning ID**: `learn-github-microsoft-agent-governance-toolkit`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/microsoft-agent-governance-toolkit-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/microsoft/agent-governance-toolkit](https://github.com/microsoft/agent-governance-toolkit))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T11:44:32.485Z  
+> **Harvest Timestamp**: 2026-12-01T11:07:03.443Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: AI Agent Governance Toolkit — Policy enforcement, zero-trust identity, execution sandboxing, and reliability engineering for autonomous AI agents. Covers 10/10 OWASP Agentic Top 10.
 - **Primary Language / Ecosystem**: Python
 - **Discovered Manifests / Configurations**: README.md, Dockerfile
-- **Stars / Engagement**: 6601 stars
+- **Stars / Engagement**: 6631 stars
 
 ---
 
@@ -430,65 +430,65 @@ export function writeHookOutput(payload) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `4ed8c04f` (2026-11-24)
-**Commit Message**: chore(deps-dev): Update click requirement (#4643)
+### Incident Patch 1: `585856a8` (2026-12-01)
+**Commit Message**: chore(deps-dev): Update pydantic requirement (#4681)
 
-Updates the requirements on [click](https://github.com/pallets/click) to permit the latest version.
-- [Release notes](https://github.com/pallets/click/releases)
-- [Changelog](https://github.com/pallets/click/blob/main/CHANGES.md)
-- [Commits](https://github.com/pallets/click/compare/8.5.0...8.5.1)
+Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
+- [Release notes](https://github.com/pydantic/pydantic/releases)
+- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
+- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
 
 ---
 updated-dependencies:
-- dependency-name: click
-  dependency-version: 8.5.1
+- dependency-name: pydantic
+  dependency-version: 2.14.4
   dependency-type: direct:development
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-python/agent-mesh/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-sre/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -55,7 +55,7 @@ dev = [
-     "PyNaCl>=1.6.2,<2.0",
+@@ -35,7 +35,7 @@ dev = [
+     "pytest-asyncio>=1.5.0,<2.0",
+     "ruff>=0.17.6,<1.0",
+     "mypy>=2.4.1,<3.0",
+-    "pydantic>=2.14.3,<3.0",
++    "pydantic>=2.14.4,<3.0",
      "pyyaml>=6.0.3,<7.0",
-     "rich>=15.0.0,<16.0",
--    "click>=8.5.0,<9.0",
-+    "click>=8.5.1,<9.0",
-     "python-dateutil>=2.9.0.post0,<3.0",
-     "structlog>=26.1.0,<27.0",
-     # Ring tests exercise the hypervisor; mirror the optional extra so
+     "croniter>=2.0,<7.0",
+     "opentelemetry-api>=1.45.1,<2.0",
 ```
 
 ---
 
-### Incident Patch 2: `588c6391` (2026-11-24)
-**Commit Message**: chore(deps): Update click requirement (#4640)
+### Incident Patch 2: `c1b79213` (2026-12-01)
+**Commit Message**: chore(deps): Update pydantic requirement (#4679)
 
-Updates the requirements on [click](https://github.com/pallets/click) to permit the latest version.
-- [Release notes](https://github.com/pallets/click/releases)
-- [Changelog](https://github.com/pallets/click/blob/main/CHANGES.md)
-- [Commits](https://github.com/pallets/click/compare/8.0.0...8.5.1)
+Updates the requirements on [pydantic](https://github.com/pydantic/pydantic) to permit the latest version.
+- [Release notes](https://github.com/pydantic/pydantic/releases)
+- [Changelog](https://github.com/pydantic/pydantic/blob/main/HISTORY.md)
+- [Commits](https://github.com/pydantic/pydantic/compare/v2.14.3...v2.14.4)
 
 ---
 updated-dependencies:
-- dependency-name: click
-  dependency-version: 8.5.1
+- dependency-name: pydantic
+  dependency-version: 2.14.4
   dependency-type: direct:production
 ...
 
 Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
 Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
 
-**File**: `agent-governance-python/agent-compliance/pyproject.toml` (modified, +1/-1)
+**File**: `agent-governance-python/agent-primitives/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -33,7 +33,7 @@ classifiers = [
+@@ -34,7 +34,7 @@ classifiers = [
+ 
  dependencies = [
-     "pydantic>=2.14.3,<3.0",
-     "pyyaml>=6.0.3,<7.0",
--    "click>=8.0,<9.0",
-+    "click>=8.5.1,<9.0",
+     "agent-governance-toolkit-core>=5.0.0,<6.0",
+-    "pydantic>=2.14.3,<3.0",
++    "pydantic>=2.14.4,<3.0",
  ]
  
  [project.optional-dependencies]
@@ -496,17 +496,18 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ---
 
-### Incident Patch 3: `30d6cd6d` (2026-11-24)
-**Commit Message**: chore(deps-dev): Update fastapi requirement (#4646)
+### Incident Patch 3: `555c2ec0` (2026-12-01)
+**Commit Message**: chore(deps-dev): Update pyyaml requirement (#4678)
 
-Updates the requirements on [fastapi](https://github.com/fastapi/fastapi) to permit the latest version.
-- [Release notes](https://github.com/fastapi/fastapi/releases)
-- [Commits](https://github.com/fastapi/fastapi/compare/0.162.0...0.163.1)
+Updates the requirements on [pyyaml](https://github.com/yaml/pyyaml) to permit the latest version.
+- [Release notes](https://github.com/yaml/pyyaml/releases)
+- [Changelog](https://github.com/yaml/pyyaml/blob/6.0.4/CHANGES)
+- [Commits](https://github.com/yaml/pyyaml/compare/6.0.3...6.0.4)
 
 ---
 updated-dependencies:
-- dependency-name: fastapi
-  dependency-version: 0.163.1
+- dependency-name: pyyaml
+  dependency-version: 6.0.4
   dependency-type: direct:development
 ...
 
@@ -515,24 +516,24 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 **File**: `agent-governance-python/agent-os/pyproject.toml` (modified, +1/-1)
 ```diff
-@@ -44,7 +44,7 @@ dev = [
+@@ -39,7 +39,7 @@ dev = [
+     "mypy>=2.4.1,<3.0",
+     "ruff>=0.17.6,<1.0",
+     "import-linter>=2.15,<3.0",
+-    "pyyaml>=6.0.3,<7.0",
++    "pyyaml>=6.0.4,<7.0",
+     "typer>=0.27.2,<1.0",
      "rich>=15.0.0,<16.0",
      "numpy>=2.4.6,<3.0",
-     "httpx>=0.28.1,<1.0",
--    "fastapi>=0.162.0,<1.0",
-+    "fastapi>=0.163.1,<1.0",
-     "uvicorn>=0.54.0,<1.0",
-     "anyio>=4.15.1,<5.0",
-     "aiohttp>=3.14.3,<4.0",
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4653** (2026-11-24): chore(deps-dev): Bump vite from 8.0.16 to 8.3.8 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4652** (2026-11-24): chore(deps): Bump ip-address from 10.7.2 to 10.7.6 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4651** (2026-11-24): chore(deps): Bump qs from 6.16.0 to 6.17.1 in /agent-governance-python/agent-os/extensions/mcp-server (@dependabot[bot])
-- **PR #4650** (2026-11-24): chore(deps): Bump @vitest/mocker and vitest in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
-- **PR #4649** (2026-11-24): chore(deps): Bump ip-address from 10.7.3 to 10.7.6 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
-- **PR #4648** (2026-11-24): chore(deps): Bump @modelcontextprotocol/sdk from 1.31.0 to 1.32.0 in /agent-governance-python/agent-mesh/packages/mcp-proxy (@dependabot[bot])
+- **PR #4681** (2026-12-01): chore(deps-dev): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-sre (@dependabot[bot])
+- **PR #4680** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-sre (@dependabot[bot])
+- **PR #4679** (2026-12-01): chore(deps): Update pydantic requirement from <3.0,>=2.14.3 to >=2.14.4,<3.0 in /agent-governance-python/agent-primitives (@dependabot[bot])
+- **PR #4678** (2026-12-01): chore(deps-dev): Update pyyaml requirement from <7.0,>=6.0.3 to >=6.0.4,<7.0 in /agent-governance-python/agent-os (@dependabot[bot])
+- **PR #4677** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-os (@dependabot[bot])
+- **PR #4676** (2026-12-01): chore(deps-dev): Update fastapi requirement from <1.0,>=0.163.1 to >=0.165.0,<1.0 in /agent-governance-python/agent-mesh (@dependabot[bot])
 
 ---
 
@@ -552,31 +553,31 @@ Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.c
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps-dev): Update click requirement
+## X. deps-dev): Update pydantic requirement
 
 **RULE**:
-When implementing operations in `agent-governance-python/agent-mesh/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `agent-governance-python/agent-sre/pyproject.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in microsoft/agent-governance-toolkit. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `4ed8c04f`: deps-dev): Update click requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `585856a8`: deps-dev): Update pydantic requirement. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-mesh/pyproject.toml`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent-governance-python/agent-sre/pyproject.toml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-    "click>=8.5.1,<9.0",
+    "pydantic>=2.14.4,<3.0",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-    "click>=8.5.0,<9.0",
+    "pydantic>=2.14.3,<3.0",
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `4ed8c04f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `585856a8` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

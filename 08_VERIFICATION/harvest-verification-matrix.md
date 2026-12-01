@@ -14943,3 +14943,7 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T10:44:22.073Z` | `react-react-native` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-B391AF29` [Domain H] | Yes (`c078e913...`) |
 | `CYCLE-20261201-0D4Q` | `2026-12-01T10:56:20.858Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8904` | Yes (`2857a5b7...`) |
 | `CYCLE-20261201-0GBR` | `2026-12-01T10:56:24.999Z` | `Edge0/Audio8-ASR-Infinite` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-edge0-audio8-asr-infinite-learnings.md` | Yes (`04e97ba6...`) |
+| `CYCLE-20261201-DWCD` | `2026-12-01T11:06:52.285Z` | `abenzerps/Qwen-Image-2.1-Turbo-Quantized` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md` | Yes (`294f824c...`) |
+| `CYCLE-20261201-E515` | `2026-12-01T11:07:03.545Z` | `storybookjs/storybook` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11552` | Yes (`df96fe45...`) |
+| `CYCLE-20261201-E5OZ` | `2026-12-01T11:07:04.403Z` | `microsoft/agent-governance-toolkit` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`78f9212a...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T11:07:40.350Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C0C8C455` [Domain H] | Yes (`575bf738...`) |

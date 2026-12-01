@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T10:56:34.673Z",
+  "last_updated": "2026-12-01T11:07:44.068Z",
   "processed_dossiers": {
     "zulip-zulip-learnings.md": {
       "processed_at": "2026-12-01T10:23:51.541Z",
@@ -203,7 +203,7 @@
       "staged_for_review": 1
     },
     "microsoft-agent-governance-toolkit-learnings.md": {
-      "processed_at": "2026-11-24T11:44:37.420Z",
+      "processed_at": "2026-12-01T11:07:41.759Z",
       "promoted_canonical": 0,
       "staged_for_review": 1
     },
@@ -1723,7 +1723,7 @@
       "staged_for_review": 1
     },
     "hf-abenzerps-qwen-image-2.1-uncensored-gguf-learnings.md": {
-      "processed_at": "2026-11-30T01:11:39.139Z",
+      "processed_at": "2026-12-01T11:07:08.263Z",
       "promoted_canonical": 0,
       "staged_for_review": 0
     },
@@ -2033,9 +2033,9 @@
       "staged_for_review": 0
     },
     "storybookjs-storybook-learnings.md": {
-      "processed_at": "2026-11-30T01:11:39.672Z",
-      "promoted_canonical": 0,
-      "staged_for_review": 1
+      "processed_at": "2026-12-01T11:07:40.350Z",
+      "promoted_canonical": 1,
+      "staged_for_review": 0
     },
     "foreactlabs-openexecutive-learnings.md": {
       "processed_at": "2026-11-13T18:17:29.466Z",
@@ -4188,7 +4188,7 @@
       "staged_for_review": 1
     }
   },
-  "total_dossiers_evaluated": 6444,
-  "total_canonical_promoted": 653,
-  "total_staged_for_review": 4847
+  "total_dossiers_evaluated": 6447,
+  "total_canonical_promoted": 654,
+  "total_staged_for_review": 4848
 }
