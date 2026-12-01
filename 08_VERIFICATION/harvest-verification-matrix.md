@@ -14820,3 +14820,6 @@
 | `CYCLE-20261201-RYHD` | `2026-12-01T00:05:57.457Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11469` | Yes (`892dfed8...`) |
 | `CYCLE-20261201-3O4N` | `2026-12-01T00:15:03.911Z` | `dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-dealignai-deepseek-v4.1-flash-uncensored-fp8-learnings.md` | Yes (`154a5a62...`) |
 | `CYCLE-20261201-3QZ3` | `2026-12-01T00:15:07.599Z` | `apache/arrow` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11470` | Yes (`6c88a292...`) |
+| `CYCLE-20261201-GPLJ` | `2026-12-01T00:25:12.343Z` | `vllm-sr/d3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-vllm-sr-d3-learnings.md` | Yes (`7b6a8791...`) |
+| `CYCLE-20261201-GSA3` | `2026-12-01T00:25:15.819Z` | `meta/folly` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11471` | Yes (`9eee8bb0...`) |
+| `CYCLE-20261201-H080` | `2026-12-01T00:25:26.112Z` | `SeaQL/sea-orm` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11472` | Yes (`30101402...`) |

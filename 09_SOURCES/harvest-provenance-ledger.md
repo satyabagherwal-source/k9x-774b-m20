@@ -14853,3 +14853,6 @@ Every entry in this ledger must capture:
 | `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `f3532cfc` | Multi-dimensional audit evidence | 2026-12-01T00:05:57.463Z |
 | `learn-huggingface-dealignai-deepseek-v4-1-flash-uncensored-fp8` | `https://huggingface.co/dealignai/DeepSeek-V4.1-Flash-UNCENSORED-FP8` | `hf-dealign` | Multi-dimensional audit evidence | 2026-12-01T00:15:03.915Z |
 | `learn-github-apache-arrow` | `https://github.com/apache/arrow` | `bda07c46` | Multi-dimensional audit evidence | 2026-12-01T00:15:07.604Z |
+| `learn-huggingface-vllm-sr-d3` | `https://huggingface.co/vllm-sr/d3` | `hf-vllm-sr` | Multi-dimensional audit evidence | 2026-12-01T00:25:12.348Z |
+| `learn-github-meta-folly` | `https://github.com/facebook/folly` | `681c93b4` | Multi-dimensional audit evidence | 2026-12-01T00:25:15.824Z |
+| `learn-github-seaql-sea-orm` | `https://github.com/SeaQL/sea-orm` | `bc259b89` | Multi-dimensional audit evidence | 2026-12-01T00:25:26.117Z |

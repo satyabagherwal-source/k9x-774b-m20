@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-3YY5",
-    "timestamp": "2026-11-29T07:39:51.341Z",
-    "repository": "ccore/Qwen3.5-4B-GLB-3D-Coder",
-    "learningId": "learn-huggingface-ccore-qwen3-5-4b-glb-3d-coder",
-    "contentHash": "3029e384ba57e993a96930ac6209973bd51879efd69930509a4a7508ed5288d9",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-FJN2",
-    "timestamp": "2026-11-29T07:48:51.374Z",
-    "repository": "microsoft/Florence-2-base",
-    "learningId": "learn-huggingface-microsoft-florence-2-base",
-    "contentHash": "afb213d9b8c7127c527e50f49de6ddf318e07c2d55cade238e10cafa013eacee",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-FWLQ",
-    "timestamp": "2026-11-29T07:49:08.174Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "360da7e2fd471dc7ad1102c5da73f522f043524c690299abcd55354ce7422073",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-R753",
     "timestamp": "2026-11-29T07:57:55.047Z",
     "repository": "webAI-Official/TwIL-8B",
@@ -7490,6 +7445,51 @@
     "repository": "apache/arrow",
     "learningId": "learn-github-apache-arrow",
     "contentHash": "6c88a2929519ce4c9161fface1904c01ab52277295c843d493ec44d5ad12a539",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-GPLJ",
+    "timestamp": "2026-12-01T00:25:12.343Z",
+    "repository": "vllm-sr/d3",
+    "learningId": "learn-huggingface-vllm-sr-d3",
+    "contentHash": "7b6a87910b742c2ebe96d111fd797fc366e833ba783ad278048a43eff6306196",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-GSA3",
+    "timestamp": "2026-12-01T00:25:15.819Z",
+    "repository": "meta/folly",
+    "learningId": "learn-github-meta-folly",
+    "contentHash": "9eee8bb06da447109fb089020406f380d97d562f2a9543ed9849950540d62148",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-H080",
+    "timestamp": "2026-12-01T00:25:26.112Z",
+    "repository": "SeaQL/sea-orm",
+    "learningId": "learn-github-seaql-sea-orm",
+    "contentHash": "301014022e64ddc8f4267ba0f2c3c5d9838bde020f33b7678128b70c09873412",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

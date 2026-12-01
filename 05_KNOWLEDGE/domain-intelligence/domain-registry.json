@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T00:15:18.409Z",
-  "total_records": 3044,
+  "last_updated": "2026-12-01T00:25:33.461Z",
+  "total_records": 3046,
   "domains": {
     "A": {
       "total": 29,
@@ -1857,7 +1857,7 @@
       ]
     },
     "H": {
-      "total": 746,
+      "total": 748,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2604,7 +2604,9 @@
         "DOM-H-CB00EAB7",
         "domain_intelligence-technical-construction-intelligence-tencent-tds-kuiklyui-learnings-core-invarian",
         "domain_intelligence-technical-construction-intelligence-microsoft-agent-governance-toolkit-core-inva",
-        "DOM-H-AA17AA25"
+        "DOM-H-AA17AA25",
+        "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",
+        "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants"
       ]
     },
     "I": {
@@ -18118,8 +18120,8 @@
       "title": "Architecture Intelligence: meta/folly Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-architecture-intelligence-meta-folly-core-invariants.md",
       "repository": "meta/folly",
-      "content_hash": "861e3296abd75e9f07e5ef574241af5a692723e3cef42f7f901c6ca9a4112245",
-      "created_at": "2026-11-29T18:47:30.868Z"
+      "content_hash": "6cdc5bfcca6ffdddd30e774653e4d9d9eeed9a32b8ecb0307b9d4b4c038b8dd4",
+      "created_at": "2026-12-01T00:25:16.549Z"
     },
     "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-gkd-kit-gkd-core-invariants",
@@ -18145,8 +18147,8 @@
       "title": "Architecture Intelligence: facebook-folly-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-facebook-folly-learnings-architecture-intelligence-facebook-folly-learnings-core.md",
       "repository": "facebook-folly-learnings",
-      "content_hash": "249e49d06016b7675ef7248786bc12431cfb97bd333fd9295797ae4b9b2cfb11",
-      "created_at": "2026-11-29T18:47:39.460Z"
+      "content_hash": "d635327233768431caa12df39e9dc5b1c23a811dd198209aa8e736045d21eef6",
+      "created_at": "2026-12-01T00:25:31.072Z"
     },
     "DOM-D-5DB2A72D": {
       "record_id": "DOM-D-5DB2A72D",
@@ -20120,8 +20122,8 @@
       "title": "Research & Knowledge Intelligence: vllm-sr/d3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-research-knowledge-intelligence-vllm-sr-d3-core-invariants.md",
       "repository": "vllm-sr/d3",
-      "content_hash": "5bf97f79a5cff6b9795763211fe71c8abe4230033a9c542e08a176ada50ee096",
-      "created_at": "2026-11-27T07:58:17.617Z"
+      "content_hash": "3e5ad6c7f4fb173774aca581630ca842e9b838d4606dac2c3fc58d317800b3c8",
+      "created_at": "2026-12-01T00:25:12.693Z"
     },
     "DOM-D-608927A6": {
       "record_id": "DOM-D-608927A6",
@@ -20171,8 +20173,8 @@
       "title": "Research & Knowledge Intelligence: hf-vllm-sr-d3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-vllm-sr-d3-learnings-research-knowledge-intelligence-hf-vllm-sr-d3-learnings-.md",
       "repository": "hf-vllm-sr-d3-learnings",
-      "content_hash": "8d37689cd5a014d7340d14e90af5dfaaaf729ff9d71f7bfb2e0023d8256594f9",
-      "created_at": "2026-11-27T07:58:40.656Z"
+      "content_hash": "f618f244358f26f067545d5ded8b2c9f2486c06c04724e00ee688dc50ca1efaa",
+      "created_at": "2026-12-01T00:25:32.014Z"
     },
     "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-fallow-rs-fallow-core-invariants",
@@ -52126,6 +52128,24 @@
       "repository": "pola-rs-polars-learnings",
       "content_hash": "ffb3397c14fec9ce02a97e83a5d686617086848bbfff32baba23490fb924852a",
       "created_at": "2026-12-01T00:06:02.288Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: SeaQL/sea-orm Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seaql-sea-orm-technical-construction-intelligence-seaql-sea-orm-core-invariants.md",
+      "repository": "SeaQL/sea-orm",
+      "content_hash": "2b72250621c6a3522f50f8c70b8724ab93b459ad14e268a2d1910b53e0370c85",
+      "created_at": "2026-12-01T00:25:26.764Z"
+    },
+    "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants": {
+      "record_id": "domain_intelligence-technical-construction-intelligence-seaql-sea-orm-learnings-core-invariants",
+      "domain_letter": "H",
+      "title": "Technical Construction Intelligence: seaql-sea-orm-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-seaql-sea-orm-learnings-technical-construction-intelligence-seaql-sea-orm-learni.md",
+      "repository": "seaql-sea-orm-learnings",
+      "content_hash": "6885a04c39b659add0b9a6c94c4dca86deee2d1e722afc9f3422297d802e3ad0",
+      "created_at": "2026-12-01T00:25:33.461Z"
     }
   }
 }

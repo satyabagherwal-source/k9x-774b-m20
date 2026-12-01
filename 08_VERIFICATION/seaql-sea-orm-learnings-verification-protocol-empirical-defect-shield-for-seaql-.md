@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-16T18:27:23.920Z",
+  "timestamp": "2026-12-01T00:25:32.984Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-seaql-sea-orm-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [seaql-sea-orm-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-16T18:27:23.920Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T00:25:32.984Z`  
 > **Learning ID**: `LEARN-EVO-seaql-sea-orm-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/seaql-sea-orm-learnings.md`  
 > **Source**: github ([https://github.com/SeaQL/sea-orm](https://github.com/SeaQL/sea-orm))  
-> **Source Version**: `18cbaa3d`  
+> **Source Version**: `bc259b89`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-16T18:27:16.698Z  
+> **Timestamp**: 2026-12-01T00:25:24.521Z  
 > **Learning ID**: `learn-github-seaql-sea-orm`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/seaql-sea-orm-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/SeaQL/sea-orm](https://github.com/SeaQL/sea-orm))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-16T18:27:16.693Z  
+> **Harvest Timestamp**: 2026-12-01T00:25:24.515Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: 🐚 A powerful relational ORM for Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9972 stars
+- **Stars / Engagement**: 9993 stars
 
 ---
 
@@ -507,13 +507,11 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #3268** (2026-11-16): **docs: fix typos in comments and examples**
-  *Symptoms*: Fix typos in comments and examples:  - sea-orm-codegen: "seperate"/"doesnt" -> "separate"/"doesn't" - examples: "the the GraphQL", "for for security", and "email the the given user" -> "email to the given user"  Comment/docs only; no behavior change. 
+- **Issue #3273** (2026-11-20): **Seaography custom queries and custom mutation are not in camelcase**
+  *Symptoms*:   ## Description  This report is connected to  discussion <https://github.com/SeaQL/sea-orm/discussions/3140> — using custom queries and custom mutations, the SDL is always in snake_case would be great to let custom mutations and queries be camelCase like the generated ones.   ## Steps to Reproduce  1. Start a new Seaography project 2. Create a custom mutation 3. Inspect via the Seaography playground   ### Expected Behavior The query name and field should be in camelCase   ### Actual Behavior  The query name and field should be in snake_case  ### Reproduces How Often  Always   ### Workarounds  Declaring the fields as camelCase eg: ```rs #[allow(non_snake_case)] #[derive(Clone, CustomOutputType)] pub struct FeedPost {     pub title: String,     pub content: String,     pub isAnonymous: i8,     pub authorType: AuthorType,     pub postStatus: PostStatus, } ```  ## Versions  — I'm using seaography ~2.0.rc.8; the issue exists in rc.9 too with seaorm v2.0 
 
-- **Issue #3265** (2026-11-15): **Migrator: advisory lock, lock timeout and tolerating unknown applied migrations**
-  *Symptoms*: ## Motivation  When an app runs its migrations at start-up (common with containers and rolling deploys), `Migrator::up` has three gaps that every such app has to work around:  1. **No lock.** Two instances starting at the same time can both see a migration as pending and run it twice. 2. **No bounded wait.** A migration that needs a lock held by a long-running query waits indefinitely and blocks everything queued behind it. 3. **Unknown applied migrations are an error.** After a rollback to the previous release, `seaql_migrations` contains a migration the older binary doesn't know, and `up` refuses to start, even though expand-only migrations are designed to be compatible with the release before.  Today the workaround is to reimplement the runner on top of `MigrationTrait`, `SchemaManager` and `seaql_migrations`.  ## Proposal  Options on the migrator, e.g.:  ```rust Migrator::up_with(db, MigrateOptions {     lock: true,                          // Postgres: pg_advisory_lock; MySQL: GET_LOCK     lock_timeout: Some(Duration::from_secs(5)), // per migration, e.g. SET LOCAL lock_timeout     allow_unknown_applied: true,         // skip instead of erroring     ..Default::default() }).await?; ```  Defaults keep today's behaviour, so nothing changes for existing users.  Happy to send a PR if this direction is acceptable. 
-  **Post-Mortem & Fix Analysis**:
-  > Closing as a duplicate: tolerating unknown applied migrations landed in #3246 (`ignore_missing_migrations()`), and the lock is #3245. The per-migration lock timeout can already be set with `SET LOCAL lock_timeout` inside the migration.
+- **Issue #3270** (2026-11-16): **Add agent review marker**
+  *Symptoms*: 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -530,120 +528,309 @@ impl BackgroundWorker<DownloadWorkerArgs> for DownloadWorker {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `18cbaa3d` (2026-11-16)
-**Commit Message**: docs: fix typos in comments and examples (#3268)
+### Incident Patch 1: `bc259b89` (2026-11-30)
+**Commit Message**: Reduce future size (#3263)
 
-**File**: `examples/loco_seaography/src/controllers/auth.rs` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +100/-0)
 ```diff
-@@ -85,7 +85,7 @@ async fn verify(
+@@ -29,10 +29,110 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
  
- /// In case the user forgot his password  this endpoints generate a forgot token
- /// and send email to the user. In case the email not found in our DB, we are
--/// returning a valid request for for security reasons (not exposing users DB
-+/// returning a valid request for security reasons (not exposing users DB
- /// list).
- #[debug_handler]
- async fn forgot(
-```
-
-**File**: `examples/loco_seaography/src/mailers/auth.rs` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ static forgot: Dir<'_> = include_dir!("src/mailers/auth/forgot");
- pub struct AuthMailer {}
- impl Mailer for AuthMailer {}
- impl AuthMailer {
--    /// Sending welcome email the the given user
-+    /// Sending welcome email to the given user
-     ///
-     /// # Errors
-     ///
-```
-
-**File**: `examples/loco_starter/src/controllers/auth.rs` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ async fn verify(
+ - Add `ConnectionTrait::build` as a shorthand for `conn.get_database_backend().build(&query)` https://github.com/SeaQL/sea-orm/pull/3226
  
- /// In case the user forgot his password  this endpoints generate a forgot token
- /// and send email to the user. In case the email not found in our DB, we are
--/// returning a valid request for for security reasons (not exposing users DB
-+/// returning a valid request for security reasons (not exposing users DB
- /// list).
- #[debug_handler]
- async fn forgot(
++- Reduce the size of futures
++
++    | Type                                                                                     | Methods                                              | Shallow Before | Shallow After | Change | Total Before | Total After | Change |
++    | ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------: | ------------: | -----: | -----------: | ----------: | -----: |
++    | `Select`                                                                                 | `one`                                                |          1,688 |           576 | -65.9% |        2,024 |         768 | -62.1% |
++    | `Select`                                                                                 | `stream`, `stream_partial_model`                     |          1,688 |            16 | -99.1% |        2,064 |         272 | -86.8% |
++    | `Select`                                                                                 | `require_one`                                        |          2,248 |           584 | -74.0% |        2,584 |         776 | -70.0% |
++    | `Select`                                                                                 | `all`                                                |          1,744 |            88 | -95.0% |        2,168 |         280 | -87.1% |
++    | `Selector`                                                                               | `one`                                                |          1,120 |           576 | -48.6% |        1,456 |         768 | -47.3% |
++    | `Selector`                                                                               | `stream`                                             |          1,120 |            16 | -98.6% |        1,496 |         272 | -81.8% |
++    | `Selector`                                                                               | `require_one`                                        |          1,680 |           584 | -65.2% |        2,016 |         776 | -61.5% |
++    | `Selector`                                                                               | `all`                                                |          1,176 |            88 | -92.5% |        1,600 |         280 | -82.5% |
++    | `SelectorRaw`                                                                            | `one`                                                |             88 |            16 | -81.8% |          384 |         208 | -45.8% |
++    | `SelectorRaw`                                                                            | `stream`                                             |             88 |            16 | -81.8% |          464 |         272 | -41.4% |
++    | `SelectorRaw`                                                                            | `require_one`                                        |            160 |            24 | -85.0% |          456 |         216 | -52.6% |
++    | `SelectorRaw`                                                                            | `all`                                                |            144 |            88 | -38.9% |          528 |         280 | -47.0% |
++    | `SelectTwo`, `SelectTwoRequired`, `SelectThree`, `SelectFour`                            | `one`                                                |          1,680 |           576 | -65.7% |        2,016 |         768 | -61.9% |
++    | `SelectTwo`, `SelectTwoRequired`, `SelectThree`, `SelectFour`                            | `stream`, `stream_partial_model`                     |          1,680 |            16 | -99.0% |        2,056 |         272 | -86.8% |
++    | `SelectFive`, `SelectSix`                                                                | `one`                                                |          1,680 |           576 | -65.7% |        2,016 |         768 | -61.9% |
++    | `SelectFive`                                                                             | `stream`                                             |          1,680 |            16 | -99.0% |        2,088 |         272 | -87.0% |
++    | `SelectSix`                                                                              | `stream`                                             |          1,680 |            16 | -99.0% |        2,120 |         272 | -87.2% |
++    | `SelectTwo`, `SelectTwoRequired`                                                         | `require_one`                                        |          2,240 |           584 | -73.9% |        2,576 |         776 | -69.9% |
++    | `SelectTwo`, `SelectThree`, `SelectFour`, `SelectFive`, `SelectSix`
 ```
 
-**File**: `examples/loco_starter/src/mailers/auth.rs` (modified, +1/-1)
+**File**: `Cargo.toml` (modified, +8/-0)
 ```diff
-@@ -15,7 +15,7 @@ static forgot: Dir<'_> = include_dir!("src/mailers/auth/forgot");
- pub struct AuthMailer {}
- impl Mailer for AuthMailer {}
- impl AuthMailer {
--    /// Sending welcome email the the given user
-+    /// Sending welcome email to the given user
-     ///
-     /// # Errors
-     ///
-```
-
-**File**: `examples/react_admin/backend/src/controllers/auth.rs` (modified, +1/-1)
-```diff
-@@ -85,7 +85,7 @@ async fn verify(
+@@ -1,6 +1,10 @@
+ [workspace]
+ members = [".", "sea-orm-macros", "sea-orm-codegen", "sea-orm-arrow"]
  
- /// In case the user forgot his password  this endpoints generate a forgot token
- /// and send email to the user. In case the email not found in our DB, we are
--/// returning a valid request for for security reasons (not exposing users DB
-+/// returning a valid request for security reasons (not exposing users DB
- /// list).
- #[debug_handler]
- async fn forgot(
-```
-
-**File**: `examples/react_admin/backend/src/controllers/graphql.rs` (modified, +1/-1)
-```diff
-@@ -17,7 +17,7 @@ async fn graphql_playground() -> Result<Response> {
- async fn graphql_handler(State(ctx): State<AppContext>, req: Request<Body>) -> Result<Response> {
-     const DEPTH: usize = 1_000;
-     const COMPLEXITY: usize = 1_000;
--    // Construct the the GraphQL query root
-+    // Construct the GraphQL query root
-     let schema = query_root::schema(ctx.db.clone(), DEPTH, COMPLEXITY).unwrap();
-     // GraphQL handler
-     let mut graphql_handler = async_graphql_axum::GraphQL::new(schema);
-```
-
-**File**: `examples/react_admin/backend/src/mailers/auth.rs` (modified, +1/-1)
-```diff
-@@ -15,7 +15,7 @@ static forgot: Dir<'_> = include_dir!("src/mailers/auth/forgot");
- pub struct AuthMailer {}
- impl Mailer for AuthMailer {}
- impl AuthMailer {
--    /// Sending welcome email the the given user
-+    /// Sending welcome email to the given user
-     ///
-     /// # Errors
-     ///
-```
-
-**File**: `sea-orm-codegen/src/entity/writer/frontend.rs` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ use std::collections::HashSet;
++[workspace.lints.clippy]
++large_futures   = "warn"
++manual_async_fn = "allow"
++
+ [package]
+ authors       = ["Chris Tsang <chris.2y3@outlook.com>"]
+ categories    = ["database"]
+@@ -15,6 +19,9 @@ repository    = "https://github.com/SeaQL/sea-orm"
+ rust-version  = "1.94.0"
+ version       = "2.0.4"
  
- use super::*;
++[lints]
++workspace = true
++
+ [package.metadata.docs.rs]
+ features = [
+     "default",
+@@ -63,6 +70,7 @@ log = { version = "0.4", default-features = false }
+ mac_address = { version = "1.1", default-features = false, optional = true }
+ ouroboros = { version = "0.18", default-features = false, optional = true }
+ pgvector = { version = "~0.4", default-features = false, optional = true }
++pin-project-lite = "0.2.17"
+ rust_decimal = { version = "1", default-features = false, features = [
+     "std",
+ ], optional = true }
+```
+
+**File**: `build-tools/make-sync.sh` (modified, +196/-76)
+```diff
+@@ -8,92 +8,212 @@ else
+     SI=(sed -i '')
+ fi
  
--// seperate enum so `ColumnType` doesnt need to derive `Hash` or `Eq`
-+// separate enum so `ColumnType` doesn't need to derive `Hash` or `Eq`
- #[derive(Hash, PartialEq, Eq)]
- enum ExternalTypes {
-     JsonOrJsonBinary,
+-sed_in_place() {
+-    local expression="$1"
+-    shift
+-    "${SI[@]}" "$expression" "$@"
+-}
+-
+ replace_rs() {
+     local expression="$1"
+     shift
++    if [ "$#" -eq 0 ]; then
++        set -- src tests examples
++    fi
+     find "$@" -type f -name '*.rs' -exec "${SI[@]}" "$expression" {} +
+ }
+ 
+-rm -rf sea-orm-sync/src
+-rm -rf sea-orm-sync/tests
+-cp -r src sea-orm-sync
+-cp -r tests sea-orm-sync
++rm -rf sea-orm-sync/src sea-orm-sync/tests
++cp -r src tests sea-orm-sync
+ cp examples/quickstart/src/main.rs sea-orm-sync/examples/quickstart/src/main.rs
+ rm -rf sea-orm-sync/src/bin
+ cd sea-orm-sync
+ 
+ # Rustfmt resolves this gated module, so replace its async-only tests with an empty file.
+-printf '%s\n' '// Async-only metric tests are omitted from the sync crate.' > ./src/database/stream/metric/tests.rs
+-
+-replace_rs "s/Pin<Box<dyn Future<Output = Result<Self::Stream<'a>, DbErr>> + 'a + Send>>/Result<Self::Stream<'a>, DbErr>/" src
+-replace_rs "s/Pin<Box<dyn Future<Output = Result<T, E>> + Send + 'b>>/Result<T, E>/" src
+-replace_rs "s/Pin<Box<dyn Future<Output = Result<T, E>> + Send + 'c>>/Result<T, E>/" src
+-replace_rs 's/Box::pin(async move {/({/' src
+-replace_rs 's/Box::pin(async move {/({/' tests
+-replace_rs 's/AsyncFnOnce/FnOnce/g' src
+-replace_rs 's/transaction_with_config_async/transaction_with_config/g' src tests
+-replace_rs 's/transaction_async/transaction/g' src tests
+-replace_rs 's/async //' src
+-replace_rs 's/futures_util::stream::once({/std::iter::once({/' src
+-replace_rs 's/async //' tests
+-replace_rs 's/async //' examples
+-replace_rs 's/\.await//' src
+-replace_rs 's/\.await//' tests
+-replace_rs 's/\.await//' examples
+-replace_rs '/#\[async_trait::async_trait/d' src
+-replace_rs '/#\[async_trait::async_trait/d' tests
+-replace_rs 's/#\[macro_rules_attribute::apply(smol_macros::test!)\]/#\[test\]/' src
+-replace_rs '/#\[macro_rules_attribute::apply(smol_macros::main!)\]/d' src
+-replace_rs '/#\[tokio::main\]/d' examples
+-replace_rs 's/#\[tokio::test\]/#\[test\]/' src
+-replace_rs 's/#\[cfg(feature = "sqlx-sqlite")\]/#\[cfg(feature = "rusqlite")\]/' tests
+-replace_rs '/[a-zA-Z]+<Self>: Send + Sync,/d' src
+-replace_rs '/[a-zA-Z]+<Self>: Send,/d' src
+-replace_rs 's/: Send + Sync {/ {/' src
+-replace_rs "s/type Stream<'a>: Stream/type Stream<'a>: Iterator/" src
+-replace_rs 's/: Send {/ {/' src
+-replace_rs 's/>: Send$/>/' src
+-replace_rs 's/: Sync {/ {/' src
+-replace_rs 's/Send + Sync + //' src
+-replace_rs 's/ + Sync//' src
+-replace_rs 's/ + Send//' src
+-replace_rs 's/Send + //' src
+-replace_rs 's/Arc<dyn std::error::Error>/Arc<dyn std::error::Error + Send + Sync>/' src
+-replace_rs '/T: Send,/d' src
+-replace_rs '/R::Model: Send,/d' src
+-replace_rs '/S::Item: Send,/d' src
+-replace_rs 's/Box::pin/Box::new/' src
+-replace_rs 's/impl Stream</impl Iterator</' src
+-replace_rs 's/S: Stream</S: Iterator</' src
+-replace_rs 's/use futures_util::lock::Mutex;/use std::sync::Mutex;/' src
+-replace_rs 's/use futures_util::lock::MutexGuard;/use std::sync::MutexGuard;/' src
+-replace_rs 's/, pin::Pin//' src
+-replace_rs 's/{pin::Pin, /{/' src
+-replace_rs 's/{task::Poll, /{/' src
+-replace_rs 's/{future::Future, /{/' src
+-replace_rs 's/, task::Poll//' src
+-replace_rs '/use std::{pin::Pin};/d' src
+-replace_rs '/use std::{task::Poll};/d' src
+-replace_rs '/use std::{future::Future};/d' src
+-replace_rs 's/, future::Future//' src
+-# delete a `#[cfg(feature = "stream")]` together with the `use futures_util` line it gates,
+-# so the attribute does not attach to the following item once the import is removed
+-replace_rs '/^#\[cfg(feature = "stream")\]$/{N;/use futures_util/d;}' src
+-replace_rs '/use futures_util::Stream/d' src
+-replace_rs '/use futures_util::{Stream/d' src
+-replace_rs '/use futures_util::{TryStreamExt,/d' src
+-replace_rs '/\/\/\/ use futures_util/d' src
+-replace_rs '/use futures_util::future::BoxFuture;/d' src
+-replace_rs '/use async_stream::/d' src
+-replace_rs '/use futures_util::StreamExt/d' tests
+-replace_rs 's/self.conn.try_lock()/self.conn.try_lock().ok()/' src
+-
+-sed_in_place 's/self.conn.try_lock().ok()/self.conn.try_lock()/' ./src/driver/rusqlite.rs
++printf '%s\n' '// Async-only metric tests are omitted from the sync crate.' > src/database/stream/metric/tests.rs
++
++# Omit hidden async-only associated methods and async row collection internals.
++replace_rs '
++/^    #\[cfg(not(feature = "sync"))\]$/ {
++    N
++    /\n    #\[doc(hidden)\]$/b async_rows
++    /\n    fn query_stream_raw(/b async_rows
++    /\n    fn query_stream</b async_rows
++    /\n    pub(super) fn rows_from_statement(/b async_rows
++    /\n    pub(super) fn row_stream(/b async_rows
++    /\n    pub(crate) fn query_stream(/b async_rows
++    b
++}
++/^    #\[cfg(all($/ {
++    :span_cfg
++    N
++    /\n    ))\]$/!b span_cfg
++    N
++    /\n    fn query_all_span(/!b
++    b async_rows
++}
++b
++:async_rows
++N
++/\n    }$/!b async_rows
++d
++' src
++
++replace_rs '
++/^$/ {
++    N
++    /^\n#\[doc(hidden)\]$/!b
++    N
++    /
+```
+
+**File**: `clippy.toml` (added, +1/-0)
+```diff
+@@ -0,0 +1 @@
++future-size-threshold = 512
+```
+
+**File**: `sea-orm-arrow/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -12,6 +12,9 @@ repository    = "https://github.com/SeaQL/sea-orm"
+ rust-version  = "1.88.0"
+ version       = "2.0.0-rc.5"
+ 
++[lints]
++workspace = true
++
+ [dependencies]
+ arrow = { version = "60", default-features = false }
+ sea-query = { version = "1.0.0", default-features = false, features = [
+```
+
+**File**: `sea-orm-cli/src/cli.rs` (modified, +19/-14)
+```diff
+@@ -426,22 +426,27 @@ fn is_deprecated_preserve_user_modifications_flag(arg: &OsStr) -> bool {
+ pub async fn main() {
+     dotenv().ok();
+ 
+-    let mut args: Vec<_> = std::env::args_os().collect();
+-
+-    // Cargo injects `sea` as argv[1] when invoking `cargo-sea`.
+-    if let [program, subcommand, ..] = args.as_slice()
+-        && Path::new(program).file_stem() == Some(OsStr::new("cargo-sea"))
+-        && subcommand == "sea"
+-    {
+-        args.remove(1);
+-    }
++    let (cli, deprecated_preserve_user_modifications_flag_used) = {
++        let mut args: Vec<_> = std::env::args_os().collect();
++
++        // Cargo injects `sea` as argv[1] when invoking `cargo-sea`.
++        if let [program, subcommand, ..] = args.as_slice()
++            && Path::new(program).file_stem() == Some(OsStr::new("cargo-sea"))
++            && subcommand == "sea"
++        {
++            args.remove(1);
++        }
+ 
+-    let deprecated_preserve_user_modifications_flag_used = args
+-        .iter()
+-        .skip(1)
+-        .any(|arg| is_deprecated_preserve_user_modifications_flag(arg));
++        let deprecated_preserve_user_modifications_flag_used = args
++            .iter()
++            .skip(1)
++            .any(|arg| is_deprecated_preserve_user_modifications_flag(arg));
+ 
+-    let cli = Cli::parse_from(&args);
++        (
++            Cli::parse_from(args),
++            deprecated_preserve_user_modifications_flag_used,
++        )
++    };
+     if deprecated_preserve_user_modifications_flag_used {
+         eprintln!(
+             "warning: `--preserve-user-modifications` is deprecated; use `--experimental-preserve-user-modifications` instead."
+```
+
+**File**: `sea-orm-codegen/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -12,6 +12,9 @@ repository    = "https://github.com/SeaQL/sea-orm"
+ rust-version  = "1.88.0"
+ version       = "2.0.4"
+ 
++[lints]
++workspace = true
++
+ [lib]
+ name = "sea_orm_codegen"
+ path = "src/lib.rs"
+```
+
+**File**: `sea-orm-macros/Cargo.toml` (modified, +3/-0)
+```diff
+@@ -12,6 +12,9 @@ repository    = "https://github.com/SeaQL/sea-orm"
+ rust-version  = "1.85.0"
+ version       = "2.0.4"
+ 
++[lints]
++workspace = true
++
+ [lib]
+ name       = "sea_orm_macros"
+ path       = "src/lib.rs"
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3270** (2026-11-16): Add agent review marker (@Huliiiiii)
 - **PR #3268** (2026-11-16): docs: fix typos in comments and examples (@ninglinLiu)
+- **PR #3263** (2026-11-30): Reduce future size (@Huliiiiii)
 - **PR #3261** (closed): [MockDatabase] Add support for ActiveEnums. (@yugobzh)
 - **PR #3259** (2026-11-10): CI: whitelist dependency build scripts with cargo-deny (@tyt2y3)
 - **PR #3255** (closed): Feat/postgres tsvector tsquery 3034 (@Ankit-cs)
-- **PR #3254** (closed): fix: Box the BigDecimal values in the Postgres proxy row conversion (@pedrocicoleme)
-- **PR #3251** (2026-11-09): Keep database password and SQLCipher key out of connect trace spans (@sarankumar1325)
 
 ---
 
@@ -663,31 +850,38 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: fix typos in comments and examples
+## X. Reduce future size
 
 **RULE**:
-When implementing operations in `examples/loco_seaography/src/controllers/auth.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeaQL/sea-orm. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in SeaQL/sea-orm. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `18cbaa3d`: docs: fix typos in comments and examples. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bc259b89`: Reduce future size. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/loco_seaography/src/controllers/auth.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-/// returning a valid request for security reasons (not exposing users DB
+- Reduce the size of futures
+
+    | Type                                                                                     | Methods                                              | Shallow Before | Shallow After | Change | Total Before | Total After | Change |
+    | ---------------------------------------------------------------------------------------- | ---------------------------------------------------- | -------------: | ------------: | -----: | -----------: | ----------: | -----: |
+    | `Select`                                                                                 | `one`                                                |          1,688 |           576 | -65.9% |        2,024 |         768 | -62.1% |
+    | `Select`                                                                                 | `stream`, `stream_partial_model`                     |          1,688 |            16 | -99.1% |        2,064 |         272 | -86.8% |
+    | `Select`                                                                                 | `require_one`                                        |          2,248 |           584 | -74.0% |        2,584 |         776 | -70.0% |
+    | `Sel
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-/// returning a valid request for for security reasons (not exposing users DB
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `18cbaa3d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bc259b89` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

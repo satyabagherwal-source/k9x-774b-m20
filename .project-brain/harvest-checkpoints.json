@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T00:15:07.613Z",
+  "last_updated": "2026-12-01T00:25:26.128Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -2301,14 +2301,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-vllm-sr-d3",
-      "content_hash": "a2a18e4d83f06c4b2e65940fcb23b5561e53cd2d424c431e7bc9b2994533fae8",
-      "verified_at": "2026-11-27T07:58:17.305Z",
+      "content_hash": "7b6a87910b742c2ebe96d111fd797fc366e833ba783ad278048a43eff6306196",
+      "verified_at": "2026-12-01T00:25:12.359Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-27T07:58:17.305Z"
+      "last_updated": "2026-12-01T00:25:12.359Z"
     },
     "nguyenphutrong/quotio": {
       "repository": "nguyenphutrong/quotio",
@@ -10911,14 +10911,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-seaql-sea-orm",
-      "content_hash": "c0aeeb763fbda8af6d959333f37968aad406625467c0410dc41a6b50f0fefe9e",
-      "verified_at": "2026-11-17T18:42:50.179Z",
+      "content_hash": "301014022e64ddc8f4267ba0f2c3c5d9838bde020f33b7678128b70c09873412",
+      "verified_at": "2026-12-01T00:25:26.127Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-17T18:42:50.179Z"
+      "last_updated": "2026-12-01T00:25:26.127Z"
     },
     "MobileNativeFoundation/Store": {
       "repository": "MobileNativeFoundation/Store",
@@ -17181,14 +17181,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-meta-folly",
-      "content_hash": "ba260ea1baab5c412f9fa48dea1271501aa8056cf02b6d6fcf2783a49e2883db",
-      "verified_at": "2026-11-29T18:47:30.376Z",
+      "content_hash": "9eee8bb06da447109fb089020406f380d97d562f2a9543ed9849950540d62148",
+      "verified_at": "2026-12-01T00:25:15.835Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T18:47:30.376Z"
+      "last_updated": "2026-12-01T00:25:15.835Z"
     },
     "LiquidAI/LFM3-Omni-2B": {
       "repository": "LiquidAI/LFM3-Omni-2B",
