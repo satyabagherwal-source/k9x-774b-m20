@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T17:22:28.263Z",
-    "lastVerified": "2026-12-01T17:22:28.263Z",
+    "lastChecked": "2026-12-01T17:32:01.984Z",
+    "lastVerified": "2026-12-01T17:32:01.984Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -267,12 +267,12 @@
     "lastVerified": "2026-12-01T11:07:00.548Z"
   },
   "nucleoidai-nucleoid": {
-    "name": "NucleoidAI/Nucleoid",
+    "name": "Nucleoid",
     "officialUrl": "https://github.com/NucleoidAI/Nucleoid",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T16:49:58.387Z",
-    "lastVerified": "2026-12-01T16:49:58.387Z",
+    "lastChecked": "2026-12-01T17:32:01.978Z",
+    "lastVerified": "2026-12-01T17:32:01.978Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nucleoidai-nucleoid",
@@ -281,7 +281,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "c369faef"
   },
   "herdrdev-herdr": {
     "name": "herdr",
@@ -920,9 +921,9 @@
   "mimblewimble-grin": {
     "name": "grin",
     "officialUrl": "https://github.com/mimblewimble/grin",
-    "lastChecked": "2026-12-01T12:43:28.488Z",
+    "lastChecked": "2026-12-01T17:31:57.042Z",
     "revisionIdentifier": "dbaff34f",
-    "lastVerified": "2026-12-01T12:43:28.488Z"
+    "lastVerified": "2026-12-01T17:31:57.042Z"
   },
   "chroma-core-chroma": {
     "name": "chroma",
@@ -2665,5 +2666,50 @@
     "lastChecked": "2026-12-01T17:22:17.154Z",
     "revisionIdentifier": "95751de9",
     "lastVerified": "2026-12-01T17:22:17.154Z"
+  },
+  "clementtsang-bottom": {
+    "name": "bottom",
+    "officialUrl": "https://github.com/ClementTsang/bottom",
+    "lastChecked": "2026-12-01T17:31:46.945Z",
+    "revisionIdentifier": "7f0faeb3",
+    "lastVerified": "2026-12-01T17:31:46.945Z"
+  },
+  "hf-psrben-visionhope": {
+    "name": "PSRben/VisionHOPE",
+    "officialUrl": "https://huggingface.co/PSRben/VisionHOPE",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T17:31:49.763Z",
+    "lastVerified": "2026-12-01T17:31:49.763Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-psrben-visionhope",
+    "contentHash": "15fcabc5598975c77c03be05de8f7b1b2b293f09111508ac4e6d34570fc3c8ad",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "jhen0409-react-native-debugger": {
+    "name": "react-native-debugger",
+    "officialUrl": "https://github.com/jhen0409/react-native-debugger",
+    "lastChecked": "2026-12-01T17:31:52.244Z",
+    "revisionIdentifier": "bd3435a4",
+    "lastVerified": "2026-12-01T17:31:52.244Z"
+  },
+  "sorintlab-stolon": {
+    "name": "stolon",
+    "officialUrl": "https://github.com/sorintlab/stolon",
+    "lastChecked": "2026-12-01T17:31:54.618Z",
+    "revisionIdentifier": "bcea7a75",
+    "lastVerified": "2026-12-01T17:31:54.618Z"
+  },
+  "milvus-io-bootcamp": {
+    "name": "bootcamp",
+    "officialUrl": "https://github.com/milvus-io/bootcamp",
+    "lastChecked": "2026-12-01T17:31:59.476Z",
+    "revisionIdentifier": "b2be8cc8",
+    "lastVerified": "2026-12-01T17:31:59.476Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T17:22:33.095Z",
+  "last_updated": "2026-12-01T17:32:04.588Z",
   "directives": [
     {
       "id": "CD-001",
@@ -49829,11 +49829,11 @@
       "domain_letter": "K"
     },
     {
-      "id": "CD-G88A",
+      "id": "CD-59WS",
       "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "source_repo": "zvec-ai-zvec-grep-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-G88A-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-59WS-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -89543,11 +89543,11 @@
       "domain_letter": "G"
     },
     {
-      "id": "CD-T0XZ",
+      "id": "CD-58WA",
       "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
       "source_repo": "zulip-zulip-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-T0XZ-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-58WA-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -90366,6 +90366,24 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-416C83-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-BC9E54",
+      "directive_title": "send_custom_email: Fix crash when sending to remote servers.",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zulip-zulip",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-BC9E54-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-987C87",
+      "directive_title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zvec-ai-zvec-grep",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-987C87-ci-cache-the-pdfium-sdk-alongside-cargo-.md",
       "staged_date": "2026-12-01"
     }
   ]

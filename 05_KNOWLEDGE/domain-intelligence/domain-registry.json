@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T17:22:33.463Z",
+  "last_updated": "2026-12-01T17:32:04.821Z",
   "total_records": 3100,
   "domains": {
     "A": {
@@ -8915,8 +8915,8 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zulip-zulip-learnings-architecture-intelligence-zulip-zulip-learnings-core-invar.md",
       "repository": "zulip-zulip-learnings",
-      "content_hash": "01765c4d6b60f493c6e29b94e40b3c18b117a39863275dc7ae2904aa9025e016",
-      "created_at": "2026-12-01T17:22:33.463Z"
+      "content_hash": "07b03addbbe5b96fa7367169fe5e1f42f4f611bda3dd823ce96772223fabad8f",
+      "created_at": "2026-12-01T17:32:03.513Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -10763,8 +10763,8 @@
       "title": "Research & Knowledge Intelligence: PSRben/VisionHOPE Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-research-knowledge-intelligence-psrben-visionhope-core-inva.md",
       "repository": "PSRben/VisionHOPE",
-      "content_hash": "84c1c4b0e9191c4a7d15b9f2d8ffc68baa736a5c904485530a3d9f36f9b534a0",
-      "created_at": "2026-11-30T07:16:25.066Z"
+      "content_hash": "d94b8d87d5ddcac0a39dcda8158b4992ae36d07ac7491c3217b276b3a78c14dc",
+      "created_at": "2026-12-01T17:31:50.774Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-core-invariants",
@@ -10823,8 +10823,8 @@
       "title": "Research & Knowledge Intelligence: hf-psrben-visionhope-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-psrben-visionhope-learnings-research-knowledge-intelligence-hf-psrben-visionh.md",
       "repository": "hf-psrben-visionhope-learnings",
-      "content_hash": "a03c58452ac899ea08f13ea64a9bb586a449faf93913fd797b0141df87028b71",
-      "created_at": "2026-11-30T07:16:37.447Z"
+      "content_hash": "977d90d230e76f0c2c691d74557e3c6acc3a831a647502a3af10865748ee301d",
+      "created_at": "2026-12-01T17:32:02.429Z"
     },
     "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-argoproj-argo-workflows-learnings-core-invariants",
@@ -34230,8 +34230,8 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-zvec-ai-zvec-grep-learnings-architecture-intelligence-zvec-ai-zvec-grep-learning.md",
       "repository": "zvec-ai-zvec-grep-learnings",
-      "content_hash": "24d12436729eeaa37dacb867021350ed5d3b9ca9ad8ece75dc69820cdfa6334c",
-      "created_at": "2026-12-01T07:52:43.911Z"
+      "content_hash": "600fb95c74014f7b9587a3b009dc2be7052b4f254bd2d4b2527def2e17f879f5",
+      "created_at": "2026-12-01T17:32:04.821Z"
     },
     "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-milvus-io-milvus-core-invariants",

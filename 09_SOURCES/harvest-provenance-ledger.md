@@ -15092,3 +15092,4 @@ Every entry in this ledger must capture:
 | `learn-github-beclab-olares` | `https://github.com/beclab/Olares` | `139712ff` | Multi-dimensional audit evidence | 2026-12-01T17:10:48.562Z |
 | `learn-huggingface-ukisai-swift-1-5-qwen3-8-27b-gsq-rco-gguf` | `https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27B-GSQ-RCO-GGUF` | `hf-ukisai-` | Multi-dimensional audit evidence | 2026-12-01T17:22:08.315Z |
 | `learn-github-rustls-rustls` | `https://github.com/rustls/rustls` | `4925adde` | Multi-dimensional audit evidence | 2026-12-01T17:22:24.386Z |
+| `learn-huggingface-psrben-visionhope` | `https://huggingface.co/PSRben/VisionHOPE` | `hf-psrben-` | Multi-dimensional audit evidence | 2026-12-01T17:31:50.522Z |
