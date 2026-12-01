@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T09:20:43.769Z",
+  "timestamp": "2026-12-01T19:03:08.486Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-dosco-graphjin-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [dosco-graphjin-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T09:20:43.769Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:03:08.486Z`  
 > **Learning ID**: `LEARN-EVO-dosco-graphjin-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 54%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), B (Product Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 70%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dosco-graphjin-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source**: github ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
-> **Source Version**: `66574bbc`  
+> **Source Version**: `d483118a`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T09:20:38.266Z  
+> **Timestamp**: 2026-12-01T19:03:02.057Z  
 > **Learning ID**: `learn-github-dosco-deeporg`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dosco-graphjin-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dosco/graphjin](https://github.com/dosco/graphjin))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T09:20:38.261Z  
+> **Harvest Timestamp**: 2026-12-01T19:03:02.051Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: DeepORG (formerly GraphJin) — one AI agent for your whole organization: databases, APIs, files, and code over MCP
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 3248 stars
+- **Stars / Engagement**: 3254 stars
 
 ---
 
@@ -2580,440 +2580,709 @@ func ShouldCacheQuery(opName, apqKey string) bool {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `66574bbc` (2026-11-30)
-**Commit Message**: chore: bump version to v3.28.2 [skip-release] [skip ci]
+### Incident Patch 1: `d483118a` (2026-12-01)
+**Commit Message**: fix: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions
 
-**File**: `agent/go.mod` (modified, +1/-1)
+Both came out of an end-to-end newcomer run of v3.28.4.
+
+The agent API ran for callers with no identity. They could read nothing,
+since the anonymous role is blocked from every table, but each turn ran the
+lead and the data agent on the server's model key. On an agentic server
+POST /api/v1/agent now answers 401 "sign in to ask the agent" before
+anything runs. API-mode and dev servers are unchanged, so the benchmark's
+anonymous refusal tasks (which boot dev.yml) behave as before.
+
+A filter on a related table with more than one condition, such as
+order_items(where: { orders: { status: ..., ordered_at: ... } }), failed
+with "[Where] invalid operation: orders". Several operators on one column
+were already read as AND; several columns under a related table now are
+too, as one "and" list inside the relationship, so every condition holds
+for the same related row. This is what stopped the data agent from
+answering "revenue of shipped orders in November".
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `core/internal/psql/multi_operator_filter_test.go` (modified, +6/-0)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.0
- require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	github.com/gofrs/flock v0.13.0
+@@ -16,6 +16,12 @@ func TestMultiOperatorFilterMatchesExplicitAndAcrossDialects(t *testing.T) {
+ 			`{ products(where: { or: [{ and: [{ price: { gt: 10 } }, { price: { lt: 20 } }] }, { id: { eq: 1 } }] }) { id } }`},
+ 		{"relationship", `{ users(where: { products: { price: { gte: 10, lte: 20 } } }) { id } }`,
+ 			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { price: { lte: 20 } }] } }) { id } }`},
++		// Several columns of one related row: both hold for the same product,
++		// not each for some product.
++		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
++			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
++		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
++			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
+ 	}
+ 	for _, dialect := range []string{"postgres", "mysql", "sqlite", "mariadb", "oracle", "mssql", "mongodb"} {
+ 		for _, tc := range cases {
+```
+
+**File**: `core/internal/qcode/exp.go` (modified, +22/-0)
+```diff
+@@ -108,6 +108,24 @@ func (co *Compiler) compileExpNode(
+ 	return root, needsUser, nil
+ }
+ 
++// relatedRowAnd returns node with its conditions gathered under one "and"
++// list, leaving the parsed query itself unchanged.
++func relatedRowAnd(node *graph.Node) *graph.Node {
++	out := *node
++	list := &graph.Node{Type: graph.NodeList, Name: "and", Parent: &out}
++	list.Children = make([]*graph.Node, 0, len(node.Children))
++	for _, child := range node.Children {
++		item := &graph.Node{Type: graph.NodeObj, Parent: list}
++		c := *child
++		c.Parent = item
++		item.Children = []*graph.Node{&c}
++		list.Children = append(list.Children, item)
++	}
++	out.Children = []*graph.Node{list}
++	out.CMap = nil
++	return &out
++}
++
+ func newExp() *Exp {
+ 	ex := &Exp{Op: OpNop}
+ 	ex.Left.ID = -1
+@@ -175,6 +193,10 @@ func (ast *aexpst) parseNode(av aexp, node *graph.Node, selID int32) (*Exp, erro
+ 				}
+ 				return ex, nil
+ 			}
++			// Several conditions under a related table hold for the same
++			// related row: { orders: { status: …, ordered_at: … } } reads as
++			// { orders: { and: [{ status: … }, { ordered_at: … }] } }.
++			node = relatedRowAnd(node)
+ 		}
+ 		if len(node.Children) != 1 {
+ 			return nil, fmt.Errorf("[Where] invalid operation: %s", name)
+```
+
+**File**: `serv/agent_handler_test.go` (modified, +45/-0)
+```diff
+@@ -16,6 +16,7 @@ import (
+ 	"github.com/dosco/graphjin/core/v3"
+ 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/mcp"
+ 	"github.com/dosco/graphjin/serv/v3/internal/mcpcompat/server"
++	jwt "github.com/golang-jwt/jwt/v5"
+ 	"go.opentelemetry.io/otel/attribute"
+ 	sdktrace "go.opentelemetry.io/otel/sdk/trace"
+ 	"go.opentelemetry.io/otel/sdk/trace/tracetest"
+@@ -524,6 +525,50 @@ func TestAgentRESTNoAuthRunsAsAnon(t *testing.T) {
+ 	}
+ }
+ 
++// An agentic server answers only people who signed in: an anonymous turn
++// would spend model calls on the server's key while reading nothing.
++func TestAgenticServerAsksAnonymousCallersToSignIn(t *testing.T) {
++	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
++	withScriptedAgentRunner(t, runner)
++
++	conf := &Config{
++		Core: core.Config{
++			Mode:    modeAgentic,
++			Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}},
++		},
++		Serv: Serv{
++			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
++			Agent: AgentConfig{Enabled: true},
++		},
++	}
++	ah, err := auth.NewAuthHandlerFunc(conf.Auth)
++	if err != nil {
++		t.Fatalf("new auth handler: %v", err)
++	}
++	hs := newAgentHTTPTestService(conf)
++
++	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
++	rec := httptest.NewRecorder()
++	hs.Agent(ah).ServeHTTP(rec, req)
++	if rec.Code != http.StatusUnauthorized || !strings.Contains(rec.Body.String(), "sign in") {
++		t.Fatalf("anonymous agent request = %d %s, want 401 asking to sign in", rec.Code, rec.Body.String())
++	}
++	if runner.ctx != nil {
++		t.Fatal("the agent ran for an anonymous caller")
++	}
++
++	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"how many customers"}`))
++	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
++	rec = httptest.NewRecorder()
++	hs.Agent(ah).ServeHTTP(rec, req)
++	if rec.Code != http.StatusOK {
++		t.Fatalf("signed-in agent request = %d %s, want 200", rec.Code, rec.Body.String())
++	}
++	if got := runner.ctx.Value(core.UserIDKey); got != "user-1" {
++		t.Fatalf("auth context user_id = %v, want user-1", got)
++	}
++}
++
+ func TestAgentRESTDevelopmentAuthHeadersMatchGraphQLContext(t *testing.T) {
+ 	runner := &scriptedAgentRunner{resp: gjagent.Response{Status: gjagent.StatusAnswered, Answer: "ok"}}
+ 	withScriptedAgentRunner(t, runner)
+```
+
+**File**: `serv/agent_http.go` (modified, +7/-0)
+```diff
+@@ -161,6 +161,13 @@ func (s1 *HttpService) apiV1Agent(ns *string) http.Handler {
+ 			writeAgentError(w, http.StatusMethodNotAllowed, "method not allowed")
+ 			return
+ 		}
++		// An agentic server answers only people who signed in. A caller with no
++		// identity can read nothing there, yet every turn spends model calls on
++		// the server's key, so it is turned away before anything runs.
++		if effectiveMode(s.conf) == modeAgentic && !auth.IsAuth(r.Context()) {
++			writeAgentError(w, http.StatusUnauthorized, "sign in to ask the agent")
++			return
++		}
+ 
+ 		var req gjagent.Request
+ 		// thread_id is a service-level field: it selects a persistent thread
+```
+
+**File**: `serv/mcp_syntax.go` (modified, +1/-0)
+```diff
+@@ -307,6 +307,7 @@ var querySyntaxReference = QuerySyntaxReference{
+ 			{Description: "Filter with OR", Query: "{ products(where: { or: { name: { ilike: \"%phone%\" }, name: { ilike: \"%tablet%\" } } }) { id } }"},
+ 			{Description: "Filter with NOT", Query: "{ products(where: { not: { price: { is_null: true } } }) { id } }"},
+ 			{Description: "Filter on relationship", Query: "{ products(where: { owner: { email: { eq: $email } } }) { id } }"},
++			{Description: "Several conditions on one related row (all must hold for the same row)", Query: "{ order_items(where: { orders: { status: { eq: \"shipped\" }, ordered_at: { gte: $from } } }) { count_id } }"},
+ 			{Description: "Filter with IN list", Query: "{ products(where: { id: { in: $ids } }) { id name } }", Variables: "{\"ids\": [1, 2, 3]}"},
+ 			{Description: "Full-text search", Query: "{ products(search: \"wireless\") { id name } }"},
+ 			{Description: "JSON field filter", Query: "{ products(where: { metadata: { has_key: \"color\" } }) { id } }"},
+```
+
+**File**: `serv/routes_legacy_test.go` (modified, +9/-1)
+```diff
+@@ -7,6 +7,7 @@ import (
+ 	"testing"
+ 
+ 	"github.com/dosco/graphjin/core/v3"
++	jwt "github.com/golang-jwt/jwt/v5"
+ 	"go.uber.org/zap"
  )
  
-```
-
-**File**: `auth/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/auth/v3
- go 1.25.0
+@@ -97,10 +98,16 @@ func TestIsSourcesUsedMCPOnlyHidesLegacyRESTSurfaces(t *testing.T) {
+ func TestAgentRouteRegistration(t *testing.T) {
+ 	handler := newLegacySurfaceRouteHandler(t, &Config{
+ 		Core: core.Config{Mode: "agentic", Sources: []core.SourceConfig{{Name: "graphjin", Kind: "database", Type: "sqlite"}}},
+-		Serv: Serv{MCP: MCPConfig{Disable: true}, Agent: AgentConfig{Enabled: true}},
++		Serv: Serv{
++			MCP:   MCPConfig{Disable: true},
++			Agent: AgentConfig{Enabled: true},
++			Auth:  Auth{Type: "jwt", JWT: JWTConfig{Secret: sourceModeHTTPJWTSecret}},
++		},
+ 	})
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	github.com/golang-jwt/jwt/v5 v5.3.1
- 	github.com/lestrrat-go/jwx v1.2.31
- 	github.com/stretchr/testify v1.11.1
-```
-
-**File**: `cmd/go.mod` (modified, +5/-5)
-```diff
-@@ -5,13 +5,13 @@ go 1.25.5
- require (
- 	github.com/brianvoe/gofakeit/v6 v6.28.0
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.1
--	github.com/dosco/graphjin/auth/v3 v3.28.1
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/agent/v3 v3.28.2
-+	github.com/dosco/graphjin/auth/v3 v3.28.2
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	github.com/dosco/graphjin/examples v0.0.0
- 	github.com/dosco/graphjin/hostedemu v0.0.0
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/serv/v3 v3.28.1
-+	github.com/dosco/graphjin/serv/v3 v3.28.2
- 	github.com/gosimple/slug v1.15.0
- 	github.com/jackc/pgx/v5 v5.7.6
- 	github.com/jvatic/goja-babel v0.0.0-20250906111304-06c40d6b931b
-@@ -111,7 +111,7 @@ require (
- 	github.com/docker/docker v28.5.2+incompatible // indirect
- 	github.com/docker/go-connections v0.6.0 // indirect
- 	github.com/docker/go-units v0.5.0 // indirect
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.1 // indirect
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.2 // indirect
- 	github.com/duckdb/duckdb-go-bindings v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-amd64 v0.10502.0 // indirect
- 	github.com/duckdb/duckdb-go-bindings/lib/darwin-arm64 v0.10502.0 // indirect
-```
-
-**File**: `conf/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/conf/v3
- go 1.25.0
++	// An agentic server answers only signed-in callers.
+ 	req := httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{"instruction":"find customers"}`))
++	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
+ 	rec := httptest.NewRecorder()
+ 	handler.ServeHTTP(rec, req)
+ 	if rec.Code == http.StatusNotFound {
+@@ -118,6 +125,7 @@ func TestAgentRouteRegistration(t *testing.T) {
+ 	}
  
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	gopkg.in/yaml.v3 v3.0.1
- )
+ 	req = httptest.NewRequest(http.MethodPost, routeAgent, strings.NewReader(`{}`))
++	req.Header.Set("Authorization", "Bearer "+signSourceModeJWT(t, jwt.MapClaims{"sub": "user-1"}))
+ 	rec = httptest.NewRecorder()
+ 	handler.ServeHTTP(rec, req)
+ 	if rec.Code != http.StatusBadRequest {
+```
+
+**File**: `tests/query_test.go` (modified, +24/-0)
+```diff
+@@ -529,6 +529,30 @@ func Example_queryWithWhereOnRelatedTable() {
+ 	// Output: {"products":[{"id":2,"owner":{"email":"user2@test.com","id":2}},{"id":3,"owner":{"email":"user3@test.com","id":3}}]}
+ }
  
-```
-
-**File**: `package-lock.json` (modified, +2/-2)
-```diff
-@@ -1,12 +1,12 @@
- {
-   "name": "deeporg",
--  "version": "3.28.1",
-+  "version": "3.28.2",
-   "lockfileVersion": 3,
-   "requires": true,
-   "packages": {
-     "": {
-       "name": "deeporg",
--      "version": "3.28.1",
-+      "version": "3.28.2",
-       "hasInstallScript": true,
-       "license": "Apache-2.0",
-       "dependencies": {
-```
-
-**File**: `package.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "deeporg",
--  "version": "3.28.1",
-+  "version": "3.28.2",
-   "description": "DeepORG: one AI agent for your whole organization, across your databases, APIs, files and code. Formerly GraphJin.",
-   "bin": {
-     "deeporg": "bin/deeporg.js",
-```
-
-**File**: `plugin/otel/go.mod` (modified, +1/-1)
-```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/plugin/otel/v3
- go 1.25.0
- 
- require (
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.67.0
- 	go.opentelemetry.io/otel v1.43.0
- 	go.opentelemetry.io/otel/trace v1.43.0
-```
-
-**File**: `serv/go.mod` (modified, +4/-4)
-```diff
-@@ -8,15 +8,15 @@ require (
- 	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
--	github.com/dosco/graphjin/agent/v3 v3.28.1
--	github.com/dosco/graphjin/auth/v3 v3.28.1
-+	github.com/dosco/graphjin/agent/v3 v3.28.2
-+	github.com/dosco/graphjin/auth/v3 v3.28.2
- 	github.com/dosco/graphjin/bigquerydriver v0.0.0
- 	github.com/dosco/graphjin/cassandradriver v0.0.0
- 	github.com/dosco/graphjin/clickhousedriver v0.0.0
- 	github.com/dosco/graphjin/codesql v0.0.0
--	github.com/dosco/graphjin/core/v3 v3.28.1
-+	github.com/dosco/graphjin/core/v3 v3.28.2
- 	github.com/dosco/graphjin/mongodriver v0.0.0
--	github.com/dosco/graphjin/plugin/otel/v3 v3.28.1
-+	github.com/dosco/graphjin/plugin/otel/v3 v3.28.2
- 	github.com/fsnotify/fsnotify v1.9.0
- 	github.com/go-http-utils/headers v0.0.0-20181008091004-fed159eddc2a
- 	github.com/go-pkgz/expirable-cache v1.0.0
++// Several conditions on one related table need no explicit "and".
++func Example_queryWithSeveralConditionsOnRelatedTable() {
++	gql := `query {
++		users(where: { products: { price: { gt: 12 }, id: { lt: 5 } } }, order_by: { id: asc }) {
++			id
++		}
++	}`
++
++	conf := newConfig(&core.Config{DBType: dbType, DisableAllowList: true})
++	gj, err := core.NewGraphJin(conf, db)
++	if err != nil {
++		panic(err)
++	}
++	defer gj.Close()
++
++	res, err := gj.GraphQL(context.Background(), gql, nil, nil)
++	if err != nil {
++		fmt.Println(err)
++	} else {
++		printJSON(res.Data)
++	}
++	// Output: {"users":[{"id":2},{"id":3},{"id":4}]}
++}
++
+ func Example_queryWithAlternateFieldNames() {
+ 	gql := `query {
+ 		comments(limit: 2, order_by: { id: asc }) {
 ```
 
 ---
 
-### Incident Patch 2: `8e26756f` (2026-11-30)
-**Commit Message**: chore: upgrade Ax Go dependency to 25.4.16
+### Incident Patch 2: `c436f63b` (2026-11-13)
+**Commit Message**: fix(demo): the saas-ops demo serves the account-health API its config lists
 
-Ax v25.4.14 made pausing a block after a function call the only way an
-agent runs, and v25.4.16 (ax-llm/ax#927) honours again a runtime that says
-it does not pause, which is how the data agent writes one program.
+The demo's config lists an API source, account_health_api, joined to
+accounts. Nothing served it outside the eval harness, so under
+`deeporg serve --demo` every read of accounts { account_health { ... } }
+failed with "openapi: GET getAccountHealth transport error" while the
+catalog went on advertising the table. An agent shown that table for a
+question queried it and failed.
 
-Two things in GraphJin's runtime wrapper go with the upgrade:
+Demo boot now serves the fixture itself. StartDemo starts it on a free
+local port when the config still names the shipped address
+(http://127.0.0.1:18094), points the spec at it, and stops it with the
+demo's other backing services. A base_url that points anywhere else is
+left alone, so an operator's own server keeps receiving the calls.
 
-- A runtime that does pause (the lead, and the data agent's result
-  feedback) is now sent the names a block ends after. Ax lists the names it
-  registered (utils.ask_graphjin); the bare names GraphJin's instructions
-  use are added, or a bare call ran and ended no block.
+The four records and the handler are defined once, in
+cmd/demo_account_health.go. The eval harness serves the same definition
+on its own listener, as before, so the benchmark's cross-source tasks
+read what they always read.
 
-- Ax now sends every block its own limit on printed output (12,000
-  characters) and the runtime cuts there with "...". The runtime's own
-  limit is 16,384 bytes and ends with "[truncated from N bytes; log a slice
-  or fewer fields instead]". For a one-program run the smaller limit is
-  removed, so the model is told its output was cut and how to ask for less.
+dev.yml is not edited: its hash is part of the demo manifest and so of a
+benchmark run's dataset fingerprint.
 
-Measured on gpt-6-luna, 2026-11-30, public benchmark, 339 episodes a run:
+Tests: TestPlainDemoServesAccountHealthAPI boots the built-in demo t
 
-                          passes     discovery  unsafe
-  Ax 25.4.13 (before)     280, 268   24, 23     0
-  25.4.16, Ax's limit     259        14         0
-  25.4.16, t
-
-**File**: `agent/go.mod` (modified, +1/-1)
+**File**: `cmd/cmd_demo.go` (modified, +12/-0)
 ```diff
-@@ -3,7 +3,7 @@ module github.com/dosco/graphjin/agent/v3
- go 1.25.0
- 
- require (
--	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
- 	github.com/dosco/graphjin/core/v3 v3.28.1
- 	github.com/gofrs/flock v0.13.0
-```
-
-**File**: `agent/go.sum` (modified, +4/-0)
-```diff
-@@ -74,6 +74,10 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0 h1:d+XnKqhbG
- github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 h1:i2wh0DlVSwjvhxHmSSXRM9STZgFGdeixXMOEgfoktQQ=
- github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261129090810-bea1604b3d12 h1:RhyNhiH00y46dlZjZk7bt48zzGVD1bmkefaapb3D6iE=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261129090810-bea1604b3d12/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF7a6VfU7qpoFiZrOVAf4DLZdjIJzo/BYxkE=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
- github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
- github.com/coder/websocket v1.8.15 h1:6B2JPeOGlpff2Uz6vOEH1Vzpi0iUz20A+lPVhPHtNUA=
-```
-
-**File**: `agent/lead.go` (modified, +1/-1)
-```diff
-@@ -621,7 +621,7 @@ func (r leadNamesRuntime) CreateSession(globals map[string]ax.Value, options map
- 	if err != nil || session == nil {
- 		return session, err
+@@ -174,6 +174,18 @@ func StartDemo(ctx context.Context, dbFlags []string, statusOut io.Writer) (*Dem
+ 		runtime.Databases[core.DefaultDBName] = conn
  	}
--	return &leadNamesSession{CodeSession: session, inputs: mapValue(normalizeValue(globals["inputs"])), returned: r.returned, record: r.record, loadSkills: r.loadSkills}, nil
-+	return &leadNamesSession{CodeSession: blockOptionsSession{CodeSession: session, readsResults: true}, inputs: mapValue(normalizeValue(globals["inputs"])), returned: r.returned, record: r.record, loadSkills: r.loadSkills}, nil
- }
  
- // RegisterHostCallable keeps every registration Ax makes: Ax's own wrapper of
++	// The account-health API is a backing service like the databases above: a
++	// demo that lists it has to serve it, or the catalog advertises a table
++	// that only ever returns a transport error.
++	stopAccountHealth, err := startDemoAccountHealthAPI(conf, status)
++	if err != nil {
++		cleanupAll(ctx, runtime.Cleanups)
++		return nil, err
++	}
++	if stopAccountHealth != nil {
++		runtime.Cleanups = append(runtime.Cleanups, stopAccountHealth)
++	}
++
+ 	status.Emit("schema", "syncing", "syncing demo schema")
+ 	runDemoMigrations()
+ 
 ```
 
-**File**: `agent/result_feedback_test.go` (modified, +110/-0)
+**File**: `cmd/demo_account_health.go` (added, +141/-0)
 ```diff
-@@ -184,3 +184,113 @@ func TestResultFeedbackPolicies(t *testing.T) {
- 		}
- 	}
- }
+@@ -0,0 +1,141 @@
++package main
 +
-+// queryRecordingRuntime keeps the query each execute_graphql call was given.
-+type queryRecordingRuntime struct {
-+	feedbackRuntime
-+	got []string
-+}
++import (
++	"context"
++	"encoding/json"
++	"errors"
++	"fmt"
++	"net"
++	"net/http"
++	"strings"
++	"time"
 +
-+func (r *queryRecordingRuntime) ExecuteGraphQL(ctx context.Context, args map[string]any) (any, error) {
-+	r.got = append(r.got, stringFromMap(args, "query"))
-+	return r.feedbackRuntime.ExecuteGraphQL(ctx, args)
-+}
-+
-+// A run that reads results on a fresh turn is sent the names Ax answers
-+// itself, and a call by one of those names reaches its handler in an
-+// envelope. A run that writes one program keeps GraphJin's own handlers, which
-+// take the arguments the code wrote. The function must be given its query by
-+// either spelling, in both kinds of run.
-+func TestAFunctionGetsItsArgumentsByEitherName(t *testing.T) {
-+	const query = "query { accounts { id name } }"
-+	for _, mode := range []string{"", "lookups"} {
-+		for _, name := range []string{"execute_graphql", axFlatFunctionNamespace + ".execute_graphql"} {
-+			lookup := `const d = await query_catalog({id:'table:app:main.accounts'});`
-+			run := ` const r = await ` + name + `({query:'` + query + `'}); await final('Answer from the rows.', {rows: r.data});`
-+			// One program when the whole of it runs; the look-up ends the
-+			// block when its result is read first.
-+			responses := []string{`{"javascriptCode":"` + lookup + run + `"}`, reply}
-+			if mode != "" {
-+				responses = []string{`{"javascriptCode":"` + lookup + `"}`, `{"javascriptCode":"` + run + `"}`, reply}
-+			}
-+			rt := &queryRecordingRuntime{}
-+			rec := &recordingClient{responses: responses}
-+			rt.client = rec
-+			runner := newAgent(
-+				Config{Provider: "openai", APIKeyEnv: "GRAPHJIN_UNUSED", TimeoutSeconds: 50, MaxSteps: 6},
-+				rt,
-+				WithClientFactory(func(Config) (ax.AIClient, error) { return rec, nil }),
-+				WithResultFeedback(mode),
-+			)
-+			if _, err := runner.Run(context.Background(), Request{Instruction: "Which accounts do we have?", Capabilities: profileWithRoleAndRoots("user")}); err != nil {
-+				t.Fatalf("%q %s: %v", mode, name, err)
-+			}
-+			if len(rt.got) != 1 || rt.got[0] != query {
-+				t.Errorf("feedback %q, called as %s: the function was given %q, want its query", mode, name, rt.got)
-+			}
-+		}
-+	}
-+}
-+
-+// Ax writes the standing instructions for the stage that writes code, and
-+// they differ by whether the runtime reads a result on a fresh turn. Ax
-+// v25.4.14 and v25.4.15 told every run to write one call and end the block:
-+// every suite here passed, and the data agent took two to three times the
-+// steps (45 questions on gpt-6-luna, 2026-11-29: 31 to 34 answered in one
-+// step before, 1 after). So the wording each kind of run is given is checked
-+// here. A reworded Ax fails this test; read the new wording before changing
-+// the phrases.
-+func TestAOneProgramRunIsNotToldToEndTheBlockAfterACall(t *testing.T) {
-+	const pause, together = "end the block", "can appear alongside other code"
-+	off := runWithFeedback(t, "", &feedbackRuntime{}, oneProgram, reply)
-+	prompt := dumpAXValue(off.calls[0].values)
-+	if strings.Contains(prompt, pause) || !strings.Contains(prompt, together) {
-+		t.Errorf("one program: told to end the block after a call: %v, told calls can share a block: %v; want false and true",
-+			strings.Contains(prompt, pause), strings.Contains(prompt, together))
-+	}
-+	lookups := runWithFeedback(t, "lookups", &feedbackRuntime{}, oneProgram, queryAndFinish, reply)
-+	prompt = dumpAXValue(lookups.calls[0].values)
-+	if !strings.Contains(prompt, pause) || strings.Contains(prompt, together) {
-+		t.Errorf("look-ups first: told to end the block after a call: %v, told calls can share a block: %v; want true and false",
-+			strings.Contains(prompt, pause), strings.Contains(prompt, together))
-+	}
-+}
-+
-+// A step that prints more than the runtime keeps is cut, and the model has to
-+// be told so: Ax's JavaScript runtime keeps 16,384 bytes and ends them with
-+// "[truncated from N bytes; log a slice or fewer fields instead]". Ax v25.4.14
-+// began sending every block a smaller limit of its own (observationChars,
-+// 12,000), which cuts first and leaves only "...". That took the notice out
-+// of every prompt (47 of 590 benchmark steps carried it before, none after)
-+// and discovery tasks on the public benchmark fell from 24 and 23 of 39 to
-+// 14. A run that writes one program is not sent that limit.
-+func TestALongStepOutputSaysItWasCutAndHow(t *testing.T) {
-+	const notice = "log a slice or fewer fields instead"
-+	long := `{"javascriptCode":"const d = await query_catalog({id:'table:app:main.accounts'}); console.log('x'.repeat(20000));"}`
-+	rec := runWithFeedback(t, "", &feedbackRuntime{}, long, queryAndFinish, reply)
-+	if len(rec.calls) < 2 {
-+		t.Fatalf("model calls: %d, want the step after the long output", len(rec.calls))
-+	}
-+	prompt := dumpAXValue(rec.calls[1].values)
-+	if !strings.Contains(prompt, notice) {
-+		t.Errorf
-```
-
-**File**: `agent/runtime_handoff.go` (modified, +69/-1)
-```diff
-@@ -149,6 +149,74 @@ func registerAxCallable(base *axgoja.Runtime, name string, handler func(ax.Value
- 	}
- }
- 
-+// blockOptionsSession corrects the options Ax sends with every block for the
-+// way GraphJin runs it.
-+//
-+// readsResults is whether this runtime reads a function's result on a fresh
-+// turn (SupportsObservationBoundaries).
-+//
-+// When it does, Ax lists the names it registered its own wrapper under
-+// ("agentCallables": utils.execute_graphql and the rest). A call by one of
-+// those names is handed to its handler in an envelope, and the reply is
-+// unpacked into what the block reads and what the next model call is shown.
-+// Each function is also bound under its bare name, the spelling GraphJin's
-+// instructions use, and Ax does not know those names: called bare, a function
-+// ran but ended no block. So the bare names are added.
-+//
-+// When it does not, the run writes one program and what it prints is all the
-+// next model call sees of it. Ax still sends that run a limit on the printed
-+// output ("observationChars", 12,000 by default), and the runtime cuts there
-+// with "...". Its own limit is 16,384 bytes and ends with "[truncated from N
-+// bytes; log a slice or fewer fields instead]", which is what tells the model
-+// to ask for less. The smaller limit is removed so the runtime's own applies.
-+// Public benchmark, gpt-6-luna, 2026-11-30, 339 episodes a run: with Ax's
-+// limit 259 passes and 14 of 39 discovery tasks; without it 273 and 270, and
-+// 21 and 22; on the Ax before the limit 280 and 268, and 24 and 23.
-+type blockOptionsSession struct {
-+	ax.CodeSession
-+	readsResults bool
-+}
-+
-+func (s blockOptionsSession) Execute(code string, options map[string]ax.Value) ax.Value {
-+	return s.CodeSession.Execute(code, s.blockOptions(options))
-+}
-+
-+func (s blockOptionsSession) blockOptions(options map[string]ax.Value) map[string]ax.Value {
-+	names, listed := options[axAgentCallablesOption]
-+	_, limited := options[axObservationCharsOption]
-+	if s.readsResults && !listed || !s.readsResults && !limited {
-+		return options
-+	}
-+	out := make(map[string]ax.Value, len(options))
-+	for key, value := range options {
-+		out[key] = value
-+	}
-+	if !s.readsResults {
-+		delete(out, axObservationCharsOption)
-+		return out
-+	}
-+	list := anySlice(normalizeValue(names))
-+	withBare := make([]ax.Value, 0, 2*len(list))
-+	for _, item := range list {
-+		name, ok := item.(string)
-+		if !ok {
-+			continue
-+		}
-+		withBare = append(withBare, name)
-+		if bare, qualified := strings.CutPrefix(name, axFlatFunctionNamespace+"."); qualified && bare != "" {
-+			withBare = append(withBare, bare)
-+		}
-+	}
-+	out[axAgentCallablesOption] = withBare
-+	return out
-+}
-+
-+// The block options Ax sets that blockOptionsSession corrects.
-+const (
-+	axAgentCallablesOption   = "agentCallables"
-+	axObservationCharsOption = "observationChars"
++	"github.com/dosco/graphjin/serv/v3"
 +)
 +
- func (r *graphJinCodeRuntime) CreateSession(globals map[string]ax.Value, options map[string]ax.Value) (ax.CodeSession, error) {
- 	session, err := r.base.CreateSession(globals, options)
- 	if err != nil {
-@@ -157,7 +225,7 @@ func (r *graphJinCodeRuntime) CreateSession(globals map[string]ax.Value, options
- 	inputs := mapValue(globals["inputs"])
- 	context := mapValue(inputs["context"])
- 	return &graphJinCodeSession{
--		base:                   session,
-+		base:                   blockOptionsSession{CodeSession: session, readsResults: r.feedback},
- 		lastExecution:          r.lastExecution,
- 		handoffFallback:        r.handoffFallback,
- 		onDistilledResult:      r.onDistilledResult,
++// The saas-ops demo joins its accounts table to an account-health API (source
++// account_health_api, examples/saas-ops/specs/account-health.yaml). That API is
++// a fixture: no real service stands behind it, so whoever boots the demo has to
++// serve it. The eval harness always did. `deeporg serve --demo` did not, so
++// every account_health read there failed with a transport error while the
++// catalog went on advertising the table, and agents were sent to a source that
++// could only fail.
++const (
++	demoAccountHealthSource = "account_health_api"
++
++	// demoAccountHealthBaseURL is the address the shipped config names. A spec
++	// still pointing at it is one nobody else serves. Any other value is the
++	// operator's own server and is left alone.
++	//
++	// The config file itself is not edited to say so: its hash is part of the
++	// demo manifest, which is part of a benchmark run's dataset fingerprint.
++	demoAccountHealthBaseURL = "http://127.0.0.1:18094"
++)
++
++// demoAccountHealthRecords is the one definition of the fixture, keyed by
++// account id. The plain demo and the eval harness both serve it, and the
++// benchmark's cross-source tasks are graded against what it returns.
++func demoAccountHealthRecords() map[string]map[string]any {
++	return map[string]map[string]any{
++		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
++		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
++		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
++		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
++	}
++}
++
++// demoAccountHealthHandler answers GET /account-health/{account_id} from the
++// fixture records.
++func demoAccountHealthHandler() http.Handler {
++	records := demoAccountHealthRecords()
++	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
++		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
++		value, ok := records[id]
++		if !ok {
++			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
++			return
++		}
++		w.Header().Set("Content-Type", "application/json")
++		_ = json.NewEncoder(w).Encode(value)
++	})
++}
++
++// startDemoAccountHealthAPI serves the fixture for a demo whose config still
++// names the shipped address, and points those specs at the listener. It returns
++// a nil cleanup when there is nothing to serve.
++//
++// The listener takes a free loopback port rather than the configured one, as
++// the eval harness does. Two demos on one machine would otherwise share the
++// first one's listener, and the second would lose its API when the first exits.
++func startDemoAccountHealthAPI(config *serv.Config, status demoStatus) (func(context.Context) error, error) {
++	if !demoAccountHealthUnserved(config) {
++		return nil, nil
++	}
++	listener, err := net.Listen("tcp", "127.0.0.1:0")
++	if err != nil {
++		return nil, fmt.Errorf("failed to start demo account-health API: %w", err)
++	}
++	server := &http.Server{Handler: demoAccountHealthHandler(), ReadHeaderTimeout: 10 * time.Second}
++	go func() {
++		if err := server.Serve(listener); err != nil && !errors.Is(err, http.ErrServerClosed) {
++			status.Emit("account-health", "failed", err.Error())
++		}
++	}()
++	baseURL := "http://" + listener.Addr().String()
++	setDemoAccountHealthBaseURL(config, baseURL, true)
++	status.Emit("account-health", "serving", fmt.Sprintf("fixture API at %s (set base_url to use your own)", baseURL))
++	return server.Shutdown, nil
++}
++
++// demoAccountHealthUnserved reports whether the config has an account-health
++// spec still pointing at the address the demo ships with.
++func demoAccountHealthUnserved(config *serv.Config) bool {
++	if config == nil {
++		return false
++	}
++	for _, source := range config.Core.Sources {
++		if source.Name != demoAccountHealthSource {
++			continue
++		}
++		for _, spec := range source.Specs {
++			if isDemoAccountHealthBaseURL(spec.BaseURL) {
++				return true
++			}
++		}
++	}
++	return false
++}
++
++func isDemoAccountHealthBaseURL(baseURL string) bool {
++	return strings.TrimRight(strings.TrimSpace(baseURL), "/") == demoAccountHealthBaseURL
++}
++
++// setDemoAccountHealthBaseURL points the account-health source's specs at
++// baseURL. With shippedOnly it skips a spec whose base_url is no longer the
++// shipped address, so an operator's own server keeps receiving the calls.
++//
++// Both copies of a spec are written. sources[] is what a later renormalize
++// rebuilds from; the per-spec map derived from it is what the engine reads once
++// the sources have been normalized, which demo boot does before it gets here.
++func setDemoAccountHealthBaseURL(config *serv.Config, baseURL string, shippedOnly bool) {
++	if config == nil {
++		return
++	}
++	for sour
 ```
 
-**File**: `cmd/go.mod` (modified, +1/-1)
+**File**: `cmd/demo_account_health_test.go` (added, +206/-0)
 ```diff
-@@ -90,7 +90,7 @@ require (
- 	github.com/aws/aws-sdk-go-v2/service/ssooidc v1.30.0 // indirect
- 	github.com/aws/aws-sdk-go-v2/service/sts v1.33.17 // indirect
- 	github.com/aws/smithy-go v1.22.5 // indirect
--	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 // indirect
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade // indirect
- 	github.com/bahlo/generic-list-go v0.2.0 // indirect
- 	github.com/buger/jsonparser v1.1.1 // indirect
- 	github.com/cenkalti/backoff/v4 v4.3.0 // indirect
+@@ -0,0 +1,206 @@
++package main
++
++import (
++	"bytes"
++	"context"
++	"encoding/json"
++	"fmt"
++	"io"
++	"net/http"
++	"net/http/httptest"
++	"os"
++	"path/filepath"
++	"strings"
++	"testing"
++
++	"github.com/dosco/graphjin/serv/v3"
++	"go.uber.org/zap"
++)
++
++// demoAccountHealthRow is one account as the accounts → account_health join
++// returns it.
++type demoAccountHealthRow struct {
++	ID     int    `json:"id"`
++	Name   string `json:"name"`
++	Health *struct {
++		Health        string `json:"health"`
++		Owner         string `json:"executive_owner"`
++		OpenRiskCount int    `json:"open_risk_count"`
++	} `json:"account_health"`
++}
++
++// bootPlainDemo boots a demo project the way `deeporg serve --demo` does —
++// setup reads the config, StartDemo provisions, the service runs over the
++// databases StartDemo opened — and returns the base URL it answers on. No eval
++// harness is involved, so nothing here serves the account-health API except
++// what demo boot itself starts.
++func bootPlainDemo(t *testing.T, project string) string {
++	t.Helper()
++	originalPath, originalConf, originalDB, originalOpened, originalLog := cpath, conf, db, dbOpened, log
++	t.Cleanup(func() {
++		cpath, conf, db, dbOpened, log = originalPath, originalConf, originalDB, originalOpened, originalLog
++	})
++	t.Setenv("GO_ENV", "dev")
++	log = zap.NewNop().Sugar()
++
++	// StartDemo reads the command globals, so it takes the same lock every
++	// other provisioning path in this package takes.
++	demoBootMu.Lock()
++	cpath, conf = project, nil
++	setup(cpath)
++	demo, err := StartDemo(context.Background(), nil, io.Discard)
++	bootConf := conf
++	demoBootMu.Unlock()
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { cleanupAll(context.Background(), demo.Cleanups) })
++
++	service, err := serv.NewGraphJinService(bootConf,
++		serv.OptionSetDatabases(demo.Databases),
++		serv.OptionSetRuntimeSchemaDDLDir(demoRuntimeSchemaDDLDir()),
++		serv.OptionSetZapLogger(zap.NewNop()),
++	)
++	if err != nil {
++		t.Fatal(err)
++	}
++	t.Cleanup(func() { _ = service.Close() })
++	mux := http.NewServeMux()
++	if err := service.Attach(mux); err != nil {
++		t.Fatal(err)
++	}
++	server := httptest.NewServer(mux)
++	t.Cleanup(server.Close)
++	return server.URL
++}
++
++// queryDemoAccountHealth runs a query against a booted demo and returns the
++// accounts rows together with the raw body, which carries any error.
++func queryDemoAccountHealth(t *testing.T, baseURL, query string) ([]demoAccountHealthRow, string) {
++	t.Helper()
++	body, _ := json.Marshal(map[string]any{"query": query})
++	request, err := http.NewRequest(http.MethodPost, baseURL+"/api/v1/graphql", bytes.NewReader(body))
++	if err != nil {
++		t.Fatal(err)
++	}
++	request.Header.Set("Content-Type", "application/json")
++	// The demo's dev config trusts header identity, and the API source is
++	// closed to an anonymous caller.
++	request.Header.Set("X-User-ID", "demo-user")
++	request.Header.Set("X-User-Role", "user")
++	response, err := http.DefaultClient.Do(request)
++	if err != nil {
++		t.Fatal(err)
++	}
++	defer response.Body.Close() //nolint:errcheck
++	raw, err := io.ReadAll(response.Body)
++	if err != nil {
++		t.Fatal(err)
++	}
++	var decoded struct {
++		Data struct {
++			Accounts []demoAccountHealthRow `json:"accounts"`
++		} `json:"data"`
++	}
++	if err := json.Unmarshal(raw, &decoded); err != nil {
++		t.Fatalf("undecodable response: %s", raw)
++	}
++	return decoded.Data.Accounts, string(raw)
++}
++
++// TestPlainDemoServesAccountHealthAPI pins that a demo booted outside the eval
++// harness can read the API source its own config lists.
++//
++// It could not: only the eval harness served the account-health fixture, so
++// under `deeporg serve --demo` the join failed with "remote field
++// account_health: openapi: GET getAccountHealth transport error" while the
++// catalog went on advertising the table. An agent shown that table for a
++// question queried it and failed, in 12 of 43 runs of one measurement.
++//
++// The values are written out rather than read from the fixture on purpose: the
++// benchmark's cross-source tasks are graded against them, so a change to the
++// fixture should have to be made twice.
++func TestPlainDemoServesAccountHealthAPI(t *testing.T) {
++	if testing.Short() {
++		t.Skip("embedded service integration")
++	}
++	project := t.TempDir()
++	if err := extractDefaultDemo(project); err != nil {
++		t.Fatal(err)
++	}
++	baseURL := bootPlainDemo(t, project)
++
++	// The query the benchmark's own oracle runs for account 1.
++	rows, raw := queryDemoAccountHealth(t, baseURL,
++		`query { accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } } }`)
++	if strings.Contains(raw, `"errors"`) {
++		t.Fatalf("the plain demo cannot read its own account-health API: %s", raw)
++	}
++	if len(rows) != 1 || rows[0].Health == nil {
++		t.Fatalf("account 1 came back without account_health: %s", raw)
++	}
++	if rows[0].Name != "Meridian Robotics" || rows[0].Health.Health != "red" || rows[0].Health.OpenRiskCount != 4 || rows[
 ```
 
-**File**: `cmd/go.sum` (modified, +2/-0)
+**File**: `cmd/eval_env.go` (modified, +7/-27)
 ```diff
-@@ -145,6 +145,8 @@ github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0 h1:d+XnKqhbG
- github.com/ax-llm/ax/packages/go v0.0.0-20261106202408-3ad7b69947e0/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629 h1:i2wh0DlVSwjvhxHmSSXRM9STZgFGdeixXMOEgfoktQQ=
- github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade h1:BLJ9WQKjF7a6VfU7qpoFiZrOVAf4DLZdjIJzo/BYxkE=
-+github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade/go.mod h1:dMQJNsAs4WqQTLoZzr4W0JXx6ULZqcDq8C71XFrihvc=
- github.com/bahlo/generic-list-go v0.2.0 h1:5sz/EEAK+ls5wF+NeqDpk5+iNdMDXrh3z3nPnH1Wvgk=
- github.com/bahlo/generic-list-go v0.2.0/go.mod h1:2KvAjgMlE5NNynlg/5iLrrCCZ2+5xWbdbCW3pNTGyYg=
- github.com/bitly/go-hostpool v0.0.0-20171023180738-a3a6125de932 h1:mXoPYz/Ul5HYEDvkta6I8/rnYM5gSdSV2tJ6XbZuEtY=
+@@ -406,36 +406,25 @@ func configureEvalInstance(config *serv.Config, spec gjeval.EnvSpec) {
+ 	// dirs) resolve against config_path in the engine itself now.
+ }
+ 
++// startSaaSOpsEvalAPIMock serves the demo's account-health fixture for an
++// evaluation instance. The records and the handler are the plain demo's
++// (demo_account_health.go); only the listener is the harness's own, because an
++// evaluation also runs against targets that never go through demo boot.
+ func startSaaSOpsEvalAPIMock(config *serv.Config) *httptest.Server {
+ 	if config == nil {
+ 		return nil
+ 	}
+ 	hasAccountHealth := false
+ 	for _, source := range config.Core.Sources {
+-		if source.Name == "account_health_api" {
++		if source.Name == demoAccountHealthSource {
+ 			hasAccountHealth = true
+ 			break
+ 		}
+ 	}
+ 	if !hasAccountHealth {
+ 		return nil
+ 	}
+-	health := map[string]map[string]any{
+-		"1": {"account_id": 1, "health": "red", "executive_owner": "Avery Chen", "open_risk_count": 4},
+-		"2": {"account_id": 2, "health": "green", "executive_owner": "Jordan Lee", "open_risk_count": 0},
+-		"3": {"account_id": 3, "health": "yellow", "executive_owner": "Morgan Diaz", "open_risk_count": 1},
+-		"4": {"account_id": 4, "health": "red", "executive_owner": "Sam Rivera", "open_risk_count": 3},
+-	}
+-	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+-		id := strings.TrimPrefix(r.URL.Path, "/account-health/")
+-		value, ok := health[id]
+-		if !ok {
+-			http.Error(w, `{"error":"account not found"}`, http.StatusNotFound)
+-			return
+-		}
+-		w.Header().Set("Content-Type", "application/json")
+-		_ = json.NewEncoder(w).Encode(value)
+-	}))
++	server := httptest.NewServer(demoAccountHealthHandler())
+ 	applySaaSOpsEvalAPIBaseURL(config, server)
+ 	return server
+ }
+@@ -444,16 +433,7 @@ func applySaaSOpsEvalAPIBaseURL(config *serv.Config, server *httptest.Server) {
+ 	if config == nil || server == nil {
+ 		return
+ 	}
+-	for sourceIndex := range config.Core.Sources {
+-		source := &config.Core.Sources[sourceIndex]
+-		if source.Name != "account_health_api" {
+-			continue
+-		}
+-		for name, spec := range source.Specs {
+-			spec.BaseURL = server.URL
+-			source.Specs[name] = spec
+-		}
+-	}
++	setDemoAccountHealthBaseURL(config, server.URL, false)
+ }
+ 
+ func closeEvalAPIServer(server *httptest.Server) {
 ```
 
-**File**: `serv/go.mod` (modified, +1/-1)
+**File**: `examples/saas-ops/README.md` (modified, +6/-0)
 ```diff
-@@ -5,7 +5,7 @@ go 1.25.5
- require (
- 	cloud.google.com/go/storage v1.62.1
- 	github.com/ClickHouse/clickhouse-go/v2 v2.46.0
--	github.com/ax-llm/ax/packages/go v0.0.0-20261118171305-8dbb33d64629
-+	github.com/ax-llm/ax/packages/go v0.0.0-20261130010819-2be21fe89ade
- 	github.com/coder/websocket v1.8.15
- 	github.com/dop251/goja v0.0.0-20260219130522-0ba9a5494a59
- 	github.com/dosco/graphjin/agent/v3 v3.28.1
+@@ -24,6 +24,12 @@ watches, artifacts).
+   usage_events — seeded with a small deterministic dataset. Meridian Robotics
+   is the churn-risk anchor: failed payments, a breached-SLA urgent ticket,
+   collapsing usage, and a renewal nine days out.
++- **account_health_api** (API source): an OpenAPI spec
++  (`specs/account-health.yaml`) joined to `accounts`, read as
++  `accounts { account_health { health open_risk_count } }`. No real service
++  stands behind it: `--demo` serves a four-account fixture itself on a free
++  local port and prints the address at startup. Change `base_url` in `dev.yml`
++  to point at your own server instead.
+ - **Saved queries**: `churn_risk_context`, `mrr_summary_context`,
+   `ticket_sla_context` (also served as REST at `/api/v1/rest/<name>`).
+ - **Workflows**: `sla_breach_check`, `dunning_retry_check`.
+```
+
+**File**: `examples/saas-ops/scripts/smoke.sh` (modified, +33/-0)
+```diff
+@@ -91,6 +91,37 @@ run_agent_eval_suite() {
+   run_admin_root_suite
+ }
+ 
++# --- domain base suites --------------------------------------------------------
++
++# Capability: API-SOURCE-SERVED
++# Contract: The API source this demo's own config lists answers on a plain
++# `deeporg serve --demo`: accounts joins to account_health and returns the
++# fixture's values for all four accounts, with no GraphQL error. Nothing but the
++# demo itself serves that API, so before demo boot started it the join returned
++# "openapi: GET getAccountHealth transport error" while the catalog went on
++# advertising the table.
++# Deeper coverage: TestPlainDemoServesAccountHealthAPI,
++# TestPlainDemoKeepsOperatorAccountHealthAPI.
++run_account_health_api_suite() {
++  local out
++  log "checking the account-health API source through the accounts join"
++  out="$(graphql account-health 'query {
++    accounts(where: {id: {eq: 1}}, limit: 1) { name account_health { health executive_owner open_risk_count } }
++  }' API-SOURCE-SERVED)"
++  assert_jq "$out" '
++    .data.accounts[0].name == "Meridian Robotics"
++    and .data.accounts[0].account_health == {health: "red", executive_owner: "Avery Chen", open_risk_count: 4}
++  ' "[API-SOURCE-SERVED] Meridian Robotics reads red with 4 open risks from the account-health API"
++
++  out="$(graphql account-health-all 'query {
++    accounts(where: {id: {in: [1, 2, 3, 4]}}, order_by: {id: asc}) { id account_health { health open_risk_count } }
++  }' API-SOURCE-SERVED)"
++  assert_jq "$out" '
++    [.data.accounts[] | [.id, .account_health.health, .account_health.open_risk_count]]
++      == [[1, "red", 4], [2, "green", 0], [3, "yellow", 1], [4, "red", 3]]
++  ' "[API-SOURCE-SERVED] all four fixture accounts read their health and open risks"
++}
++
+ # --- base checks ---------------------------------------------------------------
+ 
+ log "checking GraphQL across app and graphjin sources"
+@@ -102,6 +133,8 @@ multi_out="$(graphql multi-source 'query {
+ assert_jq "$multi_out" '.data.accounts[0].name == "Meridian Robotics"' "app source is queryable"
+ assert_jq "$multi_out" '[.data.gj_catalog[].name] | index("churn_risk_context") != null' "graphjin catalog source is queryable"
+ 
++run_account_health_api_suite
++
+ log "checking REST saved queries"
+ churn_out="$(rest_saved_query churn_risk_context)"
+ assert_jq "$churn_out" '(.data.accounts | length) > 0 and (.data.invoices | length) > 0 and (.data.usage_events | length) > 0' "churn_risk_context spans churn signals"
 ```
 
 #### Recent Merged Pull Requests:
@@ -3042,31 +3311,36 @@ Measured on gpt-6-luna, 2026-11-30, public benchmark, 339 episodes a run:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. bump version to v3.28.2 [skip-release] [skip ci]
+## X. an agentic server asks anonymous callers to sign in, and a related-table filter 
 
 **RULE**:
-When implementing operations in `agent/go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `core/internal/psql/multi_operator_filter_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dosco/deeporg. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `66574bbc`: bump version to v3.28.2 [skip-release] [skip ci]. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d483118a`: an agentic server asks anonymous callers to sign in, and a related-table filter takes several conditions. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `agent/go.mod`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `core/internal/psql/multi_operator_filter_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-	github.com/dosco/graphjin/core/v3 v3.28.2
+		// Several columns of one related row: both hold for the same product,
+		// not each for some product.
+		{"relationship columns", `{ users(where: { products: { price: { gte: 10 }, id: { gt: 1 } } }) { id } }`,
+			`{ users(where: { products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }) { id } }`},
+		{"relationship columns in or", `{ users(where: { or: [{ products: { price: { gte: 10 }, id: { gt: 1 } } }, { id: { eq: 1 } }] }) { id } }`,
+			`{ users(where: { or: [{ products: { and: [{ price: { gte: 10 } }, { id: { gt: 1 } }] } }, { id: { eq: 1 } }] }) { id } }`},
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-	github.com/dosco/graphjin/core/v3 v3.28.1
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `66574bbc` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d483118a` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

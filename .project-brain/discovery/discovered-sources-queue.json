@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T18:53:26.219Z",
+  "updated_at": "2026-12-01T19:03:08.282Z",
   "stats": {
-    "total_discovered": 12416,
+    "total_discovered": 12417,
     "approved_pending_harvest": 11785,
     "harvested_count": 0,
-    "rejected_count": 631,
+    "rejected_count": 632,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11811,
+      "COMMUNITY_AND_EXPERT": 11812,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -268765,6 +268765,21 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md",
         "fileName": "hf-amazon-fmr-ergo-learnings.md"
+      }
+    },
+    "SRC-F50D59AAC59B": {
+      "id": "SRC-F50D59AAC59B",
+      "url": "http://127.0.0.1:18094/",
+      "title": "http://127.0.0.1:18094/",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T19:03:08.282Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/dosco-graphjin-learnings.md",
+        "fileName": "dosco-graphjin-learnings.md"
       }
     }
   }

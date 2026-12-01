@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T18:53:28.058Z",
+  "last_updated": "2026-12-01T19:03:10.168Z",
   "total_records": 3106,
   "domains": {
     "A": {
@@ -9839,8 +9839,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "cc40852dd65bd93aa799bc2f82744baee8291c8e219a2a31f36c3b2b2f2e9b5f",
-      "created_at": "2026-12-01T18:11:21.439Z"
+      "content_hash": "bc71d5f50138acc919a7ffc09023583bb846a13c92fd6e662d06d67241e0b70e",
+      "created_at": "2026-12-01T19:03:10.168Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -11687,8 +11687,8 @@
       "title": "Research & Knowledge Intelligence: google-bert/bert-base-uncased Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-research-knowledge-intelligence-google-bert-ber.md",
       "repository": "google-bert/bert-base-uncased",
-      "content_hash": "ff42dda397bac2a861956cf5e6cd759680f4be08ef658d5eb7a31e6b215a839d",
-      "created_at": "2026-11-30T09:20:28.401Z"
+      "content_hash": "1a5c016387fb0a773016f9e653980b89f5730119d3dbb8671a4dde8183216ce1",
+      "created_at": "2026-12-01T19:02:52.643Z"
     },
     "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-pubkey-rxdb-core-invariants",
@@ -11756,8 +11756,8 @@
       "title": "Research & Knowledge Intelligence: hf-google-bert-bert-base-uncased-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-google-bert-bert-base-uncased-learnings-research-knowledge-intelligence-hf-go.md",
       "repository": "hf-google-bert-bert-base-uncased-learnings",
-      "content_hash": "0d9cbb601f1999acaa72b9e085072533a85c458b1d9a9abe947a2eb7fdc6face",
-      "created_at": "2026-11-30T09:20:43.333Z"
+      "content_hash": "e11504b8100c1faa9af6b6b4d46a233293825122d3b1e5bf2ee50a78194c466b",
+      "created_at": "2026-12-01T19:03:07.771Z"
     },
     "DOM-K-30566771": {
       "record_id": "DOM-K-30566771",
@@ -16713,8 +16713,8 @@
       "title": "Research & Knowledge Intelligence: dosco-graphjin-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-learnings-research-knowledge-intelligence-dosco-graphjin-learning.md",
       "repository": "dosco-graphjin-learnings",
-      "content_hash": "b1fdef767a5920886da19d06c7f0d60be550c46eb718e444b457d6e8994761b0",
-      "created_at": "2026-11-30T09:20:44.099Z"
+      "content_hash": "15af5dab48f433d3b7ce559cc17521b16e25b04e3fe5e29627403d293acf9821",
+      "created_at": "2026-12-01T19:03:08.935Z"
     },
     "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-react-metro-core-invariants",
@@ -39808,10 +39808,10 @@
       "record_id": "domain_intelligence-research-knowledge-intelligence-dosco-deeporg-core-invariants",
       "domain_letter": "D",
       "title": "Research & Knowledge Intelligence: dosco/deeporg Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-deeporg-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dosco-graphjin-research-knowledge-intelligence-dosco-deeporg-core-invariants.md",
       "repository": "dosco/deeporg",
-      "content_hash": "d2b73dd76d4bebdc9eb1b6410575c4e90f45ee9243b6934771b59d09d62ff5dc",
-      "created_at": "2026-11-30T20:03:50.320Z"
+      "content_hash": "c65da1709e59af1428964b81546d967ce1d18ee93dd77ed874a4c39c16bd6457",
+      "created_at": "2026-12-01T19:03:04.173Z"
     },
     "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-prunaai-p-image-oss-comfy-core-invariants",

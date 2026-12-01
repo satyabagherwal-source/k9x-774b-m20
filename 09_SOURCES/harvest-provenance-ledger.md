@@ -15117,3 +15117,5 @@ Every entry in this ledger must capture:
 | `learn-github-zama-ai-tfhe-rs` | `https://github.com/zama-ai/tfhe-rs` | `673cc496` | Multi-dimensional audit evidence | 2026-12-01T18:52:50.006Z |
 | `learn-github-doobidoo-mcp-memory-service` | `https://github.com/doobidoo/mcp-memory-service` | `10c70444` | Multi-dimensional audit evidence | 2026-12-01T18:52:52.912Z |
 | `learn-dom-d-fc46eb35` | `project://hf-amazon-fmr-ergo` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-amazon-fmr-ergo-learnings.md` | 2026-12-01T18:53:26.164Z |
+| `learn-huggingface-google-bert-bert-base-uncased` | `https://huggingface.co/google-bert/bert-base-uncased` | `hf-google-` | Multi-dimensional audit evidence | 2026-12-01T19:02:52.340Z |
+| `learn-github-dosco-deeporg` | `https://github.com/dosco/graphjin` | `d483118a` | Multi-dimensional audit evidence | 2026-12-01T19:03:03.583Z |

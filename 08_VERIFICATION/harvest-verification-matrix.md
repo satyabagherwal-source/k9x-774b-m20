@@ -15084,3 +15084,5 @@
 | `CYCLE-20261201-14NL` | `2026-12-01T18:52:50.001Z` | `zama-ai/tfhe-rs` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11624` | Yes (`68778fc6...`) |
 | `CYCLE-20261201-16WB` | `2026-12-01T18:52:52.907Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11625` | Yes (`2e04f3ba...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T18:53:26.164Z` | `hf-amazon-fmr-ergo` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-FC46EB35` [Domain D] | Yes (`b3a53ff2...`) |
+| `CYCLE-20261201-E1F3` | `2026-12-01T19:02:52.335Z` | `google-bert/bert-base-uncased` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-google-bert-bert-base-uncased-learnings.md` | Yes (`db6478ca...`) |
+| `CYCLE-20261201-EA3E` | `2026-12-01T19:03:03.578Z` | `dosco/deeporg` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11626` | Yes (`f450dd55...`) |
