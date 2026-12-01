@@ -14889,3 +14889,5 @@
 | `CYCLE-20261201-89V1` | `2026-12-01T04:58:34.861Z` | `baidu/Unlimited-SVG` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md` | Yes (`f16f48c6...`) |
 | `CYCLE-20261201-8LL2` | `2026-12-01T04:58:50.054Z` | `tailscale/tailscale` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11512` | Yes (`af3eb861...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T04:59:23.750Z` | `hf-baidu-unlimited-svg` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-76B1EA89` [Domain D] | Yes (`8d5d4bcd...`) |
+| `CYCLE-20261201-MMB5` | `2026-12-01T05:09:44.177Z` | `sharkdp/bat` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8545` | Yes (`05c78c74...`) |
+| `CYCLE-20261201-MW6D` | `2026-12-01T05:09:56.965Z` | `doobidoo/mcp-memory-service` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11513` | Yes (`b267d7c2...`) |

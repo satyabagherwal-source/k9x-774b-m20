@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T04:59:23.807Z",
+  "updated_at": "2026-12-01T05:10:01.840Z",
   "stats": {
-    "total_discovered": 12111,
-    "approved_pending_harvest": 11493,
+    "total_discovered": 12115,
+    "approved_pending_harvest": 11497,
     "harvested_count": 0,
     "rejected_count": 618,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11529,
+      "COMMUNITY_AND_EXPERT": 11533,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -262145,6 +262145,94 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-baidu-unlimited-svg-learnings.md",
         "fileName": "hf-baidu-unlimited-svg-learnings.md"
+      }
+    },
+    "SRC-585AA9964841": {
+      "id": "SRC-585AA9964841",
+      "url": "https://flake8.pycqa.org/en/latest/user/configuration.html",
+      "title": "https://flake8.pycqa.org/en/latest/user/configuration.html",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:10:01.453Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-0E0BB56789B8": {
+      "id": "SRC-0E0BB56789B8",
+      "url": "https://packaging.python.org/en/latest/specifications/pypirc",
+      "title": "https://packaging.python.org/en/latest/specifications/pypirc",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:10:01.577Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-D8DA3E60B99C": {
+      "id": "SRC-D8DA3E60B99C",
+      "url": "https://pip.pypa.io/en/stable/topics/configuration",
+      "title": "https://pip.pypa.io/en/stable/topics/configuration",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:10:01.698Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
+      }
+    },
+    "SRC-5F81A612D26E": {
+      "id": "SRC-5F81A612D26E",
+      "url": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+      "title": "https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T05:10:01.840Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/sharkdp-bat-learnings.md",
+        "fileName": "sharkdp-bat-learnings.md"
       }
     }
   }

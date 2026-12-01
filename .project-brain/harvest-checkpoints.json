@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T04:58:50.067Z",
+  "last_updated": "2026-12-01T05:09:56.982Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -3861,14 +3861,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-sharkdp-bat",
-      "content_hash": "ac13dd70af8b35c73faecf7a32b60e495eb08bd4224b830124910b7e0ad3a811",
-      "verified_at": "2026-11-29T22:18:28.071Z",
+      "content_hash": "05c78c74281c059df8e5fc8e6126d8c5125f1f036f4c173e6aea032fb2e52f33",
+      "verified_at": "2026-12-01T05:09:44.193Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T22:18:28.071Z"
+      "last_updated": "2026-12-01T05:09:44.193Z"
     },
     "karakeep-app/karakeep": {
       "repository": "karakeep-app/karakeep",
@@ -5061,14 +5061,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-doobidoo-mcp-memory-service",
-      "content_hash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
-      "verified_at": "2026-11-30T09:08:13.625Z",
+      "content_hash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
+      "verified_at": "2026-12-01T05:09:56.981Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T09:08:13.625Z"
+      "last_updated": "2026-12-01T05:09:56.981Z"
     },
     "21st-dev/magic-mcp": {
       "repository": "21st-dev/magic-mcp",

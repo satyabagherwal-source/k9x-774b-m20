@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T04:59:26.481Z",
+  "last_updated": "2026-12-01T05:10:06.742Z",
   "total_records": 3063,
   "domains": {
     "A": {
@@ -14013,8 +14013,8 @@
       "title": "Technical Construction Intelligence: doobidoo/mcp-memory-service Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-technical-construction-intelligence-doobidoo-mcp-mem.md",
       "repository": "doobidoo/mcp-memory-service",
-      "content_hash": "119c78b59147afe0046b91c6bc846dca18ca4942de7cc96d260f7420c9218a37",
-      "created_at": "2026-11-30T09:08:14.097Z"
+      "content_hash": "8aeac7752496fa126a0f960641146c672ed2532f81fa76e8ad4d4173f86b0c99",
+      "created_at": "2026-12-01T05:09:57.646Z"
     },
     "DOM-D-0BBA6E16": {
       "record_id": "DOM-D-0BBA6E16",
@@ -18713,8 +18713,8 @@
       "title": "Technical Construction Intelligence: zleap-ai-sag-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zleap-ai-sag-learnings-technical-construction-intelligence-zleap-ai-sag-learning.md",
       "repository": "zleap-ai-sag-learnings",
-      "content_hash": "6cc2bb42840c05cc9da9045c87cb830483b87ee3071095ea9e20c8c81f76318e",
-      "created_at": "2026-12-01T04:49:21.629Z"
+      "content_hash": "0b8ca6a709c0dc5d03c65a900cead0bb6e945275cd718dc768bde317c8599b35",
+      "created_at": "2026-12-01T05:10:06.742Z"
     },
     "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-nvidia-nvidia-nemotron-3-5-transcribe-30b-a4b-co",
@@ -22729,8 +22729,8 @@
       "title": "Technical Construction Intelligence: doobidoo-mcp-memory-service-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-doobidoo-mcp-memory-service-learnings-technical-construction-intelligence-doobid.md",
       "repository": "doobidoo-mcp-memory-service-learnings",
-      "content_hash": "d7e28da526b9991d0b9eaa5ad2d750c4cf64fc8fbec81b6fc10a2d3e0b7a13b9",
-      "created_at": "2026-11-30T09:08:19.984Z"
+      "content_hash": "a50df05578091d54f42624329161eb0ba94401324dc35a49c73c063fdfa6a3eb",
+      "created_at": "2026-12-01T05:10:04.188Z"
     },
     "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core": {
       "record_id": "domain_intelligence-technical-construction-intelligence-lottie-react-native-lottie-react-native-core",
@@ -25597,8 +25597,8 @@
       "title": "Design Intelligence: sharkdp/bat Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-design-intelligence-sharkdp-bat-core-invariants.md",
       "repository": "sharkdp/bat",
-      "content_hash": "6bdf15cf0c047075edb93fcee5f5e9d9f1f7beed9ee3d127e87c2b1ce450de6f",
-      "created_at": "2026-11-29T22:18:28.553Z"
+      "content_hash": "d6159ed34b44cc93644f64af2ca1b20cdf82e9b37ffc3ebc52fd9fb951f321e3",
+      "created_at": "2026-12-01T05:09:44.835Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-core-invariants",
@@ -25615,8 +25615,8 @@
       "title": "Design Intelligence: sharkdp-bat-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-F-sharkdp-bat-learnings-design-intelligence-sharkdp-bat-learnings-core-invariants.md",
       "repository": "sharkdp-bat-learnings",
-      "content_hash": "9dc06a467af4d2fac65a65b61f5e92cd3f429f52ac5bfedc55de10ff3980463a",
-      "created_at": "2026-11-29T22:18:39.887Z"
+      "content_hash": "ccb5eabc2650029d5c4aa26d2daad486bfbe1b4e98637e566ad2859aa3d91381",
+      "created_at": "2026-12-01T05:10:02.564Z"
     },
     "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-defguard-defguard-learnings-core-invariants",

@@ -2483,10 +2483,10 @@
     "repository": "sharkdp/bat",
     "platform": "github",
     "sourceUrl": "https://github.com/sharkdp/bat",
-    "sourceVersion": "c47644f0",
+    "sourceVersion": "7b5debf2",
     "license": "Apache-2.0",
-    "contentHash": "ac13dd70af8b35c73faecf7a32b60e495eb08bd4224b830124910b7e0ad3a811",
-    "lastHarvestedAt": "2026-11-29T22:18:28.063Z",
+    "contentHash": "05c78c74281c059df8e5fc8e6126d8c5125f1f036f4c173e6aea032fb2e52f33",
+    "lastHarvestedAt": "2026-12-01T05:09:44.182Z",
     "learningId": "learn-github-sharkdp-bat"
   },
   "karakeep-app-karakeep": {
@@ -3293,10 +3293,10 @@
     "repository": "doobidoo/mcp-memory-service",
     "platform": "github",
     "sourceUrl": "https://github.com/doobidoo/mcp-memory-service",
-    "sourceVersion": "74a059d4",
+    "sourceVersion": "a1491d50",
     "license": "Apache-2.0",
-    "contentHash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
-    "lastHarvestedAt": "2026-11-30T09:08:13.617Z",
+    "contentHash": "b267d7c264d9d08a5ab33b2e77b8adcac62ac0959fb046741527e3afa10453e0",
+    "lastHarvestedAt": "2026-12-01T05:09:56.970Z",
     "learningId": "learn-github-doobidoo-mcp-memory-service"
   },
   "21st-dev-magic-mcp": {
