@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T04:21:23.452Z",
+  "last_updated": "2026-12-01T04:30:36.647Z",
   "total_verified_learnings": 9171,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28299,
+  "total_items": 28304,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -220127,9 +220127,9 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "c5676b29b33075cdd3b0ee690455467509b275c6cb6fa9eb834eedad75cca64b",
+      "content_hash": "a75e559366345509fb443ceeaed93dd87d567dfcc43db5907b3cf3a48d6faf72",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T03:52:20.830Z"
+      "persisted_at": "2026-12-01T04:30:36.427Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zoontek-react-native-permissio",
@@ -220139,9 +220139,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zoontek-react-native-permissions-learnings",
       "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "e7dfc44f13f4500495712fcead6140c7124404cb325287059920b9ce988b26c7",
+      "content_hash": "37712be71261cae81d074593095e140b84317aaba4ec3c950b06557e2d9b3117",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T03:52:21.052Z"
+      "persisted_at": "2026-12-01T04:30:36.647Z"
     },
     "learn-huggingface-hexgrad-kokoro-82m": {
       "learning_id": "learn-huggingface-hexgrad-kokoro-82m",
@@ -242845,8 +242845,8 @@
       "slug": "max-sixty-worktrunk",
       "platform": "github",
       "source_url": "https://github.com/max-sixty/worktrunk",
-      "source_version": "6b33b2c8",
-      "content_hash": "59bae78de549934e291d68b5bd60cb201e4ae8d4d98104f8aa4d983f87e47ce3",
+      "source_version": "50077742",
+      "content_hash": "5bf3f2e72cc4617a928a7f838a029b7ce8a4bf06241b5bf492ff91a5aa62c656",
       "dossier_path": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
       "promoted_rules": [
@@ -242919,6 +242919,11 @@
           "number": 11313,
           "title": "Remove Gemini CLI extension and simplify Antigravity install URL",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11508,
+          "title": "tolerate BrokenPipe writing stdin in antigravity hooks.json test",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -242926,7 +242931,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T02:07:44.162Z",
+      "verified_at": "2026-12-01T04:30:21.567Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -242968,10 +242973,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-max-sixty-worktrunk-research-knowledge-intelligence-max-sixty-worktrunk-core-inv.md",
       "title": "Research & Knowledge Intelligence: max-sixty/worktrunk Core Invariants",
       "repository": "max-sixty/worktrunk",
-      "source_version": "6b33b2c8",
-      "content_hash": "ad5e1af9de4e0bb0961ddac54980c9b8735b94c5b0b23e9d6f6b9de7c3d0359f",
+      "source_version": "50077742",
+      "content_hash": "fbbd21bb14fd79b67277023d4b0c1ebf8693d497d066d27a32fc892aa88230d2",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T02:07:44.960Z"
+      "persisted_at": "2026-12-01T04:30:22.361Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk",
@@ -242980,10 +242985,10 @@
       "relative_path": "08_VERIFICATION/max-sixty-worktrunk-verification-protocol-empirical-defect-shield-for-max-sixty-.md",
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty/worktrunk",
       "repository": "max-sixty/worktrunk",
-      "source_version": "6b33b2c8",
-      "content_hash": "3e8430a017d7b8655c21330464847d1578f1d6ed220c0c3343075b36b8e0c529",
+      "source_version": "50077742",
+      "content_hash": "dac44d7da5ad8ea7c70fd3f5774c8d83ac4653ef43c3d906925d03a4bf147d8f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:07:45.178Z"
+      "persisted_at": "2026-12-01T04:30:22.587Z"
     },
     "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars": {
       "item_id": "candidate_directive-state-stop-a-branch-s-vars-from-including-a-dotted-branch-s-vars",
@@ -243005,9 +243010,9 @@
       "title": "Research & Knowledge Intelligence: max-sixty-worktrunk-learnings Core Invariants",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "c61e9fc744fa465d7d10b1e056d291d41d8e078d2b3c04774fa9b5d7ed697eb9",
+      "content_hash": "8f0a4367b92406e34e3a3b476621688e26cbff428c50fe13beec646294bfb21b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T02:08:04.195Z"
+      "persisted_at": "2026-12-01T04:30:34.063Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-max-sixty-worktrunk-learnings",
@@ -243017,9 +243022,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for max-sixty-worktrunk-learnings",
       "repository": "max-sixty-worktrunk-learnings",
       "source_version": "HEAD",
-      "content_hash": "047c14d5ff0cdceacde518a9c8f73358b4be259afeac40b6d4bea248c9a79f35",
+      "content_hash": "ba6d2e6e7cf4699f7d93e4ed68ce6d57e575c2faa5675fc13f82a39522b6a5fb",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T02:08:04.427Z"
+      "persisted_at": "2026-12-01T04:30:34.282Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-microsoft-frognano-4b-2609-learnings-core-inv",
@@ -353209,13 +353214,13 @@
       "item_id": "candidate_directive-bump-version-number",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-WFMQ-bump-version-number.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-8AL6-bump-version-number.md",
       "title": "Bump version number",
-      "repository": "zoontek-react-native-bootsplash-learnings",
+      "repository": "zoontek-react-native-permissions-learnings",
       "source_version": "HEAD",
-      "content_hash": "b2a89e4a0b4c20dad2c4c667eebbe9d5302ddbd76e4a96eb9964bf552ae3c4c3",
+      "content_hash": "d452b75b467eb5e1973e8b2a600fab69d09a682c304a88c385327d71819b9875",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T04:21:22.850Z"
+      "persisted_at": "2026-12-01T04:30:36.186Z"
     },
     "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari": {
       "item_id": "domain_intelligence-technical-construction-intelligence-zoontek-react-native-permissions-core-invari",
@@ -378066,8 +378071,8 @@
       "slug": "liftbridge-io-liftbridge",
       "platform": "github",
       "source_url": "https://github.com/liftbridge-io/liftbridge",
-      "source_version": "91602663",
-      "content_hash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
+      "source_version": "95aa9d60",
+      "content_hash": "66d8be5e6eeff644053abc85da00f2c29ac1f2ee2c776a99b7fbfec63916d8f7",
       "dossier_path": "07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
       "promoted_rules": [
@@ -378085,6 +378090,11 @@
           "number": 11354,
           "title": "address clean/truncate review findings",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11509,
+          "title": "make logs durable across power loss",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -378092,7 +378102,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T10:04:43.982Z",
+      "verified_at": "2026-12-01T04:30:29.394Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -378134,10 +378144,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-liftbridge-io-liftbridge-technical-construction-intelligence-liftbridge-io-liftb.md",
       "title": "Technical Construction Intelligence: liftbridge-io/liftbridge Core Invariants",
       "repository": "liftbridge-io/liftbridge",
-      "source_version": "91602663",
-      "content_hash": "52d462225766e0caa12a808b9e472ea4d984706936609ea606a3cbee12cd4edb",
+      "source_version": "95aa9d60",
+      "content_hash": "2eb433a917e8b1202a2fd7324094e3592d63b83b7237210e447682c98b60b4ab",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T10:04:44.798Z"
+      "persisted_at": "2026-12-01T04:30:30.175Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge",
@@ -378146,10 +378156,10 @@
       "relative_path": "08_VERIFICATION/liftbridge-io-liftbridge-verification-protocol-empirical-defect-shield-for-liftb.md",
       "title": "Verification Protocol: Empirical Defect Shield for liftbridge-io/liftbridge",
       "repository": "liftbridge-io/liftbridge",
-      "source_version": "91602663",
-      "content_hash": "4b81754e85599bc6c59c41d7f0bd5135b2690664b6753d3dc67eef852b498cac",
+      "source_version": "95aa9d60",
+      "content_hash": "b02a2f43befdbf1680129f0a7fee7763cb377eca8faef448048363c42f20754c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:04:45.040Z"
+      "persisted_at": "2026-12-01T04:30:30.396Z"
     },
     "candidate_directive-server-don-t-start-a-partition-term-while-it-is-closing": {
       "item_id": "candidate_directive-server-don-t-start-a-partition-term-while-it-is-closing",
@@ -378171,9 +378181,9 @@
       "title": "Technical Construction Intelligence: liftbridge-io-liftbridge-learnings Core Invariants",
       "repository": "liftbridge-io-liftbridge-learnings",
       "source_version": "HEAD",
-      "content_hash": "76ba3485c87f02af8b35f314bb949e6470466f827739d507c74041871ee586ee",
+      "content_hash": "4ec34c0a22bddb6d37e6a779efc16703e7c2e5427fef188348b36e6b44024ed3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T10:04:56.150Z"
+      "persisted_at": "2026-12-01T04:30:35.348Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge-learn": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-liftbridge-io-liftbridge-learn",
@@ -378183,9 +378193,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for liftbridge-io-liftbridge-learnings",
       "repository": "liftbridge-io-liftbridge-learnings",
       "source_version": "HEAD",
-      "content_hash": "9ebe8d10a0f4f267285915179eebd7158668afafc1cb39ac3c64bdb9b5ce2d66",
+      "content_hash": "2ae34273f922a39bbf3eb0ee429ed6735fd23cebb6d9c7e2c38fceb02c79212c",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T10:04:56.380Z"
+      "persisted_at": "2026-12-01T04:30:35.579Z"
     },
     "rule-11183": {
       "learning_id": "rule-11183",
@@ -390197,6 +390207,70 @@
       "content_hash": "850bbec0fa05bf14205ee41e983dd65d9293020f8f2755c8d5c28728b56225c4",
       "domain_letter": "I",
       "persisted_at": "2026-12-01T04:21:21.295Z"
+    },
+    "rule-11508": {
+      "learning_id": "rule-11508",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11508,
+      "title": "tolerate BrokenPipe writing stdin in antigravity hooks.json test",
+      "source_url": "https://github.com/max-sixty/worktrunk",
+      "source_version": "50077742",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:30:21.567Z"
+    },
+    "candidate_directive-tolerate-brokenpipe-writing-stdin-in-antigravity-hooks-json-test": {
+      "item_id": "candidate_directive-tolerate-brokenpipe-writing-stdin-in-antigravity-hooks-json-test",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-88S1-tolerate-brokenpipe-writing-stdin-in-antigravity-hooks-json-test.md",
+      "title": "tolerate BrokenPipe writing stdin in antigravity hooks.json test",
+      "repository": "max-sixty-worktrunk-learnings",
+      "source_version": "HEAD",
+      "content_hash": "6afc4511b5105ee84c0c6d3124730da4f589bc668d7bd896baa39124355f5218",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T04:30:33.845Z"
+    },
+    "rule-11509": {
+      "learning_id": "rule-11509",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11509,
+      "title": "make logs durable across power loss",
+      "source_url": "https://github.com/liftbridge-io/liftbridge",
+      "source_version": "95aa9d60",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T04:30:29.394Z"
+    },
+    "candidate_directive-make-logs-durable-across-power-loss": {
+      "item_id": "candidate_directive-make-logs-durable-across-power-loss",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-85RT-make-logs-durable-across-power-loss.md",
+      "title": "make logs durable across power loss",
+      "repository": "liftbridge-io/liftbridge",
+      "source_version": "95aa9d60",
+      "content_hash": "f700361b0d3ced01351928584bd043298d95ac6782cb27875975f51a7610339f",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T04:30:29.949Z"
+    },
+    "candidate_directive-commitlog-make-logs-durable-across-power-loss": {
+      "item_id": "candidate_directive-commitlog-make-logs-durable-across-power-loss",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-89RL-commitlog-make-logs-durable-across-power-loss.md",
+      "title": "commitlog): make logs durable across power loss",
+      "repository": "liftbridge-io-liftbridge-learnings",
+      "source_version": "HEAD",
+      "content_hash": "a6617b0dd60971184a577de8761ad71efebf3de51de4003fc9463a68d4d59fdc",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T04:30:35.125Z"
     }
   },
   "ai-builder-brain": {

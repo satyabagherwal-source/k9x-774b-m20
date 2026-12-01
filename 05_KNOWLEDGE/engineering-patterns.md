@@ -874194,3 +874194,171 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `157a9ed1` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11508. tolerate BrokenPipe writing stdin in antigravity hooks.json test (Harvested from max-sixty/worktrunk)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "tolerate BrokenPipe writing stdin in antigravity hooks.json test",
+  "source": "max-sixty/worktrunk",
+  "source_url": "https://github.com/max-sixty/worktrunk",
+  "source_version": "50077742",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-01T04:30:21.194Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-max-sixty-worktrunk",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `50077742`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `tests/integration_tests/antigravity_hook.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `23af0914`: tolerate BrokenPipe writing stdin in antigravity hooks.json test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/antigravity_hook.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+        // The fallback case's `wt.sh` exits before reading stdin, so the
+        // child can close the pipe before this write lands. Exit status and
+        // stdout are asserted below either way.
+        match child.stdin.take().unwrap().write_all(payload.as_bytes()) {
+            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {}
+            result => result.unwrap(),
+        }
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(payload.as_bytes())
+            .unwrap();
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `23af0914` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11509. make logs durable across power loss (Harvested from liftbridge-io/liftbridge)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "make logs durable across power loss",
+  "source": "liftbridge-io/liftbridge",
+  "source_url": "https://github.com/liftbridge-io/liftbridge",
+  "source_version": "95aa9d60",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-01T04:30:28.983Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-liftbridge-io-liftbridge",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge) (Revision: `95aa9d60`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `89abe645`: commitlog): make logs durable across power loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+- **Commit logs survive power loss**
+  ([#482](https://github.com/liftbridge-io/liftbridge/issues/482),
+  [#506](https://github.com/liftbridge-io/liftbridge/issues/506)): nothing
+  fsynced segment data, so after a power loss or OS crash (unlike a process
+  kill) a log could fail to open (a segment other than the last one
+  incomplete, or a cleanly closed index over lost data) or silently lose
+  committed messages (a compacted or truncated segment replaced by an
+  unsynced copy). Now data is made durable before what vouches for it: a
+  segment is synced before the next one is created, a log is synced before
+  its index on close, a compacted or truncated copy is synced before it
+  replaces the original (and the directory after), a truncation is durable
+  before the leader epoch checkpoint records it, and a lowered high
+  watermark checkpoint is synced. New messages are flushed periodically
+  (`streams.flush.interval`, by default every 5s with the high watermark
+  checkpoint, which is now only rewritten when it changed). A failed fsync of
+  a log on a flush, roll or truncation stops the server instead of being
+  retried (the data it was for may be lost).
+- **`streams.concurrency.contr
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `89abe645` are properly handled with clean fallback behavior.

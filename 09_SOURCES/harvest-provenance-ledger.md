@@ -14915,3 +14915,5 @@ Every entry in this ledger must capture:
 | `learn-github-vanniktech-gradle-maven-publish-plugin` | `https://github.com/vanniktech/gradle-maven-publish-plugin` | `5530b6bd` | Multi-dimensional audit evidence | 2026-12-01T04:10:53.884Z |
 | `learn-github-automattic-harper` | `https://github.com/Automattic/harper` | `a7213b1c` | Multi-dimensional audit evidence | 2026-12-01T04:21:04.748Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `157a9ed1` | Multi-dimensional audit evidence | 2026-12-01T04:21:14.814Z |
+| `learn-github-max-sixty-worktrunk` | `https://github.com/max-sixty/worktrunk` | `50077742` | Multi-dimensional audit evidence | 2026-12-01T04:30:21.850Z |
+| `learn-github-liftbridge-io-liftbridge` | `https://github.com/liftbridge-io/liftbridge` | `95aa9d60` | Multi-dimensional audit evidence | 2026-12-01T04:30:29.675Z |

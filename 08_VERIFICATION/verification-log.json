@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-AS2I",
-    "timestamp": "2026-11-29T16:37:01.722Z",
-    "repository": "thinkingmachines/Inkling-2-Small",
-    "learningId": "learn-huggingface-thinkingmachines-inkling-2-small",
-    "contentHash": "c5ba0664d0c3149d5604c6bbfe9ed10db27c548d482ad47e9a86357b75cf200c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-AXU8",
-    "timestamp": "2026-11-29T16:37:09.200Z",
-    "repository": "react/react-native",
-    "learningId": "learn-github-react-react-native",
-    "contentHash": "8a8d7e2e94c6066a1d5002c72de99139a6d884ef835a8da9f6a2b7b5ab7bed99",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-Y4Z0",
     "timestamp": "2026-11-29T16:55:11.532Z",
     "repository": "meituan-longcat/LongCat-2.5",
@@ -7490,6 +7460,36 @@
     "repository": "sigstore/cosign",
     "learningId": "learn-github-sigstore-cosign",
     "contentHash": "32be6baa92a9628d485d2405600892000993d0296cd7e6b5f56e6d291f265dd9",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-7ZIS",
+    "timestamp": "2026-12-01T04:30:21.844Z",
+    "repository": "max-sixty/worktrunk",
+    "learningId": "learn-github-max-sixty-worktrunk",
+    "contentHash": "5bf3f2e72cc4617a928a7f838a029b7ce8a4bf06241b5bf492ff91a5aa62c656",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-85K6",
+    "timestamp": "2026-12-01T04:30:29.670Z",
+    "repository": "liftbridge-io/liftbridge",
+    "learningId": "learn-github-liftbridge-io-liftbridge",
+    "contentHash": "66d8be5e6eeff644053abc85da00f2c29ac1f2ee2c776a99b7fbfec63916d8f7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

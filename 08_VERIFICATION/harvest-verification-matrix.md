@@ -14882,3 +14882,5 @@
 | `CYCLE-20261201-IYBB` | `2026-12-01T04:10:53.879Z` | `vanniktech/gradle-maven-publish-plugin` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11505` | Yes (`110f8d2a...`) |
 | `CYCLE-20261201-W1NR` | `2026-12-01T04:21:04.743Z` | `Automattic/harper` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11506` | Yes (`4cc4290d...`) |
 | `CYCLE-20261201-W9FD` | `2026-12-01T04:21:14.809Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11507` | Yes (`32be6baa...`) |
+| `CYCLE-20261201-7ZIS` | `2026-12-01T04:30:21.844Z` | `max-sixty/worktrunk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11508` | Yes (`5bf3f2e7...`) |
+| `CYCLE-20261201-85K6` | `2026-12-01T04:30:29.670Z` | `liftbridge-io/liftbridge` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11509` | Yes (`66d8be5e...`) |

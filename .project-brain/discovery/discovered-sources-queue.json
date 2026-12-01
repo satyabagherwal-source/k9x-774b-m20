@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T04:21:19.064Z",
+  "updated_at": "2026-12-01T04:30:34.847Z",
   "stats": {
-    "total_discovered": 12103,
-    "approved_pending_harvest": 11486,
+    "total_discovered": 12108,
+    "approved_pending_harvest": 11491,
     "harvested_count": 0,
     "rejected_count": 617,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11521,
+      "COMMUNITY_AND_EXPERT": 11526,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -261976,6 +261976,116 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/automattic-harper-learnings.md",
         "fileName": "automattic-harper-learnings.md"
+      }
+    },
+    "SRC-06B593E58975": {
+      "id": "SRC-06B593E58975",
+      "url": "https://github.com/max-sixty/worktrunk/blob/958f7fba5eb46f2a46a213357361a37633029245/src/git/repository/integration.rs",
+      "title": "https://github.com/max-sixty/worktrunk/blob/958f7fba5eb46f2a46a213357361a37633029245/src/git/repository/integration.rs",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:30:33.531Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md",
+        "fileName": "max-sixty-worktrunk-learnings.md"
+      }
+    },
+    "SRC-4409324F5B1D": {
+      "id": "SRC-4409324F5B1D",
+      "url": "https://github.com/liftbridge-io/liftbridge/issues/482",
+      "title": "https://github.com/liftbridge-io/liftbridge/issues/482",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:30:34.599Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
+        "fileName": "liftbridge-io-liftbridge-learnings.md"
+      }
+    },
+    "SRC-FFB3892E3B2A": {
+      "id": "SRC-FFB3892E3B2A",
+      "url": "https://github.com/liftbridge-io/liftbridge/issues/506",
+      "title": "https://github.com/liftbridge-io/liftbridge/issues/506",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:30:34.680Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
+        "fileName": "liftbridge-io-liftbridge-learnings.md"
+      }
+    },
+    "SRC-3B51F9C63870": {
+      "id": "SRC-3B51F9C63870",
+      "url": "https://github.com/liftbridge-io/liftbridge/issues/484",
+      "title": "https://github.com/liftbridge-io/liftbridge/issues/484",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:30:34.764Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
+        "fileName": "liftbridge-io-liftbridge-learnings.md"
+      }
+    },
+    "SRC-66380D6255AB": {
+      "id": "SRC-66380D6255AB",
+      "url": "https://github.com/liftbridge-io/liftbridge/issues/480",
+      "title": "https://github.com/liftbridge-io/liftbridge/issues/480",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T04:30:34.847Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md",
+        "fileName": "liftbridge-io-liftbridge-learnings.md"
       }
     }
   }

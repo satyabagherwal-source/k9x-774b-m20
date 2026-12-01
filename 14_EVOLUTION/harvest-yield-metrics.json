@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T04:21:14.821Z",
-  "total_cycles_completed": 14108,
-  "total_learnings_persisted": 14108,
-  "total_rules_promoted": 12464,
+  "last_updated": "2026-12-01T04:30:29.680Z",
+  "total_cycles_completed": 14110,
+  "total_learnings_persisted": 14110,
+  "total_rules_promoted": 12466,
   "history": [
-    {
-      "timestamp": "2026-11-30T16:16:26.344Z",
-      "repository": "StarRocks/starrocks",
-      "learningId": "learn-github-starrocks-starrocks",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T16:30:20.910Z",
-      "repository": "FacebookAI/xlm-roberta-base",
-      "learningId": "learn-huggingface-facebookai-xlm-roberta-base",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T16:30:38.234Z",
       "repository": "dathere/qsv",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T04:21:14.821Z",
       "repository": "sigstore/cosign",
       "learningId": "learn-github-sigstore-cosign",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:30:21.856Z",
+      "repository": "max-sixty/worktrunk",
+      "learningId": "learn-github-max-sixty-worktrunk",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T04:30:29.680Z",
+      "repository": "liftbridge-io/liftbridge",
+      "learningId": "learn-github-liftbridge-io-liftbridge",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

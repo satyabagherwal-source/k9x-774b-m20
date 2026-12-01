@@ -2323,10 +2323,10 @@
     "repository": "max-sixty/worktrunk",
     "platform": "github",
     "sourceUrl": "https://github.com/max-sixty/worktrunk",
-    "sourceVersion": "6b33b2c8",
+    "sourceVersion": "50077742",
     "license": "Apache-2.0",
-    "contentHash": "59bae78de549934e291d68b5bd60cb201e4ae8d4d98104f8aa4d983f87e47ce3",
-    "lastHarvestedAt": "2026-11-30T02:07:44.446Z",
+    "contentHash": "5bf3f2e72cc4617a928a7f838a029b7ce8a4bf06241b5bf492ff91a5aa62c656",
+    "lastHarvestedAt": "2026-12-01T04:30:21.850Z",
     "learningId": "learn-github-max-sixty-worktrunk"
   },
   "mattermost-mattermost": {
@@ -3813,10 +3813,10 @@
     "repository": "liftbridge-io/liftbridge",
     "platform": "github",
     "sourceUrl": "https://github.com/liftbridge-io/liftbridge",
-    "sourceVersion": "91602663",
+    "sourceVersion": "95aa9d60",
     "license": "Apache-2.0",
-    "contentHash": "a65a321ec1ca4accac584be2620c01d6fe9a3891d09ea478f9b3c25fed4b7727",
-    "lastHarvestedAt": "2026-11-30T10:04:44.266Z",
+    "contentHash": "66d8be5e6eeff644053abc85da00f2c29ac1f2ee2c776a99b7fbfec63916d8f7",
+    "lastHarvestedAt": "2026-12-01T04:30:29.675Z",
     "learningId": "learn-github-liftbridge-io-liftbridge"
   },
   "erikgrinaker-toydb": {

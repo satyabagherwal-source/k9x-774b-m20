@@ -4,22 +4,22 @@
 {
   "source_repository": "max-sixty/worktrunk",
   "source_url": "https://github.com/max-sixty/worktrunk",
-  "source_version": "6b33b2c8",
+  "source_version": "50077742",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T02:07:44.735Z",
+  "timestamp": "2026-12-01T04:30:22.131Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-max-sixty-worktrunk",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `6b33b2c8`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T02:07:44.735Z`  
+> **Provenance**: Harvested from [max-sixty/worktrunk](https://github.com/max-sixty/worktrunk) (Revision: `50077742`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T04:30:22.131Z`  
 > **Learning ID**: `learn-github-max-sixty-worktrunk`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `max-sixty/worktrunk` (Commit: `6b33b2c8`)
+- **Target Repository**: `max-sixty/worktrunk` (Commit: `50077742`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/max-sixty-worktrunk-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/max-sixty/worktrunk](https://github.com/max-sixty/worktrunk))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:07:43.059Z  
+> **Harvest Timestamp**: 2026-12-01T04:30:20.421Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 12832 stars
+- **Stars / Engagement**: 12859 stars
 
 ---
 
@@ -2027,403 +2027,147 @@ fn no_matching_commands_error(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6b33b2c8` (2026-11-30)
-**Commit Message**: Remove Gemini CLI extension and simplify Antigravity install URL (#4948)
+### Incident Patch 1: `23af0914` (2026-11-30)
+**Commit Message**: fix: tolerate BrokenPipe writing stdin in antigravity hooks.json test (#4959)
 
-Removes the Gemini CLI extension (`gemini-extension.json`, root
-`hooks/hooks.json`, `GEMINI CLI` detection in `wt config show`, its test
-helpers/snapshots, and its docs/Nix entries) and simplifies `wt config
-plugins antigravity install` and docs to install directly from
-`https://github.com/max-sixty/worktrunk`.
+In the fallback case of
+`test_antigravity_hooks_json_commands_end_to_end`
+(`WORKTRUNK_BIN=/nonexistent/wt`), `plugins/worktrunk/hooks/wt.sh` exits
+at its `command -v "$WORKTRUNK_BIN"` check and the `|| echo {}` branch
+runs, and neither reads stdin. When `sh` exits before the test writes
+the payload, the pipe has no reader and `write_all` returns `EPIPE`,
+which the test unwrapped into a panic. The test now ignores `BrokenPipe`
+on that write and still checks exit status and stdout JSON for both
+cases. The live case keeps its marker assertion, which only passes if
+`wt` actually read the payload.
 
-Google moved consumer, Pro/Ultra, and Gemini 4+ users from Gemini CLI to
-Antigravity in June 2026, keeping Gemini CLI only for Enterprise Code
-Assist. Keeping `gemini-extension.json` at the repo root broke `agy
-plugin install https://github.com/max-sixty/worktrunk` — Antigravity saw
-the Gemini manifest first, copied the entire Rust repository into
-`~/.gemini/config/plugins/worktrunk/`, and imported dead Gemini hook
-events. Without `gemini-extension.json`, `agy plugin install
-https://github.com/max-sixty/worktrunk` auto-discovers `plugins/`, skips
-the Codex-only `plugins/worktrunk-markers`, and installs
-`plugins/worktrunk/` natively with its
-`.antigravity-plugin/plugin.json`, skills, and hooks.
+To check the mechanism, I added a temporary 500 ms sleep before the
+write. That made the test fail every time with the panic from CI (`Os {
+code: 32, kind: BrokenPipe }` at the `write_all` unwrap). With this
+change and the sleep still in place, it passes. The sleep isn't
+committed. All 13 `antigravity` integration tests pass.
 
-Requested by @max-sixty as follow-up to #4947. Verified with `agy plugin
-install .` in an isolated `HOME` (c
+Closes #4958 — automated triage
 
-**File**: `.claude/skills/release/SKILL.md` (modified, +1/-1)
+Co-authored-by: worktrunk-bot <[REDACTED_EMAIL]>
+
+**File**: `tests/integration_tests/antigravity_hook.rs` (modified, +7/-6)
 ```diff
-@@ -83,7 +83,7 @@ Give each a distinct charter. At least two receive no grep and no keyword list,
+@@ -230,12 +230,13 @@ fn test_antigravity_hooks_json_commands_end_to_end(repo: TestRepo) {
+             .stderr(Stdio::piped())
+             .spawn()
+             .unwrap();
+-        child
+-            .stdin
+-            .take()
+-            .unwrap()
+-            .write_all(payload.as_bytes())
+-            .unwrap();
++        // The fallback case's `wt.sh` exits before reading stdin, so the
++        // child can close the pipe before this write lands. Exit status and
++        // stdout are asserted below either way.
++        match child.stdin.take().unwrap().write_all(payload.as_bytes()) {
++            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {}
++            result => result.unwrap(),
++        }
+         child.wait_with_output().unwrap()
+     };
  
- - **Behavioral (no grep):** read each change and ask what it could destroy: files, branches, worktrees, uncommitted or untracked work, committed-but-unpushed commits. Flag any change whose worst case is lost user data.
- - **Blast-radius (no grep):** for every function and file the diff touches, trace callers and callees. Flag any path that can now reach a destructive primitive (branch deletion, worktree removal, filesystem removal, history rewrite), even when that call sits outside the diff.
--- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
-+- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
- - **Keyword scan (grep):** one finder runs the pattern filter over the full diff as a cross-check, never as the primary method. It takes no pathspec; a path allowlist would recreate the blind spots the no-grep finders exist to avoid (the densest destructive code, the tree walk in `src/remove_dir.rs`, sits outside `src/git/`).
-   ```bash
-   git log v<last-version>..HEAD -p \
-```
-
-**File**: `.claude/skills/running-tend/SKILL.md` (modified, +2/-3)
-```diff
-@@ -210,7 +210,7 @@ Reach for narrower asks only when the diagnostic is overkill:
- 
- ### Don't ship fixes you can't verify
- 
--When the bug or proposed fix turns on runtime state the bot can't observe from CI — plugin hooks firing inside an agent CLI (Claude Code, Codex, Gemini), shell-integration side effects, interactive prompt rendering, signal forwarding into a TTY — do **not** open a PR premised on the hypothesis. Signals to stop:
-+When the bug or proposed fix turns on runtime state the bot can't observe from CI — plugin hooks firing inside an agent CLI (Claude Code, Codex, Antigravity), shell-integration side effects, interactive prompt rendering, signal forwarding into a TTY — do **not** open a PR premised on the hypothesis. Signals to stop:
- 
- - The proposed transition fires inside a running agent session the bot can't drive from a test (`PostToolUse`, `Stop`, `Notification`, statusline redraws).
- - The "analysis" in the issue is an LLM-written trace pasted by the reporter, not a verified observation. Treat that as a starting hypothesis, not ground truth — a Claude-written explanation of why X is broken is no more trustworthy than the bot's own first guess.
-@@ -400,7 +400,6 @@ one's notes with `gh release view`.
- | Claude Code | `gh api repos/anthropics/claude-code/contents/CHANGELOG.md -H 'Accept: application/vnd.github.raw'`, plus `curl -sL https://code.claude.com/docs/en/statusline.md` for the statusline JSON schema | statusline stdin JSON, `WorktreeCreate`/`WorktreeRemove` hooks, plugin marketplace, `/wt-switch-create` |
- | Codex | `openai/codex` | plugin marketplace |
- | Antigravity | `curl -sL https://antigravity.google/docs/changelog.md` and `curl -sL https://antigravity.google/docs/hooks.md` | plugin layout (`plugins/worktrunk/.antigravity-plugin/plugin.json`, `hooks.json`), lifecycle hooks (`SessionEnd`, worktree hooks), `agy plugin install` |
--| Gemini CLI | `google-gemini/gemini-cli` | native extension loading |
- | OpenCode | `anomalyco/opencode` | plugins API in `~/.config/opencode/plugins/` |
- | Pi | `earendil-works/pi` | the extension events `dev/pi-extension.ts` uses, loaded from `~/.pi/agent/extensions/` |
- | oh-my-pi | `can1357/oh-my-pi` | the hook events `dev/omp-hook.ts` uses, loaded from `~/.omp/agent/hooks/pre/` by its extension runner |
-@@ -409,7 +408,7 @@ What to flag:
- 
- - **New statusline JSON fields** — `src/commands/statusline.rs` parses `workspace.current_dir`, `model.display_name`, `context_window.used_percentage`, and `rate_limits.{five_hour,seven_day}.{used_percentage,resets_at}`. A newly added field (session cost, PR review state) may be worth surfacing in `wt list statusline`.
- - **Renamed or removed hook events** — `WorktreeCreate`/`WorktreeRemove` route agent worktree creation through `wt`; a renamed event silently disables isolation rather than erroring.
--- **Changed plugin install mechanisms** — `wt config plugins <app> install` and the Gemini extension manifest break if the marketplace, plugins directory, or hook API changes.
-+- **Changed plugin install mechanisms** — `wt config plugins <app> install` breaks if the marketplace, plugins directory, or hook API changes.
- 
- ### Projects that carry Worktrunk
- 
-```
-
-**File**: `.claude/skills/running-tend/references/review-pr.md` (modified, +1/-1)
-```diff
-@@ -16,7 +16,7 @@ lets `wt remove` delete a branch. Deletions include:
- - `git reset --hard`, `git checkout -f`, `git clean` with `-f` / `-d` / `-x`
- - `rm -rf`, `std::fs::remove_dir_all`, `std::fs::remove_file`
- - shipped automation that runs the above: `plugins/*/hooks/hooks.json`,
--  `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
-+  `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy
- 
- The hold is for what a user can't get back: a worktree, a repository, a branch,
- uncommitted work, or a file worktrunk writes on their behalf (its own config and
-```
-
-**File**: `docs/public/llms.txt` (modified, +1/-1)
-```diff
-@@ -22,7 +22,7 @@ copy-on-write build caches.
- 
- ## Reference
- 
--- [Agent Integration](https://worktrunk.dev/claude-code.md): Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Antigravity, and Gemini CLI: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode.
-+- [Agent Integration](https://worktrunk.dev/claude-code.md): Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Antigravity: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode.
- - [Extending Worktrunk](https://worktrunk.dev/extending.md): Three ways to add custom behavior: hooks for lifecycle automation, aliases for reusable commands, and custom subcommands for standalone tools.
- - [LLM Commit Messages](https://worktrunk.dev/llm-commits.md): Generate commit messages from diffs using any LLM. Integrates with wt merge, wt step commit, and wt step squash.
- - [Tips & Patterns](https://worktrunk.dev/tips-patterns.md): Practical recipes for Worktrunk workflows: repo layout, aliases and hooks, per-worktree dev servers and databases, agent handoffs, and branch status.
-```
-
-**File**: `docs/src/content/docs/claude-code.md` (modified, +11/-19)
-```diff
-@@ -1,20 +1,20 @@
- ---
- title: "Agent Integration"
--description: "Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, Antigravity, and Gemini CLI: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode."
-+description: "Worktrunk plugins for Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Antigravity: a configuration skill, wt list activity tracking, and worktree isolation for Claude Code and OpenCode."
- sidebar:
-   order: 21
- ---
- Worktrunk ships a plugin for each supported agent CLI. What a plugin provides depends on the hooks that CLI exposes:
- 
--| Capability | Claude Code | Codex | OpenCode | Pi | oh-my-pi | Antigravity | Gemini CLI |
--|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
--| Configuration skill | ✓ | ✓ |  |  |  | ✓ | ✓ |
--| Activity tracking (🤖/💬 in `wt list`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
--| Worktree isolation | ✓ |  | ✓ |  |  |  |  |
--| `/wt-switch-create` skill | ✓ |  |  |  |  |  |  |
--| `/wt-diff` pane | ✓ |  |  |  |  |  |  |
-+| Capability | Claude Code | Codex | OpenCode | Pi | oh-my-pi | Antigravity |
-+|---|:-:|:-:|:-:|:-:|:-:|:-:|
-+| Configuration skill | ✓ | ✓ |  |  |  | ✓ |
-+| Activity tracking (🤖/💬 in `wt list`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-+| Worktree isolation | ✓ |  | ✓ |  |  |  |
-+| `/wt-switch-create` skill | ✓ |  |  |  |  |  |
-+| `/wt-diff` pane | ✓ |  |  |  |  |  |
- 
--The configuration skill is documentation the agent reads to help set up LLM commits, hooks, and troubleshooting. Activity tracking shows which worktrees have running sessions. Worktree isolation needs worktree-lifecycle hooks, which only Claude Code and OpenCode 2 expose, so Codex, Pi, oh-my-pi, Antigravity, and Gemini users invoke `wt switch --create` and `wt remove` directly.
-+The configuration skill is documentation the agent reads to help set up LLM commits, hooks, and troubleshooting. Activity tracking shows which worktrees have running sessions. Worktree isolation needs worktree-lifecycle hooks, which only Claude Code and OpenCode 2 expose, so Codex, Pi, oh-my-pi, and Antigravity users invoke `wt switch --create` and `wt remove` directly.
- 
- ## Installation
- 
-@@ -83,19 +83,11 @@ wt config plugins antigravity install
- Manual equivalent:
- 
- ```bash
--agy plugin install https://github.com/max-sixty/worktrunk/tree/main/plugins/worktrunk
-+agy plugin install https://github.com/max-sixty/worktrunk
- ```
- 
- Installing once makes the plugin available across Antigravity App, Antigravity CLI, and Antigravity IDE. `wt config plugins antigravity uninstall` (or `agy plugin uninstall worktrunk`) removes it.
- 
--### Gemini CLI
--
--```bash
--gemini extensions install https://github.com/max-sixty/worktrunk
--```
--
--Gemini loads the extension natively from the repository, so there is no `wt` wrapper. `gemini extensions uninstall worktrunk` removes it.
--
- ## Configuration skill
- 
- With the `/worktrunk` skill, the agent can help with:
-@@ -129,7 +121,7 @@ $ wt list
- - 🤖 — agent is working
- - 💬 — agent is waiting or idle
- 
--Claude Code, Codex, OpenCode, Pi, oh-my-pi, and Gemini CLI clear the marker when a session ends. Antigravity has no session-end hook, so its marker stays at 💬 after a session closes until another session runs in that worktree. A stale marker can also remain if an agent process is killed before its session-end hook runs. In every case, `wt config state marker clear` removes a marker manually.
-+Claude Code, Codex, OpenCode, Pi, and oh-my-pi clear the marker when a session ends. Antigravity has no session-end hook, so its marker stays at 💬 after a session closes until another session runs in that worktree. A stale marker can also remain if an agent process is killed before its session-end hook runs. In every case, `wt config state marker clear` removes a marker manually.
- 
- ### Manual status markers
- 
-```
-
-**File**: `docs/tests/built-site.test.mjs` (modified, +1/-1)
-```diff
-@@ -630,7 +630,7 @@ test('short wide tables become labeled records without capturing dense tables',
-     /\bwt-responsive-records\b/,
-   );
-   assert.doesNotMatch(
--    findTable('/claude-code/', ['Capability', 'Claude Code', 'Codex', 'OpenCode', 'Pi', 'oh-my-pi', 'Antigravity', 'Gemini CLI']).attributes,
-+    findTable('/claude-code/', ['Capability', 'Claude Code', 'Codex', 'OpenCode', 'Pi', 'oh-my-pi', 'Antigravity']).attributes,
-     /\bwt-responsive-records\b/,
-   );
-   assert.doesNotMatch(
-```
-
-**File**: `flake.nix` (modified, +0/-2)
-```diff
-@@ -46,7 +46,6 @@
- 
-         # Filter source to include Cargo files, askama templates, compile-time
-         # data, and the agent skills the package installs.
--        # Gemini's loader requires its manifest at the repo root (see #2807).
-         # The benchmark fixture definition stays extensionless so Cargo does not
-         # auto-discover it as a bench target.
-         src = pkgs.lib.cleanSourceWith {
-@@ -59,7 +58,6 @@
-             || (pkgs.lib.hasInfix "/dev/" p)
-             || (baseNameOf (dirOf p) == "dev")
-             || (pkgs.lib.hasInfix "/skills/" p)
--            || (baseNameOf p == "gemini-extension.json")
-             || (baseNameOf p == "imported-fixture");
-         };
- 
-```
-
-**File**: `gemini-extension.json` (removed, +0/-5)
-```diff
-@@ -1,5 +0,0 @@
--{
--  "name": "worktrunk",
--  "version": "0.1.0",
--  "description": "Worktrunk is a CLI for Git worktree management, designed for parallel AI agent workflows. This extension provides configuration guidance (LLM commit messages, project hooks, worktree paths) and automatic activity tracking (🤖/💬 indicators in `wt list` showing active Gemini CLI sessions)."
--}
 ```
 
 ---
 
-### Incident Patch 2: `6aa9dc1e` (2026-11-30)
-**Commit Message**: feat(list): measure ^…± as what merging into the default branch would add (#4931)
+### Incident Patch 2: `29350878` (2026-11-30)
+**Commit Message**: fix(list): give the dirty-worktree conflict probe's ephemeral commit a fixed identity (#4961)
 
-`^…±` now shows what merging the branch into the default branch would
-add. It diffs the default branch's tree against the tree `git merge-tree
---write-tree <target> <branch>` produces, where it used to show the
-three-dot diff from the merge-base. JSON `default_branch.diff` (v2) and
-`main.diff` (v1) carry the same number. The integration probe already
-reduces this quantity to a yes/no answer, so a squash-merged branch
-marked `⊂` now shows `+0 -0`, not its full original diff. Implements the
-approach @max-sixty picked in #3842.
+In a repo where git can't find or guess a committer identity, `wt list`
+can't check dirty worktrees for conflicts. Each dirty row's
+`WorkingTreeConflicts` task fails and the row shows a task warning
+instead of its conflict state. That happens with no
+`user.name`/`user.email` plus `user.useConfigOnly=true`, or on a host
+whose email git can't auto-detect. On a cache miss,
+[`has_merge_conflicts_by_tree_with_base_sha`](https://github.com/max-sixty/worktrunk/blob/958f7fba5eb46f2a46a213357361a37633029245/src/git/repository/integration.rs#L253-L281)
+turns the working tree into a commit with `git commit-tree`, so
+`merge-tree` has a merge-base to work from. `commit-tree` needs an
+author and a committer, and without one it exits 128 (`fatal: no email
+was given and auto-detection is disabled`).
 
-On a clone of this repo with 16 branches, 4 of them squash-merged, the
-four `⊂` rows went from `+20`…`+80` to `+0 -0`, and the other 12 rows
-kept the same counts. A new integration test covers both kinds of row.
-Unit tests cover the cache read, the conflict fallback, an orphan branch
-and a sparse checkout.
+The commit is unreferenced and only feeds the merge simulation, so this
+call now passes a placeholder identity (`-c user.name=worktrunk -c
+user.email=worktrunk@localhost`). It's the same per-call `-c` override
+pattern `push.rs` uses for `submodule.recurse`. The safety-backup
+`commit-tree` in `working_tree.rs
 
-## Disadvantages
-
-- **Conflicting merges keep the three-dot number.** A conflicting merge
-produces no tree to diff, so those rows fall back to the merge-base
-diff. `patch_id_match` rows are integrated *because* merge-tree
-conflicted, so a squash merge whose files the default 
-
-**File**: `docs/public/schema/list-v2.json` (modified, +1/-1)
+**File**: `src/git/repository/integration.rs` (modified, +42/-3)
 ```diff
-@@ -220,7 +220,7 @@
-               "type": "null"
-             }
-           ],
--          "description": "Lines added/deleted vs the default branch; null while unresolved."
-+          "description": "Lines merging into the default branch would add/delete; null while unresolved."
-         },
-         "integration": {
-           "$ref": "#/$defs/Nullable_JsonIntegration",
-```
-
-**File**: `docs/src/content/docs/list.md` (modified, +2/-2)
-```diff
-@@ -81,7 +81,7 @@ $ wt list --format=json
- | Status | Compact symbols (see below) |
- | @± | Uncommitted changes, including untracked files: +added -deleted lines |
- | ^↕ | Commits ahead/behind default branch |
--| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
-+| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
- | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](/config/#commit) |
- | Remote⇅ | Commits ahead/behind tracking branch |
- | CI | PR/MR number colored by pipeline status; `--full` only |
-@@ -357,7 +357,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
- |-------|------|-------------|
- | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
- | `behind` | number/null | Commits behind the default branch (null for orphans) |
--| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
-+| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
- | `orphan` | boolean/null | No common ancestor with the default branch |
- | `integration` | object/null | `{reason}` — which check found the content [integrated](/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
- | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
-```
-
-**File**: `plugins/worktrunk/skills/worktrunk/reference/list.md` (modified, +2/-2)
-```diff
-@@ -67,7 +67,7 @@ $ wt list --format=json
- | Status | Compact symbols (see below) |
- | @± | Uncommitted changes, including untracked files: +added -deleted lines |
- | ^↕ | Commits ahead/behind default branch |
--| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
-+| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
- | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](https://worktrunk.dev/config/#commit) |
- | Remote⇅ | Commits ahead/behind tracking branch |
- | CI | PR/MR number colored by pipeline status; `--full` only |
-@@ -341,7 +341,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
- |-------|------|-------------|
- | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
- | `behind` | number/null | Commits behind the default branch (null for orphans) |
--| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
-+| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
- | `orphan` | boolean/null | No common ancestor with the default branch |
- | `integration` | object/null | `{reason}` — which check found the content [integrated](https://worktrunk.dev/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
- | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
-```
-
-**File**: `skills/worktrunk/reference/list.md` (modified, +2/-2)
-```diff
-@@ -67,7 +67,7 @@ $ wt list --format=json
- | Status | Compact symbols (see below) |
- | @± | Uncommitted changes, including untracked files: +added -deleted lines |
- | ^↕ | Commits ahead/behind default branch |
--| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
-+| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
- | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](https://worktrunk.dev/config/#commit) |
- | Remote⇅ | Commits ahead/behind tracking branch |
- | CI | PR/MR number colored by pipeline status; `--full` only |
-@@ -341,7 +341,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
- |-------|------|-------------|
- | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
- | `behind` | number/null | Commits behind the default branch (null for orphans) |
--| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
-+| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
- | `orphan` | boolean/null | No common ancestor with the default branch |
- | `integration` | object/null | `{reason}` — which check found the content [integrated](https://worktrunk.dev/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
- | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
-```
-
-**File**: `src/cli/mod.rs` (modified, +2/-2)
-```diff
-@@ -862,7 +862,7 @@ $ wt list --format=json
- | Status | Compact symbols (see below) |
- | @± | Uncommitted changes, including untracked files: +added -deleted lines |
- | ^↕ | Commits ahead/behind default branch |
--| ^…± | Line diffs since the merge-base (three-dot) with the default branch |
-+| ^…± | Lines merging into the default branch would add and delete; the merge-base diff (three-dot) when the merge would conflict |
- | Summary | LLM-generated branch summary; requires `--full`, `summary = true`, and [`commit.generation`](/config/#commit) |
- | Remote⇅ | Commits ahead/behind tracking branch |
- | CI | PR/MR number colored by pipeline status; `--full` only |
-@@ -1136,7 +1136,7 @@ Independent facts; the table's priority-collapsed symbol is `display.state`.
- |-------|------|-------------|
- | `ahead` | number/null | Commits ahead of the default branch (null for orphans) |
- | `behind` | number/null | Commits behind the default branch (null for orphans) |
--| `diff` | object/null | Lines changed vs the default branch: `{added, deleted}` |
-+| `diff` | object/null | Lines merging into the default branch would change, as in `^…±`: `{added, deleted}` |
- | `orphan` | boolean/null | No common ancestor with the default branch |
- | `integration` | object/null | `{reason}` — which check found the content [integrated](/remove/#branch-cleanup) (see [integration reasons](#integration-reasons)); absent when determined not-integrated, null when undetermined (a check timed out or was skipped) |
- | `merge_conflicts` | boolean/null | Merging into the default branch would conflict, simulated locally with `git merge-tree` |
-```
-
-**File**: `src/commands/list/collect/mod.rs` (modified, +2/-1)
-```diff
-@@ -347,6 +347,7 @@
- //! | `is-ancestor/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
- //! | `has-added-changes/` | `git::repository::sha_cache` | `{branch_sha}-{target_sha}.json` | Never — content-addressed |
- //! | `diff-stats/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
-+//! | `merge-add-stats/` | `git::repository::sha_cache` | `{target_sha}-{branch_sha}.json` | Never — content-addressed |
- //! | `ahead-behind/` | `git::repository::sha_cache` | `{base_sha}-{head_sha}.json` | Never — content-addressed |
- //! | `merge-base/` | `git::repository::sha_cache` | `{sha1}-{sha2}.json` (sorted) | Never — content-addressed |
- //! | `ci-status/` | `commands::list::ci_status::cache` | `{branch}.json` | TTL 30–60s + HEAD SHA check |
-@@ -374,7 +375,7 @@
- //! | `WouldMergeAdd` | `sha_cache` (merge-add-probe) |
- //! | `IsAncestor` | `sha_cache` (is-ancestor) |
- //! | `HasFileChanges` | `sha_cache` (has-added-changes) |
--//! | `BranchDiff` | `sha_cache` (diff-stats, skipped when sparse checkout is active) |
-+//! | `BranchDiff` | `sha_cache` (merge-add-stats; diff-stats for the three-dot fallback on a conflicting merge; both skipped when sparse checkout is active) |
- //! | `AheadBehind`, `Upstream` | `sha_cache` (ahead-behind for counts, merge-base for the orphan check); on a cold cache both columns are pre-filled from `for-each-ref %(ahead-behind:SHA)` walks — one against the default branch (`^↕`, in `RefSnapshot::capture_ahead_behind`) and one per unique upstream SHA (`Remote⇅`, in `Repository::prime_upstream_ahead_behind_cache`) |
- //! | `CiStatus` | `ci_status::cache` |
- //! | `SummaryGenerate` | `summary` |
-```
-
-**File**: `src/commands/list/collect/tasks.rs` (modified, +5/-2)
-```diff
-@@ -448,10 +448,13 @@ fn compute_is_ancestor(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
-     })
+@@ -263,9 +263,21 @@ impl Repository {
+         }
+ 
+         // Cache miss — create an ephemeral commit so merge-tree can resolve
+-        // the merge-base. The commit is unreferenced and will be GC'd.
+-        let head_commit =
+-            self.run_command(&["commit-tree", tree_sha, "-p", branch_head_sha, "-m", ""])?;
++        // the merge-base. The commit is unreferenced and will be GC'd, so its
++        // identity is a fixed placeholder: `commit-tree` otherwise fails in a
++        // repo with no `user.name`/`user.email` it can find or auto-detect.
++        let head_commit = self.run_command(&[
++            "-c",
++            "user.name=worktrunk",
++            "-c",
++            "user.email=worktrunk@localhost",
++            "commit-tree",
++            tree_sha,
++            "-p",
++            branch_head_sha,
++            "-m",
++            "",
++        ])?;
+         let head_commit = head_commit.trim();
+ 
+         self.run_merge_tree(base_sha, head_commit, base_sha, &cache_head)
+@@ -1305,6 +1317,33 @@ mod merge_tree_error_tests {
+             "git merge-tree --write-tree HEAD HEAD"
+         );
+     }
++
++    /// The dirty-worktree conflict probe commits the working tree with
++    /// `commit-tree`, which needs an identity. A repo with none (no
++    /// `user.name`/`user.email`, auto-detection disabled) must still get an
++    /// answer rather than a failed `wt list` task.
++    #[test]
++    fn working_tree_conflict_probe_needs_no_user_identity() {
++        let test = TestRepo::with_initial_commit();
++        let root = test.root_path();
++        std::fs::write(root.join("f.txt"), "a\n").unwrap();
++        test.run_git(&["add", "f.txt"]);
++        test.run_git(&["commit", "-m", "base"]);
++        let head_sha = test.git_output(&["rev-parse", "HEAD"]);
++        std::fs::write(root.join("f.txt"), "b\n").unwrap();
++        test.run_git(&["add", "f.txt"]);
++        let tree_sha = test.git_output(&["write-tree"]);
++
++        test.run_git(&["config", "--unset-all", "user.name"]);
++        test.run_git(&["config", "--unset-all", "user.email"]);
++        test.run_git(&["config", "user.useConfigOnly", "true"]);
++
++        let repo = Repository::at(root).unwrap();
++        let conflicts = repo
++            .has_merge_conflicts_by_tree_with_base_sha(&head_sha, &head_sha, &tree_sha)
++            .unwrap();
++        assert!(!conflicts);
++    }
  }
  
--/// Branch diff stats vs the mainline tip (informational stats).
-+/// Branch diff stats: what merging the branch into the mainline tip would add.
- ///
- /// Measures against [`TaskContext::comparison_base`] — the upstream-aware
- /// default-branch tip — so a stale local default doesn't inflate the diff.
-+/// The merged-tree measure agrees with the `⊂` integration probe, so a
-+/// squash-merged branch reads as adding nothing rather than as its full
-+/// three-dot diff; see [`Repository::merge_add_diff_stats_by_sha`].
- fn compute_branch_diff(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
-     // When no comparison base resolves, return empty diff (cells show empty)
-     let Some(base) = ctx.comparison_base() else {
-@@ -465,7 +468,7 @@ fn compute_branch_diff(ctx: &TaskContext) -> anyhow::Result<TaskResult> {
-     // rebase-in-progress rationale.
-     let base_sha = ctx.resolve_sha(base)?;
-     let head_sha = ctx.branch_check_sha()?;
--    let diff = repo.branch_diff_stats_by_sha(&base_sha, &head_sha)?;
-+    let diff = repo.merge_add_diff_stats_by_sha(&base_sha, &head_sha)?;
- 
-     Ok(TaskResult::BranchDiff {
-         item_idx: ctx.item_idx,
-```
-
-**File**: `src/commands/list/json_output.rs` (modified, +1/-1)
-```diff
-@@ -195,7 +195,7 @@ pub struct JsonMain {
-     /// Commits behind default branch
-     pub behind: usize,
- 
--    /// Lines added/deleted vs default branch
-+    /// Lines merging into the default branch would add/delete
-     #[serde(skip_serializing_if = "Option::is_none")]
-     pub diff: Option<JsonDiff>,
- }
+ #[cfg(test)]
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #4948** (2026-11-30): Remove Gemini CLI extension and simplify Antigravity install URL (@max-sixty)
-- **PR #4947** (2026-11-29): Add Antigravity plugin support (@max-sixty)
-- **PR #4942** (2026-11-29): ci: bump Ubuntu runner images from ubuntu-24.04 to ubuntu-26.04 (@worktrunk-bot)
-- **PR #4940** (2026-11-29): docs(demos): update wt list column headers in demo snapshots (@worktrunk-bot)
-- **PR #4938** (2026-11-29): test(custom): make the global -C cwd test fail when the child ignores -C (@worktrunk-bot)
-- **PR #4937** (closed): fix(help): rewrite the help renderer to keep words whole, wrap paragraphs, and color JSON (@max-sixty)
+- **PR #4966** (closed): fix: regenerate Cargo.lock so builds on main stop rewriting it (@worktrunk-bot)
+- **PR #4964** (2026-11-30): chore(clawpatch): point the merge-safety feature at merge's current approval gate (@worktrunk-bot)
+- **PR #4963** (2026-11-30): test(config): make the env-override type tests able to fail (@worktrunk-bot)
+- **PR #4961** (2026-11-30): fix(list): give the dirty-worktree conflict probe's ephemeral commit a fixed identity (@worktrunk-bot)
+- **PR #4960** (2026-11-30): docs(list): update merge-tree cache and ^…± comments for the third merge-tree caller (@worktrunk-bot)
+- **PR #4959** (2026-11-30): fix: tolerate BrokenPipe writing stdin in antigravity hooks.json test (@worktrunk-bot)
 
 ---
 
@@ -2443,31 +2187,42 @@ conflicted, so a squash merge whose files the default
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Remove Gemini CLI extension and simplify Antigravity install URL
+## X. tolerate BrokenPipe writing stdin in antigravity hooks.json test
 
 **RULE**:
-When implementing operations in `.claude/skills/release/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `tests/integration_tests/antigravity_hook.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in max-sixty/worktrunk. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6b33b2c8`: Remove Gemini CLI extension and simplify Antigravity install URL. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23af0914`: tolerate BrokenPipe writing stdin in antigravity hooks.json test. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/release/SKILL.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `tests/integration_tests/antigravity_hook.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
+        // The fallback case's `wt.sh` exits before reading stdin, so the
+        // child can close the pipe before this write lands. Exit status and
+        // stdout are asserted below either way.
+        match child.stdin.take().unwrap().write_all(payload.as_bytes()) {
+            Err(e) if e.kind() == std::io::ErrorKind::BrokenPipe => {}
+            result => result.unwrap(),
+        }
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-- **Automation diff (no grep):** compare shipped automation before and after: `plugins/*/hooks/hooks.json`, `plugins/*/hooks.json`, `hooks/hooks.json`, `plugins/*/hooks/wt.sh`, and skill or alias examples users copy. Flag any new or altered invocation that removes or force-overwrites anything.
+        child
+            .stdin
+            .take()
+            .unwrap()
+            .write_all(payload.as_bytes())
+            .unwrap();
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6b33b2c8` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23af0914` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

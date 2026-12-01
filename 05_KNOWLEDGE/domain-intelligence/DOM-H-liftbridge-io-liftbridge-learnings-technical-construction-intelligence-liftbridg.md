@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T10:04:55.758Z",
+  "timestamp": "2026-12-01T04:30:34.988Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-liftbridge-io-liftbridge-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [liftbridge-io-liftbridge-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T10:04:55.758Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T04:30:34.988Z`  
 > **Learning ID**: `LEARN-EVO-liftbridge-io-liftbridge-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), J (Search & Distribution Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 84%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 77%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from liftbridge-io-liftbridge-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source**: github ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
-> **Source Version**: `91602663`  
+> **Source Version**: `95aa9d60`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T10:04:42.893Z  
+> **Timestamp**: 2026-12-01T04:30:28.319Z  
 > **Learning ID**: `learn-github-liftbridge-io-liftbridge`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,14 +45,14 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/liftbridge-io-liftbridge-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/liftbridge-io/liftbridge](https://github.com/liftbridge-io/liftbridge))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T10:04:42.887Z  
+> **Harvest Timestamp**: 2026-12-01T04:30:28.313Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
 
 ## 1. Context & Architectural Overview
 - **Repository / Resource**: `liftbridge-io/liftbridge`
-- **Description**: Kafka-style message streaming in Go. Built on NATS. Single binary,  no JVM, no ZooKeeper.
+- **Description**: Open source streaming and pipeline engine: durable, replicated streams with native pipelines and connectors, every one free. Single binary, written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
 - **Stars / Engagement**: 2806 stars
@@ -74,6 +74,9 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"sync/atomic"
+
+	"github.com/pkg/errors"
 )
 
 // findSegment returns the first segment whose next assignable offset is
@@ -163,90 +166,282 @@ func removeSegmentFiles(path string, baseOffset int64, suffix string) error {
 	return nil
 }
 
-```
-
-### Core Architecture Module: `website/core/Footer.js`
-```
-const React = require('react');
-
-class Footer extends React.Component {
-  docUrl(doc, language) {
-    const baseUrl = this.props.config.baseUrl;
-    const docsUrl = this.props.config.docsUrl;
-    const docsPart = `${docsUrl ? `${docsUrl}/` : ''}`;
-    return `${baseUrl}${docsPart}${doc}`;
-  }
-
-  pageUrl(doc, language) {
-    const baseUrl = this.props.config.baseUrl;
-    return baseUrl + (language ? `${language}/` : '') + doc;
-  }
-
-  render() {
-    return (
-      <footer className="nav-footer" id="footer">
-        <section className="sitemap">
-          <a href={this.props.config.baseUrl} className="nav-home">
-            {this.props.config.footerIcon && (
-              <img
-                src={this.props.config.baseUrl + this.props.config.footerIcon}
-                alt={this.props.config.title}
-                width="66"
-                height="58"
-              />
-            )}
-          </a>
-          <div>
-            <h5>Docs</h5>
-            <a href={this.docUrl('overview.html', this.props.language)}>
-              Overview
-            </a>
-            <a href={this.docUrl('faq.html', this.props.language)}>
-              FAQ
-            </a>
-            <a href={this.docUrl('quick-start.html', this.props.language)}>
-              Getting Started
-            </a>
-          </div>
-          <div>
-            <h5>Community</h5>
-            <a
-              className="github-button"
-              href={this.props.config.repoUrl}
-              data-icon="octicon-star"
-              data-count-href="/liftbridge-io/liftbridge/stargazers"
-              data-show-count="true"
-              data-count-aria-label="# stargazers on GitHub"
-              aria-label="Star this project on GitHub">
-              Star
-            </a>
-            {this.props.config.twitterUsername && (
-              <div className="social">
-                <a
-                  href={`https://twitter.com/${
-                    this.props.config.twitterUsername
-                  }`}
-                  className="twitter-follow-button">
-                  Follow @{this.props.config.twitterUsername}
-                </a>
-              </div>
-            )}
-          </div>
-          <div>
-            <h5>More</h5>
-            <a href={this.pageUrl('help.html', this.props.language)}>Help</a>
-            <a href={this.pageUrl('acknowledgements.html', this.props.language)}>Acknowledgements</a>
-            <a href={this.pageUrl('versions.html', this.props.language)}>Versions</a>
-          </div>
-        </section>
-        <section className="copyright">{this.props.config.copyright}</section>
-      </footer>
-    );
-  }
+// syncFile makes the file's data durable. A failure is reported as fatal by
+// callers: after a failed fsync the kernel may have dropped the dirty pages,
+// so retrying could report success for lost data.
+func syncFile(f *os.File) error {
+	fsOp("sync", f.Name())
+	if err := f.Sync(); err != nil {
+		return errors.Wrapf(err, "fsync of %s failed", f.Name())
+	}
+	return nil
 }
 
-module.exports = Footer;
+// syncDir makes the directory's entries (created, renamed and removed files)
+// durable.
+func syncDir(path string) error {
+	fsOp("dirsync", path)
+	d, err := os.Open(path)
+	if err != nil {
+		return err
+	}
+	defer d.Close()
+	if err := d.Sync(); err != nil {
+		return errors.Wrapf(err, "fsync of directory %s failed", path)
+	}
+	return nil
+}
 
+// fsOpHook, if set, is called before each file operation that matters for
+// durability: "create", "sync", "dirsync", "rename", "unlink", "checkpoint"
+// (tests check their order).
+var fsOpHook atomic.Value // func(op, path string)
+
+func fsOp(op, path string) {
+	if hook, ok := fsOpHook.Load().(func(op, path string)); ok && hook != nil {
+		hook(op, path)
+	}
+}
+
+```
+
+### Core Architecture Module: `api/py/api_pb2.py`
+```
+# -*- coding: utf-8 -*-
+# Generated by the protocol buffer compiler.  DO NOT EDIT!
+# NO CHECKED-IN PROTOBUF GENCODE
+# source: api.proto
+# Protobuf Python Version: 7.35.1
+"""Generated protocol buffer code."""
+from google.protobuf import descriptor as _descriptor
+from google.protobuf import descriptor_pool as _descriptor_pool
+from google.protobuf import runtime_version as _runtime_version
+from google.protobuf import symbol_database as _symbol_database
+from google.protobuf.internal import builder as _builder
+_runtime_version.ValidateProtobufRuntimeVersion(
+    _runtime_version.Domain.PUBLIC,
+    7,
+    35,
+    1,
+    '',
+    'api.proto'
+)
+# @@protoc_insertion_point(imports)
+
+_sym_db = _symbol_database.Default()
+
+
+
+
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\tapi.proto\x12\x05proto\"\x1e\n\rNullableInt64\x12\r\n\x05value\x18\x01 \x01(\x03\"\x1e\n\rNullableInt32\x12\r\n\x05value\x18\x01 \x01(\x05\"\x1d\n\x0cNullableBool\x12\r\n\x05value\x18\x01 \x01(\x08\"\xe1\x05\n\x13\x43reateStreamRequest\x12\x0c\n\x04name\x18\x02 \x01(\t\x12\x19\n\x11replicationFactor\x18\x04 \x01(\x05\x12\x12\n\npartitions\x18\x05 \x01(\x05\x12/\n\x11retentionMaxBytes\x18\x06 \x01(\x0b\x32\x14.proto.NullableInt64\x12\x32\n\x14retentionMaxMessages\x18\x07 \x01(\x0b\x32\x14.proto.NullableInt64\x12-\n\x0fretentionMaxAge\x18\x08 \x01(\x0b\x32\x14.proto.NullableInt64\x12-\n\x0f\x63leanerInterval\x18\t \x01(\x0b\x32\x14.proto.NullableInt64\x12-\n\x0fsegmentMaxBytes\x18\n \x01(\x0b\x32\x14.proto.NullableInt64\x12+\n\rsegmentMaxAge\x18\x0b \x01(\x0b\x32\x14.proto.NullableInt64\x12\x32\n\x14\x63ompactMaxGoroutines\x18\x0c \x01(\x0b\x32\x14.proto.NullableInt32\x12+\n\x0e\x63ompactEnabled\x18\r \x01(\x0b\x32\x13.proto.NullableBool\x12+\n\rautoPauseTime\x18\x0e \x01(\x0b\x32\x14.proto.NullableInt64\x12:\n\x1d\x61utoPauseDisableIfSubscribers\x18\x0f \x01(\x0b\x32\x13.proto.NullableBool\x12$\n\x06minIsr\x18\x10 \x01(\x0b\x32\x14.proto.NullableInt32\x12\x39\n\x1coptimisticConcurrencyControl\x18\x11 \x01(\x0b\x32\x13.proto.NullableBool\x12\'\n\nencryption\x18\x12 \x01(\x0b\x32\x13.proto.NullableBoolJ\x04\x08\x01\x10\x02J\x04\x08\x03\x10\x04R\x07subjectR\x05group\"\x16\n\x14\x43reateStreamResponse\"#\n\x13\x44\x65leteStreamRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\"\x16\n\x14\x44\x65leteStreamResponse\"I\n\x12PauseStreamRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x12\n\npartitions\x18\x02 \x03(\x05\x12\x11\n\tresumeAll\x18\x03 \x01(\x08\"\x15\n\x13PauseStreamResponse\"N\n\x18SetStreamReadonlyRequest\x12\x0c\n\x04name\x18\x01 \x01(\t\x12\x12\n\npartitions\x18\x02 \x03(\x05\x12\x10\n\x08readonly\x18\x03 \x01(\x08\"\x1b\n\x19SetStreamReadonlyResponse\"C\n\x08\x43onsumer\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x12\n\ngroupEpoch\x18\x02 \x01(\x04\x12\x12\n\nconsumerId\x18\x03 \x01(\t\"\xd1\x02\n\x10SubscribeRequest\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x11\n\tpartition\x18\x02 \x01(\x05\x12+\n\rstartPosition\x18\x03 \x01(\x0e\x32\x14.proto.StartPosition\x12\x17\n\x0bstartOffset\x18\x04 \x01(\x03\x42\x02\x30\x01\x12\x1a\n\x0estartTimestamp\x18\x05 \x01(\x03\x42\x02\x30\x01\x12\x16\n\x0ereadISRReplica\x18\x06 \x01(\x08\x12\x0e\n\x06resume\x18\x07 \x01(\x08\x12)\n\x0cstopPosition\x18\x08 \x01(\x0e\x32\x13.proto.StopPosition\x12\x16\n\nstopOffset\x18\t \x01(\x03\x42\x02\x30\x01\x12\x19\n\rstopTimestamp\x18\n \x01(\x03\x42\x02\x30\x01\x12!\n\x08\x63onsumer\x18\x0b \x01(\x0b\x32\x0f.proto.Consumer\x12\x0f\n\x07reverse\x18\x0c \x01(\x08\"7\n\x14\x46\x65tchMetadataRequest\x12\x0f\n\x07streams\x18\x01 \x03(\t\x12\x0e\n\x06groups\x18\x02 \x03(\t\"\x9b\x01\n\x15\x46\x65tchMetadataResponse\x12\x1e\n\x07\x62rokers\x18\x01 \x03(\x0b\x32\r.proto.Broker\x12-\n\x0estreamMetadata\x18\x02 \x03(\x0b\x32\x15.proto.StreamMetadata\x12\x33\n\rgroupMetadata\x18\x03 \x03(\x0b\x32\x1c.proto.ConsumerGroupMetadata\"B\n\x1d\x46\x65tchPartitionMetadataRequest\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x11\n\tpartition\x18\x02 \x01(\x05\"L\n\x1e\x46\x65tchPartitionMetadataResponse\x12*\n\x08metadata\x18\x01 \x01(\x0b\x32\x18.proto.PartitionMetadata\"\x9c\x02\n\x0ePublishRequest\x12\x0b\n\x03key\x18\x01 \x01(\x0c\x12\r\n\x05value\x18\x02 \x01(\x0c\x12\x0e\n\x06stream\x18\x03 \x01(\t\x12\x11\n\tpartition\x18\x04 \x01(\x05\x12\x33\n\x07headers\x18\x05 \x03(\x0b\x32\".proto.PublishRequest.HeadersEntry\x12\x15\n\rcorrelationId\x18\x07 \x01(\t\x12#\n\tackPolicy\x18\x08 \x01(\x0e\x32\x10.proto.AckPolicy\x12\x1a\n\x0e\x65xpectedOffset\x18\t \x01(\x03\x42\x02\x30\x01\x1a.\n\x0cHeadersEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\x0c:\x02\x38\x01J\x04\x08\x06\x10\x07R\x08\x61\x63kInbox\"\xe7\x01\n\x11PublishAsyncError\x12+\n\x04\x63ode\x18\x01 \x01(\x0e\x32\x1d.proto.PublishAsyncError.Code\x12\x0f\n\x07message\x18\x02 \x01(\t\"\x93\x01\n\x04\x43ode\x12\x0b\n\x07UNKNOWN\x10\x00\x12\x0f\n\x0b\x42\x41\x44_REQUEST\x10\x01\x12\r\n\tNOT_FOUND\x10\x02\x12\x0c\n\x08INTERNAL\x10\x03\x12\x0c\n\x08READONLY\x10\x04\x12\x14\n\x10INCORRECT_OFFSET\x10\x05\x12\x15\n\x11\x45NCRYPTION_FAILED\x10\x06\x12\x15\n\x11PERMISSION_DENIED\x10\x07\"o\n\x0fPublishResponse\x12\x17\n\x03\x61\x63k\x18\x01 \x01(\x0b\x32\n.proto.Ack\x12,\n\nasyncError\x18\x02 \x01(\x0b\x32\x18.proto.PublishAsyncError\x12\x15\n\rcorrelationId\x18\x03 \x01(\t\"[\n\x10SetCursorRequest\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x11\n\tpartition\x18\x02 \x01(\x05\x12\x10\n\x08\x63ursorId\x18\x03 \x01(\t\x12\x12\n\x06offset\x18\x04 \x01(\x03\x42\x02\x30\x01\"\x13\n\x11SetCursorResponse\"I\n\x12\x46\x65tchCursorRequest\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x11\n\tpartition\x18\x02 \x01(\x05\x12\x10\n\x08\x63ursorId\x18\x03 \x01(\t\")\n\x13\x46\x65tchCursorResponse\x12\x12\n\x06offset\x18\x01 \x01(\x03\x42\x02\x30\x01\"P\n\x18JoinConsumerGroupRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x12\n\nconsumerId\x18\x02 \x01(\t\x12\x0f\n\x07streams\x18\x03 \x03(\t\"\x80\x01\n\x19JoinConsumerGroupResponse\x12\x13\n\x0b\x63oordinator\x18\x01 \x01(\t\x12\x11\n\x05\x65poch\x18\x02 \x01(\x04\x42\x02\x30\x01\x12\x1b\n\x0f\x63onsumerTimeout\x18\x03 \x01(\x03\x42\x02\x30\x01\x12\x1e\n\x12\x63oordinatorTimeout\x18\x04 \x01(\x03\x42\x02\x30\x01\"@\n\x19LeaveConsumerGroupRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x12\n\nconsumerId\x18\x02 \x01(\t\"\x1c\n\x1aLeaveConsumerGroupResponse\"^\n$FetchConsumerGroupAssignmentsRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x12\n\nconsumerId\x18\x02 \x01(\t\x12\x11\n\x05\x65poch\x18\x03 \x01(\x04\x42\x02\x30\x01\"9\n\x13PartitionAssignment\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x12\n\npartitions\x18\x02 \x03(\x05\"k\n%FetchConsumerGroupAssignmentsResponse\x12\x11\n\x05\x65poch\x18\x01 \x01(\x04\x42\x02\x30\x01\x12/\n\x0b\x61ssignments\x18\x02 \x03(\x0b\x32\x1a.proto.PartitionAssignment\"t\n%ReportConsumerGroupCoordinatorRequest\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x12\n\nconsumerId\x18\x02 \x01(\t\x12\x13\n\x0b\x63oordinator\x18\x03 \x01(\t\x12\x11\n\x05\x65poch\x18\x04 \x01(\x04\x42\x02\x30\x01\"(\n&ReportConsumerGroupCoordinatorResponse\"]\n\x06\x42roker\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04host\x18\x02 \x01(\t\x12\x0c\n\x04port\x18\x03 \x01(\x05\x12\x16\n\x0epartitionCount\x18\x04 \x01(\x05\x12\x13\n\x0bleaderCount\x18\x05 \x01(\x05\"\xa5\x02\n\x0eStreamMetadata\x12\x0c\n\x04name\x18\x01 \x01(\t\x12*\n\x05\x65rror\x18\x03 \x01(\x0e\x32\x1b.proto.StreamMetadata.Error\x12\x39\n\npartitions\x18\x04 \x03(\x0b\x32%.proto.StreamMetadata.PartitionsEntry\x12\x1d\n\x11\x63reationTimestamp\x18\x05 \x01(\x03\x42\x02\x30\x01\x1aK\n\x0fPartitionsEntry\x12\x0b\n\x03key\x18\x01 \x01(\x05\x12\'\n\x05value\x18\x02 \x01(\x0b\x32\x18.proto.PartitionMetadata:\x02\x38\x01\"#\n\x05\x45rror\x12\x06\n\x02OK\x10\x00\x12\x12\n\x0eUNKNOWN_STREAM\x10\x01J\x04\x08\x02\x10\x03R\x07subject\"\xa7\x01\n\x15\x43onsumerGroupMetadata\x12\x0f\n\x07groupId\x18\x01 \x01(\t\x12\x31\n\x05\x65rror\x18\x02 \x01(\x0e\x32\".proto.ConsumerGroupMetadata.Error\x12\x13\n\x0b\x63oordinator\x18\x03 \x01(\t\x12\x11\n\x05\x65poch\x18\x04 \x01(\x04\x42\x02\x30\x01\"\"\n\x05\x45rror\x12\x06\n\x02OK\x10\x00\x12\x11\n\rUNKNOWN_GROUP\x10\x01\"S\n\x18PartitionEventTimestamps\x12\x1a\n\x0e\x66irstTimestamp\x18\x01 \x01(\x03\x42\x02\x30\x01\x12\x1b\n\x0flatestTimestamp\x18\x02 \x01(\x03\x42\x02\x30\x01\"\xe1\x02\n\x11PartitionMetadata\x12\n\n\x02id\x18\x01 \x01(\x05\x12\x0e\n\x06leader\x18\x02 \x01(\t\x12\x10\n\x08replicas\x18\x03 \x03(\t\x12\x0b\n\x03isr\x18\x04 \x03(\t\x12\x19\n\rhighWatermark\x18\x05 \x01(\x03\x42\x02\x30\x01\x12\x18\n\x0cnewestOffset\x18\x06 \x01(\x03\x42\x02\x30\x01\x12\x0e\n\x06paused\x18\x07 \x01(\x08\x12\x10\n\x08readonly\x18\x08 \x01(\x08\x12\x43\n\x1amessagesReceivedTimestamps\x18\t \x01(\x0b\x32\x1f.proto.PartitionEventTimestamps\x12\x38\n\x0fpauseTimestamps\x18\n \x01(\x0b\x32\x1f.proto.PartitionEventTimestamps\x12;\n\x12readonlyTimestamps\x18\x0b \x01(\x0b\x32\x1f.proto.PartitionEventTimestamps\"\xaa\x02\n\x07Message\x12\x12\n\x06offset\x18\x01 \x01(\x03\x42\x02\x30\x01\x12\x0b\n\x03key\x18\x02 \x01(\x0c\x12\r\n\x05value\x18\x03 \x01(\x0c\x12\x15\n\ttimestamp\x18\x04 \x01(\x03\x42\x02\x30\x01\x12\x0e\n\x06stream\x18\x05 \x01(\t\x12\x11\n\tpartition\x18\x06 \x01(\x05\x12,\n\x07headers\x18\t \x03(\x0b\x32\x1b.proto.Message.HeadersEntry\x1a.\n\x0cHeadersEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\r\n\x05value\x18\x02 \x01(\x0c:\x02\x38\x01J\x04\x08\x07\x10\x08J\x04\x08\x08\x10\tJ\x04\x08\n\x10\x0bJ\x04\x08\x0b\x10\x0cJ\x04\x08\x0c\x10\rR\x07subjectR\x0creplySubjectR\x08\x61\x63kInboxR\rcorrelationIdR\tackPolicy\"\xe6\x02\n\x03\x41\x63k\x12\x0e\n\x06stream\x18\x01 \x01(\t\x12\x12\n\x06offset\x18\x04 \x01(\x03\x42\x02\x30\x01\x12\x15\n\rcorrelationId\x18\x06 \x01(\t\x12#\n\tackPolicy\x18\x07 \x01(\x0e\x32\x10.proto.AckPolicy\x12\x1e\n\x12receptionTimestamp\x18\x08 \x01(\x03\x42\x02\x30\x01\x12\x1b\n\x0f\x63ommitTimestamp\x18\t \x01(\x03\x42\x02\x30\x01\x12\"\n\x08\x61\x63kError\x18\n \x01(\x0e\x32\x10.proto.Ack.Error\x12\x11\n\tpartition\x18\x0b \x01(\x05\"Q\n\x05\x45rror\x12\x06\n\x02OK\x10\x00\x12\x0b\n\x07
+```
+
+### Core Architecture Module: `api/py/api_pb2_grpc.py`
+```
+# Generated by the gRPC Python protocol compiler plugin. DO NOT EDIT!
+"""Client and server classes corresponding to protobuf-defined services."""
+import grpc
+import warnings
+
+import api_pb2 as api__pb2
+
+GRPC_GENERATED_VERSION = '1.86.0'
+GRPC_VERSION = grpc.__version__
+_version_not_supported = False
+
+try:
+    from grpc._utilities import first_version_is_lower
+    _version_not_supported = first_version_is_lower(GRPC_VERSION, GRPC_GENERATED_VERSION)
+except ImportError:
+    _version_not_supported = True
+
+if _version_not_supported:
+    raise RuntimeError(
+        f'The grpc package installed is at version {GRPC_VERSION},'
+        + ' but the generated code in api_pb2_grpc.py depends on'
+        + f' grpcio>={GRPC_GENERATED_VERSION}.'
+        + f' Please upgrade your grpc module to grpcio>={GRPC_GENERATED_VERSION}'
+        + f' or downgrade your generated code using grpcio-tools<={GRPC_VERSION}.'
+    )
+
+
+class APIStub:
+    """API is the main Liftbridge server interface clients interact with.
+    """
+
+    def __init__(self, channel):
+        """Constructor.
+
+        Args:
+            channel: A grpc.Channel.
+        """
+        self.CreateStream = channel.unary_unary(
+                '/proto.API/CreateStream',
+                request_serializer=api__pb2.CreateStreamRequest.SerializeToString,
+                response_deserializer=api__pb2.CreateStreamResponse.FromString,
+                _registered_method=True)
+        self.DeleteStream = channel.unary_unary(
+                '/proto.API/DeleteStream',
+                request_serializer=api__pb2.DeleteStreamRequest.SerializeToString,
+                response_deserializer=api__pb2.DeleteStreamResponse.FromString,
+                _registered_method=True)
+        self.PauseStream = channel.unary_unary(
+                '/proto.API/PauseStream',
+                request_serializer=api__pb2.PauseStreamRequest.SerializeToString,
+                response_deserializer=api__pb2.PauseStreamResponse.FromString,
+                _registered_method=True)
+        self.SetStreamReadonly = channel.unary_unary(
+                '/proto.API/SetStreamReadonly',
+                request_serializer=api__pb2.SetStreamReadonlyRequest.SerializeToString,
+                response_deserializer=api__pb2.SetStreamReadonlyResponse.FromString,
+                _registered_method=True)
+        self.Subscribe = channel.unary_stream(
+                '/proto.API/Subscribe',
+                request_serializer=api__pb2.SubscribeRequest.SerializeToString,
+                response_deserializer=api__pb2.Message.FromString,
+                _registered_method=True)
+        self.FetchMetadata = channel.unary_unary(
+                '/proto.API/FetchMetadata',
+                request_serializer=api__pb2.FetchMetadataRequest.SerializeToString,
+                response_deserializer=api__pb2.FetchMetadataResponse.FromString,
+                _registered_method=True)
+        self.FetchPartitionMetadata = channel.unary_unary(
+                '/proto.API/FetchPartitionMetadata',
+                request_serializer=api__pb2.FetchPartitionMetadataRequest.SerializeToString,
+                response_deserializer=api__pb2.FetchPartitionMetadataResponse.FromString,
+                _registered_method=True)
+        self.Publish = channel.unary_unary(
+                '/proto.API/Publish',
+                request_serializer=api__pb2.PublishRequest.SerializeToString,
+                response_deserializer=api__pb2.PublishResponse.FromString,
+                _registered_method=True)
+        self.PublishAsync = channel.stream_stream(
+                '/proto.API/PublishAsync',
+                request_serializer=api__pb2.PublishRequest.SerializeToString,
+                response_deserializer=api__pb2.PublishResponse.FromString,
+                _registered_method=True)
+        self.SetCursor = channel.unary_unary(
+                '/proto.API/SetCursor',
+                request_serializer=api__pb2.SetCursorRequest.SerializeToString,
+                response_deserializer=api__pb2.SetCursorResponse.FromString,
+                _registered_method=True)
+        self.FetchCursor = channel.unary_unary(
+                '/proto.API/FetchCursor',
+                request_serializer=api__pb2.FetchCursorRequest.SerializeToString,
+                response_deserializer=api__pb2.FetchCursorResponse.FromString,
+                _registered_method=True)
+        self.JoinConsumerGroup = channel.unary_unary(
+                '/proto.API/JoinConsumerGroup',
+                request_serializer=api__pb2.JoinConsumerGroupRequest.SerializeToString,
+                response_deserializer=api__pb2.JoinConsumerGroupResponse.FromString,
+                _registered_method=True)
+        self.LeaveConsumerGroup = channel.unary_unary(
+                '/proto.API/LeaveConsumerGroup',
+                request_serializer=api__pb2.LeaveConsumerGroupRequest.SerializeToString,
+                response_deserializer=api__pb2.LeaveConsumerGroupResponse.FromString,
+                _registered_method=True)
+        self.FetchConsumerGroupAssignments = channel.unary_unary(
+                '/proto.API/FetchConsumerGroupAssignments',
+                request_serializer=api__pb2.FetchConsumerGroupAssignmentsRequest.SerializeToString,
+                response_deserializer=api__pb2.FetchConsumerGroupAssignmentsResponse.FromString,
+                _registered_method=True)
+        self.ReportConsumerGroupCoordinator = channel.unary_unary(
+                '/proto.API/ReportConsumerGroupCoordinator',
+                request_serializer=api__pb2.ReportConsumerGroupCoordinatorRequest.SerializeToString,
+                response_deserializer=api__pb2.ReportConsumerGroupCoordinatorResponse.FromString,
+                _registered_method=True)
+
+
+class APIServicer:
+    """API is the main Liftbridge server interface clients interact with.
+    """
+
+    def CreateStream(self, request, context):
+        """CreateStream creates a new stream. It returns an AlreadyExists status
+        code if a stream with the given name already exists.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def DeleteStream(self, request, context):
+        """DeleteStream deletes a stream.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PauseStream(self, request, context):
+        """PauseStream pauses a stream's partitions. If no partitions are
+        specified, all of the stream's partitions will be paused. Partitions are
+        resumed when they are published to via the Liftbridge Publish API.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetStreamReadonly(self, request, context):
+        """SetStreamReadonly sets a read-only flag to a partition. Returns a
+        NoSuchStream error code if the given stream or partition does not exist.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Subscribe(self, request, context):
+        """Subscribe creates an ephemeral subscription for the given stream. It
+        begins to receive messages starting at the given offset and waits for
+        new messages when it reaches the end of the stream. Use the request
+        context to close the subscription.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FetchMetadata(self, request, context):
+        """FetchMetadata retrieves the latest cluster metadata, including stream
+        broker information.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def FetchPartitionMetadata(self, request, context):
+        """FetchPartitionMetadata retrieves the latest partition metadata from partition leader
+        The main interest is to retrieve Highest Watermark and Newest Offset
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def Publish(self, request, context):
+        """Publish a new message to a stream. If the AckPolicy is not NONE and a
+        deadline is provided, this will synchronously block until the ack is
+        received. If the ack is not received in time, a DeadlineExceeded status
+        code is returned.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PublishAsync(self, request_iterator, context):
+        """PublishAsync is used to asynchronously publish messages to a stream in a
+        pipelined fashion. This returns a stream which will yield
+        PublishResponses for messages whose AckPolicy is not NONE.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SetCursor(self, request, context):
+        """SetCursor stores a cursor position for a particular stream partition
+        which is uniquely identified by an opaque string.
+
+        NOTE: This is a beta endpoint and is subject to change. It is not
+        included as part of Liftbridge's semantic versioning scheme.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implem
 ```
 
 ### Core Architecture Module: `bench/common/message.go`
@@ -514,7 +709,7 @@ import (
 	"syscall"
 	"time"
 
-	lift "github.com/liftbridge-io/go-liftbridge/v2"
+	lift "github.com/liftbridge-io/liftbridge/client/v3"
 	"github.com/serialx/hashring"
 )
 
@@ -596,9 +791,10 @@ func ProcessCPUSeconds() float64 {
 }
 
 // Routing computes, for each partition of the stream, the broker the Go client
-// routes publishes to and the partition leader. It reproduces go-liftbridge
-// v2.4.0's choice: a hashring over the metadata's broker addresses plus the
-// bootstrap addresses, keyed by "stream:partition" (brokers.go, metadata.go).
+// routes publishes to and the partition leader. It reproduces the Go client's
+// choice (client/, unchanged since go-liftbridge v2.4.0): a hashring over the
+// metadata's broker addresses plus the bootstrap addresses, keyed by
+// "stream:partition" (brokers.go, metadata.go).
 func Routing(ctx context.Context, client lift.Client, bootstrap []string, stream string) ([]RoutingEntry, error) {
 	var (
 		md  *lift.Metadata
@@ -876,7 +1072,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	lift "github.com/liftbridge-io/go-liftbridge/v2"
+	lift "github.com/liftbridge-io/liftbridge/client/v3"
 	"github.com/urfave/cli"
 
 	"github.com/liftbridge-io/liftbridge/bench/common"
@@ -1027,7 +1223,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	lift "github.com/liftbridge-io/go-liftbridge/v2"
+	lift "github.com/liftbridge-io/liftbridge/client/v3"
 	"github.com/urfave/cli"
 
 	"github.com/liftbridge-io/liftbridge/bench/common"
@@ -1242,7 +1438,7 @@ func createStream(ctx context.Context, client lift.Client, cfg config, prefix, r
 	}()
 	for attempt := 0; attempt < 60; attempt++ {
 		name := fmt.Sprintf("%s-%d-%d", prefix, time.Now().UnixNano(), attempt)
-		err := client.CreateStream(ctx, name, name,
+		err := client.CreateStream(ctx, name,
 			lift.Partitions(int32(cfg.partitions)), lift.ReplicationFactor(int32(cfg.rf)))
 		if err != nil {
 			return "", nil, fmt.Errorf("failed to create stream: %w", err)
@@ -1275,7 +1471,7 @@ func createStream(ctx context.Context, client lift.Client, cfg config, prefix, r
 
 // closedLoop runs cfg.concurrency publishers, each publishing and waiting for
 // its ack, until the duration or message count is reached. Failed publishes
-// count as errors and their latency is recor
+// count as errors and their latency is recorde
 ```
 
 ### Core Architecture Module: `bench/summarize.py`
@@ -1318,7 +1514,7 @@ def main(out):
     env = json.load(open(os.path.join(out, "env.json")))
     print(f"# Benchmark {env['bin_label']} (binary {env['bin_sha256']}, {env['date']})\n")
     print(f"{env['cpu']}, {env['ncpu']} CPUs, {env['os']}, {env['go']}, "
-          f"go-liftbridge {env['go_liftbridge']}, power: {env['power']}; "
+          f"client {env.get('client') or env.get('go_liftbridge')}, power: {env['power']}; "
           f"{env['duration']} per scenario; harness {env['harness_sha']}"
           f"{' (dirty)' if env.get('harness_dirty') else ''}; open-loop rates S4 {env.get('s4_rates')}, "
           f"E1 {env.get('e1_rate')} msg/s.\n")
@@ -1372,204 +1568,17 @@ if __name__ == "__main__":
 
 ```
 
-### Core Architecture Module: `main.go`
-```
-//go:generate protoc -I=. -I=$GOPATH/src --gofast_out=. ./server/protocol/internal.proto
-
-package main
-
-import (
-	"fmt"
-	"os"
-	"runtime"
-	"strings"
-
-	"github.com/nats-io/nats.go"
-	"github.com/urfave/cli"
-
-	"github.com/liftbridge-io/liftbridge/server"
-)
-
-func main() {
-	app := cli.NewApp()
-	app.Name = "liftbridge"
-	app.Usage = "Lightweight, fault-tolerant message streams"
-	app.Version = server.Version
-	app.Flags = getFlags()
-	app.Action = start
-	if err := app.Run(os.Args); err != nil {
-		panic(err)
-	}
-}
-
-func start(c *cli.Context) error {
-	// Read config from file if present.
-	config, err := server.NewConfig(c.String("config"))
-	if err != nil {
-		return err
-	}
-	if err := overrideFromFlags(c, config); err != nil {
-		return err
-	}
-	server := server.New(config)
-	if err := server.Start(); err != nil {
-		return err
-	}
-	runtime.Goexit()
-	return nil
-}
-
-func overrideFromFlags(c *cli.Context, config *server.Config) error {
-	// Override with flags.
-	if c.IsSet("id") {
-		config.Clustering.ServerID = c.String("id")
-	}
-	if c.IsSet("namespace") {
-		config.Clustering.Namespace = c.String("namespace")
-	}
-	if c.IsSet("port") {
-		config.Port = c.Int("port")
-	}
-	if c.IsSet("level") {
-		level, err := server.GetLogLevel(c.String("level"))
-		if err != nil {
-			return err
-		}
-		config.LogLevel = level
-	}
-	if c.IsSet("raft-bootstrap-seed") {
-		config.Clustering.RaftBootstrapSeed = c.Bool("raft-bootstrap-seed")
-	}
-	if c.IsSet("raft-bootstrap-peers") {
-		config.Clustering.RaftBootstrapPeers = c.StringSlice("raft-bootstrap-peers")
-	}
-	if c.IsSet("data-dir") {
-		config.DataDir = c.String("data-dir")
-	}
-	if c.IsSet("tls-cert") {
-		config.TLSCert = c.String("tls-cert")
-	}
-	if c.IsSet("tls-key") {
-		config.TLSKey = c.String("tls-key")
-	}
-	if c.IsSet("nats-servers") {
-		natsServers, err := normalizeNatsServers(c.StringSlice("nats-servers"))
-		if err != nil {
-			return err
-		}
-		config.NATS.Servers = natsServers
-	}
-	if c.IsSet("embedded-nats") {
-		config.EmbeddedNATS = true
-	}
-	if c.IsSet("embedded-nats-config") {
-		config.EmbeddedNATS = true
-		config.EmbeddedNATSConfig = c.String("embedded-nats-config")
-	}
-	return nil
-}
-
-func getFlags() []cli.Flag {
-	return []cli.Flag{
-		cli.StringFlag{
-			Name:  "config, c",
-			Usage: "load configuration from `FILE`",
-		},
-		cli.StringFlag{
-			Name:  "server-id, id",
-			Usage: "ID of the server in the cluster if there is no stored ID (default: random ID)",
-		},
-		cli.StringFlag{
-			Name:  "namespace, ns",
-			Usage: "cluster namespace",
-			Value: server.DefaultNamespace,
-		},
-		cli.StringSliceFlag{
-			Name:  "nats-servers, n",
-			Usage: fmt.Sprintf("connect to NATS cluster at `ADDR[,ADDR]` (default: %q)", nats.DefaultURL),
-			// NOTE: cannot use Value here as urfave/cli has another bug
-			// where it does not replace this value with the specified values but appends them:-(
-			// Value: &cli.StringSlice{nats.DefaultURL},
-		},
-		cli.BoolFlag{
-			Name:  "embedded-nats, e",
-			Usage: "run a NATS server embedded in this process",
-		},
-		cli.StringFlag{
-			Name:  "embedded-nats-config, nc",
-			Usage: "load configuration for embedded NATS server from `FILE`",
-		},
-		cli.StringFlag{
-			Name:  "data-dir, d",
-			Usage: "store data in `DIR` (default: \"/tmp/liftbridge/<namespace>\")",
-		},
-		cli.IntFlag{
-			Name:  "port, p",
-			Usage: "port to bind to",
-			Value: server.DefaultPort,
-		},
-		cli.StringFlag{
-			Name:  "tls-cert",
-			Usage: "server certificate file",
-		},
-		cli.StringFlag{
-			Name:  "tls-key",
-			Usage: "private key for server certificate",
-		},
-		cli.StringFlag{
-			Name:  "level, l",
-			Usage: "logging level [debug|info|warn|error]",
-			Value: "info",
-		},
-		cli.BoolFlag{
-			Name:  "raft-bootstrap-seed",
-			Usage: "bootstrap the Raft cluster by electing self as leader if there is no existing state",
-		},
-		cli.StringSliceFlag{
-			Name:  "raft-bootstrap-peers",
-			Usage: "bootstrap the Raft cluster with the provided list of peer IDs if there is no existing state",
-		},
-	}
-}
-
-func normalizeNatsServers(natsServers []string) ([]string, error) {
-	if natsServers != nil {
-		// urlfave.cli has issues with *Slice flags - it doesn't yet parse
-		// command-line entries the same way as env vars, see
-		// https://github.com/urfave/cli/pull/605
-		// It has been around since Mar 2017 so don't hold your breath for a fix!
-		// ... so we are manually splitting here for now.
-		// We also need to handle possible multiple --nats-servers on the cli as this is supported.
-		allNatsServers := make([]string, 0)
-		for _, natsServersString := range natsServers {
-			currNatsServers := strings.Split(natsServersString, ",")
-			for i := range currNatsServers {
-				if trimmedNatsServer := strings.TrimSpace(currNatsServers[i]); trimmedNatsServer != "" {
-					// TODO: validate the server URL and return error?
-					allNatsServers = append(allNatsServers, trimmedNatsServer)
-				}
-			}
-		}
-		return allNatsServers, nil
-	}
-	return nil, nil
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #515** (2026-12-01): **PublishAsync sends responses on one gRPC stream from two goroutines**
+  *Symptoms*: `publishAsyncSession` (server/api.go) sends on the same server stream from the NATS ack callback (`p.stream.Send` for acks, and `sendPublishAsyncError` for rejected acks) and from `publishLoop` (error responses). gRPC streams don't support concurrent `SendMsg` calls (the client side of this was liftbridge-io/go-liftbridge#129, where concurrent sends corrupted flow control and deadlocked). Serialize sends per session (a mutex around `p.stream.Send`).
+
 - **Issue #451** (2026-07-15): **Docker: Fix volume permissions to avoid running as root**
   *Symptoms*: ## Problem  When running Liftbridge with Docker and mounting a volume for data persistence, the container fails with a permission error:  ``` panic: failed to recover or persist metadata state: open /tmp/liftbridge/liftbridge-default/liftbridge: permission denied ```  This happens because the container runs as the `liftbridge` user (uid 1001), but Docker volumes are created with root ownership by default.  ## Current Workaround  Users must run the container as root:  ```yaml services:   liftbridge:     image: ghcr.io/liftbridge-io/liftbridge:26.01.1     user: root  # Required workaround     volumes:       - liftbridge-data:/tmp/liftbridge     command: ["--nats-servers", "nats://nats:4222", "--raft-bootstrap-seed"] ```  ## Proposed Fix  Update the Dockerfile to create the data directory with proper ownership before switching to the non-root user:  ```dockerfile RUN mkdir -p /tmp/liftbridge && chown liftbridge:liftbridge /tmp/liftbridge ```  This will allow the container to run as the `liftbridge` user (which is more secure) while still being able to write to mounted volumes.  ## Target  26.03.1
-
-- **Issue #414** (2025-12-22): **Panic after upgrade from v1.8.0 to v1.9.0 on k8s**
-  *Symptoms*: The cluster fails to run after the upgrade. These are the states of nodes: - node 0 - runs successfully - node 1 - panics - node 2 - panics  This is the log from one of the failing nodes: ``` time="2022-12-05 10:03:46" level=info msg="Liftbridge Version:        v1.9.0" time="2022-12-05 10:03:46" level=info msg="Server ID:                 cluster-liftbridge-2" time="2022-12-05 10:03:46" level=info msg="Namespace:                 liftbridge-default" time="2022-12-05 10:03:46" level=info msg="NATS Servers:              [nats://nats_client:xxx@nats-client:4222]" time="2022-12-05 10:03:46" level=info msg="Default Retention Policy:  [Age: 1 week, Compact: false]" time="2022-12-05 10:03:46" level=info msg="Default Partition Pausing: disabled" time="2022-12-05 10:03:46" level=info msg="Starting Liftbridge server on 0.0.0.0:9292..." time="2022-12-05 10:03:46" level=debug msg="fsm: Restoring Raft state from snapshot..." time="2022-12-05 10:03:46" level=debug msg="Server becoming leader for partition [subject=ems.ble.omm, stream=ems.ble.omm, partition=0], epoch: 81585" time="2022-12-05 10:03:46" level=warning msg="Received log leader epoch assignment for an epoch < latest epoch. This implies messages have arrived out of order. New: {epoch:81585, offset:6596311}, Previous: {epoch:83904, offset:6592917} for log [subject=ems.ble.omm, stream=ems.ble.omm, partition=0]" panic: runtime error: invalid memory address or nil pointer dereference [signal SIGSEGV: segmentation viol
-  **Post-Mortem & Fix Analysis**:
-  > Hi @abunjevac, We've identified and fixed the root cause of this panic. The issue was in the Restore() function in fsm.go.   Root Cause: When restoring from a Raft snapshot, streams were being created with recovered=false:  if err := s.applyCreateStream(stream, false, 0); err != nil { This caused partitions to immediately try to start leader/follower loops, which attempted to use s.api - but the API server hadn't been initialized yet (it starts after setupMetadataRaft() completes). Hence the nil pointer dereference at partition.go:1311. Fix: Changed recovered=false to recovered=true during snapshot restore. This defers partition startup until finishedRecovery() is called after log replay completes, when s.api is guaranteed to be initialized.  // Mark streams and groups as recovered so they don't start leader/follower // loops until finishedRecovery() is called after log replay completes. // This is critical because s.api is not yet initialized during Restore(). for _, stream := range s
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1586,1461 +1595,1115 @@ func normalizeNatsServers(natsServers []string) ([]string, error) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `45c83fc0` (2026-11-30)
-**Commit Message**: fix(commitlog): address clean/truncate review findings
+### Incident Patch 1: `89abe645` (2026-11-30)
+**Commit Message**: fix(commitlog): make logs durable across power loss
 
-- Skip installing a compacted copy if the segment changed since it was
-  scanned: a truncation can make it active again, and it can take
-  appends and roll before the commit (the copy predates them).
-- Don't rewrite or reinstall segments compaction removes nothing from,
-  and flush the copy before taking the log lock: the lock covers only
-  the renames and reopening the index.
-- A scan error on a segment truncated away meanwhile skips it instead
-  of failing the run; the cleaner loop doesn't log errors once the log
-  is closed.
-- Find segments by binary search (no quadratic scans per run); split
-  stores the active segment directly (it's checked under the lock).
-- Comments: markDeleted, MarkDeleted, ErrSegmentReplaced, deleteSegments
-  retry, Clean, stopFollowing bound; CHANGELOG.
-- Tests: segment changed since scan (reproduces the review's loss),
-  unchanged segments not rewritten; hook tests updated.
+Nothing fsynced segment data (#482), and Replace renamed an unsynced
+copy without a directory sync (#506): after a power loss a log could
+refuse to open or silently lose committed messages. Data is now made
+durable before what vouches for it:
 
-**File**: `CHANGELOG.md` (modified, +8/-6)
+- Roll: the old segment's log then index are synced before the new
+  segment's file is created (under appendMu, outside the log lock),
+  the directory after.
+- Close: a segment's log is synced before its index (a cleanly closed
+  index vouches for the log); the HW checkpoint after the segments.
+- Replace (compaction, truncation): the copy is synced as it closes,
+  then renamed, then the directory synced.
+- Truncate: the directory is synced before the leader epoch checkpoint
+  records the truncation.
+- One per-log flusher replaces the HW checkpoint loop: it syncs the
+  active log if written since the last flush and checkpoints the HW if
+  it changed, outside the log lock (checkpointMu, taken before mu);
+  a lowered HW checkpoint is made durable. streams.flush.interval sets
+  a shorter interval (server-wide). Logs start flushing with jitter.
+- A failed fsync on a flush, roll or truncation pan
+
+**File**: `CHANGELOG.md` (modified, +19/-0)
 ```diff
-@@ -127,12 +127,14 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   concurrent truncation (a follower reconciling with a new leader), bringing
-   back truncated segments and leaving the active segment out of the list. Now
-   compaction installs each rewritten segment under the log lock, only if the
--  log is still open and the segment still part of it, and stops if a
--  truncation reached the high watermark it compacts up to; retention changes
--  the segment list under the lock; read errors abort instead of truncating
--  the copy; rolling a new segment is atomic with truncation; and readers in a
--  segment retention deletes move on instead of failing. A truncation waits at
--  most for one segment to be installed.
-+  log is still open and the segment is still part of it, unchanged since it
-+  was rewritten, and stops if a truncation reached the high watermark it
-+  compacts up to; retention changes the segment list under the lock; read
-+  errors abort instead of truncating the copy; rolling a new segment is atomic
-+  with truncation; and readers in a segment retention deletes move on instead
-+  of failing. A truncation waits at most for one segment to be installed (its
-+  renames and reopening its index). Compaction also no longer rewrites
-+  segments it has nothing to remove from on every run.
- - **Partitions start after a restart covered by a snapshot, or after a
-   snapshot installed at runtime**
-   ([#498](https://github.com/liftbridge-io/liftbridge/issues/498)): restored
+@@ -50,6 +50,25 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+ 
+ ### Bug Fixes
+ 
++- **Commit logs survive power loss**
++  ([#482](https://github.com/liftbridge-io/liftbridge/issues/482),
++  [#506](https://github.com/liftbridge-io/liftbridge/issues/506)): nothing
++  fsynced segment data, so after a power loss or OS crash (unlike a process
++  kill) a log could fail to open (a segment other than the last one
++  incomplete, or a cleanly closed index over lost data) or silently lose
++  committed messages (a compacted or truncated segment replaced by an
++  unsynced copy). Now data is made durable before what vouches for it: a
++  segment is synced before the next one is created, a log is synced before
++  its index on close, a compacted or truncated copy is synced before it
++  replaces the original (and the directory after), a truncation is durable
++  before the leader epoch checkpoint records it, and a lowered high
++  watermark checkpoint is synced. New messages are flushed periodically
++  (`streams.flush.interval`, by default every 5s with the high watermark
++  checkpoint, which is now only rewritten when it changed). A failed fsync of
++  a log on a flush, roll or truncation stops the server instead of being
++  retried (the data it was for may be lost).
++- **`streams.concurrency.control` in the server configuration is applied**:
++  streams only used it when set on the stream itself.
+ - **A segment roll no longer races an append**
+   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
+   age-based segment roll (`streams.segment.max.age`) from the log cleaner
 ```
 
-**File**: `server/commitlog/clean_truncate_test.go` (modified, +81/-4)
+**File**: `documentation/configuration.md` (modified, +1/-0)
 ```diff
-@@ -266,8 +266,8 @@ func TestCompactClosedSegmentKeepsData(t *testing.T) {
- 	}
- }
- 
--// Ensure a segment truncated away after it was rewritten, just before its
--// compacted copy is installed, is skipped (the copy is discarded).
-+// Ensure a segment a truncation above the HW makes the last one, just before
-+// its compacted copy is installed, is skipped (the copy is discarded).
- func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
- 	path := tempDir(t)
- 	defer remove(t, path)
-@@ -276,7 +276,7 @@ func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
- 	opts := cleanTestOptions(path)
- 	opts.compactHook = func() {
- 		calls++
--		if calls == 3 { // Installing the segment at offset 4
-+		if calls == 2 { // Installing the segment at offset 2
- 			require.NoError(t, l.Truncate(4))
- 		}
- 	}
-@@ -286,11 +286,88 @@ func TestCleanTruncateSegmentBeingInstalled(t *testing.T) {
- 	defer l.Close()
- 	appendToLog(t, l, cleanTestEntries, false)
- 	l.SetHighWatermark(3)
-+	before := readAll(t, l)
- 
- 	require.NoError(t, l.Clean())
--	require.Equal(t, 3, calls)
-+	require.Equal(t, 2, calls)
- 	requireConsistent(t, l, 3)
-+	after := readAll(t, l)
-+	require.NotContains(t, after, int64(0), "first segment not compacted")
-+	require.Equal(t, before[2], after[2], "last segment compacted")
- 	matches, err := filepath.Glob(filepath.Join(path, "*"+cleanedSuffix))
- 	require.NoError(t, err)
- 	require.Empty(t, matches, "compacted copy left")
- }
-+
-+// Ensure a segment a truncation makes active again, and that takes appends and
-+// rolls before its compacted copy is installed, keeps those appends: the copy
-+// predates them and is discarded.
-+func TestCleanSkipsSegmentChangedSinceScan(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	var (
-+		l        *commitLog
-+		armed    bool
-+		appended []int64
-+	)
-+	opts := cleanTestOptions(path)
-+	opts.MaxSegmentBytes = 150 // Four messages
-+	opts.compactHook = func() {
-+		if !armed {
-+			return
-+		}
-+		armed = false
-+		require.NoError(t, l.Truncate(l.Segments()[1].BaseOffset)) // The first segment is active again
-+		for len(l.Segments()) < 2 {                                // Append until it rolls
-+			offsets, err := l.Append([]*Message{{Key: []byte("n"), Value: []byte("v")}})
-+			require.NoError(t, err)
-+			appended = append(appended, offsets...)
-+		}
-+	}
-+	cl, err := New(opts)
-+	require.NoError(t, err)
-+	l = cl.(*commitLog)
-+	defer l.Close()
-+	appendToLog(t, l, []keyValue{
-+		{[]byte("x"), []byte("1")}, {[]byte("y"), []byte("1")}, {[]byte("x"), []byte("2")}, {[]byte("y"), []byte("2")},
-+		{[]byte("z"), []byte("1")}, {[]byte("w"), []byte("1")}, {[]byte("u"), []byte("1")}, {[]byte("v"), []byte("1")},
-+	}, false)
-+	require.Equal(t, int64(4), l.Segments()[1].BaseOffset)
-+	l.SetHighWatermark(2)
-+	require.NoError(t, l.Clean()) // Drops x=1: the first segment has room again
-+
-+	l.SetHighWatermark(3) // Supersedes y=1; the second segment is uncommitted
-+	armed = true
-+	require.NoError(t, l.Clean())
-+	require.NotEmpty(t, appended)
-+	msgs := readAll(t, l)
-+	for _, offset := range appended {
-+		require.Equal(t, "n=v", msgs[offset], "appended offset %d lost", offset)
-+	}
-+}
-+
-+// Ensure compaction leaves a segment it has nothing to remove from as it is
-+// (no rewrite).
-+func TestCompactSkipsUnchangedSegments(t *testing.T) {
-+	path := tempDir(t)
-+	defer remove(t, path)
-+	cl, err := New(cleanTestOptions(path))
-+	require.NoError(t, err)
-+	l := cl.(*commitLog)
-+	defer l.Close()
-+	entries := make([]keyValue, 0, 10)
-+	for i := 0; i < 10; i++ {
-+		entries = append(entries, keyValue{[]byte{byte('a' + i)}, []byte("v")}) // Unique keys
-+	}
-+	appendToLog(t, l, entries, true)
-+	before := l.Segments()
-+	require.NoError(t, l.Clean())
-+	after := l.Segments()
-+	require.Equal(t, len(before), len(after))
-+	for i := range before {
-+		require.Same(t, before[i], after[i])
-+	}
-+	matches, err := filepath.Glob(filepath.Join(path, "*"+cleanedSuffix))
-+	require.NoError(t, err)
-+	require.Empty(t, matches)
-+}
+@@ -179,6 +179,7 @@ overriding these settings.
+ | retention.max.messages | | The maximum size a stream's log can grow to, in number of messages, before we will discard old log segments to free up space. A value of 0 indicates no limit. | int64 | 0 | |
+ | retention.max.age | | The TTL for stream log segment files, after which they are deleted. A value of 0 indicates no TTL. | duration | 168h | |
+ | cleaner.interval | | The frequency to check if a new stream log segment file should be rolled and whether any segments are eligible for deletion based on the retention policy or compaction if enabled. | duration | 5m | |
++| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), if less than the high watermark checkpoint interval (5s), which flushes them otherwise. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (with the high watermark checkpoint, every 5s) | |
+ | segment.max.bytes | | The maximum size of a single stream log segment file in bytes. Retention is always done a file at a time, so a larger segment size means fewer files but less granular control over retention. | int64 | 268435456 | |
+ | segment.max.age | | The maximum time before a new stream log segment is rolled out. A value of 0 means new segments will only be rolled when `segment.max.bytes` is reached. Retention is always done a file at a time, so a larger value means fewer files but less granular control over retention. | duration | value of `retention.max.age` | |
+ | compact.enabled | | Enables stream log compaction. Compaction works by retaining only the latest message for each key and discarding older messages. The frequency in which compaction runs is controlled by `cleaner.interval`. | bool | false | |
 ```
 
-**File**: `server/commitlog/commitlog.go` (modified, +37/-37)
+**File**: `documentation/deployment.md` (modified, +13/-0)
 ```diff
-@@ -6,6 +6,7 @@ import (
+@@ -110,6 +110,19 @@ To tear down your local environment, run:
+ $ make kind-down
+ ```
+ 
++## Durability
++
++Liftbridge, like Kafka, relies on replication for durability: with
++`AckPolicy_ALL`, a message is acknowledged once every in-sync replica has it,
++so it survives the loss of any of them (keep `clustering.replication.max`
++replicas on separate failure domains, and `clustering.min.insync.replicas`
++above 1). Each server also makes its logs durable locally: a segment is
++synced to disk before the next one is started, logs are synced when closed,
++and new messages are flushed every `streams.flush.interval` (by default with
++the high watermark checkpoint, every 5 seconds). After a power loss, a server
++may lose at most the messages written since its last flush, which it gets
++back from the other replicas.
++
+ ## Shutdown
+ 
+ Liftbridge shuts down gracefully on `SIGTERM` (what `docker stop`, Kubernetes
+```
+
+**File**: `server/commitlog/commitlog.go` (modified, +111/-26)
+```diff
+@@ -4,6 +4,7 @@ package commitlog
+ import (
+ 	"io"
  	"math"
++	"math/rand"
  	"os"
  	"path/filepath"
-+	"sort"
- 	"strconv"
- 	"strings"
- 	"sync"
-@@ -815,15 +816,8 @@ func (l *commitLog) split(oldActiveSegment *segment) error {
- 	if err != nil {
- 		return err
+ 	"sort"
+@@ -53,6 +54,10 @@ type commitLog struct {
+ 	deleted          bool
+ 	cleanMu          sync.Mutex // Serializes Clean
+ 	appendMu         sync.Mutex // Serializes appends with segment rolls
++	checkpointMu     sync.Mutex // Serializes flushes and HW checkpoints (taken before mu)
++	writeGen         uint64     // Atomic: bumped by every write to the log
++	syncedGen        uint64     // writeGen at the last flush (guarded by checkpointMu)
++	checkpointedHW   int64      // HW in the checkpoint file (guarded by checkpointMu)
+ 	truncatedBelow   int64      // Lowest offset truncated since the current compaction run started (guarded by mu)
+ 	Options
+ }
+@@ -69,7 +74,8 @@ type Options struct {
+ 	Compact              bool          // Run compaction on log clean
+ 	CompactMaxGoroutines int           // Max number of goroutines to use in a log compaction
+ 	CleanerInterval      time.Duration // Frequency to enforce retention policy
+-	HWCheckpointInterval time.Duration // Frequency to checkpoint HW to disk
++	HWCheckpointInterval time.Duration // Frequency to checkpoint HW to disk (and flush the log)
++	FlushInterval        time.Duration // Frequency to flush (fsync) the log, if shorter than HWCheckpointInterval
+ 	ConcurrencyControl   bool          // Optimistic Concurrency Control
+ 	Logger               logger.Logger
+ 
+@@ -162,7 +168,7 @@ func New(opts Options) (CommitLog, error) {
+ 		return nil, err
  	}
--	// Do a CAS on the active segment to ensure no other threads have replaced
--	// it already. If this fails, it means another thread has already replaced
--	// it, so delete the new segment and return ErrSegmentExists.
--	if !atomic.CompareAndSwapPointer(
--		(*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)),
--		unsafe.Pointer(oldActiveSegment), unsafe.Pointer(newSeg)) {
--		newSeg.Delete() // nolint: errcheck
--		return ErrSegmentExists
--	}
-+	// The active segment can't change meanwhile (it's replaced under mu).
-+	atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)), unsafe.Pointer(newSeg))
- 	// Copy on write: readers search the list without the lock.
- 	segments := make([]*segment, 0, len(l.segments)+1)
- 	l.segments = append(append(segments, l.segments...), newSeg)
-@@ -843,7 +837,9 @@ func (l *commitLog) cleanerLoop() {
- 		// Check to see if the active segment should be split.
- 		split, err := l.checkAndPerformSplit()
- 		if err != nil {
--			l.Logger.Errorf("Failed to split log %s: %v", l.Path, err)
-+			if !l.IsClosed() {
-+				l.Logger.Errorf("Failed to split log %s: %v", l.Path, err)
-+			}
- 			continue
- 		}
  
-@@ -853,7 +849,7 @@ func (l *commitLog) cleanerLoop() {
- 			continue
- 		}
+-	go l.checkpointHWLoop()
++	go l.flushLoop()
+ 	go l.cleanerLoop()
  
--		if err := l.Clean(); err != nil {
-+		if err := l.Clean(); err != nil && !l.IsClosed() {
- 			l.Logger.Errorf("Failed to clean log %s: %v", l.Path, err)
+ 	return l, nil
+@@ -225,6 +231,7 @@ func (l *commitLog) open() error {
+ 				return errors.Wrap(err, "parse high watermark file failed")
+ 			}
+ 			l.hw = hw
++			l.checkpointedHW = hw
  		}
  	}
-@@ -867,8 +863,9 @@ var errCompactionAborted = errors.New("compaction aborted: log truncated below i
- //
- // Retention changes the segment list under the log lock. Compaction scans and
- // rewrites segments without it, then installs each rewritten segment under the
--// lock only if the log is still open, the segment is still in the log (not
--// truncated away or replaced) and no truncation reached the HW the run uses.
-+// lock (renames and reopening its index) only if the log is still open, the
-+// segment is still in the log unchanged since it was scanned and isn't the
-+// last, and no truncation reached the HW the run uses (see commitCompacted).
- // So concurrent truncations, closes and deletions are never undone, and they
- // wait at most for one segment to be installed.
- func (l *commitLog) Clean() error {
-@@ -894,12 +891,13 @@ func (l *commitLog) Clean() error {
- 	l.truncatedBelow = math.MaxInt64
- 	l.mu.Unlock()
+ 	// Make each segment's log and index agree after an unclean shutdown.
+@@ -258,7 +265,7 @@ func (l *commitLog) open() error {
+ 		l.hw = newest
+ 		// Persist it now: if the process died before the next checkpoint,
+ 		// the next open wouldn't truncate anything and would keep the old HW.
+-		if err := l.checkpointHW(); err != nil {
++		if err := l.writeHWCheckpoint(l.hw); err != nil {
+ 			return errors.Wrap(err, "failed to checkpoint high watermark")
+ 		}
+ 	}
+@@ -348,6 +355,7 @@ func (l *commitLog) append(segment *segment, ms []byte, entries []*entry) ([]int
+ 		prevOffset = entry.Offset
+ 		offsets[i] = entry.Offset
+ 	}
++	atomic.AddUint64(&l.writeGen, 1)
+ 	return offsets, nil
+ }
  
--	_, err := l.compactCleaner.compactWith(hw, segments, l.isCompactable, func(old, cleaned *segment) (*segment, error) {
--		if l.compactHook != nil {
--			l.compactHook()
--		}
--		return l.commitCompacted(old, cleaned, hw)
--	})
-+	_, err := l.compactCleaner.compactWith(hw, segments, l.isCompactable,
-+		func(old, cleaned *segment, scanned int64) (*segment, error) {
-+			if l.compactHook != nil {
-+				l.compactHook()
-+			}
-+			return l.commitCompacted(old, cleaned, hw, scanned)
-+		})
- 	if errors.Cause(err) == errCompactionAborted {
- 		l.Logger.Debugf("Stopped compacting log %s: truncated below its high watermark", l.Path)
+@@ -579,21 +587,24 @@ func (l *commitLog) close() error {
  		return nil
-@@ -934,24 +932,20 @@ func (l *commitLog) applyRetention() error {
- // commitCompacted installs a compacted segment in place of the original one
- // (empty: the original is removed), unless the log was closed, the original is
- // no longer one of its segments other than the last (truncated away, replaced,
--// or now active), or a truncation since the compaction run started reached the
--// run's HW (its key map may then keep superseded messages or drop latest
--// ones). The cleaned segment is deleted if it isn't installed.
--func (l *commitLog) commitCompacted(old, cleaned *segment, hw int64) (*segment, error) {
-+// or now active), it changed since it was scanned (a truncation made it
-+// active again and it took appends before rolling), or a truncation since the
-+// compaction run started reached the run's HW (its key map may then keep
-+// superseded messages or drop latest ones). The cleaned segment is deleted if
-+// it isn't installed.
-+func (l *commitLog) commitCompacted(old, cleaned *segment, hw, scanned int64) (*segment, error) {
+ 	default:
+ 	}
+-	if err := l.checkpointHW(); err != nil {
+-		return err
+-	}
+ 	close(l.closed)
++	// Segments sync their data as they close: then the HW checkpoint.
+ 	for _, segment := range l.segments {
+ 		if err := segment.Close(); err != nil {
+ 			return err
+ 		}
+ 	}
+-	return nil
++	if l.deleted {
++		return nil
++	}
++	return l.writeHWCheckpoint(l.hw)
+ }
+ 
+ // Close closes each log segment file and stops the background goroutine
+ // checkpointing the high watermark to disk.
+ func (l *commitLog) Close() error {
++	l.checkpointMu.Lock()
++	defer l.checkpointMu.Unlock()
  	l.mu.Lock()
  	defer l.mu.Unlock()
- 	if l.IsClosed() {
- 		cleaned.Delete() // nolint: errcheck
- 		return nil, ErrCommitLogClosed
- 	}
--	idx := -1
--	for i, seg := range l.segments {
--		if seg == old {
--			idx = i
--			break
--		}
--	}
--	if l.truncatedBelow <= hw || idx < 0 || idx == len(l.segments)-1 {
-+	idx := l.indexOf(old)
-+	if l.truncatedBelow <= hw || idx < 0 || idx == len(l.segments)-1 || old.Position() != scanned {
- 		cleaned.Delete() // nolint: errcheck
- 		if l.truncatedBelow <= hw {
- 			return nil, errCompactionAborted
-@@ -962,7 +956,7 @@ func (l *commitLog) commitCompacted(old, cleaned *segment, hw int64) (*segment,
- 	// Copy on write: readers search the list without the lock.
- 	segments := make([]*segment, 0, len(l.segments))
- 	segments = append(segments, l.s
-```
-
-**File**: `server/commitlog/compact_cleaner.go` (modified, +40/-16)
-```diff
-@@ -37,12 +37,13 @@ func newCompactCleaner(opts compactCleanerOptions) *compactCleaner {
+ 
+@@ -603,6 +614,8 @@ func (l *commitLog) Close() error {
+ // Delete closes the log and removes all data associated with it from the
+ // filesystem.
+ func (l *commitLog) Delete() error {
++	l.checkpointMu.Lock()
++	defer l.checkpointMu.Unlock()
+ 	l.mu.Lock()
+ 	defer l.mu.Unlock()
+ 
+@@ -735,6 +748,13 @@ func (l *commitLog) Truncate(offset int64) error {
+ 	atomic.StorePointer((*unsafe.Pointer)(unsafe.Pointer(&l.vActiveSegment)),
+ 		unsafe.Pointer(activeSegment))
+ 	l.segments = segments
++	atomic.AddUint64(&l.writeGen, 1)
++	// The removed and replaced files must be durable before the leader epoch
++	// checkpoint says the log ends here: if they came back after a power
++	// loss, their (divergent) messages would be taken for the new epoch's.
++	if err := syncDir(l.Path); err != nil {
++		panic(errors.Wrap(err, "failed to make log truncation durable"))
++	}
+ 	return l.leaderEpochCache.ClearLatest(offset)
  }
  
- // compactCommit installs a cleaned segment in place of the original one
--// (empty: the original is removed). It returns the resulting segment, nil if
--// removed. An error stops the compaction.
--type compactCommit func(old, cleaned *segment) (*segment, error)
-+// (empty: the original is removed), given the original's position when it was
-+// scanned. It returns the resulting segment, nil if removed. An error stops
-+// the compaction.
-+type compactCommit func(old, cleaned *segment, scanned int64) (*segment, error)
- 
- // replaceSegment is a compactCommit that only replaces the files.
--func replaceSegment(old, cleaned *segment) (*segment, error) {
-+func replaceSegment(old, cleaned *segment, _ int64) (*segment, error) {
- 	if cleaned.IsEmpty() {
- 		return nil, cleanupEmptySegment(cleaned, old)
- 	}
-@@ -61,7 +62,9 @@ func (c *compactCleaner) Compact(hw int64, segments []*segment) ([]*segment, err
- }
- 
- // compactWith compacts the segments, installing each cleaned segment with
--// commit. Segments live reports aren't live (if set) are left as they are.
-+// commit. If live is set, segments it reports as no longer part of the log
-+// (e.g. truncated away meanwhile) are left alone, and a failure to read one
-+// isn't an error.
- func (c *compactCleaner) compactWith(hw int64, segments []*segment, live func(*segment) bool,
- 	commit compactCommit) ([]*segment, error) {
- 	if len(segments) <= 1 {
-@@ -111,7 +114,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
- 		compacted = make([]*segment, 0, len(segments))
- 		removed   = 0
- 	)
--	keyOffsets, err := c.scanKeys(hw, segments)
-+	keyOffsets, err := c.scanKeys(hw, segments, live)
- 	if err != nil {
- 		return nil, 0, err
- 	}
-@@ -123,7 +126,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
- 			compacted = append(compacted, seg)
- 			continue
+@@ -797,6 +817,16 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
+ 		if !activeSegment.CheckSplit(l.MaxSegmentAge) {
+ 			return false, nil
  		}
--		cleaned, msgsRemoved, err := c.cleanSegment(seg, keyOffsets, hw, commit)
-+		cleaned, msgsRemoved, err := c.cleanSegment(seg, keyOffsets, hw, live, commit)
- 		if err != nil {
- 			return nil, 0, err
- 		}
-@@ -139,7 +142,7 @@ func (c *compactCleaner) compact(hw int64, segments []*segment, live func(*segme
- 	return compacted, removed, nil
- }
- 
--func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int64,
-+func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int64, live func(*segment) bool,
- 	commit compactCommit) (*segment, int, error) {
- 
- 	// A cleaned segment left by an interrupted run would be appended to.
-@@ -151,6 +154,7 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
- 		return nil, 0, err
- 	}
- 	var (
-+		scanned = seg.Position()
- 		ss      = newSegmentScanner(seg)
- 		removed = 0
- 	)
-@@ -163,6 +167,9 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
- 			// Not the end of the segment (e.g. it was closed): never
- 			// install a partial copy.
- 			cleaned.Delete() // nolint: errcheck
-+			if live != nil && !live(seg) {
-+				return seg, 0, nil // Truncated away meanwhile
++		// The old segment's data must be durable before a newer segment
++		// exists: after a power loss, only the last segment may be
++		// incomplete (see segment.recover). Callers hold appendMu, so it gets
++		// no writes meanwhile; a truncation may close or replace it.
++		if err := activeSegment.Sync(); err != nil {
++			if errors.Cause(err) == ErrSegmentClosed {
++				continue
 +			}
- 			return nil, removed, err
- 		}
- 		var (
-@@ -188,14 +195,24 @@ func (c *compactCleaner) cleanSegment(seg *segment, keyOffsets *sync.Map, hw int
- 		}
- 	}
- 
--	installed, err := commit(seg, cleaned)
-+	if removed == 0 && !cleaned.IsEmpty() {
-+		// Nothing to compact: keep the segment.
-+		return seg, 0, cleaned.Delete()
-+	}
-+	// Flush the copy before installing it (installing may hold the log
-+	// lock).
-+	if err := cleaned.Close(); err != nil {
-+		cleaned.Delete() // nolint: errcheck
-+		return nil, removed, err
-+	}
-+	installed, err := commit(seg, cleaned, scanned)
- 	if err != nil {
- 		return nil, removed, err
- 	}
- 	return installed, removed, nil
- }
- 
--func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, error) {
-+func (c *compactCleaner) scanKeys(hw int64, segments []*segment, live func(*segment) bool) (*sync.Map, error) {
- 	var (
- 		wg            sync.WaitGroup
- 		keyOffsets    = new(sync.Map)
-@@ -207,7 +224,14 @@ func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, err
- 	if len(segments) < numGoroutines {
- 		numGoroutines = len(segments)
- 	}
--	setErr := func(err error) {
-+	setErr := func(seg *segment, err error) {
-+		if live != nil && !live(seg) {
-+			// Truncated away meanwhile: what it held at or below the
-+			// HW is still in the segment that replaced it, which was
-+			// scanned or is newer (a missed key only means less
-+			// compaction).
-+			return
++			panic(errors.Wrap(err, "failed to sync segment before rolling"))
 +		}
- 		errMu.Lock()
- 		if firstErr == nil {
- 			firstErr = err
-@@ -231,24 +255,24 @@ func (c *compactCleaner) scanKeys(hw int64, segments []*segment) (*sync.Map, err
- }
- 
- func (c *compactCleaner) scanSegments(hw int64, ch <-chan *segment, wg *sync.WaitGroup, keyOffsets *sync.Map,
--	setErr func(error)) {
-+	setErr func(*segment, error)) {
- 
- 	defer wg.Done()
-+SEGMENTS:
- 	for seg := range ch
+ 		if err := l.split(activeSegment); err != nil {
+ 			// ErrSegmentExists indicates another thread has already performed
+ 			// the segment split, so reload the new active segment and check
+@@ -807,6 +837,11 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
+ 			return false, err
+ 		}
+ 		activeSegment.Seal()
++		// Make 
 ```
 
-**File**: `server/commitlog/delete_cleaner.go` (modified, +7/-5)
+**File**: `server/commitlog/durability_test.go` (added, +317/-0)
 ```diff
-@@ -129,8 +129,9 @@ func (c *deleteCleaner) applyAgeLimit(segments []*segment, toDelete *[]*segment)
- 	return segments[idx:]
- }
- 
--// markDeleted removes the segments from the read path: a reader holding one
--// gets ErrSegmentReplaced once it's closed and looks the segments up again.
-+// markDeleted marks segments being removed from the log so that a reader
-+// holding one gets ErrSegmentReplaced once it's closed, and looks the log's
-+// segments up again (they must be out of the list by then).
- func markDeleted(segments []*segment) {
- 	for _, seg := range segments {
- 		seg.MarkDeleted()
-@@ -140,9 +141,10 @@ func markDeleted(segments []*segment) {
+@@ -0,0 +1,317 @@
++package commitlog
++
++import (
++	"os"
++	"path/filepath"
++	"strings"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++)
++
++// opLog records the durability-relevant file operations (see fsOpHook) and
++// the size of each file when it was last synced.
++type opLog struct {
++	mu     sync.Mutex
++	ops    []string // "op base-name"
++	synced map[string]int64
++}
++
++func recordOps(t *testing.T) *opLog {
++	o := &opLog{synced: make(map[string]int64)}
++	fsOpHook = func(op, path string) {
++		o.mu.Lock()
++		defer o.mu.Unlock()
++		o.ops = append(o.ops, op+" "+filepath.Base(path))
++		if op == "sync" {
++			if fi, err := os.Stat(path); err == nil {
++				o.synced[path] = fi.Size()
++			}
++		}
++	}
++	t.Cleanup(func() { fsOpHook = nil })
++	return o
++}
++
++// index returns the position of the first op matching prefix and containing
++// name, or -1.
++func (o *opLog) index(prefix, name string) int {
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	for i, op := range o.ops {
++		if strings.HasPrefix(op, prefix+" ") && strings.Contains(op, name) {
++			return i
++		}
++	}
++	return -1
++}
++
++// after returns the position of the first op matching prefix (and name) after
++// position i, or -1.
++func (o *opLog) after(i int, prefix, name string) int {
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	for j := i + 1; j < len(o.ops); j++ {
++		if strings.HasPrefix(o.ops[j], prefix+" ") && strings.Contains(o.ops[j], name) {
++			return j
++		}
++	}
++	return -1
++}
++
++// powerLoss copies the log directory as a power loss would leave it: every
++// file cut back to its size at its last sync (zero-filled up to its current
++// size if zeroFill: the size persisted but not the data), files never synced
++// emptied. Namespace changes aren't reverted (see the dirsync ordering tests).
++func (o *opLog) powerLoss(t *testing.T, dir string, zeroFill bool) string {
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	dst := tempDir(t)
++	entries, err := os.ReadDir(dir)
++	require.NoError(t, err)
++	for _, e := range entries {
++		src := filepath.Join(dir, e.Name())
++		data, err := os.ReadFile(src)
++		require.NoError(t, err)
++		if !strings.HasSuffix(e.Name(), logSuffix) && !strings.HasSuffix(e.Name(), indexSuffix) {
++			// Checkpoints are written atomically (synced temp file + rename).
++			require.NoError(t, os.WriteFile(filepath.Join(dst, e.Name()), data, 0o644))
++			continue
++		}
++		keep := o.synced[src] // 0 if never synced
++		if keep > int64(len(data)) {
++			keep = int64(len(data))
++		}
++		out := append([]byte(nil), data[:keep]...)
++		if zeroFill {
++			out = append(out, make([]byte, int64(len(data))-keep)...)
++		}
++		require.NoError(t, os.WriteFile(filepath.Join(dst, e.Name()), out, 0o644))
++	}
++	return dst
++}
++
++func durabilityOptions(path string) Options {
++	return Options{Path: path, MaxSegmentBytes: 200, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour}
++}
++
++func appendN(t *testing.T, l CommitLog, n int) {
++	for i := 0; i < n; i++ {
++		_, err := l.Append([]*Message{{Key: []byte("k"), Value: []byte("value"), Timestamp: time.Now().UnixNano()}})
++		require.NoError(t, err)
++	}
++}
++
++// Ensure a roll makes the old segment durable (log, then index) before the
++// new segment's file exists, and the new file durable after.
++func TestRollSyncsBeforeNextSegment(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	ops := recordOps(t)
++	l, err := New(durabilityOptions(path))
++	require.NoError(t, err)
++	defer l.Close()
++	appendN(t, l, 10) // Several rolls (200-byte segments)
++	segments := l.(*commitLog).Segments()
++	require.Greater(t, len(segments), 1)
++
++	next := filepath.Base(segments[1].logPath())
++	create := ops.index("create", next)
++	require.GreaterOrEqual(t, create, 0)
++	first := filepath.Base(segments[0].logPath())
++	logSync := ops.index("sync", first)
++	require.GreaterOrEqual(t, logSync, 0, "old segment's log not synced")
++	require.Less(t, logSync, create, "old segment's log synced after the next segment exists")
++	indexSync := ops.after(logSync, "sync", strings.TrimSuffix(first, logSuffix)+indexSuffix)
++	require.GreaterOrEqual(t, indexSync, 0)
++	require.Less(t, indexSync, create, "old segment's index synced after the next segment exists")
++	require.Greater(t, ops.after(create, "dirsync", ""), create, "new segment's file not made durable")
++}
++
++// Ensure closing a segment syncs its log before its index (a cleanly closed
++// index vouches for the log).
++func TestCloseSyncsLogBeforeIndex(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	ops := recordOps(t)
++	l, err := New(Options{Path: path, MaxSegmentBytes: 1 << 20, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour})
++	require.NoError(t, err)
++	appendN(t, l, 3)
++	require.NoError(t, l.Close())
++	name := filepath.Base(l.(*commitLog).Segments()[0].logPath())
++	logSync := ops.index("sync", name)
++	require.GreaterOrEqual(t, logSync, 0, "log not synced on close")
++	indexSync := ops.after(logSync, "sync", strings.TrimSuffix(name, logSuffix)+indexSuffix)
++	require.Greater(t, index
+```
+
+**File**: `server/commitlog/index.go` (modified, +6/-3)
+```diff
+@@ -224,12 +224,15 @@ func (idx *index) sync() error {
+ 	if idx.closed {
+ 		return ErrSegmentClosed
  	}
- }
- 
--// deleteSegments marks the given segments deleted and deletes their files.
--// It keeps going past failures (the files are deleted on a later run or at
--// restart, as head segments) and returns the first.
-+// deleteSegments marks segments removed from the log deleted (see
-+// markDeleted) and deletes their files. It keeps going past failures and
-+// returns the first; files it couldn't delete come back as head segments on
-+// restart, and retention deletes them again.
- func (c *deleteCleaner) deleteSegments(segments []*segment) error {
- 	markDeleted(segments)
- 	var firstErr error
-```
-
-**File**: `server/commitlog/segment.go` (modified, +4/-4)
-```diff
-@@ -33,7 +33,8 @@ var (
- 	ErrSegmentExists = errors.New("segment already exists")
- 
- 	// ErrSegmentReplaced is returned when attempting to read from a segment
--	// that has been replaced due to log compaction. When this error is
-+	// that has been replaced or removed (compaction, retention, truncation).
-+	// When this error is
- 	// encountered, operations should be retried in order to run against the
- 	// new segment.
- 	ErrSegmentReplaced = errors.New("segment was replaced")
-@@ -521,9 +522,8 @@ func (s *segment) Delete() error {
+-	if err := idx.file.Sync(); err != nil {
+-		return errors.Wrap(err, "file sync failed")
+-	}
++	// The mapped pages first, then the file (on darwin the file sync is the
++	// one that flushes the drive's cache).
+ 	if err := idx.mmap.Sync(gommap.MS_SYNC); err != nil {
+ 		return errors.Wrap(err, "mmap sync failed")
+ 	}
++	fsOp("sync", idx.file.Name())
++	if err := idx.file.Sync(); err != nil {
++		return errors.Wrap(err, "file sync failed")
++	}
  	return nil
  }
  
--// MarkDeleted marks the segment as deleted, removing it from the read path.
--// This should be called before actually deleting files to ensure readers
--// don't see the segment while deletion is in progress.
-+// MarkDeleted marks the segment as deleted (see markDeleted, which also makes
-+// readers holding it look the log's segments up again).
- func (s *segment) MarkDeleted() {
- 	s.Lock()
- 	defer s.Unlock()
 ```
 
-**File**: `server/partition.go` (modified, +2/-1)
+**File**: `server/commitlog/leader_epoch_cache.go` (modified, +1/-0)
 ```diff
-@@ -1151,7 +1151,8 @@ func (p *partition) stopFollowing() error {
- 	// waiting since the loop acquires it. The loop's blocking calls are bounded
- 	// by the stop channel (requests use a context cancelled on stop) or short
- 	// (a log truncation waits at most for a compaction to install one
--	// segment, see commitLog.Clean), and it reports the leader
-+	// segment: renames and reopening its index, see commitLog.Clean), and it
-+	// reports the leader
- 	// asynchronously, because this may run on the Raft FSM
- 	// goroutine with the metadata mutex held (e.g. DeleteStream). Callers that
- 	// resume after this returns must re-check p.closing (see close).
+@@ -290,6 +290,7 @@ func (l *leaderEpochCache) flush() error {
+ 			return err
+ 		}
+ 	}
++	fsOp("checkpoint", l.checkpointFile)
+ 	return atomic_file.WriteFile(l.checkpointFile, b)
+ }
+ 
+```
+
+**File**: `server/commitlog/segment.go` (modified, +39/-0)
+```diff
+@@ -98,6 +98,7 @@ func newSegment(path string, baseOffset, maxBytes int64, isNew bool, suffix stri
+ 	if isNew && exists(s.logPath()) {
+ 		return nil, ErrSegmentExists
+ 	}
++	fsOp("create", s.logPath())
+ 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
+ 	if err != nil {
+ 		return nil, errors.Wrap(err, "open file failed")
+@@ -396,6 +397,11 @@ func (s *segment) close() error {
+ 	if s.closed {
+ 		return nil
+ 	}
++	// The log before the index: a cleanly closed index vouches for the log
++	// (see recover), so it must not reach the disk first.
++	if err := syncFile(s.log); err != nil {
++		return err
++	}
+ 	if err := s.log.Close(); err != nil {
+ 		return err
+ 	}
+@@ -407,6 +413,32 @@ func (s *segment) close() error {
+ 	return nil
+ }
+ 
++// Sync makes the segment's data durable: its log, then its index (the index
++// vouches for the log, see recover). It returns ErrSegmentClosed if the
++// segment was closed (closing syncs it).
++func (s *segment) Sync() error {
++	s.RLock()
++	defer s.RUnlock()
++	if s.closed {
++		return ErrSegmentClosed
++	}
++	if err := syncFile(s.log); err != nil {
++		return err
++	}
++	return s.Index.Sync()
++}
++
++// SyncLog makes the segment's log durable. It returns ErrSegmentClosed if the
++// segment was closed (closing syncs it).
++func (s *segment) SyncLog() error {
++	s.RLock()
++	defer s.RUnlock()
++	if s.closed {
++		return ErrSegmentClosed
++	}
++	return syncFile(s.log)
++}
++
+ // Cleaned creates a cleaned segment for this segment.
+ func (s *segment) Cleaned() (*segment, error) {
+ 	return newSegment(s.path, s.BaseOffset, s.maxBytes, false, cleanedSuffix)
+@@ -429,12 +461,18 @@ func (s *segment) Replace(old *segment) error {
+ 	if err := s.close(); err != nil {
+ 		return err
+ 	}
++	fsOp("rename", s.logPath())
+ 	if err := os.Rename(s.logPath(), old.logPath()); err != nil {
+ 		return err
+ 	}
++	fsOp("rename", s.indexPath())
+ 	if err := os.Rename(s.indexPath(), old.indexPath()); err != nil {
+ 		return err
+ 	}
++	// Make the renames durable: until then the old files may come back.
++	if err := syncDir(s.path); err != nil {
++		return err
++	}
+ 	s.suffix = ""
+ 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
+ 	if err != nil {
+@@ -510,6 +548,7 @@ func (s *segment) Delete() error {
+ 	s.Lock()
+ 	defer s.Unlock()
+ 	if exists(s.log.Name()) {
++		fsOp("unlink", s.log.Name())
+ 		if err := os.Remove(s.log.Name()); err != nil {
+ 			return err
+ 		}
 ```
 
 ---
 
-### Incident Patch 2: `a4277ca7` (2026-11-30)
-**Commit Message**: fix(server): address recovery start review findings
+### Incident Patch 2: `e8596a8c` (2026-11-30)
+**Commit Message**: fix(server): make stopping during startup safe
 
-- Record each stream's incarnation (creation time) in its data dir.
-  When replay finishes or a snapshot is installed, reset data of another
-  incarnation and remove dirs of streams that don't exist; a new stream
-  removes another incarnation's data. Staleness no longer comes from
-  in-memory metadata, which a failed install leaves empty or partial
-  (a retried install deleted every stream's data), and covers a delete
-  and recreate replayed without having been applied, orphans left by a
-  crash mid-install, and legacy dirs (no marker: kept).
-- An entry that isn't one recorded at startup (it replaced the recorded
-  tail) finishes replay before it's applied, as new.
-- A runtime install returns nil once the metadata is restored; failing
-  to start partitions (or any finish step) is retried by the watchdog
-  instead of panicking or making Raft resend the snapshot. Tombstone
-  deletion errors don't stop the rest; watchdog errors are rate-limited.
-- No snapshot is taken mid-replay (deletions pending).
-- Tests: install retry keeps data, restart reconciles data, unrecorded
-  entries are new, snapshot refused mid-replay; install tests co
+- setRaft publishes the Raft node under the server mutex and refuses if
+  the server is stopping (Stop holds the mutex while stopping and closes
+  raftInitialized): the node is shut down by its creator, and
+  raftInitialized is closed once (it panicked on a double close).
+- The join subscription is kept only if the node didn't shut down
+  meanwhile (it leaked).
+- The join handler waits on AddVoter/AddNonvoter at most the default
+  apply timeout (Raft may never answer a future it accepted before
+  shutting down).
+- recoverLatestCommittedFSMLog tolerates no published Raft node.
+- Test: Stop right before the node is published (panicked before).
 
-**File**: `CHANGELOG.md` (modified, +14/-6)
+**File**: `CHANGELOG.md` (modified, +5/-0)
 ```diff
-@@ -129,12 +129,20 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   commit index a new metadata leader reports, which can be stale, so a
-   replayed stream deletion could remove the data of the stream recreated after
-   it), and starts the partitions once those entries are applied or were
--  overwritten. A snapshot installed at runtime removes the data of streams it
--  doesn't have (or that were recreated meanwhile) and starts its partitions;
--  this server's partitions in it are fenced as after a restart (#487).
--  Snapshots no longer include streams deleted during a replay. If the latest
--  snapshot can't be read, the server now fails to start instead of falling
--  back to an older one (which would skip the entries in between).
-+  overwritten (an entry that replaced them is applied as new). A snapshot
-+  installed at runtime starts its partitions too; this server's partitions in
-+  it are fenced as after a restart (#487), and a failure to start them is
-+  retried instead of making Raft send the snapshot again.
-+  Each stream's data directory now records which incarnation of the stream it
-+  holds (`.stream`, the stream's creation time). When replay finishes or a
-+  snapshot is installed, data of another incarnation (a stream deleted and
-+  recreated while this server was down, or before it applied the change) is
-+  reset and directories of streams that no longer exist are removed; a new
-+  stream doesn't reuse another incarnation's data either. Directories written
-+  by earlier versions have no record and are kept as before. No snapshot is
-+  taken mid-replay. If the latest snapshot can't be opened or decoded, the
-+  server now fails to start instead of falling back to an older one (which
-+  would skip the entries in between).
- - **A restarted partition leader no longer continues its leader epoch**
-   ([#487](https://github.com/liftbridge-io/liftbridge/issues/487)): a server
-   that led a partition and restarted (a crash or power loss, or a stop whose
+@@ -50,6 +50,11 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+ 
+ ### Bug Fixes
+ 
++- **Stopping a server while it starts no longer panics**
++  ([#480](https://github.com/liftbridge-io/liftbridge/issues/480)): a stop
++  (e.g. a signal) racing startup could close an internal channel twice, or
++  leak the Raft join subscription; the join request handler also waited on
++  Raft without a deadline.
+ - **A segment roll no longer races an append**
+   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
+   age-based segment roll (`streams.segment.max.age`) from the log cleaner
 ```
 
-**File**: `server/fsm.go` (modified, +32/-14)
+**File**: `server/fsm.go` (modified, +4/-1)
 ```diff
-@@ -78,6 +78,13 @@ func (s *Server) Apply(l *raft.Log) interface{} {
- 			r.until = lastCommittedLog.Index
- 		}
- 	}
-+	if r.active && r.recorded && !r.isRecorded(l.Index, l.Term) {
-+		// Not an entry the server started with (they're done, or were
-+		// overwritten): it's new, so replay is over.
-+		if err := s.finishRecovery(r.applied); err != nil {
-+			s.logger.Errorf("Failed to finish metadata recovery, retrying: %v", err)
-+		}
-+	}
- 	recovered := r.active
- 	if recovered && !r.logging {
- 		s.logger.Debug("fsm: Replaying Raft log...")
-@@ -88,7 +95,7 @@ func (s *Server) Apply(l *raft.Log) interface{} {
- 		// streams and consumer groups and delete tombstoned streams.
- 		defer func() {
- 			if err := s.finishRecovery(l.Index); err != nil {
--				panic(fmt.Sprintf("failed to recover from Raft log: %v", err))
-+				s.logger.Errorf("Failed to finish metadata recovery, retrying: %v", err)
- 			}
- 		}()
- 	}
-@@ -271,11 +278,7 @@ func (s *Server) startedRecovery() {
- 	}
- }
- 
--// finishedRecovery should be called when the FSM has finished replaying any
--// unapplied log entries. This will start any stream partitions and consumer
--// groups recovered during the replay and delete any tombstoned streams. It
--// returns the number of streams which had partitions that were recovered and
--// the number of consumer groups that were recovered.
-+// stoppedRecoveryLogging undoes startedRecovery's logging changes.
- func (s *Server) stoppedRecoveryLogging() {
- 	s.recovery.logging = false
- 	if s.config.LogRecovery {
-@@ -288,18 +291,27 @@ func (s *Server) stoppedRecoveryLogging() {
- 	}
- }
- 
--// finishedRecovery starts recovered partitions and consumer groups and deletes
--// tombstoned streams. A partition that fails to start doesn't stop the others;
--// the first error is returned (calling it again retries the partitions still
--// recovered).
--func (s *Server) finishedRecovery(epoch uint64) (int, int, error) {
-+// finishedRecovery deletes tombstoned streams, makes stream data on disk match
-+// the metadata if reconcile is set (see reconcileStreamData), and starts
-+// recovered partitions and consumer groups. A failure doesn't stop the rest;
-+// the first error is returned (calling it again retries what's left).
-+func (s *Server) finishedRecovery(epoch uint64, reconcile bool) (int, int, error) {
- 	var firstErr error
--	recoveredStreams := make(map[string]struct{})
- 	for _, stream := range s.metadata.GetStreams() {
- 		if stream.IsTombstoned() {
--			if err := s.metadata.RemoveTombstonedStream(stream, epoch); err != nil {
--				return 0, 0, errors.Wrap(err, "failed to delete tombstoned stream")
-+			if err := s.metadata.RemoveTombstonedStream(stream, epoch); err != nil && firstErr == nil {
-+				firstErr = errors.Wrap(err, "failed to delete tombstoned stream")
- 			}
-+		}
-+	}
-+	if reconcile && firstErr == nil {
-+		if err := s.reconcileStreamData(); err != nil {
-+			firstErr = err
-+		}
-+	}
-+	recoveredStreams := make(map[string]struct{})
-+	for _, stream := range s.metadata.GetStreams() {
-+		if stream.IsTombstoned() {
- 			continue
- 		}
- 		for _, partition := range stream.GetPartitions() {
-@@ -373,6 +385,12 @@ func (f *fsmSnapshot) Release() {}
- func (s *Server) Snapshot() (raft.FSMSnapshot, error) {
- 	s.fsmMu.Lock()
- 	defer s.fsmMu.Unlock()
-+	if s.recovery.active {
-+		// Mid-replay metadata isn't settled (deletions are pending, so
-+		// their effects, e.g. on consumer groups, are missing): Raft
-+		// retries later.
-+		return nil, errors.New("metadata recovery in progress")
+@@ -14,8 +14,11 @@ import (
+ // recoverLatestCommittedFSMLog returns the last committed Raft FSM log entry.
+ // It returns nil if there are no entries in the Raft log.
+ func (s *Server) recoverLatestCommittedFSMLog(applyIndex uint64) (*raft.Log, error) {
++	raftNode := s.getRaft()
++	if raftNode == nil {
++		return nil, nil // Stopped before Raft was published
 +	}
  	var (
- 		streams      = s.metadata.GetStreams()
- 		groups       = s.metadata.GetConsumerGroups()
+-		raftNode        = s.getRaft()
+ 		commitIndex     = raftNode.getCommitIndex()
+ 		firstIndex, err = raftNode.store.FirstIndex()
+ 	)
 ```
 
-**File**: `server/metadata.go` (modified, +54/-0)
+**File**: `server/raft.go` (modified, +42/-6)
 ```diff
-@@ -1150,6 +1150,22 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
- 		m.removeStream(existing, epoch)
- 	}
- 
-+	// A new stream's data directory may hold data of another incarnation of
-+	// it (left by a failure): remove it. Data of this incarnation (e.g. a
-+	// server whose metadata was lost) or of unknown incarnation is kept.
-+	dataDir := m.streamDataDir(protoStream.Name)
-+	_, statErr := os.Stat(dataDir)
-+	newDir := os.IsNotExist(statErr)
-+	if !recovered {
-+		if marker, ok, err := readStreamMarker(dataDir); err == nil && ok && marker != protoStream.CreationTimestamp {
-+			m.logger.Infof("Removing data of another incarnation of stream %s", protoStream.Name)
-+			if err := os.RemoveAll(dataDir); err != nil {
-+				return nil, errors.Wrap(err, "failed to remove stale stream data")
-+			}
-+			newDir = true
-+		}
-+	}
+@@ -105,8 +105,25 @@ type raftNode struct {
+ 	store     *raftboltdb.BoltStore
+ 	transport *raft.NetworkTransport
+ 	logInput  io.WriteCloser
+-	joinSub   *nats.Subscription
+ 	notifyCh  <-chan bool
 +
- 	config := protoStream.GetConfig()
- 	creationTime := time.Unix(0, protoStream.CreationTimestamp)
- 	stream := newStream(protoStream.Name, protoStream.Subject, config, creationTime, m.config)
-@@ -1162,6 +1178,12 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
- 		}
- 	}
- 
-+	if newDir {
-+		if err := writeStreamMarker(dataDir, protoStream.CreationTimestamp); err != nil {
-+			m.logger.Warnf("Failed to record the incarnation of stream %s's data: %v", protoStream.Name, err)
-+		}
-+	}
-+
- 	// Update broker load counts.
- 	m.stats.Lock()
- 	for _, partition := range stream.GetPartitions() {
-@@ -1175,6 +1197,38 @@ func (m *metadataAPI) AddStream(protoStream *proto.Stream, recovered bool, epoch
- 	return stream, nil
- }
- 
-+// resetStreamData replaces the data of the stream's partitions with empty logs
-+// (it's of another incarnation of the stream). The partitions must not be
-+// started yet; the new ones are recovered (started when recovery finishes).
-+func (m *metadataAPI) resetStreamData(stream *stream) error {
-+	m.mu.Lock()
-+	defer m.mu.Unlock()
-+	partitions := stream.GetPartitions()
-+	protos := make([]*proto.Partition, 0, len(partitions))
-+	for _, p := range partitions {
-+		protos = append(protos, p.snapshotProto())
-+	}
-+	if err := stream.Close(); err != nil {
-+		return err
-+	}
-+	if err := os.RemoveAll(m.streamDataDir(stream.GetName())); err != nil {
-+		return err
-+	}
-+	for _, protoPartition := range protos {
-+		p, err := m.newPartition(protoPartition, true, stream.GetConfig())
-+		if err != nil {
-+			return err
-+		}
-+		stream.SetPartition(protoPartition.Id, p)
-+		if protoPartition.Paused {
-+			if err := p.Pause(); err != nil {
-+				return err
-+			}
-+		}
-+	}
-+	return nil
++	joinMu   sync.Mutex
++	joinSub  *nats.Subscription // Guarded by joinMu
++	shutDown bool               // Guarded by joinMu: no join subscription is kept after
 +}
 +
- func (m *metadataAPI) addPartition(stream *stream, protoPartition *proto.Partition, recovered bool, config *proto.StreamConfig) error {
- 	if p := stream.GetPartition(protoPartition.Id); p != nil {
- 		// Partition already exists for stream.
-```
-
-**File**: `server/partition.go` (modified, +2/-1)
-```diff
-@@ -2541,7 +2541,8 @@ func (p *partition) markPendingExpand(r *replicator, inSync bool) (epoch uint64,
- // given leader epoch before it started: leader epochs are the Raft indices of
- // the entries that assigned them, so any epoch up to the local Raft log's last
- // index at startup may have been. Leading it again would continue a term whose
--// state (the log tail, pending ISR additions) may be gone.
-+// state (the log tail, pending ISR additions) may be gone. A snapshot installed
-+// at runtime raises the threshold to the epochs it has this server leading.
- //
- // A partition with no other replica has nobody to diverge from and an ISR that
- // can't grow: it isn't fenced (becoming leader lowers its HW to its log end).
-```
-
-**File**: `server/raft.go` (modified, +6/-7)
-```diff
-@@ -431,13 +431,13 @@ func (s *Server) detectBootstrapMisconfig() {
++// setJoinSub keeps the join request subscription, unless the node already
++// shut down (Stop ran meanwhile): it's unsubscribed then, and this returns
++// false.
++func (r *raftNode) setJoinSub(sub *nats.Subscription) bool {
++	r.joinMu.Lock()
++	defer r.joinMu.Unlock()
++	if r.shutDown {
++		sub.Unsubscribe() // nolint: errcheck
++		return false
++	}
++	r.joinSub = sub
++	return true
+ }
+ 
+ // isLeader indicates if the Raft node is currently the leader.
+@@ -215,8 +232,12 @@ func (r *raftNode) doShutdown() error {
+ 			errs = append(errs, err)
+ 		}
+ 	}
+-	if r.joinSub != nil {
+-		if err := r.joinSub.Unsubscribe(); err != nil {
++	r.joinMu.Lock()
++	r.shutDown = true
++	joinSub := r.joinSub
++	r.joinMu.Unlock()
++	if joinSub != nil {
++		if err := joinSub.Unsubscribe(); err != nil {
+ 			errs = append(errs, err)
+ 		}
+ 	}
+@@ -436,6 +457,10 @@ func (s *Server) detectBootstrapMisconfig() {
  	}
  }
  
--// createRaftNode creates and starts an embedded Raft node for replicating
--// cluster metadata. It returns a bool indicating if the Raft node had existing
--// state that was loaded.
++// testBeforeSetRaft, if set, is called right before the Raft node is
++// published (tests).
++var testBeforeSetRaft func(*Server)
++
  // testRaftTrailingLogs, if set, is the number of Raft log entries kept after
  // a snapshot (tests use it to make lagging servers install snapshots).
  var testRaftTrailingLogs uint64
+@@ -551,7 +576,14 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
+ 		logInput:  logWriter,
+ 		notifyCh:  raftNotifyCh,
+ 	}
+-	s.setRaft(raftNode)
++	if testBeforeSetRaft != nil {
++		testBeforeSetRaft(s)
++	}
++	if !s.setRaft(raftNode) {
++		// The server stopped while Raft was starting.
++		raftNode.shutdown()
++		return nil, false, errors.New("server is stopping")
++	}
  
-+// createRaftNode creates and starts an embedded Raft node for replicating
-+// cluster metadata. It returns a bool indicating if the Raft node had existing
-+// state that was loaded.
- func (s *Server) createRaftNode() (*raftNode, bool, error) {
- 	path := filepath.Join(s.config.DataDir, "raft")
- 
-@@ -551,11 +551,10 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
  	// Finish replaying the metadata the server started with if no applied
  	// entry does (see recoveryState.caughtUp).
- 	s.fsmMu.Lock()
--	replaying := s.recovery.active
--	s.fsmMu.Unlock()
--	if replaying {
--		s.startGoroutine(func() { s.watchRecovery(raftNode) })
-+	if s.recovery.active && s.recovery.recorded {
-+		s.watchRecovery()
+@@ -568,7 +600,9 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
+ 		raftNode.shutdown()
+ 		return nil, false, err
  	}
-+	s.fsmMu.Unlock()
+-	raftNode.joinSub = sub
++	if !raftNode.setJoinSub(sub) {
++		return nil, false, errors.New("server is stopping")
++	}
  
- 	// Handle requests to join the cluster.
- 	subj := fmt.Sprintf("%s.join", s.baseMetadataRaftSubject())
-```
-
-**File**: `server/recovery.go` (modified, +167/-102)
-```diff
-@@ -5,6 +5,9 @@ import (
- 	"io"
- 	"os"
- 	"path/filepath"
-+	"sort"
-+	"strconv"
-+	"strings"
- 	"sync/atomic"
- 	"time"
- 
-@@ -14,9 +17,15 @@ import (
- 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
- )
- 
--// recoveryCheckInterval is how often the recovery watchdog checks whether
--// replay is done.
--const recoveryCheckInterval = 250 * time.Millisecond
-+const (
-+	// recoveryCheckInterval is how often the recovery watchdog checks whether
-+	// replay is done.
-+	recoveryCheckInterval = 250 * time.Millisecond
-+
-+	// streamMarkerFile, in a stream's data directory, holds the creation
-+	// timestamp of the stream incarnation the data belongs to.
-+	streamMarkerFile = ".stream"
-+)
- 
- // recoveryEntry is a Raft command entry present in the log when the server
- // started.
-@@ -37,6 +46,9 @@ type recoveryState struct {
- 	firstApply bool
- 	// active is set while replaying.
- 	active bool
-+	// recorded is set while replaying the entries recorded at startup (see
-+	// entries): an entry that isn't one of them is new.
-+	recorded bool
- 	// until is the index of the last entry to replay.
- 	until uint64
- 	// entries are the command entries in the log, above the restored
-@@ -46,27 +58,69 @@ type recoveryState struct {
- 	// applied is the index of the last entry the FSM applied (or of the
- 	// snapshot restored at startup).
- 	applied uint64
--	// incarnations are, during replay, the possible creation times of the
--	// data on disk of each stream: those of the restored snapshot and of the
--	// recorded entries creating it.
--	incarnations map[string][]int64
-+	// reconcile is set if, when recovery finishes, the metadata covers
-+	// everything applied before (all entries the server started with, or a
-+	// snapshot installed at runtime): stream data on disk that doesn't
-+	// belong to it is then removed (see reconcileStreamData).
-+	reconcile bool
- 	// logging is set while recovery logging is on (see startedRecovery).
- 	logging bool
--	// retryStart is set if starting recovered partitions failed.
-+	// retryStart is set if finishing recovery failed (it's retried).
- 	retryStart bool
-+	// watching is set while the recovery watchdog runs.
-+	watching bool
-+	// lastError is when the watchdog last logged a failure.
-+	lastError time.Time
- 	// stopped is set once the server is stopping: recovery no longer starts
- 	// anything.
- 	stopped bool
+ 	return raftNode, existingState, nil
  }
- 
-+// isRecorded reports whether the entry is one of those recorded at startup.
-+func (r *recoveryState) isRecorded(index, term uint64) bool {
-+	i := sort.Search(len(r.entries), func(i int) bool { return r.entries[i].index >= index })
-+	return i < len(r.entries) && r.entries[i].index == index && r.entries[i].term == term
-+}
-+
- // creationTimestamp returns the creation timestamp of the stream as stored in
- // snapshots and operations.
- func creationTimestamp(s *stream) int64 {
--	t := s.GetCreationTime()
--	if t.IsZero() {
--		return 0
-+	return s.GetCreationTime().UnixNano()
-+}
-+
-+// streamDataDir returns the data directory of the given stream.
-+func (s *Server) streamDataDir(name string) string {
-+	return filepath.Join(s.config.DataDir, "streams", name)
-+}
-+
-+// readStreamMarker returns the creation timestamp of the stream incarnation
-+// the data in the directory belongs to, if it's known.
-+func readStreamMarker(dir string) (int64, bool, error) {
-+	data, err := os.ReadFile(filepath.Join(dir, streamMarkerFile))
-+	if os.IsNotExist(err) {
-+		return 0, false, nil
- 	}
--	return t.UnixNano()
-+	if err != nil {
-+		return 0, false, err
-+	}
-+	ts, err := strconv.ParseInt(strings.TrimSpace(string(data)), 10, 64)
-+	if err != nil {
-+		return 0, false, nil // Unreadable: unknown
-+	}
-+	return ts, true, nil
-+}
-+
-+// writeStreamMarker records the stream incarnation the data in the directory
-+// belongs to.
-+func writeStreamMarker(dir string, ts int64) error {
-+	if err := os.MkdirAll(dir, 0o755); err != nil {
-+		return err
-+	}
-+	tmp := filepath.Join(dir, streamMarkerFile+".tmp")
-+	if err := os.WriteFile(tmp, []byte(strconv.FormatInt(ts, 10)), 0o644); err != nil {
-+		return err
-+	}
-+	return os.Rename(tmp, filepath.Join(dir, streamMarkerFile))
- }
- 
- // readSnapshot reads a metadata snapshot written by fsmSnapshot.Persist.
-@@ -114,7 +168,6 @@ func (s *Server) prepareRecovery(snapshots raft.SnapshotStore, logStore raft.Log
- 	s.fsmMu.Lock()
- 	defer s.fsmMu.Unlock()
- 	r := &s.recovery
--	r.incarnations = make(map[string][]int64)
- 
- 	metas, err := snapshots.List()
- 	if err != nil {
-@@ -136,9 +189,6 @@ func (s *Server) prepareRecovery(snapshots raft.SnapshotStore, logStore raft.Log
- 		if err := s.restoreMetadata(snap); err != nil {
- 			return errors.Wrapf(err, "failed to restore snapshot %s", metas[0].ID)
+@@ -620,7 +654,9 @@ func (s *Server) newClusterJoinRequestHandler(node *raft.Raft) func(*nats.Msg) {
+ 					raft.ServerID(req.NodeID),
+ 					raft.ServerAddress(req.NodeAddr), 0, 0)
+ 			}
+-			if err := future.Error(); err != nil {
++			// Raft may never answer a future it accepted before shutting
++			// down: don't wait forever.
++			if err := newTimeoutFuture(time.Now().Add(defaultRaftApplyTimeout), future).Error(); err != nil {
+ 				resp.Error = err.Error()
+ 			}
  		}
--		for _, stream := range snap.Streams {
--			r.incarnations[stream.Name] = append(r.incarnations[stream.Name], stream.CreationTimestamp)
--		}
- 		r.applied = metas[0].Index
- 		s.logger.Debugf("fsm: Restored Raft state from snapshot %s, recovered %d streams",
- 			metas[0].ID, len(snap.Streams))
-@@ -160,15 +210,8 @@ func (s *S
 ```
 
-**File**: `server/recovery_test.go` (modified, +135/-5)
+**File**: `server/server.go` (modified, +14/-8)
 ```diff
-@@ -134,8 +134,11 @@ func TestRuntimeSnapshotInstallStartsPartitions(t *testing.T) {
- 	require.NotNil(t, getPartitionLeader(t, 10*time.Second, "bar", 0, s1, s2))
- 	_, err = client.Publish(ctx, "bar", []byte("recreated"), lift.AckPolicyLeader())
- 	require.NoError(t, err)
--	leader := getMetadataLeader(t, 10*time.Second, s1, s2)
--	require.NoError(t, leader.getRaft().Snapshot().Error())
-+	// Compact both logs: whichever leads when s3 returns must send a
-+	// snapshot.
-+	waitForPartition(t, 10*time.Second, "new", 0, s1, s2)
-+	require.NoError(t, s1.getRaft().Snapshot().Error())
-+	require.NoError(t, s2.getRaft().Snapshot().Error())
+@@ -84,6 +84,7 @@ type Server struct {
+ 	metadata           *metadataAPI
+ 	shutdownCh         chan struct{}
+ 	raftInitialized    chan struct{}
++	raftInitOnce       sync.Once // Closes raftInitialized
+ 	raft               atomic.Value
+ 	leaderSub          *nats.Subscription
+ 	fsmMu              sync.Mutex    // Serializes FSM applies, restores and recovery
+@@ -269,12 +270,8 @@ func (s *Server) Stop() error {
+ 	s.logger.Info("Shutting down...")
  
- 	s3 = runServerWithConfig(t, s3Config)
- 	defer s3.Stop()
-@@ -252,10 +255,12 @@ func TestSnapshotInstallDuringReplayKeepsRecreatedStream(t *testing.T) {
- 	marker := filepath.Join(s3Config.DataDir, "streams", "bar", "marker")
- 	require.NoError(t, os.WriteFile(marker, nil, 0o600))
+ 	// Close the raftInitialized channel in case the Raft node was never
+-	// initialized to prevent a deadlock.
+-	select {
+-	case <-s.raftInitialized:
+-	default:
+-		close(s.raftInitialized)
+-	}
++	// initialized to prevent a deadlock (setRaft won't publish one now).
++	s.raftInitOnce.Do(func() { close(s.raftInitialized) })
  
--	// Compact the leader's log past what s3 has.
-+	// Compact both logs past what s3 has: whichever leads when s3 returns
-+	// must send a snapshot.
- 	require.NoError(t, client.CreateStream(ctx, "other", "other"))
--	leader := getMetadataLeader(t, 10*time.Second, s1, s2)
--	require.NoError(t, leader.getRaft().Snapshot().Error())
-+	waitForPartition(t, 10*time.Second, "other", 0, s1, s2)
-+	require.NoError(t, s1.getRaft().Snapshot().Error())
-+	require.NoError(t, s2.getRaft().Snapshot().Error())
+ 	close(s.shutdownCh)
+ 	if s.grpcServer != nil {
+@@ -664,10 +661,19 @@ func (s *Server) startRaftLeadershipLoop(node *raftNode) {
  
- 	s3 = runServerWithConfig(t, s3Config)
- 	defer s3.Stop()
-@@ -264,3 +269,128 @@ func TestSnapshotInstallDuringReplayKeepsRecreatedStream(t *testing.T) {
- 	_, err = os.Stat(marker)
- 	require.NoError(t, err, "data of the recreated stream removed")
+ // setRaft sets the Raft node for the server. This should only be called once
+ // on server start.
+-func (s *Server) setRaft(r *raftNode) {
++// setRaft publishes the Raft node. It returns false, publishing nothing, if
++// the server stopped meanwhile (Stop holds s.mu while stopping, and closed
++// raftInitialized): the caller shuts the node down.
++func (s *Server) setRaft(r *raftNode) bool {
++	s.mu.Lock()
++	defer s.mu.Unlock()
++	if s.shutdown {
++		return false
++	}
+ 	s.raft.Store(r)
+-	close(s.raftInitialized)
++	s.raftInitOnce.Do(func() { close(s.raftInitialized) })
+ 	s.logger.Debug("Raft node initialized")
++	return true
+ }
+ 
+ // getRaft returns the Raft node for the server.
+```
+
+**File**: `server/shutdown_test.go` (modified, +19/-0)
+```diff
+@@ -207,3 +207,22 @@ func TestStopDuringRecovery(t *testing.T) {
+ 		t.Fatal("Stop hung during recovery")
+ 	}
  }
 +
-+// createStreamLog returns a Raft command entry creating a stream this server
-+// ("z") doesn't replicate.
-+func createStreamLog(t *testing.T, name string, index, term uint64) *raft.Log {
-+	data, err := (&proto.RaftLog{Op: proto.Op_CREATE_STREAM, CreateStreamOp: &proto.CreateStreamOp{
-+		Stream: &proto.Stream{Name: name, Subject: name, CreationTimestamp: 1, Partitions: []*proto.Partition{{
-+			Stream: name, Subject: name, Replicas: []string{"a"}, Isr: []string{"a"}, Leader: "a"}}},
-+	}}).Marshal()
-+	require.NoError(t, err)
-+	return &raft.Log{Index: index, Term: term, Type: raft.LogCommand, Data: data}
-+}
-+
-+// Ensure entries recorded at startup are replayed as recovered and the last
-+// one finishes replay, while an entry that isn't recorded (it replaced the
-+// recorded tail) finishes replay before it's applied, as a new entry.
-+func TestApplyReplaysOnlyRecordedEntries(t *testing.T) {
-+	s, _ := newCommitSafetyServer(t)
-+	s.recovery = recoveryState{active: true, recorded: true, until: 12,
-+		entries: []recoveryEntry{{10, 1}, {11, 1}, {12, 1}}}
-+
-+	s.Apply(createStreamLog(t, "r1", 10, 1))
-+	require.True(t, s.recovery.active)
-+	require.True(t, s.metadata.GetPartition("r1", 0).recovered)
-+
-+	// Index 11 was overwritten in term 2: everything from it on is new.
-+	s.Apply(createStreamLog(t, "n1", 11, 2))
-+	require.False(t, s.recovery.active)
-+	require.False(t, s.metadata.GetPartition("n1", 0).recovered)
-+	require.False(t, s.metadata.GetPartition("r1", 0).recovered, "recovered partition not started")
-+
-+	// The last recorded entry finishes replay once applied.
-+	s.recovery = recoveryState{active: true, recorded: true, until: 21,
-+		entries: []recoveryEntry{{20, 1}, {21, 1}}}
-+	s.Apply(createStreamLog(t, "r2", 20, 1))
-+	require.True(t, s.recovery.active)
-+	s.Apply(createStreamLog(t, "r3", 21, 1))
-+	require.False(t, s.recovery.active)
-+	require.False(t, s.metadata.GetPartition("r2", 0).recovered)
-+	require.False(t, s.metadata.GetPartition("r3", 0).recovered)
-+}
-+
-+// Ensure no snapshot is taken mid-replay (deletions are pending).
-+func TestSnapshotRefusedDuringReplay(t *testing.T) {
-+	s, _ := newCommitSafetyServer(t)
-+	s.recovery.active = true
-+	_, err := s.Snapshot()
-+	require.Error(t, err)
-+	s.recovery.active = false
-+	_, err = s.Snapshot()
-+	require.NoError(t, err)
-+}
-+
-+// Ensure installing a snapshot again after a failed attempt (metadata lost or
-+// partial) keeps the data of the snapshot's streams.
-+func TestSnapshotInstallRetryKeepsData(t *testing.T) {
++// Ensure a server stopped while starting, after its Raft node started but
++// before it's published, fails to start cleanly: no double close of
++// raftInitialized, and the node is shut down.
++func TestStopBeforeRaftPublished(t *testing.T) {
 +	defer cleanupStorage(t)
-+	config := getTestConfig("a", true, 5050)
-+	s1 := runServerWithConfig(t, config)
-+	defer s1.Stop()
-+	getMetadataLeader(t, 10*time.Second, s1)
-+	client, err := lift.Connect([]string{"localhost:5050"})
-+	require.NoError(t, err)
-+	require.NoError(t, client.CreateStream(context.Background(), "foo", "foo"))
-+	_, err = client.Publish(context.Background(), "foo", []byte("m"), lift.AckPolicyAll())
-+	require.NoError(t, err)
-+	client.Close()
++	testBeforeSetRaft = func(s *Server) { require.NoError(t, s.Stop()) }
++	defer func() { testBeforeSetRaft = nil }()
 +
-+	snap, err := s1.Snapshot()
-+	require.NoError(t, err)
-+	s1.fsmMu.Lock()
-+	require.NoError(t, s1.metadata.Reset()) // As a failed attempt leaves it
-+	require.NoError(t, s1.installSnapshot(snap.(*fsmSnapshot).MetadataSnapshot))
-+	s1.fsmMu.Unlock()
-+	require.Equal(t, int64(0), s1.metadata.GetPartition("foo", 0).log.NewestOffset())
++	server := New(getTestConfig("a", true, 5050))
++	require.Error(t, server.Start())
++	require.NoError(t, server.Stop())
++
++	// The ports and data are free: a new server starts.
++	testBeforeSetRaft = nil
++	server = runServerWithConfig(t, getTestConfig("a", true, 5050))
++	defer server.Stop()
++	getMetadataLeader(t, 10*time.Second, server)
 +}
-+
-+// Ensure a restart removes stream da
-```
-
-**File**: `server/server.go` (modified, +1/-1)
-```diff
-@@ -64,7 +64,7 @@ type authzEnforcer struct {
- // RunServerWithConfig.
- type Server struct {
- 	started            int32  // Atomic: Start completed
--	startupRaftIndex   uint64 // Atomic: last index of the local Raft log when the server started
-+	startupRaftIndex   uint64 // Atomic: leader epochs this server may have led with state it no longer has (Raft log end at startup, raised by snapshot installs)
- 	fencesMu           sync.Mutex
- 	fences             map[fenceKey]struct{} // Leader epochs being fenced (see fenceRestartedLeader)
- 	fenceSlots         chan struct{}         // Limits concurrent fence attempts
 ```
 
 ---
 
-### Incident Patch 3: `1d3cb9ad` (2026-11-29)
-**Commit Message**: fix(server): address restarted leader review findings
+### Incident Patch 3: `a1b09414` (2026-11-30)
+**Commit Message**: fix(commitlog): address durability review findings
 
-- Compare logs by (epoch, end), including this server's own epoch: a
-  member with more of an earlier epoch (or with a later epoch this server
-  lost entirely) has messages it lacks. Ignoring members without the
-  fenced epoch let a restarted leader bump over committed messages.
-- Wait for every ISR member to answer before deciding, for at most
-  replica.max.lag.time; the HW-past-end signal is unreliable after a
-  real crash (recovery clamps it, checkpoints lag).
-- After handing off, leave the ISR (while it keeps MinISR members) until
-  caught up, so a failover can't elect the server lacking messages.
-- Becoming leader lowers a HW past the log end and checkpoints it
-  (covers followers that took the leader's HW before fetching too).
-- Single-replica partitions aren't fenced; the startup index includes
-  the latest snapshot's; one fence per epoch with a cap on concurrent
-  attempts; shutdown handoff skips partitions being fenced; reports past
-  the leader's end are dropped rather than clamped; wait logs are
-  rate-limited.
-- Tests: decision table with epochs, bump with no loss, single replica,
-  catch-up after handoff; CHANGELOG
+- A roll on a closed log (an append or the cleaner racing Close/Delete
+  with a full or old active segment) retried forever: it returns
+  ErrCommitLogClosed, and waits briefly while a truncation replaces the
+  active segment.
+- Syncing a segment's log no longer holds its lock: flushes (and the
+  roll's sync) don't stall appends and reads.
+- The checkpointed HW starts at -1 (HW 0 was never checkpointed without
+  a file), and the first flush after opening syncs the log.
+- Segments track whether they were written since their last sync: close
+  syncs only those, and data about to be deleted or replaced (retention,
+  truncation, Delete, Replace's original) isn't synced.
+- A failed directory sync after a segment replacement panics (the files
+  are already replaced).
+- fsOpHook is an atomic.Value (background flushers read it).
+- The server-level streams.concurrency.control seeding is reverted: it
+  breaks internal streams (#519).
+- Docs: deployment durability wording; flush.interval also sets the HW
+  checkpoint cadence and costs fsyncs.
+- Tests: a roll on a closed log returns; a flush's fsync doesn't block
+  appends.
 
-**File**: `CHANGELOG.md` (modified, +11/-8)
+**File**: `CHANGELOG.md` (modified, +2/-4)
 ```diff
-@@ -126,14 +126,17 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
-   kept their old messages and diverged while the leader wrote different ones
-   at the same offsets, and ISR additions it requested before restarting could
-   still apply. Now a server never leads an epoch it may have led before it
--  started: it asks the other ISR members for their end of that epoch and hands
--  the partition off to the one with the most of it; if none has more, it lowers
--  its high watermark to its log end (dropping what it lost) and leads in a new
--  epoch, which its followers reconcile with. If it lost committed messages and
--  an ISR member doesn't answer, it waits rather than lead without them.
--  Followers also never count an offset past their leader's log end. Upgrading:
--  stop every server first (a leader change to the same leader is now allowed),
--  as for the fixes below.
-+  started: it asks the other ISR members how far their logs go and hands the
-+  partition off to the one with the longest log (then leaves the ISR until it
-+  has caught up), or, if its own log is the longest, leads in a new epoch,
-+  which its followers reconcile with. It waits for every ISR member to answer,
-+  for at most `replica.max.lag.time`, before deciding (a member silent longer
-+  would have been dropped from the ISR by a leader anyway); partitions without
-+  other replicas aren't affected. A server becoming leader also lowers a high
-+  watermark past its log end to the log end, and a leader no longer counts an
-+  offset a follower reports past its own log end. Upgrading: stop every
-+  server first (a leader change to the same leader is now allowed), as for
-+  the fixes below.
- - **Adding a replica back to the ISR can no longer lose committed messages**
-   ([#492](https://github.com/liftbridge-io/liftbridge/issues/492)): the
-   partition leader kept committing without the replica until its own server
+@@ -65,10 +65,8 @@ This replaces the previous semantic versioning (v1.x.x) to better reflect the pr
+   watermark checkpoint is synced. New messages are flushed periodically
+   (`streams.flush.interval`, by default every 5s with the high watermark
+   checkpoint, which is now only rewritten when it changed). A failed fsync of
+-  a log on a flush, roll or truncation stops the server instead of being
+-  retried (the data it was for may be lost).
+-- **`streams.concurrency.control` in the server configuration is applied**:
+-  streams only used it when set on the stream itself.
++  a log on a flush, roll, truncation or segment replacement stops the server
++  instead of being retried (the data it was for may be lost).
+ - **A segment roll no longer races an append**
+   ([#484](https://github.com/liftbridge-io/liftbridge/issues/484)): an
+   age-based segment roll (`streams.segment.max.age`) from the log cleaner
 ```
 
-**File**: `server/commitlog/commitlog.go` (modified, +2/-2)
+**File**: `documentation/configuration.md` (modified, +1/-1)
 ```diff
-@@ -454,8 +454,8 @@ func (l *commitLog) SetHighWatermark(hw int64) {
- }
- 
- // OverrideHighWatermark sets the high watermark on the log using the given
--// value, even if the value is less than the current HW. This is used for unit
--// testing purposes.
-+// value, even if the value is less than the current HW (e.g. to lower it to
-+// the log end when a server becomes leader).
- func (l *commitLog) OverrideHighWatermark(hw int64) {
- 	l.mu.Lock()
- 	l.hw = hw
+@@ -179,7 +179,7 @@ overriding these settings.
+ | retention.max.messages | | The maximum size a stream's log can grow to, in number of messages, before we will discard old log segments to free up space. A value of 0 indicates no limit. | int64 | 0 | |
+ | retention.max.age | | The TTL for stream log segment files, after which they are deleted. A value of 0 indicates no TTL. | duration | 168h | |
+ | cleaner.interval | | The frequency to check if a new stream log segment file should be rolled and whether any segments are eligible for deletion based on the retention policy or compaction if enabled. | duration | 5m | |
+-| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), if less than the high watermark checkpoint interval (5s), which flushes them otherwise. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (with the high watermark checkpoint, every 5s) | |
++| flush.interval | | How often each stream log's new messages are flushed to disk (fsync), and its high watermark checkpointed, if less than 5s (they are every 5s otherwise; larger values have no effect). Each flush of a busy log costs a couple of fsyncs: keep it well above your disk's fsync latency times the number of partitions. Server-wide; durability against a node failure mainly comes from replication (see Deployment). | duration | 0 (every 5s) | |
+ | segment.max.bytes | | The maximum size of a single stream log segment file in bytes. Retention is always done a file at a time, so a larger segment size means fewer files but less granular control over retention. | int64 | 268435456 | |
+ | segment.max.age | | The maximum time before a new stream log segment is rolled out. A value of 0 means new segments will only be rolled when `segment.max.bytes` is reached. Retention is always done a file at a time, so a larger value means fewer files but less granular control over retention. | duration | value of `retention.max.age` | |
+ | compact.enabled | | Enables stream log compaction. Compaction works by retaining only the latest message for each key and discarding older messages. The frequency in which compaction runs is controlled by `cleaner.interval`. | bool | false | |
 ```
 
-**File**: `server/commitlog/interface.go` (modified, +2/-2)
+**File**: `documentation/deployment.md` (modified, +6/-5)
 ```diff
-@@ -46,8 +46,8 @@ type CommitLog interface {
- 	SetHighWatermark(hw int64)
+@@ -114,14 +114,15 @@ $ make kind-down
  
- 	// OverrideHighWatermark sets the high watermark on the log using the given
--	// value, even if the value is less than the current HW. This is used for
--	// unit testing purposes.
-+	// value, even if the value is less than the current HW (e.g. to lower it
-+	// to the log end when a server becomes leader).
- 	OverrideHighWatermark(hw int64)
+ Liftbridge, like Kafka, relies on replication for durability: with
+ `AckPolicy_ALL`, a message is acknowledged once every in-sync replica has it,
+-so it survives the loss of any of them (keep `clustering.replication.max`
+-replicas on separate failure domains, and `clustering.min.insync.replicas`
+-above 1). Each server also makes its logs durable locally: a segment is
++so it survives the loss of any of them (create streams with a replication
++factor of 3 or more, keep the replicas on separate failure domains, and set
++`clustering.min.insync.replicas` above 1). Each server also makes its logs durable locally: a segment is
+ synced to disk before the next one is started, logs are synced when closed,
+ and new messages are flushed every `streams.flush.interval` (by default with
+ the high watermark checkpoint, every 5 seconds). After a power loss, a server
+-may lose at most the messages written since its last flush, which it gets
+-back from the other replicas.
++may lose the messages written since its last flush; the other replicas still
++have the committed ones, so don't let several replicas of a partition lose
++power at once.
  
- 	// HighWatermark returns the high watermark for the log.
+ ## Shutdown
+ 
 ```
 
-**File**: `server/fence.go` (modified, +114/-49)
+**File**: `server/commitlog/commitlog.go` (modified, +11/-1)
 ```diff
-@@ -10,6 +10,11 @@ import (
- 	proto "github.com/liftbridge-io/liftbridge/server/protocol"
- )
+@@ -133,6 +133,8 @@ func New(opts Options) (CommitLog, error) {
+ 		deleteCleaner:    cleaner,
+ 		compactCleaner:   compactCleaner,
+ 		hw:               -1,
++		checkpointedHW:   -1,
++		syncedGen:        ^uint64(0), // Sync once after opening (data may be only in the page cache)
+ 		closed:           make(chan struct{}),
+ 		hwWaiters:        make(map[contextReader]chan bool),
+ 		leaderEpochCache: epochCache,
+@@ -823,6 +825,13 @@ func (l *commitLog) checkAndPerformSplit() (bool, error) {
+ 		// no writes meanwhile; a truncation may close or replace it.
+ 		if err := activeSegment.Sync(); err != nil {
+ 			if errors.Cause(err) == ErrSegmentClosed {
++				if l.IsClosed() {
++					return false, ErrCommitLogClosed
++				}
++				if l.activeSegment() == activeSegment {
++					// A truncation is replacing it: wait for the new one.
++					time.Sleep(time.Millisecond)
++				}
+ 				continue
+ 			}
+ 			panic(errors.Wrap(err, "failed to sync segment before rolling"))
+@@ -1084,7 +1093,8 @@ func (l *commitLog) flushLoop() {
  
-+// maxConcurrentFences limits how many fence attempts run at once (each makes
-+// a Raft proposal), so a server restarting with many led partitions doesn't
-+// flood the metadata leader.
-+const maxConcurrentFences = 16
-+
- // fenceKey identifies a partition leader epoch being fenced by this server.
- // Partition objects are replaced (resume, restore), so the fence looks the
- // partition up each time.
-@@ -19,12 +24,24 @@ type fenceKey struct {
- 	epoch     uint64
- }
+ // flush syncs the active segment's log if it was written since the last
+ // flush, then checkpoints the HW if it changed since the last checkpoint. The
+-// sync runs outside the log lock (appends and HW updates go on meanwhile).
++// sync holds no log or segment lock (appends, reads and HW updates go on
++// meanwhile).
+ func (l *commitLog) flush() error {
+ 	l.checkpointMu.Lock()
+ 	defer l.checkpointMu.Unlock()
+```
+
+**File**: `server/commitlog/durability_test.go` (modified, +74/-3)
+```diff
+@@ -21,7 +21,7 @@ type opLog struct {
  
-+// logEnd is a position in a partition's log: the largest leader epoch at most
-+// the fenced one, and that epoch's last offset. Entries of the same epoch at
-+// the same offset are identical, so of two logs the one with the larger
-+// (epoch, end) has every entry the other has up to its end, and more.
-+type logEnd struct {
-+	epoch uint64
-+	end   int64
-+}
-+
-+func (a logEnd) longerThan(b logEnd) bool {
-+	return a.epoch > b.epoch || (a.epoch == b.epoch && a.end > b.end)
-+}
-+
- // memberEnd is what an ISR member reported about the fenced epoch.
- type memberEnd struct {
- 	id       string
--	answered bool // It answered with the epoch's end
--	epoch    uint64
--	end      int64
-+	answered bool // It reported its log end
-+	logEnd
- }
- 
- // fenceAction is what fencing a restarted leader's epoch does next.
-@@ -36,44 +53,72 @@ const (
- 	fenceBump                       // Lead in a new leader epoch
- )
- 
--// decideFence decides how to fence leader epoch e, given this server's end of
--// that epoch, whether its HW is past its log end (it lost messages it had
--// committed), and what the other ISR members reported. A member that has the
--// epoch with a longer end has messages this server lost: it takes over. If
--// none does, this server leads in a new epoch, unless it lost committed
--// messages and some member didn't answer (that member may have them).
--func decideFence(e uint64, ownEnd int64, lostCommitted bool, members []memberEnd) (fenceAction, string) {
-+// decideFence decides how to fence a leader epoch given this server's log end
-+// and what the other ISR members reported. Committed messages are on every
-+// ISR member, but writes aren't fsynced, so after a crash any of them may have
-+// lost some: the longest log takes over (or this server, in a new epoch, if
-+// it's the longest). While a member hasn't answered it may be the longest, so
-+// it waits, unless waitedEnough: a member silent that long would have been
-+// dropped from the ISR by a leader anyway.
-+func decideFence(own logEnd, members []memberEnd, waitedEnough bool) (fenceAction, string) {
- 	var (
- 		best       string
--		bestEnd    = ownEnd
-+		bestEnd    = own
- 		unanswered = false
- 	)
- 	for _, m := range members {
- 		if !m.answered {
- 			unanswered = true
- 			continue
+ func recordOps(t *testing.T) *opLog {
+ 	o := &opLog{synced: make(map[string]int64)}
+-	fsOpHook = func(op, path string) {
++	fsOpHook.Store(func(op, path string) {
+ 		o.mu.Lock()
+ 		defer o.mu.Unlock()
+ 		o.ops = append(o.ops, op+" "+filepath.Base(path))
+@@ -30,8 +30,8 @@ func recordOps(t *testing.T) *opLog {
+ 				o.synced[path] = fi.Size()
+ 			}
  		}
--		if m.epoch == e && m.end > bestEnd {
--			best, bestEnd = m.id, m.end
-+		if m.longerThan(bestEnd) {
-+			best, bestEnd = m.id, m.logEnd
- 		}
- 	}
-+	if unanswered && !waitedEnough {
-+		return fenceWait, ""
-+	}
- 	if best != "" {
- 		return fenceHandOff, best
- 	}
--	if lostCommitted && unanswered {
--		return fenceWait, ""
 -	}
- 	return fenceBump, ""
- }
- 
-+// startFence starts fencing the given leader epoch unless it's already being
-+// fenced.
-+func (s *Server) startFence(key fenceKey) {
-+	s.fencesMu.Lock()
-+	defer s.fencesMu.Unlock()
-+	if s.fences == nil {
-+		s.fences = make(map[fenceKey]struct{})
-+		s.fenceSlots = make(chan struct{}, maxConcurrentFences)
-+	}
-+	if _, ok := s.fences[key]; ok {
-+		return
-+	}
-+	s.fences[key] = struct{}{}
-+	s.logger.Infof("Partition [stream=%s, partition=%d] may have been led by this server in epoch %d "+
-+		"before it started; fencing that epoch before leading", key.stream, key.partition, key.epoch)
-+	s.startGoroutine(func() {
-+		s.fenceRestartedLeader(key)
-+		s.fencesMu.Lock()
-+		delete(s.fences, key)
-+		s.fencesMu.Unlock()
+-	t.Cleanup(func() { fsOpHook = nil })
 +	})
-+}
-+
- // fenceRestartedLeader fences a leader epoch this server may have led before
- // it started (see partition.mustFence), so it never continues that term: it
--// hands the leadership off to an ISR member whose log has more of the epoch,
--// or moves to a new leader epoch (followers then reconcile with it). It
--// retries until the partition's leader or epoch changes or the server stops.
-+// hands the leadership off to the ISR member with the longest log, or moves to
-+// a new leader epoch (followers then reconcile with it). It retries until the
-+// partition's leader or epoch changes or the server stops.
- func (s *Server) fenceRestartedLeader(key fenceKey) {
--	self := s.config.Clustering.ServerID
--	backoff := 100 * time.Millisecond
-+	var (
-+		self     = s.config.Clustering.ServerID
-+		started  = time.Now()
-+		backoff  = 100 * time.Millisecond
-+		lastWarn time.Time
-+	)
- 	for {
- 		select {
- 		case <-s.shutdownCh:
-@@ -87,28 +132,37 @@ func (s *Server) fenceRestartedLeader(key fenceKey) {
- 		if leader, epoch := p.GetLeader(); leader != self || epoch != key.epoch {
- 			return //
-```
-
-**File**: `server/fence_test.go` (modified, +67/-44)
-```diff
-@@ -15,47 +15,37 @@ import (
- 	"github.com/liftbridge-io/liftbridge/server/commitlog"
- )
- 
--// Ensure the fence hands a restarted leader's epoch to the member with the
--// longest log of it, leads in a new epoch when nobody has more, and waits when
--// this server lost committed messages and a member that may have them didn't
--// answer.
-+// Ensure the fence hands a restarted leader's epoch to the ISR member with the
-+// longest log (comparing (epoch, end): a member with more of an earlier epoch
-+// counts when this server has nothing of a later one), leads in a new epoch
-+// when it's the longest, and waits for every member to answer unless it has
-+// waited long enough.
- func TestDecideFence(t *testing.T) {
-+	m := func(id string, epoch uint64, end int64) memberEnd {
-+		return memberEnd{id: id, answered: true, logEnd: logEnd{epoch, end}}
-+	}
- 	for _, tc := range []struct {
--		name          string
--		ownEnd        int64
--		lostCommitted bool
--		members       []memberEnd
--		action        fenceAction
--		candidate     string
-+		name         string
-+		own          logEnd
-+		members      []memberEnd
-+		waitedEnough bool
-+		action       fenceAction
-+		candidate    string
- 	}{
--		{"alone", 9, false, nil, fenceBump, ""},
--		{"members shorter", 9, false, []memberEnd{
--			{id: "b", answered: true, epoch: 5, end: 7},
--			{id: "c", answered: true, epoch: 5, end: 9},
--		}, fenceBump, ""},
--		{"longest member takes over", 5, false, []memberEnd{
--			{id: "b", answered: true, epoch: 5, end: 7},
--			{id: "c", answered: true, epoch: 5, end: 9},
--		}, fenceHandOff, "c"},
--		{"member without the epoch doesn't count", 5, false, []memberEnd{
--			{id: "b", answered: true, epoch: 3, end: 20},
--		}, fenceBump, ""},
--		{"unanswered member, nothing lost", 9, false, []memberEnd{
--			{id: "b"},
--		}, fenceBump, ""},
--		{"lost committed, member unanswered", 5, true, []memberEnd{
--			{id: "b"},
--		}, fenceWait, ""},
--		{"lost committed, longer member answered", 5, true, []memberEnd{
--			{id: "b"},
--			{id: "c", answered: true, epoch: 5, end: 8},
--		}, fenceHandOff, "c"},
--		{"lost committed, all answered shorter", 5, true, []memberEnd{
--			{id: "b", answered: true, epoch: 5, end: 4},
--		}, fenceBump, ""},
-+		{"alone", logEnd{5, 9}, nil, false, fenceBump, ""},
-+		{"members shorter", logEnd{5, 9}, []memberEnd{m("b", 5, 7), m("c", 5, 9)}, false, fenceBump, ""},
-+		{"longest member takes over", logEnd{5, 5}, []memberEnd{m("b", 5, 7), m("c", 5, 9)}, false, fenceHandOff, "c"},
-+		{"member with more of an earlier epoch", logEnd{3, 89}, []memberEnd{m("b", 3, 100)}, false, fenceHandOff, "b"},
-+		{"member with a later epoch this server lost", logEnd{3, 89}, []memberEnd{m("b", 5, 80)}, false, fenceHandOff, "b"},
-+		{"member with less of an earlier epoch", logEnd{5, 9}, []memberEnd{m("b", 3, 100)}, false, fenceBump, ""},
-+		{"member without any epoch", logEnd{3, 9}, []memberEnd{m("b", 0, 20)}, false, fenceBump, ""},
-+		{"unanswered member", logEnd{5, 9}, []memberEnd{{id: "b"}}, false, fenceWait, ""},
-+		{"unanswered member, longer one answered", logEnd{5, 5}, []memberEnd{{id: "b"}, m("c", 5, 9)}, false, fenceWait, ""},
-+		{"unanswered member, waited enough", logEnd{5, 9}, []memberEnd{{id: "b"}}, true, fenceBump, ""},
-+		{"unanswered member, waited enough, longer answered", logEnd{5, 5}, []memberEnd{{id: "b"}, m("c", 5, 9)}, true, fenceHandOff, "c"},
- 	} {
- 		t.Run(tc.name, func(t *testing.T) {
--			action, candidate := decideFence(5, tc.ownEnd, tc.lostCommitted, tc.members)
-+			action, candidate := decideFence(tc.own, tc.members, tc.waitedEnough)
- 			require.Equal(t, tc.action, action)
- 			require.Equal(t, tc.candidate, candidate)
- 		})
-@@ -79,14 +69,13 @@ func TestLeaderBump(t *testing.T) {
- 	require.True(t, ok)
- 	requireLeader(t, p, "a", 10)
- 
--	// Electing the current leader on behalf of another leader isn't a bump.
--	require.Error(t, m.checkChangeLeaderPreconditions(changeLeaderOp("a", "b", 10)))
-+	// A bump for an earlier leader epoch is refused.
-+	require.Error(t, m.checkChangeLeaderPreconditions(changeLeaderOp("a", "a", 5)))
++	t.Cleanup(func() { fsOpHook.Store(func(op, path string) {}) })
+ 	return o
  }
  
--// Ensure a single server restarted while leading a partition leads it again in
--// a new leader epoch (it fences the epoch it may have led before) and takes
--// writes.
--func TestRestartedLeaderBumpsEpoch(t *testing.T) {
-+// Ensure a single-replica partition (nobody to diverge from) isn't fenced: a
-+// server restarted while leading it leads it again and takes writes.
-+func TestRestartedSingleReplicaLeaderLeads(t *testing.T) {
- 	defer cleanupStorage(t)
- 	config := getTestConfig("a", true, 5050)
- 	s1 := runServerWithConfig(t, config)
-@@ -107,7 +96,7 @@ func TestRestartedLeaderBumpsEpoch(t *testing.T) {
- 		p := s1.metadata.GetPartition("foo", 0)
- 		if p != nil && p.IsLeader() {
- 			_, epoch := p.GetLeader()
--			require.Greater(t, epoch, before, "led again in the same epoch")
-+			require.Equal(t, before, epoch)
- 			break
- 		}
- 		require.True(t, time.Now().Before(deadline), "restarted server never led again")
-@@ -132,7 
-```
-
-**File**: `server/handoff.go` (modified, +1/-1)
-```diff
-@@ -134,7 +134,7 @@ func (s *Server) handOffLedPartitions(ctx context.Context) bool {
- 		if ctx.Err() != nil {
- 			return false
- 		}
--		if leader, _ := p.GetLeader(); leader != self || p.IsPaused() || p.ISRSize() <= 1 {
-+		if leader, _ := p.GetLeader(); leader != self || p.IsPaused() || p.ISRSize() <= 1 || p.isFencing() {
- 			continue
- 		}
- 		candidate, epoch := p.handoffCandidate()
-```
-
-**File**: `server/partition.go` (modified, +28/-7)
-```diff
-@@ -849,13 +849,8 @@ func (p *partition) startLeadingOrFollowing() error {
- 		if err := p.stopLeadingOrFollowing(); err != nil {
- 			return err
- 		}
--		if p.fencingEpoch != p.LeaderEpoch {
--			p.fencingEpoch = p.LeaderEpoch
--			p.srv.logger.Infof("Partition %s was led by this server in epoch %d before it started, "+
--				"fencing that epoch before leading", p, p.LeaderEpoch)
--			key := fenceKey{stream: p.Stream, partition: p.Id, epoch: p.LeaderEpoch}
--			p.srv.startGoroutine(func() { p.srv.fenceRestartedLeader(key) })
--		}
-+		p.fencingEpoch = p.LeaderEpoch
-+		p.srv.startFence(fenceKey{stream: p.Stream, partition: p.Id, epoch: p.LeaderEpoch})
- 		return nil
- 	}
- 	if p.Leader == p.srv.config.Clustering.ServerID {
-@@ -929,6 +924,18 @@ func (p *partition) becomeLeader(epoch uint64) error {
- 		return errors.Wrap(err, "failed to update leader epoch on log")
- 	}
- 
-+	// A HW past the log end (taken from the previous leader before fetching
-+	// the messages, or kept across a crash that lost them) would make new
-+	// messages at those offsets look committed before they are.
-+	if newest := p.log.NewestOffset(); p.log.HighWatermark() > newest {
-+		p.srv.logger.Warnf("Lowering HW of partition %s from %d to its log end %d on becoming leader",
-+			p, p.log.HighWatermark(), newest)
-+		p.log.OverrideHighWatermark(newest)
-+		if err := p.log.CheckpointHW(); err != nil {
-+			return errors.Wrap(err, "failed to checkpoint HW")
+@@ -315,3 +315,74 @@ func TestLowerHWCheckpointIsDurable(t *testing.T) {
+ 	require.GreaterOrEqual(t, checkpoint, 0)
+ 	require.Greater(t, ops.after(checkpoint, "dirsync", ""), checkpoint, "lowered HW not made durable")
+ }
++
++// Ensure an append (or a cleaner roll) on a closed log whose active segment is
++// due to roll returns instead of retrying forever.
++func TestRollOnClosedLogReturns(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	cl, err := New(durabilityOptions(path))
++	require.NoError(t, err)
++	l := cl.(*commitLog)
++	for !l.activeSegment().CheckSplit(0) {
++		appendN(t, l, 1)
++	}
++	require.NoError(t, l.Close())
++
++	done := make(chan error, 2)
++	go func() {
++		_, err := l.Append([]*Message{{Value: []byte("x")}})
++		done <- err
++	}()
++	go func() {
++		_, err := l.rollIfDue()
++		done <- err
++	}()
++	for i := 0; i < 2; i++ {
++		select {
++		case err := <-done:
++			require.Error(t, err)
++		case <-time.After(3 * time.Second):
++			t.Fatal("a roll on a closed log never returned")
 +		}
 +	}
-+
- 	// Start the term with this replica's offset at its log end and every
- 	// other ISR member's unknown. Offsets from an earlier term (this server
- 	// may have led before, and followers may have truncated since) must not
-@@ -2535,10 +2542,24 @@ func (p *partition) markPendingExpand(r *replicator, inSync bool) (epoch uint64,
- // the entries that assigned them, so any epoch up to the local Raft log's last
- // index at startup may have been. Leading it again would continue a term whose
- // state (the log tail, pending ISR additions) may be gone.
-+//
-+// A partition with no other replica has nobody to diverge from and an ISR that
-+// can't grow: it isn't fenced (becoming leader lowers its HW to its log end).
- func (p *partition) mustFence(epoch uint64) bool {
-+	if len(p.replicas) <= 1 {
-+		return false
-+	}
- 	return epoch <= atomic.LoadUint64(&p.srv.startupRaftIndex)
- }
- 
-+// isFencing reports whether this server is fencing the epoch it leads the
-+// partition in (see mustFence).
-+func (p *partition) isFencing() bool {
-+	p.mu.RLock()
-+	defer p.mu.RUnlock()
-+	return p.Leader == p.srv.config.Clustering.ServerID && p.fencingEpoch == p.LeaderEpoch && !p.isLeading
 +}
 +
- // epochEnd returns the largest leader epoch in the partition's log at most the
- // given one and its last offset, or false if the partition has no log here.
- func (p *partition) epochEnd(epoch uint64) (uint64, int64, bool) {
++// Ensure appends don't wait for a flush's fsync.
++func TestFlushDoesNotBlockAppends(t *testing.T) {
++	path := tempDir(t)
++	defer remove(t, path)
++	cl, err := New(Options{Path: path, MaxSegmentBytes: 1 << 20, CleanerInterval: time.Hour, HWCheckpointInterval: time.Hour})
++	require.NoError(t, err)
++	l := cl.(*commitLog)
++	defer l.Close()
++	appendN(t, l, 1)
++
++	syncing := make(chan struct{})
++	release := make(chan struct{})
++	fsOpHook.Store(func(op, path string) {
++		if op == "sync" && strings.HasSuffix(path, logSuffix) {
++			close(syncing)
++			<-release
++		}
++	})
++	defer fsOpHook.Store(func(op, path string) {})
++	flushed := make(chan error, 1)
++	go func() { flushed <- l.flush() }()
++	<-syncing
++
++	appended := make(chan error, 1)
++	go func() {
++		_, err := l.Append([]*Message{{Value: []byte("x")}})
++		appended <- err
++	}()
++	select {
++	case err := <-appended:
++		require.NoError(t, err)
++	case <-time.After(time.Second):
++		close(release)
++		t.Fatal("append waited for the flush's fsync")
++	}
++	close(release)
++	require.NoError(t, <-flushed)
++}
 ```
 
-**File**: `server/raft.go` (modified, +5/-0)
+**File**: `server/commitlog/segment.go` (modified, +40/-16)
 ```diff
-@@ -488,12 +488,17 @@ func (s *Server) createRaftNode() (*raftNode, bool, error) {
- 
- 	// Leader epochs are Raft indices: any epoch up to here may have been led
- 	// by this server before it started (see partition.mustFence).
-+	// The log store may end below an installed snapshot's index (log
-+	// compaction keeps its own last index), so take the larger.
- 	lastIndex, err := logStore.LastIndex()
- 	if err != nil {
- 		tr.Close()
- 		logStore.Close()
- 		return nil, false, err
+@@ -69,6 +69,7 @@ type segment struct {
+ 	waiters        map[interface{}]chan struct{}
+ 	sealed         bool
+ 	closed         bool
++	dirty          bool // Written since its log was last synced
+ 	replaced       bool
+ 	deleted        bool // marked for deletion, excluded from read path
+ 	// uncleanIndex records whether the index was found preallocated past its
+@@ -306,6 +307,7 @@ func (s *segment) write(p []byte, entries []*entry) (n int, err error) {
+ 		return 0, ErrSegmentClosed
  	}
-+	if metas, err := snapshots.List(); err == nil && len(metas) > 0 && metas[0].Index > lastIndex {
-+		lastIndex = metas[0].Index
-+	}
- 	atomic.StoreUint64(&s.startupRaftIndex, lastIndex)
+ 	n, err = s.writer.Write(p)
++	s.dirty = true
+ 	if err != nil {
+ 		return n, errors.Wrap(err, "log write failed")
+ 	}
+@@ -394,13 +396,22 @@ func (s *segment) Close() error {
+ }
  
- 	// Instantiate the Raft node.
+ func (s *segment) close() error {
++	return s.closeSync(true)
++}
++
++// closeSync closes the segment, syncing its log first if sync is set and it
++// was written since it was last synced (not for data about to be deleted).
++func (s *segment) closeSync(sync bool) error {
+ 	if s.closed {
+ 		return nil
+ 	}
+ 	// The log before the index: a cleanly closed index vouches for the log
+ 	// (see recover), so it must not reach the disk first.
+-	if err := syncFile(s.log); err != nil {
+-		return err
++	if sync && s.dirty {
++		if err := syncFile(s.log); err != nil {
++			return err
++		}
++		s.dirty = false
+ 	}
+ 	if err := s.log.Close(); err != nil {
+ 		return err
+@@ -417,26 +428,34 @@ func (s *segment) close() error {
+ // vouches for the log, see recover). It returns ErrSegmentClosed if the
+ // segment was closed (closing syncs it).
+ func (s *segment) Sync() error {
+-	s.RLock()
+-	defer s.RUnlock()
+-	if s.closed {
+-		return ErrSegmentClosed
+-	}
+-	if err := syncFile(s.log); err != nil {
++	if err := s.SyncLog(); err != nil {
+ 		return err
+ 	}
+ 	return s.Index.Sync()
+ }
+ 
+-// SyncLog makes the segment's log durable. It returns ErrSegmentClosed if the
+-// segment was closed (closing syncs it).
++// SyncLog makes the segment's log durable, without holding the segment's lock
++// during the sync (appends and reads go on). It returns ErrSegmentClosed if
++// the segment was closed (closing syncs it).
+ func (s *segment) SyncLog() error {
+-	s.RLock()
+-	defer s.RUnlock()
++	s.Lock()
+ 	if s.closed {
++		s.Unlock()
+ 		return ErrSegmentClosed
+ 	}
+-	return syncFile(s.log)
++	log := s.log
++	s.dirty = false // Writes from here on make it dirty again
++	s.Unlock()
++	if err := syncFile(log); err != nil {
++		s.RLock()
++		closed := s.closed
++		s.RUnlock()
++		if closed && errors.Is(err, os.ErrClosed) {
++			return ErrSegmentClosed // Closed meanwhile (closing syncs it)
++		}
++		return err
++	}
++	return nil
+ }
+ 
+ // Cleaned creates a cleaned segment for this segment.
+@@ -455,7 +474,7 @@ func (s *segment) Replace(old *segment) error {
+ 	defer s.Unlock()
+ 	old.Lock()
+ 	defer old.Unlock()
+-	if err := old.close(); err != nil {
++	if err := old.closeSync(false); err != nil { // Its data is being replaced
+ 		return err
+ 	}
+ 	if err := s.close(); err != nil {
+@@ -470,8 +489,9 @@ func (s *segment) Replace(old *segment) error {
+ 		return err
+ 	}
+ 	// Make the renames durable: until then the old files may come back.
++	// The files are already replaced: a failure can't be undone or retried.
+ 	if err := syncDir(s.path); err != nil {
+-		return err
++		panic(errors.Wrap(err, "failed to make segment replacement durable"))
+ 	}
+ 	s.suffix = ""
+ 	log, err := os.OpenFile(s.logPath(), os.O_RDWR|os.O_CREATE|os.O_APPEND, 0644)
+@@ -542,7 +562,11 @@ func (s *segment) findEntryByTimestamp(timestamp int64) (*entry, error) {
+ 
+ // Delete closes the segment and then deletes its log and index files.
+ func (s *segment) Delete() error {
+-	if err := s.Close(); err != nil {
++	// Its data is about to be removed: don't sync it.
++	s.Lock()
++	err := s.closeSync(false)
++	s.Unlock()
++	if err != nil {
+ 		return err
+ 	}
+ 	s.Lock()
+```
+
+**File**: `server/commitlog/util.go` (modified, +4/-3)
+```diff
+@@ -5,6 +5,7 @@ import (
+ 	"os"
+ 	"path/filepath"
+ 	"sort"
++	"sync/atomic"
+ 
+ 	"github.com/pkg/errors"
+ )
+@@ -125,10 +126,10 @@ func syncDir(path string) error {
+ // fsOpHook, if set, is called before each file operation that matters for
+ // durability: "create", "sync", "dirsync", "rename", "unlink", "checkpoint"
+ // (tests check their order).
+-var fsOpHook func(op, path string)
++var fsOpHook atomic.Value // func(op, path string)
+ 
+ func fsOp(op, path string) {
+-	if fsOpHook != nil {
+-		fsOpHook(op, path)
++	if hook, ok := fsOpHook.Load().(func(op, path string)); ok && hook != nil {
++		hook(op, path)
+ 	}
+ }
+```
+
+**File**: `server/partition.go` (modified, +0/-1)
+```diff
+@@ -220,7 +220,6 @@ func (s *Server) newPartition(protoPartition *proto.Partition, recovered bool, c
+ 		AutoPauseDisableIfSubscribers: s.config.Streams.AutoPauseDisableIfSubscribers,
+ 		MinISR:                        s.config.Clustering.MinISR,
+ 		Encryption:                    s.config.Streams.Encryption,
+-		ConcurrencyControl:            s.config.Streams.ConcurrencyControl,
+ 	}
+ 	streamsConfig.ApplyOverrides(config)
+ 	var (
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #511** (2026-11-30): fix(server): wake idle followers when the HW advances (@xe-nvdk)
-- **PR #510** (2026-11-30): test(server): wait for the installed snapshot's index (@xe-nvdk)
-- **PR #509** (2026-11-30): fix(server): log warnings and errors during startup Raft replay (@xe-nvdk)
-- **PR #507** (2026-11-30): fix(commitlog): make cleaning safe against concurrent truncate and close (@xe-nvdk)
-- **PR #504** (2026-11-30): fix(server): start partitions after snapshot-covered restarts and installs (@xe-nvdk)
-- **PR #500** (2026-11-30): fix(server): never continue a leader epoch led before a restart (@xe-nvdk)
+- **PR #552** (2026-12-01): test: check rogue routes on the accepting side (@xe-nvdk)
+- **PR #537** (2026-12-01): feat!: move the API and the Go client into this repository (@xe-nvdk)
+- **PR #535** (2026-12-01): feat!: streams by name only; NATS subjects are internal (API v3) (@xe-nvdk)
+- **PR #531** (2026-11-30): feat: run NATS inside every node and mesh nodes over routes (@xe-nvdk)
+- **PR #530** (2026-11-30): fix: authorization coverage, log redaction, Go 1.27 and dependency updates (@xe-nvdk)
+- **PR #524** (2026-12-01): fix(api): serialize PublishAsync stream.Send calls (@aloneangel45)
 
 ---
 
@@ -3060,13 +2723,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. commitlog): address clean/truncate review findings
+## X. commitlog): make logs durable across power loss
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in liftbridge-io/liftbridge. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `45c83fc0`: commitlog): address clean/truncate review findings. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `89abe645`: commitlog): make logs durable across power loss. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -3074,29 +2737,34 @@ Subsystems managing Go data structures, boundary deserialization, API parsing, o
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-  log is still open and the segment is still part of it, unchanged since it
-  was rewritten, and stops if a truncation reached the high watermark it
-  compacts up to; retention changes the segment list under the lock; read
-  errors abort instead of truncating the copy; rolling a new segment is atomic
-  with truncation; and readers in a segment retention deletes move on instead
-  of failing. A truncation waits at most for one segment to be installed (its
-  renames and reopening its index). Compaction also no longer rewrites
-  segments it has nothing to remove from on every run.
+- **Commit logs survive power loss**
+  ([#482](https://github.com/liftbridge-io/liftbridge/issues/482),
+  [#506](https://github.com/liftbridge-io/liftbridge/issues/506)): nothing
+  fsynced segment data, so after a power loss or OS crash (unlike a process
+  kill) a log could fail to open (a segment other than the last one
+  incomplete, or a cleanly closed index over lost data) or silently lose
+  committed messages (a compacted or truncated segment replaced by an
+  unsynced copy). Now data is made durable before what vouches for it: a
+  segment is synced before the next one is created, a log is synced before
+  its index on close, a compacted or truncated copy is synced before it
+  replaces the original (and the directory after), a truncation is durable
+  before the leader epoch checkpoint records it, and a lowered high
+  watermark checkpoint is synced. New messages are flushed periodically
+  (`streams.flush.interval`, by default every 5s with the high watermark
+  checkpoint, which is now only rewritten when it changed). A failed fsync of
+  a log on a flush, roll or truncation stops the server instead of being
+  retried (the data it was for may be lost).
+- **`streams.concurrency.contr
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-  log is still open and the segment still part of it, and stops if a
-  truncation reached the high watermark it compacts up to; retention changes
-  the segment list under the lock; read errors abort instead of truncating
-  the copy; rolling a new segment is atomic with truncation; and readers in a
-  segment retention deletes move on instead of failing. A truncation waits at
-  most for one segment to be installed.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `45c83fc0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `89abe645` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
