@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T12:34:04.442Z",
+  "updated_at": "2026-12-01T12:44:02.251Z",
   "statistics": {
-    "total_nodes": 659,
-    "total_edges": 252,
+    "total_nodes": 660,
+    "total_edges": 254,
     "domain_distribution": {
       "D": 384,
       "M": 1,
-      "H": 137,
+      "H": 138,
       "J": 23,
       "K": 43,
       "L": 10,
@@ -22,9 +22,9 @@
       "A": 1
     },
     "relation_distribution": {
-      "CONSTRAINED_BY_ARCHITECTURE": 246,
+      "CONSTRAINED_BY_ARCHITECTURE": 247,
       "VERIFIED_BY_TEST": 3,
-      "STYLED_BY_DESIGN": 3
+      "STYLED_BY_DESIGN": 4
     }
   },
   "nodes": {
@@ -14696,6 +14696,30 @@
       ],
       "created_at": "2026-12-01T12:34:04.441Z",
       "updated_at": "2026-12-01T12:34:04.441Z"
+    },
+    "DOM-H-8DE659EC": {
+      "id": "DOM-H-8DE659EC",
+      "domain": "H",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "runtime): preserve class tokens without arguments",
+      "summary": "Prevents defects observed in production commit `2639a8e5`: runtime): preserve class tokens without arguments. Unvalidated execution paths ca -> When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "confidence": 0.66,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "2639a8e5",
+        "observed_at": "2026-12-01T12:43:27.900Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "H",
+        "Technical Construction Intelligence",
+        "G",
+        "F"
+      ],
+      "created_at": "2026-12-01T12:44:02.250Z",
+      "updated_at": "2026-12-01T12:44:02.250Z"
     }
   },
   "edges": [
@@ -17218,6 +17242,26 @@
       "evidenceProvenance": null,
       "rationale": "Cross-domain classification links DOM-F-D29DE4C2 [F] with Domain G",
       "created_at": "2026-12-01T12:34:04.442Z"
+    },
+    {
+      "id": "EDGE-F827035C085B",
+      "sourceId": "DOM-H-8DE659EC",
+      "targetId": "NODE-G-domain-bridge-g",
+      "relationType": "CONSTRAINED_BY_ARCHITECTURE",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8DE659EC [H] with Domain G",
+      "created_at": "2026-12-01T12:44:02.251Z"
+    },
+    {
+      "id": "EDGE-47F78FFA56AC",
+      "sourceId": "DOM-H-8DE659EC",
+      "targetId": "NODE-F-domain-bridge-f",
+      "relationType": "STYLED_BY_DESIGN",
+      "weight": 0.9,
+      "evidenceProvenance": null,
+      "rationale": "Cross-domain classification links DOM-H-8DE659EC [H] with Domain F",
+      "created_at": "2026-12-01T12:44:02.251Z"
     }
   ]
 }

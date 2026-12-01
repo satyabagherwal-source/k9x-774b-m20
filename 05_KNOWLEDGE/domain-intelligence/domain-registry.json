@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T12:34:07.311Z",
-  "total_records": 3082,
+  "last_updated": "2026-12-01T12:44:04.232Z",
+  "total_records": 3083,
   "domains": {
     "A": {
       "total": 29,
@@ -1872,7 +1872,7 @@
       ]
     },
     "H": {
-      "total": 758,
+      "total": 759,
       "record_ids": [
         "DOM-H-C4EF28D3",
         "DOM-H-83C24083",
@@ -2631,7 +2631,8 @@
         "domain_intelligence-technical-construction-intelligence-netease-youdao-lobsterai-learnings-core-inva",
         "DOM-H-B391AF29",
         "DOM-H-C0C8C455",
-        "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria"
+        "domain_intelligence-technical-construction-intelligence-run-llama-llama_index-learnings-core-invaria",
+        "DOM-H-8DE659EC"
       ]
     },
     "I": {
@@ -10913,8 +10914,8 @@
       "title": "Technical Construction Intelligence: NervJS/taro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-technical-construction-intelligence-nervjs-taro-core-invariants.md",
       "repository": "NervJS/taro",
-      "content_hash": "dc3799315863b82915474d72183ce4144334a35b55618e9dc541450aa7fd7c27",
-      "created_at": "2026-11-30T02:35:19.159Z"
+      "content_hash": "6f0e2e7139c6c8ce098e95e8d54140e3970ef02b69bd607dc0fbdfd02885b03d",
+      "created_at": "2026-12-01T12:43:29.714Z"
     },
     "domain_intelligence-architecture-intelligence-rook-rook-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-rook-rook-core-invariants",
@@ -11000,8 +11001,8 @@
       "title": "Technical Construction Intelligence: nervjs-taro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nervjs-taro-learnings-technical-construction-intelligence-nervjs-taro-learnings-.md",
       "repository": "nervjs-taro-learnings",
-      "content_hash": "09f0a6a0e2c4b0f9b4bf7272560c28f2a4bea950e637f0503c4be551cfb47242",
-      "created_at": "2026-11-30T02:35:23.773Z"
+      "content_hash": "deed51966adf0413b67748653d12784248b6a2dce49d1dd083ffd0cb0e7ba0b5",
+      "created_at": "2026-12-01T12:44:02.891Z"
     },
     "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-krishhgg-insomnia-core-invariants",
@@ -15873,8 +15874,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-bootsplash-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-bootsplash-learnings-technical-construction-intelligence-zo.md",
       "repository": "zoontek-react-native-bootsplash-learnings",
-      "content_hash": "8c200fad760df1fcb223d6f64bf4dae05119a328ce3c13a2336b4d3b4da76fcc",
-      "created_at": "2026-12-01T12:34:07.311Z"
+      "content_hash": "f410441f3e5d85a6f68cc367173334da58cd81cb5b1a4466933993ec148b8cb4",
+      "created_at": "2026-12-01T12:44:04.232Z"
     },
     "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari": {
       "record_id": "domain_intelligence-technical-construction-intelligence-onehumanbeing-esp32-iphone-agent-core-invari",
@@ -30235,8 +30236,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Llama-3.1-8B-Instruct Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-research-knowledge-intelligence-meta-llama-l.md",
       "repository": "meta-llama/Llama-3.1-8B-Instruct",
-      "content_hash": "6a43dae329abbc2fbe0d0b98dc56603b3cc889cfca96c005193fd8d2a3ab3ac2",
-      "created_at": "2026-11-30T02:35:11.409Z"
+      "content_hash": "7e2221c7764f309092c79a60af4decdffe26375e71c961d91a2bebac4f9a6ce1",
+      "created_at": "2026-12-01T12:43:21.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-meta-llama-llama-3-1-8b-instruct-learnings-co",
@@ -30244,8 +30245,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-llama-3.1-8b-instruct-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-llama-3-1-8b-instruct-learnings-research-knowledge-intelligence-hf.md",
       "repository": "hf-meta-llama-llama-3.1-8b-instruct-learnings",
-      "content_hash": "1511d99add3660e20dde29341ad17306db3672c09b06fff706c25c3d43fb82e5",
-      "created_at": "2026-11-30T02:35:22.968Z"
+      "content_hash": "24868f237313e0245d666067ba505356174ddc18cef64c75ca3945df5b95f45b",
+      "created_at": "2026-12-01T12:43:33.868Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-teleocr-core-invariants",
@@ -52826,6 +52827,54 @@
       "confidence": 0.6,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T12:34:04.407Z"
+    },
+    "DOM-H-8DE659EC": {
+      "record_id": "DOM-H-8DE659EC",
+      "domain_letter": "H",
+      "domain_id": "technical_construction",
+      "domain_name": "Technical Construction Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "G",
+          "id": "architecture",
+          "name": "Architecture Intelligence"
+        },
+        {
+          "letter": "F",
+          "id": "design",
+          "name": "Design Intelligence"
+        }
+      ],
+      "title": "runtime): preserve class tokens without arguments",
+      "content": "When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.",
+      "content_hash": "e95980c9ced9a4aa2028f68b73f930cb150e17ed095461fcb6a9dcd7a04d34c7",
+      "summary": "Prevents defects observed in production commit `2639a8e5`: runtime): preserve class tokens without arguments. Unvalidated execution paths ca -> When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe sta",
+      "provenance": {
+        "source_uri": "project://nervjs-taro/nervjs-taro-learnings.md",
+        "source_version": "2639a8e5",
+        "observed_at": "2026-12-01T12:43:27.900Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (nervjs-taro)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of nervjs-taro"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "G",
+          "F"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.66,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T12:44:02.218Z"
     }
   }
 }

@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-084I",
-    "timestamp": "2026-11-29T23:00:43.938Z",
-    "repository": "ajeetdsouza/zoxide",
-    "learningId": "learn-github-ajeetdsouza-zoxide",
-    "contentHash": "05cd0726645279324bc8a41343389a8384dbceeb7e57e8ce2d0bf19e0e10ea08",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-0BQ5",
-    "timestamp": "2026-11-29T23:00:48.605Z",
-    "repository": "msasikanth/twine",
-    "learningId": "learn-github-msasikanth-twine",
-    "contentHash": "320a56cf79bdd76da2a7be6ca80b7f99f477ac4cc23e021a0118c871c9f89869",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-DUUP",
     "timestamp": "2026-11-29T23:11:19.921Z",
     "repository": "deepseek-ai/DeepSeek-R1",
@@ -7490,6 +7460,36 @@
     "repository": "mattermost/mattermost",
     "learningId": "learn-github-mattermost-mattermost",
     "contentHash": "ba9d565bd0d023839ad4a4ec34cf9a735c19dbcc2400e620fb558091233cc32d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-TZG6",
+    "timestamp": "2026-12-01T12:43:21.654Z",
+    "repository": "meta-llama/Llama-3.1-8B-Instruct",
+    "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+    "contentHash": "8b9b5d90a594696405b9630d18929c86a91c36e00c493763448eeeb6f61ff5d1",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-U5A4",
+    "timestamp": "2026-12-01T12:43:29.212Z",
+    "repository": "NervJS/taro",
+    "learningId": "learn-github-nervjs-taro",
+    "contentHash": "473aa8a30dfedd2759a8a12c4f64d872813a277ec22c96b2dd871f638f2cd4d7",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

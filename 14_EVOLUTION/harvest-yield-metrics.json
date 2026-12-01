@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T12:33:26.867Z",
-  "total_cycles_completed": 14190,
-  "total_learnings_persisted": 14190,
-  "total_rules_promoted": 12534,
+  "last_updated": "2026-12-01T12:43:29.223Z",
+  "total_cycles_completed": 14192,
+  "total_learnings_persisted": 14192,
+  "total_rules_promoted": 12535,
   "history": [
-    {
-      "timestamp": "2026-11-30T21:16:56.941Z",
-      "repository": "SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF",
-      "learningId": "learn-huggingface-sc117-qwen3-8-flash-next-gsq-rco-abliterated-gguf",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T21:17:09.028Z",
-      "repository": "smallstep/cli",
-      "learningId": "learn-github-smallstep-cli",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T21:26:12.636Z",
       "repository": "agent-of-empires/agent-of-empires",
@@ -1402,6 +1388,20 @@
       "timestamp": "2026-12-01T12:33:26.867Z",
       "repository": "mattermost/mattermost",
       "learningId": "learn-github-mattermost-mattermost",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:43:21.665Z",
+      "repository": "meta-llama/Llama-3.1-8B-Instruct",
+      "learningId": "learn-huggingface-meta-llama-llama-3-1-8b-instruct",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:43:29.223Z",
+      "repository": "NervJS/taro",
+      "learningId": "learn-github-nervjs-taro",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

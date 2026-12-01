@@ -15004,3 +15004,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-stabilityai-stable-diffusion-xl-base-1-0` | `https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-01T12:33:17.023Z |
 | `learn-github-mattermost-mattermost` | `https://github.com/mattermost/mattermost` | `3a6deaff` | Multi-dimensional audit evidence | 2026-12-01T12:33:26.861Z |
 | `learn-dom-f-d29de4c2` | `project://mattermost-mattermost` | `3a6deaff` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/mattermost-mattermost-learnings.md` | 2026-12-01T12:34:04.445Z |
+| `learn-huggingface-meta-llama-llama-3-1-8b-instruct` | `https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T12:43:21.659Z |
+| `learn-github-nervjs-taro` | `https://github.com/NervJS/taro` | `2639a8e5` | Multi-dimensional audit evidence | 2026-12-01T12:43:29.217Z |
+| `learn-dom-h-8de659ec` | `project://nervjs-taro` | `2639a8e5` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/nervjs-taro-learnings.md` | 2026-12-01T12:44:02.254Z |

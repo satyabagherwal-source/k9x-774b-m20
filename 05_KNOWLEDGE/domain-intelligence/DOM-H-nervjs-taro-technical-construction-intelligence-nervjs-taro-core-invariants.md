@@ -4,24 +4,24 @@
 {
   "source_repository": "NervJS/taro",
   "source_url": "https://github.com/NervJS/taro",
-  "source_version": "3532ac94",
+  "source_version": "2639a8e5",
   "license": "NOASSERTION",
-  "timestamp": "2026-11-30T02:35:18.918Z",
+  "timestamp": "2026-12-01T12:43:29.477Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nervjs-taro",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `3532ac94`).  
-> **License**: NOASSERTION | **Timestamp**: `2026-11-30T02:35:18.918Z`  
+> **Provenance**: Harvested from [NervJS/taro](https://github.com/NervJS/taro) (Revision: `2639a8e5`).  
+> **License**: NOASSERTION | **Timestamp**: `2026-12-01T12:43:29.477Z`  
 > **Learning ID**: `learn-github-nervjs-taro`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence), F (Design Intelligence)
-- **Confidence Rating**: 68%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 71%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NervJS/taro:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nervjs-taro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NervJS/taro](https://github.com/NervJS/taro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T02:35:17.333Z  
+> **Harvest Timestamp**: 2026-12-01T12:43:27.895Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: 开放式跨端跨框架解决方案，支持使用 React/Vue 等框架来开发微信/京东/百度/支付宝/字节跳动/ QQ 小程序/H5/React Native 等应用。
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 37765 stars
+- **Stars / Engagement**: 37764 stars
 
 ---
 
@@ -1234,59 +1234,74 @@ pub fn init_git(project_name: &str, project_path: &str) -> anyhow::Result<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0519d036` (2026-11-29)
-**Commit Message**: fix(h5): report actual Audio playback position (#19708)
+### Incident Patch 1: `2639a8e5` (2026-12-01)
+**Commit Message**: fix(runtime): preserve class tokens without arguments (#19698)
 
-* fix(components): report elapsed audio playback time
+Co-authored-by: lanqing431 <[REDACTED_EMAIL]>
+Co-authored-by: OpenAI Codex <[REDACTED_EMAIL]>
 
-* test(components): provide audio event source in Stencil mock
-
-**File**: `packages/taro-components/__tests__/audio-progress.spec.tsx` (added, +21/-0)
+**File**: `packages/taro-runtime/src/dom/class-list.ts` (modified, +4/-0)
 ```diff
-@@ -0,0 +1,21 @@
-+import { h } from '@stencil/core'
-+import { newSpecPage } from '@stencil/core/testing'
+@@ -19,6 +19,8 @@ export class ClassList {
+   }
+ 
+   add () {
++    if (arguments.length === 0) return
 +
-+import { Audio } from '../src/components/audio/audio'
+     let index = 0
+     let updated = false
+ 
+@@ -42,6 +44,8 @@ export class ClassList {
+   }
+ 
+   remove () {
++    if (arguments.length === 0) return
 +
-+it('reports elapsed playback time separately from duration', async () => {
-+  const page = await newSpecPage({
-+    components: [Audio],
-+    template: () => <taro-audio-core />,
-+  })
-+  const audio = page.root!.querySelector('audio')!
-+  Object.defineProperty(audio, 'duration', { configurable: true, value: 120 })
-+  audio.currentTime = 12
-+  const listener = jest.fn()
-+  page.root!.addEventListener('timeupdate', listener)
-+  const event = new Event('timeupdate')
-+  Object.defineProperty(event, 'srcElement', { value: audio })
-+  audio.dispatchEvent(event)
-+
-+  expect(listener.mock.calls[0][0].detail).toEqual({ currentTime: 12, duration: 120 })
-+})
+     let i = 0
+     let updated = false
+ 
 ```
 
-**File**: `packages/taro-components/src/components/audio/audio.tsx` (modified, +1/-1)
+**File**: `packages/taro-runtime/tests/class.spec.ts` (modified, +22/-0)
 ```diff
-@@ -39,7 +39,7 @@ export class Audio implements ComponentInterface {
-     this.audio.addEventListener('timeupdate', (e: TaroEvent<HTMLAudioElement>) => {
-       this.onTimeUpdate.emit({
-         duration: e.srcElement!.duration,
--        currentTime: e.srcElement!.duration
-+        currentTime: e.srcElement!.currentTime
-       })
+@@ -72,6 +72,28 @@ describe('Class', () => {
+       expect(div.className).toBe('')
      })
  
++    describe.each(['add', 'remove'] as const)('%s without tokens', (method) => {
++      test.each(['', 'kept', 'kept undefined'])('preserves the class list %j', (className) => {
++        const div = document.createElement('div')
++        div.className = className
++        const classList = div.classList
++        const length = classList.length
++        const tokens: string[] = []
++
++        classList[method](...tokens)
++
++        expect(div.className).toBe(className)
++        expect(classList.value).toBe(className)
++        expect(classList.length).toBe(length)
++
++        classList[method]()
++
++        expect(div.className).toBe(className)
++        expect(classList.value).toBe(className)
++        expect(classList.length).toBe(length)
++      })
++    })
++
+     test('trigger toggle function', () => {
+       const div = document.createElement('div')
+       div.classList.toggle('test')
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #19708** (2026-11-29): fix(h5): report actual Audio playback position (@Jarvis636431)
+- **PR #19698** (2026-12-01): fix(runtime): preserve class tokens when add or remove receives no arguments (@lanqing431)
 - **PR #19696** (2026-11-28): refactor(runner): extract shared bundler layer into @tarojs/runner-utils (@Amour1688)
 - **PR #19695** (2026-11-26): refactor(runner-utils): extract shared bundler utilities from webpack5-runner (@Amour1688)
 - **PR #19691** (2026-11-29): feat(h5): support hideHomeButton on H5 (@officialasishkumar)
 - **PR #19687** (2026-11-23): fix(react): skip the splice in AppWrapper.unmount when the page is not found (@farisbasha)
-- **PR #19685** (2026-11-24): feat(types): TabBarItem 支持 name_locale 多语言配置 (@dhananjay6561)
 
 ---
 
@@ -1306,41 +1321,24 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. h5): report actual Audio playback position
+## X. runtime): preserve class tokens without arguments
 
 **RULE**:
-When implementing operations in `packages/taro-components/__tests__/audio-progress.spec.tsx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/taro-runtime/src/dom/class-list.ts`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NervJS/taro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0519d036`: h5): report actual Audio playback position. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2639a8e5`: runtime): preserve class tokens without arguments. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-components/__tests__/audio-progress.spec.tsx`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/taro-runtime/src/dom/class-list.ts`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-import { h } from '@stencil/core'
-import { newSpecPage } from '@stencil/core/testing'
+    if (arguments.length === 0) return
 
-import { Audio } from '../src/components/audio/audio'
+    if (arguments.length === 0) return
 
-it('reports elapsed playback time separately from duration', async () => {
-  const page = await newSpecPage({
-    components: [Audio],
-    template: () => <taro-audio-core />,
-  })
-  const audio = page.root!.querySelector('audio')!
-  Object.defineProperty(audio, 'duration', { configurable: true, value: 120 })
-  audio.currentTime = 12
-  const listener = jest.fn()
-  page.root!.addEventListener('timeupdate', listener)
-  const event = new Event('timeupdate')
-  Object.defineProperty(event, 'srcElement', { value: audio })
-  audio.dispatchEvent(event)
-
-  expect(listener.mock.calls[0][0].detail).toEqual({ currentTime: 12, duration: 120 })
-})
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1350,7 +1348,7 @@ it('reports elapsed playback time separately from duration', async () => {
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0519d036` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2639a8e5` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

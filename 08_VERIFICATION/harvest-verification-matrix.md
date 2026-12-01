@@ -14971,3 +14971,6 @@
 | `CYCLE-20261201-H0WQ` | `2026-12-01T12:33:17.018Z` | `stabilityai/stable-diffusion-xl-base-1.0` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-xl-base-1.0-learnings.md` | Yes (`f03a1f25...`) |
 | `CYCLE-20261201-H8I0` | `2026-12-01T12:33:26.856Z` | `mattermost/mattermost` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11569` | Yes (`ba9d565b...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T12:34:04.445Z` | `mattermost-mattermost` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-F-D29DE4C2` [Domain F] | Yes (`c023117b...`) |
+| `CYCLE-20261201-TZG6` | `2026-12-01T12:43:21.654Z` | `meta-llama/Llama-3.1-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-3.1-8b-instruct-learnings.md` | Yes (`8b9b5d90...`) |
+| `CYCLE-20261201-U5A4` | `2026-12-01T12:43:29.212Z` | `NervJS/taro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11570` | Yes (`473aa8a3...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T12:44:02.254Z` | `nervjs-taro` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-8DE659EC` [Domain H] | Yes (`e95980c9...`) |
