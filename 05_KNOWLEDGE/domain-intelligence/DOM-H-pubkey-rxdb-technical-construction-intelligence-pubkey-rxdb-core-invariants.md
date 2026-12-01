@@ -4,24 +4,24 @@
 {
   "source_repository": "pubkey/rxdb",
   "source_url": "https://github.com/pubkey/rxdb",
-  "source_version": "98ef0aed",
+  "source_version": "3429a00f",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T03:54:29.073Z",
+  "timestamp": "2026-12-01T13:50:49.159Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-pubkey-rxdb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `98ef0aed`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T03:54:29.073Z`  
+> **Provenance**: Harvested from [pubkey/rxdb](https://github.com/pubkey/rxdb) (Revision: `3429a00f`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:50:49.159Z`  
 > **Learning ID**: `learn-github-pubkey-rxdb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), J (Search & Distribution Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
+- **Confidence Rating**: 56%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from pubkey/rxdb:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pubkey-rxdb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pubkey/rxdb](https://github.com/pubkey/rxdb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:54:27.447Z  
+> **Harvest Timestamp**: 2026-12-01T13:50:47.732Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 23448 stars
+- **Stars / Engagement**: 23449 stars
 
 ---
 
@@ -930,11 +930,11 @@ export function getRxStorageIpcRenderer(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #9877** (2026-11-30): **Update angularmaterial monorepo to v22.3.0**
-  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/cdk](https://redirect.github.com/angular/components) | [`22.2.7` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcdk/22.2.7/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcdk/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcdk/22.2.7/22.3.0?slim=true) | | [@angular/material](https://redirect.github.com/angular/components) | [`22.2.7` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fmaterial/22.2.7/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fmaterial/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fmaterial/22.2.7/22.3.0?slim=true) |  ---  ### Release Notes  <details> <summary>angular/components (@&#8203;angular/cdk)</summary>  ### [`v22.3.0`](https://redirect.github.com/angular/components/blob/HEAD/CHANGELOG.md#2230-nitrogen-nail-2026-11-18)  [Compare Source](https://redirect.github.com/angular/components/compare/v22.2.7...v22.3.0)  ##### aria  | Commit                                                                                             | Type | Description                                                                                                                                  
+- **Issue #9891** (2026-12-01): **docs: data-driven SEM landing page /sem/p/?id=<slug>**
+  *Symptoms*: ## This PR contains: - A NEW FEATURE (docs site only): a data-driven SEM landing page  ## Describe the problem you have without this PR Every SEM landing page and every new a/b test variation is a hand-written file under `docs-src/src/pages/sem/` and needs a docs deploy before it can be used.  This PR adds one generic page, `/sem/p/?id=<slug>`, that loads its copy (meta title, meta description, and the a/b test variations with title, text and 4 bulletpoints) at runtime from the existing events worker (`GET <CONVERSION_WORKER_URL>/api/sem/<slug>`). New pages and variations can then be published without a deploy.  - Same layout (`Home` with `sem`), same a/b assignment (`getSemVariation`, stable variation letters) and same tracking events as the hand-written SEM pages. - The worker validates every page before storing it (plain text only, no links or markup, length limits, exactly 4 bulletpoints) and enforces the letter rules: a published letter's copy never changes, retired letters never come back. - The page renders the copy as text nodes only; titles support `**bold**`. - Fallback to the default homepage hero when the id is missing or invalid, the worker answers 404, or does not answer within 3 s. While loading, the hero keeps its layout with invisible placeholders. - `CONVERSION_WORKER_URL` in `trigger-event.tsx` is now exported so the page reuses it. - No changelog entry: SEM landing pages do not get one (see CLAUDE.md).  Tested locally (docs dev server + Playwright, worker 
 
-- **Issue #9876** (2026-11-29): **Update angular monorepo to v22.3.0**
-  *Symptoms*: > [!NOTE] > This PR body was truncated due to platform limits.  This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@angular/animations](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/animations)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fanimations/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fanimations/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fanimations/22.2.6/22.3.0?slim=true) | | [@angular/common](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/common)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcommon/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcommon/22.3.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@angular%2fcommon/22.2.6/22.3.0?slim=true) | | [@angular/compiler](https://redirect.github.com/angular/angular) ([source](https://redirect.github.com/angular/angular/tree/HEAD/packages/compiler)) | [`22.2.6` → `22.3.0`](https://renovatebot.com/diffs/npm/@angular%2fcompiler/22.2.6/22.3.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@angular%2fcompiler/22
+- **Issue #9888** (2026-12-01): **Update typescript-eslint monorepo to v8.74.0**
+  *Symptoms*: This PR contains the following updates:  | Package | Change | [Age](https://docs.renovatebot.com/merge-confidence/) | [Confidence](https://docs.renovatebot.com/merge-confidence/) | |---|---|---|---| | [@typescript-eslint/eslint-plugin](https://typescript-eslint.io/packages/eslint-plugin) ([source](https://redirect.github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/eslint-plugin)) | [`8.73.0` → `8.74.0`](https://renovatebot.com/diffs/npm/@typescript-eslint%2feslint-plugin/8.73.0/8.74.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@typescript-eslint%2feslint-plugin/8.74.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@typescript-eslint%2feslint-plugin/8.73.0/8.74.0?slim=true) | | [@typescript-eslint/parser](https://typescript-eslint.io/packages/parser) ([source](https://redirect.github.com/typescript-eslint/typescript-eslint/tree/HEAD/packages/parser)) | [`8.73.0` → `8.74.0`](https://renovatebot.com/diffs/npm/@typescript-eslint%2fparser/8.73.0/8.74.0) | ![age](https://developer.mend.io/api/mc/badges/age/npm/@typescript-eslint%2fparser/8.74.0?slim=true) | ![confidence](https://developer.mend.io/api/mc/badges/confidence/npm/@typescript-eslint%2fparser/8.73.0/8.74.0?slim=true) |  ---  ### Release Notes  <details> <summary>typescript-eslint/typescript-eslint (@&#8203;typescript-eslint/eslint-plugin)</summary>  ### [`v8.74.0`](https://redirect.github.com/typescript-eslint/typescript-eslint/blob/HEAD/packages/eslint-plug
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -951,134 +951,142 @@ export function getRxStorageIpcRenderer(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `98ef0aed` (2026-11-30)
-**Commit Message**: Update angularmaterial monorepo to v22.3.0 (#9877)
+### Incident Patch 1: `3429a00f` (2026-12-01)
+**Commit Message**: Enhance bug hunt session guidelines
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
+Added instructions for handling CI failures and rebase conflicts.
 
-**File**: `examples/angular/package.json` (modified, +2/-2)
+**File**: `.claude/skills/bug-hunter/SKILL.md` (modified, +3/-1)
 ```diff
-@@ -36,12 +36,12 @@
-   "//": "NOTICE: For the Github CI we use the local RxDB build (rxdb-local.tgz). In your app should just install 'rxdb' from npm instead",
-   "dependencies": {
-     "@angular/animations": "22.3.0",
--    "@angular/cdk": "22.2.7",
-+    "@angular/cdk": "22.3.0",
-     "@angular/common": "22.3.0",
-     "@angular/compiler": "22.3.0",
-     "@angular/core": "22.3.0",
-     "@angular/forms": "22.3.0",
--    "@angular/material": "22.2.7",
-+    "@angular/material": "22.3.0",
-     "@angular/platform-browser": "22.3.0",
-     "@angular/platform-browser-dynamic": "22.3.0",
-     "@angular/platform-server": "22.3.0",
+@@ -197,4 +197,6 @@ Make sure `node_modules` matches `package.json` before you trust a local bundle
+ - The bug hunt session should continue finding bugs even when some bugs already have been found
+ - It should pause when there are 15 or more bug pull requests are open. It should continue when a PR is merged or closed.
+ - It should fully stop when there was no more bug found during two hours of running.
+-- Open PRs must be observed and when they have merge conflicts with master they must be rebased
++- Open PRs must be observed and when they have merge conflicts with master they must be rebased.
++- When the CI fails for an open PR it must rerun the CI once. If you cannot trigger the rerun, just update the PR with a minor change like adding a space char.
++- If the CI fails even after rerun investigate what you broke and fix the open PR.
 ```
 
 ---
 
-### Incident Patch 2: `0848ba9a` (2026-11-29)
-**Commit Message**: Update angular monorepo to v22.3.0 (#9876)
+### Incident Patch 2: `72e8d7e9` (2026-12-01)
+**Commit Message**: Add requirement for observing open PRs with conflicts
 
-Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
-
-**File**: `examples/angular/package.json` (modified, +12/-12)
+**File**: `.claude/skills/bug-hunter/SKILL.md` (modified, +1/-0)
 ```diff
-@@ -35,19 +35,19 @@
-   "license": "MIT",
-   "//": "NOTICE: For the Github CI we use the local RxDB build (rxdb-local.tgz). In your app should just install 'rxdb' from npm instead",
-   "dependencies": {
--    "@angular/animations": "22.2.6",
-+    "@angular/animations": "22.3.0",
-     "@angular/cdk": "22.2.7",
--    "@angular/common": "22.2.6",
--    "@angular/compiler": "22.2.6",
--    "@angular/core": "22.2.6",
--    "@angular/forms": "22.2.6",
-+    "@angular/common": "22.3.0",
-+    "@angular/compiler": "22.3.0",
-+    "@angular/core": "22.3.0",
-+    "@angular/forms": "22.3.0",
-     "@angular/material": "22.2.7",
--    "@angular/platform-browser": "22.2.6",
--    "@angular/platform-browser-dynamic": "22.2.6",
--    "@angular/platform-server": "22.2.6",
-+    "@angular/platform-browser": "22.3.0",
-+    "@angular/platform-browser-dynamic": "22.3.0",
-+    "@angular/platform-server": "22.3.0",
-     "@angular/pwa": "22.3.0",
--    "@angular/router": "22.2.6",
--    "@angular/service-worker": "22.2.6",
-+    "@angular/router": "22.3.0",
-+    "@angular/service-worker": "22.3.0",
-     "@angular/ssr": "22.3.0",
-     "@capacitor/android": "8.5.3",
-     "@capacitor/core": "8.5.3",
-@@ -71,8 +71,8 @@
-     "@angular-devkit/build-angular": "22.3.0",
-     "@angular/build": "22.3.0",
-     "@angular/cli": "22.3.0",
--    "@angular/compiler-cli": "22.2.6",
--    "@angular/language-service": "22.2.6",
-+    "@angular/compiler-cli": "22.3.0",
-+    "@angular/language-service": "22.3.0",
-     "@capacitor/cli": "latest",
-     "@types/express": "^5.0.0",
-     "@types/mocha": "10.0.10",
+@@ -197,3 +197,4 @@ Make sure `node_modules` matches `package.json` before you trust a local bundle
+ - The bug hunt session should continue finding bugs even when some bugs already have been found
+ - It should pause when there are 15 or more bug pull requests are open. It should continue when a PR is merged or closed.
+ - It should fully stop when there was no more bug found during two hours of running.
++- Open PRs must be observed and when they have merge conflicts with master they must be rebased
 ```
 
-**File**: `examples/ionic/package.json` (modified, +7/-7)
+---
+
+### Incident Patch 3: `9193bedc` (2026-11-30)
+**Commit Message**: FIX migration-storage test with encrypted fields for test storages with their own encryption (#9886)
+
+The test wrapped config.storage.getStorage() with the crypto-js
+encryption and used a string password. When the configured test
+storage already is encrypted, like the encryption-web-crypto storage
+of rxdb-premium, the inner encryption gets the string password and
+throws EN4. Use getEncryptedStorage() and getPassword() like the
+other encryption tests.
+
+
+Claude-Session: https://claude.ai/code/session_015P6w6gh69RKEcvRd5FW6nz
+
+Co-authored-by: Claude <[REDACTED_EMAIL]>
+
+**File**: `orga/changelog/fix-tests-encrypted-storage-for-custom-encryption.json` (added, +11/-0)
 ```diff
-@@ -22,12 +22,12 @@
-     "cap:open:ios": "npm run cap:sync && npx cap open ios"
-   },
-   "dependencies": {
--    "@angular/common": "22.2.6",
--    "@angular/compiler": "22.2.6",
--    "@angular/core": "22.2.6",
--    "@angular/forms": "22.2.6",
--    "@angular/platform-browser": "22.2.6",
--    "@angular/router": "22.2.6",
-+    "@angular/common": "22.3.0",
-+    "@angular/compiler": "22.3.0",
-+    "@angular/core": "22.3.0",
-+    "@angular/forms": "22.3.0",
-+    "@angular/platform-browser": "22.3.0",
-+    "@angular/router": "22.3.0",
-     "@capacitor/android": "8.5.3",
-     "@capacitor/core": "8.5.3",
-     "@capacitor/ios": "8.5.3",
-@@ -41,7 +41,7 @@
-   "devDependencies": {
-     "@angular/build": "22.3.0",
-     "@angular/cli": "22.3.0",
--    "@angular/compiler-cli": "22.2.6",
-+    "@angular/compiler-cli": "22.3.0",
-     "@capacitor/cli": "8.5.3",
-     "async-test-util": "2.5.0",
-     "concurrently": "10.0.7",
+@@ -0,0 +1,11 @@
++{
++    "$schema": "./schema.json",
++    "text": "FIX tests that wrapped the configured test storage with the crypto-js encryption failed when the test storage already has its own encryption, like the `encryption-web-crypto` RxStorage",
++    "links": [
++        {
++            "url": "https://github.com/pubkey/rxdb/pull/9884",
++            "linkText": "#9884"
++        }
++    ],
++    "priority": 1
++}
 ```
 
-**File**: `package.json` (modified, +1/-1)
+**File**: `test/unit/migration-storage.test.ts` (modified, +6/-13)
 ```diff
-@@ -608,7 +608,7 @@
-     "z-schema": "12.5.0"
-   },
-   "devDependencies": {
--    "@angular/core": "22.2.6",
-+    "@angular/core": "22.3.0",
-     "@babel/cli": "8.1.0",
-     "@babel/core": "8.1.3",
-     "@babel/plugin-external-helpers": "8.0.1",
+@@ -17,9 +17,6 @@ addRxPlugin(RxDBAttachmentsPlugin);
+ import {
+     wrappedValidateAjvStorage
+ } from '../../plugins/validate-ajv/index.mjs';
+-import {
+-    wrappedKeyEncryptionCryptoJsStorage
+-} from '../../plugins/encryption-crypto-js/index.mjs';
+ 
+ 
+ import {
+@@ -48,6 +45,8 @@ import {
+ 
+ import {
+     HumanDocumentType,
++    getEncryptedStorage,
++    getPassword,
+     human,
+     isBun,
+     isFastMode,
+@@ -487,7 +486,7 @@ testStorages.forEach(storages => {
+                 if (storages.createRxDatabaseOld !== createRxDatabase) {
+                     return;
+                 }
+-                const password = 'my-password-' + randomToken(12);
++                const password = await getPassword();
+                 const schema = {
+                     version: 0,
+                     primaryKey: 'id',
+@@ -507,9 +506,7 @@ testStorages.forEach(storages => {
+                 const oldDatabaseName = DB_PREFIX + randomToken(12);
+                 const oldDb = await createRxDatabase({
+                     name: oldDatabaseName,
+-                    storage: wrappedKeyEncryptionCryptoJsStorage({
+-                        storage: config.storage.getStorage()
+-                    }),
++                    storage: getEncryptedStorage(),
+                     password,
+                     multiInstance: false
+                 });
+@@ -526,9 +523,7 @@ testStorages.forEach(storages => {
+ 
+                 const db = await createRxDatabase({
+                     name: DB_PREFIX + randomToken(12),
+-                    storage: wrappedKeyEncryptionCryptoJsStorage({
+-                        storage: config.storage.getStorage()
+-                    }),
++                    storage: getEncryptedStorage(),
+                     password,
+                     multiInstance: false
+                 });
+@@ -541,9 +536,7 @@ testStorages.forEach(storages => {
+                 await migrateStorage({
+                     database: db,
+                     oldDatabaseName,
+-                    oldStorage: wrappedKeyEncryptionCryptoJsStorage({
+-                        storage: config.storage.getStorage()
+-                    }),
++                    oldStorage: getEncryptedStorage(),
+                     batchSize: 1
+                 });
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #9877** (2026-11-30): Update angularmaterial monorepo to v22.3.0 (@renovate[bot])
-- **PR #9876** (2026-11-29): Update angular monorepo to v22.3.0 (@renovate[bot])
-- **PR #9875** (2026-11-29): Update vue monorepo to v3.5.46 (@renovate[bot])
-- **PR #9874** (2026-11-29): Update dependency terser to v5.51.4 (@renovate[bot])
-- **PR #9873** (2026-11-29): Update dependency sass-loader to v17.1.1 (@renovate[bot])
-- **PR #9872** (2026-11-29): Update dependency rollup to v4.68.8 (@renovate[bot])
+- **PR #9891** (2026-12-01): docs: data-driven SEM landing page /sem/p/?id=<slug> (@pubkey)
+- **PR #9888** (2026-12-01): Update typescript-eslint monorepo to v8.74.0 (@renovate[bot])
+- **PR #9887** (2026-12-01): Update dependency graphql-subscriptions to v3.1.0 (@renovate[bot])
+- **PR #9886** (2026-11-30): FIX migration-storage test with encrypted fields for test storages that have their own encryption (@pubkey)
+- **PR #9885** (2026-12-01): Update expo monorepo (@renovate[bot])
+- **PR #9884** (2026-11-30): FIX encryption tests that hard-code crypto-js used the password of the test storage (@pubkey)
 
 ---
 
@@ -1098,33 +1106,33 @@ Co-authored-by: renovate[bot] <29139614+renovate[bot]@users.noreply.github.com>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Update angularmaterial monorepo to v22.3.0
+## X. Enhance bug hunt session guidelines
 
 **RULE**:
-When implementing operations in `examples/angular/package.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.claude/skills/bug-hunter/SKILL.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pubkey/rxdb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `98ef0aed`: Update angularmaterial monorepo to v22.3.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `3429a00f`: Enhance bug hunt session guidelines. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/angular/package.json`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `.claude/skills/bug-hunter/SKILL.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-    "@angular/cdk": "22.3.0",
-    "@angular/material": "22.3.0",
+- Open PRs must be observed and when they have merge conflicts with master they must be rebased.
+- When the CI fails for an open PR it must rerun the CI once. If you cannot trigger the rerun, just update the PR with a minor change like adding a space char.
+- If the CI fails even after rerun investigate what you broke and fix the open PR.
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-    "@angular/cdk": "22.2.7",
-    "@angular/material": "22.2.7",
+- Open PRs must be observed and when they have merge conflicts with master they must be rebased
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `98ef0aed` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `3429a00f` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

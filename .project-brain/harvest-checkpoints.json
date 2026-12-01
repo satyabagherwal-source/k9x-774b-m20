@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T13:42:14.222Z",
+  "last_updated": "2026-12-01T13:50:48.918Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -440,14 +440,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
-      "content_hash": "e543373d510988ca512392071aafaa38ab3ee52f2c00fc5f7cca1f3621cbf433",
-      "verified_at": "2026-11-30T03:54:22.320Z",
+      "content_hash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
+      "verified_at": "2026-12-01T13:50:42.150Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T03:54:22.320Z"
+      "last_updated": "2026-12-01T13:50:42.150Z"
     },
     "XingChen-AGI/Xing4.0-29B-A4B": {
       "repository": "XingChen-AGI/Xing4.0-29B-A4B",
@@ -4311,14 +4311,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-cachix-devenv",
-      "content_hash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
-      "verified_at": "2026-12-01T06:06:13.131Z",
+      "content_hash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
+      "verified_at": "2026-12-01T13:50:43.431Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-12-01T06:06:13.131Z"
+      "last_updated": "2026-12-01T13:50:43.431Z"
     },
     "pubkey/rxdb": {
       "repository": "pubkey/rxdb",
@@ -4326,14 +4326,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-pubkey-rxdb",
-      "content_hash": "3149889a80c7fdb8ebdefdb4966016cdb85fdc34ff8f461cfd3fd4254a744a68",
-      "verified_at": "2026-11-30T03:54:28.802Z",
+      "content_hash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
+      "verified_at": "2026-12-01T13:50:48.918Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T03:54:28.802Z"
+      "last_updated": "2026-12-01T13:50:48.918Z"
     },
     "karmada-io/karmada": {
       "repository": "karmada-io/karmada",

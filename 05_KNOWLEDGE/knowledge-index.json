@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T13:42:20.517Z",
+  "last_updated": "2026-12-01T13:50:56.806Z",
   "total_verified_learnings": 9176,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28514,
+  "total_items": 28519,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -111970,9 +111970,9 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "1485380562a71269dfb2fb6af410e3c7e5bbbd92d048fc4aad9731e032277740",
+      "content_hash": "510e3682b9d125eb2a66154fc2a7f01e5bae1c33774fbb911939fd811072a5f8",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T03:54:22.564Z"
+      "persisted_at": "2026-12-01T13:50:42.415Z"
     },
     "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture": {
       "item_id": "candidate_directive-ciliumenvoyconfig-clone-resources-retained-by-the-script-fixture",
@@ -112018,9 +112018,9 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
       "source_version": "HEAD",
-      "content_hash": "1907a396e4c8dcef7be205e135df6ef5e23f3b7a8a6e1a2cfa0260074f700e59",
+      "content_hash": "8462ddd4794a5ac32922c5b0313ceeeb486f0b53eb66076979ab99a512abd64b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T03:54:34.450Z"
+      "persisted_at": "2026-12-01T13:50:54.291Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "item_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -217010,8 +217010,8 @@
       "slug": "pubkey-rxdb",
       "platform": "github",
       "source_url": "https://github.com/pubkey/rxdb",
-      "source_version": "98ef0aed",
-      "content_hash": "3149889a80c7fdb8ebdefdb4966016cdb85fdc34ff8f461cfd3fd4254a744a68",
+      "source_version": "3429a00f",
+      "content_hash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
       "dossier_path": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pubkey-rxdb-learnings.md",
       "promoted_rules": [
@@ -217054,6 +217054,11 @@
           "number": 11325,
           "title": "Update angularmaterial monorepo to v22.3.0",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11580,
+          "title": "Enhance bug hunt session guidelines",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217061,7 +217066,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:54:28.504Z",
+      "verified_at": "2026-12-01T13:50:48.620Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217103,10 +217108,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "repository": "pubkey/rxdb",
-      "source_version": "98ef0aed",
-      "content_hash": "9fa8a7c7045b8223096a1ab9698bce3722d4f328da9b4e6b5076ff08663d3878",
+      "source_version": "3429a00f",
+      "content_hash": "a0971dc659c97a5d0ff488a9f41e5ed1a35fa2d601a632b4f29e26e12908e7fb",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:54:29.302Z"
+      "persisted_at": "2026-12-01T13:50:49.363Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb",
@@ -217115,10 +217120,10 @@
       "relative_path": "12_DECISIONS/ADR-pubkey-rxdb-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb.md",
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "98ef0aed",
-      "content_hash": "6fce9506e26e33699f8a58791c8bd2103aef2122321940f0ab1c3f9a8af2776b",
+      "source_version": "3429a00f",
+      "content_hash": "2b8aa53effbfe9e58470f461c3d3eeb96d830acdff4b0d08b0eeb8b615e20ccd",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:54:29.521Z"
+      "persisted_at": "2026-12-01T13:50:49.558Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb",
@@ -217127,10 +217132,10 @@
       "relative_path": "08_VERIFICATION/pubkey-rxdb-verification-protocol-empirical-defect-shield-for-pubkey-rxdb.md",
       "title": "Verification Protocol: Empirical Defect Shield for pubkey/rxdb",
       "repository": "pubkey/rxdb",
-      "source_version": "98ef0aed",
-      "content_hash": "cc9626d9887cf82b267baf737fb273d4fe135482be454b6be7d2f1c58bc858aa",
+      "source_version": "3429a00f",
+      "content_hash": "f360e67bf9f8e3093497b11d8f403c39103c3680bad233dd06a3eec9d4291c6d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:54:29.717Z"
+      "persisted_at": "2026-12-01T13:50:49.748Z"
     },
     "learn-github-k3s-io-k3s": {
       "learning_id": "learn-github-k3s-io-k3s",
@@ -217277,9 +217282,9 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "53dfffb7e5dcf44fd75617ea674e6b7f124669cc7ae5d75df87038e34e73fbc9",
+      "content_hash": "0fe2d2bca46b3ef2097ada5fd729688c160210942c6d2aa08cf42645f0f778b1",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:54:37.233Z"
+      "persisted_at": "2026-12-01T13:50:56.429Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-pubkey-rxdb-learnings",
@@ -217289,9 +217294,9 @@
       "title": "ADR: Subsystem Boundary & Modular Decoupling in pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "571555d61e7671b5ec55ba689d07bc972fe629a6fa34771e0d84d99f55e7b15e",
+      "content_hash": "bd00ac574feda4fa3eb84a7161a9866dbb43dd57314175fca27f41dc29b1cc48",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T03:54:37.451Z"
+      "persisted_at": "2026-12-01T13:50:56.632Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pubkey-rxdb-learnings",
@@ -217301,9 +217306,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pubkey-rxdb-learnings",
       "repository": "pubkey-rxdb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c2d8dd12a1d76a6e2286bef7406a31f3a2a4f32a9fabfde9c3c9b31947c2fdb0",
+      "content_hash": "13cb7b5a712e0def3b1495c923f313b667904e26f649507f8de2611d97c8098d",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T03:54:37.648Z"
+      "persisted_at": "2026-12-01T13:50:56.806Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -245355,8 +245360,8 @@
       "slug": "cachix-devenv",
       "platform": "github",
       "source_url": "https://github.com/cachix/devenv",
-      "source_version": "20c3e819",
-      "content_hash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
+      "source_version": "50b339ba",
+      "content_hash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
       "dossier_path": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/cachix-devenv-learnings.md",
       "promoted_rules": [
@@ -245399,6 +245404,11 @@
           "number": 11519,
           "title": "sync the Solargraph Nokogiri bundle",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11579,
+          "title": "replace directory symlinks instead of following them",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -245406,7 +245416,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T06:06:12.836Z",
+      "verified_at": "2026-12-01T13:50:43.192Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -245448,10 +245458,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "repository": "cachix/devenv",
-      "source_version": "20c3e819",
-      "content_hash": "1d752a3a790041be8e432e527c65e8f3e0af8d0659e53d7016f9e7df8aa12f0f",
+      "source_version": "50b339ba",
+      "content_hash": "f19abb139755048a349240d99f9f0c38f412e2d50098886d131c11a31dbccda7",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:06:13.607Z"
+      "persisted_at": "2026-12-01T13:50:43.881Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv",
@@ -245460,10 +245470,10 @@
       "relative_path": "08_VERIFICATION/cachix-devenv-verification-protocol-empirical-defect-shield-for-cachix-devenv.md",
       "title": "Verification Protocol: Empirical Defect Shield for cachix/devenv",
       "repository": "cachix/devenv",
-      "source_version": "20c3e819",
-      "content_hash": "ad33337d9e04f3d950025f5a6ddf125857fb530c50cd4ea107dfc9f1ba707cbe",
+      "source_version": "50b339ba",
+      "content_hash": "f845e8d8f2d9644ae75fda73af3b8f5a6d49c2af8ab44db6ae6add4185d6419a",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:06:13.822Z"
+      "persisted_at": "2026-12-01T13:50:44.075Z"
     },
     "learn-github-necolas-react-native-web": {
       "learning_id": "learn-github-necolas-react-native-web",
@@ -245719,9 +245729,9 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "8538a506c70642e1a921e670659e4dc504f435cba7818b609b24021c46aa7ed3",
+      "content_hash": "8dcda97cf60dca2a6f62e671d404c55007822a4db49c38f9cf4644ec45776999",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T06:06:24.991Z"
+      "persisted_at": "2026-12-01T13:50:53.595Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-cachix-devenv-learnings",
@@ -245731,9 +245741,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for cachix-devenv-learnings",
       "repository": "cachix-devenv-learnings",
       "source_version": "HEAD",
-      "content_hash": "1098634672d300f45802e1dc94bc98ec3c0e73e06ccfbaac03a2fabb36de100a",
+      "content_hash": "698c407d2afa209dc8d3c5da837db330065d79baf4501ee09376c9fa606d5723",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:06:25.230Z"
+      "persisted_at": "2026-12-01T13:50:53.801Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-openbmb-minicpm-v-4-7-1b-learnings-core-invar",
@@ -290731,7 +290741,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
       "source_version": "hf-viggle-qwen-image-2.1-viggle-turbo",
-      "content_hash": "e543373d510988ca512392071aafaa38ab3ee52f2c00fc5f7cca1f3621cbf433",
+      "content_hash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
       "dossier_path": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md",
       "promoted_rules": [],
@@ -290740,7 +290750,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T03:54:22.001Z",
+      "verified_at": "2026-12-01T13:50:41.912Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -393365,6 +393375,70 @@
       "content_hash": "3b993a0f7774be0c08357f627706c385bc201609b5a4a2f2361543bcdd340494",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T13:42:19.054Z"
+    },
+    "rule-11579": {
+      "learning_id": "rule-11579",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11579,
+      "title": "replace directory symlinks instead of following them",
+      "source_url": "https://github.com/cachix/devenv",
+      "source_version": "50b339ba",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T13:50:43.192Z"
+    },
+    "candidate_directive-replace-directory-symlinks-instead-of-following-them": {
+      "item_id": "candidate_directive-replace-directory-symlinks-instead-of-following-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8MAQ-replace-directory-symlinks-instead-of-following-them.md",
+      "title": "replace directory symlinks instead of following them",
+      "repository": "cachix/devenv",
+      "source_version": "50b339ba",
+      "content_hash": "13719bc9be3222feacd9a3c7e47eed40475a6ad85f4df5b777c705c4910ebdd8",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:50:43.688Z"
+    },
+    "rule-11580": {
+      "learning_id": "rule-11580",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11580,
+      "title": "Enhance bug hunt session guidelines",
+      "source_url": "https://github.com/pubkey/rxdb",
+      "source_version": "3429a00f",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T13:50:48.620Z"
+    },
+    "candidate_directive-enhance-bug-hunt-session-guidelines": {
+      "item_id": "candidate_directive-enhance-bug-hunt-session-guidelines",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8VVK-enhance-bug-hunt-session-guidelines.md",
+      "title": "Enhance bug hunt session guidelines",
+      "repository": "pubkey-rxdb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "570290c6d5a3b78449d9454b4e8fcc511fadab6073285292b09f430ef38f749b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T13:50:56.096Z"
+    },
+    "candidate_directive-files-replace-directory-symlinks-instead-of-following-them": {
+      "item_id": "candidate_directive-files-replace-directory-symlinks-instead-of-following-them",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-8TSF-files-replace-directory-symlinks-instead-of-following-them.md",
+      "title": "files): replace directory symlinks instead of following them",
+      "repository": "cachix-devenv-learnings",
+      "source_version": "HEAD",
+      "content_hash": "08ac191bf92ae9a95a55ed87eb8911a2962f5ae9da765e92c6912348622836cf",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T13:50:53.398Z"
     }
   },
   "ai-builder-brain": {

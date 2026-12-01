@@ -14994,3 +14994,6 @@
 | `CYCLE-20261201-P7HR` | `2026-12-01T13:35:38.031Z` | `Lightricks/LTX-2.5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-lightricks-ltx-2.5-learnings.md` | Yes (`8c4ac845...`) |
 | `CYCLE-20261201-XGU1` | `2026-12-01T13:42:03.385Z` | `prism-ml/Ternary-Bonsai-2-27B-gguf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-prism-ml-ternary-bonsai-2-27b-gguf-learnings.md` | Yes (`788f7e41...`) |
 | `CYCLE-20261201-XP6P` | `2026-12-01T13:42:14.209Z` | `nats-io/nats-server` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11578` | Yes (`999e8ddc...`) |
+| `CYCLE-20261201-8L3T` | `2026-12-01T13:50:42.137Z` | `Viggle/Qwen-Image-2.1-viggle-turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-viggle-qwen-image-2.1-viggle-turbo-learnings.md` | Yes (`f69e229c...`) |
+| `CYCLE-20261201-8M3G` | `2026-12-01T13:50:43.420Z` | `cachix/devenv` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11579` | Yes (`dcf868a6...`) |
+| `CYCLE-20261201-8QBU` | `2026-12-01T13:50:48.906Z` | `pubkey/rxdb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11580` | Yes (`95eadc4d...`) |

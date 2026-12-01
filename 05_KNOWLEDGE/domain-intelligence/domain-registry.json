@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T13:42:20.287Z",
+  "last_updated": "2026-12-01T13:50:56.429Z",
   "total_records": 3089,
   "domains": {
     "A": {
@@ -8823,8 +8823,8 @@
       "title": "Research & Knowledge Intelligence: Viggle/Qwen-Image-2.1-viggle-turbo Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-research-knowledge-intelligence-viggle-qwe.md",
       "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
-      "content_hash": "1485380562a71269dfb2fb6af410e3c7e5bbbd92d048fc4aad9731e032277740",
-      "created_at": "2026-11-30T03:54:22.564Z"
+      "content_hash": "510e3682b9d125eb2a66154fc2a7f01e5bae1c33774fbb911939fd811072a5f8",
+      "created_at": "2026-12-01T13:50:42.415Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-core-invariants",
@@ -8841,8 +8841,8 @@
       "title": "Research & Knowledge Intelligence: hf-viggle-qwen-image-2.1-viggle-turbo-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-research-knowledge-intelligence-.md",
       "repository": "hf-viggle-qwen-image-2.1-viggle-turbo-learnings",
-      "content_hash": "1907a396e4c8dcef7be205e135df6ef5e23f3b7a8a6e1a2cfa0260074f700e59",
-      "created_at": "2026-11-30T03:54:34.450Z"
+      "content_hash": "8462ddd4794a5ac32922c5b0313ceeeb486f0b53eb66076979ab99a512abd64b",
+      "created_at": "2026-12-01T13:50:54.291Z"
     },
     "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants": {
       "record_id": "domain_intelligence-product-intelligence-cilium-cilium-learnings-core-invariants",
@@ -11679,8 +11679,8 @@
       "title": "Technical Construction Intelligence: pubkey/rxdb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-technical-construction-intelligence-pubkey-rxdb-core-invariants.md",
       "repository": "pubkey/rxdb",
-      "content_hash": "9fa8a7c7045b8223096a1ab9698bce3722d4f328da9b4e6b5076ff08663d3878",
-      "created_at": "2026-11-30T03:54:29.302Z"
+      "content_hash": "a0971dc659c97a5d0ff488a9f41e5ed1a35fa2d601a632b4f29e26e12908e7fb",
+      "created_at": "2026-12-01T13:50:49.363Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-core-invariants",
@@ -11790,8 +11790,8 @@
       "title": "Technical Construction Intelligence: pubkey-rxdb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-pubkey-rxdb-learnings-technical-construction-intelligence-pubkey-rxdb-learnings-.md",
       "repository": "pubkey-rxdb-learnings",
-      "content_hash": "53dfffb7e5dcf44fd75617ea674e6b7f124669cc7ae5d75df87038e34e73fbc9",
-      "created_at": "2026-11-30T03:54:37.233Z"
+      "content_hash": "0fe2d2bca46b3ef2097ada5fd729688c160210942c6d2aa08cf42645f0f778b1",
+      "created_at": "2026-12-01T13:50:56.429Z"
     },
     "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-k3s-io-k3s-learnings-core-invariants",
@@ -19739,8 +19739,8 @@
       "title": "Architecture Intelligence: cachix/devenv Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-architecture-intelligence-cachix-devenv-core-invariants.md",
       "repository": "cachix/devenv",
-      "content_hash": "1d752a3a790041be8e432e527c65e8f3e0af8d0659e53d7016f9e7df8aa12f0f",
-      "created_at": "2026-12-01T06:06:13.607Z"
+      "content_hash": "f19abb139755048a349240d99f9f0c38f412e2d50098886d131c11a31dbccda7",
+      "created_at": "2026-12-01T13:50:43.881Z"
     },
     "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-necolas-react-native-web-core-invariants",
@@ -19757,8 +19757,8 @@
       "title": "Architecture Intelligence: cachix-devenv-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-cachix-devenv-learnings-architecture-intelligence-cachix-devenv-learnings-core-i.md",
       "repository": "cachix-devenv-learnings",
-      "content_hash": "8538a506c70642e1a921e670659e4dc504f435cba7818b609b24021c46aa7ed3",
-      "created_at": "2026-12-01T06:06:24.991Z"
+      "content_hash": "8dcda97cf60dca2a6f62e671d404c55007822a4db49c38f9cf4644ec45776999",
+      "created_at": "2026-12-01T13:50:53.595Z"
     },
     "DOM-D-B43360BC": {
       "record_id": "DOM-D-B43360BC",

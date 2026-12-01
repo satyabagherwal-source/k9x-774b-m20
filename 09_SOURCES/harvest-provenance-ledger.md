@@ -15027,3 +15027,6 @@ Every entry in this ledger must capture:
 | `learn-huggingface-lightricks-ltx-2-5` | `https://huggingface.co/Lightricks/LTX-2.5` | `hf-lightri` | Multi-dimensional audit evidence | 2026-12-01T13:35:38.036Z |
 | `learn-huggingface-prism-ml-ternary-bonsai-2-27b-gguf` | `https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf` | `hf-prism-m` | Multi-dimensional audit evidence | 2026-12-01T13:42:03.389Z |
 | `learn-github-nats-io-nats-server` | `https://github.com/nats-io/nats-server` | `eb880abb` | Multi-dimensional audit evidence | 2026-12-01T13:42:14.214Z |
+| `learn-huggingface-viggle-qwen-image-2-1-viggle-turbo` | `https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo` | `hf-viggle-` | Multi-dimensional audit evidence | 2026-12-01T13:50:42.141Z |
+| `learn-github-cachix-devenv` | `https://github.com/cachix/devenv` | `50b339ba` | Multi-dimensional audit evidence | 2026-12-01T13:50:43.423Z |
+| `learn-github-pubkey-rxdb` | `https://github.com/pubkey/rxdb` | `3429a00f` | Multi-dimensional audit evidence | 2026-12-01T13:50:48.910Z |

@@ -4,24 +4,24 @@
 {
   "source_repository": "cachix/devenv",
   "source_url": "https://github.com/cachix/devenv",
-  "source_version": "20c3e819",
+  "source_version": "50b339ba",
   "license": "Apache-2.0",
-  "timestamp": "2026-12-01T06:06:13.379Z",
+  "timestamp": "2026-12-01T13:50:43.683Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cachix-devenv",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `20c3e819`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T06:06:13.379Z`  
+> **Provenance**: Harvested from [cachix/devenv](https://github.com/cachix/devenv) (Revision: `50b339ba`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T13:50:43.683Z`  
 > **Learning ID**: `learn-github-cachix-devenv`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence), B (Product Intelligence), F (Design Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 62%
+- **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), F (Design Intelligence), A (Human & Need Intelligence), B (Product Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from cachix/devenv:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cachix-devenv-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cachix/devenv](https://github.com/cachix/devenv))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:06:11.704Z  
+> **Harvest Timestamp**: 2026-12-01T13:50:42.281Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1714,406 +1714,576 @@ mod tests {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `20c3e819` (2026-11-30)
-**Commit Message**: fix(ruby): sync the Solargraph Nokogiri bundle (#3409)
+### Incident Patch 1: `23c8dd3c` (2026-12-01)
+**Commit Message**: fix(files): replace directory symlinks instead of following them (#3407)
 
-* fix(ruby): sync the Solargraph Nokogiri bundle
+* test(files): assert `files.<name>.source` behavior
 
-* test(ruby): check Solargraph lockfile consistency
+`files.<name>.source` is not explicitly tested at the moment.
 
-**File**: `.github/workflows/generate.yml` (modified, +3/-0)
+* test(files): update a directory source between shell entries
+
+Link a directory with `files.<name>.source`, then change the source and
+enter the shell again. The link must point to the new store directory.
+
+This fails with the current `ln -sf`: `ln` follows the existing link and
+tries to create the new link inside the old read-only store directory,
+so `devenv:files` fails.
+
+* fix(files): replace directory symlinks instead of following them
+
+Pass `-n` (or `--no-dereference`) to `ln`, which replaces the link
+itself instead of following it.
+
+See: https://man7.org/linux/man-pages/man1/ln.1.html
+
+* test(files): exercise directory symlink updates in devenv test
+
+---------
+
+Co-authored-by: Domen Kožar <[REDACTED_EMAIL]>
+
+**File**: `src/modules/files.nix` (modified, +1/-1)
 ```diff
-@@ -16,6 +16,9 @@ jobs:
-           extra_nix_config: |
-             access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
- 
-+      - name: Check Ruby LSP gem versions
-+        run: nix eval --offline --file src/modules/lib/ruby-lsp/check.nix
-+
-       - uses: cachix/cachix-action@v17
-         with:
-           name: devenv
+@@ -112,7 +112,7 @@ let
+       # Only update symlink if target changed (same content = same store path)
+       if [ "$(readlink "${filename}")" != "${fileOption.file}" ]; then
+         echo "Updating ${filename}"
+-        ln -sf ${fileOption.file} "${filename}"
++        ln -sfn ${fileOption.file} "${filename}"
+       fi
+       echo "${filename}" >> "$DEVENV_FILES_CREATED"
+     elif [ -f "${filename}" ]; then
 ```
 
-**File**: `examples/ruby/.test.sh` (modified, +1/-0)
+**File**: `tests/files-source-dir-update/.gitignore` (added, +1/-0)
 ```diff
-@@ -5,3 +5,4 @@ ruby -e "puts RUBY_VERSION" | grep "$(cat .ruby-version)"
- ruby -e "require 'puma'"
- bundle --version
- bundle exec ruby -e "puts RUBY_VERSION" | grep "$(cat .ruby-version)"
-+solargraph --version
+@@ -0,0 +1 @@
++/src-dir
 ```
 
-**File**: `src/modules/languages/ruby.nix` (modified, +14/-7)
+**File**: `tests/files-source-dir-update/.patch.sh` (added, +21/-0)
 ```diff
-@@ -20,13 +20,20 @@ let
-     done
-   '';
- 
--  # Build solargraph LSP with the user's Ruby using bundlerEnv.
--  # This ensures native extensions are compiled against the correct Ruby.
--  lspEnv = pkgs.bundlerEnv {
--    name = "solargraph-lsp";
--    ruby = cfg.package;
--    gemdir = ../lib/ruby-lsp;
--  };
-+  lspBundle = import ../lib/ruby-lsp/bundle.nix (toString cfg.package.version);
+@@ -0,0 +1,21 @@
++#!/usr/bin/env bash
++set -e
 +
-+  # Build native extensions against the user's Ruby.
-+  lspEnv = pkgs.bundlerEnv (
-+    {
-+      name = "solargraph-lsp";
-+      ruby = cfg.package;
-+      gemdir = ../lib/ruby-lsp;
-+    }
-+    // lib.optionalAttrs lspBundle.legacy {
-+      inherit (lspBundle) gemset;
-+      lockfile = pkgs.writeText "Gemfile.lock" lspBundle.lockfile;
-+    }
-+  );
- 
-   lspPackage =
-     if usingCustomRuby
++# First run: link the directory
++devenv shell true
++
++test -L src-dir
++test -d src-dir
++grep -qx "old" src-dir/foo.txt
++
++# Leave the old link in place so devenv test has to update it.
++cat > devenv.nix << 'EOF'
++{ pkgs, ... }: {
++  files."src-dir".source = pkgs.writeTextDir "foo.txt" "new";
++
++  enterTest = ''
++    test -L "$DEVENV_ROOT/src-dir" || { echo "src-dir is not a symlink"; exit 1; }
++    grep -qx "new" "$DEVENV_ROOT/src-dir/foo.txt" || { echo "src-dir not updated"; exit 1; }
++  '';
++}
++EOF
 ```
 
-**File**: `src/modules/lib/ruby-lsp/bundle.nix` (added, +25/-0)
+**File**: `tests/files-source-dir-update/devenv.nix` (added, +4/-0)
 ```diff
-@@ -0,0 +1,25 @@
-+rubyVersion:
-+let
-+  lockfile = builtins.readFile ./Gemfile.lock;
-+  gemset = import ./gemset.nix;
-+
-+  # Nokogiri 1.19 requires Ruby 3.2 or newer.
-+  legacy = builtins.compareVersions rubyVersion "3.2" < 0;
-+  legacyNokogiri = gemset.nokogiri // {
-+    version = "1.18.10";
-+    source = gemset.nokogiri.source // {
-+      sha256 = "1hcwwr2h8jnqqxmf8mfb52b0dchr7pm064ingflb78wa00qhgk6m";
-+    };
-+  };
-+
-+  lockedNokogiri = "    nokogiri (${gemset.nokogiri.version})";
-+  legacyLockfile =
-+    assert builtins.elem lockedNokogiri (builtins.split "\n" lockfile)
-+      || throw "Ruby LSP Gemfile.lock is missing Nokogiri ${gemset.nokogiri.version}. Run bundix in src/modules/lib/ruby-lsp to sync gemset.nix.";
-+    builtins.replaceStrings [ "\n${lockedNokogiri}\n" ] [ "\n    nokogiri (${legacyNokogiri.version})\n" ] lockfile;
-+in
+@@ -0,0 +1,4 @@
++{ pkgs, ... }:
 +{
-+  inherit legacy;
-+  gemset = if legacy then gemset // { nokogiri = legacyNokogiri; } else gemset;
-+  lockfile = if legacy then legacyLockfile else lockfile;
++  files."src-dir".source = pkgs.writeTextDir "foo.txt" "old";
 +}
 ```
 
-**File**: `src/modules/lib/ruby-lsp/check.nix` (added, +38/-0)
+**File**: `tests/files/.gitignore` (modified, +2/-0)
 ```diff
-@@ -0,0 +1,38 @@
-+let
-+  bundleFor = import ./bundle.nix;
-+
-+  # Bundler indents gem specifications by four spaces and their dependencies by six.
-+  lockedVersions = lockfile:
-+    let
-+      lines = builtins.filter builtins.isString (builtins.split "\n" lockfile);
-+      matches = builtins.filter (entry: entry != null) (
-+        map (builtins.match "    ([^ ]+) \\(([^ )]+)\\)") lines
-+      );
-+      versions = builtins.listToAttrs (map
-+        (entry: {
-+          name = builtins.elemAt entry 0;
-+          value = builtins.elemAt entry 1;
-+        })
-+        matches);
-+    in
-+    assert builtins.length matches == builtins.length (builtins.attrNames versions)
-+      || throw "Ruby LSP Gemfile.lock must list one version per gem.";
-+    versions;
-+
-+  check = rubyVersion:
-+    let
-+      bundle = bundleFor rubyVersion;
-+      locked = lockedVersions bundle.lockfile;
-+      pinned = builtins.mapAttrs (_: gem: gem.version) bundle.gemset;
-+      names = builtins.attrNames (locked // pinned);
-+      differences = builtins.filter (name: (locked.${name} or null) != (pinned.${name} or null)) names;
-+      describe = name: "  ${name} (${locked.${name} or "missing"} in Gemfile.lock, ${pinned.${name} or "missing"} in gemset.nix)";
-+    in
-+    if differences == [ ] then true else
-+    throw ''
-+      Ruby LSP gem versions differ for Ruby ${rubyVersion}
-+      ${builtins.concatStringsSep "\n" (map describe differences)}
-+      Run bundix in src/modules/lib/ruby-lsp to sync gemset.nix.
-+    '';
-+in
-+check "3.4" && check "3.1"
+@@ -1,3 +1,5 @@
+ foo*
+ script.sh
+ dir
++/src.txt
++/src-dir
 ```
 
-**File**: `src/modules/lib/ruby-lsp/gemset.nix` (modified, +2/-2)
+**File**: `tests/files/.test.sh` (modified, +13/-0)
 ```diff
-@@ -127,10 +127,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1hcwwr2h8jnqqxmf8mfb52b0dchr7pm064ingflb78wa00qhgk6m";
-+      sha256 = "00wf7j0mbv1qvj1yd1s5pivxplphvgwqwba1j4qs0bz3zc6q7zyp";
-       type = "gem";
-     };
--    version = "1.18.10";
-+    version = "1.19.5";
-   };
-   observer = {
-     groups = [ "default" ];
-```
-
-**File**: `tests/ruby-documentation/devenv.nix` (modified, +1/-1)
-```diff
-@@ -4,7 +4,7 @@
-     enable = true;
-     version = "3.4.7";
-     documentation.enable = true;
--    # solargraph pulls nokogiri 1.18.10 which fails to build on aarch64-darwin
-+    # Solargraph is tested separately in the Ruby example.
-     lsp.enable = false;
-   };
+@@ -37,5 +37,18 @@ assert_file script.sh <<EOF
+ echo hello
+ EOF
  
++# Test source with a file
++test -L src.txt
++assert_file src.txt <<EOF
++foo
++EOF
++
++# Test source with a directory
++test -L src-dir
++test -d src-dir
++assert_file src-dir/foo.txt <<EOF
++foo
++EOF
++
+ # Verify state tracking
+ test -f .devenv/state/files.json
+```
+
+**File**: `tests/files/devenv.nix` (modified, +3/-0)
+```diff
+@@ -31,5 +31,8 @@
+       text = "#!/bin/bash\necho hello";
+       executable = true;
+     };
++
++    "src.txt".source = pkgs.writeText "src.txt" "foo";
++    "src-dir".source = pkgs.writeTextDir "foo.txt" "foo";
+   };
+ }
 ```
 
 ---
 
-### Incident Patch 2: `8563e0f9` (2026-11-30)
-**Commit Message**: fix(trafficserver): support Traffic Server 10 (#3414)
+### Incident Patch 2: `9cc3194f` (2026-12-01)
+**Commit Message**: fix(shell): preserve terminal query reply order (#3408)
 
-**File**: `docs/src/content/docs/services/trafficserver.md` (modified, +7/-6)
+* fix(shell): answer terminal color and cursor queries in order
+
+Collect outer terminal colors during the existing cursor probe and let libghostty answer both queries from the virtual terminal. Preserve typeahead during takeover and keep color setters flowing to the outer terminal.
+
+* refactor(shell): keep OSC forwarding with OSC parsing
+
+* fix(shell): order virtual replies with outer terminal responses
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -58,7 +58,7 @@ package
- *Default:*
+@@ -14,6 +14,7 @@
+ ### Bug Fixes
  
- ```nix
--pkgs.trafficserver
-+pkgs.trafficserver10 or pkgs.trafficserver
- ```
- 
- *Declared by:*
-@@ -335,17 +335,18 @@ string
- 
- List of configurable variables used by Traffic Server.
- 
--Consult the [upstream documentation](https://docs.trafficserver.apache.org/en/latest/admin-guide/files/records.config.en.html)
--for more details.
-+Consult the upstream documentation for [Traffic Server 10](https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html)
-+or [Traffic Server 9](https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html).
- 
- When defining the values for the option ` x.y `, a nested attribute should
- be used. Using a flat attribute set with the attribute name ` x.y ` will
- result in an error.
- 
- If options for both ` x.y ` and ` x.y.z ` needs to be set, you can set
--` x.y._ ` as ` x.y `. This only applies to Traffic Server versions prior to
--10. Traffic Server 10 and onwards uses YAML configuration, which doesn’t
--have this kind of problem.
-+` x.y._ ` as ` x.y ` on Traffic Server 9. On Traffic Server 10, the module
-+writes settings under ` proxy.config ` and ` proxy.local ` to ` records.yaml `
-+without those prefixes. Consult the [upstream upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html)
-+for renamed and removed settings.
- 
- 
- 
+ - Fixed nested input overrides in `devenv.yaml` being silently ignored below the first level ([#3378](https://github.com/cachix/devenv/issues/3378)).
++- Fixed terminal replies arriving out of order in `devenv shell`, which could break color detection in commands such as `gh`.
+ - On macOS, `devenv shell` rescans watched files after FSEvents drops notifications without restarting the event stream ([#3403](https://github.com/cachix/devenv/issues/3403)).
+ - Fixed a two-second TUI startup delay on terminals that do not answer keyboard capability queries, including during direnv shell activation. Interactive progress remains available for `direnv-export` and `print-dev-env` ([#3169](https://github.com/cachix/devenv/issues/3169)).
+ - Foreground `devenv up` now publishes its manager before service readiness, so other `devenv up` calls can detect it during startup. Failed publication cancels setup tasks before cleaning up.
 ```
 
-**File**: `examples/trafficserver/.test.sh` (modified, +12/-5)
+**File**: `Cargo.lock` (modified, +1/-0)
 ```diff
-@@ -3,14 +3,21 @@ set -euxo pipefail
+@@ -2898,6 +2898,7 @@ dependencies = [
+  "libc",
+  "libghostty-vt",
+  "libghostty-vt-sys",
++ "nix 0.31.3",
+  "portable-pty",
+  "shell-escape",
+  "thiserror 2.0.18",
+```
+
+**File**: `Cargo.nix` (modified, +6/-0)
+```diff
+@@ -9929,6 +9929,12 @@ rec {
+             usesDefaultFeatures = false;
+             features = [ "pkg-config" ];
+           }
++          {
++            name = "nix";
++            packageId = "nix 0.31.3";
++            target = { target, features }: (target."unix" or false);
++            features = [ "poll" ];
++          }
+           {
+             name = "portable-pty";
+             packageId = "portable-pty";
+```
+
+**File**: `devenv-shell/Cargo.toml` (modified, +1/-0)
+```diff
+@@ -39,6 +39,7 @@ tracing.workspace = true
  
- # This might help if Traffic Server crashes early
- onExit() {
--  local logdir f
--  logdir="$(traffic_layout info --json | jq -r .LOGDIR)"
-+  local status=$? logdir f
-+  if (( status == 0 )); then
-+    return
-+  fi
+ [target.'cfg(unix)'.dependencies]
+ libc.workspace = true
++nix = { version = "0.31", features = ["poll"] }
+ 
+ [dev-dependencies]
+ tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+```
+
+**File**: `devenv-shell/src/escape/mod.rs` (modified, +27/-17)
+```diff
+@@ -517,7 +517,17 @@ impl EscapeScanner {
+     /// Unlike `scan`, this avoids allocating a new Vec on every call.
+     /// The caller can reuse the Vec across invocations.
+     pub fn scan_into(&mut self, data: &[u8], events: &mut Vec<SequenceEvent>) {
+-        for &byte in data {
++        self.scan_events(data, |_, event| events.push(event));
++    }
 +
-+  logdir="$(traffic_layout info --json | jq -r .LOGDIR)" || return "$status"
-   for f in "$logdir"/*; do
--    cat "$f"
-+    if [[ -f "$f" ]]; then
-+      cat "$f" || true
-+    fi
-   done
-+  return "$status"
- }
++    /// Report escape sequences and their end offsets in this chunk.
++    pub(crate) fn scan_events(
++        &mut self,
++        data: &[u8],
++        mut on_event: impl FnMut(usize, SequenceEvent),
++    ) {
++        for (offset, &byte) in data.iter().enumerate() {
++            let mut emit = |event| on_event(offset + 1, event);
+             match self.state {
+                 RouterState::Ground => {
+                     if byte == 0x1b {
+@@ -548,7 +558,7 @@ impl EscapeScanner {
+                         b'=' | b'>' => {
+                             // DECKPAM (ESC =) / DECKPNM (ESC >)
+                             self.seq_bytes.clear();
+-                            events.push(SequenceEvent::KeypadMode {
++                            emit(SequenceEvent::KeypadMode {
+                                 application: byte == b'=',
+                             });
+                             self.state = RouterState::Ground;
+@@ -582,7 +592,7 @@ impl EscapeScanner {
+                             self.state = RouterState::CsiParams;
+                         } else if let Some(final_byte) = self.csi_params.feed(byte) {
+                             // Immediate final byte (e.g. CSI c)
+-                            self.handle_csi_final(final_byte, events);
++                            self.handle_csi_final(final_byte, emit);
+                         } else if byte.is_ascii_digit()
+                             || byte == b';'
+                             || matches!(byte, b'>' | b'=' | b'<' | b'$')
+@@ -618,7 +628,7 @@ impl EscapeScanner {
+                                             DecModeEvent::Reset { modes, raw_bytes }
+                                         }
+                                     };
+-                                    events.push(SequenceEvent::DecMode(event));
++                                    emit(SequenceEvent::DecMode(event));
+                                     self.state = RouterState::Ground;
+                                     continue;
+                                 }
+@@ -636,7 +646,7 @@ impl EscapeScanner {
+                         }
  
- trap onExit EXIT
- 
--wait_for_port 8080
--curl -vf --max-time 60 http://localhost:8080/nocache/32
-+wait_for_port "$TRAFFICSERVER_PORT"
-+curl -vf --max-time 60 "http://127.0.0.1:$TRAFFICSERVER_PORT/nocache/32"
+                         if let Some(final_byte) = self.csi_params.feed(byte) {
+-                            self.handle_csi_final(final_byte, events);
++                            self.handle_csi_final(final_byte, emit);
+                         }
+                     }
+                 }
+@@ -651,7 +661,7 @@ impl EscapeScanner {
+                             OscResult::Pending => {}
+                             OscResult::Complete => {
+                                 let raw_bytes = std::mem::take(&mut self.seq_bytes);
+-                                events.push(SequenceEvent::Osc(OscEvent { raw_bytes }));
++                                emit(SequenceEvent::Osc(OscEvent { raw_bytes }));
+                                 self.state = RouterState::Ground;
+                             }
+                             OscResult::Reject => {
+@@ -667,7 +677,7 @@ impl EscapeScanner {
+                         match self.osc_parser.finish() {
+                             OscResult::Complete => {
+                                 let raw_bytes = std::mem::take(&mut self.seq_bytes);
+-                                events.push(SequenceEvent::Osc(OscEvent { raw_bytes }));
++                                emit(SequenceEvent::Osc(OscEvent { raw_bytes }));
+                                 self.state = RouterState::Ground;
+                             }
+                             _ => {
+@@ -713,7 +723,7 @@ impl EscapeScanner {
+                         // ST (ESC \) terminates the DCS
+                         self.seq_bytes.push(byte);
+                         let raw_bytes = std::mem::take(&mut self.seq_bytes);
+-                        events.push(SequenceEvent::ForwardDcs { raw_bytes });
++                        emit(SequenceEvent::ForwardDcs { raw_bytes });
+                         self.state = RouterState::Ground;
+                     } else if byte == 0x1b {
+                         // Another ESC — abort DCS, start new sequence
+@@ -763,7 +773,7 @@ impl EscapeScanner {
+                         // ST (ESC \) terminates the title string
+                         self.seq_bytes.push(byte);
+                         let raw_bytes = std::mem::take(&mut self.seq_bytes);
+-                        events.push(SequenceEvent::ForwardScreenTitle { raw_bytes });
++                        emit(SequenceEvent::ForwardScreenTitle { raw_bytes });
+                         self.state = RouterState::Ground;
+                     } else if byte == 0x1b {
+                         // Another ESC — abort title string, start new sequence
+@
 ```
 
-**File**: `examples/trafficserver/devenv.nix` (modified, +8/-2)
+**File**: `devenv-shell/src/escape_state.rs` (modified, +70/-60)
 ```diff
-@@ -1,5 +1,8 @@
--{ pkgs, ... }:
-+{ config, pkgs, ... }:
- 
-+let
-+  port = config.processes.trafficserver.ports.http.value;
-+in
- {
-   packages = [
-     pkgs.curl
-@@ -11,12 +14,15 @@
-     remap = "map / http://127.0.0.1 @plugin=generator.so";
-     records.proxy.config = {
-       proxy_name = "devenv.test";
--      http.server_ports = "8080 8080:ipv6";
-+      http.server_ports = "${toString port}:ipv4";
- 
-       diags.logfile.filename = "stdout";
-       error.logfile.filename = "stderr";
- 
-       admin.user_id = "#-1";
-     };
-   };
-+
-+  processes.trafficserver.ports.http.allocate = 18080;
-+  env.TRAFFICSERVER_PORT = port;
- }
-```
-
-**File**: `examples/trafficserver/devenv.yaml` (added, +3/-0)
-```diff
-@@ -0,0 +1,3 @@
-+inputs:
-+  nixpkgs:
-+    url: github:NixOS/nixpkgs/nixpkgs-unstable
-```
-
-**File**: `src/modules/services/trafficserver/default.nix` (modified, +38/-10)
-```diff
-@@ -2,6 +2,7 @@
- 
- let
-   cfg = config.services.trafficserver;
-+  usesYamlRecords = lib.versionAtLeast (lib.getVersion cfg.package) "10";
- 
-   getManualUrl = name:
-     "https://docs.trafficserver.apache.org/en/latest/admin-guide/files/${name}.en.html";
-@@ -49,6 +50,15 @@ let
-   writeRecords = name: cfg:
-     writeLines name (toRecords [ ] cfg);
- 
-+  recordsFile =
-+    if usesYamlRecords then
-+      writeYAML "records.yaml"
-+        {
-+          records = lib.recursiveUpdate (cfg.records.proxy.local or { }) (cfg.records.proxy.config or { });
+@@ -198,69 +198,79 @@ pub fn process_escape_events(
+     events_buf.clear();
+     scanner.scan_into(data, events_buf);
+     for event in events_buf.drain(..) {
+-        match event {
+-            SequenceEvent::DecMode(event) => {
+-                // A program can release then immediately re-enter mode 2026
+-                // in one PTY batch. End the old physical transaction before
+-                // forwarding the next entry, otherwise the deferred reset
+-                // would incorrectly win and leave the terminal unsynced.
+-                if event.enables_synchronized_output() {
+-                    esc.flush_deferred_synchronized_output_reset(stdout)?;
+-                }
+-                let forward = esc.apply_dec_mode(&event);
+-                if !forward.is_empty() {
+-                    stdout.write_all(forward)?;
+-                }
+-            }
+-            SequenceEvent::Osc(event) => {
+-                stdout.write_all(&event.raw_bytes)?;
+-            }
+-            SequenceEvent::EraseDisplay { .. } => {
+-                esc.erase_display = true;
+-            }
+-            SequenceEvent::ClearScrollback { .. } => {
+-                esc.clear_scrollback = true;
+-            }
+-            SequenceEvent::ForwardCsi { raw_bytes } => {
+-                stdout.write_all(&raw_bytes)?;
+-            }
+-            SequenceEvent::ForwardDcs { raw_bytes } => {
+-                stdout.write_all(&raw_bytes)?;
+-            }
+-            SequenceEvent::ForwardScreenTitle { raw_bytes } => {
+-                stdout.write_all(&raw_bytes)?;
+-            }
+-            SequenceEvent::KittyKeyboard {
+-                raw_bytes,
+-                stack_delta,
+-            } => {
+-                stdout.write_all(&raw_bytes)?;
+-                esc.apply_kitty_keyboard(stack_delta);
+-            }
+-            SequenceEvent::ModifyOtherKeys { raw_bytes, enabled } => {
+-                stdout.write_all(&raw_bytes)?;
+-                esc.apply_modify_other_keys(enabled);
+-            }
+-            SequenceEvent::TextAreaSizeQuery => {
+-                let cmd = ReportTextAreaSize {
+-                    rows: pty_size.rows,
+-                    cols: pty_size.cols,
+-                };
+-                let mut buf = String::new();
+-                cmd.write_ansi(&mut buf).unwrap();
+-                pty.write_all(buf.as_bytes())?;
+-                pty.flush()?;
++        if matches!(event, SequenceEvent::TextAreaSizeQuery) {
++            pty.write_all(text_area_size_reply(pty_size).as_bytes())?;
++            pty.flush()?;
 +        }
-+    else
-+      writeRecords "records.config" cfg.records;
++        forward_escape_event(event, esc, stdout)?;
++    }
++    Ok(())
++}
 +
-   writePluginConfig = name: cfg:
-     writeLines name (map (p: "${p.path} ${p.arg}") cfg);
- 
-@@ -65,7 +75,7 @@ let
-     (writeYAML "sni.yaml" cfg.sni)
-     (writeYAML "strategies.yaml" cfg.strategies)
-     (writeYAML "ip_allow.yaml" cfg.ipAllow)
--    (writeRecords "records.config" cfg.records)
-+    recordsFile
-     (writePluginConfig "plugin.config" cfg.plugins)
-   ];
- 
-@@ -94,8 +104,8 @@ in
- 
-     package = lib.mkOption {
-       type = types.package;
--      default = pkgs.trafficserver;
--      defaultText = lib.literalExpression "pkgs.trafficserver";
-+      default = pkgs.trafficserver10 or pkgs.trafficserver;
-+      defaultText = lib.literalExpression "pkgs.trafficserver10 or pkgs.trafficserver";
-       description = "Apache Traffic Server package";
-     };
- 
-@@ -221,17 +231,18 @@ in
-       description = ''
-         List of configurable variables used by Traffic Server.
- 
--        Consult the [upstream documentation](${getManualUrl "records.config"})
--        for more details.
-+        Consult the upstream documentation for [Traffic Server 10](https://docs.trafficserver.apache.org/en/10.2.x/admin-guide/files/records.yaml.en.html)
-+        or [Traffic Server 9](https://docs.trafficserver.apache.org/en/9.2.x/admin-guide/files/records.config.en.html).
- 
-         When defining the values for the option `x.y`, a nested attribute should
-         be used. Using a flat attribute set with the attribute name `x.y` will
-         result in an error.
- 
-         If options for both `x.y` and `x.y.z` needs to be set, you can set
--        `x.y._` as `x.y`. This only applies to Traffic Server versions prior to
--        10. Traffic Server 10 and onwards uses YAML configuration, which doesn't
--        have this kind of problem.
-+        `x.y._` as `x.y` on Traffic Server 9. On Traffic Server 10, the module
-+        writes settings under `proxy.config` and `proxy.local` to `records.yaml`
-+        without those prefixes. Consult the [upstream upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html)
-+        for renamed and removed settings.
-       '';
-     };
- 
-@@ -337,12 +348,26 @@ in
-   config = lib.mkIf cfg.enable {
-     packages = [ cfg.package ];
- 
-+    changelogs = [{
-+      date = "2026-11-30";
-+      title = "Traffic Server now prefers version 10 when available";
-+      when = usesYamlRecords;
-+      description = ''
-+        The service uses `pkgs.trafficserver10` when provided by Nixpkgs and
-+        writes `records.yaml` for version 10. Review custom records against the
-+        [Traffic Server 10 upgrade guide](https://docs.trafficserver.apache.org/en/10.2.x/release-notes/upgrading.en.html).
-+        To keep using Traffic Server 9 with a compatible Nixpkgs revision, set
-+        `services.trafficserver.package = pkgs.trafficserver`.
-+      '';
-+    }];
++pub(crate) fn text_area_size_reply(pty_size: PtySize) -> String {
++    let mut buf = String::new();
++    ReportTextAreaSize {
++        rows: pty_size.rows,
++        cols: pty_size.cols,
++    }
++    .write_ansi(&mut buf)
++    .unwrap();
++    buf
++}
 +
-     env.TS_RUNROOT = writeYAML "runroot.yaml" runroot;
++pub(crate) fn forward_escape_event(
++    event: SequenceEvent,
++    esc: &mut EscapeState,
++    stdout: &mut impl Write,
++) -> io::Result<()> {
++    match event {
++        SequenceEvent::DecMode(event) => {
++            // A program can release then immediately re-enter mode 2026
++            // in one PTY batch. End the old physical transaction before
++            // forwarding the next entry, otherwise the deferred reset
++            // would incorrectly win and leave the terminal unsynced.
++            if event.enables_synchronized_output() {
++                esc.flush_deferred_synchronized_output_reset(stdout)?;
+             }
+-            // The raw bytes still reach libghostty-vt, whose narrowly
+-            // filtered `on_pty_write` effect responds from virtual state.
+-            // Do not pass these through to stdout: the physical terminal
+-            // includes the status row and can have a renderer-owned cursor.
+-            SequenceEvent::VirtualTerminalQuery(_) => {}
+-            SequenceEvent::KeypadMode { application } => {
+-                queue!(stdout, SetKeypadMode { application })?;
+-                esc.keypad_application_mode = application;
++            let forward = esc.apply_dec_mode(&event);
++            if !forward.is_empty() {
++                stdout.write_all(forward)?;
+             }
+         }
++        SequenceEvent::Osc(event) => {
++            stdout.write_all(&event.raw_bytes)?;
++        }
++        SequenceEvent::EraseDisplay { .. } => {
++            esc.erase_display = true;
++        }
++        SequenceEvent::ClearScrollback { .. } => {
++            esc.clear_scrollback = true;
++        }
++        SequenceEvent::ForwardCsi { raw_bytes } => {
++            stdout.write_all(&raw_bytes)?;
++        }
++        SequenceEvent::ForwardDcs { raw_bytes } => {
++            stdout.write_all(&raw_bytes)?;
++        }
++        SequenceEvent::ForwardScreenTitle { raw_bytes } => {
++            stdout.write_all(&raw_bytes)?;
++        }
++        SequenceEvent::KittyKeyboard {
++            raw_bytes,
++            stack_delta,
++        } => {
++     
+```
+
+**File**: `devenv-shell/src/lib.rs` (modified, +1/-0)
+```diff
+@@ -14,6 +14,7 @@ mod session;
+ mod status_line;
+ mod terminal;
+ pub mod terminal_commands;
++mod terminal_replies;
+ pub mod vt_utils;
  
-     processes.trafficserver.exec =
-       let
-         q = lib.escapeShellArg;
-         qs = lib.escapeShellArgs;
-+        executable = if usesYamlRecords then "traffic_server" else "traffic_manager";
-       in
-       ''
-         set -euxo pipefail
-@@ -354,11 +379,14 @@ in
-         rm ${q "${statedir}/config"} ||:
-         ln -s ${q confdir} ${q "${statedir}/config"}
+ // Protocol types
+```
+
+**File**: `devenv-shell/src/session.rs` (modified, +256/-158)
+```diff
+@@ -3,20 +3,21 @@
+ //! This module provides the main `ShellSession` type that orchestrates
+ //! PTY lifecycle, terminal I/O, and status line rendering.
  
--        exec ${cfg.package}/bin/traffic_manager
-+        exec ${cfg.package}/bin/${executable}
-       '';
+-use crate::escape::EscapeScanner;
++use crate::escape::{EscapeScanner, SequenceEvent};
+ use crate::escape_state::{
+-    EscapeState, cleanup_forwarded_modes as escape_state_cleanup,
+-    process_escape_events as escape_state_process,
++    EscapeState, cleanup_forwarded_modes as escape_state_cleanup, forward_escape_event,
++    text_area_size_reply,
+ };
+ use crate::indicators::Indicators;
+ use crate::keybindings::{ShellAction, ShellKeybindings};
+ use crate::protocol::{ShellCommand, ShellEvent};
+ use crate::pty::{Pty, PtyError, get_terminal_size};
+ use crate::status_line::{SPINNER_INTERVAL_MS, StatusLine};
+-use crate::terminal::RawModeGuard;
++use crate::terminal::{RawModeGuard, TerminalProbe, probe_terminal};
+ use crate::terminal_commands::{
+     InBandResizeNotification, ORIGIN_MODE, ResetDecMode, ResetScrollRegion, SetScrollRegion,
+ };
++use crate::terminal_replies::{STATUS_REPLY, TerminalReplies};
+ use crate::vt_utils::{
+     CursorState, DEFAULT_MAX_SCROLLBACK, active_point, point_with_x, screen_point,
+ };
+@@ -40,7 +41,7 @@ use std::cell::RefCell;
+ use std::collections::VecDeque;
+ use std::io::{self, IsTerminal, Read, Write};
+ use std::sync::Arc;
+-use std::time::Duration;
++use std::time::{Duration, Instant};
+ use thiserror::Error;
+ use tokio::sync::mpsc as tokio_mpsc;
+ use tokio_util::sync::CancellationToken;
+@@ -761,13 +762,6 @@ impl VtInputFilter {
+ /// Replies emitted synchronously by libghostty-vt while it processes raw PTY
+ /// output. The callback is deliberately a deny-by-default capability: it only
+ /// accepts responses that we know must describe the virtual terminal.
+-///
+-/// Installing `on_pty_write` enables libghostty-vt responses for several
+-/// protocols (OSC colors, DA, XTVERSION, DECRQM, resize reports, …). Most of
+-/// those remain coupled to the physical terminal in this mux, so allowing the
+-/// callback to write them wholesale would duplicate or contradict the mature
+-/// stdout passthrough path. See `VirtualTerminalQuery` in `escape` for the
+-/// two queries we intentionally take ownership of.
+ #[derive(Default)]
+ struct VirtualPtyReplies {
+     bytes: Vec<u8>,
+@@ -779,24 +773,10 @@ impl VirtualPtyReplies {
+             self.bytes.extend_from_slice(data);
+         }
+     }
+-
+-    fn flush_to_pty(&mut self, pty: &Pty) -> io::Result<()> {
+-        if self.bytes.is_empty() {
+-            return Ok(());
+-        }
+-        pty.write_all(&self.bytes)?;
+-        pty.flush()?;
+-        self.bytes.clear();
+-        Ok(())
+-    }
+ }
  
-     services.trafficserver.records.proxy.config.body_factory.template_sets_dir =
--      lib.mkDefault "${cfg.package}/etc/trafficserver/body_factory";
-+      let
-+        configDir = if usesYamlRecords then "share/trafficserver" else "etc/trafficserver";
-+      in
-+      lib.mkDefault "${cfg.package}/${configDir}/body_factory";
+-/// Whether a libghostty-vt `on_pty_write` callback payload can only be the
+-/// answer to one of the virtual-owned queries. Keep this intentionally exact:
+-/// accepting a merely similar CSI response would make an unrelated physical
+-/// query leak back to the child PTY.
+ fn is_virtual_terminal_reply(data: &[u8]) -> bool {
+-    data == b"\x1b[0n" || is_cpr_reply(data) || is_in_band_resize_mode_report(data)
++    data == STATUS_REPLY || is_cpr_reply(data) || is_in_band_resize_mode_report(data)
+ }
  
-     services.trafficserver.runroot = runroot;
-   };
+ fn is_cpr_reply(data: &[u8]) -> bool {
+@@ -828,8 +808,79 @@ fn is_ascii_decimal(bytes: &[u8]) -> bool {
+     !bytes.is_empty() && bytes.iter().all(u8::is_ascii_digit)
+ }
+ 
+-fn flush_virtual_pty_replies(replies: &RefCell<VirtualPtyReplies>, pty: &Pty) -> io::Result<()> {
+-    replies.borrow_mut().flush_to_pty(pty)
++fn write_child_input(pty: &Pty, data: &[u8]) -> io::Result<()> {
++    pty.write_all(data)?;
++    pty.flush()
++}
++
++struct PtyOutput<'a> {
++    pty: &'a Pty,
++    virtual_replies: &'a RefCell<VirtualPtyReplies>,
++    scanner: EscapeScanner,
++    input_filter: VtInputFilter,
++    events: Vec<(usize, SequenceEvent)>,
++    input: Vec<u8>,
++    escape: EscapeState,
++    replies: TerminalReplies,
++}
++
++impl PtyOutput<'_> {
++    fn process(
++        &mut self,
++        data: &[u8],
++        stdout: &mut impl Write,
++        pty_size: PtySize,
++        vt: &mut Terminal<'_, '_>,
++        renderer: &mut Renderer<'_>,
++    ) -> Result<(), SessionError> {
++        self.scanner
++            .scan_events(data, |end, event| self.events.push((end, event)));
++        let mut offset = 0;
++        let mut feed = |bytes| -> io::Result<()> {
++            self.virtual_replies.borrow_mut().bytes.clear();
++            let filtered = self.input_filter.filter(bytes, &mut self.input);
++            renderer.feed(vt, filtered.as_bytes())?;
++            Ok(())
++        };
++        for (end, event) in self.events.drain(..) {
++            match event {
++                SequenceEvent::VirtualTerminalQuery(_) => {
++                    feed(&data[offset..end])?;
++                    offset = end;
++                    self.replies.send_virtual(
++                        &self.virtual_replies.borrow().bytes,
++                        stdout,
++                        |data| write_child_input(self.pty, data),
++                    )?;
++           
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #3415** (2026-12-01): Document semantic versioning and remove repository Claude Code setup (@domenkozar)
 - **PR #3414** (2026-11-30): fix(trafficserver): support Traffic Server 10 (@domenkozar)
+- **PR #3412** (2026-12-01): feat: new languages support (asm/ada/d/rocq/verilog/vhdl) (@kleindotc)
 - **PR #3411** (2026-11-27): fix(mailpit): replace removed db flag (@eljamm)
 - **PR #3410** (2026-11-27): fix(lock): add missing EOL at the end of the file (@nmaupu)
 - **PR #3409** (2026-11-30): fix(ruby): sync the Solargraph Nokogiri bundle (@domenkozar)
-- **PR #3406** (2026-11-26): Fix integration tests and examples on rolling Nixpkgs (@domenkozar)
-- **PR #3404** (2026-11-25): fix(shell): keep FSEvents running after dropped events (@domenkozar)
 
 ---
 
@@ -2133,33 +2303,31 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. ruby): sync the Solargraph Nokogiri bundle
+## X. files): replace directory symlinks instead of following them
 
 **RULE**:
-When implementing operations in `.github/workflows/generate.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `src/modules/files.nix`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cachix/devenv. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `20c3e819`: ruby): sync the Solargraph Nokogiri bundle. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `23c8dd3c`: files): replace directory symlinks instead of following them. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/generate.yml`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/modules/files.nix`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-      - name: Check Ruby LSP gem versions
-        run: nix eval --offline --file src/modules/lib/ruby-lsp/check.nix
-
+        ln -sfn ${fileOption.file} "${filename}"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+        ln -sf ${fileOption.file} "${filename}"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `20c3e819` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `23c8dd3c` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

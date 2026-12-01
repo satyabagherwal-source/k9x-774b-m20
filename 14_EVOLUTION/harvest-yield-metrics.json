@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T13:42:14.219Z",
-  "total_cycles_completed": 14210,
-  "total_learnings_persisted": 14210,
-  "total_rules_promoted": 12544,
+  "last_updated": "2026-12-01T13:50:48.915Z",
+  "total_cycles_completed": 14213,
+  "total_learnings_persisted": 14213,
+  "total_rules_promoted": 12546,
   "history": [
-    {
-      "timestamp": "2026-11-30T22:25:36.491Z",
-      "repository": "pingcap/tidb",
-      "learningId": "learn-github-pingcap-tidb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T22:25:38.149Z",
-      "repository": "VectifyAI/PageIndex",
-      "learningId": "learn-github-vectifyai-pageindex",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T22:35:07.438Z",
-      "repository": "facebook/sam3",
-      "learningId": "learn-huggingface-facebook-sam3",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T22:35:16.072Z",
       "repository": "msasikanth/twine",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-01T13:42:14.219Z",
       "repository": "nats-io/nats-server",
       "learningId": "learn-github-nats-io-nats-server",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T13:50:42.148Z",
+      "repository": "Viggle/Qwen-Image-2.1-viggle-turbo",
+      "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T13:50:43.428Z",
+      "repository": "cachix/devenv",
+      "learningId": "learn-github-cachix-devenv",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T13:50:48.915Z",
+      "repository": "pubkey/rxdb",
+      "learningId": "learn-github-pubkey-rxdb",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

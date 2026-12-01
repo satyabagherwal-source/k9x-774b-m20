@@ -365,8 +365,8 @@
     "sourceUrl": "https://huggingface.co/Viggle/Qwen-Image-2.1-viggle-turbo",
     "sourceVersion": "hf-viggle-qwen-image-2.1-viggle-turbo",
     "license": "Open-Source",
-    "contentHash": "e543373d510988ca512392071aafaa38ab3ee52f2c00fc5f7cca1f3621cbf433",
-    "lastHarvestedAt": "2026-11-30T03:54:22.312Z",
+    "contentHash": "f69e229cf29b0d8433febaeb5a42d97640945fc90b75478a6e916fb9915cdf6d",
+    "lastHarvestedAt": "2026-12-01T13:50:42.141Z",
     "learningId": "learn-huggingface-viggle-qwen-image-2-1-viggle-turbo"
   },
   "hf-qwen-qwen-image-2.1-turbo": {
@@ -2783,20 +2783,20 @@
     "repository": "cachix/devenv",
     "platform": "github",
     "sourceUrl": "https://github.com/cachix/devenv",
-    "sourceVersion": "20c3e819",
+    "sourceVersion": "50b339ba",
     "license": "Apache-2.0",
-    "contentHash": "d61ca8a2b435681ed3da40ba384260c84c102e9e2e8c12166fde535be1c6c836",
-    "lastHarvestedAt": "2026-12-01T06:06:13.123Z",
+    "contentHash": "dcf868a64eb22c14710604e45ee2f573dd9f7480f2602020c1ce7d1754597be2",
+    "lastHarvestedAt": "2026-12-01T13:50:43.423Z",
     "learningId": "learn-github-cachix-devenv"
   },
   "pubkey-rxdb": {
     "repository": "pubkey/rxdb",
     "platform": "github",
     "sourceUrl": "https://github.com/pubkey/rxdb",
-    "sourceVersion": "98ef0aed",
+    "sourceVersion": "3429a00f",
     "license": "Apache-2.0",
-    "contentHash": "3149889a80c7fdb8ebdefdb4966016cdb85fdc34ff8f461cfd3fd4254a744a68",
-    "lastHarvestedAt": "2026-11-30T03:54:28.792Z",
+    "contentHash": "95eadc4d2f4a8f3cac6890e6c9e10e6b4bcef12b7d82b3a51a51f485a99aa6bc",
+    "lastHarvestedAt": "2026-12-01T13:50:48.910Z",
     "learningId": "learn-github-pubkey-rxdb"
   },
   "karmada-io-karmada": {
