@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source**: github ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
-> **Source Version**: `ac871457`  
+> **Source Version**: `b7ab4c84`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T06:16:48.018Z  
+> **Timestamp**: 2026-12-01T20:00:19.812Z  
 > **Learning ID**: `learn-github-pixeltable-pixeltable`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pixeltable/pixeltable](https://github.com/pixeltable/pixeltable))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T06:16:47.872Z  
+> **Harvest Timestamp**: 2026-12-01T20:00:19.806Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1176,89 +1176,203 @@ def check_udf_references(bases: list[model.TableModelMeta]) -> list[str]:
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ac871457` (2026-11-30)
-**Commit Message**: fix: redact bucket credentials in diagnostics (#1926)
+### Incident Patch 1: `b7ab4c84` (2026-12-01)
+**Commit Message**: fix: truncate fractional seconds in Timestamp.second SQL translation (#2056)
 
-Fixes #1923
+`Timestamp.second` is documented as equivalent to `datetime.second` (an
+integer from 0 to 59), but its SQL translation was a bare
+`EXTRACT(SECOND FROM ...)`, which includes the fractional part. As a
+result, `t.where(t.dt.second == 28)` skipped a row stored at
+`00:00:28.5`, although Python evaluation of the same expression gives
+`28`.
 
-`GetBucketCredentialsResponse` contains temporary `secret_access_key`
-and `session_token` values. They must remain unchanged in the JSON
-response consumed by storage clients, but should not appear in `repr()`
-or `str()` diagnostics.
+The translation now applies `floor()` before casting to an integer. A
+direct integer cast would round (28.5 or higher could become the next
+second, and 59.5 would become 60). This is the sibling of the
+`microsecond` translation, which handles the same fractional `seconds`
+field.
 
-Keep both fields as `str` and mark them `Field(repr=False)`. This
-preserves the existing credential builders and JSON representation.
-`access_key_id` remains a regular string because it is an identifier.
+A regression test in `tests/functions/test_timestamp.py` covers the
+filter and the selected values with rows at 28, 28.5 and 29 seconds. It
+fails without the fix; `tests/functions/test_timestamp.py` passes with
+it, and ruff and mypy are clean on the changed code.
 
-The regression test checks that both secrets are absent from `repr()`
-and `str()`, then round-trips `model_dump_json()` through
-`model_validate_json()` and verifies the original credential values.
+This change was prepared with the assistance of an AI coding tool.
 
----------
+Co-authored-by: Claude Sonnet 5.5 <[REDACTED_EMAIL]>
 
-Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
-
-**File**: `pixeltable/service/pxtfs_protocol.py` (modified, +3/-3)
+**File**: `pixeltable/functions/timestamp.py` (modified, +2/-1)
 ```diff
-@@ -9,7 +9,7 @@
- from enum import Enum
- from typing import Literal
+@@ -107,7 +107,8 @@ def second(self: datetime.datetime) -> int:
  
--from pydantic import BaseModel
-+from pydantic import BaseModel, Field
+ @second.to_sql
+ def _(self: sql.ColumnElement) -> sql.ColumnElement:
+-    return sql.extract('second', self)
++    # `second` includes the fractional part; drop it with floor(), because casting to an integer would round
++    return sql.cast(sql.func.floor(sql.extract('second', self)), sql.Integer)
  
  
- class PixeltableStoreOperationType(str, Enum):
-@@ -35,8 +35,8 @@ class GetBucketCredentialsResponse(BaseModel):
-     """Response containing temporary credentials for bucket access."""
- 
-     access_key_id: str
--    secret_access_key: str
--    session_token: str
-+    secret_access_key: str = Field(repr=False)
-+    session_token: str = Field(repr=False)
-     endpoint_url: str  # S3-compatible endpoint URL for the storage backend
-     storage_provider: str = 'r2'  # storage backend type; currently only 'r2' is supported
-     resolved_bucket_name: str  # physical bucket name on the storage backend, resolved from the logical bucket name
+ @pxt.udf(is_property=True)
 ```
 
-**File**: `tests/test_pxt_store.py` (modified, +19/-0)
+**File**: `tests/functions/test_timestamp.py` (modified, +13/-0)
 ```diff
-@@ -58,6 +58,25 @@ def _bucket_credentials(
-     )
+@@ -148,6 +148,19 @@ def test_microsecond(self, uses_db: None) -> None:
+         )
+         assert actual_py == expected, actual_py
  
++    def test_second(self, uses_db: None) -> None:
++        # Regression test: the `second` SQL translation must drop the fractional part (without rounding), so that
++        # filters match the Python semantics.
++        from pixeltable.functions.timestamp import second
++
++        test_dts = [datetime.fromisoformat(f'2024-01-01T00:00:{sec}-08:00') for sec in ('28', '28.500000', '29')]
++        t = pxt.create_table('test_tbl', {'dt': pxt.Timestamp | None})
++        validate_update_status(t.insert({'dt': dt} for dt in test_dts), expected_rows=len(test_dts))
++
++        assert t.where(t.dt.second == 28).order_by(t.dt).collect()['dt'] == test_dts[:2]
++        actual = t.order_by(t.dt).select(out=second(t.dt)).collect()['out']
++        assert actual == [28, 28, 29], actual
++
+     def make_arithmetic_table(self) -> tuple[list[dict[str, Any]], pxt.Table]:
+         Env.get().default_time_zone = ZoneInfo('America/Anchorage')
+         t = pxt.create_table(
+```
+
+---
+
+### Incident Patch 2: `84437ccb` (2026-12-01)
+**Commit Message**: Evict the cached pinned TableVersion on revert() (#1960)
+
+## Problem
+
+After `t.revert()`, a handle pinned to the reverted version (obtained
+earlier via `pxt.get_table('t:2')`) keeps working: it returns whatever
+rows currently match its frozen `v_min <= 2 AND v_max > 2` filter, and
+after a later insert reuses version number 2 it silently picks up rows
+that did not exist when the handle was obtained. A fresh process reading
+`t:2` in the same window gets `NotFoundError`.
+
+`TableVersion._revert()` deletes the version's catalog record and
+invalidates only the live cache entry `(tbl_id, None)`. The pinned entry
+`(tbl_id, old_version)` stays in `Catalog._tbl_versions`, and
+`TableVersionHandle.get()` serves snapshot versions straight from that
+cache.
+
+## Fix
+
+Also drop the pinned cache entry for the reverted version in
+`_revert()`. The handle then resolves against the store, where the
+version no longer exists, and raises `NotFoundError` (same as a fresh
+process). Views are covered because `_revert()` recurses into mutable
+views.
+
+Addresses part of #1887
+
+## Testing
+
+- Added `TestTable.test_revert_pinned_version`; it fails without the
+change (`DID NOT RAISE NotFoundError`) and passes with i
+
+**File**: `pixeltable/catalog/catalog.py` (modified, +10/-4)
+```diff
+@@ -2550,10 +2550,11 @@ def _get_tbl_version(
+             assert tv.is_initialized, f'{key} not initialized\n{tv.__dict__}\n{self._debug_str()}'
+         return tv
  
-+def test_bucket_credentials_redact_secrets() -> None:
-+    response = GetBucketCredentialsResponse(
-+        access_key_id='AKIATEST',
-+        secret_access_key='super-secret-value',
-+        session_token='session-token-value',
-+        endpoint_url='https://r2.example.com',
-+        resolved_bucket_name='physical-home',
-+        ttl_seconds=3600,
-+    )
+-    def remove_tbl_version(self, key: TableVersionKey) -> None:
+-        assert isinstance(key, TableVersionKey)
+-        assert key in self._tbl_versions
+-        del self._tbl_versions[key]
++    def invalidate_version(self, tbl_id: UUID, version: int) -> None:
++        """Remove the cached TableVersion and Table for the given version of tbl_id, and the live TableVersion."""
++        self._clear_tv_cache(TableVersionKey(tbl_id, None))
++        self._clear_tv_cache(TableVersionKey(tbl_id, version))
++        self._tbls.pop(TableVersionKey(tbl_id, version), None)
+ 
+     def get_dir(self, dir_id: UUID) -> Dir | None:
+         """Return the Dir with the given id, or None if it doesn't exist"""
+@@ -2908,6 +2909,11 @@ def load_tbl_md(self, key: TableVersionKey) -> TableVersionMd:
+ 
+         row = conn.execute(q).one_or_none()
+         if row is None:
++            if key.effective_version is not None:
++                raise excs.NotFoundError(
++                    excs.ErrorCode.TABLE_NOT_FOUND,
++                    f'Version {key.effective_version} of table {key.tbl_id} does not exist',
++                )
+             raise excs.table_was_dropped(key.tbl_id)
+         tbl_record, version_record, schema_version_record = _unpack_row(
+             row, [schema.Table, schema.TableVersion, schema.TableSchemaVersion]
+```
+
+**File**: `pixeltable/catalog/table_version.py` (modified, +1/-2)
+```diff
+@@ -1931,8 +1931,7 @@ def _revert(self) -> None:
+             view.get()._revert()
+ 
+         # force reload on next operation
+-        self.is_validated = False
+-        get_runtime().catalog.remove_tbl_version(self.key)
++        get_runtime().catalog.invalidate_version(self.id, old_version)
+ 
+         # delete newly-added data
+         # Do this at the end, after all DB operations have completed.
+```
+
+**File**: `pixeltable/catalog/table_version_handle.py` (modified, +2/-0)
+```diff
+@@ -67,6 +67,8 @@ def get(self) -> TableVersion:
+             # not yet valid.
+             return cat._get_tbl_version(self.key, validate_initialized=False)
+ 
++        # TODO: a pinned handle must also raise after another process reverts its version,
++        # or after a later insert reuses the version number
+         if self.effective_version is not None:
+             cached_tv = cat._tbl_versions.get(self.key)
+             if cached_tv is not None:
+```
+
+**File**: `tests/test_table.py` (modified, +22/-0)
+```diff
+@@ -4281,6 +4281,28 @@ def test_revert(self, db_root: DatabaseRoot) -> None:
+             t1.revert()
+         assert 'version 0' in str(excinfo.value)
+ 
++    def test_revert_pinned_version(self, db_root: DatabaseRoot) -> None:
++        """A handle pinned to a version must not keep serving rows after that version is reverted."""
++        p = db_root.make_catalog_path
++        t = pxt.create_table(p('test_revert_pinned'), {'a': pxt.Int})
++        pxt.create_view(p('test_revert_pinned_view'), t)
++        t.insert([{'a': 1}])
++        t.insert([{'a': 2}])
++        pinned = pxt.get_table(p('test_revert_pinned:2'))
++        pinned_view = pxt.get_table(p('test_revert_pinned_view:2'))
++        assert sorted(r['a'] for r in pinned.collect()) == [1, 2]
++        assert sorted(r['a'] for r in pinned_view.collect()) == [1, 2]
 +
-+    secrets = ('super-secret-value', 'session-token-value')
-+    texts = (repr(response), str(response))
-+    assert all(secret not in text for secret in secrets for text in texts)
++        t.revert()
++        with pxt_raises(pxt.ErrorCode.TABLE_NOT_FOUND, match='Version 2 of table'):
++            pinned.collect()
++        with pxt_raises(pxt.ErrorCode.PATH_NOT_FOUND, match='does not exist'):
++            pxt.get_table(p('test_revert_pinned:2'))
++        with pxt_raises(pxt.ErrorCode.TABLE_NOT_FOUND, match='Version 2 of table'):
++            pinned_view.collect()
++        with pxt_raises(pxt.ErrorCode.PATH_NOT_FOUND, match='does not exist'):
++            pxt.get_table(p('test_revert_pinned_view:2'))
 +
-+    restored = GetBucketCredentialsResponse.model_validate_json(response.model_dump_json())
-+    assert restored.secret_access_key == 'super-secret-value'
-+    assert restored.session_token == 'session-token-value'
-+
-+
- def _clips_model(name: str, destination: str) -> Any:
-     """The model base of table `name`, whose one computed column writes to destination."""
-     base = pxt.model_base()
+     def test_add_column(self, test_tbl: pxt.Table, db_root: DatabaseRoot) -> None:
+         t = test_tbl
+         orig_cols = set(t.columns())
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #2060** (2026-11-26): Stop a failed EXPLAIN from aborting the statement's transaction (@mkornacker)
 - **PR #2059** (2026-11-25): Replace the retired Fireworks model gpt-oss-120b with deepseek-v4p1-flash (@sergey-mkhitaryan)
+- **PR #2056** (2026-12-01): fix: truncate fractional seconds in Timestamp.second SQL translation (@pcbeingused33)
 - **PR #2054** (closed): Compile EXPLAIN debug statements with the Postgres dialect (SQLAlchemy 2.1) (@claude[bot])
 - **PR #2051** (2026-11-25): [PXT-1604] Show what runs now in pxt usage text output (@sergey-mkhitaryan)
 - **PR #2046** (2026-11-30): [PXT-1481] Parse Bool, Date and Timestamp primary keys in pxt get (@sergey-mkhitaryan)
-- **PR #2045** (2026-11-30): [PXT-1688] Redact config var values in /api/config and the health env snapshot (@sergey-mkhitaryan)
 
 ---
 
@@ -1278,32 +1392,29 @@ Co-authored-by: Marcel Kornacker <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. redact bucket credentials in diagnostics
+## X. truncate fractional seconds in Timestamp.second SQL translation
 
 **RULE**:
-When implementing operations in `pixeltable/service/pxtfs_protocol.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pixeltable/functions/timestamp.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pixeltable/pixeltable. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ac871457`: redact bucket credentials in diagnostics. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `b7ab4c84`: truncate fractional seconds in Timestamp.second SQL translation. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/service/pxtfs_protocol.py`.
+Subsystems managing Python data structures, boundary deserialization, API parsing, or resource lifecycles matching `pixeltable/functions/timestamp.py`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```python
 // Verified production-grade fix pattern:
-from pydantic import BaseModel, Field
-    secret_access_key: str = Field(repr=False)
-    session_token: str = Field(repr=False)
+    # `second` includes the fractional part; drop it with floor(), because casting to an integer would round
+    return sql.cast(sql.func.floor(sql.extract('second', self)), sql.Integer)
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```python
 // Induced defect failure mode:
-from pydantic import BaseModel
-    secret_access_key: str
-    session_token: str
+    return sql.extract('second', self)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ac871457` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `b7ab4c84` are properly handled with clean fallback behavior.

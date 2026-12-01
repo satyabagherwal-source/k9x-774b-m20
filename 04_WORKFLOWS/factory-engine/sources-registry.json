@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T19:51:42.940Z",
-    "lastVerified": "2026-12-01T19:51:42.940Z",
+    "lastChecked": "2026-12-01T20:00:24.613Z",
+    "lastVerified": "2026-12-01T20:00:24.613Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -190,9 +190,9 @@
   "synalinks-synalinks-skills": {
     "name": "synalinks-skills",
     "officialUrl": "https://github.com/SynaLinks/synalinks-skills",
-    "lastChecked": "2026-12-01T19:20:53.741Z",
+    "lastChecked": "2026-12-01T20:00:15.609Z",
     "revisionIdentifier": "17532841",
-    "lastVerified": "2026-12-01T19:20:53.741Z"
+    "lastVerified": "2026-12-01T20:00:15.609Z"
   },
   "sxyazi-yazi": {
     "name": "yazi",
@@ -2031,11 +2031,21 @@
     "lastVerified": "2026-12-01T15:22:12.260Z"
   },
   "aleo-labs-protocol-snarkos": {
-    "name": "snarkOS",
+    "name": "aleo-labs-protocol/snarkOS",
     "officialUrl": "https://github.com/aleo-labs-protocol/snarkOS",
-    "lastChecked": "2026-12-01T15:22:14.805Z",
-    "revisionIdentifier": "d1034f83",
-    "lastVerified": "2026-12-01T15:22:14.805Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T20:00:17.967Z",
+    "lastVerified": "2026-12-01T20:00:17.967Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "e65a456a735cf98bdd2aa034bbe4e901d5caa95efea615ad6421b97617faa143",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
     "name": "paradedb/paradedb",
@@ -3513,5 +3523,70 @@
     "lastChecked": "2026-12-01T19:51:35.153Z",
     "revisionIdentifier": "338fd687",
     "lastVerified": "2026-12-01T19:51:35.153Z"
+  },
+  "svenstaro-miniserve": {
+    "name": "miniserve",
+    "officialUrl": "https://github.com/svenstaro/miniserve",
+    "lastChecked": "2026-12-01T20:00:00.515Z",
+    "revisionIdentifier": "7dae3bbd",
+    "lastVerified": "2026-12-01T20:00:00.515Z"
+  },
+  "hf-timm-mobilenetv3_small_100.lamb_in1k": {
+    "name": "timm/mobilenetv3_small_100.lamb_in1k",
+    "officialUrl": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T20:00:03.112Z",
+    "lastVerified": "2026-12-01T20:00:03.112Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k",
+    "contentHash": "c5afb4d7a3bf10a7c4ec2c3fde2e8722e62d4035f7dde519214a9403d2c4124c",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "margelo-react-native-mmkv": {
+    "name": "react-native-mmkv",
+    "officialUrl": "https://github.com/margelo/react-native-mmkv",
+    "lastChecked": "2026-12-01T20:00:05.780Z",
+    "revisionIdentifier": "7780ab11",
+    "lastVerified": "2026-12-01T20:00:05.780Z"
+  },
+  "krakend-krakend-ce": {
+    "name": "krakend/krakend-ce",
+    "officialUrl": "https://github.com/krakend/krakend-ce",
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T20:00:14.072Z",
+    "lastVerified": "2026-12-01T20:00:14.072Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-krakend-krakend-ce",
+    "contentHash": "3f6b162081b852392fdf993088cf7eb5d0a2632b8594f4c85ceff2a7341a7a03",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "pixeltable-pixeltable": {
+    "name": "pixeltable/pixeltable",
+    "officialUrl": "https://github.com/pixeltable/pixeltable",
+    "sourceType": "github",
+    "technology": "Python",
+    "lastChecked": "2026-12-01T20:00:19.806Z",
+    "lastVerified": "2026-12-01T20:00:19.806Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-pixeltable-pixeltable",
+    "contentHash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   }
 }

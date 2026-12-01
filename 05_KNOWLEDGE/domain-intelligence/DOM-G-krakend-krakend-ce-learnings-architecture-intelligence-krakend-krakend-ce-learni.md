@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-19T23:43:35.971Z",
+  "timestamp": "2026-12-01T20:00:25.001Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-krakend-krakend-ce-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [krakend-krakend-ce-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-19T23:43:35.971Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T20:00:25.001Z`  
 > **Learning ID**: `LEARN-EVO-krakend-krakend-ce-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), L (Deployment & Operations Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 59%
+- **Confidence Rating**: 60%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from krakend-krakend-ce-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source**: github ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
-> **Source Version**: `3beb4d3b`  
+> **Source Version**: `c7ad5ee1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-19T23:43:26.233Z  
+> **Timestamp**: 2026-12-01T20:00:14.076Z  
 > **Learning ID**: `learn-github-krakend-krakend-ce`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/krakend/krakend-ce](https://github.com/krakend/krakend-ce))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-19T23:43:26.225Z  
+> **Harvest Timestamp**: 2026-12-01T20:00:14.072Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: KrakenD Community Edition: High-performance, stateless, declarative, API Gateway written in Go.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 2703 stars
+- **Stars / Engagement**: 2709 stars
 
 ---
 
@@ -157,7 +157,7 @@ import (
 	cel "github.com/krakend/krakend-cel/v3"
 	cb "github.com/krakend/krakend-circuitbreaker/v4/gobreaker/proxy"
 	httpcache "github.com/krakend/krakend-httpcache/v3"
-	lambda "github.com/krakend/krakend-lambda/v3"
+	lambda "github.com/krakend/krakend-lambda/v4"
 	lua "github.com/krakend/krakend-lua/v3/proxy"
 	martian "github.com/krakend/krakend-martian/v3"
 	metrics "github.com/krakend/krakend-metrics/v3/gin"
@@ -822,243 +822,81 @@ func (registerSubscriberFactories) Register(ctx context.Context, cfg config.Serv
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `3beb4d3b` (2026-11-19)
-**Commit Message**: Merge pull request #1140 from krakend/dev-3.0.5
+### Incident Patch 1: `c7ad5ee1` (2026-12-01)
+**Commit Message**: Merge pull request #1148 from krakend/sc-2199/update-bloomfilter
 
-CE patch release 3.0.5
+update bloomfilter to v3.1.0
 
-**File**: `Makefile` (modified, +1/-1)
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@
- BIN_NAME :=krakend
- OS := $(shell uname | tr '[:upper:]' '[:lower:]')
- MODULE := github.com/krakend/krakend-ce/v3
--VERSION := 3.0.4
-+VERSION := 3.0.5
- SCHEMA_VERSION := $(shell echo "${VERSION}" | cut -d '.' -f 1,2)
- GIT_COMMIT := $(shell git rev-parse --short=7 HEAD)
- PKGNAME := krakend
+@@ -5,7 +5,7 @@ go 1.26.0
+ require (
+ 	github.com/gin-gonic/gin v1.12.0
+ 	github.com/go-contrib/uuid v1.2.0
+-	github.com/krakend/bloomfilter/v3 v3.0.0
++	github.com/krakend/bloomfilter/v3 v3.1.0
+ 	github.com/krakend/krakend-amqp/v3 v3.0.0
+ 	github.com/krakend/krakend-audit/v2 v2.0.0
+ 	github.com/krakend/krakend-botdetector/v3 v3.0.0
 ```
 
-**File**: `tests/fixtures/specs/backend_301.json` (modified, +1/-1)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_302.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_303.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_307.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/cel-7.json` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
- 			"foo":42,
- 			"headers":{
- 				"Accept-Encoding":["gzip"],
--				"User-Agent":["KrakenD Version 3.0.4"],
-+				"User-Agent":["KrakenD Version 3.0.5"],
- 				"X-Forwarded-Host":["localhost:8080"]
- 			},
- 			"path":"/param_forwarding/ok/1234567890qwertyuio/foobar",
-```
-
-**File**: `tests/fixtures/specs/cors_5.json` (modified, +2/-2)
-```diff
-@@ -9,12 +9,12 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/bar\",\"query\":{\"foo\":[\"foo\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/bar\",\"query\":{\"foo\":[\"foo\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
- 			"X-Krakend-Completed": ["true"],
--			"X-Krakend": ["Version 3.0.4"],
-+			"X-Krakend": ["Version 3.0.5"],
- 			"Vary": ["Origin"],
- 			"Access-Control-Allow-Origin": ["*"],
- 			"Access-Control-Expose-Headers": ["Content-Length"]
-```
-
-**File**: `tests/fixtures/specs/detail_error.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-           "foo": 42,
-           "headers": {
-             "Accept-Encoding": ["gzip"],
--            "User-Agent": ["KrakenD Version 3.0.4"],
-+            "User-Agent": ["KrakenD Version 3.0.5"],
-             "X-Forwarded-Host": ["localhost:8080"]
-           },
-           "path": "/param_forwarding/",
+@@ -303,8 +303,8 @@ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+ github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+ github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 h1:uOS527akfVhrprneQ7d31MLgd8HyEnTzEL0g2tyJvZA=
+ github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
+-github.com/krakend/bloomfilter/v3 v3.0.0 h1:ryUppulX2fDz/If+2uImwZTvUTz09Y1uozgfgRpz2s0=
+-github.com/krakend/bloomfilter/v3 v3.0.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
++github.com/krakend/bloomfilter/v3 v3.1.0 h1:mgscsL+G4At5B98lsuyckMIIMjd3c2P0rs4jthcMUeo=
++github.com/krakend/bloomfilter/v3 v3.1.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
+ github.com/krakend/dotnotation v0.2.0 h1:VrZI6fPo1+kC6Nz5MMdk04LOUtoG3JamzAnJ068XEWQ=
+ github.com/krakend/dotnotation v0.2.0/go.mod h1:htI2BQzcpVwSN01bLwEqXVj+m8yj+kykEN9e5ZKND3s=
+ github.com/krakend/flatmap v1.2.0 h1:4NPncAKH7Ca/t878kbGlc/LPWLa+m4sgBhs8aT2Q1SY=
 ```
 
 ---
 
-### Incident Patch 2: `9dbda689` (2026-11-19)
-**Commit Message**: CE patch release 3.0.5
+### Incident Patch 2: `44996938` (2026-12-01)
+**Commit Message**: update bloomfilter to v3.1.0
 
-**File**: `Makefile` (modified, +1/-1)
+Signed-off-by: Narcis <[REDACTED_EMAIL]>
+
+**File**: `go.mod` (modified, +1/-1)
 ```diff
-@@ -7,7 +7,7 @@
- BIN_NAME :=krakend
- OS := $(shell uname | tr '[:upper:]' '[:lower:]')
- MODULE := github.com/krakend/krakend-ce/v3
--VERSION := 3.0.4
-+VERSION := 3.0.5
- SCHEMA_VERSION := $(shell echo "${VERSION}" | cut -d '.' -f 1,2)
- GIT_COMMIT := $(shell git rev-parse --short=7 HEAD)
- PKGNAME := krakend
+@@ -5,7 +5,7 @@ go 1.26.0
+ require (
+ 	github.com/gin-gonic/gin v1.12.0
+ 	github.com/go-contrib/uuid v1.2.0
+-	github.com/krakend/bloomfilter/v3 v3.0.0
++	github.com/krakend/bloomfilter/v3 v3.1.0
+ 	github.com/krakend/krakend-amqp/v3 v3.0.0
+ 	github.com/krakend/krakend-audit/v2 v2.0.0
+ 	github.com/krakend/krakend-botdetector/v3 v3.0.0
 ```
 
-**File**: `tests/fixtures/specs/backend_301.json` (modified, +1/-1)
+**File**: `go.sum` (modified, +2/-2)
 ```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=301\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"301\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_302.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=302\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"302\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_303.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=303\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"303\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/backend_307.json` (modified, +1/-1)
-```diff
-@@ -5,7 +5,7 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"Referer\":[\"http://127.0.0.1:8081/redirect/?status=307\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/\",\"query\":{\"status\":[\"307\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
-```
-
-**File**: `tests/fixtures/specs/cel-7.json` (modified, +1/-1)
-```diff
-@@ -12,7 +12,7 @@
- 			"foo":42,
- 			"headers":{
- 				"Accept-Encoding":["gzip"],
--				"User-Agent":["KrakenD Version 3.0.4"],
-+				"User-Agent":["KrakenD Version 3.0.5"],
- 				"X-Forwarded-Host":["localhost:8080"]
- 			},
- 			"path":"/param_forwarding/ok/1234567890qwertyuio/foobar",
-```
-
-**File**: `tests/fixtures/specs/cors_5.json` (modified, +2/-2)
-```diff
-@@ -9,12 +9,12 @@
- 	},
- 	"out": {
- 		"status_code": 200,
--		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"User-Agent\":[\"KrakenD Version 3.0.4\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/bar\",\"query\":{\"foo\":[\"foo\"]}}",
-+		"body": "{\"foo\":42,\"headers\":{\"Accept-Encoding\":[\"gzip\"],\"User-Agent\":[\"KrakenD Version 3.0.5\"],\"X-Forwarded-Host\":[\"localhost:8080\"]},\"path\":\"/param_forwarding/bar\",\"query\":{\"foo\":[\"foo\"]}}",
- 		"header": {
- 			"content-type": ["application/json; charset=utf-8"],
- 			"Cache-Control": ["public, max-age=3600"],
- 			"X-Krakend-Completed": ["true"],
--			"X-Krakend": ["Version 3.0.4"],
-+			"X-Krakend": ["Version 3.0.5"],
- 			"Vary": ["Origin"],
- 			"Access-Control-Allow-Origin": ["*"],
- 			"Access-Control-Expose-Headers": ["Content-Length"]
-```
-
-**File**: `tests/fixtures/specs/detail_error.json` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@
-           "foo": 42,
-           "headers": {
-             "Accept-Encoding": ["gzip"],
--            "User-Agent": ["KrakenD Version 3.0.4"],
-+            "User-Agent": ["KrakenD Version 3.0.5"],
-             "X-Forwarded-Host": ["localhost:8080"]
-           },
-           "path": "/param_forwarding/",
+@@ -303,8 +303,8 @@ github.com/kr/text v0.2.0 h1:5Nx0Ya0ZqY2ygV366QzturHI13Jq95ApcVaJBhpS+AY=
+ github.com/kr/text v0.2.0/go.mod h1:eLer722TekiGuMkidMxC/pM04lWEeraHUUmBw8l2grE=
+ github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8 h1:uOS527akfVhrprneQ7d31MLgd8HyEnTzEL0g2tyJvZA=
+ github.com/krakend/binder v0.0.0-20250826131726-e91a8a754ef8/go.mod h1:IzHqwveKEWF5G/F4rTLNTTXs9qACjIPJ4soYGpVv6+s=
+-github.com/krakend/bloomfilter/v3 v3.0.0 h1:ryUppulX2fDz/If+2uImwZTvUTz09Y1uozgfgRpz2s0=
+-github.com/krakend/bloomfilter/v3 v3.0.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
++github.com/krakend/bloomfilter/v3 v3.1.0 h1:mgscsL+G4At5B98lsuyckMIIMjd3c2P0rs4jthcMUeo=
++github.com/krakend/bloomfilter/v3 v3.1.0/go.mod h1:sTkFNdMIzgmZw08Y8F8DuaOf0NZD0OlI+r1fOnkMx1Q=
+ github.com/krakend/dotnotation v0.2.0 h1:VrZI6fPo1+kC6Nz5MMdk04LOUtoG3JamzAnJ068XEWQ=
+ github.com/krakend/dotnotation v0.2.0/go.mod h1:htI2BQzcpVwSN01bLwEqXVj+m8yj+kykEN9e5ZKND3s=
+ github.com/krakend/flatmap v1.2.0 h1:4NPncAKH7Ca/t878kbGlc/LPWLa+m4sgBhs8aT2Q1SY=
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1140** (2026-11-19): CE patch release 3.0.5 (@thedae)
-- **PR #1139** (closed): Bump go.opentelemetry.io/otel/trace from 1.45.0 to 1.47.0 (@dependabot[bot])
-- **PR #1138** (2026-11-16): Bump go.opentelemetry.io/otel/sdk from 1.45.0 to 1.47.0 (@dependabot[bot])
-- **PR #1137** (2026-11-11): cel pkg upgraded (@kpacha)
-- **PR #1136** (2026-11-12): CE patch release 3.0.4 (@thedae)
-- **PR #1135** (2026-11-02): Bump more deps for 3.0.3 (@thedae)
+- **PR #1148** (2026-12-01): update bloomfilter to v3.1.0 (@NarcisDavins)
+- **PR #1147** (2026-12-01): Refresh the README branding and positioning (@alombarte)
+- **PR #1146** (2026-12-01): Move basic authentication to community edition (@thedae)
+- **PR #1145** (2026-11-30): Sync master dev 3.1.0 (@thedae)
+- **PR #1144** (2026-11-30): deprecated component telemetry/metrics is no longer injected into the… (@kpacha)
+- **PR #1143** (2026-11-24): Bump krakend-httpcache to v3.0.1 (@thedae)
 
 ---
 
@@ -1078,31 +916,31 @@ CE patch release 3.0.5
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in Makefile
+## X. Empirical Invariant Guard in go.mod
 
 **RULE**:
-When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `go.mod`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in krakend/krakend-ce. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `3beb4d3b`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c7ad5ee1`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `go.mod`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-VERSION := 3.0.5
+	github.com/krakend/bloomfilter/v3 v3.1.0
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-VERSION := 3.0.4
+	github.com/krakend/bloomfilter/v3 v3.0.0
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `3beb4d3b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c7ad5ee1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -15133,3 +15133,7 @@ Every entry in this ledger must capture:
 | `learn-huggingface-comfy-org-minimax-h3` | `https://huggingface.co/Comfy-Org/MiniMax-H3` | `hf-comfy-o` | Multi-dimensional audit evidence | 2026-12-01T19:51:26.547Z |
 | `learn-github-argoproj-argo-events` | `https://github.com/argoproj/argo-events` | `e384c137` | Multi-dimensional audit evidence | 2026-12-01T19:51:37.377Z |
 | `learn-github-wcandillon-react-native-skia` | `https://github.com/Shopify/react-native-skia` | `cca0e618` | Multi-dimensional audit evidence | 2026-12-01T19:51:39.183Z |
+| `learn-huggingface-timm-mobilenetv3_small_100-lamb_in1k` | `https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k` | `hf-timm-mo` | Multi-dimensional audit evidence | 2026-12-01T20:00:03.957Z |
+| `learn-github-krakend-krakend-ce` | `https://github.com/krakend/krakend-ce` | `c7ad5ee1` | Multi-dimensional audit evidence | 2026-12-01T20:00:14.863Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/aleo-labs-protocol/snarkOS` | `d44d0f6c` | Multi-dimensional audit evidence | 2026-12-01T20:00:19.130Z |
+| `learn-github-pixeltable-pixeltable` | `https://github.com/pixeltable/pixeltable` | `b7ab4c84` | Multi-dimensional audit evidence | 2026-12-01T20:00:21.027Z |

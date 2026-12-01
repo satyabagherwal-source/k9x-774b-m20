@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T19:51:47.040Z",
+  "last_updated": "2026-12-01T20:00:27.861Z",
   "total_records": 3107,
   "domains": {
     "A": {
@@ -9211,10 +9211,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "e893f8c24598b68eb084e7c6321a02e649f0d0e952ca353d13e772857e86b99a",
-      "created_at": "2026-12-01T17:41:25.133Z"
+      "content_hash": "f602b30b16b8c5c348a200b135048fffa56afe6350ff99ff7279c914ade57439",
+      "created_at": "2026-12-01T20:00:19.611Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -12384,8 +12384,8 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-timm-mobilenetv3_small_100-lamb_in1k-research-knowledge-intelligence-timm-mob.md",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "13dc6d16e7c52806c31dff985b29a00b2f11e0ae0c1f4af34831a813235b385f",
-      "created_at": "2026-11-30T10:44:33.047Z"
+      "content_hash": "5941925299a11a3cdf660d5babaa183c117a56c6ab8183793d2d41fe84856f01",
+      "created_at": "2026-12-01T20:00:04.205Z"
     },
     "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-infiniflow-infinity-core-invariants",
@@ -23016,8 +23016,8 @@
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "repository": "pixeltable/pixeltable",
-      "content_hash": "a03bb04a9775f441f09fce524020504d7980c34270446f3fa1f32bc9fed3b600",
-      "created_at": "2026-12-01T06:16:49.872Z"
+      "content_hash": "dae41d47239e78fbe62a136de80a61044e96ae4fc473d0a34cabb1f0f8d3d7f5",
+      "created_at": "2026-12-01T20:00:21.475Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -23025,8 +23025,8 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-learnings-content-information-intelligence-pixeltable-pixe.md",
       "repository": "pixeltable-pixeltable-learnings",
-      "content_hash": "dd071e606694505e4b02f819bebe37101f788e61e6f467475aa64f5d8a73e3ee",
-      "created_at": "2026-12-01T06:16:54.218Z"
+      "content_hash": "f5ced9269ce74bf2bb36d58d6503f275bd053a242edc30420103569c2884add7",
+      "created_at": "2026-12-01T20:00:27.861Z"
     },
     "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-atomicchat-deepseek-v4-1-flash-1017-uncensored-g",
@@ -24629,8 +24629,8 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-learnings-architecture-intelligence-aleo-labs-protoco.md",
       "repository": "aleo-labs-protocol-snarkos-learnings",
-      "content_hash": "92bb535c35725ea081e3fa993f1f5854bc7e8c8720af04fc7661fd2a8cd70feb",
-      "created_at": "2026-12-01T05:19:23.801Z"
+      "content_hash": "34a3b7d96ceba5fa46ddc1a4a1bc1d44f15e8409a0c8faf4a44d965967fb26e2",
+      "created_at": "2026-12-01T20:00:26.718Z"
     },
     "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-chrisbanes-skills-core-invariants",
@@ -26972,8 +26972,8 @@
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "repository": "krakend/krakend-ce",
-      "content_hash": "e7b95637ee6fa4c8a7b1b098ef4db61c14b606b621383076573d7d8addf2ac54",
-      "created_at": "2026-11-26T16:30:53.599Z"
+      "content_hash": "499fae176e64546673d13f30b7690ab9cecc8c667810867edc79b06eab5addbd",
+      "created_at": "2026-12-01T20:00:15.336Z"
     },
     "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-preactjs-preact-learnings-core-invariants",
@@ -26990,8 +26990,8 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-learnings-architecture-intelligence-krakend-krakend-ce-learni.md",
       "repository": "krakend-krakend-ce-learnings",
-      "content_hash": "321d9bc07ea49654542b5b04449ffa7fb7698becbf20d9359d18d90b58f74f73",
-      "created_at": "2026-11-19T23:43:36.331Z"
+      "content_hash": "ebca711c0d5ffa3c46402fc96354284d780c136750517f4a11dc7899e95d5467",
+      "created_at": "2026-12-01T20:00:25.365Z"
     },
     "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-qwikdev-qwik-core-invariants",

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T19:51:46.736Z",
+  "last_updated": "2026-12-01T20:00:27.649Z",
   "directives": [
     {
       "id": "CD-001",
@@ -22260,14 +22260,14 @@
       "domain_letter": "D"
     },
     {
-      "id": "CD-QZW8",
+      "id": "CD-G1M1",
       "directive_title": "Empirical Invariant Guard in go.mod",
-      "source_repo": "smallstep-cli-learnings",
+      "source_repo": "krakend-krakend-ce-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-QZW8-empirical-invariant-guard-in-go-mod.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-G1M1-empirical-invariant-guard-in-go-mod.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
-      "date_staged": "2026-11-30",
+      "date_staged": "2026-12-01",
       "domain_letter": "D"
     },
     {
@@ -90862,6 +90862,55 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
       "domain_letter": "D"
+    },
+    {
+      "id": "CD-G2N4",
+      "directive_title": "Empirical Invariant Guard in test_full_upgrade.sh",
+      "source_repo": "aleo-labs-protocol-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G2N4-empirical-invariant-guard-in-test_full_upgrade-sh.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-G3K0",
+      "directive_title": "truncate fractional seconds in Timestamp.second SQL translation",
+      "source_repo": "pixeltable-pixeltable-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-G3K0-truncate-fractional-seconds-in-timestamp-second-sql-translation.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "I"
+    },
+    {
+      "id": "CD-REV-15C5DE",
+      "directive_title": "Empirical Invariant Guard in go.mod",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "krakend-krakend-ce",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-15C5DE-empirical-invariant-guard-in-go-mod.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-A9F0C2",
+      "directive_title": "Empirical Invariant Guard in test_full_upgrade.sh",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aleo-labs-protocol-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A9F0C2-empirical-invariant-guard-in-test-full-u.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-B4B9A7",
+      "directive_title": "truncate fractional seconds in Timestamp.second SQL translation",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pixeltable-pixeltable",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-B4B9A7-truncate-fractional-seconds-in-timestamp.md",
+      "staged_date": "2026-12-01"
     }
   ]
 }

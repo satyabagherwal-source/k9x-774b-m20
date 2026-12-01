@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source**: github ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
-> **Source Version**: `d1034f83`  
+> **Source Version**: `d44d0f6c`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T05:19:17.092Z  
+> **Timestamp**: 2026-12-01T20:00:17.973Z  
 > **Learning ID**: `learn-github-aleo-labs-protocol-snarkos`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/aleo-labs-protocol/snarkOS](https://github.com/aleo-labs-protocol/snarkOS))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T05:19:17.087Z  
+> **Harvest Timestamp**: 2026-12-01T20:00:17.967Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1873,11 +1873,11 @@ if __name__ == "__main__":
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #4781** (2026-12-01): **Remove a block response that fails in client block sync, and ban its sender**
+  *Symptoms*: ## Motivation  A client's peer can send a block that fails `check_next_block`. Client block sync then had two bad results:  - The block stayed buffered at the next height ([the error returned](https://github.com/aleo-labs-protocol/snarkOS/blob/04985e7d6/node/sync/src/block_sync.rs#L971-L974) before [the removal](https://github.com/aleo-labs-protocol/snarkOS/blob/04985e7d6/node/sync/src/block_sync.rs#L996)). No other peer could replace it, and the node never requested the height again. The client stopped until restart. - For a block with a round at or below the latest round, the ["ledger already advanced" skip](https://github.com/aleo-labs-protocol/snarkOS/blob/04985e7d6/node/sync/src/block_sync.rs#L965-L969) fired. The client dropped the block, moved the sync height past the ledger height, and never requested the skipped heights again.  What [`try_advancing_block_synchronization`](https://github.com/aleo-labs-protocol/snarkOS/blob/5883e1cda/node/sync/src/block_sync.rs#L940-L1059) does now:  - It removes a block that fails, so that the node requests its height again. - The ledger height decides the "ledger already advanced" skip, before the check runs. An error from `check_next_block` never causes a skip. - A response holds the peer that sent it. - [`AdvanceBlockSyncError`](https://github.com/aleo-labs-protocol/snarkOS/blob/5883e1cda/node/sync/src/block_sync.rs#L157-L171) says how the block failed:   - `InvalidBlock`: the block is a Beacon block. `check_next_block` rejects [ev
+
 - **Issue #4778** (2026-11-24): **Build no block from a subdag with committed certificates**
   *Symptoms*: ## Motivation  A testnet validator forked after a clean restart on v4.13.0. Its block held the certificates of two blocks.  - The canonical block had 30 certificates. - The validator's block at the same height had 61: the 31 certificates of the previous block, then the same 30. - The leader certificate, the timestamp, and the previous hash were the same. Only the subdag root was different.  The cause is a race between the BFT and block sync.  1. The BFT orders a subdag in [`order_dag_with_dfs`](https://github.com/aleo-labs-protocol/snarkOS/blob/04985e7d64edc1747aedbf18c5be4a225659814f/node/bft/src/bft.rs#L862). It excludes a certificate only if the DAG or the ledger has it as committed. 2. Consensus takes the ledger update lock later, in [`try_advance_to_next_block`](https://github.com/aleo-labs-protocol/snarkOS/blob/04985e7d64edc1747aedbf18c5be4a225659814f/node/consensus/src/lib.rs#L647). 3. Block sync takes the same lock. If sync adds a block between steps 1 and 2, the subdag still holds the certificates of that block. 4. The ledger then builds a block on the new tip. The block commits those certificates again. No check rejects it.  This PR adds the missing check. [`prepare_advance_to_next_quorum_block`](https://github.com/aleo-labs-protocol/snarkOS/blob/079c813cffabf8abba5241c394fa23892b3e11b1/node/bft/ledger-service/src/ledger.rs#L102-L126) now returns an error if a certificate of the subdag is already in the ledger. The BFT does not commit the subdag to the DAG after an 
-
-- **Issue #4775** (2026-11-24): **Drop failed block requests above every advertised peer height**
-  *Symptoms*: ## Motivation  This PR fixes the pre-existing issue from the [review of #4755](https://github.com/aleo-labs-protocol/snarkOS/pull/4755#discussion_r4672382702).  A failed block request left the queue only when it was re-issued or when the ledger passed its height. When the only peer ahead disconnected, its requests stayed queued. A synced client then ran the request pass on every wake-up, because the "Nothing to sync" early return needs an empty queue.  Commit 1: "Drop failed block requests above every advertised peer height".  - [`prepare_block_requests`](https://github.com/aleo-labs-protocol/snarkOS/blob/160f24c21/node/sync/src/block_sync.rs#L1260-L1269) now drops the failed requests above the greatest height any peer advertises. Without peers, it drops all of them. - New locators bring those heights back as new requests: the new-request path starts at the first height above the ledger that is not requested. - A failed request stays queued when a peer advertises its height but does not serve it (a `NotYet` cap or a pruning floor). - The requests of a removed peer are not dropped as such. Other peers that advertise those heights still get them.  Commit 2: "Request a gap below buffered block responses past the total request cap". It fixes the [stall that Veria found](https://github.com/aleo-labs-protocol/snarkOS/pull/4775#discussion_r4675343288) in commit 1.  - New requests stop when the buffer holds 1000 entries. Only the failed-request path passed that cap. Commit 1 can drop
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1894,712 +1894,706 @@ if __name__ == "__main__":
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `d1034f83` (2026-12-01)
-**Commit Message**: Merge pull request #4780 from aleo-labs-protocol/fix/skip-unresolvable-trusted-addrs
+### Incident Patch 1: `d44d0f6c` (2026-12-01)
+**Commit Message**: Merge pull request #4788 from aleo-labs-protocol/fix/benign-cert-sync-race
 
-Retry trusted hostnames that do not resolve instead of failing to start
+Do not fail block sync when a certificate is stored concurrently
 
-**File**: `cli/src/commands/start.rs` (modified, +223/-56)
+**File**: `.ci/test_full_upgrade.sh` (modified, +14/-2)
 ```diff
-@@ -53,7 +53,7 @@ use snarkvm::{
-     utilities::to_bytes_le,
- };
+@@ -67,6 +67,9 @@ SNARKOS_CURRENT_BIN="${SNARKOS_CURRENT_BIN:-snarkos}"
+ network_name=$(get_network_name "$network_id")
+ log "Using network: $network_name (ID: $network_id)"
  
--use anyhow::{Context, Result, anyhow, bail, ensure};
-+use anyhow::{Context, Result, bail, ensure};
- use base64::prelude::{BASE64_STANDARD, Engine};
- use clap::{Parser, builder::RangedU64ValueParser};
- use colored::Colorize;
-@@ -69,20 +69,32 @@ use std::{
-     net::{Ipv4Addr, SocketAddr, SocketAddrV4, ToSocketAddrs},
-     path::{Path, PathBuf},
-     sync::{Arc, atomic::AtomicBool},
-+    time::{Duration, Instant},
- };
- use tokio::{
-     runtime::{self, Handle, Runtime},
-     sync::mpsc,
-     task,
-+    time::sleep,
- };
--use tracing::{debug, info, warn};
-+use tracing::{debug, error, info, warn};
- use ureq::http;
++# When each node started on the PR binary, as a Unix epoch timestamp.
++declare -a UPGRADED_AT=()
++
+ # Handler that stops all nodes on shutdown.
+ # shellcheck disable=SC2329
+ exit_handler() {
+@@ -560,6 +563,7 @@ for node_index in $(seq 0 $((total_validators+total_clients-1))); do
+   log "=============================="
  
- /// The recommended minimum number of 'open files' limit for a validator.
- /// Validators should be able to handle at least 1000 concurrent connections, each requiring 2 sockets.
- #[cfg(target_family = "unix")]
- const RECOMMENDED_MIN_NOFILES_LIMIT: u64 = 2048;
+   stop_node "$node_index"
++  UPGRADED_AT[node_index]=$(epoch_now)
+   start_node "$SNARKOS_CURRENT_BIN" "$node_index" "$role" "$log_file"
  
-+/// The wait before the first retry of a trusted hostname that did not resolve.
-+/// The wait doubles after each failed retry, up to `TRUSTED_HOSTNAME_MAX_RETRY_DELAY`.
-+const TRUSTED_HOSTNAME_INITIAL_RETRY_DELAY: Duration = Duration::from_secs(5);
+   description="upgraded ${role} ${idx_label} (node index ${node_index})"
+@@ -631,10 +635,18 @@ done
+ 
+ log "Upgrade test passed: all nodes upgraded to PR snarkos, the network kept advancing, and every node's consensus version matches the configured schedule."
+ 
++# Only the release binary may log the certificate sync race error. Clients do not sync certificates.
++for ((node_index = 0; node_index < total_validators; node_index++)); do
++  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
++    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
++    exit 1
++  fi
++done
 +
-+/// The longest wait between retries of a trusted hostname that did not resolve.
-+const TRUSTED_HOSTNAME_MAX_RETRY_DELAY: Duration = Duration::from_secs(120);
-+
-+/// The time after which a failed retry of a trusted hostname logs an error instead of a warning.
-+const TRUSTED_HOSTNAME_ERROR_AFTER: Duration = Duration::from_secs(30 * 60);
-+
- /// Default (and maximum) concurrent REST deploy verifications.
- const DEFAULT_NUM_VERIFYING_DEPLOYS: usize =
-     VM::<MainnetV0, ConsensusMemory<MainnetV0>>::MAX_PARALLEL_DEPLOY_VERIFICATIONS;
-@@ -461,15 +473,26 @@ impl Start {
++expected_errors="$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
+ # A release validator logs this ERROR once two upgraded validators schedule the new version.
+-expected_errors=""
+ if [ -n "$NEW_VERSION_HEIGHT" ]; then
+-  expected_errors="This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
++  expected_errors="$expected_errors|This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
+ fi
+ 
+ if check_logs "$log_dir" "$total_validators" "$total_clients" "$MAX_VALIDATOR_LOG_SIZE_BYTES" "$MAX_CLIENT_LOG_SIZE_BYTES" "" "$expected_errors"; then
+```
+
+**File**: `.ci/test_partial_upgrade.sh` (modified, +11/-2)
+```diff
+@@ -83,6 +83,8 @@ function wait_for_no_sync() {
  }
  
- impl Start {
--    /// Returns the initial peer(s) to connect to, from the given configurations.
--    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<Vec<SocketAddr>> {
--        let Some(list) = list else { return Ok(vec![]) };
--
--        match list.is_empty() {
--            // Split on an empty string returns an empty string.
--            true => Ok(vec![]),
--            false => list.split(',').map(resolve_potential_hostnames).collect(),
-+    /// Returns the initial peer(s) to connect to, from the given configurations,
-+    /// and the hostnames that did not resolve.
-+    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<(Vec<SocketAddr>, Vec<String>)> {
-+        // Split on an empty string returns an empty string.
-+        let Some(list) = list.as_deref().filter(|list| !list.is_empty()) else { return Ok(Default::default()) };
-+
-+        let mut addrs = Vec::new();
-+        let mut unresolved = Vec::new();
-+        for entry in list.split(',') {
-+            let entry = check_trusted_addr_format(entry)?;
-+            match resolve_trusted_addr(entry) {
-+                Ok(addr) => addrs.push(addr),
-+                // An IP address needs no DNS, so its lookup would fail on every retry.
-+                Err(_) if has_ip_host(entry) => {
-+                    bail!("The supplied trusted IP ('{entry}') is malformed: it is not a valid IP address")
-+                }
-+                Err(_) => unresolved.push(entry.to_string()),
-+            }
-         }
-+        Ok((addrs, unresolved))
-     }
+ declare -a PIDS
++# When each upgraded node started on the current binary, as a Unix epoch timestamp.
++declare -a UPGRADED_AT=()
  
-     /// Returns the base URL of the historical staking API to serve the `history` routes from, if
-@@ -623,8 +646,8 @@ impl Start {
-         // A dev client or prover is allowed to have an index lower than
-         // `dev_num_validators` in order to have a balance at startup.
+ # Handler that stops all nodes on shutdown.
+ # shellcheck disable=SC2329
+@@ -263,6 +265,7 @@ log "Clearing ledger for node $last_node and starting with updated binary..."
+ stop_node "$last_node"
+ "$SNARKOS_RELEASE_BIN" clean "--dev=$last_node" "--network=$network_id"
+ log_file="$log_dir/validator-$last_node.log"
++UPGRADED_AT[last_node]=$(epoch_now)
+ start_node "$SNARKOS_CURRENT_BIN" "$last_node" "validator" "$log_file"
  
--        // Add the dev nodes to the trusted validators.
--        if trusted_validators.is_empty() && is_validator {
-+        // Add the dev nodes to the trusted validators, unless `--validators` lists any.
-+        if trusted_validators.is_empty() && self.validators.as_deref().is_none_or(str::is_empty) && is_validator {
-             // Validators add all other validators as trusted.
-             for idx in 0..num_validators {
-                 if idx == dev {
-@@ -636,8 +659,8 @@ impl Start {
-             debug!("Trusted validators set to: {trusted_validators:?}");
-         }
+ # Wait and verify the node does NOT sync beyond the new consensus height.
+@@ -277,6 +280,7 @@ log "✅ Confirmed: Node #$last_node correctly did not sync beyond new consensus
+ #    up to the new consensus version's activation height.
+ log "Starting node #$penultimate_index with updated binary..."
+ log_file="$log_dir/validator-$penultimate_index.log"
++UPGRADED_AT[penultimate_index]=$(epoch_now)
+ start_node "$SNARKOS_CURRENT_BIN" "$penultimate_index" "validator" "$log_file"
  
--        // Determine if we need to populate `trusted_peers`.
--        if trusted_peers.is_empty() {
-+        // Determine if we need to populate `trusted_peers`, which `--peers` entries prevent.
-+        if trusted_peers.is_empty() && self.peers.as_deref().is_none_or(str::is_empty) {
-             if is_validator {
-                 if let Some(num_clients) = self.dev_num_clients {
-                     // Ensure the clients that added this validator as a trusted peer are able to connect to it.
-@@ -848,26 +871,26 @@ impl Start {
+ # Wait for the last node to sync up to the new consensus version's activation height.
+@@ -297,14 +301,19 @@ upgrade_stop="Validators holding at least a third of the stake run ConsensusVers
+ outdated_peer="The peer's consensus version for height [0-9]+ is behind ours"
+ # The release binary leaves a task running when it shuts down this way.
+ surplus_tasks="There are [0-9]+ surplus live tasks"
+-expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks"
++expected_errors="$upgrade_stop|$outdated_peer|$surplus_tasks|$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
  
-         let authority_retention = self.parse_authority_retention::<N>()?;
+-# Only the release validators may log the surplus task error.
++# Only the release validators may log the surplus task error, and only the release binary may log
++# the certificate sync race error.
+ for ((node_index = penultimate_index; node_index < total_validators; node_index++)); do
+   if grep -E "ERROR.*$surplus_tasks" "$log_dir/validator-$node_index.log"; then
+     log "❌ Test failed! Upgraded validator #${node_index} left surplus live tasks."
+     exit 1
+   fi
++  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
++    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
++    exit 1
++  fi
+ done
  
-+        // Parse the node type.
-+        let node_type = self.parse_node_type();
-+
-         // Parse the trusted peers to connect to.
--        let mut trusted_peers = self.parse_trusted_addrs(&self
+ if check_logs "$log_dir" "$total_validators" 0 "$MAX_VALIDATOR_LOG_SIZE_BYTES" "" "" "$expected_errors"; then
 ```
 
-**File**: `node/network/src/peer.rs` (modified, +9/-0)
+**File**: `.ci/utils.sh` (modified, +17/-0)
 ```diff
-@@ -311,6 +311,15 @@ impl<N: Network> Peer<N> {
-         }
-     }
+@@ -121,6 +121,16 @@ function log_lines_since() {
+   ' "$log_file"
+ }
  
-+    /// Marks the peer as trusted.
-+    pub fn set_trusted(&mut self) {
-+        match self {
-+            Self::Candidate(peer) => peer.trusted = true,
-+            Self::Connecting(peer) => peer.trusted = true,
-+            Self::Connected(peer) => peer.trusted = true,
-+        }
-+    }
++# Succeeds if the log file has an ERROR line that matches the extended regex, at or after the
++# given Unix epoch timestamp. Prints the matching lines.
++function log_has_error_since() {
++  local log_file=$1
++  local since_epoch=$2
++  local pattern=$3
 +
-     /// Updates the peer's `last_seen` timestamp.
-     pub fn update_last_seen(&mut self) {
-         if let Self::Connected(ConnectedPeer { last_seen, .. }) = self {
++  log_lines_since "$log_file" "$since_epoch" | grep -E "ERROR.*($pattern)"
++}
++
+ # Determine network name based on network_id
+ function get_network_name() {
+   local network_id=$1
+@@ -811,6 +821,13 @@ function compute_throughput {
+ # Helper functions to download and build latest stable snarkOS release
+ ######################################################################
+ 
++# A node on the release binary that is catching up can log one of these ERRORs when block sync
++# races with the primary storing the same certificate, or with garbage collection. The node retries
++# and recovers. The current binary skips such a certificate and must not log the ERROR.
++# TODO Remove once the latest release contains #4788.
++# shellcheck disable=SC2034
++RELEASE_CERTIFICATE_SYNC_RACE_ERROR="Failed to insert certificate '[0-9]+\\.\\.' from block [0-9]+ — Certificate (with this author in round [0-9]+ is already in storage|round [0-9]+ already exists in storage|round [0-9]+ is at or below the GC round [0-9]+)"
++
+ # Release binary will be installed here via `cargo install --root`.
+ SNARKOS_RELEASE_DIR="${SNARKOS_RELEASE_DIR:-$PWD/.ci/release-snarkos}"
+ SNARKOS_RELEASE_BIN="${SNARKOS_RELEASE_BIN:-$SNARKOS_RELEASE_DIR/bin/snarkos}"
 ```
 
-**File**: `node/network/src/peering.rs` (modified, +64/-5)
+**File**: `node/bft/src/helpers/storage.rs` (modified, +102/-13)
 ```diff
-@@ -229,8 +229,6 @@ pub trait PeerPoolHandling<N: Network>: P2P {
-     /// limit on the number of peers in the pool. The listener addresses may be paired with
-     /// the last known block height of the associated peer.
-     fn insert_candidate_peers(&self, mut listener_addrs: Vec<(SocketAddr, Option<u32>)>) {
--        let trusted_peers = self.trusted_peers();
--
-         // Hold a write guard from now on, so as not to accidentally slash multiple times
-         // based on multiple batches of candidate peers, and to not overwrite any entries.
-         let mut peer_pool = self.peer_pool().write();
-@@ -265,7 +263,8 @@ pub trait PeerPoolHandling<N: Network>: P2P {
-             let mut peers_to_slash = peer_pool
-                 .iter()
-                 .filter_map(|(addr, peer)| match peer {
--                    Peer::Candidate(candidate) if !trusted_peers.contains(addr) => {
-+                    // Read trust under the write guard, as `add_trusted_peer` may trust a candidate at any time.
-+                    Peer::Candidate(candidate) if !candidate.trusted => {
-                         Some((*addr, candidate.total_connection_attempts, candidate.last_connection_attempt))
-                     }
-                     _ => None,
-@@ -307,6 +306,16 @@ pub trait PeerPoolHandling<N: Network>: P2P {
+@@ -43,9 +43,12 @@ use tokio_util::sync::CancellationToken;
+ 
+ /// Errors returned by [`Storage::check_certificate`] (and therefore [`Storage::insert_certificate`]).
+ ///
+-/// The `SameCertificate` and `SameAuthorAndRound` variants describe benign races: concurrent sync
+-/// paths regularly try to insert the same certificate, and the loser of that race should treat its
+-/// failure as a no-op (the certificate is in fact present in storage) rather than a hard error.
++/// The `SameCertificate` variant describes a benign race: concurrent sync paths regularly try to
++/// insert the same certificate, and the loser of that race should treat its failure as a no-op
++/// (the certificate is in storage, or another task is inserting it) rather than a hard error.
++///
++/// The `SameAuthorAndRound` variant means storage holds a different certificate by that author
++/// for that round.
+ #[derive(Debug, thiserror::Error)]
+ pub enum CheckCertificateError {
+     #[error("Certificate round {round} already exists in storage (gc_round = {gc_round})")]
+@@ -59,8 +62,10 @@ pub enum CheckCertificateError {
+ }
+ 
+ impl CheckCertificateError {
+-    /// Whether the error indicates the certificate is already in storage (a benign sync race
+-    /// rather than a hard failure). Callers should not log benign errors at ERROR.
++    /// Whether storage declined the certificate for a reason other than the certificate being
++    /// invalid. Callers should not log benign errors at ERROR.
++    ///
++    /// This includes `SameAuthorAndRound`, although storage then holds a different certificate.
+     pub fn is_benign(&self) -> bool {
+         matches!(self, Self::SameCertificate { .. } | Self::SameAuthorAndRound { .. } | Self::RoundTooLow { .. })
+     }
+@@ -365,6 +370,11 @@ impl<N: Network> Storage<N> {
+         self.rounds.read().get(&round).is_some_and(|set| set.iter().any(|(_, a)| a == &author))
+     }
+ 
++    /// Returns the ID of the certificate from the specified `author` in the given `round`, if there is one.
++    fn certificate_id_in_round_from(&self, round: u64, author: Address<N>) -> Option<Field<N>> {
++        self.rounds.read().get(&round)?.iter().find(|(_, a)| a == &author).map(|(id, _)| *id)
++    }
++
+     /// Returns `true` if the storage contains the specified `certificate ID`.
+     pub fn contains_unprocessed_certificate(&self, certificate_id: Field<N>) -> bool {
+         // Check if the certificate ID exists in storage.
+@@ -685,9 +695,10 @@ impl<N: Network> Storage<N> {
+     /// - The signers have reached the quorum threshold (N - f).
+     ///
+     /// # Errors
+-    /// Returns [`CheckCertificateError::SameCertificate`] or [`CheckCertificateError::SameAuthorAndRound`]
+-    /// if the certificate (or one from the same author for the same round) is already in storage.
+-    /// These are benign during concurrent sync; callers should not log them at ERROR.
++    /// Returns [`CheckCertificateError::SameCertificate`] if the certificate is already in storage,
++    /// which is benign during concurrent sync; callers should not log it at ERROR.
++    /// Returns [`CheckCertificateError::SameAuthorAndRound`] if storage holds a different certificate
++    /// from the same author for the same round.
+     pub fn check_certificate(
+         &self,
+         certificate: &BatchCertificate<N>,
+@@ -707,8 +718,14 @@ impl<N: Network> Storage<N> {
          }
-     }
  
-+    /// Marks the given listener address as trusted.
-+    /// If the peer pool does not contain it, it is added as a candidate peer.
-+    fn add_trusted_peer(&self, listener_addr: SocketAddr) {
-+        self.peer_pool()
-+            .write()
-+            .entry(listener_addr)
-+            .or_insert_with(|| Peer::new_candidate(listener_addr, true))
-+            .set_trusted();
-+    }
-+
-     /// Completely removes an entry from the peer pool.
-     fn remove_peer(&self, listener_addr: SocketAddr) {
-         self.peer_pool().write().remove(&listener_addr);
-@@ -625,12 +634,13 @@ mod tests {
-         tcp: Tcp,
-         peer_pool: RwLock<HashMap<SocketAddr, Peer<N>>>,
-         resolver: RwLock<Resolver<N>>,
-+        is_dev: bool,
-     }
- 
-     impl<N: Network> MockPeerPool<N> {
-         fn new() -> Self {
-             let config = Config { listener_ip: None, ..Default::default() };
--            Self { tcp: Tcp::new(config), peer_pool: Default::default(), resolver: Default::default() }
-+            Self { tcp: Tcp::new(config), peer_pool: Default::default(), resolver: Default::default(), is_dev: false }
-         }
-     }
- 
-@@ -654,7 +664,7 @@ mod tests {
+         // Ensure the storage does not already contain a certificate for this author in this round.
+-        if self.contains_certificate_in_round_from(round, certificate.author()) {
+-            return Err(CheckCertificateError::SameAuthorAndRound { round, gc_round });
++        // It can be this certificate even though the check above passed: an insertion writes the
++        // round entry before the certificate entry, and another task can be in between the two.
++        if let Some(stored_id) = self.certificate_id_in_round_from(round, certificate.author()) {
++            return Err(if stored_id == certificate.id() {
++                CheckCertificateError::SameCertificate { round, gc_round }
++            } else {
++                CheckCertificateError::SameAuthorAndRound { round, gc_round }
++            });
          }
  
-         fn is_dev(&self) -> bool {
--            false
-+            self.is_dev
-         }
- 
-         fn trusted_peers_only(&self) -> bool {
-@@ -763,6 +773,55 @@ mod tests {
-         let _connecting = pool.add_connecting_peer(listener_addr).unwrap();
-     }
- 
-+    #[test]
-+    fn test_add_trusted_peer() {
-+        let pool = MockPeerPool::<CurrentNetwork>::new();
-+        let mut rng = TestRng::default();
-+
-+        // A new address becomes a trusted candidate.
-+        let new_addr = SocketAddr::from(([192, 0, 2, 1], 4000));
-+        pool.add_trusted_peer(new_addr);
-+        assert_eq!(pool.number_of_candidate_peers(), 1);
-+        assert_eq!(pool.get_trusted_candidate_peers().len(), 1);
-+        assert!(pool.is_trusted(new_addr));
-+
-+        // A known untrusted peer keeps its state and becomes trusted.
-+        let (connected_addr, connected_peer) = make_connected_peer(4001, NodeType::Validator, &mut rng);
-+        pool.peer_pool().write().insert(connected_addr, connected_peer);
-+        assert!(!pool.is_trusted(connected_addr));
-+        pool.add_trusted_peer(connected_addr);
-+        assert!(pool.is_connected(connected_addr));
-+        assert!(pool.is_trusted(connected_addr));
-+        assert_eq!(pool.number_of_peers(), 2);
-+    }
-+
-+    #[test]
-+    fn test_slashing_spares_peer_marked_trusted() {
-+        type Pool = MockPeerPool<CurrentNetwork>;
-+        // Outside dev mode, inserting candidates needs the TCP listener, which the mock does not have.
-+        let pool = Pool { is_dev: true, ..Pool::new() };
-+
-+        // Fill the pool to one short of its limit with untrusted candidates.
-+        let addrs = (0..Pool::MAXIMUM_POOL_SIZE as u16 - 1)
-+            .map(|port| (SocketAddr::from(([192, 0, 2, 1], 4000 + port)), None))
-+            .collect::<Vec<_>>();
-+        pool.insert_candidate_peers(addrs);
-+        assert_eq!(pool.number_of_peers(), Pool::MAXIMUM_POOL_SIZE - 1);
-+
-+        // Give one candidate the most failed attempts, so that it ranks first for slashing, then trust it.
-+        let trusted_addr = SocketAddr::from(([192, 0, 2, 1], 4000));
-+        match pool.peer_pool().write().get_mut(&trusted_addr) {
-+            Some(Peer::Candidate(peer)) => peer.total_connection_attempts = 100,
-+            _ => panic!("Expected a candidate peer at {trusted_addr}"),
-+        }
-+        pool.add_trusted_peer(trusted_addr);
-+
-+        // Reaching the limit slashes untrusted candidates only.
-+        pool.insert_candidate_peers(vec![(SocketA
-```
-
-**File**: `node/src/node.rs` (modified, +32/-0)
-```diff
-@@ -313,6 +313,38 @@ impl<N: Network> Node<N> {
-         }
-     }
- 
-+    /// Marks the given listener address as a trusted peer of the router.
-+    /// A bootstrap client does not use trusted peers, so it ignores the address.
-+    pub fn add_trusted_peer(&self, listener_addr: SocketAddr) {
-+        match self {
-+            Self::Validator(validator) => validator.router().add_trusted_peer(listener_addr),
-+            Self::Prover(prover) => prover.router().add_trusted_peer(listener_addr),
-+            Self::Client(client) => client.router().add_trusted_peer(listener_addr),
-+            Self::BootstrapClient(_) => {}
-+        }
-+    }
-+
-+    /// Marks the given listener address as a trusted validator.
-+    /// Only a validator connects to other validators, so other node types ignore the address.
-+    pub fn add_trusted_validator(&self, listener_addr: SocketAddr) {
-+        if let Self::Validator(validator) = self {
-+            validator.add_trusted_validator(listener_addr);
-+        }
-+    }
-+
-+    /// Spawns a long-running task, which the node aborts when it shuts down.
-+    /// A bootstrap client does not track its tasks, so the task runs until the process exits.
-+    pub fn spawn<T: Future<Output = ()> + Send + 'static>(&self, future: T) {
-+        match self {
-+            Self::Validator(validator) => validator.spawn(future),
-+            Self::Prover(prover) => prover.router().spawn(future),
-+            Self::Client(client) => client.spawn(future),
-+            Self::BootstrapClient(_) => {
-+                tokio::spawn(future);
-+            }
-+        }
-+    }
-+
-     /// Get the underlying ledger (if any).
-     pub fn ledger(&self) -> Option<&Ledger<N, ConsensusDB<N>>> {
-         match self {
-```
-
-**File**: `node/src/validator/mod.rs` (modified, +5/-0)
-```diff
-@@ -248,6 +248,11 @@ impl<N: Network, C: ConsensusStorage<N>> Validator<N, C> {
-         self.consensus.start_consensus_handlers().await
-     }
- 
-+    /// Marks the given listener address as a trusted validator of the BFT gateway.
-+    pub fn add_trusted_validator(&self, listener_addr: SocketAddr) {
-+        self.consensus.bft().primary().gateway().add_trusted_peer(listener_addr);
-+    }
-+
-     /// Returns the upgrade monitor.
-     fn upgrade_monitor(&self) -> &UpgradeMonitor<N> {
-         self.consensus.bft().primary().gateway().upgrade_monitor()
+         // Ensure the batch header is well-formed.
+@@ -1020,9 +1037,19 @@ impl<N: Network> Storage<N> {
+             self.insert_certificate_atomic(certificate, aborted_transmissions, missing_transmissions);
+             Ok(())
+         } else {
+-            self.insert_certificate(certificate, missing_transmissions, aborted_transmissions).with_context(|| {
+-                format!("Failed to insert certificate '{certificate_id}' from block {}", block.height())
+-            })
++            match self.insert_certificate(certificate, missing_transmissions, aborted_transmissions) {
++                // The checks at the top of this function are not atomic with the insertion: garbage
++                // collection can pass the round, or another task can store the certificate, in bet
 ```
 
 ---
 
-### Incident Patch 2: `9ca7b027` (2026-12-01)
-**Commit Message**: Merge staging into fix/skip-unresolvable-trusted-addrs
+### Incident Patch 2: `669db3f8` (2026-12-01)
+**Commit Message**: Merge pull request #4781 from aleo-labs-protocol/fix/client-invalid-block-response
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
-Claude-Session: https://claude.ai/code/session_01UYfmmMVPLrg4JpBHL6i7T6
+Remove a block response that fails in client block sync, and ban its sender
 
-**File**: `.cargo/release-version` (modified, +1/-1)
+**File**: `node/bft/ledger-service/src/mock.rs` (modified, +70/-2)
 ```diff
-@@ -1 +1 @@
--v4.13.1
-\ No newline at end of file
-+v5.0.0
-\ No newline at end of file
-```
-
-**File**: `.ci/test_upgrade_required.sh` (modified, +4/-4)
-```diff
-@@ -35,8 +35,8 @@ init_log_dir
+@@ -21,12 +21,13 @@ use snarkvm::{
+         PendingBlock,
+         Transaction,
+         committee::Committee,
+-        narwhal::{BatchCertificate, Data, Transmission, TransmissionID},
++        narwhal::{BatchCertificate, Data, Subdag, Transmission, TransmissionID},
+         puzzle::{Solution, SolutionID},
+     },
+     prelude::{Address, ConsensusVersion, Field, Network, Result, Zero, bail, consensus_config_value},
+ };
  
- trap stop_nodes EXIT
- 
--# The heights of V1..V22 match the test defaults; only V23 differs.
--base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25"
-+# The heights of V1..V23 match the test defaults; only V24 differs.
-+base_heights="0,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26"
- upgraded_heights="$base_heights,$activation_height"
- outdated_heights="$base_heights,4294967295"
- 
-@@ -49,8 +49,8 @@ upgraded_port=3030
- outdated_port=$((3030+outdated_validator))
- outdated_metrics_port=9000
- record_file=".node-data-$network_id-$outdated_validator/required-consensus-upgrade"
--# The activation height and ConsensusVersion::V23, in the little-endian encoding of the record.
--expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1700"
-+# The activation height and ConsensusVersion::V24, in the little-endian encoding of the record.
-+expected_record="$(printf '%08x' "$activation_height" | sed -E 's/(..)(..)(..)(..)/\4\3\2\1/')1800"
- 
- # Starts validator $1 with the consensus version heights $2, logging to $3.
- function start_validator() {
-```
-
-**File**: `.github/merge-fixup.sh` (modified, +55/-5)
-```diff
-@@ -9,9 +9,11 @@
- #     target as HEAD forked from it, whichever side changed it. HEAD is the open
- #     pull request's branch when there is one, and the target can move on after
- #     that branch forks. The rest of the manifest merges as usual.
--#   - Cargo.lock keeps git's merge without the source's snarkVM entries. It is
--#     left unmerged for people when the source changed both snarkVM and other
--#     packages, or when HEAD's pin differs from the target's.
-+#   - Cargo.lock keeps git's merge without the source's snarkVM entries. When
-+#     the source also changed the versions of workspace packages and nothing
-+#     else, it is HEAD's lockfile with those versions. It is left unmerged for
-+#     people when the source changed snarkVM and anything more than that, or
-+#     when HEAD's pin differs from the target's.
- # Other paths stay as git merged them.
- #
- # The hook must not run cargo: the merged tree's cargo and rustup configuration
-@@ -70,6 +72,44 @@ packages() {
-     END { flush() }'
++use indexmap::IndexMap;
+ use snarkos_utilities::locks::parking_lot::Mutex;
+ use std::{
+     collections::{BTreeMap, HashSet},
+@@ -44,6 +45,11 @@ pub struct MockLedgerService<N: Network> {
+     known_transmission_ids: HashSet<TransmissionID<N>>,
+     /// The transmission IDs for which the containment check returns an error, as a failed ledger read would.
+     unreadable_transmission_ids: HashSet<TransmissionID<N>>,
++    /// The hashes of the blocks that `check_next_block` accepts.
++    valid_block_hashes: HashSet<N::BlockHash>,
++    /// The hashes of the blocks for which `advance_to_next_block` returns an error, as a failed ledger write
++    /// would.
++    unwritable_block_hashes: HashSet<N::BlockHash>,
  }
  
-+# Prints one line per workspace package of the lockfile: its name, its version
-+# and the rest of its entry, separated by tabs.
-+members() {
-+  awk '
-+    function flush() { if (n != "" && !src) print n "\t" v "\t" rest; n = v = rest = ""; src = 0 }
-+    /^\[/ { flush(); on = $0 == "[[package]]"; next }
-+    on && /^name = / { n = $3; gsub(/"/, "", n); next }
-+    on && /^version = / { v = $3; gsub(/"/, "", v); next }
-+    on && /^source = / { src = 1 }
-+    on && NF { rest = rest " " $0 }
-+    END { flush() }'
+ impl<N: Network> MockLedgerService<N> {
+@@ -54,6 +60,8 @@ impl<N: Network> MockLedgerService<N> {
+             height_to_round_and_hash: Default::default(),
+             known_transmission_ids: Default::default(),
+             unreadable_transmission_ids: Default::default(),
++            valid_block_hashes: Default::default(),
++            unwritable_block_hashes: Default::default(),
+         }
+     }
+ 
+@@ -75,6 +83,18 @@ impl<N: Network> MockLedgerService<N> {
+         Self { known_transmission_ids, ..Self::new(committee) }
+     }
+ 
++    /// Makes `check_next_block` accept the blocks with the given hashes.
++    pub fn with_valid_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
++        self.valid_block_hashes.extend(hashes);
++        self
++    }
++
++    /// Makes `advance_to_next_block` fail for the blocks with the given hashes, as a failed ledger write would.
++    pub fn with_unwritable_block_hashes(mut self, hashes: impl IntoIterator<Item = N::BlockHash>) -> Self {
++        self.unwritable_block_hashes.extend(hashes);
++        self
++    }
++
+     /// Makes the containment check fail for the given transmission IDs.
+     pub fn with_unreadable_transmission_ids(
+         mut self,
+@@ -263,7 +283,7 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+ 
+     /// Begins a ledger update.
+     fn begin_ledger_update<'a>(&'a self) -> Result<Box<dyn LedgerUpdateService<N> + 'a>, BeginLedgerUpdateError> {
+-        unimplemented!();
++        Ok(Box::new(MockLedgerUpdate { ledger: self }))
+     }
+ 
+     /// Returns the spent cost for a transaction in microcredits.
+@@ -281,3 +301,51 @@ impl<N: Network> LedgerService<N> for MockLedgerService<N> {
+         false
+     }
+ }
++
++/// A ledger update on a [`MockLedgerService`]. `check_next_block` accepts only the blocks marked
++/// valid. It fails the others with `InvalidRound` if the round is not above the latest round, and
++/// with `VerificationFailed` otherwise.
++struct MockLedgerUpdate<'a, N: Network> {
++    ledger: &'a MockLedgerService<N>,
 +}
 +
-+# Reads package names, and prints each with the source's version of it after a
-+# tab. Fails unless each is a workspace package on all three sides, the source
-+# changed nothing but its version, and HEAD has the merge base's version. The
-+# rest of the entry covers the dependency lists, so it also covers a lockfile
-+# that names a workspace package by version in one of them.
-+version_bumps() {
-+  awk -F '\t' '
-+    FILENAME == ARGV[1] { base[$1] = $2; base_rest[$1] = $3; next }
-+    FILENAME == ARGV[2] { source[$1] = $2; source_rest[$1] = $3; next }
-+    FILENAME == ARGV[3] { head[$1] = $2; next }
-+    !($1 in base && $1 in source && $1 in head) { exit 1 }
-+    base_rest[$1] != source_rest[$1] || head[$1] != base[$1] { exit 1 }
-+    { print $1 "\t" source[$1] }' "$tmp/base.members" "$tmp/source.members" "$tmp/head.members" -
-+}
++impl<N: Network> LedgerUpdateService<N> for MockLedgerUpdate<'_, N> {
++    fn check_block_subdag(
++        &self,
++        _block: Block<N>,
++        _prefix: &[PendingBlock<N>],
++    ) -> Result<PendingBlock<N>, CheckBlockError<N>> {
++        unimplemented!();
++    }
 +
-+# Prints the input lockfile with the versions of the packages in the given file.
-+with_versions() {
-+  awk -v f="$1" '
-+    BEGIN { while ((getline l < f) > 0) { split(l, a, "\t"); to[a[1]] = a[2] } }
-+    /^\[/ { n = "" }
-+    /^name = / { n = $3; gsub(/"/, "", n) }
-+    /^version = / && n in to { print "version = \"" to[n] "\""; next }
-+    { print }'
-+}
++    fn check_block_content(&self, _block: PendingBlock<N>) -> Result<Block<N>, CheckBlockError<N>> {
++        unimplemented!();
++    }
 +
- has_lockfile() {
-   [ -n "$(git ls-tree "$1" -- "$lockfile")" ]
- }
-@@ -144,8 +184,18 @@ if has_lockfile HEAD; then
-     fi
-     if grep -qE '^snarkvm(-|$)' <<< "$changed"; then
-       if grep -qvE '^snarkvm(-|$)' <<< "$changed"; then
--        leave_unmerged "$lockfile"
--        echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        git show "$base:$lockfile" | members > "$tmp/base.members"
-+        git show "MERGE_HEAD:$lockfile" | members > "$tmp/source.members"
-+        git show "HEAD:$lockfile" | members > "$tmp/head.members"
-+        if grep -vE '^snarkvm(-|$)' <<< "$changed" | version_bumps > "$tmp/bumps"; then
-+          git show "HEAD:$lockfile" | with_versions "$tmp/bumps" > "$tmp/lockfile"
-+          cp "$tmp/lockfile" "$lockfile"
-+          git add "$lockfile"
-+          echo "$lockfile: kept that of $TARGET, with the workspace versions of $SOURCE"
-+        else
-+          leave_unmerged "$lockfile"
-+          echo "$lockfile: left unmerged, since $SOURCE changed snarkVM and other packages"
-+        fi
-       else
-         git checkout HEAD -- "$lockfile"
-         echo "$lockfile: dropped the snarkVM entries of $SOURCE"
++    fn check_next_block(&self, block: Block<N>) -> Result<Block<N>, CheckBlockError<N>> {
++        if self.ledger.valid_block_hashes.contains(&block.hash()) {
++            return Ok(block);
++        }
++        let latest_round = self.ledger.get_block_round(self.ledger.latest_block_height())?;
++        if block.round() <= latest_round {
++            return Err(CheckBlockError::InvalidRound { new: block.round(), previous: latest_round });
++        }
++        Err(CheckBlockError::VerificationFailed { inner: anyhow::anyhow!("invalid block") })
++    }
++
++    fn prepare_advance_to_next_quorum_block(
++        &self,
++        _subdag: Subdag<N>,
++        _transmissions: IndexMap<TransmissionID<N>, Transmission<N>>,
++    ) -> Result<Block<N>, CheckBlockError<N>> {
++        unimplemented!();
++    }
++
++    fn advance_to_next_block(&self, block: &Block<N>) -> Result<()> {
++        if self.ledger.unwritable_block_hashes.contains(&block.hash()) {
++            bail!("failed ledger write");
++        }
++        self.ledger.height_to_round_and_hash.lock().insert(block.height(), (block.round(), block.hash()));
++        Ok(())
++    }
++}
 ```
 
-**File**: `.github/merge-fixup.test.sh` (modified, +67/-4)
+**File**: `node/src/client/mod.rs` (modified, +8/-3)
 ```diff
-@@ -34,7 +34,7 @@ version = "${2:-1.0}"
- EOF
- }
+@@ -23,7 +23,7 @@ use crate::{
+ };
  
--lockfile() { # pin, anyhow version, foo version, another dependency of a
-+lockfile() { # pin, anyhow version, foo version, another dependency of a, version of a
-   local dep=
-   if [ -n "${4:-}" ]; then
-     dep=$'\n'" \"$4\","
-@@ -44,7 +44,7 @@ version = 4
+ use snarkos_account::Account;
+-use snarkos_node_network::{ConnectionMode, NodeType};
++use snarkos_node_network::{ConnectionMode, NodeType, PeerPoolHandling};
+ use snarkos_node_rest::{Rest, RestVerificationLimits};
+ use snarkos_node_router::{
+     Heartbeat,
+@@ -33,7 +33,7 @@ use snarkos_node_router::{
+     Routing,
+     messages::{Message, UnconfirmedSolution, UnconfirmedTransaction},
+ };
+-use snarkos_node_sync::{BlockSync, Ping};
++use snarkos_node_sync::{AdvanceBlockSyncError, BlockSync, Ping};
+ use snarkos_node_tcp::{
+     P2P,
+     protocols::{Disconnect, Handshake, OnConnect, Reading},
+@@ -320,11 +320,16 @@ impl<N: Network, C: ConsensusStorage<N>> Client<N, C> {
  
- [[package]]
- name = "a"
--version = "0.1.0"
-+version = "${5:-0.1.0}"
- dependencies = [${dep}
-  "foo",
-  "snarkvm",
-@@ -53,10 +53,12 @@ dependencies = [${dep}
- [[package]]
- name = "anyhow"
- version = "${2:-1.0}"
-+source = "registry"
+     /// Client-side version of [`snarkvm_node_bft::Sync::try_advancing_block_synchronization`].
+     async fn try_advancing_block_synchronization(&self) {
++        let height = self.ledger.latest_height();
+         let has_new_blocks = match self.sync.try_advancing_block_synchronization().await {
+             Ok(val) => val,
+             Err(err) => {
+                 error!("Block synchronization failed - {err}");
+-                return;
++                if let AdvanceBlockSyncError::InvalidBlock { peer_ip, .. } = err {
++                    self.router().ip_ban_peer(peer_ip, Some(&err.to_string()));
++                }
++                // The pass can advance the ledger before it fails.
++                self.ledger.latest_height() > height
+             }
+         };
  
- [[package]]
- name = "foo"
- version = "${3:-1.0.0}"
-+source = "registry"
- 
- [[package]]
- name = "snarkvm"
-@@ -90,10 +92,10 @@ setup() {
-   git -C "$repo" branch release
- }
- 
--edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a
-+edit() { # branch, pin, anyhow version, foo version, line above the anyhow table, another dependency of a, version of a
-   git -C "$repo" checkout -q "$1"
-   manifest "$2" "${3:-}" "${5:-}" > "$repo/Cargo.toml"
--  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" > "$repo/Cargo.lock"
-+  lockfile "$2" "${3:-}" "${4:-}" "${6:-}" "${7:-}" > "$repo/Cargo.lock"
-   git -C "$repo" commit -qam "$1"
- }
- 
-@@ -133,6 +135,13 @@ same_as_head() { # path
-   git -C "$repo" diff --cached --quiet HEAD -- "$1" && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
- }
- 
-+# The staged path is HEAD's but for the given number of changed lines, and the
-+# working tree has it.
-+head_but_lines() { # path, count
-+  [ "$(git -C "$repo" diff --cached --numstat HEAD -- "$1" | cut -f1,2)" = "$2"$'\t'"$2" ] \
-+    && fails is_unmerged "$1" && git -C "$repo" diff --quiet -- "$1"
-+}
-+
- staged_has() { git -C "$repo" show ":$1" | grep -qxF "$2"; }
- 
- after_marker() { grep -A1 '^<<<<<<<' "$repo/$1" | grep -qxF "$2"; }
-@@ -192,6 +201,50 @@ run_hook
- ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
- ck "the lockfile is left for people" unmerged_are Cargo.lock
- 
-+echo "the source moved the pin and bumped a workspace package's version"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the pin is restored" staged_has Cargo.toml 'rev = "1111111" #staging'
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
-+
-+echo "both sides moved the pin, the source bumped a workspace package's version, and the target bumped a package"
-+setup "$release_rev"
-+edit staging "$staging_pin" 1.0 1.0.2
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+ck "the lockfile conflicts before the hook" is_unmerged Cargo.lock
-+run_hook
-+ck "the version is the source's" staged_has Cargo.lock 'version = "5.0.0"'
-+ck "the target's bump is kept" staged_has Cargo.lock 'version = "1.0.2"'
-+ck "the rest of the lockfile is the target's" head_but_lines Cargo.lock 1
-+ck "nothing is left for people" unmerged_are ''
-+
-+echo "the source moved the pin, bumped a workspace package's version and added a dependency to it"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.0 '' anyhow 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "the source moved the pin, bumped a workspace package's version and bumped another package"
-+setup "$staging_pin"
-+edit release "$release_pin" 1.0 1.0.1 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
-+echo "both sides bumped a workspace package's version, and the source moved the pin"
-+setup "$staging_pin"
-+edit staging "$staging_pin" 1.0 1.0.0 '' '' 0.2.0
-+edit release "$release_pin" 1.0 1.0.0 '' '' 5.0.0
-+merge_into
-+run_hook
-+ck "the lockfile is left for people" unmerged_are Cargo.lock
-+
- echo "the hook cannot read the merge base's lockfile"
- setup "$staging_pin"
- edit release "$release_pin"
-@@ -309,5 +362,15 @@ else
-   echo "skipped the replays: this clone lacks mainnet f2eea52d9 or testnet b80d7794d"
- fi
- 
-+if [ -n "${top:-}" ] && git -C "$top" cat-file -e 73fd16438 2> /dev/null && git -C "$top" cat-file -e 4cf2b68ae 2> /dev/null; then
-+  echo "release/v5.0 4cf2b68ae into staging 73fd16438"
-+  replay 73fd16438 4cf2b68ae
-+  run_hook
-+  ck "the lockfile is staging's with the 22 workspace versions" head_but_lines Cargo.lock 22
-+  ck "nothing is left for people" unmerged_are ''
-+else
-+  echo "skipped the replay: this clone lacks staging 73fd16438 or release/v5.0 4cf2b68ae"
-+fi
-+
- echo "$pass passed, $fail failed"
- [ "$fail" = 0 ]
 ```
 
-**File**: `.github/workflows/ci.yml` (modified, +5/-35)
+**File**: `node/sync/src/block_sync.rs` (modified, +258/-26)
 ```diff
-@@ -136,7 +136,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
-+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with: { tool: cargo-deny@0.20.2 }
-       - run: cargo deny --workspace check bans licenses sources
-       # Only scheduled runs, and runs on or into a release branch, check
-@@ -284,7 +284,7 @@ jobs:
-         with: &aleo-resources
-           path: ~/.aleo/resources
-           key: aleo-resources-${{ matrix.name }}-${{ hashFiles('Cargo.lock') }}
--      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
-+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with: { tool: cargo-nextest@0.9.114 }
-       # Each line of `runs` is one cargo command, split on whitespace with no
-       # shell parsing, so its arguments can hold neither quotes nor spaces.
-@@ -551,7 +551,7 @@ jobs:
-     steps:
-       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         with: { persist-credentials: false }
--      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
-+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with: { tool: cargo-machete@0.7.0 }
-       - run: cargo machete
+@@ -32,7 +32,7 @@ use snarkos_utilities::locks::{
  
-@@ -594,45 +594,15 @@ jobs:
-         with: { persist-credentials: false }
-       # gh-actions is ours; check-shared-refs requires a @vN tag here, not a SHA.
-       - uses: aleo-labs-protocol/gh-actions/.github/actions/runner-job-setup@v2
--      - uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
-+      - uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
-         with: { tool: cargo-hack@0.6.46 }
-       - run: cargo hack clippy --workspace --each-feature --exclude-features cuda --locked -- -D warnings
+ use snarkvm::{
+     console::network::{ConsensusVersion, Network},
+-    ledger::{Block, CheckBlockError},
++    ledger::Block,
+     utilities::flatten_error,
+ };
  
--  # The one job to require on protected branches. A skipped job counts as passed
--  # for a required check, so every job must succeed here, except one skipped
--  # where it is not meant to run: `schedule-due` off the schedule,
--  # `each-feature` on a pull request, the merge jobs on a pull request into
--  # any branch but a release branch, and `devnet-release` outside a release.
--  # A scheduled run that is not due has no verdict.
--  ci-ok:
--    if: >-
--      always() &&
--      (github.event_name != 'schedule' || needs.schedule-due.outputs.due == 'true')
--    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
--    runs-on: ubuntu-latest
--    steps:
--      - env:
--          NEEDS: ${{ toJSON(needs) }}
--          EVENT: ${{ github.event_name }}
--          RELEASE: >-
--            ${{ github.event_name == 'workflow_dispatch' ||
--            startsWith(github.ref, 'refs/heads/release/') ||
--            startsWith(github.base_ref, 'release/') }}
--        run: |
--          jq -e --arg event "$EVENT" --argjson release "$RELEASE" '
--            (if $event == "schedule" then ["devnet-release"]
--            elif $event != "pull_request" then ["schedule-due"]
--            elif $release then ["schedule-due", "each-feature"]
--            else ["schedule-due", "each-feature", "devnet-merge", "devnet-release", "windows"] end) as $skippable
--            | to_entries
--            | map(select(.value.result != "success" and (.value.result != "skipped" or (.key | IN($skippable[]) | not))))
--            | if length == 0 then true else (map("\(.key): \(.value.result)") | join(", ") | halt_error) end' <<< "$NEEDS"
+@@ -112,9 +112,9 @@ type FailedRequests<H> = BTreeMap<u32, (Option<H>, Option<H>)>;
+ struct OutstandingRequest<N: Network> {
+     request: SyncRequest<N>,
+     timestamp: Instant,
+-    /// The corresponding response (if any).
++    /// The corresponding response (if any), and the peer that sent it.
+     /// This is guaranteed to be Some if sync_ips for the given request are empty.
+-    response: Option<Block<N>>,
++    response: Option<(Block<N>, SocketAddr)>,
+ }
+ 
+ /// A peer's block locators, and which of the blocks they advertise it serves.
+@@ -158,6 +158,22 @@ pub struct BlockRequestsSummary {
+     completed: String,
+ }
+ 
++/// Why [`BlockSync::try_advancing_block_synchronization`] stopped at a block.
++#[derive(thiserror::Error, Debug)]
++pub enum AdvanceBlockSyncError {
++    /// The block that `peer_ip` sent is invalid whatever the state of this node: it is a Beacon
++    /// block after genesis.
++    #[error("Peer '{peer_ip}' sent an invalid block at height {height} - {error}")]
++    InvalidBlock { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
++    /// The check of the block that `peer_ip` sent failed or stopped. The cause can be the block or
++    /// this node, e.g. a failed ledger read or a slow clock.
++    #[error("The block at height {height} from peer '{peer_ip}' failed the ledger check - {error}")]
++    FailedCheck { height: u32, peer_ip: SocketAddr, error: anyhow::Error },
++    /// The ledger update did not start, or the ledger did not store a block that passed the check.
++    #[error(transparent)]
++    Other(#[from] anyhow::Error),
++}
++
+ #[derive(thiserror::Error, Debug)]
+ pub enum InsertBlockResponseError<N: Network> {
+     #[error("Empty block response")]
+@@ -889,6 +905,11 @@ impl<N: Network> BlockSync<N> {
+     /// or `None` otherwise. This does not remove the block from the `responses` map.
+     #[inline]
+     pub fn peek_next_block(&self, next_height: u32) -> Option<Block<N>> {
++        self.peek_next_response(next_height).map(|(block, _)| block)
++    }
++
++    /// Returns the next block (see [`Self::peek_next_block`]) and the peer that sent it.
++    fn peek_next_response(&self, next_height: u32) -> Option<(Block<N>, SocketAddr)> {
+         // Determine if the request is complete:
+         // either there is no request for `next_height`, or the request has no peer socket addresses left.
+         if let Some(entry) = self.requests.read().get(&next_height) {
+@@ -911,12 +932,16 @@ impl<N: Network> BlockSync<N> {
+     ///
+     /// Returns true, if new blocks were added to the ledger.
+     ///
++    /// A block that fails is removed, so that its height is requested again. If the block is invalid
++    /// or fails the ledger check, the peer that sent it is removed with its other blocks, and the
++    /// error names it.
++    ///
+     /// # Usage
+     /// This is only called in [`Client::try_block_sync`] and should not be called concurrently by multiple tasks.
+     /// Validators do not call this function, and instead invoke
+     /// [`snarkos_node_bft::Sync::try_advancing_block_synchronization`] which also updates the BFT state.
+     #[inline]
+-    pub async fn try_advancing_block_synchronization(&self) -> Result<bool> {
++    pub async fn try_advancing_block_synchronization(&self) -> Result<bool, AdvanceBlockSyncError> {
+         // Acquire the lock to ensure this function is called only once at a time.
+         // If the lock is already acquired, return early.
+         //
+@@ -939,7 +964,7 @@ impl<N: Network> BlockSync<N> {
+         loop {
+             let next_height = current_height + 1;
+ 
+-            let Some(block) = self.peek_next_block(next_height) else {
++            let Some((block, peer_ip)) = self.peek_next_response(next_height) else {
+                 break;
+             };
+ 
+@@ -951,32 +976,33 @@ impl<N: Network> BlockSync<N> {
+ 
+             let ledger = self.ledger.clone();
+ 
+-            let (advanced, stop) = tokio::task::spawn_blocking(move || {
++            let result = tokio::task::spawn_blocking(move || {
+                 let ledger_update = match ledger.begin_ledger_update() {
+                     Ok(update) => update,
+                     Err(BeginLedgerUpdateError::ShuttingDown) => {
+                         info!("BlockSync cannot advance the ledger any more. The node is shutting down.");
+                         return Ok((false, true));
+                     }
+                     Err(err) => {
+-                        return Err(anyhow!("Unexpected error when beginning ledger update: {err}"));
++                        return Err(anyhow!("Unexpected error when beginning ledger update: {err}").into());
+                     }
+                 };
+ 
++                if ledger.latest_block_height() >= next_height {
++                    debug!("Skipping a blo
+```
+
+---
+
+### Incident Patch 3: `e738b4ed` (2026-12-01)
+**Commit Message**: Bump crates with security advisories
+
+Fixes:
+- [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html) in `curve25519-dalek 4.1.3`: Scalar Multiplication Arithmetic Bug in AVX-512 Backend
+
+**File**: `Cargo.lock` (modified, +154/-73)
+```diff
+@@ -19,37 +19,37 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
+ 
+ [[package]]
+ name = "aead"
+-version = "0.5.2"
++version = "0.6.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "d122413f284cf2d62fb1b7db97e02edb8cda96d769b16e443a4f6195e35662b0"
++checksum = "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99"
+ dependencies = [
+- "crypto-common 0.1.7",
+- "generic-array",
++ "crypto-common 0.2.2",
++ "inout",
+ ]
+ 
+ [[package]]
+ name = "aes"
+-version = "0.8.4"
++version = "0.9.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "b169f7a6d4742236a0a00c541b845991d0ac43e546831af1249753ab4c3aa3a0"
++checksum = "fc0fc36d7440d015b45468ba08a21e80e056ebbd014c611c6298bb7503e04bd1"
+ dependencies = [
+- "cfg-if",
+  "cipher",
+- "cpufeatures 0.2.17",
++ "cpubits",
++ "cpufeatures 0.3.0",
+ ]
+ 
+ [[package]]
+ name = "aes-gcm"
+-version = "0.10.3"
++version = "0.11.1"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "831010a0f742e1209b3bcea8fab6a8e149051ba6099432c8cb2cc117dec3ead1"
++checksum = "7f2b8006a0c83f52b62ba44a97b58bf76fe2f70a329e588f67f89691d93d498f"
+ dependencies = [
+  "aead",
+  "aes",
+  "cipher",
+  "ctr",
++ "ctutils",
+  "ghash",
+- "subtle",
+ ]
+ 
+ [[package]]
+@@ -484,11 +484,11 @@ checksum = "b588b76d00fde79687d7646a9b5bdf3cc0f655e0bbd080335a95d7e96f3587da"
+ 
+ [[package]]
+ name = "blake2"
+-version = "0.10.6"
++version = "0.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "46502ad458c9a52b69d4d4d32775c788b7a1b85e8bc9d482d92250fc0e3f8efe"
++checksum = "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f"
+ dependencies = [
+- "digest 0.10.7",
++ "digest 0.11.3",
+ ]
+ 
+ [[package]]
+@@ -499,7 +499,20 @@ checksum = "ee29928bad1e3f94c9d1528da29e07a1d3d04817ae8332de1e8b846c8439f4b3"
+ dependencies = [
+  "arrayref",
+  "arrayvec",
+- "constant_time_eq",
++ "constant_time_eq 0.4.2",
++]
++
++[[package]]
++name = "blake3"
++version = "1.8.9"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "68fe79e887dd9b3d00ffb29973ff39df3d99b81e6fefbde49636989bd56264d6"
++dependencies = [
++ "arrayvec",
++ "cc",
++ "cfg-if",
++ "constant_time_eq 0.6.2",
++ "cpufeatures 0.3.0",
+ ]
+ 
+ [[package]]
+@@ -671,39 +684,28 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527"
+ 
+-[[package]]
+-name = "chacha20"
+-version = "0.9.1"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c3613f74bd2eac03dad61bd53dbe620703d4371614fe0bc3b9f04dd36fe4e818"
+-dependencies = [
+- "cfg-if",
+- "cipher",
+- "cpufeatures 0.2.17",
+-]
 -
-   # Posts to Slack when staging's scheduled run turns red, and once when it is
-   # green again. `checked` is false for a run that was not due.
-   notify:
-     if: always() && github.event_name == 'schedule' && github.repository == 'aleo-labs-protocol/snarkOS'
--    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature, ci-ok]
-+    needs: [schedule-due, check-shared-refs, fmt, deny, shellcheck, source-checks, merge-fixup, machete, release-graph, lint, lint-locktick, test-hosted, test, build-snarkos, devnet, devnet-merge, devnet-release, windows, each-feature]
-     runs-on: ubuntu-latest
-     timeout-minutes: 10
-     permissions: { actions: read }
-```
-
-**File**: `.github/workflows/load-test.yml` (modified, +3/-2)
-```diff
-@@ -16,17 +16,18 @@ on:
-       validators:
-         description: "Network size, in validators"
-         type: choice
--        options: ["5", "10", "16"]
-+        options: ["5", "10", "16", "21"]
-         default: "5"
-       stockpile:
-         description: "Stockpile to replay. Its network is the devnet's."
-         type: choice
-         options:
-+          - testnet-V23-h26-p1000x40-d240-f32ac0cf
-           - testnet-V22-h25-p1000x20-stockpile-1
-           - testnet-V22-h25-p10000x20-stockpile-2
-           - testnet-V22-h25-p10000x10-stockpile-3
-           - testnet-V22-h25-p1000x40-d240-f5adbe87
--        default: testnet-V22-h25-p1000x40-d240-f5adbe87
-+        default: testnet-V23-h26-p1000x40-d240-f32ac0cf
-       rate:
-         description: "Transactions per second. Empty: Gauntlet's default."
-         required: false
-```
-
-**File**: `.github/workflows/release-test.yml` (modified, +2/-2)
-```diff
-@@ -14,8 +14,8 @@ on:
-         description: "What to test: a release branch, a tag or a commit"
-         required: true
-       stockpile:
--        description: "Stockpile the load legs replay: one made for this release's snarkVM, with deployments"
--        default: testnet-V22-h25-p1000x40-d240-f5adbe87
-+        description: "Stockpile the load legs replay: one made for this release's snarkVM, with deployments. A 4.x release needs testnet-V22-h25-p1000x40-d240-f5adbe87"
-+        default: testnet-V23-h26-p1000x40-d240-f32ac0cf
-       save:
-         description: "Keep each sync leg's ledger as this release's when it passes. Off for a commit that isn't a release candidate"
-         type: boolean
-```
-
-**File**: `.github/workflows/stress-test.yml` (modified, +1/-1)
-```diff
-@@ -28,7 +28,7 @@ on:
-       validators:
-         description: "Network size, in validators"
-         type: choice
--        options: ["5", "10", "16"]
-+        options: ["5", "10", "16", "21"]
-         default: "5"
-       network:
-         description: "snarkOS network"
+ [[package]]
+ name = "chacha20"
+ version = "0.10.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06"
+ dependencies = [
+  "cfg-if",
++ "cipher",
+  "cpufeatures 0.3.0",
+  "rand_core 0.10.1",
+ ]
+ 
+ [[package]]
+ name = "chacha20poly1305"
+-version = "0.10.1"
++version = "0.11.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "10cd79432192d1c0f4e1a0fef9527696cc039165d729fb41b3f4f4f354c2dc35"
++checksum = "9b89e1c441e926b9c82a8d023f6e1b7ae0adcfaa7d621814e4d60789bac751cb"
+ dependencies = [
+  "aead",
+- "chacha20 0.9.1",
++ "chacha20",
+  "cipher",
+  "poly1305",
+- "zeroize",
+ ]
+ 
+ [[package]]
+@@ -756,13 +758,13 @@ dependencies = [
+ 
+ [[package]]
+ name = "cipher"
+-version = "0.4.4"
++version = "0.5.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "773f3b9af64447d2ce9850330c473515014aa235e6a783b02db81ff39e4a3dad"
++checksum = "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c"
+ dependencies = [
+- "crypto-common 0.1.7",
++ "block-buffer 0.12.1",
++ "crypto-common 0.2.2",
+  "inout",
+- "zeroize",
+ ]
+ 
+ [[package]]
+@@ -978,6 +980,15 @@ version = "0.4.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "3d52eff69cd5e647efe296129160853a42795992097e8af39800e1060caeea9b"
+ 
++[[package]]
++name = "constant_time_eq"
++version = "0.6.2"
++source = "registry+https://github.com/rust-lang/crates.io-index"
++checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
++dependencies = [
++ "rustversion",
++]
++
+ [[package]]
+ name = "convert_case"
+ version = "0.10.0"
+@@ -1214,6 +1225,7 @@ checksum = "914c195c4d7fbc5ed7f88d14cbf85914d5c664967658d43404b263913a477e82"
+ dependencies = [
+  "cpubits",
+  "ctutils",
++ "getrandom 0.4.3",
+  "hybrid-array",
+  "num-traits",
+  "rand_core 0.10.1",
+@@ -1237,6 +1249,7 @@ version = "0.2.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453"
+ dependencies = [
++ "getrandom 0.4.3",
+  "hybrid-array",
+  "rand_core 0.10.1",
+ ]
+@@ -1253,9 +1266,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "ctr"
+-version = "0.9.2"
++version = "0.10.1"
+ sou
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #4816** (2026-12-01): Bump crates with security advisories (@aleo-labs-merge-bot[bot])
+- **PR #4815** (2026-12-01): Prepare snarkOS 5.0.0 for mainnet V23 (@snarkworld)
 - **PR #4813** (2026-11-30): Bump built from 0.8.1 to 0.9.0 (@dependabot[bot])
 - **PR #4812** (2026-11-30): Bump rlimit from 0.11.0 to 0.12.0 (@dependabot[bot])
 - **PR #4811** (2026-11-30): Bump taiki-e/install-action from 2.90.6 to 2.90.11 in the github-actions group (@dependabot[bot])
 - **PR #4810** (2026-11-30): Bump snarkVM to aleo-labs-protocol/snarkVM@e289eee60 (@aleo-labs-merge-bot[bot])
-- **PR #4807** (2026-11-30): Drop the ledger when a validator exits without shut_down (@eranrund)
-- **PR #4806** (2026-11-27): ci: resolve workspace version bumps in the merge bot's Cargo.lock (@cbeck88)
 
 ---
 
@@ -2619,64 +2613,42 @@ Claude-Session: https://claude.ai/code/session_01UYfmmMVPLrg4JpBHL6i7T6
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in start.rs
+## X. Empirical Invariant Guard in test_full_upgrade.sh
 
 **RULE**:
-When implementing operations in `cli/src/commands/start.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.ci/test_full_upgrade.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in aleo-labs-protocol/snarkOS. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `d1034f83`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `d44d0f6c`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `cli/src/commands/start.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.ci/test_full_upgrade.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-use anyhow::{Context, Result, bail, ensure};
-    time::{Duration, Instant},
-    time::sleep,
-use tracing::{debug, error, info, warn};
-/// The wait before the first retry of a trusted hostname that did not resolve.
-/// The wait doubles after each failed retry, up to `TRUSTED_HOSTNAME_MAX_RETRY_DELAY`.
-const TRUSTED_HOSTNAME_INITIAL_RETRY_DELAY: Duration = Duration::from_secs(5);
+# When each node started on the PR binary, as a Unix epoch timestamp.
+declare -a UPGRADED_AT=()
 
-/// The longest wait between retries of a trusted hostname that did not resolve.
-const TRUSTED_HOSTNAME_MAX_RETRY_DELAY: Duration = Duration::from_secs(120);
+  UPGRADED_AT[node_index]=$(epoch_now)
+# Only the release binary may log the certificate sync race error. Clients do not sync certificates.
+for ((node_index = 0; node_index < total_validators; node_index++)); do
+  if log_has_error_since "$log_dir/validator-$node_index.log" "${UPGRADED_AT[node_index]}" "$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"; then
+    log "❌ Test failed! Upgraded validator #${node_index} logged a certificate sync race as an error."
+    exit 1
+  fi
+done
 
-/// The time after which a failed retry of a trusted hostname logs an error instead of a warning.
-const TRUSTED_HOSTNAME_ERROR_AFTER: Duration = Duration::from_secs(30 * 60);
-
-    /// Returns the initial peer(s) to connect to, from the given configurations,
-    /// and the hostnames that did not resolve.
-    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<(Vec<SocketAddr>, Vec<String>)> {
-        // Split on an empty string returns an empty string.
-        let Some(list) = list.as_deref().filter(|list| !list.is_empty()) else { return Ok(Default::default()) };
-
-        let mut addrs = Vec::new();
-        let mut unresolved = Vec::new();
-
+expected_errors="$RELEASE_CERTIFICATE_SYNC_RACE_ERROR"
+  expected_errors="$expected_errors|This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-use anyhow::{Context, Result, anyhow, bail, ensure};
-use tracing::{debug, info, warn};
-    /// Returns the initial peer(s) to connect to, from the given configurations.
-    fn parse_trusted_addrs(&self, list: &Option<String>) -> Result<Vec<SocketAddr>> {
-        let Some(list) = list else { return Ok(vec![]) };
-
-        match list.is_empty() {
-            // Split on an empty string returns an empty string.
-            true => Ok(vec![]),
-            false => list.split(',').map(resolve_potential_hostnames).collect(),
-        // Add the dev nodes to the trusted validators.
-        if trusted_validators.is_empty() && is_validator {
-        // Determine if we need to populate `trusted_peers`.
-        if trusted_peers.is_empty() {
-        let mut trusted_peers = self.parse_trusted_addrs(&self
+expected_errors=""
+  expected_errors="This node stops before building block [0-9]+, [0-9]+ blocks before that height; upgrade snarkOS before then"
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `d1034f83` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `d44d0f6c` are properly handled with clean fallback behavior.

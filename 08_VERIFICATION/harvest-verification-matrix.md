@@ -15100,3 +15100,7 @@
 | `CYCLE-20261201-4I19` | `2026-12-01T19:51:26.541Z` | `Comfy-Org/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-comfy-org-minimax-h3-learnings.md` | Yes (`88794eed...`) |
 | `CYCLE-20261201-4QE3` | `2026-12-01T19:51:37.371Z` | `argoproj/argo-events` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11632` | Yes (`4827ced4...`) |
 | `CYCLE-20261201-4RSA` | `2026-12-01T19:51:39.178Z` | `wcandillon/react-native-skia` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11633` | Yes (`2cd4b597...`) |
+| `CYCLE-20261201-FL9T` | `2026-12-01T20:00:03.953Z` | `timm/mobilenetv3_small_100.lamb_in1k` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md` | Yes (`c5afb4d7...`) |
+| `CYCLE-20261201-FTOR` | `2026-12-01T20:00:14.859Z` | `krakend/krakend-ce` | Commit diff / Patch analysis | `VERIFIED` | `Rule 8879` | Yes (`3f6b1620...`) |
+| `CYCLE-20261201-FWZA` | `2026-12-01T20:00:19.126Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11634` | Yes (`e65a456a...`) |
+| `CYCLE-20261201-FYG0` | `2026-12-01T20:00:21.024Z` | `pixeltable/pixeltable` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11635` | Yes (`2ba6b706...`) |

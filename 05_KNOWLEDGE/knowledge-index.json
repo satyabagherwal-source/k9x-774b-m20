@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T19:51:47.325Z",
+  "last_updated": "2026-12-01T20:00:28.242Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28655,
+  "total_items": 28659,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112818,25 +112818,25 @@
       "item_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "artifact_type": "domain_intelligence",
       "target_folder": "05_KNOWLEDGE",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "869b8d64",
-      "content_hash": "e893f8c24598b68eb084e7c6321a02e649f0d0e952ca353d13e772857e86b99a",
+      "source_version": "d44d0f6c",
+      "content_hash": "f602b30b16b8c5c348a200b135048fffa56afe6350ff99ff7279c914ade57439",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T17:41:25.133Z"
+      "persisted_at": "2026-12-01T20:00:19.611Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/provablehq-snarkos-verification-protocol-empirical-defect-shield-for-aleo-labs-p.md",
+      "relative_path": "08_VERIFICATION/aleo-labs-protocol-snarkos-verification-protocol-empirical-defect-shield-for-ale.md",
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "source_version": "869b8d64",
-      "content_hash": "4763442ff759d2c0003457879f4214e4854ddf839f281915731b768a4c5e13a8",
+      "source_version": "d44d0f6c",
+      "content_hash": "906451271bea49007a626f389dfc23894b30ccf587e2851ed6cd1cfcda3f4d4b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:41:25.355Z"
+      "persisted_at": "2026-12-01T20:00:19.802Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-fastino-gliner2-5-decide-learnings-core-invar",
@@ -216598,13 +216598,13 @@
       "category": "HARVESTED_INTELLIGENCE_DOSSIER",
       "source": "aleo-labs-protocol/snarkOS",
       "repository": "aleo-labs-protocol/snarkOS",
-      "slug": "provablehq-snarkos",
+      "slug": "aleo-labs-protocol-snarkos",
       "platform": "github",
-      "source_url": "https://github.com/ProvableHQ/snarkOS",
-      "source_version": "869b8d64",
-      "content_hash": "4d675f34eaf8281b84e49e35787755475975333b2bf972db28869df15ca25046",
-      "dossier_path": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
-      "dossier_file": "07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "d44d0f6c",
+      "content_hash": "e65a456a735cf98bdd2aa034bbe4e901d5caa95efea615ad6421b97617faa143",
+      "dossier_path": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
+      "dossier_file": "07_PROJECT_LEARNING/aleo-labs-protocol-snarkos-learnings.md",
       "promoted_rules": [
         {
           "number": 3992,
@@ -216750,6 +216750,11 @@
           "number": 11496,
           "title": "Empirical Invariant Guard in start.rs",
           "status": "ALREADY_PRESENT_VERIFIED"
+        },
+        {
+          "number": 11634,
+          "title": "Empirical Invariant Guard in test_full_upgrade.sh",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -216757,7 +216762,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T17:41:24.295Z",
+      "verified_at": "2026-12-01T20:00:18.842Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219617,7 +219622,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "03f981ad0d0d90883a8f6a9ebbf00c30233f5ad30a1b15020b11d6c1f1eadf41",
+      "content_hash": "c5afb4d7a3bf10a7c4ec2c3fde2e8722e62d4035f7dde519214a9403d2c4124c",
       "dossier_path": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-timm-mobilenetv3_small_100.lamb_in1k-learnings.md",
       "promoted_rules": [],
@@ -219626,7 +219631,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T10:44:32.501Z",
+      "verified_at": "2026-12-01T20:00:03.701Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219643,9 +219648,9 @@
       "title": "Research & Knowledge Intelligence: timm/mobilenetv3_small_100.lamb_in1k Core Invariants",
       "repository": "timm/mobilenetv3_small_100.lamb_in1k",
       "source_version": "hf-timm-mobilenetv3_small_100.lamb_in1k",
-      "content_hash": "13dc6d16e7c52806c31dff985b29a00b2f11e0ae0c1f4af34831a813235b385f",
+      "content_hash": "5941925299a11a3cdf660d5babaa183c117a56c6ab8183793d2d41fe84856f01",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T10:44:33.047Z"
+      "persisted_at": "2026-12-01T20:00:04.205Z"
     },
     "learn-github-infiniflow-infinity": {
       "learning_id": "learn-github-infiniflow-infinity",
@@ -228265,8 +228270,8 @@
       "slug": "pixeltable-pixeltable",
       "platform": "github",
       "source_url": "https://github.com/pixeltable/pixeltable",
-      "source_version": "ac871457",
-      "content_hash": "21e6c59a7ee950b6e869b284546af1d462a55f678dd74a8c7dde44f0a50b7f1c",
+      "source_version": "b7ab4c84",
+      "content_hash": "2ba6b70630b7f1bbbe3ba0de327db2be9528f656d68b071836073fc41821cef2",
       "dossier_path": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/pixeltable-pixeltable-learnings.md",
       "promoted_rules": [
@@ -228339,6 +228344,11 @@
           "number": 11520,
           "title": "redact bucket credentials in diagnostics",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11635,
+          "title": "truncate fractional seconds in Timestamp.second SQL translation",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -228346,7 +228356,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T06:16:49.081Z",
+      "verified_at": "2026-12-01T20:00:20.753Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228400,10 +228410,10 @@
       "relative_path": "02_AGENT_INTELLIGENCE/pixeltable-pixeltable-agent-contract-pixeltable-pixeltable-autonomous-specialist.md",
       "title": "Agent Contract: pixeltable/pixeltable Autonomous Specialist Persona",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ac871457",
-      "content_hash": "8b45f09bbd7c6de04a15511683c683cfa00554943c062ea89f119ca0ee33f989",
+      "source_version": "b7ab4c84",
+      "content_hash": "d6cc42d2d710908eec44148cf6ac0d930f492eb127868048fbad35831187210e",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T06:16:50.100Z"
+      "persisted_at": "2026-12-01T20:00:21.668Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable",
@@ -228412,10 +228422,10 @@
       "relative_path": "08_VERIFICATION/pixeltable-pixeltable-verification-protocol-empirical-defect-shield-for-pixeltab.md",
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable/pixeltable",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ac871457",
-      "content_hash": "f062f37300b6eaac1445e795721ad801c33a723b691f5cf93c1db5789fb1c79f",
+      "source_version": "b7ab4c84",
+      "content_hash": "3c370328831bec5fcdeb43460090b4dee55681faf7a582d366e10702807023b9",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:16:50.301Z"
+      "persisted_at": "2026-12-01T20:00:21.847Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-aleph-alpha-kolibri-1-learnings-core-invarian",
@@ -228473,9 +228483,9 @@
       "title": "Agent Contract: pixeltable-pixeltable-learnings Autonomous Specialist Persona",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "2de07a3201a3451d925769a78cc906c4d47c91f211b54a76966c260303359bb2",
+      "content_hash": "ec09c093728bfe42c640c68201fb98ca6024ea0724a182d1d80a8369430cd8f6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T06:16:54.437Z"
+      "persisted_at": "2026-12-01T20:00:28.056Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-pixeltable-pixeltable-learning",
@@ -228485,9 +228495,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for pixeltable-pixeltable-learnings",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "18ce7970e4bf87090ba439e69dbae247aaa0b79b2af6cd43ade74fc54430745a",
+      "content_hash": "6cb001531dfa0a5e5a27f71c14fab6d57224b2d75bb06c5bc4d0b7cab026246b",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T06:16:54.635Z"
+      "persisted_at": "2026-12-01T20:00:28.242Z"
     },
     "learn-huggingface-fermionresearch-phonon-2": {
       "learning_id": "learn-huggingface-fermionresearch-phonon-2",
@@ -256167,10 +256177,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-pixeltable-pixeltable-content-information-intelligence-pixeltable-pixeltable-cor.md",
       "title": "Content & Information Intelligence: pixeltable/pixeltable Core Invariants",
       "repository": "pixeltable/pixeltable",
-      "source_version": "ac871457",
-      "content_hash": "a03bb04a9775f441f09fce524020504d7980c34270446f3fa1f32bc9fed3b600",
+      "source_version": "b7ab4c84",
+      "content_hash": "dae41d47239e78fbe62a136de80a61044e96ae4fc473d0a34cabb1f0f8d3d7f5",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T06:16:49.872Z"
+      "persisted_at": "2026-12-01T20:00:21.475Z"
     },
     "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants": {
       "item_id": "domain_intelligence-content-information-intelligence-pixeltable-pixeltable-learnings-core-invariants",
@@ -256180,9 +256190,9 @@
       "title": "Content & Information Intelligence: pixeltable-pixeltable-learnings Core Invariants",
       "repository": "pixeltable-pixeltable-learnings",
       "source_version": "HEAD",
-      "content_hash": "dd071e606694505e4b02f819bebe37101f788e61e6f467475aa64f5d8a73e3ee",
+      "content_hash": "f5ced9269ce74bf2bb36d58d6503f275bd053a242edc30420103569c2884add7",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T06:16:54.218Z"
+      "persisted_at": "2026-12-01T20:00:27.861Z"
     },
     "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf": {
       "learning_id": "learn-huggingface-atomicchat-deepseek-v4-1-flash-1017-uncensored-gsq-rco-gguf",
@@ -262614,9 +262624,9 @@
       "title": "Architecture Intelligence: aleo-labs-protocol-snarkos-learnings Core Invariants",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "92bb535c35725ea081e3fa993f1f5854bc7e8c8720af04fc7661fd2a8cd70feb",
+      "content_hash": "34a3b7d96ceba5fa46ddc1a4a1bc1d44f15e8409a0c8faf4a44d965967fb26e2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T05:19:23.801Z"
+      "persisted_at": "2026-12-01T20:00:26.718Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-aleo-labs-protocol-snarkos-lea",
@@ -262626,9 +262636,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for aleo-labs-protocol-snarkos-learnings",
       "repository": "aleo-labs-protocol-snarkos-learnings",
       "source_version": "HEAD",
-      "content_hash": "a110d68bddc02d9be00ceebaddae1775e6bc5cdbdd5f42120bb0c0e0b31bed7a",
+      "content_hash": "7a706b6010bd3040a18efd9e8518d65e3a3c67aa1e342feec95162f526e48c66",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T05:19:24.020Z"
+      "persisted_at": "2026-12-01T20:00:26.915Z"
     },
     "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and": {
       "item_id": "candidate_directive-keep-what-a-step-installs-for-the-next-one-and-give-jobs-the-runner-s-rust-and",
@@ -275906,15 +275916,15 @@
       "slug": "krakend-krakend-ce",
       "platform": "github",
       "source_url": "https://github.com/krakend/krakend-ce",
-      "source_version": "b3e2f3e3",
-      "content_hash": "3f16d94c86e0ba778b356cc89afe40765080931ed6075edcfebd813053271bfc",
+      "source_version": "c7ad5ee1",
+      "content_hash": "3f6b162081b852392fdf993088cf7eb5d0a2632b8594f4c85ceff2a7341a7a03",
       "dossier_path": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/krakend-krakend-ce-learnings.md",
       "promoted_rules": [
         {
           "number": 8879,
           "title": "Empirical Invariant Guard in go.mod",
-          "status": "PROMOTED_AND_VERIFIED"
+          "status": "ALREADY_PRESENT_VERIFIED"
         },
         {
           "number": 9295,
@@ -275927,7 +275937,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-26T16:30:52.598Z",
+      "verified_at": "2026-12-01T20:00:14.625Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -275941,26 +275951,26 @@
       "category": "ENGINEERING_PATTERN",
       "rule_number": 8879,
       "title": "Empirical Invariant Guard in go.mod",
-      "source_url": "https://github.com/smallstep/cli",
-      "source_version": "84b44730",
+      "source_url": "https://github.com/krakend/krakend-ce",
+      "source_version": "c7ad5ee1",
       "file_path": "05_KNOWLEDGE/engineering-patterns.md",
       "status": "VERIFIED_CANONICAL_RULE",
       "verification_status": "VERIFIED_CANONICAL_RULE",
       "verified": true,
       "brain_readback": true,
-      "verified_at": "2026-11-30T21:17:08.597Z"
+      "verified_at": "2026-12-01T20:00:14.625Z"
     },
     "candidate_directive-empirical-invariant-guard-in-go-mod": {
       "item_id": "candidate_directive-empirical-invariant-guard-in-go-mod",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-QZW8-empirical-invariant-guard-in-go-mod.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-G1M1-empirical-invariant-guard-in-go-mod.md",
       "title": "Empirical Invariant Guard in go.mod",
-      "repository": "smallstep-cli-learnings",
+      "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "972439a9f1fc6068ef1825b83ca54745e227060a67ae06021e9e9a3335b73861",
+      "content_hash": "61c90900066d529f4af8befb5cbdaa51f20a4083bd6830c0a4fcfea1065c81ea",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T21:17:14.936Z"
+      "persisted_at": "2026-12-01T20:00:25.131Z"
     },
     "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-krakend-krakend-ce-core-invariants",
@@ -275969,10 +275979,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-krakend-krakend-ce-architecture-intelligence-krakend-krakend-ce-core-invariants.md",
       "title": "Architecture Intelligence: krakend/krakend-ce Core Invariants",
       "repository": "krakend/krakend-ce",
-      "source_version": "b3e2f3e3",
-      "content_hash": "e7b95637ee6fa4c8a7b1b098ef4db61c14b606b621383076573d7d8addf2ac54",
+      "source_version": "c7ad5ee1",
+      "content_hash": "499fae176e64546673d13f30b7690ab9cecc8c667810867edc79b06eab5addbd",
       "domain_letter": "G",
-      "persisted_at": "2026-11-26T16:30:53.599Z"
+      "persisted_at": "2026-12-01T20:00:15.336Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce",
@@ -275981,10 +275991,10 @@
       "relative_path": "08_VERIFICATION/krakend-krakend-ce-verification-protocol-empirical-defect-shield-for-krakend-kra.md",
       "title": "Verification Protocol: Empirical Defect Shield for krakend/krakend-ce",
       "repository": "krakend/krakend-ce",
-      "source_version": "b3e2f3e3",
-      "content_hash": "350ce47f91130ee6917d65df77767d2820a5ce842ecb2165ccb50cfeb0fcf5de",
+      "source_version": "c7ad5ee1",
+      "content_hash": "31be9c262a3670a0a6a5006128ce1f38f6ac010241121544713329912827f60f",
       "domain_letter": "K",
-      "persisted_at": "2026-11-26T16:30:53.899Z"
+      "persisted_at": "2026-12-01T20:00:15.533Z"
     },
     "rule-8880": {
       "learning_id": "rule-8880",
@@ -276044,9 +276054,9 @@
       "title": "Architecture Intelligence: krakend-krakend-ce-learnings Core Invariants",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "321d9bc07ea49654542b5b04449ffa7fb7698becbf20d9359d18d90b58f74f73",
+      "content_hash": "ebca711c0d5ffa3c46402fc96354284d780c136750517f4a11dc7899e95d5467",
       "domain_letter": "G",
-      "persisted_at": "2026-11-19T23:43:36.331Z"
+      "persisted_at": "2026-12-01T20:00:25.365Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-krakend-krakend-ce-learnings",
@@ -276056,9 +276066,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for krakend-krakend-ce-learnings",
       "repository": "krakend-krakend-ce-learnings",
       "source_version": "HEAD",
-      "content_hash": "3f59af13319d93eb39579eab99d9d8226bf02f8691388829645de10770a04df5",
+      "content_hash": "4cbee8b67ba313443bb6763c3e26eab500aa56c09304b0434d8116ea8a9856a3",
       "domain_letter": "K",
-      "persisted_at": "2026-11-19T23:43:36.576Z"
+      "persisted_at": "2026-12-01T20:00:25.581Z"
     },
     "learn-github-makecindy-cindy": {
       "learning_id": "learn-github-makecindy-cindy",
@@ -395464,6 +395474,58 @@
       "content_hash": "3e9cac2495c3e5304f4f019393a51b11dfeaefbfee1f2d511f27c6de6c26a8df",
       "domain_letter": "D",
       "persisted_at": "2026-12-01T19:51:46.736Z"
+    },
+    "rule-11634": {
+      "learning_id": "rule-11634",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11634,
+      "title": "Empirical Invariant Guard in test_full_upgrade.sh",
+      "source_url": "https://github.com/aleo-labs-protocol/snarkOS",
+      "source_version": "d44d0f6c",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T20:00:18.842Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-test_full_upgrade-sh": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-test_full_upgrade-sh",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G2N4-empirical-invariant-guard-in-test_full_upgrade-sh.md",
+      "title": "Empirical Invariant Guard in test_full_upgrade.sh",
+      "repository": "aleo-labs-protocol-snarkos-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1714d020016134a21045f719937259cb2fe0345d7dd39795c2954ec28b071bf2",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T20:00:26.470Z"
+    },
+    "rule-11635": {
+      "learning_id": "rule-11635",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11635,
+      "title": "truncate fractional seconds in Timestamp.second SQL translation",
+      "source_url": "https://github.com/pixeltable/pixeltable",
+      "source_version": "b7ab4c84",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T20:00:20.753Z"
+    },
+    "candidate_directive-truncate-fractional-seconds-in-timestamp-second-sql-translation": {
+      "item_id": "candidate_directive-truncate-fractional-seconds-in-timestamp-second-sql-translation",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-G3K0-truncate-fractional-seconds-in-timestamp-second-sql-translation.md",
+      "title": "truncate fractional seconds in Timestamp.second SQL translation",
+      "repository": "pixeltable-pixeltable-learnings",
+      "source_version": "HEAD",
+      "content_hash": "2d9f8df8503d32950c5e0a6478f54573da9d95a1f5e0d08dd4d969f7e8be5931",
+      "domain_letter": "I",
+      "persisted_at": "2026-12-01T20:00:27.649Z"
     }
   },
   "ai-builder-brain": {
