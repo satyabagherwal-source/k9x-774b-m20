@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-JYU6",
-    "timestamp": "2026-11-29T14:52:11.934Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "79de2c5b1b5aec6a3b517749357908b25e112122ee2729b7a84fd08b287c9957",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-86YB",
-    "timestamp": "2026-11-29T15:11:02.195Z",
-    "repository": "Comfy-Org/RelayVSR",
-    "learningId": "learn-huggingface-comfy-org-relayvsr",
-    "contentHash": "c36603ea469ee0f7d29465ef0f85c4aeb6586e543d8ef6d6ce1271bd943b32b6",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-KVD9",
-    "timestamp": "2026-11-29T15:20:53.709Z",
-    "repository": "Zyphra/ZONOS3-Mini",
-    "learningId": "learn-huggingface-zyphra-zonos3-mini",
-    "contentHash": "cca07199814ee2db92c28673ad9b31444e56fa72dd4772bc0c06e23b6e9a8fc4",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-L0ZX",
     "timestamp": "2026-11-29T15:21:01.005Z",
     "repository": "GeoPortApp/geoport-desktop",
@@ -7490,6 +7445,51 @@
     "repository": "TableProApp/TablePro",
     "learningId": "learn-github-tableproapp-tablepro",
     "contentHash": "4bb2344a185e07bb4731e012b5449d5374c8ae776fa7005bae925eb7e7da1ff7",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-3G26",
+    "timestamp": "2026-12-01T03:02:51.150Z",
+    "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "4349f11b119996be8f8678d903f0d6e61044acb87dfe35116fd8fd7ad457bdea",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-3R9K",
+    "timestamp": "2026-12-01T03:03:05.672Z",
+    "repository": "kumahq/kuma",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "4088df458d4554db17365b7ba943ff7efcd2641b4dc2abdc6f9a733cdb200cd4",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-3SL1",
+    "timestamp": "2026-12-01T03:03:07.381Z",
+    "repository": "aleo-labs-protocol/snarkOS",
+    "learningId": "learn-github-aleo-labs-protocol-snarkos",
+    "contentHash": "94cb3abad217242c4476524996bfa2b77ca91546b05786316f2ef519ee7e90ef",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

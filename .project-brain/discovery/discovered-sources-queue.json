@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T02:53:50.309Z",
+  "updated_at": "2026-12-01T03:03:44.719Z",
   "stats": {
-    "total_discovered": 12045,
-    "approved_pending_harvest": 11437,
+    "total_discovered": 12058,
+    "approved_pending_harvest": 11449,
     "harvested_count": 0,
-    "rejected_count": 608,
+    "rejected_count": 609,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11466,
+      "COMMUNITY_AND_EXPERT": 11479,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -260763,6 +260763,285 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/tableproapp-tablepro-learnings.md",
         "fileName": "tableproapp-tablepro-learnings.md"
+      }
+    },
+    "SRC-9A2DDF70167E": {
+      "id": "SRC-9A2DDF70167E",
+      "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+      "title": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:41.035Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md",
+        "fileName": "hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md"
+      }
+    },
+    "SRC-0A59EACD3CA0": {
+      "id": "SRC-0A59EACD3CA0",
+      "url": "https://github.com/kumahq/kuma-gui/tree/861cbf91d4a0590f27cd88ed36b8ebb2b30d6803",
+      "title": "https://github.com/kumahq/kuma-gui/tree/861cbf91d4a0590f27cd88ed36b8ebb2b30d6803",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:41.824Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-DA7AB83028A6": {
+      "id": "SRC-DA7AB83028A6",
+      "url": "https://redirect.github.com/kubernetes/api",
+      "title": "https://redirect.github.com/kubernetes/api",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:41.969Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-AC7129EBF245": {
+      "id": "SRC-AC7129EBF245",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapi/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapi/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.065Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-363C4BD5C3BC": {
+      "id": "SRC-363C4BD5C3BC",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapi/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapi/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.161Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-C82ED3348141": {
+      "id": "SRC-C82ED3348141",
+      "url": "https://redirect.github.com/kubernetes/apiextensions-apiserver",
+      "title": "https://redirect.github.com/kubernetes/apiextensions-apiserver",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-A0CBB63974E9": {
+      "id": "SRC-A0CBB63974E9",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.353Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-53741DB418D0": {
+      "id": "SRC-53741DB418D0",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapiextensions-apiserver/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.448Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-29FD9DFBDA16": {
+      "id": "SRC-29FD9DFBDA16",
+      "url": "https://redirect.github.com/kubernetes/apimachinery",
+      "title": "https://redirect.github.com/kubernetes/apimachinery",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.541Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-091A5DAE0C5B": {
+      "id": "SRC-091A5DAE0C5B",
+      "url": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapimachinery/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/age/go/k8s.io%2fapimachinery/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.637Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-C057601D8127": {
+      "id": "SRC-C057601D8127",
+      "url": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapimachinery/v0.37.3?slim=true",
+      "title": "https://developer.mend.io/api/mc/badges/adoption/go/k8s.io%2fapimachinery/v0.37.3?slim=true",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:42.732Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-979008B8B039": {
+      "id": "SRC-979008B8B039",
+      "url": "https://r/",
+      "title": "https://r/",
+      "status": "REJECTED_ANONYMOUS_OR_MISSING_PUBLISHER",
+      "rejection_reasons": [
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T03:03:42.970Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kumahq-kuma-learnings.md",
+        "fileName": "kumahq-kuma-learnings.md"
+      }
+    },
+    "SRC-9F7ADC4A4DAB": {
+      "id": "SRC-9F7ADC4A4DAB",
+      "url": "https://claude.ai/code/session_01UYfmmMVPLrg4JpBHL6i7T6",
+      "title": "https://claude.ai/code/session_01UYfmmMVPLrg4JpBHL6i7T6",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T03:03:44.719Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/provablehq-snarkos-learnings.md",
+        "fileName": "provablehq-snarkos-learnings.md"
       }
     }
   }

@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T02:53:52.587Z",
-  "total_records": 3053,
+  "last_updated": "2026-12-01T03:03:45.301Z",
+  "total_records": 3056,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1110,
+      "total": 1113,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1192,7 +1192,10 @@
         "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin",
         "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
         "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
-        "DOM-D-C3063963"
+        "DOM-D-C3063963",
+        "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",
+        "DOM-D-1F7B1CE8",
+        "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-"
       ]
     },
     "E": {
@@ -9157,10 +9160,10 @@
       "record_id": "domain_intelligence-architecture-intelligence-aleo-labs-protocol-snarkos-core-invariants",
       "domain_letter": "G",
       "title": "Architecture Intelligence: aleo-labs-protocol/snarkOS Core Invariants",
-      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-aleo-labs-protocol-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-.md",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-architecture-intelligence-aleo-labs-protocol-snarkos-core-inv.md",
       "repository": "aleo-labs-protocol/snarkOS",
-      "content_hash": "8225352b20014e10597e19b519d1c8a80646d163114e6227705aca881fa894f1",
-      "created_at": "2026-12-01T00:54:03.072Z"
+      "content_hash": "eecd9dc486fbf995318989ecde010c04f5217c6e0dac79ff20e9dfcca60aca7b",
+      "created_at": "2026-12-01T03:03:07.885Z"
     },
     "DOM-D-7123D3B0": {
       "record_id": "DOM-D-7123D3B0",
@@ -10392,8 +10395,8 @@
       "title": "Architecture Intelligence: provablehq-snarkos-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-provablehq-snarkos-learnings-architecture-intelligence-provablehq-snarkos-learni.md",
       "repository": "provablehq-snarkos-learnings",
-      "content_hash": "fa4c1055c6e39533da2d334074e73c2e51dbf1015619093207280a3e8374ff70",
-      "created_at": "2026-11-30T17:56:23.698Z"
+      "content_hash": "8d77d39a61c71c68201bcfc83c1a3b90235af0afbb9ea377e9546754a6543397",
+      "created_at": "2026-12-01T03:03:45.301Z"
     },
     "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-prithivmlmods-gender-classifier-mini-core-invari",
@@ -42083,8 +42086,8 @@
       "title": "Architecture Intelligence: kumahq/kuma Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-architecture-intelligence-kumahq-kuma-core-invariants.md",
       "repository": "kumahq/kuma",
-      "content_hash": "0dd375fa33a5ce077f89cd9c36aae50baed81a389ab8184d60defabcfe2a9135",
-      "created_at": "2026-11-28T01:18:53.504Z"
+      "content_hash": "d43e9b3d5e5bc14c145c997e04b2ee304a4f369acf9e5ca61b6c43c777468f1f",
+      "created_at": "2026-12-01T03:03:06.188Z"
     },
     "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kumahq-kuma-learnings-core-invariants",
@@ -42092,8 +42095,8 @@
       "title": "Architecture Intelligence: kumahq-kuma-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-kumahq-kuma-learnings-architecture-intelligence-kumahq-kuma-learnings-core-invar.md",
       "repository": "kumahq-kuma-learnings",
-      "content_hash": "41bce4eb08f00e1e8963873aca46639d4f01edaaa9485bd9ea181db6a7a15f63",
-      "created_at": "2026-11-28T01:18:58.402Z"
+      "content_hash": "53a3383c2457b5779839b1cb3123ee6818bf7c4418bebea935dea34931a1e1d8",
+      "created_at": "2026-12-01T03:03:43.689Z"
     },
     "DOM-F-0B02F7F4": {
       "record_id": "DOM-F-0B02F7F4",
@@ -52282,6 +52285,66 @@
       "repository": "crate-crate-learnings",
       "content_hash": "a502548b51f423d004013913084b73534200f713527a9861bb875759a633de11",
       "created_at": "2026-12-01T02:30:57.135Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-poseljacob-inkling-2-mini-tweet-v5-core-invarian",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: poseljacob/Inkling-2-Mini-tweet-v5 Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-research-knowledge-intelligence-poseljacob.md",
+      "repository": "poseljacob/Inkling-2-Mini-tweet-v5",
+      "content_hash": "19e718654c532d6dc05b62989002e71485e3702efa762071dc438215f0a4f581",
+      "created_at": "2026-12-01T03:02:51.415Z"
+    },
+    "DOM-D-1F7B1CE8": {
+      "record_id": "DOM-D-1F7B1CE8",
+      "domain_letter": "D",
+      "domain_id": "research_knowledge",
+      "domain_name": "Research & Knowledge Intelligence",
+      "secondary_domains": [
+        {
+          "letter": "D",
+          "id": "research_knowledge",
+          "name": "Research & Knowledge Intelligence"
+        }
+      ],
+      "title": "Forensic Learning Record (Deep Inspection): poseljacob/Inkling-2-Mini-tweet-v5",
+      "content": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  \n> **Source**: huggingface ([https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5](https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5))  \n> **Source Version**: `hf-poseljaco`  \n>",
+      "content_hash": "69f2c85da7909ecf14ca563af415f35efc7f679086e155b37b4b3a19d8c3d62e",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  \n> **Source**: huggingface ([ht",
+      "provenance": {
+        "source_uri": "project://hf-poseljacob-inkling-2-mini-tweet-v5/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T03:03:10.998Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-poseljacob-inkling-2-mini-tweet-v5)",
+        "license": "Proprietary-Universal"
+      },
+      "evidence": {
+        "evidence_type": "HARVESTED_REPOSITORY_DIFF_VERIFIED",
+        "verification_status": "DIRECTLY_VERIFIED",
+        "verification_reference": "Audit of hf-poseljacob-inkling-2-mini-tweet-v5"
+      },
+      "relationships": {
+        "prerequisite_rules": [],
+        "related_domains": [
+          "D"
+        ],
+        "applied_in_blueprints": [
+          "universal",
+          "astro-tailwind-v4"
+        ]
+      },
+      "confidence": 0.6,
+      "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
+      "created_at": "2026-12-01T03:03:40.936Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: hf-poseljacob-inkling-2-mini-tweet-v5-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-poseljacob-inkling-2-mini-tweet-v5-learnings-research-knowledge-intelligence-.md",
+      "repository": "hf-poseljacob-inkling-2-mini-tweet-v5-learnings",
+      "content_hash": "cd2a4fbfd4f8b3be2e6108171dd2df1e4df6d6c2d26b5152e0aec2801f8af6f9",
+      "created_at": "2026-12-01T03:03:41.355Z"
     }
   }
 }

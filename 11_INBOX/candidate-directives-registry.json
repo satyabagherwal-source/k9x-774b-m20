@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T02:53:52.276Z",
+  "last_updated": "2026-12-01T03:03:45.056Z",
   "directives": [
     {
       "id": "CD-001",
@@ -87087,6 +87087,48 @@
       "source_repo": "zoontek-react-native-bootsplash",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-C50AD2-bump-version-number.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-3RGY",
+      "directive_title": "skip DataplaneInsight flush when mTLS info is unchanged",
+      "source_repo": "kumahq/kuma",
+      "source_commit": "ccd3434b",
+      "staged_file": "11_INBOX/candidate-directives/CD-3RGY-skip-dataplaneinsight-flush-when-mtls-info-is-unchanged.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-4LN9",
+      "directive_title": "Empirical Invariant Guard in start.rs",
+      "source_repo": "provablehq-snarkos-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4LN9-empirical-invariant-guard-in-start-rs.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-4KEM",
+      "directive_title": "xds): skip DataplaneInsight flush when mTLS info is unchanged",
+      "source_repo": "kumahq-kuma-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-4KEM-xds-skip-dataplaneinsight-flush-when-mtls-info-is-unchanged.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-8E1866",
+      "directive_title": "Empirical Invariant Guard in start.rs",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "provablehq-snarkos",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-8E1866-empirical-invariant-guard-in-start-rs.md",
       "staged_date": "2026-12-01"
     }
   ]

@@ -14898,3 +14898,7 @@ Every entry in this ledger must capture:
 | `learn-github-melnixdev-seo-crawl-audit` | `https://github.com/MelnixDev/seo-crawl-audit` | `15818e3e` | Multi-dimensional audit evidence | 2026-12-01T02:40:12.851Z |
 | `learn-github-rtk-ai-rtk` | `https://github.com/rtk-ai/rtk` | `bec5b70b` | Multi-dimensional audit evidence | 2026-12-01T02:53:37.626Z |
 | `learn-github-tableproapp-tablepro` | `https://github.com/TableProApp/TablePro` | `87a3ec41` | Multi-dimensional audit evidence | 2026-12-01T02:53:44.220Z |
+| `learn-huggingface-poseljacob-inkling-2-mini-tweet-v5` | `https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5` | `hf-poselja` | Multi-dimensional audit evidence | 2026-12-01T03:02:51.155Z |
+| `learn-github-kumahq-kuma` | `https://github.com/kumahq/kuma` | `ccd3434b` | Multi-dimensional audit evidence | 2026-12-01T03:03:05.677Z |
+| `learn-github-aleo-labs-protocol-snarkos` | `https://github.com/ProvableHQ/snarkOS` | `d1034f83` | Multi-dimensional audit evidence | 2026-12-01T03:03:07.386Z |
+| `learn-dom-d-1f7b1ce8` | `project://hf-poseljacob-inkling-2-mini-tweet-v5` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | 2026-12-01T03:03:40.979Z |

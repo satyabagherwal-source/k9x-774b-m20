@@ -20,17 +20,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T02:21:33.192Z",
+    "lastChecked": "2026-12-01T03:03:05.158Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T02:21:33.192Z"
+    "lastVerified": "2026-12-01T03:03:05.158Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T02:53:48.051Z",
-    "lastVerified": "2026-12-01T02:53:48.051Z",
+    "lastChecked": "2026-12-01T03:03:10.841Z",
+    "lastVerified": "2026-12-01T03:03:10.841Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -970,14 +970,14 @@
     "officialUrl": "https://github.com/ProvableHQ/snarkOS",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T22:35:21.204Z",
-    "lastVerified": "2026-11-30T22:35:21.204Z",
+    "lastChecked": "2026-12-01T03:03:06.002Z",
+    "lastVerified": "2026-12-01T03:03:06.002Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-aleo-labs-protocol-snarkos",
-    "contentHash": "a0332f60eb82564333ec39eaa76f15543d36202a30218a547231b76f946f85c7",
+    "contentHash": "94cb3abad217242c4476524996bfa2b77ca91546b05786316f2ef519ee7e90ef",
     "promotedRulesCount": 1,
-    "recentFixesCount": 0,
+    "recentFixesCount": 2,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -2402,9 +2402,9 @@
   "zilliztech-attu": {
     "name": "attu",
     "officialUrl": "https://github.com/zilliztech/attu",
-    "lastChecked": "2026-11-30T06:27:40.294Z",
+    "lastChecked": "2026-12-01T03:03:02.629Z",
     "revisionIdentifier": "d51e1c78",
-    "lastVerified": "2026-11-30T06:27:40.294Z"
+    "lastVerified": "2026-12-01T03:03:02.629Z"
   },
   "xampprocky-tokei": {
     "name": "tokei",
@@ -2834,11 +2834,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "kumahq-kuma": {
-    "name": "kuma",
+    "name": "kumahq/kuma",
     "officialUrl": "https://github.com/kumahq/kuma",
-    "lastChecked": "2026-11-30T07:45:23.237Z",
-    "revisionIdentifier": "8d73e835",
-    "lastVerified": "2026-11-30T07:45:23.237Z"
+    "sourceType": "github",
+    "technology": "Go",
+    "lastChecked": "2026-12-01T03:03:04.376Z",
+    "lastVerified": "2026-12-01T03:03:04.376Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kumahq-kuma",
+    "contentHash": "4088df458d4554db17365b7ba943ff7efcd2641b4dc2abdc6f9a733cdb200cd4",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "vasu-devs-justhireme": {
     "name": "JustHireMe",
@@ -8112,5 +8122,36 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-poseljacob-inkling-2-mini-tweet-v5": {
+    "name": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "officialUrl": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T03:02:50.401Z",
+    "lastVerified": "2026-12-01T03:02:50.401Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-poseljacob-inkling-2-mini-tweet-v5",
+    "contentHash": "4349f11b119996be8f8678d903f0d6e61044acb87dfe35116fd8fd7ad457bdea",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "code-forge-io-seo-tools": {
+    "name": "seo-tools",
+    "officialUrl": "https://github.com/code-forge-io/seo-tools",
+    "lastChecked": "2026-12-01T03:02:52.781Z",
+    "revisionIdentifier": "e1e672b3",
+    "lastVerified": "2026-12-01T03:02:52.781Z"
+  },
+  "twostraws-controlroom": {
+    "name": "ControlRoom",
+    "officialUrl": "https://github.com/twostraws/ControlRoom",
+    "lastChecked": "2026-12-01T03:02:55.118Z",
+    "revisionIdentifier": "9f063621",
+    "lastVerified": "2026-12-01T03:02:55.118Z"
   }
 }

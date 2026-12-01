@@ -2,12 +2,12 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Universal Knowledge Relationship Graph",
   "created_at": "2026-11-11T16:56:20.048Z",
-  "updated_at": "2026-12-01T02:12:03.562Z",
+  "updated_at": "2026-12-01T03:03:40.976Z",
   "statistics": {
-    "total_nodes": 651,
+    "total_nodes": 652,
     "total_edges": 247,
     "domain_distribution": {
-      "D": 381,
+      "D": 382,
       "M": 1,
       "H": 134,
       "J": 23,
@@ -14515,6 +14515,28 @@
       ],
       "created_at": "2026-12-01T02:12:03.562Z",
       "updated_at": "2026-12-01T02:12:03.562Z"
+    },
+    "DOM-D-1F7B1CE8": {
+      "id": "DOM-D-1F7B1CE8",
+      "domain": "D",
+      "type": "CANONICAL_DIRECTIVE",
+      "title": "Forensic Learning Record (Deep Inspection): poseljacob/Inkling-2-Mini-tweet-v5",
+      "summary": "> **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  \n> **Source**: huggingface ([ht -> > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md`  \n> **Source**: huggingface ([ht",
+      "confidence": 0.6,
+      "epistemic_state": "CANONICAL",
+      "source_provenance": {
+        "source_uri": "project://hf-poseljacob-inkling-2-mini-tweet-v5/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md",
+        "source_version": "1.0.0",
+        "observed_at": "2026-12-01T03:03:10.998Z",
+        "author_or_entity": "AI-Builder-Brain Project Learning (hf-poseljacob-inkling-2-mini-tweet-v5)",
+        "license": "Proprietary-Universal"
+      },
+      "tags": [
+        "D",
+        "Research & Knowledge Intelligence"
+      ],
+      "created_at": "2026-12-01T03:03:40.976Z",
+      "updated_at": "2026-12-01T03:03:40.976Z"
     }
   },
   "edges": [

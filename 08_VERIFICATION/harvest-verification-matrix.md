@@ -14865,3 +14865,7 @@
 | `CYCLE-20261201-ABZI` | `2026-12-01T02:40:12.846Z` | `MelnixDev/seo-crawl-audit` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11493` | Yes (`684279af...`) |
 | `CYCLE-20261201-RKYD` | `2026-12-01T02:53:37.621Z` | `rtk-ai/rtk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9414` | Yes (`65134dbf...`) |
 | `CYCLE-20261201-RQ1J` | `2026-12-01T02:53:44.215Z` | `TableProApp/TablePro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11494` | Yes (`4bb2344a...`) |
+| `CYCLE-20261201-3G26` | `2026-12-01T03:02:51.150Z` | `poseljacob/Inkling-2-Mini-tweet-v5` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-poseljacob-inkling-2-mini-tweet-v5-learnings.md` | Yes (`4349f11b...`) |
+| `CYCLE-20261201-3R9K` | `2026-12-01T03:03:05.672Z` | `kumahq/kuma` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11495` | Yes (`4088df45...`) |
+| `CYCLE-20261201-3SL1` | `2026-12-01T03:03:07.381Z` | `aleo-labs-protocol/snarkOS` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11496` | Yes (`94cb3aba...`) |
+| `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T03:03:40.979Z` | `hf-poseljacob-inkling-2-mini-tweet-v5` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-1F7B1CE8` [Domain D] | Yes (`69f2c85d...`) |

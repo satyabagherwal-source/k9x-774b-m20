@@ -22690,5 +22690,17 @@
     "downloads": 28,
     "qualityScore": 958,
     "discoveredAt": "2026-11-30T23:32:19.313Z"
+  },
+  {
+    "name": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "fullName": "poseljacob/Inkling-2-Mini-tweet-v5",
+    "url": "https://huggingface.co/poseljacob/Inkling-2-Mini-tweet-v5",
+    "type": "huggingface",
+    "domain": "huggingface-ai-models",
+    "description": "Verified Hugging Face Model: poseljacob/Inkling-2-Mini-tweet-v5 (72 likes, 0 downloads)",
+    "likes": 72,
+    "downloads": 0,
+    "qualityScore": 720,
+    "discoveredAt": "2026-12-01T03:00:36.428Z"
   }
 ]
