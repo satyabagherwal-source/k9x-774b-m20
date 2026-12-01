@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-XUVM",
-    "timestamp": "2026-11-29T11:47:02.674Z",
-    "repository": "arxanas/git-branchless",
-    "learningId": "learn-github-arxanas-git-branchless",
-    "contentHash": "103abef4927fb68ca2e182cf882468d55b818c118111da1d1f89ef9eb720fdea",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-D2JX",
-    "timestamp": "2026-11-29T12:26:52.077Z",
-    "repository": "NucleoidAI/Nucleoid",
-    "learningId": "learn-github-nucleoidai-nucleoid",
-    "contentHash": "6fe8a8d2a67700ce0c0fc43753c52e42c311f3a2bd5186093574da8a2a1f2b1f",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-J77U",
-    "timestamp": "2026-11-29T12:31:38.058Z",
-    "repository": "tencent/Qwen3.8-27B-DSpine-b16",
-    "learningId": "learn-huggingface-tencent-qwen3-8-27b-dspine-b16",
-    "contentHash": "3a443c9ebe3cd3fcbcf3ab8bdbd4fd547f2e8182fee0600a211fd60db7f3d26d",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-P9WY",
     "timestamp": "2026-11-29T13:04:21.106Z",
     "repository": "VideoRebirthAI/hyperflow-h3-flash",
@@ -7490,6 +7445,51 @@
     "repository": "databendlabs/databend",
     "learningId": "learn-github-databendlabs-databend",
     "contentHash": "3e2b78601f7a97c894c6429539a8d9fba690ee695d1ab613e7e7bc2a05511851",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-L7GG",
+    "timestamp": "2026-12-01T01:52:40.960Z",
+    "repository": "OpenMOSS-Team/MOSS-Image-SFT",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+    "contentHash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-L9A7",
+    "timestamp": "2026-12-01T01:52:43.327Z",
+    "repository": "Folkbench/folkbench",
+    "learningId": "learn-github-folkbench-folkbench",
+    "contentHash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-LIVB",
+    "timestamp": "2026-12-01T01:52:55.751Z",
+    "repository": "paradedb/paradedb",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

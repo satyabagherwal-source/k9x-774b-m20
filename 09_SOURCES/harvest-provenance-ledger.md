@@ -14880,3 +14880,6 @@ Every entry in this ledger must capture:
 | `learn-github-kgateway-dev-kgateway` | `https://github.com/kgateway-dev/kgateway` | `0ca84669` | Multi-dimensional audit evidence | 2026-12-01T01:42:57.554Z |
 | `learn-github-databendlabs-databend` | `https://github.com/databendlabs/databend` | `99a89e36` | Multi-dimensional audit evidence | 2026-12-01T01:43:02.291Z |
 | `learn-dom-k-60179838` | `project://kgateway-dev-kgateway` | `0ca84669` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kgateway-dev-kgateway-learnings.md` | 2026-12-01T01:43:47.682Z |
+| `learn-huggingface-openmoss-team-moss-image-sft` | `https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT` | `hf-openmos` | Multi-dimensional audit evidence | 2026-12-01T01:52:40.966Z |
+| `learn-github-folkbench-folkbench` | `https://github.com/Folkbench/folkbench` | `e98597ed` | Multi-dimensional audit evidence | 2026-12-01T01:52:43.331Z |
+| `learn-github-paradedb-paradedb` | `https://github.com/paradedb/paradedb` | `e73a235b` | Multi-dimensional audit evidence | 2026-12-01T01:52:55.754Z |

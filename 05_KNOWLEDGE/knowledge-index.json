@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T01:43:50.411Z",
+  "last_updated": "2026-12-01T01:53:03.149Z",
   "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28225,
+  "total_items": 28231,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -218925,8 +218925,8 @@
       "slug": "paradedb-paradedb",
       "platform": "github",
       "source_url": "https://github.com/paradedb/paradedb",
-      "source_version": "965b3e76",
-      "content_hash": "b9df1da4baa9e880918788e3f84232b533f106d0ec2c83a46b61c4cc7fe87ac5",
+      "source_version": "e73a235b",
+      "content_hash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
       "dossier_path": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/paradedb-paradedb-learnings.md",
       "promoted_rules": [
@@ -218989,6 +218989,11 @@
           "number": 11090,
           "title": "improve the synonyms docs",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11486,
+          "title": "avoid stack overflow when planning row-value `IN` lists",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -218996,7 +219001,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T10:10:57.439Z",
+      "verified_at": "2026-12-01T01:52:55.458Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219050,10 +219055,10 @@
       "relative_path": "08_VERIFICATION/paradedb-paradedb-verification-protocol-empirical-defect-shield-for-paradedb-par.md",
       "title": "Verification Protocol: Empirical Defect Shield for paradedb/paradedb",
       "repository": "paradedb/paradedb",
-      "source_version": "965b3e76",
-      "content_hash": "a83124f951b50515515a722062e313ee2fe9e76c4f48b332a42184b5a342eb41",
+      "source_version": "e73a235b",
+      "content_hash": "c31283022735053ddf4e23c045d9e54cd9e4bd324b9e108a72b00d1873a56339",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T10:10:58.697Z"
+      "persisted_at": "2026-12-01T01:52:56.558Z"
     },
     "learn-huggingface-amazon-chronos-2": {
       "learning_id": "learn-huggingface-amazon-chronos-2",
@@ -249143,7 +249148,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "7dc81e541c1cb0a3328eddad49e7dd083ec86d1157f474000a0dac2e679a30a9",
+      "content_hash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
       "dossier_path": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-openmoss-team-moss-image-sft-learnings.md",
       "promoted_rules": [],
@@ -249152,7 +249157,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T10:01:39.766Z",
+      "verified_at": "2026-12-01T01:52:40.600Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -249169,9 +249174,9 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
       "source_version": "hf-openmoss-team-moss-image-sft",
-      "content_hash": "06f2d06a6e8f475b8d09d0b08cb322707084ec9a30491d174cedf8d6194ee794",
+      "content_hash": "375a2c8032280f3a4d349b15cf07a66c8f917f2bc9a3184dc7a3adf6f9f4bd32",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T10:01:40.342Z"
+      "persisted_at": "2026-12-01T01:52:41.241Z"
     },
     "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots": {
       "item_id": "candidate_directive-tui-retain-unchanged-cells-in-sparse-frame-snapshots",
@@ -249229,9 +249234,9 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
       "source_version": "HEAD",
-      "content_hash": "e461011fa01c4f81dba5db0cddbfd15f865733029230eda83807ca437d706f40",
+      "content_hash": "f695d3601acd6e25134c8ab0006f6039434390299b779e68c7d90bf86fd31e9b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T10:01:45.125Z"
+      "persisted_at": "2026-12-01T01:53:01.451Z"
     },
     "candidate_directive-deps-update-all-go-dependencies-main": {
       "item_id": "candidate_directive-deps-update-all-go-dependencies-main",
@@ -261599,8 +261604,8 @@
       "slug": "folkbench-folkbench",
       "platform": "github",
       "source_url": "https://github.com/Folkbench/folkbench",
-      "source_version": "7f62a887",
-      "content_hash": "8e6d2dae29d258f916fcc9238d0f810968ded7c7d1ddb196be96edb0067772a3",
+      "source_version": "e98597ed",
+      "content_hash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
       "dossier_path": "07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/folkbench-folkbench-learnings.md",
       "promoted_rules": [
@@ -261658,6 +261663,11 @@
           "number": 11272,
           "title": "数据：更新每日公开快照（快照 public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11485,
+          "title": "数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -261665,7 +261675,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-29T20:28:39.686Z",
+      "verified_at": "2026-12-01T01:52:43.040Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -261707,10 +261717,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "repository": "Folkbench/folkbench",
-      "source_version": "7f62a887",
-      "content_hash": "8abb7123cf09534fe68338bb7bdca74923f5a933899cf05acb98be9b6254befe",
+      "source_version": "e98597ed",
+      "content_hash": "b95515c054516c057d9e3b2deaada5fb577f9f2c04de8917f41bf835fcf40189",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:28:40.703Z"
+      "persisted_at": "2026-12-01T01:52:43.873Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench",
@@ -261719,10 +261729,10 @@
       "relative_path": "08_VERIFICATION/folkbench-folkbench-verification-protocol-empirical-defect-shield-for-folkbench-.md",
       "title": "Verification Protocol: Empirical Defect Shield for Folkbench/folkbench",
       "repository": "Folkbench/folkbench",
-      "source_version": "7f62a887",
-      "content_hash": "7157a435bf6c394b012d81ad2056000acbe8370e609a35311e1e8cb1cc5f9551",
+      "source_version": "e98597ed",
+      "content_hash": "807d4a4d8f2a177637f072adf054dfa8ed0cde7507a1b20c6cc1a0a5f7d976d2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:28:40.983Z"
+      "persisted_at": "2026-12-01T01:52:44.097Z"
     },
     "rule-8712": {
       "learning_id": "rule-8712",
@@ -261866,9 +261876,9 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "repository": "folkbench-folkbench-learnings",
       "source_version": "HEAD",
-      "content_hash": "a4e9db62aeddb84ffd6d8716da396a0c482e04219ba876936d5c8b62fddf0caf",
+      "content_hash": "3d49fa3c537191fecb7df109c321348073d3cd1b24e5fa39e002d89c89a7a941",
       "domain_letter": "H",
-      "persisted_at": "2026-11-29T20:28:52.424Z"
+      "persisted_at": "2026-12-01T01:53:00.762Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-folkbench-folkbench-learnings",
@@ -261878,9 +261888,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for folkbench-folkbench-learnings",
       "repository": "folkbench-folkbench-learnings",
       "source_version": "HEAD",
-      "content_hash": "235b9301d595d5bf6484ab398a533fe0b47c81cd39ec37aa3d9b6a5c02d1a4e0",
+      "content_hash": "a458a5f637ef1ea1973e82b0aac26c9b42ae460e5179f1f4adf1aa7346f3f747",
       "domain_letter": "K",
-      "persisted_at": "2026-11-29T20:28:52.701Z"
+      "persisted_at": "2026-12-01T01:53:00.973Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",
@@ -268466,9 +268476,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for paradedb-paradedb-learnings",
       "repository": "paradedb-paradedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "c584bbeef9522e03331c7875c0745042e46188b8d51c726facd3b24fa0220e7c",
+      "content_hash": "6cb24851f90f7f9f8909d34a7c756c651889648d324717ad24e1d549706722b2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T23:51:10.652Z"
+      "persisted_at": "2026-12-01T01:53:03.149Z"
     },
     "rule-8794": {
       "learning_id": "rule-8794",
@@ -389091,6 +389101,82 @@
       "content_hash": "62d270965e1135307bc9b2c4dae7dbd88132bdacb4b819036d406cc8f109fe38",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T01:43:07.182Z"
+    },
+    "rule-11485": {
+      "learning_id": "rule-11485",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11485,
+      "title": "数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090",
+      "source_url": "https://github.com/Folkbench/folkbench",
+      "source_version": "e98597ed",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:52:43.041Z"
+    },
+    "candidate_directive-public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090": {
+      "item_id": "candidate_directive-public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LMJ3-public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090.md",
+      "title": "数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090",
+      "repository": "folkbench-folkbench-learnings",
+      "source_version": "HEAD",
+      "content_hash": "9da5bce00f69dcc777884c7548c80473fbf7b6fdb6d0763048bf63ee82fb0a11",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T01:53:00.496Z"
+    },
+    "rule-11486": {
+      "learning_id": "rule-11486",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11486,
+      "title": "avoid stack overflow when planning row-value `IN` lists",
+      "source_url": "https://github.com/paradedb/paradedb",
+      "source_version": "e73a235b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:52:55.458Z"
+    },
+    "candidate_directive-avoid-stack-overflow-when-planning-row-value-in-lists": {
+      "item_id": "candidate_directive-avoid-stack-overflow-when-planning-row-value-in-lists",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-LO5D-avoid-stack-overflow-when-planning-row-value-in-lists.md",
+      "title": "avoid stack overflow when planning row-value `IN` lists",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "337932b1dda8234f9c260d3b2fcaa24af963141b35ec5f878ac3e332d03a5fc2",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T01:53:02.604Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-paradedb-paradedb-quality-verification-intelligence-paradedb-paradedb-core-invar.md",
+      "title": "Quality & Verification Intelligence: paradedb/paradedb Core Invariants",
+      "repository": "paradedb/paradedb",
+      "source_version": "e73a235b",
+      "content_hash": "f4455483c965df3b4db998aa4184cb6fcdec08a2eca98f8b993a08bf66025d27",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T01:52:56.285Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants": {
+      "item_id": "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants",
+      "artifact_type": "domain_intelligence",
+      "target_folder": "05_KNOWLEDGE",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-paradedb-paradedb-learnings-quality-verification-intelligence-paradedb-paradedb-.md",
+      "title": "Quality & Verification Intelligence: paradedb-paradedb-learnings Core Invariants",
+      "repository": "paradedb-paradedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "1268ec386bd25992717aeb4166070f38a1f1fcbaea5f0591dc852a5a6482a03d",
+      "domain_letter": "K",
+      "persisted_at": "2026-12-01T01:53:02.862Z"
     }
   },
   "ai-builder-brain": {

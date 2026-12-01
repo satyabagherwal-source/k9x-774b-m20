@@ -1685,8 +1685,8 @@
     "sourceUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
     "sourceVersion": "hf-openmoss-team-moss-image-sft",
     "license": "Open-Source",
-    "contentHash": "7dc81e541c1cb0a3328eddad49e7dd083ec86d1157f474000a0dac2e679a30a9",
-    "lastHarvestedAt": "2026-11-27T10:01:40.089Z",
+    "contentHash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
+    "lastHarvestedAt": "2026-12-01T01:52:40.966Z",
     "learningId": "learn-huggingface-openmoss-team-moss-image-sft"
   },
   "hf-deepseek-ai-deepseek-v4.1-flash-1017": {
@@ -7543,10 +7543,10 @@
     "repository": "paradedb/paradedb",
     "platform": "github",
     "sourceUrl": "https://github.com/paradedb/paradedb",
-    "sourceVersion": "965b3e76",
+    "sourceVersion": "e73a235b",
     "license": "AGPL-3.0",
-    "contentHash": "b9df1da4baa9e880918788e3f84232b533f106d0ec2c83a46b61c4cc7fe87ac5",
-    "lastHarvestedAt": "2026-11-28T10:10:57.781Z",
+    "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
+    "lastHarvestedAt": "2026-12-01T01:52:55.754Z",
     "learningId": "learn-github-paradedb-paradedb"
   },
   "imsnif-diskonaut": {
@@ -12683,10 +12683,10 @@
     "repository": "Folkbench/folkbench",
     "platform": "github",
     "sourceUrl": "https://github.com/Folkbench/folkbench",
-    "sourceVersion": "7f62a887",
+    "sourceVersion": "e98597ed",
     "license": "NOASSERTION",
-    "contentHash": "8e6d2dae29d258f916fcc9238d0f810968ded7c7d1ddb196be96edb0067772a3",
-    "lastHarvestedAt": "2026-11-29T20:28:40.044Z",
+    "contentHash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
+    "lastHarvestedAt": "2026-12-01T01:52:43.331Z",
     "learningId": "learn-github-folkbench-folkbench"
   },
   "hf-ifm-pan2": {

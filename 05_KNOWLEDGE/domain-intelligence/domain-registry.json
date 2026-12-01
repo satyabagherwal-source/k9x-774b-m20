@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T01:43:50.078Z",
-  "total_records": 3047,
+  "last_updated": "2026-12-01T01:53:02.862Z",
+  "total_records": 3049,
   "domains": {
     "A": {
       "total": 29,
@@ -2861,7 +2861,7 @@
       ]
     },
     "K": {
-      "total": 206,
+      "total": 208,
       "record_ids": [
         "DOM-K-353B93D6",
         "DOM-K-76C43650",
@@ -3068,7 +3068,9 @@
         "domain_intelligence-quality-verification-intelligence-dathere-qsv-learnings-core-invariants",
         "domain_intelligence-quality-verification-intelligence-codewhale-hq-codewhale-core-invariants",
         "domain_intelligence-quality-verification-intelligence-codewhale-hq-codewhale-learnings-core-invarian",
-        "DOM-K-60179838"
+        "DOM-K-60179838",
+        "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants",
+        "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants"
       ]
     },
     "L": {
@@ -20798,8 +20800,8 @@
       "title": "Research & Knowledge Intelligence: OpenMOSS-Team/MOSS-Image-SFT Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-research-knowledge-intelligence-openmoss-team-mo.md",
       "repository": "OpenMOSS-Team/MOSS-Image-SFT",
-      "content_hash": "06f2d06a6e8f475b8d09d0b08cb322707084ec9a30491d174cedf8d6194ee794",
-      "created_at": "2026-11-27T10:01:40.342Z"
+      "content_hash": "375a2c8032280f3a4d349b15cf07a66c8f917f2bc9a3184dc7a3adf6f9f4bd32",
+      "created_at": "2026-12-01T01:52:41.241Z"
     },
     "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-1jehuang-jcode-learnings-core-invariants",
@@ -20858,8 +20860,8 @@
       "title": "Research & Knowledge Intelligence: hf-openmoss-team-moss-image-sft-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-openmoss-team-moss-image-sft-learnings-research-knowledge-intelligence-hf-ope.md",
       "repository": "hf-openmoss-team-moss-image-sft-learnings",
-      "content_hash": "e461011fa01c4f81dba5db0cddbfd15f865733029230eda83807ca437d706f40",
-      "created_at": "2026-11-27T10:01:45.125Z"
+      "content_hash": "f695d3601acd6e25134c8ab0006f6039434390299b779e68c7d90bf86fd31e9b",
+      "created_at": "2026-12-01T01:53:01.451Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v4-1-flash-1017-core-invari",
@@ -24515,8 +24517,8 @@
       "title": "Technical Construction Intelligence: Folkbench/folkbench Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-technical-construction-intelligence-folkbench-folkbench-core.md",
       "repository": "Folkbench/folkbench",
-      "content_hash": "8abb7123cf09534fe68338bb7bdca74923f5a933899cf05acb98be9b6254befe",
-      "created_at": "2026-11-29T20:28:40.703Z"
+      "content_hash": "b95515c054516c057d9e3b2deaada5fb577f9f2c04de8917f41bf835fcf40189",
+      "created_at": "2026-12-01T01:52:43.873Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-core-invariants",
@@ -24533,8 +24535,8 @@
       "title": "Technical Construction Intelligence: folkbench-folkbench-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-folkbench-folkbench-learnings-technical-construction-intelligence-folkbench-folk.md",
       "repository": "folkbench-folkbench-learnings",
-      "content_hash": "a4e9db62aeddb84ffd6d8716da396a0c482e04219ba876936d5c8b62fddf0caf",
-      "created_at": "2026-11-29T20:28:52.424Z"
+      "content_hash": "3d49fa3c537191fecb7df109c321348073d3cd1b24e5fa39e002d89c89a7a941",
+      "created_at": "2026-12-01T01:53:00.762Z"
     },
     "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-mariadb-server-learnings-core-invariants",
@@ -52189,6 +52191,24 @@
       "confidence": 0.7,
       "domain_routing_mode": "AUTOMATIC_CLASSIFICATION",
       "created_at": "2026-12-01T01:43:47.632Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: paradedb/paradedb Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-paradedb-paradedb-quality-verification-intelligence-paradedb-paradedb-core-invar.md",
+      "repository": "paradedb/paradedb",
+      "content_hash": "f4455483c965df3b4db998aa4184cb6fcdec08a2eca98f8b993a08bf66025d27",
+      "created_at": "2026-12-01T01:52:56.285Z"
+    },
+    "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants": {
+      "record_id": "domain_intelligence-quality-verification-intelligence-paradedb-paradedb-learnings-core-invariants",
+      "domain_letter": "K",
+      "title": "Quality & Verification Intelligence: paradedb-paradedb-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-K-paradedb-paradedb-learnings-quality-verification-intelligence-paradedb-paradedb-.md",
+      "repository": "paradedb-paradedb-learnings",
+      "content_hash": "1268ec386bd25992717aeb4166070f38a1f1fcbaea5f0591dc852a5a6482a03d",
+      "created_at": "2026-12-01T01:53:02.862Z"
     }
   }
 }

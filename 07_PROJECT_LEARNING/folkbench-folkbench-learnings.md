@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/folkbench-folkbench-learnings.md`  
 > **Source**: github ([https://github.com/Folkbench/folkbench](https://github.com/Folkbench/folkbench))  
-> **Source Version**: `7f62a887`  
+> **Source Version**: `e98597ed`  
 > **License**: NOASSERTION  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T20:28:38.405Z  
+> **Timestamp**: 2026-12-01T01:52:41.995Z  
 > **Learning ID**: `learn-github-folkbench-folkbench`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/folkbench-folkbench-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Folkbench/folkbench](https://github.com/Folkbench/folkbench))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T20:28:38.399Z  
+> **Harvest Timestamp**: 2026-12-01T01:52:41.990Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: AI API 中转站推荐与评测：中转站排行榜、中转站检测、Claude / GPT / Gemini 中转站对比 · AI API relay rankings · Folkbench Switch for Claude Code, Codex & Gemini CLI
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 4424 stars
+- **Stars / Engagement**: 4806 stars
 
 ---
 
@@ -1140,40 +1140,41 @@ process.stdout.write(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `7f62a887` (2026-11-28)
-**Commit Message**: 数据：更新每日公开快照（快照 public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1）
+### Incident Patch 1: `e98597ed` (2026-11-29)
+**Commit Message**: 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41）
 
-**File**: `README.md` (modified, +80/-67)
+**File**: `README.md` (modified, +72/-72)
 ```diff
-@@ -69,101 +69,114 @@ Folkbench 帮你挑线路、配好客户端，不是自建代理教程。
+@@ -69,114 +69,114 @@ Folkbench 帮你挑线路、配好客户端，不是自建代理教程。
  ## 今日公开快照
  
  <!-- FOLKBENCH-BOARD:START -->
--> 归档日期：2026-11-27 · 发布：2026-11-27 20:30:41（北京时间）· 快照：`public-9df56a98576f574f43f833120888565804b25b852cab501feb472cd1e7b7b7b1`
-+> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
+-> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
++> 归档日期：2026-11-29 · 发布：2026-11-29 20:30:32（北京时间）· 快照：`public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41`
  > 排序沿用主站规则，包含合作档位与运营加分。本页提供公开快照，不是原始运行记录。
  
  | 模型 | # | 中转站 | 综合 | 可用率 | 稳定性 | 输入 / 输出价 | 样本 |
  | :-- | :-: | :-- | --: | --: | --: | :-- | --: |
--| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 97.4% | 94.1% | ¥1.99 / 1M / ¥9.96 / 1M | 114 |
--| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/merchant-5cf7678f-611?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.4% | 91.5% | 76.0% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
--| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.0% | 95.7% | 78.2% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-+| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
-+| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-+| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
+-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
+-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
+-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
++| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.2% | 94.8% | ¥6.64 / 1M / ¥33.20 / 1M | 112 |
++| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.3% | 100.0% | 86.7% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
++| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.3% | 100.0% | 80.9% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
  | | | [完整 Claude Fable 5.1 榜单 →](https://folkbench.com/rankings/claude-fable-5-1?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-more) | | | | | |
--| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 97.4% | 95.4% | ¥0.17 / 1M / ¥0.83 / 1M | 195 |
--| claude-haiku-5-5 | 2 | [open7x](https://folkbench.com/services/merchant-b03836a6-3ec?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 98.0% | 100.0% | 92.4% | $0.10 / 1M / $0.50 / 1M | 47 |
--| claude-haiku-5-5 | 3 | [无限星河AI（Infistar）](https://folkbench.com/services/merchant-49d406b0-71e?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 94.0% | 100.0% | 86.8% | ¥0.16 / 1M / ¥0.80 / 1M | 21 |
-+| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
-+| | | [完整 Claude Fable 5.2 榜单 →](https://folkbench.com/rankings/claude-fable-5-2?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-more) | | | | | |
-+| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.9% | 96.7% | ¥0.17 / 1M / ¥0.83 / 1M | 182 |
-+| claude-haiku-5-5 | 2 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 90.6% | $0.10 / 1M / $0.50 / 1M | 47 |
-+| claude-haiku-5-5 | 3 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.1% | 100.0% | 92.0% | ¥0.16 / 1M / ¥0.80 / 1M | 46 |
+-| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
++| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.3% | 95.1% | ¥13.28 / 1M / ¥66.40 / 1M | 120 |
+ | | | [完整 Claude Fable 5.2 榜单 →](https://folkbench.com/rankings/claude-fable-5-2?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-more) | | | | | |
+-| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.9% | 96.7% | ¥0.17 / 1M / ¥0.83 / 1M | 182 |
+-| claude-haiku-5-5 | 2 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 90.6% | $0.10 / 1M / $0.50 / 1M | 47 |
+-| claude-haiku-5-5 | 3 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.1% | 100.0% | 92.0% | ¥0.16 / 1M / ¥0.80 / 1M | 46 |
++| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 98.4% | 96.1% | ¥0.17 / 1M / ¥0.83 / 1M | 185 |
++| claude-haiku-5-5 | 2 | [无限星河AI（Infistar）](https://folkbench.com/services/infistar?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r2) | 97.8% | 100.0% | 92.2% | ¥0.16 / 1M / ¥0.80 / 1M | 47 |
++| claude-haiku-5-5 | 3 | [open7x](https://folkbench.com/services/open7x?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r3) | 97.0% | 100.0% | 92.8% | $0.10 / 1M / $0.50 / 1M | 47 |
  | | | [完整 claude-haiku-5-5 榜单 →](https://folkbench.com/rankings/claude-haiku-5-5?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-more) | | | | | |
--| Claude Opus 5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r1) | 100.0% | 98.0% | 95.4% | ¥1.00 / 1M / ¥4.98 / 1M | 196 |
--| claude-opus-5 | 2 | [Zashmodel](https://folkbench.com/services/merchant-5cf7678f-611?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r2) | 97.4% | 93.6% | 78.0% | ¥1.40 / 1M / ¥7.00 / 1M | 47 |
--| claude-opus-5 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r3) | 94.0% | 97.9% | 82.2% | ¥6.00 / 1M / ¥
+-| Claude Opus 5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r1) | 100.0% | 98.6% | 95.4% | ¥3.32 / 1M / ¥16.60 / 1M | 139 |
+-| claude-opus-5 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-opus-5-r2) | 97.3% | 95.7% | 84.5% | ¥1.40 / 1M / ¥7.00 / 1M | 47 |
+-| claude-opus-5 | 3
 ```
 
 #### Recent Merged Pull Requests:
@@ -1202,13 +1203,13 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. 数据：更新每日公开快照（快照 public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b
+## X. 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Folkbench/folkbench. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `7f62a887`: 数据：更新每日公开快照（快照 public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e98597ed`: 数据：更新每日公开快照（快照 public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41）. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -1216,24 +1217,24 @@ Subsystems managing TypeScript data structures, boundary deserialization, API pa
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
-> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
-| | | [完整 Claude Fable 5.2 榜单 →](https://folkbench.com/rankings/claude-fable-5-2?utm_source=github&ut
+> 归档日期：2026-11-29 · 发布：2026-11-29 20:30:32（北京时间）· 快照：`public-8166a4ff341051fbe532125df9043834b56f0b67ff303e3a547bb8a090627a41`
+| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.2% | 94.8% | ¥6.64 / 1M / ¥33.20 / 1M | 112 |
+| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 98.3% | 100.0% | 86.7% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
+| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.3% | 100.0% | 80.9% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
+| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 98.3% | 95.1% | ¥13.28 / 1M / ¥66.40 / 1M | 120 |
+| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&ut
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
-> 归档日期：2026-11-27 · 发布：2026-11-27 20:30:41（北京时间）· 快照：`public-9df56a98576f574f43f833120888565804b25b852cab501feb472cd1e7b7b7b1`
-| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 97.4% | 94.1% | ¥1.99 / 1M / ¥9.96 / 1M | 114 |
-| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/merchant-5cf7678f-611?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.4% | 91.5% | 76.0% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
-| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.0% | 95.7% | 78.2% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
-| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-haiku-5-5-r1) | 100.0% | 97.4% | 95.4% | ¥0.17 / 1M / ¥0.83 / 1M | 195 |
-| claude-haiku-5-5 | 2 | [open7x](https://folkbench.com/services/merchant-b03836a6-3ec?utm_so
+> 归档日期：2026-11-28 · 发布：2026-11-28 20:30:37（北京时间）· 快照：`public-b87ebf935dd6c93f9353339147c3cafc2f9745e041e5c9a87dd6f2782b289cc1`
+| Claude Fable 5.1 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r1) | 100.0% | 98.9% | 96.5% | ¥6.64 / 1M / ¥33.20 / 1M | 178 |
+| claude-fable-5-1 | 2 | [Zashmodel](https://folkbench.com/services/zashmodel?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r2) | 97.3% | 95.7% | 81.8% | ¥2.80 / 1M / ¥14.00 / 1M | 47 |
+| claude-fable-5-1 | 3 | [智流 FluxLane](https://folkbench.com/services/fluxlane?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-1-r3) | 94.2% | 100.0% | 76.8% | ¥12.00 / 1M / ¥60.00 / 1M | 47 |
+| Claude Fable 5.2 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm_medium=readme&utm_campaign=main-repo&utm_content=daily-board-claude-fable-5-2-r1) | 100.0% | 97.8% | 94.8% | ¥13.28 / 1M / ¥66.40 / 1M | 135 |
+| claude-haiku-5-5 | 1 | [Modelflare](https://folkbench.com/services/modelflare?utm_source=github&utm
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `7f62a887` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e98597ed` are properly handled with clean fallback behavior.

@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source**: github ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
-> **Source Version**: `965b3e76`  
+> **Source Version**: `e73a235b`  
 > **License**: AGPL-3.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-28T10:10:56.079Z  
+> **Timestamp**: 2026-12-01T01:52:54.453Z  
 > **Learning ID**: `learn-github-paradedb-paradedb`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/paradedb-paradedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/paradedb/paradedb](https://github.com/paradedb/paradedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T10:10:56.071Z  
+> **Harvest Timestamp**: 2026-12-01T01:52:54.447Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: One Postgres for your application data, full-text search, vector retrieval, and aggregations. Home of the pg_search extension.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 9573 stars
+- **Stars / Engagement**: 9578 stars
 
 ---
 
@@ -995,12 +995,13 @@ use crate::api::version::Version;
 use crate::nodecast;
 use crate::postgres::composite::CompositeSlotValues;
 use crate::postgres::datetime::PostgresDateTime;
-use crate::postgres::node::NodeExt;
+use crate::postgres::node::{MutateControl, NodeExt};
 use crate::postgres::types::{TantivyValue, TantivyValueError};
 
 use crate::schema::{CategorizedFieldData, SearchFieldType};
 use anyhow::Result;
 use pgrx::itemptr::item_pointer_get_both;
+use pgrx::pg_sys::PgNode;
 use pgrx::*;
 
 use std::collections::BTreeMap;
@@ -1181,7 +1182,7 @@ impl PgMemoryContextsExt for PgMemoryContexts {
     }
 }
 
-/// Whether this backend is running `proc_exit`, where a FATAL m
+/// Whether this back
 ```
 
 ### Core Architecture Module: `index_read/src/index/directory/utils.rs`
@@ -2318,176 +2319,1177 @@ impl SolvePostgresExpressions for DataFusionAggState {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `965b3e76` (2026-11-28)
-**Commit Message**: docs: improve the synonyms docs (#7676)
+### Incident Patch 1: `6dec9a10` (2026-11-30)
+**Commit Message**: fix: avoid stack overflow when planning row-value `IN` lists (#7675)
 
 ## Ticket(s) Closed
 
-- N/A
+- Closes #7673
 
 ## What
 
-This PR rewrites the synonyms docs to make them shorter and easier to
-read.
+This PR fixes planning for long row-value `IN` lists.
+
+It also fixes a `VARIADIC` function call around a window aggregate, such
+as `concat(VARIADIC f(count(*) OVER ()))`. The call got the whole array
+as one argument.
 
 ## Why
 
-Docs improvement.
+Postgres builds a nested `OR` for a row-value `IN` list. The planner
+hook walked that tree while it held a mutable borrow. A stack error
+could leave the borrow active.
 
 ## How
 
-- Review and improve.
+Use explicit stacks for expression walks and rewrites. Install the
+search-operator record after the walk and restore the outer record when
+planning exits.
+
+The window rewrite copies the wrapping function calls and no longer
+rebuilds them with `makeFuncExpr`, which reset `funcvariadic`.
 
 ## Tests
 
-Docs only.
+The ticket query works as expected. `issue_7673` runs it without a BM25
+index, and with one next to a window function. `fn_wrapped_agg` has the
+`VARIADIC` case.
 
-**File**: `docs/reference/configuration.mdx` (modified, +4/-4)
+**File**: `basescan/src/postgres/customscan/basescan/mod.rs` (modified, +17/-63)
 ```diff
-@@ -51,10 +51,10 @@ These settings control whether ParadeDB proposes custom plans for eligible queri
+@@ -28,7 +28,7 @@ pub mod telemetry;
  
- These settings affect the queries that expand with `pdb.expand`. See [Synonyms](/reference/tokenizers/synonyms).
+ use crate::postgres::customscan::node::CustomScanNodeExt;
+ use crate::postgres::deparse::node_to_string_owned;
+-use crate::postgres::node::NodeExt;
++use crate::postgres::node::{MutateControl, NodeExt};
+ use cost::{
+     CostMemo, DriveCost, EstimationQuery, ScanParallelismInputs, WorkerDecisionReason,
+     WorkerPathPolicy, costable_drive_cost, decide_scan_parallelism, estimate_path_cost,
+@@ -3110,76 +3110,30 @@ unsafe fn inject_window_aggregate_placeholders(
+     (new_tlist.into_pg(), placeholders)
+ }
  
--| Setting                               | Default | Context | Description                                                                                                                                                                                                                                      |
--| ------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
--| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Most alternatives one run of query words expands to in a match query, and most phrases a phrase query searches. The query parser has the first limit for a word and the second for a quoted phrase. The typed words stay when a rule lists them. |
--| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Most rules one synonym word reads in a segment. A word in more rules reads only the first ones.                                                                                                                                                  |
-+| Setting                               | Default | Context | Description                                                                                               |
-+| ------------------------------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
-+| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Maximum number of alternatives one run of query words expands to, and of phrases a phrase query searches. |
-+| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Maximum number of rules one word reads in each segment of a synonym index.                                |
+-// Helper function to recursively search and replace window_agg calls
+-//
+-// Note: This follows a similar recursive pattern to replace_in_node() in hook.rs,
+-// but operates at a different stage:
+-// - That function: Planning stage - replaces WindowFunc → window_agg() placeholder
+-// - This function: Execution stage - replaces window_agg() → Var placeholder for value injection
+-//
+-// TODO: This duplication could potentially be eliminated by moving to UPPERREL_WINDOW handling.
+-// See https://github.com/paradedb/paradedb/issues/3455
+ fn replace_window_agg_with_placeholder(
+     node: *mut pg_sys::Node,
+     window_agg_procid: pg_sys::Oid,
+     result_type_oid: pg_sys::Oid,
+     columns: &mut PlaceholderColumns,
+ ) -> (*mut pg_sys::Node, Option<PlaceholderColumn>) {
+-    if node.is_null() {
+-        return (node, None);
+-    }
+-
+-    // Check if this is the window_agg FuncExpr
+-    if let Some(funcexpr) = unsafe { nodecast!(FuncExpr, node) } {
+-        let funcexpr = unsafe { &*funcexpr };
+-        if funcexpr.funcid == window_agg_procid {
+-            // Found it! Replace with a placeholder Var node
+-            let (column, var) =
+-                unsafe { columns.add(result_type_oid, pg_sys::DEFAULT_COLLATION_OID) };
+-
+-            return (var.cast(), Some(column));
+-        }
+-
+-        // Not window_agg, but might have window_agg as an argument
+-        let args = unsafe { PgList::<pg_sys::Node>::from_pg(funcexpr.args) };
+-        let mut new_args = PgList::<pg_sys::Node>::new();
+-        let mut found_placeholder = None;
+-        let mut modified = false;
+-
+-        for arg in args.iter_ptr() {
+-            let (new_arg, placeholder_opt) = replace_window_agg_with_placeholder(
+-                arg,
+-                window_agg_procid,
+-                result_type_oid,
+-                columns,
+-            );
+-            if placeholder_opt.is_some() {
+-                found_placeholder = placeholder_opt;
+-                modified = true;
+-            }
+-            if new_arg != arg {
+-                modified = true;
++    let mut placeholder = None;
++    let expr = unsafe {
++        node.mutate(|node| match (*node).type_ {
++            pg_sys::NodeTag::T_FuncExpr
++                if (*node.cast::<pg_sys::FuncExpr>()).funcid == window_agg_procid =>
++            {
++                let (column, var) = columns.add(result_type_oid, pg_sys::DEFAULT_COLLATION_OID);
++                placeholder = Some(column);
++                MutateControl::Replace(var.cast())
+             }
+-            new_args.push(new_arg);
+-        }
+-
+-        if modified {
+-            // Create a new FuncExpr with modified arguments
+-            let new_funcexpr = unsafe {
+-                pg_sys::makeFuncExpr(
+-                    funcexpr.funcid,
+-                    funcexpr.funcresulttype,
+-                    new_args.into_pg(),
+-                    funcexpr.funccollid,
+-                    funcexpr.inputcollid,
+-                    funcexpr.funcformat,
+-                )
+-            };
+-            return (new_funcexpr.cast(), found_placeholder);
+-        }
++            pg_sys::NodeTag::T_FuncExpr | pg_sys::NodeTag::T_List => MutateControl::Continue,
++            _ => MutateControl::Replace(node),
++        })
++    };
++    match placeholder {
++        Some(column) => (expr, Some(column)),
++        None => (node, None),
+     }
+-
+-    (node, None)
+ }
  
- ## Top K
- 
+ /// Determine whether there are any pathkeys at all, and whether we might be able to push down
 ```
 
-**File**: `docs/reference/full-text/match.mdx` (modified, +1/-2)
+**File**: `common/src/postgres/node.rs` (modified, +211/-11)
 ```diff
-@@ -358,5 +358,4 @@ await dbContext
+@@ -37,8 +37,15 @@ pub enum WalkControl {
+     Break,
+ }
  
- </CodeGroup>
- 
--To also find the synonyms of the words, give the query its rules with a [`pdb.expand`](/reference/tokenizers/synonyms)
--subquery.
-+To also match the synonyms of the query words, add a [`pdb.expand`](/reference/tokenizers/synonyms) subquery.
-```
-
-**File**: `docs/reference/full-text/phrase.mdx` (modified, +2/-2)
-```diff
-@@ -88,8 +88,8 @@ This query returns:
- Note that `running sleek shoes` and `shoes running` did not match the phrase `running shoes` despite having the tokens `running` and
- `shoes` because they appear in the wrong order or with other words in between.
- 
--To also find the phrase with a synonym in place of a word, give the query its rules with a
--[`pdb.expand`](/reference/tokenizers/synonyms#phrases) subquery.
-+To also match the phrase with synonyms of its words, add a [`pdb.expand`](/reference/tokenizers/synonyms#phrases)
-+subquery.
- 
- ## How It Works
- 
-```
-
-**File**: `docs/reference/full-text/query-parser.mdx` (modified, +2/-2)
-```diff
-@@ -71,8 +71,8 @@ await dbContext
- Please refer to the [Tantivy docs](https://docs.rs/tantivy/latest/tantivy/query/struct.QueryParser.html) for an overview of
- the query string language.
- 
--To also match the synonyms of the words in a query string, put a text or JSON field on the left-hand side and give the
--query its rules with a [`pdb.expand`](/reference/tokenizers/synonyms#query-parser) subquery.
-+To also match the synonyms of the words in a query string, add a
-+[`pdb.expand`](/reference/tokenizers/synonyms#query-parser) subquery. The left-hand side has to be a text or JSON field.
- 
- ## Lenient Parsing
- 
-```
-
-**File**: `docs/reference/tokenizers/synonyms.mdx` (modified, +83/-103)
-```diff
-@@ -1,17 +1,15 @@
- ---
- title: Synonyms
--description: Expand search terms with synonym rules you keep in a table, with nothing to reindex when they change
-+description: Expand search terms with synonym rules
- canonical: https://www.paradedb.com/docs/reference/tokenizers/synonyms
- ---
- 
--Say your catalog calls them couches, but shoppers type `sofa`. With synonyms, a search for `sofa` also finds the rows that
--say `couch`. You keep the rules in a regular table with an index on it, and a query reads that table when it wants the
--rules. The next query uses whatever you changed. The index you search stays as it is, so there is nothing to rebuild.
-+With synonyms, a search for `sofa` also finds rows that say `couch`. You keep the rules in a regular table, and a query
-+reads them with a subquery. Changes to the rules don't require a reindex.
- 
- ## Creating a Synonym Index
- 
--Put one rule per row in a column of type `pdb.synonym_rule`, then create a ParadeDB index on that one column. The column
--type is what makes it a synonym index.
-+Store one rule per row in a `pdb.synonym_rule` column, and create a ParadeDB index on that column:
- 
- ```sql
- CREATE TABLE shop_synonyms (rule pdb.synonym_rule NOT NULL);
-@@ -21,72 +19,67 @@ INSERT INTO shop_synonyms VALUES
- CREATE INDEX shop_synonyms_idx ON shop_synonyms USING paradedb (rule);
- ```
- 
--Rules use the Solr syntax, which is also what Elasticsearch and OpenSearch synonym files use, so you can bring your file
--along. There are two kinds of rules:
-+Rules use the Solr format, which is used by Elasticsearch and OpenSearch synonym files, too. There are two kinds:
- 
--- `couch, sofa, divan` is an equivalence rule. A search for any of them finds all of them.
--- `sneakers => running shoes` is a directed rule. A search for `sneakers` looks for `running shoes` instead, and a search
--  for `running shoes` stays as it is.
-+- `couch, sofa, divan` is an equivalence rule. A search for any of these words finds all of them.
-+- `sneakers => running shoes` is a directed rule. A search for `sneakers` looks for `running shoes` instead, and a
-+  search for `running shoes` doesn't change.
- 
--A word can be in more than one rule, and a search for it then uses the alternatives of all of them. Rules don't chain, so
--an alternative is searched as it is, even when another rule lists it. With `sneakers, shoes, trainers` and `shoes, kicks`,
--a search for `shoes` also finds `sneakers`, `trainers` and `kicks`, but a search for `kicks` finds only `kicks` and
--`shoes`. A directed rule keeps the word you typed when another rule lists that word.
-+If a word is in several rules, a search for it uses the alternatives of all of them. However, rules don't chain. With
-+`sneakers, shoes, trainers` and `shoes, kicks`, a search for `shoes` finds all four words, but a search for `kicks`
-+finds only `kicks` and `shoes`.
- 
--A term can be more than one word, on either side. A multi-word term is matched as a phrase, so the field you search has to
--keep positions. Every tokenizer keeps them except [ngrams](/reference/tokenizers/available-tokenizers/ngrams), which needs
--`positions=true`. [Edge ngrams](/reference/tokenizers/available-tokenizers/edge-ngrams) give the grams of one word the same
--position, so search such a field with a [search tokenizer](/reference/tokenizers/search-tokenizer) that keeps words
--whole. If a term needs a comma, escape it with a backslash. Comments and blank lines are fine, so a synonym file
--can go in line by line. A rule that does not parse is rejected at `INSERT`, and the error tells you which rule and why.
-+Either side of a rule can have several words. A multi-word term matches as a phrase, so the field you search needs token
-+positions. All tokenizers keep them except [ngrams](/reference/tokenizers/available-tokenizers/ngrams), which needs
-+equal gram sizes and `positions=true`. An [edge ngrams](/reference/tokenizers/available-tokenizers/edge-ngrams) field
-+puts all the grams of a word at one position, so search it with a
-+[search tokenizer](/reference/tokenizers/search-tokenizer) that keeps words whole.
- 
--If you have a synonym file, load it with a delimiter and a quote character that never appear in the file, so each line
--becomes one rule, backslashes included:
-+Escape a comma in a term with a backslash. Comments and blank lines are allowed. `INSERT` rejects a rule that doesn't
-+parse.
++pub enum MutateControl {
++    Continue,
++    Replace(*mut pg_sys::Node),
++    VisitChild(*mut pg_sys::Node),
++}
 +
-+To load a synonym file, use a delimiter and a quote character that don't exist in it. Each line then becomes one rule,
-+backslashes included:
+ /// Expression-tree traversal in PostgreSQL's child order, including the root.
+-/// Null pointers are empty trees. Query and planner nodes need their own traversal.
++/// Null pointers are empty trees. A walk follows the clause of a `RestrictInfo`.
++/// Query contents and other planner nodes need their own traversal.
+ ///
+ /// The receiver must be null or a valid PostgreSQL expression tree. Other pointers must
+ /// be valid for their declared types. Visitors may change fields, but must keep the tree
+@@ -47,6 +54,14 @@ pub trait NodeExt: Copy {
+     /// Returns true if a visitor stopped traversal with `WalkControl::Break`.
+     fn walk<F: FnMut(*mut pg_sys::Node) -> WalkControl>(self, visitor: F) -> bool;
  
- ```sql
- \copy shop_synonyms FROM 'synonyms.txt' WITH (FORMAT csv, DELIMITER E'\x01', QUOTE E'\x02')
- ```
++    /// # Safety
++    /// The visitor must keep the input tree intact. Each replacement must match the type
++    /// and lifetime required by its parent.
++    unsafe fn mutate(
++        self,
++        visitor: impl FnMut(*mut pg_sys::Node) -> MutateControl,
++    ) -> *mut pg_sys::Node;
++
+     fn any(self, mut predicate: impl FnMut(*mut pg_sys::Node) -> bool) -> bool {
+         self.walk(|node| {
+             if predicate(node) {
+@@ -246,23 +261,133 @@ impl<T: pg_sys::PgNode> NodeExt for *mut T {
  
- ### Tokenizers
+     fn walk<F: FnMut(*mut pg_sys::Node) -> WalkControl>(self, mut visitor: F) -> bool {
+         #[pg_guard]
+-        unsafe extern "C-unwind" fn walker<F: FnMut(*mut pg_sys::Node) -> WalkControl>(
++        unsafe extern "C-unwind" fn push_child(
+             node: *mut pg_sys::Node,
+             context: *mut core::ffi::c_void,
+         ) -> bool {
+-            if node.is_null() {
++            if !node.is_null() {
++                (*context.cast::<Vec<*mut pg_sys::Node>>()).push(node);
++            }
++            false
++        }
++
++        if self.is_null() {
++            return false;
++        }
++        // The planner hook sees nested Boolean expressions before Postgres flattens them.
++        let mut pending = Vec::<*mut pg_sys::Node>::new();
++        let mut node = self.cast();
++        loop {
++            match visitor(node) {
++                WalkControl::Break => return true,
++                WalkControl::SkipChildren => {}
++                WalkControl::Continue => unsafe {
++                    if let Some(restrict) = nodecast!(RestrictInfo, node) {
++                        let clause = (*restrict).clause;
++                        if !clause.is_null() {
++                            node = clause.cast();
++                            continue;
++                        }
++                    } else {
++                        let start = pending.len();
++                        pg_sys::expression_tree_walker(
++                            node,
++                            Some(push_child),
++                            std::ptr::from_mut(&mut pending).cast(),
++                        );
++                        pending[start..].reverse();
++                    }
++                },
++            }
++            let Some(next) = pending.pop() else {
+                 return false;
++            };
++            node = next;
++        }
++    }
++
++    unsafe fn mutate(
++        self,
++        mut visitor: impl FnMut(*mut pg_sys::Node) -> MutateControl,
++    ) -> *mut pg_sys::Node {
++        type Node = *mut pg_sys::Node;
++        enum Step {
++            Visit(Node),
++            Copy { node: Node, first_child: usize },
++        }
++
++        #[pg_guard]
++        unsafe extern "C-unwind" fn collect_child(
++            node: Node,
++            context: *mut core::ffi::c_void,
++        ) -> Node {
++            if !node.is_null() {
++                (*context.cast::<Vec<Step>>()).push(Step::Visit(node));
+             }
+-            match (&mut *context.cast::<F>())(node) {
+-                WalkControl::Continue => {
+-                    pg_sys::expression_tree_walker(node, Some(walker::<F>), context)
+-                }
+-                WalkControl::SkipChildren => false,
+-                WalkControl::Break => true,
++            node
++        }
++
++        #[pg_guard]
++        unsafe extern "C-unwind" fn use_child(node: Node, context: *mut core::ffi::c_void) -> Node {
++            if node.is_null() {
++                return node;
+             }
++            let children = &mut *context.cast::<std::slice::Iter<Node>>();
++            *children.next().expect("missing expression child")
+         }
  
--The synonym index runs each rule through its tokenizer and keeps the result, so a rule only matches a query that the same
--tokenizer produced. Set the tokenizer with a cast, the same way you set it on a text field. With a stemmer, `couches` and
--`couch` are the same rule:
-+A synonym index tokenizes its rules, and a query uses it only if the
+-        unsafe { walker::<F>(self.cast(), std::ptr::from_mut(&mut visitor).cast()) }
++        let mut scratch = None;
++        let mut pending = vec![Step::Visit(self.cast())];
++        let mut results = Vec::<Node>::new();
++        while let Some(step) = pending.pop() {
++            match step {
++                Step::Visit(node) if node.is_null() => results.push(node),
++                Step::Visit(node) => match visitor(node) {
++                    MutateCont
+```
+
+**File**: `common/src/postgres/utils.rs` (modified, +40/-70)
+```diff
+@@ -25,12 +25,13 @@ use crate::api::version::Version;
+ use crate::nodecast;
+ use crate::postgres::composite::CompositeSlotValues;
+ use crate::postgres::datetime::PostgresDateTime;
+-use crate::postgres::node::NodeExt;
++use crate::postgres::node::{MutateControl, NodeExt};
+ use crate::postgres::types::{TantivyValue, TantivyValueError};
+ 
+ use crate::schema::{CategorizedFieldData, SearchFieldType};
+ use anyhow::Result;
+ use pgrx::itemptr::item_pointer_get_both;
++use pgrx::pg_sys::PgNode;
+ use pgrx::*;
+ 
+ use std::collections::BTreeMap;
+@@ -654,39 +655,28 @@ pub struct ExtractedFieldAttribute {
+     pub normalizer: Option<SearchNormalizer>,
+ }
+ 
+-/// Recursively strips tokenizer casts (e.g. `pdb.literal`, `pdb.alias`) from an expression.
+-///
+-/// This is used both for schema building (determining the inner type of an indexed expression)
+-/// and for Top-K query planning (canonicalizing an indexed expression to match against an ORDER BY clause).
+-pub fn strip_tokenizer_cast(node: *mut pg_sys::Node) -> *mut pg_sys::Node {
+-    if node.is_null() {
+-        return node;
+-    }
+-
+-    if let Some(func) = unsafe { nodecast!(FuncExpr, node) } {
+-        let func = unsafe { &*func };
+-        if type_is_tokenizer(func.funcresulttype) {
+-            let args = unsafe { PgList::<pg_sys::Node>::from_pg(func.args) };
+-            if let Some(arg) = args.get_ptr(0) {
+-                return strip_tokenizer_cast(arg);
++/// Schema lookup and sort planning must agree on the input to a tokenizer cast.
++pub fn strip_tokenizer_cast(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
++    unsafe {
++        loop {
++            if let Some(func) = nodecast!(FuncExpr, node)
++                && type_is_tokenizer((*func).funcresulttype)
++                && let Some(arg) = PgList::<pg_sys::Node>::from_pg((*func).args).get_ptr(0)
++            {
++                node = arg;
++            } else if let Some(relabel) = nodecast!(RelabelType, node) {
++                node = (*relabel).arg.cast();
++            } else if let Some(domain) = nodecast!(CoerceToDomain, node) {
++                node = (*domain).arg.cast();
++            } else if let Some(coerce) = nodecast!(CoerceViaIO, node)
++                && type_is_tokenizer((*coerce).resulttype)
++            {
++                node = (*coerce).arg.cast();
++            } else {
++                return node;
+             }
+         }
+-    } else if let Some(relabel) = unsafe { nodecast!(RelabelType, node) } {
+-        // RelabelType doesn't change physical datum representation, so it is safe to strip.
+-        return strip_tokenizer_cast(unsafe { (*relabel).arg }.cast());
+-    } else if let Some(coerce) = unsafe { nodecast!(CoerceToDomain, node) } {
+-        // CoerceToDomain doesn't change physical datum representation, so it is safe to strip.
+-        return strip_tokenizer_cast(unsafe { (*coerce).arg }.cast());
+-    } else if let Some(coerce) = unsafe { nodecast!(CoerceViaIO, node) } {
+-        // CoerceViaIO (e.g. `text::int`) CAN change the underlying physical representation.
+-        // We must only strip it if it explicitly targets a tokenizer type.
+-        let coerce = unsafe { &*coerce };
+-        if type_is_tokenizer(coerce.resulttype) {
+-            return strip_tokenizer_cast(coerce.arg.cast());
+-        }
+     }
+-
+-    node
+ }
+ 
+ /// The one-based heap attribute that `node` reads, when `node` is a column, plain or under a
+@@ -708,6 +698,20 @@ pub unsafe fn strip_relabel(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
+     node
+ }
+ 
++/// Strips the `RelabelType` and `CoerceViaIO` wrappers from an expression.
++///
++/// A field lookup needs the column under a cast, so a cast that changes the value is safe to strip.
++///
++/// # Safety
++/// `node` must be null or point to a valid node.
++pub unsafe fn strip_field_casts(node: *mut pg_sys::Node) -> *mut pg_sys::Node {
++    let mut node = strip_relabel(node);
++    while let Some(cast) = node.as_ref().and_then(pg_sys::CoerceViaIO::try_cast) {
++        node = strip_relabel(cast.arg.cast());
++    }
++    node
++}
++
+ /// Recursively strips `UNNEST` function calls and basic type coercion wrappers
+ /// (`RelabelType`, `CoerceToDomain`, `CoerceViaIO`) from an expression.
+ ///
+@@ -1284,47 +1288,13 @@ pub fn strip_wrappers(mut node: *mut pg_sys::Node) -> *mut pg_sys::Node {
+ /// nested `PlaceHolderVar` nodes (such as those introduced by `paradedb.placeholder_support`
+ /// around `pdb.score(...)` in join/aggregate queries) unwrapped to their `phexpr` first.
+ pub unsafe fn strip_placeholder_vars_deep(node: *mut pg_sys::Node) -> *mut pg_sys::Node {
+-    #[pgrx::pg_guard]
+-    unsafe extern "C-unwind" fn contains_phv_walker(
+-        node: *mut pg_sys::Node,
+-        context: *mut core::ffi::c_void,
+-    ) -> bool {
+-        if node.is_null() {
+-            return false;
+-        }
+-        if (*node).type_ == pg_sys::NodeTag::T_PlaceHolderVar {
+-            return true;
+-        }
+-        pg_sys::expression_tree_walker(node, Some(contains_phv_walker
+```
+
+**File**: `docs/project/changelog/unreleased/7675.bugfix.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- A row-value `IN` list of about 1,000 rows no longer fails with `stack depth limit exceeded`. A planning error also no longer makes every later statement on the connection fail with `RefCell already borrowed`.
+```
+
+**File**: `docs/project/changelog/unreleased/7675.stability.mdx` (added, +5/-0)
+```diff
+@@ -0,0 +1,5 @@
++---
++header: stability
++---
++
++- A function call with a `VARIADIC` argument around a window aggregate, such as `concat(VARIADIC f(count(*) OVER ()))`, no longer gets the whole array as one argument.
+```
+
+**File**: `index_read/src/query/heap_field_filter.rs` (modified, +38/-100)
+```diff
+@@ -19,6 +19,7 @@
+ use std::ptr::NonNull;
+ 
+ use crate::postgres::heap::HeapFetchState;
++use crate::postgres::node::{MutateControl, NodeExt};
+ use crate::postgres::rel::PgSearchRelation;
+ use crate::query::PostgresPointer;
+ use crate::query::tid_bitmap_stream::{BitmapCell, BitmapCursor};
+@@ -220,111 +221,48 @@ impl HeapFieldFilter {
+ 
+     /// Returns true if this filter contains any PostgreSQL parameters (like $1 or InitPlans).
+     pub fn has_parameters(&self) -> bool {
+-        unsafe {
+-            let expr_node = self.expr_node.0.cast::<pg_sys::Node>();
+-            if expr_node.is_null() {
+-                return false;
+-            }
+-
+-            #[pgrx::pg_guard]
+-            unsafe extern "C-unwind" fn param_walker(
+-                node: *mut pg_sys::Node,
+-                _context: *mut core::ffi::c_void,
+-            ) -> bool {
+-                if node.is_null() {
+-                    return false;
+-                }
+-                if (*node).type_ == pg_sys::NodeTag::T_Param {
+-                    return true;
+-                }
+-
+-                pg_sys::expression_tree_walker(node, Some(param_walker), _context)
+-            }
+-
+-            pg_sys::expression_tree_walker(expr_node, Some(param_walker), std::ptr::null_mut())
+-        }
+-    }
+-
+-    /// Replaces Param nodes in the expression with Const nodes containing their evaluated values.
+-    /// This is required because custom parallel workers do not inherit the leader's EState.
+-    pub fn solve_parameters(&mut self, expr_context: *mut pg_sys::ExprContext) {
+-        unsafe {
+-            let expr_node = self.expr_node.0.cast::<pg_sys::Node>();
+-            if expr_node.is_null() {
+-                return;
++        let root = self.expr_node.0.cast::<pg_sys::Node>();
++        root.any(|node| node != root && unsafe { (*node).type_ == pg_sys::NodeTag::T_Param })
++    }
++
++    /// Parallel workers cannot read parameters from the leader's executor state.
++    ///
++    /// # Safety
++    /// `expr_context` must be valid for evaluating the filter's parameters.
++    pub unsafe fn solve_parameters(&mut self, expr_context: *mut pg_sys::ExprContext) {
++        let root = self.expr_node.0.cast::<pg_sys::Node>();
++        let new_node = root.mutate(|node| {
++            if node != root && (*node).type_ == pg_sys::NodeTag::T_Param {
++                MutateControl::Replace(resolve_param(node.cast(), expr_context).cast())
++            } else {
++                MutateControl::Continue
+             }
+-
+-            #[cfg(not(any(feature = "pg16", feature = "pg17", feature = "pg18")))]
+-            let new_node = {
+-                pg_sys::expression_tree_mutator(
+-                    expr_node,
+-                    Some(param_resolver_mutator),
+-                    expr_context as *mut core::ffi::c_void,
+-                )
+-            };
+-
+-            #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
+-            let new_node = pg_sys::expression_tree_mutator_impl(
+-                expr_node,
+-                Some(param_resolver_mutator),
+-                expr_context as *mut core::ffi::c_void,
+-            );
+-
+-            self.expr_node = PostgresPointer(new_node.cast());
+-        }
++        });
++        self.expr_node = PostgresPointer(new_node.cast());
+     }
+ }
+ 
+-#[pgrx::pg_guard]
+-unsafe extern "C-unwind" fn param_resolver_mutator(
+-    node: *mut pg_sys::Node,
+-    context: *mut core::ffi::c_void,
+-) -> *mut pg_sys::Node {
+-    if node.is_null() {
+-        return std::ptr::null_mut();
+-    }
+-
+-    if (*node).type_ == pg_sys::NodeTag::T_Param {
+-        let param = node.cast::<pg_sys::Param>();
+-        let expr_context = context.cast::<pg_sys::ExprContext>();
+-
+-        let mut is_null = false;
+-
+-        // Evaluate the parameter using a minimal expression state
+-        let expr_state = pg_sys::ExecInitExpr(node.cast(), std::ptr::null_mut());
+-        let result = pg_sys::ExecEvalExpr(expr_state, expr_context, &mut is_null);
+-
+-        let param_type = (*param).paramtype;
+-        let param_typmod = (*param).paramtypmod;
+-        let param_collid = (*param).paramcollid;
+-
+-        let mut typlen = 0;
+-        let mut typbyval = false;
+-        pg_sys::get_typlenbyval(param_type, &mut typlen, &mut typbyval);
+-
+-        let const_node = pg_sys::makeConst(
+-            param_type,
+-            param_typmod,
+-            param_collid,
+-            typlen.into(),
+-            result,
+-            is_null,
+-            typbyval,
+-        );
+-
+-        return const_node.cast();
+-    }
+-
+-    #[cfg(not(any(feature = "pg16", feature = "pg17", feature = "pg18")))]
+-    {
+-        pg_sys::expression_tree_mutator(node, Some(param_resolver_mutator), context)
+-    }
+-
+-    #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
+-    {
+-        pg_sys::expression_tree_mutator_impl(node, Some(param_resolver_mutator), context)
+-    }
++unsafe fn resolve_param(
++    param: *mut pg_sys::Param,
++    expr_context: *mut pg_sys::ExprCo
+```
+
+**File**: `joinscan/src/postgres/customscan/aggregatescan/join_targetlist.rs` (modified, +15/-40)
+```diff
+@@ -36,12 +36,11 @@ use crate::postgres::customscan::collation_semantics::{CollationOperation, colla
+ use crate::postgres::customscan::joinscan::build::{JoinLevelSearchPredicate, RelationAlias};
+ pub use crate::postgres::customscan::joinscan::window_func::SupportedWindowAggType;
+ use crate::postgres::customscan::pullup::{Access, ResTarget, SourceContext};
+-use crate::postgres::node::NodeExt;
++use crate::postgres::node::{NodeExt, WalkControl};
+ use crate::postgres::utils::strip_relabel;
+ use crate::postgres::var::{VarContext, find_one_fieldname, find_one_var};
+ use crate::schema::SearchFieldType;
+ use pgrx::PgList;
+-use pgrx::pg_guard;
+ use pgrx::pg_sys;
+ use pgrx::pg_sys::{
+     F_AVG_FLOAT4, F_AVG_FLOAT8, F_AVG_INT2, F_AVG_INT4, F_AVG_INT8, F_AVG_NUMERIC, F_COUNT_,
+@@ -570,56 +569,32 @@ unsafe fn collect_output_nodes(
+     aggrefs: &mut Vec<*mut pg_sys::Aggref>,
+     window_funcs: &mut Vec<*mut pg_sys::WindowFunc>,
+ ) {
+-    struct WalkerContext<'a> {
+-        combine_agg_funcoid: pg_sys::Oid,
+-        group_exprs: &'a mut Vec<*mut pg_sys::Node>,
+-        aggrefs: &'a mut Vec<*mut pg_sys::Aggref>,
+-        window_funcs: &'a mut Vec<*mut pg_sys::WindowFunc>,
+-    }
+-
+-    #[pg_guard]
+-    unsafe extern "C-unwind" fn walker(
+-        node: *mut pg_sys::Node,
+-        context: *mut core::ffi::c_void,
+-    ) -> bool {
+-        if node.is_null() {
+-            return false;
+-        }
+-        let ctx = &mut *(context as *mut WalkerContext<'_>);
+-        if position_equal(ctx.group_exprs, node).is_some() {
+-            return false;
++    expr.walk(|node| {
++        if position_equal(group_exprs, node).is_some() {
++            return WalkControl::SkipChildren;
+         }
+         match (*node).type_ {
+             pg_sys::NodeTag::T_WindowFunc => {
+                 let wf = node.cast::<pg_sys::WindowFunc>();
+-                push_unique(ctx.window_funcs, wf);
+-                if ctx.combine_agg_funcoid != pg_sys::InvalidOid
+-                    && (*wf).winfnoid == ctx.combine_agg_funcoid
++                push_unique(window_funcs, wf);
++                if combine_agg_funcoid != pg_sys::InvalidOid
++                    && (*wf).winfnoid == combine_agg_funcoid
+                 {
+-                    false
+-                } else {
+-                    pg_sys::expression_tree_walker(node, Some(walker), context)
++                    return WalkControl::SkipChildren;
+                 }
+             }
+             pg_sys::NodeTag::T_Aggref => {
+-                push_unique(ctx.aggrefs, node.cast());
+-                false
++                push_unique(aggrefs, node.cast());
++                return WalkControl::SkipChildren;
+             }
+             pg_sys::NodeTag::T_Var => {
+-                ctx.group_exprs.push(node);
+-                false
++                group_exprs.push(node);
++                return WalkControl::SkipChildren;
+             }
+-            _ => pg_sys::expression_tree_walker(node, Some(walker), context),
++            _ => {}
+         }
+-    }
+-
+-    let mut context = WalkerContext {
+-        combine_agg_funcoid,
+-        group_exprs,
+-        aggrefs,
+-        window_funcs,
+-    };
+-    walker(expr, (&mut context as *mut WalkerContext).cast());
++        WalkControl::Continue
++    });
+ }
+ 
+ /// Extract the DataFusion runtime metadata and raw tuple description for a
+```
+
+**File**: `joinscan/src/postgres/customscan/aggregatescan/mod.rs` (modified, +17/-54)
+```diff
+@@ -31,7 +31,7 @@ pub mod scan_state;
+ use crate::api::MvccVisibilityExt;
+ use crate::gucs::WorkMem;
+ use crate::postgres::customscan::orderby::validate_topk_compatibility;
+-use crate::postgres::node::NodeExt;
++use crate::postgres::node::{MutateControl, NodeExt};
+ use crate::postgres::search_operator_relations;
+ pub use planner::postgres::customscan::aggregatescan::{
+     AggIndexInfo, AggregateType, CustomScanBuildError, CustomScanClause, GroupByClause,
+@@ -3101,63 +3101,28 @@ unsafe fn detect_join_aggregate_topk(
+     }))
+ }
+ 
+-/// Replace any T_Aggref expressions in the target list with T_FuncExpr placeholders
+-/// This is called at plan time or at executor startup to avoid "Aggref found in non-Agg plan node" errors
+-/// Uses expression_tree_mutator to handle nested Aggrefs (e.g., COALESCE(COUNT(*), 0))
+-///
+-/// The new target list lives in the memory context of the one it replaces. PostgreSQL
+-/// can cache a plan and run it again (a prepared statement, or a statement in a
+-/// function), so the plan can outlive the execution that calls this. The next
+-/// execution finds no Aggref and changes nothing, so a plan keeps one old list
+-/// and no more.
+ unsafe fn replace_aggrefs_in_target_list(plan: *mut pg_sys::Plan) {
+-    use pgrx::pg_guard;
+-
+     if (*plan).targetlist.is_null() {
+         return;
+     }
+ 
+-    // Mutator function to replace Aggref nodes with placeholder FuncExpr
+-    #[pg_guard]
+-    unsafe extern "C-unwind" fn aggref_mutator(
+-        node: *mut pg_sys::Node,
+-        context: *mut core::ffi::c_void,
+-    ) -> *mut pg_sys::Node {
+-        if node.is_null() {
+-            return std::ptr::null_mut();
+-        }
+-
+-        // If this is an Aggref, replace it with a placeholder FuncExpr
+-        if (*node).type_ == pg_sys::NodeTag::T_Aggref {
+-            let aggref = node as *mut pg_sys::Aggref;
+-            return make_placeholder_func_expr(aggref) as *mut pg_sys::Node;
+-        }
+-
+-        // If this is an UNNEST FuncExpr, replace it with a placeholder FuncExpr of its result type.
+-        // This is safe because AggregateScan handles the unnesting via Tantivy's terms aggregation.
+-        if (*node).type_ == pg_sys::NodeTag::T_FuncExpr {
+-            let func_expr = node as *mut pg_sys::FuncExpr;
+-            if is_unnest_func((*func_expr).funcid) {
+-                return make_placeholder_func_expr_internal(
+-                    (*func_expr).funcresulttype,
+-                    (*func_expr).inputcollid,
+-                    (*func_expr).location,
+-                    "UNNEST",
+-                ) as *mut pg_sys::Node;
+-            }
++    let replace_aggregate = |node: *mut pg_sys::Node| {
++        if let Some(aggref) = crate::nodecast!(Aggref, node) {
++            return MutateControl::Replace(make_placeholder_func_expr(aggref).cast());
+         }
+-
+-        // For all other nodes, use the standard mutator to walk children
+-        #[cfg(not(any(feature = "pg16", feature = "pg17", feature = "pg18")))]
+-        {
+-            pg_sys::expression_tree_mutator(node, Some(aggref_mutator), context)
+-        }
+-
+-        #[cfg(any(feature = "pg16", feature = "pg17", feature = "pg18"))]
++        if let Some(func_expr) = crate::nodecast!(FuncExpr, node)
++            && is_unnest_func((*func_expr).funcid)
+         {
+-            pg_sys::expression_tree_mutator_impl(node, Some(aggref_mutator), context)
++            let placeholder = make_placeholder_func_expr_internal(
++                (*func_expr).funcresulttype,
++                (*func_expr).inputcollid,
++                (*func_expr).location,
++                "UNNEST",
++            );
++            return MutateControl::Replace(placeholder.cast());
+         }
+-    }
++        MutateControl::Continue
++    };
+ 
+     let targetlist = PgList::<pg_sys::TargetEntry>::from_pg((*plan).targetlist);
+ 
+@@ -3172,17 +3137,15 @@ unsafe fn replace_aggrefs_in_target_list(plan: *mut pg_sys::Plan) {
+         return;
+     }
+ 
+-    // Build a new target list with Aggrefs replaced by placeholders and UNNEST stripped
++    // A cached plan can execute again after the executor's memory context is gone.
+     let mut plan_context = PgMemoryContexts::of((*plan).targetlist.cast())
+         .expect("the target list should be in a memory context");
+     (*plan).targetlist = plan_context.switch_to(|_| {
+         let mut new_targetlist: *mut pg_sys::List = std::ptr::null_mut();
+         for te in targetlist.iter_ptr() {
+             let new_te = pg_sys::flatCopyTargetEntry(te);
+ 
+-            // Use the mutator to replace any Aggref or UNNEST nodes in the expression
+-            let new_expr = aggref_mutator((*te).expr as *mut pg_sys::Node, std::ptr::null_mut());
+-            (*new_te).expr = new_expr as *mut pg_sys::Expr;
++            (*new_te).expr = (*te).expr.mutate(replace_aggregate).cast();
+ 
+             new_targetlist = pg_sys::lappend(new_targetlist, new_te.cast());
+         }
+```
+
+---
+
+### Incident Patch 2: `4f52c0c7` (2026-12-01)
+**Commit Message**: test: prefer search operators in planner regressions (#7722)
+
+## What
+
+- Use direct term, match, and phrase operators in planner and scan
+regressions.
+- Move the long row-value IN regression to the current index and query
+syntax.
+- Remove the duplicate Rust custom-stopword test and the old score and
+snippet suites whose cases are covered by the current API suites. Keep
+the SQL test for custom stopwords on old index syntax and check the
+actual configured word with exact token matching.
+
+## Tests
+
+33 Rust integration tests and six SQL regressions passed on local
+PostgreSQL 18 with pg_search 0.27.2. The retained score and snippet SQL
+regressions also matched their expected output.
+
+**File**: `pg_search/tests/pg_regress/expected/aggregate_join.out` (modified, +3/-3)
+```diff
+@@ -1926,7 +1926,7 @@ EXPLAIN (FORMAT TEXT, COSTS OFF, TIMING OFF)
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+@@ -1951,7 +1951,7 @@ GROUP BY p.category;
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+@@ -1971,7 +1971,7 @@ SET paradedb.enable_aggregate_custom_scan TO off;
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+```
+
+**File**: `pg_search/tests/pg_regress/expected/basescan_limit_unnest.out` (modified, +3/-3)
+```diff
+@@ -28,7 +28,7 @@ SET paradedb.enable_custom_scan = on;
+ -- (ids 1, 2, 4, 5, 7), then ProjectSet dropped ids 1, 5, 7.
+ SELECT id, unnest(CASE WHEN id % 2 = 0 THEN ARRAY[1] ELSE '{}'::int[] END) AS u
+ FROM items
+-WHERE kind @@@ pdb.term('manga')
++WHERE kind === 'manga'
+ ORDER BY id
+ LIMIT 5;
+  id | u 
+@@ -43,7 +43,7 @@ LIMIT 5;
+ -- Same shape with NULL arrays instead of empty arrays.
+ SELECT id, unnest(CASE WHEN id % 2 = 0 THEN ARRAY[1] ELSE NULL::int[] END) AS u
+ FROM items
+-WHERE kind @@@ pdb.term('manga')
++WHERE kind === 'manga'
+ ORDER BY id
+ LIMIT 5;
+  id | u 
+@@ -59,7 +59,7 @@ LIMIT 5;
+ -- rows) still returns exactly LIMIT rows and still routes through the scan.
+ SELECT id, unnest(ARRAY[1, 2]) AS u
+ FROM items
+-WHERE kind @@@ pdb.term('manga')
++WHERE kind === 'manga'
+ ORDER BY id, u
+ LIMIT 6;
+  id | u 
+```
+
+**File**: `pg_search/tests/pg_regress/expected/deprecated_score.out` (removed, +0/-345)
+```diff
+@@ -1,345 +0,0 @@
+--- Test case for issue #2530: BM25 scores return null when not all predicates are indexed
+--- This test demonstrates the problem where score functions return null/zero results
+--- when search predicates are handled by join filters instead of custom scan filters
+--- Load the pg_search extension
+-CREATE EXTENSION IF NOT EXISTS pg_search;
+--- Setup test tables
+-DROP TABLE IF EXISTS authors;
+-DROP TABLE IF EXISTS books;
+-CREATE TABLE authors (
+-    id SERIAL PRIMARY KEY,
+-    name TEXT,
+-    age INT
+-);
+-CREATE TABLE books (
+-    id INT,
+-    author_id INT,
+-    content TEXT,
+-    titles TEXT[],
+-    metadata JSONB,
+-    PRIMARY KEY (id, author_id)
+-);
+-INSERT INTO authors (name, age) VALUES
+-('J.K. Rowling', 55),
+-('Stephen King', 75),
+-('Agatha Christie', 80),
+-('Dan Brown', 60),
+-('J.R.R. Tolkien', 100),
+-('Sami Bowling', 66);
+-INSERT INTO books (id, author_id,content, titles, metadata) VALUES
+-(1, 2, 'This is a test test of the snippet function with multiple test words', ARRAY['test', 'snippet', 'function'], '{"test": "test"}'),
+-(1, 1, 'This is a final final of the snippet function with multiple final words', ARRAY['test', 'snippet', 'function'], '{"test": "test"}'),
+-(1, 6, 'This is a final test of the snippet function with multiple final words', ARRAY['test', 'snippet', 'function'], '{"test": "test"}'),
+-(2, 2, 'Another test of the snippet snippet function with repeated snippet words', ARRAY['test', 'test', 'function'], '{"test": "test"}'),
+-(3, 1, 'Yet another test test test of the function function function', ARRAY['test', 'snippet', 'test'], '{"test": "test"}'),
+-(4, 3, 'test Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur? test At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident, similique sunt in culpa qui officia deserunt mollitia animi, id est laborum et dolorum fuga. Et harum quidem rerum facilis est et expedita distinctio. Nam libero tempore, cum soluta nobis est eligendi optio cumque nihil impedit quo minus id quod maxime placeat facere possimus, omnis voluptas assumenda est, omnis dolor repellendus. Temporibus autem quibusdam et aut officiis debitis aut rerum necessitatibus saepe eveniet ut et voluptates repudiandae sint et molestiae non recusandae. Itaque earum rerum hic tenetur a sapiente delectus, ut aut reiciendis voluptatibus maiores alias consequatur aut perferendis doloribus asperiores repellat. test', ARRAY['test', 'snippet', 'function'], '{"test": "test"}');
+--- Create BM25 indexes
+-CREATE INDEX ON authors USING paradedb (
+-    id,
+-    name,
+-    age
+-);
+-CREATE INDEX ON books USING paradedb (
+-    id,
+-    author_id,
+-    content,
+-    titles
+-);
+-SELECT
+-    b.id as book_id,
+-    a.name as author_name,
+-    paradedb.score(a.id) as author_score,
+-    paradedb.score(b.id) as book_score
+-FROM books b
+-JOIN authors a ON b.author_id = a.id
+-WHERE (b.content ||| 'test' OR a.name ||| 'Rowling') AND a.age @@@ pdb.range(int4range(50, NULL, '(]'))
+-ORDER BY b.id, a.id;
+-WARNING:  JoinScan not used: LIMIT is required for top-level queries (tables: a, b)
+- book_id |   author_name   | author_score | book_score 
+----------+-----------------+--------------+------------
+-       1 | J.K. Rowling    |     2.540445 |          0
+-       1 | Stephen King    |            1 | 0.45681813
+-       1 | Sami Bowling    |            1 | 0.35745716
+-       2 | Stephen King    |            1 | 0.36441684
+-       3 | J.K. Rowling    |     2.540445 |  0.4624617
+-       4 | Agatha Christie |            1 | 0.20612015
+-(6 rows)
+-
+--- For comparison, show a working case where predicates can be pushed down
+--- Thi
+```
+
+**File**: `pg_search/tests/pg_regress/expected/deprecated_snippet.out` (removed, +0/-73)
+```diff
+@@ -1,73 +0,0 @@
+-CREATE EXTENSION IF NOT EXISTS pg_search;
+-DROP TABLE IF EXISTS snippet_test;
+-CREATE TABLE snippet_test (
+-    id SERIAL PRIMARY KEY,
+-    content TEXT
+-);
+-INSERT INTO snippet_test (content) VALUES
+-('This is a test test of the snippet function with multiple test words'),
+-('Another test of the snippet snippet function with repeated snippet words'),
+-('Yet another test test test of the function function function'),
+-('test Lorem ipsum dolor sit amet...test');
+-CREATE INDEX ON snippet_test USING paradedb (
+-    id,
+-    content
+-);
+-SELECT paradedb.snippet(content), paradedb.snippet_positions(content) FROM snippet_test WHERE content ||| 'test';
+-                                          snippet                                          |     snippet_positions     
+--------------------------------------------------------------------------------------------+---------------------------
+- This is a <b>test</b> <b>test</b> of the snippet function with multiple <b>test</b> words | {{10,14},{15,19},{58,62}}
+- Another <b>test</b> of the snippet snippet function with repeated snippet words           | {{8,12}}
+- Yet another <b>test</b> <b>test</b> <b>test</b> of the function function function         | {{12,16},{17,21},{22,26}}
+- <b>test</b> Lorem ipsum dolor sit amet...<b>test</b>                                      | {{0,4},{34,38}}
+-(4 rows)
+-
+-SELECT paradedb.snippet(content, "limit" => 1), paradedb.snippet_positions(content, "limit" => 1) FROM snippet_test WHERE content ||| 'test';
+-WARNING:  using `limit` or `offset` with `pdb.snippet` is deprecated
+-                                     snippet                                     | snippet_positions 
+----------------------------------------------------------------------------------+-------------------
+- This is a <b>test</b> test of the snippet function with multiple test words     | {{10,14}}
+- Another <b>test</b> of the snippet snippet function with repeated snippet words | {{8,12}}
+- Yet another <b>test</b> test test of the function function function             | {{12,16}}
+- <b>test</b> Lorem ipsum dolor sit amet...test                                   | {{0,4}}
+-(4 rows)
+-
+-SELECT paradedb.snippet(content, "limit" => 1, "offset" => 1), paradedb.snippet_positions(content, "limit" => 1, "offset" => 1) FROM snippet_test WHERE content ||| 'test';
+-WARNING:  using `limit` or `offset` with `pdb.snippet` is deprecated
+-                                   snippet                                   | snippet_positions 
+------------------------------------------------------------------------------+-------------------
+- This is a test <b>test</b> of the snippet function with multiple test words | {{15,19}}
+-                                                                             | 
+- Yet another test <b>test</b> test of the function function function         | {{17,21}}
+- test Lorem ipsum dolor sit amet...<b>test</b>                               | {{34,38}}
+-(4 rows)
+-
+-SELECT paradedb.snippet(content, "limit" => 5, "offset" => 2), paradedb.snippet_positions(content, "limit" => 5, "offset" => 2) FROM snippet_test WHERE content ||| 'test';
+-WARNING:  using `limit` or `offset` with `pdb.snippet` is deprecated
+-                                   snippet                                   | snippet_positions 
+------------------------------------------------------------------------------+-------------------
+- This is a test test of the snippet function with multiple <b>test</b> words | {{58,62}}
+-                                                                             | 
+- Yet another test test <b>test</b> of the function function function         | {{22,26}}
+-                                                                             | 
+-(4 rows)
+-
+-SELECT paradedb.snippet_positions(content) FROM snippet_test WHERE content ||| 'test';
+-     snippet_positions     
+----------------------------
+- {{10,14},{15,19},{58,62}}
+- {{8,12}}
+- {{12,16},{17,21},{22,26}}
+- {{0,4},{34,38}}
+-(4 rows)
+-
+-SELECT paradedb.snippets(content) FROM snippet_test WHERE content ||| 'test';
+-                                           snippets                                            
+------------------------------------------------------------------------------------------------
+- {"This is a <b>test</b> <b>test</b> of the snippet function with multiple <b>test</b> words"}
+- {"Another <b>test</b> of the snippet snippet function with repeated snippet words"}
+- {"Yet another <b>test</b> <b>test</b> <b>test</b> of the function function function"}
+- {"<b>test</b> Lorem ipsum dolor sit amet...<b>test</b>"}
+-(4 rows)
+-
+-DROP TABLE snippet_test;
+```
+
+**File**: `pg_search/tests/pg_regress/expected/deprecated_stopwords.out` (modified, +1/-1)
+```diff
+@@ -39,7 +39,7 @@ ORDER BY name;
+ -- stopword is filtered out hence when trying to search for it, the result is empty
+ SELECT pdb.score(id) AS score, name
+ FROM test_stopwords
+-WHERE name ||| 'and'
++WHERE name === 'stopword'
+ ORDER BY name;
+  score | name 
+ -------+------
+```
+
+**File**: `pg_search/tests/pg_regress/expected/issue_7673.out` (modified, +3/-3)
+```diff
+@@ -48,7 +48,7 @@ SELECT 1;
+ RESET paradedb.enable_custom_scan;
+ -- 2) A BM25 index and a window function. The scan cannot run the list without filter pushdown,
+ --    so PostgreSQL keeps its own `WindowAgg`.
+-CREATE INDEX issue_7673_items_idx ON issue_7673_items USING bm25 (id, doc);
++CREATE INDEX issue_7673_items_idx ON issue_7673_items USING paradedb (id, doc);
+ SET paradedb.enable_filter_pushdown = off;
+ -- The text plan prints every row of the list and the OID of the index.
+ CREATE FUNCTION pg_temp.issue_7673_plan_nodes(query text) RETURNS SETOF text
+@@ -63,7 +63,7 @@ END;
+ $$;
+ SELECT pg_temp.issue_7673_plan_nodes(format(
+     'SELECT id, count(*) OVER () FROM issue_7673_items
+-     WHERE doc @@@ ''doc1'' AND (doc, edition, seq) IN (%s)
++     WHERE doc ||| ''doc1'' AND (doc, edition, seq) IN (%s)
+      ORDER BY id LIMIT 3',
+     :'issue_7673_rows'));
+  issue_7673_plan_nodes 
+@@ -76,7 +76,7 @@ SELECT pg_temp.issue_7673_plan_nodes(format(
+ (5 rows)
+ 
+ SELECT id, count(*) OVER () FROM issue_7673_items
+-WHERE doc @@@ 'doc1' AND (doc, edition, seq) IN (:issue_7673_rows)
++WHERE doc ||| 'doc1' AND (doc, edition, seq) IN (:issue_7673_rows)
+ ORDER BY id LIMIT 3;
+ WARNING:  the table is being sequentially scanned for this query, so performance may be slow
+ if you are not sure why, please file an issue: https://github.com/paradedb/paradedb/issues/new/choose
+```
+
+**File**: `pg_search/tests/pg_regress/expected/parallel_small_segments.out` (modified, +5/-5)
+```diff
+@@ -134,11 +134,11 @@ SELECT id, name FROM items WHERE name ||| 'item' AND id <> (SELECT max(id) + 1 F
+ SET paradedb.min_rows_per_worker = 300000;
+ EXPLAIN (COSTS OFF, VERBOSE, TIMING OFF)
+ SELECT id, name FROM items
+-WHERE name @@@ pdb.match('item')
++WHERE name ||| 'item'
+ ORDER BY pdb.score(id) DESC, id
+ LIMIT 10;
+-                                                                                           QUERY PLAN                                                                                           
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
++                                                                                           QUERY PLAN                                                                                            
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Limit
+    Output: id, name, (pdb.score(id))
+    ->  Custom Scan (ParadeDB Base Scan) on public.items
+@@ -150,11 +150,11 @@ LIMIT 10;
+          Scores: true
+             TopK Order By: pdb.score() desc, id asc
+             TopK Limit: 10
+-         Tantivy Query: {"with_index":{"query":{"match":{"field":"name","value":"item","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":null}}}}
++         Tantivy Query: {"with_index":{"query":{"match":{"field":"name","value":"item","tokenizer":null,"distance":null,"transposition_cost_one":null,"prefix":null,"conjunction_mode":false}}}}
+ (12 rows)
+ 
+ SELECT id, name FROM items
+-WHERE name @@@ pdb.match('item')
++WHERE name ||| 'item'
+ ORDER BY pdb.score(id) DESC, id
+ LIMIT 10;
+  id |  name   
+```
+
+**File**: `pg_search/tests/pg_regress/sql/aggregate_join.sql` (modified, +3/-3)
+```diff
+@@ -1175,7 +1175,7 @@ EXPLAIN (FORMAT TEXT, COSTS OFF, TIMING OFF)
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+@@ -1185,7 +1185,7 @@ GROUP BY p.category;
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+@@ -1198,7 +1198,7 @@ SET paradedb.enable_aggregate_custom_scan TO off;
+ SELECT p.category,
+        COUNT(*) FILTER (WHERE p.description ||| 'gaming') AS gaming,
+        COUNT(*) FILTER (WHERE p.description &&& 'laptop kids') AS kids_laptops,
+-       MAX(p.price) FILTER (WHERE p.description @@@ pdb.term('laptop')) AS max_laptop_price,
++       MAX(p.price) FILTER (WHERE p.description === 'laptop') AS max_laptop_price,
+        COUNT(*) FILTER (WHERE t.tag_name ||| 'tech') AS tech_tags,
+        COUNT(*) FILTER (WHERE NOT (t.tag_name ||| 'tech')) AS other_tags
+ FROM agg_join_products p
+```
+
+---
+
+### Incident Patch 3: `4b021c18` (2026-11-30)
+**Commit Message**: fix(snippet): add regression test for jieba snippet wrapping (#7689)
+
+## Summary
+Bumps the Tantivy dependency to include
+[paradedb/tantivy#429](https://github.com/paradedb/tantivy/pull/429),
+which resolves #7265 by ensuring highlight tokens in snippets stay
+inside their fragment even when subwords cross window boundaries in
+Chinese text tokenized with `pdb.jieba`.
+
+Also adds the reproduction test case from #7265 to `snippets.sql` /
+`snippets.out`.
+
+Fixes #7265
+
+## Verification
+- Verified `cargo test --manifest-path Cargo.toml -p tokenizers --lib`
+passes (107 tests passed).
+- Updated regression test `snippets.sql` and `snippets.out`.
+
+---------
+
+Signed-off-by: sundeep8967 <[REDACTED_EMAIL]>
+Co-authored-by: Philippe Noël <[REDACTED_EMAIL]>
+
+**File**: `pg_search/tests/pg_regress/expected/snippets.out` (modified, +14/-0)
+```diff
+@@ -349,5 +349,19 @@ ERROR:  invalid sort_by value for pdb.snippets: must be 'score' or 'position'
+ \set VERBOSITY default
+ DEALLOCATE snips_bad_sort_g;
+ RESET plan_cache_mode;
++-- Issue #7265: pdb.snippet with pdb.jieba when a subword boundary crosses 150 bytes
++CREATE TABLE issue_7265_jieba_snippet (id int PRIMARY KEY, body text);
++INSERT INTO issue_7265_jieba_snippet VALUES (
++  1,
++  '海中有一座名山，唤为花果山。山顶上有一块仙石，迸裂出一个石猴。石猴拜师学艺，祖师与他起个法名，叫做孙悟空。'
++);
++CREATE INDEX issue_7265_jieba_idx ON issue_7265_jieba_snippet USING bm25 (id, (body::pdb.jieba));
++SELECT pdb.snippet(body) FROM issue_7265_jieba_snippet WHERE body @@@ '孙悟空';
++     snippet     
++-----------------
++ <b>孙悟空</b>。
++(1 row)
++
++DROP TABLE issue_7265_jieba_snippet;
+ -- Cleanup
+ DROP TABLE snippets_test;
+```
+
+**File**: `pg_search/tests/pg_regress/sql/snippets.sql` (modified, +10/-0)
+```diff
+@@ -195,5 +195,15 @@ DEALLOCATE snips_bad_sort_g;
+ 
+ RESET plan_cache_mode;
+ 
++-- Issue #7265: pdb.snippet with pdb.jieba when a subword boundary crosses 150 bytes
++CREATE TABLE issue_7265_jieba_snippet (id int PRIMARY KEY, body text);
++INSERT INTO issue_7265_jieba_snippet VALUES (
++  1,
++  '海中有一座名山，唤为花果山。山顶上有一块仙石，迸裂出一个石猴。石猴拜师学艺，祖师与他起个法名，叫做孙悟空。'
++);
++CREATE INDEX issue_7265_jieba_idx ON issue_7265_jieba_snippet USING bm25 (id, (body::pdb.jieba));
++SELECT pdb.snippet(body) FROM issue_7265_jieba_snippet WHERE body @@@ '孙悟空';
++DROP TABLE issue_7265_jieba_snippet;
++
+ -- Cleanup
+ DROP TABLE snippets_test;
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #7680** (2026-11-25): perf(vector): write full-precision rows once during index builds (@paradedb-github-bot[bot])
-- **PR #7679** (closed): docs: Guide Neon users through logical replication (@philippemnoel)
-- **PR #7678** (2026-11-25): chore: Upgrade Antithesis CloudNativePG to 1.31.0-rc1 (@philippemnoel)
-- **PR #7676** (2026-11-28): docs: improve the synonyms docs (@mdashti)
-- **PR #7672** (2026-11-25): feat: remove the deprecated pdb.term_set aggregate (@philippemnoel)
-- **PR #7671** (2026-11-25): chore: remove obsolete Stressgres wrappers and fast-field setting (@philippemnoel)
+- **PR #7726** (2026-12-01): ci: pin SchemaBot to the PR event commits (@philippemnoel)
+- **PR #7724** (2026-12-01): ci: move filtered query benchmarks to manual dispatch (@philippemnoel)
+- **PR #7722** (2026-12-01): test: prefer search operators in planner regressions (@philippemnoel)
+- **PR #7721** (2026-12-01): test: migrate remaining incidental V1 queries (@philippemnoel)
+- **PR #7720** (closed): ci: retry Rust toolchain setup once (@philippemnoel)
+- **PR #7719** (2026-11-30): test: remove the standalone documentation suite (@philippemnoel)
 
 ---
 
@@ -2507,34 +3509,70 @@ Docs only.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. docs: improve the synonyms docs
+## X. avoid stack overflow when planning row-value `IN` lists
 
 **RULE**:
-When implementing operations in `docs/reference/configuration.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `basescan/src/postgres/customscan/basescan/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in paradedb/paradedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `965b3e76`: docs: improve the synonyms docs. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6dec9a10`: avoid stack overflow when planning row-value `IN` lists. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/reference/configuration.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `basescan/src/postgres/customscan/basescan/mod.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-| Setting                               | Default | Context | Description                                                                                               |
-| ------------------------------------- | ------- | ------- | --------------------------------------------------------------------------------------------------------- |
-| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Maximum number of alternatives one run of query words expands to, and of phrases a phrase query searches. |
-| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Maximum number of rules one word reads in each segment of a synonym index.                                |
+use crate::postgres::node::{MutateControl, NodeExt};
+    let mut placeholder = None;
+    let expr = unsafe {
+        node.mutate(|node| match (*node).type_ {
+            pg_sys::NodeTag::T_FuncExpr
+                if (*node.cast::<pg_sys::FuncExpr>()).funcid == window_agg_procid =>
+            {
+                let (column, var) = columns.add(result_type_oid, pg_sys::DEFAULT_COLLATION_OID);
+                placeholder = Some(column);
+                MutateControl::Replace(var.cast())
+            pg_sys::NodeTag::T_FuncExpr | pg_sys::NodeTag::T_List => MutateControl::Continue,
+            _ => MutateControl::Replace(node),
+        })
+    };
+    match placeholder {
+        Some(column) => (expr, Some(column)),
+        None => (node, None),
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-| Setting                               | Default | Context | Description                                                                                                                                                                                                                                      |
-| ------------------------------------- | ------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `paradedb.synonyms_max_alternatives`  | `32`    | user    | Most alternatives one run of query words expands to in a match query, and most phrases a phrase query searches. The query parser has the first limit for a word and the second for a quoted phrase. The typed words stay when a rule lists them. |
-| `paradedb.synonyms_max_rules_per_key` | `1024`  | user    | Most rules one synonym word reads in a segment. A word in more rules reads only the first ones.                                                                                                                                
+use crate::postgres::node::NodeExt;
+// Helper function to recursively search and replace window_agg calls
+//
+// Note: This follows a similar recursive pattern to replace_in_node() in hook.rs,
+// but operates at a different stage:
+// - That function: Planning stage - replaces WindowFunc → window_agg() placeholder
+// - This function: Execution stage - replaces window_agg() → Var placeholder for value injection
+//
+// TODO: This duplication could potentially be eliminated by moving to UPPERREL_WINDOW handling.
+// See https://github.com/paradedb/paradedb/issues/3455
+    if node.is_null() {
+        return (node, None);
+    }
+
+    // Check if this is the window_agg FuncExpr
+    if let Some(funcexpr) = unsafe { nodecast!(FuncExpr, node) } {
+        let funcexpr = unsafe { &*funcexpr };
+        if funcexpr.funcid == window_agg_procid {
+            // Found it! Replace with a placeholder Var node
+            let (column, var) =
+                unsafe { columns.add(result_type_oid, pg_sys::DEFAULT_COLLATION_OID) };
+
+            return (var.cast(), Some(column));
+        }
+
+        // Not window_agg, but might have window_agg as an argument
+        let args = unsafe { PgList::<pg_sys::Node>::f
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `965b3e76` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6dec9a10` are properly handled with clean fallback behavior.

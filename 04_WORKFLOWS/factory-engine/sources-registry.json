@@ -29,8 +29,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T01:43:06.100Z",
-    "lastVerified": "2026-12-01T01:43:06.100Z",
+    "lastChecked": "2026-12-01T01:52:59.277Z",
+    "lastVerified": "2026-12-01T01:52:59.277Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -103,8 +103,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T01:13:58.906Z",
-    "lastVerified": "2026-12-01T01:13:58.906Z",
+    "lastChecked": "2026-12-01T01:52:52.449Z",
+    "lastVerified": "2026-12-01T01:52:52.449Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -479,12 +479,12 @@
     "lastVerified": "2026-11-30T21:06:14.477Z"
   },
   "nolabs-ai-nono": {
-    "name": "nolabs-ai/nono",
+    "name": "nono",
     "officialUrl": "https://github.com/nolabs-ai/nono",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-11-30T21:26:21.636Z",
-    "lastVerified": "2026-11-30T21:26:21.636Z",
+    "lastChecked": "2026-12-01T01:52:47.409Z",
+    "lastVerified": "2026-12-01T01:52:47.409Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-nolabs-ai-nono",
@@ -493,7 +493,8 @@
     "recentFixesCount": 0,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "7e3a269c"
   },
   "vectifyai-pageindex": {
     "name": "VectifyAI/PageIndex",
@@ -1961,11 +1962,21 @@
     "compliance": "FREE_TIER_COMPLIANT"
   },
   "paradedb-paradedb": {
-    "name": "paradedb",
+    "name": "paradedb/paradedb",
     "officialUrl": "https://github.com/paradedb/paradedb",
-    "lastChecked": "2026-11-30T05:14:49.175Z",
-    "revisionIdentifier": "965b3e76",
-    "lastVerified": "2026-11-30T05:14:49.175Z"
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T01:52:54.447Z",
+    "lastVerified": "2026-12-01T01:52:54.447Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-paradedb-paradedb",
+    "contentHash": "2be3dab24a88104d1f21fb9c3ce3da434b469c72468551bef4ebd1a26528616c",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 5,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
   },
   "zeronsh-zeron": {
     "name": "zeronsh/zeron",
@@ -2406,9 +2417,9 @@
   "litmuschaos-litmus": {
     "name": "litmus",
     "officialUrl": "https://github.com/litmuschaos/litmus",
-    "lastChecked": "2026-11-30T06:37:43.585Z",
+    "lastChecked": "2026-12-01T01:52:45.097Z",
     "revisionIdentifier": "434832d4",
-    "lastVerified": "2026-11-30T06:37:43.585Z"
+    "lastVerified": "2026-12-01T01:52:45.097Z"
   },
   "pinecone-io-examples": {
     "name": "examples",
@@ -7807,5 +7818,46 @@
     "lastChecked": "2026-12-01T01:42:49.542Z",
     "revisionIdentifier": "59a740fc",
     "lastVerified": "2026-12-01T01:42:49.542Z"
+  },
+  "folkbench-folkbench": {
+    "name": "Folkbench/folkbench",
+    "officialUrl": "https://github.com/Folkbench/folkbench",
+    "sourceType": "github",
+    "technology": "TypeScript",
+    "lastChecked": "2026-12-01T01:52:41.990Z",
+    "lastVerified": "2026-12-01T01:52:41.990Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-folkbench-folkbench",
+    "contentHash": "56a686d49199ee340fd47e136b1a58f8abebd212a3f097ed517308501912d615",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "hf-openmoss-team-moss-image-sft": {
+    "name": "OpenMOSS-Team/MOSS-Image-SFT",
+    "officialUrl": "https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T01:52:39.976Z",
+    "lastVerified": "2026-12-01T01:52:39.976Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-openmoss-team-moss-image-sft",
+    "contentHash": "b0adc65770e98761520f69c5b5c4fdc05eb6c637f6a07089eb2d74571cdf4cc6",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dimillian-icecubesapp": {
+    "name": "IceCubesApp",
+    "officialUrl": "https://github.com/Dimillian/IceCubesApp",
+    "lastChecked": "2026-12-01T01:52:42.568Z",
+    "revisionIdentifier": "98098b9c",
+    "lastVerified": "2026-12-01T01:52:42.568Z"
   }
 }
