@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T11:54:28.930Z",
+  "last_updated": "2026-12-01T12:04:03.708Z",
   "total_records": 3081,
   "domains": {
     "A": {
@@ -30067,8 +30067,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-research-knowledge-intelligence-black-forest-lab.md",
       "repository": "black-forest-labs/FLUX.1-dev",
-      "content_hash": "2ec49c444650b3005f56440f7fad98f1fe37510bd3f5801902227091d5d556d3",
-      "created_at": "2026-11-30T01:58:40.521Z"
+      "content_hash": "266dc195046579205bb30612314a3d1f791ff6fbb8a2f225eadef9821f19f333",
+      "created_at": "2026-12-01T12:03:45.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -30076,8 +30076,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-1-dev-learnings-research-knowledge-intelligence-hf-bla.md",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
-      "content_hash": "1f8e8a407b3803382c2d5552d92fc2162a8a61a383bd2297d704b66e138ac418",
-      "created_at": "2026-11-30T01:58:51.984Z"
+      "content_hash": "0ee0ba1f7e85dcf07bc5b4ddeb4433954bc9488191eee3a524fecb2a316f4935",
+      "created_at": "2026-12-01T12:04:00.955Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-r1-core-invariants",
@@ -31955,8 +31955,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-research-knowledge-intelligence-dkhamsing-open-so.md",
       "repository": "dkhamsing/open-source-ios-apps",
-      "content_hash": "0d16de5de9f940eb422c47c5c047fa8cccbb5c14e221cbc57228f37d16ce9cb5",
-      "created_at": "2026-11-28T22:36:32.521Z"
+      "content_hash": "3ab11d73a5cbef2a1cd624fa211b62286a65a3112e65596d416c7ea4905367c4",
+      "created_at": "2026-12-01T12:03:54.097Z"
     },
     "domain_intelligence-research-knowledge-intelligence-automattic-harper-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-automattic-harper-learnings-core-invariants",
@@ -31973,8 +31973,8 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-learnings-research-knowledge-intelligence-dkhamsi.md",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
-      "content_hash": "d1d75c578dab08cfd146e8187257dea7c72aa15f969193714baa84658bd26f1c",
-      "created_at": "2026-11-28T22:37:26.528Z"
+      "content_hash": "40d826e05d44ed8fcff6b38ef900580698d6c4e0bf52ab06e5fd7cd9aeeeed47",
+      "created_at": "2026-12-01T12:04:02.387Z"
     },
     "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-eclipse-theia-theia-core-invariants",
@@ -43142,8 +43142,8 @@
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "repository": "kube-rs/kube",
-      "content_hash": "8b91c91befbb012ba71c471a940ca5acf610228f139cd7834b8a63840cc0a3f6",
-      "created_at": "2026-11-30T21:26:19.893Z"
+      "content_hash": "9235d507f835f13b5f4ce4fb34be3f2448ec3e712baee73035586e0177711105",
+      "created_at": "2026-12-01T12:03:57.547Z"
     },
     "DOM-H-01E5EB37": {
       "record_id": "DOM-H-01E5EB37",
@@ -43193,8 +43193,8 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-learnings-technical-construction-intelligence-kube-rs-kube-learning.md",
       "repository": "kube-rs-kube-learnings",
-      "content_hash": "10f10ccedc1e43ee699a116bf06eb5dc1c094ecb6856e8945256b457f41461a5",
-      "created_at": "2026-11-30T21:27:02.242Z"
+      "content_hash": "fb37d8fa75b39bfff33d0ecacf267e22decad198eb4def8f64d1e96587e5a8fe",
+      "created_at": "2026-12-01T12:04:03.708Z"
     },
     "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-yugabyte-yugabyte-db-core-invariants",

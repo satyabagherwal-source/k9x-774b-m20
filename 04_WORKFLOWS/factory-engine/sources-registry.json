@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T11:20:01.114Z",
+    "lastChecked": "2026-12-01T12:03:57.368Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T11:20:01.114Z"
+    "lastVerified": "2026-12-01T12:03:57.368Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T11:54:23.877Z",
-    "lastVerified": "2026-12-01T11:54:23.877Z",
+    "lastChecked": "2026-12-01T12:04:00.509Z",
+    "lastVerified": "2026-12-01T12:04:00.509Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -560,5 +560,77 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "iii-hq-iii": {
+    "name": "iii",
+    "officialUrl": "https://github.com/iii-hq/iii",
+    "lastChecked": "2026-12-01T12:03:42.144Z",
+    "revisionIdentifier": "0bd1b01b",
+    "lastVerified": "2026-12-01T12:03:42.144Z"
+  },
+  "hf-black-forest-labs-flux.1-dev": {
+    "name": "black-forest-labs/FLUX.1-dev",
+    "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T12:03:44.841Z",
+    "lastVerified": "2026-12-01T12:03:44.841Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+    "contentHash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "dkhamsing-open-source-ios-apps": {
+    "name": "dkhamsing/open-source-ios-apps",
+    "officialUrl": "https://github.com/dkhamsing/open-source-ios-apps",
+    "sourceType": "github",
+    "technology": "Multi-language",
+    "lastChecked": "2026-12-01T12:03:52.209Z",
+    "lastVerified": "2026-12-01T12:03:52.209Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+    "contentHash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "kube-rs-kube": {
+    "name": "kube-rs/kube",
+    "officialUrl": "https://github.com/kube-rs/kube",
+    "sourceType": "github",
+    "technology": "Rust",
+    "lastChecked": "2026-12-01T12:03:55.670Z",
+    "lastVerified": "2026-12-01T12:03:55.670Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-github-kube-rs-kube",
+    "contentHash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
+    "promotedRulesCount": 1,
+    "recentFixesCount": 2,
+    "closedIssuesCount": 2,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "defguard-defguard": {
+    "name": "defguard",
+    "officialUrl": "https://github.com/DefGuard/defguard",
+    "lastChecked": "2026-12-01T12:03:52.332Z",
+    "revisionIdentifier": "ba842b46",
+    "lastVerified": "2026-12-01T12:03:52.332Z"
+  },
+  "topoteretes-cognee": {
+    "name": "cognee",
+    "officialUrl": "https://github.com/topoteretes/cognee",
+    "lastChecked": "2026-12-01T12:03:54.930Z",
+    "revisionIdentifier": "f63e43e4",
+    "lastVerified": "2026-12-01T12:03:54.930Z"
   }
 }

@@ -14959,3 +14959,6 @@
 | `CYCLE-20261201-2LXG` | `2026-12-01T11:54:04.804Z` | `Qwen/Qwen3.8-27B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-27b-learnings.md` | Yes (`99e68ab7...`) |
 | `CYCLE-20261201-2SFE` | `2026-12-01T11:54:13.226Z` | `expo/expo` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11561` | Yes (`a9fb74c5...`) |
 | `CYCLE-20261201-2XNG` | `2026-12-01T11:54:19.996Z` | `qdrant/qdrant` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11562` | Yes (`058122a8...`) |
+| `CYCLE-20261201-F224` | `2026-12-01T12:03:45.580Z` | `black-forest-labs/FLUX.1-dev` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md` | Yes (`7eac3a40...`) |
+| `CYCLE-20261201-F88G` | `2026-12-01T12:03:53.584Z` | `dkhamsing/open-source-ios-apps` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11563` | Yes (`ac9cca57...`) |
+| `CYCLE-20261201-FAWJ` | `2026-12-01T12:03:57.043Z` | `kube-rs/kube` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11564` | Yes (`71cd20a1...`) |

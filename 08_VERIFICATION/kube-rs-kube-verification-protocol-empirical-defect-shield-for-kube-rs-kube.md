@@ -4,22 +4,22 @@
 {
   "source_repository": "kube-rs/kube",
   "source_url": "https://github.com/kube-rs/kube",
-  "source_version": "b5747ab0",
+  "source_version": "e4fac1b5",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T21:26:19.666Z",
+  "timestamp": "2026-12-01T12:03:57.319Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-kube-rs-kube",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `b5747ab0`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T21:26:19.666Z`  
+> **Provenance**: Harvested from [kube-rs/kube](https://github.com/kube-rs/kube) (Revision: `e4fac1b5`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T12:03:57.319Z`  
 > **Learning ID**: `learn-github-kube-rs-kube`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `kube-rs/kube` (Commit: `b5747ab0`)
+- **Target Repository**: `kube-rs/kube` (Commit: `e4fac1b5`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kube-rs-kube-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kube-rs/kube](https://github.com/kube-rs/kube))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T21:26:18.010Z  
+> **Harvest Timestamp**: 2026-12-01T12:03:55.670Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1718,215 +1718,272 @@ fn test_to_plural_native() {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b5747ab0` (2026-11-30)
-**Commit Message**: fix(runtime): fix graceful shutdown before store is ready (#2183)
+### Incident Patch 1: `e4fac1b5` (2026-12-01)
+**Commit Message**: Fix exec and attach hangs after the switch to simplex pipes (#2185)
 
-* fix(runtime): fix graceful shutdown before store is ready
+* Close exec output pipes on every exit and fix join() with untaken streams
 
-Fixes #2176. Adds a unit test for the runner behaviour, and a top-level
-regression test for the issue reproducer.
+Since #2059 the stdout/stderr pipes are SimplexStream halves, which do
+not close the pipe on drop. The message loop shut the writers down only
+on its normal exit, so after an error, abort() or a drop of
+AttachedProcess a stdout reader never saw EOF. join() relied on dropping
+untaken readers to unblock the task, which no longer works, bringing
+back the #1978 deadlock. join() also dropped the status receiver first,
+so a successful command returned Err(SendStatus).
 
-Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
-
-* test(runtime): test tasks started during shutdown
-
-This was previously broken as `slots.len()` was only computed at the
-start of the poll, instead of on every loop.
-
-Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
-
-* Clarify what graceful_shutdown_on does to the watches
+Own the writers through a guard that shuts them down on drop, drain
+untaken readers in join() instead of dropping them, and keep the status
+receiver alive until the task ends. Document that dropping the stdin
+writer does not send EOF; shutdown() does.
 
 Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
 
----------
+* Fix exec join() stdin close and cancellation, ignore unwanted status
 
-Signed-off-by: Kai Wohlfahrt <[REDACTED_EMAIL]>
-Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
-Co-authored-by: doxxx93 <[REDACTED_EMAIL]>
+join() shut stdin down even when stdin was not requested. On
+v4.channel.k8s.io that closes the whole connection, so output that had
+not arrived yet was lost while join() returned Ok. Only close stdin when
+it was reques
 
-**File**: `kube-runtime/src/controller/mod.rs` (modified, +2/-1)
+**File**: `examples/pod_cp.rs` (modified, +6/-1)
 ```diff
-@@ -1420,7 +1420,8 @@ where
-     /// Start a graceful shutdown when `trigger` resolves. Once a graceful shutdown has been initiated:
-     ///
-     /// - No new reconciliations are started from the scheduler
--    /// - The underlying Kubernetes watch is terminated
-+    /// - No new events are read from the underlying Kubernetes watches. Their connections
-+    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
-     /// - All running reconciliations are allowed to finish
-     /// - [`Controller::run`]'s [`Stream`] terminates once all running reconciliations are done.
-     ///
-```
-
-**File**: `kube-runtime/src/controller/runner.rs` (modified, +67/-6)
-```diff
-@@ -95,11 +95,9 @@ where
-         }
-         let slots = this.slots;
-         let scheduler = &mut this.scheduler;
--        let has_active_slots = match slots.poll_next_unpin(cx) {
--            Poll::Ready(Some(result)) => return Poll::Ready(Some(Ok(result))),
--            Poll::Ready(None) => false,
--            Poll::Pending => true,
--        };
-+        if let Poll::Ready(Some(result)) = slots.poll_next_unpin(cx) {
-+            return Poll::Ready(Some(Ok(result)));
-+        }
-         match this.ready_to_execute_after.poll(cx) {
-             Poll::Ready(Ok(())) => *this.is_ready_to_execute = true,
-             Poll::Ready(Err(err)) => {
-@@ -117,6 +115,7 @@ where
-                 || !*this.is_ready_to_execute
-             {
-                 match scheduler.as_mut().hold().poll_next_unpin(cx) {
-+                    Poll::Ready(None) if slots.len() == 0 => break Poll::Ready(None),
-                     Poll::Pending | Poll::Ready(None) => break Poll::Pending,
-                     // The above future never returns Poll::Ready(Some(_)).
-                     Poll::Ready(_) => unreachable!(),
-@@ -140,7 +139,7 @@ where
-                     cx.waker().wake_by_ref();
-                 }
-                 Poll::Ready(None) => {
--                    break if has_active_slots {
-+                    break if slots.len() > 0 {
-                         // We're done listening for new messages, but still have some that
-                         // haven't finished quite yet
-                         Poll::Pending
-@@ -367,6 +366,64 @@ mod tests {
-         ));
+@@ -70,7 +70,12 @@ async fn main() -> anyhow::Result<()> {
+         let mut tar = pods
+             .exec("example", vec!["tar", "xf", "-", "-C", "/"], &ap)
+             .await?;
+-        tar.stdin().unwrap().write_all(&data).await?;
++        let mut stdin = tar.stdin().unwrap();
++        stdin.write_all(&data).await?;
++        // Dropping the writer does not close stdin; shut it down so tar sees EOF.
++        stdin.shutdown().await?;
++        // Wait for tar to finish; dropping `tar` would abort the transfer.
++        tar.join().await?;
      }
  
-+    #[tokio::test]
-+    async fn runner_should_terminate_if_scheduler_ends_before_readiness() {
-+        // Regression test for https://github.com/kube-rs/kube/issues/2176
-+        let (_delayed_init, ready) = DelayedInit::<()>::new();
-+        let mut runner = Box::pin(
-+            Runner::new(
-+                // A message is queued, but the scheduler shuts immediately before it is run
-+                scheduler(stream::iter([ScheduleRequest {
-+                    message: (),
-+                    run_at: Instant::now(),
-+                }])),
-+                0,
-+                |()| {
-+                    panic!("run_msg should never be invoked if the readiness gate never opens");
-+                    // It's "useless", but it helps to direct rustc to the correct types
-+                    #[allow(unreachable_code)]
-+                    std::future::ready(())
-+                },
-+            )
-+            .delay_tasks_until(ready.get()),
-+        );
-+        assert!(
-+            timeout(Duration::from_secs(1), runner.next())
-+                .await
-+                .expect("runner should terminate with the scheduler, even if it never became ready")
-+                .is_none()
-+        );
-+    }
-+
-+    #[tokio::test]
-+    async fn runner_should_finish_tasks_started_while_scheduler_shuts_down() {
-+        let (sched_tx, sched_rx) = mpsc::unbounded();
-+        sched_tx
-+            .unbounded_send(ScheduleRequest {
-+                message: 1u8,
-+                run_at: Instant::now(),
-+            })
-+            .unwrap();
-+        let mut sched_tx = Some(sched_tx);
-+        let runner = Runner::new(scheduler(sched_rx), 0, |msg: &u8| {
-+            // Shut the scheduler down as soon as the task has been started
-+            drop(sched_tx.take());
-+            let msg = *msg;
-+            Box::pin(async move {
-+                // Ensure that the task is still running after its first poll
-+                yield_now().await;
-+                msg
-+            })
-+        });
-+        assert_eq!(
-+            timeout(Duration::from_secs(1), runner.try_collect::<Vec<_>>())
-+                .await
-+                .expect("runner should terminate once its tasks have finished")
-+                .unwrap(),
-+            vec![1]
-+        );
-+    }
-+
-     // A Future that is Ready after the specified duration from its initialization.
-     struct DurationalFuture {
-         start: Instant,
-@@ -478,6 +535,10 @@ mod tests {
-         // Drop the sender to test that we stop the runner when the requests
-         // stream finishes.
-         drop(sched_tx);
-+        // The task that is already running must be allowed to finish first...
-         assert_eq!(poll!(runner.as_mut()), Poll::Pending);
-+        // ... and then the runner terminates
-+        advance(Duration::from_secs(3)).await;
-+        assert_eq!(poll!(runner.as_mut()), Poll::Ready(()));
-     }
- }
+     // Check that the file was written
 ```
 
-**File**: `kube/src/mock_tests.rs` (modified, +24/-0)
+**File**: `examples/pod_shell.rs` (modified, +3/-0)
 ```diff
-@@ -2,6 +2,7 @@ use crate::{
-     Api, Client,
-     runtime::{
-         WatchStreamExt,
-+        controller::{Action, Controller},
-         watcher::{Config, watcher},
-     },
+@@ -9,6 +9,7 @@ use kube::{
+     Client,
+     api::{Api, AttachParams, DeleteParams, PostParams, ResourceExt, WatchEvent, WatchParams},
  };
-@@ -13,6 +14,7 @@ use kube_derive::CustomResource;
- use schemars::JsonSchema;
- use serde::{Deserialize, Serialize};
- use serde_json::json;
-+use std::{convert::Infallible, sync::Arc, time::Duration};
++use tokio::io::AsyncWriteExt;
  
- #[derive(CustomResource, Deserialize, Serialize, Clone, Debug, JsonSchema)]
- #[kube(group = "kube.rs", version = "v1", kind = "Hack")]
-@@ -47,6 +49,28 @@ async fn watchers_respect_pagination_limits() {
-     timeout_after_1s(mocksrv).await;
- }
+ #[tokio::main]
+ async fn main() -> anyhow::Result<()> {
+@@ -67,6 +68,8 @@ async fn main() -> anyhow::Result<()> {
+     // pipe current stdin to the stdin writer from ws
+     tokio::spawn(async move {
+         tokio::io::copy(&mut stdin, &mut stdin_writer).await.unwrap();
++        // Dropping the writer does not close stdin; shut it down so sh sees EOF.
++        stdin_writer.shutdown().await.unwrap();
+     });
+     // pipe stdout from ws to current stdout
+     tokio::spawn(async move {
+```
+
+**File**: `kube-client/src/api/remote_command.rs` (modified, +304/-28)
+```diff
+@@ -155,8 +155,10 @@ impl AttachedProcess {
+         let task = tokio::spawn(start_message_loop(
+             connection,
+             stdin_reader,
+-            stdout_writer,
+-            stderr_writer,
++            OutputPipes {
++                stdout: stdout_writer,
++                stderr: stderr_writer,
++            },
+             status_tx,
+             terminal_resize_rx,
+         ));
+@@ -186,6 +188,16 @@ impl AttachedProcess {
+     /// # }
+     /// ```
+     /// Only available if [`AttachParams`](super::AttachParams) had `stdin`.
++    ///
++    /// Dropping the writer does not close stdin. Call
++    /// [`shutdown`](tokio::io::AsyncWriteExt::shutdown) on it to signal EOF to the process.
++    /// With `v5.channel.k8s.io` this closes the stdin stream; older protocols close the whole
++    /// connection, so output that has not arrived yet can be lost.
++    ///
++    /// The writer does not notice when the process ends: writes succeed until the pipe buffer
++    /// (`max_stdin_buf_size`, 1024 bytes by default) is full, and then wait forever. A caller
++    /// that keeps writing should also watch for the end of stdout or for the status, and stop
++    /// writing then.
+     pub fn stdin(&mut self) -> Option<WriteHalf<SimplexStream>> {
+         if !self.has_stdin {
+             return None;
+@@ -242,22 +254,38 @@ impl AttachedProcess {
+     }
  
-+#[tokio::test]
-+async fn controller_shuts_down_gracefully_before_store_is_ready() {
-+    // Regression test for https://github.com/kube-rs/kube/issues/2176
-+    // No scenario is run, so the mock apiserver never answers and the store can never become ready
-+    let (client, _fakeserver) = testcontext();
-+
-+    let api: Api<Hack> = Api::all(client);
-+    let controller = Controller::new(api, Config::default())
-+        // Shutdown is requested before the first list has completed
-+        .graceful_shutdown_on(std::future::ready(()))
-+        .run(
-+            |_, _| async { Ok::<_, Infallible>(Action::await_change()) },
-+            |_, _, _| Action::await_change(),
-+            Arc::new(()),
-+        )
-+        .for_each(|_| async {});
-+
-+    tokio::time::timeout(Duration::from_secs(1), controller)
-+        .await
-+        .expect("controller should terminate when shut down before its store is ready");
+     /// Waits for the remote command task to complete.
++    ///
++    /// If stdin was requested but never taken with [`stdin`](Self::stdin), it is closed first.
++    ///
++    /// Output on stdout or stderr that was never taken with [`stdout`](Self::stdout) or
++    /// [`stderr`](Self::stderr) is discarded. A reader that was taken must be read to the end:
++    /// dropping it does not unblock the task once the pipe buffer is full
++    /// (`max_stdout_buf_size` / `max_stderr_buf_size`, 1024 bytes by default), and `join` then
++    /// waits forever.
++    ///
++    /// Dropping the returned future before it completes (for example on a timeout) aborts the
++    /// task.
+     pub async fn join(mut self) -> Result<(), Error> {
+-        // Drop all streams before awaiting the task to prevent deadlocks.
+-        // If stdout/stderr readers have not been drained, the background task
+-        // blocks writing to the full DuplexStream buffer while join() blocks
+-        // waiting for the task.
+-        if let Some(stdin) = &mut self.stdin_writer {
++        // Without a requested stdin there is nothing to close, and on v4 closing it would
++        // close the whole connection before the output arrives.
++        if self.has_stdin
++            && let Some(stdin) = &mut self.stdin_writer
++        {
+             let _ = stdin.shutdown().await;
+         }
+-        self.stdout_reader = None;
+-        self.stderr_reader = None;
+-        self.status_rx = None;
+         self.terminal_resize_tx = None;
+-        match self.task.take() {
+-            Some(task) => task.await.unwrap_or_else(|e| Err(Error::Spawn(e))),
+-            None => Ok(()),
+-        }
++        let stdout = self.stdout_reader.take();
++        let stderr = self.stderr_reader.take();
++        // The handle stays in self.task, so dropping this future still aborts the task.
++        let Some(task) = self.task.as_mut() else {
++            return Ok(());
++        };
++        // Drain the readers that were never taken. Dropping a SimplexStream reader does not
++        // unblock a writer waiting on a full pipe, so the task and join() would wait on each
++        // other. The drain ends when the task closes the pipes on exit.
++        let (res, (), ()) = tokio::join!(task, drain(stdout), drain(stderr));
++        self.task = None;
++        res.unwrap_or_else(|e| Err(Error::Spawn(e)))
+     }
+ 
+     /// Take a future that resolves with any status object or when the sender is dropped.
+@@ -299,11 +327,36 @@ const RESIZE_CHANNEL: u8 = 4;
+ /// Used to signal that a channel has reached EOF. Only works on V5 of the protocol.
+ const CLOSE_CHANNEL: u8 = 255;
+ 
++async fn drain(reader: Option<ReadHalf<SimplexStream>>) {
++    if let Some(mut reader) = reader {
++        let _ = tokio::io::copy(&mut reader, &mut tokio::io::sink()).await;
++    }
 +}
 +
- // ------------------------------------------------------------------------
- // mock test setup cruft
- // ------------------------------------------------------------------------
++/// Writers for stdout and stderr that close their pipes when dropped.
++///
++/// A dropped `SimplexStream` writer does not close the pipe, so a reader would wait for EOF
++/// forever. The message loop owns the writers through this guard, so readers see EOF on every
++/// exit path: normal end, errors, and abort or drop of the task. The guard is created outside
++/// the task, so it also runs when the task is aborted before its first poll.
++struct OutputPipes {
++    stdout: Option<WriteHalf<SimplexStream>>,
++    stderr: Option<WriteHalf<SimplexStream>>,
++}
++
++impl Drop for OutputPipes {
++    fn drop(&mut self) {
++        for writer in [&mut self.stdout, &mut self.stderr].into_iter().flatten() {
++            // SimplexStream::poll_shutdown is always ready.
++            let _ = writer.shutdown().now_
+```
+
+---
+
+### Incident Patch 2: `5abc4991` (2026-12-01)
+**Commit Message**: Return errors instead of panicking when parsing Duration (#2187)
+
+f64::from_str accepts a sign on every number, so "1s-1s" reached
+Duration::mul_f64 with a negative value and panicked. Values too large
+for std::time::Duration also panicked in mul_f64 or in +=. Since
+Deserialize goes through FromStr, a CR field holding such a string
+panicked the watcher while decoding.
+
+Reject a sign before any number other than the leading one, as Go's
+time.ParseDuration does, and use try_from_secs_f64 and checked_add.
+Two variants are added to the non_exhaustive ParseError.
+
+Signed-off-by: doxxx93 <[REDACTED_EMAIL]>
+
+**File**: `kube-core/src/duration.rs` (modified, +34/-1)
+```diff
+@@ -60,6 +60,15 @@ pub enum ParseError {
+     /// The number associated with a given unit was invalid.
+     #[error("invalid floating-point number: {}", .0)]
+     NotANumber(#[from] std::num::ParseFloatError),
++
++    /// A number had its own sign, as in `"1s-1s"` or `"1s+2s"`. Only the
++    /// duration as a whole may be signed, at the start.
++    #[error("unexpected sign: only the start of a duration may be signed")]
++    UnexpectedSign,
++
++    /// The duration is too large to be represented.
++    #[error("duration is too large")]
++    Overflow,
+ }
+ 
+ const EXPECTED_UNITS: &str = "expected one of 'ns', 'us', '\u{00b5}s', 'ms', 's', 'm', or 'h'";
+@@ -122,6 +131,10 @@ impl FromStr for Duration {
+ 
+         let mut total = time::Duration::from_secs(0);
+         while !s.is_empty() && s != "0" {
++            // f64::from_str accepts a sign on every number; Go does not.
++            if s.starts_with(['+', '-']) {
++                return Err(ParseError::UnexpectedSign);
++            }
+             let unit_start = s.find(|c: char| c.is_alphabetic()).ok_or(ParseError::NoUnit)?;
+ 
+             let (val, rest) = s.split_at(unit_start);
+@@ -147,7 +160,10 @@ impl FromStr for Duration {
+                 _ => return Err(ParseError::InvalidUnit),
+             };
+ 
+-            total += base.mul_f64(val);
++            // `base.mul_f64(val)` and `+=`, without their panics
++            let component = time::Duration::try_from_secs_f64(val * base.as_secs_f64())
++                .map_err(|_| ParseError::Overflow)?;
++            total = total.checked_add(component).ok_or(ParseError::Overflow)?;
+         }
+ 
+         Ok(Duration {
+@@ -452,4 +468,21 @@ mod tests {
+             assert_eq!(&dbg!(parsed), expected);
+         }
+     }
++
++    #[test]
++    fn errors_instead_of_panicking() {
++        // Go's time.ParseDuration returns an error for all of these.
++        let huge = format!("1{}ns", "0".repeat(400)); // parses to f64::INFINITY
++        for (input, expected) in [
++            ("1s-1s", ParseError::UnexpectedSign),
++            ("5s-3s", ParseError::UnexpectedSign),
++            ("1s+2s", ParseError::UnexpectedSign),
++            ("100000000000000000000h", ParseError::Overflow),
++            ("10000000000000000000s10000000000000000000s", ParseError::Overflow),
++            (huge.as_str(), ParseError::Overflow),
++        ] {
++            assert_eq!(dbg!(input).parse::<Duration>(), Err(expected));
++            assert!(serde_json::from_value::<Duration>(input.into()).is_err());
++        }
++    }
+ }
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2187** (2026-12-01): Return errors instead of panicking when parsing Duration (@doxxx93)
+- **PR #2185** (2026-12-01): Fix exec and attach hangs after the switch to simplex pipes (@doxxx93)
 - **PR #2183** (2026-11-30): fix(runtime): fix graceful shutdown before store is ready (@kwohlfahrt)
 - **PR #2174** (2026-11-25): upgrade ahash to 0.8.14 (@verokarhu)
 - **PR #2172** (2026-11-25): Keep exec plugin env and args out of AuthExecRun errors (@doxxx93)
 - **PR #2171** (2026-11-24): update sec policy to be in the spirit of the original intention (@clux)
-- **PR #2170** (2026-11-24): [4.2 backport] Align openssl-tls root certificate handling with rustls-tls (@doxxx93)
-- **PR #2169** (closed): noop (@clux)
 
 ---
 
@@ -1946,32 +2003,36 @@ Co-authored-by: doxxx93 <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. runtime): fix graceful shutdown before store is ready
+## X. exec and attach hangs after the switch to simplex pipes
 
 **RULE**:
-When implementing operations in `kube-runtime/src/controller/mod.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `examples/pod_cp.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kube-rs/kube. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b5747ab0`: runtime): fix graceful shutdown before store is ready. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `e4fac1b5`: exec and attach hangs after the switch to simplex pipes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `kube-runtime/src/controller/mod.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `examples/pod_cp.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    /// - No new events are read from the underlying Kubernetes watches. Their connections
-    ///   are closed once the [`Stream`] returned by [`Controller::run`] is dropped
+        let mut stdin = tar.stdin().unwrap();
+        stdin.write_all(&data).await?;
+        // Dropping the writer does not close stdin; shut it down so tar sees EOF.
+        stdin.shutdown().await?;
+        // Wait for tar to finish; dropping `tar` would abort the transfer.
+        tar.join().await?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-    /// - The underlying Kubernetes watch is terminated
+        tar.stdin().unwrap().write_all(&data).await?;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b5747ab0` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `e4fac1b5` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,31 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T11:54:20.011Z",
-  "total_cycles_completed": 14179,
-  "total_learnings_persisted": 14179,
-  "total_rules_promoted": 12527,
+  "last_updated": "2026-12-01T12:03:57.054Z",
+  "total_cycles_completed": 14182,
+  "total_learnings_persisted": 14182,
+  "total_rules_promoted": 12529,
   "history": [
-    {
-      "timestamp": "2026-11-30T20:34:58.766Z",
-      "repository": "dathere/qsv",
-      "learningId": "learn-github-dathere-qsv",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T20:44:49.846Z",
-      "repository": "Cactus-Compute/whistle",
-      "learningId": "learn-huggingface-cactus-compute-whistle",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T20:44:59.407Z",
-      "repository": "nginx/kubernetes-ingress",
-      "learningId": "learn-github-nginx-kubernetes-ingress",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T20:45:04.712Z",
       "repository": "apache/pinot",
@@ -1402,6 +1381,27 @@
       "timestamp": "2026-12-01T11:54:20.011Z",
       "repository": "qdrant/qdrant",
       "learningId": "learn-github-qdrant-qdrant",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:03:45.591Z",
+      "repository": "black-forest-labs/FLUX.1-dev",
+      "learningId": "learn-huggingface-black-forest-labs-flux-1-dev",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:03:53.595Z",
+      "repository": "dkhamsing/open-source-ios-apps",
+      "learningId": "learn-github-dkhamsing-open-source-ios-apps",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T12:03:57.054Z",
+      "repository": "kube-rs/kube",
+      "learningId": "learn-github-kube-rs-kube",
       "promotedRulesCount": 1,
       "status": "PROMOTED"
     }

@@ -215,8 +215,8 @@
     "sourceUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
     "sourceVersion": "hf-black-forest-labs-flux.1-dev",
     "license": "Open-Source",
-    "contentHash": "fa1af685bd0b107f5c60b67dba21f279289812cdf3b725d66c7b1fe4c55c8ffc",
-    "lastHarvestedAt": "2026-11-30T01:58:40.191Z",
+    "contentHash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
+    "lastHarvestedAt": "2026-12-01T12:03:45.585Z",
     "learningId": "learn-huggingface-black-forest-labs-flux-1-dev"
   },
   "hf-francisring-prism": {
@@ -2103,10 +2103,10 @@
     "repository": "dkhamsing/open-source-ios-apps",
     "platform": "github",
     "sourceUrl": "https://github.com/dkhamsing/open-source-ios-apps",
-    "sourceVersion": "ea7b5e63",
+    "sourceVersion": "0b9d8e92",
     "license": "CC0-1.0",
-    "contentHash": "6bc791d7955834170b2dd21d9acb22adc8bd9d29876b98a66fedbecd236e86aa",
-    "lastHarvestedAt": "2026-11-30T01:58:46.896Z",
+    "contentHash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
+    "lastHarvestedAt": "2026-12-01T12:03:53.589Z",
     "learningId": "learn-github-dkhamsing-open-source-ios-apps"
   },
   "moby-buildkit": {
@@ -6843,10 +6843,10 @@
     "repository": "kube-rs/kube",
     "platform": "github",
     "sourceUrl": "https://github.com/kube-rs/kube",
-    "sourceVersion": "b5747ab0",
+    "sourceVersion": "e4fac1b5",
     "license": "Apache-2.0",
-    "contentHash": "384415438bc914bd807e4d932cacef8fadcba803ee7f1855e3f5b2e6eee04a9d",
-    "lastHarvestedAt": "2026-11-30T21:26:19.367Z",
+    "contentHash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
+    "lastHarvestedAt": "2026-12-01T12:03:57.048Z",
     "learningId": "learn-github-kube-rs-kube"
   },
   "weaviate-weaviate": {

@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T11:54:29.268Z",
+  "last_updated": "2026-12-01T12:04:03.929Z",
   "total_verified_learnings": 9175,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28471,
+  "total_items": 28475,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -114994,9 +114994,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for dkhamsing-open-source-ios-apps-learnings",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "1a09900a0d83f0709968a67cd133630a3f84198fa3ce734bb96b9ffa074c2056",
+      "content_hash": "edc43eaca68b3335d7e7bdacf83f393a33e330975a96e0d19b02de257cba6515",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T01:58:58.991Z"
+      "persisted_at": "2026-12-01T12:04:02.619Z"
     },
     "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change": {
       "item_id": "candidate_directive-merge-pull-request-13862-from-weaviate-jose-fix-named-vector-index-type-change",
@@ -278784,8 +278784,8 @@
       "slug": "dkhamsing-open-source-ios-apps",
       "platform": "github",
       "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-      "source_version": "ea7b5e63",
-      "content_hash": "6bc791d7955834170b2dd21d9acb22adc8bd9d29876b98a66fedbecd236e86aa",
+      "source_version": "0b9d8e92",
+      "content_hash": "ac9cca5738b323b5b7701a96d71a0a4be20ea8218fefac5db095ab4331c041df",
       "dossier_path": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md",
       "promoted_rules": [
@@ -278808,6 +278808,11 @@
           "number": 10220,
           "title": "Add Band·je",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11563,
+          "title": "Add Antenna by @munggo",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -278815,7 +278820,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T01:58:46.565Z",
+      "verified_at": "2026-12-01T12:03:53.317Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288903,7 +288908,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "fa1af685bd0b107f5c60b67dba21f279289812cdf3b725d66c7b1fe4c55c8ffc",
+      "content_hash": "7eac3a4037d1976af4baa36823937d7550bad71609d8bb89c2c6e52af759bdc3",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-dev-learnings.md",
       "promoted_rules": [],
@@ -288912,7 +288917,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T01:58:39.831Z",
+      "verified_at": "2026-12-01T12:03:45.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -288929,9 +288934,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/FLUX.1-dev Core Invariants",
       "repository": "black-forest-labs/FLUX.1-dev",
       "source_version": "hf-black-forest-labs-flux.1-dev",
-      "content_hash": "2ec49c444650b3005f56440f7fad98f1fe37510bd3f5801902227091d5d556d3",
+      "content_hash": "266dc195046579205bb30612314a3d1f791ff6fbb8a2f225eadef9821f19f333",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T01:58:40.521Z"
+      "persisted_at": "2026-12-01T12:03:45.838Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-black-forest-labs-flux-1-dev-learnings-core-i",
@@ -288941,9 +288946,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux.1-dev-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux.1-dev-learnings",
       "source_version": "HEAD",
-      "content_hash": "1f8e8a407b3803382c2d5552d92fc2162a8a61a383bd2297d704b66e138ac418",
+      "content_hash": "0ee0ba1f7e85dcf07bc5b4ddeb4433954bc9488191eee3a524fecb2a316f4935",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T01:58:51.984Z"
+      "persisted_at": "2026-12-01T12:04:00.955Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-r1": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-r1",
@@ -296237,10 +296242,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-dkhamsing-open-source-ios-apps-research-knowledge-intelligence-dkhamsing-open-so.md",
       "title": "Research & Knowledge Intelligence: dkhamsing/open-source-ios-apps Core Invariants",
       "repository": "dkhamsing/open-source-ios-apps",
-      "source_version": "5844c133",
-      "content_hash": "0d16de5de9f940eb422c47c5c047fa8cccbb5c14e221cbc57228f37d16ce9cb5",
+      "source_version": "0b9d8e92",
+      "content_hash": "3ab11d73a5cbef2a1cd624fa211b62286a65a3112e65596d416c7ea4905367c4",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:36:32.521Z"
+      "persisted_at": "2026-12-01T12:03:54.097Z"
     },
     "candidate_directive-style-split-long-complex-weir-alternatives-over-multiple-lines": {
       "item_id": "candidate_directive-style-split-long-complex-weir-alternatives-over-multiple-lines",
@@ -296274,9 +296279,9 @@
       "title": "Research & Knowledge Intelligence: dkhamsing-open-source-ios-apps-learnings Core Invariants",
       "repository": "dkhamsing-open-source-ios-apps-learnings",
       "source_version": "HEAD",
-      "content_hash": "d1d75c578dab08cfd146e8187257dea7c72aa15f969193714baa84658bd26f1c",
+      "content_hash": "40d826e05d44ed8fcff6b38ef900580698d6c4e0bf52ab06e5fd7cd9aeeeed47",
       "domain_letter": "D",
-      "persisted_at": "2026-11-28T22:37:26.528Z"
+      "persisted_at": "2026-12-01T12:04:02.387Z"
     },
     "rule-9204": {
       "learning_id": "rule-9204",
@@ -323437,8 +323442,8 @@
       "slug": "kube-rs-kube",
       "platform": "github",
       "source_url": "https://github.com/kube-rs/kube",
-      "source_version": "b5747ab0",
-      "content_hash": "384415438bc914bd807e4d932cacef8fadcba803ee7f1855e3f5b2e6eee04a9d",
+      "source_version": "e4fac1b5",
+      "content_hash": "71cd20a181b31baa79e6d2d1d8ea1825949f46157790b09dbb26fac83ea7c2f7",
       "dossier_path": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/kube-rs-kube-learnings.md",
       "promoted_rules": [
@@ -323471,6 +323476,11 @@
           "number": 11441,
           "title": "fix graceful shutdown before store is ready",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11564,
+          "title": "exec and attach hangs after the switch to simplex pipes",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -323478,7 +323488,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T21:26:19.084Z",
+      "verified_at": "2026-12-01T12:03:56.766Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -323532,10 +323542,10 @@
       "relative_path": "08_VERIFICATION/kube-rs-kube-verification-protocol-empirical-defect-shield-for-kube-rs-kube.md",
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs/kube",
       "repository": "kube-rs/kube",
-      "source_version": "b5747ab0",
-      "content_hash": "7e1a41d8e2f10878f58170d53a83a45da397cfc755ab6a54f52646b5ddd48846",
+      "source_version": "e4fac1b5",
+      "content_hash": "f05a15c15bb8434c0d0d49565b290e3a929bca3ceca88fbcf1549e3fc26891ed",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:26:20.116Z"
+      "persisted_at": "2026-12-01T12:03:57.775Z"
     },
     "rule-9816": {
       "learning_id": "rule-9816",
@@ -335902,9 +335912,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for kube-rs-kube-learnings",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "7643ddd2fe19837d592af1bb15e896987f04ade32a93d4538677144b69a97189",
+      "content_hash": "002af2934ee87bd13bae4b495cae948c01de9453b157e02517336b3f8907c9bf",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T21:27:02.494Z"
+      "persisted_at": "2026-12-01T12:04:03.929Z"
     },
     "rule-10101": {
       "learning_id": "rule-10101",
@@ -343356,10 +343366,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-kube-rs-kube-technical-construction-intelligence-kube-rs-kube-core-invariants.md",
       "title": "Technical Construction Intelligence: kube-rs/kube Core Invariants",
       "repository": "kube-rs/kube",
-      "source_version": "b5747ab0",
-      "content_hash": "8b91c91befbb012ba71c471a940ca5acf610228f139cd7834b8a63840cc0a3f6",
+      "source_version": "e4fac1b5",
+      "content_hash": "9235d507f835f13b5f4ce4fb34be3f2448ec3e712baee73035586e0177711105",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:26:19.893Z"
+      "persisted_at": "2026-12-01T12:03:57.547Z"
     },
     "rule-10286": {
       "learning_id": "rule-10286",
@@ -343407,9 +343417,9 @@
       "title": "Technical Construction Intelligence: kube-rs-kube-learnings Core Invariants",
       "repository": "kube-rs-kube-learnings",
       "source_version": "HEAD",
-      "content_hash": "10f10ccedc1e43ee699a116bf06eb5dc1c094ecb6856e8945256b457f41461a5",
+      "content_hash": "fb37d8fa75b39bfff33d0ecacf267e22decad198eb4def8f64d1e96587e5a8fe",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T21:27:02.242Z"
+      "persisted_at": "2026-12-01T12:04:03.708Z"
     },
     "rule-10287": {
       "learning_id": "rule-10287",
@@ -392729,6 +392739,58 @@
       "content_hash": "463c13ba769aec17a052a460ee64a6726008ee71f46ba9627667c2840fa24c1c",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T11:54:28.605Z"
+    },
+    "rule-11563": {
+      "learning_id": "rule-11563",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11563,
+      "title": "Add Antenna by @munggo",
+      "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
+      "source_version": "0b9d8e92",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T12:03:53.317Z"
+    },
+    "candidate_directive-add-antenna-by-munggo": {
+      "item_id": "candidate_directive-add-antenna-by-munggo",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FEUJ-add-antenna-by-munggo.md",
+      "title": "Add Antenna by @munggo",
+      "repository": "dkhamsing-open-source-ios-apps-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f7f094acb5dc3024fa680f3b75410c1b30881191691e25721d104d0d4a520648",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T12:04:02.156Z"
+    },
+    "rule-11564": {
+      "learning_id": "rule-11564",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11564,
+      "title": "exec and attach hangs after the switch to simplex pipes",
+      "source_url": "https://github.com/kube-rs/kube",
+      "source_version": "e4fac1b5",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T12:03:56.766Z"
+    },
+    "candidate_directive-exec-and-attach-hangs-after-the-switch-to-simplex-pipes": {
+      "item_id": "candidate_directive-exec-and-attach-hangs-after-the-switch-to-simplex-pipes",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-FFUR-exec-and-attach-hangs-after-the-switch-to-simplex-pipes.md",
+      "title": "exec and attach hangs after the switch to simplex pipes",
+      "repository": "kube-rs-kube-learnings",
+      "source_version": "HEAD",
+      "content_hash": "b4552940fb787719583eac03f8a5cce199303ae621e4e17101a5b9637afc1341",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T12:04:03.462Z"
     }
   },
   "ai-builder-brain": {

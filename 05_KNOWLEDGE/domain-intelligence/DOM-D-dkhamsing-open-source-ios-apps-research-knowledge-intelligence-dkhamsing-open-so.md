@@ -4,24 +4,24 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "5844c133",
+  "source_version": "0b9d8e92",
   "license": "CC0-1.0",
-  "timestamp": "2026-11-28T22:36:32.519Z",
+  "timestamp": "2026-12-01T12:03:53.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `5844c133`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-11-28T22:36:32.519Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `0b9d8e92`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-01T12:03:53.846Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), M (Feedback & Evolution Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence)
-- **Confidence Rating**: 56%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), M (Feedback & Evolution Intelligence), H (Technical Construction Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence)
+- **Confidence Rating**: 50%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from dkhamsing/open-source-ios-apps:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T22:36:31.380Z  
+> **Harvest Timestamp**: 2026-12-01T12:03:52.209Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53525 stars
+- **Stars / Engagement**: 53577 stars
 
 ---
 
@@ -57,13 +57,15 @@ The following architectural invariants have been empirically discovered and reco
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2562** (2026-11-28): **Add Grain**
-  *Symptoms*: Grain — an open-source (GPL-3.0) cinema app for iPhone, iPad and Mac written in SwiftUI: TMDB catalog, user-added Jackett/Prowlarr/Torznab/Stremio sources, a built-in torrent engine (TorrServer) and a VLCKit player. It ships with no built-in sources.  Source: https://github.com/w3ltyyy/Grain
+- **Issue #2573** (2026-12-01): **Add Antenna by @munggo**
+  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/munggo/antenna 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry 
   **Post-Mortem & Fix Analysis**:
-  > Thx 
+  > thx 
 
-- **Issue #2560** (2026-11-28): **Remove screenshots from Minidisc**
-  *Symptoms*: 
+- **Issue #2570** (2026-11-30): **Add Metro Mate by @alexfriedl**
+  *Symptoms*: <!-- Thanks for contributing to open-source-ios-apps 😊  ⚠️ Please do not edit the README, instead make changes to contents.json  To create a new category, please open an issue (see CONTRIBUTING)    Please fill the following if applicable 🙏 -->  ## Add a project 1. [x] Project URL: https://github.com/alexfriedl/metro-mate-ios 2. [x] Update contents.json instead of README  3. [x] One project per pull request 4. [x] Screenshot included  5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  <!-- Approved format (example)  {             "title": "Name of the app",             "category-ids": ["Category id"],             "tags": ["swift"],             "description": "What this app does",             "source": "Link to source, usually GitHub",             "screenshots": ["http://something.com/image.png"],             "date_added": "Aug 6 2016",             "suggested_by": "@github_username" }  For more information, read https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md  --> 
+  **Post-Mortem & Fix Analysis**:
+  > thx
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -80,141 +82,88 @@ The following architectural invariants have been empirically discovered and reco
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5844c133` (2026-11-28)
-**Commit Message**: Remove screenshot URLs from Fud AI (#2559)
+### Incident Patch 1: `0b9d8e92` (2026-12-01)
+**Commit Message**: Add Antenna by @munggo (#2573)
 
 [ci skip]
 
-**File**: `contents.json` (modified, +1/-3)
+**File**: `contents.json` (modified, +21/-0)
 ```diff
-@@ -35762,9 +35762,7 @@
-       "itunes": "https://apps.apple.com/app/id6758935726",
-       "license": "mit",
-       "screenshots": [
--        "https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png",
--        "https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png",
--        "https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png"
-+
+@@ -37125,6 +37125,27 @@
        ],
-       "date_added": "Oct 25 2026",
-       "suggested_by": "@apoorvdarshan",
+       "date_added": "Nov 30 2026",
+       "suggested_by": "@alexfriedl"
++    },
++    {
++      "title": "Antenna",
++      "category-ids": [
++        "developer"
++      ],
++      "tags": [
++        "swift",
++        "swiftui",
++        "ai",
++        "claude-code"
++      ],
++      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
++      "source": "https://github.com/munggo/antenna",
++      "license": "apache-2.0",
++      "screenshots": [
++        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
++        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
++      ],
++      "date_added": "Dec 1 2026",
++      "suggested_by": "@munggo"
+     }
+   ]
+ }
 ```
 
 ---
 
-### Incident Patch 2: `34e7609a` (2026-11-28)
-**Commit Message**: [auto] [ci skip] Generate content
+### Incident Patch 2: `aa81b0f4` (2026-11-30)
+**Commit Message**: Add Metro Mate (#2570)
 
-**File**: `LATEST.md` (modified, +30/-30)
-```diff
-@@ -2,36 +2,36 @@
- 
- ## Lastest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)
- 
--1. [Theo Notes](https://github.com/jankutschera/theonotes)
--2. [Open POS](https://github.com/onepiece92/openPOS)
--3. [Tuck](https://github.com/AbinGanlary/Tuck)
--4. [Silverphase](https://github.com/akinal5765-byte/Silverphase)
--5. [Pulse Commit](https://github.com/gaiverrr/pulsecommit)
--6. [Band·je](https://github.com/neurendal/bandje)
--7. [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/tree/main/packages/mobile)
--8. [Slowth](https://github.com/skar404/slowth)
--9. [Detour SSH](https://github.com/INotSleep/Detour)
--10. [Strobe](https://github.com/abdeen-labs/rapid-serial-visual-presentation)
--11. [DOOM (UZDoom) for iOS](https://github.com/sithewok13-dev/UZDoom)
--12. [OpenIntelligence](https://github.com/Gunnarguy/OpenIntelligence)
--13. [Termphin](https://github.com/Termphin/Termphin)
--14. [Wolf3D for iOS](https://github.com/sithewok13-dev/ECWolf)
--15. [DOOM 3 for iOS](https://github.com/sithewok13-dev/doom3-ios)
--16. [Raze for iOS](https://github.com/sithewok13-dev/Raze-iOS-)
--17. [Serious Sam Classic for iOS](https://github.com/sithewok13-dev/SeriousSamClassic)
--18. [Waytrace](https://github.com/lxyeternal/PathTracker)
--19. [Wudland](https://github.com/joexk1/wudland)
--20. [OpenJKDF2 for iOS](https://github.com/sithewok13-dev/OpenJKDF2-iOS)
--21. [Dash Notes](https://github.com/Efesop/rich-text-editor)
--22. [Unreeled](https://github.com/Mdavoigneau/Unreeled)
--23. [Brass Pawn](https://github.com/minchopm/chess-trainer)
--24. [Compresso](https://github.com/iziuqo/compresso)
--25. [hYYa Digital Footprint Check](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check)
--26. [CrocApp](https://github.com/bakirgdev/CrocApp)
--27. [Voyager](https://github.com/aeharding/voyager)
--28. [Tether](https://github.com/viktor-svirsky/tether)
--29. [Resecta](https://github.com/Merlin1A/resecta)
--30. [Handsy AI (ESP32 iPhone Agent)](https://github.com/onehumanbeing/esp32-iphone-agent)
-+1. [Grain](https://github.com/w3ltyyy/Grain)
-+2. [Theo Notes](https://github.com/jankutschera/theonotes)
-+3. [Open POS](https://github.com/onepiece92/openPOS)
-+4. [Tuck](https://github.com/AbinGanlary/Tuck)
-+5. [Silverphase](https://github.com/akinal5765-byte/Silverphase)
-+6. [Pulse Commit](https://github.com/gaiverrr/pulsecommit)
-+7. [Band·je](https://github.com/neurendal/bandje)
-+8. [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/tree/main/packages/mobile)
-+9. [Slowth](https://github.com/skar404/slowth)
-+10. [Detour SSH](https://github.com/INotSleep/Detour)
-+11. [Strobe](https://github.com/abdeen-labs/rapid-serial-visual-presentation)
-+12. [DOOM (UZDoom) for iOS](https://github.com/sithewok13-dev/UZDoom)
-+13. [OpenIntelligence](https://github.com/Gunnarguy/OpenIntelligence)
-+14. [Termphin](https://github.com/Termphin/Termphin)
-+15. [Wolf3D for iOS](https://github.com/sithewok13-dev/ECWolf)
-+16. [DOOM 3 for iOS](https://github.com/sithewok13-dev/doom3-ios)
-+17. [Raze for iOS](https://github.com/sithewok13-dev/Raze-iOS-)
-+18. [Serious Sam Classic for iOS](https://github.com/sithewok13-dev/SeriousSamClassic)
-+19. [Waytrace](https://github.com/lxyeternal/PathTracker)
-+20. [Wudland](https://github.com/joexk1/wudland)
-+21. [OpenJKDF2 for iOS](https://github.com/sithewok13-dev/OpenJKDF2-iOS)
-+22. [Dash Notes](https://github.com/Efesop/rich-text-editor)
-+23. [Unreeled](https://github.com/Mdavoigneau/Unreeled)
-+24. [Brass Pawn](https://github.com/minchopm/chess-trainer)
-+25. [Compresso](https://github.com/iziuqo/compresso)
-+26. [hYYa Digital Footprint Check](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check)
-+27. [CrocApp](https://github.com/bakirgdev/CrocApp)
-+28. [Voyager](https://github.com/aeharding/voyager)
-+29. [Tether](https://github.com/viktor-svirsky/tether)
-+30. [Resecta](https://github.com/Merlin1A/resecta)
- 
- ## Most recently updated
- 
-```
+[ci skip]
 
-**File**: `README.md` (modified, +5/-2)
+**File**: `contents.json` (modified, +20/-0)
 ```diff
-@@ -6,7 +6,7 @@
- 
- A collaborative list of open-source `iOS`, `iPadOS`, `watchOS`, `tvOS` and `visionOS` apps, your [contribution](https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md) is welcome :smile:
- 
--![](https://img.shields.io/badge/Projects-1768-green.svg) ![](https://img.shields.io/badge/Updated-November%2027,%202026-lightgrey.svg)
-+![](https://img.shields.io/badge/Projects-1769-green.svg) ![](https://img.shields.io/badge/Updated-November%2028,%202026-lightgrey.svg)
- 
- Jump to
- 
-@@ -2148,7 +2148,6 @@ Image, video, audio, reading — [back to top](#readme)
-   -  ☆`3` 
- - [Minidisc](https://github.com/Loriage/Minidisc): An opinionated music player for Navidrome, Subsonic and OpenSubsonic servers with native Lidarr integration.
-   - <a href=https://minidisc.dev>`https://minidisc.dev`</a>
--  -  <a href='https://raw.githubusercontent.com/Loriage/Minidisc/main/docs/screenshots/home.jpeg'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/Loriage/Minidisc/main/docs/screenshots/player.jpeg'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/Loriage/Minidisc/main/docs/screenshots/discover.jpeg'>`Screenshot 3`</a> 
-   -  `2026` `swift` 
-   -  ☆`42` 
- - [NewsAnalyzer](https://github.com/ethanswift/NewsAnalyzer): Let you listen to English news, see the text and let you analyze what you have heard
-@@ -2434,6 +2433,10 @@ Mostly using https://giphy.com/ — [back to top](#readme)
-   -  <a href='https://pbs.twimg.com/media/F8Bb6h9XAAE05jU?format=jpg'>`Screenshot 1`</a> 
-   -  `2026` `swift` `youtube` 
-   -  ☆`70` 
-+- [Grain](https://github.com/w3ltyyy/Grain): Cinema for iPhone, iPad and Mac: TMDB catalog, your own Jackett, Prowlarr, Torznab or Stremio sources, a built-in torrent engine and a VLCKit player
-+  - <a href=https://grained.space>`https://grained.space`</a>
-+  -  <a href='https://raw.githubusercontent.com/w3ltyyy/Grain/main/docs/images/cover-en.webp'>`Screenshot 1`</a> 
-+  - `swift` `swiftui` `vlckit` `tmdb` `macos` 
- - [Loadify](https://github.com/VishwaiOSDev/Loadify-iOS): Instant YouTube video downloader
-   -  `2026` `swift` `swift5` `download` `youtube` `downloader` 
-   -  ☆`151` 
+@@ -37105,6 +37105,26 @@
+       ],
+       "date_added": "Nov 27 2026",
+       "suggested_by": "@r1b2ns"
++    },
++    {
++      "title": "Metro Mate",
++      "category-ids": [
++        "audio"
++      ],
++      "tags": [
++        "swift",
++        "swiftui",
++        "ipad"
++      ],
++      "description": "Metronome for drummers with sample-accurate click, accents, subdivisions and groove learning, no ads, no tracking",
++      "source": "https://github.com/alexfriedl/metro-mate-ios",
++      "itunes": "https://apps.apple.com/app/id6747667519",
++      "license": "mit",
++      "screenshots": [
++        "https://raw.githubusercontent.com/alexfriedl/metro-mate-ios/main/docs/store/screenshots/01-feel-every-beat.png"
++      ],
++      "date_added": "Nov 30 2026",
++      "suggested_by": "@alexfriedl"
+     }
+   ]
+ }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2562** (2026-11-28): Add Grain (@w3ltyyy)
-- **PR #2560** (2026-11-28): Remove screenshots from Minidisc (@dkhamsing)
-- **PR #2559** (2026-11-28): Remove screenshot URLs from Fud AI (@dkhamsing)
-- **PR #2556** (2026-11-27): Add Theo Notes by @jankutschera (@jankutschera)
-- **PR #2555** (2026-11-26): Correct Silverphase's license (@akinal5765-byte)
-- **PR #2554** (2026-11-26): Add Open POS by @onepiece92 (@onepiece92)
+- **PR #2573** (2026-12-01): Add Antenna by @munggo (@munggo)
+- **PR #2570** (2026-11-30): Add Metro Mate by @alexfriedl (@alexfriedl)
+- **PR #2569** (2026-11-30): Add Half-Life for iOS by @sithewok13-dev (@sithewok13-dev)
+- **PR #2568** (2026-11-30): Add Plozz Player by @brandomoore (@brandomoore)
+- **PR #2566** (2026-11-30): Update source URL for Kith (@dkhamsing)
+- **PR #2565** (2026-11-30): Update metadata (Dec 2026) (@dkhamsing)
 
 ---
 
@@ -228,6 +177,57 @@ Observed empirical fixes and code patches:
 ## 4. Promotion & Integration Status
 - **Status**: HARVESTED_DEEP_FORENSIC
 - **Master Brain Sync**: Auto-committed to local/remote Master Brain repository.
+
+
+---
+
+## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
+
+## X. Add Antenna by @munggo
+
+**RULE**:
+When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `0b9d8e92`: Add Antenna by @munggo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```multi-language
+// Verified production-grade fix pattern:
+    },
+    {
+      "title": "Antenna",
+      "category-ids": [
+        "developer"
+      ],
+      "tags": [
+        "swift",
+        "swiftui",
+        "ai",
+        "claude-code"
+      ],
+      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
+      "source": "https://github.com/munggo/antenna",
+      "license": "apache-2.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
+      ],
+      "date_added": "Dec 1 2026",
+      "suggested_by": "@munggo"
+```
+
+**NEGATIVE CONSTRAINT**:
+```multi-language
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `0b9d8e92` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

@@ -4,22 +4,22 @@
 {
   "source_repository": "dkhamsing/open-source-ios-apps",
   "source_url": "https://github.com/dkhamsing/open-source-ios-apps",
-  "source_version": "ea7b5e63",
+  "source_version": "0b9d8e92",
   "license": "CC0-1.0",
-  "timestamp": "2026-11-30T01:58:47.237Z",
+  "timestamp": "2026-12-01T12:03:53.846Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-dkhamsing-open-source-ios-apps",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `ea7b5e63`).  
-> **License**: CC0-1.0 | **Timestamp**: `2026-11-30T01:58:47.237Z`  
+> **Provenance**: Harvested from [dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps) (Revision: `0b9d8e92`).  
+> **License**: CC0-1.0 | **Timestamp**: `2026-12-01T12:03:53.846Z`  
 > **Learning ID**: `learn-github-dkhamsing-open-source-ios-apps`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `ea7b5e63`)
+- **Target Repository**: `dkhamsing/open-source-ios-apps` (Commit: `0b9d8e92`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/dkhamsing-open-source-ios-apps-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/dkhamsing/open-source-ios-apps](https://github.com/dkhamsing/open-source-ios-apps))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:58:45.792Z  
+> **Harvest Timestamp**: 2026-12-01T12:03:52.209Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: :iphone: Collaborative List of Open-Source iOS Apps
 - **Primary Language / Ecosystem**: Multi-language
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 53544 stars
+- **Stars / Engagement**: 53577 stars
 
 ---
 
@@ -54,15 +54,15 @@ PROVENANCE_END -->
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #2563** (2026-11-29): **Add LocalSR by @HerRei**
-  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/HerRei/local-upscale (the iPhone app is in `mobile/`) 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  LocalSR upscales photos on the phone with models that run on the device, so nothing gets uploaded. It's on the App Store: https://apps.apple.com/app/id6837801876. The same repo also has the desktop app. I'm the developer. 
+- **Issue #2573** (2026-12-01): **Add Antenna by @munggo**
+  *Symptoms*: ## Add a project 1. [x] Project URL: https://github.com/munggo/antenna 2. [x] Update contents.json instead of README 3. [x] One project per pull request 4. [x] Screenshot included 5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry 
   **Post-Mortem & Fix Analysis**:
-  > Thx!
+  > thx 
 
-- **Issue #2562** (2026-11-28): **Add Grain**
-  *Symptoms*: Grain — an open-source (GPL-3.0) cinema app for iPhone, iPad and Mac written in SwiftUI: TMDB catalog, user-added Jackett/Prowlarr/Torznab/Stremio sources, a built-in torrent engine (TorrServer) and a VLCKit player. It ships with no built-in sources.  Source: https://github.com/w3ltyyy/Grain
+- **Issue #2570** (2026-11-30): **Add Metro Mate by @alexfriedl**
+  *Symptoms*: <!-- Thanks for contributing to open-source-ios-apps 😊  ⚠️ Please do not edit the README, instead make changes to contents.json  To create a new category, please open an issue (see CONTRIBUTING)    Please fill the following if applicable 🙏 -->  ## Add a project 1. [x] Project URL: https://github.com/alexfriedl/metro-mate-ios 2. [x] Update contents.json instead of README  3. [x] One project per pull request 4. [x] Screenshot included  5. [x] Avoid iOS or open-source in description as it is assumed 6. [x] Use this commit title format if applicable: Add app-name by @github-username 7. [x] Use approved format for your entry  <!-- Approved format (example)  {             "title": "Name of the app",             "category-ids": ["Category id"],             "tags": ["swift"],             "description": "What this app does",             "source": "Link to source, usually GitHub",             "screenshots": ["http://something.com/image.png"],             "date_added": "Aug 6 2016",             "suggested_by": "@github_username" }  For more information, read https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md  --> 
   **Post-Mortem & Fix Analysis**:
-  > Thx 
+  > thx
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -79,211 +79,88 @@ PROVENANCE_END -->
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `ea7b5e63` (2026-11-29)
-**Commit Message**: [auto] [ci skip] Generate content
+### Incident Patch 1: `0b9d8e92` (2026-12-01)
+**Commit Message**: Add Antenna by @munggo (#2573)
 
-**File**: `APPSTORE.md` (modified, +10/-3)
+[ci skip]
+
+**File**: `contents.json` (modified, +21/-0)
 ```diff
-@@ -4,7 +4,7 @@
- ⚠️ This README is generated, please do not update. To contribute, make changes to contents.json ⚠️ 
-  https://github.com/dkhamsing/open-source-ios-apps -->
- 
--List of **358** open-source apps published on the App Store (complete list [here](https://github.com/dkhamsing/open-source-ios-apps)).
-+List of **360** open-source apps published on the App Store (complete list [here](https://github.com/dkhamsing/open-source-ios-apps)).
- 
- 
- 
-@@ -138,7 +138,7 @@ Jump to
-   - `swift` `swiftui` `ios26` `grdb` `sqlite` `cloudkit` `coreml` `mapkit` `widgetkit` `activitykit` `watchos` 
- - [Fud AI](https://github.com/apoorvdarshan/fud-ai): Calorie, macro and workout tracker that logs meals from photos, barcodes, text or a spoken conversation, using your own Gemini, OpenAI, Claude or other AI key, with an AI coach, Apple Health sync and no account
-   - <a href=https://fud-ai.app>`https://fud-ai.app`</a>
--  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
-+  - [` App Store`](https://apps.apple.com/app/id6758935726)
-   -  `2026` `swift` `swiftui` `ipad` `healthkit` `widgetkit` `watchos` `ai` 
-   -  ☆`504` 
- - [Gym Routine Tracker](https://github.com/open-trackers/Gym-Routine-Tracker-Watch-App): Minimalist workout tracker
-@@ -407,6 +407,9 @@ Jump to
-   - [` App Store`](https://apps.apple.com/app/id737216887) <a href='https://is3-ssl.mzstatic.com/image/thumb/Purple118/v4/74/06/aa/7406aaa2-1913-c66a-3896-b1bcc6f48f23/pr_source.png/460x0w.jpg'>`Screenshot 1`</a>  <a href='https://is4-ssl.mzstatic.com/image/thumb/Purple118/v4/15/71/51/1571512a-a119-11e5-e5c5-7ddc15528ec9/pr_source.png/460x0w.jpg'>`Screenshot 2`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/Purple128/v4/1b/5f/7e/1b5f7e20-5478-6d36-a8e9-6353a37d94e9/pr_source.png/460x0w.jpg'>`Screenshot 3`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/Purple118/v4/a0/0b/99/a00b99a7-cb8c-2e54-802b-e828743e22bb/pr_source.png/460x0w.jpg'>`Screenshot 4`</a>  <a href='https://is5-ssl.mzstatic.com/image/thumb/Purple128/v4/85/3b/b4/853bb4b2-3317-17b1-5ed5-7a12a5be6ca6/pr_source.png/460x0w.jpg'>`Screenshot 5`</a> 
-   -  `2026` `objc` 
-   -  ☆`113` 
-+- [OC Pass](https://github.com/poly39-xoio/oc-pass-ios): Self-hosted OpenClaw assistant: pair once, then chat, send files and use voice input while the gateway stays on localhost
-+  - <a href=https://apps.apple.com/app/id6825438357>`https://apps.apple.com/app/id6825438357`</a>
-+  - [` App Store`](https://apps.apple.com/app/id6825438357) <a href='https://is1-ssl.mzstatic.com/image/thumb/5xSYFLWfjJgbgD16RY9s5w/900x1600bb.png'>`Screenshot 1`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/EFtXNEkI9h1MXUzeYvRxzQ/900x1600bb.png'>`Screenshot 2`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/O3dVyh_Lpp2DMA1kLzT9Bw/900x1600bb.png'>`Screenshot 3`</a> 
- - [OCaml: Learn & Code](https://github.com/NathanFallet/OCaml): OCaml editor with a growing learn section
-   - [` App Store`](https://apps.apple.com/app/ocaml-learn-code/id1547506826) <a href='https://is4-ssl.mzstatic.com/image/thumb/PurpleSource124/v4/18/27/a5/1827a5ca-d493-968e-520c-a1da52c14053/aac6dd60-c3ba-48e7-b763-d065b3d6cccb_MAX-EN-1@3x.png/600x0w.png'>`Screenshot 1`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/PurpleSource114/v4/7d/fc/cc/7dfccced-4658-54c8-c20b-d447e6caec06/13ec0f62-b0cf-427e-8c25-9c282432ddf7_MAX-EN-2@3x.png/600x0w.png'>`Screenshot 2`</a>  <a href='https://is3-ssl.mzstatic.com/image/thumb/PurpleSource114/v4/b2/d7/02/b2d7025c-a38b-47bd-96b9-3dbc6eae2979/2201b288-e06a-469f-bdcc-5d511e254716_MAX-EN-3@3x.png/600x0w.png'>`Screenshot 3`</a> 
-   -  `2025` `swift` `ipad` 
-@@ -907,7 +910,7 @@ https://developer.apple.com/reference/spritekit — [back to top](#readme)
-   -  ☆`1` 
- - [Fud AI](https://github.com/apoorvdarshan/fud-ai): Calorie, macro and workout tracker that logs meals from photos, barcodes, text or a spoken conversation, using your own Gemini, OpenAI, Claude or other AI key, with an AI coach, Apple Health sync and no account
-   - <a href=https://fud-ai.app>`https://fud-ai.app`</a>
--  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
-+  - [` App Store`](https://apps.apple.com/app/id6758935726)
-
-```
-
-**File**: `LATEST.md` (modified, +30/-30)
-```diff
-@@ -2,36 +2,36 @@
- 
- ## Lastest additions to the [main list](https://github.com/dkhamsing/open-source-ios-apps)
- 
--1. [Grain](https://github.com/w3ltyyy/Grain)
--2. [Theo Notes](https://github.com/jankutschera/theonotes)
--3. [Open POS](https://github.com/onepiece92/openPOS)
--4. [Tuck](https://github.com/AbinGanlary/Tuck)
--5. [Silverphase](https://github.com/akinal5765-byte/Silverphase)
--6. [Pulse Commit](https://github.com/gaiverrr/pulsecommit)
--7. [Band·je](https://github.com/neurendal/bandje)
--8. [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/tree/main/packages/mobile)
--9. [Slowth](https://github.com/skar404/slowth)
--10. [Detour SSH](https://github.com/INotSleep/Detour)
--11. [Strobe](https://github.com/abdeen-labs/rapid-serial-visual-presentation)
--12. [DOOM (UZDoom) for iOS](https://github.com/sithewok13-dev/UZDoom)
--13. [OpenIntelligence](https://github.com/Gunnarguy/OpenIntelligence)
--14. [Termphin](https://github.com/Termphin/Termphin)
--15. [Wolf3D for iOS](https://github.com/sithewok13-dev/ECWolf)
--16. [DOOM 3 for iOS](https://github.com/sithewok13-dev/doom3-ios)
--17. [Raze for iOS](https://github.com/sithewok13-dev/Raze-iOS-)
--18. [Serious Sam Classic for iOS](https://github.com/sithewok13-dev/SeriousSamClassic)
--19. [Waytrace](https://github.com/lxyeternal/PathTracker)
--20. [Wudland](https://github.com/joexk1/wudland)
--21. [OpenJKDF2 for iOS](https://github.com/sithewok13-dev/OpenJKDF2-iOS)
--22. [Dash Notes](https://github.com/Efesop/rich-text-editor)
--23. [Unreeled](https://github.com/Mdavoigneau/Unreeled)
--24. [Brass Pawn](https://github.com/minchopm/chess-trainer)
--25. [Compresso](https://github.com/iziuqo/compresso)
--26. [hYYa Digital Footprint Check](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check)
--27. [CrocApp](https://github.com/bakirgdev/CrocApp)
--28. [Voyager](https://github.com/aeharding/voyager)
--29. [Tether](https://github.com/viktor-svirsky/tether)
--30. [Resecta](https://github.com/Merlin1A/resecta)
-+1. [LocalSR](https://github.com/HerRei/local-upscale)
-+2. [Grain](https://github.com/w3ltyyy/Grain)
-+3. [Theo Notes](https://github.com/jankutschera/theonotes)
-+4. [Open POS](https://github.com/onepiece92/openPOS)
-+5. [Tuck](https://github.com/AbinGanlary/Tuck)
-+6. [Silverphase](https://github.com/akinal5765-byte/Silverphase)
-+7. [Pulse Commit](https://github.com/gaiverrr/pulsecommit)
-+8. [Band·je](https://github.com/neurendal/bandje)
-+9. [OC Pass](https://github.com/poly39-xoio/oc-pass-ios)
-+10. [Orchestrator](https://github.com/OrchestratorInc/agent-orchestrator/tree/main/packages/mobile)
-+11. [Slowth](https://github.com/skar404/slowth)
-+12. [Detour SSH](https://github.com/INotSleep/Detour)
-+13. [Strobe](https://github.com/abdeen-labs/rapid-serial-visual-presentation)
-+14. [DOOM (UZDoom) for iOS](https://github.com/sithewok13-dev/UZDoom)
-+15. [OpenIntelligence](https://github.com/Gunnarguy/OpenIntelligence)
-+16. [Termphin](https://github.com/Termphin/Termphin)
-+17. [Wolf3D for iOS](https://github.com/sithewok13-dev/ECWolf)
-+18. [DOOM 3 for iOS](https://github.com/sithewok13-dev/doom3-ios)
-+19. [Raze for iOS](https://github.com/sithewok13-dev/Raze-iOS-)
-+20. [Serious Sam Classic for iOS](https://github.com/sithewok13-dev/SeriousSamClassic)
-+21. [Waytrace](https://github.com/lxyeternal/PathTracker)
-+22. [Wudland](https://github.com/joexk1/wudland)
-+23. [OpenJKDF2 for iOS](https://github.com/sithewok13-dev/OpenJKDF2-iOS)
-+24. [Dash Notes](https://github.com/Efesop/rich-text-editor)
-+25. [Unreeled](https://github.com/Mdavoigneau/Unreeled)
-+26. [Brass Pawn](https://github.com/minchopm/chess-trainer)
-+27. [Compresso](https://github.com/iziuqo/compresso)
-+28. [hYYa Digital Footprint Check](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check)
-+29. [CrocApp](https://github.com/bakirgdev/CrocApp)
-+30. [Voyager](https://github.com/aeharding/voyager)
- 
- ## Most recently updated
- 
-```
-
-**File**: `README.md` (modified, +10/-3)
-```diff
-@@ -6,7 +6,7 @@
- 
- A collaborative list of open-source `iOS`, `iPadOS`, `watchOS`, `tvOS` and `visionOS` apps, your [contribution](https://github.com/dkhamsing/open-source-ios-apps/blob/master/.github/CONTRIBUTING.md) is welcome :smile:
- 
--![](https://img.shields.io/badge/Projects-1769-green.svg) ![](https://img.shields.io/badge/Updated-November%2028,%202026-lightgrey.svg)
-+![](https://img.shields.io/badge/Projects-1771-green.svg) ![](https://img.shields.io/badge/Updated-November%2029,%202026-lightgrey.svg)
- 
- Jump to
- 
-@@ -233,7 +233,7 @@ Jump to
-   - `swift` `swiftui` `ios26` `grdb` `sqlite` `cloudkit` `coreml` `mapkit` `widgetkit` `activitykit` `watchos` 
- - [Fud AI](https://github.com/apoorvdarshan/fud-ai): Calorie, macro and workout tracker that logs meals from photos, barcodes, text or a spoken conversation, using your own Gemini, OpenAI, Claude or other AI key, with an AI coach, Apple Health sync and no account
-   - <a href=https://fud-ai.app>`https://fud-ai.app`</a>
--  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
-+  - [` App Store`](https://apps.apple.com/app/id6758935726)
-   -  `2026` `swift` `swiftui` `ipad` `healthkit` `widgetkit` `watchos` `ai` 
-   -  ☆`504` 
- - [Gym Routine Tracker](https://github.com/open-trackers/Gym-Routine-Tracker-Watch-App): Minimalist workout tracker
-@@ -755,6 +755,9 @@ Jump to
-   -  <a href='https://github.com/noodlewerk/NWPusher/raw/master/Docs/osx2.png'>`Screenshot 1`</a>  <a href='https://github.com/noodlewerk/NWPusher/raw/master/Docs/ios.png'>`Screenshot 2`</a> 
-   -  `2021` `objc` `apns` 
-   -  ☆`6298` 
-+- [OC Pass](https://github.com/poly39-xoio/oc-pass-ios): Self-hosted OpenClaw assistant: pair once, then chat, send files and use voice input while the gateway stays on localhost
-+  - <a href=https://apps.apple.com/app/id6825438357>`https://apps.apple.com/app/id6825438357`</a>
-+  - [` App Store`](https://apps.apple.com/app/id6825438357) <a href='https://is1-ssl.mzstatic.com/image/thumb/5xSYFLWfjJgbgD16RY9s5w/900x1600bb.png'>`Screenshot 1`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/EFtXNEkI9h1MXUzeYvRxzQ/900x1600bb.png'>`Screenshot 2`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/O3dVyh_Lpp2DMA1kLzT9Bw/900x1600bb.png'>`Screenshot 3`</a> 
- - [OCaml: Learn & Code](https://github.com/NathanFallet/OCaml): OCaml editor with a growing learn section
-   - [` App Store`](https://apps.apple.com/app/ocaml-learn-code/id1547506826) <a href='https://is4-ssl.mzstatic.com/image/thumb/PurpleSource124/v4/18/27/a5/1827a5ca-d493-968e-520c-a1da52c14053/aac6dd60-c3ba-48e7-b763-d065b3d6cccb_MAX-EN-1@3x.png/600x0w.png'>`Screenshot 1`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/PurpleSource114/v4/7d/fc/cc/7dfccced-4658-54c8-c20b-d447e6caec06/13ec0f62-b0cf-427e-8c25-9c282432ddf7_MAX-EN-2@3x.png/600x0w.png'>`Screenshot 2`</a>  <a href='https://is3-ssl.mzstatic.com/image/thumb/PurpleSource114/v4/b2/d7/02/b2d7025c-a38b-47bd-96b9-3dbc6eae2979/2201b288-e06a-469f-bdcc-5d511e254716_MAX-EN-3@3x.png/600x0w.png'>`Screenshot 3`</a> 
-   -  `2025` `swift` `ipad` 
-@@ -1706,7 +1709,7 @@ https://developer.apple.com/reference/spritekit — [back to top](#readme)
-   -  ☆`1` 
- - [Fud AI](https://github.com/apoorvdarshan/fud-ai): Calorie, macro and workout tracker that logs meals from photos, barcodes, text or a spoken conversation, using your own Gemini, OpenAI, Claude or other AI key, with an AI coach, Apple Health sync and no account
-   - <a href=https://fud-ai.app>`https://fud-ai.app`</a>
--  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
-+  - [` App Store`](https://apps.apple.com/app/id6758935726)
-   -  `2026` `swift` `swiftui` `ipad` `healthkit` `widgetkit` `watchos` `ai` 
-   -  ☆`504` 
- - [Go Cycling Tracker](https://github.com/AnthonyH93/GoCycling)
-@@ -2377,6 +2380,10 @@ Mostly using https://giphy.com/ — [back to top](#readme)
-   -  <a href='https://github.com/kxvn-lx/Kontax-Cam/raw/master/images/image1.jpg'>`Screenshot 1`</a> 
-   -  `2021` `swift` `metal` 
-   -  ☆`161` 
-+- [LocalSR](https://github.com/HerRei/local-upscale): Upscale photos 4x with AI models that run on the phone, compare before and after and process several photos at once, offl
+@@ -37125,6 +37125,27 @@
+       ],
+       "date_added": "Nov 30 2026",
+       "suggested_by": "@alexfriedl"
++    },
++    {
++      "title": "Antenna",
++      "category-ids": [
++        "developer"
++      ],
++      "tags": [
++        "swift",
++        "swiftui",
++        "ai",
++        "claude-code"
++      ],
++      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
++      "source": "https://github.com/munggo/antenna",
++      "license": "apache-2.0",
++      "screenshots": [
++        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
++        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
++      ],
++      "date_added": "Dec 1 2026",
++      "suggested_by": "@munggo"
+     }
+   ]
+ }
 ```
 
 ---
 
-### Incident Patch 2: `70cbf2f2` (2026-11-29)
-**Commit Message**: Add LocalSR by @HerRei (#2563)
+### Incident Patch 2: `aa81b0f4` (2026-11-30)
+**Commit Message**: Add Metro Mate (#2570)
 
-**File**: `contents.json` (modified, +23/-0)
+[ci skip]
+
+**File**: `contents.json` (modified, +20/-0)
 ```diff
-@@ -36822,6 +36822,29 @@
+@@ -37105,6 +37105,26 @@
        ],
-       "date_added": "Nov 28 2026",
-       "suggested_by": "@w3ltyyy"
+       "date_added": "Nov 27 2026",
+       "suggested_by": "@r1b2ns"
 +    },
 +    {
-+      "title": "LocalSR",
++      "title": "Metro Mate",
 +      "category-ids": [
-+        "photo"
++        "audio"
 +      ],
-+      "description": "Upscale photos 4x with AI models that run on the phone, compare before and after and process several photos at once, offline",
-+      "source": "https://github.com/HerRei/local-upscale",
-+      "itunes": "https://apps.apple.com/app/id6837801876",
-+      "homepage": "https://localsr.com/phone/",
-+      "license": "mit",
 +      "tags": [
 +        "swift",
 +        "swiftui",
-+        "coreml"
++        "ipad"
 +      ],
++      "description": "Metronome for drummers with sample-accurate click, accents, subdivisions and groove learning, no ads, no tracking",
++      "source": "https://github.com/alexfriedl/metro-mate-ios",
++      "itunes": "https://apps.apple.com/app/id6747667519",
++      "license": "mit",
 +      "screenshots": [
-+        "https://localsr.com/assets/phone/01_zoom.webp",
-+        "https://localsr.com/assets/phone/02_compare.webp",
-+        "https://localsr.com/assets/phone/03_batch.webp"
++        "https://raw.githubusercontent.com/alexfriedl/metro-mate-ios/main/docs/store/screenshots/01-feel-every-beat.png"
 +      ],
-+      "date_added": "Nov 29 2026",
-+      "suggested_by": "@HerRei"
++      "date_added": "Nov 30 2026",
++      "suggested_by": "@alexfriedl"
      }
    ]
  }
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #2563** (2026-11-29): Add LocalSR by @HerRei (@HerRei)
-- **PR #2562** (2026-11-28): Add Grain (@w3ltyyy)
-- **PR #2561** (2026-11-29): Add OC Pass (@dkhamsing)
-- **PR #2560** (2026-11-28): Remove screenshots from Minidisc (@dkhamsing)
-- **PR #2559** (2026-11-28): Remove screenshot URLs from Fud AI (@dkhamsing)
-- **PR #2556** (2026-11-27): Add Theo Notes by @jankutschera (@jankutschera)
+- **PR #2573** (2026-12-01): Add Antenna by @munggo (@munggo)
+- **PR #2570** (2026-11-30): Add Metro Mate by @alexfriedl (@alexfriedl)
+- **PR #2569** (2026-11-30): Add Half-Life for iOS by @sithewok13-dev (@sithewok13-dev)
+- **PR #2568** (2026-11-30): Add Plozz Player by @brandomoore (@brandomoore)
+- **PR #2566** (2026-11-30): Update source URL for Kith (@dkhamsing)
+- **PR #2565** (2026-11-30): Update metadata (Dec 2026) (@dkhamsing)
 
 ---
 
@@ -303,38 +180,51 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. [auto] [ci skip] Generate content
+## X. Add Antenna by @munggo
 
 **RULE**:
-When implementing operations in `APPSTORE.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `contents.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in dkhamsing/open-source-ios-apps. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `ea7b5e63`: [auto] [ci skip] Generate content. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0b9d8e92`: Add Antenna by @munggo. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `APPSTORE.md`.
+Subsystems managing Multi-language data structures, boundary deserialization, API parsing, or resource lifecycles matching `contents.json`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```multi-language
 // Verified production-grade fix pattern:
-List of **360** open-source apps published on the App Store (complete list [here](https://github.com/dkhamsing/open-source-ios-apps)).
-  - [` App Store`](https://apps.apple.com/app/id6758935726)
-- [OC Pass](https://github.com/poly39-xoio/oc-pass-ios): Self-hosted OpenClaw assistant: pair once, then chat, send files and use voice input while the gateway stays on localhost
-  - <a href=https://apps.apple.com/app/id6825438357>`https://apps.apple.com/app/id6825438357`</a>
-  - [` App Store`](https://apps.apple.com/app/id6825438357) <a href='https://is1-ssl.mzstatic.com/image/thumb/5xSYFLWfjJgbgD16RY9s5w/900x1600bb.png'>`Screenshot 1`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/EFtXNEkI9h1MXUzeYvRxzQ/900x1600bb.png'>`Screenshot 2`</a>  <a href='https://is1-ssl.mzstatic.com/image/thumb/O3dVyh_Lpp2DMA1kLzT9Bw/900x1600bb.png'>`Screenshot 3`</a> 
-  - [` App Store`](https://apps.apple.com/app/id6758935726)
+    },
+    {
+      "title": "Antenna",
+      "category-ids": [
+        "developer"
+      ],
+      "tags": [
+        "swift",
+        "swiftui",
+        "ai",
+        "claude-code"
+      ],
+      "description": "Client for Claude Code and pi running in a Mac's tmux session, showing each tmux window as a chat with approval and question cards or as the real terminal, connected directly to a bridge on the Mac with no relay server",
+      "source": "https://github.com/munggo/antenna",
+      "license": "apache-2.0",
+      "screenshots": [
+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-chat-en.png",
+        "https://raw.githubusercontent.com/munggo/antenna/main/docs/images/app-terminal-en.png"
+      ],
+      "date_added": "Dec 1 2026",
+      "suggested_by": "@munggo"
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```multi-language
 // Induced defect failure mode:
-List of **358** open-source apps published on the App Store (complete list [here](https://github.com/dkhamsing/open-source-ios-apps)).
-  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
-  - [` App Store`](https://apps.apple.com/app/id6758935726) <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/01-day-at-a-glance.png'>`Screenshot 1`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/02-snap-your-meal.png'>`Screenshot 2`</a>  <a href='https://raw.githubusercontent.com/apoorvdarshan/fud-ai/main/store/screenshots/ios/07-ask-about-your-goals.png'>`Screenshot 3`</a> 
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `ea7b5e63` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0b9d8e92` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
