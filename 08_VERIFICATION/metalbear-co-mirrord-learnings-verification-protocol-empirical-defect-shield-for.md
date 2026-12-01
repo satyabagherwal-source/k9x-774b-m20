@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-29T23:57:30.661Z",
+  "timestamp": "2026-12-01T06:44:55.368Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-metalbear-co-mirrord-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [metalbear-co-mirrord-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-29T23:57:30.661Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T06:44:55.368Z`  
 > **Learning ID**: `LEARN-EVO-metalbear-co-mirrord-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source**: github ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
-> **Source Version**: `c6a57ad2`  
+> **Source Version**: `12f4c628`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T23:57:09.765Z  
+> **Timestamp**: 2026-12-01T06:44:43.482Z  
 > **Learning ID**: `learn-github-metalbear-co-mirrord`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/metalbear-co-mirrord-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/metalbear-co/mirrord](https://github.com/metalbear-co/mirrord))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T23:57:09.759Z  
+> **Harvest Timestamp**: 2026-12-01T06:44:43.361Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -52,7 +52,7 @@ PROVENANCE_END -->
 - **Description**: Run any process, on your machine or in an AI agent's environment, as if it were a pod in your Kubernetes cluster: real env vars, DNS, network, traffic.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 5434 stars
+- **Stars / Engagement**: 5435 stars
 
 ---
 
@@ -1517,735 +1517,861 @@ impl TargetRoot {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c6a57ad2` (2026-11-29)
-**Commit Message**: Add an Air-gapped Clusters page (#5273)
+### Incident Patch 1: `5e1d5681` (2026-11-30)
+**Commit Message**: ui: add a Replay tab to the session view (#5341)
 
-* Add an Air-gapped Clusters page
+* ui: release the sessions lock before a session's route handler runs
 
-Explains when to use a license certificate or a License Server, which
-chart and images to copy, how to set up and renew the certificate, and
-that usage telemetry can be turned off on Enterprise.
+The middleware that finds the client of a session held the read lock
+on the sessions while the route handler ran, so for as long as the
+session took to answer. tokio's `RwLock` gives a waiting writer
+priority, so while one handler waited, the next monitor event queued a
+writer, and every other request to the `mirrord ui` server then waited
+behind that writer. The chaos routes answer quickly, so this needed a
+session that doesn't answer, for example one that is stopped in a
+debugger. The next commit adds a route that waits for the user's
+application for as long as it takes.
 
-The certificate setup moves here from the Operator page, which pointed
-at license.file.secret.data. The chart reads the certificate from
-license.file.data, so the old YAML fails helm template.
+The middleware now clones the client and releases the lock before it
+calls the handler.
 
-The Security, License Server and What is mirrord? pages said an
-air-gapped deployment sends nothing. The Operator sends anonymized
-usage telemetry until operator.disableTelemetries is set, so they now
-say telemetry can be turned off.
+Tested with a local build and the route of the next commit: while
+three replays that take four seconds each were held open through the
+server, and the session reported an event for each of six new
+requests, other calls to the server took under 5 ms.
 
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+Co-Authored-By: Claude Fable 5.2 <[REDACTED_EMAIL]>
 
-* Move the license key setup to the License Server page
+* ui: add a Replay tab to the session view
 
-The license key is deprecated for cloud authentication, so its only
-current use is authenticating Operators to a License Server. The
-Operator reference keeps the deprecation note and points there, and
-the License Server page gains the license.keyRef alternative.
+The session view of `mirrord ui` gets a Replay tab next to Co
 
-Both helm install commands on the License Server page had no release
-name, which Helm refuses.
-
-🤖 Generated with
-
-**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
+**File**: `changelog.d/+replay-ui-tab.added.md` (added, +1/-0)
 ```diff
-@@ -135,6 +135,7 @@
- * [Scalability](managing-mirrord/scalability.md)
- * [Node Upgrades and Scale-Down](managing-mirrord/node-upgrades.md)
- * [Licensing](managing-mirrord/licensing.md)
-+* [Air-gapped Clusters](managing-mirrord/air-gapped.md)
- * [License Server](managing-mirrord/license-server.md)
- * [Versioning](managing-mirrord/versioning.md)
- * [Jira Integration](managing-mirrord/jira-integration.md)
+@@ -0,0 +1 @@
++Added a Replay tab to the session view of `mirrord ui`, which lists the HTTP requests of a local session and sends them to your application again.
 ```
 
-**File**: `docs/docs/getting-started/install-the-operator.md` (modified, +5/-4)
+**File**: `mirrord/cli/src/ui.rs` (modified, +1/-0)
 ```diff
-@@ -17,18 +17,19 @@ There are two ways to install it:
- - **[Default install](#default-install):** one command, `mirrord operator install`, with the chart's default settings. Use it unless one of the Helm cases below applies.
- - **[Custom install with Helm](#custom-install-with-helm):** if your platform team manages cluster software with Helm or GitOps, or you need to change a default. For example, your nodes can't pull images from `ghcr.io` (see [Using an Internal Registry](../managing-mirrord/operator.md#using-an-internal-registry-optional)), you want a namespace other than `mirrord`, or you run OpenShift, GKE Autopilot, or EKS with an overlay CNI such as Calico.
+@@ -55,6 +55,7 @@ mod chaos;
+ mod daemon;
+ pub(crate) mod db_portforwards;
+ mod error;
++mod replay;
+ pub mod server;
+ mod wizard;
  
--If your cluster is isolated from the internet and external networks, for example for security or compliance, see [Air-gapped / offline clusters](../managing-mirrord/operator.md#air-gapped-offline-clusters-enterprise) (Enterprise only).
-+If your cluster is isolated from the internet and external networks, for example for security or compliance, see [Air-gapped Clusters](../managing-mirrord/air-gapped.md) (Enterprise only).
- 
- ## Requirements
- 
- - A mirrord for Teams license (Team or Enterprise) or a 7-day trial. To start the trial, sign up at [app.metalbear.com](https://app.metalbear.com), or run the [default install](#default-install) and sign up on the login page it opens.
- - Kubernetes `1.22` or later. Some features need a newer version, listed in [Which Kubernetes versions does mirrord support?](../faq/limitations.md#which-kubernetes-versions-does-mirrord-support)
--- Permission to create cluster-scoped objects, such as CRDs, ClusterRoles, and an APIService. In most clusters, that's the `cluster-admin` role. You need it only to install: the Operator itself runs with its own, narrower role (see [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster)).
--- Nodes running `linux/amd64` or `linux/arm64`, with Linux kernel 5.4 or later and a containerd, CRI-O, or Docker runtime.
-+- Permission to create cluster-scoped objects: CRDs, ClusterRoles, an APIService, and a PriorityClass for agent pods. In most clusters, that's the `cluster-admin` role. You need it only to install: the Operator itself runs with its own, narrower role (see [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster)).
-+- Nodes running `linux/amd64` or `linux/arm64`. Nodes where agents run need Linux kernel 5.4 or later and a containerd, CRI-O, or Docker runtime. Most features work with older kernels, but traffic stealing can be unreliable before 5.4. An agent for a target runs on the same node as the target pod. A targetless agent can run on any node.
- - The Kubernetes API server can reach the Operator pods over TCP, on the port in the `operator.port` Helm value (443 by default). Private clusters often need a firewall rule for this. For an example, see [this GKE issue](../troubleshooting/common-issues.md#mirrord-operator-status-fails-with-503-service-unavailable-on-gke). If the API server can't reach the IP addresses of pods, as on EKS with an overlay CNI such as Calico, see [EKS with an overlay CNI](../managing-mirrord/operator.md#eks-with-an-overlay-cni).
-+- The Operator can send HTTPS requests to `app.metalbear.com` (license) and `analytics.metalbear.com` (telemetry). Whether telemetry is required depends on your license, see [What data does the mirrord Operator send to MetalBear cloud?](../managing-mirrord/security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud).
- - Your nodes can pull the mirrord images from `ghcr.io/metalbear-co`. Some features pull other public images, such as the database images for DB branching. If your nodes can't reach these registries, see [Using an Internal Registry](../managing-mirrord/operator.md#using-an-internal-registry-optional).
- 
--For details on each requirement, see [Requirements](../managing-mirrord/operator.md#requirements) on the Operator page.
-+The Operator runs as one pod by default, and agents run only while sessions use them. For the default CPU and memory values, see [Scalability](../managing-mirrord/scalability.md).
- 
- {% hint style="warning" %}
- **Security:** the Operator runs inside your cluster and sends MetalBear only license checks and usage metrics. The metrics are anonymized unless identity sharing is on for your organization's API key. In a single cluster, developers can only use mirrord on workloads their own Kubernetes access already lets them see. Before you install, read [What can the Operator access in my cluster?](../managing-mirrord/security.md#what-can-the-operator-access-in-my-cluster), or share it with your security team.
 ```
 
-**File**: `docs/docs/getting-started/what-is-mirrord.md` (modified, +2/-1)
+**File**: `mirrord/cli/src/ui/chaos/api.rs` (modified, +17/-9)
 ```diff
-@@ -41,6 +41,7 @@ mirrord's core functionality is free and open source. Individual developers can
- [mirrord for Teams](https://metalbear.com/mirrord/pricing/) is the paid offering, available as the **Team** and **Enterprise** plans. Both add the **mirrord Operator** - a Kubernetes operator that runs in your cluster and acts as a centralized control plane. It enables:
- 
- * **Concurrent usage** - Multiple developers can work on the same cluster without conflicts
-+* **Better security** - Developers don't need permissions to create privileged pods, only the Operator does. Access is managed through Kubernetes RBAC
- * **Traffic filtering** - Route only specific HTTP requests to your local process using header, path, or method filters
- * **Queue splitting** - Split message queue traffic so each developer gets their own messages
- * **DB branching** - Ephemeral database branches per developer session
-@@ -56,7 +57,7 @@ On top of everything in the Team plan, the Enterprise plan adds:
- * **Preview Environments** - Deploy isolated, ephemeral pods in the cluster for async review and QA
- * **mirrord for CI** - Run integration and end-to-end tests against a shared staging cluster without spinning up a dedicated test environment
- * **Multi-cluster** - Intercept traffic across multiple clusters in a single mirrord session
--* **Air-gapped operation** - Run the [License Server](../managing-mirrord/license-server.md) on-prem to manage seats without sending telemetry to MetalBear
-+* **Air-gapped operation** - Run mirrord in clusters with no internet access, using a license certificate or an on-prem [License Server](../managing-mirrord/license-server.md). See [Air-gapped Clusters](../managing-mirrord/air-gapped.md).
- * **High availability** - Run the Operator in HA mode
- * **Operator-hosted sessions-manager** - Run the sessions-manager for [workloads outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md) inside the Operator on your cluster, with access managed by Kubernetes RBAC (alpha)
- * **Premium support**
+@@ -24,7 +24,7 @@ pub const BASE_INTPROXY_CHAOS_ROUTE: &str = "/chaos/rules";
+ /// Without this, the [`get_session_client_middleware`] has to be manually inspected (via `HashMap`)
+ /// for a `session_id` parameter in the url `Path`.
+ #[derive(Deserialize)]
+-pub(super) struct SessionPath {
++pub(in crate::ui) struct SessionPath {
+     /// Required [`SessionId`] field to appear in [`Path`].
+     session_id: SessionId,
+ }
+@@ -42,20 +42,28 @@ pub(super) struct RulePath {
+ /// Checks if the `session_id` is available in our [`AppState`] (which means that there's some
+ /// mirrord session running with this id), and then extracts the [`SessionClient`] that can be
+ /// used to make requests to the session monitor server of this particular session. Puts
+-/// this `SessionClient` as a request [`Extension`] and passes it along to the chaos route
+-/// handlers.
++/// this `SessionClient` as a request [`Extension`] and passes it along to the route handlers of
++/// that session.
+ #[tracing::instrument(level = Level::DEBUG, skip(state, request, next))]
+-pub(super) async fn get_session_client_middleware(
++pub(in crate::ui) async fn get_session_client_middleware(
+     State(state): State<AppState>,
+     Path(SessionPath { session_id }): Path<SessionPath>,
+     mut request: Request,
+     next: Next,
+ ) -> ChaosResult<Response> {
+-    let sessions = state.sessions.read().await;
+-
+-    match sessions.get(&session_id.to_string()) {
+-        Some(session) => {
+-            request.extensions_mut().insert(session.client.clone());
++    // The lock is released before the handler runs, because the handler waits for the session to
++    // answer, and a writer that waits for the lock meanwhile would block every other reader of
++    // the sessions.
++    let client = state
++        .sessions
++        .read()
++        .await
++        .get(&session_id.to_string())
++        .map(|session| session.client.clone());
++
++    match client {
++        Some(client) => {
++            request.extensions_mut().insert(client);
+             Ok(next.run(request).await)
+         }
+         None => Err(ChaosApiError::SessionNotFound(session_id.to_string())),
 ```
 
-**File**: `docs/docs/managing-mirrord/air-gapped.md` (added, +196/-0)
+**File**: `mirrord/cli/src/ui/replay.rs` (added, +99/-0)
 ```diff
-@@ -0,0 +1,196 @@
-+---
-+title: Air-gapped Clusters
-+date: 2026-11-11T00:00:00.000Z
-+lastmod: 2026-11-11T00:00:00.000Z
-+draft: false
-+images: []
-+linktitle: Air-gapped Clusters
-+menu:
-+  docs:
-+    teams: null
-+weight: 545
-+toc: true
-+tags:
-+  - enterprise
-+description: "Run the mirrord Operator in a cluster with no access to the internet or to external networks."
-+---
+@@ -0,0 +1,99 @@
++//! Defines the [`replay_router`], which forwards the UI's calls to the routes of a session that
++//! list and replay its captured requests.
 +
-+# Air-gapped Clusters
++use axum::{
++    Extension, Router,
++    extract::Path,
++    http::header::CONTENT_TYPE,
++    middleware,
++    response::IntoResponse,
++    routing::{get, post},
++};
++use bytes::Bytes;
++use mirrord_session_monitor_client::SessionClient;
++use mirrord_session_monitor_protocol::REPLAY_REQUESTS_ROUTE;
++use serde::Deserialize;
++use tracing::Level;
 +
-+On the Enterprise plan, you can run the mirrord Operator in an air-gapped cluster, one with no access to the internet or to external networks, usually for security or compliance reasons. It gets its license from a certificate file or from your own [License Server](license-server.md), and you can turn off usage telemetry if your security policy requires it.
++use crate::ui::{
++    chaos::{api::get_session_client_middleware, error::ChaosApiError},
++    server::AppState,
++};
 +
-+## License certificate or License Server
++/// Routes for `/api/replay/{...}`, authenticated like every other API route.
++///
++/// The session monitor of each mirrord session keeps the HTTP requests that the session received
++/// for the local application. These routes forward to the session monitor of `session_id`:
++///
++/// - `GET /{session_id}`: lists the requests;
++/// - `GET /{session_id}/{request_id}`: gets one request with its headers, body and replays;
++/// - `POST /{session_id}/{request_id}/replay`: sends the request to the local application again,
++///   unchanged, and returns the response.
++pub(super) fn replay_router(state: AppState) -> Router<AppState> {
++    Router::new()
++        .route("/{session_id}", get(list_requests))
++        .route("/{session_id}/{request_id}", get(get_request))
++        .route("/{session_id}/{request_id}/replay", post(replay_request))
++        .route_layer(middleware::from_fn_with_state(
++            state,
++            get_session_client_middleware,
++        ))
++}
 +
-+A certificate is enough for a single cluster. Use the License Server when you run mirrord in several clusters and want one seat count and a dashboard.
++/// The part of the path that names a captured request.
++#[derive(Deserialize)]
++struct RequestPath {
++    request_id: u64,
++}
 +
-+|  | License certificate | License Server |
-+|---|---|---|
-+| **Where the license lives** | A `license.pem` secret in each cluster | Your License Server, which every Operator connects to |
-+| **Seats** | Each cluster's Operator counts seats on its own | Counted centrally, across clusters |
-+| **Dashboard** | None | [License Server dashboard](dashboard/license-server.md) |
-+| **If it's unreachable** | Nothing to reach | Operators refuse new sessions after their hourly license check fails |
++/// Returns the JSON that the session answered, unchanged.
++///
++/// Parsing it would fail on a value that a newer session added, and would cost a copy of an answer
++/// that holds bodies.
++fn json(body: Bytes) -> impl IntoResponse {
++    ([(CONTENT_TYPE, "application/json")], body)
++}
 +
-+## Copy the chart and images
++#[tracing::instrument(level = Level::DEBUG, err)]
++async fn list_requests(
++    Extension(client): Extension<SessionClient>,
++) -> Result<impl IntoResponse, ChaosApiError> {
++    let requests = client
++        .get(REPLAY_REQUESTS_ROUTE)
++        .send()
++        .await?
++        .bytes()
++        .await?;
 +
-+Your cluster can't reach our chart repository or image registries. On a machine with internet access, pull the chart:
++    Ok(json(requests))
++}
 +
-+```bash
-+helm repo add metalbear https://metalbear-co.github.io/charts
-+helm pull metalbear/mirrord-operator
-+```
++#[tracing::instrument(level = Level::DEBUG, err)]
++async fn get_request(
++    Extension(client): Extension<SessionClient>,
++    Path(RequestPath { request_id }): Path<RequestPath>,
++) -> Result<impl IntoResponse, ChaosApiError> {
++    let request = client
++        .get(format!("{REPLAY_REQUESTS_ROUTE}/{request_id}"))
++        .send()
++        .await?
++        .bytes()
++        .await?;
 +
-+Or pull it from the OCI registry:
++    Ok(json(request))
++}
 +
-+```bash
-+helm pull oci://ghcr.io/metalbear-co/mirrord-operator
-+```
++#[tracing::instrument(level = Level::DEBUG, err)]
++async fn replay_request(
++    Extension(client): Extension<SessionClient>,
++    Path(RequestPath { request_id }): Path<RequestPath>,
++) -> Result<impl IntoResponse, ChaosApiError> {
++    let run = client
++        .post(format!("{REPLAY_REQUESTS_ROUTE}/{request_id}/replay"))
++        .send()
++        .await?
++        .bytes()
++        .await?;
 +
-+Push the chart to your internal chart repository, or copy the `.tgz` file. For a License Server, also pull its chart:
-+
-+```bash
-+# From the chart repository
-+helm pull metalbear/mirrord-operator-license-server
-+
-+# Or from the OCI registry
-+helm pull oci://ghcr.io/metalbear-co/mirrord-operator-license-server
-+```
-+
-+Then copy the [Operator and agent images](operator.md#operator-and-agent-images), as in [Copying images](operator.md#copying-images). Some features also use third-party images, such as the databases for database branching. For the full list, see [Feature-specific images](operator.md#feature-specific-images).
-+
-+## Set up the Operator with a license certificate
-+
-+In `values.yaml`, point the chart at the images in your registry, as in [Copying images](operator.md#copying-images).
-+
-+[Usage telemetry](security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud) is on by default. You can turn it off:
-+
-+```yaml
-+operator:
-+  disableTelemetries: true
-+```
-+
-+Then add your certificate in one of two ways.
-+
-+### In values.yaml
-+
-+Add your certificate:
-+
-+```yaml
-+license:
-+  file:
-+    data:
-+      license.pem: |
-+        -----BEGIN CERTIFICATE-----
-+        <contents of your license.pem file>
-+        -----END CERTIFICATE-----
-+```
-+
-+Install the chart you copied:
-+
-+```bash
-+# From your chart repository
-+helm install -f values.yaml mirrord-operator <your-chart-repo>/mirrord-operator
-+
-+# Or from the copied .tgz file
-+helm install -f values.yaml mirrord-operator ./mirrord-operator-<version>.tgz
-+```
-+
-+### As a Kubernetes secret
-+
-+Reference a Kubernetes secret via `license.pemRef` in `values.yaml`:
-+
-+```yaml
-+license:
-+  pemRef: mirrord-operator-license-pem
-+```
-+
-+This only points the chart at a secret name, it doesn't require the secret to exist yet. Install the chart first (this also creates the `mirrord` namespace), then create the secret in it:
-+
-+```bash
-+# From your chart repository
-+helm install -f values.yaml mirrord-operator <your-chart-repo>/mirrord-operator
-+
-+# Or from the copied .tgz file
-+helm install -f values.yaml mirrord-operator ./mirrord-operator-<version>.tgz
-+
-+kubectl create secret generic mirrord-operator-license-pem \
-+  --namespace mirrord \
-+  --from-file=license.pem=/path/to/license.pem
-+```
-+
-+The Operator pod will wait until the secret exists and start automatically once it's created, no restart needed. If you create the secret before installing instead, make sure the `mirrord` namespace already exists and is Helm-managed, otherwise `helm install` will fail to adopt it.
-+
-+## Set up the Operator with a License Server
-+
-+Set up the License Server as in [License Server](license-server.md), with two changes: point it at the Operator image in your registry (the License Server runs the same image), and install its chart from your copy. In the License Server's `values.yaml`:
-+
-+```yaml
-+server:
-+  image: your-registry/operator
-+```
-+
-+Then install it from the chart you copied:
-+
-+```bash
-+# From your chart repository
-+helm install mirrord-operator-license-server <your-chart-repo>/mirrord-operator-license-server -f ./values.yaml --wait
-+
-+# Or from the copied .tgz 
++    Ok(json(run))
++}
 ```
 
-**File**: `docs/docs/managing-mirrord/dashboard/license-server.md` (modified, +1/-1)
+**File**: `mirrord/cli/src/ui/server.rs` (modified, +38/-2)
 ```diff
-@@ -26,7 +26,7 @@ dashboard:
- 2. Upgrade the license server:
- ```bash 
- helm repo update metalbear
--helm upgrade mirrord-operator-license-server metalbear/mirrord-license-server -f ./values.yaml --wait
-+helm upgrade mirrord-operator-license-server metalbear/mirrord-operator-license-server -f ./values.yaml --wait
- ```
- 3. Via `kubectl port-forward`: Forward the dashboard port to your local machine:
- ```bash
+@@ -57,7 +57,7 @@ use crate::{
+     data::{GlobalConfig, UserData},
+     ui::{
+         MAX_EVENTS_PER_SESSION, TOKEN_HEADER_NAME, chaos::chaos_router, daemon, db_portforwards,
+-        error::ApiError, wizard::wizard_router,
++        error::ApiError, replay::replay_router, wizard::wizard_router,
+     },
+ };
+ 
+@@ -1280,7 +1280,8 @@ pub(crate) fn build_router(state: AppState) -> Router {
+         .route("/operator-previews", get(list_operator_previews))
+         .route("/me", get(current_user))
+         .route("/token", get(auth_token))
+-        .nest("/chaos/rules", chaos_router(state.clone()));
++        .nest("/chaos/rules", chaos_router(state.clone()))
++        .nest("/replay", replay_router(state.clone()));
+ 
+     let authenticated_routes = Router::new()
+         .nest("/api/v1", wizard_router())
+@@ -1390,6 +1391,41 @@ mod tests {
+         }
+     }
+ 
++    /// A forwarded call can wait long for its session, for example while a replay waits on a
++    /// breakpoint, so it must not hold the lock of the sessions meanwhile. A writer that waits for
++    /// that lock would block every other reader.
++    #[cfg(unix)]
++    #[tokio::test]
++    async fn forwarded_call_does_not_hold_the_sessions_lock() {
++        let sessions_dir = tempfile::tempdir().unwrap();
++        let session_id = "held-session";
++        let session = tracked_session(session_id, sessions_dir.path());
++        let listener = tokio::net::UnixListener::bind(&session.endpoint.sentinel_path).unwrap();
++        let (accepted_tx, accepted_rx) = tokio::sync::oneshot::channel();
++        tokio::spawn(async move {
++            let (_stream, _) = listener.accept().await.unwrap();
++            accepted_tx.send(()).unwrap();
++            std::future::pending::<()>().await;
++        });
++
++        let state = test_state();
++        state
++            .sessions
++            .write()
++            .await
++            .insert(session_id.to_owned(), session);
++        let request = Request::get(format!("/api/replay/{session_id}"))
++            .header(TOKEN_HEADER_NAME, TEST_TOKEN)
++            .body(Body::empty())
++            .unwrap();
++        tokio::spawn(build_router(state.clone()).oneshot(request));
++        accepted_rx.await.unwrap();
++
++        let _sessions = tokio::time::timeout(Duration::from_secs(5), state.sessions.write())
++            .await
++            .expect("the forwarded call holds the lock of the sessions");
++    }
++
+     #[tokio::test]
+     async fn event_buffer_keeps_only_the_latest_port_subscription_per_port() {
+         let state = test_state();
 ```
 
-**File**: `docs/docs/managing-mirrord/dashboard/usage-api.md` (modified, +1/-1)
+**File**: `packages/monitor/src/api.ts` (modified, +55/-0)
 ```diff
-@@ -10,7 +10,7 @@ tags:
- # Usage API
+@@ -1,4 +1,6 @@
+ import type {
++  CapturedRequest,
++  CapturedRequestSummary,
+   ChaosRule,
+   ChaosRuleRequest,
+   CloudSessionsResponse,
+@@ -7,6 +9,7 @@ import type {
+   OperatorLicense,
+   OperatorSessionsResponse,
+   PreviewDetail,
++  ReplayRun,
+   SessionInfo,
+ } from './types'
+ import { emitUserBlocked, emitUserSucceeded } from './analytics'
+@@ -42,6 +45,11 @@ function chaosRulesPath(sessionId: string, ruleId?: string): string {
+   return ruleId ? `${base}/${encodeURIComponent(ruleId)}` : base
+ }
  
- {% hint style="info" %}
--This is the cloud dashboard's data over HTTPS. It only has something to return if your operator runs with a cloud API key, see [Cloud Setup](cloud.md). Configuring a self-hosted license server rules that out: the operator then ignores any cloud API key you set, logs a warning, authenticates with its license key against your own server, and sends us no identities, so there is nothing here to read. Anonymized product telemetry still leaves the cluster either way.
-+This is the cloud dashboard's data over HTTPS. It only has something to return if your operator runs with a cloud API key, see [Cloud Setup](cloud.md). Configuring a self-hosted license server rules that out: the operator then ignores any cloud API key you set, logs a warning, authenticates with its license key against your own server, and sends us no identities, so there is nothing here to read. Anonymized product telemetry still leaves the cluster, unless you turn it off on the Enterprise plan.
- {% endhint %}
++function replayPath(sessionId: string, requestId?: number): string {
++  const base = `/api/replay/${encodeURIComponent(sessionId)}`
++  return requestId === undefined ? base : `${base}/${requestId}`
++}
++
+ async function chaosErrorMessage(r: Response): Promise<string> {
+   const body = await r.text().catch(() => '')
+   return body || `${r.status} ${r.statusText}`
+@@ -131,6 +139,53 @@ export const api = {
+     return withToken(`/api/v2/operator/events${query ? `?${query}` : ''}`)
+   },
  
- The dashboard at [app.metalbear.com](https://app.metalbear.com) shows usage in the browser. The usage API returns the same data as JSON, so you can load it into a BI or reporting tool or run it from a script, for example a weekly job that lists who stopped using mirrord. It returns the report and trends the dashboard renders, the raw session rows the dashboard doesn't show, and the service map from [Topology](topology.md), behind a key you can give to a cron job.
++  /** Returns null for a session that doesn't keep requests. */
++  listCapturedRequests: async (
++    sessionId: string,
++  ): Promise<CapturedRequestSummary[] | null> => {
++    const r = await fetch(withToken(replayPath(sessionId)), {
++      credentials: 'include',
++    })
++    if (!r.ok) {
++      const body = await r.text().catch(() => '')
++      // The session API of a mirrord version without replay answers with an empty 404.
++      if (r.status === HTTP_NOT_FOUND && body === '') return null
++      throw new Error(body || `${r.status} ${r.statusText}`)
++    }
++    return (await r.json()) as CapturedRequestSummary[]
++  },
++
++  getCapturedRequest: async (
++    sessionId: string,
++    requestId: number,
++  ): Promise<CapturedRequest> => {
++    const r = await fetch(withToken(replayPath(sessionId, requestId)), {
++      credentials: 'include',
++    })
++    if (!r.ok) throw new Error(await chaosErrorMessage(r))
++    return (await r.json()) as CapturedRequest
++  },
++
++  replayRequest: async (
++    sessionId: string,
++    requestId: number,
++  ): Promise<ReplayRun> => {
++    const r = await fetch(
++      withToken(`${replayPath(sessionId, requestId)}/replay`),
++      { method: 'POST', credentials: 'include' },
++    )
++    if (!r.ok) {
++      emitUserBlocked('replay_request_failed', { session_id: sessionId })
++      throw new Error(await chaosErrorMessage(r))
++    }
++    const run = (await r.json()) as ReplayRun
++    emitUserSucceeded('replay_request_sent', {
++      session_id: sessionId,
++      status: run.response.status,
++    })
++    return run
++  },
++
+   listChaosRules: async (sessionId: string): Promise<ChaosRule[]> => {
+     const r = await fetch(withToken(chaosRulesPath(sessionId)), {
+       credentials: 'include',
 ```
 
-**File**: `docs/docs/managing-mirrord/license-server.md` (modified, +28/-9)
+**File**: `packages/monitor/src/components/SessionDetail.tsx` (modified, +3/-0)
 ```diff
-@@ -12,18 +12,14 @@ weight: 540
- toc: true
- tags:
-   - enterprise
--description: "Run your own mirrord license server to manage seats with no data sent to MetalBear, including in air-gapped clusters."
-+description: "Run your own mirrord license server to manage seats without the mirrord cloud, including in air-gapped clusters."
- ---
+@@ -11,6 +11,7 @@ import { emitUserBlocked } from '../analytics'
+ import { EventType } from '../eventTypes'
+ import { expectArray, formatHostPort } from '../utils'
+ import { useChaosRules, type ChaosRuleFields } from '../hooks/useChaosRules'
++import { useReplay } from '../hooks/useReplay'
+ import EventStream from './EventStream'
+ import SessionHeader from './SessionHeader'
+ import MetadataStrip from './MetadataStrip'
+@@ -45,6 +46,7 @@ export default function SessionDetail({
+   const [paneTab, setPaneTab] = useState<SidePaneTab>('config')
+   const [formRequest, setFormRequest] = useState<ChaosFormRequest | null>(null)
+   const chaos = useChaosRules(session.session_id)
++  const replay = useReplay(session.session_id, paneTab === 'replay')
  
- # License Server
- 
--The license server enables you to manage your organization’s seats without sending any data to mirrord’s servers. It can aggregate license metrics from multiple operators (useful if you’re running mirrord across multiple clusters) and provides visibility into seat usage across your organization.
-+The license server enables you to manage your organization’s seats without the mirrord cloud. It can aggregate license metrics from multiple operators (useful if you’re running mirrord across multiple clusters) and provides visibility into seat usage across your organization.
- 
--The license server also lets you run mirrord in air-gapped clusters, because the operator gets its license without contacting MetalBear. See [Can mirrord run air-gapped?](security.md#can-mirrord-run-air-gapped).
--
--{% hint style="info" %}
--This feature is available to users on the Enterprise pricing plan.
--{% endhint %}
-+The license server also lets you run mirrord in [air-gapped clusters](air-gapped.md), because the operator gets its license from it.
- 
- ## Architecture
- 
-@@ -70,7 +66,7 @@ _NOTE: The license server needs to be accessible to any mirrord operators you wa
- Next, install the license server on your cluster:
- 
- ```bash
--helm install metalbear/mirrord-operator-license-server -f ./values.yaml --wait
-+helm install mirrord-operator-license-server metalbear/mirrord-operator-license-server -f ./values.yaml --wait
- ```
- 
- To make sure it's been installed successfully and is running:
-@@ -146,12 +142,35 @@ license:
- 
- _NOTE: The server value must contain the protocol and the prefix for any ingress that the the license server can be behind._
- 
-+If the Operator goes in the same namespace as the license server (`mirrord` by default), also set `createNamespace: false`. The license server release already created that namespace, and Helm can't adopt it into a second release.
-+
- Then run:
- 
- ```bash
--helm install metalbear/mirrord-operator -f ./values.yaml --wait
-+helm install mirrord-operator metalbear/mirrord-operator -f ./values.yaml --wait
- ```
- 
-+Alternatively, reference a Kubernetes secret via `license.keyRef` instead of `license.key`:
-+
-+```yaml
-+# ./values.yaml
-+license:
-+  keyRef: mirrord-operator-license
-+  licenseServer: http://<license-server-addr>
-+```
-+
-+This only points the chart at a secret name, it doesn't require the secret to exist yet. Install the chart first (this also creates the `mirrord` namespace), then create the secret in it, with the same key you set on the License Server:
-+
-+```bash
-+helm install mirrord-operator metalbear/mirrord-operator -f ./values.yaml
-+
-+kubectl create secret generic mirrord-operator-license \
-+  --namespace mirrord \
-+  --from-literal=OPERATOR_LICENSE_KEY=<your license key>
-+```
-+
-+The Operator pod will wait until the secret exists and start automatically once it's created, no restart needed. If you create the secret before installing instead, make sure the `mirrord` namespace already exists and is Helm-managed, otherwise `helm install` will fail to adopt it.
-+
- ## Getting a Utilisation Report from the License Server
- 
- {% hint style="info" %}
+   useEffect(() => {
+     setPortSubs([])
+@@ -211,6 +213,7 @@ export default function SessionDetail({
+       tab={paneTab}
+       onTabChange={setPaneTab}
+       chaos={chaos}
++      replay={replay}
+       seenHosts={seenHosts}
+       formRequest={formRequest}
+       onNewRule={newRule}
 ```
 
-**File**: `docs/docs/managing-mirrord/licensing.md` (modified, +1/-29)
+**File**: `packages/monitor/src/components/SidePane.tsx` (modified, +28/-6)
 ```diff
-@@ -68,35 +68,7 @@ File-based licenses (`.pem` certificates) are not supported for Team subscriptio
+@@ -1,19 +1,22 @@
+ import { Button, Card } from '@metalbear/ui'
+-import { FileJson, Plus, FlaskConical } from 'lucide-react'
++import { FileJson, Plus, FlaskConical, RotateCcw } from 'lucide-react'
+ import type { SessionInfo } from '../types'
+ import type { UseChaosRules } from '../hooks/useChaosRules'
++import type { UseReplay } from '../hooks/useReplay'
+ import { strings } from '../strings'
+ import ConfigTab from './ConfigTab'
+ import CopyButton from './CopyButton'
+ import ChaosPane, { type ChaosFormRequest } from './chaos/ChaosPane'
++import ReplayPane from './replay/ReplayPane'
  
- ## Telemetry
+-export type SidePaneTab = 'config' | 'chaos'
++export type SidePaneTab = 'config' | 'chaos' | 'replay'
  
--Team licenses require telemetry to be sent back to MetalBear. Telemetry is used for seat tracking and subscription management.
--
--### What is sent
--
--Every telemetry batch includes the following HTTP headers:
--
--- **Operator version** — the version of the Operator binary
--- **Instance ID** — a random identifier generated at Operator startup (not tied to the cluster or any persistent identity)
--- **License identifiers** — a hash of the license key, plus customer, subscription, and organization IDs from the license
--
--The following event types are sent:
--
--- **Startup** — emitted once when the Operator starts
--- **Alive** — a periodic heartbeat sent every hour (escalates to every minute if the telemetry endpoint has been unreachable for over an hour)
--- **Session** — emitted when a session ends, containing: session duration, target workload kind, a `ci` flag, and anonymized identifiers for the user and target (see below)
--
--### Anonymization
--
--Session events contain user-identifying fields (Kubernetes username, client username, client hostname, target namespace, target name, target container). These are **stripped before the event is forwarded to MetalBear's analytics pipeline**. They are retained only if you use an [Enterprise License Server](license-server.md) that receives telemetry directly.
--
--### What is not collected
--
--The Operator does **not** collect Kubernetes version, node count, cloud provider, or any other cluster infrastructure metadata.
--
--### Connectivity requirement
--
--If the Operator cannot reach MetalBear's telemetry endpoint for more than one hour, new sessions will be blocked until connectivity is restored. Ongoing sessions are not terminated.
--
--If you operate in a network-restricted environment and cannot allow outbound telemetry, an [Enterprise license](license-server.md) is required.
-+Team and Free licenses require telemetry, which is used for seat tracking and subscription management. On the Enterprise plan, it's optional. See [What data does the mirrord Operator send to MetalBear cloud?](security.md#what-data-does-the-mirrord-operator-send-to-metalbear-cloud).
+ interface SidePaneProps {
+   session: SessionInfo
+   tab: SidePaneTab
+   onTabChange: (tab: SidePaneTab) => void
+   chaos: UseChaosRules
++  replay: UseReplay
+   seenHosts: string[]
+   formRequest: ChaosFormRequest | null
+   onNewRule: () => void
+@@ -24,6 +27,7 @@ export default function SidePane({
+   tab,
+   onTabChange,
+   chaos,
++  replay,
+   seenHosts,
+   formRequest,
+   onNewRule,
+@@ -76,14 +80,30 @@ export default function SidePane({
+             </span>
+           )}
+         </button>
++        <button
++          type="button"
++          role="tab"
++          aria-selected={tab === 'replay'}
++          onClick={() => onTabChange('replay')}
++          className={
++            'text-body flex items-center gap-1.5 border-b-2 px-3 pb-2 pt-2.5 transition-colors ' +
++            (tab === 'replay'
++              ? 'border-primary text-foreground font-semibold'
++              : 'text-muted-foreground hover:text-foreground border-transparent')
++          }
++        >
++          <RotateCcw className="h-3 w-3" />
++          {strings.session.replayTab}
++        </button>
  
- ## Sessions
+         <span className="ml-auto flex items-center pr-1">
+-          {tab === 'config' ? (
++          {tab === 'config' && (
+             <CopyButton
+               getText={() => JSON.stringify(session.config, null, 2)}
+               title={strings.session.copyConfig}
+             />
+-          ) : (
++          )}
++          {tab === 'chaos' && (
+             <Button
+               size="sm"
+               variant="outline"
+@@ -99,17 +119,19 @@ export default function SidePane({
+         </span>
+       </div>
  
+-      {tab === 'config' ? (
++      {tab === 'config' && (
+         <div className="min-h-0 flex-1 overflow-auto">
+           <ConfigTab config={session.config} />
+         </div>
+-      ) : (
++      )}
++      {tab === 'chaos' && (
+         <ChaosPane
+           chaos={chaos}
+           seenHosts={seenHosts}
+           formRequest={formRequest}
+         />
+       )}
++      {tab === 'replay' && <ReplayPane replay={replay} />}
+     </Card>
+   )
+ }
 ```
 
 ---
 
-### Incident Patch 2: `51d1038d` (2026-11-29)
-**Commit Message**: Give the IDE extensions their own Getting Started page (#5355)
+### Incident Patch 2: `12f4c628` (2026-11-30)
+**Commit Message**: Add guides for E2B and Modal sandbox code against staging (#5376)
 
-* Give the IDE extensions their own Getting Started page
+* Add a guide for AI sandbox code against staging
 
-The IDE flow was split across three places, and none was complete: a
-tab on Install mirrord, three unlinked lines in Starting your first
-session, and the install steps that opened the VS Code and JetBrains
-pages. Someone new to mirrord had no IDE entry in Getting Started.
+Show how code in an E2B, Daytona, or Modal sandbox tests against a
+shared staging cluster with mirrord ci start, with a script for each
+vendor and the limits that a test run found.
 
-Use mirrord in your IDE now covers installing the extension, a first
-session, and using a config file, and sits first under Quick Start,
-like Install the Operator does for the Operator. Install mirrord and
-Starting your first session cover the CLI only. The VS Code and
-JetBrains pages keep their settings, and their binary sections now say
-that the extension uses the mirrord on PATH when it's the right
-version.
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-The new page and Starting your first session also name Amazon ECS,
-which `mirrord exec` and the IDE extensions reach with a `serverless/`
-target. Each step says where ECS differs: the requirements, the IDE
-target list, which doesn't show serverless workloads, the session
-header that the IDE config for ECS filters on, and `mirrord up init`,
-which finds Kubernetes workloads only.
+* Create Modal sandboxes with the VM runtime in the sandbox guide
 
-* Name 
+Under the gVisor runtime, a Python service crashes under the mirrord
+layer and IPv6 loopback is missing. The VM runtime works.
 
-**File**: `docs/docs/README.md` (modified, +2/-0)
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Fix review findings in the AI sandbox guide
+
+Bind the target Role to the agent's ServiceAccount, fail the check on
+staging errors and timeouts, use full UUID session keys, quote the
+Daytona start command, and say what the sandbox must reach.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Use SVG diagrams in place of Mermaid
+
+Draw the flow diagrams as SVG files in the docs style that
+docs/DIAGRAMS.md describes.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+* Split the AI sandbox guide into E2B and Modal pages
+
+Keep the shared setup on the sandbox page, and give E2B and Modal eac
+
+**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow-e2b.svg` (added, +102/-0)
 ```diff
-@@ -26,6 +26,8 @@ AI coding agents like Claude Code, Cursor, and Codex can [use mirrord](./using-m
- 
- For the full list of coding agents, IDEs, CI systems, message queues, databases, and Kubernetes platforms that mirrord works with, see [mirrord integrations](https://metalbear.com/mirrord/integrations/).
- 
-+To run mirrord from VS Code or a JetBrains IDE, see [Use mirrord in your IDE](getting-started/use-mirrord-in-your-ide.md).
-+
- <table data-view="cards" data-card-size="large"><thead><tr><th></th><th></th><th data-hidden data-card-target data-type="content-ref"></th><th data-hidden data-card-cover data-type="files"></th></tr></thead><tbody><tr><td><strong>Quick Start</strong></td><td>Install mirrord and run your first session in minutes.</td><td><a href="getting-started/quick-start.md">getting-started/quick-start.md</a></td><td><a href=".gitbook/assets/card-quick-start.png">card-quick-start.png</a></td></tr><tr><td><strong>What is mirrord?</strong></td><td>Understand how mirrord works and how it's different from alternatives.</td><td><a href="getting-started/what-is-mirrord.md">getting-started/what-is-mirrord.md</a></td><td><a href=".gitbook/assets/card-what-is-mirrord.png">card-what-is-mirrord.png</a></td></tr><tr><td><strong>Use Cases</strong></td><td>Remocal development, CI/CD integration, using mirrord with AI agents, and more.</td><td><a href="use-cases/local-development.md">use-cases/local-development.md</a></td><td><a href=".gitbook/assets/card-use-cases.png">card-use-cases.png</a></td></tr><tr><td><strong>Guides</strong></td><td>Step-by-step guides for debugging microservices in Kubernetes with mirrord.</td><td><a href="https://metalbear.com/mirrord/docs/guides">https://metalbear.com/mirrord/docs/guides/</a></td><td><a href=".gitbook/assets/card-guides.png">card-guides.png</a></td></tr></tbody></table>
- 
- ## Open source vs Teams
+@@ -0,0 +1,102 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in an E2B sandbox</title>
++  <desc id="d">An AI agent creates and runs an E2B sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,190
 ```
 
-**File**: `docs/docs/SUMMARY.md` (modified, +1/-0)
+**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow-modal.svg` (added, +102/-0)
 ```diff
-@@ -6,6 +6,7 @@
- 
- * [What is mirrord?](getting-started/what-is-mirrord.md)
- * [Quick Start](getting-started/quick-start.md)
-+  * [Use mirrord in your IDE](getting-started/use-mirrord-in-your-ide.md)
-   * [Install mirrord](getting-started/install-mirrord.md)
-   * [Onboarding Wizard](getting-started/onboarding-wizard.md)
-   * [Starting your first session](getting-started/first-session.md)
+@@ -0,0 +1,102 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in a Modal sandbox</title>
++  <desc id="d">An AI agent creates and runs a Modal sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-0.3L314.8,472.4z M302.3,1
 ```
 
-**File**: `docs/docs/getting-started/first-session.md` (modified, +10/-13)
+**File**: `docs/docs/.gitbook/assets/ai-sandbox-flow.svg` (added, +103/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- title: Starting your first session
--description: "Run your local code in the context of your cluster with the mirrord CLI or IDE extension, and see what mirrord does by default."
-+description: "Run your local code in the context of your Kubernetes cluster or Amazon ECS service with the mirrord CLI, and see what mirrord does by default."
- tags:
-   - oss
-   - team
-@@ -9,7 +9,13 @@ tags:
- 
- # Starting your first session
- 
--You need [mirrord installed](install-mirrord.md) and a running workload in your cluster (a deployment, a pod, or [another target](../reference/targets.md)) to run against.
-+You need [mirrord installed](install-mirrord.md) and a workload to run against: a deployment or a pod in your cluster, [another target](../reference/targets.md), or a [workload outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md), such as an Amazon ECS task.
-+
-+{% hint style="warning" %}
-+Support for workloads outside Kubernetes, such as Amazon ECS tasks, is in **alpha**. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md) for the setup, the required versions, and the plans that include it.
-+{% endhint %}
-+
-+Using VS Code or a JetBrains IDE? See [Use mirrord in your IDE](use-mirrord-in-your-ide.md).
- 
- ## CLI
- 
-@@ -43,12 +49,7 @@ mirrord up init
- 
- This walks you through an interactive wizard and writes a `mirrord-up.yaml` for you, so you don't need to write any config by hand. To answer the same questions in your browser, run `mirrord wizard` (see [Onboarding Wizard](onboarding-wizard.md)). Once you have a `mirrord-up.yaml`, start the services by running `mirrord up`.
- 
--## IDE extensions
--
--1. **VS Code:** Click **mirrord** in the status bar at the bottom of the window. The circle next to it fills in when mirrord is enabled.
--2. **JetBrains:** Click the **mirrord icon** in the navigation toolbar (top right).
--
--Then start a debug session. When prompted, pick the pod you want to impersonate, and your local process is plugged into it.
-+`mirrord up init` and the wizard find Kubernetes workloads only. For a workload outside Kubernetes, write its `serverless/` target into `mirrord-up.yaml` yourself. See [Using mirrord with a Workload Outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md#using-mirrord-with-a-workload-outside-kubernetes).
- 
- {% hint style="success" %}
- **Send a request to your remote target.** You should see it arrive at your local process as well!
-@@ -80,7 +81,7 @@ It opens in your browser and shows every active session on your machine, with a
- 
- ## Test from your browser
- 
--Install the mirrord browser extension from the [Chrome Web Store](https://chromewebstore.google.com/detail/mirrord/bijejadnnfgjkfdocgocklekjhnhkhkf) (Edge users can install it from there too) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/mirrord/) to route requests you make from your browser to your local process. It works together with a running mirrord session that steals traffic with an [HTTP filter](../using-mirrord/incoming-traffic/filter-incoming-traffic.md): join the session from the extension popup (with `mirrord ui` running), and the extension injects the header matching the session's filter into every browser request. Hit a staging URL in your browser and your local code answers, without changing any application code or configuring proxies. No operator? Set the header manually in the extension to match your session's filter. See [Debugging from Browser](../using-mirrord/incoming-traffic/debug-from-browser.md) for setup.
-+The mirrord browser extension for Chrome, Edge, and Firefox routes requests you make from your browser to your local process, so you can hit a staging URL and have your local code answer. It works with a session that steals traffic with an [HTTP filter](../using-mirrord/incoming-traffic/filter-incoming-traffic.md). See [Debugging from Browser](../using-mirrord/incoming-traffic/debug-from-browser.md) to install and set it up.
- 
- {% hint style="info" %}
- **Working with a team?** [mirrord for Teams](https://app.metalbear.com) adds access control, traffic policies, and concurrent session management so your whole team can use mirrord safely.
-@@ -94,10 +95,6 @@ mirrord reads config from `<project-path>/.mirrord/mirrord.json` (also supports
- 
- See the full [configuration options](https://metalbear.com/mirrord/docs/config). To keep an Operator preference across projects, see [Global Configuration](../installing-mirrord/global-configuration.md).
- 
--{% hint style="info" %}
--The IDE extensions provide autocomplete for mirrord config files.
--{% endhint %}
--
- ## Next steps
- 
- **What are you trying to do?**
+@@ -0,0 +1,103 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 590" width="1200" height="590" font-family="Inter, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
++  <title id="t">mirrord in an AI sandbox</title>
++  <desc id="d">An AI agent creates and runs a sandbox, such as an E2B or Modal sandbox. In the sandbox, a check script starts the service under test with mirrord up and a session key KEY, and the service connects to the mirrord operator in the staging cluster. Requests with KEY and outgoing calls go through the operator. The script then sends a request with the header baggage: mirrord-session=KEY to the ingress or gateway of the staging cluster. The gateway sends the request to the mirrord agent at the target pod. The agent sends the requests with KEY through the operator to the service in the sandbox, and all other requests to the deployed service. The service sends its outgoing calls through the operator to the mirrord agent, and the agent sends them from the target pod to the APIs, queues, and databases in the cluster.</desc>
++  <defs>
++    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#232141"/>
++    </marker>
++    <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
++      <path d="M0 0 L10 5 L0 10 z" fill="#756DF3"/>
++    </marker>
++    <symbol id="k8s" viewBox="0 0 32 32">
++      <polygon points="16.00,1.60 27.73,7.25 30.62,19.94 22.51,30.11 9.49,30.11 1.38,19.94 4.27,7.25" fill="#326CE5" stroke="#326CE5" stroke-width="2" stroke-linejoin="round"/>
++      <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
++        <circle cx="16" cy="16" r="7"/>
++        <line x1="16.00" y1="13.40" x2="16.00" y2="5.80"/><line x1="18.03" y1="14.38" x2="23.97" y2="9.64"/><line x1="18.53" y1="16.58" x2="25.94" y2="18.27"/><line x1="17.13" y1="18.34" x2="20.43" y2="25.19"/><line x1="14.87" y1="18.34" x2="11.57" y2="25.19"/><line x1="13.47" y1="16.58" x2="6.06" y2="18.27"/><line x1="13.97" y1="14.38" x2="8.03" y2="9.64"/>
++      </g>
++      <circle cx="16" cy="16" r="2.4" fill="#ffffff"/>
++    </symbol>
++    <symbol id="mirrord" viewBox="97 61 391 696">
++<path fill="#ffffff" d="M255.6,387c4.1,19.1-0.9,36.1-12,40.5c-8.2,3.2-17.8,0-26.5-8.2c-0.3-0.6-0.9-0.9-1.5-1.2c0,0,0,0-0.3-0.3 c-5.5-5.6-10.5-13.2-14-22c-4.7-11.5-6.1-23.2-4.4-33.5c1.8-9.4,6.1-16.1,12.8-18.8c5.5-2.3,12.5-1.5,19.3,2.6 c1.5,2.3,2.6,4.4,3.8,6.2c-4.1,2.6-6.4,10.3-6.4,20.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.5 c3.2,17.9,12,31.1,19,29.7c6.4-1.2,9.6-14.4,7.6-30.2C255.3,386.4,255.6,386.7,255.6,387z"/>
++<path fill="#ffffff" d="M384,398.4c-3.2,6.8-7.3,12.3-12,17c0,0,0,0-0.3,0c-0.6,0.3-0.9,0.9-1.2,1.2c-8.7,7.9-18.4,11.5-26.5,8.2 c-11.1-4.7-16-21.4-12-40.5c1.5-1.8,3.2-3.8,4.7-5.6c5-6.5,9-13.2,12.8-20l1.2-2.1c1.2-1.8,2-3.8,3.2-5.6c1.2-2.1,2.6-4.4,4.4-7 c3.5-2.1,6.7-3.2,9.9-3.8c-2,4.7-2.3,10.3-2.3,15.3l3.2,1.8l11.1,6.5l-12.5,1.5h-0.9c0.3,1.2,0.3,2.3,0.6,3.8 C370.5,384.6,377.5,397,384,398.4z"/>
++<path fill="#E4E3FD" d="M405,391.7c-1.5-1.2-3.8-0.9-5,0.6c-3.2,4.1-7,7.9-11.1,11.5c1.2-2.3,2.6-5,3.5-7.6 c5.3-12.6,6.7-25.8,4.7-37.3c-2.3-12-8.2-20.6-16.9-24.1c-4.1-1.8-8.8-2.1-13.7-1.2c4.4-4.4,10.2-8.5,17.5-10 c8.2-1.5,16.6,1.5,20.4,7.3c1.2,1.5,3.2,2.1,5,0.9c1.5-1.2,2-3.2,0.9-4.7c-5.5-8.2-16.6-12.3-27.4-10c-11.1,2.1-19.3,9.7-24.2,15.6 c-2,2.3-3.8,5-5.5,7.3c-2,2.9-3.5,5.6-5,8.2c-1.2,2.1-2.3,3.8-3.2,5.6l-1.2,2.1c-3.8,6.5-7.6,13.2-12.3,19.1 c-5.8,7.6-11.7,12.9-18.4,16.7c0.6-5,2-9.7,4.4-14.1c0.9-1.8,0.3-3.8-1.5-4.7c-1.7-0.9-3.8-0.3-4.7,1.5c-2.9,5.6-4.7,11.5-5.3,17.6 c0,0.9-0.3,3.5,1.5,5.6c1.2,1.2,2.3,1.8,4.1,1.8c1.5,0,2.9-0.3,4.4-1.5c2.6-1.5,5.3-3.2,7.9-5.3c-1.7,18.5,5,34.1,17.5,39.3 c2.9,1.2,5.8,1.8,8.8,1.8c8.5,0,17.5-4.4,25.4-12c11.4-6.2,21.6-14.4,29.5-24.7C406.7,395.2,406.4,392.8,405,391.7z M292.1,149.1 c90.1,0,163.6,116.6,163.6,259.6s-73.5,259.6-163.6,259.6c-90.4,0-163.6-116.6-163.6-259.6S201.9,149.1,292.1,149.1z M389.5,517.3 c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.7c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6 c0.3,0,0.9,0,1.2-0.3L389.5,517.3z M346.9,589c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-31.2,23.2 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.6-0.3,0.9-0.3L346.9,589z M338.2,189.1c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3l-122.5,93.4c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.9,0,0.9-0.3L338.2,189.1z M324.4,284.5c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.7-0.9-2.3-0.3l-31.2,22.9c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.6,1.5,0.6 c0.3,0,0.6,0,0.9-0.3L324.4,284.5z M322.7,495.9c0.9-0.6,0.9-1.8,0.3-2.3c-0.6-0.9-1.8-0.9-2.3-0.3l-66.2,50.8 c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.3,0.9,0.6,1.5,0.6c0.3,0,0.6,0,0.9-0.3L322.7,495.9z M314.8,472.4c0.9-0.6,0.9-1.8,0.3-2.3 c-0.6-0.9-1.8-0.9-2.3-0.3L281.6,493c-0.9,0.6-0.9,1.8-0.3,2.3c0.3,0.6,0.9,0.9,1.5,0.9c0.3,0,0.9-0.3,0.9-
 ```
 
-**File**: `docs/docs/getting-started/install-mirrord.md` (modified, +4/-25)
+**File**: `docs/docs/SUMMARY.md` (modified, +3/-0)
 ```diff
-@@ -1,6 +1,6 @@
- ---
- title: Install mirrord
--description: "Install the mirrord CLI or the IDE extension on your machine, and check that your cluster meets the requirements."
-+description: "Install the mirrord CLI on your machine, and check that your cluster meets the requirements."
- tags:
-   - oss
-   - team
-@@ -9,7 +9,7 @@ tags:
+@@ -32,6 +32,9 @@
+   * [Configure AI Agents to Use mirrord](using-mirrord-with-ai/the-meta-prompt.md)
+   * [Agent-Started Trials](using-mirrord-with-ai/agent-started-trials.md)
+   * [Using mirrord with Cloud Agents](using-mirrord-with-ai/cloud-agents.md)
++  * [Run AI Sandbox Code Against Staging](using-mirrord-with-ai/sandboxes.md)
++    * [Test E2B Sandbox Code Against Staging](using-mirrord-with-ai/e2b.md)
++    * [Test Modal Sandbox Code Against Staging](using-mirrord-with-ai/modal.md)
  
- # Install mirrord
- 
--Install the CLI, the extension for your IDE, or both.
-+To run mirrord from VS Code or a JetBrains IDE, see [Use mirrord in your IDE](use-mirrord-in-your-ide.md).
- 
- For every IDE, coding agent and tool that mirrord works with, see [mirrord integrations](https://metalbear.com/mirrord/integrations/).
- 
-@@ -53,32 +53,11 @@ choco install mirrord
- 
- {% endtab %}
- 
--{% tab title="VS Code / Cursor / Windsurf" %}
--
--Extensions → search **mirrord** → Install.
--
--Works with all VS Code forks (Cursor, Windsurf, Antigravity, PearAI, Trae).
--
--You can also download it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MetalBear.mirrord). For settings and usage, see [VS Code](../installing-mirrord/vscode.md).
--
--{% endtab %}
--
--{% tab title="JetBrains" %}
--
--Preferences → Plugins → search **mirrord** → Install.
--
--Works with IntelliJ, GoLand, PyCharm, and other JetBrains IDEs.
--
--You can also download it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19772-mirrord). For settings and usage, see [JetBrains IDEs](../installing-mirrord/intellij.md).
--
--{% endtab %}
- {% endtabs %}
- 
- ## Check the install
- 
--- **CLI:** run `mirrord --version`. It prints the installed version.
--- **VS Code:** a **mirrord** button with a circle appears in the status bar at the bottom of the window.
--- **JetBrains:** the mirrord icon appears in the navigation toolbar, top right.
-+Run `mirrord --version`. It prints the installed version.
- 
- ## Cluster Requirements
- 
-@@ -88,5 +67,5 @@ mirrord supports Kubernetes `1.22` or later. This applies to the open-source ver
- 
- - [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
- - [Onboarding Wizard](onboarding-wizard.md): generate a `mirrord-up.yaml` for your services.
--- [Starting your first session](first-session.md): run your local code in the context of the cluster.
-+- [Starting your first session](first-session.md): run your local code in the context of your Kubernetes cluster or Amazon ECS service.
- - [Install the Operator](install-the-operator.md): for teams sharing a cluster, the platform team installs it once per cluster.
-```
-
-**File**: `docs/docs/getting-started/quick-start.md` (modified, +6/-4)
-```diff
-@@ -23,10 +23,12 @@ Get mirrord running against your cluster in a few minutes.
- 
- ## Developers
- 
--1. [Install mirrord](install-mirrord.md): the CLI, or the extension for VS Code or a JetBrains IDE.
--2. [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md) (optional, needs the CLI): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
--3. [Onboarding Wizard](onboarding-wizard.md) (optional): generate a `mirrord-up.yaml` for your services.
--4. [Starting your first session](first-session.md): run your local code in the context of the cluster.
-+- **From VS Code or a JetBrains IDE:** [Use mirrord in your IDE](use-mirrord-in-your-ide.md): install the extension, then run or debug your app against your Kubernetes cluster or Amazon ECS service.
-+- **From the terminal:**
-+  1. [Install mirrord](install-mirrord.md): the CLI.
-+  2. [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md) (optional): your AI agent generates mirrord configs, validates them deterministically, explains each option, and follows mirrord's skills and safe defaults, all offline.
-+  3. [Onboarding Wizard](onboarding-wizard.md) (optional): generate a `mirrord-up.yaml` for your services.
-+  4. [Starting your first session](first-session.md): run your local code in the context of your Kubernetes cluster or Amazon ECS service.
- 
- ## Platform teams
+ ## Using mirrord
  
 ```
 
-**File**: `docs/docs/getting-started/use-mirrord-in-your-ide.md` (added, +94/-0)
+**File**: `docs/docs/using-mirrord-with-ai/e2b.md` (added, +121/-0)
 ```diff
-@@ -0,0 +1,94 @@
+@@ -0,0 +1,121 @@
 +---
-+title: Use mirrord in your IDE
-+description: "Install the mirrord extension for VS Code or a JetBrains IDE, and run or debug your app against your Kubernetes cluster or Amazon ECS service."
-+tags:
-+  - oss
-+  - team
-+  - enterprise
++title: Test E2B Sandbox Code Against Staging
++description: Run the code that an AI agent writes in an E2B sandbox against the real services in your shared staging cluster with mirrord.
++draft: false
++toc: true
++tags: ["enterprise"]
 +---
 +
-+# Use mirrord in your IDE
++# Test E2B Sandbox Code Against Staging
 +
-+The mirrord extension runs your app with mirrord when you run or debug it from your IDE, so you keep your launch configurations, breakpoints, and debugger.
++Many AI agents run their code in an E2B sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
 +
-+You need a workload to run against: a deployment or a pod in your cluster, [another target](../reference/targets.md), or a [workload outside Kubernetes](../using-mirrord/beyond-kubernetes/README.md), such as an Amazon ECS task. For a Kubernetes workload, your machine and cluster need to meet the [requirements](install-mirrord.md#requirements). For a workload outside Kubernetes, see [Required versions](../using-mirrord/beyond-kubernetes/README.md#required-versions).
++mirrord adds that connection. The E2B sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own header, so other developers and agents continue to use staging.
++
++This page shows a Python script that creates an E2B sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord.
++
++## How it works
++
++The script creates an E2B sandbox from a template that contains mirrord, and gives the sandbox a kubeconfig and a CI API key. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The staging target continues to serve all requests, except the requests whose header carries the session key of the agent. mirrord sends those requests to the service in the sandbox. For the full flow, see [How it works](./sandboxes.md#how-it-works).
++
++![How mirrord connects an E2B sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow-e2b.svg)
++
++## What you need
++
++- The setup in [Run AI Sandbox Code Against Staging](./sandboxes.md): the mirrord Operator on the Enterprise plan or the 7-day trial, a CI API key, an agent identity with its RBAC, a kubeconfig without an auth plugin, a Kubernetes API server and a staging endpoint that the sandbox can reach, and the files `mirrord-up.yaml` and `check.sh`. Sessions with a CI API key are machine sessions and do not take up seats.
++- An E2B account and an API key.
++- The E2B Python SDK on the machine that runs the script.
++
++## E2B behavior and limits
++
++- **Network:** Sandboxes have outbound internet access by default. If you limit egress with `network`, allow the IP address of the Kubernetes API server and of `STAGING_URL` ([Internet access](https://docs.e2b.dev/sandbox/internet-access)).
++- **Egress addresses:** E2B does not publish fixed egress addresses ([E2B egress IP ranges](https://docs.e2b.dev/faq/egress-ip-ranges)).
++- **Secrets:** Give the kubeconfig and the CI API key with `envs` ([Environment variables](https://docs.e2b.dev/sandbox/environment-variables)). These values are visible to all processes in the sandbox. Do not use E2B secrets for them. The environment variable of an E2B secret holds a placeholder, such as `${e2b.secrets.<name>}`, and mirrord needs the real value.
++
++For the limits on all platforms, see [Behavior and limits](./sandboxes.md#behavior-and-limits).
++
++## Run the check in an E2B sandbox
++
++The script reads `SANDBOX_KUBECONFIG`, `MIRRORD_CI_API_KEY`, and `STAGING_URL` from your environment. Change its constants to match your service. See [The values for the Python scripts](./sandboxes.md#the-values-for-the-python-scripts).
++
++1. Install the SDK with `pip install e2b`, and set `E2B_API_KEY`.
++2. Save `mirrord-up.yaml` and `check.sh` from [Prepare the files for the sandbox](./sandboxes.md#prepare-the-files-for-the-sandbox) in one directory.
++3. Save this script as `run_e2b.py` in the same directory.
++4. Run `python3 run_e2b.py`.
++
++```python
++import base64
++import os
++import uuid
++
++from e2b import Sandbox, Template, default_build_logger
++
++MIRRORD_VERSION = "3.288.0"
++APP_REPO = "https://github.com/your-org/orders-api.git"
++APP_CMD = "python3 app.py"
++APP_PORT = "8080"
++EXPECTED = '"version": "sandbox"'
++KEY = f"agent-{uuid.uuid4().hex}"
++
++INSTALL = (
++    "curl -fsSL https://raw.githubusercontent.com/metalbear-co/mirrord/main/scripts/install.sh"
++    f" | MIRRORD_INSTALL_DIR=/usr/local/bin bash -s -- {MIRRORD_VERSION}"
++)
++
++# The Debian base image has glibc, curl, git, and Python.
++template = Template().from_base_image().run_cmd(INSTALL, user="root")
++Template.build(template, "mirrord-sandbox", cpu_count=2, memory_mb=2048,
++               on_build_logs=default_build_logger())
++
++with open(os.environ["SANDBOX_KUBECONFIG"], "rb") as f:
++    kubeconfig_b64 = base64.b64encode(f.read()).decode()
++
++sandbox = Sandbox.create(
++    template="mirrord-sandbox",
++    timeout=900,
++    envs={
++        "KUBECONFIG_B64": kubeconfig_b64,
++        "MIRRORD_CI_API_KEY": os.environ["MIRRORD_CI_API_KEY"],
++        "AGENT_KEY": KEY,
++        "APP_PORT": APP_PORT,
++        "STAGING_URL": os.environ["STAGING_URL"],
++        "EXPECTED": EXPECTED,
++    },
++)
++try:
++    for name in ("mirrord-up.yaml", "check.
+```
+
+**File**: `docs/docs/using-mirrord-with-ai/modal.md` (added, +150/-0)
+```diff
+@@ -0,0 +1,150 @@
++---
++title: Test Modal Sandbox Code Against Staging
++description: Run the code that an AI agent writes in a Modal sandbox against the real services in your shared staging cluster with mirrord.
++draft: false
++toc: true
++tags: ["enterprise"]
++---
++
++# Test Modal Sandbox Code Against Staging
++
++Many AI agents run their code in a Modal sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
++
++mirrord adds that connection. The Modal sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own header, so other developers and agents continue to use staging.
++
++This page shows a Python script that creates a Modal sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord.
++
++## How it works
++
++The script creates a Modal sandbox from an image that contains mirrord, and gives the sandbox a kubeconfig and a CI API key. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The staging target continues to serve all requests, except the requests whose header carries the session key of the agent. mirrord sends those requests to the service in the sandbox. For the full flow, see [How it works](./sandboxes.md#how-it-works).
++
++![How mirrord connects a Modal sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow-modal.svg)
++
++## What you need
++
++- The setup in [Run AI Sandbox Code Against Staging](./sandboxes.md): the mirrord Operator on the Enterprise plan or the 7-day trial, a CI API key, an agent identity with its RBAC, a kubeconfig without an auth plugin, a Kubernetes API server and a staging endpoint that the sandbox can reach, and the files `mirrord-up.yaml` and `check.sh`. Sessions with a CI API key are machine sessions and do not take up seats.
++- A Modal account.
++- The Modal Python SDK on the machine that runs the script.
++
++## Modal behavior and limits
++
++Create the sandbox with `runtime="vm"`. With `runtime="vm"`, `Sandbox.create` runs the sandbox in a VM with its own Linux kernel, and the mirrord layer works as on other Linux VMs. `Image.debian_slim` is a Debian image, so it has glibc ([Images](https://modal.com/docs/guide/images)).
++
++- **Network:** `Sandbox.create` does not block the network by default (`block_network=False`). If you set `outbound_cidr_allowlist`, include the CIDR of the Kubernetes API server and of `STAGING_URL` ([modal.Sandbox](https://modal.com/docs/reference/modal.Sandbox)).
++- **Egress addresses:** Modal gives fixed egress addresses with a Proxy on the Team and Enterprise plans ([Proxy IPs](https://modal.com/docs/guide/proxy-ips)).
++- **Secrets:** Modal gives the keys of a secret to the sandbox as environment variables ([Secrets](https://modal.com/docs/guide/secrets)).
 +
 +{% hint style="warning" %}
-+Support for workloads outside Kubernetes, such as Amazon ECS tasks, is in **alpha**. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md) for the setup, the required versions, and the plans that include it.
++Modal runs containers in an isolated sandbox with "primitives like gVisor or microVMs" ([Security](https://modal.com/docs/guide/security)), and Modal uses gVisor as its container runtime ([Modal and gVisor](https://modal.com/blog/modal-gvisor-maintainer)). gVisor implements the Linux system calls in user space, and some calls have only partial support ([gVisor compatibility](https://gvisor.dev/docs/user_guide/compatibility/linux/amd64/)). Under the gVisor runtime (`runtime="gvisor"`), the mirrord layer has these limits:
++
++- A Python service stops with a segmentation fault (`SIGSEGV`) when it imports the `socket` module, also with all mirrord features off.
++- The sandbox has no IPv6 loopback address. The service must listen on an IPv4 address, such as `0.0.0.0`, not on `::`.
++- With the default `fs` mode, `busybox httpd` stops with `memory allocation of ... bytes failed` when it answers a request. Set `feature.fs` to `local` if your service stops with this error.
++
++A service that is not written in Python, such as `busybox httpd`, listens on `0.0.0.0`, and runs with `feature.fs` set to `local`, gets the stolen requests.
 +{% endhint %}
 +
-+## Install
++For the limits on all platforms, see [Behavior and limits](./sandboxes.md#behavior-and-limits).
 +
-+{% tabs %}
-+{% tab title="VS Code / Cursor / Windsurf" %}
++## Run the check in a Modal sandbox
 +
-+Extensions → search **mirrord** → Install.
++The script reads `SANDBOX_KUBECONFIG`, `MIRRORD_CI_API_KEY`, and `STAGING_URL` from your environment. Change its constants to match your service. See [The values for the Python scripts](./sandboxes.md#the-values-for-the-python-scripts).
 +
-+Works with all VS Code forks (Cursor, Windsurf, Antigravity, PearAI, Trae). You can also download it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=MetalBear.mirrord).
++1. Install the SDK with `pip install modal`, and run `modal setup`.
++2. Save `mirrord-up.yaml` and `check.sh` from [Prepare the files for the sandbox](./sandboxes.md#prepare-the-files-for-the-sandbox) in one directory.
++3. Save this script as `run_modal.py` in the same directory.
++4. Run `pytho
+```
+
+**File**: `docs/docs/using-mirrord-with-ai/sandboxes.md` (added, +303/-0)
+```diff
+@@ -0,0 +1,303 @@
++---
++title: Run AI Sandbox Code Against Staging
++description: Prepare the setup that all AI sandbox platforms share to run the code that an AI agent writes in a sandbox against the real services in your shared staging cluster with mirrord.
++draft: false
++toc: true
++tags: ["enterprise"]
++---
 +
-+A **mirrord** button with a circle appears in the status bar at the bottom of the window.
++# Run AI Sandbox Code Against Staging
 +
-+{% endtab %}
++Many AI agents run their code in a remote sandbox, such as an E2B or Modal sandbox. The sandbox isolates the code from your machines and your cluster. It does not give the code the services, queues, and databases of your real environment. The agent then can only check that the code compiles and that the unit tests pass.
 +
-+{% tab title="JetBrains" %}
++mirrord adds that connection. The sandbox runs the code, and mirrord in the sandbox connects the code to a target in your staging cluster. The agent can then test a change against the real APIs, queues, and databases. The process steals only the requests that carry its own session key, so other developers and agents continue to use staging.
 +
-+Settings (Preferences on macOS) → Plugins → search **mirrord** → Install.
++This page holds the setup that all sandbox platforms share: the cluster access, the mirrord configuration, and the check script. Each platform page gives a Python script that creates a sandbox, starts a service under mirrord, sends one request through staging, checks the answer, and stops mirrord:
 +
-+Works with IntelliJ, GoLand, PyCharm, and other JetBrains IDEs. You can also download it from the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/19772-mirrord).
++- [Test E2B Sandbox Code Against Staging](./e2b.md)
++- [Test Modal Sandbox Code Against Staging](./modal.md)
 +
-+The mirrord icon appears in the navigation toolbar, top right.
++## How it works
++
++The agent, or a script that the agent calls, creates a sandbox from an image that contains mirrord. The sandbox gets a kubeconfig and a CI API key as secrets. mirrord starts the service in the sandbox and connects to the mirrord Operator in the staging cluster. The Operator starts a session on the staging target. The target continues to serve all requests, except the requests whose `baggage` header carries the session key of the agent. mirrord sends those requests to the service in the sandbox.
++
++![How mirrord connects a sandbox to the staging cluster](../.gitbook/assets/ai-sandbox-flow.svg)
 +
 +{% hint style="info" %}
-+On Windows, some run configurations still need WSL. See [JetBrains IDEs](../installing-mirrord/intellij.md) for the ones that run natively.
++This guide targets a service in Kubernetes. mirrord can also target Amazon ECS tasks. See [Beyond Kubernetes](../using-mirrord/beyond-kubernetes/README.md).
 +{% endhint %}
 +
-+{% endtab %}
-+{% endtabs %}
++The check script runs `mirrord up` in the background, so one shell script can start the service, send the request, and stop the session.
 +
-+The extension downloads the mirrord binary it needs. To run `mirrord` commands yourself, such as `mirrord ui`, the [Onboarding Wizard](onboarding-wizard.md), or the [mirrord MCP Server](../using-mirrord-with-ai/mcp-server.md), [install the CLI](install-mirrord.md) too.
++## What you need
 +
-+## Run your first session
++- The mirrord Operator in the cluster, on the Enterprise plan or the 7-day trial. The sandboxes need a CI API key, and only the Enterprise plan has CI API keys. The trial includes the Enterprise features, so you can follow this guide during the trial. To install the Operator, see [Install the Operator](../getting-started/install-the-operator.md).
++- `kubectl` access to the cluster as a cluster admin, to make the agent identity.
++- A Kubernetes API server that the sandbox can reach from the internet. The sandbox platform must also let the sandbox open outbound connections to it.
++- A staging service with an HTTP endpoint that the sandbox can reach, for example through an ingress. The ingress must forward the [OpenTelemetry `baggage`](https://opentelemetry.io/docs/concepts/signals/baggage/) header to the service.
++- An account and an API key for the sandbox platform, and the Python SDK of that platform on the machine that runs the script.
 +
-+{% tabs %}
-+{% tab title="VS Code / Cursor / Windsurf" %}
++## Give the sandboxes access to staging
 +
-+1. Click **mirrord** in the status bar. The circle fills in when mirrord is enabled.
++The sandboxes use their own Kubernetes identity and a CI API key. Sessions with a CI API key are machine sessions, and they do not take up seats. Do these steps on your machine, with your admin access to the cluster. The examples use the namespace `staging` and the deployment `orders-api`.
 +
-+   ![mirrord button](<../.gitbook/assets/enabler (1).png>)
++1. Make a service account for the agents, and a token for it:
 +
-+2. Run or debug your app as you usually do.
-+3. Pick the target to run against. To see targets in another namespace, pick **Select Another Namespace**.
++   ```yaml
++   apiVersion: v1
++   kind: ServiceAccount
++   metadata:
++     name: mirrord-agent
++     namespace: staging
++   ---
++   apiVersion: v1
++   kind: Secret
++   metadata:
++     name: mirrord-agent-token
++     namespace: staging
++     annotations:
++       kubernetes.io/service-account.name: mirrord-agent
++   type: kubernetes.io/service-account-token
++   ```
 +
-+{% endtab %}
++2. Let the service account use the Operator, and target the deployment. The `mirrord-operator-ci` ClusterRole comes with the Operator. It gives access to the Operator API for machine sessions. The Role gives `get` on the target deployment and `list` on its pods, which mirrord needs to find the target:
 +
-+{% tab title="JetBrains" %}
-+
-+1. Click **Enable/Disable mirrord** in the navigation toolbar, next to the **mirrord** menu.
-+
-+   ![Enable/Disable mirrord button](../.gitbook/assets/enabler.png)
-+
-+2. Run or debug your app as you usually do.
-+3. Pick the target to run against.
-+
-+For some projects, such as Java projects that use the IntelliJ build system, the plugin can't show the target dialog and cancels the run. Set the target in your config file instead. See [Selecting session target](../installing-mirrord/intellij.md#selecting-session-target).
-+
-+{% endtab %}
-+{% endtabs %}
-+
-+The target list shows Kubernetes workloads only. To run against a workload outside Kubernetes, set its `serverless/` target in a config file instead. See [From your IDE](../using-mirrord/beyond-kubernetes/README.md#from-your-ide). With that config, only requests that carry the `baggage: mirrord-session=<YOUR_SESSION_KEY>` header reach your local process.
-+
-+{% hint style="success" %}
-+**Send a request to your remote target.** You should see it arrive at your local process as well!
-+{% endhint %}
-+
-+To see what mirrord does by default, see [What just happened?](first-session.md#what-just-happened)
-+
-+## Use a config file
-+
-+To change what mirrord does, add a `mirrord.json` to your project's `.mirrord` directory, or pick a config with **Select active config** in the mirrord menu. The extension autocompletes `mirrord.json` files. For the order in which the extension looks for a config, see [VS Code](../installing-mirrord/vscode.md#using-the-mirrord-config) or [JetBrains IDEs](../installing-mirrord/intellij.md#using-the-mirrord-config).
-+
-+## Next steps
-+
-+- [VS Code](../installing-mirrord/vscode.md) and [JetBrains IDEs](../installing-mirrord/intellij.md): launch configurations, target selection, config files, and the mirrord binary.
-+- [Filtering Incoming Traffic](../using-mirrord/incoming-traffic/filter-incoming-traffic.md): steal only your own requests, so your local process answers them instead of the deployed service.
-+- [Install the Operator](install-the-operator.md): for teams sharing a cluster, the pl
-```
-
-**File**: `docs/docs/getting-started/what-is-mirrord.md` (modified, +1/-1)
-```diff
-@@ -20,7 +20,7 @@ mirrord runs in two places: a thin layer injected into your local process (`mirr
- 
- ![mirrord - Basic Architecture](../.gitbook/assets/architecture.svg)
- 
--No VPN, no root access, no deployment. Your local process behaves as if it's running inside the cluster, but you keep your local tools, debugger, and IDE.
-+No VPN, no root access, no deployment. Your local process behaves as if it's running inside the cluster, but you keep your local tools, debugger, and IDE. Run it from the terminal, or from VS Code and JetBrains IDEs with the [mirrord extension](use-mirrord-in-your-ide.md).
- 
- For the full architecture, see the [Architecture reference](../reference/architecture.md).
- 
-```
-
-**File**: `docs/docs/installing-mirrord/intellij.md` (modified, +5/-7)
-```diff
-@@ -1,20 +1,18 @@
- ---
- title: JetBrains IDEs
--description: "How to install and use the mirrord plugin in IntelliJ IDEA and other JetBrains IDEs."
-+description: "Settings of the mirrord plugin for IntelliJ IDEA and other JetBrains IDEs: run configurations, target selection, config files, and the mirrord binary."
- ---
- 
- # JetBrains IDEs
- 
--If you develop your application in one of the JetBrains' IDEs (e.g PyCharm, IntelliJ or GoLand), you can debug it with mirrord using our JetBrains Marketplace [plugin](https://plugins.jetbrains.com/plugin/19772-mirrord). Simply:
--
--1. Download the plugin
--2. Enable mirrord using the toolbar button (next to "mirrord" popup menu) ![Select Active Config action](../.gitbook/assets/enabler.png)
--3. Run or debug your application as you usually do
-+To install the plugin and run your first session, see [Use mirrord in your IDE](../getting-started/use-mirrord-in-your-ide.md).
- 
- {% hint style="info" %}
- The plugin runs natively on Windows since mirrord-intellij `3.73.0` for these scenarios: Rider Run + Debug, IntelliJ IDEA Build-System Run + Debug, and IDEA Gradle/Maven Build-System Run + Debug. Other run configurations on Windows still require [WSL](wsl.md#using-mirrord-in-intellij).
- {% endhint %}
- 
-+## Enabling mirrord
-+
- When you start a debugging session with mirrord enabled, you'll be prompted with a target selection dialog. This dialog will allow you to select the target in your Kubernetes cluster that you want to impersonate.
- 
- > **Note**: For some projects, the plugin might not be able to present the target selection dialog.
-@@ -77,7 +75,7 @@ The default config is the lexicographically first file in `<PROJECT ROOT>/.mirro
- 
- The plugin relies on the standard mirrord CLI binary.
- 
--By default, the plugin checks the latest release version and downloads the most up-to-date binary in the background. You can disable this behavior in the plugin settings (`Settings -> Tools -> mirrord -> Auto update mirrord binary`).
-+By default, the plugin checks the latest release version. It uses the mirrord binary on your `PATH` if it's that version, and otherwise downloads it in the background. You can disable this behavior in the plugin settings (`Settings -> Tools -> mirrord -> Auto update mirrord binary`).
- 
- You can also pin the binary version in the plugin settings (`Settings -> Tools -> mirrord -> mirrord binary version`).
- 
++   ```yaml
++   apiVersion: rbac.authorization.k8s.io/v1
++   kind: ClusterRoleBinding
++   metadata:
++     name: mirrord-agent-operator-ci
++   roleRef:
++     apiGroup: rbac.authorization.k8s.io
++     kind: ClusterRole
++     name: mirrord-operator-ci
++   subjects:
++     - kind: ServiceAccount
++       name: mirrord-agent
++       namespace: staging
++   ---
++   apiVersion: rbac.authorization.k8s.io/v1
++   kind: Role
++   metadata:
++     name: mirrord-sandbox-target
++     namespace: staging
++   rules:
++     - apiGroups: ["apps"]
++       resources: [
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5401** (2026-11-30): ci: ignore the curve25519-dalek AVX-512 advisory in cargo-deny (@skreborn)
+- **PR #5395** (2026-11-30): docs: document mirrord preview wake (@liron-sel)
+- **PR #5382** (2026-11-30): Greptile rules update (@0x00A5)
 - **PR #5377** (2026-11-27): Sync the skills with the docs up to 325c8033f (@cubby-mb[bot])
+- **PR #5376** (2026-11-30): Add guides for E2B and Modal sandbox code against staging (@eyalb181)
 - **PR #5375** (2026-11-27): ci: make up to 4 attempts at komac update (@meowjesty)
-- **PR #5374** (2026-11-28): docs: document `operator.hostNetwork` for EKS with an overlay CNI (@meowjesty)
-- **PR #5373** (2026-11-27): Add queue and workflow tutorials (@eyalb181)
-- **PR #5371** (2026-11-28): Fix out-of-date facts on the RabbitMQ queue splitting page (@eyalb181)
-- **PR #5370** (2026-11-27): Fix out-of-date facts on the Temporal queue splitting page (@eyalb181)
 
 ---
 
@@ -2265,21 +2391,21 @@ which finds Kubernetes workloads only.
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Add an Air-gapped Clusters page
+## X. ui: add a Replay tab to the session view
 
 **RULE**:
-When implementing operations in `docs/docs/SUMMARY.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `changelog.d/+replay-ui-tab.added.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in metalbear-co/mirrord. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c6a57ad2`: Add an Air-gapped Clusters page. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `5e1d5681`: ui: add a Replay tab to the session view. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/docs/SUMMARY.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `changelog.d/+replay-ui-tab.added.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-* [Air-gapped Clusters](managing-mirrord/air-gapped.md)
+Added a Replay tab to the session view of `mirrord ui`, which lists the HTTP requests of a local session and sends them to your application again.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2289,7 +2415,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c6a57ad2` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `5e1d5681` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

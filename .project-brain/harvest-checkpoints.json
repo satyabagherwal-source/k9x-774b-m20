@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T06:26:12.788Z",
+  "last_updated": "2026-12-01T06:44:44.792Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -4641,14 +4641,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-metalbear-co-mirrord",
-      "content_hash": "9b35ef14adfc0bd02af3990196f021b33657c330f757416306791265a9be9acc",
-      "verified_at": "2026-11-29T23:57:11.123Z",
+      "content_hash": "dc35ed726edfe391c74f62e3a0bd14df56d415fb95e43aec19fb145da192721d",
+      "verified_at": "2026-12-01T06:44:44.791Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-29T23:57:11.123Z"
+      "last_updated": "2026-12-01T06:44:44.791Z"
     },
     "openkruise/kruise": {
       "repository": "openkruise/kruise",

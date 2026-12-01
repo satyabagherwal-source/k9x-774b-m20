@@ -3013,10 +3013,10 @@
     "repository": "metalbear-co/mirrord",
     "platform": "github",
     "sourceUrl": "https://github.com/metalbear-co/mirrord",
-    "sourceVersion": "c6a57ad2",
+    "sourceVersion": "12f4c628",
     "license": "MIT",
-    "contentHash": "9b35ef14adfc0bd02af3990196f021b33657c330f757416306791265a9be9acc",
-    "lastHarvestedAt": "2026-11-29T23:57:11.114Z",
+    "contentHash": "dc35ed726edfe391c74f62e3a0bd14df56d415fb95e43aec19fb145da192721d",
+    "lastHarvestedAt": "2026-12-01T06:44:44.783Z",
     "learningId": "learn-github-metalbear-co-mirrord"
   },
   "openkruise-kruise": {

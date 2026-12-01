@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-CH2S",
-    "timestamp": "2026-11-29T18:30:19.252Z",
-    "repository": "higress-group/higress",
-    "learningId": "learn-github-higress-group-higress",
-    "contentHash": "bba49db26291815252a1a21e91142d7b0cf6da7e336e5172f3a5bea85c2f9ca4",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-MVQ4",
     "timestamp": "2026-11-29T18:38:24.796Z",
     "repository": "Abiray/MiniMax-H3-Image-GGUF",
@@ -7490,6 +7475,21 @@
     "repository": "risingwavelabs/risingwave",
     "learningId": "learn-github-risingwavelabs-risingwave",
     "contentHash": "d237c80eddafbf6164935ef7adbd11f72cbddeef87651c17a7d450ec85b41323",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-0SX6",
+    "timestamp": "2026-12-01T06:44:44.778Z",
+    "repository": "metalbear-co/mirrord",
+    "learningId": "learn-github-metalbear-co-mirrord",
+    "contentHash": "dc35ed726edfe391c74f62e3a0bd14df56d415fb95e43aec19fb145da192721d",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

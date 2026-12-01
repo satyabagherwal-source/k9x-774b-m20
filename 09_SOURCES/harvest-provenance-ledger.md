@@ -14938,3 +14938,4 @@ Every entry in this ledger must capture:
 | `learn-github-falkordb-falkordb` | `https://github.com/FalkorDB/FalkorDB` | `da6fc169` | Multi-dimensional audit evidence | 2026-12-01T06:26:00.128Z |
 | `learn-github-buresdv-cork` | `https://github.com/buresdv/Cork` | `e20ffaec` | Multi-dimensional audit evidence | 2026-12-01T06:26:03.951Z |
 | `learn-github-risingwavelabs-risingwave` | `https://github.com/risingwavelabs/risingwave` | `32611bb1` | Multi-dimensional audit evidence | 2026-12-01T06:26:12.779Z |
+| `learn-github-metalbear-co-mirrord` | `https://github.com/metalbear-co/mirrord` | `12f4c628` | Multi-dimensional audit evidence | 2026-12-01T06:44:44.783Z |
