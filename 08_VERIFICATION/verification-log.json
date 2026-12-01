@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-QN7Z",
-    "timestamp": "2026-11-30T09:37:08.111Z",
-    "repository": "cilium/cilium",
-    "learningId": "learn-github-cilium-cilium",
-    "contentHash": "0114804ee23229976af162766b2abb0f1c04d87093f499b0523434effa304210",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-BN4E",
     "timestamp": "2026-11-30T09:53:27.758Z",
     "repository": "Qwen/Qwen3-0.6B",
@@ -7492,6 +7477,21 @@
     "contentHash": "7cd3820311ac65687ad9a3fcfcd22cad22caf305aaee516a1dbbffb1b3fcbf56",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-ROB1",
+    "timestamp": "2026-12-01T21:05:26.989Z",
+    "repository": "MiniMaxAI/MiniMax-H3",
+    "learningId": "learn-huggingface-minimaxai-minimax-h3",
+    "contentHash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

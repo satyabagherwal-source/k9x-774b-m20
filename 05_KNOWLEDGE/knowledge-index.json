@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T20:54:56.462Z",
+  "last_updated": "2026-12-01T21:05:42.948Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
@@ -112078,9 +112078,9 @@
       "title": "Agent Contract: zvec-ai-zvec-grep-learnings Autonomous Specialist Persona",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "9db34018adb84889397933b514e1a0d47575e8cbe13ae8b5320a503cf49698e3",
+      "content_hash": "aa11e361f1c168d6202c13aad8f1eac5f8e012d05d691ea1f63e66f4b3c15228",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:12:16.539Z"
+      "persisted_at": "2026-12-01T21:05:42.681Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zvec-ai-zvec-grep-learnings",
@@ -112090,9 +112090,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zvec-ai-zvec-grep-learnings",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "2919c2ba82d4345c0b02b5ef6c254b0dbc995d537a2f97ce828d5ae4610e9135",
+      "content_hash": "e209491287d7284a9dc0764d7e5ca19de9c12dd62e354316a3cfe539e20e2e8c",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T19:12:16.751Z"
+      "persisted_at": "2026-12-01T21:05:42.948Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xingchen-agi-xing4-0-29b-a4b-core-invariants",
@@ -112198,9 +112198,9 @@
       "title": "Architecture Intelligence: zulip-zulip-learnings Core Invariants",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "2f3e1c40febf88b42383e27d938782622f439cea0620c69208e3132b663eeb3f",
+      "content_hash": "29189c039e230cdd69c43587e1fbbf455cd9ab3234619ead1d90a7f7d026ade2",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:20:35.063Z"
+      "persisted_at": "2026-12-01T21:05:40.597Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zulip-zulip-learnings",
@@ -112210,9 +112210,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zulip-zulip-learnings",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "0f22710b75c4911c89db456f1974a1ed4e7d7f1e1c433ecd06fa4a162c80daa5",
+      "content_hash": "ecec18535cb0fe644d5f7341fb27f4d3639ba9fdcda9e543a65b472d85dc4ae2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:20:35.351Z"
+      "persisted_at": "2026-12-01T21:05:40.892Z"
     },
     "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-supersoniclabs-julia-1-core-invariants",
@@ -222696,7 +222696,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "cc7c308817b7017caf39658a49d010927f0971856fd4e8ca3a050498b68905c9",
+      "content_hash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
       "dossier_path": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md",
       "promoted_rules": [],
@@ -222705,7 +222705,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T11:56:34.532Z",
+      "verified_at": "2026-12-01T21:05:26.617Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -222722,9 +222722,9 @@
       "title": "Research & Knowledge Intelligence: MiniMaxAI/MiniMax-H3 Core Invariants",
       "repository": "MiniMaxAI/MiniMax-H3",
       "source_version": "hf-minimaxai-minimax-h3",
-      "content_hash": "806f7d87a96239f5b23a59a0480f44ae326dee921035f2786c169de1526e9539",
+      "content_hash": "a47f724477fc134740702b7c3ebeabfa7010b1a803817749102e175ac99f22b5",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T11:56:35.212Z"
+      "persisted_at": "2026-12-01T21:05:27.353Z"
     },
     "learn-github-pingcap-tidb": {
       "learning_id": "learn-github-pingcap-tidb",
@@ -222935,9 +222935,9 @@
       "title": "Research & Knowledge Intelligence: hf-minimaxai-minimax-h3-learnings Core Invariants",
       "repository": "hf-minimaxai-minimax-h3-learnings",
       "source_version": "HEAD",
-      "content_hash": "044a504186b070f273fb3b14dbe816cbb3cc33d218f5c5930e87f69fb2787fbd",
+      "content_hash": "ff9bb2bc1662b27bc7f09aa3a758d1364d36bfd260ae070588c96f4eb4e7d693",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T11:56:51.650Z"
+      "persisted_at": "2026-12-01T21:05:39.094Z"
     },
     "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles": {
       "item_id": "candidate_directive-config-recognize-runtime-exit-tails-in-diagnostic-goroutine-profiles",
@@ -304354,9 +304354,9 @@
       "title": "Architecture Intelligence: zvec-ai-zvec-grep-learnings Core Invariants",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "01b359c074288b2845709eef6493714a1ddee194d060f08ab8dafdb02ba6db7a",
+      "content_hash": "9bcccc7c5e060cb96b0b1c038f3c3ba1d6d99fff88513d3f4249ad8bcde7a8bb",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:12:16.305Z"
+      "persisted_at": "2026-12-01T21:05:42.384Z"
     },
     "candidate_directive-platform-enforce-signed-policy-at-session-startup": {
       "item_id": "candidate_directive-platform-enforce-signed-policy-at-session-startup",
@@ -366367,13 +366367,13 @@
       "item_id": "candidate_directive-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-Q4DA-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RZXM-ci-cache-the-pdfium-sdk-alongside-cargo-build-artifacts.md",
       "title": "ci): cache the PDFium SDK alongside Cargo build artifacts",
       "repository": "zvec-ai-zvec-grep-learnings",
       "source_version": "HEAD",
-      "content_hash": "7ca8eaeaf5c703a8719c8d6534cc74a99eecf7e9957a2bfe281f2739d594b680",
+      "content_hash": "946d20e271da71a56504640fdd81617723b36eab7934eb5e383c143a5233313a",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T19:12:16.031Z"
+      "persisted_at": "2026-12-01T21:05:42.059Z"
     },
     "rule-10845": {
       "learning_id": "rule-10845",
@@ -393610,13 +393610,13 @@
       "item_id": "candidate_directive-send_custom_email-fix-crash-when-sending-to-remote-servers",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-5YYP-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-RYK0-send_custom_email-fix-crash-when-sending-to-remote-servers.md",
       "title": "send_custom_email: Fix crash when sending to remote servers.",
       "repository": "zulip-zulip-learnings",
       "source_version": "HEAD",
-      "content_hash": "24056bfd229f8a7b9ba67a47e633bd2853fd1b8d03e899560460280d65755e13",
+      "content_hash": "9ed47f5e306bbbd958ae7a45eb5028eb0c62800503fa37c9682b1687bea9f5b3",
       "domain_letter": "G",
-      "persisted_at": "2026-12-01T20:20:34.753Z"
+      "persisted_at": "2026-12-01T21:05:40.273Z"
     },
     "rule-11578": {
       "learning_id": "rule-11578",

@@ -15114,3 +15114,4 @@
 | `CYCLE-20261201-CWE8` | `2026-12-01T20:53:57.632Z` | `black-forest-labs/FLUX.1-schnell` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux.1-schnell-learnings.md` | Yes (`0a1e7577...`) |
 | `CYCLE-20261201-D99P` | `2026-12-01T20:54:14.317Z` | `HelixDB/helix-db` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11639` | Yes (`7cd38203...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T20:54:53.834Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AFB7E808` [Domain K] | Yes (`1660e7ad...`) |
+| `CYCLE-20261201-ROB1` | `2026-12-01T21:05:26.989Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`ed7110e7...`) |

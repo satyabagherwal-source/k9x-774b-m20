@@ -1,17 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T20:54:14.328Z",
-  "total_cycles_completed": 14322,
-  "total_learnings_persisted": 14322,
+  "last_updated": "2026-12-01T21:05:27.002Z",
+  "total_cycles_completed": 14323,
+  "total_learnings_persisted": 14323,
   "total_rules_promoted": 12610,
   "history": [
-    {
-      "timestamp": "2026-12-01T05:56:25.029Z",
-      "repository": "maziyarpanahi/openmed",
-      "learningId": "learn-github-maziyarpanahi-openmed",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T05:56:29.381Z",
       "repository": "zarf-dev/zarf",
@@ -1403,6 +1396,13 @@
       "repository": "HelixDB/helix-db",
       "learningId": "learn-github-helixdb-helix-db",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T21:05:27.002Z",
+      "repository": "MiniMaxAI/MiniMax-H3",
+      "learningId": "learn-huggingface-minimaxai-minimax-h3",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

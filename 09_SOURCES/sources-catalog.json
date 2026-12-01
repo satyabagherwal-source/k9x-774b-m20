@@ -865,8 +865,8 @@
     "sourceUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
     "sourceVersion": "hf-minimaxai-minimax-h3",
     "license": "Open-Source",
-    "contentHash": "cc7c308817b7017caf39658a49d010927f0971856fd4e8ca3a050498b68905c9",
-    "lastHarvestedAt": "2026-11-30T11:56:34.921Z",
+    "contentHash": "ed7110e72ab3cbe94ed6ee95f0db546b979721597b4e64dc3dcae7e46a4edd92",
+    "lastHarvestedAt": "2026-12-01T21:05:26.995Z",
     "learningId": "learn-huggingface-minimaxai-minimax-h3"
   },
   "hf-qwen-qwen3.8-flash-next": {
