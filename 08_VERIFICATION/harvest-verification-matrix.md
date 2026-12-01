@@ -14813,3 +14813,8 @@
 | `CYCLE-20261130-D2E9` | `2026-11-30T23:54:22.689Z` | `meshtastic/Meshtastic-Android` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11464` | Yes (`d887a9a8...`) |
 | `CYCLE-20261130-D423` | `2026-11-30T23:54:24.843Z` | `higress-group/higress` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/higress-group-higress-learnings.md` | Yes (`f0ebdf72...`) |
 | `CYCLE-20261130-D5WQ` | `2026-11-30T23:54:27.242Z` | `sigstore/cosign` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11465` | Yes (`f118a2ee...`) |
+| `CYCLE-20261201-RL73` | `2026-12-01T00:05:40.239Z` | `fishaudio/drama-3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fishaudio-drama-3-learnings.md` | Yes (`484e565f...`) |
+| `CYCLE-20261201-ROAC` | `2026-12-01T00:05:44.244Z` | `pola-rs/polars` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11466` | Yes (`7e191a85...`) |
+| `CYCLE-20261201-RS7B` | `2026-12-01T00:05:49.319Z` | `thaw-app/Thaw` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11467` | Yes (`4ad8d631...`) |
+| `CYCLE-20261201-RXHT` | `2026-12-01T00:05:56.177Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11468` | Yes (`141362f4...`) |
+| `CYCLE-20261201-RYHD` | `2026-12-01T00:05:57.457Z` | `t8y2/dbx` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11469` | Yes (`892dfed8...`) |

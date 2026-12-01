@@ -4,24 +4,24 @@
 {
   "source_repository": "thaw-app/Thaw",
   "source_url": "https://github.com/thaw-app/Thaw",
-  "source_version": "c74830ff",
+  "source_version": "07b016e7",
   "license": "GPL-3.0",
-  "timestamp": "2026-11-27T12:59:19.627Z",
+  "timestamp": "2026-12-01T00:05:49.702Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-thaw-app-thaw",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `c74830ff`).  
-> **License**: GPL-3.0 | **Timestamp**: `2026-11-27T12:59:19.627Z`  
+> **Provenance**: Harvested from [thaw-app/Thaw](https://github.com/thaw-app/Thaw) (Revision: `07b016e7`).  
+> **License**: GPL-3.0 | **Timestamp**: `2026-12-01T00:05:49.702Z`  
 > **Learning ID**: `learn-github-thaw-app-thaw`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: F (Design Intelligence), H (Technical Construction Intelligence), A (Human & Need Intelligence), K (Quality & Verification Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
-- **Confidence Rating**: 59%
+- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 65%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from thaw-app/Thaw:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/thaw-app-thaw-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/thaw-app/Thaw](https://github.com/thaw-app/Thaw))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-27T12:59:17.975Z  
+> **Harvest Timestamp**: 2026-12-01T00:05:47.548Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: The open source menu bar manager
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 12937 stars
+- **Stars / Engagement**: 12983 stars
 
 ---
 
@@ -107,6 +107,118 @@ extension AppState {
             return
         }
         NSApp.setActivationPolicy(Self.storedShowDockIconWithSettings ? .regular : .accessory)
+    }
+}
+
+```
+
+### Core Architecture Module: `Thaw/App/AppState+ItemManager+Live.swift`
+```
+//
+//  AppState+ItemManager+Live.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+
+extension AppState {
+    /// The host's calls into status items, event taps, captures and Native hiding,
+    /// which only do something against a live menu bar.
+    func addLiveCalls(to host: inout MenuBarItemManager.Host) {
+        host.restartApp = { [weak self] in self?.restartSelf() }
+        host.pauseInput = { [weak self] in self?.hidEventManager.stopAll() }
+        host.resumeInput = { [weak self] in self?.hidEventManager.startAll() }
+        host.refreshItemBoundsLookup = { [weak self] in self?.hidEventManager.refreshMenuBarItemBoundsLookup() }
+        host.refreshImagesAfterReorder = { [weak self] in await self?.imageCache.refreshAfterReorder() }
+        host.recaptureImagesIfWarranted = { [weak self] in
+            await self?.imageCache.recaptureIfWarranted(sections: MenuBarSection.Name.allCases)
+        }
+        host.controlItemWindowNumber = { [weak self] name in
+            self?.menuBarManager.controlItem(withName: name)?.window?.windowNumber
+        }
+        host.markControlItemSeated = { [weak self] name in self?.menuBarManager.controlItem(withName: name)?.markSeated() }
+        host.republishControlItemIfUnseated = { [weak self] name in
+            guard let controlItem = self?.menuBarManager.controlItem(withName: name),
+                  case .republish = controlItem.republishIfUnseated()
+            else { return false }
+            return true
+        }
+        host.requestAgentPositionRefresh = { [weak self] in
+            self?.menuBarManager.requestMenuBarAgentPositionRefresh() ?? false
+        }
+        host.noteRevealStarting = { [weak self] alreadyRevealed in
+            guard let menuBarManager = self?.menuBarManager else { return }
+            menuBarManager.nativeAppHidingExperiment.noteRevealStarting(
+                hiddenBundleIDs: menuBarManager.nativeHiddenBundleIDs,
+                alreadyRevealed: alreadyRevealed
+            )
+        }
+        // Only a profile other than the one in place is applied, so drags made since survive. An
+        // apply already running waits on the settle's own task, so awaiting that one would deadlock.
+        host.settleActiveProfile = { [weak self] reason in
+            guard let profiles = self?.profileManager else { return }
+            switch ProfileSettleReapply.Record().settle(
+                activeProfileID: profiles.activeProfileID,
+                pendingApplyProfileID: profiles.pendingApplyProfileID
+            ) {
+            case .reapply:
+                MenuBarItemManager.diagLog.info("\(reason): applying active display profile after settling")
+                profiles.reapplyActiveProfile()
+                await profiles.layoutTask?.value
+            case .leavePendingApply, .keep:
+                break
+            }
+        }
+    }
+
+    func setUpItemManager() async {
+        installItemManagerHost()
+        await itemManager.performSetup(with: self)
+    }
+}
+
+```
+
+### Core Architecture Module: `Thaw/App/AppState+ItemManager.swift`
+```
+//
+//  AppState+ItemManager.swift
+//  Project: Thaw
+//
+//  Copyright (Thaw) © 2026 Toni Förster
+//  Licensed under the GNU GPLv3
+
+extension AppState {
+    /// The calls that act on the live menu bar are filled in by addLiveCalls(to:).
+    func makeItemManagerHost() -> MenuBarItemManager.Host {
+        var host = MenuBarItemManager.Host(
+            sectionController: { [weak self] in self?.menuBarManager.sectionController },
+            isUserDraggingItem: { [weak self] in self?.isDraggingMenuBarItem ?? false },
+            ownsWindow: { [weak self] windowID in
+                guard let self else { return false }
+                return spacerManager.ownsWindowID(windowID) || groupFolders.ownsWindowID(windowID)
+            },
+            noteManualSectionChange: { [weak self] in
+                self?.layoutFeedback.post(LayoutBarFeedbackCenter.manualSectionChange())
+            },
+            itemsRenderingBlank: { [weak self] items, displayID in
+                await self?.imageCache.itemsRenderingBlank(among: items, displayID: displayID) ?? []
+            },
+            setSection: { [weak self] section, items in self?.menuBarManager.setSection(section, items: items) },
+            isNativeHidingActive: { [weak self] in self?.menuBarManager.nativeAppHidingExperiment.isActive == true },
+            nativeHiddenBundleIDs: { [weak self] in self?.menuBarManager.nativeHiddenBundleIDs ?? [] },
+            appsSwitchedOnForReveal: { [weak self] in
+                self?.menuBarManager.nativeAppHidingExperiment.switchedOnForReveal ?? []
+            },
+            groupSet: { [weak self] in self?.itemGroupManager.groupSet ?? .empty }
+        )
+        addLiveCalls(to: &host)
+        return host
+    }
+
+    /// Apart from setup, so the connection can be made without starting the manager.
+    func installItemManagerHost() {
+        itemManager.host = makeItemManagerHost()
     }
 }
 
@@ -281,10 +393,6 @@ final class AppState {
     /// profiles, and reach the section and zen toggles without the menu.
     let swapBarManager = SwapBarManager()
 
-    /// The panel Thaw's own icon raises in place of its status menu. Nothing
-    /// is constructed until the first press with it on.
-    let controlItemPanel = ControlItemPanelController()
-
     /// Reads the camera and microphone for Zen Mode, using only public CoreAudio and CoreMediaIO state.
     let recordingWatchManager = RecordingWatchManager()
 
@@ -372,7 +480,9 @@ final class AppState {
 
         diagLog.debug("bootstrap: starting AppState setup sequence")
 
-        // Choos
+        // Choose helper capture routing once, before any subsystem captures a frame.
+        ScreenCapture.routesThroughCaptureService = Defaults.bool(forKey: .captureViaXPCService)
+        permissions.stopA
 ```
 
 ### Core Architecture Module: `Thaw/App/ControlStatePublisher.swift`
@@ -1011,236 +1121,6 @@ nonisolated struct NotificationCenterInputState {
 
 ```
 
-### Core Architecture Module: `Thaw/Items/Capture/DiskLoadState.swift`
-```
-//
-//  DiskLoadState.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-/// Where the image cache's lazy disk load stands. A save during a load would rewrite the file
-/// without the pictures not merged yet, so it is held until the load is done.
-nonisolated struct DiskLoadState: Equatable {
-    /// Bumped whenever the cache is emptied on purpose. A load merges only under the generation it started with.
-    private(set) var generation = 0
-    private(set) var isInFlight = false
-    private(set) var isSaveOwed = false
-
-    mutating func began() {
-        isInFlight = true
-    }
-
-    /// Whether a save must wait for the load in flight; the save is then owed.
-    mutating func holdsSave() -> Bool {
-        guard isInFlight else { return false }
-        isSaveOwed = true
-        return true
-    }
-
-    /// The load is done. Returns whether a save was held for it and should run now.
-    mutating func finished() -> Bool {
-        defer { isSaveOwed = false }
-        isInFlight = false
-        return isSaveOwed
-    }
-
-    /// The cache was emptied on purpose: the load's result is refused, and nothing is left for a held save to protect.
-    mutating func abandoned() {
-        generation &+= 1
-        isInFlight = false
-        isSaveOwed = false
-    }
-}
-
-```
-
-### Core Architecture Module: `Thaw/MenuBar/MenuBarEngineConfiguration.swift`
-```
-//
-//  MenuBarEngineConfiguration.swift
-//  Project: Thaw
-//
-//  Copyright (Thaw) © 2026 Toni Förster
-//  Licensed under the GNU GPLv3
-
-import Foundation
-import Observation
-
-/// Every setting the menu bar engine reads, as plain read-only data, so the
-/// engine can run without AppState behind it. Writes go through an explicit
-/// manager dependency instead.
-@MainActor
-protocol MenuBarEngineConfiguration: AnyObject, Observable {
-    // Sections
-    var isAlwaysHiddenSectionEnabled: Bool { get }
-    var sectionDividerStyle: SectionDividerStyle { get }
-    var customSectionDividerMark: SectionDividerCustomMark? { get }
-    var showAllSectionsOnUserDrag: Bool { get }
-
-    // Reveal gestures
-    var showOnClick: Bool { get }
-    var showOnHover: Bool { get }
-    var showOnHoverDelay: TimeInterval { get }
-    var showOnScroll: Bool { get }
-    var usesIconDoubleClickForAlwaysHidden: Bool { get }
-    var swapOnThawIconClick: Bool { get }
-
-    // Rehiding
-    var autoRehide: Bool { get }
-    var rehideStrategy: RehideStrategy { get }
-    var rehideInterval: TimeInterval { get }
-    var tempShowInterval: TimeInterval { get }
-
-    // Presentation
-    var showThawIcon: Bool { get }
-    var thawIcon: ControlItemImageSet { get }
-    var customThawIconIsTemplate: Bool { get }
-    var hideApplicationMenus: Bool { get }
-    var showMenuBarTooltips: Bool { get }
-    var enableSecondaryContextMenu: Bool { get }
-    var tooltipDelay: TimeInterval { get }
-    var simpleMode: Bool { get }
-
-    // Item handling
-    var enableMenuBarItemOverflow: Bool { get }
-    var enableExperimentalSystemItemHiding: Bool { get }
-    var enableExperimentalOverflowPrevention: Bool { get }
-    var iconRefreshInterval: TimeInterval { get }
-    var alwaysUseAppIconForMenuBarItems: Bool { get }
-    var menuBarOrderFulfillmentTimeout: TimeInterval { get }
-}
-
-/// Forwards to the per-pane settings models, so the engine sees one flat surface.
-extension AppSettings {
-    /// Used before performSetup(with:). Shared, since building one per read
-    /// would touch UserDefaults on a hot path.
-    @MainActor
-    static let engineDefaults = AppSettings()
-}
-
-extension AppSettings: MenuBarEngineConfiguration {
-    var isAlwaysHiddenSectionEnabled: Bool {
-        layout.isAlwaysHiddenSectionEnabled
-    }
-
-    var sectionDividerStyle: SectionDividerStyle {
-        layout.sectionDividerStyle
-    }
-
-    var customSectionDividerMark: SectionDividerCustomMark? {
-        layout.customSectionDividerImage.map {
-            SectionDividerCustomMark(data: $0, isTemplate: layout.customSectionDividerIsTemplate)
-        }
-    }
-
-    var showAllSectionsOnUserDrag: Bool {
-        layout.showAllSectionsOnUserDrag
-    }
-
-    var showOnClick: Bool {
-        visibility.showOnClick
-    }
-
-    var showOnHover: Bool {
-        visibility.showOnHover
-    }
-
-    var showOnHoverDelay: TimeInterval {
-        visibility.showOnHoverDelay
-    }
-
-    var showOnScroll: Bool {
-        visibility.showOnScroll
-    }
-
-    var usesIconDoubleClickForAlwaysHidden: Bool {
-        ControlItem.usesIconDoubleClickForAlwaysHidden(
-            isSectionEnabled: layout.isAlwaysHiddenSectionEnabled,
-            isGestureEnabled: visibility.showAlwaysHiddenOnIconDoubleClick
-        )
-    }
-
-    var swapOnThawIconClick: Bool {
-        visibility.swapOnThawIconClick
-    }
-
-    var autoRehide: Bool {
-        visibility.autoRehide
-    }
-
-    var rehideStrategy: RehideStrategy {
-        visibility.rehideStrategy
-    }
-
-    var rehideInterval: TimeInterval {
-        visibility.rehideInterval
-    }
-
-    var tempShowInterval: TimeInterval {
-        visibility.tempShowInterval
-    }
-
-    var showThawIcon: Bool {
-        general.showThawIcon
-    }
-
-    var thawIcon: ControlItemImageSet {
-        general.thawIcon
-    }
-
-    var customThawIconIsTemplate: Bool {
-        general.customThawIconIsTemplate
-    }
-
-    var hideApplicationMenus: Bool {
-        general.hideApplicationMenus
-    }
-
-    var showMenuBarTooltips: Bool {
-        visibility.showMenuBarTooltips
-    }
-
-    var enableSecondaryContextMenu: Bool {
-        general.enableSecondaryContextMenu
-    }
-
-    var tooltipDelay: TimeInterval {
-        visibility.tooltipDelay
-    }
-
-    var simpleMode: Bool {
-        general.simpleMode
-    }
-
-    var enableMenuBarItemOverflow: Bool {
-        layout.enableMenuBarItemOverflow
-    }
-
-    var enableExperimentalSystemItemHiding: Bool {
-        layout.enableExperimentalSystemItemHiding
-    }
-
-    var enableExperimentalOverflowPrevention: Bool {
-        layout.enableExperimentalOverflowPrevention
-    }
-
-    var iconRefreshInterval: TimeInterval {
-        layout.iconRefreshInterval
-    }
-
-    var alwaysUseAppIconForMenuBarItems: Bool {
-        layout.alwaysUseAppIconForMenuBarItems
-    }
-
-    var menuBarOrderFulfillmentTimeout: TimeInterval {
-        layout.menuBarOrderFulfillmentTimeout
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
@@ -1268,141 +1148,407 @@ extension AppSettings: MenuBarEngineConfiguration {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b328c87b` (2026-11-26)
-**Commit Message**: fix(layout): match the Mac App Store iStat Menus helper despite its team prefix (#1697)
+### Incident Patch 1: `267db05b` (2026-11-30)
+**Commit Message**: fix(app): keep a locally built Thaw running after App Intents runs its Focus filter (#1484)
 
-* fix(layout): match the Mac App Store iStat Menus helper despite its team prefix
+* fix(app): keep a locally built Thaw running after App Intents runs its Focus filter
 
-The App Store build's menu bar helper is Y93TK974AT.com.bjango.istatmenus-mas.status.
-The iStat matcher required the ID to start with com.bjango.istatmenus, so live titles such as "CPU 11%" were used as identity and every reading became a new item. Drop a leading team identifier before matching dynamic metric titles.
+linkd, the App Intents daemon, turns down the registration of a Thaw
+signed without a team, as a local ad-hoc build is ("Unable to get teamId
+from com.stonerl.Thaw", "Rejecting invalid client due to
+requiresValidatedBundle"). When the Focus filter runs at login, linkd
+then treats the Thaw that login started as an app it launched for the
+intent, and 30 seconds after the intent ends it sends a quit Apple
+event. Thaw accepted it and quit about a minute after login, which looks
+like a crash. Team-signed builds register normally and are not affected.
 
-Signed-off-by: Nahuel Camillo <[REDACTED_EMAIL]>
+Thaw now refuses a quit Apple event whose sender has linkd's Apple
+signature and that carries no logout, restart or shutdown reason. The
+sender lookup from SettingsURISender is shared rather than copied.
 
-* test(layout): check the team prefix through hasDynamicMetricTitles
+Signed-off-by: Omoeba <[REDACTED_EMAIL]>
 
-Test the malformed-prefix and foreign-bundle cases through the public matcher
-and identifier canonicalization instead of the internal helper.
+* docs(changelog): note that a Thaw opened for its Focus filter stays open
 
-Signed-off-by: Nahuel Camillo <[REDACTED_EMAIL]>
-
----------
-
-Signed-off-by: Nahuel Camillo <[REDACTED_EMAIL]>
+Refusing linkd's idle quit also applies to team-signed builds: when
+macOS opens a Thaw that wasn't running to run its Focus filter, Thaw now
+kee
 
 **File**: `CHANGELOG.md` (modified, +1/-0)
 ```diff
-@@ -27,6 +27,7 @@ the items under New and Fixed.
- ### Fixed
+@@ -38,6 +38,7 @@ the items under New and Fixed.
  
- - The Thaw Bar trims transparent side margins from captured icons and keeps a minimum gap between items.
-+- iStat Menus from the Mac App Store no longer fills Layout with a new item for every reading, such as each CPU percentage or network speed.
- ### Changed
+ - A click on another app's overlay over the menu bar, such as an island drawn at the top of the screen, no longer shows or hides the Hidden section as well.
+ - Narrow menu bar icons, such as Stats' bar charts, show their own picture in Layout and no longer the app's icon.
++- A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
+ - **The Thaw Bar spaces items as the menu bar does.** Alpha 16 trimmed the empty space around each item and, with reduced menu bar spacing, left only 2 points between items, so they almost touched, and the preview in Settings didn't show it. Items now keep the space they have in the menu bar. The Thaw Bar settings also have **Item spacing**, which adds space between items without changing the menu bar spacing, and **Trim space around items**, which spaces items evenly.
  
- - **Exported diagnostics no longer include saved item lists,** and Thaw keeps only the newest five item lists.
+ ## [3.0.0-alpha.16] - 2026-11-27
 ```
 
-**File**: `packages/MenuBarModel/Sources/MenuBarModel/MenuBarItemTag+TeamIdentifier.swift` (added, +20/-0)
+**File**: `Thaw/App/AppDelegate.swift` (modified, +2/-2)
 ```diff
-@@ -0,0 +1,20 @@
+@@ -166,8 +166,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
+             appState.menuBarManager.tearDownControlItemsForTermination()
+             return .terminateNow
+         }
+-        guard !isPreparingForTermination else {
+-            return .terminateLater
++        guard !isPreparingForTermination, !AppIntentsIdleQuit.refusesCurrentRequest() else {
++            return isPreparingForTermination ? .terminateLater : .terminateCancel
+         }
+ 
+         let attemptID = UUID()
+```
+
+**File**: `Thaw/App/AppIntentsIdleQuit.swift` (added, +72/-0)
+```diff
+@@ -0,0 +1,72 @@
 +//
-+//  MenuBarItemTag+TeamIdentifier.swift
++//  AppIntentsIdleQuit.swift
 +//  Project: Thaw
 +//
 +//  Copyright (Thaw) © 2026 Toni Förster
 +//  Licensed under the GNU GPLv3
 +
-+import Foundation
++import AppKit
++import MenuBarModel
++import Security
 +
-+extension MenuBarItemTag {
-+    /// Drops a leading team identifier, such as `Y93TK974AT.` in the Mac App Store
-+    /// iStat Menus helper `Y93TK974AT.com.bjango.istatmenus-mas.status`, so bundle
-+    /// matchers see the same ID as in the direct-download build.
-+    static func withoutTeamIdentifierPrefix(_ bundleID: String) -> Substring {
-+        guard let match = bundleID.prefixMatch(of: /[A-Z0-9]{10}\./) else {
-+            return bundleID[...]
++/// Recognizes the quit App Intents wrongly sends a Thaw signed without a team.
++///
++/// linkd, the App Intents daemon, quits an app 30 seconds after its last intent there when it
++/// launched the app for that intent. It turns down the registration of a Thaw signed without a
++/// team, as a local build is, so it treats the Thaw that login started as one it launched for
++/// the Focus filter, and quits it. A team-signed Thaw that linkd did launch, after the person
++/// quit it, should still go. A logout, restart or shutdown comes with a reason and still quits.
++nonisolated enum AppIntentsIdleQuit {
++    /// Apple's linkd, matched by its signature so no other process can pass for it.
++    static let linkdRequirement = #"identifier "com.apple.linkd" and anchor apple"#
++
++    private static let diagLog = DiagLog(category: "AppIntentsIdleQuit")
++
++    /// Whether this Thaw's signature names no team, the only case linkd gets wrong.
++    static let isSignedWithoutTeam = (try? CodeSignature(appAt: Bundle.main.bundleURL).signingInformation())
++        .flatMap(CodeSignature.teamIdentifier(in:)) == nil
++
++    /// Whether Thaw should turn down the quit event it is handling now. A refusal is logged.
++    @MainActor
++    static func refusesCurrentRequest(
++        _ event: NSAppleEventDescriptor? = NSAppleEventManager.shared().currentAppleEvent,
++        signedWithoutTeam: Bool = isSignedWithoutTeam,
++        isSentByLinkd: (NSAppleEventDescriptor) -> Bool = isSentByLinkd
++    ) -> Bool {
++        guard signedWithoutTeam, let event, refuses(event, isSentByLinkd: isSentByLinkd) else {
++            return false
 +        }
-+        return bundleID[match.range.upperBound...]
++        diagLog.info("Refusing to quit \(QuitRequestSource.current()): linkd takes a Thaw signed without a team for one it launched")
++        return true
++    }
++
++    /// Whether event is a quit from linkd that gives no reason.
++    static func refuses(
++        _ event: NSAppleEventDescriptor,
++        isSentByLinkd: (NSAppleEventDescriptor) -> Bool = isSentByLinkd
++    ) -> Bool {
++        event.eventClass == AEEventClass(kCoreEventClass)
++            && event.eventID == AEEventID(kAEQuitApplication)
++            && event.paramDescriptor(forKeyword: AEKeyword(kAEQuitReason)) == nil
++            && isSentByLinkd(event)
++    }
++
++    /// Whether the app that sent event is linkd. False when the event names no sender.
++    static func isSentByLinkd(_ event: NSAppleEventDescriptor) -> Bool {
++        SettingsURISender.guestAttributes(of: event).map(isLinkd(guestAttributes:)) ?? false
++    }
++
++    /// Whether the running code these attributes find has linkd's signature.
++    static func isLinkd(guestAttributes: [CFString: Any]) -> Bool {
++        var code: SecCode?
++        var requirement: SecRequirement?
++        guard SecCodeCopyGuestWithAttributes(nil, guestAttributes as CFDictionary, [], &code) == errSecSuccess,
++              let code,
++              SecRequirementCreateWithString(linkdRequirement as CFString, [], &requirement) == errSecSuccess,
++              let requirement
++        else {
++            return false
++        }
++        return SecCodeCheckValidity(code, [], requirement) == errSecSuccess
 +    }
 +}
 ```
 
-**File**: `packages/MenuBarModel/Sources/MenuBarModel/MenuBarItemTag.swift` (modified, +1/-1)
+**File**: `Thaw/System/SettingsURISender.swift` (modified, +8/-2)
 ```diff
-@@ -165,7 +165,7 @@ public struct MenuBarItemTag: Hashable, CustomStringConvertible, Sendable, Codab
-     /// metric values and therefore need canonicalizing before use as identity.
-     public static func hasDynamicMetricTitles(_ bundleID: String) -> Bool {
-         dynamicMetricTitleBundleMatchers.contains { matcher in
--            bundleID.hasPrefix(matcher.prefix) && bundleID.hasSuffix(matcher.suffix)
-+            withoutTeamIdentifierPrefix(bundleID).hasPrefix(matcher.prefix) && bundleID.hasSuffix(matcher.suffix)
+@@ -32,11 +32,17 @@ nonisolated struct SettingsURISender: Equatable, Sendable {
+ 
+     /// The sender of event, or nil when its code can't be found or validated.
+     static func identify(from event: NSAppleEventDescriptor) -> SettingsURISender? {
++        guestAttributes(of: event).flatMap(identify(guestAttributes:))
++    }
++
++    /// What finds the code of the app that sent event: its audit token, or its PID when the
++    /// event has no token. Nil when the event names no sender.
++    static func guestAttributes(of event: NSAppleEventDescriptor) -> [CFString: Any]? {
+         if let token = event.attributeDescriptor(forKeyword: AEKeyword(keySenderAuditTokenAttr))?.data, token.count == MemoryLayout<audit_token_t>.size {
+-            return identify(guestAttributes: [kSecGuestAttributeAudit: token])
++            return [kSecGuestAttributeAudit: token]
          }
+         guard let pid = senderPID(from: event) else { return nil }
+-        return identify(guestAttributes: [kSecGuestAttributePid: NSNumber(value: pid)])
++        return [kSecGuestAttributePid: NSNumber(value: pid)]
      }
  
+     /// The bundle identifier from the signed Info.plist, or the signing identifier for code
 ```
 
-**File**: `packages/MenuBarModel/Tests/MenuBarModelTests/TeamIdentifierPrefixTests.swift` (added, +52/-0)
+**File**: `ThawTests/App/AppIntentsIdleQuitTests.swift` (added, +75/-0)
 ```diff
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,75 @@
 +//
-+//  TeamIdentifierPrefixTests.swift
++//  AppIntentsIdleQuitTests.swift
 +//  Project: Thaw
 +//
 +//  Copyright (Thaw) © 2026 Toni Förster
 +//  Licensed under the GNU GPLv3
 +
-+@testable import MenuBarModel
++import CoreServices
++import Foundation
++import Security
 +import Testing
++@testable import Thaw
 +
-+/// The Mac App Store iStat Menus helper is `Y93TK974AT.com.bjango.istatmenus-mas.status`;
-+/// its team identifier must not keep it from the iStat title rules.
-+@Suite("Team identifier prefix")
-+struct TeamIdentifierPrefixTests {
-+    private let appStoreHelper = "Y93TK974AT.com.bjango.istatmenus-mas.status"
-+
-+    @Test("The Mac App Store iStat helper has dynamic metric titles")
-+    func appStoreHelperMatches() {
-+        #expect(MenuBarItemTag.hasDynamicMetricTitles(appStoreHelper))
-+        #expect(!MenuBarItemTag.hasDynamicMetricTitles("Y93TK974AT.com.bjango.istatmenus-mas.agent"))
-+    }
-+
-+    @Test("Only a ten-character uppercase team identifier is ignored", arguments: [
-+        "y93tk974at.com.bjango.istatmenus-mas.status",
-+        "Y93TK974A.com.bjango.istatmenus-mas.status",
-+        "Y93TK974AT.com.example.status",
-+    ])
-+    func malformedOrForeignPrefixDoesNotMatch(_ bundleID: String) {
-+        #expect(!MenuBarItemTag.hasDynamicMetricTitles(bundleID))
-+    }
-+
-+    @Test("A team-prefixed app outside the matchers keeps ordinal titles distinct")
-+    func foreignTeamPrefixedTitlesStayDistinct() {
-+        let bundle = "Y93TK974AT.com.example.status"
-+        #expect(
-+            MenuBarItemTag.canonicalPersistentIdentifier("\(bundle):Fan 1")
-+                != MenuBarItemTag.canonicalPersistentIdentifier("\(bundle):Fan 2")
++/// linkd turns down App Intents from a Thaw signed without a team, takes the Thaw that login
++/// started for one it launched for the Focus filter, and quits it a minute later.
++@Suite("Thaw stays running when App Intents asks it to quit")
++struct AppIntentsIdleQuitTests {
++    /// A core Apple event with this ID that names no sender, carrying a quit reason when one is given.
++    private static func event(_ eventID: AEEventID, reason: OSType? = nil) -> NSAppleEventDescriptor {
++        let event = NSAppleEventDescriptor(
++            eventClass: AEEventClass(kCoreEventClass),
++            eventID: eventID,
++            targetDescriptor: nil,
++            returnID: AEReturnID(kAutoGenerateReturnID),
++            transactionID: AETransactionID(kAnyTransactionID)
 +        )
++        if let reason {
++            event.setParam(NSAppleEventDescriptor(enumCode: reason), forKeyword: AEKeyword(kAEQuitReason))
++        }
++        return event
 +    }
 +
-+    @Test("Metric ticks from the Mac App Store helper share one identity")
-+    func appStoreIdentifierCanonicalizes() {
-+        let first = MenuBarItemTag.canonicalPersistentIdentifier("\(appStoreHelper):CPU 11%")
-+        let second = MenuBarItemTag.canonicalPersistentIdentifier("\(appStoreHelper):CPU 27%")
-+        let quiet = MenuBarItemTag.canonicalPersistentIdentifier("\(appStoreHelper):Upload 1 KB/s, Download 2 KB/s")
-+        let busy = MenuBarItemTag.canonicalPersistentIdentifier("\(appStoreHelper):Upload 10 KB/s, Download 15 KB/s")
++    @MainActor
++    @Test(arguments: [(true, true, true), (false, true, false), (true, false, false)])
++    func onlyLinkdsQuitOfAThawWithoutATeamIsRefused(signedWithoutTeam: Bool, fromLinkd: Bool, refused: Bool) {
++        let refuses = AppIntentsIdleQuit.refusesCurrentRequest(
++            Self.event(kAEQuitApplication),
++            signedWithoutTeam: signedWithoutTeam,
++            isSentByLinkd: { _ in fromLinkd }
++        )
++        #expect(refuses == refused)
++    }
 +
-+        #expect(first == second)
-+        #expect(first == "\(appStoreHelper):CPU #%")
-+        #expect(quiet == busy)
++    @Test(arguments: [kAELogOut, kAEReallyLogOut, kAERestart, kAEShutDown])
++    func aQuitWithAReasonGoesAhead(reason: OSType) {
++        #expect(!AppIntentsIdleQuit.refuses(Self.event(kAEQuitApplication, reason: reason), isSentByLinkd: { _ in true }))
++    }
++
++    @Test func anotherEventFromLinkdIsNotAQuit() {
++        #expect(!AppIntentsIdleQuit.refuses(Self.event(kAEReopenApplication), isSentByLinkd: { _ in true }))
++    }
++
++    @Test func anEventWithoutASenderIsNotFromLinkd() {
++        #expect(!AppIntentsIdleQuit.isSentByLinkd(Self.event(kAEQuitApplication)))
++    }
++
++    @Test func anotherProcessDoesNotPassForLinkd() {
++        #expect(!AppIntentsIdleQuit.isLinkd(guestAttributes: [kSecGuestAttributePid: NSNumber(value: getpid())]))
++    }
++
++    @Test(arguments: [("/usr/libexec/linkd", true), ("/usr/bin/true", false)])
++    func theRequirementMatchesOnlyLinkd(path: String, matches: Bool) throws {
++        var staticCode: SecStaticCode?
++        var requirement: SecRequirement?
++        try #require(SecStaticCodeCreateWithPath(URL(fileURLWithPath: path) as CFURL, [], &staticCode) == errSecSuccess)
++        try #require(SecRequirementCreateWithString(AppIntentsIdleQuit.linkdRequirement as CFString, [], &requirement) == errSecSuccess)
++        let code = try #require(staticCode)
++        #expect((SecStaticCodeCheckValidity(code, [], requirement) == errSecSuccess) == matches)
++    }
++
++    @MainActor
++    @Test func nothingIsRefusedOutsideAnEvent() {
++        #expect(!AppIntentsIdleQuit.refusesCurrentRequest(signedWithoutTeam: true))
 +    }
 +}
+```
+
+---
+
+### Incident Patch 2: `fc504c98` (2026-11-30)
+**Commit Message**: build(deps): bump the github-actions group with 3 updates (#1750)
+
+Bumps the github-actions group with 3 updates: [github/codeql-action/init](https://github.com/github/codeql-action), [github/codeql-action/analyze](https://github.com/github/codeql-action) and [github/codeql-action/upload-sarif](https://github.com/github/codeql-action).
+
+
+Updates `github/codeql-action/init` from 4.39.4 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
+
+Updates `github/codeql-action/analyze` from 4.39.4 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://github.com/github/codeql-action/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/github/codeql-action/compare/1bd86f2fdb4b86187fa4059f16f31a3202acc9ea...915412ff23e8b7659517e607487dbeae018f2934)
+
+Updates `github/codeql-action/upload-sarif` from 4.39.4 to 4.39.5
+- [Release notes](https://github.com/github/codeql-action/releases)
+- [Changelog](https://g
+
+**File**: `.github/workflows/codeql.yml` (modified, +2/-2)
+```diff
+@@ -39,7 +39,7 @@ jobs:
+         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+ 
+       - name: Initialize CodeQL
+-        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
++        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           languages: swift
+           build-mode: manual
+@@ -62,7 +62,7 @@ jobs:
+             CODE_SIGNING_ALLOWED=NO
+ 
+       - name: Perform CodeQL Analysis
+-        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
++        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           category: "/language:swift"
+           # File the results under the branch that was scanned, not development.
+```
+
+**File**: `.github/workflows/scorecard.yml` (modified, +1/-1)
+```diff
+@@ -53,6 +53,6 @@ jobs:
+           retention-days: 5
+ 
+       - name: "Upload to code-scanning"
+-        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
++        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+         with:
+           sarif_file: results.sarif
+```
+
+---
+
+### Incident Patch 3: `7782d463` (2026-11-30)
+**Commit Message**: fix(search): use the current query when pressing Return (#1743)
+
+Signed-off-by: Enis Uysal <[REDACTED_EMAIL]>
+
+**File**: `CHANGELOG.md` (modified, +1/-0)
+```diff
+@@ -37,6 +37,7 @@ the items under New and Fixed.
+ ### Fixed
+ 
+ - The description under the captured menu bar image can now use your app language.
++- Pressing Return right after typing in menu bar search opens a result for the current search text.
+ - A click on another app's overlay over the menu bar, such as an island drawn at the top of the screen, no longer shows or hides the Hidden section as well.
+ - Narrow menu bar icons, such as Stats' bar charts, show their own picture in Layout and no longer the app's icon.
+ - A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
+```
+
+**File**: `Thaw/Panels/Search/MenuBarSearchModel.swift` (modified, +9/-1)
+```diff
+@@ -105,6 +105,14 @@ final class MenuBarSearchModel {
+     @ObservationIgnored
+     private var resultsQuery = ""
+ 
++    private var query: String {
++        searchText.trimmingCharacters(in: .whitespaces)
++    }
++
++    var resultsMatchQuery: Bool {
++        resultsQuery == query
++    }
++
+     init(recents: MenuBarSearchRecents = MenuBarSearchRecents()) {
+         self.recents = recents
+     }
+@@ -119,7 +127,7 @@ final class MenuBarSearchModel {
+             candidates = PaletteCandidate.inventory(from: inventory)
+             candidateCustomNames = customNames
+         }
+-        let query = searchText.trimmingCharacters(in: .whitespaces)
++        let query = self.query
+         let fresh = if query.isEmpty {
+             Self.grouped(recents.resolve(in: inventory), in: inventory, sections: sections, candidates: candidates)
+         } else {
+```
+
+**File**: `Thaw/Panels/Search/MenuBarSearchPanel+Keyboard.swift` (modified, +8/-1)
+```diff
+@@ -42,10 +42,17 @@ extension MenuBarSearchPanel {
+     private func handleReturn(_ event: NSEvent) -> Bool {
+         let key = KeyCode(rawValue: Int(event.keyCode))
+         guard
+-            event.window === self, model.renameSession == nil, showsAResultRow, key == .returnKey || key == .keypadEnter, Modifiers(nsEventFlags: event.modifierFlags).isEmpty, let item = model.selectedResult?.item
++            event.window === self, model.renameSession == nil, showsAResultRow, key == .returnKey || key == .keypadEnter, Modifiers(nsEventFlags: event.modifierFlags).isEmpty
+         else {
+             return false
+         }
++        // The field may have changed before the view's onChange refreshes the results.
++        if !model.resultsMatchQuery {
++            guard let appState else { return false }
++            model.refresh(from: DisplayedItemInventory.cache(appState: appState), sections: appState.searchSections)
++            model.selectFirstRow()
++        }
++        guard let item = model.selectedResult?.item else { return false }
+         activate(item)
+         return true
+     }
+```
+
+**File**: `ThawTests/Panels/Search/MenuBarSearchPanelTests.swift` (modified, +23/-0)
+```diff
+@@ -269,6 +269,29 @@ struct MenuBarSearchPanelTests {
+         #expect(panel.model.renameSession != nil)
+     }
+ 
++    @Test("Return refreshes a changed query before opening a row", arguments: [
++        ("Clock", "Battery", true),
++        ("Clock", "zzzzzzzzzz", false),
++        ("zzzzzzzzzz", "Battery", true),
++    ])
++    func returnUsesCurrentQuery(previousQuery: String, query: String, expectsMatch: Bool) throws {
++        let world = World()
++        let clock = World.item("Clock"), battery = World.item("Battery")
++        world.seat([clock, battery])
++        let panel = panel(world)
++        panel.model.searchText = previousQuery
++        panel.model.refresh(from: DisplayedItemInventory.cache(appState: world.appState))
++        #expect(panel.model.selectedResult?.id == (previousQuery == "Clock" ? MenuBarSearchModel.ItemID(clock) : nil))
++
++        panel.model.searchText = query
++        let event = try #require(NSEvent.keyEvent(
++            with: .keyDown, location: .zero, modifierFlags: [], timestamp: 0, windowNumber: panel.windowNumber,
++            context: nil, characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: UInt16(KeyCode.returnKey.rawValue)
++        ))
++        #expect((panel.handleKeyDown(event) == nil) == expectsMatch)
++        #expect(panel.model.selectedResult?.id == (expectsMatch ? MenuBarSearchModel.ItemID(battery) : nil))
++    }
++
+     @Test("Collapsed to the field alone, the arrows and Tab leave the hidden selection where it is")
+     func collapsedFacesDontMoveTheHiddenSelection() throws {
+         let world = World()
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #1707** (closed): fix(menubar): lay the bar out again after a reveal settles (@diazdesandi)
-- **PR #1702** (2026-11-26): fix(ops): publish the Thaw 2 updates release after its uploads (@diazdesandi)
-- **PR #1700** (2026-11-26): fix(menubar): stop the overlay retry stall and stale search results (@diazdesandi)
-- **PR #1697** (2026-11-26): fix(layout): match the Mac App Store iStat Menus helper despite its team prefix (@nahuelcamillo)
-- **PR #1696** (2026-11-26): test(layout): place the control order test by the main display (@elior-esh)
-- **PR #1695** (2026-11-26): feat(settings): add previews for the Displays folder (@WGlegola)
+- **PR #1751** (2026-11-30): build(deps): bump the github-actions group with 4 updates (@dependabot[bot])
+- **PR #1750** (2026-11-30): build(deps): bump the github-actions group with 3 updates (@dependabot[bot])
+- **PR #1745** (2026-11-30): chore(l10n): sync the string catalog with the source (@pengusto)
+- **PR #1743** (2026-11-30): fix(search): use the current query when pressing Return (@pengusto)
+- **PR #1742** (2026-11-30): fix(settings): localize the capture inspector subtitle (@pengusto)
+- **PR #1741** (2026-11-30): chore(release): prepare 3.0.0-alpha.17 (129) (@diazdesandi)
 
 ---
 
@@ -1422,13 +1568,13 @@ Signed-off-by: Nahuel Camillo <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. layout): match the Mac App Store iStat Menus helper despite its team prefix
+## X. app): keep a locally built Thaw running after App Intents runs its Focus filter
 
 **RULE**:
 When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in thaw-app/Thaw. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b328c87b`: layout): match the Mac App Store iStat Menus helper despite its team prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `267db05b`: app): keep a locally built Thaw running after App Intents runs its Focus filter. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
@@ -1436,7 +1582,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-- iStat Menus from the Mac App Store no longer fills Layout with a new item for every reading, such as each CPU percentage or network speed.
+- A copy of Thaw you build yourself without a signing team no longer quits about a minute after you log in. macOS doesn't accept App Intents from such a copy, and once Thaw's Focus filter had run, macOS asked it to quit.
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -1446,7 +1592,7 @@ Subsystems managing Swift data structures, boundary deserialization, API parsing
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b328c87b` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `267db05b` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

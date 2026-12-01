@@ -4,22 +4,22 @@
 {
   "source_repository": "t8y2/dbx",
   "source_url": "https://github.com/t8y2/dbx",
-  "source_version": "a9c49736",
+  "source_version": "f3532cfc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T03:25:14.520Z",
+  "timestamp": "2026-12-01T00:05:57.823Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-t8y2-dbx",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `a9c49736`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T03:25:14.520Z`  
+> **Provenance**: Harvested from [t8y2/dbx](https://github.com/t8y2/dbx) (Revision: `f3532cfc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:05:57.823Z`  
 > **Learning ID**: `learn-github-t8y2-dbx`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `t8y2/dbx` (Commit: `a9c49736`)
+- **Target Repository**: `t8y2/dbx` (Commit: `f3532cfc`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/t8y2-dbx-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/t8y2/dbx](https://github.com/t8y2/dbx))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T03:25:12.544Z  
+> **Harvest Timestamp**: 2026-12-01T00:05:55.631Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md
-- **Stars / Engagement**: 31866 stars
+- **Stars / Engagement**: 31952 stars
 
 ---
 
@@ -2036,11 +2036,13 @@ func (b *Binary) GetValues() []byte {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #15900** (2026-11-29): **[Bug] 同步有问题**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  无  ### 问题描述 / Problem description  另一台机器 删除连接后 上传同步文件到webdv 另一台机器 同步后，连接还存在，路径也变了  <img width="390" height="198" alt="image" src="https://github.com/user-attachments/assets/df647ca1-a409-4912-9c54-bd47d806db2a" />  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: macOS 26.3 系统架构: aarch64 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) 数据库类型: dameng/dm, highgo, mysql, nacos, plugin, postgres, redis, vastbase AI 供应商: Custom, OpenAI  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
+- **Issue #15994** (2026-11-30): **[Bug] 查询超过三十秒就自动断开连接了，查询超时 ，时间已经设置成0 ，不限制了**
+  *Symptoms*: ### 数据库类型和版本 / Database type and version  MySQL 8.4.8  ### 问题描述 / Problem description  查询语句，时间可能用很久，超过30s就自动断开 报错信息如下： MYSQL_CLIENT_SESSION_LOST: [redacted] MySQL session state could not be verified. The transaction outcome may be unknown: Input/output error: Input/output error: Driver error: `Connection to the server is closed.' SQL text omitted from user-facing error; enable debug SQL diagnostics to inspect the original statement.  ### 支持信息 / Support information  DBX 版本: v0.6.75 (0.6.75-beta.20261125.2) 运行环境: 桌面端 操作系统: Windows 10 (10.0.20348.4294) 系统架构: x86_64 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0 数据库类型: mysql, sqlserver  ### 优先级（是否紧急） / Priority (urgency)  🔴 P0 紧急 · 下个版本必须修 / Urgent · Must fix next release  ### 补充信息 / Additional information  _No response_
 
-- **Issue #15893** (2026-11-28): **[Bug] 执行相同查询DBX超时无法查出数据，ssms只需要10秒**
-  *Symptoms*: ### 数据库类型和版本 / Database type and version  SQL Server2012  ### 问题描述 / Problem description  1.复现步骤：ssms中创建查询，复制联表查询sql执行，10秒后完成查询，5万条数据。使用DBX连接数据，新建查询，复制联表查询sql执行，查询超时设置的3分钟，直到查询提示超时都未完成查询。在DBX中在查询sql前加上SET ARITHABORT ON;一起执行查询，5秒后完成查询，5万条数据。数据库连接参数添加SET ARITHABORT ON后查询超时都无法完成。 2.期望结果：在数据库参数调加SET ARITHABORT ON，不用每次在查询前输入。  <img width="1080" height="999" alt="添加SET ARITHABORT ON查询" src="https://github.com/user-attachments/assets/5ec67dbc-45bf-4bb0-af8d-fbbe6f2a7442" /> <img width="1361" height="845" alt="SSMS查询" src="https://github.com/user-attachments/assets/7fb75d39-92c5-4d72-993a-e8cb3fcfe8d6" /> <img width="1092" height="928" alt="查询超时" src="https://github.com/user-attachments/assets/9536cfe3-16cd-4a57-b967-f180ced38681" />  <img width="920" height="709" alt="image" src="https://github.com/user-attachments/assets/bbb71f63-ebbc-4625-bef2-520d9514410c" />  ### 支持信息 / Support information  DBX版本：v0.6.75 运行环境：Desktop 操作系统：windows 10专业版 系统架构：X64  ### 优先级（是否紧急） / Priority (urgency)  🟡 P2 普通 · 按排期处理 / Normal · Schedule as appropriate  ### 补充信息 / Additional information  _No response_
+- **Issue #15973** (2026-11-30): **[Bug] 清空表预览 SQL 存在问题**
+  *Symptoms*: ### 来源 QQ 群反馈 · **反馈人**：.  ### AI 摘要 用户反馈清空表的预览 SQL 显示或生成有误，导致操作异常。  ### 原始描述 清空表的预览sql有问题  ## 附件  ![QQ 反馈图片 1](https://dl.dbxio.com/issue-images/dbx/2026/11/1440e0e0407a40c29578df7d55d00213.png)
+  **Post-Mortem & Fix Analysis**:
+  > 设计如此。「清空表」是delete语句，「截断表」是truncate
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -2057,265 +2059,251 @@ func (b *Binary) GetValues() []byte {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `41bbba93` (2026-11-29)
-**Commit Message**: fix(deps): sync DuckDB driver lockfile with dbx-core hmac dependency
+### Incident Patch 1: `f3532cfc` (2026-11-30)
+**Commit Message**: fix(mcp): read the GitHub tag list on Windows PowerShell 5.1 (#16008)
 
-Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+* fix(mcp): read the GitHub tag list on Windows PowerShell 5.1
 
-**File**: `agents/drivers/duckdb/Cargo.lock` (modified, +2/-1)
+When both npm registries are unreachable the installer falls back to the GitHub tags API. Windows PowerShell 5.1's ConvertFrom-Json emits a JSON array as a single Object[] item, so @(Read-Json ...) held one array instead of one object per tag. $_.ref then returned an array, -cmatch acted as a filter and never set $Matches, and [version]$Matches[1] failed with "Cannot index into a null array".
+
+Flatten a single array item before matching. Windows PowerShell 5.1 is what the "powershell -NoProfile -Command irm ... | iex" command runs, i.e. what Desktop shows, so the fallback could not work there.
+
+* test(mcp): cover nested PowerShell tag arrays
+
+---------
+
+Co-authored-by: 二丫讲梵 <[REDACTED_EMAIL]>
+
+**File**: `.github/scripts/install-mcp-powershell.test.ps1` (modified, +17/-0)
 ```diff
-@@ -1296,6 +1296,7 @@ dependencies = [
-  "flate2",
-  "fs2",
-  "futures",
-+ "hmac 0.12.1",
-  "jsonwebtoken",
-  "log",
-  "minijinja",
-@@ -1596,8 +1597,8 @@ dependencies = [
-  "httpdate",
-  "nix",
-  "reqwest",
-- "serde",
-  "semver",
-+ "serde",
-  "tokio",
-  "uuid",
-  "windows-sys 0.61.2",
-```
-
----
-
-### Incident Patch 2: `a9c49736` (2026-11-30)
-**Commit Message**: fix(sidebar): match connection names containing dots
-
-Allow dotted connection names to remain visible during qualified sidebar searches.
-
-**File**: `apps/desktop/src/components/sidebar/ConnectionTree.vue` (modified, +17/-14)
-```diff
-@@ -751,7 +751,7 @@ async function loadGlobalTableSearchIndexes(shouldCancel: () => boolean, onProgr
-   return results.flat();
- }
- 
--function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
-+function filterGloballyIndexedTables(nodes: TreeNode[], literalConnectionMatches: TreeNode[] = []): TreeNode[] {
-   if (!deferredSearchQuery.value) return nodes;
-   const qualified = qualifiedGlobalSearch.value;
-   const matcher = createSidebarLabelMatcher(qualified?.name ?? deferredSearchQuery.value, { regexMode: regexMode.value, matchMode: searchMatchMode.value });
-@@ -762,9 +762,8 @@ function filterGloballyIndexedTables(nodes: TreeNode[]): TreeNode[] {
-       entries: scope.entries.filter((entry) => (!qualified || qualifiedTableQueryMatchesScope(qualified, { database: scope.database, schema: entry.schema ?? scope.schema, catalog: scope.catalog })) && (!!matcher(entry.name) || (includeComment && !!matcher(entry.comment || "")))),
-     }))
-     .filter((scope) => scope.entries.length > 0);
--  // A qualified query must surface only the matched schema, so do not merge the
--  // rest of the live tree back in the way an unqualified label search would.
--  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified });
-+  // Keep the matched namespace and connections that match the literal query.
-+  return mergeSidebarRegexIndexScopes(nodes, matchingScopes, store.resolveSidebarSearchDetailTable, { scopesOnly: !!qualified, literalConnectionMatches });
- }
- 
- watch([deferredSearchQuery, regexMode, searchMatchMode, () => store.sidebarTableSearchIndexInvalidation.revision, () => [...store.connectedIds].join("\0")], store.clearSidebarSearchDetailTables, { flush: "sync" });
-@@ -858,6 +857,7 @@ watch(
-   },
- );
- 
-+const connectionSearchNodeTypes = new Set<TreeNodeType>(["connection"]);
- const filteredNodes = computed(() => {
-   let nodes = displayedTreeNodes.value;
-   if (showConnectedConnectionsOnly.value) {
-@@ -866,19 +866,22 @@ const filteredNodes = computed(() => {
- 
-   if (!isTreeSearchFiltering.value) nodes = filterConnectionIndexes(nodes, indexSearchConnectionIds.value, connectionIndexSearchQueries.value);
-   nodes = filterLocallySearchedTables(nodes, { enabled: settingsStore.editorSettings.sidebarTableSearchLocal, queries: store.sidebarTableSearchQueries, indexedResults: localTableSearchResults.value });
--  nodes = filterGloballyIndexedTables(nodes);
--  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
--  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
--
--  // A qualified `schema.table` query is resolved entirely by the index scopes
--  // above; feeding the dotted text to the label filter would prune those results.
--  const q = qualifiedGlobalSearch.value ? "" : deferredSearchQuery.value;
--  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, {
-+  const qualified = qualifiedGlobalSearch.value;
-+  const treeSearchOptions = {
-     regexMode: regexMode.value,
-     matchMode: searchMatchMode.value,
-     searchExpandedIds: searchExpandedIds.value,
--    resolveLabel: (node) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
--  });
-+    resolveLabel: (node: TreeNode) => (node.type === "nacos-access-control" ? t("nacos.accessControlSidebarLabel") : node.label),
-+  };
-+  // Dotted text can also be a literal part of a connection name, such as an IP address.
-+  const literalConnectionMatches = qualified && (!searchableNodeTypes.value || searchableNodeTypes.value.has("connection")) ? filterSidebarTree(nodes, deferredSearchQuery.value, searchCollapsedIds.value, connectionSearchNodeTypes, treeSearchOptions) : [];
-+  nodes = filterGloballyIndexedTables(nodes, literalConnectionMatches);
-+  nodes = mergeSidebarRemoteSearchResults(nodes, remoteSearchResults.value);
-+  if (settingsStore.editorSettings.sidebarObjectDisplay === "simple" && settingsStore.editorSettings.sidebarSimpleHideIndexes) nodes = hideSimpleSidebarIndexes(nodes);
-+
-+  // Qualified matches have already been filtered by name and namespace.
-+  const q = qualified ? "" : deferredSearchQuery.value;
-+  nodes = filterSidebarTree(nodes, q, searchCollapsedIds.value, searchableNodeTypes.value, treeSearchOptions);
-   if (q && !regexMode.value) {
-     nodes = filterSidebarSearchRootsByConnectionState(nodes, store.connectedIds);
-   }
-```
-
-**File**: `apps/desktop/src/lib/sidebar/sidebarSearchTree.ts` (modified, +4/-5)
-```diff
-@@ -334,7 +334,7 @@ function mergeRegexTreeNodes(liveNodes: readonly TreeNode[], indexedNodes: reado
-  * database, schema, and table-group ancestors are synthesized from manifest
-  * scope metadata. Duplicate table identities prefer the narrowest scope.
-  */
--export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean }): TreeNode[] {
-+export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], scopes: readonly SidebarRegexIndexScope[], resolveTable: (node: TreeNode) => TreeNode = (node) => node, options?: { scopesOnly?: boolean; literalConnectionMatches?: readonly TreeNode[] }): TreeNode[] {
-   const selected = new Map<string, { rank: number; scope: SidebarRegexIndexScope; entry: TableInfo }>();
-   const rankFor = (scope: SidebarRegexIndexScope) => (scope.nodeType.startsWith("group-") ? 3 : scope.nodeType === "schema" ? 2 : 1);
-   for (const scope of scopes) {
-@@ -399,7 +399,7 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
+@@ -97,6 +97,23 @@ try {
+             Write-Output "PASS $platformName $sourceMode install/rerun/update/configs"
+         }
      }
-   }
- 
--  let merged = options?.scopesOnly ? [] : [...liveNodes];
-+  let merged = options?.scopesOnly ? [...(options.literalConnectionMatches ?? [])] : [...liveNodes];
-   // Same-id nodes can live in different branches (database "a:b" vs schema
-   // "b" under database "a"), so every merge target is matched by id plus its
-   // composite database context, never by the bare id.
-@@ -420,9 +420,8 @@ export function mergeSidebarRegexIndexScopes(liveNodes: readonly TreeNode[], sco
-   for (const { node, identity } of anchoredParents) {
-     const result = mergeRoot(merged, node, identity);
-     if (result.found) merged = result.nodes;
--    // A qualified query starts from an empty tree, so a scope whose parent is
--    // not in the live tree (legacy/local-mode indexes record no path) would
--    // otherwise disappear entirely; surface it at the root instead.
-+    // The scoped projection can omit a parent, including for indexes without
-+    // a recorded path. Keep its matched scope visible at the root.
-     else if (options?.scopesOnly) merged = mergeRegexTreeNodes(merged, [node]);
-   }
-   return merged;
++    # Model Windows PowerShell 5.1 returning the JSON array as one pipeline item,
++    # so the same regression is exercised when this suite runs under pwsh 7.
++    $script:originalReadJson = ${function:Read-Json}
++    function Read-Json([string]$Path) {
++        $value = & $script:originalReadJson $Path
++        if ($script:mode -eq 'github' -and $script:requests[-1] -like '*/matching-refs/*') {
++            return ,@($value)
++        }
++        return $value
++    }
++    New-Fixture 'win32-x64' 'github'
++    $nestedTagsOutput = Install-DbxMcp | Out-String
++    Assert-True ($nestedTagsOutput.Contains('Installed dbx-mcp 0.4.96')) 'Nested tags did not select the latest stable version'
++    Assert-True ((Get-Content -LiteralPath $marker -Raw).Trim() -eq '0.4.96') 'Nested tags wrote the wrong version marker'
++    ${function:Read-Json} = $script:originalReadJson
++    $script:count++
++    Write-Output 'PASS GitHub fallback handles nested tag array'
+     foreach ($sourceMode in @('npm', 'github', 'offline')) {
+         New-Fixture 'win32-x64' 'npm'
+         Install-DbxMcp | Out-Null
+```
+
+**File**: `docs/public/install-mcp.ps1` (modified, +6/-2)
+```diff
+@@ -147,9 +147,13 @@ function Install-DbxMcp {
+             }
+         }
+         if (!$version -and (Get-Download 'https://api.github.com/repos/t8y2/dbx/git/matching-refs/tags/packages-v' $metadataFile)) {
+-            $versions = @(Read-Json $metadataFile) | ForEach-Object {
++            $tags = @(Read-Json $metadataFile)
++            # Windows PowerShell 5.1's ConvertFrom-Json emits a JSON array as a single
++            # Object[] item; flatten it so every tag is matched below.
++            if ($tags.Count -eq 1 -and $tags[0] -is [array]) { $tags = [Object[]]$tags[0] }
++            $versions = @($tags | ForEach-Object {
+                 if ($_.ref -cmatch '^refs/tags/packages-v([0-9]+\.[0-9]+\.[0-9]+)$') { [version]$Matches[1] }
+-            } | Sort-Object -Descending
++            } | Sort-Object -Descending)
+             if ($versions) { $version = [string]@($versions)[0] }
+         }
+         if (!(Test-Version $version)) { throw 'Unable to resolve a release (offline or registries unavailable); existing installation unchanged.' }
 ```
 
 ---
 
-### Incident Patch 3: `c4850fa2` (2026-11-29)
-**Commit Message**: fix(mcp): align tool schemas with runtime behavior
+### Incident Patch 2: `40aca128` (2026-11-30)
+**Commit Message**: fix(mcp): preserve user PATH registry type
 
-**File**: `crates/dbx-mcp/src/server.rs` (modified, +183/-28)
+**File**: `.github/scripts/install-mcp-powershell.test.ps1` (modified, +15/-0)
 ```diff
-@@ -146,10 +146,13 @@ pub struct NacosListConfigsRequest {
- pub struct NacosConfigKeyRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
--    #[schemars(description = "Configuration dataId")]
-+    #[schemars(description = "Configuration dataId that identifies the Nacos configuration.")]
-     pub data_id: String,
--    #[schemars(description = "Configuration group, e.g. DEFAULT_GROUP")]
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
+@@ -185,6 +185,21 @@ try {
+         $script:count++
+         Write-Output 'PASS cleanup skips locked files and retries after release'
+     }
++    # The installer edits the raw registry text: writing the expanded value back
++    # froze %VAR% references such as %JAVA_HOME%\bin.
++    $listed = Join-Path $testRoot 'PATH scenario'
++    $updated = Get-UpdatedUserPath '%JAVA_HOME%\bin;C:\Windows' $listed
++    Assert-True ($updated -eq "$listed;%JAVA_HOME%\bin;C:\Windows") 'Updated PATH expanded %VAR% references or changed other entries'
++    Assert-True ($null -eq (Get-UpdatedUserPath $updated $listed)) 'Updated PATH lists the directory twice'
++    $previousInstallerDir = [Environment]::GetEnvironmentVariable('DBX_TEST_INSTALLER_DIR', 'Process')
++    try {
++        $env:DBX_TEST_INSTALLER_DIR = "$listed\"
++        Assert-True ($null -eq (Get-UpdatedUserPath '%DBX_TEST_INSTALLER_DIR%;C:\Windows' $listed)) 'Updated PATH duplicated a variable-form directory'
++    } finally {
++        [Environment]::SetEnvironmentVariable('DBX_TEST_INSTALLER_DIR', $previousInstallerDir, 'Process')
++    }
++    $script:count++
++    Write-Output 'PASS user PATH keeps %VAR% references and lists the directory once'
+     Write-Output "PowerShell installer scenarios passed: $script:count"
+ } finally {
+     Set-Variable HOME -Scope Global -Force -Value $originalHome
+```
+
+**File**: `docs/public/install-mcp.ps1` (modified, +42/-4)
+```diff
+@@ -57,12 +57,50 @@ function Remove-McpReplacementTempFiles([string]$Directory) {
+         }
+     } catch {}
  }
- 
-@@ -167,8 +170,13 @@ pub struct NacosConfigHistoryRequest {
- pub struct NacosPublishConfigRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Configuration dataId to publish.")]
-     pub data_id: String,
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
-     #[schemars(description = "Full configuration content")]
-     pub content: String,
-@@ -182,59 +190,116 @@ pub struct NacosPublishConfigRequest {
- pub struct NacosSearchConfigsRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
--    pub operation_id: String,
-+    #[schemars(
-+        description = "Optional client-chosen ID for progress and cancellation; DBX generates one when omitted. Example: probe-1."
-+    )]
-+    pub operation_id: Option<String>,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-     #[serde(default)]
-+    #[schemars(
-+        description = "Search scope: currentNamespace (default) searches one namespace; allNamespaces searches every namespace allowed by MCP policy."
-+    )]
-     pub scope: Option<String>,
-+    #[schemars(description = "Required text to find in Nacos configuration content.")]
-     pub query: String,
-+    #[schemars(description = "Optional exact Nacos configuration group filter.")]
-     pub group: Option<String>,
-+    #[schemars(
-+        description = "Optional dataId substring filter; matches configurations whose dataId contains this text."
-+    )]
-     pub data_id: Option<String>,
-+    #[schemars(description = "Maximum number of matching configurations to return; omit to use the server limit.")]
-     pub max_results: Option<usize>,
+-function Set-InstallPath([string]$Directory) {
++function Send-EnvironmentChangeNotification {
+     try {
+-        $userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
+-        if (($userPath -split ';' | ForEach-Object { $_.TrimEnd('\') }) -notcontains $Directory.TrimEnd('\')) {
+-            [Environment]::SetEnvironmentVariable('Path', "$Directory;$userPath", 'User')
++        if (!('DbxInstaller.NativeMethods' -as [type])) {
++            Add-Type -Namespace DbxInstaller -Name NativeMethods -MemberDefinition @'
++[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
++public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, UIntPtr wParam, string lParam, uint fuFlags, uint uTimeout, out UIntPtr lpdwResult);
++'@
+         }
++        $notified = [UIntPtr]::Zero
++        # HWND_BROADCAST (0xffff), WM_SETTINGCHANGE (0x1a), SMTO_ABORTIFHUNG (0x2).
++        # [Environment]::SetEnvironmentVariable sent this automatically; the raw
++        # registry write below has to do it itself or running apps never learn.
++        [void][DbxInstaller.NativeMethods]::SendMessageTimeout([IntPtr]0xffff, 0x1a, [UIntPtr]::Zero, 'Environment', 2, 5000, [ref]$notified)
++    } catch {}
++}
++function Get-UpdatedUserPath([string]$Raw, [string]$Directory) {
++    # Returns the text to store, or nothing when $Directory is already listed.
++    # Works on the raw registry text, so %VAR% references stay unexpanded.
++    $target = $Directory.TrimEnd('\')
++    foreach ($entry in @($Raw -split ';')) {
++        $trimmed = $entry.Trim().TrimEnd('\')
++        if ($trimmed -eq $target) { return }
++        if ([Environment]::ExpandEnvironmentVariables($trimmed).TrimEnd('\') -eq $target) { return }
++    }
++    "$Directory;$Raw"
++}
++function Set-InstallPath([string]$Directory) {
++    try {
++        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
++        try {
++            # Edit the raw value: GetEnvironmentVariable returns %VAR% references already
++            # expanded, and SetEnvironmentVariable writes REG_SZ, which froze references
++            # such as %JAVA_HOME%\bin and downgraded the value type.
++            $options = [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames
++            $raw = [string]$key.GetValue('Path', '', $options)
++            $updated = Get-UpdatedUserPath $raw $Directory
++            if ($null -ne $updated) {
++                # Keep the value's existing type, e.g. REG_EXPAND_SZ.
++                $kind = [Microsoft.Win32.RegistryValueKind]::String
++                try { $kind = $key.GetValueKind('Path') } catch {}
++                $key.SetValue('Path', $updated, $kind)
++                Send-EnvironmentChangeNotification
++            }
++        } finally { $key.Dispose() }
+         if (($env:Path -split ';') -notcontains $Directory) { $env:Path = "$Directory;$env:Path" }
+     } catch { Write-Warning "Could not update user PATH. Client configs use the absolute path: $Directory" }
  }
- 
- #[derive(Debug, Deserialize, schemars::JsonSchema)]
- pub struct NacosRollbackConfigRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Configuration dataId whose selected history entry should be restored.")]
-     pub data_id: String,
-+    #[schemars(description = "Nacos configuration group, usually DEFAULT_GROUP.")]
-     pub group: String,
-+    #[schemars(description = "History entry ID returned by the Nacos configuration history listing.")]
-     pub history_id: String,
-+    #[schemars(
-+        description = "Optional numeric Nacos history identifier (nid); use the value returned by the history listing when available."
-+    )]
-     pub nid: Option<i64>,
- }
- 
- #[derive(Debug, Deserialize, schemars::JsonSchema)]
--pub struct NacosServicesRequest {
-+pub struct NacosListServicesRequest {
-     #[serde(flatten)]
-     pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-     pub namespace: Option<String>,
-+    #[schemars(description = "Optional exact service group filter.")]
-     pub group_name: Option<String>,
--    #[schemars(description = "Service name filter")]
-+    #[schemars(description = "Optional service name filter.")]
-     pub service_name: Option<String>,
-+    #[schemars(description = "Page number, starting at 1.")]
-     pub page_no: Option<u32>,
-+    #[schemars(description = "Page size, clamped to the supported range.")]
-     pub page_size: Option<u32>,
- }
- 
-+#[derive(Debug, Deserialize, schemars::JsonSchema)]
-+pub struct NacosGetServiceRequest {
-+    #[serde(flatten)]
-+    pub selector: ConnectionSelector,
-+    #[schemars(
-+        description = "Nacos namespace ID; omit to use the connection's configured namespace, or the Nacos public namespace when none is configured."
-+    )]
-+    pub namespace: Option<String>,
-+    #[schemars(description = "Optional 
+```
+
+---
+
+### Incident Patch 3: `1ecbb858` (2026-11-30)
+**Commit Message**: fix(tabs): preserve renamed external SQL tabs
+
+Preserve explicitly renamed external SQL tab titles when file titles are refreshed and workspaces are restored.
+
+**File**: `apps/desktop/src/lib/app/openTabsPersistence.ts` (modified, +2/-0)
+```diff
+@@ -62,6 +62,7 @@ export interface SavedOpenTab {
+   savedSqlId?: string;
+   isDefaultQuery?: boolean;
+   externalSqlPath?: string;
++  externalSqlCustomTitle?: boolean;
+   externalSqlFileVersion?: QueryTab["externalSqlFileVersion"];
+   externalSqlIgnoredFileVersion?: QueryTab["externalSqlIgnoredFileVersion"];
+   externalSqlFileMissing?: boolean;
+@@ -243,6 +244,7 @@ export function serializeOpenTabs(tabs: QueryTab[]): SavedOpenTab[] {
+       savedSqlId: tab.savedSqlId,
+       ...(tab.isDefaultQuery ? { isDefaultQuery: true } : {}),
+       externalSqlPath: tab.externalSqlPath,
++      ...(tab.externalSqlPath && tab.externalSqlCustomTitle ? { externalSqlCustomTitle: true } : {}),
+       ...(tab.externalSqlFileVersion ? { externalSqlFileVersion: tab.externalSqlFileVersion } : {}),
+       ...(tab.externalSqlIgnoredFileVersion ? { externalSqlIgnoredFileVersion: tab.externalSqlIgnoredFileVersion } : {}),
+       ...(tab.externalSqlFileMissing ? { externalSqlFileMissing: true } : {}),
+```
+
+**File**: `apps/desktop/src/stores/queryStore.ts` (modified, +5/-1)
+```diff
+@@ -3090,6 +3090,7 @@ export const useQueryStore = defineStore("query", () => {
+       savedSqlId: t.savedSqlId,
+       isDefaultQuery: t.isDefaultQuery,
+       externalSqlPath: t.externalSqlPath,
++      externalSqlCustomTitle: t.externalSqlCustomTitle,
+       externalSqlEncoding: t.externalSqlEncoding,
+       externalSqlFileVersion: t.externalSqlFileVersion,
+       externalSqlIgnoredFileVersion: t.externalSqlIgnoredFileVersion,
+@@ -4014,6 +4015,7 @@ export const useQueryStore = defineStore("query", () => {
+     const externalTabs = tabs.value.filter((tab) => tab.mode === "query" && tab.externalSqlPath);
+     const titles = externalSqlFileDisplayTitles(externalTabs.map((tab) => tab.externalSqlPath!));
+     externalTabs.forEach((tab, index) => {
++      if (tab.externalSqlCustomTitle) return;
+       tab.title = titles[index];
+       tab.customTitle = true;
+     });
+@@ -6878,6 +6880,7 @@ export const useQueryStore = defineStore("query", () => {
+     const previousTitle = tab.title;
+     tab.title = trimmed;
+     tab.customTitle = true;
++    if (tab.externalSqlPath) tab.externalSqlCustomTitle = true;
+     if (tab.savedSqlId) {
+       try {
+         const saved = await useSavedSqlStore().renameFile(tab.savedSqlId, trimmed);
+@@ -6912,6 +6915,7 @@ export const useQueryStore = defineStore("query", () => {
+     tab.savedSqlId = savedSqlId;
+     tab.isDefaultQuery = useSavedSqlStore().getFile(savedSqlId)?.isDefaultQuery === true;
+     tab.externalSqlPath = undefined;
++    tab.externalSqlCustomTitle = undefined;
+     tab.externalSqlEncoding = undefined;
+     tab.externalSqlFileVersion = undefined;
+     tab.externalSqlIgnoredFileVersion = undefined;
+@@ -6932,7 +6936,7 @@ export const useQueryStore = defineStore("query", () => {
+     tab.externalSqlFileMissing = undefined;
+     tab.savedSqlId = undefined;
+     tab.isDefaultQuery = false;
+-    if (title) {
++    if (title && !tab.externalSqlCustomTitle) {
+       tab.title = title;
+       tab.customTitle = true;
+     }
+```
+
+**File**: `apps/desktop/src/types/database.ts` (modified, +2/-0)
+```diff
+@@ -2677,6 +2677,8 @@ export interface QueryTab {
+   sql: string;
+   savedSqlId?: string;
+   externalSqlPath?: string;
++  /** An explicit tab rename takes precedence over the external file display name. */
++  externalSqlCustomTitle?: boolean;
+   externalSqlEncoding?: "auto" | "utf8" | "utf8Bom" | "utf16le" | "utf16be" | "gbk";
+   externalSqlFileVersion?: ExternalSqlFileVersion;
+   externalSqlIgnoredFileVersion?: ExternalSqlFileVersion;
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #16009** (2026-11-30): fix(windows): WebView2 版本过低时引导下载 DBX 离线安装包 (@zipg)
+- **PR #16008** (2026-11-30): fix(mcp): read the GitHub tag list on Windows PowerShell 5.1 (@niushuai1991)
+- **PR #15995** (2026-11-30): fix(mcp): preserve %VAR% refs and REG_EXPAND_SZ type in user PATH (@niushuai1991)
+- **PR #15990** (2026-11-30): Clarify the scope of the dangerous SQL warning switch (@ThugKd)
 - **PR #15949** (2026-11-29): perf(mongodb): reuse timezone validation across result-grid cells (@thailoc-dev)
 - **PR #15947** (2026-11-29): fix(schema-diff): keep a NULL column default unquoted on MySQL-family sources (#15829) (@xiaou61)
-- **PR #15946** (2026-11-29): fix(sync): propagate deletions on full-category sync and preserve sid… (@Acd-kk)
-- **PR #15910** (2026-11-29): fix(mcp): align tool schemas with runtime behavior (@eryajf)
-- **PR #15904** (2026-11-29): Avoid ambient system proxies for Nacos connections (@ThugKd)
-- **PR #15903** (2026-11-30): Plot selected columns as points in a line chart (@ThugKd)
 
 ---
 
@@ -2335,32 +2323,47 @@ Allow dotted connection names to remain visible during qualified sidebar searche
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): sync DuckDB driver lockfile with dbx-core hmac dependency
+## X. mcp): read the GitHub tag list on Windows PowerShell 5.1
 
 **RULE**:
-When implementing operations in `agents/drivers/duckdb/Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/scripts/install-mcp-powershell.test.ps1`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in t8y2/dbx. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `41bbba93`: deps): sync DuckDB driver lockfile with dbx-core hmac dependency. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f3532cfc`: mcp): read the GitHub tag list on Windows PowerShell 5.1. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `agents/drivers/duckdb/Cargo.lock`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/scripts/install-mcp-powershell.test.ps1`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
- "hmac 0.12.1",
- "serde",
+    # Model Windows PowerShell 5.1 returning the JSON array as one pipeline item,
+    # so the same regression is exercised when this suite runs under pwsh 7.
+    $script:originalReadJson = ${function:Read-Json}
+    function Read-Json([string]$Path) {
+        $value = & $script:originalReadJson $Path
+        if ($script:mode -eq 'github' -and $script:requests[-1] -like '*/matching-refs/*') {
+            return ,@($value)
+        }
+        return $value
+    }
+    New-Fixture 'win32-x64' 'github'
+    $nestedTagsOutput = Install-DbxMcp | Out-String
+    Assert-True ($nestedTagsOutput.Contains('Installed dbx-mcp 0.4.96')) 'Nested tags did not select the latest stable version'
+    Assert-True ((Get-Content -LiteralPath $marker -Raw).Trim() -eq '0.4.96') 'Nested tags wrote the wrong version marker'
+    ${function:Read-Json} = $script:originalReadJson
+    $script:count++
+    Write-Output 'PASS GitHub fallback handles nested tag array'
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
- "serde",
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `41bbba93` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f3532cfc` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

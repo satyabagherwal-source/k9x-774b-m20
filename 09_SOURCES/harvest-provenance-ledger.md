@@ -14846,3 +14846,8 @@ Every entry in this ledger must capture:
 | `learn-github-meshtastic-meshtastic-android` | `https://github.com/meshtastic/Meshtastic-Android` | `bed430ec` | Multi-dimensional audit evidence | 2026-11-30T23:54:22.693Z |
 | `learn-github-higress-group-higress` | `https://github.com/higress-group/higress` | `1fda0ef6` | Multi-dimensional audit evidence | 2026-11-30T23:54:24.847Z |
 | `learn-github-sigstore-cosign` | `https://github.com/sigstore/cosign` | `b79acdc6` | Multi-dimensional audit evidence | 2026-11-30T23:54:27.246Z |
+| `learn-huggingface-fishaudio-drama-3` | `https://huggingface.co/fishaudio/drama-3` | `hf-fishaud` | Multi-dimensional audit evidence | 2026-12-01T00:05:40.244Z |
+| `learn-github-pola-rs-polars` | `https://github.com/pola-rs/polars` | `3894d7fa` | Multi-dimensional audit evidence | 2026-12-01T00:05:44.249Z |
+| `learn-github-thaw-app-thaw` | `https://github.com/thaw-app/Thaw` | `07b016e7` | Multi-dimensional audit evidence | 2026-12-01T00:05:49.326Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `e073d97d` | Multi-dimensional audit evidence | 2026-12-01T00:05:56.183Z |
+| `learn-github-t8y2-dbx` | `https://github.com/t8y2/dbx` | `f3532cfc` | Multi-dimensional audit evidence | 2026-12-01T00:05:57.463Z |

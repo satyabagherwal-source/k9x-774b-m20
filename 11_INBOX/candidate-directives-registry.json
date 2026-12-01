@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-11-30T23:54:33.875Z",
+  "last_updated": "2026-12-01T00:06:04.305Z",
   "directives": [
     {
       "id": "CD-001",
@@ -86394,6 +86394,70 @@
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-11-30",
       "domain_letter": "K"
+    },
+    {
+      "id": "CD-S1ZB",
+      "directive_title": "Raise error instead of panicking on invalid duration in `dt.round`",
+      "source_repo": "pola-rs-polars-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S1ZB-raise-error-instead-of-panicking-on-invalid-duration-in-dt-round.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "D"
+    },
+    {
+      "id": "CD-RSHY",
+      "directive_title": "keep a locally built Thaw running after App Intents runs its Focus filter",
+      "source_repo": "thaw-app/Thaw",
+      "source_commit": "07b016e7",
+      "staged_file": "11_INBOX/candidate-directives/CD-RSHY-keep-a-locally-built-thaw-running-after-app-intents-runs-its-focus-filter.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-RXS6",
+      "directive_title": "policy/test: Add gates to the regeneration test fixture",
+      "source_repo": "cilium/cilium",
+      "source_commit": "e073d97d",
+      "staged_file": "11_INBOX/candidate-directives/CD-RXS6-policy-test-add-gates-to-the-regeneration-test-fixture.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-RYRG",
+      "directive_title": "read the GitHub tag list on Windows PowerShell 5.1",
+      "source_repo": "t8y2/dbx",
+      "source_commit": "f3532cfc",
+      "staged_file": "11_INBOX/candidate-directives/CD-RYRG-read-the-github-tag-list-on-windows-powershell-5-1.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-6F18F2",
+      "directive_title": "Raise error instead of panicking on invalid duration in `dt.round`",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "pola-rs-polars",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-6F18F2-raise-error-instead-of-panicking-on-inva.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-S3RI",
+      "directive_title": "app): keep a locally built Thaw running after App Intents runs its Focus filter",
+      "source_repo": "thaw-app-thaw-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-S3RI-app-keep-a-locally-built-thaw-running-after-app-intents-runs-its-focus-filter.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
     }
   ]
 }

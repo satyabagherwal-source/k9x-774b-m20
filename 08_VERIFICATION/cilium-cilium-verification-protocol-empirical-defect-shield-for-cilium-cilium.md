@@ -4,22 +4,22 @@
 {
   "source_repository": "cilium/cilium",
   "source_url": "https://github.com/cilium/cilium",
-  "source_version": "64b388ca",
+  "source_version": "e073d97d",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T19:25:01.612Z",
+  "timestamp": "2026-12-01T00:05:56.551Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-cilium-cilium",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `64b388ca`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T19:25:01.612Z`  
+> **Provenance**: Harvested from [cilium/cilium](https://github.com/cilium/cilium) (Revision: `e073d97d`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T00:05:56.551Z`  
 > **Learning ID**: `learn-github-cilium-cilium`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `cilium/cilium` (Commit: `64b388ca`)
+- **Target Repository**: `cilium/cilium` (Commit: `e073d97d`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T19:24:59.910Z  
+> **Harvest Timestamp**: 2026-12-01T00:05:54.409Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1297,69 +1297,384 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `64b388ca` (2026-11-23)
-**Commit Message**: USERS.md: add Exaqube
+### Incident Patch 1: `c76b79dd` (2026-10-28)
+**Commit Message**: policy/test: Add gates to the regeneration test fixture
 
-Signed-off-by: Abhijith Ganesh <[REDACTED_EMAIL]>
+This commit adds new testing fixtures that allow us to inject faults
+into policy computations and related endpoint and identity allocation
+code, to drive regenerations and to check that every endpoint is on the
+committed policy of its identity.
 
-**File**: `USERS.md` (modified, +5/-0)
+In subsequent commits, there are changes to what endpoint regenerations
+wait for, and therefore the tests need to open the windows between a
+policy update and the endpoint regenerations. So this commit enables
+validating the subsequent changes.
+
+This commit should have no functional impact.
+
+Signed-off-by: Chris Tarazi <[REDACTED_EMAIL]>
+
+**File**: `pkg/policy/test/helpers_test.go` (modified, +194/-5)
 ```diff
-@@ -341,6 +341,11 @@ Users (Alphabetically)
-       L: https://github.com/evocloud-dev/evocloud-paas
-       Q: @geanttechnology, @escapevelocity17321
+@@ -8,10 +8,12 @@ import (
+ 	"fmt"
+ 	"log/slog"
+ 	"net/netip"
++	"sync"
+ 	"testing"
  
-+    * N: Exaqube
-+      D: Exaqube is using Cilium as the CNI for its production Kubernetes clusters running Talos Linux on Hetzner Cloud
-+      U: CNI, Kube-proxy replacement, Network Policies, Egress Gateway
-+      L: https://exaqube.com
+ 	"github.com/cilium/hive/cell"
+ 	"github.com/cilium/hive/job"
++	"github.com/cilium/statedb"
+ 	"github.com/stretchr/testify/assert"
+ 	"github.com/stretchr/testify/require"
+ 
+@@ -40,6 +42,8 @@ import (
+ 	k8sClient "github.com/cilium/cilium/pkg/k8s/client/testutils"
+ 	"github.com/cilium/cilium/pkg/k8s/synced"
+ 	"github.com/cilium/cilium/pkg/kvstore"
++	"github.com/cilium/cilium/pkg/labels"
++	"github.com/cilium/cilium/pkg/lock"
+ 	"github.com/cilium/cilium/pkg/maps/ctmap"
+ 	"github.com/cilium/cilium/pkg/maps/lxcmap"
+ 	"github.com/cilium/cilium/pkg/maps/policymap"
+@@ -60,6 +64,7 @@ import (
+ 	testidentity "github.com/cilium/cilium/pkg/testutils/identity"
+ 	testmonitor "github.com/cilium/cilium/pkg/testutils/monitor"
+ 	testpolicy "github.com/cilium/cilium/pkg/testutils/policy"
++	"github.com/cilium/cilium/pkg/time"
+ )
+ 
+ type testFixture struct {
+@@ -73,14 +78,25 @@ type testFixture struct {
+ 	importer   policycell.PolicyImporter
+ 	ipcache    *ipcache.IPCache
+ 	templateEP *endpoint.Endpoint
 +
-     * N: Exoscale
-       D: Exoscale is offering Cilium as a CNI option on its managed Kubernetes service named SKS (Scalable Kubernetes Service)
-       U: CNI, Networking
++	// computeGate and buildGate hold policy computations and endpoint builds.
++	computeGate *computeGate
++	buildGate   *buildGate
++	// fetcher is the endpoints' policy fetcher. It counts policy fetches.
++	fetcher *countingFetcher
++	// allocGate is the endpoints' identity allocator.
++	allocGate *allocGate
+ }
+ 
+ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.CertificateManager) *testFixture {
+ 	if certMgr == nil {
+ 		certMgr = &testcertificatemanager.Fake{}
+ 	}
+ 
+-	f := &testFixture{}
++	f := &testFixture{
++		computeGate: &computeGate{},
++		buildGate:   &buildGate{EndpointBuildQueue: endpoint.NewEndpointBuildQueue()},
++	}
+ 
+ 	f.hive = hive.New(
+ 		k8sClient.FakeClientCell(),
+@@ -103,7 +119,9 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
+ 				f.repo = repo
+ 				f.idmgr = idmgr
+ 				f.allocator = alloc
++				f.allocGate = &allocGate{IdentityAllocator: alloc}
+ 				f.computer = comp
++				f.fetcher = &countingFetcher{PolicyRecomputer: comp}
+ 				f.importer = imp
+ 				f.epm = epm
+ 
+@@ -115,16 +133,16 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
+ 				f.templateEP, err = endpoint.NewEndpointFromChangeModel(
+ 					endpoint.EndpointParams{
+ 						Logger:              log,
+-						EPBuildQueue:        endpoint.NewEndpointBuildQueue(),
++						EPBuildQueue:        f.buildGate,
+ 						Loader:              &fakeloader.Loader{},
+ 						Orchestrator:        &fakeendpoint.FakeOrchestrator{},
+ 						CompilationLock:     loader.NewCompilationLock(),
+ 						IdentityManager:     f.idmgr,
+ 						MonitorAgent:        &testmonitor.TestMonitorAgent{},
+ 						PolicyMapFactory:    &fakePolicyMapFactory{},
+ 						PolicyRepo:          f.repo,
+-						PolicyFetcher:       f.computer,
+-						Allocator:           f.allocator,
++						PolicyFetcher:       f.fetcher,
++						Allocator:           f.allocGate,
+ 						CTMapGC:             ctmap.NewFakeGCRunner(),
+ 						KVStoreSynchronizer: ipcache.NewIPIdentitySynchronizer(log, kvstore.SetupDummy(t, kvstore.DisabledBackendName)),
+ 						LocalNodeStore:      node.NewTestLocalNodeStore(node.LocalNode{}),
+@@ -173,6 +191,8 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
+ 		node.LocalNodeStoreTestCell,
+ 
+ 		cell.Provide(func(params compute.Params) compute.PolicyRecomputer {
++			f.computeGate.PolicyRepository = params.Repo
++			params.Repo = f.computeGate
+ 			return compute.NewIdentityPolicyComputer(params)
+ 		}),
+ 		cell.ProvidePrivate(compute.NewPolicyComputationTable),
+@@ -183,7 +203,11 @@ func newTestFixture(t testing.TB, log *slog.Logger, certMgr certificatemanager.C
+ 		for _, ep := range f.epm.GetEndpoints() {
+ 			f.epm.RemoveEndpoint(ep, endpoint.DeleteConfig{})
+ 		}
+-		assert.NoError(t, f.hive.Stop(log, context.TODO()))
++		// Bound the stop, so a test that fails while it holds an import
++		// reports the failure instead of hanging.
++		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
++		defer cancel()
++		assert.NoError(t, f.hive.Stop(log, ctx))
+ 		// The fixture builds the IPCache directly rather than through its cell,
+ 		// so the ipcache-inject-labels controller is not reaped by hive.Stop.
+ 		// Mirror the cell's OnStop hook so it does not leak across test runs.
+@@ -288,6 +312,171 @@ func (m *mockUpdater) UpdateIdentities(_, _ identity.IdentityMap) <-chan struct{
+ 	return out
+ }
+ 
++// computeGate wraps the repository the policy computer uses, to hold or fail
++// computations for chosen identities.
++type computeGate struct {
++	policy.PolicyRepository
++
++	mu      lock.Mutex
++	held    map[identity.NumericIdentity]chan struct{}
++	failing map[identity.NumericIdentity]bool
++}
++
++func (g *computeGate) ComputeSelectorPolicy(id *identity.Identity) (policy.SelectorPolicy, uint64, error) {
++	g.mu.Lock()
++	held, failing := g.held[id.ID], g.failing[id.ID]
++	g.mu.Unlock()
++	if held !=
+```
+
+**File**: `pkg/policy/test/main_test.go` (modified, +4/-4)
+```diff
+@@ -10,11 +10,11 @@ import (
+ 	"github.com/cilium/cilium/pkg/option"
+ )
+ 
+-// TestMain sets the identity allocation mode once before any test runs. The
+-// script tests run in parallel and their hives read the global option.Config,
+-// so setting it here rather than in each fixture keeps parallel fixtures from
+-// racing on the write.
++// TestMain sets option.Config once, since the parallel tests' hives read it.
++// The identity change grace period is 0 so relabeled endpoints switch right
++// away.
+ func TestMain(m *testing.M) {
+ 	option.Config.IdentityAllocationMode = option.IdentityAllocationModeCRD
++	option.Config.IdentityChangeGracePeriod = 0
+ 	os.Exit(m.Run())
+ }
+```
+
+**File**: `pkg/policy/test/regen_helpers_test.go` (added, +205/-0)
+```diff
+@@ -0,0 +1,205 @@
++// SPDX-License-Identifier: Apache-2.0
++// Copyright Authors of Cilium
++
++package test
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"testing"
++
++	"github.com/cilium/hive/hivetest"
++	"github.com/stretchr/testify/require"
++
++	"github.com/cilium/cilium/pkg/endpoint"
++	"github.com/cilium/cilium/pkg/endpoint/regeneration"
++	"github.com/cilium/cilium/pkg/identity"
++	ipcachetypes "github.com/cilium/cilium/pkg/ipcache/types"
++	k8sConst "github.com/cilium/cilium/pkg/k8s/apis/cilium.io"
++	testk8s "github.com/cilium/cilium/pkg/k8s/testutils"
++	"github.com/cilium/cilium/pkg/k8s/version"
++	"github.com/cilium/cilium/pkg/labels"
++	"github.com/cilium/cilium/pkg/policy/api"
++	policytypes "github.com/cilium/cilium/pkg/policy/types"
++	policyutils "github.com/cilium/cilium/pkg/policy/utils"
++	"github.com/cilium/cilium/pkg/source"
++	"github.com/cilium/cilium/pkg/testutils"
++	"github.com/cilium/cilium/pkg/time"
++)
++
++func appLabels(app string) labels.Labels {
++	return labels.NewLabelsFromModel([]string{
++		"k8s:io.kubernetes.pod.namespace=default",
++		"k8s:app=" + app,
++	})
++}
++
++// regenFixture is a testFixture for tests that drive endpoint regenerations
++// directly.
++type regenFixture struct {
++	*testFixture
++	ctx context.Context
++}
++
++func newRegenFixture(t *testing.T) *regenFixture {
++	// Only check for the goroutines this test leaks, not ones an earlier failed
++	// test left behind.
++	current := testutils.GoleakIgnoreCurrent()
++	t.Cleanup(func() {
++		testutils.GoleakVerifyNone(t, current,
++			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/trigger.(*Trigger).waiter"),
++			testutils.GoleakIgnoreAnyFunction("github.com/cilium/cilium/pkg/policy.(*SelectorCache).handleUserNotifications"),
++		)
++	})
++	version.Force(testk8s.DefaultVersion)
++
++	ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
++	t.Cleanup(cancel)
++
++	return &regenFixture{testFixture: newTestFixture(t, hivetest.Logger(t), nil), ctx: ctx}
++}
++
++// localIdentity allocates the identity for lbls and makes it local without an
++// endpoint, so that its selector policy is computed.
++func (f *regenFixture) localIdentity(t *testing.T, lbls labels.Labels) *identity.Identity {
++	id, _, err := f.allocator.AllocateIdentity(f.ctx, lbls, true, identity.InvalidIdentity)
++	require.NoError(t, err)
++	f.idmgr.Add(id)
++	t.Cleanup(func() { f.idmgr.Remove(id) })
++	require.Eventually(t, func() bool {
++		_, _, _, found := f.computer.GetIdentityPolicyByIdentity(id)
++		return found
++	}, 5*time.Second, time.Millisecond)
++	return id
++}
++
++// importSelecting imports a rule selecting app and waits until the import,
++// including the endpoint updates it triggers, has completed.
++func (f *regenFixture) importSelecting(t *testing.T, name, app string) {
++	f.importRules(t, name, selecting(t, name, app))
++	f.barrier(t)
++}
++
++// barrier waits until all earlier imports, including the endpoint updates they
++// trigger, have completed. An import is reported done before the endpoints are
++// updated, but imports are processed in order.
++func (f *regenFixture) barrier(t *testing.T) {
++	f.importRules(t, "barrier", nil)
++}
++
++// importRules imports rules and waits until the import is reported done.
++func (f *regenFixture) importRules(t *testing.T, name string, rules api.Rules) {
++	done := make(chan uint64, 1)
++	f.importer.UpdatePolicy(policyUpdate(name, rules, done))
++	f.receive(t, done)
++}
++
++func (f *regenFixture) receive(t *testing.T, done <-chan uint64) uint64 {
++	select {
++	case rev := <-done:
++		return rev
++	case <-f.ctx.Done():
++		t.Fatal("policy import timed out")
++		return 0
++	}
++}
++
++func policyUpdate(name string, rules api.Rules, done chan uint64) *policytypes.PolicyUpdate {
++	return &policytypes.PolicyUpdate{
++		Rules:    policyutils.RulesToPolicyEntries(rules),
++		Source:   source.CustomResource,
++		Resource: ipcachetypes.NewResourceID(ipcachetypes.ResourceKindCNP, "default", name),
++		DoneChan: done,
++	}
++}
++
++// selecting returns a rule named name that selects app.
++func selecting(t *testing.T, name, app string) api.Rules {
++	rule := &api.Rule{
++		EndpointSelector: api.NewESFromLabels(labels.NewLabel("app", app, labels.LabelSourceK8s)),
++		Egress: []api.EgressRule{{
++			ToPorts: []api.PortRule{{
++				Ports: []api.PortProtocol{{Port: "80", Protocol: "TCP"}},
++			}},
++		}},
++		Labels: labels.LabelArray{labels.NewLabel(k8sConst.PolicyLabelName, name, labels.LabelSourceAny)},
++	}
++	require.NoError(t, rule.ValidateAndSanitize())
++	return api.Rules{rule}
++}
++
++// addEndpoint adds an endpoint with lbls from the fixture's template, without
++// waiting for it to regenerate.
++func (f *regenFixture) addEndpoint(t *testing.T, lbls labels.Labels) *endpoint.Endpoint {
++	ep := f.templateEP.CopyFromTemplate()
++	require.NoError(t, f.epm.AddEndpoint(ep))
++	_ = ep.UpdateLabels(f.ctx, labels.LabelSourceAny, lbls, nil, true)
++	return ep
++}
++
++// createEndpoint creates an endpoint from the fixture's template the way the
++// agent does, and waits for its firs
 ```
 
 ---
 
-### Incident Patch 2: `eb67e6a1` (2026-11-26)
-**Commit Message**: ipsec: Don't dump IPsec keys in error logs
+### Incident Patch 2: `e073d97d` (2026-11-11)
+**Commit Message**: Documentation: fix typos and config naming
 
-Because XfrmState.String() outputs the IPsec keys in the netlink
-library, we sometimes may dump those keys in our logs in case of error
-when trying to delete an XFRM state. One case where this might happen is
-if an administrator manually deletes an XFRM state while the agent is
-also trying to delete it.
+- Fix gatewayAPI.inferenceExtention -> gatewayAPI.inferenceExtension to match values.yaml
+- Fix CNI_INTEGRATON -> CNI_INTEGRATION environment variable in e2e testing guide
+- Fix #sig-scalabilty -> #sig-scalability Slack channel reference
+- Fix basiton -> bastion typo in Kubespray installation guide
 
-This is clearly not great so let's avoid print the XFRM states in logs.
-In the first function that does this, we can instead dump the
-destination and SPI as this is enough to identify the XFRM state
-concerned. In the second function, we can simply avoid dumping the XFRM
-state because the error logs are already scoped with a bunch of
-information on the state (cf. few lines above).
+Signed-off-by: Abdulsomad Olayiwola Abdulwahab <[REDACTED_EMAIL]>
 
-Fixes: 9486e7b73190 ("Resiliency: Node manager reconciliation path yields unchecked errors")
-Fixes: 9a68ec290a77 ("ipsec: Safely delete xfrm state")
-Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
-
-**File**: `pkg/datapath/linux/ipsec/ipsec_linux.go` (modified, +2/-2)
+**File**: `Documentation/contributing/testing/e2e_legacy.rst` (modified, +1/-1)
 ```diff
-@@ -844,7 +844,7 @@ func (a *agent) ipsecDeleteXfrmState(nodeID uint16) error {
- 			oldXfrmInState = &old
- 		}
- 		if err := a.safeDeleteXfrmState(&s, oldXfrmInState); err != nil {
--			errs.Add(fmt.Errorf("failed to delete xfrm state (%s): %w", s.String(), err))
-+			errs.Add(fmt.Errorf("failed to delete xfrm state (dst %d spi %d): %w", s.Dst, s.Spi, err))
- 		}
- 	}
+@@ -729,7 +729,7 @@ support is a good reference.
+    provider.
  
-@@ -874,7 +874,7 @@ func (a *agent) safeDeleteXfrmState(state *netlink.XfrmState, oldState *netlink.
+ 2. Add a unique `CI Integration constant <https://github.com/cilium/cilium/blob/26dec4c4f4311df2b1a6c909b27ff7fe6e46929f/test/helpers/kubectl.go#L66-L67>`_.
+-   This value is passed in when invoking ginkgo via the ``CNI_INTEGRATON``
++   This value is passed in when invoking ginkgo via the ``CNI_INTEGRATION``
+    environment variable.
  
- 		err, deferFn := a.xfrmTemporarilyRemoveState(scopedLog, *oldState, string(dirIngress))
- 		if err != nil {
--			errs.Add(fmt.Errorf("Failed to remove old XFRM %s state %s: %w", string(dirIngress), oldState.String(), err))
-+			errs.Add(fmt.Errorf("Failed to remove old XFRM %s state: %w", string(dirIngress), err))
- 		} else {
- 			defer deferFn()
- 		}
+ 3. Update the `helm overrides <https://github.com/cilium/cilium/blob/26dec4c4f4311df2b1a6c909b27ff7fe6e46929f/test/helpers/kubectl.go#L138-L147>`_
+```
+
+**File**: `Documentation/contributing/testing/scalability.rst` (modified, +1/-1)
+```diff
+@@ -44,7 +44,7 @@ Test based on EKS:
+ 
+ Whenever developing a new test, consider if you want to add a test to an already existing workflow,
+ create a new one, or extend some existing test.
+-If you are unsure, you can always ask in the ``#sig-scalabilty`` `Slack channel <SLACK_CHANNEL_>`_.
++If you are unsure, you can always ask in the ``#sig-scalability`` `Slack channel <SLACK_CHANNEL_>`_.
+ For example, if you want to run a test on a large cluster,
+ you might consider adding it as a separate test scenario to the already existing 100-nodes scale test
+ to reduce the cost of CI, because spinning up a new cluster and tearing it down is quite a long process.
+```
+
+**File**: `Documentation/installation/k8s-install-kubespray.rst` (modified, +1/-1)
+```diff
+@@ -166,7 +166,7 @@ To check if cluster is created successfully, ssh into the bastion host with the
+ 
+ .. code-block:: shell-session
+ 
+-  $ # Get information about the basiton host
++  $ # Get information about the bastion host
+   $ cat ssh-bastion.conf
+   $ ssh -i ~/path/to/ec2-key-file.pem core@public_ip_of_bastion_host
+ 
+```
+
+**File**: `Documentation/operations/upgrade-current.inc` (modified, +1/-1)
+```diff
+@@ -130,7 +130,7 @@ The following options have been introduced in this version of Cilium:
+   in status outputs, where they differ. The default remains ``bpf.datapathMode=veth``
+   but may change in future releases.
+ 
+-* ``gatewayAPI.inferenceExtention`` config option has been introduced. If enabled, Cilium
++* ``gatewayAPI.inferenceExtension`` config option has been introduced. If enabled, Cilium
+   Gateway API will be installed with Gateway API Inference Extension enabled. This is currently
+   in beta.
+ 
 ```
 
 #### Recent Merged Pull Requests:
@@ -1388,35 +1703,64 @@ Signed-off-by: Paul Chaignon <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. USERS.md: add Exaqube
+## X. policy/test: Add gates to the regeneration test fixture
 
 **RULE**:
-When implementing operations in `USERS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/policy/test/helpers_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `64b388ca`: USERS.md: add Exaqube. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `c76b79dd`: policy/test: Add gates to the regeneration test fixture. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `USERS.md`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/policy/test/helpers_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    * N: Exaqube
-      D: Exaqube is using Cilium as the CNI for its production Kubernetes clusters running Talos Linux on Hetzner Cloud
-      U: CNI, Kube-proxy replacement, Network Policies, Egress Gateway
-      L: https://exaqube.com
+	"sync"
+	"github.com/cilium/statedb"
+	"github.com/cilium/cilium/pkg/labels"
+	"github.com/cilium/cilium/pkg/lock"
+	"github.com/cilium/cilium/pkg/time"
 
+	// computeGate and buildGate hold policy computations and endpoint builds.
+	computeGate *computeGate
+	buildGate   *buildGate
+	// fetcher is the endpoints' policy fetcher. It counts policy fetches.
+	fetcher *countingFetcher
+	// allocGate is the endpoints' identity allocator.
+	allocGate *allocGate
+	f := &testFixture{
+		computeGate: &computeGate{},
+		buildGate:   &buildGate{EndpointBuildQueue: endpoint.NewEndpointBuildQueue()},
+	}
+				f.allocGate = &allocGate{IdentityAllocator: alloc}
+				f.fetcher = &countingFetcher{PolicyRecomputer: comp}
+						EPBuildQueue:        f.buildGate,
+						PolicyFetcher:       f.fetcher,
+						Allocator:           f.allocGate,
+			f.computeGate.PolicyRepository = params.Repo
+			params.Repo = f.computeGate
+		// Bound the stop, so a test that fails while it holds an import
+		// reports the failure instead of hanging.
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		assert.NoError(t, f.hive.Stop(log, ctx))
+// computeGate wraps the repository the policy computer uses
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+	f := &testFixture{}
+						EPBuildQueue:        endpoint.NewEndpointBuildQueue(),
+						PolicyFetcher:       f.computer,
+						Allocator:           f.allocator,
+		assert.NoError(t, f.hive.Stop(log, context.TODO()))
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `64b388ca` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `c76b79dd` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

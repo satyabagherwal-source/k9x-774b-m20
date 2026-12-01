@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source**: github ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
-> **Source Version**: `556a6415`  
+> **Source Version**: `3894d7fa`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-29T18:30:10.192Z  
+> **Timestamp**: 2026-12-01T00:05:42.499Z  
 > **Learning ID**: `learn-github-pola-rs-polars`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/pola-rs-polars-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/pola-rs/polars](https://github.com/pola-rs/polars))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-29T18:30:10.187Z  
+> **Harvest Timestamp**: 2026-12-01T00:05:42.492Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: Extremely fast Query Engine for DataFrames, written in Rust
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 40581 stars
+- **Stars / Engagement**: 40605 stars
 
 ---
 
@@ -1697,11 +1697,11 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #31197** (2026-11-30): **`dt.round` with a per-row duration column panics on an invalid duration string**
+  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python import datetime as dt import polars as pl  df = pl.DataFrame({"t": [dt.datetime(2020, 1, 1)] * 2, "every": ["1d", "banana"]}) df.select(pl.col("t").dt.round(pl.col("every"))) ```   ### Log output  ```shell pyo3_runtime.PanicException: called `Result::unwrap()` on an `Err` value: InvalidOperation(ErrString("expected leading integer in the duration string, found 'b'")) ```  ### Issue description  `dt.round` panics when the duration column contains an invalid string. `dt.truncate` and `dt.offset_by` raise `InvalidOperationError` for the same input. This affects both Date and Datetime columns.  The per-row path in `crates/polars-time/src/round.rs` uses `Duration::parse`, which unwraps. `truncate.rs` uses `Duration::try_parse` with `?`.  ### Expected behavior  Raise the same error as `dt.truncate:`  ```bash InvalidOperationError: expected leading integer in the duration string, found 'b' ```  ### Installed versions  <details>  ``` 2.2.0 ```  </details> 
+
 - **Issue #31158** (2026-11-27): **Rolling aggregations accept inconsistent input dtypes**
   *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the [latest version](https://pypi.org/project/polars/) of Polars.  ### Reproducible example  ```python from datetime import date  import polars as pl  df = pl.DataFrame(     {         "bool": [True, False, True],         "decimal": pl.Series([1, 2, 3]).cast(pl.Decimal(10, 2)),         "date": [date(2024, 1, 1), date(2024, 1, 2), date(2024, 1, 3)],         "f16": pl.Series([1.0, 2.0, 3.0], dtype=pl.Float16),     } ) print(" " * 17, *(f"{c:10}" for c in df.columns)) for fn in ["mean", "var", "std", "median", "sum", "min", "max", "skew", "kurtosis"]:     row = []     for col in df.columns:         try:             row.append(str(df.select(getattr(pl.col(col), f"rolling_{fn}")(2)).dtypes[0]).split("(")[0])         except pl.exceptions.InvalidOperationError:             row.append("error")     print(f"rolling_{fn:9}", *(f"{r:10}" for r in row)) ```   ### Log output  ```shell                   bool       decimal    date       f16 rolling_mean      Float64    Float64    Datetime   Float64 rolling_var       Float64    Float64    Float64    Float64 rolling_std       Float64    Float64    Float64    Float64 rolling_median    Float64    Float64    Datetime   Float64 rolling_sum       UInt32     error      error      Float16 rolling_min       Boolean    error      Date       Float16 rolling_max       Boolean    error      Date       Float16 rolling_skew      error    
-
-- **Issue #31156** (2026-11-27): **Multi-file scan_ndjson slice returns the wrong rows when a file has no trailing newline**
-  *Symptoms*: ### Checks  - [x] I have checked that this issue has not already been reported. - [x] I have confirmed this bug exists on the latest version of Polars.  ### Reproducible example  ```python import io  import polars as pl  # The first file has no trailing newline. sources = [     io.BytesIO(b'{"a": 0}\n{"a": 1}\n{"a": 2}'),     io.BytesIO(b'{"a": 3}\n{"a": 4}\n{"a": 5}\n'), ] print(pl.scan_ndjson(sources).slice(3, 1).collect()["a"].to_list()) # [4]  (expected [3]) ```  ### Issue description  When a slice's offset skips a whole file, `RowSkipper::_skip_rows_forward` (`crates/polars-stream/src/nodes/io_sources/ndjson/line_batch_distributor.rs`) only counts lines that end in `\n`. A file without a trailing newline therefore reports one row too few, and the next file is sliced one row too far. With `with_row_index()`, the index still says 3 next to the value 4.  `scan_lines` shares the code: `pl.scan_lines([io.BytesIO(b"a\nb\nc"), io.BytesIO(b"d\ne\n")]).slice(3, 1)` gives `e` instead of `d`.  The same function passes each line to `is_json_line` with its `\n` attached, and `is_json_line` treats only spaces, tabs and `\r` as blank, so a blank line counts as a skipped row, also in a single file: `pl.scan_ndjson(io.BytesIO(b'{"a": 1}\n\n{"a": 2}\n{"a": 3}\n')).slice(2, 1)` gives `a=2` instead of `a=3`.  Negative slices with an offset from the end miscount blank lines too, in `_skip_rows_backward`: `pl.scan_ndjson(io.BytesIO(b'{"a": 1}\n{"a": 2}\n{"a": 3}\n\n\n')).slice(-2, 1)` gives `
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1718,68 +1718,430 @@ pub fn check_same_len(lhs: &dyn Array, rhs: &dyn Array) -> PolarsResult<()> {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `556a6415` (2026-11-29)
-**Commit Message**: fix(python): Raise `IndexError` for out-of-range `Categories` lookups (#31119)
+### Incident Patch 1: `cd939a99` (2026-11-30)
+**Commit Message**: fix: Raise error instead of panicking on invalid duration in `dt.round` (#31198)
 
-**File**: `py-polars/src/polars/datatypes/classes.py` (modified, +6/-2)
+**File**: `crates/polars-time/src/round.rs` (modified, +4/-2)
 ```diff
-@@ -835,13 +835,17 @@ def is_global(self) -> bool:
-         """Returns whether this refers to the global categories."""
-         return self._categories.is_global()
+@@ -69,7 +69,8 @@ impl PolarsRound for DatetimeChunked {
+             every,
+             |opt_timestamp, opt_every| match (opt_timestamp, opt_every) {
+                 (Some(timestamp), Some(every)) => {
+-                    let every = *duration_cache.get_or_insert_with(every, Duration::parse);
++                    let every =
++                        *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
  
-+    def _cat_to_str(self, cat: int) -> str | None:
-+        # category ids are u32; anything outside that range cannot be one
-+        return self._categories.cat_to_str(cat) if 0 <= cat < 2**32 else None
-+
-     def __getitem__(self, key: str | int) -> str | int:
-         if isinstance(key, str):
-             if (cat := self._categories.get_cat(key)) is None:
-                 raise KeyError(key)
-             return cat
-         elif isinstance(key, int):
--            if (s := self._categories.cat_to_str(key)) is None:
-+            if (s := self._cat_to_str(key)) is None:
-                 msg = f"category index out of range: {key}"
-                 raise IndexError(msg)
-             return s
-@@ -853,7 +857,7 @@ def __contains__(self, item: str | int) -> bool:
-         if isinstance(item, str):
-             return self._categories.get_cat(item) is not None
-         elif isinstance(item, int):
--            return self._categories.cat_to_str(item) is not None
-+            return self._cat_to_str(item) is not None
-         else:
-             return False
+                     if every.negative {
+                         polars_bail!(ComputeError: "cannot round a Datetime to a negative duration")
+@@ -121,7 +122,8 @@ impl PolarsRound for DateChunked {
+                     opt_t, opt_every,
+                 ) {
+                     (Some(t), Some(every)) => {
+-                        let every = *duration_cache.get_or_insert_with(every, Duration::parse);
++                        let every =
++                            *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
  
+                         if every.negative {
+                             polars_bail!(ComputeError: "cannot round a Date to a negative duration")
 ```
 
-**File**: `py-polars/tests/unit/datatypes/test_categories.py` (modified, +9/-0)
+**File**: `py-polars/tests/unit/operations/namespaces/temporal/test_round.py` (modified, +6/-0)
 ```diff
-@@ -98,6 +98,15 @@ def test_categories_lookup_raises(cats: pl.Categories) -> None:
-         cats[None]  # type: ignore[index]
- 
- 
-+@pytest.mark.parametrize("cats", CATS)
-+@pytest.mark.parametrize("key", [-1, -(2**63), 2**32 - 1, 2**32, 2**63, 2**64])
-+def test_categories_lookup_out_of_range(cats: pl.Categories, key: int) -> None:
-+    msg = f"category index out of range: {key}"
-+    with pytest.raises(IndexError, match=re.escape(msg)):
-+        cats[key]
-+    assert key not in cats
+@@ -281,3 +281,9 @@ def test_round_big(mode: RoundMode) -> None:
+     assert abs(big_s.round_sig_figs(4).item() - 1.234e308) <= max_err
+     assert abs(big_s.round_sig_figs(4).item() - big) <= max_err
+     assert big_s.round_sig_figs(100).item() == big
 +
 +
- def test_concat_cat_mismatch() -> None:
-     dt1 = pl.Categorical(pl.Categories.random())
-     dt2 = pl.Categorical(pl.Categories.random())
++def test_round_by_expr_invalid_duration_31197() -> None:
++    df = pl.DataFrame({"t": [datetime(2020, 1, 1)] * 2, "every": ["1d", "invalid"]})
++    with pytest.raises(pl.exceptions.InvalidOperationError):
++        df.select(pl.col("t").dt.round(pl.col("every")))
+```
+
+---
+
+### Incident Patch 2: `144979a6` (2026-11-30)
+**Commit Message**: perf: Add vectorized kernels for `is_finite` and `is_infinite` (#31168)
+
+**File**: `crates/polars-compute/src/lib.rs` (modified, +1/-1)
+```diff
+@@ -30,7 +30,7 @@ pub mod hyperloglogplus;
+ pub mod if_then_else;
+ pub mod min_max;
+ pub mod moment;
+-pub mod nan;
++pub mod nonfinite;
+ pub mod propagate_dictionary;
+ pub mod propagate_nulls;
+ pub mod rebuild_list;
+```
+
+**File**: `crates/polars-compute/src/nan.rs` (removed, +0/-95)
+```diff
+@@ -1,95 +0,0 @@
+-#![allow(clippy::eq_op)] // We use x != x to detect NaN generically.
+-
+-use polars_arrow::bitmap::Bitmap;
+-use polars_buffer::SharedStorage;
+-use polars_utils::float::IsFloat;
+-
+-fn chunk_has_nan<T: PartialEq>(arr: &[T; 64]) -> bool {
+-    // This has some hackery to improve autovectorization.
+-    let mut has_nan = false;
+-    for i in 0..32 {
+-        has_nan |= (arr[i] != arr[i]) | (arr[i + 32] != arr[i + 32]);
+-    }
+-    has_nan
+-}
+-
+-fn chunk_nan_mask<T: PartialEq>(arr: &[T; 64]) -> u64 {
+-    let mut mask = 0;
+-    for (i, v) in arr.iter().enumerate() {
+-        mask |= ((v != v) as u64) << i;
+-    }
+-    mask
+-}
+-
+-/// Returns the first i for which slice[i].is_nan() is true, if any.
+-pub fn first_nan_idx<T: PartialEq + IsFloat>(slice: &[T]) -> Option<usize> {
+-    assert!(T::is_float());
+-    let mut offset = 0;
+-    let (chunks, last_chunk) = slice.as_chunks::<64>();
+-    for chunk in chunks {
+-        if chunk_has_nan(chunk) {
+-            let offset_in_chunk = chunk_nan_mask(chunk).trailing_zeros() as usize;
+-            return Some(offset + offset_in_chunk);
+-        }
+-        offset += 64;
+-    }
+-    last_chunk.iter().position(|x| x != x).map(|i| offset + i)
+-}
+-
+-/// Returns a bitmap, where bitmap[i] = slice[i].is_nan(). If None is returned
+-/// none of the elements are NaN.
+-pub fn is_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
+-    is_not_nan_impl(slice, true)
+-}
+-
+-/// Returns a bitmap, where bitmap[i] = !slice[i].is_nan(). If None is returned
+-/// none of the elements are NaN.
+-pub fn is_not_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
+-    is_not_nan_impl(slice, false)
+-}
+-
+-fn is_not_nan_impl<T: PartialEq + IsFloat>(slice: &[T], invert: bool) -> Option<Bitmap> {
+-    assert!(T::is_float());
+-    let invert_mask = if invert { u64::MAX } else { 0 };
+-    let first_idx = first_nan_idx(slice)?;
+-    let no_nan_chunks = first_idx / 64;
+-    let mut words = Vec::with_capacity(slice.len().div_ceil(64));
+-    let mut unset_bits = 0;
+-    words.resize(no_nan_chunks, u64::MAX ^ invert_mask);
+-
+-    let (chunks, last_chunk) = slice.as_chunks::<64>();
+-    let mut chunk_idx = no_nan_chunks;
+-    while chunk_idx < chunks.len() {
+-        let nan_mask = chunk_nan_mask(&chunks[chunk_idx]);
+-        words.push(!nan_mask ^ invert_mask);
+-        unset_bits += nan_mask.count_ones() as usize;
+-        chunk_idx += 1;
+-
+-        if nan_mask == 0 {
+-            // NaNs are probably rare, fast-path for skipping.
+-            while chunk_idx < chunks.len() && !chunk_has_nan(&chunks[chunk_idx]) {
+-                words.push(u64::MAX ^ invert_mask);
+-                chunk_idx += 1
+-            }
+-        }
+-    }
+-
+-    let mut last_word = 0;
+-    for (i, v) in last_chunk.iter().enumerate() {
+-        let is_nan = v != v;
+-        last_word |= (!is_nan as u64) << i;
+-        unset_bits += is_nan as usize;
+-    }
+-    words.push(last_word ^ invert_mask);
+-
+-    if invert {
+-        unset_bits = slice.len() - unset_bits;
+-    }
+-
+-    let storage = SharedStorage::from_vec(words)
+-        .try_transmute::<u8>()
+-        .ok()
+-        .unwrap();
+-    let bitmap = unsafe { Bitmap::from_inner_unchecked(storage, 0, slice.len(), Some(unset_bits)) };
+-    Some(bitmap)
+-}
+```
+
+**File**: `crates/polars-compute/src/nonfinite.rs` (added, +121/-0)
+```diff
+@@ -0,0 +1,121 @@
++#![allow(clippy::eq_op)] // We use x != x to detect NaN generically.
++
++use polars_arrow::bitmap::Bitmap;
++use polars_buffer::SharedStorage;
++use polars_utils::float::IsFloat;
++
++fn chunk_has_special<T, F: Fn(&T) -> bool>(arr: &[T; 64], is_special: F) -> bool {
++    // This has some hackery to improve autovectorization.
++    let mut has_special = false;
++    for i in 0..32 {
++        has_special |= is_special(&arr[i]) | is_special(&arr[i + 32]);
++    }
++    has_special
++}
++
++fn chunk_special_mask<T, F: Fn(&T) -> bool>(arr: &[T; 64], is_special: F) -> u64 {
++    let mut mask = 0;
++    for (i, v) in arr.iter().enumerate() {
++        mask |= (is_special(v) as u64) << i;
++    }
++    mask
++}
++
++/// Returns the first i for which is_special(&slice[i]) is true, if any.
++fn first_special_idx<T: IsFloat, F: Fn(&T) -> bool + Copy>(
++    slice: &[T],
++    is_special: F,
++) -> Option<usize> {
++    assert!(T::is_float());
++    let mut offset = 0;
++    let (chunks, last_chunk) = slice.as_chunks::<64>();
++    for chunk in chunks {
++        if chunk_has_special(chunk, is_special) {
++            let offset_in_chunk = chunk_special_mask(chunk, is_special).trailing_zeros() as usize;
++            return Some(offset + offset_in_chunk);
++        }
++        offset += 64;
++    }
++    last_chunk.iter().position(is_special).map(|i| offset + i)
++}
++
++/// Returns a bitmap where bitmap[i] = !is_special(&slice[i]), or the opposite if
++/// `invert` is set. If None is returned, none of the elements are special.
++fn not_special_impl<T: IsFloat, F: Fn(&T) -> bool + Copy>(
++    slice: &[T],
++    is_special: F,
++    invert: bool,
++) -> Option<Bitmap> {
++    assert!(T::is_float());
++    let invert_mask = if invert { u64::MAX } else { 0 };
++    let first_idx = first_special_idx(slice, is_special)?;
++    let no_special_chunks = first_idx / 64;
++    let mut words = Vec::with_capacity(slice.len().div_ceil(64));
++    let mut unset_bits = 0;
++    words.resize(no_special_chunks, u64::MAX ^ invert_mask);
++
++    let (chunks, last_chunk) = slice.as_chunks::<64>();
++    let mut chunk_idx = no_special_chunks;
++    while chunk_idx < chunks.len() {
++        let special_mask = chunk_special_mask(&chunks[chunk_idx], is_special);
++        words.push(!special_mask ^ invert_mask);
++        unset_bits += special_mask.count_ones() as usize;
++        chunk_idx += 1;
++
++        if special_mask == 0 {
++            // Special values are probably rare, fast-path for skipping.
++            while chunk_idx < chunks.len() && !chunk_has_special(&chunks[chunk_idx], is_special) {
++                words.push(u64::MAX ^ invert_mask);
++                chunk_idx += 1
++            }
++        }
++    }
++
++    let mut last_word = 0;
++    for (i, v) in last_chunk.iter().enumerate() {
++        let special = is_special(v);
++        last_word |= (!special as u64) << i;
++        unset_bits += special as usize;
++    }
++    words.push(last_word ^ invert_mask);
++
++    if invert {
++        unset_bits = slice.len() - unset_bits;
++    }
++
++    let storage = SharedStorage::from_vec(words)
++        .try_transmute::<u8>()
++        .ok()
++        .unwrap();
++    let bitmap = unsafe { Bitmap::from_inner_unchecked(storage, 0, slice.len(), Some(unset_bits)) };
++    Some(bitmap)
++}
++
++/// Returns the first i for which slice[i].is_nan() is true, if any.
++pub fn first_nan_idx<T: PartialEq + IsFloat>(slice: &[T]) -> Option<usize> {
++    first_special_idx(slice, |v: &T| v != v)
++}
++
++/// Returns a bitmap, where bitmap[i] = slice[i].is_nan(). If None is returned
++/// none of the elements are NaN.
++pub fn is_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
++    not_special_impl(slice, |v: &T| v != v, true)
++}
++
++/// Returns a bitmap, where bitmap[i] = !slice[i].is_nan(). If None is returned
++/// none of the elements are NaN.
++pub fn is_not_nan<T: PartialEq + IsFloat>(slice: &[T]) -> Option<Bitmap> {
++    not_special_impl(slice, |v: &T| v != v, false)
++}
++
++/// Returns a bitmap, where bitmap[i] = slice[i].is_finite(). If None is returned
++/// all of the elements are finite.
++pub fn is_finite<T: IsFloat>(slice: &[T]) -> Option<Bitmap> {
++    not_special_impl(slice, |v: &T| !v.is_finite(), false)
++}
++
++/// Returns a bitmap, where bitmap[i] = slice[i] is +inf or -inf. If None is
++/// returned none of the elements are infinite.
++pub fn is_infinite<T: IsFloat>(slice: &[T]) -> Option<Bitmap> {
++    not_special_impl(slice, |v: &T| !v.is_finite() & !v.is_nan(), true)
++}
+```
+
+**File**: `crates/polars-core/src/chunked_array/float.rs` (modified, +10/-3)
+```diff
+@@ -1,7 +1,7 @@
+ use num_traits::Float;
+ use polars_arrow::bitmap::Bitmap;
+ use polars_arrow::legacy::kernels::set::set_at_nulls;
+-use polars_compute::nan::{is_nan, is_not_nan};
++use polars_compute::nonfinite::{is_finite, is_infinite, is_nan, is_not_nan};
+ use polars_utils::float16::pf16;
+ use polars_utils::total_ord::{canonical_f16, canonical_f32, canonical_f64};
+ 
+@@ -27,10 +27,17 @@ where
+         })
+     }
+     pub fn is_finite(&self) -> BooleanChunked {
+-        unary_elementwise_values(self, |x| x.is_finite())
++        unary_kernel(self, |arr| {
++            let out =
++                is_finite(arr.values()).unwrap_or_else(|| Bitmap::new_with_value(true, arr.len()));
++            BooleanArray::from(out).with_validity(arr.validity().cloned())
++        })
+     }
+     pub fn is_infinite(&self) -> BooleanChunked {
+-        unary_elementwise_values(self, |x| x.is_infinite())
++        unary_kernel(self, |arr| {
++            let out = is_infinite(arr.values()).unwrap_or_else(|| Bitmap::new_zeroed(arr.len()));
++            BooleanArray::from(out).with_validity(arr.validity().cloned())
++        })
+     }
+ 
+     #[must_use]
+```
+
+**File**: `crates/polars-expr/src/expressions/aggregation.rs` (modified, +1/-1)
+```diff
+@@ -1,7 +1,7 @@
+ use std::borrow::Cow;
+ 
+ use polars_arrow::bitmap::Bitmap;
+-use polars_compute::nan::first_nan_idx;
++use polars_compute::nonfinite::first_nan_idx;
+ use polars_core::frame::group_by::aggregations::{_use_rolling_kernels, rolling_numeric_minmax_by};
+ use polars_core::prelude::*;
+ use polars_core::runtime::RAYON;
+```
+
+**File**: `crates/polars-python/src/series/construction.rs` (modified, +3/-3)
+```diff
+@@ -99,7 +99,7 @@ impl PySeries {
+         let arr = numpy_array_to_arrow(array);
+         if nan_is_null {
+             py.enter_polars_series(|| {
+-                let validity = polars_compute::nan::is_not_nan(arr.values());
++                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
+                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
+             })
+         } else {
+@@ -117,7 +117,7 @@ impl PySeries {
+         let arr = numpy_array_to_arrow(array);
+         if nan_is_null {
+             py.enter_polars_series(|| {
+-                let validity = polars_compute::nan::is_not_nan(arr.values());
++                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
+                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
+             })
+         } else {
+@@ -135,7 +135,7 @@ impl PySeries {
+         let arr = numpy_array_to_arrow(array);
+         if nan_is_null {
+             py.enter_polars_series(|| {
+-                let validity = polars_compute::nan::is_not_nan(arr.values());
++                let validity = polars_compute::nonfinite::is_not_nan(arr.values());
+                 Ok(Series::from_array(name.into(), arr.with_validity(validity)))
+             })
+         } else {
+```
+
+---
+
+### Incident Patch 3: `1ada3eed` (2026-11-30)
+**Commit Message**: fix: Raise on a non-integer `n` in `repeat` when resolving the schema (#31207)
+
+**File**: `crates/polars-plan/src/plans/aexpr/function_expr/schema.rs` (modified, +8/-1)
+```diff
+@@ -221,7 +221,14 @@ impl IRFunctionExpr {
+                     _ => T::Int64,
+                 }
+             }),
+-            Repeat => mapper.with_same_dtype(),
++            Repeat => {
++                let n_dtype = mapper.args()[1].dtype();
++                polars_ensure!(
++                    n_dtype.is_integer(),
++                    SchemaMismatch: "expected expression of dtype 'integer', got '{n_dtype}'"
++                );
++                mapper.with_same_dtype()
++            },
+             #[cfg(feature = "rank")]
+             Rank { options, .. } => mapper.with_dtype(match options.method {
+                 RankMethod::Average => DataType::Float64,
+```
+
+**File**: `py-polars/tests/unit/functions/test_repeat.py` (modified, +11/-1)
+```diff
+@@ -80,6 +80,16 @@ def test_repeat_n_non_integer(n: Any) -> None:
+         pl.repeat(1, n=pl.lit(n), eager=True)
+ 
+ 
++@pytest.mark.parametrize(
++    "n",
++    [1.5, 2.0, date(1971, 1, 2), "3", True, None],
++)
++def test_repeat_n_non_integer_with_input(n: Any) -> None:
++    q = pl.LazyFrame({"a": [1, 2]}).select(pl.col("a").sum(), pl.repeat(1, n=pl.lit(n)))
++    with pytest.raises(SchemaError, match="expected expression of dtype 'integer'"):
++        q.collect()
++
++
+ def test_repeat_n_empty() -> None:
+     df = pl.DataFrame(schema={"a": pl.Int32})
+     with pytest.raises(ShapeError, match="'n' must be a scalar value"):
+@@ -428,7 +438,7 @@ def test_repeat_nonscalar_value(value: pl.Series) -> None:
+ 
+ @pytest.mark.parametrize("n", [[], [1, 2]])
+ def test_repeat_nonscalar_n(n: list[int]) -> None:
+-    df = pl.DataFrame({"n": n})
++    df = pl.DataFrame({"n": n}, schema={"n": pl.Int64})
+     with pytest.raises(ShapeError, match="'n' must be a scalar value"):
+         df.select(pl.repeat("a", pl.col("n")))
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #31159** (2026-11-27): fix: Raise `DuplicateError` instead of panicking on duplicate field names in `list.to_struct` and `arr.to_struct` (@kdn36)
-- **PR #31157** (2026-11-27): fix: Count blank and unterminated lines in NDJSON slice offsets (@kdn36)
-- **PR #31151** (closed): fix: Raise error for Struct and String input in rolling mean/var/std/quantile/median (@Kevin-Patyk)
-- **PR #31149** (2026-11-27): fix: Scalar-only `select` returns one row per chunk and scalar `filter` raises ShapeError (@kdn36)
-- **PR #31147** (2026-11-27): feat: Support CALL expire_snapshots on Iceberg catalog tables in SQL (@kdn36)
-- **PR #31145** (2026-11-27): ci: Mark more tests as slow (@orlp)
+- **PR #31218** (2026-11-30): perf: Add hash-only row encoding (@orlp)
+- **PR #31217** (2026-11-30): ci: Fix flaky test (@orlp)
+- **PR #31215** (2026-11-30): fix: Read AWS profiles when config or credential files are missing (@kdn36)
+- **PR #31212** (2026-11-30): perf: Keep the footer statistics of Iceberg scans (@Jesse-Bakker)
+- **PR #31209** (2026-11-30): perf: Stream input-independent expressions that are not elementwise (@dsprenkels)
+- **PR #31207** (2026-11-30): fix: Raise on a non-integer `n` in `repeat` when resolving the schema (@dsprenkels)
 
 ---
 
@@ -1799,34 +2161,32 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. python): Raise `IndexError` for out-of-range `Categories` lookups
+## X. Raise error instead of panicking on invalid duration in `dt.round`
 
 **RULE**:
-When implementing operations in `py-polars/src/polars/datatypes/classes.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/polars-time/src/round.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in pola-rs/polars. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `556a6415`: python): Raise `IndexError` for out-of-range `Categories` lookups. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `cd939a99`: Raise error instead of panicking on invalid duration in `dt.round`. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `py-polars/src/polars/datatypes/classes.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/polars-time/src/round.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-    def _cat_to_str(self, cat: int) -> str | None:
-        # category ids are u32; anything outside that range cannot be one
-        return self._categories.cat_to_str(cat) if 0 <= cat < 2**32 else None
-
-            if (s := self._cat_to_str(key)) is None:
-            return self._cat_to_str(item) is not None
+                    let every =
+                        *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
+                        let every =
+                            *duration_cache.try_get_or_insert_with(every, Duration::try_parse)?;
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-            if (s := self._categories.cat_to_str(key)) is None:
-            return self._categories.cat_to_str(item) is not None
+                    let every = *duration_cache.get_or_insert_with(every, Duration::parse);
+                        let every = *duration_cache.get_or_insert_with(every, Duration::parse);
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `556a6415` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `cd939a99` are properly handled with clean fallback behavior.

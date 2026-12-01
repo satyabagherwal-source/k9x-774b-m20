@@ -1,8 +1,8 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-11-30T23:54:34.079Z",
-  "total_records": 3042,
+  "last_updated": "2026-12-01T00:06:04.590Z",
+  "total_records": 3044,
   "domains": {
     "A": {
       "total": 29,
@@ -81,7 +81,7 @@
       ]
     },
     "D": {
-      "total": 1107,
+      "total": 1109,
       "record_ids": [
         "DOM-D-C76D1D36",
         "DOM-D-29BA113A",
@@ -1189,7 +1189,9 @@
         "domain_intelligence-research-knowledge-intelligence-hf-ibm-granite-granite-docling-v2-2b-learnings-c",
         "domain_intelligence-research-knowledge-intelligence-mistralai-mistral-multimodal-embed-1b-core-invar",
         "DOM-D-83164F17",
-        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin"
+        "domain_intelligence-research-knowledge-intelligence-hf-mistralai-mistral-multimodal-embed-1b-learnin",
+        "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
+        "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants"
       ]
     },
     "E": {
@@ -8785,8 +8787,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "0c45dc1f8b42a0bd0d5610c43593a15b042f3142d2004bd2c84934e49c2611ec",
-      "created_at": "2026-11-30T19:25:01.844Z"
+      "content_hash": "7a0217bcd556bb376f0d9fe32ee835b80ef9bb340e5e742d285eae3695b1bd22",
+      "created_at": "2026-12-01T00:05:56.850Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -11083,8 +11085,8 @@
       "title": "Technical Construction Intelligence: t8y2/dbx Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-t8y2-dbx-technical-construction-intelligence-t8y2-dbx-core-invariants.md",
       "repository": "t8y2/dbx",
-      "content_hash": "9629e23d9f2d420165a67e47daa96d71b8185b8434c555e523b37126318d292a",
-      "created_at": "2026-11-30T03:25:14.854Z"
+      "content_hash": "b550c448bda3db384518e18f8f87e6c2a92f09147b7c773a67fe3a495614cfb0",
+      "created_at": "2026-12-01T00:05:58.136Z"
     },
     "DOM-D-218A5260": {
       "record_id": "DOM-D-218A5260",
@@ -19953,8 +19955,8 @@
       "title": "Research & Knowledge Intelligence: fishaudio/drama-3 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-research-knowledge-intelligence-fishaudio-drama-3-core-inva.md",
       "repository": "fishaudio/drama-3",
-      "content_hash": "41621d48e65fab691fb32d66c315acb34f57b90392c5f73decbba0f94bb19ff2",
-      "created_at": "2026-11-27T07:39:16.314Z"
+      "content_hash": "d93177162c506e091ce1de3596721d5332fdd983a6f93bef86040188710671d2",
+      "created_at": "2026-12-01T00:05:40.582Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-core-invariants",
@@ -20013,8 +20015,8 @@
       "title": "Research & Knowledge Intelligence: hf-fishaudio-drama-3-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fishaudio-drama-3-learnings-research-knowledge-intelligence-hf-fishaudio-dram.md",
       "repository": "hf-fishaudio-drama-3-learnings",
-      "content_hash": "ed092a4c0aafc9f34c925d79c449c5561ed4d678421c3c506aac0997653bc5cd",
-      "created_at": "2026-11-27T07:39:28.400Z"
+      "content_hash": "ff90e3eb703348d82f2c3d63b30b2643eb5c1d6d20fe7524eeed7b5a7213b011",
+      "created_at": "2026-12-01T00:06:03.254Z"
     },
     "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants": {
       "record_id": "domain_intelligence-content-information-intelligence-kcl-lang-kcl-learnings-core-invariants",
@@ -34445,8 +34447,8 @@
       "title": "Architecture Intelligence: thaw-app/Thaw Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-architecture-intelligence-thaw-app-thaw-core-invariants.md",
       "repository": "thaw-app/Thaw",
-      "content_hash": "9f1e010c0923dd2440e181d1b90bb2c3368149404f171c46669d0c2dff419422",
-      "created_at": "2026-11-27T12:59:19.945Z"
+      "content_hash": "3c0f228e13f90e7ef1eda9a13e717154f62479fbe49916c91ddc7213a9a01d75",
+      "created_at": "2026-12-01T00:05:50.026Z"
     },
     "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-chaos-mesh-chaos-mesh-core-invariants",
@@ -34547,8 +34549,8 @@
       "title": "Architecture Intelligence: thaw-app-thaw-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-thaw-app-thaw-learnings-architecture-intelligence-thaw-app-thaw-learnings-core-i.md",
       "repository": "thaw-app-thaw-learnings",
-      "content_hash": "7b88f20590ba32b90a5716d2d073387978779a483df23a6a66e01b762e4aa359",
-      "created_at": "2026-11-27T12:59:26.514Z"
+      "content_hash": "0fdf76b9b39edb02a900e18d05c51615116609d87cb5b30cf8cb5d4de9004f77",
+      "created_at": "2026-12-01T00:06:04.590Z"
     },
     "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-liquidai-lfm2-5-24b-a2b-gguf-core-invariants",
@@ -52106,6 +52108,24 @@
       "repository": "hf-mistralai-mistral-multimodal-embed-1b-learnings",
       "content_hash": "75868810ee6f1768cf90a4a34954ae219236dc50a7be0bb4aa1a2e2854bc16c5",
       "created_at": "2026-11-30T23:35:28.043Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pola-rs/polars Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-research-knowledge-intelligence-pola-rs-polars-core-invariants.md",
+      "repository": "pola-rs/polars",
+      "content_hash": "837cba1f028730362ef855352931f8780d0c18f93c2540927842c3c36d422e55",
+      "created_at": "2026-12-01T00:05:44.900Z"
+    },
+    "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants": {
+      "record_id": "domain_intelligence-research-knowledge-intelligence-pola-rs-polars-learnings-core-invariants",
+      "domain_letter": "D",
+      "title": "Research & Knowledge Intelligence: pola-rs-polars-learnings Core Invariants",
+      "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-pola-rs-polars-learnings-research-knowledge-intelligence-pola-rs-polars-learning.md",
+      "repository": "pola-rs-polars-learnings",
+      "content_hash": "ffb3397c14fec9ce02a97e83a5d686617086848bbfff32baba23490fb924852a",
+      "created_at": "2026-12-01T00:06:02.288Z"
     }
   }
 }
