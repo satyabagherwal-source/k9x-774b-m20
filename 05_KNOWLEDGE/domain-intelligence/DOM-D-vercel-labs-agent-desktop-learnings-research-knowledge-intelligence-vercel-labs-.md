@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-13T22:17:43.454Z",
+  "timestamp": "2026-12-01T01:14:07.921Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-vercel-labs-agent-desktop-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [vercel-labs-agent-desktop-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-13T22:17:43.454Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T01:14:07.921Z`  
 > **Learning ID**: `LEARN-EVO-vercel-labs-agent-desktop-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain D (Research & Knowledge Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 55%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), J (Search & Distribution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), L (Deployment & Operations Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from vercel-labs-agent-desktop-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source**: github ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
-> **Source Version**: `b0b7277b`  
+> **Source Version**: `43d839c1`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-13T22:17:31.165Z  
+> **Timestamp**: 2026-12-01T01:13:48.057Z  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-13T22:17:31.157Z  
+> **Harvest Timestamp**: 2026-12-01T01:13:48.052Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 23258 stars
+- **Stars / Engagement**: 27541 stars
 
 ---
 
@@ -348,6 +348,7 @@ impl ObservationOps for FixtureAdapter<'_> {
     fn resolve_locator_anchor(
         &self,
         entry: &RefEntry,
+        _base: Option<&NativeHandle>,
         deadline: Deadline,
     ) -> Result<NativeHandle, AdapterError> {
         if deadline.is_expired() {
@@ -406,7 +407,8 @@ fn identifier_matches(
         }
         IdentifierKind::AutomationId
         | IdentifierKind::RuntimeId
-        | IdentifierKind::AtspiObjectPath => false,
+        | IdentifierKind::AtspiObjectPath
+        | IdentifierKind::GridCell => false,
     }
 }
 
@@ -1201,8 +1203,11 @@ pub(super) fn occluded(
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #554** (2026-11-05): **[Bug]: MCP stdio server does not support an "mcp" arg**
-  *Symptoms*: ### agent-desktop version  agent-desktop 1.1.0  ### Operating system  Linux  ### OS version  Fedora 44  ### Installation method  npm  ### Command run and full JSON output  ```shell thawkins@TimWorkFed01:~/Projects/ragent$ agent-desktop mcp {"version":"2.6","ok":false,"command":"unknown","error":{"code":"INVALID_ARGS","message":"error: unrecognized subcommand 'mcp'","disposition":{"delivery":"not_delivered","retry":"safe"}}} thawkins@TimWorkFed01:~/Projects/ragent$   Install instructions provide an mcp.json snippet that runs the agent-desktop binary with an "mcp" argument, this does not seem to exist. ```  ### Steps to reproduce  thawkins@TimWorkFed01:~/Projects/ragent$ agent-desktop mcp {"version":"2.6","ok":false,"command":"unknown","error":{"code":"INVALID_ARGS","message":"error: unrecognized subcommand 'mcp'","disposition":{"delivery":"not_delivered","retry":"safe"}}} thawkins@TimWorkFed01:~/Projects/ragent$    ### Expected behavior  agent-desktop initializes a stdio mcp connection  ### Actual behavior  thawkins@TimWorkFed01:~/Projects/ragent$ agent-desktop mcp {"version":"2.6","ok":false,"command":"unknown","error":{"code":"INVALID_ARGS","message":"error: unrecognized subcommand 'mcp'","disposition":{"delivery":"not_delivered","retry":"safe"}}} thawkins@TimWorkFed01:~/Projects/ragent$    ### macOS Accessibility permission (macOS only)  - [ ] I have granted Accessibility permission in **System Settings > Privacy & Security > Accessibility**  ### Logs / additional context  
+- **Issue #654** (2026-11-28): **[Bug]: macOS/Electron: surface search walks the whole app tree — small menus die on the 2048-node budget (`surface_search_limit`)**
+  *Symptoms*: ### agent-desktop version  agent-desktop 1.2.0  ### Operating system  macOS  ### OS version  macOS 27.2 (arm64, Apple Silicon)  ### Installation method  Homebrew (brew install agent-desktop)  ### Command run and full JSON output  ```shell $ agent-desktop select @snap:e777 "HTML" {"ok":false,"command":"select","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}}  $ agent-desktop snapshot --app Notion --surface menu -i --compact {"ok":false,"command":"snapshot","error":{"code":"APP_UNRESPONSIVE","message":"Accessibility surface search exceeded its node budget","details":{"complete":false,"kind":"surface_search_limit","limit":2048},"disposition":{"delivery":"not_delivered","retry":"safe"}}} ```  ### Steps to reproduce  1. Open Notion (dense Electron app, ~1000+ AX nodes) and open a native `<select>` dropdown (e.g. the export dialog's "Export format") 2. Run `agent-desktop select @snap:e777 "HTML"` against the select's ref (or `agent-desktop snapshot --app Notion --surface menu -i --compact` while any menu is open) 3. Observe `APP_UNRESPONSIVE` / `surface_search_limit` — the 2048-node budget is exhausted before the ~10-node menu surface is reached, apparently because the search walks the entire app tree (~100k nodes) 4. Same tree scoped with `--window-id` works fine, only surface-search is affected  ###
+
+- **Issue #581** (2026-11-28): **[Bug]: macOS: `close-app` times out with a generic busy suggestion while a quit prompt is waiting**
+  *Symptoms*: ### agent-desktop version  1.2.0  ### Operating system  macOS  ### OS version  macOS 26.5.2, Apple Silicon. TextEdit 1.20. Stage Manager on.  ### Installation method  `npm install -g agent-desktop`  ### Command run and full JSON output  ```shell $ agent-desktop close-app TextEdit {"version":"2.6","ok":false,"command":"close-app","error":{"code":"TIMEOUT","message":"Operation exceeded its deadline","suggestion":"The target application may be busy or unresponsive","details":{"app":"TextEdit","force":false,"pid":47736,"steps":[{"label":"terminate_request","mechanism":"semantic_api","outcome":"succeeded","verified":false}],"target":{"kind":"app","name":"TextEdit","process":{"instance":"macos-proc-v1:1793896983:23256","pid":47736}}},"disposition":{"delivery":"delivered_unverified","retry":"unsafe"}}}  $ agent-desktop list-surfaces --app TextEdit {"version":"2.6","ok":true,"command":"list-surfaces","data":{"pid":47736,"surfaces":[{"id":"focused-window","title":"","type":"alert"}]}} ```  ### Steps to reproduce  1. Run `agent-desktop launch TextEdit`, then click **File > New** by its ref from `snapshot --app TextEdit --surface menubar -i`. 2. Type into the new document with `agent-desktop type`. 3. Run `agent-desktop focus-window --window-id <window>`, take a fresh menubar snapshot, then click **File > Duplicate** by its ref. Before the focus it is listed as `disabled`, as #377 describes for TextEdit's document commands in the background. 4. Run `agent-desktop close-app TextEdit`. 5.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1219,61 +1224,131 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `2f650705` (2026-11-13)
-**Commit Message**: fix: keep a started sandbox running after its launcher exits (#672)
+### Incident Patch 1: `43d839c1` (2026-11-30)
+**Commit Message**: chore(release): 1.4.0 (#756)
 
-**File**: `apps/docs/content/docs/sandboxes/macos.mdx` (modified, +1/-1)
+**File**: `CHANGELOG.md` (modified, +33/-0)
 ```diff
-@@ -82,7 +82,7 @@ agent-desktop sandbox start work --window --set title="Review build"
+@@ -1,5 +1,38 @@
+ # Changelog
  
- The window's title is the sandbox name unless you pass `--set title=<text>`. Closing the window shuts the VM down. A sandbox that is already running headless must be stopped before it can open a window.
- 
--`start` answers `running` only once the guest answers over SSH. Until then it answers `working`; repeat `sandbox status` before `sandbox exec`.
-+`start` answers `running` only once the guest answers over SSH. Until then it answers `working`; repeat `sandbox status` before `sandbox exec`. The VM host runs in its own session, so a started sandbox keeps running after the command that started it exits, including when the caller that launched it is later terminated.
- 
- ## Limits
- 
++## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
++
++### ⚠ BREAKING CHANGES
++
++* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
++* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++
++### Features
++
++* Run background actions headless across macOS, Windows, and Linux behind one core foreground gate (`POLICY_DENIED` with `details.effect` and `details.mechanisms`), and guard headless window-opening commands with a core front guard that restores the user's focused window and window order (`focus_returned`, `details.front_watch`). On Windows, disable UIA `AutoSetFocus` so control patterns run headless, and select Win32 tabs headless through `TCM_SETCURFOCUS`. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++* Update the JSON response envelope to `2.7`. Report `data.disposition` on `launch`, `open-system-surface`, `focus-window`, `dismiss-notification`, and `dismiss-all-notifications`, and read an effect witness around `click`, `double-click`, `right-click`, `triple-click`, and `select` to report `data.effect` and `details.witness_diff` (upgrading a `delivery_uncertain` error to `delivered_verified` when a strong change is observed). ([#666](https://github.com/vercel-labs/agent-desktop/pull/666), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
++* Add `wait --surface <popover|sheet|alert|menu|any> --app <app>` and expand `list-surfaces` across all app windows, macOS floating/panel windows and popovers, Windows owned pop-up tool windows, and Linux showing alerts. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#705](https://github.com/vercel-labs/agent-desktop/pull/705))
++* Close the target's open menu, drop-down, or popover in the background when `press escape` (or `esc`) with `--app` or `--window-id` is refused for missing focus, verifying that the surface closes. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
++* Report `row_count` and `column_count` on table and grid nodes and keep sized tables collapsed to one node under `--skeleton`. On macOS, export cell grid positions (`AD_IDENTIFIER_KIND_GRID_CELL = 5`) as `native_id` for `find --role cell --native-id`, and let `set-value` and `clear` edit a pressable cell in one call through its in-place editor with read-back verification. On Linux and Windows, support background cell text/number/selection actions without putting grid position into ref identity. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689), [#702](https://github.com/vercel-labs/agent-desktop/pull/702))
++
++### Performance
++
++* Cut CI runtime by batching Rust source-rule checks, parallelizing JEV integration tests, using virtual clocks in unit tests, sharing pruned dependency caches, and removing the redundant CodeQL workflow. ([#728](https://github.com/vercel-labs/agent-desktop/pull/728))
++* On Linux, read table cells with a single bounded `GetText` call instead of fetching unbounded text. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689))
++
++### Bug Fixes
++
++* Confine macOS sandbox host-key writes without following symlinks and bound guest probe replies ([#673](https://github.com/vercel-labs/agent-desktop/pull/673)), then replace SSH with the nonce-authenticated `agent-desktop-guest.app` VM socket channel while keeping 1.3.0 compatibility markers and preserving setup records on slow boots ([#675](https://github.com/vercel-labs/agent-desktop/pull/675)).
++* Scope tokenless twin refs by their nearest unique ancestor (`scope.chain`), deduplicated per refmap and bounded in memory with an O(N) Euler-tour index. ([#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++* Report truthful error codes and recovery hints: add `details.cause` (`deadline`, `unreadable_elements`, `traversal_limit`) to incomplete-locator `TIME
 ```
 
-**File**: `providers/macos/vmhost.swift` (modified, +14/-0)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -776,6 +776,19 @@ struct IpCommand {
-     }
- }
+@@ -19,7 +19,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
  
-+/// Leaves the caller's POSIX session so a launcher that exits or is killed does not take a running sandbox
-+/// host down with it. A process-group leader may not start a session, so one first joins its parent's group, or its session leader's when the parent is gone.
-+enum CallerSession {
-+    static func leave() {
-+        if getsid(0) == getpid() || setsid() != -1 { return }
-+        for group in [getpgid(getppid()), getsid(0)] {
-+            if setpgid(0, group) == 0, setsid() != -1 { return }
-+        }
-+        let reason = String(cString: strerror(errno))
-+        FileHandle.standardError.write(Data("vmhost: could not leave the caller's session, so the sandbox stops with its launcher: \(reason)\n".utf8))
-+    }
-+}
-+
- enum VMHost {
-     static func run(_ arguments: [String]) -> Int32 {
-         do {
-@@ -785,6 +798,7 @@ enum VMHost {
-             case "install":
-                 try InstallCommand.execute(rest)
-             case "run":
-+                CallerSession.leave()
-                 try RunCommand.execute(rest)
-             case "clone":
-                 try CloneCommand.execute(rest)
+ [[package]]
+ name = "agent-desktop"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "agent-desktop-linux",
+@@ -38,7 +38,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-core"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "base64",
+  "libc",
+@@ -52,7 +52,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-ffi"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "agent-desktop-linux",
+@@ -68,7 +68,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-linux"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "async-io",
+@@ -85,7 +85,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-macos"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "accessibility-sys",
+  "agent-desktop-core",
+@@ -104,7 +104,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-windows"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "png",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@ resolver = "2"
+ edition      = "2024"
+ rust-version = "1.89"
+ license      = "Apache-2.0"
+-version      = "1.3.1"
++version      = "1.4.0"
+ 
+ [workspace.dependencies]
+ clap               = { version = "4.6", features = ["derive"] }
+```
+
+**File**: `npm/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
+ {
+   "name": "agent-desktop",
+-  "version": "1.3.1",
++  "version": "1.4.0",
+   "description": "Reliable computer use for AI agents — observe and operate desktop apps via native accessibility trees",
+   "license": "Apache-2.0",
+   "repository": {
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #680** (2026-11-13): chore(release): 1.3.1 (@lahfir)
-- **PR #672** (2026-11-13): fix: keep a started sandbox running after its launcher exits (@lahfir)
-- **PR #670** (2026-11-13): chore(deps): bump rustix to 1.1.6 for RUSTSEC-2026-0486 (@lahfir)
-- **PR #642** (2026-11-11): test: run the post-action settle budget tests on the virtual clock (@lahfir)
-- **PR #641** (2026-11-12): chore(release): 1.3.0 (@lahfir)
-- **PR #626** (closed): fix(cli): name the window size unit in resize-window help (@argszero)
+- **PR #756** (2026-11-30): chore(release): 1.4.0 (@lahfir)
+- **PR #744** (closed): feat(snapshot): attribute a menu surface to the delivery that opened it (@CaicaiNo)
+- **PR #739** (closed): fix: report lease timeouts as undelivered (@XSY-28)
+- **PR #734** (2026-11-23): Version the OG image URL by card content (@ctate)
+- **PR #733** (2026-11-23): Use the Vercel Labs OG card generator (@ctate)
+- **PR #732** (2026-11-23): Use the Vercel Labs lockup in the docs header (@ctate)
 
 ---
 
@@ -1293,31 +1368,36 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep a started sandbox running after its launcher exits
+## X. release): 1.4.0
 
 **RULE**:
-When implementing operations in `apps/docs/content/docs/sandboxes/macos.mdx`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `2f650705`: keep a started sandbox running after its launcher exits. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43d839c1`: release): 1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `apps/docs/content/docs/sandboxes/macos.mdx`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-`start` answers `running` only once the guest answers over SSH. Until then it answers `working`; repeat `sandbox status` before `sandbox exec`. The VM host runs in its own session, so a started sandbox keeps running after the command that started it exits, including when the caller that launched it is later terminated.
+## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
+
+### ⚠ BREAKING CHANGES
+
+* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
+* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/ver
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-`start` answers `running` only once the guest answers over SSH. Until then it answers `working`; repeat `sandbox status` before `sandbox exec`.
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `2f650705` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43d839c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

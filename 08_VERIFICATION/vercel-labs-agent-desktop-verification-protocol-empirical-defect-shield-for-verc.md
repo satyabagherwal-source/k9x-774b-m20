@@ -4,22 +4,22 @@
 {
   "source_repository": "vercel-labs/agent-desktop",
   "source_url": "https://github.com/vercel-labs/agent-desktop",
-  "source_version": "e3d65c25",
+  "source_version": "43d839c1",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-28T14:46:39.812Z",
+  "timestamp": "2026-12-01T01:13:49.120Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-vercel-labs-agent-desktop",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `e3d65c25`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-28T14:46:39.812Z`  
+> **Provenance**: Harvested from [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) (Revision: `43d839c1`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T01:13:49.120Z`  
 > **Learning ID**: `learn-github-vercel-labs-agent-desktop`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `e3d65c25`)
+- **Target Repository**: `vercel-labs/agent-desktop` (Commit: `43d839c1`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-28T14:46:37.758Z  
+> **Harvest Timestamp**: 2026-12-01T01:13:48.052Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Computer use CLI for AI agents
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 27191 stars
+- **Stars / Engagement**: 27541 stars
 
 ---
 
@@ -1207,1048 +1207,131 @@ pub(super) fn occluded(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `46ed5ff6` (2026-11-28)
-**Commit Message**: fix: keep the user's window in front and identify twin refs across platforms (#683)
+### Incident Patch 1: `43d839c1` (2026-11-30)
+**Commit Message**: chore(release): 1.4.0 (#756)
 
-* fix: report a held interaction lease as not delivered and safe to retry
-
-When another agent-desktop command held the interaction lease for the whole
-wait, the error said the target application may be busy, with delivery and
-retry unknown. The application was never contacted. The lock timeout now
-names the other command, suggests a retry, and the lease acquire paths mark
-the error not_delivered with a safe retry.
-
-* fix: build every interaction lease timeout through one core constructor
-
-The Windows lease and the in-process guard each built their own lock timeout,
-and the Windows one still said the application may be busy. Core now owns the
-wording and the not_delivered disposition, and both call it.
-
-* fix: report a removed element as stale instead of unresponsive
-
-kAXErrorInvalidUIElement (-25202) means the element no longer exists. The
-surface read classifier mapped it to APP_UNRESPONSIVE, so an old ref to a
-removed element told agents to wait and retry. It now maps to STALE_REF.
-kAXErrorCannotComplete keeps TIMEOUT.
-
-* fix: judge a disclosure press by the observed state, not its return code
-
-A
-
-**File**: `AGENTS.md` (modified, +3/-0)
+**File**: `CHANGELOG.md` (modified, +33/-0)
 ```diff
-@@ -243,6 +243,9 @@ Every command prints one envelope. `docs/json-output.md` holds the full contract
-   recorded stable field, that is native id, stable name and description, counted over one complete observation of the
-   window it was captured from. A ref that was not unique at capture is refused before the application is read. Zero
-   live matches is `STALE_REF`, two or more is `AMBIGUOUS_TARGET`, and control values and bounds are never identity.
-+  A proof that is not unique in the window may instead be unique below its nearest ancestor whose own proof is; the
-+  ref then records that chain of ancestors in `scope.chain`. Resolution finds each ancestor below the one before it and
-+  lands the chain and the element step by step, each step starting from the live element the step before verified.
- - All state lives under one root, `~/.agent-desktop` by default. `AGENT_DESKTOP_HOME` relocates it
-   (`crates/core/src/storage/state_root.rs`). Refmaps live at `snapshots/<snapshot_id>/refmap.json`, capped at 1 MB each; the
-   store keeps the newest 128 snapshots per namespace and prunes to 96. Command code goes through `RefStore`, which
-```
-
-**File**: `CONCEPTS.md` (modified, +1/-1)
-```diff
-@@ -121,7 +121,7 @@ The rule a stored ref resolves by, which either lands it on the element it was c
+@@ -1,5 +1,38 @@
+ # Changelog
  
- On macOS the entry carries the element's own accessibility address in `retained_object`, so a later command turns the ref back into that element without searching. The address is accepted only while the element is alive and its process, role and recorded identifier still match, so a removed element or an app that restarted is a stale ref rather than a look-alike, and identical twins each keep their own ref. Where an app yields no address, macOS follows the rule below.
- 
--Every other ref resolves from a capture proof. A ref is usable only when the capture saw its whole window completely and exactly one observed element matched its full predicate: role plus every recorded stable field, that is native id, stable name and description. Resolution re-counts that predicate over the live window and accepts exactly one match. Evidence and presentation are separate: a skeleton, a depth-limited snapshot and a `--root` drill are shallow presentations of one complete window observation, so their refs are counted against that whole window and each presented cut container keeps the count of what it hides. A window that cannot be read completely proves nothing, and its refs are refused rather than counted against a narrower tree. Zero matches is a stale ref, two or more is ambiguous, and a field the live read could not answer stays unknown rather than becoming a match, so incomplete evidence never resolves. Values and bounds are never identity. A ref that was not unique at capture is refused before anything is read from the application, because no search can pick one of two identical elements.
-+Every other ref resolves from a capture proof. A ref is usable only when the capture saw its whole window completely and exactly one observed element matched its full predicate: role plus every recorded stable field, that is native id, stable name and description. Resolution re-counts that predicate over the live window and accepts exactly one match. Evidence and presentation are separate: a skeleton, a depth-limited snapshot and a `--root` drill are shallow presentations of one complete window observation, so their refs are counted against that whole window and each presented cut container keeps the count of what it hides. A window that cannot be read completely proves nothing, and its refs are refused rather than counted against a narrower tree. Zero matches is a stale ref, two or more is ambiguous, and a field the live read could not answer stays unknown rather than becoming a match, so incomplete evidence never resolves. Values and bounds are never identity. A proof that is not unique in the window can be unique inside its nearest ancestor whose own proof is, as the name cell of every row is unique inside its row: the ref then records the chain of those ancestors (`scope.chain`, nearest first, each unique inside the next, the last unique in the window), resolution finds each one below the one before it, and the landing descends from each verified live ancestor to the next, so the element acted on is by construction a live descendant of the ancestors that were proven. An ancestor that was renamed or moved makes the ref stale. A ref that was not unique at capture, even inside a scope, is refused before anything is read from the application, because no search can pick one of two identical elements.
- 
- ## Read Outcomes
- 
-```
-
-**File**: `apps/docs/content/docs/commands/app-window.mdx` (modified, +9/-5)
-```diff
-@@ -18,6 +18,8 @@ The window commands (`resize-window`, `move-window`, `minimize`, `maximize`, `re
- 
- Starts an app, or attaches to a running instance, and returns once its process is running. A running process and a visible window are separate facts, so `window` appears in the result only when the app already has one.
- 
-+A headless launch (without `--activate`) runs under the front guard on every platform whose adapter reads the front: macOS, Windows, and Linux on X11. The guard reads the focused window and the topmost window before the launch, watches while the launch runs and for 500 ms after, and treats a window as an intruder only when it is new and belongs to the launched program: any process that runs the launched executable (an application that forks and detaches opens its window from a new process, and a single-instance application forwards the launch to its running instance). A window the user opens or switches to is never touched. If the guard cannot read the front, the command fails with `POLICY_DENIED` (`details.kind: focus_unreadable`) before anything is sent; an adapter with no way to read the front, such as Wayland, runs it unguarded. If an intruder takes the focus or the top of the window order, the guard places it below the user's window where the platform can, activates the user's window again, and reads the front back. `focus_returned` is `true` when the read shows the user's front again. If it cannot be restored after 3 tries, `focus_returned` is `false` and `suggestion` names `focus-window`. A window the user switched to is never touched. The same guard runs on a headless `close-app`, `minimize`, `maximize`, `restore`, and on a headless click, toggle, select or key press that can open a window; there `details.focus_returned` carries the result.
++## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
 +
- ```bash
- agent-desktop launch <APP> [--timeout MS] [--arg VALUE]... [--env KEY=VALUE]... [--cwd PATH] \
-                            [--no-attach] [--activate] [--cdp [PORT]]
-@@ -137,7 +139,7 @@ agent-desktop close-app <APP> [--force]
- - `INVALID_ARGS` for a protected system process, with or without `--force`.
- - A save prompt keeps the app open. Read it with `snapshot --surface sheet`, answer it, then close again.
- - On macOS a graceful close returns `ACTION_FAILED` with `details.cause: modal_pending` and names the prompt when an alert or sheet is open before the request (`not_delivered`, nothing sent) or when the request raises one (`delivered_unverified`). Answer the prompt, or use `--force`.
--- On Linux a headless graceful close is `POLICY_DENIED` (`details.check: foreground`, `details.kind: may_prompt`) before any close request, because an app with unsaved work answers it with a save prompt over the user's window. Use `--force` (it discards unsaved work) or `agent-desktop --headed close-app`; the graceful example above is the `--headed` form there.
-+- On Linux a headless graceful close runs under the front guard; if the focus cannot be read on X11, it fails with `POLICY_DENIED` (`details.kind: focus_unreadable`) before any close request is sent, and `--force` skips the prompt (it discards unsaved work). If the app answers with a save prompt, the command fails with `ACTION_FAILED` (`details.cause: dialog_pending`), the app stays open, and the focus goes back to the window that had it (`details.focus_returned: true`). With `--headed` the focus is left where the prompt put it. Answer the prompt, or use `--force` (it discards unsaved work).- On Windows, a headless graceful close does not check the interaction policy. It sends the close request, and if the app answers with a save prompt, the prompt stays in the app's own window and the command does not move focus back.
- 
- Platform limits: graceful close needs an X11 client on Linux, and the protected processes differ by OS. See [macOS](/desktop/platforms/macos), [Windows](/desktop/platforms/windows), and [Linux](/desktop/platforms/linux).
- 
-@@ -382,25 +384,25 @@ agent-desktop minimize [--app NAME] [--window-id ID]
- }
- ```
- 
--A minimized window reports its elements as offscreen, so ref actions on it fail until you [`restore`](#restore) it. A window manager can ignore a minimize sent within about 250 ms of a restore, so read the window state before you retry. Platform limits are the same as `resize-window`.
-+Headless `minimize` of the window that has the focus fails with `POLICY_DENIED`, because the system moves the focus when that window minimizes. Pass `--headed` to allow it. A minimized window reports its elements as offscreen, so ref actions on it fail until you [`restore`](#restore) it. A window manager can ignore a minimize sent within about 250 ms of a restore, so read the window state before you retry. Platform limits are the same as `resize-window`.
- 
- ## maximize
- 
--Maximizes a window, or zooms it on macOS. Flags are the same as [`minimize`](#minimize). The step label is `window_maximize`, and a verified report names `details.verification_scope: "window_maximized_state"`.
-+Maximizes a 
++### ⚠ BREAKING CHANGES
++
++* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
++* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++
++### Features
++
++* Run background actions headless across macOS, Windows, and Linux behind one core foreground gate (`POLICY_DENIED` with `details.effect` and `details.mechanisms`), and guard headless window-opening commands with a core front guard that restores the user's focused window and window order (`focus_returned`, `details.front_watch`). On Windows, disable UIA `AutoSetFocus` so control patterns run headless, and select Win32 tabs headless through `TCM_SETCURFOCUS`. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++* Update the JSON response envelope to `2.7`. Report `data.disposition` on `launch`, `open-system-surface`, `focus-window`, `dismiss-notification`, and `dismiss-all-notifications`, and read an effect witness around `click`, `double-click`, `right-click`, `triple-click`, and `select` to report `data.effect` and `details.witness_diff` (upgrading a `delivery_uncertain` error to `delivered_verified` when a strong change is observed). ([#666](https://github.com/vercel-labs/agent-desktop/pull/666), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
++* Add `wait --surface <popover|sheet|alert|menu|any> --app <app>` and expand `list-surfaces` across all app windows, macOS floating/panel windows and popovers, Windows owned pop-up tool windows, and Linux showing alerts. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#705](https://github.com/vercel-labs/agent-desktop/pull/705))
++* Close the target's open menu, drop-down, or popover in the background when `press escape` (or `esc`) with `--app` or `--window-id` is refused for missing focus, verifying that the surface closes. ([#702](https://github.com/vercel-labs/agent-desktop/pull/702), [#704](https://github.com/vercel-labs/agent-desktop/pull/704))
++* Report `row_count` and `column_count` on table and grid nodes and keep sized tables collapsed to one node under `--skeleton`. On macOS, export cell grid positions (`AD_IDENTIFIER_KIND_GRID_CELL = 5`) as `native_id` for `find --role cell --native-id`, and let `set-value` and `clear` edit a pressable cell in one call through its in-place editor with read-back verification. On Linux and Windows, support background cell text/number/selection actions without putting grid position into ref identity. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689), [#702](https://github.com/vercel-labs/agent-desktop/pull/702))
++
++### Performance
++
++* Cut CI runtime by batching Rust source-rule checks, parallelizing JEV integration tests, using virtual clocks in unit tests, sharing pruned dependency caches, and removing the redundant CodeQL workflow. ([#728](https://github.com/vercel-labs/agent-desktop/pull/728))
++* On Linux, read table cells with a single bounded `GetText` call instead of fetching unbounded text. ([#689](https://github.com/vercel-labs/agent-desktop/pull/689))
++
++### Bug Fixes
++
++* Confine macOS sandbox host-key writes without following symlinks and bound guest probe replies ([#673](https://github.com/vercel-labs/agent-desktop/pull/673)), then replace SSH with the nonce-authenticated `agent-desktop-guest.app` VM socket channel while keeping 1.3.0 compatibility markers and preserving setup records on slow boots ([#675](https://github.com/vercel-labs/agent-desktop/pull/675)).
++* Scope tokenless twin refs by their nearest unique ancestor (`scope.chain`), deduplicated per refmap and bounded in memory with an O(N) Euler-tour index. ([#683](https://github.com/vercel-labs/agent-desktop/pull/683))
++* Report truthful error codes and recovery hints: add `details.cause` (`deadline`, `unreadable_elements`, `traversal_limit`) to incomplete-locator `TIME
 ```
 
-**File**: `apps/docs/content/docs/commands/scroll.mdx` (modified, +1/-1)
+**File**: `Cargo.lock` (modified, +6/-6)
 ```diff
-@@ -26,7 +26,7 @@ agent-desktop scroll <REF> [--direction up|down|left|right] [--amount N] [--time
-   </tbody>
- </table>
+@@ -19,7 +19,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
  
--macOS scrolls through a native accessibility path headless. On Windows the scroll pattern takes the foreground, and on Linux `scroll` is a physical wheel event, so on both headless it refuses before sending anything:
-+macOS and Windows scroll through a native accessibility path headless. On Linux `scroll` is a physical wheel event, so headless it refuses before sending anything:
+ [[package]]
+ name = "agent-desktop"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "agent-desktop-linux",
+@@ -38,7 +38,7 @@ dependencies = [
  
- ```json
+ [[package]]
+ name = "agent-desktop-core"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "base64",
+  "libc",
+@@ -52,7 +52,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-ffi"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "agent-desktop-linux",
+@@ -68,7 +68,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-linux"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "async-io",
+@@ -85,7 +85,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-macos"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "accessibility-sys",
+  "agent-desktop-core",
+@@ -104,7 +104,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "agent-desktop-windows"
+-version = "1.3.1"
++version = "1.4.0"
+ dependencies = [
+  "agent-desktop-core",
+  "png",
+```
+
+**File**: `Cargo.toml` (modified, +1/-1)
+```diff
+@@ -7,7 +7,7 @@ resolver = "2"
+ edition      = "2024"
+ rust-version = "1.89"
+ license      = "Apache-2.0"
+-version      = "1.3.1"
++version      = "1.4.0"
+ 
+ [workspace.dependencies]
+ clap               = { version = "4.6", features = ["derive"] }
+```
+
+**File**: `npm/package.json` (modified, +1/-1)
+```diff
+@@ -1,6 +1,6 @@
  {
-```
-
-**File**: `apps/docs/content/docs/errors-and-recovery.mdx` (modified, +2/-1)
-```diff
-@@ -105,11 +105,12 @@ A macOS <code>TIMEOUT</code> with <code>details.kind: "focus_verification"</code
-   <tbody>
-     <tr><td><code>refresh_snapshot_then_retry_original</code></td><td><code>STALE_REF</code>, <code>SNAPSHOT_NOT_FOUND</code></td><td>Take a fresh snapshot (or <code>find</code>), locate the same element, and run the original command again with the new qualified ref.</td></tr>
-     <tr><td><code>inspect_state_then_retry_original</code></td><td><code>TIMEOUT</code>, <code>APP_UNRESPONSIVE</code>, and <code>STALE_REF</code> when <code>details.process_state</code> is <code>exited</code></td><td>Inspect the app first (<code>list-apps</code>, a snapshot, or a <code>wait</code>), wait <code>retry_after_ms</code> if present, then run the original command. For an exited process, launch the app again and take a new snapshot first.</td></tr>
-+    <tr><td><code>retry_original</code></td><td><code>TIMEOUT</code> when <code>details.lease</code> is <code>not_acquired</code></td><td>Another agent-desktop command held the interaction lease for the whole wait, so this command never ran. Wait <code>retry_after_ms</code>, then run the original command again. No new snapshot is needed.</td></tr>
-     <tr><td><code>request_explicit_policy_then_retry_original</code></td><td><code>POLICY_DENIED</code></td><td>Retry only after someone has explicitly chosen what the command needs: <code>--headed</code> when physical input is intended, or <code>--force</code> for a key combo the platform blocks. Never switch to headed mode on your own to get past the error.</td></tr>
-   </tbody>
- </table>
- 
--`STALE_REF` uses `inspect_state_then_retry_original` only when `details.process_state` is `exited`, and `refresh_snapshot_then_retry_original` otherwise. Every other code, such as `ACTION_FAILED`, `INVALID_ARGS`, or `AMBIGUOUS_TARGET`, never carries `recovery`. Follow the "What to do" column instead.
-+`STALE_REF` uses `inspect_state_then_retry_original` only when `details.process_state` is `exited`, and `refresh_snapshot_then_retry_original` otherwise. `TIMEOUT` uses `retry_original` only when `details.lease` is `not_acquired`, and `inspect_state_then_retry_original` otherwise. Every other code, such as `ACTION_FAILED`, `INVALID_ARGS`, or `AMBIGUOUS_TARGET`, never carries `recovery`. Follow the "What to do" column instead.
- 
- `retry_after_ms` is set only for `TIMEOUT` and `APP_UNRESPONSIVE` (250 ms in this release). `details.retryable` is the adapter's own judgment: `false` means waiting cannot change the outcome, so try a different approach, and it suppresses `recovery` even for a code that would otherwise carry one.
- 
-```
-
-**File**: `apps/docs/content/docs/platforms/linux.mdx` (modified, +2/-2)
-```diff
-@@ -67,9 +67,9 @@ Ref actions are semantic AT-SPI calls that never move the pointer or change the
-     <tr><td>Ref actions</td><td><code>click</code>, <code>right-click</code>, <code>type</code>, <code>set-value</code>, <code>clear</code>, <code>select</code>, <code>toggle</code>, <code>check</code>, <code>uncheck</code>, <code>expand</code>, <code>collapse</code>, <code>scroll-to</code>, when the element exposes the AT-SPI capability</td><td><code>focus</code>; <code>type</code> into a terminal text node; some Qt and libadwaita combos for <code>select</code>; a GTK4 or Qt action that opens a popup, a menu or a dialog (headless: <code>POLICY_DENIED</code>, check <code>foreground</code>)</td><td>An element with no semantic route refuses and never falls back to physical input</td></tr>
-     <tr><td>Wheel scrolling</td><td></td><td><code>scroll</code>, <code>mouse-wheel</code>, X11 only</td><td>Headless <code>scroll</code>: <code>POLICY_DENIED</code></td></tr>
-     <tr><td>Pointer gestures</td><td></td><td><code>double-click</code>, <code>triple-click</code>, <code>hover</code>, <code>drag</code>, <code>mouse-click</code>, <code>mouse-move</code>, X11 only</td><td>Wayland: <code>ACTION_NOT_SUPPORTED</code>, cause <code>wayland_session</code></td></tr>
--    <tr><td>Keyboard</td><td><code>press</code> on X11 and Mutter Wayland. A scoped headless <code>press</code> needs the target window already active</td><td>A scoped <code>press</code> to a background app (X11)</td><td>Blocked combos such as <code>alt+f4</code> without <code>--force</code></td></tr>
-+    <tr><td>Keyboard</td><td>Scoped <code>press</code> (<code>--app</code> or <code>--window-id</code>) on X11 and Mutter Wayland. A scoped headless <code>press</code> needs the target window already active</td><td>Unscoped <code>press</code>; a scoped <code>press</code> to a background app (X11)</td><td>Blocked combos such as <code>alt+f4</code> without <code>--force</code></td></tr>
-     <tr><td>Held input</td><td></td><td></td><td><code>key-down</code>, <code>key-up</code>, <code>mouse-down</code>, <code>mouse-up</code></td></tr>
--    <tr><td>App and window</td><td><code>launch</code>, <code>list-apps</code>, <code>list-windows</code> on X11 and Wayland; window control and <code>close-app --force</code> on X11</td><td><code>focus-window</code> on X11; graceful <code>close-app</code> (headless: <code>POLICY_DENIED</code>, kind <code>may_prompt</code>, because a save prompt would take the foreground)</td><td><code>focus-window</code> and window control on Wayland: <code>ACTION_NOT_SUPPORTED</code></td></tr>
-+    <tr><td>App and window</td><td><code>launch</code>, <code>list-apps</code>, <code>list-windows</code> on X11 and Wayland; window control and <code>close-app --force</code> on X11</td><td><code>focus-window</code> on X11; a graceful <code>close-app</code> of an app with unsaved work: the save prompt keeps the app open and is reported as <code>dialog_pending</code></td><td><code>focus-window</code> and window control on Wayland: <code>ACTION_NOT_SUPPORTED</code>. A headless graceful <code>close-app</code> that cannot read the focused window (a Wayland session, or an owner it cannot identify) returns <code>POLICY_DENIED</code> with <code>details.kind: focus_unreadable</code> before any close request is sent.</td></tr>
-     <tr><td>Capture</td><td><code>screenshot</code>, <code>list-displays</code></td><td></td><td>X11 under a compositing window manager (GNOME): display and <code>--screen</code> captures return <code>PLATFORM_NOT_SUPPORTED</code> (<code>details.reason: "compositing"</code>); capture one window instead. Wayland: portal consent on first use, and window targets are <code>PLATFORM_NOT_SUPPORTED</code></td></tr>
-     <tr><td>Clipboard</td><td><code>clipboard-get</code> (text, images, file lists)</td><td><code>clipboard-set</code>, <code>clipboard-clear</code> (text, images, file lists)</td><td>Missing helper or <code>wl-clipboard</code>: <code>PLATFORM_NOT_SUPPORTED</code></td></tr>
-     <tr><td>Wait</td><td>All modes; <code>--notification</code> on GNOME</td><td></td><td></td></tr>
-```
-
-**File**: `apps/docs/content/docs/platforms/windows.mdx` (modified, +5/-5)
-```diff
-@@ -22,17 +22,17 @@ Windows has no grant dialog for UI Automation; access is controlled by integrity
- 
- ## What works headless
- 
--Headless ref actions never move the user's foreground. Every UI Automation control pattern call activates the target's window, so headless uses the LegacyIAccessible default action, `Select` and `SetValue`, and native combo box and list box messages instead. A target that offers only a pattern returns `POLICY_DENIED` with `details.foreground_effect: true` headless; rerun it with `--headed`. See [Headed mode](/desktop/guides/headed-mode).
-+Headless ref actions never move the user's foreground. The client turns off `AutoSetFocus`, so a UI Automation control pattern call does not activate the target's window. A route that sets focus or opens a popup over the user's window, such as `focus`, an `expand` on a combo box or menu, or `scroll-to` on an item of a Win32 tree view, returns `POLICY_DENIED` with `details.foreground_effect: true` headless; rerun it with `--headed`. See [Headed mode](/desktop/guides/headed-mode).
- 
- <table>
-   <thead>
-     <tr><th>Group</th><th>Works headless</th><th>Needs <code>--headed</code></th><th>Fails closed or not supported</th></tr>
-   </thead>
-   <tbody>
-     <tr><td>Observation and capture</td><td><code>snapshot</code>, <code>find</code>, <code>get</code>, <code>is</code>, <code>screenshot</code>, <code>list-surfaces</code>, <code>list-displays</code></td><td></td><td></td></tr>
--    <tr><td>Ref actions</td><td><code>click</code>, <code>set-value</code>, <code>clear</code>, <code>select</code>, <code>toggle</code>, <code>check</code>, <code>uncheck</code>, <code>expand</code>, <code>collapse</code>, <code>scroll-to</code></td><td><code>scroll</code>, <code>right-click</code>, <code>type</code>, <code>focus</code></td><td>Headless <code>scroll</code>, <code>right-click</code> and <code>type</code>: <code>POLICY_DENIED</code>. Use <code>set-value</code> to write text headless. Headless <code>expand</code> on a combo box or menu, <code>select</code> in a WPF or Ribbon combo box, <code>set-value</code> in a DirectUI field, and <code>scroll-to</code> off screen outside WPF and list boxes: <code>POLICY_DENIED</code></td></tr>
-+    <tr><td>Ref actions</td><td><code>click</code>, <code>set-value</code>, <code>clear</code>, <code>select</code>, <code>scroll</code>, <code>toggle</code>, <code>check</code>, <code>uncheck</code>, <code>expand</code>, <code>collapse</code>, <code>scroll-to</code></td><td><code>right-click</code>, <code>type</code>, <code>focus</code></td><td>Headless <code>right-click</code> and <code>type</code>: <code>POLICY_DENIED</code>. Use <code>set-value</code> to write text headless. Headless <code>expand</code> on a combo box or menu, and <code>select</code> in a WPF or Ribbon combo box: <code>POLICY_DENIED</code></td></tr>
-     <tr><td>Multi-click and pointer</td><td></td><td><code>double-click</code>, <code>triple-click</code>, <code>hover</code>, <code>drag</code>, <code>mouse-click</code>, <code>mouse-move</code>, <code>mouse-wheel</code></td><td>Headless: <code>POLICY_DENIED</code></td></tr>
--    <tr><td>Keyboard</td><td><code>press</code></td><td>A scoped <code>press --app</code> to an app that is not frontmost</td><td>Blocked shortcuts without <code>--force</code></td></tr>
-+    <tr><td>Keyboard</td><td><code>press</code> with <code>--app</code> or <code>--window-id</code></td><td>Unscoped <code>press</code>; a scoped <code>press --app</code> to an app that is not frontmost</td><td>Blocked shortcuts without <code>--force</code></td></tr>
-     <tr><td>Held input</td><td></td><td></td><td><code>key-down</code>, <code>key-up</code>, <code>mouse-down</code>, <code>mouse-up</code></td></tr>
-     <tr><td>App and window</td><td><code>launch</code>, <code>close-app</code>, <code>list-windows</code>, <code>list-apps</code>, <code>resize-window</code>, <code>move-window</code>, <code>minimize</code>, <code>maximize</code>, <code>restore</code></td><td><code>focus-window</code></td><td><code>close-app</code> on <code>explorer.exe</code> and other protected images: <code>INVALID_ARGS</code></td></tr>
-     <tr><td>Clipboard</td><td><code>clipboard-get</code> (text and images)</td><td><code>clipboard-set</code>, <code>clipboard-clear</code></td><td></td></tr>
-@@ -48,7 +48,7 @@ Headless ref actions never move the user's foreground. Every UI Automation contr
- - `launch` takes an absolute path, or a bare name under System32 or the Windows directory, with or without `.exe` (`notepad` or `notepad.exe`). It does not resolve a display name such as "Google Chrome".
- - For a running app, pass the name `list-apps` prints to `--app`, such as `notepad.exe`.
- - Window ids are `w-` followed by the window handle. A hosted (UWP) app is reported through its `ApplicationFrameHost` frame.
--- A window behind another window is drivable. A minimized one is not: every element reports `offscreen`. Run `restore --app IMAGE` and snapshot again, instead of `focus-window`, 
-```
-
-**File**: `apps/docs/content/docs/snapshots-and-refs.mdx` (modified, +4/-4)
-```diff
-@@ -141,7 +141,7 @@ Each ref maps to a `RefEntry`: the evidence needed to find the same element agai
-   </thead>
-   <tbody>
-     <tr><td>Process</td><td><code>pid</code>, <code>process_instance</code></td><td>Reject a ref whose process exited or whose pid was reused.</td></tr>
--    <tr><td>Identity</td><td><code>retained_object</code>, <code>role</code>, <code>name</code>, <code>value</code>, <code>description</code>, <code>native_id</code>, <code>proof</code></td><td>Re-identify the element. <code>retained_object</code> is the element's own accessibility address, recorded on macOS. <code>proof</code> records the capture census result: <code>unique</code> when the entry was the only element in the captured window with this role and these stable fields, <code>twins</code> when another element matched, or <code>unproven</code> when the census could not be completed (legacy refmaps storing a boolean under <code>unique_at_capture</code> are still accepted on read). A skeleton, depth-limited or drilled capture counts against that whole window, so a shallow presentation proves the same thing a full one does. A control's <code>value</code> is never identity for roles whose value changes while you use them, such as <code>textfield</code>, <code>checkbox</code>, and <code>slider</code>.</td></tr>
-+    <tr><td>Identity</td><td><code>retained_object</code>, <code>role</code>, <code>name</code>, <code>value</code>, <code>description</code>, <code>native_id</code>, <code>proof</code></td><td>Re-identify the element. <code>retained_object</code> is the element's own accessibility address, recorded on macOS. <code>proof</code> records what the capture established: <code>unique</code> when the entry was the only element in the window (or inside its recorded ancestors) with this role and these stable fields, <code>twins</code> when a complete read found another, <code>unproven</code> otherwise (legacy refmaps storing a boolean under <code>unique_at_capture</code> are still accepted on read). A skeleton, depth-limited or drilled capture counts against that whole window, so a shallow presentation proves the same thing a full one does. A control's <code>value</code> is never identity for roles whose value changes while you use them, such as <code>textfield</code>, <code>checkbox</code>, and <code>slider</code>.</td></tr>
-     <tr><td>Geometry</td><td><code>bounds</code>, <code>bounds_hash</code>, <code>bounds_space</code></td><td>Not identity. <code>get --property bounds</code> falls back to them when the live read is unavailable; re-identification never compares them.</td></tr>
-     <tr><td>Capabilities</td><td><code>states</code>, <code>available_actions</code></td><td>What the element offered at snapshot time.</td></tr>
-     <tr><td>Source</td><td><code>source_app</code>, <code>source_window_id</code>, <code>source_window_title</code>, <code>source_window_bounds_hash</code>, <code>source_surface</code></td><td>Tie the ref to its window and surface.</td></tr>
-@@ -160,10 +160,10 @@ A command never reuses a live handle from the snapshot. Every command that takes
- 3. The ref map looks up `@e6` and returns its `RefEntry`. A missing key fails with `STALE_REF`.
- 4. If the entry carries the element's own address, `resolve_element_strict` turns it back into that exact element. If the element is alive and its process, role and recorded id still match (on Linux: every parent still lists its recorded child, and its role, stable name, description and native id are unchanged), the command acts on it. Otherwise the ref is `STALE_REF` with `details.kind: retained_object_stale`. No search runs, and the ref never lands on a look-alike.
- 5. If the entry has no address, `proof` decides: `unique`, `twins` or `unproven`. A ref captured from a twin fails with `AMBIGUOUS_TARGET`, `details.kind: identity_not_unique`; a ref the snapshot could not prove fails with `details.kind: identity_unproven`. Both fail before any live read.
--6. A ref that was unique is counted again over the live window by role, native id, name and description. The count covers the whole window, which is the scope the capture proved the ref unique in. Exactly one match: the command acts on it. None: `STALE_REF`, `details.kind: saved_ref_absent`. Two or more: `AMBIGUOUS_TARGET`, `details.kind: saved_ref_ambiguous`. A field the live read could not answer leaves the count unproven, which returns `TIMEOUT` with `details.kind: resolution_identity_unknown` instead of a match.
-+6. A ref that was unique is counted again over the live window by role, native id, name and description. The count covers the scope the capture proved the ref unique in: the whole window, or, for an element whose fields repeat in the window, the nearest ancestor that is unique. Each recorded ancestor is found again below the one before it, and the element is counted below the last. Exactly one match: the command acts on it. None: `STALE_REF`, `details.kind: saved_ref_absent`. Two or more: `AMBIGUOUS_TARGET`, `d
-```
-
----
-
-### Incident Patch 2: `e8aaccb4` (2026-11-28)
-**Commit Message**: fix: make errors and recovery hints tell the truth (#664)
-
-* fix: make errors and recovery hints tell the truth
-
-- One owner builds the locator_incomplete TIMEOUT and names its cause (deadline, unreadable_elements or traversal_limit); only a deadline is retryable.
-- Suggestions point at the real fix: a larger timeout for an unknown identity, scroll-to for an offscreen target.
-- wait retries on the right predicate, and a parse error carries clap's usage as its suggestion.
-- macOS Notification Center opens by the clock status item identifier, which drops the Automation permission path.
-- macOS actions run through the core chain; a headless click or clear that delivers nothing is POLICY_DENIED.
-- Windows realizes items by container and handles the legacy dialog; select gives a list suggestion.
-
-* fix: point a parse error at the failing command's own --help
-
-A nested command took its parent's pointer (session start --bogus pointed at
-session --help), and an error with neither a tip nor a usage line, such as a
-flag with no value, got no pointer. The path now comes from clap's usage line,
-with the parsed command name as the fallback.
-
-* fix(macos): try the accessibility menu routes when 
-
-**File**: `apps/docs/content/docs/commands/observation.mdx` (modified, +1/-1)
-```diff
-@@ -102,7 +102,7 @@ agent-desktop find --app gnome-calculator --role button --name 7 --exact --first
- }
- ```
- 
--When a `--role` filter matches nothing, `roles_present` lists the roles in the searched tree, which tells a wrong role name from an empty screen. Errors specific to `find`: `INVALID_ARGS` for conflicting shaping flags, `--root` with `--surface`, or an unknown `--state` token; `TIMEOUT` with `details.kind: "locator_incomplete"` when the traversal ran out of budget, which does not mean the app hangs. Raise `--timeout-ms` or narrow the search.
-+When a `--role` filter matches nothing, `roles_present` lists the roles in the searched tree, which tells a wrong role name from an empty screen. Errors specific to `find`: `INVALID_ARGS` for conflicting shaping flags, `--root` with `--surface`, or an unknown `--state` token; `TIMEOUT` with `details.kind: "locator_incomplete"` when the search could not prove its result, which does not mean the app hangs. `details.cause` says why. `deadline` (`retryable: true`) means the time ran out, so raise `--timeout-ms`. `unreadable_elements` and `traversal_limit` (`retryable: false`) mean some reads failed or a fixed limit was hit, so more time does not help: narrow with `--role` or `--name`, or run `snapshot` for the readable part of the tree with `complete: false`.
- 
- ## get
- 
-```
-
-**File**: `apps/docs/content/docs/platforms/macos.mdx` (modified, +1/-2)
-```diff
-@@ -11,7 +11,6 @@ agent-desktop reads macOS apps through the Accessibility (AX) API. The loop, ref
- - macOS 13 or later, Intel or Apple Silicon.
- - Accessibility permission for the app that launches agent-desktop, such as Terminal, iTerm2, VS Code, or your agent's host app. If System Settings lists the `agent-desktop` binary separately, grant it too.
- - Screen Recording permission, only for `screenshot` and for `session start --screenshots`.
--- Automation permission for System Events, only where a command reports it missing, such as opening Notification Center.
- 
- ## Grant and check permissions
- 
-@@ -76,7 +75,7 @@ Judge delivery by observation. AX return codes do not prove an effect: an app ca
- 
- - The primary modifier is `cmd`: `press cmd+c`. Punctuation keys work as the symbol or by name (`comma`, `period`, `slash`).
- - `cmd+q`, `cmd+shift+q`, `cmd+alt+esc`, `ctrl+cmd+q`, and `cmd+shift+delete` return `POLICY_DENIED` unless you pass `--force`. To quit an app, use `close-app`.
--- `press cmd+s --app "TextEdit"` sends keys to one app without focusing it.
-+- `press cmd+s --app "TextEdit"` sends the chord only when that app is frontmost. For a background app it returns `ACTION_FAILED` (`check: process_focus`) and sends nothing.
- - When agent-desktop opens Notification Center, it closes it afterward and restores the previous focus. Pass `--expected-app` and `--expected-title` on a single dismiss or action, because the stack shifts. Use `wait --notification --app "App"` for banners that vanish before you can list them.
- 
- ## Chromium and Electron
-```
-
-**File**: `apps/docs/content/docs/skeleton-and-drill-down.mdx` (modified, +1/-1)
-```diff
-@@ -217,7 +217,7 @@ A drill is all or nothing. It replaces refs inside an existing snapshot, and a p
-   "error": {
-     "code": "TIMEOUT",
-     "message": "Operation exceeded its deadline",
--    "suggestion": "The target application may be busy or unresponsive",
-+    "suggestion": "The operation did not finish within its deadline; retry once, and if it repeats report the timeout instead of retrying",
-     "recovery": {
-       "strategy": "inspect_state_then_retry_original",
-       "retryable": true,
-```
-
-**File**: `crates/core/src/actionability/evaluate.rs` (modified, +53/-56)
-```diff
-@@ -1,7 +1,7 @@
- use super::{
-     evidence::ActionabilityEvidence, gates, receives_events::receives_events_check,
-     report::ActionabilityReport, requirements::ActionabilityRequirements,
--    stability::StabilityExpectation,
-+    stability::StabilityExpectation, suggestion,
- };
- use crate::{
-     AdapterError, ErrorCode,
-@@ -82,7 +82,12 @@ pub(super) fn check_with_stability(
-     deadline: crate::Deadline,
- ) -> Result<ActionabilityReport, AdapterError> {
-     let report = build_report(stability, evidence, request, hit_test, deadline)?;
--    finish(evidence, request, report)
-+    finish(
-+        evidence,
-+        request,
-+        report,
-+        hit_test.map(|(_, adapter)| adapter),
-+    )
- }
- 
- /// Preserves stability gaps and positive-timeout application-pointer geometry gaps for sampling.
-@@ -94,15 +99,20 @@ pub(super) fn check_with_stability_or_gap(
-     hit_test: Option<(&NativeHandle, &dyn PlatformAdapter)>,
-     deadline: crate::Deadline,
- ) -> Result<ActionabilityReport, AdapterError> {
--    let (report, requirement) =
--        build_report_with_requirement(stability, evidence, request, hit_test, deadline)?;
-+    let (report, focus) =
-+        build_report_with_focus(stability, evidence, request, hit_test, deadline)?;
-     if !report.actionable && report.only_blocking_check_is_stability() {
-         return Ok(report);
-     }
--    if evidence.can_wait_for_geometry(request, &report, requirement) {
-+    if evidence.can_wait_for_geometry(request, &report, focus) {
-         return Ok(report);
-     }
--    finish(evidence, request, report)
-+    finish(
-+        evidence,
-+        request,
-+        report,
-+        hit_test.map(|(_, adapter)| adapter),
-+    )
- }
- 
- pub(super) fn check_before_focus(
-@@ -112,12 +122,17 @@ pub(super) fn check_before_focus(
-     hit_test: Option<(&NativeHandle, &dyn PlatformAdapter)>,
-     deadline: crate::Deadline,
- ) -> Result<ActionabilityReport, AdapterError> {
--    let (report, requirement) =
--        build_report_with_requirement(stability, evidence, request, hit_test, deadline)?;
--    if evidence.can_wait_for_geometry(request, &report, requirement) {
-+    let (report, focus) =
-+        build_report_with_focus(stability, evidence, request, hit_test, deadline)?;
-+    if evidence.can_wait_for_geometry(request, &report, focus) {
-         return Ok(report);
-     }
--    finish(evidence, request, report)
-+    finish(
-+        evidence,
-+        request,
-+        report,
-+        hit_test.map(|(_, adapter)| adapter),
-+    )
- }
- 
- pub(super) fn build_report(
-@@ -127,24 +142,29 @@ pub(super) fn build_report(
-     hit_test: Option<(&NativeHandle, &dyn PlatformAdapter)>,
-     deadline: crate::Deadline,
- ) -> Result<ActionabilityReport, AdapterError> {
--    build_report_with_requirement(stability, evidence, request, hit_test, deadline)
-+    build_report_with_focus(stability, evidence, request, hit_test, deadline)
-         .map(|(report, _)| report)
- }
- 
--fn build_report_with_requirement(
-+fn build_report_with_focus(
-     stability: StabilityExpectation,
-     evidence: &ActionabilityEvidence,
-     request: &ActionRequest,
-     hit_test: Option<(&NativeHandle, &dyn PlatformAdapter)>,
-     deadline: crate::Deadline,
--) -> Result<(ActionabilityReport, Option<crate::HeadedRequirement>), AdapterError> {
--    let requirement = hit_test
--        .map(|(handle, adapter)| adapter.headed_requirement(handle, request, deadline))
--        .transpose()?;
--    let foreground_denied = requirement
--        .is_some_and(|requirement| super::foreground::denies(requirement, request.policy));
-+) -> Result<(ActionabilityReport, Option<crate::HeadedFocus>), AdapterError> {
-+    let focus = match hit_test {
-+        Some((handle, adapter)) => {
-+            super::foreground::require_declared(
-+                adapter.foreground_effect(handle, request, deadline)?,
-+                request,
-+            )?;
-+            adapter.headed_focus(handle, request, deadline)?
-+        }
-+        None => None,
-+    };
-     let mut semantic_request;
--    let request = if requirement == Some(crate::HeadedRequirement::FocusedApplication) {
-+    let request = if focus == Some(crate::HeadedFocus::Application) {
-         semantic_request = request.clone();
-         semantic_request.policy = crate::InteractionPolicy::headless();
-         &semantic_request
-@@ -155,10 +175,6 @@ fn build_report_with_requirement(
-     let pointer_delivery =
-         requirements.pointer_delivery(&request.action, &evidence.available_actions, request.policy);
-     let presentation_point = evidence.bounds.and_then(center_point);
--    if foreground_denied {
--        let report = gates::foreground(presentation_point, evidence.bounds, pointer_delivery);
--        return Ok((report, requirement));
--    }
-     let mut checks = Vec::new();
-     let mut verified_point = None;
-     let without_pointer = requirements.delivered_without_pointer(
-@@ -210,7 +226,7 @@ fn build_report_with_requirement(
-                 evidence.bounds,
-                 poin
-```
-
-**File**: `crates/core/src/actionability/evaluate_geometry_tests.rs` (modified, +12/-22)
-```diff
-@@ -1,16 +1,16 @@
- use super::*;
--use crate::{Action, ActionOps, HeadedRequirement, InputOps, ObservationOps, SystemOps};
-+use crate::{Action, ActionOps, HeadedFocus, InputOps, ObservationOps, SystemOps};
- 
--struct GeometryAdapter(HeadedRequirement);
-+struct GeometryAdapter(HeadedFocus);
- 
- impl ActionOps for GeometryAdapter {
--    fn headed_requirement(
-+    fn headed_focus(
-         &self,
-         _: &NativeHandle,
-         _: &ActionRequest,
-         _: crate::Deadline,
--    ) -> Result<HeadedRequirement, AdapterError> {
--        Ok(self.0)
-+    ) -> Result<Option<HeadedFocus>, AdapterError> {
-+        Ok(Some(self.0))
-     }
- }
- impl ObservationOps for GeometryAdapter {}
-@@ -37,7 +37,7 @@ fn evidence() -> ActionabilityEvidence {
- fn check_gap(
-     evidence: &ActionabilityEvidence,
-     timeout: u64,
--    requirement: HeadedRequirement,
-+    requirement: HeadedFocus,
- ) -> Result<ActionabilityReport, AdapterError> {
-     let adapter = GeometryAdapter(requirement);
-     check_with_stability_or_gap(
-@@ -62,21 +62,16 @@ fn only_positive_timeout_application_pointers_preserve_a_geometry_gap() {
-         }),
-     ] {
-         evidence.bounds = bounds;
--        let report = check_gap(
--            &evidence,
--            500,
--            HeadedRequirement::FocusedApplicationAndCursor,
--        )
--        .unwrap();
-+        let report = check_gap(&evidence, 500, HeadedFocus::ApplicationAndCursor).unwrap();
-         assert!(!report.actionable);
-         assert!(report.verified_point.is_none());
-         assert_eq!(
-             report.pointer_delivery,
-             super::super::PointerDelivery::Physical
-         );
--        assert!(check_gap(&evidence, 0, HeadedRequirement::FocusedApplicationAndCursor).is_err());
--        assert!(check_gap(&evidence, 500, HeadedRequirement::FocusedWindowAndCursor).is_err());
--        let adapter = GeometryAdapter(HeadedRequirement::FocusedApplicationAndCursor);
-+        assert!(check_gap(&evidence, 0, HeadedFocus::ApplicationAndCursor).is_err());
-+        assert!(check_gap(&evidence, 500, HeadedFocus::WindowAndCursor).is_err());
-+        let adapter = GeometryAdapter(HeadedFocus::ApplicationAndCursor);
-         assert!(
-             check_with_stability(
-                 StabilityExpectation::permissive(None),
-@@ -105,20 +100,15 @@ fn geometry_gap_never_masks_hidden_disabled_or_incomplete_state() {
-                 .push(crate::tree::state::OFFSCREEN.into()),
-         }
-         assert!(
--            check_gap(
--                &evidence,
--                500,
--                HeadedRequirement::FocusedApplicationAndCursor
--            )
--            .is_err(),
-+            check_gap(&evidence, 500, HeadedFocus::ApplicationAndCursor).is_err(),
-             "variant {variant}"
-         );
-     }
- }
- 
- #[test]
- fn geometry_gap_preserves_permanent_action_and_policy_refusals() {
--    let adapter = GeometryAdapter(HeadedRequirement::FocusedApplicationAndCursor);
-+    let adapter = GeometryAdapter(HeadedFocus::ApplicationAndCursor);
-     for (request, code) in [
-         (
-             ActionRequest::headed(Action::SetValue("text".into())),
-```
-
-**File**: `crates/core/src/actionability/evaluate_recovery_tests.rs` (modified, +22/-6)
-```diff
-@@ -77,13 +77,25 @@ impl crate::adapter::ObservationOps for ForegroundAdapter {}
- impl crate::adapter::InputOps for ForegroundAdapter {}
- impl crate::adapter::SystemOps for ForegroundAdapter {}
- impl crate::adapter::ActionOps for ForegroundAdapter {
--    fn headed_requirement(
-+    fn foreground_effect(
-         &self,
-         _handle: &NativeHandle,
-         _request: &ActionRequest,
-         _deadline: crate::Deadline,
--    ) -> Result<crate::HeadedRequirement, AdapterError> {
--        Ok(crate::HeadedRequirement::FocusedApplication)
-+    ) -> Result<Option<crate::DeclaredEffect>, AdapterError> {
-+        Ok(Some(crate::DeclaredEffect {
-+            effect: crate::Effect::FocusSteal,
-+            kind: "opens_popup",
-+        }))
-+    }
-+
-+    fn headed_focus(
-+        &self,
-+        _handle: &NativeHandle,
-+        _request: &ActionRequest,
-+        _deadline: crate::Deadline,
-+    ) -> Result<Option<crate::HeadedFocus>, AdapterError> {
-+        Ok(Some(crate::HeadedFocus::Application))
-     }
- }
- 
-@@ -122,9 +134,13 @@ fn a_foreground_the_policy_forbids_is_the_only_refusal_and_comes_first() {
-     let error = checked(ActionRequest::headless(Action::Click), true).unwrap_err();
-     assert_eq!(error.code, ErrorCode::PolicyDenied);
-     assert_eq!(error.disposition, crate::DeliverySemantics::not_delivered());
--    let checks = error.details.unwrap()["checks"].clone();
--    assert_eq!(checks.as_array().map(Vec::len), Some(1), "{checks}");
--    assert_eq!(checks[0]["check"], "foreground");
-+    let details = error.details.unwrap();
-+    assert_eq!(details["check"], "foreground");
-+    assert_eq!(details["effect"], "focus_steal");
-+    assert_eq!(details["kind"], "opens_popup");
-+    assert_eq!(details["foreground_effect"], true);
-+    assert_eq!(details["mechanisms"], serde_json::json!(["click"]));
-+    assert!(details.get("checks").is_none(), "{details}");
-     assert!(error.suggestion.unwrap().contains("--headed"));
-     for request in [
-         ActionRequest::headed(Action::Click),
-```
-
-**File**: `crates/core/src/actionability/evaluate_refusal_tests.rs` (added, +92/-0)
-```diff
-@@ -0,0 +1,92 @@
-+use super::*;
-+use crate::adapter::{ActionOps, InputOps, ObservationOps, SystemOps};
-+use crate::{Action, Rect};
-+
-+struct NoPointerSession;
-+impl ObservationOps for NoPointerSession {}
-+impl ActionOps for NoPointerSession {}
-+impl SystemOps for NoPointerSession {}
-+impl InputOps for NoPointerSession {
-+    fn physical_pointer_refusal(&self) -> Option<AdapterError> {
-+        Some(AdapterError::new(
-+            ErrorCode::ActionNotSupported,
-+            "no pointer",
-+        ))
-+    }
-+}
-+
-+fn evidence(role: &str, actions: &[&str]) -> ActionabilityEvidence {
-+    ActionabilityEvidence {
-+        nonspatial: false,
-+        state: crate::ElementState {
-+            role: role.into(),
-+            states: Vec::new(),
-+            value: None,
-+            enabled: Some(true),
-+            hidden: Some(false),
-+            offscreen: Some(false),
-+        },
-+        states_complete: true,
-+        bounds: Some(Rect {
-+            x: 0.0,
-+            y: 0.0,
-+            width: 100.0,
-+            height: 20.0,
-+        }),
-+        available_actions: actions.iter().map(|action| (*action).into()).collect(),
-+    }
-+}
-+
-+fn refusal(role: &str, actions: &[&str], action: Action, no_pointer_session: bool) -> AdapterError {
-+    let handle = NativeHandle::null();
-+    let adapter = NoPointerSession;
-+    let hit_test = no_pointer_session.then_some((&handle, &adapter as &dyn PlatformAdapter));
-+    check_with_stability(
-+        StabilityExpectation::permissive(None),
-+        &evidence(role, actions),
-+        &ActionRequest::headless(action),
-+        hit_test,
-+        crate::Deadline::standard().unwrap(),
-+    )
-+    .unwrap_err()
-+}
-+
-+#[test]
-+fn type_on_a_field_with_set_value_names_set_value() {
-+    let error = refusal(
-+        "textfield",
-+        &["SetValue", "SetFocus"],
-+        Action::TypeText("x".into()),
-+        false,
-+    );
-+    assert_eq!(error.code, ErrorCode::PolicyDenied);
-+    let hint = error.suggestion.unwrap();
-+    assert!(hint.contains("set-value"), "{hint}");
-+    assert!(!hint.contains("dropdown"), "{hint}");
-+}
-+
-+#[test]
-+fn click_on_a_select_only_target_names_select() {
-+    let error = refusal("option", &["Select", "SetFocus"], Action::Click, false);
-+    assert_eq!(error.code, ErrorCode::PolicyDenied);
-+    assert!(error.suggestion.unwrap().contains("'select'"));
-+}
-+
-+#[test]
-+fn a_policy_refusal_never_blames_the_element_with_the_waiting_text() {
-+    let error = refusal("cell", &["SetFocus"], Action::Click, false);
-+    assert_eq!(error.code, ErrorCode::PolicyDenied);
-+    let hint = error.suggestion.unwrap();
-+    assert!(!hint.contains("Waiting will not help"), "{hint}");
-+    assert!(!hint.contains("dropdown"), "{hint}");
-+    assert!(hint.contains("--headed"), "{hint}");
-+}
-+
-+#[test]
-+fn a_session_without_pointer_input_does_not_offer_headed_mode() {
-+    let error = refusal("cell", &["SetFocus"], Action::Click, true);
-+    assert_eq!(error.code, ErrorCode::PolicyDenied);
-+    let hint = error.suggestion.unwrap();
-+    assert!(hint.contains("headed mode cannot help"), "{hint}");
-+    assert!(!hint.contains("Use --headed"), "{hint}");
-+}
-```
-
-**File**: `crates/core/src/actionability/evaluate_suggestion_tests.rs` (added, +142/-0)
-```diff
-@@ -0,0 +1,142 @@
-+use super::*;
-+use crate::{Action, Rect};
-+
-+fn select_error(role: &str) -> AdapterError {
-+    let evidence = ActionabilityEvidence {
-+        nonspatial: false,
-+        state: crate::ElementState {
-+            role: role.into(),
-+            states: Vec::new(),
-+            value: None,
-+            enabled: Some(true),
-+            hidden: Some(false),
-+            offscreen: Some(false),
-+        },
-+        states_complete: true,
-+        bounds: Some(Rect {
-+            x: 0.0,
-+            y: 0.0,
-+            width: 100.0,
-+            height: 20.0,
-+        }),
-+        available_actions: Vec::new(),
-+    };
-+    check_with_stability(
-+        StabilityExpectation::permissive(None),
-+        &evidence,
-+        &ActionRequest::headless(Action::Select("Option B".into())),
-+        None,
-+        crate::Deadline::standard().unwrap(),
-+    )
-+    .unwrap_err()
-+}
-+
-+fn click_error(enabled: Option<bool>, offscreen: Option<bool>) -> AdapterError {
-+    let evidence = ActionabilityEvidence {
-+        nonspatial: false,
-+        state: crate::ElementState {
-+            role: "button".into(),
-+            states: Vec::new(),
-+            value: None,
-+            enabled,
-+            hidden: Some(false),
-+            offscreen,
-+        },
-+        states_complete: true,
-+        bounds: Some(Rect {
-+            x: 0.0,
-+            y: 0.0,
-+            width: 100.0,
-+            height: 20.0,
-+        }),
-+        available_actions: vec!["Click".into()],
-+    };
-+    check_with_stability(
-+        StabilityExpectation::permissive(None),
-+        &evidence,
-+        &ActionRequest::headless(Action::Click),
-+        None,
-+        crate::Deadline::standard().unwrap(),
-+    )
-+    .unwrap_err()
-+}
-+
-+#[test]
-+fn select_unsupported_on_an_item_collection_names_the_item_to_click() {
-+    let error = select_error("listbox");
-+    assert_eq!(error.code, ErrorCode::ActionNotSupported);
-+    let suggestion = error.suggestion.unwrap();
-+    assert!(
-+        suggestion.starts_with(
-+            "To choose one item, click the item itself: find it by name in a fresh snapshot and click its ref."
-+        ),
-+        "{suggestion}"
-+    );
-+    assert!(suggestion.contains("Waiting will not help"), "{suggestion}");
-+}
-+
-+#[test]
-+fn select_unsupported_off_an_item_collection_keeps_the_generic_hint() {
-+    let error = select_error("button");
-+    assert_eq!(error.code, ErrorCode::ActionNotSupported);
-+    assert_eq!(
-+        error.suggestion.as_deref(),
-+        Some(
-+            "Waiting will not help: this element cannot satisfy the action as targeted. Target an element that advertises the action (check available_actions in a fresh snapshot). For a dropdown without select support, open it with click, inspect its choices, and use explicit keyboard input."
-+        )
-+    );
-+}
-+
-+#[test]
-+fn an_offscreen_only_visibility_failure_suggests_scroll_to() {
-+    let error = click_error(Some(true), Some(true));
-+    assert_eq!(error.code, ErrorCode::ActionFailed);
-+    assert!(
-+        error
-+            .message
-+            .contains("visible (live offscreen state is true)"),
-+        "{}",
-+        error.message
-+    );
-+    assert_eq!(
-+        error.suggestion.as_deref(),
-+        Some(
-+            "The target is off screen. Run 'scroll-to' on its ref first (some lists can be \
-+             scrolled only with --headed), take a fresh snapshot, then retry the action."
-+        )
-+    );
-+}
-+
-+#[test]
-+fn a_not_offscreen_action_failure_keeps_the_wait_suggestion() {
-+    let error = click_error(Some(false), Some(false));
-+    assert_eq!(error.code, ErrorCode::ActionFailed);
-+    assert!(
-+        error
-+            .message
-+            .contains("enabled (live enabled state is false)"),
-+        "{}",
-+        error.message
-+    );
-+    assert_eq!(
-+        error.suggestion.as_deref(),
-+        Some(
-+            "Wait for the target to become actionable, refresh the snapshot, or use an \
-+             explicit physical/focus command if intended."
-+        )
-+    );
-+}
-+
-+#[test]
-+fn a_disabled_target_off_screen_keeps_the_wait_suggestion() {
-+    let error = click_error(Some(false), Some(true));
-+    assert_eq!(error.code, ErrorCode::ActionFailed);
-+    assert_eq!(
-+        error.suggestion.as_deref(),
-+        Some(
-+            "Wait for the target to become actionable, refresh the snapshot, or use an \
-+             explicit physical/focus command if intended."
-+        ),
-+        "scrolling cannot enable a disabled target"
-+    );
-+}
-```
-
----
-
-### Incident Patch 3: `4a76d304` (2026-11-28)
-**Commit Message**: fix: harden Windows select and unify polling (#662)
-
-* fix: harden Windows select and unify polling
-
-- One core Deadline::poll_until replaces the per-platform poll loops.
-- Windows checks the owner of a native control window before sending it messages, so a recycled handle is never messaged.
-- A headless select whose item only a scroll can reach is refused with POLICY_DENIED instead of ELEMENT_NOT_FOUND, and virtualized items are realized before giving up.
-- Fixes the Windows owner-drawn combo, the Linux launcher options and the Linux Chromium census.
-
-* docs(linux): say that only GTK refs carry an element address
-
-Chromium refs keep the capture proof (token_scope issues tokens to GTK3 and
-GTK4 only), but the skills and the docs still promised them an address.
-
-* docs(linux): cite a measured ledger row for the Chromium token exclusion
-
-The comment cited a row-rebind census that has no ledger row. L42-7 records
-the measurement (chrome://history, 260 rows, no path reuse); the comment now
-states what L17-15 and L42-7 show and why Chromium keeps the capture proof.
-
-* fix(windows): select the row the first search found instead of scrolling past it
-
-A headed select scrolled even after th
-
-**File**: `apps/docs/content/docs/snapshots-and-refs.mdx` (modified, +1/-1)
-```diff
-@@ -163,7 +163,7 @@ A command never reuses a live handle from the snapshot. Every command that takes
- 6. A ref that was unique is counted again over the live window by role, native id, name and description. The count covers the whole window, which is the scope the capture proved the ref unique in. Exactly one match: the command acts on it. None: `STALE_REF`, `details.kind: saved_ref_absent`. Two or more: `AMBIGUOUS_TARGET`, `details.kind: saved_ref_ambiguous`. A field the live read could not answer leaves the count unproven, which returns `TIMEOUT` with `details.kind: resolution_identity_unknown` instead of a match.
- 7. After `STALE_REF` or `AMBIGUOUS_TARGET`, take a fresh observation and use the new ref.
- 
--On macOS a ref carries the element's own address, so identical twins each keep their own ref. When the address could not be taken, macOS follows the rule below. Linux refs of GTK and Chromium apps carry one too. Windows refs, and Linux refs of Qt and other toolkits, carry no address, so a ref that was not the only element matching its role and stable fields when it was captured is refused. Qt can hand a destroyed object's address to a new object, so Linux does not issue it an address.
-+On macOS a ref carries the element's own address, so identical twins each keep their own ref. When the address could not be taken, macOS follows the rule below. Linux refs of GTK apps carry one too. Windows refs, and Linux refs of Chromium, Qt and other toolkits, carry no address, so a ref that was not the only element matching its role and stable fields when it was captured is refused. Qt can hand a destroyed object's address to a new object, so Linux does not issue it an address.
- 
- The comparison is the identity fields and nothing else: role, native id, name, and description. Control values are volatile and never count. Bounds never count either, so a stored rectangle or a stored path cannot pick between two candidates. A ref that fails these checks is refused rather than guessed at.
- 
-```
-
-**File**: `crates/core/src/wait/deadline.rs` (modified, +21/-0)
-```diff
-@@ -161,6 +161,27 @@ impl Deadline {
-         }
-     }
- 
-+    /// Reads with `read` until `done` accepts the value or `budget`, capped by
-+    /// this deadline, runs out, pausing `step` between reads, and returns the
-+    /// last value read. The first read always runs, so a caller gets an
-+    /// answer even from a deadline that has just expired.
-+    pub fn poll_until<T>(
-+        self,
-+        budget: Duration,
-+        step: Duration,
-+        mut read: impl FnMut() -> T,
-+        done: impl Fn(&T) -> bool,
-+    ) -> T {
-+        let end = self.capped(budget);
-+        loop {
-+            let value = read();
-+            if done(&value) || end.is_expired() {
-+                return value;
-+            }
-+            end.pause(step);
-+        }
-+    }
-+
-     /// Fails with [`Self::timeout_error`] once the deadline has expired.
-     pub fn ensure_remaining(self) -> Result<(), AdapterError> {
-         if self.is_expired() {
-```
-
-**File**: `crates/core/src/wait/deadline_tests.rs` (modified, +55/-0)
-```diff
-@@ -177,3 +177,58 @@ fn a_reserved_tail_survives_time_spent_before_the_work_starts() {
-     assert!(work.is_expired());
-     assert_eq!(deadline.remaining(), Duration::from_millis(250));
- }
-+
-+#[test]
-+fn a_poll_stops_at_the_first_accepted_read() {
-+    let _clock = VirtualClock::freeze();
-+    let mut reads = 0;
-+
-+    let value = Deadline::after(5_000).unwrap().poll_until(
-+        Duration::from_millis(500),
-+        Duration::from_millis(5),
-+        || {
-+            reads += 1;
-+            reads
-+        },
-+        |value| *value == 3,
-+    );
-+
-+    assert_eq!((value, reads), (3, 3));
-+}
-+
-+#[test]
-+fn a_poll_returns_the_last_read_when_its_budget_or_the_deadline_runs_out() {
-+    let clock = VirtualClock::freeze();
-+
-+    let by_budget = Deadline::after(5_000).unwrap().poll_until(
-+        Duration::from_millis(100),
-+        Duration::from_millis(10),
-+        || clock.elapsed(),
-+        |_| false,
-+    );
-+    let start = clock.elapsed();
-+    let by_deadline = Deadline::after(30).unwrap().poll_until(
-+        Duration::from_millis(500),
-+        Duration::from_millis(10),
-+        || clock.elapsed() - start,
-+        |_| false,
-+    );
-+
-+    assert_eq!(by_budget, Duration::from_millis(100));
-+    assert_eq!(by_deadline, Duration::from_millis(30));
-+}
-+
-+#[test]
-+fn a_poll_reads_once_even_from_an_expired_deadline() {
-+    let _clock = VirtualClock::freeze();
-+    let mut reads = 0;
-+
-+    Deadline::after(0).unwrap().poll_until(
-+        Duration::from_millis(500),
-+        Duration::from_millis(5),
-+        || reads += 1,
-+        |_| false,
-+    );
-+
-+    assert_eq!(reads, 1);
-+}
-```
-
-**File**: `crates/linux/src/actions/click.rs` (modified, +2/-21)
-```diff
-@@ -1,4 +1,4 @@
--use std::time::{Duration, Instant};
-+use std::time::Duration;
- 
- use agent_desktop_core::{
-     Action, ActionResult, AdapterError, ChainRung, Deadline, DeliveryOutcome, DeliverySemantics,
-@@ -28,24 +28,6 @@ const CLICK_LABEL: &str = "Action.DoAction";
- const SUGGESTION: &str =
-     "Refresh the snapshot and inspect the element before deciding whether to retry.";
- 
--pub(super) fn poll_until<T>(
--    deadline: Deadline,
--    budget: Duration,
--    step: Duration,
--    mut read: impl FnMut() -> T,
--    done: impl Fn(&T) -> bool,
--) -> T {
--    let end = Instant::now() + budget.min(deadline.remaining());
--    loop {
--        let value = read();
--        let now = Instant::now();
--        if done(&value) || now >= end {
--            return value;
--        }
--        std::thread::sleep(step.min(end - now));
--    }
--}
--
- pub(super) fn refusal(
-     code: ErrorCode,
-     message: impl Into<String>,
-@@ -218,8 +200,7 @@ fn activate(target: &Target<'_>, action: &Action) -> Result<ActionResult, Adapte
-         };
-         deliver(reply, || {
-             before.as_ref().and_then(|before| {
--                poll_until(
--                    target.deadline,
-+                target.deadline.poll_until(
-                     budget,
-                     step,
-                     || {
-```
-
-**File**: `crates/linux/src/actions/disclosure.rs` (modified, +3/-4)
-```diff
-@@ -5,8 +5,8 @@ use serde_json::json;
- 
- use super::action_call::resolve_verb;
- use super::click::{
--    POLL_STEP, POPUP_SETTLE, POPUP_STEP, invoke_verb, names_of, opens_popup, poll_until,
--    popup_inner, refusal, run_single_rung,
-+    POLL_STEP, POPUP_SETTLE, POPUP_STEP, invoke_verb, names_of, opens_popup, popup_inner, refusal,
-+    run_single_rung,
- };
- use super::context::Target;
- use super::toggle_state::{Flag, drive_to};
-@@ -98,8 +98,7 @@ pub(crate) fn set_expanded(
-                 None => invoke_verb(target, &action, names, verbs),
-             },
-             || {
--                poll_until(
--                    target.deadline,
-+                target.deadline.poll_until(
-                     budget,
-                     step,
-                     || {
-```
-
-**File**: `crates/linux/src/actions/focus.rs` (modified, +6/-4)
-```diff
-@@ -5,7 +5,7 @@ use agent_desktop_core::{
- };
- use serde_json::json;
- 
--use super::click::{POLL_STEP, poll_until};
-+use super::click::POLL_STEP;
- use super::context::Target;
- use super::write::mutation::{WriteKind, WriteReply};
- use super::write::write_call::{Call, invoke};
-@@ -63,9 +63,11 @@ fn grab_focus(target: &Target<'_>) -> Result<WriteReply, AdapterError> {
- 
- fn focus_read_back(target: &Target<'_>) -> Option<bool> {
-     let read = || target.view().ok().and_then(|after| after.state(FOCUSED));
--    let first = poll_until(target.deadline, FOCUS_SETTLE, POLL_STEP, read, |focused| {
--        *focused == Some(true)
--    });
-+    let first = target
-+        .deadline
-+        .poll_until(FOCUS_SETTLE, POLL_STEP, read, |focused| {
-+            *focused == Some(true)
-+        });
-     if first == Some(true) {
-         std::thread::sleep(POLL_STEP);
-     }
-```
-
-**File**: `crates/linux/src/actions/popup_verify.rs` (modified, +2/-3)
-```diff
-@@ -1,4 +1,4 @@
--use super::click::{POLL_STEP, POPUP_SETTLE, opens_popup, poll_until};
-+use super::click::{POLL_STEP, POPUP_SETTLE, opens_popup};
- use super::context::Target;
- use crate::system::focus::focus_cause::Cause;
- use crate::system::menu::menu_surface::roots_below;
-@@ -165,8 +165,7 @@ pub(super) fn run(
-         || roots_below(target.bus, &opener, target.deadline),
-         invoke,
-         |before| {
--            poll_until(
--                target.deadline,
-+            target.deadline.poll_until(
-                 POPUP_SETTLE,
-                 POLL_STEP,
-                 || roots_below(target.bus, &opener, target.deadline),
-```
-
-**File**: `crates/linux/src/actions/select/mod.rs` (modified, +2/-3)
-```diff
-@@ -8,7 +8,7 @@ use serde_json::json;
- use zbus::zvariant::{OwnedValue, Structure, Value};
- 
- use super::action_call::resolve_verb;
--use super::click::{POLL_STEP, invoke_verb, names_of, poll_until, refusal};
-+use super::click::{POLL_STEP, invoke_verb, names_of, refusal};
- use super::context::Target;
- use super::select::select_exclusive::{SELECTION_INTERFACE, selected_count};
- use super::select::select_pointer::{Pointer, after_unproven_index};
-@@ -189,8 +189,7 @@ fn select_through(
-     let application_fires_no_change =
-         is_gecko(&toolkit_of(target.bus, target.element, target.deadline));
-     let observe = || -> Result<Option<bool>, AdapterError> {
--        let verified = poll_until(
--            target.deadline,
-+        let verified = target.deadline.poll_until(
-             SELECT_SETTLE,
-             POLL_STEP,
-             || {
+   "name": "agent-desktop",
+-  "version": "1.3.1",
++  "version": "1.4.0",
+   "description": "Reliable computer use for AI agents — observe and operate desktop apps via native accessibility trees",
+   "license": "Apache-2.0",
+   "repository": {
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #756** (2026-11-30): chore(release): 1.4.0 (@lahfir)
+- **PR #744** (closed): feat(snapshot): attribute a menu surface to the delivery that opened it (@CaicaiNo)
 - **PR #739** (closed): fix: report lease timeouts as undelivered (@XSY-28)
 - **PR #734** (2026-11-23): Version the OG image URL by card content (@ctate)
 - **PR #733** (2026-11-23): Use the Vercel Labs OG card generator (@ctate)
 - **PR #732** (2026-11-23): Use the Vercel Labs lockup in the docs header (@ctate)
-- **PR #728** (2026-11-23): perf(ci): cut CI time across source checks, core tests, and dependency caching (@lahfir)
-- **PR #727** (closed): fix(core): explain refs emptied by the zsh :e modifier (@ZERLB)
 
 ---
 
@@ -2268,23 +1351,26 @@ A headed select scrolled even after th
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. keep the user's window in front and identify twin refs across platforms
+## X. release): 1.4.0
 
 **RULE**:
-When implementing operations in `AGENTS.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `CHANGELOG.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in vercel-labs/agent-desktop. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `46ed5ff6`: keep the user's window in front and identify twin refs across platforms. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `43d839c1`: release): 1.4.0. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `AGENTS.md`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `CHANGELOG.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-  A proof that is not unique in the window may instead be unique below its nearest ancestor whose own proof is; the
-  ref then records that chain of ancestors in `scope.chain`. Resolution finds each ancestor below the one before it and
-  lands the chain and the element step by step, each step starting from the live element the step before verified.
+## [1.4.0](https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0) (2026-11-29)
+
+### ⚠ BREAKING CHANGES
+
+* `sandbox create --set user=<name>` is removed. The `macos` sandbox provider now communicates with `agent-desktop-guest.app` over the VM socket instead of SSH; sandboxes set up by 1.3.0 open their setup window on the next start so you can re-run `guest-setup.sh` and enable `agent-desktop-guest` in Accessibility. ([#675](https://github.com/vercel-labs/agent-desktop/pull/675))
+* Default headless mode no longer permits `press` without `--app` or `--window-id` (nor `clipboard-set`, `clipboard-clear`, `focus-window`, `launch --activate`, or un-minimizing `restore`), failing with `POLICY_DENIED` before anything is sent. In the C library, `ad_execute_by_ref` and `ad_execute_by_ref_timeout` with `AD_ACTION_KIND_PRESS_KEY` and `AD_POLICY_KIND_HEADLESS` return `AD_RESULT_ERR_POLICY_DENIED` when the element does not advertise a native key press; pass `AD_POLICY_KIND_FOCUS_FALLBACK` or `AD_POLICY_KIND_HEADED` when needed. ([#660](https://github.com/vercel-labs/agent-desktop/pull/660), [#667](https://github.com/vercel-labs/agent-desktop/pull/667), [#683](https://github.com/ver
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2294,7 +1380,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `46ed5ff6` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `43d839c1` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-GPFZ",
-    "timestamp": "2026-11-29T09:41:44.015Z",
-    "repository": "topgrade-rs/topgrade",
-    "learningId": "learn-github-topgrade-rs-topgrade",
-    "contentHash": "8d921c87574bb7838085f62deccb5a63b295d164c41bde55ef3e0cf3bdf85adf",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-GTN3",
-    "timestamp": "2026-11-29T09:41:49.455Z",
-    "repository": "react/metro",
-    "learningId": "learn-github-react-metro",
-    "contentHash": "ad9a91559ef32c2281e2b67e6bb978784a2fb741d4b1e67f8c6852d48761c928",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-GVW9",
-    "timestamp": "2026-11-29T09:41:52.377Z",
-    "repository": "envoyproxy/envoy",
-    "learningId": "learn-github-envoyproxy-envoy",
-    "contentHash": "6ed92065b7adaabe4262c0a55958da773af55b8681a3b6b23b6e929825491088",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-GZMP",
     "timestamp": "2026-11-29T09:41:57.217Z",
     "repository": "infiniflow/infinity",
@@ -7492,6 +7447,51 @@
     "contentHash": "cd74990a673bf8cab5cc0b3585026e5b0a8824a5ddf0f2c0379a483c567e38f4",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-7726",
+    "timestamp": "2026-12-01T01:13:47.646Z",
+    "repository": "black-forest-labs/flux-3-image-klein-comfy",
+    "learningId": "learn-huggingface-black-forest-labs-flux-3-image-klein-comfy",
+    "contentHash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-77WK",
+    "timestamp": "2026-12-01T01:13:48.740Z",
+    "repository": "vercel-labs/agent-desktop",
+    "learningId": "learn-github-vercel-labs-agent-desktop",
+    "contentHash": "d600c360f0c5a2421b025b88a05a65c4c5b6773f3a484b0f2300c08c35279dcb",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-7IGH",
+    "timestamp": "2026-12-01T01:14:02.417Z",
+    "repository": "lancedb/lancedb",
+    "learningId": "learn-github-lancedb-lancedb",
+    "contentHash": "1fd3f4717c6db4b9dc1be3698b5e35f0322f6234cea63d07ecf62946f00991e0",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

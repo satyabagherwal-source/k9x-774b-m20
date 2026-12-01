@@ -14867,3 +14867,6 @@ Every entry in this ledger must capture:
 | `learn-github-langchain4j-langchain4j` | `https://github.com/langchain4j/langchain4j` | `e8e608f8` | Multi-dimensional audit evidence | 2026-12-01T00:54:05.341Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `2976fda0` | Multi-dimensional audit evidence | 2026-12-01T00:54:08.106Z |
 | `learn-huggingface-meta-models-muse-spark-open-816b-a42b` | `https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B` | `hf-meta-mo` | Multi-dimensional audit evidence | 2026-12-01T01:04:14.367Z |
+| `learn-huggingface-black-forest-labs-flux-3-image-klein-comfy` | `https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy` | `hf-black-f` | Multi-dimensional audit evidence | 2026-12-01T01:13:47.650Z |
+| `learn-github-vercel-labs-agent-desktop` | `https://github.com/vercel-labs/agent-desktop` | `43d839c1` | Multi-dimensional audit evidence | 2026-12-01T01:13:48.744Z |
+| `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `b29666cb` | Multi-dimensional audit evidence | 2026-12-01T01:14:02.422Z |

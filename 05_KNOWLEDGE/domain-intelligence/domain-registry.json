@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T01:04:29.412Z",
+  "last_updated": "2026-12-01T01:14:10.115Z",
   "total_records": 3046,
   "domains": {
     "A": {
@@ -12236,8 +12236,8 @@
       "title": "Research & Knowledge Intelligence: vercel-labs/agent-desktop Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-vercel-labs-agent-desktop-research-knowledge-intelligence-vercel-labs-agent-desk.md",
       "repository": "vercel-labs/agent-desktop",
-      "content_hash": "7a22cda682cacc7e05fa5ad09a5036c9f1298beb4499e92e599f3d1acde12539",
-      "created_at": "2026-11-13T22:17:32.544Z"
+      "content_hash": "24be304cf691f88df6c2f17e202429e18f132b8ca9df7c48da75b9bf3e96f85b",
+      "created_at": "2026-12-01T01:13:49.371Z"
     },
     "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-nginx-kubernetes-ingress-core-invariants",
@@ -12254,8 +12254,8 @@
       "title": "Research & Knowledge Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-vercel-labs-agent-desktop-learnings-research-knowledge-intelligence-vercel-labs-.md",
       "repository": "vercel-labs-agent-desktop-learnings",
-      "content_hash": "f25799dc1443d7055f9becfcff5c1fba2374df3e6835d1410a4055d0d595f7ec",
-      "created_at": "2026-11-13T22:17:43.691Z"
+      "content_hash": "f1e040de85ff6b5214aa536e89d0fb3d3e00b4a9a40091cc4bfff9d1faf470f9",
+      "created_at": "2026-12-01T01:14:08.344Z"
     },
     "DOM-D-9A51060D": {
       "record_id": "DOM-D-9A51060D",
@@ -20476,8 +20476,8 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-research-knowledge-intelligence-bl.md",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
-      "content_hash": "8a7a7e55aa71e8c176d96988e87daad695316e9832562404e90fcc407617567d",
-      "created_at": "2026-11-27T09:08:04.834Z"
+      "content_hash": "c0b05d3a333e0d4d843e495fc6967c93b82bcc4825fcadf58f7fd56ffe4ccc53",
+      "created_at": "2026-12-01T01:13:47.946Z"
     },
     "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-kuddev-pebrel-core-invariants",
@@ -20545,8 +20545,8 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-black-forest-labs-flux-3-image-klein-comfy-learnings-research-knowledge-intel.md",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
-      "content_hash": "e357b8b06d0150f57205c66bfef3795c2dd28bb78fe40c5b9bfbe8f5ab022015",
-      "created_at": "2026-11-27T09:08:12.008Z"
+      "content_hash": "167405b18541969cf49eb3bce500f397b34b224630ff3f3b30f44bb24aa95188",
+      "created_at": "2026-12-01T01:14:09.133Z"
     },
     "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-zeronsh-zeron-core-invariants",
@@ -21540,8 +21540,8 @@
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "repository": "lancedb/lancedb",
-      "content_hash": "9dc3c3af60a0817f8758e66c486dea5c8949146e4aeea402d13fcad689e8b91c",
-      "created_at": "2026-11-30T04:36:25.345Z"
+      "content_hash": "ae7520d92e5fb269e1e2cba0750bb6d84236606b8cf8b23d1b973681610734ac",
+      "created_at": "2026-12-01T01:14:02.977Z"
     },
     "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant": {
       "record_id": "domain_intelligence-technical-construction-intelligence-meshtastic-meshtastic-android-core-invariant",
@@ -21601,8 +21601,8 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-learnings-technical-construction-intelligence-lancedb-lancedb-le.md",
       "repository": "lancedb-lancedb-learnings",
-      "content_hash": "574bbdb0685c756b17c8c145065a8851df8dea2af35da5b86b1482334d690fca",
-      "created_at": "2026-11-28T08:40:13.349Z"
+      "content_hash": "76845f5c83a8bcbd2d5ac7610a09541669ef10d61086ecde8dacc7dd33552c4a",
+      "created_at": "2026-12-01T01:14:10.115Z"
     },
     "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-thaw-app-thaw-core-invariants",

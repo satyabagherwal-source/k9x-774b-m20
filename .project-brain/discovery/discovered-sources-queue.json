@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T00:34:44.932Z",
+  "updated_at": "2026-12-01T01:14:09.547Z",
   "stats": {
-    "total_discovered": 11968,
-    "approved_pending_harvest": 11366,
+    "total_discovered": 11982,
+    "approved_pending_harvest": 11380,
     "harvested_count": 0,
     "rejected_count": 602,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11390,
+      "COMMUNITY_AND_EXPERT": 11404,
       "OFFICIAL_DOCUMENTATION": 324,
       "STANDARDS_AND_SPECIFICATIONS": 171,
       "ENGINEERING_BLOGS": 7,
@@ -259111,6 +259111,314 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/google-tcmalloc-learnings.md",
         "fileName": "google-tcmalloc-learnings.md"
+      }
+    },
+    "SRC-B863AC9E24E8": {
+      "id": "SRC-B863AC9E24E8",
+      "url": "https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0",
+      "title": "https://github.com/vercel-labs/agent-desktop/compare/v1.3.1...v1.4.0",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:06.387Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-D3FA709D2312": {
+      "id": "SRC-D3FA709D2312",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/675",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/675",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:06.528Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-6FDAA87E34DC": {
+      "id": "SRC-6FDAA87E34DC",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/660",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/660",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:06.653Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-24BA669E73D2": {
+      "id": "SRC-24BA669E73D2",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/667",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/667",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:06.781Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-0AA88C1FD6D8": {
+      "id": "SRC-0AA88C1FD6D8",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/683",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/683",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:06.900Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-A80D8E12B1F1": {
+      "id": "SRC-A80D8E12B1F1",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/666",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/666",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.009Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-37D4AB090453": {
+      "id": "SRC-37D4AB090453",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/704",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/704",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.107Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-E396AAA0A8D2": {
+      "id": "SRC-E396AAA0A8D2",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/702",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/702",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.205Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-8D98E0A96D74": {
+      "id": "SRC-8D98E0A96D74",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/705",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/705",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.319Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-91532F972585": {
+      "id": "SRC-91532F972585",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/689",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/689",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.417Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-0F0A89C1A28D": {
+      "id": "SRC-0F0A89C1A28D",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/728",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/728",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.514Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-7575BF96608D": {
+      "id": "SRC-7575BF96608D",
+      "url": "https://github.com/vercel-labs/agent-desktop/pull/673",
+      "title": "https://github.com/vercel-labs/agent-desktop/pull/673",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.612Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-853CD1B79CCC": {
+      "id": "SRC-853CD1B79CCC",
+      "url": "https://github.com/ver",
+      "title": "https://github.com/ver",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:07.726Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
+        "fileName": "vercel-labs-agent-desktop-learnings.md"
+      }
+    },
+    "SRC-D19E7DB14385": {
+      "id": "SRC-D19E7DB14385",
+      "url": "https://github.com/lancedb/lancedb/issues/5204",
+      "title": "https://github.com/lancedb/lancedb/issues/5204",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T01:14:09.547Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
+        "fileName": "lancedb-lancedb-learnings.md"
       }
     }
   }

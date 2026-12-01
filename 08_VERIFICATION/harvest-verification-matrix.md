@@ -14834,3 +14834,6 @@
 | `CYCLE-20261201-HUS8` | `2026-12-01T00:54:05.336Z` | `langchain4j/langchain4j` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11477` | Yes (`aeb9b5c4...`) |
 | `CYCLE-20261201-HWX1` | `2026-12-01T00:54:08.101Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`06932174...`) |
 | `CYCLE-20261201-UWPL` | `2026-12-01T01:04:14.361Z` | `meta-models/Muse-Spark-Open-816B-A42B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-models-muse-spark-open-816b-a42b-learnings.md` | Yes (`cd74990a...`) |
+| `CYCLE-20261201-7726` | `2026-12-01T01:13:47.646Z` | `black-forest-labs/flux-3-image-klein-comfy` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md` | Yes (`c283d1b9...`) |
+| `CYCLE-20261201-77WK` | `2026-12-01T01:13:48.740Z` | `vercel-labs/agent-desktop` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md` | Yes (`d600c360...`) |
+| `CYCLE-20261201-7IGH` | `2026-12-01T01:14:02.417Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11478` | Yes (`1fd3f471...`) |

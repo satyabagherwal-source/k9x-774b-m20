@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T01:04:29.986Z",
+  "last_updated": "2026-12-01T01:14:10.354Z",
   "total_verified_learnings": 9168,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28206,
+  "total_items": 28210,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -217726,8 +217726,8 @@
       "slug": "lancedb-lancedb",
       "platform": "github",
       "source_url": "https://github.com/lancedb/lancedb",
-      "source_version": "9a791076",
-      "content_hash": "4397dc4885cd9ed9a175a99fdc240ca883c4173e6484ed942326e2217a5bf0f0",
+      "source_version": "b29666cb",
+      "content_hash": "1fd3f4717c6db4b9dc1be3698b5e35f0322f6234cea63d07ecf62946f00991e0",
       "dossier_path": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/lancedb-lancedb-learnings.md",
       "promoted_rules": [
@@ -217820,6 +217820,11 @@
           "number": 11328,
           "title": "align Lance revision for strict FTS prewarm",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11478,
+          "title": "fix!: guard remote index routes against dot segments",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -217827,7 +217832,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T04:36:24.295Z",
+      "verified_at": "2026-12-01T01:14:02.094Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -217881,10 +217886,10 @@
       "relative_path": "08_VERIFICATION/lancedb-lancedb-verification-protocol-empirical-defect-shield-for-lancedb-lanced.md",
       "title": "Verification Protocol: Empirical Defect Shield for lancedb/lancedb",
       "repository": "lancedb/lancedb",
-      "source_version": "9a791076",
-      "content_hash": "a253bbded2151dae1ebefc9749a496cd7813e2ef23c4656cc0aaaf01b5f9048f",
+      "source_version": "b29666cb",
+      "content_hash": "a460e4d097c5b4437d9066a64f8ba3452f6ad65cb49d593a67df16ecef8854df",
       "domain_letter": "K",
-      "persisted_at": "2026-11-30T04:36:25.664Z"
+      "persisted_at": "2026-12-01T01:14:03.275Z"
     },
     "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants": {
       "item_id": "domain_intelligence-technical-construction-intelligence-nvidia-cuda-rust-learnings-core-invariants",
@@ -219195,8 +219200,8 @@
       "slug": "vercel-labs-agent-desktop",
       "platform": "github",
       "source_url": "https://github.com/vercel-labs/agent-desktop",
-      "source_version": "e3d65c25",
-      "content_hash": "d70139f2fc186189634da0df6f36bdf1639c3596db6c8a41cf4234c7cfe43e4e",
+      "source_version": "43d839c1",
+      "content_hash": "d600c360f0c5a2421b025b88a05a65c4c5b6773f3a484b0f2300c08c35279dcb",
       "dossier_path": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/vercel-labs-agent-desktop-learnings.md",
       "promoted_rules": [
@@ -219241,7 +219246,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T14:46:39.112Z",
+      "verified_at": "2026-12-01T01:13:48.441Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -219283,10 +219288,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-vercel-labs-agent-desktop-research-knowledge-intelligence-vercel-labs-agent-desk.md",
       "title": "Research & Knowledge Intelligence: vercel-labs/agent-desktop Core Invariants",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "b0b7277b",
-      "content_hash": "7a22cda682cacc7e05fa5ad09a5036c9f1298beb4499e92e599f3d1acde12539",
+      "source_version": "43d839c1",
+      "content_hash": "24be304cf691f88df6c2f17e202429e18f132b8ca9df7c48da75b9bf3e96f85b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-13T22:17:32.544Z"
+      "persisted_at": "2026-12-01T01:13:49.371Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vercel-labs-agent-desktop": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vercel-labs-agent-desktop",
@@ -219295,10 +219300,10 @@
       "relative_path": "08_VERIFICATION/vercel-labs-agent-desktop-verification-protocol-empirical-defect-shield-for-verc.md",
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs/agent-desktop",
       "repository": "vercel-labs/agent-desktop",
-      "source_version": "e3d65c25",
-      "content_hash": "4c38d183e35fe65d2f2ab7b2f99c48541b5ba11774a218b2ea14d9c1691216ff",
+      "source_version": "43d839c1",
+      "content_hash": "62ea01362d1a90d560632b7ad1ed0d8cff2805889b5500a90ea5fbb41d3832c7",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:46:40.385Z"
+      "persisted_at": "2026-12-01T01:13:49.672Z"
     },
     "learn-github-nginx-kubernetes-ingress": {
       "learning_id": "learn-github-nginx-kubernetes-ingress",
@@ -219456,9 +219461,9 @@
       "title": "Research & Knowledge Intelligence: vercel-labs-agent-desktop-learnings Core Invariants",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "f25799dc1443d7055f9becfcff5c1fba2374df3e6835d1410a4055d0d595f7ec",
+      "content_hash": "f1e040de85ff6b5214aa536e89d0fb3d3e00b4a9a40091cc4bfff9d1faf470f9",
       "domain_letter": "D",
-      "persisted_at": "2026-11-13T22:17:43.691Z"
+      "persisted_at": "2026-12-01T01:14:08.344Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-vercel-labs-agent-desktop-lear": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-vercel-labs-agent-desktop-lear",
@@ -219468,9 +219473,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for vercel-labs-agent-desktop-learnings",
       "repository": "vercel-labs-agent-desktop-learnings",
       "source_version": "HEAD",
-      "content_hash": "861620a9992bc262302141be6489444009f501f1921ad5b86059abad9722d205",
+      "content_hash": "ef7dd2e99a70d7a7ed0dfb236cc63a60cf1885978695721168a38f10538ac0d9",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T14:46:56.782Z"
+      "persisted_at": "2026-12-01T01:14:08.592Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-comfy-org-minimax-h3-learnings-core-invariant",
@@ -248038,7 +248043,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "d36f86d772150663ff5500253c2e926ef991436604d969c1f297bc36ca758933",
+      "content_hash": "c283d1b97b3658d4731571f8a8914b837b79aae5ac37fa3580c0bada492d56dd",
       "dossier_path": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-black-forest-labs-flux-3-image-klein-comfy-learnings.md",
       "promoted_rules": [],
@@ -248047,7 +248052,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T09:08:04.390Z",
+      "verified_at": "2026-12-01T01:13:47.290Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -248064,9 +248069,9 @@
       "title": "Research & Knowledge Intelligence: black-forest-labs/flux-3-image-klein-comfy Core Invariants",
       "repository": "black-forest-labs/flux-3-image-klein-comfy",
       "source_version": "hf-black-forest-labs-flux-3-image-klein-comfy",
-      "content_hash": "8a7a7e55aa71e8c176d96988e87daad695316e9832562404e90fcc407617567d",
+      "content_hash": "c0b05d3a333e0d4d843e495fc6967c93b82bcc4825fcadf58f7fd56ffe4ccc53",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T09:08:04.834Z"
+      "persisted_at": "2026-12-01T01:13:47.946Z"
     },
     "learn-github-kuddev-pebrel": {
       "learning_id": "learn-github-kuddev-pebrel",
@@ -248199,9 +248204,9 @@
       "title": "Research & Knowledge Intelligence: hf-black-forest-labs-flux-3-image-klein-comfy-learnings Core Invariants",
       "repository": "hf-black-forest-labs-flux-3-image-klein-comfy-learnings",
       "source_version": "HEAD",
-      "content_hash": "e357b8b06d0150f57205c66bfef3795c2dd28bb78fe40c5b9bfbe8f5ab022015",
+      "content_hash": "167405b18541969cf49eb3bce500f397b34b224630ff3f3b30f44bb24aa95188",
       "domain_letter": "D",
-      "persisted_at": "2026-11-27T09:08:12.008Z"
+      "persisted_at": "2026-12-01T01:14:09.133Z"
     },
     "learn-github-zeronsh-zeron": {
       "learning_id": "learn-github-zeronsh-zeron",
@@ -251334,10 +251339,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-lancedb-lancedb-technical-construction-intelligence-lancedb-lancedb-core-invaria.md",
       "title": "Technical Construction Intelligence: lancedb/lancedb Core Invariants",
       "repository": "lancedb/lancedb",
-      "source_version": "9a791076",
-      "content_hash": "9dc3c3af60a0817f8758e66c486dea5c8949146e4aeea402d13fcad689e8b91c",
+      "source_version": "b29666cb",
+      "content_hash": "ae7520d92e5fb269e1e2cba0750bb6d84236606b8cf8b23d1b973681610734ac",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T04:36:25.345Z"
+      "persisted_at": "2026-12-01T01:14:02.977Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb",
@@ -251558,9 +251563,9 @@
       "title": "Technical Construction Intelligence: lancedb-lancedb-learnings Core Invariants",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "574bbdb0685c756b17c8c145065a8851df8dea2af35da5b86b1482334d690fca",
+      "content_hash": "76845f5c83a8bcbd2d5ac7610a09541669ef10d61086ecde8dacc7dd33552c4a",
       "domain_letter": "H",
-      "persisted_at": "2026-11-28T08:40:13.349Z"
+      "persisted_at": "2026-12-01T01:14:10.115Z"
     },
     "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings": {
       "item_id": "architecture_decision-adr-subsystem-boundary-modular-decoupling-in-lancedb-lancedb-learnings",
@@ -251582,9 +251587,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for lancedb-lancedb-learnings",
       "repository": "lancedb-lancedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "fafa1d2d3930b9174991fef0e172fb79c287c7fac55668455700d2636f0e2d02",
+      "content_hash": "33641640ff0938b07968834e6678b53639762667bfcb1e80c9484d83c58d333a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T08:40:13.625Z"
+      "persisted_at": "2026-12-01T01:14:10.354Z"
     },
     "learn-github-thaw-app-thaw": {
       "learning_id": "learn-github-thaw-app-thaw",
@@ -388814,6 +388819,56 @@
       "content_hash": "741310d287015ac23cade949878935ecfcd36dc37b619350b14b3aa21dc0622c",
       "domain_letter": "H",
       "persisted_at": "2026-12-01T00:54:12.489Z"
+    },
+    "candidate_directive-1-4-0": {
+      "item_id": "candidate_directive-1-4-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7874-1-4-0.md",
+      "title": "1.4.0",
+      "repository": "vercel-labs/agent-desktop",
+      "source_version": "43d839c1",
+      "content_hash": "834a5f698ed8788dca84a22cf044057e873c5bf9c0c80e2edeb95c37bdf1219a",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T01:13:49.121Z"
+    },
+    "rule-11478": {
+      "learning_id": "rule-11478",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11478,
+      "title": "fix!: guard remote index routes against dot segments",
+      "source_url": "https://github.com/lancedb/lancedb",
+      "source_version": "b29666cb",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T01:14:02.094Z"
+    },
+    "candidate_directive-fix-guard-remote-index-routes-against-dot-segments": {
+      "item_id": "candidate_directive-fix-guard-remote-index-routes-against-dot-segments",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7O7N-fix-guard-remote-index-routes-against-dot-segments.md",
+      "title": "fix!: guard remote index routes against dot segments",
+      "repository": "lancedb-lancedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "8304f7cb6bda66fc7b604cbd95a7b6adf65040fb2aa8bd3243c33701ad7fa6f5",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T01:14:09.875Z"
+    },
+    "candidate_directive-release-1-4-0": {
+      "item_id": "candidate_directive-release-1-4-0",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-7MTA-release-1-4-0.md",
+      "title": "release): 1.4.0",
+      "repository": "vercel-labs-agent-desktop-learnings",
+      "source_version": "HEAD",
+      "content_hash": "c0e7d1220a7e9166311e5bfc99753fe7d7bde05af9547a579e94c1ae483b65a5",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T01:14:08.063Z"
     }
   },
   "ai-builder-brain": {
