@@ -1,20 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-PGVG",
-    "timestamp": "2026-11-30T09:08:13.612Z",
-    "repository": "doobidoo/mcp-memory-service",
-    "learningId": "learn-github-doobidoo-mcp-memory-service",
-    "contentHash": "02786848f040dc3ed7fc2b3203608e0e655a9f4400093cfe2227c53f7b92e6f2",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-57NL",
     "timestamp": "2026-11-30T09:20:28.161Z",
     "repository": "google-bert/bert-base-uncased",
@@ -7490,6 +7475,21 @@
     "repository": "hexgrad/Kokoro-82M",
     "learningId": "learn-huggingface-hexgrad-kokoro-82m",
     "contentHash": "5147776cc7662988123f7f0ed7b45c72d4e59922634bd77d79e56e66f398353e",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-MTRE",
+    "timestamp": "2026-12-01T20:33:41.162Z",
+    "repository": "meta-llama/Meta-Llama-3-8B",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b",
+    "contentHash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
     "barriers": {

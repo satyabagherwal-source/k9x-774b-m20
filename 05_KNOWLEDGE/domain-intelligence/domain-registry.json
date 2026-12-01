@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T20:20:35.063Z",
+  "last_updated": "2026-12-01T20:33:55.919Z",
   "total_records": 3107,
   "domains": {
     "A": {
@@ -9840,8 +9840,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "fd227b22ecd3466c782474c9e0fd70eaf8f417c9d4d68567b48f93930725bbf3",
-      "created_at": "2026-12-01T20:20:33.349Z"
+      "content_hash": "80d7d1cd6984b278616f0372deba4077b46d6e38ba8519b5501cbdc2a2020a47",
+      "created_at": "2026-12-01T20:33:55.919Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -12498,8 +12498,8 @@
       "title": "Technical Construction Intelligence: zoontek-react-native-permissions-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zoontek-react-native-permissions-learnings-technical-construction-intelligence-z.md",
       "repository": "zoontek-react-native-permissions-learnings",
-      "content_hash": "70e1da5422f0ad93156ae68fc1cf9f36d1c331ca8ac2aa56433b2919df3c2c6d",
-      "created_at": "2026-12-01T16:50:07.543Z"
+      "content_hash": "64641823e5e8b8485c3fb4d68fc5e26bff30f962e0c746549015970ec6245bd3",
+      "created_at": "2026-12-01T20:33:54.678Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hexgrad-kokoro-82m-core-invariants",
@@ -12612,8 +12612,8 @@
       "title": "Research & Knowledge Intelligence: meta-llama/Meta-Llama-3-8B Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-research-knowledge-intelligence-meta-llama-meta-ll.md",
       "repository": "meta-llama/Meta-Llama-3-8B",
-      "content_hash": "8e19eb35f712ed39e0602f9df7b7f0831ec7afdc2ced929622e4f1ee911299ff",
-      "created_at": "2026-11-30T11:15:48.798Z"
+      "content_hash": "09578c1391f54c7e48abd7f039ad62084929e2d326046282b842c5dae89783d2",
+      "created_at": "2026-12-01T20:33:41.473Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-core-invariants",
@@ -12678,8 +12678,8 @@
       "title": "Research & Knowledge Intelligence: hf-meta-llama-meta-llama-3-8b-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-meta-llama-meta-llama-3-8b-learnings-research-knowledge-intelligence-hf-meta-.md",
       "repository": "hf-meta-llama-meta-llama-3-8b-learnings",
-      "content_hash": "980d3081b6178840332580527ec0493e3ea753a543bbf9f4e40a5126799f7e47",
-      "created_at": "2026-11-30T11:16:00.169Z"
+      "content_hash": "fecc6064409a97e83319056d8b7a945b290a9843dc9d6ad20673f9ad9b229061",
+      "created_at": "2026-12-01T20:33:53.495Z"
     },
     "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-ontos-ai-knowhere-learnings-core-invariants",

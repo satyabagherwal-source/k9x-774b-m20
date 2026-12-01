@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T20:20:20.457Z",
+  "last_updated": "2026-12-01T20:33:41.178Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -1055,14 +1055,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-huggingface-meta-llama-meta-llama-3-8b",
-      "content_hash": "d250e9c27eaeb973524769ce320480026e8b7e32314280b516a3705726b32b5c",
-      "verified_at": "2026-11-30T11:15:48.520Z",
+      "content_hash": "57ea90e40a42a7bcec4b4b007e29cbcfc8fc0a9843954767718dd59018fe16ba",
+      "verified_at": "2026-12-01T20:33:41.177Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-30T11:15:48.520Z"
+      "last_updated": "2026-12-01T20:33:41.177Z"
     },
     "hexgrad/Kokoro-82M": {
       "repository": "hexgrad/Kokoro-82M",
