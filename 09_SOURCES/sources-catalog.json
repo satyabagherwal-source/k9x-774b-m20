@@ -905,8 +905,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
     "sourceVersion": "hf-meta-llama-meta-llama-3-8b-instruct",
     "license": "Open-Source",
-    "contentHash": "4fd5ef50bc52aaafc4cc7a2f58a88a09af0f8c40fd2cdb2f177e6081e2954868",
-    "lastHarvestedAt": "2026-11-30T12:54:23.815Z",
+    "contentHash": "2ef37d094b43ec2f11109eff42ccadc02b8382de3650239d2d7e1e14abb35da4",
+    "lastHarvestedAt": "2026-12-01T21:52:15.016Z",
     "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct"
   },
   "hf-openai-gpt-oss-120b": {

@@ -28,8 +28,8 @@
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T21:43:00.927Z",
-    "lastVerified": "2026-12-01T21:43:00.927Z",
+    "lastChecked": "2026-12-01T21:52:26.468Z",
+    "lastVerified": "2026-12-01T21:52:26.468Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -112,8 +112,8 @@
     "officialUrl": "https://github.com/dathere/qsv",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T21:15:03.908Z",
-    "lastVerified": "2026-12-01T21:15:03.908Z",
+    "lastChecked": "2026-12-01T21:52:26.462Z",
+    "lastVerified": "2026-12-01T21:52:26.462Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-dathere-qsv",
@@ -849,12 +849,12 @@
     "lastVerified": "2026-12-01T12:33:20.991Z"
   },
   "rustls-rustls": {
-    "name": "rustls/rustls",
+    "name": "rustls",
     "officialUrl": "https://github.com/rustls/rustls",
     "sourceType": "github",
     "technology": "Rust",
-    "lastChecked": "2026-12-01T17:22:22.617Z",
-    "lastVerified": "2026-12-01T17:22:22.617Z",
+    "lastChecked": "2026-12-01T21:52:21.435Z",
+    "lastVerified": "2026-12-01T21:52:21.435Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-rustls-rustls",
@@ -863,7 +863,8 @@
     "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
-    "compliance": "FREE_TIER_COMPLIANT"
+    "compliance": "FREE_TIER_COMPLIANT",
+    "revisionIdentifier": "4925adde"
   },
   "influxdata-influxdb": {
     "name": "influxdb",
@@ -4100,5 +4101,50 @@
     "lastChecked": "2026-12-01T21:42:58.409Z",
     "revisionIdentifier": "4c10ba4b",
     "lastVerified": "2026-12-01T21:42:58.409Z"
+  },
+  "gitui-org-gitui": {
+    "name": "gitui",
+    "officialUrl": "https://github.com/gitui-org/gitui",
+    "lastChecked": "2026-12-01T21:52:11.370Z",
+    "revisionIdentifier": "d7214ecc",
+    "lastVerified": "2026-12-01T21:52:11.370Z"
+  },
+  "hf-meta-llama-meta-llama-3-8b-instruct": {
+    "name": "meta-llama/Meta-Llama-3-8B-Instruct",
+    "officialUrl": "https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T21:52:14.150Z",
+    "lastVerified": "2026-12-01T21:52:14.150Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-meta-llama-meta-llama-3-8b-instruct",
+    "contentHash": "2ef37d094b43ec2f11109eff42ccadc02b8382de3650239d2d7e1e14abb35da4",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "zseven-w-openpencil": {
+    "name": "openpencil",
+    "officialUrl": "https://github.com/ZSeven-W/openpencil",
+    "lastChecked": "2026-12-01T21:52:16.477Z",
+    "revisionIdentifier": "638fd3b6",
+    "lastVerified": "2026-12-01T21:52:16.477Z"
+  },
+  "openyurtio-openyurt": {
+    "name": "openyurt",
+    "officialUrl": "https://github.com/openyurtio/openyurt",
+    "lastChecked": "2026-12-01T21:52:18.911Z",
+    "revisionIdentifier": "4840e2d1",
+    "lastVerified": "2026-12-01T21:52:18.911Z"
+  },
+  "cozodb-cozo": {
+    "name": "cozo",
+    "officialUrl": "https://github.com/cozodb/cozo",
+    "lastChecked": "2026-12-01T21:52:23.853Z",
+    "revisionIdentifier": "481af058",
+    "lastVerified": "2026-12-01T21:52:23.853Z"
   }
 }

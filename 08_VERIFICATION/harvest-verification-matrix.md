@@ -15122,3 +15122,4 @@
 | `CYCLE-20261201-SI9O` | `2026-12-01T21:34:05.436Z` | `Tongyi-MAI/Z-Image-Turbo` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-tongyi-mai-z-image-turbo-learnings.md` | Yes (`8df86336...`) |
 | `CYCLE-20261201-3QS8` | `2026-12-01T21:42:49.688Z` | `openai/gpt-oss-120b` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-openai-gpt-oss-120b-learnings.md` | Yes (`ee6c686c...`) |
 | `CYCLE-20261201-3SPJ` | `2026-12-01T21:42:52.183Z` | `actix/actix-web` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11642` | Yes (`a01efe09...`) |
+| `CYCLE-20261201-FUZN` | `2026-12-01T21:52:15.011Z` | `meta-llama/Meta-Llama-3-8B-Instruct` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-meta-llama-3-8b-instruct-learnings.md` | Yes (`2ef37d09...`) |
