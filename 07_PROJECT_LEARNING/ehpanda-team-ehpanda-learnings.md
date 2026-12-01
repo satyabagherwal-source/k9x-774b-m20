@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md`  
 > **Source**: github ([https://github.com/EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda))  
-> **Source Version**: `0d2f52d4`  
+> **Source Version**: `3b2ab842`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-23T05:06:38.962Z  
+> **Timestamp**: 2026-12-01T08:45:02.650Z  
 > **Learning ID**: `learn-github-ehpanda-team-ehpanda`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-23T05:06:38.957Z  
+> **Harvest Timestamp**: 2026-12-01T08:45:00.144Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: An unofficial E-Hentai App for iOS built with SwiftUI & TCA.
 - **Primary Language / Ecosystem**: Swift
 - **Discovered Manifests / Configurations**: README.md
-- **Stars / Engagement**: 4068 stars
+- **Stars / Engagement**: 4083 stars
 
 ---
 
@@ -151,8 +151,12 @@ extension AnalyticsSignal {
 
         // MARK: Errors and account
 
-        case .errorSurfaced(let kind):
-            .error(id: kind.rawValue, category: kind.category, parameters: [:])
+        case .errorSurfaced(let kind, let screen):
+            .error(
+                id: kind.rawValue,
+                category: kind.category,
+                parameters: [ParameterKey.errorScreen: screen.rawValue]
+            )
 
         case .loginFailed(let failureKind):
             .signal(
@@ -266,9 +270,7 @@ private enum SignalName {
     static let quickSearchPanelOpened = "Search.quickSearchPanelOpened"
     static let savedSearchUsed = "Search.quickSearchWordUsed"
     static let tagTapped = "Search.tagTapped"
-    static let readingSessionEnded = "Reading.sessionEnded"
-    static let downloadStateChanged = "Download.stateChanged"
-    static le
+    static let readin
 ```
 
 ### Core Architecture Module: `AppPackage/Sources/AppComponents/AppAlertState.swift`
@@ -396,10 +398,43 @@ public struct AppAlertTextFieldState: Equatable, Hashable, Sendable {
 
     public var placeholder: TextState
     public var keyboard: Keyboard
+    /// Holds every button but the cancel one while the field's text, trimmed of whitespace and newlines, is empty.
+    ///
+    /// For an alert whose action means nothing without a value, such as naming a new tag set (N-3 of quick
+    /// 261126-pfh). A native alert cannot check its own field, and any button closes it: a button the reducer would
+    /// only refuse would close the alert with nothing done and no word why. Off by default, so an alert that takes
+    /// any text keeps every button enabled; the page jump checks its number itself.
+    public var requiresText: Bool
+    /// The value the field edits, for an alert that changes one, such as a tag set's name (W-1 of quick 261126-wzf);
+    /// nil for an alert that asks for a value afresh.
+    ///
+    /// The host starts the field with it, unselected, for the user to edit (W-1). The alert holds every button but
+    /// Cancel while the trimmed text is still this value: such a button would change nothing, and the reducer would
+    /// only refuse it, closing the alert with no word why.
+    public var editedValue: String?
 
-    public init(placeholder: TextState, keyboard: Keyboard = .default) {
+    public init(
+        placeholder: TextState,
+        keyboard: Keyboard = .default,
+        requiresText: Bool = false,
+        editedValue: String? = nil
+    ) {
         self.placeholder = placeholder
         self.keyboard = keyboard
+        self.requiresText = requiresText
+        self.editedValue = editedValue
+    }
+
+    /// Whether a button of `role` can be tapped while the field holds `text`: Cancel always; any other button unless
+    /// the field `requiresText` and `text` holds nothing but whitespace and newlines, or `text`, trimmed of them, is
+    /// still the `editedValue`.
+    public func enablesButton(role: ButtonStateRole?, text: String) -> Bool {
+        guard role != .cancel else { return true }
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if requiresText, trimmed.isEmpty {
+            return false
+        }
+        return trimmed != editedValue
     }
 }
 
@@ -459,64 +494,19 @@ extension AppAlertState where Action == Never {
             message: caption.map({ TextState($0) })
         )
     }
-    public static var savedToPhotoLibrary: Self {
-        .success(caption: .savedToPhotoLibrary)
-    }
-    public static var copiedToClipboardSucceeded: Self {
-        .success(caption: .copiedToClipboard)
-    }
-}
 
-// MARK: - Native alert presentation
-extension View {
-    /// Presents a **native** system alert when presentation state held in a store becomes non-`nil`,
-    /// mirroring TCA's `.alert(_:)`. Drive it with a presented store scope:
-    ///
-    /// ```swift
-    /// .appAlert($store.scope(state: \.alert, action: \.alert))
-    /// ```
-    ///
-    /// Tapping a button sends that button's action through the presentation store and dismisses the
-    /// alert automatically — ``AppAlertState`` is ephemeral, just like a system alert. With no
-    /// buttons, SwiftUI adds its own system-localized "OK".
-    @MainActor
-    public func appAlert<Action>(
-        _ item: Binding<Store<AppAlertState<Action>, Action>?>
-    ) -> some View {
-        modifier(AppAlertViewModifier(item: item, text: nil))
-    }
-
-    /// Same as ``appAlert(_:)`` but also renders the alert's ``AppAlertState/TextFieldState`` (if any),
-    /// binding it to `text` and auto-focusing it so the keyboard is up the moment the alert appears —
-    /// native `.alert` no longer focuses its first field on its own. `text` lives in the host reducer's
-    /// state, e.g. `.appAlert($store.scope(state: \.alert, action: \.alert), text: $store.pageIndex)`.
-    @MainActor
-    public func appAlert<Action>(
-        _ item: Binding<Store<AppAlertState<Action>, Action>?>,
-        text: Binding<String>
-    ) -> some View {
-        modifier(AppAlertViewModifier(item: item, text: text))
-    }
-}
-
-private struct AppAlertViewModifier<Action>: ViewModifier {
-    @Binding var item: Store<AppAlertState<Action>, Action>?
-    let text: Binding<String>?
-    @FocusState private var isFieldFocused: Bool
-
-    func body(content: Content) -> some View {
-        content.alert(
-            item.map({ Text($0.title) }) ?? Text(verbatim: ""),
-            isPresented: Binding($item),
-            presenting: item,
-            actions: { store in
-                if let textField = store.textField, let text {
-                    TextField(String(state: textField
+    /// A success toast whose title names the change, for one the app made on its own, where the plain Success title
+    /// would not say what happened. The caption says why.
+    public static func success(title: LocalizedStringResource, caption: LocalizedStringResource) -> Self {
+        .init(
+            style: .toast(icon: .success, autoHide: true),
+     
 ```
 
 ### Core Architecture Module: `AppPackage/Sources/AppComponents/StateViews.swift`
 ```
 public import AppModels
+import AppTools
 import CasePathsCore
 public import Resources
 import SFSafeSymbols
@@ -538,6 +528,11 @@ public struct LoadingView: View {
     }
 }
 
+/// The row under a gallery list that fetches the next page: a spinner while loading, a retry glyph once a fetch
+/// failed, nothing otherwise.
+///
+/// The whole row is the retry control, not the glyph alone: a List row activates its Button wherever it is tapped,
+/// and the grid gives the row the same reach, so a pointer highlight over the row promises exactly what a tap does.
 public struct FetchMoreFooter: View {
     private let loadingState: LoadingState
     private let retryAction: (() -> Void)?
@@ -555,6 +550,8 @@ public struct FetchMoreFooter: View {
                 .labelStyle(.iconOnly)
                 .foregroundStyle(.red)
                 .imageScale(.large)
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .contentShape(.rect)
         }
         .animation(.default) {
             $0.visible(loadingState.is(\.failed))
@@ -565,7 +562,6 @@ public struct FetchMoreFooter: View {
                     $0.visible(loadingState == .loading)
                 }
         }
-        .frame(maxWidth: .infinity, minHeight: 50)
     }
 }
 
@@ -582,6 +578,7 @@ public struct NotLoginView: View {
         } actions: {
             Button(.RLocalizable.login, action: action)
                 .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                .interactiveHover(.highlight, in: .capsule)
                 .padding()
         }
     }
@@ -590,29 +587,63 @@ public struct NotLoginView: View {
 public struct ErrorView: View {
     private let error: AppError
     private let buttonTitle: LocalizedStringResource
+    private let showsSymbol: Bool
+    private let secondaryTitle: LocalizedStringResource?
+    private let secondaryAction: (() -> Void)?
     private let action: (() -> Void)?
 
+    /// - Parameters:
+    ///   - showsSymbol: Whether the error's symbol is drawn above its title; a view with little height leaves it out
+    ///     so the title and the text stay in view.
+    ///   - secondaryTitle: A second button's title, drawn above the first, 8 pt apart, in the same style (My Tags'
+    ///     Open in Browser, design approved 2026-11-22); shown only with `secondaryAction`.
     public init(
         error: AppError,
         buttonTitle: LocalizedStringResource = .RLocalizable.retry,
+        showsSymbol: Bool = true,
+        secondaryTitle: LocalizedStringResource? = nil,
+        secondaryAction: (() -> Void)? = nil,
         action: (() -> Void)? = nil
     ) {
         self.error = error
         self.buttonTitle = buttonTitle
+        self.showsSymbol = showsSymbol
+        self.secondaryTitle = secondaryTitle
+        self.secondaryAction = secondaryAction
         self.action = action
     }
 
     public var body: some View {
         ContentUnavailableView {
-            Label(error.localizedDescription, systemSymbol: error.symbol)
+            if showsSymbol {
+                Label(error.localizedDescription, systemSymbol: error.symbol)
+            } else {
+                // Still a label, so the title keeps the unavailable view's title style.
+                Label {
+                    Text(error.localizedDescription)
+                } icon: {
+                    EmptyView()
+                }
+            }
         } description: {
             if !error.alertText.isEmpty {
                 Text(error.alertText)
             }
         } actions: {
-            if let action {
+            if let secondaryTitle, let secondaryAction {
+                VStack(spacing: 8) {
+                    Button(secondaryTitle, action: secondaryAction)
+                        .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    if let action {
+                        Button(buttonTitle, action: action)
+                            .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    }
+                }
+                .padding()
+            } else if let action {
                 Button(buttonTitle, action: action)
                     .buttonStyle(.glass(.regular.tint(.init(.systemGray5))))
+                    .interactiveHover(.highlight, in: .capsule)
                     .padding()
             }
         }
@@ -634,6 +665,75 @@ public extension TextState {
     /// `LocalizedStringKey` initializers inside `ButtonState`/`ConfirmationDialogState` builders.
     init(localized resource: LocalizedStringResource) {
         self.init(verbatim: String(localized: resource))
+    }
+}
+
+```
+
+### Core Architecture Module: `AppPackage/Sources/AppModels/Download/DownloadQueueOperation.swift`
+```
+/// A change to where a gallery waits in the download queue (B-2). `isApplicable(status:place:)` is the predicate the
+/// downloads menu, its VoiceOver actions and the coordinator all read, so an item that is hidden and a request that
+/// is refused cannot disagree (B-5).
+public enum DownloadQueueOperation: String, CaseIterable, Sendable {
+    case downloadNow
+    case downloadNext
+    case moveUp
+    case moveDown
+    case downloadLast
+
+    /// Whether the operation applies to a gallery with this display status and waiting place. Download Now applies
+    /// to any waiting item, with or without a known place, and to a paused item (`.inactive`). Download Next applies
+    /// to a paused item (`.inactive`) and to a waiting item that is not already next (position above 1); Move Up
+    /// to a waiting item that is not first; Move Down and Download Last to a waiting item that is not last
+    /// (position below the waiting count). No other status offers any, and a waiting item without a known place
+    /// offers no position-dependent operation.
+    public func isApplicable(status: DownloadDisplayStatus, place: DownloadQueuePlace?) -> Bool {
+        switch self {
+        case .downloadNow:
+            return status == .queued || status == .inactive
+        case .downloadNext:
+            switch status {
+            case .inactive:
+                return true
+            case .queued:
+                return (place?.position ?? 0) > 1
+            case .active, .updateAvailable, .error, .completed:
+                return false
+            }
+        case .moveUp:
+            return status == .queued && (place?.position ?? 0) > 1
+        case .moveDown, .downloadLast:
+            guard status == .queued, let place else { return false }
+            return place.position < place.waitingCount
+        }
+    }
+}
+
+```
+
+### Core Architecture Module: `AppPackage/Sources/AppModels/Download/DownloadQueuePlace.swift`
+```
+/// A waiting download's place among the waiting downloads. A waiting item is a gallery whose display status
+/// is `.queued`; position 1 is the next to start. The coordinator derives places from the persisted queue on
+/// every read and nothing stores them; they drive the waiting group's order and the badge's VoiceOver reading
+/// (A-1, B-6).
+public struct DownloadQueuePlace: Equatable, Sendable {
+    public let position: Int
+    public let waitingCount: Int
+
+    public init(position: Int, waitingCount: Int) {
+        self.position = position
+        self.waitingCount = waitingCount
+    }
+
+    public static func places(forWaitingGIDs gids: [String]) -> [String: DownloadQueuePlace] {
+        Dictionary(
+            gids.enumerated().map({ offset, gid in
+                (gid, DownloadQueuePlace(position: offset + 1, waitingCount: gids.count))
+            }),
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 }
 
@@ -718,7 +818,6 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             text: String,
             isVotedUp: Bool,
             isVotedDown: Bool,
-            textColor: Color? = nil,
             backgroundColor: Color? = nil,
             voteStrength: VoteStrength? = nil
         ) {
@@ -726,7 +825,6 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             self.text = text
             self.isVotedUp = isVotedUp
             self.isVotedDown = isVotedDown
-            self.textColor = textColor
             self.backgroundColor = backgroundColor
             self.voteStrength = voteStrength
         }
@@ -739,16 +837,14 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
             return tag.namespace == .temp ? text : [namespace, text].joined(separator: ":")
         }
         public func serachKeyword(tag: GalleryTag) -> String {
-            let keyword = text.contains(" ") ? "\"\(text)$\"" : "\(text)$"
-            let namespace = tag.namespace?.abbreviation ?? tag.namespace?.rawValue ?? tag.rawNamespace.lowercased()
-            return tag.namespace == .temp ? keyword : [namespace, keyword].joined(separator: ":")
+            GalleryTag.searchKeyword(rawNamespace: tag.rawNamespace, text: text)
         }
 
         public let rawNamespace: String
         public let text: String
         public let isVotedUp: Bool
         public let isVotedDown: Bool
-        public let textColor: Color?
+        /// The tag's colour on a list page, which stands in for its My Tags colour until the cache has loaded.
         public let backgroundColor: Color?
         /// Nil preserves old cached records without inventing a vote strength.
         public let voteStrength: VoteStrength?
@@ -757,6 +853,16 @@ public struct GalleryTag: Codable, Equatable, Hashable, Identifiable, Sendable {
     public var id: String { rawNamespace }
     public var namespace: TagNamespace? {
         .init(rawValue: rawNamespace)
+    }
+
+    /// The search a tap on a tag in Detail makes: `namespace:tag$`, the namespace abbreviated where the site has an
+    /// abbreviation, the tag quoted when it holds a space, and a temp tag without its namespace. My Tags' Show
+    /// Galleries makes the same search (J-1 of quick 261126-wzj).
+    public static func searchKeyword(rawNamespace: String, text: String) -> String {
+        let tagNamespace = TagNamespace(rawValue: rawNamespace)
+        let keyword = text.contains(" ") ? "\"\(text)$\"" : "\(text)$"
+        let namespace = tagNamespace?.abbreviation ?? tagNamespace?.rawValue ?? rawNamespace.lowercased()
+        return tagNamespace == .temp ? keyword : [namespace, keyword].joined(separator: ":")
     }
 
     public let rawNamespace: String
@@ -922,6 +1028,20 @@ public enum AppInfo {
         nonEmptyInfoDictionaryString(forKey: "TelemetryDeckSalt")
     }
 
+    /// The crash reporting project's write-only ingestion key (a DSN), substituted into the bundle at
+    /// build time from the `SENTRY_DSN` build setting.
+    ///
+    /// `nil` is the intended state for builds from source, forks, local, test-host and preview builds,
+    /// which therefore never start crash reporting. Only the release workflows supply the value, from the
+    /// `SENTRY_DSN` repository secret as a command-line build setting.
+    ///
+    /// There is deliberately no xcconfig default or local override: xcconfig parsing treats `//` as a
+    /// comment and would cut a DSN at `https:`, and no local build needs one, because the start rule
+    /// refuses every Debug build.
+    public static var sentryDSN: String? {
+        nonEmptyInfoDictionaryString(forKey: "SentryDSN")
+    }
+
     /// Reads a bundle metadata string, collapsing the three absent-value shapes onto one `nil`: a
     /// missing key, a value that is not a string, and the empty string that an unfilled `$(VAR)`
     /// substitution leaves behind. One nil condition is what lets callers gate on a single check.
@@ -943,332 +1063,19 @@ public enum AppInfo {
 
 ```
 
-### Core Architecture Module: `AppPackage/Sources/AppModels/Utilities/Defaults+Runtime.swift`
-```
-public import AppTools
-import CoreGraphics
-public import Foundation
-
-// Runtime-derived defaults that depend on app utilities, such as the active gallery host.
-// They live in the utilities layer so AppModels.Defaults stays free of that dependency.
-extension Defaults {
-    public struct FrameSize {
-        public static let cardCellHeight: CGFloat = Defaults.ImageSize.headerH + 20 * 2
-    }
-}
-
-extension Defaults.URL {
-    public static func api(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "api.php")
-    }
-
-    public static func myTags(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "mytags")
-    }
-
-    public static func uConfig(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "uconfig.php")
-    }
-
-    public static func galleryPopups(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "gallerypopups.php")
-    }
-
-    public static func galleryTorrents(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "gallerytorrents.php")
-    }
-
-    public static func popular(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "popular")
-    }
-
-    public static func watched(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "watched")
-    }
-
-    public static func favorites(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "favorites.php")
-    }
-
-    public static func toplist(host: GalleryHost) -> Foundation.URL {
-        host.url.appending(path: "toplist.php")
-    }
-}
-
-```
-
-### Core Architecture Module: `AppPackage/Sources/AppModels/Utilities/URLUtil.swift`
-```
-import AppTools
-public import Foundation
-
-public struct URLUtil {
-    // Fetch
-    public static func searchList(host: GalleryHost, keyword: String, filter: Filter) -> URL {
-        host.url.appending(queryItems: [.fSearch: keyword]).applyingFilter(filter)
-    }
-
-    public static func moreSearchList(
-        host: GalleryHost,
-        keyword: String,
-        filter: Filter,
-        lastID: String
-    ) -> URL {
-        host.url.appending(queryItems: [.fSearch: keyword, .next: lastID]).applyingFilter(filter)
-    }
-
-    public static func frontPageList(host: GalleryHost, filter: Filter) -> URL {
-        host.url.applyingFilter(filter)
-    }
-
-    public static func moreFrontPageList(
-        host: GalleryHost,
-        filter: Filter,
-        lastID: String
-    ) -> URL {
-        host.url.appending(queryItems: [.next: lastID]).applyingFilter(filter)
-    }
-
-    public static func popularList(host: GalleryHost, filter: Filter) -> URL {
-        Defaults.URL.popular(host: host).applyingFilter(filter)
-    }
-
-    public static func watchedList(
-        host: GalleryHost,
-        filter: Filter,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.watched(host: host)
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-        }
-        return url.applyingFilter(filter)
-    }
-
-    public static func moreWatchedList(
-        host: GalleryHost,
-        filter: Filter,
-        lastID: String,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.watched(host: host).appending(queryItems: [.next: lastID])
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-        }
-        return url.applyingFilter(filter)
-    }
-
-    public static func favoritesList(
-        host: GalleryHost,
-        favIndex: Int,
-        keyword: String = "",
-        sortOrder: FavoritesSortOrder? = nil
-    ) -> URL {
-        var url = Defaults.URL.favorites(host: host)
-        if favIndex != -1 {
-            url.append(queryItems: [.favcat: String(favIndex)])
-        } else {
-            url.append(queryItems: [.favcat: .all])
-        }
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-            url.append(queryItems: [.sn: .filterOn, .st: .filterOn, .sf: .filterOn])
-        }
-        if let sortOrder = sortOrder {
-            url.append(queryItems: [
-                .inlineSet: sortOrder == .favoritedTime
-                    ? .sortOrderByFavoritedTime : .sortOrderByUpdateTime
-            ])
-        }
-        return url
-    }
-
-    public static func moreFavoritesList(
-        host: GalleryHost,
-        favIndex: Int,
-        lastID: String,
-        lastTimestamp: String,
-        keyword: String = ""
-    ) -> URL {
-        var url = Defaults.URL.favorites(host: host)
-            .appending(queryItems: [.next: [lastID, lastTimestamp].joined(separator: "-")])
-        if favIndex != -1 {
-            url.append(queryItems: [.favcat: String(favIndex)])
-        } else {
-            url.append(queryItems: [.favcat: .all])
-        }
-        if !keyword.isEmpty {
-            url.append(queryItems: [.fSearch: keyword])
-            url.append(queryItems: [.sn: .filterOn, .st: .filterOn, .sf: .filterOn])
-        }
-        return url
-    }
-
-    public static func toplistsList(
-        host: GalleryHost,
-        catIndex: Int,
-        pageNum: Int? = nil
-    ) -> URL {
-        var url = Defaults.URL.toplist(host: host).appending(queryItems: [.topcat: String(catIndex)])
-        if let pageNum = pageNum {
-            url.append(queryItems: [.letterP: String(pageNum)])
-        }
-        return url
-    }
-
-    public static func moreToplistsList(
-        host: GalleryHost,
-        catIndex: Int,
-        pageNum: Int
-    ) -> URL {
-        Defaults.URL.toplist(host: host)
-            .appending(queryItems: [.topcat: String(catIndex), .letterP: String(pageNum)])
-    }
-
-    public static func galleryDetail(url: URL) -> URL {
-        url.appending(queryItems: [.showComments: .one])
-    }
-
-    public static func galleryTorrents(
-        host: GalleryHost,
-        gid: String,
-        token: String
-    ) -> URL {
-        Defaults.URL.galleryTorrents(host: host).appending(queryItems: [.gid: gid, .token: token])
-    }
-
-    // Account Associated Operations
-    public static func addFavorite(
-        host: GalleryHost,
-        gid: String,
-        token: String
-    ) -> URL {
-        Defaults.URL.galleryPopups(host: host)
-            .appending(queryItems: [.gid: gid, .token: token])
-            .appending(queryItems: [.act: .addFavAct])
-    }
-
-    public static func userInfo(uid: String) -> URL {
-        Defaults.URL.forum.appending(queryItems: [.showUser: uid])
-    }
-
-    // Misc
-    public static func detailPage(url: URL, pageNum: Int) -> URL {
-        url.appending(queryItems: [.letterP: String(pageNum)])
-    }
-
-    public static func combinedPreviewURL(plainURL: URL, width: String, height: String, offset: String) -> URL {
-        plainURL
-            .appending(queryItems: [.ehpandaWidth: width])
-            .appending(queryItems: [.ehpandaHeight: height])
-            .appending(queryItems: [.ehpandaOffset: offset])
-    }
-
-    // GitHub
-    public static func githubAPI(repoName: String) -> URL {
-        Defaults.URL.githubAPI.appending(path: "\(repoName)/releases/latest")
-    }
-}
-
-// MARK: Combining (Filter)
-private extension URL {
-    func applyingFilter(_ filter: Filter) -> URL {
-        var queryItems1 = [Defaults.URL.Component.Key: String]()
-        var queryItems2 = [Defaults.URL.Component.Key: Defaults.URL.Component.Value]()
-
-        applyingCategoryFilter(filter, queryItems1: &queryItems1)
-
-        if !filter.advanced { return appending(queryItems: queryItems1).appending(queryItems: queryItems2) }
-        queryItems2[.advSearch] = .one
-
-        applyingBasicAdvancedFilter(filter, queryItems2: &queryItems2)
-        applyingMinRatingFilter(filter, queryItems1: &queryItems1)
-        applyingPageRangeFilter(filter, queryItems1: &queryItems1)
-        applyingDisableFilter(filter, queryItems2: &queryItems2)
-
-        return appending(queryItems: queryItems1).appending(queryItems: queryItems2)
-    }
-
-    func applyingCategoryFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        var categoryValue = 0
-        categoryValue += filter.doujinshi ? AppModels.Category.doujinshi.filterValue : 0
-        categoryValue += filter.manga ? AppModels.Category.manga.filterValue : 0
-        categoryValue += filter.artistCG ? AppModels.Category.artistCG.filterValue : 0
-        categoryValue += filter.gameCG ? AppModels.Category.gameCG.filterValue : 0
-        categoryValue += filter.western ? AppModels.Category.western.filterValue : 0
-        categoryValue += filter.nonH ? AppModels.Category.nonH.filterValue : 0
-        categoryValue += filter.imageSet ? AppModels.Category.imageSet.filterValue : 0
-        categoryValue += filter.cosplay ? AppModels.Category.cosplay.filterValue : 0
-        categoryValue += filter.asianPorn ? AppModels.Category.asianPorn.filterValue : 0
-        categoryValue += filter.misc ? AppModels.Category.misc.filterValue : 0
-        if ![0, 1023].contains(categoryValue) {
-            queryItems1[.fCats] = String(categoryValue)
-        }
-    }
-
-    func applyingBasicAdvancedFilter(
-        _ filter: Filter,
-        queryItems2: inout [Defaults.URL.Component.Key: Defaults.URL.Component.Value]
-    ) {
-        if filter.onlyWithTorrents { queryItems2[.fSto] = .filterOn }
-        if filter.expungedGalleries { queryItems2[.fSh] = .filterOn }
-    }
-
-    func applyingMinRatingFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        if filter.minRatingActivated, [2, 3, 4, 5].contains(filter.minRating) {
-            queryItems1[.fSrdd] = String(filter.minRating)
-        }
-    }
-
-    func applyingPageRangeFilter(
-        _ filter: Filter,
-        queryItems1: inout [Defaults.URL.Component.Key: String]
-    ) {
-        guard filter.pageRangeActivated else { return }
-        let minPages = Int(filter.pageLowerBound)
-        let maxPages = Int(filter.pageUpperBound)
-        if let minPages, let maxPages {
-            guard minPages > 0, maxPages > 0, minPages <= maxPages else { return }
-            queryItems1[.fSpf] = String(minPages)
-            queryItems1[.fSpt] = String(maxPages)
-        } else if let minPages, minPages > 0 {
-            queryItems1[.fSpf] = String(minPages)
-        } else if let maxPages, maxPages > 0 {
-            queryItems1[.fSpt] = String(maxPages)
-        }
-    }
-
-    func applyingDisableFilter(
-        _ filter: Filter,
-        queryItems2: inout [Defaults.URL.Component.Key: Defaults.URL.Component.Value]
-    ) {
-        if filter.disableLanguage { queryItems2[.fSfl] = .filterOn }
-        if filter.disableUploader { queryItems2[.fSfu] = .filterOn }
-        if filter.disableTags { queryItems2[.fSft] = .filterOn }
-    }
-}
-
-```
-
 
 ### D2: Asynchronous State & Concurrency
 - Analyzed concurrency guarantees, async pipelines, and event handling from PR resolutions and commit changes.
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
+- **Issue #465** (2026-11-30): **[BUG] Image caching is broken in version 3.0.0**
+  *Symptoms*: ### Description  In version 2.8.1, images that had been viewed were cached normally, and reopening them without clearing the cache did not require re-downloading. After updating to version 3.0.0, I found that all previous cache entries had become invalid. After clearing the cache, images could be cached normally when viewed again, but after exiting the viewer and re-entering, they had to be cached again—even without fully quitting the app. After caching an entire 1.8 GB gallery once, I exited and checked the cache size in Settings, and it was only 800 MB.  ### Checklist  - [x] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  Image caching should persist long-term, just like in version 2.8.1.  ### Actual behavior  Image caching is broken in version 3.0.0  ### Reproduction steps  1. Browse a gallery, wait for the images to download and cache. 2. Then go back to the previous screen. 3. Enter the gallery again to view them.  ### EhPanda version information  3.0.0 (installed via E·Sign)  ### Destination operating system  iOS 26.5.1  ### Destination device  iPhone 17 Pro
+
 - **Issue #464** (2026-11-12): **[BUG] 3.0.0使用过程中会有发热严重的情况**
   *Symptoms*: ### Description  3.0.0使用过程中会有发热严重的情况。  ### Checklist  - [x] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  _No response_  ### Actual behavior  _No response_  ### Reproduction steps  _No response_  ### EhPanda version information  3.0.0  ### Destination operating system  iOS26  ### Destination device  iPhone 16
   **Post-Mortem & Fix Analysis**:
   > EhPanda 3.0 正式版已經發佈了：https://github.com/EhPanda-Team/EhPanda/releases/tag/3.0.0 可以請你更新後再試試看，看看還會不會發熱嗎？如果還是會，麻煩告訴我們發熱時正在使用哪個畫面（例如首頁、閱讀或下載中），以及大概用了多久才開始發熱，這樣我們比較好追查。
-
-- **Issue #458** (2026-07-20): **[BUG] Cannot install 2.8.0 from AltStore source: The file does not exist**
-  *Symptoms*: ### Description  <img width="1206" height="508" alt="Image" src="https://github.com/user-attachments/assets/776a9ea3-dfee-449d-bd13-b5fec61de90f" />  ### Checklist  - [ ] If possible, I've reproduced the issue using the latest version of this app. - [x] This issue hasn't been addressed in an [existing GitHub issue](https://github.com/EhPanda-Team/EhPanda/issues) or [discussion](https://github.com/EhPanda-Team/EhPanda/discussions).  ### Expected behavior  Installs with no errors  ### Actual behavior  NSCocoaErrorDomain 4: EhPanda could not be downloaded. The file doesn’t exist.  ### Reproduction steps  _No response_  ### EhPanda version information  2.8.0  ### Destination operating system  iOS 26.5  ### Destination device  iPhone 17 Pro
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1285,168 +1092,357 @@ private extension URL {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `0d2f52d4` (2026-11-20)
-**Commit Message**: pal: list only the project's entitlements
+### Incident Patch 1: `bce90dcb` (2026-11-30)
+**Commit Message**: ci(20-15): tag the release once on the built commit
 
-**File**: `AltStorePAL.json` (modified, +1/-4)
+Deploy checks the release tag before the build, tags github.sha through the release step, verifies it before the sources are written and no longer moves it. The tests allow no tag-move exception (D-27).
+
+**File**: `.github/workflows/deploy.yml` (modified, +26/-13)
 ```diff
-@@ -116,10 +116,7 @@
-         ]
-       },
-       "appPermissions": {
--        "entitlements": [
--          "beta-reports-active",
--          "get-task-allow"
--        ],
-+        "entitlements": [],
-         "privacy": {
-           "NSPhotoLibraryAddUsageDescription": "We need this permission to save images to your photo library."
-         }
+@@ -11,6 +11,8 @@ name: Deploy
+ # with the release's version and build number (D-26), uploads it to App Store Connect and submits it for notarization
+ # (`submit: true`; owner decisions, 2026-11-26). marketplace-upload.yml lists its environment (`app-marketplace`,
+ # D-07) and secrets; it receives the repository secrets through `secrets: inherit`.
++# The release's tag names the commit it was built from, and the source update commit is not tagged: the tag is created
++# once, on `github.sha`, and never moved (D-27).
+ on:
+   workflow_dispatch:
+ env:
+@@ -19,6 +21,7 @@ env:
+   SIDESTORE_JSON_PATH: './SideStore.json'
+   ALTSTORE_BETA_JSON_PATH: './AltStoreBeta.json'
+   CHECK_BUILD_NUMBER_SCRIPT_PATH: './actions-tool/check-build-number.sh'
++  RELEASE_TAG_SCRIPT_PATH: './actions-tool/release-tag.sh'
+   SIDESTORE_TEMPLATE_PATH: './actions-tool/sidestore.template.json'
+   SOURCE_FILTER_PATH: './actions-tool/altstore-add-version.jq'
+   PACKAGE_CHANNEL_SCRIPT_PATH: './actions-tool/package-channel.sh'
+@@ -101,6 +104,19 @@ jobs:
+           bash "$CHECK_BUILD_NUMBER_SCRIPT_PATH" "$build_version" "$published_path"/*.json
+       - name: Check release notes
+         run: python3 "$RELEASE_NOTES_TOOL_PATH" check
++      # Before anything is built: the version's tag may be created on this run's commit only, so a tag already on
++      # another commit (a beta's, or a stale one) stops the run here. A release tag is never moved.
++      - name: Check the release tag
++        id: release-tag
++        run: |
++          set -euo pipefail
++          # The version, read from the project as the build gets it: every app and extension target carries the same
++          # MARKETING_VERSION; test targets carry 1.0.
++          versions="$(grep -Eo 'MARKETING_VERSION = [0-9]+\.[0-9]+\.[0-9]+;' EhPanda.xcodeproj/project.pbxproj | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)"
++          [[ "$versions" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The project's targets do not share one MARKETING_VERSION: '$(tr '\n' ' ' <<< "$versions")'."; exit 1; }
++          version="$versions"
++          bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"
++          echo "version=$version" >> "$GITHUB_OUTPUT"
+       - name: Install iOS 27 Platform
+         uses: nick-fields/retry@v4
+         with:
+@@ -210,6 +226,7 @@ jobs:
+           RELEASE_MIN_OS_VERSION: ${{ steps.retrieve-data.outputs.min_os_version }}
+           RELEASE_DATE: ${{ steps.retrieve-data.outputs.version_date }}
+           RELEASE_PRIVACY: ${{ steps.retrieve-data.outputs.privacy }}
++          RELEASE_TAG_VERSION: ${{ steps.release-tag.outputs.version }}
+         run: |
+           [[ ! -z "$RELEASE_TITLE" ]] || exit 1
+           [[ -f "$RELEASE_NOTES_PATH" ]] || exit 1
+@@ -220,6 +237,8 @@ jobs:
+           [[ ! -z "$RELEASE_MIN_OS_VERSION" ]] || exit 1
+           [[ ! -z "$RELEASE_DATE" ]] || exit 1
+           printf '%s' "$RELEASE_PRIVACY" | jq -e 'type == "object"' >/dev/null
++          # The tag was checked for the project's version before the build; the build must carry the same one.
++          [[ "$RELEASE_VERSION" == "$RELEASE_TAG_VERSION" ]] || { echo "::error::The build is version '$RELEASE_VERSION' but the release tag was checked for '$RELEASE_TAG_VERSION'."; exit 1; }
+       - name: Release to GitHub
+         id: release
+         uses: softprops/action-gh-release@v3
+@@ -233,11 +252,15 @@ jobs:
+          body_path: ${{ env.GITHUB_RELEASE_BODY_PATH }}
+          name: ${{ steps.retrieve-data.outputs.title }}
+          tag_name: ${{ steps.retrieve-data.outputs.version }}
+-         # The version's release is published as a normal, latest release (a beta of the same version may have
+-         # made it a pre-release). The tag is first created on main's HEAD and
+-         # moved onto the source update commit by the commit step below.
++         # A regular release, the latest, tagged once on the commit this run built and never moved (D-27).
++         target_commitish: ${{ github.sha }}
+          prerelease: false
+          make_latest: 'true'
++      # Before the sources name this release's files: the tag is on the commit this run built.
++      - name: Check the release tag on the built commit
++        env:
++          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
++        run: bash "$RELEASE_TAG_SCRIPT_PATH" verify "$RELEASE_VERSION" "$GITHUB_SHA"
+       - name: Update AltStore.json and SideStore.json
+         env:
+           RELEASE_ASSETS: ${{ steps.release.outputs.assets }}
+@@ -306,21 +329,11 @@ jobs:
+           fi
+           add_version "$sidestore_source" "$SIDESTORE_JSON_PATH" "$SIDESTORE_IPA_PATH" null
+       - name: Commit update AltStore.json and SideStore.json
+-        env:
+-          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
+         run: |
+           set -euo pipefail
+           git add "$ALTSTORE_JSON_PATH" "$SIDESTORE_JSON_PATH"
+           git commit -m "Update AltStore.json and SideStore.json"
+           git push origin HEAD
+-    
+```
+
+**File**: `actions-tool/tests/test_workflows.py` (modified, +60/-33)
+```diff
+@@ -23,13 +23,9 @@
+ WORKFLOWS = ROOT / ".github" / "workflows"
+ RUBY = shutil.which("ruby")
+ 
+-# Tag and release operations no workflow may run (D-03): the only tag a release makes is the one
+-# `softprops/action-gh-release` creates from `tag_name`. The one exception: deploy.yml's commit step moves that tag
+-# onto the source update commit afterwards, with exactly these two commands (added in 61148435f). The owner did not
+-# ask for this way of doing it, and whether it stays is an open owner discussion (2026-11-30); until then the
+-# exception names the commands exactly, so no other tag operation can pass beside them.
+-TAG_MOVE = (("deploy.yml", "Commit update AltStore.json and SideStore.json"),
+-            ('git tag -f "$RELEASE_VERSION" HEAD', 'git push -f origin "refs/tags/$RELEASE_VERSION"'))
++# Tag and release operations no workflow may run (D-03, D-27): the only tags are the ones `softprops/action-gh-release`
++# creates from `tag_name`, on the commit the run built (`target_commitish: ${{ github.sha }}`), and no step creates,
++# moves, deletes or force-pushes a tag. There is no exception.
+ FORBIDDEN = [
+     r"\bgit\s+tag\b",
+     r"\bgit\s+push\b[^\n]*--tags\b",
+@@ -160,31 +156,63 @@ def test_the_sources_are_pushed_to_main_with_the_deploy_key(self):
+         self.assertIn("git push origin HEAD", [line.strip() for line in
+                                                self.run_text("Commit update AltStore.json and SideStore.json").splitlines()])
+ 
+-    def test_the_release_tag_is_moved_onto_the_source_update_commit(self):
+-        # Owner request: the tag softprops/action-gh-release creates on main's HEAD ends up on the commit that
+-        # updates the store sources, which is the commit users' clones and the release page point at.
+-        step = step_named(self.release, "Commit update AltStore.json and SideStore.json")
+-        self.assertEqual(step["env"]["RELEASE_VERSION"], "${{ steps.retrieve-data.outputs.version }}")
+-        lines = [line.strip() for line in self.run_text("Commit update AltStore.json and SideStore.json").splitlines()]
+-        self.assertEqual(lines[0], "set -euo pipefail")
+-        push, tag, push_tag = (lines.index(line) for line in (
+-            "git push origin HEAD", 'git tag -f "$RELEASE_VERSION" HEAD',
+-            'git push -f origin "refs/tags/$RELEASE_VERSION"'))
+-        self.assertLess(lines.index('git commit -m "Update AltStore.json and SideStore.json"'), push)
+-        self.assertLess(push, tag)
+-        self.assertLess(tag, push_tag)
+-        run = "\n".join(lines)
+-        remote = run.index('git ls-remote origin "refs/tags/$RELEASE_VERSION"')
+-        self.assertGreater(remote, run.index('git push -f origin "refs/tags/$RELEASE_VERSION"'))
+-        self.assertIn('git rev-parse HEAD', run[remote:])
+-        verification = run[remote:]
+-        self.assertIn("::error::", verification)
+-        self.assertIn("exit 1", verification)
+-
+-    def test_the_release_step_comment_says_the_tag_is_moved_afterwards(self):
++    # D-27: the release's tag is created once, on the commit this run built (the IPA's commit, which the AltStore PAL
++    # build shares), and never moved; the source update commit made afterwards is not tagged.
++    def test_the_release_is_tagged_once_on_the_built_commit(self):
++        self.assertEqual(self.env["RELEASE_TAG_SCRIPT_PATH"], "./actions-tool/release-tag.sh")
++        names = [step.get("name") for step in self.release["steps"]]
++        for earlier, later in (("Check release notes", "Check the release tag"),
++                               ("Check the release tag", "Xcode archive"),
++                               ("Release to GitHub", "Check the release tag on the built commit"),
++                               ("Check the release tag on the built commit", "Update AltStore.json and SideStore.json")):
++            with self.subTest(earlier=earlier, later=later):
++                self.assertLess(names.index(earlier), names.index(later))
++        self.assertEqual(step_named(self.release, "Check release notes")["run"],
++                         'python3 "$RELEASE_NOTES_TOOL_PATH" check')
++
++        check = step_named(self.release, "Check the release tag")
++        self.assertEqual(check["id"], "release-tag")
++        run = code(check["run"])
++        self.assertIn("set -euo pipefail", run)
++        self.assertIn("MARKETING_VERSION = [0-9]+\\.[0-9]+\\.[0-9]+;", run)
++        self.assertIn("EhPanda.xcodeproj/project.pbxproj", run)
++        self.assertIn("::error::", run)
++        self.assertIn('bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"', run)
++        self.assertIn('echo "version=$version"', run)
++        self.assertIn('"$GITHUB_OUTPUT"', run)
++
++        validate = step_named(self.release, "Validate data")
++        self.assertEqual(validate["env"]["RELEASE_TAG_VERSION"], "${{ steps.release-tag.outputs.version }}")
++        self.assertRegex(validate["run"], r'\[\[ "\$RELEASE_VERSION" == "\$RELEASE_TAG_VERSION" \]\] \|\| \{
 ```
 
 ---
 
-### Incident Patch 2: `ec39cc9a` (2026-11-20)
-**Commit Message**: Merge branch 'pal/altstore-pal-source'
+### Incident Patch 2: `87e948aa` (2026-11-30)
+**Commit Message**: docs(20): record the consent crash copy fix
 
-**File**: `.planning/STATE.md` (modified, +10/-0)
+**File**: `.planning/phases/20-3-0-distribution-marketplace-build-notarization-listing-rele/20-UI-REVIEW.md` (modified, +3/-0)
 ```diff
-@@ -123,6 +123,16 @@ source_head: b5eca09d1
-   published contact link is out of the 3.0 plan (ROADMAP Phase 20 item 4 and SC4, D-05, 20-07, 20-08 amended), and
-   UGC-18-01 is marked complete. The App Store Connect Support URL is the GitHub repository page,
-   https://github.com/EhPanda-Team/EhPanda (guideline 1.5 is a Notarization guideline; 1.2 is not).
-+- **20-08: first PAL source by hand (2026-11-21, owner decision).** Apple accepted 3.0.0 (163) for Notarization,
-+  submitted outside `deploy-pal.yml` (no run yet); the App Store Connect key is not available yet, so the first
-+  `AltStorePAL.json` was made by hand. ADP `453ead28-2d2b-49d1-a398-5a06ca29186b`, fetched with
-+  `pal_publish.py fetch`: `manifest.json` (`appleItemId` 6832942312, the `marketplaceID`), `signature` and
-+  `variant/<uuid>.ipa` for iPad and iPhone. **The variants are encrypted**, so `pal_publish.py publish` cannot read
-+  entitlements or privacy from them; the entitlements (`beta-reports-active`, `get-task-allow`) come from the
-+  signed build-163 archive (app and ShareExtension), the privacy key from `App/Info.plist`. The source was built
-+  with the publish filter and passes `check_source(pal=True)`. Owner decision: the source identifier is
-+  `app.ehpanda.altstore.pal`. Open: the ADP assets on the 3.0.0 release, the owner's install test on iPhone, how
-+  `publish` gets entitlements from now on (owner decision pending), and `20-08-SUBMISSION.md`.
+@@ -61,6 +61,9 @@ The Phase 18 hover and layout commits that sit on this branch (for example `ce2b
+ - Renamed types appear in no user-facing string (the rename touched code identifiers and one doc comment only).
  
- ## Phase 19 complete, with deferred items — 2026-11-11
- 
-```
-
-**File**: `AltStorePAL.json` (added, +155/-0)
-```diff
-@@ -0,0 +1,155 @@
-+{
-+  "name": "EhPanda",
-+  "identifier": "app.ehpanda.altstore.pal",
-+  "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+  "localizedSubtitles": {
-+    "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+    "de": "Die E-Hentai-App, exklusiv für iPhone und iPad gebaut.",
-+    "ja": "iPhone と iPad のためだけにつくり込んだ、E-Hentai アプリ。",
-+    "ko": "iPhone과 iPad만을 위해 공들여 만든 E-Hentai 앱.",
-+    "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-+    "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-+  },
-+  "description": "The official source for EhPanda, from the EhPanda team.\n\nAdd it once and EhPanda stays up to date. Every new version appears here with its notes in your language.\n\nEhPanda is a free, open-source app for reading E-Hentai galleries on iPhone and iPad.",
-+  "localizedDescriptions": {
-+    "en": "The official source for EhPanda, from the EhPanda team.\n\nAdd it once and EhPanda stays up to date. Every new version appears here with its notes in your language.\n\nEhPanda is a free, open-source app for reading E-Hentai galleries on iPhone and iPad.",
-+    "de": "Die offizielle Quelle für EhPanda, vom EhPanda-Team.\n\nEinmal hinzugefügt, bleibt EhPanda immer aktuell. Jede neue Version erscheint hier mit ihren Hinweisen in deiner Sprache.\n\nEhPanda ist eine kostenlose Open-Source-App zum Lesen von E-Hentai-Galerien auf iPhone und iPad.",
-+    "ja": "EhPanda チームによる、EhPanda の公式ソースです。\n\n一度追加すれば、EhPanda は常に最新の状態に保たれます。新しいバージョンは、お使いの言語のリリースノートとともにここに表示されます。\n\nEhPanda は、iPhone と iPad で E-Hentai のギャラリーを読める、無料のオープンソースアプリです。",
-+    "ko": "EhPanda 팀이 운영하는 EhPanda 공식 소스입니다.\n\n한 번만 추가하면 EhPanda를 항상 최신 상태로 유지할 수 있습니다. 새 버전은 사용하는 언어로 된 업데이트 내용과 함께 이곳에 표시됩니다.\n\nEhPanda는 iPhone과 iPad에서 E-Hentai 갤러리를 읽을 수 있는 무료 오픈 소스 앱입니다.",
-+    "zh-Hans": "由 EhPanda 团队提供的 EhPanda 官方源。\n\n只需添加一次，EhPanda 就会保持最新。每个新版本都会显示在这里，并附上你所用语言的更新说明。\n\nEhPanda 是一款免费的开源应用，可在 iPhone 和 iPad 上阅读 E-Hentai 画廊。",
-+    "zh-Hant": "由 EhPanda 團隊提供的 EhPanda 官方來源。\n\n只要加入一次，EhPanda 就會保持最新。每個新版本都會顯示在這裡，並附上你所用語言的更新說明。\n\nEhPanda 是一款免費的開源 App，可在 iPhone 和 iPad 上閱讀 E-Hentai 畫廊。"
-+  },
-+  "iconURL": "https://raw.githubusercontent.com/EhPanda-Team/ehpanda-assets/main/app-marketplace/icon.png",
-+  "headerURL": "https://raw.githubusercontent.com/EhPanda-Team/ehpanda-assets/main/app-marketplace/header.png",
-+  "website": "https://ehpanda.app",
-+  "tintColor": "#557F72",
-+  "nsfw": true,
-+  "featuredApps": [
-+    "app.ehpanda.store"
-+  ],
-+  "apps": [
-+    {
-+      "name": "EhPanda",
-+      "bundleIdentifier": "app.ehpanda.store",
-+      "marketplaceID": "6832942312",
-+      "developerName": "EhPanda Team",
-+      "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+      "localizedSubtitles": {
-+        "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-+        "de": "Die E-Hentai-App, exklusiv für iPhone und iPad gebaut.",
-+        "ja": "iPhone と iPad のためだけにつくり込んだ、E-Hentai アプリ。",
-+        "ko": "iPhone과 iPad만을 위해 공들여 만든 E-Hentai 앱.",
-+        "zh-Hans": "一款专为 iPhone 和 iPad 匠心打造的 E-Hentai App。",
-+        "zh-Hant": "一款專為 iPhone 與 iPad 匠心打造的 E-Hentai App。"
-+      },
-+      "localizedDescription": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+      "localizedDescriptions": {
-+        "en": "EhPanda is a free, open-source app for E-Hentai on iPhone and iPad.\n\nSearch by category, rating, tag or page count, and save the searches you use often. Open a gallery to see its tags, rating, previews and comments, and find similar ones.\n\nRead by scrolling or turning pages, one or two pages at a time, with zoom, auto-play and Live Text translation. Download galleries to read offline, even in the background.\n\nSign in to use your favorites and watched tags. Toplists, tag translation, Hath archives and torrents are there too. If your network blocks E-Hentai, one switch in Settings gets you through.\n\nEhPanda is not affiliated with or endorsed by E-Hentai.",
-+        "de": "EhPanda ist eine kostenlose Open-Source-App für E-Hentai auf iPhone und iPad.\n\nSuche nach Kategorie, Bewertung, Tag oder Seitenzahl und speichere Suchen, die du oft nutzt. Öffne eine Galerie, um Tags, Bewertung, Vorschauen und Kommentare zu sehen und ähnliche Galerien zu finden.\n\nLies durch Scrollen oder Blättern, eine oder zwei Seiten auf einmal, mit Zoom, automatischem Blättern und Überset
-```
-
-**File**: `actions-tool/altstore-pal.template.json` (modified, +1/-1)
-```diff
-@@ -1,6 +1,6 @@
- {
-   "name": "EhPanda",
--  "identifier": "app.ehpanda.altstorepal",
-+  "identifier": "app.ehpanda.altstore.pal",
-   "subtitle": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-   "localizedSubtitles": {
-     "en": "The E-Hentai app crafted exclusively for iPhone and iPad.",
-```
-
-**File**: `actions-tool/tests/test_altstore_add_version.py` (modified, +1/-1)
-```diff
-@@ -166,7 +166,7 @@ def test_the_beta_case_still_drops_betas_older_than_the_release(self):
- PAL_PREFIX = "EhPanda-AltStorePAL-"
- PAL_SOURCE = {
-     "name": "EhPanda",
--    "identifier": "app.ehpanda.altstorepal",
-+    "identifier": "app.ehpanda.altstore.pal",
-     "subtitle": "Subtitle.",
-     "description": "Description.",
-     "iconURL": "https://example.com/icon.png",
-```
-
-**File**: `actions-tool/tests/test_source_templates.py` (modified, +12/-2)
-```diff
-@@ -349,15 +349,25 @@ def pal_release(source, marketplace_id="6740000001", version="3.0.0", build="159
- class PALTemplateTests(unittest.TestCase):
-     def test_the_pal_template_is_the_marketplace_app_with_no_versions(self):
-         app = PAL["apps"][0]
--        self.assertEqual(PAL["identifier"], "app.ehpanda.altstorepal")
-+        self.assertEqual(PAL["identifier"], "app.ehpanda.altstore.pal")
-         self.assertIs(PAL["nsfw"], True)
-         self.assertEqual(PAL["featuredApps"], ["app.ehpanda.store"])
-         self.assertEqual(app["bundleIdentifier"], "app.ehpanda.store")
-         self.assertEqual(app["marketplaceID"], "")
-         self.assertEqual(app["developerName"], "EhPanda Team")  # D-24
-         self.assertEqual(app["appPermissions"], {"entitlements": [], "privacy": {}})
-         self.assertEqual(app.get("versions", []), [])
--        self.assertFalse((TOOLS.parent / "AltStorePAL.json").exists(), "only the first PAL publish creates it")
+ **Finding W-1 (WARNING): consent copy does not disclose crash reporting.**
 +
-+    def test_the_published_pal_source_is_the_template_plus_what_a_publish_fills_in(self):
-+        # The first AltStorePAL.json (3.0.0) was made by hand from the real ADP, with the publish filter and the
-+        # entitlements of the signed build-163 archive, because the ADP's variants are encrypted.
-+        published = json.loads((TOOLS.parent / "AltStorePAL.json").read_text(encoding="utf-8"))
-+        self.assertEqual(languages.check_source(published, pal=True), [])
-+        self.assertEqual({k: v for k, v in published.items() if k != "apps"},
-+                         {k: v for k, v in PAL.items() if k != "apps"})
-+        filled = {"marketplaceID", "appPermissions", "versions"}
-+        self.assertEqual({k: v for k, v in published["apps"][0].items() if k not in filled},
-+                         {k: v for k, v in PAL["apps"][0].items() if k not in filled})
++*Resolved 2026-11-30 (`db70813e0`, owner decision):* the intro paragraph now ends, after `consent.footer`, with `consent.crash_reports` in all six locales, each written from the facts by its own writer and read by its own blind reviewer. A build from source, which has no crash reporting DSN, leaves the sentence out. No design change (owner: a simple copy change).
++
+ - `consent.body` reads "Anonymous analytics. Your searches and the galleries you view are never sent."
+ - `consent.footer` reads "You can change this anytime in Settings."
+ - Nothing in the first-launch consent copy (`AnalyticsChoiceView.swift`, `FirstLaunchGateView.swift`) mentions crash reports or Sentry.
+```
+
+---
+
+### Incident Patch 3: `db70813e` (2026-11-30)
+**Commit Message**: feat: tell the consent screen about crash reports
+
+**File**: `AppPackage/Sources/AppFeature/FirstLaunch/AnalyticsChoiceView.swift` (modified, +30/-6)
+```diff
+@@ -13,7 +13,8 @@ import SwiftUI
+ /// until one is picked.
+ ///
+ /// The intro is `consent.body` and `consent.footer` as one paragraph in one `Text` (D-06g, owner decision); both
+-/// strings stay as approved and only the separator between them depends on the language. Basic carries the
++/// strings stay as approved and only the separator between them depends on the language. A build that reports
++/// crashes ends the paragraph with `consent.crash_reports` (owner decision, 2026-11-30). Basic carries the
+ /// "Recommended" label but is not pre-selected (D-06f). Nothing sits under the cards. The title is a
+ /// `FirstLaunchTitle`, which wraps freely and keeps a single word off its last line (UI-SPEC C-3).
+ struct AnalyticsChoiceView: View {
+@@ -111,14 +112,37 @@ struct AnalyticsChoiceView: View {
+     /// Half of what the link's hit area adds to a footnote line to reach 44pt.
+     private static let linkHitPadding: CGFloat = 14
  
-     def test_the_pal_template_has_the_classic_metadata(self):
-         # D-16: the website's copy, https://ehpanda.app and #557F72, as AltStore.json has them.
+-    /// `consent.body` then `consent.footer`, as one paragraph in the app's language.
++    /// `consent.body`, `consent.footer` and, in a build that reports crashes, `consent.crash_reports`, as one
++    /// paragraph in the app's language.
+     private static var intro: String {
+-        let body = String(localized: .RLocalizable.consentBody)
+-        let footer = String(localized: .RLocalizable.consentFooter)
+-        return body + introSeparator(languageCode: ResolvedAppLanguage.code) + footer
++        intro(
++            body: String(localized: .RLocalizable.consentBody),
++            footer: String(localized: .RLocalizable.consentFooter),
++            crashReports: AppInfo.sentryDSN == nil ? nil : String(localized: .RLocalizable.consentCrashReports),
++            languageCode: ResolvedAppLanguage.code
++        )
+     }
+ 
+-    /// What joins the intro's two sentences (D-06g): one space in en, de and ko; nothing in ja, zh-Hans and zh-Hant,
++    /// The intro's sentences in order, joined by ``introSeparator(languageCode:)``.
++    ///
++    /// The crash reports sentence comes last, after the footer, so that the footer's "change this in Settings" cannot
++    /// read as covering crash reports, which have no setting (owner decision, 2026-11-30). It is left out when
++    /// `crashReports` is `nil`: a build from source has no crash reporting DSN and never sends a report, so its
++    /// screen must not say it does.
++    nonisolated static func intro(
++        body: String,
++        footer: String,
++        crashReports: String?,
++        languageCode: String?
++    ) -> String {
++        var sentences = [body, footer]
++        if let crashReports {
++            sentences.append(crashReports)
++        }
++        return sentences.joined(separator: introSeparator(languageCode: languageCode))
++    }
++
++    /// What joins the intro's sentences (D-06g): one space in en, de and ko; nothing in ja, zh-Hans and zh-Hant,
+     /// whose sentences end in full-width punctuation.
+     nonisolated static func introSeparator(languageCode: String?) -> String {
+         switch languageCode {
+```
+
+**File**: `AppPackage/Sources/Resources/ResourceStringSymbols.swift` (modified, +2/-0)
+```diff
+@@ -71,6 +71,8 @@ public nonisolated extension LocalizedStringResource {
+ 
+         public static var consentBody: LocalizedStringResource { .consentBody }
+ 
++        public static var consentCrashReports: LocalizedStringResource { .consentCrashReports }
++
+         public static var consentFooter: LocalizedStringResource { .consentFooter }
+ 
+         public static var consentLevelMinimal: LocalizedStringResource { .consentLevelMinimal }
+```
+
+**File**: `AppPackage/Sources/Resources/Resources/Localizable.xcstrings` (modified, +41/-0)
+```diff
+@@ -2818,6 +2818,47 @@
+         }
+       }
+     },
++    "consent.crash_reports" : {
++      "extractionState" : "manual",
++      "localizations" : {
++        "de" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Unabhängig von deiner Wahl, auch bei „Minimal“, sendet EhPanda außerdem Absturzberichte an die Entwickler, damit sie Abstürze beheben können. Ein Bericht wird nur nach einem Absturz beim nächsten Start gesendet, und die App entfernt vorher alle Angaben zu dir."
++          }
++        },
++        "en" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "Whatever you choose, if EhPanda crashes, it also sends a crash report to its developers the next time you open it, so they can fix the problem. Any details about you are removed before it's sent."
++          }
++        },
++        "ja" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "分析データとは別に、アプリがクラッシュしたときだけ、次回の起動時にクラッシュレポートを開発者に送信し、修正に役立てます。「最小限」を含めてどれを選んでも送信しますが、個人に関する情報は送信前に取り除きます。"
++          }
++        },
++        "ko" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "또한 아래 선택과 관계없이 개발자가 문제를 고칠 수 있도록 충돌 보고서를 보냅니다. 앱이 비정상 종료된 뒤 다음에 앱을 열 때만 보내며, 사용자에 관한 정보는 보내기 전에 모두 지웁니다."
++          }
++        },
++        "zh-Hans" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "除了下方你选择分享的内容，EhPanda 还会向开发者发送崩溃报告，以便修复崩溃，选“最少”也不例外。报告只在应用崩溃后、下次打开时发送，发送前会去除所有与你有关的信息。"
++          }
++        },
++        "zh-Hant" : {
++          "stringUnit" : {
++            "state" : "translated",
++            "value" : "不論你怎麼選，App 都會在分析資料之外傳送當機報告，讓開發者找出並修正問題。報告只在 App 當機後下次開啟時傳送，並會先移除與你有關的資訊。"
++          }
++        }
++      }
++    },
+     "consent.level.basic" : {
+       "extractionState" : "manual",
+       "localizations" : {
+```
+
+**File**: `AppPackage/Tests/AppFeatureTests/FirstLaunchGateTests.swift` (modified, +18/-0)
+```diff
+@@ -627,6 +627,24 @@ struct FirstLaunchGateTests {
+     func theIntroSeparatorFollowsTheLanguage(languageCode: String?, separator: String) {
+         #expect(AnalyticsChoiceView.introSeparator(languageCode: languageCode) == separator)
+     }
++
++    // A build that reports crashes ends the intro with the crash reports sentence, after the footer, joined like the
++    // other sentences; a build without crash reporting leaves it out.
++    @Test(arguments: [
++        ("en", "Body. Footer. Crashes."), ("ja", "Body.Footer.Crashes.")
++    ] as [(String?, String)])
++    func aBuildThatReportsCrashesEndsTheIntroWithThem(languageCode: String?, intro: String) {
++        #expect(AnalyticsChoiceView.intro(
++            body: "Body.", footer: "Footer.", crashReports: "Crashes.", languageCode: languageCode
++        ) == intro)
++    }
++
++    @Test
++    func aBuildWithoutCrashReportingLeavesThemOut() {
++        #expect(AnalyticsChoiceView.intro(
++            body: "Body.", footer: "Footer.", crashReports: nil, languageCode: "en"
++        ) == "Body. Footer.")
++    }
+ }
+ 
+ // MARK: Helpers
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #478** (2026-11-30): EhPanda 3.1.0 (@chihchy)
+- **PR #477** (2026-11-30): Updated Dependencies (@github-actions[bot])
 - **PR #476** (2026-11-20): Publish the AltStore PAL source for 3.0.0 (@chihchy)
 - **PR #475** (closed): Merge develop: AltStore PAL source and 3.0 follow-ups (@chihchy)
 - **PR #474** (2026-11-16): Updated Dependencies (@github-actions[bot])
 - **PR #473** (closed): build(deps): bump actions/download-artifact from 7 to 8 in the all-updates group (@dependabot[bot])
-- **PR #472** (2026-11-12): EhPanda 3.0.0 (@chihchy)
-- **PR #462** (2026-11-22): Bugfixes & Features (@dyphire)
 
 ---
 
@@ -1466,31 +1462,48 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. pal: list only the project's entitlements
+## X. ci(20-15): tag the release once on the built commit
 
 **RULE**:
-When implementing operations in `AltStorePAL.json`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `.github/workflows/deploy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `0d2f52d4`: pal: list only the project's entitlements. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `bce90dcb`: ci(20-15): tag the release once on the built commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `AltStorePAL.json`.
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy.yml`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```swift
 // Verified production-grade fix pattern:
-        "entitlements": [],
+# The release's tag names the commit it was built from, and the source update commit is not tagged: the tag is created
+# once, on `github.sha`, and never moved (D-27).
+  RELEASE_TAG_SCRIPT_PATH: './actions-tool/release-tag.sh'
+      # Before anything is built: the version's tag may be created on this run's commit only, so a tag already on
+      # another commit (a beta's, or a stale one) stops the run here. A release tag is never moved.
+      - name: Check the release tag
+        id: release-tag
+        run: |
+          set -euo pipefail
+          # The version, read from the project as the build gets it: every app and extension target carries the same
+          # MARKETING_VERSION; test targets carry 1.0.
+          versions="$(grep -Eo 'MARKETING_VERSION = [0-9]+\.[0-9]+\.[0-9]+;' EhPanda.xcodeproj/project.pbxproj | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)"
+          [[ "$versions" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The project's targets do not share one MARKETING_VERSION: '$(tr '\n' ' ' <<< "$versions")'."; exit 1; }
+          version="$versions"
+          bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"
+          echo "version=$version" >> "$G
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```swift
 // Induced defect failure mode:
-        "entitlements": [
-          "beta-reports-active",
-          "get-task-allow"
-        ],
+         # The version's release is published as a normal, latest release (a beta of the same version may have
+         # made it a pre-release). The tag is first created on main's HEAD and
+         # moved onto the source update commit by the commit step below.
+        env:
+          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
+    
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `0d2f52d4` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `bce90dcb` are properly handled with clean fallback behavior.

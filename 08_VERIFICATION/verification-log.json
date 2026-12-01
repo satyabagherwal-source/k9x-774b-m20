@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-ERQ3",
-    "timestamp": "2026-11-29T19:56:05.211Z",
-    "repository": "dathere/qsv",
-    "learningId": "learn-github-dathere-qsv",
-    "contentHash": "9a911e2dc95ac7be2d66a81f1c2533b3a2021ab47178dcde2417cce25158371b",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-QW8B",
-    "timestamp": "2026-11-29T20:05:30.923Z",
-    "repository": "MiniMaxAI/MiniMax-H3-Image-PE",
-    "learningId": "learn-huggingface-minimaxai-minimax-h3-image-pe",
-    "contentHash": "6ea580974979f8bf540f637f1c2b7893d6a036504d2dbf2a951168282ed58636",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-R1NV",
     "timestamp": "2026-11-29T20:05:37.963Z",
     "repository": "necolas/react-native-web",
@@ -7492,6 +7462,36 @@
     "contentHash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
     "status": "VERIFIED",
     "promotedRulesCount": 3,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BJI5",
+    "timestamp": "2026-12-01T08:45:04.253Z",
+    "repository": "EhPanda-Team/EhPanda",
+    "learningId": "learn-github-ehpanda-team-ehpanda",
+    "contentHash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-BPFO",
+    "timestamp": "2026-12-01T08:45:11.940Z",
+    "repository": "slatedb/slatedb",
+    "learningId": "learn-github-slatedb-slatedb",
+    "contentHash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

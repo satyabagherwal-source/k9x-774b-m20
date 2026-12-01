@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T08:32:09.259Z",
+  "last_updated": "2026-12-01T08:45:19.306Z",
   "directives": [
     {
       "id": "CD-001",
@@ -68059,11 +68059,11 @@
       "domain_letter": "H"
     },
     {
-      "id": "CD-S0HP",
+      "id": "CD-BV44",
       "directive_title": "renderer): refuse last-error reads off the engine owner thread",
       "source_repo": "zseven-w-openpencil-learnings",
       "source_commit": "HEAD",
-      "staged_file": "11_INBOX/candidate-directives/CD-S0HP-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "staged_file": "11_INBOX/candidate-directives/CD-BV44-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "status": "QUARANTINED_REJECT",
       "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
       "date_staged": "2026-12-01",
@@ -88530,6 +88530,55 @@
       "source_repo": "zleap-ai-sag",
       "domain_letter": "M",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-F4C59B-forensic-learning-record-deep-inspection.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-BSZ8",
+      "directive_title": "ci(20-15): tag the release once on the built commit",
+      "source_repo": "ehpanda-team-ehpanda-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BSZ8-ci-20-15-tag-the-release-once-on-the-built-commit.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-BU1J",
+      "directive_title": "Avoid version maps for single-version retention keys",
+      "source_repo": "slatedb-slatedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-BU1J-avoid-version-maps-for-single-version-retention-keys.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-REV-F8BFDA",
+      "directive_title": "ci(20-15): tag the release once on the built commit",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "ehpanda-team-ehpanda",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-F8BFDA-ci-20-15-tag-the-release-once-on-the-bui.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-94BE4E",
+      "directive_title": "Avoid version maps for single-version retention keys",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "slatedb-slatedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-94BE4E-avoid-version-maps-for-single-version-re.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-350658",
+      "directive_title": "renderer): refuse last-error reads off the engine owner thread",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "zseven-w-openpencil",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-350658-renderer-refuse-last-error-reads-off-the.md",
       "staged_date": "2026-12-01"
     }
   ]

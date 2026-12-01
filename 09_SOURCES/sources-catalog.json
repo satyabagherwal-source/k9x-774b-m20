@@ -4573,10 +4573,10 @@
     "repository": "slatedb/slatedb",
     "platform": "github",
     "sourceUrl": "https://github.com/slatedb/slatedb",
-    "sourceVersion": "871b7396",
+    "sourceVersion": "a4ef070b",
     "license": "Apache-2.0",
-    "contentHash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
-    "lastHarvestedAt": "2026-11-28T20:36:59.851Z",
+    "contentHash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
+    "lastHarvestedAt": "2026-12-01T08:45:11.945Z",
     "learningId": "learn-github-slatedb-slatedb"
   },
   "react-component-slider": {
@@ -8413,10 +8413,10 @@
     "repository": "EhPanda-Team/EhPanda",
     "platform": "github",
     "sourceUrl": "https://github.com/EhPanda-Team/EhPanda",
-    "sourceVersion": "0d2f52d4",
+    "sourceVersion": "3b2ab842",
     "license": "MIT",
-    "contentHash": "5784b2dc4a88d2a55f77fb77015b3f705a42822f74d0c14476f99b0718e63823",
-    "lastHarvestedAt": "2026-11-23T05:06:39.955Z",
+    "contentHash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
+    "lastHarvestedAt": "2026-12-01T08:45:04.258Z",
     "learningId": "learn-github-ehpanda-team-ehpanda"
   },
   "thebaselab-codeapp": {

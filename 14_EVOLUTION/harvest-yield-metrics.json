@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T08:31:32.687Z",
-  "total_cycles_completed": 14145,
-  "total_learnings_persisted": 14145,
-  "total_rules_promoted": 12498,
+  "last_updated": "2026-12-01T08:45:11.952Z",
+  "total_cycles_completed": 14147,
+  "total_learnings_persisted": 14147,
+  "total_rules_promoted": 12500,
   "history": [
-    {
-      "timestamp": "2026-11-30T18:47:09.391Z",
-      "repository": "genkit-ai/genkit",
-      "learningId": "learn-github-genkit-ai-genkit",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T18:47:10.312Z",
-      "repository": "NucleoidAI/Nucleoid",
-      "learningId": "learn-github-nucleoidai-nucleoid",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T18:55:35.241Z",
       "repository": "zai-org/GLM-5.3",
@@ -1403,6 +1389,20 @@
       "repository": "bridgecrewio/checkov",
       "learningId": "learn-github-bridgecrewio-checkov",
       "promotedRulesCount": 3,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T08:45:04.264Z",
+      "repository": "EhPanda-Team/EhPanda",
+      "learningId": "learn-github-ehpanda-team-ehpanda",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T08:45:11.952Z",
+      "repository": "slatedb/slatedb",
+      "learningId": "learn-github-slatedb-slatedb",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

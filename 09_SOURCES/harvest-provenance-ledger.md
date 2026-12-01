@@ -14956,3 +14956,5 @@ Every entry in this ledger must capture:
 | `learn-github-1jehuang-jcode` | `https://github.com/1jehuang/jcode` | `fad78080` | Multi-dimensional audit evidence | 2026-12-01T08:30:19.254Z |
 | `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `f77bbb86` | Multi-dimensional audit evidence | 2026-12-01T08:31:32.681Z |
 | `learn-dom-i-8f2fe99e` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-01T08:32:07.398Z |
+| `learn-github-ehpanda-team-ehpanda` | `https://github.com/EhPanda-Team/EhPanda` | `3b2ab842` | Multi-dimensional audit evidence | 2026-12-01T08:45:04.258Z |
+| `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `a4ef070b` | Multi-dimensional audit evidence | 2026-12-01T08:45:11.945Z |

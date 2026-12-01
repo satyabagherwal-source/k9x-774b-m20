@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "pipeline_mode": "CLOUD_HARVEST",
-  "last_updated": "2026-12-01T08:31:32.690Z",
+  "last_updated": "2026-12-01T08:45:11.956Z",
   "checkpoints": {
     "expressjs/cors": {
       "repository": "expressjs/cors",
@@ -6981,14 +6981,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-slatedb-slatedb",
-      "content_hash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
-      "verified_at": "2026-11-28T20:36:59.858Z",
+      "content_hash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
+      "verified_at": "2026-12-01T08:45:11.955Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-28T20:36:59.858Z"
+      "last_updated": "2026-12-01T08:45:11.955Z"
     },
     "react-component/slider": {
       "repository": "react-component/slider",
@@ -12666,14 +12666,14 @@
       "stage": "VERIFIED",
       "status": "VERIFIED_LEARNING",
       "learning_id": "learn-github-ehpanda-team-ehpanda",
-      "content_hash": "5784b2dc4a88d2a55f77fb77015b3f705a42822f74d0c14476f99b0718e63823",
-      "verified_at": "2026-11-23T05:06:39.963Z",
+      "content_hash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
+      "verified_at": "2026-12-01T08:45:04.268Z",
       "extracted": true,
       "validated": true,
       "brain_write": true,
       "brain_readback": true,
       "knowledge_index_updated": true,
-      "last_updated": "2026-11-23T05:06:39.963Z"
+      "last_updated": "2026-12-01T08:45:04.268Z"
     },
     "thebaselab/codeapp": {
       "repository": "thebaselab/codeapp",

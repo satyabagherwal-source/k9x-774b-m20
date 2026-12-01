@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T08:32:10.877Z",
+  "last_updated": "2026-12-01T08:45:19.591Z",
   "total_records": 3072,
   "domains": {
     "A": {
@@ -9805,8 +9805,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "f8509e79a385dfa19e8dd7050ed5a7b0c398c1c8ff7caaef4abc77eacccbc863",
-      "created_at": "2026-12-01T08:01:53.771Z"
+      "content_hash": "3651d94866c0718a2748b35b5a2b6c65c661194d9012d1ae908edd949d4595e2",
+      "created_at": "2026-12-01T08:45:19.591Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -16142,8 +16142,8 @@
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "repository": "slatedb/slatedb",
-      "content_hash": "35fe079816d661ab384af2a0c01742c969b2b758c709304b71d15bc51323181d",
-      "created_at": "2026-11-28T20:37:00.281Z"
+      "content_hash": "1d3435e1ca973cdc85e32de6f00019e8a773545ace19e8ba02b410ae666b32b5",
+      "created_at": "2026-12-01T08:45:12.604Z"
     },
     "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-nucleoidai-nucleoid-core-invariants",
@@ -23512,8 +23512,8 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-learnings-architecture-intelligence-slatedb-slatedb-learnings-co.md",
       "repository": "slatedb-slatedb-learnings",
-      "content_hash": "60fd605af35629317e79bbe508516c962ef3e1cb367f4918d8bd55a77c0e9fb6",
-      "created_at": "2026-11-27T21:30:20.942Z"
+      "content_hash": "77e503b35bba71974e7c708013ee379beacb503a3a817d99f88d71cee9f1002f",
+      "created_at": "2026-12-01T08:45:18.225Z"
     },
     "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-": {
       "record_id": "domain_intelligence-architecture-intelligence-dicklesworthstone-destructive_command_guard-learnings-",
@@ -23826,8 +23826,8 @@
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "repository": "EhPanda-Team/EhPanda",
-      "content_hash": "b97c9665ff621e6d664090a299f6d26f373e989da06bffda21e51eb68d422275",
-      "created_at": "2026-11-23T05:06:40.312Z"
+      "content_hash": "d9cdcbc8cdfb450e57691386087a5fd886ea6fd5ffb9c099c133a5b2198d74ca",
+      "created_at": "2026-12-01T08:45:04.961Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-core-invariants",
@@ -23853,8 +23853,8 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-learnings-architecture-intelligence-ehpanda-team-ehpanda-le.md",
       "repository": "ehpanda-team-ehpanda-learnings",
-      "content_hash": "f520e01f3c21f1f6a73b3a102660c75fa8c71190b6c3ed8ef501f8156ebe705d",
-      "created_at": "2026-11-23T05:06:52.296Z"
+      "content_hash": "2674fbc16552c361cb469f4e6e3a2d4530bdeb2629be5611b06de6dabdb6dcb7",
+      "created_at": "2026-12-01T08:45:16.834Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",

@@ -14923,3 +14923,5 @@
 | `CYCLE-20261201-SKMP` | `2026-12-01T08:30:19.249Z` | `1jehuang/jcode` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11533` | Yes (`b62c63d0...`) |
 | `CYCLE-20261201-U5AD` | `2026-12-01T08:31:32.677Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11534, Rule 11535, Rule 11536` | Yes (`0b2a8231...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T08:32:07.398Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-8F2FE99E` [Domain I] | Yes (`37671fd1...`) |
+| `CYCLE-20261201-BJI5` | `2026-12-01T08:45:04.253Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11537` | Yes (`051201e1...`) |
+| `CYCLE-20261201-BPFO` | `2026-12-01T08:45:11.940Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11538` | Yes (`aef54d66...`) |

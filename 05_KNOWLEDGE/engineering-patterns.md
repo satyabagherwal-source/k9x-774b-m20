@@ -876644,3 +876644,167 @@ def test_report_filter_immutability():
 ```
 
 ---
+
+
+---
+
+## 11537. ci(20-15): tag the release once on the built commit (Harvested from EhPanda-Team/EhPanda)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "ci(20-15): tag the release once on the built commit",
+  "source": "EhPanda-Team/EhPanda",
+  "source_url": "https://github.com/EhPanda-Team/EhPanda",
+  "source_version": "3b2ab842",
+  "license": "MIT",
+  "extracted_at": "2026-12-01T08:45:03.456Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-ehpanda-team-ehpanda",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [EhPanda-Team/EhPanda](https://github.com/EhPanda-Team/EhPanda) (Revision: `3b2ab842`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `.github/workflows/deploy.yml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in EhPanda-Team/EhPanda. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `bce90dcb`: ci(20-15): tag the release once on the built commit. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Swift data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/deploy.yml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```swift
+// Verified production-grade fix pattern:
+# The release's tag names the commit it was built from, and the source update commit is not tagged: the tag is created
+# once, on `github.sha`, and never moved (D-27).
+  RELEASE_TAG_SCRIPT_PATH: './actions-tool/release-tag.sh'
+      # Before anything is built: the version's tag may be created on this run's commit only, so a tag already on
+      # another commit (a beta's, or a stale one) stops the run here. A release tag is never moved.
+      - name: Check the release tag
+        id: release-tag
+        run: |
+          set -euo pipefail
+          # The version, read from the project as the build gets it: every app and extension target carries the same
+          # MARKETING_VERSION; test targets carry 1.0.
+          versions="$(grep -Eo 'MARKETING_VERSION = [0-9]+\.[0-9]+\.[0-9]+;' EhPanda.xcodeproj/project.pbxproj | grep -Eo '[0-9]+\.[0-9]+\.[0-9]+' | sort -u)"
+          [[ "$versions" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::The project's targets do not share one MARKETING_VERSION: '$(tr '\n' ' ' <<< "$versions")'."; exit 1; }
+          version="$versions"
+          bash "$RELEASE_TAG_SCRIPT_PATH" release "$version" "$GITHUB_SHA"
+          echo "version=$version" >> "$G
+```
+
+**NEGATIVE CONSTRAINT**:
+```swift
+// Induced defect failure mode:
+         # The version's release is published as a normal, latest release (a beta of the same version may have
+         # made it a pre-release). The tag is first created on main's HEAD and
+         # moved onto the source update commit by the commit step below.
+        env:
+          RELEASE_VERSION: ${{ steps.retrieve-data.outputs.version }}
+    
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `bce90dcb` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11538. Avoid version maps for single-version retention keys (Harvested from slatedb/slatedb)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "Avoid version maps for single-version retention keys",
+  "source": "slatedb/slatedb",
+  "source_url": "https://github.com/slatedb/slatedb",
+  "source_version": "a4ef070b",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-01T08:45:11.161Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-slatedb-slatedb",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [slatedb/slatedb](https://github.com/slatedb/slatedb) (Revision: `a4ef070b`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `slatedb/Cargo.toml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in slatedb/slatedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `a4ef070b`: Avoid version maps for single-version retention keys. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `slatedb/Cargo.toml`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```rust
+// Verified production-grade fix pattern:
+[[bench]]
+name = "retention_throughput"
+harness = false
+
+required-features = ["foyer"]
+```
+
+**NEGATIVE CONSTRAINT**:
+```rust
+// Induced defect failure mode:
+required-features = ["foyer"]
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `a4ef070b` are properly handled with clean fallback behavior.

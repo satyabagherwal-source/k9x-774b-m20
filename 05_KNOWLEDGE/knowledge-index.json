@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T08:32:10.877Z",
+  "last_updated": "2026-12-01T08:45:19.910Z",
   "total_verified_learnings": 9173,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28392,
+  "total_items": 28396,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -113722,9 +113722,9 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "f8509e79a385dfa19e8dd7050ed5a7b0c398c1c8ff7caaef4abc77eacccbc863",
+      "content_hash": "3651d94866c0718a2748b35b5a2b6c65c661194d9012d1ae908edd949d4595e2",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:01:53.771Z"
+      "persisted_at": "2026-12-01T08:45:19.591Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-zseven-w-openpencil-learnings",
@@ -113734,9 +113734,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for zseven-w-openpencil-learnings",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "c615c01c0dfa5243661b5ce0435ee67105916806f15a8a2d7e27a521b73c9088",
+      "content_hash": "7ecc212fe8a70d4478b086d960c82b0414069656c4192406500f8a31d8136005",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:01:53.987Z"
+      "persisted_at": "2026-12-01T08:45:19.910Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -232243,8 +232243,8 @@
       "slug": "slatedb-slatedb",
       "platform": "github",
       "source_url": "https://github.com/slatedb/slatedb",
-      "source_version": "871b7396",
-      "content_hash": "36c077ebe2eb2a8f8351a974d76e55dc5107465f3e02f605faa37bd766cb26fb",
+      "source_version": "a4ef070b",
+      "content_hash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
       "dossier_path": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/slatedb-slatedb-learnings.md",
       "promoted_rules": [
@@ -232302,6 +232302,11 @@
           "number": 11145,
           "title": "Update VOUCHED list",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11538,
+          "title": "Avoid version maps for single-version retention keys",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -232309,7 +232314,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-28T20:36:59.576Z",
+      "verified_at": "2026-12-01T08:45:11.606Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -232351,10 +232356,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-slatedb-slatedb-architecture-intelligence-slatedb-slatedb-core-invariants.md",
       "title": "Architecture Intelligence: slatedb/slatedb Core Invariants",
       "repository": "slatedb/slatedb",
-      "source_version": "871b7396",
-      "content_hash": "35fe079816d661ab384af2a0c01742c969b2b758c709304b71d15bc51323181d",
+      "source_version": "a4ef070b",
+      "content_hash": "1d3435e1ca973cdc85e32de6f00019e8a773545ace19e8ba02b410ae666b32b5",
       "domain_letter": "G",
-      "persisted_at": "2026-11-28T20:37:00.281Z"
+      "persisted_at": "2026-12-01T08:45:12.604Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb",
@@ -232363,10 +232368,10 @@
       "relative_path": "08_VERIFICATION/slatedb-slatedb-verification-protocol-empirical-defect-shield-for-slatedb-slated.md",
       "title": "Verification Protocol: Empirical Defect Shield for slatedb/slatedb",
       "repository": "slatedb/slatedb",
-      "source_version": "871b7396",
-      "content_hash": "2ceb60148bd2e56d3e3d166f0834785e20088b1f5538fc6776539c05a4e0ae75",
+      "source_version": "a4ef070b",
+      "content_hash": "ca3aa81f8fc03953f47b146e44df2175755cb694fd06ee60e4c38123830a658a",
       "domain_letter": "K",
-      "persisted_at": "2026-11-28T20:37:00.470Z"
+      "persisted_at": "2026-12-01T08:45:12.887Z"
     },
     "learn-github-nucleoidai-nucleoid": {
       "learning_id": "learn-github-nucleoidai-nucleoid",
@@ -257459,9 +257464,9 @@
       "title": "Architecture Intelligence: slatedb-slatedb-learnings Core Invariants",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "60fd605af35629317e79bbe508516c962ef3e1cb367f4918d8bd55a77c0e9fb6",
+      "content_hash": "77e503b35bba71974e7c708013ee379beacb503a3a817d99f88d71cee9f1002f",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T21:30:20.942Z"
+      "persisted_at": "2026-12-01T08:45:18.225Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-slatedb-slatedb-learnings",
@@ -257471,9 +257476,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for slatedb-slatedb-learnings",
       "repository": "slatedb-slatedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "751d80278ab06eb3589b5363e51c48f15fd76907ad56e7398bed6c69a3c93df9",
+      "content_hash": "1e2ba7a2d91529454782f81d068354e8c94291eb14c92e0c8a01de408ed62e06",
       "domain_letter": "K",
-      "persisted_at": "2026-11-27T21:30:21.247Z"
+      "persisted_at": "2026-12-01T08:45:18.505Z"
     },
     "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci": {
       "item_id": "candidate_directive-hook-keep-regex-fragments-from-widening-bash-heredoc-dialects-skip-ci",
@@ -258505,8 +258510,8 @@
       "slug": "ehpanda-team-ehpanda",
       "platform": "github",
       "source_url": "https://github.com/EhPanda-Team/EhPanda",
-      "source_version": "0d2f52d4",
-      "content_hash": "5784b2dc4a88d2a55f77fb77015b3f705a42822f74d0c14476f99b0718e63823",
+      "source_version": "3b2ab842",
+      "content_hash": "051201e110e98076278224984678ce8ad27a217167904c914bfb6b958d3582a3",
       "dossier_path": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/ehpanda-team-ehpanda-learnings.md",
       "promoted_rules": [
@@ -258519,6 +258524,11 @@
           "number": 10021,
           "title": "list only the project's entitlements",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11537,
+          "title": "ci(20-15): tag the release once on the built commit",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258526,7 +258536,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-23T05:06:39.758Z",
+      "verified_at": "2026-12-01T08:45:03.909Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258568,10 +258578,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-ehpanda-team-ehpanda-architecture-intelligence-ehpanda-team-ehpanda-core-invaria.md",
       "title": "Architecture Intelligence: EhPanda-Team/EhPanda Core Invariants",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "0d2f52d4",
-      "content_hash": "b97c9665ff621e6d664090a299f6d26f373e989da06bffda21e51eb68d422275",
+      "source_version": "3b2ab842",
+      "content_hash": "d9cdcbc8cdfb450e57691386087a5fd886ea6fd5ffb9c099c133a5b2198d74ca",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T05:06:40.312Z"
+      "persisted_at": "2026-12-01T08:45:04.961Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda",
@@ -258580,10 +258590,10 @@
       "relative_path": "08_VERIFICATION/ehpanda-team-ehpanda-verification-protocol-empirical-defect-shield-for-ehpanda-t.md",
       "title": "Verification Protocol: Empirical Defect Shield for EhPanda-Team/EhPanda",
       "repository": "EhPanda-Team/EhPanda",
-      "source_version": "0d2f52d4",
-      "content_hash": "3239981ad1cef63adc54ea2968011c923a4f715d498ad6a59bab963de78596d0",
+      "source_version": "3b2ab842",
+      "content_hash": "09c72e5df9daab9a3ea79a0d9571b28668ba56e3e23b5f03838db2ef0757f03b",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:06:40.595Z"
+      "persisted_at": "2026-12-01T08:45:05.245Z"
     },
     "learn-github-apache-shardingsphere": {
       "learning_id": "learn-github-apache-shardingsphere",
@@ -258777,9 +258787,9 @@
       "title": "Architecture Intelligence: ehpanda-team-ehpanda-learnings Core Invariants",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "f520e01f3c21f1f6a73b3a102660c75fa8c71190b6c3ed8ef501f8156ebe705d",
+      "content_hash": "2674fbc16552c361cb469f4e6e3a2d4530bdeb2629be5611b06de6dabdb6dcb7",
       "domain_letter": "G",
-      "persisted_at": "2026-11-23T05:06:52.296Z"
+      "persisted_at": "2026-12-01T08:45:16.834Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-ehpanda-team-ehpanda-learnings",
@@ -258789,9 +258799,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for ehpanda-team-ehpanda-learnings",
       "repository": "ehpanda-team-ehpanda-learnings",
       "source_version": "HEAD",
-      "content_hash": "daf4b190ed1c75e7eeacd0390c33e80f0002b274c8a7ed371eec2ac129cb092c",
+      "content_hash": "704cfcd18dc3a20eb2110bb57d20e68d1ccb4079e78c7cc83f0b572ba89f9c48",
       "domain_letter": "K",
-      "persisted_at": "2026-11-23T05:06:52.602Z"
+      "persisted_at": "2026-12-01T08:45:17.133Z"
     },
     "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-apache-shardingsphere-learnings-core-invariants",
@@ -364292,13 +364302,13 @@
       "item_id": "candidate_directive-renderer-refuse-last-error-reads-off-the-engine-owner-thread",
       "artifact_type": "candidate_directive",
       "target_folder": "11_INBOX",
-      "relative_path": "11_INBOX/candidate-directives/CD-S0HP-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
+      "relative_path": "11_INBOX/candidate-directives/CD-BV44-renderer-refuse-last-error-reads-off-the-engine-owner-thread.md",
       "title": "renderer): refuse last-error reads off the engine owner thread",
       "repository": "zseven-w-openpencil-learnings",
       "source_version": "HEAD",
-      "content_hash": "04d526491ec82fb71cf17f9ce6f35a2a1b708222e36adb8c8fb45c35c4597bdd",
+      "content_hash": "6a4ee24a2612272804e6a13dfe8aed252f3034836a5857bb20466d5725488d15",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:01:53.536Z"
+      "persisted_at": "2026-12-01T08:45:19.306Z"
     },
     "candidate_directive-put-log-each-put-hop-decision-at-info": {
       "item_id": "candidate_directive-put-log-each-put-hop-decision-at-info",
@@ -391556,6 +391566,58 @@
       "content_hash": "a0001e92566e6d07b8082e073833c2bbcddf4386c2ad77942e5b11fec1f52991",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T08:31:37.619Z"
+    },
+    "rule-11537": {
+      "learning_id": "rule-11537",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11537,
+      "title": "ci(20-15): tag the release once on the built commit",
+      "source_url": "https://github.com/EhPanda-Team/EhPanda",
+      "source_version": "3b2ab842",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:45:03.909Z"
+    },
+    "candidate_directive-ci-20-15-tag-the-release-once-on-the-built-commit": {
+      "item_id": "candidate_directive-ci-20-15-tag-the-release-once-on-the-built-commit",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BSZ8-ci-20-15-tag-the-release-once-on-the-built-commit.md",
+      "title": "ci(20-15): tag the release once on the built commit",
+      "repository": "ehpanda-team-ehpanda-learnings",
+      "source_version": "HEAD",
+      "content_hash": "90d9169d6d97bd2c23f727196ac86e085a20ce56ac292033e67bfd117d5d7133",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T08:45:16.539Z"
+    },
+    "rule-11538": {
+      "learning_id": "rule-11538",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11538,
+      "title": "Avoid version maps for single-version retention keys",
+      "source_url": "https://github.com/slatedb/slatedb",
+      "source_version": "a4ef070b",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T08:45:11.606Z"
+    },
+    "candidate_directive-avoid-version-maps-for-single-version-retention-keys": {
+      "item_id": "candidate_directive-avoid-version-maps-for-single-version-retention-keys",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-BU1J-avoid-version-maps-for-single-version-retention-keys.md",
+      "title": "Avoid version maps for single-version retention keys",
+      "repository": "slatedb-slatedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "df773ebe5c9fcc341a13963fcaa559328c2ff55d72a76e66d4390f244e003ec1",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T08:45:17.918Z"
     }
   },
   "ai-builder-brain": {
