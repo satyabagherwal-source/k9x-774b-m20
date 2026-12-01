@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T23:24:53.322Z",
-  "total_cycles_completed": 14356,
-  "total_learnings_persisted": 14356,
-  "total_rules_promoted": 12626,
+  "last_updated": "2026-12-01T23:35:17.287Z",
+  "total_cycles_completed": 14360,
+  "total_learnings_persisted": 14360,
+  "total_rules_promoted": 12628,
   "history": [
-    {
-      "timestamp": "2026-12-01T10:32:38.733Z",
-      "repository": "android/kotlin-multiplatform-samples",
-      "learningId": "learn-github-android-kotlin-multiplatform-samples",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T10:32:46.116Z",
-      "repository": "apache/shardingsphere",
-      "learningId": "learn-github-apache-shardingsphere",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T10:43:28.752Z",
-      "repository": "netease-youdao/LobsterAI",
-      "learningId": "learn-github-netease-youdao-lobsterai",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T10:43:30.765Z",
-      "repository": "convaiinnovations/laya",
-      "learningId": "learn-huggingface-convaiinnovations-laya",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T10:43:39.465Z",
       "repository": "react/react-native",
@@ -1403,6 +1375,34 @@
       "repository": "sqlpage/SQLPage",
       "learningId": "learn-github-sqlpage-sqlpage",
       "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:35:00.144Z",
+      "repository": "Aleph-Alpha/Kolibri-1",
+      "learningId": "learn-huggingface-aleph-alpha-kolibri-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:35:10.753Z",
+      "repository": "bridgecrewio/checkov",
+      "learningId": "learn-github-bridgecrewio-checkov",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:35:15.832Z",
+      "repository": "etcd-io/etcd",
+      "learningId": "learn-github-etcd-io-etcd",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T23:35:17.287Z",
+      "repository": "NucleoidAI/Nucleoid",
+      "learningId": "learn-github-nucleoidai-nucleoid",
+      "promotedRulesCount": 0,
       "status": "PROMOTED"
     }
   ]

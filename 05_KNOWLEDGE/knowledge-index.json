@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T23:25:40.098Z",
+  "last_updated": "2026-12-01T23:35:24.702Z",
   "total_verified_learnings": 9181,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28710,
+  "total_items": 28716,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -112965,10 +112965,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-bridgecrewio-checkov-technical-construction-intelligence-bridgecrewio-checkov-co.md",
       "title": "Technical Construction Intelligence: bridgecrewio/checkov Core Invariants",
       "repository": "bridgecrewio/checkov",
-      "source_version": "f77bbb86",
-      "content_hash": "b131236700756c55712227794267f79cb1a83e93fd1b15c194c6a0110611119f",
+      "source_version": "e03636b3",
+      "content_hash": "946c88f829ac682ef7d7e5e36a1926206656b92f2e4f7cc66f027755c52b64af",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:31:33.572Z"
+      "persisted_at": "2026-12-01T23:35:11.278Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov",
@@ -112977,10 +112977,10 @@
       "relative_path": "03_SKILLS/bridgecrewio-checkov-skill-operational-integration-playbook-for-bridgecrewio-che.md",
       "title": "Skill: Operational & Integration Playbook for bridgecrewio/checkov",
       "repository": "bridgecrewio/checkov",
-      "source_version": "f77bbb86",
-      "content_hash": "2d21264cd2e376fe5b37705c8f1a282abe47aaad18c9a8192c123d991d9bbac2",
+      "source_version": "e03636b3",
+      "content_hash": "a6ff69a726dce5fac5502a7984703977f580115b2e1245256fe039ae7c378b1c",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:31:33.778Z"
+      "persisted_at": "2026-12-01T23:35:11.509Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov",
@@ -112989,10 +112989,10 @@
       "relative_path": "08_VERIFICATION/bridgecrewio-checkov-verification-protocol-empirical-defect-shield-for-bridgecre.md",
       "title": "Verification Protocol: Empirical Defect Shield for bridgecrewio/checkov",
       "repository": "bridgecrewio/checkov",
-      "source_version": "f77bbb86",
-      "content_hash": "74ee8ace8536e4ad62217c5d20aa252a165bcf3acd3b3d4b1414a4754ed9ad65",
+      "source_version": "e03636b3",
+      "content_hash": "a2bda9bceea267aba8bf28a05a8924c2adbae498da779093f18f62795c9a7209",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:31:33.960Z"
+      "persisted_at": "2026-12-01T23:35:11.712Z"
     },
     "candidate_directive-merge-core-parse-sql-only-in-the-engine-dialect-module-from-pekka-enberg": {
       "item_id": "candidate_directive-merge-core-parse-sql-only-in-the-engine-dialect-module-from-pekka-enberg",
@@ -113074,9 +113074,9 @@
       "title": "Technical Construction Intelligence: bridgecrewio-checkov-learnings Core Invariants",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "ec5332d33daa0ff557c52f43fde3ce294a0ccbdb0535afc17e15b83f5e5617d8",
+      "content_hash": "269e123cda5575bf081131744882ae1d5f3199ebe53d5b091e08554438fcde10",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:32:08.524Z"
+      "persisted_at": "2026-12-01T23:35:22.461Z"
     },
     "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov-learnings": {
       "item_id": "skill_playbook-skill-operational-integration-playbook-for-bridgecrewio-checkov-learnings",
@@ -113086,9 +113086,9 @@
       "title": "Skill: Operational & Integration Playbook for bridgecrewio-checkov-learnings",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "e302296ed1d670cbb4e97b4102f12e3a173687fab28bbfdf15b055b339ae3cbc",
+      "content_hash": "31cfb5fa90b77bdf81a4a881efc78293daf68f61dc451fbaf73f6b5067b97d86",
       "domain_letter": "H",
-      "persisted_at": "2026-12-01T08:32:08.778Z"
+      "persisted_at": "2026-12-01T23:35:22.691Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-bridgecrewio-checkov-learnings",
@@ -113098,9 +113098,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for bridgecrewio-checkov-learnings",
       "repository": "bridgecrewio-checkov-learnings",
       "source_version": "HEAD",
-      "content_hash": "ef8e5a1410900a75e327aaafffb74c571b7b8fa97ea4c173335e8a8244a48d45",
+      "content_hash": "018e1c1a16bd2f80b0838b61a08e79cc1826a0a702d0add63b27e6e46ee0fad5",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T08:32:09.010Z"
+      "persisted_at": "2026-12-01T23:35:22.897Z"
     },
     "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-ista-daslab-qwen3-8-27b-gsq-rco-gguf-core-invari",
@@ -228124,7 +228124,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
       "source_version": "hf-aleph-alpha-kolibri-1",
-      "content_hash": "3506628fad9d484fe4e74c85b40dbf496025e40ab5939f29c96355491e12b018",
+      "content_hash": "1ed7d2e7c7001764c195c617bfa1e419d9575906603449bdacb086e6e8fd7e99",
       "dossier_path": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md",
       "promoted_rules": [],
@@ -228133,7 +228133,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T14:40:32.011Z",
+      "verified_at": "2026-12-01T23:34:59.830Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -228150,9 +228150,9 @@
       "title": "Research & Knowledge Intelligence: Aleph-Alpha/Kolibri-1 Core Invariants",
       "repository": "Aleph-Alpha/Kolibri-1",
       "source_version": "hf-aleph-alpha-kolibri-1",
-      "content_hash": "11054902a0b071c1f7eab6ade55b055f66720257c31f05076eca3e1cd2cc7a73",
+      "content_hash": "763cbc8f1772d9238e607c4dbadbfd1de395114b6b284d39200589ca7f214128",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:40:32.540Z"
+      "persisted_at": "2026-12-01T23:35:00.402Z"
     },
     "learn-github-builderio-builder": {
       "learning_id": "learn-github-builderio-builder",
@@ -228450,9 +228450,9 @@
       "title": "Research & Knowledge Intelligence: hf-aleph-alpha-kolibri-1-learnings Core Invariants",
       "repository": "hf-aleph-alpha-kolibri-1-learnings",
       "source_version": "HEAD",
-      "content_hash": "0643122e01705333dfcbfd41f3ef1c1e86f8cbf8b97bbcb8bd3938ce7b809655",
+      "content_hash": "c4917dd1073c6c265f25bbd817e487d6673622a6a270805379c66cf2927b8b3b",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T14:40:52.857Z"
+      "persisted_at": "2026-12-01T23:35:21.243Z"
     },
     "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-builderio-builder-learnings-core-invariants",
@@ -232636,8 +232636,8 @@
       "slug": "nucleoidai-nucleoid",
       "platform": "github",
       "source_url": "https://github.com/NucleoidAI/Nucleoid",
-      "source_version": "0f8cf890",
-      "content_hash": "3539e7deb17fbfcc3d89c334a22a0f5e690919512c9e424568164b3f7ec4ff38",
+      "source_version": "068903cc",
+      "content_hash": "7bc358fddc5a2c648e6e8adf60186d10ffd0adeed711e8b6489a4e0ca046aaef",
       "dossier_path": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md",
       "promoted_rules": [
@@ -233107,7 +233107,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T20:09:53.614Z",
+      "verified_at": "2026-12-01T23:35:16.942Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -233161,10 +233161,10 @@
       "relative_path": "08_VERIFICATION/nucleoidai-nucleoid-verification-protocol-empirical-defect-shield-for-nucleoidai.md",
       "title": "Verification Protocol: Empirical Defect Shield for NucleoidAI/Nucleoid",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "0f8cf890",
-      "content_hash": "674280a419c9eb968d7467b20542a8b77628b035787d05324e3be8b4a87e0250",
+      "source_version": "068903cc",
+      "content_hash": "3e427531ea175a821048e7e7e4c24e3febc03c6f4d95064ba3c108de5823f830",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T20:09:54.636Z"
+      "persisted_at": "2026-12-01T23:35:18.042Z"
     },
     "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants": {
       "item_id": "domain_intelligence-architecture-intelligence-zenbu-labs-terminal-browser-learnings-core-invariants",
@@ -234955,10 +234955,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-nucleoidai-nucleoid-technical-construction-intelligence-nucleoidai-nucleoid-core.md",
       "title": "Technical Construction Intelligence: NucleoidAI/Nucleoid Core Invariants",
       "repository": "NucleoidAI/Nucleoid",
-      "source_version": "b1ae0f19",
-      "content_hash": "6bf70e59fea1e92dfb47a2e08d2ac4e9273bd1d1d24f7e2fce1b2f6acb07429f",
+      "source_version": "068903cc",
+      "content_hash": "92e2978f20f52eadda204b5da4bd30d69185e92fe40233963f580accdb61d3d4",
       "domain_letter": "H",
-      "persisted_at": "2026-11-30T16:49:16.295Z"
+      "persisted_at": "2026-12-01T23:35:17.796Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-google-gemma-4-31b-it-learnings-core-invarian",
@@ -258675,8 +258675,8 @@
       "slug": "etcd-io-etcd",
       "platform": "github",
       "source_url": "https://github.com/etcd-io/etcd",
-      "source_version": "e956bf39",
-      "content_hash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
+      "source_version": "341f70b7",
+      "content_hash": "20847d09ae1371c6476fab24ba1ebd81d4329e630494563702066961db49c314",
       "dossier_path": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/etcd-io-etcd-learnings.md",
       "promoted_rules": [
@@ -258729,6 +258729,11 @@
           "number": 11547,
           "title": "Empirical Invariant Guard in txn_test.go",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11655,
+          "title": "Empirical Invariant Guard in watch_test.go",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -258736,7 +258741,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T10:09:05.811Z",
+      "verified_at": "2026-12-01T23:35:15.541Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -258764,10 +258769,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-I-etcd-io-etcd-content-information-intelligence-etcd-io-etcd-core-invariants.md",
       "title": "Content & Information Intelligence: etcd-io/etcd Core Invariants",
       "repository": "etcd-io/etcd",
-      "source_version": "e956bf39",
-      "content_hash": "d9035c27c4399a861ca85ef39aebb86de55a5e08df96e338bb75f046c9c4610c",
+      "source_version": "341f70b7",
+      "content_hash": "ae20429ff3125a0796756a4120a5916025590faba50445cd3654c955bc981951",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T10:09:06.804Z"
+      "persisted_at": "2026-12-01T23:35:16.323Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd",
@@ -258776,10 +258781,10 @@
       "relative_path": "08_VERIFICATION/etcd-io-etcd-verification-protocol-empirical-defect-shield-for-etcd-io-etcd.md",
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io/etcd",
       "repository": "etcd-io/etcd",
-      "source_version": "e956bf39",
-      "content_hash": "dba6280c3da95886e0ccdcd84c53d92fcdabdd30881c1eadf433f010eb696917",
+      "source_version": "341f70b7",
+      "content_hash": "4788cd117d9946ab771bce2ded1a0bf371484044b8d2fe342bc54b4d7fd99617",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T10:09:07.091Z"
+      "persisted_at": "2026-12-01T23:35:16.549Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-webai-official-twil-8b-learnings-core-invaria",
@@ -258813,9 +258818,9 @@
       "title": "Content & Information Intelligence: etcd-io-etcd-learnings Core Invariants",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "ae9a08b1a5f9234eb1c7526808ee4773e07f0dcdd1b84994eac0b5ba9acbfee8",
+      "content_hash": "691f8e61e7396528b0a3e094f6de73aaf0c2811a3f7bd454b0e556ff91415ec6",
       "domain_letter": "I",
-      "persisted_at": "2026-12-01T10:09:13.334Z"
+      "persisted_at": "2026-12-01T23:35:24.465Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-etcd-io-etcd-learnings",
@@ -258825,9 +258830,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for etcd-io-etcd-learnings",
       "repository": "etcd-io-etcd-learnings",
       "source_version": "HEAD",
-      "content_hash": "6df2ad2464b7dac4c6b3fc512de47e7f12dceba444eb64a14585e2a914c5de72",
+      "content_hash": "5e136bc1d25119fe35b78a493c79c56544d12e98cb2a48bcd63680942d76e3a2",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T10:09:13.616Z"
+      "persisted_at": "2026-12-01T23:35:24.702Z"
     },
     "learn-github-metrolistgroup-metrolist": {
       "learning_id": "learn-github-metrolistgroup-metrolist",
@@ -310165,8 +310170,8 @@
       "slug": "bridgecrewio-checkov",
       "platform": "github",
       "source_url": "https://github.com/bridgecrewio/checkov",
-      "source_version": "f77bbb86",
-      "content_hash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
+      "source_version": "e03636b3",
+      "content_hash": "c4c1990d1e3d2ded6d5bfe00dab9967ccf54b8224869736dbb7fe5006eba14e9",
       "dossier_path": "07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md",
       "promoted_rules": [
@@ -310204,6 +310209,11 @@
           "number": 11536,
           "title": "Deep Pickled Clone Isolation for Multi-Stage Report Transformations",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11654,
+          "title": "add Vertex AI Workbench instance checks",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -310211,7 +310221,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-12-01T08:31:32.417Z",
+      "verified_at": "2026-12-01T23:35:10.460Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -396293,6 +396303,82 @@
       "content_hash": "25d328e4cd4d1fd63f37cf5512bc8b7919c531d596f68ef849af068d44734bd7",
       "domain_letter": "G",
       "persisted_at": "2026-12-01T23:25:39.373Z"
+    },
+    "rule-11654": {
+      "learning_id": "rule-11654",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11654,
+      "title": "add Vertex AI Workbench instance checks",
+      "source_url": "https://github.com/bridgecrewio/checkov",
+      "source_version": "e03636b3",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:35:10.460Z"
+    },
+    "candidate_directive-add-vertex-ai-workbench-instance-checks": {
+      "item_id": "candidate_directive-add-vertex-ai-workbench-instance-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-48F8-add-vertex-ai-workbench-instance-checks.md",
+      "title": "add Vertex AI Workbench instance checks",
+      "repository": "bridgecrewio/checkov",
+      "source_version": "e03636b3",
+      "content_hash": "2f834d0b2d5f4e3449cc212c4f85b5ea3c4b2394896e2ef9e441fc750d7937e7",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T23:35:11.014Z"
+    },
+    "rule-11655": {
+      "learning_id": "rule-11655",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11655,
+      "title": "Empirical Invariant Guard in watch_test.go",
+      "source_url": "https://github.com/etcd-io/etcd",
+      "source_version": "341f70b7",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T23:35:15.541Z"
+    },
+    "candidate_directive-empirical-invariant-guard-in-watch_test-go": {
+      "item_id": "candidate_directive-empirical-invariant-guard-in-watch_test-go",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4IMI-empirical-invariant-guard-in-watch_test-go.md",
+      "title": "Empirical Invariant Guard in watch_test.go",
+      "repository": "etcd-io-etcd-learnings",
+      "source_version": "HEAD",
+      "content_hash": "f4d7f4f6722f365d1855fe16c5eac19e60dbb9e3c67d670727fc2f7fbf6e92c3",
+      "domain_letter": "D",
+      "persisted_at": "2026-12-01T23:35:24.234Z"
+    },
+    "candidate_directive-nuc-181-optional-f-string-prefix": {
+      "item_id": "candidate_directive-nuc-181-optional-f-string-prefix",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4DH0-nuc-181-optional-f-string-prefix.md",
+      "title": "NUC 181 Optional F-String Prefix",
+      "repository": "NucleoidAI/Nucleoid",
+      "source_version": "068903cc",
+      "content_hash": "02e6d1f4230cd5bee74d53f2966cf01617c5a2adc54c57e9bfec7b8187f952ae",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T23:35:17.560Z"
+    },
+    "candidate_directive-terraform-add-vertex-ai-workbench-instance-checks": {
+      "item_id": "candidate_directive-terraform-add-vertex-ai-workbench-instance-checks",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-4H2O-terraform-add-vertex-ai-workbench-instance-checks.md",
+      "title": "terraform): add Vertex AI Workbench instance checks",
+      "repository": "bridgecrewio-checkov-learnings",
+      "source_version": "HEAD",
+      "content_hash": "7edf3b332b4bad74e53441d8635f47fcc0b8c9e3e7a89606f5ecfcd1f8bb2468",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T23:35:22.225Z"
     }
   },
   "ai-builder-brain": {

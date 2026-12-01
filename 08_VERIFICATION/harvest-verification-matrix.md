@@ -15151,3 +15151,7 @@
 | `CYCLE-20261201-QX2A` | `2026-12-01T23:24:49.762Z` | `meshery/meshery` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11652` | Yes (`5537181d...`) |
 | `CYCLE-20261201-QZSS` | `2026-12-01T23:24:53.308Z` | `sqlpage/SQLPage` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11653` | Yes (`9eb8e4eb...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T23:25:36.537Z` | `hf-google-cellgemma-e4b` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-D-53652A48` [Domain D] | Yes (`d00e8bff...`) |
+| `CYCLE-20261201-4011` | `2026-12-01T23:35:00.133Z` | `Aleph-Alpha/Kolibri-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-aleph-alpha-kolibri-1-learnings.md` | Yes (`1ed7d2e7...`) |
+| `CYCLE-20261201-487Q` | `2026-12-01T23:35:10.742Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11654` | Yes (`c4c1990d...`) |
+| `CYCLE-20261201-4C4T` | `2026-12-01T23:35:15.821Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11655` | Yes (`20847d09...`) |
+| `CYCLE-20261201-4D7S` | `2026-12-01T23:35:17.224Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7bc358fd...`) |

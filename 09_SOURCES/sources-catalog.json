@@ -1015,8 +1015,8 @@
     "sourceUrl": "https://huggingface.co/Aleph-Alpha/Kolibri-1",
     "sourceVersion": "hf-aleph-alpha-kolibri-1",
     "license": "Open-Source",
-    "contentHash": "3506628fad9d484fe4e74c85b40dbf496025e40ab5939f29c96355491e12b018",
-    "lastHarvestedAt": "2026-11-30T14:40:32.291Z",
+    "contentHash": "1ed7d2e7c7001764c195c617bfa1e419d9575906603449bdacb086e6e8fd7e99",
+    "lastHarvestedAt": "2026-12-01T23:35:00.138Z",
     "learningId": "learn-huggingface-aleph-alpha-kolibri-1"
   },
   "hf-speridlabs-iris-3b": {
@@ -2233,10 +2233,10 @@
     "repository": "NucleoidAI/Nucleoid",
     "platform": "github",
     "sourceUrl": "https://github.com/NucleoidAI/Nucleoid",
-    "sourceVersion": "0f8cf890",
+    "sourceVersion": "068903cc",
     "license": "Apache-2.0",
-    "contentHash": "3539e7deb17fbfcc3d89c334a22a0f5e690919512c9e424568164b3f7ec4ff38",
-    "lastHarvestedAt": "2026-12-01T20:09:53.904Z",
+    "contentHash": "7bc358fddc5a2c648e6e8adf60186d10ffd0adeed711e8b6489a4e0ca046aaef",
+    "lastHarvestedAt": "2026-12-01T23:35:17.229Z",
     "learningId": "learn-github-nucleoidai-nucleoid"
   },
   "tusen-ai-naive-ui": {
@@ -4773,10 +4773,10 @@
     "repository": "etcd-io/etcd",
     "platform": "github",
     "sourceUrl": "https://github.com/etcd-io/etcd",
-    "sourceVersion": "e956bf39",
+    "sourceVersion": "341f70b7",
     "license": "Apache-2.0",
-    "contentHash": "c5ddb5f1339dc4b8028e3db927c119a5df40ae21db5462811cd60e8ece35fd1b",
-    "lastHarvestedAt": "2026-12-01T10:09:06.154Z",
+    "contentHash": "20847d09ae1371c6476fab24ba1ebd81d4329e630494563702066961db49c314",
+    "lastHarvestedAt": "2026-12-01T23:35:15.826Z",
     "learningId": "learn-github-etcd-io-etcd"
   },
   "wasm-bindgen-wasm-pack": {
@@ -5113,10 +5113,10 @@
     "repository": "bridgecrewio/checkov",
     "platform": "github",
     "sourceUrl": "https://github.com/bridgecrewio/checkov",
-    "sourceVersion": "f77bbb86",
+    "sourceVersion": "e03636b3",
     "license": "Apache-2.0",
-    "contentHash": "0b2a82319dfd0607c07dd66a7f0f9ae556ccef77362142b535f7a47a66f7593c",
-    "lastHarvestedAt": "2026-12-01T08:31:32.681Z",
+    "contentHash": "c4c1990d1e3d2ded6d5bfe00dab9967ccf54b8224869736dbb7fe5006eba14e9",
+    "lastHarvestedAt": "2026-12-01T23:35:10.747Z",
     "learningId": "learn-github-bridgecrewio-checkov"
   },
   "apache-zookeeper": {

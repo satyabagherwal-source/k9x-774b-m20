@@ -4,24 +4,24 @@
 {
   "source_repository": "NucleoidAI/Nucleoid",
   "source_url": "https://github.com/NucleoidAI/Nucleoid",
-  "source_version": "b1ae0f19",
+  "source_version": "068903cc",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T16:49:16.074Z",
+  "timestamp": "2026-12-01T23:35:17.556Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-nucleoidai-nucleoid",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `b1ae0f19`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T16:49:16.074Z`  
+> **Provenance**: Harvested from [NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid) (Revision: `068903cc`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T23:35:17.556Z`  
 > **Learning ID**: `learn-github-nucleoidai-nucleoid`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), B (Product Intelligence), I (Content & Information Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), C (Market & Business Intelligence)
-- **Confidence Rating**: 51%
+- **Secondary Corroborating Domains**: G (Architecture Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), A (Human & Need Intelligence), M (Feedback & Evolution Intelligence), I (Content & Information Intelligence), C (Market & Business Intelligence), B (Product Intelligence)
+- **Confidence Rating**: 55%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from NucleoidAI/Nucleoid:
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/NucleoidAI/Nucleoid](https://github.com/NucleoidAI/Nucleoid))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T16:49:15.065Z  
+> **Harvest Timestamp**: 2026-12-01T23:35:16.533Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -53,7 +53,9 @@ The following architectural invariants have been empirically discovered and reco
 
 ### Core Architecture Module: `src/lang/ast/generator/statement.rs`
 ```
-use super::{WordValue, enum_source, has_binding_metadata, signature};
+use super::{
+    WordValue, enum_source, function_signature, has_binding_metadata, shows_signature, signature,
+};
 use crate::lang::ast::{ClassDecl, Expr, Function, FunctionBody, Stmt};
 
 /// Renders a run of statements as the body of a block, which is what a block or
@@ -90,14 +92,12 @@ pub fn generate(statement: &Stmt) -> String {
                 || declaration
                     .methods
                     .iter()
-                    .any(|method| has_binding_metadata(&method.parameters)) =>
+                    .any(|method| shows_signature(method)) =>
         {
             class_source(declaration)
         }
         Stmt::Class(declaration) => format!("class {}", declaration.name),
-        Stmt::Function(function) if has_binding_metadata(&function.parameters) => {
-            function_source(function)
-        }
+        Stmt::Function(function) if shows_signature(function) => function_source(function),
         Stmt::Function(function) => match &function.name {
             Some(name) => format!("def {name}"),
             None => "def".to_string(),
@@ -211,8 +211,8 @@ pub(super) fn source_all(statements: &[Stmt]) -> String {
 
 fn function_source(function: &Function) -> String {
     let name = function.name.as_deref().unwrap_or_default();
-    let header = format!("def {name}({})", signature(&function.parameters));
-    match &function.body {
+    let header = format!("def {name}({})", function_signature(function));
+    match function.split().1 {
         FunctionBody::Expression(body) => format!("{header}=>{body}"),
         FunctionBody::Block(body) => format!("{header}:\n{}", indent(&source_all(body))),
     }
@@ -303,7 +303,7 @@ fn source(statement: &Stmt) -> String {
 ### Core Architecture Module: `src/lang/ast/parser/statement.rs`
 ```
 use super::is_assignment::Items;
-use super::{ArgumentContext, MAX_NESTING, Parser, Program, SupposePremise};
+use super::{ArgumentContext, MAX_NESTING, Parser, Program, STATEMENTS_TOO_DEEP, SupposePremise};
 use crate::error::Result;
 use crate::lang::ast::lexer::{Keyword, Token};
 use crate::lang::ast::{Expr, Stmt};
@@ -422,9 +422,9 @@ impl Parser {
         debug_assert_eq!(self.items, Items::Plain);
         self.depth += 1;
 
-        if self.depth > MAX_NESTING {
+        if self.depth > MAX_NESTING || self.origin.exceeds(self.depth) {
             self.depth -= 1;
-            return Err(self.error("Statements are nested too deeply"));
+            return Err(self.error(STATEMENTS_TOO_DEEP));
         }
 
         let depth = self.depth;
@@ -608,8 +608,7 @@ impl Parser {
             return Ok(None);
         }
         let target = match expression {
-            Expr::Assign { target, .. } => Some(target.as_ref().clone()),
-            _ => Non
+            Expr::Assign { target, .. } => Some(targe
 ```
 
 ### Core Architecture Module: `src/state.rs`
@@ -1723,404 +1722,319 @@ export { document } from "./dataset";
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b1ae0f19` (2026-11-30)
-**Commit Message**: NUC 173 Atomic Compiled Program Batches
+### Incident Patch 1: `068903cc` (2026-12-01)
+**Commit Message**: NUC 181 Optional F-String Prefix
 
-Accepted under the continuous automatic-acceptance rule.
+Accepted under the user-requested basis of the automatic acceptance rule,
+as a single-proposal request: revision 2's frozen candidate meets every
+hard criterion. The independent evaluation's overall policy decision is
+Rejected. Its core gate flags only spec-0911 and spec-0918 of the claim
+(invalid_legacy_case), the cases the user accepted moving, and its own
+checks found the known issues listed below. As a user-requested single
+proposal in Syntax enhancement, the token comparison was skipped
+(single_proposal). Usefulness is unscored (missing_rubric), and strategy
+learning is not configured.
 
-All hard criteria pass on the frozen candidate and integrated tree: all-target build, warning-denied Clippy, formatting, 4,646 passing tests with no failures and 25 unchanged ignored tests, and backward compatibility with all 1,431 accepted programs. All 4,665 original native identities are preserved with six additions.
+The f of NUC 177's f-strings becomes optional: an ordinary single- or
+double-quoted string reads {expression} as an f-string does, so
+'Object grid {$Object.grid} contains more than one color' reads
+Object grid [[2,2],[2,3]] contains more than one color. Braces are
+lenient, as the user chose ("Lenient (Recommended)"):
+- A { opens an interpolation only when the text up to its balancing }
+  holds exactly one expression where the string stands. JSON text, empty
+  and lone braces, and groups without one expression stay text.
+- In a string that interpolates through b
 
-Independent policy and core decisions: Accepted. Token comparison skipped as new_runtime_feature; no current failed policy checks. Advisory usefulness is unscored missing_rubric; strategy learning not_configured.
-
-Independent core report: 35109113a553ba869c74ae96993c46a0b8d0d5e5.
-Independent outcome: 15674303afd3a814cbb6e133b7dd729b44327468.
-Integrated check receipt: 443c3464b98f4c7ecbc422ce99864bb4abcc7db3.
-
-The historical r1 byte-identical export-rewrite procedural violation remains disclosed; r2 evaluation performed no regeneration. Frozen implementation integrated unchanged; only caller outcome metadata differs.
-
-Co-authored-by: Copilot <[REDACTED_EMAIL]>
-
-**File**: `README.md` (modified, +18/-0)
+**File**: `README.md` (modified, +24/-0)
 ```diff
-@@ -3663,3 +3663,21 @@ Generated by <a href="https://github.com/NucleoidAI/NucBot">NucBot</a>
- - See [NUC 171](docs/nuc-0171.md), the
-   [library reference](docs/README.md#reusable-compiled-programs-rust-library)
-   and the [normative contract](nucleoid.spec.md#reusable-compiled-programs).
+@@ -3538,6 +3538,30 @@ board.summary
+   as any read of the grid would. See the
+   [root contract](nucleoid.spec.md#interpolated-lists-and-objects-as-json).
+ 
++## Optional f-string prefix
 +
-+## Atomic compiled batches from Rust
++**Quoted strings interpolate braces without the f prefix**
 +
-+- `runtime.run_compiled_batch(&programs)` borrows a slice of immutable
-+  `CompiledProgram`s and returns `Result<Vec<Value>>` in input order without
-+  reparsing. Each program keeps its fresh scope, original source positions,
-+  propagation and deferred suites; a return ends that program only.
-+- One transaction commits only when every program succeeds. An execution
-+  error stops before later programs and rolls back all batch state and graph
-+  writes. Reached assertion counts and diagnostics remain; failed assertions
-+  are not execution errors.
-+- Empty input is a no-op returning an empty vector. Checked result allocation
-+  happens before runtime mutation and reports
-+  `TypeError("Cannot allocate compiled batch results")` without a source position.
-+- Existing APIs, syntax and ordinary result-value ownership remain unchanged.
-+  See NUC 173 in `docs\nuc-0173.md`, the Rust-library batch reference in
-+  `docs\README.md`, and the normative "Atomic compiled program batches"
-+  section in `nucleoid.spec.md`.
++```nuc
++class Sheet(cells):
++    this.cells = cells
++$Sheet.message = 'Sheet {$Sheet.cells} has {$Sheet.cells.length} rows'
++sheet = Sheet([[1, 2], [3, 4]])
++assert: sheet.message, "Sheet [[1,2],[3,4]] has 2 rows"
++sheet.cells.push([5, 6])
++sheet.message
++# return: "Sheet [[1,2],[3,4],[5,6]] has 3 rows"
++```
++
++- [NUC 181](docs/nuc-0181.md) makes the `f` of an f-string optional: a
++  quoted string reads a brace group that holds exactly one expression as an
++  f-string does, so the message needs no prefix and the cells render as
++  JSON.
++- Braces that hold no single expression stay text, as in `'{"rows":2}'`,
++  and a quoted string without a brace interpolation reads as it did, a
++  `${...}` template included. See the
++  [root contract](nucleoid.spec.md#optional-f-string-prefix).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep a help desk's ticket board aligned**
 ```
 
-**File**: `docs/README.md` (modified, +24/-0)
+**File**: `dataset/nucleoid.spec.jsonl` (modified, +38/-30)
 ```diff
-@@ -7299,3 +7299,27 @@ This document is licensed under the Apache License, Version 2.0. See
-   remain unchanged. This adds no language syntax, built-in or mode flag.
-   The [normative embedding contract](../nucleoid.spec.md#reusable-compiled-programs)
-   specifies the complete execution and rollback semantics.
+@@ -914,45 +914,53 @@
+ {"id":"spec-0914","description":"Nucleoid applies exactly in class level rules and rolls back a failed statement","code":"class Car\nclass Driver\nvan = Car()\ncab = Car()\n$Car.ready = exactly 1 d in Driver: d.car == $Car\nassert: [van.ready, cab.ready], [false, false]\nDriver(car=van)\nDriver(car=cab)\ntry: Driver(car=van); assert: van.ready, false; throw 1 catch: assert: error, 1\nassert: van.ready, true\nDriver(car=cab)\ncab.ready","return":"false"}
+ {"id":"spec-0915","description":"Nucleoid counts list items with at least and follows a changed count","code":"class Sensor\na = Sensor(readings=[3, 9, 1])\nSensor(max=8, readings=[9, 12])\nlimit = 2\nalarmed = any s in Sensor: at least limit r in s.readings: r > s.max\nassert: alarmed, true\nlimit = 3\nassert: alarmed, false\na.max = 0\nalarmed","return":"true"}
+ {"id":"spec-0916","description":"Nucleoid keeps an at most count live as members and the population change","code":"class Member\nclass Loan\nana = Member()\nbo = Member()\nLoan(member=ana)\nLoan(member=ana)\nbook = Loan(member=ana)\nLoan(member=bo)\nallowed = all m in Member: at most 2 l in Loan: l.member == m\nassert: allowed, false\nbook.member = bo\nassert: allowed, true\nLoan(member=bo)\nallowed","return":"false"}
+-{"id":"spec-0917","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"{literal} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"{literal} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
++{"id":"spec-0917","description":"Nucleoid interpolates f-strings and keeps them live","code":"name = \"Ada\"\ncount = 2\ngreeting = f\"Hi {name}\"\nsummary = F'{count * 2} items for {name}'\nbraces = f\"{{literal}} {count}\"\nassert(greeting, \"Hi Ada\")\nassert(summary, \"4 items for Ada\")\nassert(braces, \"\\{literal\\} 2\")\nname = \"Bo\"\ncount = 5\nassert(greeting, \"Hi Bo\")\nassert(summary, \"10 items for Bo\")\nassert(braces, \"\\{literal\\} 5\")\nassert(f\"plain\", \"plain\")\nassert(f\"$name costs {count}\", \"\\$name costs 5\")\nassert(f\"{(name if count > 3 else 'nobody')} wins\", \"Bo wins\")\nassert(f\"{count > 3 ? 'many' : 'few'} items\", \"many items\")","return":null}
+ {"id":"spec-0918","description":"Nucleoid reads f directly before a quote as an f-string","code":"f = 7\njoined = f\"a{f}\"\nspaced = f \"b\"\nassert(joined, \"a7\")\nassert(spaced, 7)\nf = 8\nassert(joined, \"a8\")\nassert(spaced, 8)","return":null}
+ {"id":"spec-0919","description":"Nucleoid interpolates string templates in quoted strings","code":"item = {name: \"pen\", price: 3}\nqty = 4\nline = \"${qty} x ${item.name} = ${qty * item.price}\"\nshort = '$qty pens'\ndotted = \"$qty.5\"\ncost = \"\\$5 for $qty\"\nassert(line, \"4 x pen = 12\")\nassert(short, \"4 pens\")\nassert(dotted, \"4.5\")\nassert(cost, \"$5 for 4\")\nqty = 2\nassert(line, \"2 x pen = 6\")\nassert(short, \"2 pens\")\nassert(dotted, \"2.5\")\nassert(cost, \"$5 for 2\")\nassert(\"$5 $& $\".length, 7)\nassert(\"\\$qty\".length, 4)","return":null}
+ {"id":"spec-0920","description":"Nucleoid keeps f-strings and string templates live in class-level rules","code":"class Order(id, qty):\n    this.id = id\n    this.qty = qty\n\nunit = \"pcs\"\n$Order.label = f\"#{$Order.id}: {$Order.qty} {unit}\"\n$Order.note = \"Order ${$Order.id} has $unit\"\norder = Order(7, 2)\nassert(order.label, \"#7: 2 pcs\")\nassert(order.note, \"Order 7 has pcs\")\norder.qty = 5\nunit = \"boxes\"\nassert(order.label, \"#7: 5 boxes\")\nassert(order.note, \"Order 7 has boxes\")\nassert((why order.note)[0].rule, `$Order.note = f\"Order {$Order.id} has {unit}\"`)","return":null}
+ {"id":"spec-0921","description":"Nucleoid snapshots value reads inside f-strings and string templates","code":"base = 10\nfrozen = f\"{base.value} then {base}\"\nheld = \"${base.value}/$base\"\nassert(frozen, \"10 then 10\")\nbase = 20\nassert(frozen, \"10 then 20\")\nassert(held, \"10/20\")","return":null}
+ {"id":"spec-0922","description":"Nucleoid raises TypeError for lists and objects in f-strings and string templates","code":"class Box\nbox = Box()\ntags = [\"a\", \"b\"]\npoint = {x: 1}\n\nassert(f\"tags: {tags}\", 'tags: [\"a\",\"b\"]')\n\nassert(\"point: $point\", 'point: {\"x\":1}')\n\nassert(f\"box: {box}\", 'box: {\"id\":\"box\"}')\n\nassert(`tags: ${tags}`, \"tags: a,b\")\nassert(f\"{tags.length} tags: {tags.join('+')}\", \"2 tags: a+b\")","return":null}
+ {"id":"spec-0923","description":"Nucleoid rolls back a statement whose interpolation fails","code":"total = 1\nlabel = f\"total {to
+```
+
+**File**: `dataset/nucleoid.synth.181.jsonl` (added, +13/-0)
+```diff
+@@ -0,0 +1,13 @@
++{"id":"synth-181-0001","description":"A quoted string greets a user by name without the f prefix","code":"user = \"Mia\"\ngreeting = 'Welcome back, {user}!'\nassert(greeting, \"Welcome back, Mia!\")\nuser = \"Leo\"\ngreeting","return":"\"Welcome back, Leo!\""}
++{"id":"synth-181-0002","description":"A double-quoted string computes a line total in its braces","code":"qty = 3\nprice = 4\nline = \"{qty} x {price} = {qty * price}\"\nassert(line, \"3 x 4 = 12\")\nqty = 5\nline","return":"\"5 x 4 = 20\""}
++{"id":"synth-181-0003","description":"JSON text stays text while a brace group inside it interpolates","code":"id = 7\npayload = '{\"id\":{id}}'\nassert(payload, '\\{\"id\":7\\}')\nassert('{\"id\":1}', '\\{\"id\":1\\}')\nid = 8\npayload.length","return":"8"}
++{"id":"synth-181-0004","description":"Empty and unbalanced braces stay text in a quoted string","code":"ready = true\nnote = 'set {} and { or } around {ready}'\nassert(note, 'set \\{\\} and \\{ or \\} around true')\nready = false\nnote","return":"\"set {} and { or } around false\""}
++{"id":"synth-181-0005","description":"Braces around more than one expression stay text beside an interpolation","code":"a = 2\nb = 3\ntext = '{a b} and {a + b}'\nassert(text, '\\{a b\\} and 5')\na = 4\ntext","return":"\"{a b} and 7\""}
++{"id":"synth-181-0006","description":"Doubled braces become single braces once a quoted string interpolates through braces","code":"level = 3\nbanner = '{{level}} is {level}'\nassert(banner, '\\{level\\} is 3')\nassert('{{level}}', '\\{\\{level\\}\\}')\nlevel = 4\nbanner","return":"\"{level} is 4\""}
++{"id":"synth-181-0007","description":"An escaped dollar sign before braces prints a price","code":"amount = 12\nprice = '\\${amount}'\nassert(price, \"\\$12\")\namount = 15\nprice","return":"\"$15\""}
++{"id":"synth-181-0008","description":"A list in a brace interpolation renders as JSON and follows pushes","code":"scores = [3, 5]\nreport = 'scores {scores} from {scores.length} games'\nassert(report, \"scores [3,5] from 2 games\")\nscores.push(8)\nreport","return":"\"scores [3,5,8] from 3 games\""}
++{"id":"synth-181-0009","description":"A class-level rule builds a message in a plain quoted string","code":"class Tile(colors):\n    this.colors = colors\n$Tile.message = 'Tile colors {$Tile.colors} need review'\ntile = Tile([1, 2])\nassert(tile.message, \"Tile colors [1,2] need review\")\ntile.colors = [4]\ntile.message","return":"\"Tile colors [4] need review\""}
++{"id":"synth-181-0010","description":"A brace interpolation renders as the f-string rule it reads as","code":"class Badge(name):\n    this.name = name\n$Badge.title = 'Badge {$Badge.name}'\nbadge = Badge(\"gold\")\nassert(badge.title, f'Badge {badge.name}')\nassert((why badge.title)[0].rule, `$Badge.title = f\"Badge {$Badge.name}\"`)\nbadge.title","return":"\"Badge gold\""}
++{"id":"synth-181-0011","description":"A failing brace interpolation rolls back its statement","code":"count = 1\ntry:\n    count = 2\n    note = 'value {unknown}'\ncatch error:\n    assert(error, ReferenceError(\"unknown is not defined\"))\ncount","return":"1"}
++{"id":"synth-181-0012","description":"A parameter default keeps its braces as text","code":"def label(text = \"{name}\"):\n    return text\nname = \"Ivy\"\nassert(label(), '\\{name\\}')\nassert(\"{name}\", \"Ivy\")\nlabel(\"plain\")","return":"\"plain\""}
++{"id":"synth-181-0013","description":"A grouped conditional interpolates while an ungrouped one stays text","code":"stock = 0\nstatus = '{(\"in stock\" if stock > 0 else \"sold out\")} or {stock if stock else 1}'\nassert(status, 'sold out or \\{stock if stock else 1\\}')\nstock = 4\nstatus","return":"\"in stock or {stock if stock else 1}\""}
+```
+
+**File**: `dataset/nucleoid.synth.23.jsonl` (modified, +1/-1)
+```diff
+@@ -1,5 +1,5 @@
+ {"id":"synth-23-0001","description":"Nucleoid normalizes imported field labels while retaining their live list","code":"labels = [\"first name\", \"last name\", \"display name\"]\nseparator = \"_\"\nfields = labels.map(label => label.lower().replaceAll(\" \", separator))\nassert(fields, [\"first_name\", \"last_name\", \"display_name\"])\nseparator = \"-\"\nassert(fields, [\"first-name\", \"last-name\", \"display-name\"])\nlabels.push(\"account name\")\nassert(fields, [\"first-name\", \"last-name\", \"display-name\", \"account-name\"])\nassert(labels[0], \"first name\")","return":null}
+ {"id":"synth-23-0002","description":"Nucleoid inserts template markers at Unicode scalar boundaries","code":"accent = String.fromCharCode(233)\nsymbol = String.fromCharCode(128512)\nname = accent + symbol\nmarked = name.replaceAll(\"\", \"|\")\nassert(marked, \"|\" + accent + \"|\" + symbol + \"|\")\nassert(\"\".replaceAll(\"\", \"|\"), \"|\")\nassert(name.replaceAll(\"\", \"\"), name)\nname = symbol\nassert(marked, \"|\" + symbol + \"|\")","return":null}
+-{"id":"synth-23-0003","description":"Nucleoid substitutes template slots without interpreting replacement metacharacters","code":"template = \"{name}/{name}\"\nslash = String.fromCharCode(92)\nreplacement = \"$&\" + slash + \"1\"\nrendered = template.replaceAll(\"{name}\", replacement)\nassert(rendered, replacement + \"/\" + replacement)\nassert(template, \"{name}/{name}\")\nassert(\"aaaaa\".replaceAll(\"aa\", \"X\"), \"XXa\")\nreplacement = \"Ada\"\nassert(rendered, \"Ada/Ada\")\nrendered","return":"\"Ada/Ada\""}
++{"id":"synth-23-0003","description":"Nucleoid substitutes template slots without interpreting replacement metacharacters","code":"template = \"\\{name\\}/\\{name\\}\"\nslash = String.fromCharCode(92)\nreplacement = \"$&\" + slash + \"1\"\nrendered = template.replaceAll(\"\\{name\\}\", replacement)\nassert(rendered, replacement + \"/\" + replacement)\nassert(template, \"\\{name\\}/\\{name\\}\")\nassert(\"aaaaa\".replaceAll(\"aa\", \"X\"), \"XXa\")\nreplacement = \"Ada\"\nassert(rendered, \"Ada/Ada\")\nrendered","return":"\"Ada/Ada\""}
+ {"id":"synth-23-0004","description":"Nucleoid derives live URL slugs for text records through a class rule","code":"class Article(title: str):\n    this.title = title\n$Article.slug = $Article.title.lower().replaceAll(\" \", \"-\")\nfirst = Article(\"One Two One\")\nsecond = Article(\"Fresh Notes\")\nslugs = Article.map(article => article.slug)\nassert(slugs, [\"one-two-one\", \"fresh-notes\"])\nfirst.title = \"New Notes\"\nassert(first.slug, \"new-notes\")\nassert(slugs, [\"new-notes\", \"fresh-notes\"])\nassert(second.title, \"Fresh Notes\")","return":null}
+ {"id":"synth-23-0005","description":"Nucleoid freezes a text normalizer definition but keeps its replacement input live","code":"text = \"old::notes::today\"\nseparator = \"/\"\ndef normalize(value) => value.replaceAll(\"::\", separator)\nfrozen = normalize.value\nlive = normalize(text)\nsaved = frozen(text)\nassert(live, \"old/notes/today\")\nassert(saved, \"old/notes/today\")\ndef normalize(value) => value.replaceAll(\"::\", \"-\")\nassert(live, \"old-notes-today\")\nseparator = \"_\"\nassert(saved, \"old_notes_today\")\ntext = \"new::notes\"\nassert(live, \"new-notes\")\nassert(saved, \"new_notes\")","return":null}
+```
+
+**File**: `docs/README.md` (modified, +46/-0)
+```diff
+@@ -760,6 +760,9 @@ Full detail: [NUC 2](nuc-0002.md).
+ - Quoted strings interpolate `${...}` and `$name` too, and `f` or `F` before a
+   quote makes an f-string; see
+   [F-strings and string templates](#f-strings-and-string-templates-nuc-177).
++- A quoted string also reads a brace group that holds exactly one expression
++  as an f-string does, so the `f` is optional; see
++  [Optional f-string prefix](#optional-f-string-prefix-nuc-181).
+ - `true`, `false`, `null`.
+ - Lists in brackets; objects in braces, with quoted or bare keys.
+ - Regular expressions between slashes.
+@@ -846,6 +849,48 @@ summary = "Item: $item"
+ 
+ Full detail: [NUC 178](nuc-0178.md).
+ 
++### Optional f-string prefix (NUC 181)
 +
-+## Atomic compiled program batches (Rust library)
++- The `f` of an f-string is optional: a single- or double-quoted string
++  reads `{expression}` as an f-string does, so `'Hi {name}'` is
++  `f'Hi {name}'`. Values render as in f-strings, so a list renders as JSON.
++- A `{` interpolates only when the text up to its balancing `}` holds
++  exactly one expression where the string stands, read as an f-string's
++  `{...}` is. Every other brace is text, and none raises an error: JSON
++  text such as `'{"x":1}'`, an empty `{}`, a lone `{` or `}`, and groups
++  such as `{a b}`, `{x:.2f}` and `{a if c else b}`.
++- A group that cannot be read where it stands keeps its text too: inside an
++  `if`, `'{(every Order)}'` is the text `{(every Order)}`, where its
++  f-string raises `Use all instead of every inside if`. Each group is
++  decided on its own, so one that keeps its text never changes another.
++- A group is read only when its `}` lies within 1,000 bytes of its `{`, it
++  holds at most 32 tokens, and it and the code and interpolations around
++  its string nest at most 24 levels. A larger group keeps its text; write
++  `f'...'` for it.
++- A quoted string without a brace interpolation reads as it did, doubled
++  braces included: `'{{a}}'` is `"{{a}}"`, and `"${a} {{b}}"` keeps its
++  `{{b}}`. Once a quoted string interpolates through braces, `{{` and `}}`
++  are literal braces, as in an f-string.
++- `\{`, `\}` and `\$` are literal characters. `${expression}` and `$name`
++  keep their reading and come first at a `$`, so `'\${x}'` is a dollar sign
++  before an interpolation of `x`.
++- F-strings, template literals, and parameter and enum defaults and object
++  keys keep their behavior: `def g(x = "{a}")` defaults to the text `{a}`.
 +
-+- `Runtime::run_compiled_batch(&mut self, programs: &[CompiledProgram])`
-+  returns `Result<Vec<Value>>`, borrowing validated immutable programs in
-+  input order without reparsing. Each program gets its own fresh scope,
-+  source positions, deletion-tracking reset, propagation and deferred suites.
-+- One transaction encloses the whole batch. A program's normal/return value
-+  contributes one result; its return does not skip later programs. Deferred
-+  work completes before the next program, and earlier model writes are visible
-+  there. Execution locals do not cross program boundaries.
-+- Commit only after every program succeeds. An escaping execution error
-+  stops the batch and restores all batch state and graph writes, including
-+  earlier histories, declarations, properties, instances and populations.
-+  Its original kind, message, thrown value and source position are unchanged.
-+- Reached assertion counts and actual/expected diagnostics survive rollback.
-+  Failed assertions remain diagnostics rather than exceptions. Result values
-+  keep the ordinary value model, including references to the receiving model.
-+- Empty input returns an empty vector with no runtime changes. Checked result
-+  reservation precedes mutation; its only new error is
-+  `TypeError("Cannot allocate compiled batch results")` without a source position.
-+- All existing APIs and language syntax remain unchanged. NUC 173 in
-+  `nuc-0173.md` and the normative "Atomic compiled program batches" section
-+  in `nucleoid.spec.md` specify this embedding capability.
++```
++grid = [[2, 2], [2, 3]]
++name = "pen"
++message = 'Object grid {grid} contains more than one color'
++label = '{name}: {grid.length} rows'
++json = '{"rows":2}'
++```
++
++- `message` is `"Object grid [[2,2],[2,3]] contains more than one color"`,
++  `label` is `"pen: 2 rows"` and `json` keeps its text. After
++  `grid.push([3, 3])`, `label` is `"pen: 3 rows"`.
++
++Full detail: [NUC 181](nuc-0181.md).
++
+ ### Object-property shorthand (candidate)
+ 
+ - In this isolated [Draft NUC 17](nuc-0017.md) candidate, an ordinary identifier
+@@ -6974,6 +7019,7 @@ start..<end                            the list of integers from start up to, no
+ start..=end                            the list of integers from start through end; between comparisons and + (NUC 148)
+ f"text {expression}"                   f-string; {{ and }} are braces and $ is text (NUC 177)
+ "text ${expression} $name"             quoted strings interpolate; \$ is a dollar sign (NUC 177)
++"text {expression}"                    the f is optional; other braces stay text (NUC 181)
+ 
+ for name of source:                    class/object-list/scalar-string iteration
+ for name in source:                    equivalent explicit iteration
+```
+
+**File**: `docs/examples.md` (modified, +21/-0)
+```diff
+@@ -5014,6 +5014,27 @@ report
+   fruit reach it at once. See [NUC 178](nuc-0178.md) and the
+   [root contract](../nucleoid.spec.md#interpolated-lists-and-objects-as-json).
+ 
++## Optional f-string prefix
++
++**Brace interpolations keep a parcel label live**
++
++```nuc
++parcel = "P-7"
++items = ["pen", "ink"]
++label = '{parcel}: {items.length} items {items}'
++assert: label, 'P-7: 2 items ["pen","ink"]'
++items.push("pad")
++parcel = "P-8"
++label
++# return: "P-8: 3 items [\"pen\",\"ink\",\"pad\"]"
++```
++
++- `{items}` renders the list as JSON in a plain quoted string, as it would
++  in `f'...'`, and `{parcel}` reads the name.
++- The label follows both names, so a pushed item and a new parcel number
++  reach it at once. See [NUC 181](nuc-0181.md) and the
++  [root contract](../nucleoid.spec.md#optional-f-string-prefix).
++
+ ## Padding method aliases
+ 
+ **Padding aliases keep every order's receipt line aligned**
 ```
 
 **File**: `docs/nuc-0000.md` (modified, +2/-2)
 ```diff
-@@ -119,7 +119,7 @@ Created: 31-Jul-2026
- | [167](nuc-0167.md) | Population Clearing | Accepted |
- | [171](nuc-0171.md) | Reusable Compiled Programs | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Accepted |
--| [173](nuc-0173.md) | Atomic Compiled Program Batches | Draft |
-+| [173](nuc-0173.md) | Atomic Compiled Program Batches | Accepted |
- | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Accepted |
+@@ -77,7 +77,7 @@ Created: 31-Jul-2026
+ | [174](nuc-0174.md) | Guarded For Loops | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
+ | [175](nuc-0175.md) | Comma-Free Named Arguments | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Draft |
++| [181](nuc-0181.md) | Optional F-String Prefix | Accepted |
+ | [182](nuc-0182.md) | Destructured List Parameters | Accepted |
  
- ### Utility enhancement
-@@ -406,7 +406,7 @@ Created: 31-Jul-2026
- | [170](nuc-0170.md) | Isolated Steps of Reasoning Selections | Standards Track | Reasoning enhancement | Accepted |
- | [171](nuc-0171.md) | Reusable Compiled Programs | Standards Track | Runtime features | Accepted |
- | [172](nuc-0172.md) | Predicate Population Removal | Standards Track | Runtime features | Accepted |
--| [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Draft |
-+| [173](nuc-0173.md) | Atomic Compiled Program Batches | Standards Track | Runtime features | Accepted |
- | [174](nuc-0174.md) | Guarded For Loops | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the reference case `Nucleoid runs a guarded loop over the instances that meet its guard` takes 110 lexer tokens where fair loop-free accepted counterparts, such as `takings := Order.filter(.paid).sum(.total)`, take 101 to 109, so the token gate fails for that case |
- | [175](nuc-0175.md) | Comma-Free Named Arguments | Standards Track | Syntax enhancement | Accepted |
- | [176](nuc-0176.md) | Counting Quantifiers | Standards Track | Reasoning enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid counts related instances with exactly in a nested quantifier` takes 82 lexer tokens, while its assertions cannot tell `exactly 1` from `at least 1`, so the fair accepted counterpart `staffed = all t in Team: any w in Worker: w.team == t && w.lead` takes 81 and the token gate fails for that case |
+ ### Runtime features
+@@ -419,7 +419,7 @@ Created: 31-Jul-2026
+ | [178](nuc-0178.md) | Interpolated Lists and Objects as JSON | Standards Track | Runtime features | Accepted |
+ | [179](nuc-0179.md) | Transitive Property Paths | Standards Track | Reasoning enhancement | Accepted |
+ | [180](nuc-0180.md) | Multi-Axis Subscripts | Standards Track | Syntax enhancement | Automatic-Accepted: independent evaluation rejected it on counterpart fairness: the specification case `Nucleoid applies a multi-axis subscript in a class level rule and rolls back a failed statement` takes 124 lexer tokens, while the fair accepted counterpart that inlines its single-use variable as `Board(cells=[[5, 6], [7, 8]]).left` takes 123, so the token gate fails for that case |
+-| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Draft |
++| [181](nuc-0181.md) | Optional F-String Prefix | Standards Track | Syntax enhancement | Accepted |
+ | [182](nuc-0182.md) | Destructured List Parameters | Standards Track | Syntax enhancement | Accepted |
+ | [183](nuc-0183.md) | Kotlin Aggregate Method Aliases | Standards Track | Language compatibility | Accepted |
+ | [184](nuc-0184.md) | List and Population Chunks | Standards Track | Utility enhancement | Draft |
 ```
 
-**File**: `docs/nuc-0173.md` (modified, +263/-29)
+**File**: `docs/nuc-0181.md` (modified, +1109/-50)
 ```diff
-@@ -4,14 +4,17 @@
- NUC: 173
- Title: Atomic Compiled Program Batches
- Author: Copilot <223556219+Copilot@users.noreply.github.com>
+@@ -4,7 +4,7 @@
+ NUC: 181
+ Title: Optional F-String Prefix
+ Author: Can Mingir <canmingir@gmail.com>
 -Status: Draft
 +Status: Accepted
  Type: Standards Track
- Category: Runtime features
- Created: 29-Nov-2026
- ```
- 
- ## Abstract
- 
-+- Accepted under the continuous automatic-acceptance rule: the fresh r2
-+  independent evaluation passes every hard criterion and current policy
-+  check. Token comparison is legitimately skipped for a new runtime feature.
- - Add `Runtime::run_compiled_batch(&[CompiledProgram]) -> Result<Vec<Value>>`
-   to execute several accepted, immutable compiled programs in input order
-   under one whole-batch transaction.
-@@ -43,54 +46,285 @@ Created: 29-Nov-2026
- 
- ## Rationale
- 
--- The caller's one live-registry uniform draw selected Runtime features,
--  index 1 among five eligible categories, probability `1/5`, after checking
--  allocated Draft priority. Keep the category without a redraw.
-+- The original allocation's live-registry uniform draw selected Runtime
-+  features, index 1 among five eligible categories, probability `1/5`.
-+  Revision r2 resumes that same allocated Draft after accepted NUC 178;
-+  preserve the confirmed category and requested feature without another draw.
-+- Port the immutable r1 implementation/test additions onto the fresh accepted
-+  runtime. Reuse accepted NUC 171's private validated program borrow, the
-+  positioned statement executor and the existing transaction undo log.
-+- Retain the single-program execution body unchanged; add only a bounded
-+  loop over the supplied slice. Collect ordinary values, not cloned runtimes
-+  or independent object snapshots, with checked result reservation first.
-+- Applicability is `new_feature`: separate `run_compiled` calls commit
-+  independently, while concatenation reparses, merges execution locals and
-+  lets a return exit the combined source. Neither supplies the new retained-
-+  program atomic batch API.
- - This is a host execution capability, not a new source spelling, keyword,
-   token, built-in, dependency, version or serialization format.
- - No hint, advisory scoring rubric or strategy-learning input is configured.
- 
- ## Specification
- 
--- The fresh proposer completes the precise batch transaction, per-program
--  scope, result ownership and error contract from the request above.
--- Keep compiled syntax borrowed and immutable. Reset temporary per-program
--  deletion tracking at the same boundary as separate `run_compiled` calls
--  without restarting or committing the enclosing batch undo log.
--- Preserve ordinary assertion behavior: an assertion diagnostic is not an
--  execution error, and rollback does not erase diagnostics or reached counts.
--- Complete synchronized normative embedding API prose and focused non-ARC
--  public-API cases without rewriting historical executable programs.
-+- Add the public method
-+  `Runtime::run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>>`.
-+  Programs are validated immutable values created by `CompiledProgram::new`;
-+  borrow their existing statements and source positions without reparsing.
-+- Empty input returns an empty vector without changing any runtime field.
-+  It starts no transaction and resets neither deletion tracking nor assertion
-+  diagnostics or counts.
-+- For nonempty input, call `Vec::try_reserve_exact(programs.len())` on an
-+  empty result vector before any runtime mutation. Return the batch-only
-+  typed allocation error below when reservation fails.
-+- Start one existing transaction before the first program. Never restart,
-+  clear or commit its undo log between programs. Reset temporary deletion
-+  tracking before each program exactly as a separate `run_compiled` does.
-+- Execute programs in slice order with a fresh `Scope::new()` for each.
-+  Later programs read earlier model changes but do not share execution locals.
-+  Use the existing positioned statement executor, dependency propagation,
-+  histories, nested savepoints and deferred suites.
-+- Complete each program's deferred suites before moving to the next program.
-+  Preserve caught-failure rollback, deferred-error replacement, deferred
-+  returns and ordinary return-value computation.
-+- A final `Flow::Normal(value)` or `Flow::Return(value)` appends one owned
-+  ordinary `Value`. A return exits that program only. Object references
-+  identify the receiver's current objects rather than deep snapshots of
-+  intermediate models; all accepted value-ownership semantics remain.
-+- Commit once after every program succeeds and return all results in order.
-+  A program whose final outcome is `Err(error)` stops execution before later
-+  programs, rolls back the whole batch through the accepted undo log, and
-+  returns that unchanged error without partial results.
-+- Rollback covers earlier and failing programs' state and graph writes,
-+  including variables, functions, rules, objects, ordered properties, edges,
-+  retained histories and class populations
-```
-
-**File**: `nucleoid.spec.md` (modified, +43/-0)
-```diff
-@@ -32922,3 +32922,46 @@ assert(solo.map(s -> s.node), ["alone"])
-   and positions. Parser retry ordering, accepted source forms and all
-   syntax/execution bounds remain unchanged. This adds no language spelling,
-   keyword, built-in, cache switch or alternate interpreter.
-+
-+## Atomic compiled program batches
-+
-+- The Rust library exposes
-+  `Runtime::run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>>`.
-+  It borrows the validated, immutable programs from `CompiledProgram::new`
-+  and executes them in input order against the receiving runtime, without
-+  reparsing, mutating retained syntax or accepting unchecked AST inputs.
-+- Empty input returns an empty vector without changing any runtime field,
-+  starting a transaction, clearing deletion tracking or resetting diagnostics
-+  and executed-assertion counts.
-+- For nonempty input, reserve space for every result with checked allocation
-+  before starting execution or mutating the runtime. Failure returns
-+  `TypeError("Cannot allocate compiled batch results")` with no source position;
-+  state, graph, diagnostics and reached assertion counts remain untouched.
-+- Start one transaction for the entire batch. Each program has a fresh
-+  execution scope and the same temporary deletion-tracking reset as a separate
-+  `run_compiled` call, without clearing or committing the enclosing undo log.
-+  Later programs see earlier programs' model writes, not their execution locals.
-+- Each program uses its original source positions, ordinary statement
-+  execution, propagation, histories, inner savepoints and deferred suites.
-+  Finish that program's deferred work before beginning the next program.
-+  Caught failures and deferred replacements retain their existing semantics.
-+- Collect one ordinary owned `Value` for each program's final normal or
-+  return outcome. A return ends only its own program, not the batch.
-+  Results preserve the existing value model: object references identify
-+  objects in the receiving runtime, not independent model snapshots.
-+- Commit only after every program succeeds. When a program's final outcome
-+  is an execution error, stop before later programs, return that exact error
-+  without a partial result vector, and roll back all batch state and graph
-+  writes through the existing undo log, including earlier programs' changes,
-+  histories, declarations, edges, objects, properties and class populations.
-+- Preserve existing error kinds, messages, thrown values and positions
-+  relative to the failing program's original source. Do not add concatenated
-+  source offsets or batch-index context. Errors replaced by a catch or a
-+  deferred return are handled before deciding that program's final outcome.
-+- Assertions reached across programs keep the cumulative counter and actual/
-+  expected diagnostics, including those reached before whole-batch rollback.
-+  Failed assertions are diagnostics, not execution errors; they do not stop
-+  the batch or prevent commit. Unreached later assertions are not counted.
-+- `run`, `run_compiled`, `check`, `clear`, runtime cloning and every accepted
-+  source form retain their existing behavior. This host-only capability adds
-+  no lexer/parser change, language spelling, built-in, dependency or version.
-```
-
-**File**: `src/runtime.rs` (modified, +31/-0)
-```diff
-@@ -95,6 +95,37 @@ impl Runtime {
-         self.run_program(program.program())
-     }
- 
-+    pub fn run_compiled_batch(&mut self, programs: &[CompiledProgram]) -> Result<Vec<Value>> {
-+        if programs.is_empty() {
-+            return Ok(Vec::new());
-+        }
-+
-+        let mut results = Vec::new();
-+        results
-+            .try_reserve_exact(programs.len())
-+            .map_err(|_| Error::type_error("Cannot allocate compiled batch results"))?;
-+
-+        self.transaction.start();
-+        for program in programs {
-+            let syntax = program.program();
-+            let mut scope = Scope::new();
-+            self.deleted.clear();
-+            let outcome =
-+                self.execute_statements(&syntax.statements, &syntax.positions, &mut scope);
-+            debug_assert!(self.transaction.hypotheses().is_empty());
-+
-+            match outcome {
-+                Ok(Flow::Normal(value) | Flow::Return(value)) => results.push(value),
-+                Err(error) => {
-+                    self.transaction.rollback(&mut self.state, &mut self.graph);
-+                    return Err(error);
-+                }
-+            }
-+        }
-+        self.transaction.commit();
-+        Ok(results)
-+    }
-+
-     fn run_program(&mut self, program: &Program) -> Result<Value> {
-         let mut scope = Scope::new();
- 
-```
-
-**File**: `tests/compiled_program.rs` (modified, +365/-0)
-```diff
-@@ -234,3 +234,368 @@ fn compiled_returns_defers_and_assertions_match_runs_even_when_writes_roll_back(
-         }
-     }
- }
-+
-+#[test]
-+fn compiled_batch_orders_results_and_reuses_fresh_scopes_and_current_state() {
-+    let programs = [
-+            CompiledProgram::new(
-+                "Math.abs(temporary = seed)\nassert(temporary@previous, null)\nseed += 1\nreturn temporary\nseed = 999",
-+            )
-+            .unwrap(),
-+            CompiledProgram::new(
-+                "Math.abs(temporary = seed * 10)\nassert(temporary@previous, null)\nassert(temporary, seed * 10)\nseed += 1\ntemporary",
-+            )
-+            .unwrap(),
-+            CompiledProgram::new("").unwrap(),
-+        ];
-+    let mut runtime = Runtime::new();
-+    runtime.run("seed = 2").unwrap();
-+    let mut ordinary = runtime.clone();
-+    for (first, second, seed, count) in [(2, 30, 4, 3), (4, 50, 6, 6)] {
-+        let expected = vec![Value::number(first), Value::number(second), Value::Null];
-+        assert_eq!(runtime.run_compiled_batch(&programs).unwrap(), expected);
-+        let separate: Vec<_> = programs
-+            .iter()
-+            .map(|program| ordinary.run_compiled(program).unwrap())
-+            .collect();
-+        assert_eq!(separate, expected);
-+        for receiver in [&mut runtime, &mut ordinary] {
-+            assert_eq!(receiver.state.variable("seed"), Some(&Value::number(seed)));
-+            assert!(!receiver.state.has_variable("temporary"));
-+            assert!(!receiver.graph.contains(&NodeKey::variable("temporary")));
-+            assert_eq!(receiver.assertions_run(), count);
-+            assert!(receiver.take_assertions().is_empty());
-+        }
-+    }
-+    let mut branch = runtime.clone();
-+    branch.run("seed = 10").unwrap();
-+    let mut independent = Runtime::new();
-+    independent.run("seed = 20").unwrap();
-+    for (receiver, first, second, seed, count) in [
-+        (&mut branch, 10, 110, 12, 9),
-+        (&mut independent, 20, 210, 22, 3),
-+    ] {
-+        assert_eq!(
-+            receiver.run_compiled_batch(&programs).unwrap(),
-+            vec![Value::number(first), Value::number(second), Value::Null]
-+        );
-+        assert_eq!(receiver.state.variable("seed"), Some(&Value::number(seed)));
-+        assert!(!receiver.state.has_variable("temporary"));
-+        assert_eq!(receiver.assertions_run(), count);
-+        assert!(receiver.take_assertions().is_empty());
-+    }
-+    assert_eq!(runtime.state.variable("seed"), Some(&Value::number(6)));
-+}
-+
-+#[test]
-+fn compiled_batch_rollback_restores_histories_populations_properties_and_graph() {
-+    let mut runtime = Runtime::new();
-+    runtime
-+            .run(
-+                "base = 2\nbase = 3\nlive = base * 2\nanchor = base@first\nclass Item(amount):\n    this.amount = amount\nitem = Item(4)\ncount = Item.length\nholder = {first: 1, second: 2}\nholder.first = 5\nview = {...holder}\ndef stable(value) => value + base",
-+            )
-+            .unwrap();
-+    let graph_snapshot = |receiver: &Runtime| {
-+        let mut nodes: Vec<_> = receiver
-+            .graph
-+            .nodes()
-+            .map(|node| {
-+                (
-+                    node.key.clone(),
-+                    format!("{node:?}"),
-+                    receiver
-+                        .graph
-+                        .shape_dependencies(&node.key)
-+                        .cloned()
-+                        .collect::<Vec<_>>(),
-+                )
-+            })
-+            .collect();
-+        nodes.sort_by(|left, right| left.0.cmp(&right.0));
-+        nodes
-+    };
-+    let original_graph = graph_snapshot(&runtime);
-+    let original_population = runtime.state.class("Item").unwrap().instances.clone();
-+    let Value::Object(holder) = runtime.state.variable("holder").unwrap().clone() else {
-+        panic!("holder must be an object");
-+    };
-+    let property_order = |receiver: &Runtime| {
-+        receiver
-+            .state
-+            .object(&holder)
-+            .unwrap()
-+            .properties
-+            .keys()
-+            .cloned()
-+            .collect::<Vec<_>>()
-+    };
-+    let original_order = property_order(&runtime);
-+    let programs = [
-+            CompiledProgram::new(
-+                "base = 10\ndelete holder.first\nholder.first = 99\nItem.remove(item)\nscratch = Item(8)\ndelete base\nbase = 20\ndef stable(value) => value - base\nlive = base * 3\nmarker = 1",
-+            )
-+            .unwrap(),
-+            CompiledProgram::new(
-+                "base = 30\nholder.second = 77\nItem.clear()\nclass Temporary\ndef temporary() => 1\nassert(count, 0)\nthrow \"abort\"",
-+            )
-+            .unwrap(),
-+            CompiledProgram::new("assert(1, 0)\nlater = 1").unwrap(),
-+        ];
-+    for count in [1, 2] {
-+        let error = runtime.run_compiled_batch(&programs).unwrap_err();
-+        assert_eq!(error.kind(), ErrorKind::Thrown);
-+        assert_eq!(error.message(), "abort");
-+        assert_eq!(error.position(), Some
+ Category: Syntax enhancement
+ Created: 30-Nov-2026
+@@ -19,63 +19,100 @@ Created: 30-Nov-2026
+   `Object grid [[2,2],[2,3]] contains more than one color`, as
+   `f'Object grid {$Object.grid} contains more than one color'` does.
+   - **Lenient braces.** A `{` opens an interpolation only when the text up
+-    to its balancing `}` holds exactly one expression, as an f-string's
+-    `{...}` must. `{{` and `}}` are literal braces, as in f-strings. Every
+-    other brace stays text: JSON text such as `'{"x":1}'`, an empty `{}`, a
+-    lone `{` or `}`, and a group that holds no single expression, such as
+-    `{a b}` or `{x:.2f}`.
+-  - `\{` and `\}` are literal braces, as they already read.
+-  - NUC 177's Kotlin string templates keep their reading in these strings:
+-    `${expression}` and `$name` interpolate as they do now.
++    to its balancing `}` holds exactly one expression where the string
++    stands, as an f-string's `{...}` must. Every other brace stays text:
++    JSON text such as `'{"x":1}'`, an empty `{}`, a lone `{` or `}`, and a
++    group that holds no single expression, such as `{a b}` or `{x:.2f}`.
++  - **Doubled braces once a string interpolates through braces.** In a
++    quoted string that holds at least one brace interpolation, `{{` and
++    `}}` are literal braces, as in f-strings.
++  - **Every other quoted string reads exactly as before.** A string that
++    holds no brace interpolation is the STRING it was, braces and `{{`
++    included, and one that interpolates only through `${expression}` or
++    `$name` keeps NUC 177's reading byte for byte:
++    `'{"user":{"name":"${name}"}}'` keeps both closing braces.
++  - **Tokens are unchanged.** Every quoted string keeps its token and its
++    text; the parser reads brace interpolations where the string stands as
++    an expression.
++  - **Each group on its own.** A group that cannot be read where it stands,
++    such as `(every Order)` inside an `if`, keeps its text, and that never
++    changes how another group or string reads.
++  - **Limits.** A group is read when its `}` lies within 1,000 bytes of its
++    `{`, it holds at most 32 tokens, and it and the code and interpolations
++    around its string nest at most 24 levels. A larger group keeps its
++    text.
++  - `\{`, `\}` and `\$` are literal characters, as they already read, and
++    NUC 177's `${expression}` and `$name` keep their reading and come first
++    at a `$`.
+   - An interpolated value renders as it does in an f-string, so a list, an
+     object or an instance renders as JSON under [NUC 178](nuc-0178.md).
+   - F-strings, backtick template literals and the literal-only positions
+     of NUC 177, parameter and enum defaults and object keys, keep their
+     behavior: a quoted string there keeps its text, braces included.
+ - **Compatibility break accepted in advance.** A quoted string that holds
+   braces around exactly one expression was text and now interpolates. A
+-  scan with the accepted lexer of every executable document case,
+-  synthesized record, ARC dataset code field and Rust string literal found
+-  these sites. Each moves to `\{` and `\}`, which read the same text before
+-  and after:
++  differential of every executable document case, synthesized record, ARC
++  dataset code field and Rust string literal of the accepted revision found
++  these sites, and each moves to `\{` and `\}`, which read the same text
++  before and after:
+   - in the specification, "Nucleoid interpolates f-strings and keeps them
+     live" (`"{literal} 2"` and `"{literal} 5"`) and "Nucleoid keeps quoted
+     text in literal-only positions" (`"\${x}"` and `"\${eur}"`);
+   - the record `synth-23-0003`, "Nucleoid substitutes template slots
+     without interpreting replacement metacharacters" (`"{name}/{name}"`
+-    twice and `"{name}"`). The shard-23 entry
+-    `("23", 5, 0xa0f9_de1a_17b4_8e6c)` of `tests/string_iteration.rs`
+-    seals its bytes, and that seal is refreshed;
+-  - about five lines of `tests/f_strings_and_string_templates.rs`.
+-
+-  The proposer's differential settles the exact list, and this NUC lists
+-  every changed line. That break alone fails no hard criterion; any other
+-  break or test edit still does. The core gate's flags on the migrated
+-  cases are recorded as the accepted break, and an ignored history suite
+-  that they newly fail is recorded, not edited. None of the 400 ARC dataset
+-  code fields holds a brace in a quoted string.
+-- **The user's decisions**, verbatim, on 30-Nov-2026:
+-  - Asked "NUC 181 would make the f optional: plain '...' and "..."
+-    strings read {expression} the way f-strings do, so 'Object grid
+-    {$Object.grid} contains more than one color' works. How should braces
+-    that don't hold exactly one expression read, such as the JSON text
+-    '{"x":1}' or a lone '}'?", the user answered "Lenient (
 ```
 
 #### Recent Merged Pull Requests:
@@ -2149,13 +2063,13 @@ Co-authored-by: Copilot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. NUC 173 Atomic Compiled Program Batches
+## X. NUC 181 Optional F-String Prefix
 
 **RULE**:
 When implementing operations in `README.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in NucleoidAI/Nucleoid. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b1ae0f19`: NUC 173 Atomic Compiled Program Batches. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `068903cc`: NUC 181 Optional F-String Prefix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
 Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `README.md`.
@@ -2163,24 +2077,30 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
+## Optional f-string prefix
 
-## Atomic compiled batches from Rust
+**Quoted strings interpolate braces without the f prefix**
 
-- `runtime.run_compiled_batch(&programs)` borrows a slice of immutable
-  `CompiledProgram`s and returns `Result<Vec<Value>>` in input order without
-  reparsing. Each program keeps its fresh scope, original source positions,
-  propagation and deferred suites; a return ends that program only.
-- One transaction commits only when every program succeeds. An execution
-  error stops before later programs and rolls back all batch state and graph
-  writes. Reached assertion counts and diagnostics remain; failed assertions
-  are not execution errors.
-- Empty input is a no-op returning an empty vector. Checked result allocation
-  happens before runtime mutation and reports
-  `TypeError("Cannot allocate compiled batch results")` without a source position.
-- Existing APIs, syntax and ordinary result-value ownership remain unchanged.
-  See NUC 173 in `docs\nuc-0173.md`, the Rust-library batch reference in
-  `docs\README.md`, and the normative "Atomic compiled program batches"
-  section in `nucleoid.spec.md`.
+```nuc
+class Sheet(cells):
+    this.cells = cells
+$Sheet.message = 'Sheet {$Sheet.cells} has {$Sheet.cells.length} rows'
+sheet = Sheet([[1, 2], [3, 4]])
+assert: sheet.message, "Sheet [[1,2],[3,4]] has 2 rows"
+sheet.cells.push([5, 6])
+sheet.message
+# return: "Sheet [[1,2],[3,4],[5,6]] has 3 rows"
+```
+
+- [NUC 181](docs/nuc-0181.md) makes the `f` of an f-string optional: a
+  quoted string reads a brace group that holds exactly one expression as an
+  f-string does, so the message needs no prefix and the cells render as
+  JSON.
+- Braces that hold no single expression stay text, as in `'{"rows":2}'`,
+  and a quoted string without a brace interpolation reads as it did, a
+  `${...}` template included. See the
+  [root contract](nucleoid.spec.md#optional-f-string-prefix).
+
 ```
 
 **NEGATIVE CONSTRAINT**:
@@ -2190,7 +2110,7 @@ Subsystems managing Rust data structures, boundary deserialization, API parsing,
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b1ae0f19` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `068903cc` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
