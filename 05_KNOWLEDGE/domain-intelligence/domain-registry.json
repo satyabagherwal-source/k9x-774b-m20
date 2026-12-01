@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T08:45:19.591Z",
+  "last_updated": "2026-12-01T08:55:08.353Z",
   "total_records": 3072,
   "domains": {
     "A": {
@@ -9466,8 +9466,8 @@
       "title": "Technical Construction Intelligence: gocd/gocd Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-technical-construction-intelligence-gocd-gocd-core-invariants.md",
       "repository": "gocd/gocd",
-      "content_hash": "ed823029464b8cac1722c6f86b808a2c5c075cf497c8aa7c1f658c73e8a4cdae",
-      "created_at": "2026-11-30T14:59:14.902Z"
+      "content_hash": "70572a0bbceb607e46a0a9e2a30972ba75df35453646559d58015c10a37095ec",
+      "created_at": "2026-12-01T08:55:01.210Z"
     },
     "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-orcarouter-orcasaq-2-27b-core-invariants",
@@ -9544,8 +9544,8 @@
       "title": "Technical Construction Intelligence: gocd-gocd-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-gocd-gocd-learnings-technical-construction-intelligence-gocd-gocd-learnings-core.md",
       "repository": "gocd-gocd-learnings",
-      "content_hash": "9334c63bf2e01bf6ee74f0434ea5efd249c41cebfbb4f81eca045b6a1959ab4a",
-      "created_at": "2026-11-30T14:59:25.731Z"
+      "content_hash": "dc0867b9b624359e95a01502b7435d63c84bb8e7fac809c609c66bc0914c60e4",
+      "created_at": "2026-12-01T08:55:07.381Z"
     },
     "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-taichuai-zdtaichu5-0-9b-core-invariants",
@@ -9805,8 +9805,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "3651d94866c0718a2748b35b5a2b6c65c661194d9012d1ae908edd949d4595e2",
-      "created_at": "2026-12-01T08:45:19.591Z"
+      "content_hash": "5b846de71c09437c26274c754b3ba0a0aa91d5e510f0c5f1ce25d3a3ed707e50",
+      "created_at": "2026-12-01T08:55:08.353Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -31031,8 +31031,8 @@
       "title": "Architecture Intelligence: Orange-OpenSource/hurl Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-architecture-intelligence-orange-opensource-hurl-core-inv.md",
       "repository": "Orange-OpenSource/hurl",
-      "content_hash": "26ce834900cf2c3d466a834fbcd5598a559d91e9e775258fbb54d52992125905",
-      "created_at": "2026-11-30T06:18:25.802Z"
+      "content_hash": "dd2a5b7fc6ce112b7c3011560758a6e248738bdceee6eddbc553fae890cc8bc1",
+      "created_at": "2026-12-01T08:54:54.814Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-core-invariants",
@@ -31049,8 +31049,8 @@
       "title": "Architecture Intelligence: orange-opensource-hurl-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-orange-opensource-hurl-learnings-architecture-intelligence-orange-opensource-hur.md",
       "repository": "orange-opensource-hurl-learnings",
-      "content_hash": "80a5e7386b45326f180058882f8e5ba34d7426161be19070ee9fcfd6b429b3dd",
-      "created_at": "2026-11-30T06:18:37.682Z"
+      "content_hash": "2e8b30e9dfddde757e8ec25f6527b946c0c272ab42065f27b6a1296bc7a9392c",
+      "created_at": "2026-12-01T08:55:05.627Z"
     },
     "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants": {
       "record_id": "domain_intelligence-quality-verification-intelligence-etcd-io-etcd-learnings-core-invariants",

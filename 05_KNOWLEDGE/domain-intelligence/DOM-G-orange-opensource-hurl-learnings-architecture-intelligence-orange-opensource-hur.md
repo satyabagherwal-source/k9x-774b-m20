@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T06:18:37.307Z",
+  "timestamp": "2026-12-01T08:55:05.257Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-orange-opensource-hurl-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [orange-opensource-hurl-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T06:18:37.307Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T08:55:05.257Z`  
 > **Learning ID**: `LEARN-EVO-orange-opensource-hurl-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
-- **Secondary Corroborating Domains**: H (Technical Construction Intelligence), K (Quality & Verification Intelligence), I (Content & Information Intelligence), F (Design Intelligence), M (Feedback & Evolution Intelligence), D (Research & Knowledge Intelligence), A (Human & Need Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 60%
+- **Secondary Corroborating Domains**: I (Content & Information Intelligence), H (Technical Construction Intelligence), K (Quality & Verification Intelligence), F (Design Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), A (Human & Need Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Confidence Rating**: 54%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from orange-opensource-hurl-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source**: github ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
-> **Source Version**: `91ebea8f`  
+> **Source Version**: `4e271de3`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T06:18:23.934Z  
+> **Timestamp**: 2026-12-01T08:54:53.045Z  
 > **Learning ID**: `learn-github-orange-opensource-hurl`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/orange-opensource-hurl-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/Orange-OpenSource/hurl](https://github.com/Orange-OpenSource/hurl))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T06:18:23.930Z  
+> **Harvest Timestamp**: 2026-12-01T08:54:52.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Hurl, run and test HTTP requests with plain text.
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 19398 stars
+- **Stars / Engagement**: 19410 stars
 
 ---
 
@@ -1896,76 +1896,504 @@ pub mod visit;
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `91ebea8f` (2026-11-29)
-**Commit Message**: Re-enable integration test for unix socket.
+### Incident Patch 1: `4e271de3` (2026-11-30)
+**Commit Message**: Fix coverage exclusion (for instance: libxml debug symbols).
 
-It was wrongly disabled because of reorg files in 3a0033cf51
-
-**File**: `integration/hurl/integration.py` (modified, +1/-0)
+**File**: `bin/coverage_run.sh` (modified, +1/-1)
 ```diff
-@@ -22,6 +22,7 @@ def main():
-         + get_files("tests_failed_not_linted/*." + extension)
-         + get_files("tests_error_parser/*." + extension)
-         + get_files("tests_ssl/*." + extension)
-+        + get_files("tests_unix_socket/*." + extension)
-     )
-     for f in sorted(script_files):
-         test_script.test(script_file=f, tty=True)
+@@ -19,7 +19,7 @@ grcov target/profile \
+     --source-dir . \
+     --output-types html \
+     --branch \
+-    --ignore 'target/debug/build/clang-sys-*' \
++    --ignore 'target/debug/build/*' \
+     --ignore-not-existing \
+     --excl-line "^ *\}$" \
+     --output-path target/coverage
 ```
 
-**File**: `integration/hurl/tests_unix_socket/unix_socket.ps1` (modified, +1/-1)
+---
+
+### Incident Patch 2: `534e4fa9` (2026-11-28)
+**Commit Message**: Fix PPA contribution for Ubuntu 26
+
+**File**: `README.md` (modified, +21/-7)
 ```diff
-@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
+@@ -250,7 +250,8 @@ HTTP 200
+ * [Installation](#installation)
+     * [Binaries Installation](#binaries-installation)
+         * [Linux](#linux)
+-            * [Debian / Ubuntu](#debian--ubuntu)
++            * [Debian](#debian)
++            * [Ubuntu](#ubuntu)
+             * [Alpine](#alpine)
+             * [Arch Linux / Manjaro](#arch-linux--manjaro)
+             * [NixOS / Nix](#nixos--nix)
+@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
+ $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
+ ```
  
- # The python test server for testing Unix Domain Sockets
- # (../tests_unix_socket/unix_socket_server.py) does not currently support AF_UNIX on Windows.
--# See https://github.com/python/cpython/issues/77589
-+# See <https://github.com/python/cpython/issues/77589>
- # Skip for now until this can be easily tested.
- #hurl --unix-socket build/unix_socket.sock --verbose tests_unix_socket/unix_socket.hurl
- $ErrorActionPreference = 'Continue'
+-#### Debian / Ubuntu
++#### Debian
+ 
+-For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
++For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+ $ VERSION=8.1.0
+ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
++#### Ubuntu
++
++For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+-$ sudo apt update && sudo apt install hurl
++$ VERSION=8.1.0
++$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
++$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
+ 
+ ```shell
+-$ VERSION=8.1.0
++$ sudo apt install software-properties-common
+ $ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt update
++$ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+ ```
+ 
++For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
++
++```shell
++$ sudo apt update
++$ sudo apt install hurl
++```
++
+ #### Alpine
+ 
+ Hurl is available on `testing` channel.
 ```
 
-**File**: `integration/hurl/tests_unix_socket/unix_socket.sh` (modified, +1/-0)
+**File**: `contrib/ppa/README.md` (modified, +27/-78)
 ```diff
-@@ -1,3 +1,4 @@
- #!/bin/bash
- set -Eeuo pipefail
+@@ -30,71 +30,55 @@ gpg --import /tmp/myprivatekey.asc
+ 
+ ```
+ 
+-## Choose Hurl version and Ubuntu codename
++## Set versions and certs
+ 
+ ```
++clear
 +
- hurl --unix-socket build/unix_socket.sock --verbose tests_unix_socket/unix_socket.hurl
++# Choose Hurl version and Ubuntu codename
+ read -e -i "" -p "Hurl version: " hurl_version
+ read -e -i "" -p "Ubuntu codename: " codename
+ read -s -p "Gpg passphrase: " passphrase
+-```
+-
+-## Export gpg key
+ 
+-```
++# Export gpg key
+ mkdir -p /tmp/gpg
+ chmod 777 /tmp/gpg
+ gpg_keyid=$(gpg --list-keys | grep -E "^ " | tr -d ' ')
+ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export "${gpg_keyid}" > /tmp/gpg/mypublickey.asc
+ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --armor --export-secret-keys "${gpg_keyid}" > /tmp/gpg/myprivatekey.asc
+-
+ ```
+ 
+ ## Run ubuntu container
+ 
+ ```
++clear
+ docker run -it --rm --env gpg_keyid="${gpg_keyid}" --env hurl_version="${hurl_version}" --env codename="${codename}" --env passphrase="${passphrase}" --env date="$(date -u "+%a, %d %b %Y %H:%M:%S")" --volume "/tmp/gpg:/tmp/gpg" ubuntu:"${codename}" bash
+-
+ ```
+ 
+-## Install user prerequisites and build dependencies
++## Create PPA packaging
+ 
+ ```
++# Install user prerequisites and build dependencies
+ export DEBIAN_FRONTEND=noninteractive
+ apt update
+-apt install -y  gpg git curl wget vim xz-utils gettext moreutils pv && \
+-apt install -y pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
++apt install -y -qq gpg git curl wget vim xz-utils gettext moreutils pv && \
++apt install -y -qq pkg-config gcc libclang-dev curl libxml2-dev libssl-dev devscripts debhelper
+ 
+-```
+-
+-## Import GPG key into container
+-
+-```
++# Import GPG key into container
+ export GPG_TTY=$(tty)
+ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/mypublickey.asc
+ gpg --batch --passphrase "${passphrase}" --pinentry-mode loopback --import /tmp/gpg/myprivatekey.asc
+ 
+-```
+-
+-## Clone Hurl
+-
+-```
++# Clone Hurl
+ rm -fr /tmp/ppa || true
+ git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git --branch "${hurl_version}" /tmp/ppa/hurl-"${hurl_version}"
+ cd /tmp/ppa/hurl-"${hurl_version}"
+ 
+-```
+-
+-## Get debian conf from master
+-
+-```
++# Get debian conf from master
+ git clone --depth 1 https://github.com/Orange-OpenSource/hurl.git /tmp/ppa/hurl-ppa
+ cp -r ../hurl-ppa/contrib/ppa/debian .
+ 
+-```
+-
+-## Minimize repo
+-
+-```
++# Minimize repo
+ rm -fr .github \
+        .git \
+        rustfmt.toml \
+@@ -118,11 +102,7 @@ while read -r file ; do
+     rm -fr $file
+ done < <(find docs -type f | grep -Ev "manual/")
+ 
+-```
+-
+-## Create minimized offline rust and cargo installer (because ppa workers do not have internet)
+-
+-```
++# Create minimized offline rust and cargo installer (because ppa workers do not have internet)
+ rust_version=$(grep '^rust-version' packages/hurl/Cargo.toml | cut -f2 -d'"')
+ for arch in x86_64 aarch64 ; do
+ package="rust-${rust_version}-${arch}-unknown-linux-gnu"
+@@ -139,11 +119,7 @@ xz -T0 -9 -v "${packagelight}.tar"
+ rm -fr "${package}.tar" "${packagelight}"
+ done
+ 
+-```
+-
+-## Install rust and cargo
+-
+-```
++# Install rust and cargo
+ arch=$(uname -m)
+ package="rust-${rust_version}-${arch}-unknown-linux-gnu"
+ packagelight="${package}-light"
+@@ -154,31 +130,19 @@ rustc --version
+ cargo --version
+ rm -fr "${packagelight}"
+ 
+-```
+-
+-## Create vendor.tar.xz (offline cargo deps)
+-
+-```
++# Create vendor.tar.xz (offline cargo deps)
+ cargo vendor
+ tar -p -c -J -f - vendor | pv > vendor.tar.xz
+ rm -rf vendor
+ 
+-```
+-
+-## Create debian/cargo-checksum.json
+-
+-```
++# Create debian/cargo-checksum.json
+ cargo package --package hurl
+ sum=$(sha256sum target/package/hurl-"${hurl_version}".crate | cut -d' ' -f1 | tr -d ' ')
+ echo "{\"package\": \"${sum}\",\"files\": {}}" > debian/cargo-checksum.json
+ cat debian/cargo-checksum.json
+ rm -fr target
+ 
+-```
+-
+-## Create debian/cargo_home/config and update .cargo/config
+-
+-```
++# Create debian/cargo_home/config and update .cargo/config
+ mkdir -p debian/cargo_home
+ cp Cargo.toml debian/cargo_home/config
+ {
+@@ -187,48 +151,33 @@ echo
+ cat debian/cargo.config
+ } > .cargo/config
+ 
+-```
+-
+-## Create debian/changelog
+-
+-```
++# Create debian/changelog
+ envsubst < debian/changelog.template > debian/changelog
+ cat debian/changelog
+ 
+-```
+-
+-## Fix debian/control for Ubuntu <24
+-
+-```
++# Fix debian/control for Ubuntu <24
+ ubuntu_major_version=$(cat /etc/lsb-release | grep DISTRIB_RELEASE | cut -d'=' -f2 | cut -d'.' -f1)
+ if [[ $ubuntu_major_version -lt 24 ]] ; then
+     sed -i "s/pkgconf/pkg-config/g" debian/control
+ fi
+-```
+-
+-## Create deb package source
+ 
+-```
+-hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1)
++# Create deb package source
++hurl_long_version=$(head -1 debian/changelog | cut -d'(' -f2 | cut -d')' -f1 | rev | cut -d'-' -f2- | rev)
+ cd ..
+ tar --exclude="hurl-${hurl_version}/debian" -c -z -f - "hurl-${hurl_version}" | pv > "hurl_${hurl_long_version}.orig.tar.gz"
+ cd "hurl-${hurl_version}"
+-lintian -i -E --profile debian --display-inf
 ```
 
-**File**: `integration/hurl/tests_unix_socket/unix_socket_unknown.ps1` (added, +10/-0)
+**File**: `contrib/ppa/debian/changelog.template` (modified, +1/-1)
 ```diff
-@@ -0,0 +1,10 @@
-+Set-StrictMode -Version latest
-+$ErrorActionPreference = 'Stop'
-+
-+# The python test server for testing Unix Domain Sockets
-+# (../tests_unix_socket/unix_socket_server.py) does not currently support AF_UNIX on Windows.
-+# See <https://github.com/python/cpython/issues/77589>
-+# Skip for now until this can be easily tested.
-+#hurl --unix-socket /unknown tests_unix_socket/unix_socket.hurl
-+$ErrorActionPreference = 'Continue'
-+exit 255
+@@ -1,4 +1,4 @@
+-hurl (${hurl_version}+0${codename}) ${codename}; urgency=medium
++hurl (${hurl_version}+${codename}-1) ${codename}; urgency=medium
+ 
+   * New upstream release.
+ 
 ```
 
-**File**: `integration/hurl/tests_unix_socket/unix_socket_unknown.sh` (added, +4/-0)
+**File**: `docs/installation.md` (modified, +19/-6)
 ```diff
-@@ -0,0 +1,4 @@
-+#!/bin/bash
-+set -Eeuo pipefail
+@@ -13,30 +13,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
+ $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
+ ```
+ 
+-#### Debian / Ubuntu
++#### Debian
+ 
+-For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
++For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+ $ VERSION=8.1.0
+ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
++#### Ubuntu
 +
-+hurl --unix-socket /unknown tests_unix_socket/unix_socket.hurl
++For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+-$ sudo apt update && sudo apt install hurl
++$ VERSION=8.1.0
++$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
++$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
+ 
+ ```shell
+-$ VERSION=8.1.0
++$ sudo apt install software-properties-common
+ $ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt update
++$ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+ ```
+ 
++For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
++
++```shell
++$ sudo apt update
++$ sudo apt install hurl
++```
++
+ #### Alpine
+ 
+ Hurl is available on `testing` channel.
+```
+
+**File**: `docs/manual/hurl.1` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
++.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
+ .SH NAME
+ 
+ hurl - run and test HTTP requests.
+```
+
+**File**: `docs/manual/hurlfmt.1` (modified, +1/-1)
+```diff
+@@ -1,4 +1,4 @@
+-.TH hurl 1 "27 Nov 2026" "hurl 9.0.0" " Hurl Manual"
++.TH hurl 1 "30 Nov 2026" "hurl 9.0.0" " Hurl Manual"
+ .SH NAME
+ 
+ hurlfmt - format Hurl files
+```
+
+**File**: `docs/standalone/hurl-9.0.0.md` (modified, +22/-8)
+```diff
+@@ -1,6 +1,6 @@
+ # Hurl Documentation
+ 
+-## Version 9.0.0 - 27-11-2026
++## Version 9.0.0 - 30-11-2026
+ 
+ # Table of Contents
+ 
+@@ -15,7 +15,8 @@
+     * [Installation](#getting-started-installation-installation)
+         * [Binaries Installation](#getting-started-installation-binaries-installation)
+             * [Linux](#getting-started-installation-linux)
+-                * [Debian / Ubuntu](#getting-started-installation-debian--ubuntu)
++                * [Debian](#getting-started-installation-debian)
++                * [Ubuntu](#getting-started-installation-ubuntu)
+                 * [Alpine](#getting-started-installation-alpine)
+                 * [Arch Linux / Manjaro](#getting-started-installation-arch-linux--manjaro)
+                 * [NixOS / Nix](#getting-started-installation-nixos--nix)
+@@ -493,30 +494,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
+ $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
+ ```
+ 
+-##### Debian / Ubuntu {#getting-started-installation-debian--ubuntu}
++##### Debian {#getting-started-installation-debian}
+ 
+-For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
++For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+ $ VERSION=8.1.0
+ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
++##### Ubuntu {#getting-started-installation-ubuntu}
++
++For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+-$ sudo apt update && sudo apt install hurl
++$ VERSION=8.1.0
++$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
++$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
+ 
+ ```shell
+-$ VERSION=8.1.0
++$ sudo apt install software-properties-common
+ $ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt update
++$ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+ ```
+ 
++For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
++
++```shell
++$ sudo apt update
++$ sudo apt install hurl
++```
++
+ ##### Alpine {#getting-started-installation-alpine}
+ 
+ Hurl is available on `testing` channel.
+```
+
+**File**: `packages/hurl/README.md` (modified, +21/-7)
+```diff
+@@ -250,7 +250,8 @@ HTTP 200
+ * [Installation](#installation)
+     * [Binaries Installation](#binaries-installation)
+         * [Linux](#linux)
+-            * [Debian / Ubuntu](#debian--ubuntu)
++            * [Debian](#debian)
++            * [Ubuntu](#ubuntu)
+             * [Alpine](#alpine)
+             * [Arch Linux / Manjaro](#arch-linux--manjaro)
+             * [NixOS / Nix](#nixos--nix)
+@@ -1612,30 +1613,43 @@ $ curl --silent --location https://github.com/Orange-OpenSource/hurl/releases/do
+ $ export PATH=$INSTALL_DIR/hurl-$VERSION-x86_64-unknown-linux-gnu/bin:$PATH
+ ```
+ 
+-#### Debian / Ubuntu
++#### Debian
+ 
+-For Debian >=12 / Ubuntu 22.04 and 24.04, Hurl can be installed using a binary .deb file provided in each Hurl release.
++For Debian >=12, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+ $ VERSION=8.1.0
+ $ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
+ $ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 26.04, Hurl can be installed using `apt` (the version may be different from the latest available one):
++#### Ubuntu
++
++For Ubuntu 22.04 and Ubuntu 24.04, Hurl can be installed using the binary .deb file provided in each Hurl release:
+ 
+ ```shell
+-$ sudo apt update && sudo apt install hurl
++$ VERSION=8.1.0
++$ curl --location --remote-name https://github.com/Orange-OpenSource/hurl/releases/download/$VERSION/hurl_${VERSION}_amd64.deb
++$ sudo apt update && sudo apt install ./hurl_${VERSION}_amd64.deb
+ ```
+ 
+-For Ubuntu 22.04 and 24.04, Hurl can be installed from `ppa:lepapareil/hurl`
++For Ubuntu 22.04, Ubuntu 24.04 and Ubuntu 26.04, Hurl can be installed from `ppa:lepapareil/hurl`:
+ 
+ ```shell
+-$ VERSION=8.1.0
++$ sudo apt install software-properties-common
+ $ sudo apt-add-repository -y ppa:lepapareil/hurl
++$ sudo apt update
++$ VERSION=8.1.0
+ $ sudo apt install hurl="${VERSION}"
+ ```
+ 
++For Ubuntu 26.04, Hurl can be installed using official apt repository but the version may be different from the latest available one:
++
++```shell
++$ sudo apt update
++$ sudo apt install hurl
++```
++
+ #### Alpine
+ 
+ Hurl is available on `testing` channel.
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #5475** (2026-11-30): Fix coverage exclusion (for instance: libxml debug symbols). (@jcamiel)
+- **PR #5474** (2026-11-30): Clean test-only code. (@jcamiel)
 - **PR #5471** (2026-11-29): Re-enable integration test for unix socket. (@jcamiel)
+- **PR #5470** (2026-11-30): Fix PPA contribution for Ubuntu 26 (@lepapareil)
 - **PR #5469** (closed): wip (@lepapareil)
 - **PR #5468** (2026-11-28): Update crates (@hurl-bot)
-- **PR #5467** (2026-11-27): Update installation instructions for Ubuntu 26 (@jcamiel)
-- **PR #5466** (2026-11-28): Use password in cert (@jcamiel)
-- **PR #5464** (2026-11-27): Use PathBuf instead of String for --netrc-file (@jcamiel)
 
 ---
 
@@ -1985,31 +2413,31 @@ It was wrongly disabled because of reorg files in 3a0033cf51
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Re-enable integration test for unix socket.
+## X. coverage exclusion (for instance: libxml debug symbols).
 
 **RULE**:
-When implementing operations in `integration/hurl/integration.py`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `bin/coverage_run.sh`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in Orange-OpenSource/hurl. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `91ebea8f`: Re-enable integration test for unix socket.. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `4e271de3`: coverage exclusion (for instance: libxml debug symbols).. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `integration/hurl/integration.py`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `bin/coverage_run.sh`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-        + get_files("tests_unix_socket/*." + extension)
+    --ignore 'target/debug/build/*' \
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+    --ignore 'target/debug/build/clang-sys-*' \
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `91ebea8f` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `4e271de3` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

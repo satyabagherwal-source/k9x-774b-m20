@@ -14958,3 +14958,5 @@ Every entry in this ledger must capture:
 | `learn-dom-i-8f2fe99e` | `project://bridgecrewio-checkov` | `1.0.0` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/bridgecrewio-checkov-learnings.md` | 2026-12-01T08:32:07.398Z |
 | `learn-github-ehpanda-team-ehpanda` | `https://github.com/EhPanda-Team/EhPanda` | `3b2ab842` | Multi-dimensional audit evidence | 2026-12-01T08:45:04.258Z |
 | `learn-github-slatedb-slatedb` | `https://github.com/slatedb/slatedb` | `a4ef070b` | Multi-dimensional audit evidence | 2026-12-01T08:45:11.945Z |
+| `learn-github-orange-opensource-hurl` | `https://github.com/Orange-OpenSource/hurl` | `4e271de3` | Multi-dimensional audit evidence | 2026-12-01T08:54:54.345Z |
+| `learn-github-gocd-gocd` | `https://github.com/gocd/gocd` | `ed3bf89b` | Multi-dimensional audit evidence | 2026-12-01T08:55:00.702Z |

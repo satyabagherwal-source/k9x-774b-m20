@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261129-R1NV",
-    "timestamp": "2026-11-29T20:05:37.963Z",
-    "repository": "necolas/react-native-web",
-    "learningId": "learn-github-necolas-react-native-web",
-    "contentHash": "458a7bd822fe820c834f2617740f6389e63822c327001549c84db57162888f49",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261129-1I4E",
-    "timestamp": "2026-11-29T20:13:45.854Z",
-    "repository": "internlm/Sage-S2.1-Flash",
-    "learningId": "learn-huggingface-internlm-sage-s2-1-flash",
-    "contentHash": "91071c93ac7e655933f11fe686c5d44e7b1acc7b6cdbe110c90d4bcba60c56e2",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261129-1O6N",
     "timestamp": "2026-11-29T20:13:53.711Z",
     "repository": "tuist/tuist",
@@ -7490,6 +7460,36 @@
     "repository": "slatedb/slatedb",
     "learningId": "learn-github-slatedb-slatedb",
     "contentHash": "aef54d6660bfcb6221a6fd8b80535e903b3fc5ff3358039de07c462136b06c63",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-O6TH",
+    "timestamp": "2026-12-01T08:54:54.341Z",
+    "repository": "Orange-OpenSource/hurl",
+    "learningId": "learn-github-orange-opensource-hurl",
+    "contentHash": "989e9b861c2d428ceca7233e77c282f9e2741040cf487c92e985743b456c28e2",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-OBQ1",
+    "timestamp": "2026-12-01T08:55:00.697Z",
+    "repository": "gocd/gocd",
+    "learningId": "learn-github-gocd-gocd",
+    "contentHash": "3c2e7f6e4a4fc61a3543d9870d8fa80fa08a5604c8eb114b0bae3a691f439cc5",
     "status": "VERIFIED",
     "promotedRulesCount": 1,
     "barriers": {

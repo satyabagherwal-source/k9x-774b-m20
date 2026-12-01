@@ -14925,3 +14925,5 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T08:32:07.398Z` | `bridgecrewio-checkov` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-I-8F2FE99E` [Domain I] | Yes (`37671fd1...`) |
 | `CYCLE-20261201-BJI5` | `2026-12-01T08:45:04.253Z` | `EhPanda-Team/EhPanda` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11537` | Yes (`051201e1...`) |
 | `CYCLE-20261201-BPFO` | `2026-12-01T08:45:11.940Z` | `slatedb/slatedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11538` | Yes (`aef54d66...`) |
+| `CYCLE-20261201-O6TH` | `2026-12-01T08:54:54.341Z` | `Orange-OpenSource/hurl` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11539` | Yes (`989e9b86...`) |
+| `CYCLE-20261201-OBQ1` | `2026-12-01T08:55:00.697Z` | `gocd/gocd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11540` | Yes (`3c2e7f6e...`) |
