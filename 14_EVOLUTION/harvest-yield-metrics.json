@@ -1,24 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T14:35:58.349Z",
-  "total_cycles_completed": 14231,
-  "total_learnings_persisted": 14231,
-  "total_rules_promoted": 12558,
+  "last_updated": "2026-12-01T14:45:38.335Z",
+  "total_cycles_completed": 14233,
+  "total_learnings_persisted": 14233,
+  "total_rules_promoted": 12559,
   "history": [
-    {
-      "timestamp": "2026-11-30T23:34:36.541Z",
-      "repository": "openbmb/MiniCPM-V-4.7-1B",
-      "learningId": "learn-huggingface-openbmb-minicpm-v-4-7-1b",
-      "promotedRulesCount": 0,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-11-30T23:34:46.370Z",
-      "repository": "siderolabs/talos",
-      "learningId": "learn-github-siderolabs-talos",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-11-30T23:34:50.685Z",
       "repository": "clockworklabs/SpacetimeDB",
@@ -1403,6 +1389,20 @@
       "repository": "NucleoidAI/Nucleoid",
       "learningId": "learn-github-nucleoidai-nucleoid",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T14:45:25.728Z",
+      "repository": "HemmingwayAI/Hemmingway-1",
+      "learningId": "learn-huggingface-altworld-hemmingway-1",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T14:45:38.335Z",
+      "repository": "trufflesecurity/trufflehog",
+      "learningId": "learn-github-trufflesecurity-trufflehog",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

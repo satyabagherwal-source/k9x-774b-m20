@@ -1,35 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-OMAD",
-    "timestamp": "2026-11-30T01:39:40.117Z",
-    "repository": "VectifyAI/PageIndex",
-    "learningId": "learn-github-vectifyai-pageindex",
-    "contentHash": "81d0162036e8e29fec1ad25adbffbcb1c86159527f55995d013bf1b9a44710bd",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-01G5",
-    "timestamp": "2026-11-30T01:48:32.981Z",
-    "repository": "Qwen/Qwen3.8-27B",
-    "learningId": "learn-huggingface-qwen-qwen3-8-27b",
-    "contentHash": "a333978697e6b843f73a6186a44304a42f3ef62d96e5cbc5b085c3ec0dc3e8d3",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-07P7",
     "timestamp": "2026-11-30T01:48:41.083Z",
     "repository": "expo/expo",
@@ -7492,6 +7462,36 @@
     "contentHash": "7c04dcd83df49fc80f04f672cd6f2c50baa875782af624c783d21f7b2abeb302",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-6YQE",
+    "timestamp": "2026-12-01T14:45:25.718Z",
+    "repository": "HemmingwayAI/Hemmingway-1",
+    "learningId": "learn-huggingface-altworld-hemmingway-1",
+    "contentHash": "38936e984f975e5ff1c60469a6b6fbe67864b1baf8baffe13300af7112636bf2",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-78GL",
+    "timestamp": "2026-12-01T14:45:38.325Z",
+    "repository": "trufflesecurity/trufflehog",
+    "learningId": "learn-github-trufflesecurity-trufflehog",
+    "contentHash": "35acea75f19005ff4b8ff83965d94e1372b1646e1c77660db8de8ab2ca28317d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

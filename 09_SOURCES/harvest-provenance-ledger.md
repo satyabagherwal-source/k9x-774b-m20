@@ -15049,3 +15049,5 @@ Every entry in this ledger must capture:
 | `learn-github-projectdiscovery-nuclei` | `https://github.com/projectdiscovery/nuclei` | `d48aa153` | Multi-dimensional audit evidence | 2026-12-01T14:35:53.003Z |
 | `learn-github-lancedb-lancedb` | `https://github.com/lancedb/lancedb` | `ec230318` | Multi-dimensional audit evidence | 2026-12-01T14:35:57.165Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `30ad12b0` | Multi-dimensional audit evidence | 2026-12-01T14:35:58.341Z |
+| `learn-huggingface-altworld-hemmingway-1` | `https://huggingface.co/Altworld/Hemmingway-1` | `hf-altworl` | Multi-dimensional audit evidence | 2026-12-01T14:45:25.723Z |
+| `learn-github-trufflesecurity-trufflehog` | `https://github.com/trufflesecurity/trufflehog` | `2a1648e2` | Multi-dimensional audit evidence | 2026-12-01T14:45:38.330Z |

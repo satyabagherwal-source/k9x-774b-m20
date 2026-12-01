@@ -15016,3 +15016,5 @@
 | `CYCLE-20261201-UOTH` | `2026-12-01T14:35:52.997Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11591` | Yes (`d76919f4...`) |
 | `CYCLE-20261201-US13` | `2026-12-01T14:35:57.159Z` | `lancedb/lancedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11592` | Yes (`359b3a9e...`) |
 | `CYCLE-20261201-USXR` | `2026-12-01T14:35:58.335Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7c04dcd8...`) |
+| `CYCLE-20261201-6YQE` | `2026-12-01T14:45:25.718Z` | `HemmingwayAI/Hemmingway-1` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-altworld-hemmingway-1-learnings.md` | Yes (`38936e98...`) |
+| `CYCLE-20261201-78GL` | `2026-12-01T14:45:38.325Z` | `trufflesecurity/trufflehog` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11593` | Yes (`35acea75...`) |
