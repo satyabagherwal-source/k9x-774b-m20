@@ -15089,3 +15089,6 @@
 | `CYCLE-20261201-P5YM` | `2026-12-01T19:11:31.438Z` | `BAAI/bge-m3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-baai-bge-m3-learnings.md` | Yes (`037a8376...`) |
 | `CYCLE-20261201-PH81` | `2026-12-01T19:11:46.033Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule EXISTING` | Yes (`422acbd0...`) |
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T19:12:13.388Z` | `cilium-cilium` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-91A47097` [Domain H] | Yes (`547a9150...`) |
+| `CYCLE-20261201-0YUB` | `2026-12-01T19:20:42.083Z` | `Qwen/Qwen3-0.6B` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3-0.6b-learnings.md` | Yes (`d49f08d1...`) |
+| `CYCLE-20261201-1510` | `2026-12-01T19:20:50.100Z` | `BuilderIO/builder` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11627` | Yes (`11ec77ba...`) |
+| `CYCLE-20261201-18XP` | `2026-12-01T19:20:55.165Z` | `projectdiscovery/nuclei` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11628` | Yes (`3a401754...`) |

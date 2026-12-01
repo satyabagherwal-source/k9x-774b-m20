@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T19:12:14.277Z",
+  "updated_at": "2026-12-01T19:20:59.503Z",
   "stats": {
-    "total_discovered": 12425,
-    "approved_pending_harvest": 11793,
+    "total_discovered": 12426,
+    "approved_pending_harvest": 11794,
     "harvested_count": 0,
     "rejected_count": 632,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11820,
+      "COMMUNITY_AND_EXPERT": 11821,
       "OFFICIAL_DOCUMENTATION": 340,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -268956,6 +268956,28 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/cilium-cilium-learnings.md",
         "fileName": "cilium-cilium-learnings.md"
+      }
+    },
+    "SRC-B345823335CB": {
+      "id": "SRC-B345823335CB",
+      "url": "https://qa.builder.io/",
+      "title": "https://qa.builder.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T19:20:59.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/builderio-builder-learnings.md",
+        "fileName": "builderio-builder-learnings.md"
       }
     }
   }

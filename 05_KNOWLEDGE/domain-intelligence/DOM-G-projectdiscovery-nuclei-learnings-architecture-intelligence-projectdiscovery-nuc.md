@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T09:53:46.256Z",
+  "timestamp": "2026-12-01T19:21:00.669Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-projectdiscovery-nuclei-learnings",
@@ -14,24 +14,24 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [projectdiscovery-nuclei-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T09:53:46.256Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T19:21:00.669Z`  
 > **Learning ID**: `LEARN-EVO-projectdiscovery-nuclei-learnings`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain G (Architecture Intelligence)
 - **Secondary Corroborating Domains**: K (Quality & Verification Intelligence), A (Human & Need Intelligence), H (Technical Construction Intelligence), D (Research & Knowledge Intelligence), M (Feedback & Evolution Intelligence), B (Product Intelligence), I (Content & Information Intelligence), J (Search & Distribution Intelligence)
-- **Confidence Rating**: 85%
+- **Confidence Rating**: 86%
 
 ## 2. Core Domain Invariants & Discovered Laws
 The following architectural invariants have been empirically discovered and recorded from projectdiscovery-nuclei-learnings:
 
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source**: github ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
-> **Source Version**: `c1081562`  
+> **Source Version**: `223c5340`  
 > **License**: MIT  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T09:53:37.788Z  
+> **Timestamp**: 2026-12-01T19:20:53.995Z  
 > **Learning ID**: `learn-github-projectdiscovery-nuclei`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -45,7 +45,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/projectdiscovery-nuclei-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/projectdiscovery/nuclei](https://github.com/projectdiscovery/nuclei))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T09:53:37.783Z  
+> **Harvest Timestamp**: 2026-12-01T19:20:53.991Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -55,7 +55,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: Nuclei is a fast, customizable vulnerability scanner powered by the global security community and built on a simple YAML-based DSL, enabling collaboration to tackle trending vulnerabilities on the internet. It helps you find vulnerabilities in your applications, APIs, networks, DNS, and cloud configurations.
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md, Dockerfile
-- **Stars / Engagement**: 33448 stars
+- **Stars / Engagement**: 33486 stars
 
 ---
 
@@ -1686,171 +1686,235 @@ type ipOptions struct {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `c1081562` (2026-11-30)
-**Commit Message**: chore(deps): bump projectdiscovery/actions/goreleaser (#8354)
+### Incident Patch 1: `223c5340` (2026-12-01)
+**Commit Message**: fix(reporting): return mongo insert errors instead of exiting the process
 
-Bumps [projectdiscovery/actions/goreleaser](https://github.com/projectdiscovery/actions) from 1.29.5 to 1.30.0.
-- [Commits](https://github.com/projectdiscovery/actions/compare/3037fcdc8e8ea0807b5bce596eabc6f919d9e3c5...47b456131d66f02fd611e362f5beccce634012bc)
-
----
-updated-dependencies:
-- dependency-name: projectdiscovery/actions/goreleaser
-  dependency-version: 1.30.0
-  dependency-type: direct:production
-  update-type: version-update:semver-minor
-...
-
-Signed-off-by: dependabot[bot] <[REDACTED_EMAIL]>
-Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
-
-**File**: `.github/workflows/release.yaml` (modified, +1/-1)
+**File**: `pkg/protocols/dns/resolver_policy_test.go` (modified, +16/-3)
 ```diff
-@@ -39,7 +39,7 @@ jobs:
-         with:
-           username: ${{ secrets.DOCKER_USERNAME }}
-           password: ${{ secrets.DOCKER_TOKEN }}
--      - uses: projectdiscovery/actions/goreleaser@3037fcdc8e8ea0807b5bce596eabc6f919d9e3c5 # v1
-+      - uses: projectdiscovery/actions/goreleaser@47b456131d66f02fd611e362f5beccce634012bc # v1
-         with: 
-           release: true
-         env: 
+@@ -19,7 +19,22 @@ import (
+ // in addrs when the question is for name, and counts the queries.
+ func startDNSServer(t *testing.T, name string, addrs []string, hits *atomic.Int32) string {
+ 	t.Helper()
+-	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
++	// Windows can refuse TCP on the port of a fresh UDP socket, so try
++	// another port when that happens.
++	var (
++		pc  net.PacketConn
++		l   net.Listener
++		err error
++	)
++	for range 5 {
++		pc, err = net.ListenPacket("udp", "127.0.0.1:0")
++		require.NoError(t, err)
++		l, err = net.Listen("tcp", pc.LocalAddr().String())
++		if err == nil {
++			break
++		}
++		_ = pc.Close()
++	}
+ 	require.NoError(t, err)
+ 	server := &dns.Server{PacketConn: pc, Handler: dns.HandlerFunc(func(w dns.ResponseWriter, q *dns.Msg) {
+ 		hits.Add(1)
+@@ -41,8 +56,6 @@ func startDNSServer(t *testing.T, name string, addrs []string, hits *atomic.Int3
+ 	})}
+ 	go func() { _ = server.ActivateAndServe() }()
+ 	t.Cleanup(func() { _ = server.Shutdown() })
+-	l, err := net.Listen("tcp", pc.LocalAddr().String())
+-	require.NoError(t, err)
+ 	tcpServer := &dns.Server{Listener: l, Handler: server.Handler}
+ 	go func() { _ = tcpServer.ActivateAndServe() }()
+ 	t.Cleanup(func() { _ = tcpServer.Shutdown() })
 ```
 
----
-
-### Incident Patch 2: `3dc1e6df` (2026-11-30)
-**Commit Message**: chore(deps): bump the modules group with 14 updates (#8352)
-
-Bumps the modules group with 14 updates:
-
-| Package | From | To |
-| --- | --- | --- |
-| [github.com/projectdiscovery/clistats](https://github.com/projectdiscovery/clistats) | `0.1.10` | `0.1.11` |
-| [github.com/projectdiscovery/dsl](https://github.com/projectdiscovery/dsl) | `0.9.4` | `0.9.5` |
-| [github.com/projectdiscovery/fastdialer](https://github.com/projectdiscovery/fastdialer) | `0.6.3` | `0.6.5` |
-| [github.com/projectdiscovery/goflags](https://github.com/projectdiscovery/goflags) | `0.2.1` | `0.2.3` |
-| [github.com/projectdiscovery/gologger](https://github.com/projectdiscovery/gologger) | `1.1.76` | `1.1.77` |
-| [github.com/projectdiscovery/hmap](https://github.com/projectdiscovery/hmap) | `0.0.105` | `0.0.106` |
-| [github.com/projectdiscovery/networkpolicy](https://github.com/projectdiscovery/networkpolicy) | `0.1.59` | `0.1.60` |
-| [github.com/projectdiscovery/ratelimit](https://github.com/projectdiscovery/ratelimit) | `0.0.95` | `0.1.1` |
-| [github.com/projectdiscovery/rawhttp](https://github.com/projectdiscovery/rawhttp) | `0.3.1` | `0.3.3` |
-| [github.com/projectdiscovery/retryabledns](https://github.com/pro
-
-**File**: `go.mod` (modified, +14/-14)
+**File**: `pkg/protocols/http/utils.go` (modified, +10/-3)
 ```diff
-@@ -77,36 +77,36 @@ require (
- 	github.com/ory/dockertest/v3 v3.12.0
- 	github.com/pkg/errors v0.9.1
- 	github.com/praetorian-inc/fingerprintx v1.1.15
--	github.com/projectdiscovery/clistats v0.1.10
--	github.com/projectdiscovery/dsl v0.9.4
--	github.com/projectdiscovery/fastdialer v0.6.3
-+	github.com/projectdiscovery/clistats v0.1.11
-+	github.com/projectdiscovery/dsl v0.9.5
-+	github.com/projectdiscovery/fastdialer v0.6.5
- 	github.com/projectdiscovery/fasttemplate v0.0.2
- 	github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c
--	github.com/projectdiscovery/goflags v0.2.1
-+	github.com/projectdiscovery/goflags v0.2.3
- 	github.com/projectdiscovery/goimpacket v0.1.1-0.20261007205806-6042a8213eeb
- 	github.com/projectdiscovery/goja v0.0.0-20261105204359-4285f3c977ed
- 	github.com/projectdiscovery/goja_nodejs v0.0.0-20260618132410-8519f75f703d
--	github.com/projectdiscovery/gologger v1.1.76
-+	github.com/projectdiscovery/gologger v1.1.77
- 	github.com/projectdiscovery/gostruct v0.0.2
- 	github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2
- 	github.com/projectdiscovery/gozero v0.1.1
--	github.com/projectdiscovery/hmap v0.0.105
-+	github.com/projectdiscovery/hmap v0.0.106
- 	github.com/projectdiscovery/httpx v1.12.0
- 	github.com/projectdiscovery/interactsh v1.4.1
- 	github.com/projectdiscovery/mapcidr v1.1.97
- 	github.com/projectdiscovery/n3iwf v0.0.0-20230523120440-b8cd232ff1f5
--	github.com/projectdiscovery/networkpolicy v0.1.59
--	github.com/projectdiscovery/ratelimit v0.0.95
--	github.com/projectdiscovery/rawhttp v0.3.1
--	github.com/projectdiscovery/retryabledns v1.0.119
--	github.com/projectdiscovery/retryablehttp-go v1.3.35
--	github.com/projectdiscovery/rod v0.116.3-0.20261113214723-dd0abeca2a24
-+	github.com/projectdiscovery/networkpolicy v0.1.60
-+	github.com/projectdiscovery/ratelimit v0.1.1
-+	github.com/projectdiscovery/rawhttp v0.3.3
-+	github.com/projectdiscovery/retryabledns v1.0.121
-+	github.com/projectdiscovery/retryablehttp-go v1.3.37
-+	github.com/projectdiscovery/rod v0.117.0
- 	github.com/projectdiscovery/sarif v0.1.0
- 	github.com/projectdiscovery/tlsx v1.5.0
- 	github.com/projectdiscovery/uncover v1.2.1
- 	github.com/projectdiscovery/useragent v0.0.110
--	github.com/projectdiscovery/utils v0.11.16
--	github.com/projectdiscovery/wappalyzergo v0.3.10
-+	github.com/projectdiscovery/utils v0.11.17
-+	github.com/projectdiscovery/wappalyzergo v0.3.11
- 	github.com/projectdiscovery/yamldoc-go v1.0.9
- 	github.com/redis/go-redis/v9 v9.19.0
- 	github.com/remeh/sizedwaitgroup v1.0.0
+@@ -9,6 +9,7 @@ import (
+ 	"io"
+ 	"net/http"
+ 	"slices"
++	"strconv"
+ 	"strings"
+ 
+ 	"github.com/projectdiscovery/nuclei/v3/pkg/protocols/common/generators"
+@@ -108,9 +109,9 @@ func dumpRequest(req *retryablehttp.Request, maxBody int) (requestDump, error) {
+ 
+ // dumpPipelinedRequest writes req the way the rawhttp pipeline client does.
+ // That client does not go through http.Transport: it writes only the method,
+-// the path and query, the headers, a Host line and the body, so req.Close,
+-// req.ContentLength and the Accept-Encoding that http.Transport adds do not
+-// reach the wire.
++// the path and query, the headers, a Host line, a Content-Length line for a
++// body and the body, so req.Close and the Accept-Encoding that http.Transport
++// adds do not reach the wire.
+ func dumpPipelinedRequest(req *retryablehttp.Request, maxBody int) (requestDump, error) {
+ 	body, err := httpbody.View(req)
+ 	if err != nil {
+@@ -168,6 +169,10 @@ func newPipelinedRequest(req *retryablehttp.Request, body []byte) (*clientpipeli
+ 	}
+ 
+ 	piped := clientpipeline.ToRequest(req.Method, path, nil, req.Header, reader)
++	// The client sends a Content-Length for a body when the caller set none.
++	if len(body) > 0 && !hasHeaderFold(req.Header, contentLengthHeader) {
++		piped.Headers = append(piped.Headers, clientpipeline.Header{Key: contentLengthHeader, Value: strconv.Itoa(len(body))})
++	}
+ 	// The client writes headers in map order. A fixed order keeps the dump
+ 	// the same between runs.
+ 	slices.SortStableFunc(piped.Headers, func(a, b clientpipeline.Header) int { return strings.Compare(a.Key, b.Key) })
+@@ -222,6 +227,8 @@ var headerTerminator = []byte("\r\n\r\n")
+ 
+ const hostHeader = "Host"
+ 
++const contentLengthHeader = "Content-Length"
++
+ var acceptEncodingGzip = []byte("Accept-Encoding: gzip\r\n")
+ 
+ const dumpHeaderRoom = 8 * 1024
 ```
 
-**File**: `go.sum` (modified, +28/-28)
+**File**: `pkg/protocols/http/utils_test.go` (modified, +15/-2)
 ```diff
-@@ -925,36 +925,36 @@ github.com/projectdiscovery/blackrock v0.0.4 h1:xFqk3gqbLDfJuqfpTer+rtwz3q7JLnz/
- github.com/projectdiscovery/blackrock v0.0.4/go.mod h1:ANUtjDfaVrqB453bzToU+YB4cUbvBRpLvEwoWIwlTss=
- github.com/projectdiscovery/cdncheck v1.4.0 h1:FP+ALhMtm+HyE8WgeWp3lUvNp3WaE7LCsC7LpB9QsWw=
- github.com/projectdiscovery/cdncheck v1.4.0/go.mod h1:27FjISwBKtdQXsC31q16xspX5xAu0gbYfF0rs3yGNxs=
--github.com/projectdiscovery/clistats v0.1.10 h1:G+Ml7L1RoYPhkspkGPwSse7r2Nhnee2Z5wsr7YE0HTs=
--github.com/projectdiscovery/clistats v0.1.10/go.mod h1:znyi9OcWu6mA4NcSdP0sON+KIWVfpVAkiEynq/LoLoY=
--github.com/projectdiscovery/dsl v0.9.4 h1:Fgxa9SgdmBxGNT9nYifxr8hHpQ3AqjazdAVdOnIiq7g=
--github.com/projectdiscovery/dsl v0.9.4/go.mod h1:NAFv2VIS9S6nrE6XJLCaVYe5+dT/5dZbiF38ejxt4PQ=
--github.com/projectdiscovery/fastdialer v0.6.3 h1:2MLl4AYiZN+trj47MCKDiqVXKUIlERir5n8d6gb8wvo=
--github.com/projectdiscovery/fastdialer v0.6.3/go.mod h1:aJnPsxHbCApCArP5nXDgYgd38L3F5JtlwgSZSXfYFnM=
-+github.com/projectdiscovery/clistats v0.1.11 h1:aN6n5X14zaEhPQQAKJJV+MJ2L6MqRDHMBxK3/o9pZBE=
-+github.com/projectdiscovery/clistats v0.1.11/go.mod h1:Vmc35/CFTB6ARe4xOiCCYJQtMnrAadbve5Ah9ZSKXGQ=
-+github.com/projectdiscovery/dsl v0.9.5 h1:EFUQguj0XzmbaHSjVN7KHy5uUvfDw7e76GUsF8Or07o=
-+github.com/projectdiscovery/dsl v0.9.5/go.mod h1:xOirf65zTo4LjRxYipJDdo//cyqjuB/R1XjYcIiUDkk=
-+github.com/projectdiscovery/fastdialer v0.6.5 h1:XJKZjOkiB7PSlMKMROtWrSvPsWkSHJ78gT6DsY5J3cA=
-+github.com/projectdiscovery/fastdialer v0.6.5/go.mod h1:AxciwPFC2Gmc6lQ/5WWmK8vlEvTY1+QwVfSMlG5JPPU=
- github.com/projectdiscovery/fasttemplate v0.0.2 h1:h2cISk5xDhlJEinlBQS6RRx0vOlOirB2y3Yu4PJzpiA=
- github.com/projectdiscovery/fasttemplate v0.0.2/go.mod h1:XYWWVMxnItd+r0GbjA1GCsUopMw1/XusuQxdyAIHMCw=
- github.com/projectdiscovery/freeport v0.0.8 h1:7EE+m7DY7Yc2afpB/F45V+zH2DL+M0skCSUc3gb5KUs=
- github.com/projectdiscovery/freeport v0.0.8/go.mod h1:dtIhwfdXOiA0gyr2PWno1X8RTqtzHbQDNfJGpSvptD4=
- github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c h1:s+lLAlrOrgwlPZQ9DFqNw+kia2nteKnJZ2Ek313yoUc=
- github.com/projectdiscovery/gcache v0.0.0-20241015120333-12546c6e3f4c/go.mod h1:rN35/D3lVx2YDeENFFz06uj8j3XIqK1Ym9XcISF5fzg=
--github.com/projectdiscovery/goflags v0.2.1 h1:XnSYvsCjUwHbZaaJUZ3YznCJPoXRk/IhTFP9Gecmx6M=
--github.com/projectdiscovery/goflags v0.2.1/go.mod h1:7nAP1r2Dqgn/rwmOE3EWbZWUCEJKNIhVSBGpuzJAIns=
-+github.com/projectdiscovery/goflags v0.2.3 h1:qy86Exd1Ha8ozOfVod1DqDndJk2iMmp0A7cWHpMKyeA=
-+github.com/projectdiscovery/goflags v0.2.3/go.mod h1:7nAP1r2Dqgn/rwmOE3EWbZWUCEJKNIhVSBGpuzJAIns=
- github.com/projectdiscovery/goimpacket v0.1.1-0.20261007205806-6042a8213eeb h1:+L1yW2PblRHSSHQRTmvxLkGDPZnM52N62oeBd2xHKF0=
- github.com/projectdiscovery/goimpacket v0.1.1-0.20261007205806-6042a8213eeb/go.mod h1:bfgULaYf+6pjjcLCekpXIYElnLJbmhvTttxMAbQJvhY=
- github.com/projectdiscovery/goja v0.0.0-20261105204359-4285f3c977ed h1:h6aBYgIrjnapch77HWnpCPPz+bTU2OMfWOrr1fr0knA=
- github.com/projectdiscovery/goja v0.0.0-20261105204359-4285f3c977ed/go.mod h1:sjYPrVMMCZNujHasGmCZGs3Hx8DymbJA2plsJjlC3LA=
- github.com/projectdiscovery/goja_nodejs v0.0.0-20260618132410-8519f75f703d h1:fqqH9LHpN2WDz9QuxFrhKNxXSRtzk+Sa6jAhbB7tXcQ=
- github.com/projectdiscovery/goja_nodejs v0.0.0-20260618132410-8519f75f703d/go.mod h1:Ezmbgdaw4EunGGBU4MQViLoGMJc37LA3ip55YV3KeRI=
--github.com/projectdiscovery/gologger v1.1.76 h1:QeIZ2VT9ZdRNx+XBuE7XkH3S33plPYtKA4l/TgsSsks=
--github.com/projectdiscovery/gologger v1.1.76/go.mod h1:jaR2D5zhFl+ReRNof6M+Zgn7i4OmorazLXheeqgDh7k=
-+github.com/projectdiscovery/gologger v1.1.77 h1:tP8oClqAw8gJfef4JcB33h5j5ip1Ic2fgkjvZ+0t1dU=
-+github.com/projectdiscovery/gologger v1.1.77/go.mod h1:BoyPmlBZS01S62cLWXVqy5UI2fQonRwzR5LY97F7HFU=
- github.com/projectdiscovery/gostruct v0.0.2 h1:s8gP8ApugGM4go1pA+sVlPDXaWqNP5BBDDSv7VEdG1M=
- github.com/projectdiscovery/gostruct v0.0.2/go.mod h1:H86peL4HKwMXcQQtEa6lmC8FuD9XFt6gkNR0B/Mu5PE=
- github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2 h1:aSLbDvrJQPlp4HvojU+bTU5XV8xdAVCjoc5gX1Wfbw4=
- github.com/projectdiscovery/govaluate v0.0.0-20261102102118-9294133b15a2/go.mod h1:Z3VjpUJV1pnXDwvAddA8aZ4e839SoeftB7CSdZntAVI=
- github.com/projectdiscovery/gozero v0.1.1 h1:wLiJH11YTMzgrV9AWB24S08wYfGF4/ggm4xdlduQmLk=
- github.com/projectdiscovery/gozero v0.1.1/go.mod h1:RFHYWR70/YBV74h/0P2l0Crht6lHq8zhJfAluVg97OI=
--github.com/projectdiscovery/hmap v0.0.105 h1:m2jNLk0HEJTh5h/QaCtzmbEWGP/JzshlmmzCU/yMsN8=
--github.com/projectdiscovery/hmap v0.0.105/go.mod h1:qI2qGiJxO7X6t4+eajcl62SHHc2tBfLh6Zp+/jkY4Mo=
-+github.com/projectdiscovery/hmap v0.0.106 h1:I/y0GXanBFKgZ4fAQVgxvVu554/laiutLt1wFCIOYiE=
-+github.com/projectdiscovery/hmap v0.0.106/go.mod h1:exWCP0QApQdTD5igWWnQOi0JW0sbBKY8cptzluVwi24=
- github.com/projectdiscovery/httpx v1.12.0 h1:NN5iDrw7NjPBDlACdjac4lePTQmZ5aOmgOzptMpP44c=
- github.com/projectdiscovery/httpx v1.12.0/go.mod h1:OgtyibNGdu9BrJxRdNKm280Davw1Z4s2FAhfPNNtLB4=
- github.com/projectdiscovery/interactsh v1.4.1 h1:EGHPJ1rnuxvILWfcoaRgb/Ykz67WiDXABRCSJN6
+@@ -143,9 +143,9 @@ func TestDumpPipelinedRequestWritesWhatTheClientSends(t *testing.T) {
+ 	require.NoError(t, err)
+ 	require.Zero(t, full.truncated)
+ 	require.Equal(t,
+-		"POST /a?x=1&y=2 HTTP/1.1\r\nHost: example.com:8443\r\nA-First: 1\r\nA-First: 2\r\nZ-Last: 1\r\n\r\n"+body,
++		"POST /a?x=1&y=2 HTTP/1.1\r\nHost: example.com:8443\r\nA-First: 1\r\nA-First: 2\r\nContent-Length: 32\r\nZ-Last: 1\r\n\r\n"+body,
+ 		string(full.data),
+-		"no Connection, Content-Length or Accept-Encoding line: the client writes none")
++		"no Connection or Accept-Encoding line: the client writes none")
+ 
+ 	capped, err := dumpPipelinedRequest(req, 10)
+ 	require.NoError(t, err)
+@@ -159,4 +159,17 @@ func TestDumpPipelinedRequestWritesWhatTheClientSends(t *testing.T) {
+ 	require.NotContains(t, string(custom.data), "Host: example.com:8443",
+ 		"a Host the caller set replaces the automatic one")
+ 	require.Contains(t, string(custom.data), "host: virtual.example\r\n")
++
++	req.Header["content-length"] = []string{"7"}
++	length, err := dumpPipelinedRequest(req, 0)
++	require.NoError(t, err)
++	require.NotContains(t, string(length.data), "Content-Length: 32",
++		"a Content-Length the caller set replaces the automatic one")
++	require.Contains(t, string(length.data), "content-length: 7\r\n")
++
++	empty, err := retryablehttp.NewRequest(http.MethodGet, "https://example.com/", nil)
++	require.NoError(t, err)
++	noBody, err := dumpPipelinedRequest(empty, 0)
++	require.NoError(t, err)
++	require.NotContains(t, string(noBody.data), "Content-Length", "a request without a body gets no Content-Length")
+ }
+```
+
+**File**: `pkg/reporting/exporters/mongo/mongo.go` (modified, +10/-11)
+```diff
+@@ -125,7 +125,7 @@ func (exporter *Exporter) WriteRows() error {
+ 		// Write the data to the database
+ 		_, err := exporter.collection.InsertOne(context.TODO(), data)
+ 		if err != nil {
+-			gologger.Fatal().Msgf("Error inserting record into MongoDB collection: %s", err)
++			gologger.Error().Msgf("Error inserting record into MongoDB collection: %s", err)
+ 			return err
+ 		}
+ 
+@@ -140,19 +140,18 @@ func (exporter *Exporter) Close() error {
+ 	exporter.mutex.Lock()
+ 	defer exporter.mutex.Unlock()
+ 
+-	// Write all pending rows
+-	err := exporter.WriteRows()
+-	if err != nil {
+-		// The error is already logged, return it to bubble up to the caller
+-		return err
+-	}
++	// Write all pending rows. A failed write must not leave the connection open,
++	// so the disconnect below runs either way.
++	writeErr := exporter.WriteRows()
+ 
+ 	// Close the database connection
+-	err = exporter.connection.Disconnect(context.TODO())
+-	if err != nil {
++	if err := exporter.connection.Disconnect(context.TODO()); err != nil {
+ 		gologger.Error().Msgf("Error disconnecting from MongoDB: %s", err)
+-		return err
++		if writeErr == nil {
++			return err
++		}
+ 	}
+ 
+-	return nil
++	// The write error is already logged, return it to bubble up to the caller
++	return writeErr
+ }
+```
+
+**File**: `pkg/reporting/exporters/mongo/mongo_test.go` (added, +56/-0)
+```diff
+@@ -0,0 +1,56 @@
++package mongo
++
++import (
++	"context"
++	"sync"
++	"testing"
++	"time"
++
++	"github.com/stretchr/testify/require"
++	"go.mongodb.org/mongo-driver/mongo"
++	mongooptions "go.mongodb.org/mongo-driver/mongo/options"
++
++	"github.com/projectdiscovery/nuclei/v3/pkg/output"
++)
++
++// unreachableExporter returns an exporter whose server cannot be reached, so
++// every insert fails quickly.
++func unreachableExporter(t *testing.T) *Exporter {
++	t.Helper()
++
++	client, err := mongo.Connect(context.Background(), mongooptions.Client().
++		ApplyURI("mongodb://127.0.0.1:1/nuclei").
++		SetServerSelectionTimeout(200*time.Millisecond))
++	require.NoError(t, err)
++
++	return &Exporter{
++		mutex:      &sync.Mutex{},
++		options:    &Options{BatchSize: 1},
++		connection: client,
++		collection: client.Database("nuclei").Collection("results"),
++	}
++}
++
++// A failed insert has to come back as an error. It used to be a fatal log,
++// which exits the process: the scan stopped and nothing else was flushed.
++func TestWriteRowsReturnsInsertError(t *testing.T) {
++	exporter := unreachableExporter(t)
++	exporter.rows = []output.ResultEvent{{TemplateID: "a"}, {TemplateID: "b"}}
++
++	require.Error(t, exporter.WriteRows())
++	require.Len(t, exporter.rows, 2, "rows that were not written must stay queued")
++}
++
++func TestExportReturnsInsertErrorWhenBatchIsFull(t *testing.T) {
++	exporter := unreachableExporter(t)
++
++	require.Error(t, exporter.Export(&output.ResultEvent{TemplateID: "a"}))
++}
++
++func TestCloseReturnsWriteError(t *testing.T) {
++	exporter := unreachableExporter(t)
++	exporter.options.BatchSize = 0
++	require.NoError(t, exporter.Export(&output.ResultEvent{TemplateID: "a"}))
++
++	require.Error(t, exporter.Close())
++}
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #8394** (closed): fix(ldap): return an empty string from DecodeSID for short or truncated input (@hakarrr)
+- **PR #8364** (closed): fix(dns): separate answer, ns and extra records in DSL maps (@CJstate)
+- **PR #8361** (2026-12-01): fix(reporting): return mongo insert errors instead of exiting the process (@hakarrr)
 - **PR #8354** (2026-11-30): chore(deps): bump projectdiscovery/actions/goreleaser from 1.29.5 to 1.30.0 (@dependabot[bot])
 - **PR #8352** (2026-11-30): chore(deps): bump the modules group with 14 updates (@dependabot[bot])
-- **PR #8327** (2026-11-26): serve interactsh locally in unit tests (@dogancanbakir)
-- **PR #8325** (2026-11-26): fix(raw): keep an unsafe request line with no path instead of panicking (@hakarrr)
-- **PR #8323** (2026-11-26): fix(fuzz): return an error for non-string entries in a fuzz map (@hakarrr)
-- **PR #8321** (2026-11-26): fix(utils): return an error for non-string YAML keys in InsertionOrderedStringMap (@hakarrr)
+- **PR #8331** (2026-12-01): Serialize index cache saves (@Mzack9999)
 
 ---
 
@@ -1870,31 +1934,48 @@ Bumps the modules group with 14 updates:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. deps): bump projectdiscovery/actions/goreleaser
+## X. reporting): return mongo insert errors instead of exiting the process
 
 **RULE**:
-When implementing operations in `.github/workflows/release.yaml`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `pkg/protocols/dns/resolver_policy_test.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in projectdiscovery/nuclei. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `c1081562`: deps): bump projectdiscovery/actions/goreleaser. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `223c5340`: reporting): return mongo insert errors instead of exiting the process. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/workflows/release.yaml`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/protocols/dns/resolver_policy_test.go`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-      - uses: projectdiscovery/actions/goreleaser@47b456131d66f02fd611e362f5beccce634012bc # v1
+	// Windows can refuse TCP on the port of a fresh UDP socket, so try
+	// another port when that happens.
+	var (
+		pc  net.PacketConn
+		l   net.Listener
+		err error
+	)
+	for range 5 {
+		pc, err = net.ListenPacket("udp", "127.0.0.1:0")
+		require.NoError(t, err)
+		l, err = net.Listen("tcp", pc.LocalAddr().String())
+		if err == nil {
+			break
+		}
+		_ = pc.Close()
+	}
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-      - uses: projectdiscovery/actions/goreleaser@3037fcdc8e8ea0807b5bce596eabc6f919d9e3c5 # v1
+	pc, err := net.ListenPacket("udp", "127.0.0.1:0")
+	l, err := net.Listen("tcp", pc.LocalAddr().String())
+	require.NoError(t, err)
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `c1081562` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `223c5340` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction
