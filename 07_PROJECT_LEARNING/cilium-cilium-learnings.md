@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source**: github ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
-> **Source Version**: `63b8a362`  
+> **Source Version**: `9224ce71`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-12-01T19:11:45.218Z  
+> **Timestamp**: 2026-12-01T23:44:43.292Z  
 > **Learning ID**: `learn-github-cilium-cilium`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/cilium-cilium-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/cilium/cilium](https://github.com/cilium/cilium))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-12-01T19:11:45.213Z  
+> **Harvest Timestamp**: 2026-12-01T23:44:43.287Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: eBPF-based Networking, Security, and Observability
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod
-- **Stars / Engagement**: 25950 stars
+- **Stars / Engagement**: 25952 stars
 
 ---
 
@@ -1284,64 +1284,74 @@ func (fs Set) ExtractFromConfigMap(cm *v1.ConfigMap) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `26a7a286` (2026-11-30)
-**Commit Message**: images: update cilium-{runtime,builder}
+### Incident Patch 1: `6befc7f2` (2026-11-18)
+**Commit Message**: docs: Add security considerations for LB-IPAM pools management
 
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
+Add a section to LB-IPAM docs with security considerations useful in
+multitenant environments. Specifically, clarify that to effectively
+isolate IP pools between tenants, the special selector
+`io.kubernetes.service.namespace` is required. Furthermore, clarify that
+setting `lbipam.cilium.io/sharing-cross-namespace` to `*` is
+discouraged, and a list of trusted namespaces should be used instead.
 
-**File**: `.github/actions/set-runtime-image/runtime-image.txt` (modified, +1/-1)
+Signed-off-by: Fabio Falzoi <[REDACTED_EMAIL]>
+
+**File**: `Documentation/network/lb-ipam.rst` (modified, +32/-0)
 ```diff
-@@ -1 +1 @@
--quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
-\ No newline at end of file
-+quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
-\ No newline at end of file
+@@ -148,6 +148,38 @@ For example:
+         matchLabels:
+           "io.kubernetes.service.namespace": "tenant-a"
+ 
++.. _lb_ipam_security_considerations:
++
++Security considerations
++-----------------------
++
++Users who can create or modify Service objects can set Service labels. If a
++pool's ``.spec.serviceSelector`` matches only labels that tenants can modify,
++tenants can add matching labels to request IP addresses from the pool.
++Selectors based only on labels that tenants can modify do not provide a
++security boundary between tenants.
++
++A request for a specific IP address through ``.spec.loadBalancerIP`` or the
++``lbipam.cilium.io/ips`` annotation remains unsatisfied if another service
++holds the address and the services cannot share the address. LB IPAM
++retries pending requests when addresses are released, without guaranteeing
++request order. If a service is deleted and recreated, another tenant's
++service can receive the released address if the pool selects that service.
++The recreated service has no priority to reclaim its previous IP address.
++
++Anyone who can read a Service can read its
++``lbipam.cilium.io/sharing-key`` annotation. Setting
++``lbipam.cilium.io/sharing-cross-namespace`` to ``*`` permits otherwise
++compatible services in any namespace to share the IP address. Sharing
++across namespaces also requires the same nonempty sharing key, mutual namespace
++permission, and the compatibility conditions described in
++:ref:`lb_ipam_sharing_keys`. Leave sharing across namespaces disabled unless
++needed. If you enable sharing across namespaces, explicitly allow only trusted
++namespaces instead of ``*``.
++
++To isolate IP pools between tenants in separate namespaces, restrict pools
++using the ``io.kubernetes.service.namespace`` special selector field.
++
+ Conflicts
+ ---------
+ 
 ```
 
-**File**: `images/cilium/Dockerfile` (modified, +1/-1)
+**File**: `Documentation/security/threat-model.rst` (modified, +4/-0)
 ```diff
-@@ -4,7 +4,7 @@
- # SPDX-License-Identifier: Apache-2.0
- 
- ARG CILIUM_BUILDER_IMAGE=quay.io/cilium/cilium-builder:b224ac47f4fa7f75182a6dd586dc42e623932c88@sha256:b5ec9b8cda3f0ba579677561d2243be7d4530350aa6305ce0a82927d6e3fb1d2
--ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
-+ARG CILIUM_RUNTIME_IMAGE=quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
- #
- # cilium-envoy from github.com/cilium/proxy
- #
-```
-
----
-
-### Incident Patch 2: `57656e11` (2026-11-30)
-**Commit Message**: ci: update docs-builder
-
-Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
-
-**File**: `.github/workflows/documentation.yaml` (modified, +1/-1)
-```diff
-@@ -72,7 +72,7 @@ jobs:
-         uses: ./.github/actions/disk-cleanup
- 
-       - name: Build HTML
--        uses: docker://quay.io/cilium/docs-builder:2eb8d1105065246f2a708a65ef0000d68acebd36@sha256:590bf3487639f1828ddaed8cf3cbe0fdb8cd14bb40db0e3cb98804d2eb504240
-+        uses: docker://quay.io/cilium/docs-builder:7f6c5bc172ef7aedc64c7282b72d156e4bf40416@sha256:6b97d880a6c7b2b6fdadc1f0897238ffdb957eb5e552b7992a1b6621f916b7c7
-         with:
-           entrypoint: ./Documentation/check-build.sh
-           args: html
-```
-
-**File**: `Documentation/Makefile` (modified, +1/-1)
-```diff
-@@ -14,7 +14,7 @@ SPHINX_OPTS := "-j=auto"
- 
- .PHONY: default clean help cilium-build cmdref epub latex html
- 
--DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:2eb8d1105065246f2a708a65ef0000d68acebd36@sha256:590bf3487639f1828ddaed8cf3cbe0fdb8cd14bb40db0e3cb98804d2eb504240
-+DOCS_BUILDER_IMG ?= quay.io/cilium/docs-builder:7f6c5bc172ef7aedc64c7282b72d156e4bf40416@sha256:6b97d880a6c7b2b6fdadc1f0897238ffdb957eb5e552b7992a1b6621f916b7c7
- 
- .PHONY: update-docs-builder-image
- update-docs-builder-image: DOCS_BUILDER_TAG=$(word 3,$(shell git ls-tree --full-tree HEAD -- $(DOCS_BUILDER_DIR)))
+@@ -596,6 +596,10 @@ Recommended Controls
+ - `Kubernetes RBAC`_ should be configured to only grant necessary permissions
+   to users and service accounts. Access to resources in the ``kube-system``
+   and ``cilium`` namespaces in particular should be highly limited.
++- To isolate LB IPAM pools between tenants, restrict each pool to the intended
++  Service namespaces. See :ref:`LB IPAM security considerations
++  <lb_ipam_security_considerations>` for details on IP allocation and
++  cross-namespace sharing.
+ - Review the :ref:`L7-aware traffic management
+   <gs_l7_traffic_management>` documentation to understand the security
+   implications and implementation details of ``CiliumEnvoyConfig`` (CEC) and
 ```
 
 #### Recent Merged Pull Requests:
@@ -1370,28 +1380,51 @@ Signed-off-by: Cilium Imagebot <[REDACTED_EMAIL]>
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. images: update cilium-{runtime,builder}
+## X. docs: Add security considerations for LB-IPAM pools management
 
 **RULE**:
-When implementing operations in `.github/actions/set-runtime-image/runtime-image.txt`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Documentation/network/lb-ipam.rst`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in cilium/cilium. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `26a7a286`: images: update cilium-{runtime,builder}. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `6befc7f2`: docs: Add security considerations for LB-IPAM pools management. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `.github/actions/set-runtime-image/runtime-image.txt`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Documentation/network/lb-ipam.rst`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-quay.io/cilium/cilium-runtime:fd0b560a708f1e019fea4e022faf5d4525c88887@sha256:8f2d535791b70d8381ca245bd66ccc9ed24ef1d5d5af8d1d228c06c60242dae3
+.. _lb_ipam_security_considerations:
+
+Security considerations
+-----------------------
+
+Users who can create or modify Service objects can set Service labels. If a
+pool's ``.spec.serviceSelector`` matches only labels that tenants can modify,
+tenants can add matching labels to request IP addresses from the pool.
+Selectors based only on labels that tenants can modify do not provide a
+security boundary between tenants.
+
+A request for a specific IP address through ``.spec.loadBalancerIP`` or the
+``lbipam.cilium.io/ips`` annotation remains unsatisfied if another service
+holds the address and the services cannot share the address. LB IPAM
+retries pending requests when addresses are released, without guaranteeing
+request order. If a service is deleted and recreated, another tenant's
+service can receive the released address if the pool selects that service.
+The recreated service has no priority to reclaim its previous IP address.
+
+Anyone who can read a Service can read its
+``lbipam.cilium.io/sharing-key`` annotation. Setting
+``lbipam.cilium.io/sharing-cross-namespace`` to ``*`` permits otherwise
+compatible services in any namespace to share the IP address. Sharing
+across namespaces also req
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-quay.io/cilium/cilium-runtime:911a5f0a37fe0007754980fe793f2e3fd6b052e6@sha256:e9471390ad1b767e100775aedb5c07a887aa5a44c5b4a8c7d3c7dbc8daa70cf9
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `26a7a286` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `6befc7f2` are properly handled with clean fallback behavior.

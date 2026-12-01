@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T23:35:24.465Z",
+  "last_updated": "2026-12-01T23:44:50.817Z",
   "total_records": 3116,
   "domains": {
     "A": {
@@ -8859,8 +8859,8 @@
       "title": "Product Intelligence: cilium/cilium Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-product-intelligence-cilium-cilium-core-invariants.md",
       "repository": "cilium/cilium",
-      "content_hash": "528a1d993dbac8a003dc2acfca7cba65ce81880b3375e9a1d6179f2fca528b15",
-      "created_at": "2026-12-01T19:11:46.492Z"
+      "content_hash": "73cfa67cc2ab0a8a74fd3cf421183f9c1034f54b54dad9d9da7819bb06535bf5",
+      "created_at": "2026-12-01T23:44:45.108Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-hf-viggle-qwen-image-2-1-viggle-turbo-learnings-",
@@ -8877,8 +8877,8 @@
       "title": "Product Intelligence: cilium-cilium-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-B-cilium-cilium-learnings-product-intelligence-cilium-cilium-learnings-core-invari.md",
       "repository": "cilium-cilium-learnings",
-      "content_hash": "032f63dd0a60fb7ca030674863957907faa00bcc8e84b94e87f896e082799c55",
-      "created_at": "2026-12-01T19:12:14.832Z"
+      "content_hash": "7a9aa4845293d16bf627ea8abed963c901e4c58e1dd5ce75e6f8bde434f41542",
+      "created_at": "2026-12-01T23:44:49.774Z"
     },
     "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-zvec-ai-zvec-grep-learnings-core-invariants",
@@ -9849,8 +9849,8 @@
       "title": "Technical Construction Intelligence: zseven-w-openpencil-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-zseven-w-openpencil-learnings-technical-construction-intelligence-zseven-w-openp.md",
       "repository": "zseven-w-openpencil-learnings",
-      "content_hash": "280e487d8c235b5c93f43015e03cdc228c364759f75b8c2bdca8c001a22b54af",
-      "created_at": "2026-12-01T23:03:22.159Z"
+      "content_hash": "b98368b1fd30d99ea2bb9b99e15e943ce93028638f6bade551c5c94a61d30c3e",
+      "created_at": "2026-12-01T23:44:50.817Z"
     },
     "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-xiaomimimo-mimo-v2-6-distill-qwen-9b-core-invari",
@@ -14893,8 +14893,8 @@
       "title": "Research & Knowledge Intelligence: FermionResearch/Phonon-2 Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-research-knowledge-intelligence-fermionresearch-phon.md",
       "repository": "FermionResearch/Phonon-2",
-      "content_hash": "cdec9695d7ac8351469d1e260e04db327d231bd7f363a8999aeb98c08d80298a",
-      "created_at": "2026-11-30T14:50:22.678Z"
+      "content_hash": "f7338cfc5876953f685fe59ffdb95dc5c3d69df905f576a00d9b9ed45b6ba0f2",
+      "created_at": "2026-12-01T23:44:32.095Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-core-inv",
@@ -14962,8 +14962,8 @@
       "title": "Research & Knowledge Intelligence: hf-fermionresearch-phonon-2-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-fermionresearch-phonon-2-learnings-research-knowledge-intelligence-hf-fermion.md",
       "repository": "hf-fermionresearch-phonon-2-learnings",
-      "content_hash": "ddd2b7b7cfa6d96cd9671004e1cb70bf4d6374fba29d48e1c7a134482806bb68",
-      "created_at": "2026-11-30T14:50:41.938Z"
+      "content_hash": "629e4826a920e70ca541cb39f599a536be370af72e4a78cf3ff9c76bf7e31ef4",
+      "created_at": "2026-12-01T23:44:48.504Z"
     },
     "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning": {
       "record_id": "domain_intelligence-technical-construction-intelligence-founded-labs-react-native-reusables-learning",

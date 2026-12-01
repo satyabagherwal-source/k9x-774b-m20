@@ -15188,3 +15188,5 @@ Every entry in this ledger must capture:
 | `learn-github-bridgecrewio-checkov` | `https://github.com/bridgecrewio/checkov` | `e03636b3` | Multi-dimensional audit evidence | 2026-12-01T23:35:10.747Z |
 | `learn-github-etcd-io-etcd` | `https://github.com/etcd-io/etcd` | `341f70b7` | Multi-dimensional audit evidence | 2026-12-01T23:35:15.826Z |
 | `learn-github-nucleoidai-nucleoid` | `https://github.com/NucleoidAI/Nucleoid` | `068903cc` | Multi-dimensional audit evidence | 2026-12-01T23:35:17.229Z |
+| `learn-huggingface-fermionresearch-phonon-2` | `https://huggingface.co/FermionResearch/Phonon-2` | `hf-fermion` | Multi-dimensional audit evidence | 2026-12-01T23:44:31.837Z |
+| `learn-github-cilium-cilium` | `https://github.com/cilium/cilium` | `9224ce71` | Multi-dimensional audit evidence | 2026-12-01T23:44:44.618Z |

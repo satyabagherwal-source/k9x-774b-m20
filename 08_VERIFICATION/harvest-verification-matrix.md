@@ -15155,3 +15155,5 @@
 | `CYCLE-20261201-487Q` | `2026-12-01T23:35:10.742Z` | `bridgecrewio/checkov` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11654` | Yes (`c4c1990d...`) |
 | `CYCLE-20261201-4C4T` | `2026-12-01T23:35:15.821Z` | `etcd-io/etcd` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11655` | Yes (`20847d09...`) |
 | `CYCLE-20261201-4D7S` | `2026-12-01T23:35:17.224Z` | `NucleoidAI/Nucleoid` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/nucleoidai-nucleoid-learnings.md` | Yes (`7bc358fd...`) |
+| `CYCLE-20261201-G95K` | `2026-12-01T23:44:31.832Z` | `FermionResearch/Phonon-2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-fermionresearch-phonon-2-learnings.md` | Yes (`d33c242b...`) |
+| `CYCLE-20261201-GJ0L` | `2026-12-01T23:44:44.613Z` | `cilium/cilium` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11656` | Yes (`813d940d...`) |

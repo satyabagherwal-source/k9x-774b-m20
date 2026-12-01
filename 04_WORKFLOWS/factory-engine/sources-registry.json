@@ -19,17 +19,17 @@
   "bitterbot-ai-bitterbot-desktop": {
     "name": "bitterbot-desktop",
     "officialUrl": "https://github.com/Bitterbot-AI/bitterbot-desktop",
-    "lastChecked": "2026-12-01T23:03:20.212Z",
+    "lastChecked": "2026-12-01T23:44:43.577Z",
     "revisionIdentifier": "7df21566",
-    "lastVerified": "2026-12-01T23:03:20.212Z"
+    "lastVerified": "2026-12-01T23:44:43.577Z"
   },
   "ai-builder-brain": {
     "name": "AI-Builder-Brain",
     "officialUrl": "https://github.com/satyabagherwal-source/k9x-774b-m20",
     "sourceType": "self-referential-metasystem",
     "technology": "autonomous-agent-framework",
-    "lastChecked": "2026-12-01T23:35:20.765Z",
-    "lastVerified": "2026-12-01T23:35:20.765Z",
+    "lastChecked": "2026-12-01T23:44:48.056Z",
+    "lastVerified": "2026-12-01T23:44:48.056Z",
     "harvestMode": "SELF_REFERENTIAL_META_LEARNER",
     "learningStatus": "VERIFIED",
     "classification": "TIER_1_CANONICAL_METASYSTEM",
@@ -1668,14 +1668,14 @@
     "officialUrl": "https://github.com/cilium/cilium",
     "sourceType": "github",
     "technology": "Go",
-    "lastChecked": "2026-12-01T19:11:45.213Z",
-    "lastVerified": "2026-12-01T19:11:45.213Z",
+    "lastChecked": "2026-12-01T23:44:43.287Z",
+    "lastVerified": "2026-12-01T23:44:43.287Z",
     "harvestMode": "ZERO_CLONE_API",
     "learningStatus": "VERIFIED_LEARNING",
     "learningId": "learn-github-cilium-cilium",
-    "contentHash": "422acbd0ca9eed22a25b057a0578593d72c7de4bf900a1bd47de04cd980342d7",
+    "contentHash": "813d940dd0af2192d5d204eede9659dfd0dae412e52dcc004e87b73bb1fd0f24",
     "promotedRulesCount": 1,
-    "recentFixesCount": 2,
+    "recentFixesCount": 1,
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
@@ -4756,5 +4756,50 @@
     "closedIssuesCount": 2,
     "verificationMethod": "public-api-audit",
     "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "ekzhang-rustpad": {
+    "name": "rustpad",
+    "officialUrl": "https://github.com/ekzhang/rustpad",
+    "lastChecked": "2026-12-01T23:44:28.565Z",
+    "revisionIdentifier": "54e4a938",
+    "lastVerified": "2026-12-01T23:44:28.565Z"
+  },
+  "hf-fermionresearch-phonon-2": {
+    "name": "FermionResearch/Phonon-2",
+    "officialUrl": "https://huggingface.co/FermionResearch/Phonon-2",
+    "sourceType": "hugging face",
+    "technology": "ai-model",
+    "lastChecked": "2026-12-01T23:44:31.093Z",
+    "lastVerified": "2026-12-01T23:44:31.093Z",
+    "harvestMode": "ZERO_CLONE_API",
+    "learningStatus": "VERIFIED_LEARNING",
+    "learningId": "learn-huggingface-fermionresearch-phonon-2",
+    "contentHash": "d33c242b41cdd0657fcf12bc6ecdc9cfbbaa95003463d0b20633040028cc95e7",
+    "promotedRulesCount": 0,
+    "recentFixesCount": 0,
+    "closedIssuesCount": 0,
+    "verificationMethod": "public-api-audit",
+    "compliance": "FREE_TIER_COMPLIANT"
+  },
+  "learnapollo-learnapollo": {
+    "name": "learnapollo",
+    "officialUrl": "https://github.com/learnapollo/learnapollo",
+    "lastChecked": "2026-12-01T23:44:33.722Z",
+    "revisionIdentifier": "dea1677e",
+    "lastVerified": "2026-12-01T23:44:33.722Z"
+  },
+  "orange-cyberdefense-goad": {
+    "name": "GOAD",
+    "officialUrl": "https://github.com/Orange-Cyberdefense/GOAD",
+    "lastChecked": "2026-12-01T23:44:36.066Z",
+    "revisionIdentifier": "74af01eb",
+    "lastVerified": "2026-12-01T23:44:36.066Z"
+  },
+  "cockroachdb-cockroach": {
+    "name": "cockroach",
+    "officialUrl": "https://github.com/cockroachdb/cockroach",
+    "lastChecked": "2026-12-01T23:44:41.193Z",
+    "revisionIdentifier": "d30c905f",
+    "lastVerified": "2026-12-01T23:44:41.193Z"
   }
 }
