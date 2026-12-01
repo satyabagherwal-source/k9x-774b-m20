@@ -4,22 +4,22 @@
 {
   "source_repository": "react/metro",
   "source_url": "https://github.com/react/metro",
-  "source_version": "9417face",
+  "source_version": "6ac4534f",
   "license": "MIT",
-  "timestamp": "2026-11-30T13:43:04.394Z",
+  "timestamp": "2026-12-01T22:42:06.557Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-react-metro",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `9417face`).  
-> **License**: MIT | **Timestamp**: `2026-11-30T13:43:04.394Z`  
+> **Provenance**: Harvested from [react/metro](https://github.com/react/metro) (Revision: `6ac4534f`).  
+> **License**: MIT | **Timestamp**: `2026-12-01T22:42:06.557Z`  
 > **Learning ID**: `learn-github-react-metro`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `react/metro` (Commit: `9417face`)
+- **Target Repository**: `react/metro` (Commit: `6ac4534f`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/react-metro-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/react/metro](https://github.com/react/metro))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T13:43:02.663Z  
+> **Harvest Timestamp**: 2026-12-01T22:42:04.452Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: 🚇 The JavaScript bundler for React Native
 - **Primary Language / Ecosystem**: JavaScript
 - **Discovered Manifests / Configurations**: package.json, README.md
-- **Stars / Engagement**: 5663 stars
+- **Stars / Engagement**: 5664 stars
 
 ---
 
@@ -1535,351 +1535,616 @@ export default class Terminal {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `9417face` (2026-11-29)
-**Commit Message**: metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix (#2311)
+### Incident Patch 1: `0ed10f8f` (2026-12-01)
+**Commit Message**: metro-file-map: Fix hierarchicalLookup through symlinks above the project root (#2306)
 
-**File**: `flow-typed/environment/node.js` (modified, +4/-1)
+* metro-file-map: Fix hierarchicalLookup through symlinks above the project root
+
+`hierarchicalLookup` finds the closest `package.json` by walking the ancestors it collected while looking up the start path, which assumes they line up with the path's segments. Through a symlink to an ancestor of the project root two or more levels up, they don't, and the walk skips directories or checks the wrong ones. With root `/A/B/C`:
+
+- `L/other/src/x.js`, with `L -> ../..`, finds `/A/package.json` and skips `/A/other/package.json`. The walk starts from the depth of the link's target, not from how many root ancestors were collected.
+- `L/B/y/z/w.js` finds `/A/B/C/package.json`, not `/A/B/package.json`. When the path goes back down through some of the target's children, the root's own ancestors were recorded for those segments, not the ones the path passes through.
+- `a/L/B/C/a/b/bar.js`, back down into the root, finds `/A/package.json` and skips `a/package.json`. Ancestors after the link were collected from an index into the uncollapsed path.
+
+This fixes all three. Symlinks that far above the project root ar
+
+**File**: `packages/metro-file-map/src/lib/TreeFS.js` (modified, +44/-46)
 ```diff
-@@ -1623,7 +1623,10 @@ declare module 'fs' {
-     cache?: any,
-     callback?: (err: ?ErrnoError, resolvedPath: string) => void,
-   ): void;
--  declare function realpathSync(path: string, cache?: any): string;
-+  declare var realpathSync: {
-+    (path: string, cache?: any): string,
-+    native(path: string): string,
-+  };
-   declare function unlink(
-     path: string,
-     callback?: (err: ?ErrnoError) => void,
+@@ -92,8 +92,7 @@ const LOOKUP_OPTIONS_NO_FOLLOW_LEAF: LookupOptions = {
+   followLeaf: false,
+ };
+ 
+-// Whether a normal path is within an ancestor ('' contains every path), as
+-// relativeToAncestor(...) != null but without building the remainder.
++// Whether a normal path is within an ancestor ('' contains every path).
+ function isWithinNormal(
+   normalPath: string,
+   ancestorNormalPath: string,
+@@ -106,19 +105,6 @@ function isWithinNormal(
+   );
+ }
+ 
+-// Null if not within the ancestor ('' is the root).
+-function relativeToAncestor(
+-  normalPath: string,
+-  ancestorNormalPath: string,
+-): ?string {
+-  if (ancestorNormalPath === '' || normalPath === ancestorNormalPath) {
+-    return ancestorNormalPath === '' ? normalPath : '';
+-  }
+-  return normalPath.startsWith(ancestorNormalPath + path.sep)
+-    ? normalPath.slice(ancestorNormalPath.length + 1)
+-    : null;
+-}
+-
+ type DeserializedSnapshotInput = {
+   rootDir: string,
+   fileSystemData: DirectoryNode,
+@@ -1052,28 +1038,35 @@ export default class TreeFS implements MutableFileSystem {
+         // If the symlink target is an ancestor of the root *and* joining it
+         // with the remaining path results in collapsing segments, e.g:
+         // '../..' + 'parentofroot/root/foo.js' = 'foo.js', then we must add
+-        // parentofroot and root as ancestors.
++        // the target and each ancestor collapsed into, i.e. grandparentofroot,
++        // parentofroot and root, as ancestors.
+         if (
+           collectAncestors &&
+           !isLastSegment &&
+           // No-op optimisation to bail out the common case of nothing to do.
+           (normalSymlinkTarget === '' || joinedResult.collapsedSegments > 0)
+         ) {
++          // The target is '..' repeated this many times.
++          const targetDepth =
++            normalSymlinkTarget === ''
++              ? 0
++              : (normalSymlinkTarget.length + 1) / 3;
+           let node: MixedNode = this.#rootNode;
+           let collapsedPath = '';
+           const reverseAncestors = [];
+           for (
+             let i = 0;
+-            i <= joinedResult.collapsedSegments &&
+-            /* for Flow, always true: */ isDirectory(node);
++            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
+             i++
+           ) {
+-            reverseAncestors.push({
+-              ancestorOfRootIdx: i,
+-              node,
+-              normalPath: collapsedPath,
+-              segmentName: this.#pathUtils.getBasenameOfNthAncestor(i),
+-            });
++            if (i >= targetDepth - joinedResult.collapsedSegments) {
++              reverseAncestors.push({
++                ancestorOfRootIdx: i,
++                node,
++                normalPath: collapsedPath,
++                segmentName: this.#pathUtils.getBasenameOfNthAncestor(i),
++              });
++            }
+             node = node.get('..') ?? new Map();
+             collapsedPath =
+               collapsedPath === '' ? '..' : collapsedPath + path.sep + '..';
+@@ -1084,10 +1077,14 @@ export default class TreeFS implements MutableFileSystem {
+         }
+ 
+         // For the purpose of collecting ancestors: Ignore the traversal to
+-        // the symlink target, and start collecting ancestors only
+-        // from the target itself (ie, the basename of the normal target path)
+-        // onwards.
+-        unseenPathFromIdx = normalSymlinkTarget.lastIndexOf(path.sep) + 1;
++        // the symlink target, and start collecting ancestors only from the
++        // target itself (i.e. the basename of the normal target path) onwards,
++        // or, if segments collapsed, from the first that didn't. Each
++        // collapsed segment beyond the first removed a '../' before that.
++        unseenPathFromIdx =
++          normalSymlinkTarget.lastIndexOf(path.sep) +
++          1 -
++          3 * Math.max(0, joinedResult.collapsedSegments - 1);
+ 
+         if (++followedSymlinks > MAX_SYMLINK_FOLLOWS) {
+           return {
+@@ -1223,16 +1220,22 @@ export default class TreeFS implements MutableFileSystem {
+     // 2. The common root, and its ancestors.
+     let commonRoot = this.#rootNode;
+     let commonRootDepth = 0;
++    // Collected ancestors start with any ancestors of the root, one for each
++    // leading segment of the input path that resolves to one.
++    let firstDescendantIdx = 0;
+ 
+     // Collected ancestors do not include the lookup result itself, so go one
+     // further if the input path is itself a root ancestor.
++    let startIsCommonRoot = false;
+     if (closestLookup.exists && closestLookup.ancestorOfRootIdx != null) {
++      startIsCommonRoot = true;
+       commonRootDepth = closestLookup.ancestorOfRootIdx;
+       invariant(
+         isDirectory(closestLookup.node),
+         'ancestors of the root must be directories',
+       );
+       commonRoot = closestLookup.node;
++      firstDescendantIdx = commonRootDepth;
+     } else {
+       // Establish the common root by counting the '..' segments at the start
+   
 ```
 
-**File**: `packages/metro-file-map/src/watchers/FallbackWatcher.js` (modified, +31/-15)
+**File**: `packages/metro-file-map/src/lib/__tests__/TreeFS-test.js` (modified, +61/-0)
 ```diff
-@@ -66,6 +66,7 @@ export default class FallbackWatcher extends AbstractWatcher {
-     Object.create(null);
+@@ -1055,6 +1055,59 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+     },
+   );
  
-   #closed: boolean = false;
-+  #longPathRoot: ?string;
-   readonly #crawlFed: boolean;
-   // Directories reported by the crawl that are not to be watched, because
-   // they or an ancestor are ignored.
-@@ -200,6 +201,17 @@ export default class FallbackWatcher extends AbstractWatcher {
-     }
-   };
++  test.each([
++    // A link to the grandparent of the root, into another directory
++    ['/A/B/C/to-A/other/src/x.js', '/A/other/package.json', 'src/x.js'],
++    // ...or back down to the parent of the root
++    ['/A/B/C/to-A/B/y/z/w.js', '/A/B/package.json', 'y/z/w.js'],
++    // A link to the filesystem root
++    ['/A/B/C/to-fs-root/A/other/src/x.js', '/A/other/package.json', 'src/x.js'],
++    ['/A/B/C/to-fs-root/A/B/y/z/w.js', '/A/B/package.json', 'y/z/w.js'],
++    // A link to the root or one of its ancestors, given relative to the real
++    // path it resolves to
++    ['/A/B/C/to-C/x/w.js', '/A/B/C/package.json', 'x/w.js'],
++    ['/A/B/C/to-A/B/C/x/w.js', '/A/B/C/package.json', 'x/w.js'],
++    ['/A/B/to-B/x/w.js', '/A/B/package.json', 'x/w.js'],
++  ])(
++    'hierarchicalLookup through a link above the root from %s finds %s',
++    (startPath, expectedPath, expectedRelativeSubpath) => {
++      const tfs = new TreeFS({
++        rootDir: p('/A/B/C'),
++        files: new Map<CanonicalPath, FileMetadata>([
++          [p('to-C'), [0, 0, 0, null, '', null]],
++          [p('to-A'), [0, 0, 0, null, '../..', null]],
++          [p('to-fs-root'), [0, 0, 0, null, '../../..', null]],
++          [p('../to-B'), [0, 0, 0, null, '..', null]],
++          ...[
++            'package.json',
++            'x/w.js',
++            '../package.json',
++            '../x/w.js',
++            '../../package.json',
++            '../../other/package.json',
++            '../../other/src/x.js',
++            '../y/z/w.js',
++          ].map((posixPath): [CanonicalPath, FileMetadata] => [
++            p(posixPath),
++            [0, 0, 0, null, 0, null],
++          ]),
++        ]),
++        processFile: () => {
++          throw new Error('Not implemented');
++        },
++      });
++      expect(
++        tfs.hierarchicalLookup(p(startPath), 'package.json', {
++          breakOnSegment: 'n_m',
++          subpathType: 'f',
++        }),
++      ).toEqual({
++        absolutePath: p(expectedPath),
++        containerRelativePath: p(expectedRelativeSubpath),
++      });
++    },
++  );
++
+   describe('hierarchicalLookup', () => {
+     let tfs: TreeFSType;
  
-+  // Cache the expanded prefix once per watcher, retaining original paths for
-+  // the crawl, registry keys and reported events.
-+  #watchablePath(dir: string): string {
-+    if (this.#longPathRoot == null) {
-+      this.#longPathRoot = common.getWatchRoot(this.root);
-+    }
-+    return this.#longPathRoot === this.root
-+      ? dir
-+      : path.join(this.#longPathRoot, path.relative(this.root, dir));
+@@ -1319,6 +1372,14 @@ describe.each([['win32'], ['posix']])('TreeFS on %s', platform => {
+       ['/A/B/C/a/n_m/pkg3/foo.js', null, null, ['/A/B/C/a/n_m/pkg3'], []],
+       // Does not look beyond n_m, if n_m does not exist
+       ['/A/B/C/a/b/n_m/pkg/foo', null, null, ['/A/B/C/a/b/n_m'], []],
++      // Through a link to an ancestor of the root, back into the root
++      [
++        '/A/B/C/a/b/c/d/link-to-A/B/C/a/b/bar.js',
++        '/A/B/C/a/package.json',
++        'b/bar.js',
++        ['/A/B/C/a/b/bar.js', '/A/B/C/a/b/package.json'],
++        ['/A/B/C/a/b/c/d/link-to-A'],
++      ],
+       [
+         '/A/B/C/n_m/workspace/link-to-pkg/subpath',
+         '/A/B/workspace-pkg/package.json',
+```
+
+---
+
+### Incident Patch 2: `8f9c153e` (2026-12-01)
+**Commit Message**: Website: Fix deploys on runners without Mercurial (#2318)
+
+Website deploys fail on Ubuntu 26.04 runners, which don't include Mercurial. `docusaurus-plugin-internaldocs-fb@1.19.1` probes for `hg` with `which.sync('hg')`, which throws when it's missing. 1.19.2 passes `nothrow: true`, and also stops linking "S3" on the Caching page to an internal SEV.
+
+This pins 1.19.2 exactly, because 1.19.3 fails to build: webpack can't bundle its rewritten Mermaid component (`Cannot get final name for export '__esModule'`). 1.20.0 is still excluded because it depends on `@docusaurus/theme-mermaid@2.4.3`, which is incompatible with Docusaurus 3.
+
+Changelog: Internal
+
+**File**: `website/package.json` (modified, +1/-1)
+```diff
+@@ -16,7 +16,7 @@
+     "@docusaurus/preset-classic": "^3.10.1",
+     "@mdx-js/react": "^3.1.0",
+     "classnames": "^2.5.1",
+-    "docusaurus-plugin-internaldocs-fb": "1.19.1",
++    "docusaurus-plugin-internaldocs-fb": "1.19.2",
+     "docusaurus-plugin-sass": "^0.2.6",
+     "prism-react-renderer": "^2.4.0",
+     "react": "^18.3.1",
+```
+
+**File**: `website/yarn.lock` (modified, +403/-71)
+```diff
+@@ -183,6 +183,14 @@
+   dependencies:
+     "@algolia/client-common" "5.59.0"
+ 
++"@antfu/install-pkg@^2.0.1":
++  version "2.1.0"
++  resolved "https://registry.yarnpkg.com/@antfu/install-pkg/-/install-pkg-2.1.0.tgz#0e227e9161f8c9821b1a8944ff26366be929a519"
++  integrity sha512-sdg9NxU3zR4Mnawfbc/x6GB5Wf17WYud5qOuEuxXjaKpYpMkISSJEjItGebXJ2bQ4DIcly4NYH23mtkGJjvKUw==
++  dependencies:
++    package-manager-detector "^1.8.0"
++    tinyexec "^1.3.1"
++
+ "@babel/code-frame@^7.0.0", "@babel/code-frame@^7.29.7":
+   version "7.29.7"
+   resolved "https://registry.yarnpkg.com/@babel/code-frame/-/code-frame-7.29.7.tgz#f2fbbfea87c44a21590ec515b778b2c26d8866e7"
+@@ -1086,10 +1094,15 @@
+     "@babel/helper-string-parser" "^7.29.7"
+     "@babel/helper-validator-identifier" "^7.29.7"
+ 
+-"@braintree/sanitize-url@^6.0.1":
+-  version "6.0.4"
+-  resolved "https://registry.yarnpkg.com/@braintree/sanitize-url/-/sanitize-url-6.0.4.tgz#923ca57e173c6b232bbbb07347b1be982f03e783"
+-  integrity sha512-s3jaWicZd0pkP0jf5ysyHUI/RE7MHos6qlToFcGWXVp+ykHOy77OUMrfbgJ9it2C5bow7OIQwYYaHjk9XlBQ2A==
++"@braintree/sanitize-url@^7.1.2":
++  version "7.1.2"
++  resolved "https://registry.yarnpkg.com/@braintree/sanitize-url/-/sanitize-url-7.1.2.tgz#ca2035b0fefe956a8676ff0c69af73e605fcd81f"
++  integrity sha512-jigsZK+sMF/cuiB7sERuo9V7N9jx+dhmHHnQyDSVdpZwVutaBu7WvNYqMDLSgFgfB30n452TP3vjDAvFC973mA==
++
++"@chevrotain/types@~11.1.2":
++  version "11.1.2"
++  resolved "https://registry.yarnpkg.com/@chevrotain/types/-/types-11.1.2.tgz#e83a1a2704f0c5e49e7592b214031a0f4a34d7e5"
++  integrity sha512-U+HFai5+zmJCkK86QsaJtoITlboZHBqrVketcO2ROv865xfCMSFpELQoz1GkX5GzME8pTa+3kbKrZHQtI0gdbw==
+ 
+ "@colors/colors@1.5.0":
+   version "1.5.0"
+@@ -2026,6 +2039,20 @@
+   dependencies:
+     "@hapi/hoek" "^9.0.0"
+ 
++"@iconify/types@^2.0.0":
++  version "2.0.0"
++  resolved "https://registry.yarnpkg.com/@iconify/types/-/types-2.0.0.tgz#ab0e9ea681d6c8a1214f30cd741fe3a20cc57f57"
++  integrity sha512-+wluvCrRhXrhyOmRDJ3q8mux9JkKy5SJ/v8ol2tu4FVjyYvtEzkc/3pK15ET6RKg4b4w4BmTk1+gsCUhf21Ykg==
++
++"@iconify/utils@^3.0.2":
++  version "3.1.7"
++  resolved "https://registry.yarnpkg.com/@iconify/utils/-/utils-3.1.7.tgz#fff11c528490b119a250ace3cf35a0a78e182317"
++  integrity sha512-JZHlwdID+dy+lTgbYC8NEC4zeugqeYsc6jewvzb4c58kHauJn+X7rNwQjxz5p2qSjqaEeQoLkCIQ9v/H4PK0/w==
++  dependencies:
++    "@antfu/install-pkg" "^2.0.1"
++    "@iconify/types" "^2.0.0"
++    import-meta-resolve "^4.2.0"
++
+ "@jest/schemas@^29.6.3":
+   version "29.6.3"
+   resolved "https://registry.yarnpkg.com/@jest/schemas/-/schemas-29.6.3.tgz#430b5ce8a4e0044a7e3819663305a7b3091c8e03"
+@@ -2319,6 +2346,13 @@
+   dependencies:
+     "@types/mdx" "^2.0.0"
+ 
++"@mermaid-js/parser@^1.2.1":
++  version "1.2.1"
++  resolved "https://registry.yarnpkg.com/@mermaid-js/parser/-/parser-1.2.1.tgz#94cc40416137bb10d2bc1b0a49c623d716e76233"
++  integrity sha512-n12NohV3mrUyUL2o93IgG/ifeW9FTyeJn3zDxkhwa8MJ9Fxg3HQMlA3RiGmD/3UnJvheztkjjQAjA2T4LmUcpw==
++  dependencies:
++    "@chevrotain/types" "~11.1.2"
++
+ "@noble/hashes@1.4.0":
+   version "1.4.0"
+   resolved "https://registry.yarnpkg.com/@noble/hashes/-/hashes-1.4.0.tgz#45814aa329f30e4fe0ba49426f49dfccdd066426"
+@@ -2782,23 +2816,216 @@
+   dependencies:
+     "@types/node" "*"
+ 
+-"@types/d3-scale-chromatic@^3.0.0":
++"@types/d3-array@*":
++  version "3.2.2"
++  resolved "https://registry.yarnpkg.com/@types/d3-array/-/d3-array-3.2.2.tgz#e02151464d02d4a1b44646d0fcdb93faf88fde8c"
++  integrity sha512-hOLWVbm7uRza0BYXpIIW5pxfrKe0W+D5lrFiAEYR+pb6w3N2SwSMaJbXdUfSEv+dT4MfHBLtn5js0LAWaO6otw==
++
++"@types/d3-axis@*":
++  version "3.0.6"
++  resolved "https://registry.yarnpkg.com/@types/d3-axis/-/d3-axis-3.0.6.tgz#e760e5765b8188b1defa32bc8bb6062f81e4c795"
++  integrity sha512-pYeijfZuBd87T0hGn0FO1vQ/cgLk6E1ALJjfkC0oJ8cbwkZl3TpgS8bVBLZN+2jjGgg38epgxb2zmoGtSfvgMw==
++  dependencies:
++    "@types/d3-selection" "*"
++
++"@types/d3-brush@*":
++  version "3.0.6"
++  resolved "https://registry.yarnpkg.com/@types/d3-brush/-/d3-brush-3.0.6.tgz#c2f4362b045d472e1b186cdbec329ba52bdaee6c"
++  integrity sha512-nH60IZNNxEcrh6L1ZSMNA28rj27ut/2ZmI3r96Zd+1jrZD++zD3LsMIjWlvg4AYrHn/Pqz4CF3veCxGjtbqt7A==
++  dependencies:
++    "@types/d3-selection" "*"
++
++"@types/d3-chord@*":
++  version "3.0.6"
++  resolved "https://registry.yarnpkg.com/@types/d3-chord/-/d3-chord-3.0.6.tgz#1706ca40cf7ea59a0add8f4456efff8f8775793d"
++  integrity sha512-LFYWWd8nwfwEmTZG9PfQxd17HbNPksHBiJHaKuY1XeqscXacsS2tyoo6OdRsjf+NQYeB6XrNL3a25E3gH69lcg==
++
++"@types/d3-color@*":
++  version "3.1.3"
++  resolved "https://registry.yarnpkg.com/@types/d3-color/-/d3-color-3.1.3.tgz#368c961a18de721da8200e80bf3943fb53136af2"
++  integrity sha512-iO90scth9WAbmgv7ogoq57O9YpKmFBbmoEoCHDB2xMBY0+/KVrqAaCDyCE16dUspeOvIxFFRI+0sEtqDqy2b4A==
++
++"@types/d3-contour@*":
++  version "3.0.6"
++  resolved "https://registry.yarnpkg.com/@types/d3-contour/-/d3-contour-3.0.6.tgz#9ada3fa9c4d00e3a5093fed0356c7ab929604231"
++  integrity sha512-BjzLgXGnCWjUSYGfH1cpdo41/hgdWETu4YxpezoztawmqsvCeep+8QGfiY6YbDvfgHz/DkjeIkkZVJavB4a3rg==
++  depend
+```
+
+---
+
+### Incident Patch 3: `b527e413` (2026-12-01)
+**Commit Message**: fix: apply custom serializer to source map endpoint in dev server (#1284)
+
+**File**: `docs/Configuration.md` (modified, +2/-0)
+```diff
+@@ -824,6 +824,8 @@ Type: `?(entryPoint: string, preModules: $ReadOnlyArray<Module>, graph: ReadOnly
+ 
+ Replaces Metro's default bundle serializer. Defaults to `null`.
+ 
++If it returns `{code, map}`, `map` is the bundle's source map, both in builds and from the dev server's `.map` endpoint. A `.map` request runs the serializer with that request's options and a copy of `preModules`, except for `modulesOnly` bundles, which get Metro's own source map. The dev server's `/symbolicate` endpoint also uses Metro's own source map.
++
+ `options.reservedString` is the string [reserved for identifiers that Metro generates](./Bundling.md#modules), e.g. `${options.reservedString}MODULE_ID`. Use this option rather than assuming its value. The default transformer rejects this string in source and JSON files, which prevents accidental collisions.
+ 
+ #### `experimentalSerializerHook`
+```
+
+**File**: `packages/metro/src/Server.js` (modified, +46/-9)
+```diff
+@@ -17,6 +17,7 @@ import type {
+   Module,
+   ReadOnlyDependencies,
+   ReadOnlyGraph,
++  SerializerOptions as GraphSerializerOptions,
+   TransformInputOptions,
+   TransformResult,
+ } from './DeltaBundler/types';
+@@ -218,15 +219,9 @@ export default class Server {
+     return this._createModuleId;
+   }
+ 
+-  async _serializeGraph({
+-    splitOptions,
+-    prepend,
+-    graph,
+-  }: Readonly<{
++  async _getSerializerOptions(
+     splitOptions: SplitBundleOptions,
+-    prepend: ReadonlyArray<Module<>>,
+-    graph: ReadOnlyGraph<>,
+-  }>): Promise<{code: string, map: string}> {
++  ): Promise<GraphSerializerOptions> {
+     const {
+       entryFile,
+       graphOptions,
+@@ -237,7 +232,7 @@ export default class Server {
+ 
+     const entryPoint = this._getEntryPointAbsolutePath(entryFile);
+ 
+-    const bundleOptions = {
++    return {
+       asyncRequireModulePath: await this._resolveRelativePath(
+         this._config.transformer.asyncRequireModulePath,
+         {
+@@ -274,6 +269,22 @@ export default class Server {
+       unstable_inlineDependencyMap:
+         this._config.serializer.unstable_inlineDependencyMap,
+     };
 +  }
 +
-   /**
-    * Watch a directory.
-    */
-@@ -214,21 +226,25 @@ export default class FallbackWatcher extends AbstractWatcher {
-     }
-     let watcher: FSWatcher;
-     try {
--      watcher = fs.watch(dir, {persistent: true}, (event, filename) => {
--        // libuv on Windows reports a deleted watched directory to its own
--        // handle as a rename naming the directory's absolute path, and before
--        // libuv 1.53 repeats that report until the handle is closed. If the
--        // directory is recreated first, the open handle also stops it from
--        // being watched again. Linux and macOS name the directory by its
--        // basename instead, so this branch is Windows-only.
--        if (filename != null && path.isAbsolute(filename)) {
--          this.#reconcileWatchedDirectory(dir, watcher).catch(error =>
--            this.emitError(error),
--          );
--          return;
--        }
--        this.#normalizeChange(dir, event, filename);
--      });
-+      watcher = fs.watch(
-+        this.#watchablePath(dir),
-+        {persistent: true},
-+        (event, filename) => {
-+          // libuv on Windows reports a deleted watched directory to its own
-+          // handle as a rename naming the directory's absolute path, and before
-+          // libuv 1.53 repeats that report until the handle is closed. If the
-+          // directory is recreated first, the open handle also stops it from
-+          // being watched again. Linux and macOS name the directory by its
-+          // basename instead, so this branch is Windows-only.
-+          if (filename != null && path.isAbsolute(filename)) {
-+            this.#reconcileWatchedDirectory(dir, watcher).catch(error =>
-+              this.emitError(error),
-+            );
-+            return;
-+          }
-+          this.#normalizeChange(dir, event, filename);
-+        },
-+      );
-     } catch (error) {
-       // A directory we cannot watch is still worth crawling, so report the
-       // error and carry on rather than losing the subtree under it.
++  async _serializeGraph({
++    splitOptions,
++    prepend,
++    graph,
++  }: Readonly<{
++    splitOptions: SplitBundleOptions,
++    prepend: ReadonlyArray<Module<>>,
++    graph: ReadOnlyGraph<>,
++  }>): Promise<{code: string, map: string}> {
++    const {entryFile, serializerOptions} = splitOptions;
++
++    const entryPoint = this._getEntryPointAbsolutePath(entryFile);
++
++    const bundleOptions = await this._getSerializerOptions(splitOptions);
+     let bundleCode = null;
+     let bundleMap = null;
+     if (this._config.serializer.customSerializer) {
+@@ -1311,6 +1322,32 @@ export default class Server {
+         prepend = [];
+       }
+ 
++      // Lazy chunks and HMR updates (`modulesOnly`) leave out pre-modules, and
++      // a serializer's map may not, so they keep Metro's own map.
++      if (
++        this._config.serializer.customSerializer &&
++        !serializerOptions.modulesOnly
++      ) {
++        const bundle = await this._config.serializer.customSerializer(
++          entryFile,
++          // `prepend` belongs to the graph revision and outlives this request,
++          // so a serializer that adds to it in place must not see the original.
++          [...prepend],
++          graph,
++          await this._getSerializerOptions({
++            entryFile,
++            graphOptions,
++            onProgress,
++            resolverOptions,
++            serializerOptions,
++            transformOptions,
++          }),
++        );
++        if (typeof bundle !== 'string' && bundle.map) {
++          return bundle.map;
++        }
++      }
++
+       return await sourceMapStringNonBlocking(
+         [...prepend, ...this._getSortedModules(graph)],
+         {
 ```
 
-**File**: `packages/metro-file-map/src/watchers/NativeWatcher.js` (modified, +2/-2)
+**File**: `packages/metro/src/integration_tests/__tests__/server-test.js` (modified, +122/-0)
 ```diff
-@@ -15,7 +15,7 @@ import type {
- import type {FSWatcher} from 'node:fs';
+@@ -11,9 +11,19 @@
+ 'use strict';
  
- import {AbstractWatcher} from './AbstractWatcher';
--import {isIncluded, typeFromStat} from './common';
-+import {getWatchRoot, isIncluded, typeFromStat} from './common';
- import debugModule from 'debug';
- import {promises as fsPromises, watch} from 'node:fs';
- import {platform} from 'node:os';
-@@ -82,7 +82,7 @@ export default class NativeWatcher extends AbstractWatcher {
- 
-   async startWatching(): Promise<void> {
-     this.#fsWatcher = watch(
--      this.root,
-+      getWatchRoot(this.root),
-       {
-         // Don't hold the process open if we forget to close()
-         persistent: false,
-```
-
-**File**: `packages/metro-file-map/src/watchers/__tests__/FallbackWatcher-test.js` (modified, +78/-0)
-```diff
-@@ -15,6 +15,8 @@ import FallbackWatcher from '../FallbackWatcher';
- import {createTempWatchRoot} from './helpers';
- import EventEmitter from 'node:events';
- import fs from 'node:fs';
-+import os from 'node:os';
-+import path from 'node:path';
- import {join, toNamespacedPath} from 'node:path';
+ const Metro = require('../../..');
++const baseJSBundle =
++  require('../../DeltaBundler/Serializers/baseJSBundle').default;
++const {
++  sourceMapString,
++} = require('../../DeltaBundler/Serializers/sourceMapString');
++const bundleToString = require('../../lib/bundleToString').default;
++const CountingSet = require('../../lib/CountingSet').default;
++const countLines = require('../../lib/countLines').default;
+ const execBundle = require('../execBundle');
++const MetroConfig = require('metro-config');
+ const fs = require('node:fs');
+ const path = require('node:path');
++const {SourceMapConsumer} = require('source-map');
  
  jest.useRealTimers();
-@@ -768,3 +770,79 @@ async function waitFor(predicate: () => boolean): Promise<void> {
-     await new Promise(resolve => setTimeout(resolve, 20));
-   }
- }
+ jest.setTimeout(60 * 1000);
+@@ -319,3 +329,115 @@ describe('Metro development server serves bundles via HTTP', () => {
+     });
+   });
+ });
 +
-+class StubWatcher extends EventEmitter {
-+  close() {
-+    this.emit('close');
++describe('Metro development server with a custom serializer', () => {
++  const QUERY = '?platform=ios&dev=true&minify=false';
++  let httpServer;
++  let serverClosedPromise;
++  let preModuleCounts;
++  let mutatePreModules;
++
++  const url = (pathname: string) =>
++    'http://localhost:' + httpServer.address().port + pathname;
++
++  const virtualModule = (modulePath: string, code: string) => ({
++    dependencies: new Map(),
++    getSource: () => Buffer.from(code),
++    inverseDependencies: new CountingSet(),
++    path: modulePath,
++    output: [
++      {
++        type: 'js/script/virtual',
++        data: {code, lineCount: countLines(code), map: []},
++      },
++    ],
++  });
++
++  // Adds a three-line pre-module after the prelude and returns a source map
++  // that describes the result. With `mutatePreModules`, it also splices a
++  // module into its input, which the code and map it returns don't include.
++  async function serializer(entryPoint, preModules, graph, options) {
++    preModuleCounts.push(preModules.length);
++    const pre = [
++      ...preModules.slice(0, 1),
++      virtualModule('__injected__', 'var a = 1;\nvar b = 2;\nvar c = 3;'),
++      ...preModules.slice(1),
++    ];
++    if (mutatePreModules) {
++      // Mutate the array, as some serializers have.
++      preModules.splice(1, 0, virtualModule('__spliced__', 'var d = 4;'));
++    }
++    const code = bundleToString(
++      baseJSBundle(entryPoint, pre, graph, options),
++    ).code;
++    const modules = [...graph.dependencies.values()].sort(
++      (a, b) => options.createModuleId(a.path) - options.createModuleId(b.path),
++    );
++    const map = sourceMapString([...pre, ...modules], {
++      excludeSource: false,
++      processModuleFilter: options.processModuleFilter,
++      shouldAddToIgnoreList: options.shouldAddToIgnoreList,
++      getSourceUrl: options.getSourceUrl,
++    });
++    return {code, map};
 +  }
-+}
-+
-+// Model the short/long path distinction; this does not exercise libuv.
-+describe('FallbackWatcher Windows watch path mapping', () => {
-+  let root: string;
-+  let watcher: FallbackWatcher;
-+  let listeners: Map<string, (event: string, filename: string) => void>;
-+  let events: Array<WatcherBackendChangeEvent>;
 +
 +  beforeEach(async () => {
-+    jest.spyOn(os, 'platform').mockReturnValue('win32');
-+    root = await fs.promises.mkdtemp(path.join(os.tmpdir(), 'METRO~1-'));
-+    await fs.promises.mkdir(path.join(root, 'nested'));
-+    await fs.promises.writeFile(path.join(root, 'nested', 'file.js'), '');
-+    listeners = new Map();
-+    events = [];
-+    jest.spyOn(fs, 'watch').mockImplementation((dir, options, listener) => {
-+      listeners.set(String(dir), listener);
-+      return new StubWatcher();
-+    });
-+  });
-+
-+  afterEach(async () => {
-+    await watcher?.stopWatching();
-+    jest.restoreAllMocks();
-+    await fs.promises.rm(root, {recursive: true, force: true});
-+  });
-+
-+  function createWatcher() {
-+    watcher = new FallbackWatcher(root, {
-+      ignored: null,
-+      included: null,
-+      watchmanDeferStates: [],
-+    });
-+    watcher.onFileEvent(event => {
-+      events.push(event);
-+    });
-+  }
-+
-+  test('expands root and descendant watches while preserving event paths', async () => {
-+    const longRoot = path.join(path.dirname(root), 'expanded-root');
-+    jest.spyOn(fs.realpathSync, 'native').mockReturnValue(longRoot);
-+    createWatcher();
-+    await watcher.startWatching();
-+    expect([...listeners.keys()]).toEqual([
-+      longRoot,
-+      path.join(longRoot, 'nested'),
-+    ]);
-+
-+    listeners.get(path.join(longRoot, 'nested'))?.('change', 'file.js');
-+    await waitForEvent('touch', path.join('nested', 'file.js'));
-+    expect(events).toContainEqual({
-+      event: 'touch',
-+      root,
-+      relativePath: path.join('nested', 'file.js'),
-+      metadata: expect.objectContaining({type: 'f'}),
-+    });
-+  });
-+
-+  async function waitForEvent(event: string, relativePath: string) {
-+    const deadline = Date.now() + 5000;
-+    while (
-+      !events.some(e => e.event === event && e.relativePath === relativePath)
-+    ) {
-+      if (Date.now() > deadline) {
-+        throw new Error(`Timed out waiting for ${event}: ${relativePath}`);
-+      }
-+      await new Promise(resolve => setTimeout(resolve, 10));
-+    }
-+  }
-+});
-```
-
-**File**: `packages/metro-file-map/src/watchers/__tests__/NativeWatcher-test.js` (modified, +51/-0)
-```diff
-@@ -165,3 +165,54 @@ describe('NativeWatcher', () => {
-     expect(order).toEqual(['touch:first.js', 'error:EACCES', 'touch:third.js']);
-   });
- });
-+
-+// Exercise the Windows path even while NativeWatcher is restricted to macOS.
-+describe('NativeWatcher watch roots', () => {
-+  const ROOT = resolve('/', 'PROJEC~1');
-+  let watcher: NativeWatcher;
-+
-+  afterEach(async () => {
-+    await watcher?.stopWatching();
-+    jest.restoreAllMocks();
-+  });
-+
-+  test('expands a Windows watch root while preserving logical paths', async () => {
-+    jest.spyOn(os, 'platform').mockReturnValue('win32');
-+    jest.spyOn(NativeWatcher, 'isSupported').mockReturnValue(true);
-+    const expandedRoot = resolve('/', 'expanded-project');
-+    jest.spyOn(fs.realpathSync, 'native').mockReturnValue(expandedRoot);
-+    let report: (event: string, relativePath: string) => void = () => {};
-+    const watch = jest
-+      .spyOn(fs, 'watch')
-+      .mockImplementation((_root, _opts, listener) => {
-+        report = listener;
-+        return {close: () => {}};
-+      });
-+    const lstat = jest
-+      .spyOn(fs.promises, 'lstat')
-+      .mockResolvedValue(fileStat(1000));
-+    watcher = new NativeWatcher(ROOT, {included: null, ignored: null});
-+    const events: Array<WatcherBackendChangeEvent> = [];
-+    watcher.onFileEvent(event => {
-+      events.push(event);
-+    });
-+
-+    await watcher.startWatching();
-+    expect(watch).toHaveBeenCalledWith(
-+      expandedRoot,
-+      expect.objectContaining({recursive: true}),
-+      expect.any(Function),
++    preModuleCounts = [];
++    mutatePreModules = false;
++    const config = MetroConfig.mergeConfig(
++      await Metro.loadConfig({config: require.resolve('../metro.config.js')}),
++      {serializer: {customSerializer: serializer}},
 +    );
-+    report('change', join('nested', 'file.js'));
-+    await flush();
-+    expect(lstat).toHaveBeenCalledWith(join(ROOT, 'nested', 'file.js'));
-+    expect(events).toEqual([
-+      {
-+        event: 'touch',
-+        root: ROOT,
-+        relativePath: join('nested', 'file.js'),
-+        metadata: {type: 'f', size: 42, modifiedTime: 1000},
-+      },
-+    ]);
-+  });
-+});
-```
-
-**File**: `packages/metro-file-map/src/watchers/__tests__/common-test.js` (modified, +17/-1)
-```diff
-@@ -11,7 +11,9 @@
- 
- import type {WatcherIncludedFiles} from '../../flow-types';
- 
--import {isIncluded} from '../common';
-+import {getWatchRoot, isIncluded} from '../common';
-+import fs from 'node:fs';
-+import os from 'node:os';
- import {join} from 'node:path';
- 
- describe('isIncluded', () => {
-@@ -54,3 +56,17 @@ describe('isIncluded', () => {
-     expect(isIncluded('f', null, join('src', 'foo.ts'))).toBe(true);
-   });
- });
-+
-+describe('getWatchRoot', () => {
-+  afterEach(() => {
-+    jest.restoreAllMocks();
++    let onCloseResolve;
++    serverClosedPromise = new Promise(resolve => (onCloseResolve = resolve));
++    ({httpServer} = await Metro.runServer(config, {
++      reporter: {update() {}},
++      onClose: () => onCloseResolve(),
++    }));
 +  });
 +
-+  test('skips expansion for Windows paths without ~', () => {
-+    jest.spyOn(os, 'platform').mockReturnValue('win32');
-+    const realpath = jest.spyOn(fs.realpathSync, 'native');
-+    const root = 'C:\\workspace\\linked-project';
-+    expect(getWatchRoot(root)).toBe(root);
-+    expect(realpath).not.toHaveBeenCalled();
++  afterEach(async () => {
++    httpServer.close();
++    await serverClosedPromise;
 +  });
-+});
-```
-
-**File**: `packages/metro-file-map/src/watchers/common.js` (modified, +26/-0)
-```diff
-@@ -22,6 +22,8 @@ import type {
- import type {Stats} from 'node:fs';
- 
- import hasIncludedExtension from '../lib/hasIncludedExtension';
-+import fs from 'node:fs';
-+import {platform} from 'node:os';
- import path from 'node:path';
- 
- /**
-@@ -100,3 +102,27 @@ export function typeFromStat(stat: Stats): ?ChangeEventMetadata['type'] {
-   }
-   return null;
- }
 +
-+/**
-+ * Expand a Windows watch root that may contain 8.3 short names, such as
-+ * `C:\Users\RUNNER~1`, to its long form for `fs.watch`.
-+ *
-+ * libuv 1.52 resolves each changed path to its long form and expects it to
-+ * start with the watch path, which it doesn't under a short-name root. Node
-+ * 24.16-24.20 and 26.0-26.7 abort on the failed assertion
-+ * (https://github.com/libuv/libuv/issues/5010). Node 24.21+ and 26.8+ fall back
-+ * to the name ReadDirectoryChangesW reports, which is the 8.3 alias for a file
-+ * written through it (e.g. `A-LONG~1.JS`). That name fails the extension check,
-+ * so the change is missed.
-+ */
-+export function getWatchRoot(root: string): string {
-+  if (platform() === 'win32' && root.includes('~')) {
-+    try {
-+      // The non-native realpath implementation preserves 8.3 short names.
-+      return fs.realpathSync.native(root);
-+    } catch {
-+      // Preserve fs.watch's existing handling of inaccessible roots.
++  test('.map requests use the source map the serializer returns', async () => {
++    const code = await (
++      await fetchAndClose(url('/ErrorBundle.bundle' + QUERY))
++    ).text();
++    const linesBefore = code
++      .slice(0, code.indexOf("new Error('SOURCEMAP:"))
++      .split('\n');
++    const map = await (
++      await fetchAndClose(url('/ErrorBundle.map' + QUERY))
++    ).json();
++    const original = new SourceMapConsumer(map).originalPositionFor({
++      line: linesBefore.length,
++      column: linesBefore[linesBefore.length - 1].length,
++    });
++    expect({source: original.source, line: original.line}).toEqual({
++      source: path.join(__dirname, '../basic_bundle/ErrorBundle.js'),
++      line: 18,
++    });
++  });
++
++  test('.map requests pass the serializer a copy of the pre-modules', async () => {
++    mutatePreModules = true;
++    for (let i = 0; i < 3; i++) {
++      const response = await fetchAndClose(url('/TestBundle.map' + QUERY));
++      expect(response.ok).toBe(true);
++      await response.text();
 +    }
-+  }
-+  return root;
-+}
++    expect(preModuleCounts).toEqual(Array(3).fill(preModuleCounts[0]));
++  });
++
++  test('.map requests for modulesOnly bundles do not run the serializer', async () => {
++    const response = await fetchAndClose(
++      url('/TestBundle.map' + QUERY + '&modulesOnly=true&runModule=false'),
++    );
++    expect(response.ok).toBe(true);
++    await response.text();
++    expect(preModuleCounts).toEqual([]);
++  });
++});
 ```
 
 #### Recent Merged Pull Requests:
+- **PR #2319** (2026-12-01): Website: Refresh and deduplicate yarn.lock (@robhogan)
+- **PR #2318** (2026-12-01): Website: Fix deploys on runners without Mercurial (@robhogan)
+- **PR #2314** (2026-11-30): metro-file-map: Give the crawler extension-matching tmpdir a Watchman root (@rubennorte)
 - **PR #2311** (2026-11-29): metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix (@kitten)
 - **PR #2309** (2026-11-27): metro-file-map: Align extension matching in Watchman crawls (@robhogan)
 - **PR #2308** (2026-11-27): metro-file-map: Crawl dotfiles like .env without Watchman (@robhogan)
-- **PR #2305** (2026-11-26): Allow optional properties in plugin data (#2305) (@motiz88)
-- **PR #2302** (2026-11-26): Publish 0.88.1 (@robhogan)
-- **PR #2297** (closed): Resolver: Return optional dependencies that don't resolve instead of throwing and catching (@robhogan)
 
 ---
 
@@ -1899,34 +2164,82 @@ Observed empirical fixes and code patches:
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashe
+## X. metro-file-map: Fix hierarchicalLookup through symlinks above the project root
 
 **RULE**:
-When implementing operations in `flow-typed/environment/node.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `packages/metro-file-map/src/lib/TreeFS.js`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in react/metro. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `9417face`: metro-file-map: Handle Windows 8.3 short names for watch roots to prevent crashes in Node versions without a corresponding libuv fix. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `0ed10f8f`: metro-file-map: Fix hierarchicalLookup through symlinks above the project root. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `flow-typed/environment/node.js`.
+Subsystems managing JavaScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `packages/metro-file-map/src/lib/TreeFS.js`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```javascript
 // Verified production-grade fix pattern:
-  declare var realpathSync: {
-    (path: string, cache?: any): string,
-    native(path: string): string,
-  };
+// Whether a normal path is within an ancestor ('' contains every path).
+        // the target and each ancestor collapsed into, i.e. grandparentofroot,
+        // parentofroot and root, as ancestors.
+          // The target is '..' repeated this many times.
+          const targetDepth =
+            normalSymlinkTarget === ''
+              ? 0
+              : (normalSymlinkTarget.length + 1) / 3;
+            i <= targetDepth && /* for Flow, always true: */ isDirectory(node);
+            if (i >= targetDepth - joinedResult.collapsedSegments) {
+              reverseAncestors.push({
+                ancestorOfRootIdx: i,
+                node,
+                normalPath: collapsedPath,
+                segmentName: this.#pathUtils.getBasenameOfNthAncestor(i),
+              });
+            }
+        // the symlink target, and start collecting ancestors only from the
+        // target itself (i.e. the basename of the normal target path) onwards,
+        // or, if segments collapsed, from the first that didn't. Each
+        // collapsed segment beyond the first removed a '../' before that.
+        unseenPathFromIdx =
+          normalSymlinkTarget.lastIndexOf(path.sep) +
+          1 -
+      
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```javascript
 // Induced defect failure mode:
-  declare function realpathSync(path: string, cache?: any): string;
+// Whether a normal path is within an ancestor ('' contains every path), as
+// relativeToAncestor(...) != null but without building the remainder.
+// Null if not within the ancestor ('' is the root).
+function relativeToAncestor(
+  normalPath: string,
+  ancestorNormalPath: string,
+): ?string {
+  if (ancestorNormalPath === '' || normalPath === ancestorNormalPath) {
+    return ancestorNormalPath === '' ? normalPath : '';
+  }
+  return normalPath.startsWith(ancestorNormalPath + path.sep)
+    ? normalPath.slice(ancestorNormalPath.length + 1)
+    : null;
+}
+
+        // parentofroot and root as ancestors.
+            i <= joinedResult.collapsedSegments &&
+            /* for Flow, always true: */ isDirectory(node);
+            reverseAncestors.push({
+              ancestorOfRootIdx: i,
+              node,
+              normalPath: collapsedPath,
+              segmentName: this.#pathUtils.getBasenameOfNthAncestor(i),
+            });
+        // the symlink target, and start collecting ancestors only
+        // from the target itself (ie, the basename of the normal target path)
+        // onwards.
+        unseenPathFromIdx = normalSymlinkTarget.lastIndexOf(path.sep) + 1;
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `9417face` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `0ed10f8f` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

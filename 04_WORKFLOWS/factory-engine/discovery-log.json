@@ -22819,5 +22819,20 @@
     "downloads": 41,
     "qualityScore": 1191,
     "discoveredAt": "2026-12-01T18:50:21.190Z"
+  },
+  {
+    "name": "f-ck_data_brokers",
+    "fullName": "gary23w/f-ck_data_brokers",
+    "url": "https://github.com/gary23w/f-ck_data_brokers",
+    "type": "github",
+    "domain": "ai-agents",
+    "description": "f*ck_data_brokers.py is a free, open-source Python script that sends opt-out and deletion requests to data brokers on your behalf.",
+    "stars": 3611,
+    "forks": 357,
+    "openIssues": 19,
+    "language": "Python",
+    "qualityScore": 2201,
+    "verifiedOrg": false,
+    "discoveredAt": "2026-12-01T22:38:26.567Z"
   }
 ]

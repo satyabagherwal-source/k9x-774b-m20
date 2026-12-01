@@ -965,8 +965,8 @@
     "sourceUrl": "https://huggingface.co/meta-llama/Llama-2-7b-chat-hf",
     "sourceVersion": "hf-meta-llama-llama-2-7b-chat-hf",
     "license": "Open-Source",
-    "contentHash": "cacdfcf54f63771c80198907786b1f6e3e13ff0958d0f9e09177cdf402551c5b",
-    "lastHarvestedAt": "2026-11-30T13:43:39.876Z",
+    "contentHash": "82f0d2d896ba42b8f7fb4ef70ad5bd9343e1e6c9defd614e9a528615cee20886",
+    "lastHarvestedAt": "2026-12-01T22:41:57.084Z",
     "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf"
   },
   "hf-meta-llama-llama-2-7b": {
@@ -4803,10 +4803,10 @@
     "repository": "aws/aws-cdk",
     "platform": "github",
     "sourceUrl": "https://github.com/aws/aws-cdk",
-    "sourceVersion": "db38f414",
+    "sourceVersion": "74746b68",
     "license": "Apache-2.0",
-    "contentHash": "c73e1547285a80787d55d31d9c0f85240904709c3212597d9f3aa9f0644649f1",
-    "lastHarvestedAt": "2026-12-01T07:34:54.508Z",
+    "contentHash": "638b380ba7daf27b87d239975a745ddd237376ce6581073acb907a005b866034",
+    "lastHarvestedAt": "2026-12-01T22:42:08.960Z",
     "learningId": "learn-github-aws-aws-cdk"
   },
   "cockroachdb-cockroach": {
@@ -5493,10 +5493,10 @@
     "repository": "react/metro",
     "platform": "github",
     "sourceUrl": "https://github.com/react/metro",
-    "sourceVersion": "9417face",
+    "sourceVersion": "6ac4534f",
     "license": "MIT",
-    "contentHash": "9d70e1d547c1ec004861c2835ab796e4cbb0c963131cf2bec54f9dc71e60f6af",
-    "lastHarvestedAt": "2026-11-30T13:43:04.115Z",
+    "contentHash": "03d3d8cade775cbe8f2ea7bac535ffebfc466d6f989b53805710c21a29e4ccda",
+    "lastHarvestedAt": "2026-12-01T22:42:06.178Z",
     "learningId": "learn-github-react-metro"
   },
   "checkmarx-kics": {
@@ -13858,5 +13858,15 @@
     "contentHash": "a1183a3e00f4ccc52be12fb4ec01e7e39a47b7c2f8f16007c2b2659c1b6d062b",
     "lastHarvestedAt": "2026-12-01T18:52:35.599Z",
     "learningId": "learn-huggingface-amazon-fmr-ergo"
+  },
+  "gary23w-f-ck_data_brokers": {
+    "repository": "gary23w/f-ck_data_brokers",
+    "platform": "github",
+    "sourceUrl": "https://github.com/gary23w/f-ck_data_brokers",
+    "sourceVersion": "4dc6d26d",
+    "license": "MIT",
+    "contentHash": "32225c7b97c606c4b92e0a9806026c04a76a749ebc42e96fbbf0280eecc77f1b",
+    "lastHarvestedAt": "2026-12-01T22:41:53.401Z",
+    "learningId": "learn-github-gary23w-f-ck_data_brokers"
   }
 }

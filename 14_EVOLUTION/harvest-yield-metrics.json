@@ -1,38 +1,10 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T22:30:49.067Z",
-  "total_cycles_completed": 14343,
-  "total_learnings_persisted": 14343,
-  "total_rules_promoted": 12620,
+  "last_updated": "2026-12-01T22:42:08.968Z",
+  "total_cycles_completed": 14347,
+  "total_learnings_persisted": 14347,
+  "total_rules_promoted": 12623,
   "history": [
-    {
-      "timestamp": "2026-12-01T08:30:19.260Z",
-      "repository": "1jehuang/jcode",
-      "learningId": "learn-github-1jehuang-jcode",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T08:31:32.687Z",
-      "repository": "bridgecrewio/checkov",
-      "learningId": "learn-github-bridgecrewio-checkov",
-      "promotedRulesCount": 3,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T08:45:04.264Z",
-      "repository": "EhPanda-Team/EhPanda",
-      "learningId": "learn-github-ehpanda-team-ehpanda",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
-    {
-      "timestamp": "2026-12-01T08:45:11.952Z",
-      "repository": "slatedb/slatedb",
-      "learningId": "learn-github-slatedb-slatedb",
-      "promotedRulesCount": 1,
-      "status": "PROMOTED"
-    },
     {
       "timestamp": "2026-12-01T08:54:54.351Z",
       "repository": "Orange-OpenSource/hurl",
@@ -1403,6 +1375,34 @@
       "repository": "stabilityai/stable-diffusion-3-medium",
       "learningId": "learn-huggingface-stabilityai-stable-diffusion-3-medium",
       "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T22:41:53.408Z",
+      "repository": "gary23w/f-ck_data_brokers",
+      "learningId": "learn-github-gary23w-f-ck_data_brokers",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T22:41:57.092Z",
+      "repository": "meta-llama/Llama-2-7b-chat-hf",
+      "learningId": "learn-huggingface-meta-llama-llama-2-7b-chat-hf",
+      "promotedRulesCount": 0,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T22:42:06.186Z",
+      "repository": "react/metro",
+      "learningId": "learn-github-react-metro",
+      "promotedRulesCount": 1,
+      "status": "PROMOTED"
+    },
+    {
+      "timestamp": "2026-12-01T22:42:08.968Z",
+      "repository": "aws/aws-cdk",
+      "learningId": "learn-github-aws-aws-cdk",
+      "promotedRulesCount": 1,
       "status": "PROMOTED"
     }
   ]

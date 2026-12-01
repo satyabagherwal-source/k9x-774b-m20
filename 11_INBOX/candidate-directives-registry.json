@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T22:31:02.832Z",
+  "last_updated": "2026-12-01T22:42:18.472Z",
   "directives": [
     {
       "id": "CD-001",
@@ -91326,6 +91326,59 @@
       "source_repo": "zulip-zulip",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-3322A2-send-custom-email-fix-crash-when-sending.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-7PET",
+      "directive_title": "chase, inbox, forms, and sent-all edge cases and harden tests",
+      "source_repo": "gary23w/f-ck_data_brokers",
+      "source_commit": "4dc6d26d",
+      "staged_file": "11_INBOX/candidate-directives/CD-7PET-chase-inbox-forms-and-sent-all-edge-cases-and-harden-tests.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-7Z9Z",
+      "directive_title": "Fix hierarchicalLookup through symlinks above the project root",
+      "source_repo": "react/metro",
+      "source_commit": "6ac4534f",
+      "staged_file": "11_INBOX/candidate-directives/CD-7Z9Z-fix-hierarchicallookup-through-symlinks-above-the-project-root.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-88H4",
+      "directive_title": "docs(sns): use MESSAGE_GROUP in the high throughput FIFO example",
+      "source_repo": "aws-aws-cdk-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-88H4-docs-sns-use-message_group-in-the-high-throughput-fifo-example.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-878G",
+      "directive_title": "metro-file-map: Fix hierarchicalLookup through symlinks above the project root",
+      "source_repo": "react-metro-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-878G-metro-file-map-fix-hierarchicallookup-through-symlinks-above-the-project-root.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-EEB920",
+      "directive_title": "docs(sns): use MESSAGE_GROUP in the high throughput FIFO example",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "aws-aws-cdk",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-EEB920-docs-sns-use-message-group-in-the-high-t.md",
       "staged_date": "2026-12-01"
     }
   ]

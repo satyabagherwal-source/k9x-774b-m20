@@ -15169,3 +15169,7 @@ Every entry in this ledger must capture:
 | `learn-github-pulumi-pulumi` | `https://github.com/pulumi/pulumi` | `b73f82f4` | Multi-dimensional audit evidence | 2026-12-01T22:22:16.570Z |
 | `learn-github-freenet-freenet-core` | `https://github.com/freenet/freenet-core` | `cff37854` | Multi-dimensional audit evidence | 2026-12-01T22:22:17.296Z |
 | `learn-huggingface-stabilityai-stable-diffusion-3-medium` | `https://huggingface.co/stabilityai/stable-diffusion-3-medium` | `hf-stabili` | Multi-dimensional audit evidence | 2026-12-01T22:30:49.063Z |
+| `learn-github-gary23w-f-ck_data_brokers` | `https://github.com/gary23w/f-ck_data_brokers` | `4dc6d26d` | Multi-dimensional audit evidence | 2026-12-01T22:41:53.401Z |
+| `learn-huggingface-meta-llama-llama-2-7b-chat-hf` | `https://huggingface.co/meta-llama/Llama-2-7b-chat-hf` | `hf-meta-ll` | Multi-dimensional audit evidence | 2026-12-01T22:41:57.084Z |
+| `learn-github-react-metro` | `https://github.com/react/metro` | `6ac4534f` | Multi-dimensional audit evidence | 2026-12-01T22:42:06.178Z |
+| `learn-github-aws-aws-cdk` | `https://github.com/aws/aws-cdk` | `74746b68` | Multi-dimensional audit evidence | 2026-12-01T22:42:08.960Z |

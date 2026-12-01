@@ -15136,3 +15136,7 @@
 | `CYCLE-20261201-IH2T` | `2026-12-01T22:22:16.565Z` | `pulumi/pulumi` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11647` | Yes (`7a83b8f5...`) |
 | `CYCLE-20261201-IHN0` | `2026-12-01T22:22:17.292Z` | `freenet/freenet-core` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11648` | Yes (`aef44ea0...`) |
 | `CYCLE-20261201-TGIR` | `2026-12-01T22:30:49.059Z` | `stabilityai/stable-diffusion-3-medium` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-stabilityai-stable-diffusion-3-medium-learnings.md` | Yes (`4ce5a5ad...`) |
+| `CYCLE-20261201-7P4J` | `2026-12-01T22:41:53.395Z` | `gary23w/f-ck_data_brokers` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11649` | Yes (`32225c7b...`) |
+| `CYCLE-20261201-7RYV` | `2026-12-01T22:41:57.079Z` | `meta-llama/Llama-2-7b-chat-hf` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-meta-llama-llama-2-7b-chat-hf-learnings.md` | Yes (`82f0d2d8...`) |
+| `CYCLE-20261201-7YZG` | `2026-12-01T22:42:06.172Z` | `react/metro` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11650` | Yes (`03d3d8ca...`) |
+| `CYCLE-20261201-814R` | `2026-12-01T22:42:08.955Z` | `aws/aws-cdk` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11651` | Yes (`638b380b...`) |
