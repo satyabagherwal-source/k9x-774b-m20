@@ -2,14 +2,14 @@
   "version": "1.0.0",
   "name": "AI-Builder-Brain Dynamic Discovered Sources Queue",
   "created_at": "2026-11-11T16:56:05.344Z",
-  "updated_at": "2026-12-01T11:20:38.923Z",
+  "updated_at": "2026-12-01T11:32:32.584Z",
   "stats": {
-    "total_discovered": 12282,
-    "approved_pending_harvest": 11657,
+    "total_discovered": 12296,
+    "approved_pending_harvest": 11670,
     "harvested_count": 0,
-    "rejected_count": 625,
+    "rejected_count": 626,
     "category_distribution": {
-      "COMMUNITY_AND_EXPERT": 11687,
+      "COMMUNITY_AND_EXPERT": 11701,
       "OFFICIAL_DOCUMENTATION": 337,
       "STANDARDS_AND_SPECIFICATIONS": 173,
       "ENGINEERING_BLOGS": 7,
@@ -265858,6 +265858,308 @@
       "discovered_from": {
         "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/run-llama-llama_index-learnings.md",
         "fileName": "run-llama-llama_index-learnings.md"
+      }
+    },
+    "SRC-0983A79A0881": {
+      "id": "SRC-0983A79A0881",
+      "url": "https://sdk.appwrite.io/",
+      "title": "https://sdk.appwrite.io/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:29.059Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-E6EC7927B9B7": {
+      "id": "SRC-E6EC7927B9B7",
+      "url": "https://sdk.appwrite.io`/",
+      "title": "https://sdk.appwrite.io`/",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:29.160Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-86F1BD913AE4": {
+      "id": "SRC-86F1BD913AE4",
+      "url": "http://a/0b",
+      "title": "http://a/0b",
+      "status": "REJECTED_INSECURE_PROTOCOL_NON_HTTPS",
+      "rejection_reasons": [
+        "INSECURE_PROTOCOL_NON_HTTPS",
+        "ANONYMOUS_OR_MISSING_PUBLISHER"
+      ],
+      "category": "COMMUNITY_AND_EXPERT",
+      "discovered_at": "2026-12-01T11:32:29.257Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/appwrite-appwrite-learnings.md",
+        "fileName": "appwrite-appwrite-learnings.md"
+      }
+    },
+    "SRC-D26D5E4BDE77": {
+      "id": "SRC-D26D5E4BDE77",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4984",
+      "title": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4984",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:30.762Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-A95C83F42770": {
+      "id": "SRC-A95C83F42770",
+      "url": "https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4984?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "title": "https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4984?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp%3Bcs_source=review_comment",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.012Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-832FE9A7D97A": {
+      "id": "SRC-832FE9A7D97A",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.350Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-C8671ED2609D": {
+      "id": "SRC-C8671ED2609D",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.503Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-1A18F9E36FA6": {
+      "id": "SRC-1A18F9E36FA6",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.643Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-0504D05B3B44": {
+      "id": "SRC-0504D05B3B44",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml",
+      "title": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.839Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-7CD27079C0CC": {
+      "id": "SRC-7CD27079C0CC",
+      "url": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml",
+      "title": "https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:31.982Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-F04A2505D93E": {
+      "id": "SRC-F04A2505D93E",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:32.224Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-CB22DA169D09": {
+      "id": "SRC-CB22DA169D09",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:32.321Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-FAC0C67207CB": {
+      "id": "SRC-FAC0C67207CB",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:32.416Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
+      }
+    },
+    "SRC-DB8DBF6860F2": {
+      "id": "SRC-DB8DBF6860F2",
+      "url": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml",
+      "title": "https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml",
+      "invariantSummary": null,
+      "status": "APPROVED_PENDING_HARVEST",
+      "category": "COMMUNITY_AND_EXPERT",
+      "authorityTier": "COMMUNITY_LEAD",
+      "trustScore": 0.75,
+      "primaryDomains": [
+        "H"
+      ],
+      "retry_count": 0,
+      "max_retries": 3,
+      "last_attempt_at": null,
+      "harvested_at": null,
+      "discovered_at": "2026-12-01T11:32:32.584Z",
+      "discovered_from": {
+        "filePath": "/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md",
+        "fileName": "kubernetes-sigs-aws-load-balancer-controller-learnings.md"
       }
     }
   }

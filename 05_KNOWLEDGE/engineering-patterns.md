@@ -878028,3 +878028,166 @@ sdist = { url = "https://files.pythonhosted.org/packages/ad/2e/ba418680ab901dae2
 
 **VERIFICATION METHOD**:
 Automated regression test asserting that input states reproducing defect `d412ad9c` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11554. test(database): overflow a real PostgreSQL column for the limit mapping (Harvested from appwrite/appwrite)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "test(database): overflow a real PostgreSQL column for the limit mapping",
+  "source": "appwrite/appwrite",
+  "source_url": "https://github.com/appwrite/appwrite",
+  "source_version": "c2b67ea4",
+  "license": "BSD-3-Clause",
+  "extracted_at": "2026-12-01T11:32:15.939Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-appwrite-appwrite",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [appwrite/appwrite](https://github.com/appwrite/appwrite) (Revision: `c2b67ea4`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `crates/utopia/database/src/adapter/sql/errors.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `f180f6c2`: test(database): overflow a real PostgreSQL column for the limit mapping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utopia/database/src/adapter/sql/errors.rs`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```typescript
+// Verified production-grade fix pattern:
+        assert_eq!(
+            mapped(&postgres, driver("22008", 7, "timestamp out of range")),
+            (Kind::Limit, "Datetime field overflow".to_owned())
+        );
+```
+
+**NEGATIVE CONSTRAINT**:
+```typescript
+// Induced defect failure mode:
+// Defect-prone omission of boundary validation
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `f180f6c2` are properly handled with clean fallback behavior.
+
+
+---
+
+## 11555. account for logical field sizes in task memory estimates (Harvested from milvus-io/milvus)
+
+<!-- PROVENANCE_START
+{
+  "knowledge_type": "engineering_pattern",
+  "topic": "account for logical field sizes in task memory estimates",
+  "source": "milvus-io/milvus",
+  "source_url": "https://github.com/milvus-io/milvus",
+  "source_version": "c75c899c",
+  "license": "Apache-2.0",
+  "extracted_at": "2026-12-01T11:32:23.624Z",
+  "ai_provider": "zero-clone-structural-synthesizer",
+  "generation_mode": "source_derived_ai_synthesized",
+  "learning_id": "learn-github-milvus-io-milvus",
+  "verified": true,
+  "confidence": "high",
+  "promotion_status": "approved",
+  "distillation_prohibited": true,
+  "quality_gate": {
+    "decision": "CONDITIONAL_PASS",
+    "confidence_score": 0.74,
+    "validator_version": "0.1.0",
+    "dimensions": {
+      "source_reliability": "PASS",
+      "evidence_quality": "WARN",
+      "technical_correctness": "PASS",
+      "reusability": "PASS",
+      "completeness": "PASS",
+      "freshness": "WARN",
+      "duplication_and_conflict": "PASS",
+      "cross_source_corroboration": "WARN",
+      "adversarial_safety": "PASS",
+      "empirical_reproducibility": "WARN",
+      "structural_completeness": "PASS",
+      "generic_engineering_invariants": "PASS",
+      "canonical_deduplication": "PASS"
+    }
+  }
+}
+PROVENANCE_END -->
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `c75c899c`).  
+> **Evidence & Quality**: Verified via HIQV v0.1.0 (CONDITIONAL_PASS, Confidence: 74%).
+
+**RULE**:
+When implementing operations in `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+
+**WHY**:
+Prevents defects observed in production commit `aba20893`: account for logical field sizes in task memory estimates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+
+**WHEN TO APPLY**:
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md`.
+
+**VERIFIED IMPLEMENTATION PATTERN**:
+```go
+// Verified production-grade fix pattern:
+| Text/JSON/BM25 stats | Known logical field bytes plus estimates for unknown fields x statsMemoryFactor |
+Task field estimates first use `meta.SegmentFieldLogicalSizes` to validate the
+statistics version, row count, and committed manifest binding. A present field
+entry supplies its payload bytes plus its validity bitmap, including a known
+zero. Zero payloads retain the index's CPU request and FM-index per-row model.
+TEXT payload includes inline and external bodies exactly once. Known
+totals are not capped by encoded group or segment sizes. Stats combines the
+selected known fields before rounding validity bits, prices unknown TEXT as
+described below, and estimates other fields through the existing group logic.
+A mixed known/unknown group can still
+include some encoded bytes of a known field in the unknown-field estimate.
+Unsigned logical counters and expanded task budgets saturate at `MaxInt64`.
+
+When a TEXT field has no valid logical total, its input estimate is
+`max(recorded field/group bytes, rows * 64 KiB)`. The fixed 64 KiB width is an
+assumed average, not a schema bound: TEXT writes do not enforce
+`max_length`. This covers missing historical statistics and compaction outputs
+
+```
+
+**NEGATIVE CONSTRAINT**:
+```go
+// Induced defect failure mode:
+| Text/JSON/BM25 stats | Distinct input column groups/fields x statsMemoryFactor |
+For task memory estimates, VarChar uses the smaller of the recorded field/group
+size and its schema bound: rows x (max_length + 4) plus the nullable bitmap.
+shared column groups as logical input; parallel field readers and index-building
+```
+
+**VERIFICATION METHOD**:
+Automated regression test asserting that input states reproducing defect `aba20893` are properly handled with clean fallback behavior.

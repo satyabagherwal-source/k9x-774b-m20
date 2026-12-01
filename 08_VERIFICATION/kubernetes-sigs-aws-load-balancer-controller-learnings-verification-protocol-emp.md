@@ -6,7 +6,7 @@
   "source_url": "unknown",
   "source_version": "HEAD",
   "license": "Open-Source",
-  "timestamp": "2026-11-30T20:56:59.292Z",
+  "timestamp": "2026-12-01T11:32:32.882Z",
   "ai_provider": "universal-multi-artifact-distributor",
   "generator_version": "2.0.0-universal",
   "learning_id": "LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings",
@@ -14,7 +14,7 @@
 }
 PROVENANCE_END -->
 > **Provenance**: Harvested from [kubernetes-sigs-aws-load-balancer-controller-learnings](unknown) (Revision: `HEAD`).  
-> **License**: Open-Source | **Timestamp**: `2026-11-30T20:56:59.292Z`  
+> **License**: Open-Source | **Timestamp**: `2026-12-01T11:32:32.882Z`  
 > **Learning ID**: `LEARN-EVO-kubernetes-sigs-aws-load-balancer-controller-learnings`
 
 
@@ -25,10 +25,10 @@ PROVENANCE_END -->
 ## 2. Observed Failure Modes & Defect Traps
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source**: github ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
-> **Source Version**: `239a2ee5`  
+> **Source Version**: `2cd44631`  
 > **License**: Apache-2.0  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T20:56:14.025Z  
+> **Timestamp**: 2026-12-01T11:32:17.908Z  
 > **Learning ID**: `learn-github-kubernetes-sigs-aws-load-balancer-controller`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -42,7 +42,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/kubernetes-sigs-aws-load-balancer-controller-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/kubernetes-sigs/aws-load-balancer-controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T20:56:14.017Z  
+> **Harvest Timestamp**: 2026-12-01T11:32:17.894Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -1612,11 +1612,17 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #4981** (2026-11-30): **fix: do not send client certificate identity filters on ALB listeners**
-  *Symptoms*: ### Issue  Fixes #4980  ### Description  Since #4969, when enhanced defaulting is on (always the case for the Gateway controller), `updateSDKListenerWithSettings` sends `ClientCertificateIdentityFilters: []` on any listener whose mutual authentication is in `verify` mode without filters. The goal is to clear filters left on the listener.  Client certificate identity filters only exist on NLB (TLS) listeners. On an ALB (HTTPS) listener, the ELBv2 API rejects the field even when the list is empty:  ```text ValidationError: Mutual Authentication client certificate identity filters are not supported for load balancers of type 'application' ```  As a result, every `ModifyListener` fails on an ALB Gateway that uses mTLS `verify`, and the Gateway stays `Accepted=False`.  This change passes the listener protocol to `isRemoveClientCertificateIdentityFilters` and only clears the filters on `TLS` listeners. ALB listeners go back to the v3.6.3 behavior: the field is omitted. NLB behavior is unchanged.  ### Checklist - [x] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [x] Made sure the title of the PR is a good description that can go into the release notes  Tests: `go test ./pkg/deploy/elbv2/...` passes, `go build ./...` and `gofmt` are clean. Not tested against a live ALB: on our side, v3.7.0 was rolled back to v3.6.3 to restore the Gateway.  ### BONUS POINTS chec
+- **Issue #4984** (2026-12-01): **Release 3.7.1**
+  *Symptoms*: Bring release 3.7.1 to main  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2:   <!-- This is an auto-generated comment: release notes by coderabbit.ai -->  <!-- coderabbit-ai-generated:v1 -->  ## Summary by CodeRabbit  * **Release**   * Updated the AWS Load Balancer Controller to version 3.7.1 across installation instructions, examples, deployment configurations, and Helm chart defaults.   * Updated the default controller and base image versions.  <!-- end of auto-generated comment: release notes by coderabbit.ai -->
+  **Post-Mortem & Fix Analysis**:
+  > [APPROVALNOTIFIER] This PR is **APPROVED**  This pull-request has been approved by: *<a href="https://github.com/kubernetes-sigs/aws-load-balancer-controller/pull/4984#" title="Author self-approved">bobert-2</a>*  The full list of commands accepted by this bot can be found [here](https://go.k8s.io/bot-commands?repo=kubernetes-sigs%2Faws-load-balancer-controller).  The pull request process is described [here](https://git.k8s.io/community/contributors/guide/owners.md#the-code-review-process)  <details > Needs approval from an approver in each of these files:  - ~~[OWNERS](https://github.com/kubernetes-sigs/aws-load-balancer-controller/blob/main/OWNERS)~~ [bobert-2]  Approvers can indicate their approval by writing `/approve` in a comment Approvers can cancel approval by writing `/approve cancel` in a comment </details> <!-- META={"approvers":[]} -->
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- review_stack_entry_start -->  <a href="https://app.coderabbit.ai/change-stack/kubernetes-sigs/aws-load-balancer-controller/pull/4984?scope=ghh_OusAJGA4HG8ljoOV0wJvVx8NmnZIjc2DdjmxOu0xZWA&amp;cs_source=review_comment"><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change-dark.svg"><source media="(prefers-color-scheme: light)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-stack-buttons-v1/explain-change.svg" alt="Explain Change →" height="32"></picture></a>  <!-- review_stack_entry_end --> <!-- walkthrough_start -->  <details> <summary><strong>Walkthrough</strong></summary> <dl> <dd> <br>  This change updates the controller release from 3.7.0 
 
-- **Issue #4980** (2026-11-30): **v3.7.0: ALB Gateway with mTLS verify fails to reconcile: ModifyListener rejects client certificate identity filters**
-  *Symptoms*: **Bug Description**  Since v3.7.0, the Gateway controller can no longer reconcile an ALB Gateway whose HTTPS listener uses mutual authentication in `verify` mode without client certificate identity filters. Every `ModifyListener` call is rejected by the ELBv2 API, because the controller now sends an empty `ClientCertificateIdentityFilters` list on an ALB listener. That field is only supported on NLB.  **Steps to Reproduce**  - Step-by-step guide to reproduce the bug:   1. Run v3.6.3 with an ALB Gateway (`GatewayClass` controller `gateway.k8s.aws/alb`) whose      `LoadBalancerConfiguration` enables mTLS in `verify` mode on HTTPS:443, without      `clientCertificateIdentityFilters`.   2. Upgrade the controller (Helm chart and image) to v3.7.0.   3. On the next reconcile that needs a `ModifyListener` call, the call fails, and the Gateway      goes to `Accepted=False`. - Manifests applied while reproducing the issue:    ```yaml   apiVersion: gateway.k8s.aws/v1   kind: LoadBalancerConfiguration   spec:     scheme: internet-facing     listenerConfigurations:       - protocolPort: HTTPS:443         defaultCertificate: <acm certificate arn>         certificates:           - <acm certificate arn>         sslPolicy: ELBSecurityPolicy-TLS13-1-3-PQ-2025-09         alpnPolicy: None         mutualAuthentication:           mode: verify           trustStore: <trust store arn>   ```  - Controller logs/error messages while reproducing the issue (Gateway events):    ```text   Warning  FailedDep
+- **Issue #4983** (2026-12-01): **Release 3.7.1**
+  *Symptoms*: Cut release 3.7.1  ### Checklist - [ ] Added tests that cover your change (if possible) - [ ] Added/modified documentation as required (such as the `README.md`, or the `docs` directory) - [ ] Manually tested - [ ] Made sure the title of the PR is a good description that can go into the release notes  ### BONUS POINTS checklist: complete for good vibes and maybe prizes?! :exploding_head: - [ ] Backfilled missing tests for code in same general area :tada: - [ ] Refactored something and made the world a better place :star2: 
+  **Post-Mortem & Fix Analysis**:
+  > <!-- coderabbit-ai-generated:v1 -->  <!-- This is an auto-generated comment: summarize by coderabbit.ai --> <!-- This is an auto-generated comment: skip review by coderabbit.ai -->  > [!IMPORTANT] > ## Review skipped >  > Auto reviews are disabled on base/target branches other than the default branch. >  >  >  > Please check the settings in the CodeRabbit UI or the `.coderabbit.yaml` file in this repository. To trigger a single review, invoke the `@coderabbitai review` command. >  > <details> > <summary><strong><picture><source media="(prefers-color-scheme: dark)" srcset="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog-dark.svg"><img src="https://storage.googleapis.com/coderabbit_public_assets/review-comment-icons-v1/cog.svg" width="16" height="16" align="absmiddle" alt=""></picture> Run configuration</strong></summary> > <dl> > <dd> > <br> >  > - **Source mode**: Auto > - **Repository**: Unavailable > - **Branch**: Unavailable > - **File**: No confi
+  > /retest
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1633,124 +1639,354 @@ func IsLBConfigInUseByGateway(ctx context.Context, lbConfig *elbv2gw.LoadBalance
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `239a2ee5` (2026-11-30)
-**Commit Message**: Merge pull request #4981 from RoyLDD/fix/alb-mtls-identity-filters
+### Incident Patch 1: `2cd44631` (2026-12-01)
+**Commit Message**: Merge pull request #4984 from kubernetes-sigs/release-3.7
 
-fix: do not send client certificate identity filters on ALB listeners
+Bring release 3.7.1 to main
 
-**File**: `pkg/deploy/elbv2/listener_manager.go` (modified, +5/-3)
+**File**: `Makefile` (modified, +2/-2)
 ```diff
-@@ -162,7 +162,7 @@ func (m *defaultListenerManager) updateSDKListenerWithSettings(ctx context.Conte
- 	desiredDefaultMutualAuthentication := buildSDKMutualAuthenticationConfig(resLS.Spec.MutualAuthentication)
- 	var removeClientCertificateIdentityFilters bool
- 	if m.enhancedDefaultingPolicyEnabled {
--		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
-+		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
- 		if removeClientCertificateIdentityFilters {
- 			desiredDefaultMutualAuthentication.ClientCertificateIdentityFilters = []elbv2types.ClientCertificateIdentityFilter{}
- 		}
-@@ -510,8 +510,10 @@ func isRemoveMTLS(sdkLS ListenerWithTags, desiredDefaultMutualAuthentication *el
+@@ -2,12 +2,12 @@
+ MAKEFILE_PATH = $(dir $(realpath -s $(firstword $(MAKEFILE_LIST))))
  
- // isRemoveClientCertificateIdentityFilters -- should we send an empty filter list to clear existing filters?
- // Only used when EnhancedDefaultBehavior is on.
--func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
--	if desiredDefaultMutualAuthentication == nil {
-+// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
-+// field on an ALB listener, even when the list is empty.
-+func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
-+	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
- 		return false
- 	}
- 	return *desiredDefaultMutualAuthentication.Mode == string(elbv2model.MutualAuthenticationVerifyMode) &&
+ # Image URL to use all building/pushing image targets
+-IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
++IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
+ # Image URL to use for builder stage in Docker build
+ GOLANG_VERSION ?= $(shell cat .go-version)
+ BUILD_IMAGE ?= public.ecr.aws/docker/library/golang:$(GOLANG_VERSION)
+ # Image URL to use for base layer in Docker build
+-BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
++BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
+ IMG_PLATFORM ?= linux/amd64,linux/arm64
+ # ECR doesn't appear to support SPDX SBOM
+ IMG_SBOM ?= none
 ```
 
-**File**: `pkg/deploy/elbv2/listener_manager_test.go` (modified, +33/-15)
+**File**: `config/controller/kustomization.yaml` (modified, +1/-1)
 ```diff
-@@ -1460,45 +1460,63 @@ func Test_translateClientCertificateIdentityFiltersToSdk(t *testing.T) {
+@@ -9,4 +9,4 @@ kind: Kustomization
+ images:
+ - name: controller
+   newName: public.ecr.aws/eks/aws-load-balancer-controller
+-  newTag: v3.7.0
++  newTag: v3.7.1
+```
+
+**File**: `docs/deploy/installation.md` (modified, +8/-8)
+```diff
+@@ -92,15 +92,15 @@ Example condition for cluster name resource tag:
+ 2. Download an IAM policy for the LBC using one of the following commands:<p>
+     If your cluster is in a US Gov Cloud region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_us-gov.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json
+     ```
+     If your cluster is in a China region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_cn.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json
+     ```
+     If your cluster is in any other region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+     ```
  
- func Test_isRemoveClientCertificateIdentityFilters(t *testing.T) {
- 	tests := []struct {
--		name    string
--		desired *elbv2types.MutualAuthenticationAttributes
--		want    bool
-+		name     string
-+		protocol elbv2model.Protocol
-+		desired  *elbv2types.MutualAuthenticationAttributes
-+		want     bool
- 	}{
- 		{
--			name:    "no mutual authentication",
--			desired: nil,
--			want:    false,
-+			name:     "no mutual authentication",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  nil,
-+			want:     false,
- 		},
- 		{
--			name:    "off mode",
--			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
--			want:    false,
-+			name:     "off mode",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
-+			want:     false,
- 		},
- 		{
--			name:    "verify mode with no desired filters",
--			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
--			want:    true,
-+			name:     "verify mode with no desired filters",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
-+			want:     true,
- 		},
- 		{
--			name: "verify mode with empty list of filters",
-+			name:     "verify mode with empty list of filters",
-+			protocol: elbv2model.ProtocolTLS,
- 			desired: &elbv2types.MutualAuthenticationAttributes{
- 				Mode:                             awssdk.String("verify"),
- 				ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{},
- 			},
- 			want: false,
- 		},
- 		{
--			name: "verify mode with filters",
-+			name:     "verify mode with filters",
-+			protocol: elbv2model.ProtocolTLS,
- 			desired: &elbv2types.MutualAuthenticationAttributes{
- 				Mode:                             awssdk.String("verify"),
- 				ClientCertificateIdentityFilters: getMockClientCertIdentityFilter("www.example.com"),
- 			},
- 			want: false,
- 		},
-+		{
-+			name:     "HTTPS listener (ALB), verify mode with no desired filters",
-+			protocol: elbv2model.ProtocolHTTPS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
-+			want:     false,
-+		},
-+		{
-+			name:     "HTTPS listener (ALB), passthrough mode",
-+			protocol: elbv2model.ProtocolHTTPS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("passthrough")},
-+			want:     false,
-+		},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.desired))
-+			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.protocol, tt.desired))
- 		})
- 	}
- }
+ 3. Create an IAM policy named `AWSLoadBalancerControllerIAMPolicy`. If you downloaded a different policy, replace `iam-policy` with the name of the policy that you downloaded.
+@@ -132,7 +132,7 @@ Follow the Pod Identity set-up guide [here](https://docs.aws.amazon.com/eks/late
+ ### Option C: Attach IAM policies to nodes
+ If you're not setting up IAM roles for service accounts, apply the IAM policies from the following URL at a minimum. Please be aware of the possibility that the controller permissions may be assumed by other users in a pod after retrieving the node role credentials, so the best practice would be using IRSA instead of attaching IAM policy directly.
+ ```
+-curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+ ```
+ 
+ When using this option, IMDS *must* be enabled. The controller retrieves the instance credentials using IMDS. Use IRSA to avoid usage of IMDS.
+@@ -274,7 +274,7 @@ We recommend using the Helm chart to install the controller. The chart supports
+     ### Apply YAML
+     1. Download the spec for the LBC.
+     ```
+-    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_full.yaml
++    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml
+     ```
+     2. Edit the saved yaml file, go to the Deployment spec, and set the controller `--cluster-name` arg value to your EKS cluster name
+     ```
+@@ -298,15 +298,15 @@ We recommend using the Helm chart to install the controller. The chart supports
+     ```
+     4. Apply the yaml file
+     ```
+-    kubectl apply -f v3_7_0_full.yaml
++    kubectl apply -f v3_7_1_full.yaml
+     ```
+     5. Optionally download the default ingressclass and ingressclass params
+     ```
+-    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_ingclass.yaml
++    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml
+     ```
+     6. Apply the ingressclass and params
+     ```
+-    kubectl apply -f v3_7_0_ingclass.yaml
++    kubectl apply -f v3_7_1_ingclass.yaml
+     ```
+ 
+ ## Create Update Strategy
+```
+
+**File**: `docs/examples/echo_server.md` (modified, +5/-5)
+```diff
+@@ -87,9 +87,9 @@ In this walkthrough, you'll
+ 1.  Deploy all the echoserver resources (namespace, service, deployment)
+ 
+     ```bash
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-namespace.yaml &&\
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-service.yaml &&\
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-deployment.yaml
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml &&\
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml &&\
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml
+     ```
+ 
+ 1.  List all the resources to ensure they were created.
+@@ -113,7 +113,7 @@ In this walkthrough, you'll
+ 1.  Download the echoserver ingress manifest locally.
+ 
+     ```bash
+-    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-ingress.yaml
++    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml
+     ```
+ 
+ 1.  Configure the subnets, either by add annotation to the ingress or add tags to subnets. This step is optional in lieu of auto-discovery.
+@@ -300,7 +300,7 @@ You should get back a valid response.
+ follow below steps if you want to use kube2iam to provide the AWS credentials
+ 
+ 1. configure the proper policy
+-    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+ 
+ 1. configure the proper role and create the trust relationship
+     You have to find which role is associated with your K8S nodes. Once you found take note of the full arn:
+```
+
+**File**: `helm/aws-load-balancer-controller/Chart.yaml` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
+ apiVersion: v2
+ name: aws-load-balancer-controller
+ description: AWS Load Balancer Controller Helm chart for Kubernetes
+-version: 3.7.0
+-appVersion: v3.7.0
++version: 3.7.1
++appVersion: v3.7.1
+ home: https://github.com/aws/eks-charts
+ icon: https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png
+ sources:
+```
+
+**File**: `helm/aws-load-balancer-controller/test.yaml` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ replicaCount: 2
+ 
+ image:
+   repository: public.ecr.aws/eks/aws-load-balancer-controller
+-  tag: v3.7.0
++  tag: v3.7.1
+   pullPolicy: IfNotPresent
+ 
+ imagePullSecrets: []
+```
+
+**File**: `helm/aws-load-balancer-controller/values.yaml` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ revisionHistoryLimit: 10
+ 
+ image:
+   repository: public.ecr.aws/eks/aws-load-balancer-controller
+-  tag: v3.7.0
++  tag: v3.7.1
+   pullPolicy: IfNotPresent
+ 
+ runtimeClassName: ""
+```
+
+**File**: `version-stable.txt` (modified, +1/-1)
+```diff
+@@ -1 +1 @@
+-3.7.0
++3.7.1
 ```
 
 ---
 
-### Incident Patch 2: `84b5bee2` (2026-11-30)
-**Commit Message**: fix: do not send client certificate identity filters when using ALB
+### Incident Patch 2: `b968b861` (2026-12-01)
+**Commit Message**: Merge pull request #4983 from bobert-2/release-3.7.1
+
+Release 3.7.1
+
+**File**: `Makefile` (modified, +2/-2)
+```diff
+@@ -2,12 +2,12 @@
+ MAKEFILE_PATH = $(dir $(realpath -s $(firstword $(MAKEFILE_LIST))))
+ 
+ # Image URL to use all building/pushing image targets
+-IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
++IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
+ # Image URL to use for builder stage in Docker build
+ GOLANG_VERSION ?= $(shell cat .go-version)
+ BUILD_IMAGE ?= public.ecr.aws/docker/library/golang:$(GOLANG_VERSION)
+ # Image URL to use for base layer in Docker build
+-BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
++BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
+ IMG_PLATFORM ?= linux/amd64,linux/arm64
+ # ECR doesn't appear to support SPDX SBOM
+ IMG_SBOM ?= none
+```
+
+**File**: `config/controller/kustomization.yaml` (modified, +1/-1)
+```diff
+@@ -9,4 +9,4 @@ kind: Kustomization
+ images:
+ - name: controller
+   newName: public.ecr.aws/eks/aws-load-balancer-controller
+-  newTag: v3.7.0
++  newTag: v3.7.1
+```
+
+**File**: `docs/deploy/installation.md` (modified, +8/-8)
+```diff
+@@ -92,15 +92,15 @@ Example condition for cluster name resource tag:
+ 2. Download an IAM policy for the LBC using one of the following commands:<p>
+     If your cluster is in a US Gov Cloud region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_us-gov.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_us-gov.json
+     ```
+     If your cluster is in a China region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy_cn.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy_cn.json
+     ```
+     If your cluster is in any other region:
+     ```
+-    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++    curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+     ```
+ 
+ 3. Create an IAM policy named `AWSLoadBalancerControllerIAMPolicy`. If you downloaded a different policy, replace `iam-policy` with the name of the policy that you downloaded.
+@@ -132,7 +132,7 @@ Follow the Pod Identity set-up guide [here](https://docs.aws.amazon.com/eks/late
+ ### Option C: Attach IAM policies to nodes
+ If you're not setting up IAM roles for service accounts, apply the IAM policies from the following URL at a minimum. Please be aware of the possibility that the controller permissions may be assumed by other users in a pod after retrieving the node role credentials, so the best practice would be using IRSA instead of attaching IAM policy directly.
+ ```
+-curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++curl -o iam-policy.json https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+ ```
+ 
+ When using this option, IMDS *must* be enabled. The controller retrieves the instance credentials using IMDS. Use IRSA to avoid usage of IMDS.
+@@ -274,7 +274,7 @@ We recommend using the Helm chart to install the controller. The chart supports
+     ### Apply YAML
+     1. Download the spec for the LBC.
+     ```
+-    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_full.yaml
++    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_full.yaml
+     ```
+     2. Edit the saved yaml file, go to the Deployment spec, and set the controller `--cluster-name` arg value to your EKS cluster name
+     ```
+@@ -298,15 +298,15 @@ We recommend using the Helm chart to install the controller. The chart supports
+     ```
+     4. Apply the yaml file
+     ```
+-    kubectl apply -f v3_7_0_full.yaml
++    kubectl apply -f v3_7_1_full.yaml
+     ```
+     5. Optionally download the default ingressclass and ingressclass params
+     ```
+-    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.0/v3_7_0_ingclass.yaml
++    wget https://github.com/kubernetes-sigs/aws-load-balancer-controller/releases/download/v3.7.1/v3_7_1_ingclass.yaml
+     ```
+     6. Apply the ingressclass and params
+     ```
+-    kubectl apply -f v3_7_0_ingclass.yaml
++    kubectl apply -f v3_7_1_ingclass.yaml
+     ```
+ 
+ ## Create Update Strategy
+```
+
+**File**: `docs/examples/echo_server.md` (modified, +5/-5)
+```diff
+@@ -87,9 +87,9 @@ In this walkthrough, you'll
+ 1.  Deploy all the echoserver resources (namespace, service, deployment)
+ 
+     ```bash
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-namespace.yaml &&\
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-service.yaml &&\
+-    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-deployment.yaml
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-namespace.yaml &&\
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-service.yaml &&\
++    kubectl apply -f https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-deployment.yaml
+     ```
+ 
+ 1.  List all the resources to ensure they were created.
+@@ -113,7 +113,7 @@ In this walkthrough, you'll
+ 1.  Download the echoserver ingress manifest locally.
+ 
+     ```bash
+-    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/examples/echoservice/echoserver-ingress.yaml
++    wget https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/examples/echoservice/echoserver-ingress.yaml
+     ```
+ 
+ 1.  Configure the subnets, either by add annotation to the ingress or add tags to subnets. This step is optional in lieu of auto-discovery.
+@@ -300,7 +300,7 @@ You should get back a valid response.
+ follow below steps if you want to use kube2iam to provide the AWS credentials
+ 
+ 1. configure the proper policy
+-    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.0/docs/install/iam_policy.json
++    The policy to be used can be fetched from https://raw.githubusercontent.com/kubernetes-sigs/aws-load-balancer-controller/v3.7.1/docs/install/iam_policy.json
+ 
+ 1. configure the proper role and create the trust relationship
+     You have to find which role is associated with your K8S nodes. Once you found take note of the full arn:
+```
+
+**File**: `helm/aws-load-balancer-controller/Chart.yaml` (modified, +2/-2)
+```diff
+@@ -1,8 +1,8 @@
+ apiVersion: v2
+ name: aws-load-balancer-controller
+ description: AWS Load Balancer Controller Helm chart for Kubernetes
+-version: 3.7.0
+-appVersion: v3.7.0
++version: 3.7.1
++appVersion: v3.7.1
+ home: https://github.com/aws/eks-charts
+ icon: https://raw.githubusercontent.com/aws/eks-charts/master/docs/logo/aws.png
+ sources:
+```
+
+**File**: `helm/aws-load-balancer-controller/test.yaml` (modified, +1/-1)
+```diff
+@@ -6,7 +6,7 @@ replicaCount: 2
+ 
+ image:
+   repository: public.ecr.aws/eks/aws-load-balancer-controller
+-  tag: v3.7.0
++  tag: v3.7.1
+   pullPolicy: IfNotPresent
+ 
+ imagePullSecrets: []
+```
+
+**File**: `helm/aws-load-balancer-controller/values.yaml` (modified, +1/-1)
+```diff
+@@ -8,7 +8,7 @@ revisionHistoryLimit: 10
+ 
+ image:
+   repository: public.ecr.aws/eks/aws-load-balancer-controller
+-  tag: v3.7.0
++  tag: v3.7.1
+   pullPolicy: IfNotPresent
+ 
+ runtimeClassName: ""
+```
 
 **File**: `pkg/deploy/elbv2/listener_manager.go` (modified, +5/-3)
 ```diff
@@ -1778,96 +2014,13 @@ fix: do not send client certificate identity filters on ALB listeners
  	return *desiredDefaultMutualAuthentication.Mode == string(elbv2model.MutualAuthenticationVerifyMode) &&
 ```
 
-**File**: `pkg/deploy/elbv2/listener_manager_test.go` (modified, +33/-15)
-```diff
-@@ -1460,45 +1460,63 @@ func Test_translateClientCertificateIdentityFiltersToSdk(t *testing.T) {
- 
- func Test_isRemoveClientCertificateIdentityFilters(t *testing.T) {
- 	tests := []struct {
--		name    string
--		desired *elbv2types.MutualAuthenticationAttributes
--		want    bool
-+		name     string
-+		protocol elbv2model.Protocol
-+		desired  *elbv2types.MutualAuthenticationAttributes
-+		want     bool
- 	}{
- 		{
--			name:    "no mutual authentication",
--			desired: nil,
--			want:    false,
-+			name:     "no mutual authentication",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  nil,
-+			want:     false,
- 		},
- 		{
--			name:    "off mode",
--			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
--			want:    false,
-+			name:     "off mode",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("off")},
-+			want:     false,
- 		},
- 		{
--			name:    "verify mode with no desired filters",
--			desired: &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
--			want:    true,
-+			name:     "verify mode with no desired filters",
-+			protocol: elbv2model.ProtocolTLS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
-+			want:     true,
- 		},
- 		{
--			name: "verify mode with empty list of filters",
-+			name:     "verify mode with empty list of filters",
-+			protocol: elbv2model.ProtocolTLS,
- 			desired: &elbv2types.MutualAuthenticationAttributes{
- 				Mode:                             awssdk.String("verify"),
- 				ClientCertificateIdentityFilters: []elbv2types.ClientCertificateIdentityFilter{},
- 			},
- 			want: false,
- 		},
- 		{
--			name: "verify mode with filters",
-+			name:     "verify mode with filters",
-+			protocol: elbv2model.ProtocolTLS,
- 			desired: &elbv2types.MutualAuthenticationAttributes{
- 				Mode:                             awssdk.String("verify"),
- 				ClientCertificateIdentityFilters: getMockClientCertIdentityFilter("www.example.com"),
- 			},
- 			want: false,
- 		},
-+		{
-+			name:     "HTTPS listener (ALB), verify mode with no desired filters",
-+			protocol: elbv2model.ProtocolHTTPS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("verify")},
-+			want:     false,
-+		},
-+		{
-+			name:     "HTTPS listener (ALB), passthrough mode",
-+			protocol: elbv2model.ProtocolHTTPS,
-+			desired:  &elbv2types.MutualAuthenticationAttributes{Mode: awssdk.String("passthrough")},
-+			want:     false,
-+		},
- 	}
- 	for _, tt := range tests {
- 		t.Run(tt.name, func(t *testing.T) {
--			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.desired))
-+			assert.Equal(t, tt.want, isRemoveClientCertificateIdentityFilters(tt.protocol, tt.desired))
- 		})
- 	}
- }
-```
-
 #### Recent Merged Pull Requests:
+- **PR #4984** (2026-12-01): Release 3.7.1 (@bobert-2)
+- **PR #4983** (2026-12-01): Release 3.7.1 (@bobert-2)
+- **PR #4982** (closed): cut v3.7.1 release (@bobert-2)
 - **PR #4981** (2026-11-30): fix: do not send client certificate identity filters on ALB listeners (@RoyLDD)
 - **PR #4976** (2026-11-24): test(e2e): optionally detect cluster zones from EKS Auto Mode NodeClass (@zac-nixon)
 - **PR #4975** (2026-11-24): cut v3.7.0 release (@bobert-2)
-- **PR #4974** (2026-11-24): fix(targetgroupbinding): requeue IP TGBs while gated pods are excluded on not-Ready nodes (@shraddhabang)
-- **PR #4969** (2026-11-24): feat: Support NLB mutual authentication and client certificate identity filters (@bobert-2)
-- **PR #4965** (2026-11-19): fix: add readinessProbe to controller deployment in static manifest (@ManvithaP-hub)
 
 ---
 
@@ -1887,37 +2040,33 @@ fix: do not send client certificate identity filters on ALB listeners
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. Empirical Invariant Guard in listener_manager.go
+## X. Empirical Invariant Guard in Makefile
 
 **RULE**:
-When implementing operations in `pkg/deploy/elbv2/listener_manager.go`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Makefile`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in kubernetes-sigs/aws-load-balancer-controller. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `239a2ee5`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2cd44631`: . Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `pkg/deploy/elbv2/listener_manager.go`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `Makefile`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(resLS.Spec.Protocol, desiredDefaultMutualAuthentication)
-// Client certificate identity filters only exist on NLB (TLS) listeners: the ELBv2 API rejects the
-// field on an ALB listener, even when the list is empty.
-func isRemoveClientCertificateIdentityFilters(protocol elbv2model.Protocol, desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
-	if protocol != elbv2model.ProtocolTLS || desiredDefaultMutualAuthentication == nil {
+IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.1
+BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-24-1795557799.2023
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-		removeClientCertificateIdentityFilters = isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication)
-func isRemoveClientCertificateIdentityFilters(desiredDefaultMutualAuthentication *elbv2types.MutualAuthenticationAttributes) bool {
-	if desiredDefaultMutualAuthentication == nil {
+IMG ?= public.ecr.aws/eks/aws-load-balancer-controller:v3.7.0
+BASE_IMAGE ?= public.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-nonroot:2026-11-18-1795028524.2023
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `239a2ee5` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2cd44631` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol

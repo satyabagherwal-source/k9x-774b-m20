@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T11:20:40.773Z",
+  "last_updated": "2026-12-01T11:32:33.026Z",
   "directives": [
     {
       "id": "CD-001",
@@ -31201,14 +31201,14 @@
       "staged_date": "2026-11-18"
     },
     {
-      "id": "CD-RBSS",
+      "id": "CD-AX6K",
       "directive_title": "Empirical Invariant Guard in Makefile",
-      "source_repo": "krakend/krakend-ce",
-      "source_commit": "b3e2f3e3",
-      "staged_file": "11_INBOX/candidate-directives/CD-RBSS-empirical-invariant-guard-in-makefile.md",
-      "status": "STAGED_FOR_REVIEW",
-      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
-      "date_staged": "2026-11-26",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AX6K-empirical-invariant-guard-in-makefile.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
       "domain_letter": "D"
     },
     {
@@ -89075,6 +89075,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-7BA7D0-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-AUJF",
+      "directive_title": "test(database): overflow a real PostgreSQL column for the limit mapping",
+      "source_repo": "appwrite-appwrite-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-AUJF-test-database-overflow-a-real-postgresql-column-for-the-limit-mapping.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "K"
+    },
+    {
+      "id": "CD-AQS9",
+      "directive_title": "account for logical field sizes in task memory estimates",
+      "source_repo": "milvus-io/milvus",
+      "source_commit": "c75c899c",
+      "staged_file": "11_INBOX/candidate-directives/CD-AQS9-account-for-logical-field-sizes-in-task-memory-estimates.md",
+      "status": "STAGED_FOR_REVIEW",
+      "reason": "Quarantined for review: Incomplete rule definition or ungrounded evidence ()",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-A08CAA",
+      "directive_title": "test(database): overflow a real PostgreSQL column for the limit mapping",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "appwrite-appwrite",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-A08CAA-test-database-overflow-a-real-postgresql.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-119F9B",
+      "directive_title": "Empirical Invariant Guard in Makefile",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "kubernetes-sigs-aws-load-balancer-controller",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-119F9B-empirical-invariant-guard-in-makefile.md",
       "staged_date": "2026-12-01"
     }
   ]

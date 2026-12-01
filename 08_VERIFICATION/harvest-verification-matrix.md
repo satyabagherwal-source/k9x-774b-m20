@@ -14949,3 +14949,7 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T11:07:40.350Z` | `storybookjs-storybook` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-H-C0C8C455` [Domain H] | Yes (`575bf738...`) |
 | `CYCLE-20261201-UX6X` | `2026-12-01T11:20:06.537Z` | `run-llama/llama_index` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11553` | Yes (`0a9c7107...`) |
 | `CYCLE-20261201-VG0T` | `2026-12-01T11:20:30.941Z` | `sentence-transformers/all-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-sentence-transformers-all-minilm-l6-v2-learnings.md` | Yes (`1cdd28bc...`) |
+| `CYCLE-20261201-AEVJ` | `2026-12-01T11:32:09.295Z` | `cross-encoder/ms-marco-MiniLM-L6-v2` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-cross-encoder-ms-marco-minilm-l6-v2-learnings.md` | Yes (`f6478dd6...`) |
+| `CYCLE-20261201-AKIN` | `2026-12-01T11:32:16.607Z` | `appwrite/appwrite` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11554` | Yes (`bff3e7ae...`) |
+| `CYCLE-20261201-AMBF` | `2026-12-01T11:32:18.939Z` | `kubernetes-sigs/aws-load-balancer-controller` | Commit diff / Patch analysis | `VERIFIED` | `Rule 9295` | Yes (`2dd13f94...`) |
+| `CYCLE-20261201-AQHJ` | `2026-12-01T11:32:24.343Z` | `milvus-io/milvus` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11555` | Yes (`254f2b2f...`) |

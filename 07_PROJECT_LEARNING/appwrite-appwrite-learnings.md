@@ -1,9 +1,9 @@
 > **Canonical Learning Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source**: github ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
-> **Source Version**: `7449ee91`  
+> **Source Version**: `c2b67ea4`  
 > **License**: BSD-3-Clause  
 > **Synthesized By**: zero-clone-structural-synthesizer  
-> **Timestamp**: 2026-11-30T01:30:21.866Z  
+> **Timestamp**: 2026-12-01T11:32:15.222Z  
 > **Learning ID**: `learn-github-appwrite-appwrite`  
 > **Pipeline Version**: `2.0.0`  
 > **Status**: VERIFIED_EMPIRICAL_INTELLIGENCE  
@@ -17,7 +17,7 @@
 > **Canonical Artifact**: `07_PROJECT_LEARNING/appwrite-appwrite-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/appwrite/appwrite](https://github.com/appwrite/appwrite))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T01:30:21.859Z  
+> **Harvest Timestamp**: 2026-12-01T11:32:15.216Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -27,7 +27,7 @@
 - **Description**: The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more
 - **Primary Language / Ecosystem**: TypeScript
 - **Discovered Manifests / Configurations**: package.json, Cargo.toml, README.md, Dockerfile
-- **Stars / Engagement**: 58650 stars
+- **Stars / Engagement**: 58705 stars
 
 ---
 
@@ -2086,441 +2086,254 @@ export function isSubscriptionFailedInvoiceWithError(
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `b022ccce` (2026-11-29)
-**Commit Message**: fix(executions): restore Store::upsertMany() for Cloud's repoint
+### Incident Patch 1: `f180f6c2` (2026-12-01)
+**Commit Message**: test(database): overflow a real PostgreSQL column for the limit mapping
 
-#16280 deleted Store's write path with the PHP worker, but Cloud's
-ExecutionRepoint still rewrites a migrated project's executions under
-their new resource ids through upsertMany(). Its bump fails phpstan.
-
-upsertMany() comes back without the insert buffer: one unbuffered
-insert of a snapshot per execution, versioned by status as before, so
-a rewritten completed row still outranks a late pending one and a
-delete still outranks both. The create/update/upsert aliases stay
-gone.
+The out-of-range test injected driver errors through a transform, which
+fails at prepare time, outside the update's error mapping. Increment an
+INTEGER at its maximum instead so the server raises 22003, and assert the
+22008 mapping in the processException unit test.
 
 Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
 
-**File**: `src/Appwrite/Execution/Store.php` (modified, +37/-8)
+**File**: `crates/utopia/database/src/adapter/sql/errors.rs` (modified, +4/-0)
 ```diff
-@@ -20,7 +20,8 @@
-  * ClickHouse persistence for function and site executions.
-  *
-  * Rows are immutable snapshots, written by the worker-executions app
-- * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
-+ * (apps/worker-executions) and by this store, for deletes and for Cloud's
-+ * repoint of a migrated project's executions. ReplacingMergeTree
-  * and the version column make updates and deletes append-only, while reads resolve the latest
-  * snapshot synchronously with argMax instead of waiting for background merges.
-  */
-@@ -34,6 +35,14 @@ class Store
- 
-     private const int VERSION_DELETE_RANK = 7;
- 
-+    private const array VERSION_STATUS_RANKS = [
-+        'scheduled' => 1,
-+        'waiting' => 1,
-+        'processing' => 2,
-+        'completed' => 3,
-+        'failed' => 3,
-+    ];
-+
-     /** Executions one tombstone insert resolves and writes. */
-     private const int DELETE_BATCH = 1_000;
- 
-@@ -213,9 +222,23 @@ public function isReady(): bool
-         return $this->ready;
-     }
- 
-+    /**
-+     * Writes a new snapshot of each execution, versioned by its status.
-+     *
-+     * @param array<Document> $executions
-+     */
-+    public function upsertMany(string $projectId, array $executions): void
-+    {
-+        if ($executions === []) {
-+            return;
-+        }
-+
-+        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
-+    }
-+
-     public function delete(string $projectId, Document $execution): void
-     {
--        $this->insert([$this->tombstone($projectId, $execution)]);
-+        $this->insert([$this->snapshot($projectId, $execution, true)]);
-     }
- 
-     public function deleteProject(string $projectId): void
-@@ -376,7 +399,7 @@ public function count(string $projectId, array $queries, int $max, ?array $roles
-     }
- 
-     /** @return array<string, mixed> */
--    private function tombstone(string $projectId, Document $execution): array
-+    private function snapshot(string $projectId, Document $execution, bool $deleted): array
-     {
-         $createdAt = $execution->getCreatedAt();
-         if ($createdAt === null || $createdAt === '') {
-@@ -427,9 +450,11 @@ private function tombstone(string $projectId, Document $execution): array
-             'requestMethod' => (string) $execution->getAttribute('requestMethod', ''),
-             'requestPath' => (string) $execution->getAttribute('requestPath', ''),
-             'document' => \json_encode($execution->getArrayCopy(), JSON_THROW_ON_ERROR),
--            'expiresAt' => $this->expiresAt(),
--            'deleted' => 1,
--            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
-+            'expiresAt' => $this->expiresAt($createdAt, $deleted),
-+            'deleted' => $deleted ? 1 : 0,
-+            'version' => $this->nextVersion($deleted
-+                ? self::VERSION_DELETE_RANK
-+                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2)),
-         ];
-     }
- 
-@@ -888,9 +913,13 @@ private function publicTimestamps(Document $execution): void
+@@ -381,6 +381,10 @@ mod tests {
+         assert_eq!(mapped(&mysql, driver("HY000", 3887, "invalid capture group name")), regex);
+         assert_eq!(mapped(&mysql, driver("22S02", 3617, "Latitude 100 is out of range")), spatial);
+         let postgres = adapter(Engine::Postgres).await;
++        assert_eq!(
++            mapped(&postgres, driver("22008", 7, "timestamp out of range")),
++            (Kind::Limit, "Datetime field overflow".to_owned())
++        );
+         assert_eq!(
+             mapped(&postgres, driver("2201B", 7, "invalid regular expression: parentheses () not balanced")),
+             regex
+```
+
+**File**: `crates/utopia/database/tests/sql_documents.rs` (modified, +22/-20)
+```diff
+@@ -2630,30 +2630,32 @@ mod postgres_statement {
          }
      }
  
--    private function expiresAt(): string
-+    private function expiresAt(string $createdAt, bool $deleted): string
-     {
--        $date = new \DateTime();
-+        try {
-+            $date = new \DateTime($deleted ? 'now' : $createdAt);
-+        } catch (\Throwable) {
-+            $date = new \DateTime();
-+        }
-         $date->modify('+' . \max(0, $this->retention) . ' seconds');
- 
-         return DateTime::format($date);
-```
-
-**File**: `tests/unit/Execution/StoreTest.php` (modified, +52/-0)
-```diff
-@@ -51,6 +51,58 @@ public function testDeleteWritesATombstoneThatOutlivesTheExecution(): void
- 
- 
- 
-+    public function testUpsertManyWritesEveryExecutionInOneInsert(): void
-+    {
-+        $client = new CapturingClient();
-+        $store = $this->store($client);
-+
-+        $store->upsertMany('project', [
-+            new Document(['$id' => 'first', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'completed']),
-+            new Document(['$id' => 'second', '$createdAt' => '2026-08-25T10:00:00.000+00:00', 'resourceInternalId' => '11', 'resourceType' => 'functions', 'status' => 'failed']),
-+        ]);
-+        $store->upsertMany('project', []);
-+
-+        $this->assertCount(1, $client->requests);
-+        \parse_str($client->requests[0]->getUri()->getQuery(), $parameters);
-+        $this->assertSame('0', $parameters['async_insert'] ?? null);
-+        $rows = \array_map(
-+            fn (string $line) => \json_decode($line, true, flags: JSON_THROW_ON_ERROR),
-+            \array_values(\array_filter(\explode("\n", (string) $client->requests[0]->getBody())))
-+        );
-+        $this->assertSame(['first', 'second'], \array_column($rows, 'id'));
-+        $this->assertSame(['11', '11'], \array_column($rows, 'resourceInternalId'));
-+        $this->assertSame([0, 0], \array_column($rows, 'deleted'));
-+        // A live snapshot is kept for the retention from its creation.
-+        $this->assertSame(['2026-09-08 10:00:00.000', '2026-09-08 10:00:00.000'], \array_column($rows, 'expiresAt'));
-+    }
-+
-+    public function testTerminalAndDeleteVersionsWinOverLatePendingWrites(): void
-+    {
-+        $client = new CapturingClient();
-+        $store = $this->store($client);
-+        $execution = new Document([
-+            '$id' => 'execution',
-+            '$createdAt' => '2026-08-25T10:00:00.000+00:00',
-+            'status' => 'waiting',
-+        ]);
-+
-+        $store->upsertMany('project', [$execution]);
-+        $execution->setAttribute('status', 'completed');
-+        $store->upsertMany('project', [$execution]);
-+        $execution->setAttribute('status', 'waiting');
-+        $store->upsertMany('project', [$execution]);
-+        $store->delete('project', $execution);
-+
-+        [$waiting, $completed, $lateWaiting, $deleted] = \array_map(
-+            fn ($request) => \json_decode((string) $request->getBody(), true, flags: JSON_THROW_ON_ERROR),
-+            $client->requests
-+        );
-+
-+        $this->assertGreaterThan($waiting['version'], $completed['version']);
-+        $this->assertGreaterThan($lateWaiting['version'], $completed['version']);
-+        $this->assertGreaterThan($completed['version'], $deleted['version']);
-+    }
-+
-     public function testGetsLatestAuthorizedExecution(): void
-     {
-         $document = [
-```
-
----
-
-### Incident Patch 2: `80e6598d` (2026-11-29)
-**Commit Message**: Merge pull request #16281 from appwrite/fix/init-discord-event-links
-
-Link Init 5 schedule and prizes to Discord events
-
-**File**: `apps/console/src/components/pages/init/_components/InitPrizesSection.tsx` (modified, +42/-14)
-```diff
-@@ -208,19 +208,18 @@ function GrandPrizeCell({
-   className?: string
- }) {
-   const platformMeta = grandPrize.platform ? PLATFORM_META[grandPrize.platform] : null
-+  const resolvedHref = useInitHref(grandPrize.href)
-   const presenceHandlers = usePrizePresenceHandlers(
-     buildInitViewingGrandPrizeActivity(grandPrize),
-   )
-+  const shellClass = cn(
-+    'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
-+    PRIZE_CARD_BG,
-+    className,
-+  )
- 
--  return (
--    <article
--      className={cn(
--        'group flex h-full min-h-0 min-w-0 flex-col transition-colors hover:bg-accent/15',
--        PRIZE_CARD_BG,
--        className,
--      )}
--      {...presenceHandlers}
--    >
-+  const content = (
-+    <>
-       <div
-         className={cn(
-           'w-full shrink-0 border-b border-border',
-@@ -234,11 +233,19 @@ function GrandPrizeCell({
- 
-       <div className="flex min-h-0 flex-1 flex-col justify-center px-5 py-5 sm:px-6 sm:py-6">
-         <div className="min-w-0 space-y-3">
--          <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
--            Grand prize · Day {grandPrize.day}
--            <span className="mx-1.5 text-border">·</span>
--            {grandPrize.dateLabel}
--          </p>
-+          <div className="flex min-w-0 items-start justify-between gap-3">
-+            <p className={cn(PRIZE_LINE, 'text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground')}>
-+              Grand prize · Day {grandPrize.day}
-+              <span className="mx-1.5 text-border">·</span>
-+              {grandPrize.dateLabel}
-+            </p>
-+            {resolvedHref ? (
-+              <ArrowUpRight
-+                className="size-3.5 shrink-0 text-muted-foreground/70 transition-colors group-hover:text-foreground"
-+                aria-hidden
-+              />
-+            ) : null}
-+          </div>
-           <h4
-             className={cn(
-               PRIZE_LINE,
-@@ -261,6 +268,27 @@ function GrandPrizeCell({
-           </p>
-         </div>
-       </div>
-+    </>
-+  )
-+
-+  if (resolvedHref) {
-+    return (
-+      <a
-+        href={resolvedHref.href}
-+        {...(resolvedHref.external
-+          ? { target: '_blank', rel: 'noopener noreferrer' }
-+          : {})}
-+        className={shellClass}
-+        {...presenceHandlers}
-+      >
-+        {content}
-+      </a>
-+    )
-+  }
-+
-+  return (
-+    <article className={shellClass} {...presenceHandlers}>
-+      {content}
-     </article>
-   )
++    /// An increment past the column's range fails on the server (22003),
++    /// which the adapter reports as a limit; 22008 maps the same way
++    /// (`errors.rs`).
+     #[utopia_async::test]
+     async fn an_out_of_range_write_is_a_limit_error() {
+         let Some(fx) = fx(Engine::Postgres, "bdocs_pg_limit", false).await else { return };
+         fx.create_table("scores", &[("value", Col::Int)]).await;
+-        let c = collection("scores", vec![]);
+-        for (state, message, expected) in [
+-            ("22003", "integer out of range", "Numeric value out of range"),
+-            ("22008", "timestamp out of range", "Datetime field overflow"),
+-        ] {
+-            support::fail_next(&fx.adapter, "UPDATE", engine_error(state, 7, message));
+-            let error = fx
+-                .adapter
+-                .update_documents(
+-                    &c,
+-                    &doc(vec![("value", op(Operator::increment(1, None)))]),
+-                    vec![doc(vec![("$id", s("first")), ("$sequence", s("1"))])],
+-                    &[],
+-                )
+-                .await
+-                .unwrap_err();
+-            assert_eq!(error.kind(), utopia_database::Kind::Limit);
+-            assert_eq!(error.message(), expected);
+-            assert_eq!(error.previous().map(|p| p.kind()), Some(utopia_database::Kind::Driver));
+-        }
++        let c = collection("scores", vec![Attribute::integer("value")]);
++        let created = fx
++            .adapter
++            .create_document(&c, support::document("first", vec![("value", Value::Int(i64::from(i32::MAX)))]))
++            .await
++            .unwrap();
++        let error = fx
++            .adapter
++            .update_documents(
++                &c,
++                &doc(vec![("value", op(Operator::increment(1, None)))]),
++                vec![doc(vec![("$id", s("first")), ("$sequence", created.get("$sequence").cloned().unwrap())])],
++                &[],
++            )
++            .await
++            .unwrap_err();
++        assert_eq!(error.kind(), utopia_database::Kind::Limit, "{}", error.message());
++        assert_eq!(error.message(), "Numeric value out of range");
++        assert_eq!(error.previous().map(|p| p.kind()), Some(utopia_database::Kind::Driver));
+     }
  }
-```
-
-**File**: `apps/console/src/lib/init/init-nov-2026-content.ts` (modified, +18/-12)
-```diff
-@@ -4,8 +4,14 @@ import type {
-   LaunchEventPrizes,
-   LaunchEventScheduleItem,
- } from './types'
--/** Init 5's launch events happen on the Appwrite Discord server. */
--const INIT_DISCORD_HREF = '/discord'
-+/** Init 5's launch events happen on the Appwrite Discord server, one event per day. */
-+const INIT_DISCORD_EVENT_HREFS = {
-+  1: 'https://discord.gg/bRP2nEsyx?event=1575942749016957008',
-+  2: 'https://discord.gg/bRP2nEsyx?event=1575942913379274772',
-+  3: 'https://discord.gg/bRP2nEsyx?event=1575943040512823467',
-+  4: 'https://discord.gg/bRP2nEsyx?event=1575943167709155448',
-+  5: 'https://discord.gg/bRP2nEsyx?event=1575943306456596550',
-+} as const
- import { ZERO_PRODUCT_ICON } from '@/lib/zero/product-icon'
  
- /**
-@@ -269,7 +275,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
-     title: 'Appwrite Analytics launch event',
-     startsAt: '2026-11-30T09:00:00-08:00',
-     isLive: true,
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[1],
-   },
-   {
-     id: 'sched-nov5-videos',
-@@ -278,7 +284,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
-     title: 'Appwrite Videos launch event',
-     startsAt: '2026-12-01T09:00:00-08:00',
-     isLive: true,
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[2],
-   },
-   {
-     id: 'sched-nov5-zero',
-@@ -287,7 +293,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
-     title: 'Appwrite Zero launch event',
-     startsAt: '2026-12-02T09:00:00-08:00',
-     isLive: true,
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[3],
-   },
-   {
-     id: 'sched-nov5-monitors',
-@@ -296,7 +302,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
-     title: 'Appwrite Monitors & Appwrite Beep launch event',
-     startsAt: '2026-12-03T09:00:00-08:00',
-     isLive: true,
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[4],
-   },
-   {
-     id: 'sched-nov5-finale',
-@@ -305,7 +311,7 @@ export const INIT_NOV_2026_SCHEDULE: LaunchEventScheduleItem[] = [
-     title: 'Appwrite Reviews launch, plus the finale',
-     startsAt: '2026-12-04T09:00:00-08:00',
-     isLive: true,
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[5],
-   },
-   {
-     id: 'sched-nov5-ama',
-@@ -331,7 +337,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
-       scheduleItemId: 'sched-nov5-analytics',
-       sessionTitle: 'Appwrite Analytics launch event',
-       platform: 'discord',
--      href: INIT_DISCORD_HREF,
-+      href: INIT_DISCORD_EVENT_HREFS[1],
-       prizeDescription: 'Init 5 hoodie and cap',
-       presenceActivity: 'Hoodie and cap wishlist',
-       // Init has no light theme: both themes show the image on its own dark ground.
-@@ -347,7 +353,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
-       scheduleItemId: 'sched-nov5-videos',
-       sessionTitle: 'Appwrite Videos launch event',
-       platform: 'discord',
--      href: INIT_DISCORD_HREF,
-+      href: INIT_DISCORD_EVENT_HREFS[2],
-       prizeDescription: 'Light Appwriter keyboard and desk mat',
-       presenceActivity: 'Keyboard and desk mat envy',
-       visual: {
-@@ -363,7 +369,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
-       scheduleItemId: 'sched-nov5-zero',
-       sessionTitle: 'Appwrite Zero launch event',
-       platform: 'discord',
--      href: INIT_DISCORD_HREF,
-+      href: INIT_DISCORD_EVENT_HREFS[3],
-       prizeDescription: 'Dark Appwriter keyboard, mug and stickers',
-       presenceActivity: 'Keyboard, mug and sticker dreams',
-       visual: {
-@@ -379,7 +385,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
-       scheduleItemId: 'sched-nov5-monitors',
-       sessionTitle: 'Appwrite Monitors & Appwrite Beep launch event',
-       platform: 'discord',
--      href: INIT_DISCORD_HREF,
-+      href: INIT_DISCORD_EVENT_HREFS[4],
-       prizeDescription: 'Init 5 tee, beanie and poster',
-       presenceActivity: 'Tee, beanie and poster wishlist',
-       visual: {
-@@ -396,7 +402,7 @@ export const INIT_NOV_2026_PRIZES: LaunchEventPrizes = {
-     scheduleItemId: 'sched-nov5-finale',
-     sessionTitle: 'Appwrite Reviews launch, plus the finale',
-     platform: 'discord',
--    href: INIT_DISCORD_HREF,
-+    href: INIT_DISCORD_EVENT_HREFS[5],
-     title: 'The full Init 5 swag collection',
-     presenceActivity: 'Full swag collection dreams',
-     description:
 ```
 
 ---
 
-### Incident Patch 3: `bea3cecf` (2026-11-29)
-**Commit Message**: Merge pull request #16290 from appwrite/fix/emails-cloudbytz-disposable
+### Incident Patch 2: `076c2afe` (2026-12-01)
+**Commit Message**: fix(console): drop the Sites analytics CSP note, Edge widens the policy itself
 
-fix(emails): treat cloudbytz.io as disposable
+Edge adds the tracker to the site's own Content-Security-Policy headers and meta tags, and events now go through the site's host, so the card's connect-src hint pointed at an address the tracker no longer calls. The docs keep the advice for hand-added script tags.
 
-**File**: `crates/utopia/emails/data/disposable-domains.txt` (modified, +1/-0)
+**File**: `apps/console/src/components/pages/projects/$projectId/sites/settings/AnalyticsCard.tsx` (modified, +1/-21)
 ```diff
-@@ -19921,6 +19921,7 @@ cloud43music.xyz
- cloud99.pro
- cloud99.top
- cloudbst.com
-+cloudbytz.io
- cloudcarib.net
- cloudcourier.xyz
- cloudcua.art
+@@ -6,13 +6,10 @@ import { Button } from '@/components/ui/button'
+ import { Label } from '@/components/ui/label'
+ import { Switch } from '@/components/ui/switch'
+ import { useSyncStateFromServer } from '@/hooks/use-sync-state-from-server'
+-import { getProjectApiEndpoint, sdk } from '@/lib/appwrite/sdk'
++import { sdk } from '@/lib/appwrite/sdk'
+ import { useT } from '@/lib/i18n/translate'
+ import { getErrorMessage } from '@/lib/utils/error-formatting'
+ 
+-const codeClassName =
+-  'rounded bg-muted/80 px-1.5 py-0.5 font-mono text-[12px] text-foreground/90'
+-
+ interface AnalyticsCardProps {
+   projectId: string | null | undefined
+   siteId: string | null | undefined
+@@ -99,23 +96,6 @@ export function AnalyticsCard({ projectId, siteId, site }: AnalyticsCardProps) {
+             className="shrink-0"
+           />
+         </div>
+-        {enabled && projectId ? (
+-          <div className="mt-4 rounded-lg border border-border bg-muted/30 px-4 py-3">
+-            <p className="text-[12px] text-muted-foreground">
+-              {t(
+-                'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.',
+-              )}
+-            </p>
+-            <div className="mt-2 flex flex-col items-start gap-1.5">
+-              <code className={codeClassName}>
+-                script-src https://sdk.appwrite.io
+-              </code>
+-              <code className={codeClassName}>
+-                connect-src {new URL(getProjectApiEndpoint(projectId)).origin}
+-              </code>
+-            </div>
+-          </div>
+-        ) : null}
+       </div>
+       <div className="px-6 py-4 border-t border-border bg-muted/30 flex items-center justify-between gap-4">
+         <Button
 ```
 
-**File**: `packages/emails/data/disposable-domains-manual.php` (modified, +1/-0)
+**File**: `apps/console/src/content/docs/products/analytics/web/index.markdoc` (modified, +1/-1)
 ```diff
-@@ -36,4 +36,5 @@
-     'roomsranked.com',
-     'euploading.com',
-     'marchslurp.com',
-+    'cloudbytz.io',
- ];
+@@ -48,7 +48,7 @@ The script reads its settings from the `data-` attributes of its own tag.
+ | `data-track-downloads` | Optional. `true` turns on [download tracking](#downloads). |
+ | `data-respect-dnt` | Optional. `false` also tracks visitors who have [Do Not Track](#do-not-track) turned on. |
+ 
+-If your site sets a Content Security Policy, allow `https://sdk.appwrite.io` in `script-src` and your Appwrite endpoint in `connect-src`.
++If your site sets a Content Security Policy, allow `https://sdk.appwrite.io` in `script-src` and your Appwrite endpoint in `connect-src`. Sites hosted on Appwrite Sites with Analytics turned on don't need this: Appwrite updates the site's policy to allow the tracker. A policy that uses `'strict-dynamic'` still blocks the tracker.
+ 
+ Open your site. Within a few seconds, the install page shows **Event received**, and the visit appears on the property's dashboard.
+ 
 ```
 
-**File**: `packages/emails/data/disposable-domains.php` (modified, +1/-0)
+**File**: `apps/console/src/lib/i18n/dictionaries/he/sites.ts` (modified, +0/-2)
 ```diff
-@@ -19933,6 +19933,7 @@
-     'cloud99.pro',
-     'cloud99.top',
-     'cloudbst.com',
-+    'cloudbytz.io',
-     'cloudcarib.net',
-     'cloudcourier.xyz',
-     'cloudcua.art',
+@@ -697,8 +697,6 @@ export const heSitesDictionary: Record<string, string> = {
+   'Checked from {n} regions': 'נבדק מ-{n} אזורים',
+   'Tracked pageviews and events are billed as analytics usage, which adds up quickly on a high-traffic site.':
+     'צפיות בדפים ואירועים שנמדדים מחויבים כשימוש באנליטיקה, והעלות מצטברת מהר באתר עם תנועה גבוהה.',
+-  'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.':
+-    'אם האתר שלכם מגדיר Content-Security-Policy, בכותרת או בתגית <meta>, הוסיפו את המקורות האלה. אחרת הדפדפן חוסם את סקריפט המעקב ולא נאספים נתונים.',
+   'Enable analytics': 'הפעלת אנליטיקה',
+   'Production domains only. Preview deployments are not tracked.':
+     'דומיינים של סביבת הייצור בלבד. פריסות תצוגה מקדימה אינן נמדדות.',
 ```
 
-**File**: `packages/emails/tests/Validator/EmailNotDisposableTest.php` (modified, +1/-0)
+**File**: `apps/console/src/lib/i18n/dictionaries/ja/sites.ts` (modified, +0/-2)
 ```diff
-@@ -35,6 +35,7 @@ public function test_invalid_disposable_email(): void
-         $this->assertSame(false, $validator->isValid('user@maildrop.cc'));
-         $this->assertSame(false, $validator->isValid('user@sharklasers.com'));
-         $this->assertSame(false, $validator->isValid('user@test.com'));
-+        $this->assertSame(false, $validator->isValid('user@cloudbytz.io'));
-         // company.org is not disposable
-         $this->assertSame(true, $validator->isValid('user@company.org'));
-         $this->assertSame(true, $validator->isValid('user@business.org'));
+@@ -658,8 +658,6 @@ export const jaSitesDictionary: Record<string, string> = {
+   'Checked from {n} regions': '{n} リージョンから確認',
+   'Tracked pageviews and events are billed as analytics usage, which adds up quickly on a high-traffic site.':
+     '計測されたページビューとイベントはアナリティクスの使用量として課金されます。トラフィックの多いサイトでは料金がすぐに増えます。',
+-  'If your site sets a Content-Security-Policy, in a header or a <meta> tag, add these sources. Otherwise the browser blocks the tracker and no data is recorded.':
+-    'サイトでヘッダーまたは <meta> タグによって Content-Security-Policy を設定している場合は、以下のソースを追加してください。追加しないとブラウザーがトラッカーをブロックし、データは記録されません。',
+   'Enable analytics': 'アナリティクスを有効化',
+   'Production domains only. Preview deployments are not tracked.':
+     '本番ドメインのみが対象です。プレビューデプロイは計測されません。',
+```
+
+---
+
+### Incident Patch 3: `79433896` (2026-12-01)
+**Commit Message**: fix(extension): throw Domain's URL exception when its message has a NUL byte
+
+`new Utopia\Domains\Domain("http://a\0b")` raised `Error: cannot throw
+Exception: string contains a NUL byte` instead of the `Exception` PHP's
+class threw, because ext-php-rs's PhpException::new takes a C string.
+The email validators catch `\Exception` around `new Email()`, so
+`EmailCorporate`, `EmailDomain`, `EmailLocal` and `EmailNotDisposable`
+threw on such input instead of returning false.
+
+Both bindings now build the exception object with the message as a PHP
+string (`emails::throwable`), which `Email` already did for its own.
+
+Co-Authored-By: Claude Opus 5.5 <[REDACTED_EMAIL]>
+
+**File**: `crates/extension/src/domains.rs` (modified, +1/-2)
+```diff
+@@ -5,7 +5,6 @@
+ 
+ use std::cell::Cell;
+ 
+-use ext_php_rs::exception::PhpException;
+ use ext_php_rs::prelude::*;
+ use ext_php_rs::zend::ce;
+ 
+@@ -105,7 +104,7 @@ impl Domain {
+ 
+     pub fn __construct(domain: PhpString<'_>) -> PhpResult<Self> {
+         let domain = utopia_domains::Domain::new(domain.bytes())
+-            .map_err(|error| PhpException::new(error.to_string(), 0, ce::exception()))?;
++            .map_err(|error| crate::emails::throwable(ce::exception(), error.to_string().as_bytes()))?;
+         Ok(Self { domain, set: Cell::new(0) })
+     }
+ 
+```
+
+**File**: `crates/extension/src/emails.rs` (modified, +10/-5)
+```diff
+@@ -57,17 +57,22 @@ pub(crate) fn thrown() -> PhpResult<()> {
+     }
+ }
+ 
+-/// `error` as the exception PHP throws for it, its message byte for byte.
+-fn exception(error: &Error) -> PhpException {
+-    let class = ClassEntry::try_find(error.php_class()).unwrap_or_else(ce::exception);
+-    match construct(class, &mut [string(error.message())])
++/// `new $class($message)` as the exception to throw, its message byte for byte: one with a NUL
++/// byte or that is not UTF-8 too, which `PhpException::new` cannot throw.
++pub(crate) fn throwable(class: &'static ClassEntry, message: &[u8]) -> PhpException {
++    match construct(class, &mut [string(message)])
+         .and_then(|object| object.into_zval(false).map_err(PhpException::from))
+     {
+-        Ok(object) => PhpException::new(error.to_string(), 0, class).with_object(object),
++        Ok(object) => PhpException::new(String::from_utf8_lossy(message).into_owned(), 0, class).with_object(object),
+         Err(failed) => failed,
+     }
+ }
+ 
++/// `error` as the exception PHP throws for it, its message byte for byte.
++fn exception(error: &Error) -> PhpException {
++    throwable(ClassEntry::try_find(error.php_class()).unwrap_or_else(ce::exception), error.message())
++}
++
+ /// A PHP string the binding made.
+ pub struct Text(pub(crate) Vec<u8>);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #16290** (2026-11-29): fix(emails): treat cloudbytz.io as disposable (@eldadfux)
-- **PR #16287** (2026-11-29): refactor(balancer): remove the PHP classes the utopia extension provides (@ChiragAgg5k)
-- **PR #16286** (closed): fix(auth): stop trusting native app IDs as hostnames [appwrite:appwrite:alert#5030] (@claudear)
-- **PR #16285** (2026-11-29): fix(executions): restore Store::upsertMany() for Cloud's repoint (@loks0n)
-- **PR #16282** (2026-11-29): fix(executions): find every bulk delete range in one aggregation (@ChiragAgg5k)
-- **PR #16281** (2026-11-29): Link Init 5 schedule and prizes to Discord events (@adityaoberai)
+- **PR #16363** (2026-12-01): refactor(database): run the SQL adapters on native Rust drivers instead of a PDO port (@ChiragAgg5k)
+- **PR #16362** (2026-12-01): feat(extension): packages/emails' validators, opt-in (@ChiragAgg5k)
+- **PR #16361** (2026-12-01): test(extension): compare the two coroutine endings without their order (@ChiragAgg5k)
+- **PR #16360** (2026-12-01): fix(console): drop the Sites analytics CSP note (@lohanidamodar)
+- **PR #16359** (2026-12-01): docs(analytics): document dateRange units and the echoed range (@ChiragAgg5k)
+- **PR #16358** (2026-12-01): fix(schedule): re-read a project before deleting its schedule as orphaned (@abnegate)
 
 ---
 
@@ -2540,65 +2353,31 @@ fix(emails): treat cloudbytz.io as disposable
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. executions): restore Store::upsertMany() for Cloud's repoint
+## X. test(database): overflow a real PostgreSQL column for the limit mapping
 
 **RULE**:
-When implementing operations in `src/Appwrite/Execution/Store.php`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `crates/utopia/database/src/adapter/sql/errors.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in appwrite/appwrite. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `b022ccce`: executions): restore Store::upsertMany() for Cloud's repoint. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `f180f6c2`: test(database): overflow a real PostgreSQL column for the limit mapping. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `src/Appwrite/Execution/Store.php`.
+Subsystems managing TypeScript data structures, boundary deserialization, API parsing, or resource lifecycles matching `crates/utopia/database/src/adapter/sql/errors.rs`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```typescript
 // Verified production-grade fix pattern:
- * (apps/worker-executions) and by this store, for deletes and for Cloud's
- * repoint of a migrated project's executions. ReplacingMergeTree
-    private const array VERSION_STATUS_RANKS = [
-        'scheduled' => 1,
-        'waiting' => 1,
-        'processing' => 2,
-        'completed' => 3,
-        'failed' => 3,
-    ];
-
-    /**
-     * Writes a new snapshot of each execution, versioned by its status.
-     *
-     * @param array<Document> $executions
-     */
-    public function upsertMany(string $projectId, array $executions): void
-    {
-        if ($executions === []) {
-            return;
-        }
-
-        $this->insert(\array_map(fn (Document $execution) => $this->snapshot($projectId, $execution, false), $executions));
-    }
-
-        $this->insert([$this->snapshot($projectId, $execution, true)]);
-    private function snapshot(string $projectId, Document $execution, bool $deleted): array
-            'expiresAt' => $this->expiresAt($createdAt, $deleted),
-            'deleted' => $deleted ? 1 : 0,
-            'version' => $this->nextVersion($deleted
-                ? self::VERSION_DELETE_RANK
-                : (self::VERSION_STATUS_RANKS[$execution->getAttribute('status', '')] ?? 2
+        assert_eq!(
+            mapped(&postgres, driver("22008", 7, "timestamp out of range")),
+            (Kind::Limit, "Datetime field overflow".to_owned())
+        );
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```typescript
 // Induced defect failure mode:
- * (apps/worker-executions) and, for deletes, by this store. ReplacingMergeTree
-        $this->insert([$this->tombstone($projectId, $execution)]);
-    private function tombstone(string $projectId, Document $execution): array
-            'expiresAt' => $this->expiresAt(),
-            'deleted' => 1,
-            'version' => $this->nextVersion(self::VERSION_DELETE_RANK),
-    private function expiresAt(): string
-        $date = new \DateTime();
+// Defect-prone omission of boundary validation
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `b022ccce` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `f180f6c2` are properly handled with clean fallback behavior.

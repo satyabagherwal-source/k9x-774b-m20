@@ -14982,3 +14982,7 @@ Every entry in this ledger must capture:
 | `learn-dom-h-c0c8c455` | `project://storybookjs-storybook` | `a325b337` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/storybookjs-storybook-learnings.md` | 2026-12-01T11:07:40.350Z |
 | `learn-github-run-llama-llama_index` | `https://github.com/run-llama/llama_index` | `cc0d8ed3` | Multi-dimensional audit evidence | 2026-12-01T11:20:06.543Z |
 | `learn-huggingface-sentence-transformers-all-minilm-l6-v2` | `https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2` | `hf-sentenc` | Multi-dimensional audit evidence | 2026-12-01T11:20:30.947Z |
+| `learn-huggingface-cross-encoder-ms-marco-minilm-l6-v2` | `https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2` | `hf-cross-e` | Multi-dimensional audit evidence | 2026-12-01T11:32:09.299Z |
+| `learn-github-appwrite-appwrite` | `https://github.com/appwrite/appwrite` | `c2b67ea4` | Multi-dimensional audit evidence | 2026-12-01T11:32:16.611Z |
+| `learn-github-kubernetes-sigs-aws-load-balancer-controller` | `https://github.com/kubernetes-sigs/aws-load-balancer-controller` | `2cd44631` | Multi-dimensional audit evidence | 2026-12-01T11:32:18.944Z |
+| `learn-github-milvus-io-milvus` | `https://github.com/milvus-io/milvus` | `c75c899c` | Multi-dimensional audit evidence | 2026-12-01T11:32:24.348Z |

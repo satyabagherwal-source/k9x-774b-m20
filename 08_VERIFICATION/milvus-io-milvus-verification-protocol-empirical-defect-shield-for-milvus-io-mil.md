@@ -4,22 +4,22 @@
 {
   "source_repository": "milvus-io/milvus",
   "source_url": "https://github.com/milvus-io/milvus",
-  "source_version": "6a49fe96",
+  "source_version": "c75c899c",
   "license": "Apache-2.0",
-  "timestamp": "2026-11-30T22:05:10.825Z",
+  "timestamp": "2026-12-01T11:32:24.734Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-milvus-io-milvus",
   "canonical_classification": "verification_contract"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `6a49fe96`).  
-> **License**: Apache-2.0 | **Timestamp**: `2026-11-30T22:05:10.825Z`  
+> **Provenance**: Harvested from [milvus-io/milvus](https://github.com/milvus-io/milvus) (Revision: `c75c899c`).  
+> **License**: Apache-2.0 | **Timestamp**: `2026-12-01T11:32:24.734Z`  
 > **Learning ID**: `learn-github-milvus-io-milvus`
 
 
 ## 1. Scope & Verification Target
-- **Target Repository**: `milvus-io/milvus` (Commit: `6a49fe96`)
+- **Target Repository**: `milvus-io/milvus` (Commit: `c75c899c`)
 - **Pillar Alignment**: Pillar 11 (Empirical Truth & Mathematical Integrity)
 
 ## 2. Observed Failure Modes & Defect Traps
@@ -28,7 +28,7 @@ PROVENANCE_END -->
 > **Canonical Artifact**: `07_PROJECT_LEARNING/milvus-io-milvus-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/milvus-io/milvus](https://github.com/milvus-io/milvus))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-30T22:05:08.895Z  
+> **Harvest Timestamp**: 2026-12-01T11:32:22.935Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -38,7 +38,7 @@ PROVENANCE_END -->
 - **Description**: Milvus is a high-performance, cloud-native vector database built for scalable vector ANN search
 - **Primary Language / Ecosystem**: Go
 - **Discovered Manifests / Configurations**: go.mod, README.md
-- **Stars / Engagement**: 46769 stars
+- **Stars / Engagement**: 46776 stars
 
 ---
 
@@ -1558,11 +1558,14 @@ RunDataset(const Dataset& d) {
 
 ### D3: Error Boundaries, Recovery & Rollbacks
 - Exception handling patterns and defect resolutions extracted from closed production bug issues:
-- **Issue #56209** (2026-11-30): **fix: preserve dimensions for nullable sparse vector indexes**
-  *Symptoms*: Fixes #56208  Nullable sparse vectors store only valid rows in their physical buffer. The Arrow path populated that buffer without updating the cached dimension, so the disk materializer could write a zero dimension even when rows contained nonzero term IDs. Maintain the maximum term ID plus one in `vec_dim_` during fill. Non-nullable rows update the cache as they are stored. Nullable input uses the existing bitmap compaction and updates the cache while copying valid physical rows. Consumers receive the filled block after decoding finishes. `Dim()` returns `vec_dim_` directly, so a growing index can read the cached dimension for each slice.  When loading sparse artifacts, accept an omitted dimension or the build adapter's `-1` sentinel as unspecified. This lets an all-NULL segment load its validity bitmap with dimension zero. A positive dimension supplied by the caller is preserved.  Two binlog round-trip cases are also covered. Successive nullable batches can use different logical-to-physical lookup tables because their valid-row counts differ. Lookups now find valid rows in either table. A present sparse vector with zero entries is encoded as an empty binary value, preserving its validity when the row's data pointer is null.  ## Regression coverage  - Extend the external Arrow conversion test to check the valid row count and dimension, including the highest supported term ID. - Cover repeated appends for both nullable and non-nullable fields, a bitmap slice crossing a byte 
+- **Issue #56244** (2026-12-01): **fix: resume recovery for a dropped legacy vchannel**
+  *Symptoms*: A rolling upgrade can interrupt the old flusher before it records a channel close in the legacy catalog. DataCoord still marks the channel checkpoint dropped, so GetChannelRecoveryInfo returns the dropped sentinel (empty MsgID with MaxUint64 timestamp). Migration treated that sentinel as a data integrity failure and aborted the whole pchannel recovery with "active legacy vchannel ... is dropped in DataCoord".  Detect the sentinel and reconcile the vchannel with the designed dropped lifecycle instead: mark it VCHANNEL_STATE_DROPPED, release its segment allocations (removing them from the recovery view and scheduling catalog deletion through RemovedSegmentIDs), and keep recovering the remaining vchannels. The DROPPED view filters replay beyond its checkpoint, so no data of the deleted collection is resurrected.  issue: #53996
+  **Post-Mortem & Fix Analysis**:
+  > [ci-v2-notice] Notice: New ci-v2 system is enabled for this PR.  To rerun ci-v2 checks, comment with: - /ci-rerun-code-check  // for ci-v2/code-check - /ci-rerun-code-check-macos  // for Code Checker MacOS (GitHub Actions) - /ci-rerun-build  // for ci-v2/build - /ci-rerun-build-all  // for ci-v2/build-all (multi-arch builds) - /ci-rerun-buildenv  // for ci-v2/build-env (build milvus-env builder images; update .env after the new tag is ready) - /ci-rerun-ut-integration  // for ci-v2/ut-integration, will rerun ci-v2/build - /ci-rerun-ut-go  // for ci-v2/ut-go, will rerun ci-v2/build - /ci-rerun-ut-cpp  // for ci-v2/ut-cpp - /ci-rerun-ut  // for all ci-v2/ut-integration, ci-v2/ut-go, ci-v2/ut-cpp, will rerun ci-v2/build - /ci-rerun-e2e-default  // for ci-v2/e2e-default - /ci-rerun-e2e-pulsar-wp  // for ci-v2/e2e-pulsar-wp (GCP branch-equivalent Pulsar + Woodpecker Python E2E) - /ci-rerun-e2e-amd  // for ci-v2/e2e-amd (e2e pool dispatcher) - /ci-rerun-e2e-dist-wp  // for ci-v2/e2e-dist-wp 
+  > <!-- ciloop-result-8261 --> ### :x: CI Loop Results  `6018e55`  | Stage | Result | Duration | Tests | |-------|--------|----------|-------| | :white_check_mark: Build | SUCCESS | 15.4min | - | | :white_check_mark: Code-Check | SUCCESS | 7.7min | - | | :white_check_mark: UT-Integration | SUCCESS | 27.7min | - | | :x: UT-GO | FAILURE | 26.2min | - | | :white_check_mark: UT-CPP-Cov | SUCCESS | 51.4min | 23355 total, 23355 passed, 0 failed |  **Total:** 92min | [Pipeline](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/8261/pipeline-overview/) | [Artifacts](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/8261/artifact) **C++ coverage phases:** Compile 25.3min · UT 21.8min · LCOV 4.0min  **Overall Coverage:** 79.9% **Diff Coverage:** Go 96.0% (24 hit, 1 miss, 25 measurable lines, 13 unmeasured) **Diff Coverage HTML:** [view changed lines](https://jenkins-milvus-ci.mi
 
-- **Issue #56208** (2026-11-30): **[Bug]: Nullable sparse disk indexes can build with dimension zero or fail to load all-NULL segments**
-  *Symptoms*: ## Reproduction  Reproduced on Milvus `master` at `d4f1164ad7` in an isolated C++ test using the external Arrow conversion and disk materializer code with Knowhere index version 11.  1. Feed a nullable `SPARSE_FLOAT_VECTOR` field from an external Arrow `Map<uint32, float32>` column. Use IP with `SPARSE_INVERTED_INDEX_TIERED`. 2. Feed three batches of three rows. In the first batch, make the middle row `{30108: 1.0}`. In the second, make the middle row `{2: 1.0}`. Make every other row NULL. Leave the sparse dimension unspecified. 3. Build the index and inspect the first two `uint32` values in the raw file before Knowhere opens it. 4. Separately, make every row NULL and load the resulting validity-only artifact with the dimension omitted or set to `-1`.  ## Actual behavior  The nullable Arrow fill path compacts valid rows but does not update the cached sparse dimension. In a 100,000-row run with 16 batches, the raw header contained `(80355, 0)` despite a valid term with ID 30108. Knowhere reported `sparse raw data row length is invalid` and returned `invalid binary set`. A 300-row, single-batch input with valid terms also reproduced the failure.  For the all-NULL segment, the build can publish the validity bitmap. Loading it rejects an omitted dimension or the unspecified-dimension sentinel `-1`. Passing `dim=0` loads the same bitmap successfully.  ## Expected behavior  The three-batch example should write `(2, 30109)` and a search for term 30108 should return logical row 1. An
+- **Issue #56243** (2026-12-01): **test: Set the local time tick in the WAL switchover replay test**
+  *Symptoms*: ## Summary  Set the message's local time tick in the successful append callback used by `TestReplicatedSwitchoverReplay`. The concurrent-delivery subtest runs the WAL lock and replication interceptors with a simulated downstream append. After a successful exclusive append, the lock interceptor reads the local time tick to invalidate transactions. The fixture previously set only the source timestamp in the replication header, which caused a panic before the test could check that exactly one write succeeded.  Related to #54571 and #55960. [Failing CI build](https://jenkins-milvus-ci.milvus.io/job/MILVUS-CI-V2-PR-PIPELINES/job/milvus-build-ut-ciloop-pipeline-for-tcus/8207/pipeline-overview/?selected-node=337).  ## Validation  - Reproduced the missing-time-tick panic with the original fixture on master. - Ran the full switchover replay test 100 times with the change and the replicate interceptor package once. All passed. - Local macOS validation used the pinned storage FFI header and abort-on-call link stubs for two unrelated segcore entry points missing from the installed native libraries. The WAL and replication code ran directly. 
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1579,753 +1582,1380 @@ RunDataset(const Dataset& d) {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `6a49fe96` (2026-11-30)
-**Commit Message**: fix: preserve dimensions for nullable sparse vector indexes (#56209)
+### Incident Patch 1: `aba20893` (2026-12-01)
+**Commit Message**: fix: account for logical field sizes in task memory estimates (#55916)
 
-Fixes #56208
+Related to #55910
 
-Nullable sparse vectors store only valid rows in their physical buffer.
-The Arrow path populated that buffer without updating the cached
-dimension, so the disk materializer could write a zero dimension even
-when rows contained nonzero term IDs. Maintain the maximum term ID plus
-one in `vec_dim_` during fill. Non-nullable rows update the cache as
-they are stored. Nullable input uses the existing bitmap compaction and
-updates the cache while copying valid physical rows. Consumers receive
-the filled block after decoding finishes. `Dim()` returns `vec_dim_`
-directly, so a growing index can read the cached dimension for each
-slice.
+TEXT index tasks can be underpriced when recorded column-group sizes
+contain LOB references instead of the text bodies. Prefer existing
+per-field logical totals validated against the segment's version, row
+count, and committed manifest. Exact totals include payload and validity
+bytes, including a known zero, and supply the shared input estimate for
+scalar and vector index builds. FMINDEX keeps its dedicated peak-memory
+model.
 
-When loading sparse artifacts, accept an omitted dimension or the build
-adapter's `-1` sentinel as unspecified. This lets an all-NULL segment
-load its validity bitmap with dimension zero. A positive dimension
-supplied by the caller is preserved.
+When a TEXT field has no valid total, estimate its input as
+`max(recorded field/group bytes, rows * 64 KiB)`. The 64 KiB per-row
+assumption is fixed in the estimator; existing index/stats memory
+factors apply afterward. For 100,000 rows, this is about 6.1 GiB of
+input and 12.2 GiB with the default 2x NGRAM factor. Larger recorded
+sizes are preserved. This is an assumed average width, not a schema
+length limit.
 
-Two binlog round-trip cases are also covered. Successive nullable
-batches can use different logical-to-physical lookup tables because
-their valid-row counts differ. Lookups now find valid rows in either
-table. A present sparse vector
+Stats tasks aggregate known logical totals before rounding validity bits
+and price unknown TEXT fields before applying encoded group caps to
+remaining fields. Other field fallback policies remain unchanged.
+Arithmetic saturates instead of overflowing. Estimation 
 
-**File**: `internal/core/src/common/FieldData.cpp` (modified, +34/-6)
+**File**: `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md` (modified, +35/-4)
 ```diff
-@@ -712,6 +712,39 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillFieldData(
-     const uint8_t* valid_data,
-     ssize_t total_element_count,
-     ssize_t offset) {
-+    auto copy_rows = [](const Type* src, size_t count, Type* dest) {
-+        if constexpr (std::is_trivially_copyable_v<Type>) {
-+            milvus::fastmem::FastMemcpy(dest, src, count * sizeof(Type));
-+        } else {
-+            std::copy_n(src, count, dest);
-+        }
-+    };
-+    FillNullableFieldData(
-+        field_data, valid_data, total_element_count, offset, copy_rows);
-+}
+@@ -137,7 +137,7 @@ variable-width distributions are not a strict bound.
+ | Task | Memory model |
+ |---|---|
+ | Vector/scalar index | Estimated field size x indexMemoryFactor; FM index uses its existing peak-memory model |
+-| Text/JSON/BM25 stats | Distinct input column groups/fields x statsMemoryFactor |
++| Text/JSON/BM25 stats | Known logical field bytes plus estimates for unknown fields x statsMemoryFactor |
+ | Sort compaction | Whole segment x statsMemoryFactor; sorting retains its input |
+ | Mix / schema-bump compaction | Streaming writer budget + concurrently live reader budgets + delete maps |
+ | L0 compaction | Deltalog bytes x l0CompactionMemoryFactor + target bloom-filter stats |
+@@ -155,16 +155,47 @@ meta.SupportsFieldProjection. That projection check recognizes StorageV3 with a
+ manifest; task memory estimation also treats StorageV2 with a manifest as
+ projecting. The paths share width helpers, not a single field-size policy.
+ 
+-For task memory estimates, VarChar uses the smaller of the recorded field/group
+-size and its schema bound: rows x (max_length + 4) plus the nullable bitmap.
++Task field estimates first use `meta.SegmentFieldLogicalSizes` to validate the
++statistics version, row count, and committed manifest binding. A present field
++entry supplies its payload bytes plus its validity bitmap, including a known
++zero. Zero payloads retain the index's CPU request and FM-index per-row model.
++TEXT payload includes inline and external bodies exactly once. Known
++totals are not capped by encoded group or segment sizes. Stats combines the
++selected known fields before rounding validity bits, prices unknown TEXT as
++described below, and estimates other fields through the existing group logic.
++A mixed known/unknown group can still
++include some encoded bytes of a known field in the unknown-field estimate.
++Unsigned logical counters and expanded task budgets saturate at `MaxInt64`.
 +
-+void
-+FieldDataSparseVectorImpl::FillFieldData(const void* field_data,
-+                                         const uint8_t* valid_data,
-+                                         ssize_t element_count,
-+                                         ssize_t offset) {
-+    auto copy_rows = [this](
-+                         const SparseRow* src, size_t count, SparseRow* dest) {
-+        CopyRowsAndUpdateDim(src, count, dest);
-+    };
-+    FillNullableFieldData(
-+        field_data, valid_data, element_count, offset, copy_rows);
-+}
++When a TEXT field has no valid logical total, its input estimate is
++`max(recorded field/group bytes, rows * 64 KiB)`. The fixed 64 KiB width is an
++assumed average, not a schema bound: TEXT writes do not enforce
++`max_length`. This covers missing historical statistics and compaction outputs
++that cannot measure reused LOB references without reading manifests, footers, or
++LOB bodies. Stats prices these unknown TEXT fields before applying encoded group
++caps to other unknown fields. Exact totals, including known zero, take precedence
++for all field types and index families. Ordinary indexes apply indexMemoryFactor;
++FMINDEX applies its own peak-memory model to the same field input.
 +
-+template <typename Type, bool is_type_entire_row>
-+template <typename CopyRows>
-+void
-+FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
-+    const void* field_data,
-+    const uint8_t* valid_data,
-+    ssize_t total_element_count,
-+    ssize_t offset,
-+    CopyRows copy_rows) {
-     AssertInfo(this->nullable_, "requires nullable to be true");
-     if (total_element_count == 0) {
-         return;
-@@ -782,12 +815,7 @@ FieldDataVectorImpl<Type, is_type_entire_row>::FillFieldData(
-         auto source_data = static_cast<const Type*>(field_data);
-         auto target_data = this->data_.data() + this->valid_count_ * this->dim_;
-         auto count = valid_count * this->dim_;
--        if constexpr (std::is_trivially_copyable_v<Type>) {
--            milvus::fastmem::FastMemcpy(
--                target_data, source_data, count * sizeof(Type));
--        } else {
--            std::copy_n(source_data, count, target_data);
--        }
-+        copy_rows(source_data, count, target_data);
-         this->valid_count_ += valid_count;
-     }
++For 100,000 unknown TEXT rows, the input estimate is 6,553,600,000 bytes
++(about 6.1 GiB), and the default 2x NGRAM budget is about 12.2 GiB. Larger recorded
++sizes are retained. A task whose budget exceeds every worker can still run
++through the existing idle-worker oversized path. The assumption can undercount
++fields whose actual average width exceeds 64 KiB. Logical input bytes exclude reader
++and index allocation overhead; the factors and memory floor remain resource
++estimates, not RSS bounds. Schemas or index parameters that have not been resolved
++still use the existing uncached segment fallback.
++
++For other fields without logical totals, VarChar uses the smaller of the recorded
++field/group size and its schema bound: rows x (max_length + 4) plus the nullable bitmap.
+ Without a valid schema bound, the recorded size is retained. A projecting
+ reader can cap non-nullable fixed-width fields at their schema width. For a
+ nullable fixed-width field, the estimator keeps the recorded size when available.
+ The fallback schema bound for a nullable fixed-dimension vector includes its
+ validity bitmap and `4 * (rows + 1)` bytes for Arrow offsets. V2 file readers
+ keep the whole-group estimate for fixed-width fields. The VarChar cap estimates
+ field input, not the peak memory of decoding a whole group. Stats deduplicates
+-shared column groups as logical input; parallel field readers and index-building
++shared groups among the remaining unknown fields; parallel field readers and index-building
+ allocations are additional overhead represented by the stats factor, not a
+ proven upper bound on RSS.
  
 ```
 
-**File**: `internal/core/src/common/FieldData.h` (modified, +48/-16)
+**File**: `internal/datacoord/index/task.go` (modified, +4/-1)
 ```diff
-@@ -254,9 +254,9 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
-                 if (it != l2p_map.end()) {
-                     return it->second;
-                 }
--                return -1;
-             }
--            if (logical_offset < static_cast<int64_t>(l2p_vec.size())) {
-+            // Appends can use different mappings depending on their valid count.
-+            if (static_cast<size_t>(logical_offset) < l2p_vec.size()) {
-                 return l2p_vec[logical_offset];
-             }
-             return -1;
-@@ -321,6 +321,16 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- 
-     LogicalToPhysicalMapping l2p_mapping_;
- 
-+ protected:
-+    // The copy runs under tell_mutex_ and receives only the compact valid rows.
-+    template <typename CopyRows>
-+    void
-+    FillNullableFieldData(const void* field_data,
-+                          const uint8_t* valid_data,
-+                          ssize_t element_count,
-+                          ssize_t offset,
-+                          CopyRows copy_rows);
-+
-  public:
-     using FieldDataImpl<Type, is_type_entire_row>::FieldDataImpl;
-     using FieldDataImpl<Type, is_type_entire_row>::resize_field_data;
-@@ -369,8 +379,8 @@ class FieldDataVectorImpl : public FieldDataImpl<Type, is_type_entire_row> {
- class FieldDataSparseVectorImpl
-     : public FieldDataVectorImpl<knowhere::sparse::SparseRow<SparseValueType>,
-                                  true> {
--    using Base =
--        FieldDataVectorImpl<knowhere::sparse::SparseRow<SparseValueType>, true>;
-+    using SparseRow = knowhere::sparse::SparseRow<SparseValueType>;
-+    using Base = FieldDataVectorImpl<SparseRow, true>;
- 
-  public:
-     // Bring base class FillFieldData overloads into scope (for nullable support)
-@@ -381,8 +391,7 @@ class FieldDataSparseVectorImpl
-                                        int64_t total_num_rows = 0)
-         : FieldDataVectorImpl<knowhere::sparse::SparseRow<SparseValueType>,
-                               true>(
--              /*dim=*/1, data_type, nullable, total_num_rows),
--          vec_dim_(0) {
-+              /*dim=*/1, data_type, nullable, total_num_rows) {
-         AssertInfo(data_type == DataType::VECTOR_SPARSE_U32_F32,
-                    "invalid data type for sparse vector");
-     }
-@@ -412,27 +421,36 @@ class FieldDataSparseVectorImpl
- 
-     void
-     FillFieldData(const void* source, ssize_t element_count) override {
-+        if (nullable_) {
-+            FillFieldData(source, nullptr, element_count, 0);
-+            return;
-+        }
-         if (element_count == 0) {
-             return;
-         }
--
-         std::lock_guard lck(tell_mutex_);
-         if (length_ + element_count > get_num_rows()) {
-             FieldDataImpl::resize_field_data(length_ + element_count);
-         }
--        auto ptr =
--            static_cast<const knowhere::sparse::SparseRow<SparseValueType>*>(
--                source);
--        for (int64_t i = 0; i < element_count; ++i) {
--            auto& row = ptr[i];
--            vec_dim_ = std::max(vec_dim_, row.dim());
--        }
--        std::copy_n(ptr, element_count, data_.data() + length_);
-+        CopyRowsAndUpdateDim(static_cast<const SparseRow*>(source),
-+                             element_count,
-+                             data_.data() + length_);
-         length_ += element_count;
-     }
- 
-+    void
-+    FillFieldData(const void* field_data,
-+                  const uint8_t* valid_data,
-+                  ssize_t element_count,
-+                  ssize_t offset) override;
-+
-     void
-     FillFieldData(const std::shared_ptr<arrow::BinaryArray>& array) override {
-+        if (nullable_) {
-+            FieldDataImpl::FillFieldData(
-+                std::static_pointer_cast<arrow::Array>(array));
-+            return;
-+        }
-         auto n = array->length();
-         if (n == 0) {
-             return;
-@@ -443,12 +461,14 @@ class FieldDataSparseVectorImpl
-             FieldDataImpl::resize_field_data(length_ + n);
-         }
- 
-+        auto dim = vec_dim_;
-         for (int64_t i = 0; i < array->length(); ++i) {
-             auto view = array->GetView(i);
-             auto& row = data_[length_ + i];
-             row = CopyAndWrapSparseRow(view.data(), view.size());
--            vec_dim_ = std::max(vec_dim_, row.dim());
-+            dim = std::max(dim, row.dim());
-         }
-+        vec_dim_ = dim;
-         length_ += n;
-     }
- 
-@@ -458,6 +478,18 @@ class FieldDataSparseVectorImpl
-     }
- 
-  private:
-+    void
-+    CopyRowsAndUpdateDim(const SparseRow* source,
-+                         size_t count,
-+                         SparseRow* dest) {
-+        auto dim = vec_dim_;
-+        for (size_t i = 0; i < count; ++i) {
-+            dest[i] = source[i];
-+            dim = std::max(dim, dest[i].dim());
-+        }
-+        vec_dim_ = dim;
-+    }
-+
-     int64_t vec_dim_ = 0;
- };
- 
+@@ -174,8 +174,11 @@ func (it *indexBuildTask) GetTaskResource() taskcommon.Resource {
+ 		fieldID := it.indexMeta.GetFieldIDByIndexID(it.CollectionID, it.IndexID)
+ 		fieldSize := taskresource.EstimateFieldSize(segment, coll.Schema, fieldID)
+ 		if fieldSize <= 0 {
+-			return taskresource.Default(), false
++			if _, known := meta.SegmentFieldLogicalSizes(segment.SegmentInfo).GetFields()[fieldID]; !known {
++				return taskresource.Default(), false
++			}
+ 		}
++		// A known zero still needs the index's CPU and FM-index row overhead.
+ 		if indexType == indexparamcheck.IndexFMINDEX {
+ 			return taskresource.FMIndex(EstimateFMIndexBuildPeakBytes(fieldSize, segment.GetNumOfRows(), indexParams)), true
+ 		}
 ```
 
-**File**: `internal/core/src/index/contracts/query/VectorReaderTest.cpp` (modified, +25/-16)
+**File**: `internal/datacoord/index/task_resource_test.go` (modified, +135/-0)
 ```diff
-@@ -623,22 +623,31 @@ TEST(VectorReaderContractTest, AllNullSparseIndexAcceptsEmptyRetrieval) {
-         persisted, storage::Generation::V1V2);
-     storage::LoadOptions options;
-     options.params = adapted.params;
--    auto reader =
--        LoaderRegistry::Instance()
--            .Lookup(adapted.family)
--            .Load({OpenedIndexSource{LegacyIndexSource{source, false}},
--                   options,
--                   milvus::index::test::TestIndexCacheConfig()})
--            ->CreateReader(nullptr);
--    ASSERT_NE(reader, nullptr);
--    const auto* vectors = dynamic_cast<const IVectorReader*>(reader.get());
--    ASSERT_NE(vectors, nullptr);
--    EXPECT_TRUE(vectors->HasValidData());
--    EXPECT_EQ(vectors->ValidCount(), 0);
--    EXPECT_EQ(vectors->GetSparseVector(GenIdsDataset(0, nullptr)), nullptr);
--    const int64_t null_id = 0;
--    EXPECT_ANY_THROW(static_cast<void>(
--        vectors->GetSparseVector(GenIdsDataset(1, &null_id))));
-+    auto check_loaded = [&](int64_t expected_dim) {
-+        SCOPED_TRACE(options.params.dump());
-+        auto reader =
-+            LoaderRegistry::Instance()
-+                .Lookup(adapted.family)
-+                .Load({OpenedIndexSource{LegacyIndexSource{source, false}},
-+                       options,
-+                       milvus::index::test::TestIndexCacheConfig()})
-+                ->CreateReader(nullptr);
-+        ASSERT_NE(reader, nullptr);
-+        const auto* vectors = dynamic_cast<const IVectorReader*>(reader.get());
-+        ASSERT_NE(vectors, nullptr);
-+        EXPECT_EQ(vectors->Dim(), expected_dim);
-+        EXPECT_TRUE(vectors->HasValidData());
-+        EXPECT_EQ(vectors->ValidCount(), 0);
-+        EXPECT_EQ(vectors->GetSparseVector(GenIdsDataset(0, nullptr)), nullptr);
-+        const int64_t null_id = 0;
-+        EXPECT_ANY_THROW(static_cast<void>(
-+            vectors->GetSparseVector(GenIdsDataset(1, &null_id))));
-+    };
-+    check_loaded(8);
-+    options.params[DIM_KEY] = -1;
-+    check_loaded(0);
-+    options.params.erase(DIM_KEY);
-+    check_loaded(0);
+@@ -36,6 +36,7 @@ import (
+ 	"github.com/milvus-io/milvus/internal/datacoord/taskresource"
+ 	catalogmocks "github.com/milvus-io/milvus/internal/metastore/mocks"
+ 	"github.com/milvus-io/milvus/internal/metastore/model"
++	"github.com/milvus-io/milvus/internal/storagev2/packed"
+ 	"github.com/milvus-io/milvus/internal/util/indexparamcheck"
+ 	"github.com/milvus-io/milvus/pkg/v3/common"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+@@ -105,6 +106,140 @@ func TestTaskResource_IndexScalar(t *testing.T) {
+ 	assert.Equal(t, taskresource.Index(1000*64, false), it.GetTaskResource())
  }
  
- }  // namespace
-```
-
-**File**: `internal/core/src/index/vector/VectorLoadUtils.h` (modified, +6/-0)
-```diff
-@@ -234,6 +234,12 @@ ParseNormalizedLoadMetadata(const Config& params, LoadBackend backend) {
- inline void
- ParseVectorShapeMetadata(const Config& params, NormalizedLoadMetadata& result) {
-     result.runtime_dim = ReadInt64(params, DIM_KEY);
-+    // An all-null sparse segment has no term IDs to infer a dimension from.
-+    // Accept the same unspecified dimension sentinel as the build adapter.
-+    if (result.physical_type == DataType::VECTOR_SPARSE_U32_F32 &&
-+        result.runtime_dim.value_or(-1) == -1) {
-+        result.runtime_dim = 0;
-+    }
-     if (result.runtime_dim.has_value() &&
-         (*result.runtime_dim < 0 ||
-          (*result.runtime_dim == 0 &&
-```
-
-**File**: `internal/core/src/indexbuilder/VectorDiskBuildMaterializer.cpp` (modified, +7/-7)
-```diff
-@@ -351,10 +351,8 @@ VectorDiskBuildMaterializer::Add(const FieldDataPtr& batch) {
-         if (vector_array_) {
-             batch_vectors = ValidateEmbeddingList(*batch, physical_rows);
-         } else if (value_type_ == DataType::VECTOR_SPARSE_U32_F32) {
--            ValidateSparse(*batch, physical_rows);
--            const auto* sparse =
--                dynamic_cast<const FieldData<SparseFloatVector>*>(batch.get());
--            raw_dim_ = std::max(raw_dim_, sparse->Dim());
-+            raw_dim_ =
-+                std::max(raw_dim_, ValidateSparse(*batch, physical_rows));
-         } else {
-             ValidateDense(*batch, physical_rows);
-         }
-@@ -715,16 +713,17 @@ VectorDiskBuildMaterializer::ValidateDense(FieldDataBase& batch,
-                expected);
- }
- 
--void
-+int64_t
- VectorDiskBuildMaterializer::ValidateSparse(FieldDataBase& batch,
-                                             size_t physical_rows) const {
-     auto* sparse = dynamic_cast<FieldData<SparseFloatVector>*>(&batch);
-     AssertInfo(sparse != nullptr,
-                "sparse disk vector field-data has the wrong layout");
--    if (sparse->Dim() < 0 || (dim_ > 0 && sparse->Dim() > dim_)) {
-+    const auto batch_dim = sparse->Dim();
-+    if (batch_dim < 0 || (dim_ > 0 && batch_dim > dim_)) {
-         ThrowInfo(DataFormatBroken,
-                   "sparse disk vector dimension {} exceeds {}",
--                  sparse->Dim(),
-+                  batch_dim,
-                   dim_);
-     }
-     const auto* rows = static_cast<
-@@ -749,6 +748,7 @@ VectorDiskBuildMaterializer::ValidateSparse(FieldDataBase& batch,
-                   batch.DataSize(),
-                   data_bytes);
-     }
-+    return batch_dim;
- }
- 
- size_t
-```
-
-**File**: `internal/core/src/indexbuilder/VectorDiskBuildMaterializer.h` (modified, +1/-1)
-```diff
-@@ -152,7 +152,7 @@ class VectorDiskBuildMaterializer final : public BuildInputMaterializer {
-     void
-     ValidateDense(FieldDataBase& batch, size_t physical_rows) const;
- 
--    void
-+    int64_t
-     ValidateSparse(FieldDataBase& batch, size_t physical_rows) const;
- 
-     size_t
-```
-
-**File**: `internal/core/src/indexbuilder/VectorDiskBuildSessionTest.cpp` (modified, +84/-0)
-```diff
-@@ -32,6 +32,8 @@
- #include "common/Schema.h"
- #include "index/contracts/query/IVectorReader.h"
- #include "indexbuilder/test_utils/SourceBuildTestUtils.h"
-+#include "knowhere/index/index_factory.h"
-+#include "knowhere/sparse_utils.h"
- #include "milvus-storage/common/constants.h"
- #include "milvus-storage/packed/writer.h"
- 
-@@ -161,6 +163,88 @@ TEST_F(VectorDiskBuildSessionTest, ValidRowsKeepOffsetsAfterMissingPrefix) {
-     EXPECT_EQ(result.seg_offsets_.front(), id);
- }
- 
-+class NullableSparseDiskBuildTest : public SourceBuildTest,
-+                                    public ::testing::WithParamInterface<bool> {
-+};
++func TestTaskResource_IndexFieldLogicalSize(t *testing.T) {
++	paramtable.Init()
++	params := paramtable.Get()
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceIndexMemoryFactor.Key, "2"))
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceMinTaskMemory.Key, "1MB"))
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceDefaultCPU.Key, "1"))
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceVectorIndexCPU.Key, "8"))
++	t.Cleanup(func() {
++		params.Reset(params.DataCoordCfg.TaskResourceIndexMemoryFactor.Key)
++		params.Reset(params.DataCoordCfg.TaskResourceMinTaskMemory.Key)
++		params.Reset(params.DataCoordCfg.TaskResourceDefaultCPU.Key)
++		params.Reset(params.DataCoordCfg.TaskResourceVectorIndexCPU.Key)
++	})
 +
-+TEST_P(NullableSparseDiskBuildTest, BuildAndLoadWithUnknownDimension) {
-+    constexpr auto index_type = "SPARSE_INVERTED_INDEX_TIERED";
-+    if (!knowhere::IndexFactory::GetIndexFeatures().count(index_type)) {
-+        GTEST_SKIP() << "Tiered sparse index unavailable";
-+    }
-+    const bool all_null = GetParam();
-+    constexpr int64_t logical_rows = 9;
-+    auto prepared =
-+        Prepare(DataType::VECTOR_SPARSE_U32_F32,
-+                DataType::NONE,
-+                true,
-+                index_type,
-+                logical_rows,
-+                -1,
-+                {{knowhere::meta::METRIC_TYPE, knowhere::metric::IP}});
-+    ASSERT_EQ(prepared.request.family, index::families::kVectorDisk);
-+    prepared.request.params[index::INDEX_ENGINE_VERSION] =
-+        knowhere::Version::GetMaximumVersion().VersionNumber();
-+    auto& files = std::get<V1BinlogBuildSource>(prepared.request.source).files;
-+    std::vector<std::string> paths;
-+    for (uint32_t batch_dim : {30109U, 3U, 0U}) {
-+        const uint8_t valid = !all_null && batch_dim != 0 ? 0b010 : 0;
-+        knowhere::sparse::SparseRow<float> row(valid ? 1 : 0);
-+        if (valid) {
-+            row.set_at(0, batch_dim - 1, 1.0F);
-+        }
-+        auto data = storage::CreateFieldData(
-+            DataType::VECTOR_SPARSE_U32_F32, DataType::NONE, true, 1);
-+        data->FillFieldData(&row, &valid, 3, 0);
-+        paths.push_back(directory_->Path() + "/insert/" +
-+                        std::to_string(paths.size() + 1));
-+        files = {paths.back()};
-+        WriteInsert(prepared, data);
-+    }
-+    files = paths;
-+    BuildSession session(prepared.request, prepared.file_manager_context);
-+    session.LoadData();
-+    ASSERT_TRUE(session.TryReserveBuild());
-+    session.Build();
-+    const auto stats = session.Publish();
-+    if (all_null) {
-+        ASSERT_EQ(stats.Files().size(), 1);
-+        EXPECT_NE(stats.Files()[0].file_name.find("valid_data"),
-+                  std::string::npos);
-+    }
-+    knowhere::sparse::SparseRow<float> row(1);
-+    row.set_at(0, 30108, 1.0F);
-+    auto query = GenDataset(1, 30109, &row);
-+    query->SetIsSparse(true);
-+    for (bool omit_dim : {false, true}) {
-+        if (omit_dim) {
-+            prepared.request.params.erase(DIM_KEY);
-+        } else {
-+            prepared.request.params[DIM_KEY] = -1;
-+        }
-+        auto owner = Open(prepared, stats);
-+        const auto* reader =
-+            dynamic_cast<const index::IVectorReader*>(owner.get());
-+        ASSERT_NE(reader, nullptr);
-+        EXPECT_EQ(reader->Dim(), all_null ? 0 : 30109);
-+        EXPECT_TRUE(reader->HasValidData());
-+        EXPECT_EQ(reader->ValidCount(), all_null ? 0 : 2);
-+        for (int64_t i = 0; i < logical_rows; ++i) {
-+            EXPECT_EQ(reader->IsRowValid(i), !all_null && (i == 1 || i == 4));
-+        }
-+        index::VectorSearchParams params{.metric_type_ = knowhere::metric::IP,
-+                                         .topk_ = 1};
-+        SearchResult result;
-+        reader->Search(query, params, BitsetView{}, result);
-+        ASSERT_EQ(result.seg_offsets_.size(), 1);
-+        EXPECT_EQ(result.seg_offsets_[0], all_null ? INVALID_SEG_OFFSET : 1);
-+    }
++	for _, tc := range []struct {
++		name         string
++		indexType    string
++		fieldType    schemapb.DataType
++		payloadBytes uint64
++		validityBits uint64
++		wantCPU      int64
++		wantMemory   int64
++	}{
++		{"ngram payload", "NGRAM", schemapb.DataType_Text, 1 << 30, 0, 1, 2 << 30},
++		{"inverted payload", "INVERTED", schemapb.DataType_Text, 1 << 30, 0, 1, 2 << 30},
++		{"varchar payload", "INVERTED", schemapb.DataType_VarChar, 32000000, 0, 1, 64000000},
++		// Half the million 128-dimensional vectors are null: 256 MB of values
++		// plus a 125 KB validity bitmap, with the existing 2x index factor.
++		{"nullable vector payload", "HNSW", schemapb.DataType_FloatVector, 256000000, 1000000, 8, 512250000},
++		// With the default FM parameters, the suffix-array phase determines
++		// these peaks for one million VARCHAR rows (including empty values).
++		{"fmindex payload", indexparamcheck.IndexFMINDEX, schemapb.DataType_VarChar, 32000000, 0, 1, 373930884},
++		{"ngram known zero", "NGRAM", schemapb.DataType_Text, 0, 0, 1, 1 << 20},
++		{"inverted known zero", "INVERTED", schemapb.DataType_Text, 0, 0, 1, 1 << 20},
++		{"fmindex known zero", indexparamcheck.IndexFMINDEX, schemapb.DataType_VarChar, 0, 0, 1, 64930884},
++		{"empty sparse vectors", "SPARSE_INVERTED_INDEX", schemapb.DataType_SparseFloatVector, 0, 0, 8, 1 << 20},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			mt, im := fixtureIndexMeta(t, taskresource.NewFixtureMeta(true))
++			schema := taskresource.FixtureSchema()
++			schema.Fields[2].DataType = tc.fieldType
++			schema.Fields[2].TypeParams = nil
++			schema.Fields[2].Nullable = tc.validityBits > 0
++			switch tc.fieldType {
++			case schemapb.DataType_VarChar:
++				schema.Fields[2].TypeParams = []*commonpb.KeyValuePair{{Key: common.MaxLengthKey, Value: "64"}}
++			case schemapb.DataType_FloatVector:
++				schema.Fields[2].TypeParams = []*commonpb.KeyValuePair{{Key: common.DimKey, Value: "128"}}
++			}
++			taskresource.PutFixtureSchema(mt, schema)
++			idx := im.Indexes[1][4]
++			idx.FieldID = 102
++			idx.IndexParams = []*commonpb.KeyValuePair{{Key: common.IndexTypeKey, Value: tc.indexType}}
++			taskresource.UpdateFixtureSegment(mt, func(seg *datapb.SegmentInfo) {
++				seg.Level = datapb.SegmentLevel_L1
++				seg.ManifestPath = packed.MarshalManifestPath("files/insert_log/1/2/3", 1)
++				seg.FieldLogicalSizesManifest = seg.ManifestPath
++				seg.Stats.FieldLogicalSizes = &datapb.FieldLogicalSizes{
++					Version: 1, RowCount: taskresource.BigFixtureRows,
++					Fields: map[int64]*datapb.FieldLogicalSize{102: {PayloadBytes: tc.payloadBytes, ValidityBits: tc.validityBits}},
++				}
++				if tc.fieldType == schemapb.DataType_FloatVector {
++					seg.Stats.NullCounts = map[int64]int64{102: taskresource.BigFixtureRows / 2}
++				}
++				// Shared groups and TEXT references are not the field's logical size.
++				seg.Stats.LoadResource = &datapb.LoadResourceStatistics{
++					ColumnGroups: []*datapb.ColumnGroupStatistics{
++						{GroupId: 0, FieldIds: []int64{101, 102}, MemorySize: 512 << 20},
++					},
++				}
++				if tc.fieldType == schemapb.DataType_FloatVector {
++					// Nullable vector storage also carries (rows+1) int32 offsets;
++					// logical field bytes exclude that physical representation.
++					seg.Stats.LoadResource.ColumnGroups = []*datapb.ColumnGroupStatistics{
++						{GroupId: 102, FieldIds: []int64{102}, MemorySize: 260125004},
++					}
++					seg.Stats.InsertBinlogSize = 796125004
++				}
++			})
++
++			it := bigFixtureIndexTask(mt, im)
++			assert.Equal(t, taskcommon.Resource{CPU: tc.wantCPU, Memory: tc.wantMemory}, it.GetTaskResource())
++		})
++	}
 +}
 +
-+INSTANTIATE_TEST_SUITE_P(NullableSegments,
-+                         NullableSparseDiskBuildTest,
-+                         ::testing::Bool());
-+
- }  // namespace
- }  // namespace milvus::indexbuilder::test
- 
++func TestTaskResource_IndexUnkn
 ```
 
-**File**: `internal/core/src/storage/DataCodecTest.cpp` (modified, +89/-4)
+**File**: `internal/datacoord/stats/task_resource_test.go` (modified, +51/-0)
 ```diff
-@@ -289,6 +289,11 @@ TEST(storage, ExternalSparseMapAndStructNormalize) {
-                 DataType::VECTOR_SPARSE_U32_F32, DataType::NONE, true, 1, 3);
-             data->FillFieldData(std::make_shared<arrow::ChunkedArray>(arrays));
-             EXPECT_EQ(data->get_num_rows(), 3);
-+            EXPECT_EQ(data->get_valid_rows(), 2);
-+            EXPECT_EQ(std::static_pointer_cast<
-+                          milvus::FieldData<milvus::SparseFloatVector>>(data)
-+                          ->Dim(),
-+                      18);
-             // Existing encoded sparse columns remain a zero-copy pass-through.
-             EXPECT_EQ(storage::NormalizeExternalArrow(binary, meta), binary);
-         }
-@@ -298,6 +303,77 @@ TEST(storage, ExternalSparseMapAndStructNormalize) {
-         auto view = boundary->GetView(0);
-         auto sparse = CopyAndWrapSparseRow(view.data(), view.size());
-         EXPECT_EQ(sparse.dim(), 4294967295LL);
-+        for (bool nullable : {false, true}) {
-+            milvus::FieldData<milvus::SparseFloatVector> all_valid(
-+                DataType::VECTOR_SPARSE_U32_F32, nullable);
-+            all_valid.FillFieldData(boundary);
-+            EXPECT_EQ(all_valid.get_valid_rows(), 1);
-+            EXPECT_EQ(all_valid.Dim(), 4294967295LL);
-+        }
-+    }
-+}
-+
-+TEST(storage, SparseVectorDimensionAcrossAppends) {
-+    using Row = knowhere::sparse::SparseRow<SparseValueType>;
-+    Row rows[] = {Row(1), Row(1)};
-+    rows[0].set_at(0, 4096, 1.0f);
-+    rows[1].set_at(0, 2, 1.0f);
-+
-+    for (bool nullable : {false, true}) {
-+        SCOPED_TRACE(nullable);
-+        milvus::FieldData<milvus::SparseFloatVector> field(
-+            DataType::VECTOR_SPARSE_U32_F32, nullable);
-+        EXPECT_EQ(field.Dim(), 0);
-+        field.FillFieldData(&rows[1], 1);
-+        EXPECT_EQ(field.Dim(), 3);
-+
-+        if (nullable) {
-+            // Bits [6, 10) describe NULL, rows[0], NULL, rows[1].
-+            const uint8_t validity[] = {0x80, 0x02};
-+            field.FillFieldData(rows, validity, 4, 6);
-+        } else {
-+            field.FillFieldData(rows, 2);
-+        }
-+        EXPECT_EQ(field.Dim(), 4097);
-+
-+        field.FillFieldData(&rows[1], 1);
-+        if (nullable) {
-+            const uint8_t validity = 0;
-+            field.FillFieldData(nullptr, &validity, 3, 0);
-+        }
-+        EXPECT_EQ(field.get_valid_rows(), 4);
-+        EXPECT_EQ(field.Dim(), 4097);
-+    }
-+}
-+
-+TEST(storage, NullableSparseRowsAcrossDifferentValidityDensities) {
-+    using Row = knowhere::sparse::SparseRow<SparseValueType>;
-+    Row rows[] = {Row(1), Row(1), Row(1)};
-+    rows[0].set_at(0, 4096, 1.0f);
-+    rows[1].set_at(0, 2, 1.0f);
-+    rows[2].set_at(0, 7, 1.0f);
-+    milvus::FieldData<milvus::SparseFloatVector> field(
-+        DataType::VECTOR_SPARSE_U32_F32, true);
-+
-+    field.FillFieldData(&rows[0], 1);
-+    const uint8_t validity[] = {0, 1};  // Only row 8 of the 16 is valid.
-+    field.FillFieldData(&rows[1], validity, 16, 0);
-+    field.FillFieldData(&rows[2], 1);
-+
-+    ASSERT_EQ(field.get_num_rows(), 18);
-+    EXPECT_EQ(field.get_valid_rows(), 3);
-+    EXPECT_EQ(field.Dim(), 4097);
-+    size_t physical = 0;
-+    for (int64_t logical = 0; logical < 18; ++logical) {
-+        SCOPED_TRACE(logical);
-+        const auto* row = static_cast<const Row*>(field.RawValue(logical));
-+        if (logical == 0 || logical == 9 || logical == 17) {
-+            ASSERT_NE(row, nullptr);
-+            EXPECT_EQ(row->dim(), rows[physical].dim());
-+            ++physical;
-+        } else {
-+            EXPECT_EQ(row, nullptr);
-+        }
-     }
+@@ -20,11 +20,15 @@ import (
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
++	"github.com/stretchr/testify/require"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
+ 	"github.com/milvus-io/milvus/internal/datacoord/taskresource"
++	"github.com/milvus-io/milvus/internal/storagev2/packed"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/datapb"
+ 	"github.com/milvus-io/milvus/pkg/v3/proto/indexpb"
++	"github.com/milvus-io/milvus/pkg/v3/taskcommon"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
+ 	"github.com/milvus-io/milvus/pkg/v3/util/typeutil"
+ )
+@@ -66,6 +70,53 @@ func TestTaskResource_StatsTargetsFields(t *testing.T) {
+ 	assert.Less(t, st.GetTaskResource().Memory, taskresource.Stats(taskresource.BigFixtureRows*(taskresource.SystemFieldsBytesPerRow+8+512+64)).Memory)
  }
  
-@@ -2311,10 +2387,15 @@ TEST(storage, InsertDataSparseFloatVectorNullable) {
-     int num_rows = 100;
++func TestTaskResource_StatsUnknownText(t *testing.T) {
++	paramtable.Init()
++	params := paramtable.Get()
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceStatsMemoryFactor.Key, "2"))
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceMinTaskMemory.Key, "1MB"))
++	require.NoError(t, params.Save(params.DataCoordCfg.TaskResourceDefaultCPU.Key, "1"))
++	t.Cleanup(func() {
++		params.Reset(params.DataCoordCfg.TaskResourceStatsMemoryFactor.Key)
++		params.Reset(params.DataCoordCfg.TaskResourceMinTaskMemory.Key)
++		params.Reset(params.DataCoordCfg.TaskResourceDefaultCPU.Key)
++	})
++
++	for _, tc := range []struct {
++		name       string
++		recorded   int64
++		wantMemory int64
++	}{
++		// Unknown TEXT uses 1000 rows at 64 KiB before the 2x stats factor.
++		// The group's reference bytes must not cap that input estimate.
++		{"reference group below fallback", 8 << 20, 131072000},
++		{"recorded input above fallback", 96 << 20, 192 << 20},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			mt := taskresource.NewFixtureMeta(false)
++			schema := taskresource.FixtureSchema()
++			field := typeutil.GetFieldByID(schema, 102)
++			field.DataType = schemapb.DataType_Text
++			field.TypeParams = []*commonpb.KeyValuePair{
++				{Key: "enable_match", Value: "true"}, {Key: "enable_analyzer", Value: "true"},
++			}
++			taskresource.PutFixtureSchema(mt, schema)
++			taskresource.UpdateFixtureSegment(mt, func(seg *datapb.SegmentInfo) {
++				seg.Level = datapb.SegmentLevel_L1
++				seg.ManifestPath = packed.MarshalManifestPath("files/insert_log/1/2/3", 1)
++				seg.Stats.InsertBinlogSize = tc.recorded + 536000
++				seg.Stats.LoadResource = &datapb.LoadResourceStatistics{
++					ColumnGroups: []*datapb.ColumnGroupStatistics{{GroupId: 102, FieldIds: []int64{102}, MemorySize: tc.recorded}},
++				}
++			})
++			st := newStatsTask(&indexpb.StatsTask{
++				CollectionID: 1, SegmentID: 3, TaskID: 7, SubJobType: indexpb.StatsSubJob_TextIndexJob,
++			}, 1, mt, nil, nil, nil, nil)
++			assert.Equal(t, taskcommon.Resource{CPU: 1, Memory: tc.wantMemory}, st.GetTaskResource())
++		})
++	}
++}
++
+ // TestTaskResource_StatsSchemaCacheMiss: without a schema the targeted fields
+ // cannot be told apart, so the whole segment is charged -- and that answer is
+ // not cached, so the schema arriving later shrinks the price.
+```
+
+**File**: `internal/datacoord/taskresource/resource.go` (modified, +64/-15)
+```diff
+@@ -18,6 +18,7 @@ package taskresource
  
-     for (int null_percent : {0, 20, 100}) {
-+        SCOPED_TRACE(null_percent);
-         int valid_count = num_rows * (100 - null_percent) / 100;
-         bool is_nullable = true;
-         auto vecs = milvus::segcore::GenerateRandomSparseFloatVector(
-             valid_count, kTestSparseDim, kTestSparseVectorDensity);
-+        if (valid_count > 0) {
-+            vecs[valid_count - 1] =
-+                knowhere::sparse::SparseRow<SparseValueType>{};
-+        }
+ import (
+ 	"context"
++	"math"
+ 	"slices"
+ 	"sync/atomic"
  
-         FieldDataPtr field_data;
-         std::vector<uint8_t> valid_data((num_rows + 7) / 8, 0);
-@@ -2342,6 +2423,9 @@ TEST(storage, InsertDataSparseFloatVectorNullable) {
-             std::make_shared<milvus::storage::PayloadReader>(field_data);
-         storage::InsertData insert_data(payload_reader);
-         storage::FieldDataMeta field_data_meta{100, 101, 102, 103};
-+        field_data_meta.field_schema.set_data_type(
-+            ToProtoDataType(DataType::VECTOR_SPARSE_U32_F32));
-+        field_data_meta.field_schema.set_nullable(true);
-         insert_data.SetFieldDataMeta(field_data_meta);
-         insert_data.SetTimestamps(0, 100);
+@@ -66,7 +67,11 @@ func ClampMemory(memory int64) int64 {
+ }
  
-@@ -2359,18 +2443,19 @@ TEST(storage, InsertDataSparseFloatVectorNullable) {
-         ASSERT_EQ(new_payload->get_num_rows(), num_rows);
-         ASSERT_EQ(new_payload->IsNullable(), is_n
+ func scaled(size int64, factor float64) int64 {
+-	return int64(float64(size) * factor)
++	value := float64(size) * factor
++	if value >= float64(math.MaxInt64) {
++		return math.MaxInt64
++	}
++	return int64(value)
+ }
+ 
+ // Default is the answer when a task's inputs are gone for good: a
+@@ -368,11 +373,24 @@ func StatsInputSize(segment *meta.SegmentInfo, schema *schemapb.CollectionSchema
+ 	for _, fieldID := range fields {
+ 		remaining[fieldID] = struct{}{}
+ 	}
++	known := meta.SegmentFieldLogicalSizes(segment.SegmentInfo)
++	var measured []*datapb.FieldLogicalSize
+ 	var size int64
+-	// StatsInputSize counts distinct input bytes, not peak RSS. Text and JSON
+-	// workers build fields concurrently, and V2 may decode the same group in
+-	// several readers. Stats' expansion factor budgets that extra work; this
+-	// deduplicated input is not a hard bound on those allocations.
++	for fieldID := range remaining {
++		if field, ok := known.GetFields()[fieldID]; ok {
++			measured = append(measured, field)
++			delete(remaining, fieldID)
++		} else if typeutil.GetFieldByID(schema, fieldID).GetDataType() == schemapb.DataType_Text {
++			size = meta.SaturatingAdd(size, EstimateFieldSize(segment, schema, fieldID))
++			delete(remaining, fieldID)
++		}
++	}
++	size = meta.SaturatingAdd(size, logicalSizeBytes(measured...))
++	// Logical totals and unknown TEXT estimates can include external LOB bodies,
++	// so encoded groups must not cap them. Other unknown fields retain the group
++	// estimate, which may include encoded bytes of fields already priced. Parallel
++	// readers and index allocations remain covered by the stats factor; these
++	// input estimates are not a hard bound on peak RSS.
+ 	chargeGroup := func(groupID int64, members []int64, groupSize int64) {
+ 		if groupSize <= 0 {
+ 			return
+@@ -384,7 +402,7 @@ func StatsInputSize(segment *meta.SegmentInfo, schema *schemapb.CollectionSchema
+ 				delete(remaining, fieldID)
+ 			}
+ 		}
+-		size += min(requestedSize, groupSize)
++		size = meta.SaturatingAdd(size, min(requestedSize, groupSize))
+ 	}
+ 	for _, group := range segment.GetBinlogs() {
+ 		var groupSize int64
+@@ -398,7 +416,7 @@ func StatsInputSize(segment *meta.SegmentInfo, schema *schemapb.CollectionSchema
+ 		chargeGroup(group.GetGroupId(), group.GetFieldIds(), group.GetMemorySize())
+ 	}
+ 	for fieldID := range remaining {
+-		size += EstimateFieldSize(segment, schema, fieldID)
++		size = meta.SaturatingAdd(size, EstimateFieldSize(segment, schema, fieldID))
+ 	}
+ 	return size
+ }
+@@ -467,41 +485,72 @@ func decodesWholeColumnGroup(segment *meta.SegmentInfo) bool {
+ 	return segment.GetStorageVersion() == storage.StorageV2 && segment.GetManifestPath() == ""
+ }
+ 
++// logicalSizeBytes combines validated field totals before rounding validity
++// bits. Counters are uint64 on the wire; task budgets saturate at MaxInt64.
++func logicalSizeBytes(fields ...*datapb.FieldLogicalSize) int64 {
++	var size, remainingBits int64
++	for _, field := range fields {
++		size = meta.SaturatingAdd(size,
++			int64(min(field.PayloadBytes, uint64(math.MaxInt64))), int64(field.ValidityBits/8))
++		remainingBits += int64(field.ValidityBits % 8)
++	}
++	return meta.SaturatingAdd(size, meta.CeilDiv(remainingBits, 8))
++}
++
++// unknownTextBytesPerRow is a conservative average-width assumption, not a
++// schema limit. Exact logical totals and larger recorded sizes take precedence.
++const unknownTextBytesPerRow = 64 * 1024
++
+ // EstimateFieldSize estimates field input bytes for index and stats task
+ // memory. Legacy scalar slots use the inspectors' estimates based on
+ // meta.EstimateFieldsReadSize and meta.SupportsFieldProjection instead. Those
+ // paths share fixed-width helpers, but not the full estimation policy.
+ //
+-//  1. The size meta recorded for the field (recordedFieldSize: its own
++//  1. A validated V3 logical-size entry, including a known zero. It covers the
++//     current manifest and row count, and includes TEXT bodies stored in LOBs.
++//     Logical bytes are not capped by encoded column-group or segment sizes.
++//  2. Unknown TEXT uses the larger of its recorded size and rows times
++//     64 KiB. This is an assumed average
++//     width, not a schema limit; TEXT writes do not enforce max_length.
++//     Encoded group and segment sizes do not cap this estimate either.
++//  3. Otherwise the size meta recorded for the field (recordedFieldSize: its own
+ //     FieldBinlog in storage v1, its column group in v2, and the column group
+ //     in Stats.LoadResource for a v3 manifest segment). VarChar is capped at
+ //     its schema upper bound so a shared group's other fields do not inflate
+ //     its price. Non-nullable fixed-width fields are capped at their exact width
+ //     when the reader projects them; StorageV2 file reads retain the whole-group
+ //     size for those fields. The VarChar cap estim
+```
+
+**File**: `internal/datacoord/taskresource/resource_test.go` (modified, +206/-3)
+```diff
+@@ -17,6 +17,7 @@
+ package taskresource
+ 
+ import (
++	"math"
+ 	"testing"
+ 
+ 	"github.com/stretchr/testify/assert"
+@@ -422,6 +423,208 @@ func TestEstimateFieldSize(t *testing.T) {
+ 	assert.Equal(t, total, EstimateFieldSize(v3, unsizable, 102))
+ }
+ 
++func TestEstimateUnknownTextFieldSize(t *testing.T) {
++	paramtable.Init()
++	for _, tc := range []struct {
++		name     string
++		rows     int64
++		recorded int64
++		want     int64
++	}{
++		{"references omit LOB bodies", 100_000, 24 * 100_000, 6_553_600_000},
++		{"recorded payload exceeds row estimate", 10, 2 << 20, 2 << 20},
++		{"no recorded field size", 100_000, 0, 6_553_600_000},
++		{"row multiplication saturates", math.MaxInt64, 24, math.MaxInt64},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			segment := &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
++				ID: 3, NumOfRows: tc.rows, StorageVersion: storage.StorageV3,
++				Level: datapb.SegmentLevel_L1, ManifestPath: packed.MarshalManifestPath("files/insert_log/1/2/3", 1),
++				Stats: &datapb.Statistics{
++					InsertBinlogSize: 256,
++					LoadResource: &datapb.LoadResourceStatistics{ColumnGroups: []*datapb.ColumnGroupStatistics{
++						{GroupId: 0, FieldIds: []int64{102}, MemorySize: tc.recorded},
++					}},
++				},
++			}}
++			schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{{FieldID: 102, DataType: schemapb.DataType_Text}}}
++			assert.Equal(t, tc.want, EstimateFieldSize(segment, schema, 102))
++		})
++	}
++}
++
++func TestTextFieldSizeUsesLogicalStatsWhenAvailable(t *testing.T) {
++	paramtable.Init()
++	segment := &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
++		ID: 3, NumOfRows: 10, StorageVersion: storage.StorageV3, Level: datapb.SegmentLevel_L1,
++		ManifestPath: packed.MarshalManifestPath("files/insert_log/1/2/3", 1),
++		Stats:        &datapb.Statistics{InsertBinlogSize: 256},
++	}}
++	schema := &schemapb.CollectionSchema{Fields: []*schemapb.FieldSchema{{FieldID: 102, DataType: schemapb.DataType_Text}}}
++	assert.EqualValues(t, 655_360, EstimateFieldSize(segment, schema, 102))
++	segment.FieldLogicalSizesManifest = segment.ManifestPath
++	segment.Stats.FieldLogicalSizes = &datapb.FieldLogicalSizes{
++		Version: storage.FieldLogicalSizeVersion, RowCount: 10,
++		Fields: map[int64]*datapb.FieldLogicalSize{102: {PayloadBytes: 500}},
++	}
++	assert.EqualValues(t, 500, EstimateFieldSize(segment, schema, 102), "a valid logical total replaces the fallback")
++}
++
++func TestEstimateFieldSizeLogicalSizes(t *testing.T) {
++	paramtable.Init()
++	for _, tc := range []struct {
++		name   string
++		change func(*meta.SegmentInfo, *schemapb.CollectionSchema)
++		want   int64
++	}{
++		{name: "payload exceeds encoded group and segment", want: 1000},
++		{name: "known zero", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.Stats.FieldLogicalSizes.Fields[102].PayloadBytes = 0
++		}, want: 0},
++		{name: "unsigned payload saturates the resource budget", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.Stats.FieldLogicalSizes.Fields[102].PayloadBytes = math.MaxUint64
++		}, want: math.MaxInt64},
++		{name: "nullable bitmap", change: func(segment *meta.SegmentInfo, schema *schemapb.CollectionSchema) {
++			schema.Fields[0].Nullable = true
++			segment.Stats.FieldLogicalSizes.Fields[102].ValidityBits = 9
++		}, want: 1002},
++		{name: "unmeasured field", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			delete(segment.Stats.FieldLogicalSizes.Fields, 102)
++		}, want: 9 * 64 * 1024},
++		{name: "legacy segment", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.Stats.FieldLogicalSizes = nil
++			segment.FieldLogicalSizesManifest = ""
++		}, want: 9 * 64 * 1024},
++		{name: "replaced manifest", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.ManifestPath = packed.MarshalManifestPath("files/insert_log/1/2/3", 2)
++		}, want: 9 * 64 * 1024},
++		{name: "changed row count", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.NumOfRows++
++		}, want: 10 * 64 * 1024},
++		{name: "unknown statistics version", change: func(segment *meta.SegmentInfo, _ *schemapb.CollectionSchema) {
++			segment.Stats.FieldLogicalSizes.Version++
++		}, want: 9 * 64 * 1024},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			manifest := packed.MarshalManifestPath("files/insert_log/1/2/3", 1)
++			segment := &meta.SegmentInfo{SegmentInfo: &datapb.SegmentInfo{
++				ID: 3, NumOfRows: 9, StorageVersion: storage.StorageV3, Level: datapb.SegmentLevel_L1,
++				ManifestPath: manifest, FieldLogicalSizesManifest: manifest,
++				Stats: &datapb.Statistics{
++					InsertBinlogSize: 256,
++					LoadResource: &datapb.LoadResourceStatistics{ColumnGroups: []*datapb.ColumnGroupStatistics{
++						{GroupId: 0, FieldIds: []int64{102, 103}, MemorySize: 64},
++					}},
++					FieldLogicalSizes: &datapb.FieldLogicalSizes{
++						Version: storage.FieldLogicalSizeVersion, RowCount: 9,
++						Fields: map[int64
 ```
 
 ---
 
-### Incident Patch 2: `d7717d36` (2026-11-30)
-**Commit Message**: fix: continue recovering collections after releasing an expired loading one (#54251)
+### Incident Patch 2: `bf5f2197` (2026-12-01)
+**Commit Message**: fix: bound Proxy metadata cache fill RPCs (#55864)
 
-issue: #53714
+A Proxy cache miss holds the read side of `fillMu` across coordinator
+and schema RPCs. A stalled fetch can keep cache invalidation waiting,
+including an invalidation RootCoord needs to finish a DDL callback.
 
-`CollectionManager.Recover` releases a loading collection once its
-recover times hit `queryCoord.collectionRecoverTimes`, then does `break`
-instead of `continue`. So every collection after it in catalog order
-(ascending collection ID) never gets loaded into memory. Their
-partitions then fail the orphan check in `putPartition` and Recover
-returns a collection not loaded error. The invalid-replica branch right
-above already uses `continue`.
+Apply one deadline per collection, partition, or database fill. The
+singleflight leader uses the earlier of its caller deadline and
+`proxy.metaCacheFillTimeout` (60 seconds by default).
+`DescribeCollection` and the streaming schema lookup share this budget.
+A deadline error caused by the fill timer returns retryable service
+unavailability. Caller cancellations and specific coordinator errors
+keep their original meaning.
 
-I just changed the `break` to `continue`. This only covers item 4 of
-#53714 (the early exit in `Recover`). The other items are out of scope:
-releasing collections RootCoord no longer knows, reconcile on recovery,
-and promotion observability.
+The cap also covers background-context lookups in search/query timestamp
+selection, insert/upsert collection lookup and the rate limiter.
 
-## Testing
+The gRPC client selects and pins the active connection under the same
+lock used for retirement. Existing calls can drain on the old
+connection. A waiter uses the replacement if one exists. If the dialed
+connection was reset and the client is still open, acquisition reports
+retryable service unavailability so the next allowed attempt can redial.
+An explicit client close sto
 
-`TestRecoverLoadingCollection` now also puts the lowest-ID loading
-collection at the recover limit, recovers, and checks that it gets
-released while the rest are recovered with `RecoverTimes` incremented.
-
-What I ran:
-- `go/packages` type check of `./internal/querycoordv2/meta` with
-`-tags=dynamic,test` (tests included): 0 errors.
-- `gofmt -l internal/querycoordv2/meta/`: clean.
-- Traced the new t
-
-**File**: `internal/querycoordv2/meta/collection_manager.go` (modified, +1/-1)
+**File**: `docs/design-docs/design_docs/20260716-proxy-metacache-id-inverted-index.md` (modified, +3/-3)
 ```diff
-@@ -159,7 +159,7 @@ func (m *CollectionManager) Recover(ctx context.Context) error {
- 				mlog.Info(ctx, "recover loading collection times reach limit, release collection",
- 					mlog.FieldCollectionID(collection.CollectionID),
- 					mlog.Int32("recoverTimes", collection.RecoverTimes))
--				break
-+				continue
- 			}
- 			// update recoverTimes meta in etcd
- 			collection.RecoverTimes += 1
+@@ -81,14 +81,14 @@ Deleted: the (db,name)-keyed primary, the single-pointer by-id index and its I0
+ | partition DDL invalidation | O(db collections + aliases) | **O(1)** |
+ | DropDatabase invalidation | O(db entries) + O(all partitions) | O(db's cached collections), batched (rare op) |
+ | AlterDatabase invalidation | O(db entries) + O(all partitions) | **O(1)** (`dbInfo` only) |
+-| write-lock hold, any invalidation | O(N) | **O(1)** (plus draining in-flight fills, caller-context-governed) |
++| write-lock hold, any invalidation | O(N) | **O(1)** (plus draining in-flight fills, whose RPCs are capped by `proxy.metaCacheFillTimeout`) |
+ | background reclamation | — | none (evictions clean synchronously) |
+ 
+ ## 3. Concurrency
+ 
+ - Lock order: `fillMu` → `m.mu`. RPCs are never made under `m.mu`; fills hold only `fillMu.RLock` across their RPC.
+ - Cache hits touch neither `fillMu` nor any invalidation state; fills don't block each other; only rare invalidations take the exclusive side.
+-- **Caller-owned fill deadline.** Collection, partition and database fills pass the API context through unchanged; MetaCache does not impose a shorter timeout than the caller selected. An invalidation therefore waits until the slowest in-flight fill completes or its caller/transport cancels it. Because Go's `RWMutex` blocks NEW readers once a writer is queued (`a blocked Lock call excludes new readers`), a deadline-less RPC wedged below the transport can pin `fillMu`, the RootCoord synchronous cache-expiration ack behind it, and subsequent fills. This is an explicit contract choice: request/RPC deadline policy belongs at the API or coordinator-client boundary, not inside a metadata cache.
++- **Fill deadlines.** The singleflight leader uses one deadline for all RPCs in a fill, including the streaming schema lookup after DescribeCollection. The earlier of the leader’s deadline and `proxy.metaCacheFillTimeout` applies (default 60 seconds). This also bounds RPCs initiated with background contexts by search/query timestamp selection, insert/upsert validation, and the rate limiter. Even propagating a request context at those sites would leave the RPC unbounded when the client has no deadline. Joiners share the leader’s result. The limit applies after acquiring the read lock and does not bound the entire DDL. If the fill’s timer ends an RPC, the Proxy reports retryable service unavailability.
+ - Deadlock-freedom vs rootcoord: DDL ack callbacks release the meta lock before the expiration fan-out, so a fill's describe RPC is never blocked by the DDL whose invalidation is draining that fill. Proxy-side, `RemovePartition`'s ensure-describe runs *before* taking the write side.
+ - Trade-offs, accepted by design: an invalidation (and hence the broadcast ack) waits for the slowest in-flight fill; duplicate/late broadcasts over-invalidate (one extra re-describe) instead of being version-filtered.
+ 
+@@ -101,7 +101,7 @@ Deleted: the (db,name)-keyed primary, the single-pointer by-id index and its I0
+ ## 5. Remaining, out of scope
+ 
+ 1. **Unbounded cache**: primary entries live until invalidated; needs an LRU/TTL bound for working sets beyond memory.
+-1. **Shard `fillMu` per collection/database**: today one global fill gate means a fill for database A gates an invalidation for database B until that fill returns under its caller/transport context. Sharding the gate so a fill only gates invalidations for its own collection/database would remove the cross-tenant coupling entirely. Deliberately NOT done yet: invalidations are rare, and a sharded gate must still preserve the "drain all fills of this database before a database DDL" semantics; adopt if cross-tenant wait shows up in practice.
++1. **Shard `fillMu` per collection/database**: today one global fill gate means a fill for database A gates an invalidation for database B until that fill returns under its bounded RPC context. Sharding the gate so a fill only gates invalidations for its own collection/database would remove the cross-tenant coupling entirely. Deliberately NOT done yet: invalidations are rare, and a sharded gate must still preserve the "drain all fills of this database before a database DDL" semantics; adopt if cross-tenant wait shows up in practice.
+ 2. **Lock-free reads via concurrent maps**: the hint-plus-validation design makes the read chain tolerant of torn multi-map views (entries are immutable once written and ids are never reused, so a torn read can only demote live→miss and never dead→hit, and a lost/early hint just costs one describe) — so `collections`/`nameIdx`/`aliasInfo` can each become a `typeutil.ConcurrentMap` (Go 1.24+ `sync.Map`) with eviction using `CompareAndDelete` to unlink a hint only while it still points at the evicted entry, removing `m.mu` from the hot read path entirely. This was impossible in the old transactionally-synced design (the doc's earlier "no cross-map consistency" objection) and is now a mechanical swap. Deliberately NOT done yet: `mu.RLock` on
 ```
 
-**File**: `internal/querycoordv2/meta/collection_manager_test.go` (modified, +17/-0)
+**File**: `internal/proxy/meta_cache_test.go` (modified, +5/-4)
 ```diff
-@@ -404,6 +404,23 @@ func (suite *CollectionManagerSuite) TestRecoverLoadingCollection() {
- 		}
- 	}
+@@ -4789,12 +4789,11 @@ func TestMetaCache_RemoveDatabaseEvictsAllCollectionsAcrossBatch(t *testing.T) {
+ 	assertMetaCacheByIDConsistent(t, cache)
+ }
  
-+	// a collection reaching the limit must not stop the following ones from recovering
-+	limit := paramtable.Get().QueryCoordCfg.CollectionRecoverTimesLimit.GetAsInt32()
-+	expired := mgr.GetCollection(ctx, suite.collections[0]).Clone()
-+	expired.RecoverTimes = limit
-+	expiredPartitions := lo.Map(mgr.GetPartitionsByCollection(ctx, expired.GetCollectionID()), func(partition *Partition, _ int) *Partition {
-+		partition = partition.Clone()
-+		partition.RecoverTimes = limit
-+		return partition
-+	})
-+	suite.NoError(mgr.PutCollection(ctx, expired, expiredPartitions...))
-+	suite.clearMemory()
-+	suite.NoError(mgr.Recover(ctx))
-+	suite.Nil(mgr.GetCollection(ctx, suite.collections[0]))
-+	for _, collectionID := range suite.collections[1:] {
-+		suite.Equal(int32(3), mgr.GetCollection(ctx, collectionID).GetRecoverTimes())
+-// TestMetaCache_FillPreservesCallerDeadlineAndOrdersInvalidation verifies that
+-// MetaCache does not shorten the API deadline while still ordering a cache fill
+-// before a concurrent invalidation. The invalidation must wait until the caller
+-// cancels the fill; there is intentionally no MetaCache-specific timeout.
++// An earlier caller deadline still governs the fill and its cancellation releases the gate.
+ func TestMetaCache_FillPreservesCallerDeadlineAndOrdersInvalidation(t *testing.T) {
+ 	metacache.MockPublishedSchemaForTest(t)
++	paramtable.Get().Save(Params.ProxyCfg.MetaCacheFillTimeout.Key, "60")
++	defer paramtable.Get().Reset(Params.ProxyCfg.MetaCacheFillTimeout.Key)
+ 	rootCoord := mocks.NewMockMixCoordClient(t)
+ 	rootCoord.EXPECT().ListPolicy(mock.Anything, mock.Anything).Return(&internalpb.ListPolicyResponse{
+ 		Status: merr.Success(),
+@@ -4852,6 +4851,8 @@ func TestMetaCache_FillPreservesCallerDeadlineAndOrdersInvalidation(t *testing.T
+ 	select {
+ 	case err := <-fillDone:
+ 		assert.ErrorIs(t, err, context.Canceled)
++		assert.NotErrorIs(t, err, merr.ErrServiceUnavailable,
++			"a fill ended by its caller must not be reported as the MetaCache bound")
+ 	case <-time.After(time.Second):
+ 		t.Fatal("the fill did not return after its caller was canceled")
+ 	}
+```
+
+**File**: `internal/proxy/metacache/fill_context_test.go` (added, +209/-0)
+```diff
+@@ -0,0 +1,209 @@
++package metacache
++
++import (
++	"context"
++	"runtime"
++	"testing"
++	"testing/synctest"
++	"time"
++
++	"github.com/bytedance/mockey"
++	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
++
++	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
++	"github.com/milvus-io/milvus-proto/go-api/v3/schemapb"
++	"github.com/milvus-io/milvus/internal/distributed/streaming"
++	"github.com/milvus-io/milvus/internal/mocks"
++	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func TestMetaCacheFillDeadline(t *testing.T) {
++	param := &paramtable.Get().ProxyCfg.MetaCacheFillTimeout
++	for _, value := range []string{"0", "-1", "invalid"} {
++		t.Run(value, func(t *testing.T) {
++			paramtable.Get().Save(param.Key, value)
++			defer paramtable.Get().Reset(param.Key)
++			require.Equal(t, param.DefaultValue, param.GetValue())
++		})
 +	}
 +
- 	// test recover loading collection reach limit
- 	for i := 0; i < int(paramtable.Get().QueryCoordCfg.CollectionRecoverTimesLimit.GetAsInt32()); i++ {
- 		mlog.Info(suite.ctx, "stupid", mlog.Int("count", i))
++	ctx, cancel := context.WithTimeoutCause(t.Context(), 0, errFillTimeout)
++	defer cancel()
++	for _, err := range []error{context.DeadlineExceeded, status.Error(codes.DeadlineExceeded, "coordinator call timed out")} {
++		failure := fillError(ctx, err)
++		require.ErrorIs(t, failure, err)
++		wire := merr.Status(failure)
++		require.Equal(t, merr.Code(merr.ErrServiceUnavailable), wire.GetCode())
++		require.True(t, wire.GetRetriable())
++	}
++
++	notFound := merr.WrapErrCollectionNotFound("c")
++	require.Equal(t, notFound, fillError(ctx, notFound))
++	parent, stop := context.WithDeadline(t.Context(), time.Now().Add(-time.Second))
++	defer stop()
++	fill, stopFill := newFillContext(parent)
++	defer stopFill()
++	require.Equal(t, context.DeadlineExceeded, fillError(fill, fill.Err()))
++}
++
++func TestMetaCacheFillTimeoutReleasesBlockedInvalidation(t *testing.T) {
++	for _, kind := range []string{"collection", "partition", "database"} {
++		t.Run(kind, func(t *testing.T) {
++			key := paramtable.Get().ProxyCfg.MetaCacheFillTimeout.Key
++			paramtable.Get().Save(key, "60")
++			defer paramtable.Get().Reset(key)
++			root := mocks.NewMockMixCoordClient(t)
++			cache, err := NewMetaCache(root)
++			require.NoError(t, err)
++			defer cache.Close()
++
++			// An RWMutex waiter inside a synctest bubble prevents its clock
++			// from advancing. Run the invalidation on the real scheduler.
++			startInvalidation, invalidated := make(chan struct{}), make(chan struct{})
++			go func() {
++				select {
++				case <-startInvalidation:
++					cache.RemoveDatabaseInfo(context.Background(), "db")
++				case <-t.Context().Done():
++				}
++				close(invalidated)
++			}()
++			writerWatchdog := time.NewTimer(5 * time.Second)
++			defer writerWatchdog.Stop()
++			synctest.Test(t, func(t *testing.T) {
++				ctx := context.Background()
++				started, abort := make(chan struct{}), make(chan struct{})
++				defer close(abort)
++				park := func(ctx context.Context) error {
++					close(started)
++					select {
++					case <-ctx.Done():
++						return ctx.Err()
++					case <-abort:
++						return context.Canceled
++					}
++				}
++				fillDone := make(chan error, 1)
++				switch kind {
++				case "collection":
++					root.EXPECT().DescribeCollection(mock.Anything, mock.Anything).RunAndReturn(
++						func(ctx context.Context, _ *milvuspb.DescribeCollectionRequest, _ ...grpc.CallOption) (*milvuspb.DescribeCollectionResponse, error) {
++							return nil, park(ctx)
++						})
++					go func() {
++						_, err := cache.GetCollectionID(ctx, "db", "c")
++						fillDone <- err
++					}()
++				case "partition":
++					schema, err := NewSchemaInfo(&schemapb.CollectionSchema{
++						Name: "c", Fields: []*schemapb.FieldSchema{{FieldID: 100, Name: "id", DataType: schemapb.DataType_Int64, IsPrimaryKey: true}},
++					})
++					require.NoError(t, err)
++					cache.collections[1] = &CollectionInfo{CollID: 1, DBName: "db", Schema: schema}
++					cache.nameIdx["db"] = map[string]int64{"c": 1}
++					root.EXPECT().ShowPartitions(mock.Anything, mock.Anything).RunAndReturn(
++						func(ctx context.Context, _ *milvuspb.ShowPartitionsRequest, _ ...grpc.CallOption) (*milvuspb.ShowPartitionsResponse, error) {
++							return nil, park(ctx)
++						})
++					go func() {
++						_, err := cache.GetPartitionInfos(ctx, "db", "c")
++						fillDone <- err
++					}()
++				case "database":
++					root.EXPECT().DescribeDatabase(mock.Anything, mock.Anything).RunAndReturn(
++						func(ctx context.Context, _ *rootcoordpb.DescribeDatabaseRequest, _ ...grpc.CallOption) (*rootcoordpb.DescribeDatabaseResponse, error) {
++							return nil, park(ctx)
++						})
++					go func() {
++						_, err := cache.GetDatabaseInfo(ctx, "db")
++						fillDone <- err
++					}()
++				}
++
++				select {
++				case <-started:
++				case err := <-fillDone:
++					t.Fatalf("fill returned before reaching %s RPC: %v", kind, err)
++				case <-time.After(time.Minute):
++					t.Fatal("fill did not reach RPC")
++				}
++				if cache.
+```
+
+**File**: `internal/proxy/metacache/meta_cache.go` (modified, +35/-10)
+```diff
+@@ -22,9 +22,12 @@ import (
+ 	"strconv"
+ 	"strings"
+ 	"sync"
++	"time"
+ 
+ 	"github.com/cockroachdb/errors"
+ 	"github.com/samber/lo"
++	"google.golang.org/grpc/codes"
++	"google.golang.org/grpc/status"
+ 
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/commonpb"
+ 	"github.com/milvus-io/milvus-proto/go-api/v3/milvuspb"
+@@ -211,11 +214,9 @@ type MetaCache struct {
+ 	// broadcasting) -- no timestamp comparison needed, and it also covers
+ 	// write-backs the floor could not (alias resolution entries, RequestTime==0
+ 	// responses from older rootcoords).
+-	// Costs, accepted by design: an invalidation waits for the slowest in-flight
+-	// fill. Fill RPCs preserve the caller's context and do not impose a shorter
+-	// MetaCache-specific deadline, so callers must provide an appropriate
+-	// deadline (or rely on the coordinator client's transport policy). Fills
+-	// issued while an invalidation is pending briefly block behind it.
++	// A queued invalidation waits for all active fills and blocks new fills.
++	// Bound the coordinator and schema RPCs inside each flight so even callers
++	// without a deadline eventually release the read lock.
+ 	// Cache HITS never touch this lock; fills don't block each other.
+ 	// Lock order: fillMu before m.mu. Deadlock-free against rootcoord: ack
+ 	// callbacks release the meta lock before the expiration fan-out, so a fill's
+@@ -487,6 +488,23 @@ func BuildPartitionCacheKey(collectionID typeutil.UniqueID) string {
+ 	return buildPartitionCacheKey(collectionID)
+ }
+ 
++var errFillTimeout = errors.New("meta cache fill exceeded proxy.metaCacheFillTimeout")
++
++func newFillContext(ctx context.Context) (context.Context, context.CancelFunc) {
++	timeout := paramtable.Get().ProxyCfg.MetaCacheFillTimeout.GetAsDuration(time.Second)
++	return context.WithTimeoutCause(ctx, timeout, errFillTimeout)
++}
++
++func fillError(ctx context.Context, err error) error {
++	// Only relabel a deadline error caused by our own timer. A coordinator
++	// can return a more specific failure at the same time as the timer fires.
++	if context.Cause(ctx) == errFillTimeout &&
++		(errors.Is(err, context.DeadlineExceeded) || status.Code(err) == codes.DeadlineExceeded) {
++		return merr.WrapErrServiceUnavailableErr(err, "%s", errFillTimeout)
++	}
++	return err
++}
++
+ func (m *MetaCache) updateWithSingleflight(
+ 	ctx context.Context,
+ 	key string,
+@@ -503,7 +521,10 @@ func (m *MetaCache) updateWithSingleflight(
+ 	defer m.fillMu.RUnlock()
+ 
+ 	collection, err, _ := m.sfGlobal.Do(key, func() (*CollectionInfo, error) {
+-		info, err := m.update(ctx, database, collectionName, collectionID)
++		fillCtx, cancel := newFillContext(ctx)
++		defer cancel()
++		info, err := m.update(fillCtx, database, collectionName, collectionID)
++		err = fillError(fillCtx, err)
+ 		if h := m.testHookBeforeSingleflightReturn; h != nil {
+ 			h()
+ 		}
+@@ -858,9 +879,11 @@ func (m *MetaCache) GetPartitionInfos(ctx context.Context, database, collectionN
+ 		// Partition-key status is fixed at creation, so the resolved schema answers
+ 		// it; ShowPartitions stays ID-addressed so a same-name recreate cannot leak in.
+ 		isPartitionKey := collection.Schema.IsPartitionKeyCollection()
+-		resp, err := m.showPartitions(ctx, rpcDB, "", collectionID)
++		fillCtx, cancel := newFillContext(ctx)
++		defer cancel()
++		resp, err := m.showPartitions(fillCtx, rpcDB, "", collectionID)
+ 		if err != nil {
+-			return nil, err
++			return nil, fillError(fillCtx, err)
+ 		}
+ 		partitions := make([]*PartitionInfo, 0)
+ 		for i, name := range resp.PartitionNames {
+@@ -1329,9 +1352,11 @@ func (m *MetaCache) GetDatabaseInfo(ctx context.Context, database string) (*Data
+ 	m.fillMu.RLock()
+ 	defer m.fillMu.RUnlock()
+ 	dbInfo, err, _ := m.sfDB.Do(database, func() (*DatabaseInfo, error) {
+-		resp, err := m.describeDatabase(ctx, database)
++		fillCtx, cancel := newFillContext(ctx)
++		defer cancel()
++		resp, err := m.describeDatabase(fillCtx, database)
+ 		if err != nil {
+-			return nil, err
++			return nil, fillError(fillCtx, err)
+ 		}
+ 
+ 		m.mu.Lock()
+```
+
+**File**: `internal/util/grpcclient/client.go` (modified, +40/-30)
+```diff
+@@ -59,21 +59,12 @@ type clientConnWrapper[T GrpcComponent] struct {
+ 	// nodeID is the identity captured by this connection's interceptors.
+ 	nodeID int64
+ 	conn   *grpc.ClientConn
+-	mut    sync.RWMutex
+-}
+-
+-func (c *clientConnWrapper[T]) Pin() {
+-	c.mut.RLock()
+-}
+-
+-func (c *clientConnWrapper[T]) Unpin() {
+-	c.mut.RUnlock()
++	calls  sync.WaitGroup // grpcClientMtx protects call registration against retirement.
+ }
+ 
+ func (c *clientConnWrapper[T]) Close() error {
+ 	if c.conn != nil {
+-		c.mut.Lock()
+-		defer c.mut.Unlock()
++		c.calls.Wait()
+ 		return c.conn.Close()
+ 	}
+ 	return nil
+@@ -239,16 +230,19 @@ func (c *ClientBase[T]) SetNewGrpcClientFunc(f func(cc *grpc.ClientConn) T) {
+ 	c.newGrpcClient = f
+ }
+ 
+-// GetGrpcClient returns grpc client
++// GetGrpcClient returns the result of a connection lookup without pinning it.
+ func (c *ClientBase[T]) GetGrpcClient(ctx context.Context) (*clientConnWrapper[T], error) {
++	return c.getGrpcClient(ctx, false)
++}
++
++func (c *ClientBase[T]) getGrpcClient(ctx context.Context, pin bool) (*clientConnWrapper[T], error) {
+ 	if err := ctx.Err(); err != nil {
+ 		return nil, err
+ 	}
+ 	c.grpcClientMtx.RLock()
+ 	if !c.closed && c.grpcClient != nil {
+-		wrapper := c.grpcClient
+-		c.grpcClientMtx.RUnlock()
+-		return wrapper, nil
++		defer c.grpcClientMtx.RUnlock()
++		return c.activeClientLocked(pin)
+ 	}
+ 	c.grpcClientMtx.RUnlock()
+ 	c.grpcClientMtx.Lock()
+@@ -257,9 +251,8 @@ func (c *ClientBase[T]) GetGrpcClient(ctx context.Context) (*clientConnWrapper[T
+ 		return nil, grpc.ErrClientConnClosing
+ 	}
+ 	if c.grpcClient != nil {
+-		wrapper := c.grpcClient
+-		c.grpcClientMtx.Unlock()
+-		return wrapper, nil
++		defer c.grpcClientMtx.Unlock()
++		return c.activeClientLocked(pin)
+ 	}
+ 	if c.closedCh == nil {
+ 		c.closedCh = make(chan struct{})
+@@ -287,13 +280,32 @@ func (c *ClientBase[T]) GetGrpcClient(ctx context.Context) (*clientConnWrapper[T
+ 			return nil, err
+ 		}
+ 		c.grpcClientMtx.RLock()
+-		closed := c.closed
+-		c.grpcClientMtx.RUnlock()
+-		if closed {
++		defer c.grpcClientMtx.RUnlock()
++		if c.closed {
++			return nil, grpc.ErrClientConnClosing
++		}
++		if pending.err != nil || !pin {
++			return pending.wrapper, pending.err
++		}
++		// A successful dial can be retired or replaced before this waiter wakes.
++		return c.activeClientLocked(true)
++	}
++}
++
++// The caller holds grpcClientMtx. Reset and Close must take its write side
++// before retiring the wrapper and waiting for its registered calls.
++func (c *ClientBase[T]) activeClientLocked(pin bool) (*clientConnWrapper[T], error) {
++	wrapper := c.grpcClient
++	if wrapper == nil {
++		if c.closed {
+ 			return nil, grpc.ErrClientConnClosing
+ 		}
+-		return pending.wrapper, pending.err
++		return nil, merr.WrapErrServiceUnavailableMsg("gRPC connection retired before acquisition")
+ 	}
++	if pin {
++		wrapper.calls.Add(1)
++	}
++	return wrapper, nil
+ }
+ 
+ func (c *ClientBase[T]) finishConnectionAttempt(ctx context.Context, pending *connectionAttempt[T]) {
+@@ -302,13 +314,12 @@ func (c *ClientBase[T]) finishConnectionAttempt(ctx context.Context, pending *co
+ 	err := c.connect(ctx)
+ 	pending.cancel()
+ 	c.grpcClientMtx.Lock()
+-	if err == nil && c.grpcClient == nil {
+-		// Close/reset may win after connect publishes but before we return.
+-		err = grpc.ErrClientConnClosing
+-	}
+ 	pending.err = err
++	if err == nil {
++		// Reset or Close can win between connect publishing and this lock.
++		pending.wrapper, pending.err = c.activeClientLocked(false)
++	}
+ 	c.connecting = nil
+-	pending.wrapper = c.grpcClient
+ 	close(pending.done)
+ 	c.grpcClientMtx.Unlock()
+ }
+@@ -594,7 +605,7 @@ func (c *ClientBase[T]) call(ctx context.Context, caller func(client T) (any, er
+ 	err := retry.Handle(ctx, func() (bool, error) {
+ 		mismatched = nil
+ 		// Each attempt acquires a connection after any preceding backoff.
+-		wrapper, clientErr := c.GetGrpcClient(ctx)
++		wrapper, clientErr := c.getGrpcClient(ctx, true)
+ 		if clientErr != nil {
+ 			log.Warn(ctx, "fail to get grpc client", mlog.Err(clientErr))
+ 			if ctx.Err() != nil || !canRetry || failFastOnConnectionError || IsConnectionClosingErr(clientErr) {
+@@ -606,10 +617,9 @@ func (c *ClientBase[T]) call(ctx context.Context, caller func(client T) (any, er
+ 			return true, clientErr
+ 		}
+ 
+-		wrapper.Pin()
+ 		var err error
+ 		ret, err = caller(wrapper.client)
+-		wrapper.Unpin()
++		wrapper.calls.Done()
+ 
+ 		if err != nil {
+ 			var needRetry, needReset, forceReset bool
+```
+
+**File**: `internal/util/grpcclient/coordinator_recovery_test.go` (modified, +95/-0)
+```diff
+@@ -187,6 +187,101 @@ func TestCoordinatorRecoveryConcurrentReset(t *testing.T) {
+ 	require.Equal(t, 2, calls)
+ }
+ 
++func TestCoordinatorRecoveryRetiredDial(t *testing.T) {
++	service, addr := newRecoveringCoordinator(t)
++	for _, tc := range []struct {
++		name        string
++		attempts    uint
++		closeClient bool
++		failFast    bool
++	}{
++		{name: "retry", attempts: 3},
++		{name: "single attempt", attempts: 1},
++		{name: "fail fast", attempts: 3, failFast: true},
++		{name: "closed", attempts: 3, closeClient: true},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			var dials atomic.Int32
++			base := newRecoveringClient(t, addr, func() int64 {
++				dials.Add(1)
++				return service.serverID.Load()
++			})
++			base.InitialBackoff, base.MaxBackoff = 0.001, 0.001
++			pending := &connectionAttempt[rootcoordpb.RootCoordClient]{done: make(chan struct{})}
++			base.connecting = pending
++			ctx, cancel := context.WithTimeout(t.Context(), 5*time.Second)
++			defer cancel()
++			ctx = retry.WithMaxAttemptsContext(ctx, tc.attempts)
++			if tc.failFast {
++				ctx = WithFailFastOnConnectionError(ctx)
++			}
++			done := make(chan error, 1)
++			calls := 0
++			go func() {
++				_, err := base.Call(ctx, func(client rootcoordpb.RootCoordClient) (any, error) {
++					calls++
++					return client.GetComponentStates(ctx, &milvuspb.GetComponentStatesRequest{})
++				})
++				done <- err
++			}()
++			// The first acquisition initializes closedCh under the state lock
++			// when it joins the shared dial.
++			require.Eventually(t, func() bool {
++				base.grpcClientMtx.RLock()
++				defer base.grpcClientMtx.RUnlock()
++				return base.closedCh != nil
++			}, time.Second, time.Millisecond)
++			require.NoError(t, base.connect(ctx))
++			base.grpcClientMtx.Lock()
++			pending.wrapper = base.grpcClient
++			base.connecting = nil
++			base.grpcClientMtx.Unlock()
++			if tc.closeClient {
++				require.NoError(t, base.Close())
++			} else {
++				base.resetConnection(pending.wrapper, true)
++			}
++			close(pending.done) // Wake the waiter before any replacement is installed.
++			err := <-done
++			require.NoError(t, ctx.Err())
++			switch {
++			case tc.closeClient:
++				require.True(t, IsConnectionClosingErr(err))
++			case tc.attempts == 1 || tc.failFast:
++				require.Equal(t, merr.Code(merr.ErrServiceUnavailable), merr.Status(err).GetCode())
++				require.True(t, merr.Status(err).GetRetriable())
++			default:
++				require.NoError(t, err)
++				require.EqualValues(t, 2, dials.Load(), "the second attempt must dial the replacement")
++				require.Equal(t, 1, calls)
++				return
++			}
++			require.EqualValues(t, 1, dials.Load(), "no further dial is allowed")
++			require.Zero(t, calls)
++		})
++	}
++}
++
++func TestConnectionRetiredBeforeDialResult(t *testing.T) {
++	service, addr := newRecoveringCoordinator(t)
++	base := newRecoveringClient(t, addr, service.serverID.Load)
++	// finishConnectionAttempt cancels its dial context after connect publishes
++	// the wrapper and before it records the result for waiters.
++	ctx, cancel := context.WithCancel(t.Context())
++	defer cancel()
++	pending := &connectionAttempt[rootcoordpb.RootCoordClient]{
++		done: make(chan struct{}),
++		cancel: func() {
++			cancel()
++			base.resetConnection(base.grpcClient, true)
++		},
++	}
++	base.finishConnectionAttempt(ctx, pending)
++	require.Nil(t, pending.wrapper)
++	require.ErrorIs(t, pending.err, merr.ErrServiceUnavailable)
++	require.True(t, merr.Status(pending.err).GetRetriable())
++}
++
+ func TestCoordinatorRecoveryCancellationAndClose(t *testing.T) {
+ 	for _, closeClient := range []bool{false, true} {
+ 		t.Run(map[bool]string{false: "cancel", true: "close"}[closeClient], func(t *testing.T) {
+```
+
+**File**: `internal/util/grpcclient/metacache_retirement_test.go` (added, +102/-0)
+```diff
+@@ -0,0 +1,102 @@
++//go:build dynamic && test
++
++// Licensed to the LF AI & Data foundation under one
++// or more contributor license agreements. See the NOTICE file
++// distributed with this work for additional information
++// regarding copyright ownership. The ASF licenses this file
++// to you under the Apache License, Version 2.0 (the
++// "License"); you may not use this file except in compliance
++// with the License. You may obtain a copy of the License at
++//
++//     http://www.apache.org/licenses/LICENSE-2.0
++//
++// Unless required by applicable law or agreed to in writing, software
++// distributed under the License is distributed on an "AS IS" BASIS,
++// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++// See the License for the specific language governing permissions and
++// limitations under the License.
++
++package grpcclient_test
++
++import (
++	"context"
++	"testing"
++	"testing/synctest"
++	"time"
++
++	"github.com/stretchr/testify/mock"
++	"github.com/stretchr/testify/require"
++	"google.golang.org/grpc"
++	"google.golang.org/grpc/connectivity"
++	"google.golang.org/grpc/credentials/insecure"
++
++	"github.com/milvus-io/milvus/internal/mocks"
++	"github.com/milvus-io/milvus/internal/proxy/metacache"
++	"github.com/milvus-io/milvus/internal/util/grpcclient"
++	"github.com/milvus-io/milvus/pkg/v3/proto/rootcoordpb"
++	"github.com/milvus-io/milvus/pkg/v3/util/merr"
++	"github.com/milvus-io/milvus/pkg/v3/util/paramtable"
++)
++
++func TestMetaCacheFillDuringConnectionRetirement(t *testing.T) {
++	key := paramtable.Get().ProxyCfg.MetaCacheFillTimeout.Key
++	paramtable.Get().Save(key, "60")
++	defer paramtable.Get().Reset(key)
++	conn, err := grpc.NewClient("passthrough:///unused", grpc.WithTransportCredentials(insecure.NewCredentials()))
++	require.NoError(t, err)
++	t.Cleanup(func() { _ = conn.Close() })
++	root := mocks.NewMockMixCoordClient(t)
++	cache, err := metacache.NewMetaCache(root)
++	require.NoError(t, err)
++	defer cache.Close()
++
++	// A mutex wait outside the bubble lets the fill's clock advance.
++	invalidate, invalidated := make(chan struct{}), make(chan struct{})
++	go func() {
++		select {
++		case <-invalidate:
++			cache.RemoveDatabaseInfo(context.Background(), "db")
++		case <-t.Context().Done():
++		}
++		close(invalidated)
++	}()
++	watchdog := time.NewTimer(5 * time.Second)
++	defer watchdog.Stop()
++	synctest.Test(t, func(t *testing.T) {
++		base, retire := grpcclient.PendingDialForTest(conn)
++		entered := make(chan struct{})
++		root.EXPECT().DescribeDatabase(mock.Anything, mock.Anything).RunAndReturn(
++			func(ctx context.Context, _ *rootcoordpb.DescribeDatabaseRequest, _ ...grpc.CallOption) (*rootcoordpb.DescribeDatabaseResponse, error) {
++				close(entered)
++				_, err := base.Call(ctx, func(client grpcclient.GrpcComponent) (any, error) {
++					if client == nil { // The already retired connection.
++						return nil, grpc.ErrClientConnClosing
++					}
++					<-ctx.Done()
++					return nil, ctx.Err()
++				})
++				return nil, err
++			}).Once()
++		filled := make(chan error, 1)
++		start := time.Now()
++		go func() {
++			_, err := cache.GetDatabaseInfo(context.Background(), "db")
++			filled <- err
++		}()
++		<-entered
++		synctest.Wait() // The fill is waiting for the shared dial.
++		release := make(chan struct{})
++		defer close(release)
++		retire(t, release)
++		close(invalidate)
++		require.ErrorIs(t, <-filled, merr.ErrServiceUnavailable)
++		require.Equal(t, time.Minute, time.Since(start))
++		select {
++		case <-invalidated:
++			require.NotEqual(t, connectivity.Shutdown, conn.GetState(), "the old RPC still holds its connection")
++		case <-watchdog.C:
++			t.Fatal("invalidation waited for the old RPC")
++		}
++	})
++	require.Equal(t, connectivity.Shutdown, conn.GetState(), "retirement must close the connection after the old RPC returns")
++}
+```
+
+**File**: `internal/util/grpcclient/read_failover_test.go` (modified, +30/-0)
+```diff
+@@ -318,6 +318,36 @@ func TestCompletedConnectionAttemptDoesNotRedialAfterReset(t *testing.T) {
+ 	<-done
+ }
+ 
++// PendingDialForTest sets up the interval between a shared dial publishing its
++// connection and its waiters resuming. retire leaves an RPC on the old
++// connection until release closes and publishes a replacement for new calls.
++func PendingDialForTest(conn *grpc.ClientConn) (*ClientBase[GrpcComponent], func(t *testing.T, release <-chan struct{})) {
++	old := &clientConnWrapper[GrpcComponent]{conn: conn}
++	pending := &connectionAttempt[GrpcComponent]{done: make(chan struct{}), wrapper: old}
++	base := &ClientBase[GrpcComponent]{MaxAttempts: 1, connecting: pending}
++	retire := func(t *testing.T, release <-chan struct{}) {
++		base.grpcClientMtx.Lock()
++		base.grpcClient = old
++		base.grpcClientMtx.Unlock()
++		started := make(chan struct{})
++		go func() {
++			_, _ = base.Call(t.Context(), func(GrpcComponent) (any, error) {
++				close(started)
++				<-release
++				return merr.Success(), nil
++			})
++		}()
++		<-started
++		base.resetConnection(old, true)
++		base.grpcClientMtx.Lock()
++		defer base.grpcClientMtx.Unlock()
++		base.grpcClient = &clientConnWrapper[GrpcComponent]{client: &mockClient{}}
++		base.connecting = nil
++		close(pending.done)
++	}
++	return base, retire
++}
++
+ func TestClosedClientDoesNotReturnCompletedConnection(t *testing.T) {
+ 	wrapper := &clientConnWrapper[*mockClient]{client: &mockClient{}}
+ 	pending := &connectionAttempt[*mockClient]{done: make(chan struct{}), wrapper: wrapper}
 ```
 
 ---
 
-### Incident Patch 3: `c3184322` (2026-11-30)
-**Commit Message**: fix: preserve the maximum sparse dimension across disk build batches (#56205)
+### Incident Patch 3: `c75c899c` (2026-12-01)
+**Commit Message**: fix: reject writes and finish on a FileWriter invalidated by a failed write (#54368)
 
-issue: #56203
+issue: #51902
 
-`DiskFileManagerImpl::CacheRawDataToDisk` writes one dimension for the
-entire sparse raw file. If an earlier batch contains the largest term
-ID, overwriting the dimension on each batch can leave the header smaller
-than the data it describes. Keep the maximum across batches in the
-common binlog and manifest writer, matching #56204 on `3.0`. The active
-`BuildSession` path on `master` already accumulates the maximum.
+`FileWriter::Cleanup()` closes `fd_` and frees `aligned_buf_` but leaves
+`capacity_`/`offset_` untouched, and `PositionedWriteWithCheck()` calls
+it before rethrowing a write failure. `Write()` and `Finish()` then
+accepted the writer as if it were still usable:
 
-The regression test writes four one-row binlogs with batch dimensions
-`17, 4097, 33, 9` and checks the resulting header `(4, 4097)`. Each
-binlog uses a named payload reader as required by the `InsertData`
-constructor.
+- `Write()` with data that fits the buffer takes the fast path and
+copies into the freed `aligned_buf_` (null), killing the process with
+SIGSEGV.
+- `Finish()` with an empty buffer skips the flush and returns the stale
+`file_size_` as the size of a finished file whose data never reached
+disk. With a non-empty buffer and direct I/O, `FlushWithDirectIO()`
+`memset()`s the freed buffer before writing.
 
-**Validation**
+`Write()` now asserts the file is still open, as
+`PositionedFileWriter::WriteAt()` already does. `Finish()` cannot use
+the same check: since #54253 a failed close detaches the descriptor and
+a second `Finish()` is expected to be a no-op, and that writer's data
+did reach the file. So a write, truncate or sync failure sets a
+`write_failed_` flag before `Cleanup()`, and `Finish()` rejects the
+writer only when that flag is set.
 
-- All four non-empty regression inputs round-tripped through
-non-nullable binary Parquet columns with Arrow 17. The V1 test binlog
-writer encodes a zero-element sparse row as a null. The isolated tiered
-test below covers an empty last batch.
-- A focused C++ harness exercised the Milvus sparse writer with the
-sparse implementation pinned by Cardinal v3.0.12. With the old writer, a
-last batch of dimension `9` allowed build, serialization, and native
+This is
 
-
-**File**: `internal/core/src/storage/DiskFileManagerImpl.cpp` (modified, +3/-4)
+**File**: `internal/core/src/storage/FileWriter.cpp` (modified, +16/-0)
 ```diff
-@@ -831,10 +831,9 @@ DiskFileManagerImpl::cache_raw_data_to_disk_common(
-         file_created = true;
+@@ -202,6 +202,7 @@ FileWriter::PositionedWriteWithCheck(const void* data,
+                                      nbyte,
+                                      file_offset);
+     } catch (...) {
++        write_failed_ = true;
+         Cleanup();
+         throw;
      }
-     if (data_type == milvus::DataType::VECTOR_SPARSE_U32_F32) {
--        dim =
--            (uint32_t)(std::dynamic_pointer_cast<FieldData<SparseFloatVector>>(
--                           field_data)
--                           ->Dim());
-+        const auto sparse_data =
-+            std::dynamic_pointer_cast<FieldData<SparseFloatVector>>(field_data);
-+        dim = std::max(dim, static_cast<uint32_t>(sparse_data->Dim()));
-         auto sparse_rows =
-             static_cast<const knowhere::sparse::SparseRow<SparseValueType>*>(
-                 field_data->Data());
+@@ -220,6 +221,7 @@ FileWriter::SyncFileData() {
+ #endif
+     if (ret != 0) {
+         auto saved_errno = errno;
++        write_failed_ = true;
+         Cleanup();
+         ThrowInfo(ErrorCode::FileWriteFailed,
+                   "Failed to sync file data: {}, error: {}",
+@@ -284,6 +286,11 @@ FileWriter::WriteInternal(const void* data, size_t nbyte) {
+ 
+ void
+ FileWriter::Write(const void* data, size_t nbyte) {
++    // a failed write (or a finished writer) has closed the file and freed
++    // aligned_buf_ but keeps capacity_/offset_, so the fast path below would
++    // copy into freed memory
++    AssertInfo(fd_ != -1, "File is not open: {}", filename_);
++
+     // if the data can fit in the aligned buffer, we can just copy it to the
+     // aligned buffer
+     if (nbyte <= capacity_ - offset_) {
+@@ -311,6 +318,7 @@ FileWriter::FlushWithDirectIO() {
+     // truncate the file to the actual size since the file written by the aligned
+     // buffer may be larger than the actual size
+     if (ftruncate(fd_, file_size_) != 0) {
++        write_failed_ = true;
+         Cleanup();
+         ThrowInfo(ErrorCode::FileWriteFailed,
+                   "Failed to truncate file: {}, error: {}",
+@@ -332,6 +340,14 @@ FileWriter::FlushWithBufferedIO() {
+ 
+ size_t
+ FileWriter::Finish() {
++    // after a failed write the data is lost, so neither flushing the buffered
++    // tail nor returning file_size_ as the finished size is valid. A writer
++    // whose close failed is still allowed through: its data was written and
++    // Finish() stays idempotent for it.
++    AssertInfo(!write_failed_,
++               "Cannot finish file {}: an earlier write to it failed",
++               filename_);
++
+     const bool needs_finish_io =
+         offset_ != 0 ||
+         (fdatasync_on_finish_ && !use_direct_io_ && file_size_ != 0);
 ```
 
-**File**: `internal/core/src/storage/DiskFileManagerTest.cpp` (modified, +36/-0)
+**File**: `internal/core/src/storage/FileWriter.h` (modified, +3/-0)
 ```diff
-@@ -1250,6 +1250,42 @@ TEST_F(DiskAnnFileManagerTest, CacheOptFieldToDiskOnlyOneCategory) {
-     }
+@@ -299,6 +299,9 @@ class FileWriter {
+     size_t capacity_{0};
+     size_t offset_{0};
+     bool fdatasync_on_finish_{false};
++    // set when a write, truncate or sync failed: the file's contents are no
++    // longer what the caller wrote, so Finish() must not report success
++    bool write_failed_{false};
+     // Used by FileWriterTestAccessor to block the sync point deterministically.
+     std::function<void()> sync_file_data_hook_for_test_;
+ 
+```
+
+**File**: `internal/core/src/storage/FileWriterTest.cpp` (modified, +35/-0)
+```diff
+@@ -296,6 +296,41 @@ TEST_F(FileWriterTest, WritePropagatesFailureWithWriteLimit) {
+     LocalFileIOPool::GetInstance().Configure(0);
  }
  
-+TEST_F(DiskAnnFileManagerTest, CacheSparseRawDataKeepsLargestBatchDimension) {
-+    const auto type = DataType::VECTOR_SPARSE_U32_F32;
-+    FieldDataMeta field_meta = {1, 2, 3, 100};
-+    IndexMeta index_meta = {3, 100, 1000, 1, "test", "sparse", type, 0};
-+    DiskFileManagerImpl manager(
-+        storage::FileManagerContext(field_meta, index_meta, cm_, fs_));
-+    std::vector<std::string> paths;
-+    for (const uint32_t batch_dim : {17U, 4097U, 33U, 9U}) {
-+        knowhere::sparse::SparseRow<float> row(1);
-+        row.set_at(0, batch_dim - 1, 1.0f);
-+        auto data = storage::CreateFieldData(type, DataType::NONE, false, 1);
-+        data->FillFieldData(&row, 1);
-+        auto payload_reader = std::make_shared<storage::PayloadReader>(data);
-+        storage::InsertData insert(payload_reader);
-+        insert.SetFieldDataMeta(field_meta);
-+        insert.SetTimestamps(0, 100);
-+        auto bytes = insert.Serialize(storage::StorageType::Remote);
-+        paths.push_back(TestLocalPath + "diskann/sparse_batches/" +
-+                        std::to_string(paths.size()));
-+        cm_->Write(paths.back(), bytes.data(), bytes.size());
++// A failed write closes the file and frees the aligned buffer, so a caller
++// that swallows the error and keeps writing used to copy into freed memory on
++// the fast path. It must get an error instead.
++TEST_F(FileWriterTest, WriteAfterFailedWriteIsRejected) {
++    if (!std::filesystem::exists("/dev/full")) {
++        GTEST_SKIP() << "/dev/full is not available on this platform";
 +    }
-+    milvus::Config config;
-+    config[INSERT_FILES_KEY] = paths;
-+    const auto local_path =
-+        manager.CacheRawDataToDisk<knowhere::sparse_u32_f32>(config);
-+    auto local = LocalChunkManagerSingleton::GetInstance().GetChunkManager();
-+    uint32_t header[2] = {};
-+    local->Read(local_path, 0, header, sizeof(header));
-+    EXPECT_EQ(header[0], paths.size());
-+    EXPECT_EQ(header[1], 4097U);
-+    local->Remove(local_path);
-+    for (const auto& path : paths) {
-+        cm_->Remove(path);
-+    }
++    FileWriter::SetMode(FileWriter::WriteMode::BUFFERED);
++    FileWriter::SetBufferSize(kBufferSize);
++
++    // /dev/full is seekable and fails every write with ENOSPC
++    FileWriter writer("/dev/full");
++    std::vector<char> data(kBufferSize * 4, 'x');
++    EXPECT_THROW(writer.Write(data.data(), data.size()), std::runtime_error);
++
++    // small enough to take the fast path into the freed buffer
++    std::vector<char> small(16, 'y');
++    EXPECT_THROW(writer.Write(small.data(), small.size()), std::runtime_error);
 +}
 +
- TEST_F(DiskAnnFileManagerTest, CacheRawDataToDiskNullableVector) {
-     const int64_t collection_id = 1;
-     const int64_t partition_id = 2;
++// With an empty buffer Finish() used to skip the flush and return the stale
++// file size of a writer whose data never reached the file.
++TEST_F(FileWriterTest, FinishAfterFailedWriteIsRejected) {
++    if (!std::filesystem::exists("/dev/full")) {
++        GTEST_SKIP() << "/dev/full is not available on this platform";
++    }
++    FileWriter::SetMode(FileWriter::WriteMode::BUFFERED);
++    FileWriter::SetBufferSize(kBufferSize);
++
++    FileWriter writer("/dev/full");
++    std::vector<char> data(kBufferSize * 4, 'x');
++    EXPECT_THROW(writer.Write(data.data(), data.size()), std::runtime_error);
++    EXPECT_THROW(writer.Finish(), std::runtime_error);
++}
++
+ TEST_F(FileWriterTest, MmapChunkTargetWithWriteback) {
+     FileWriter::SetMode(FileWriter::WriteMode::BUFFERED);
+ 
 ```
 
 #### Recent Merged Pull Requests:
-- **PR #56209** (2026-11-30): fix: preserve dimensions for nullable sparse vector indexes (@chasingegg)
-- **PR #56207** (2026-11-30): fix: use supported shared section for Mergify anchors (@zhikunyao)
-- **PR #56205** (2026-11-30): fix: preserve the maximum sparse dimension across disk build batches (@chasingegg)
-- **PR #56204** (2026-11-30): fix: [3.0] preserve the maximum sparse dimension across disk build batches (@chasingegg)
-- **PR #56177** (2026-11-30): fix: [cp2.6]Deduplicate replicated switchover messages before WAL append (@bigsheeper)
-- **PR #56176** (2026-11-30): fix: [cp3.0]Deduplicate replicated switchover messages before WAL append (@bigsheeper)
+- **PR #56244** (2026-12-01): fix: resume recovery for a dropped legacy vchannel (@congqixia)
+- **PR #56243** (2026-12-01): test: Set the local time tick in the WAL switchover replay test (@sijie-ni-0214)
+- **PR #56239** (closed): enhance: push index IO down via FileSource::OpenEntryFileManager and LoadOptions (@marcelo-cjl)
+- **PR #56237** (2026-12-01): fix: [3.0] use IsTextMatchEnabled in loadresource (@zhuwenxing)
+- **PR #56233** (2026-12-01): test: Cover gzip compression in the REST v2 API (@yanliang567)
+- **PR #56220** (2026-12-01): fix: [cp3.0]log role failure before cancel, return Session.Init/Register errors, and exit non-zero on startup failure (@bigsheeper)
 
 ---
 
@@ -2345,69 +2975,51 @@ last batch of dimension `9` allowed build, serialization, and native
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. preserve dimensions for nullable sparse vector indexes
+## X. account for logical field sizes in task memory estimates
 
 **RULE**:
-When implementing operations in `internal/core/src/common/FieldData.cpp`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in milvus-io/milvus. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `6a49fe96`: preserve dimensions for nullable sparse vector indexes. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `aba20893`: account for logical field sizes in task memory estimates. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `internal/core/src/common/FieldData.cpp`.
+Subsystems managing Go data structures, boundary deserialization, API parsing, or resource lifecycles matching `docs/design-docs/design_docs/20260827-datanode-cpu-memory-slots.md`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```go
 // Verified production-grade fix pattern:
-    auto copy_rows = [](const Type* src, size_t count, Type* dest) {
-        if constexpr (std::is_trivially_copyable_v<Type>) {
-            milvus::fastmem::FastMemcpy(dest, src, count * sizeof(Type));
-        } else {
-            std::copy_n(src, count, dest);
-        }
-    };
-    FillNullableFieldData(
-        field_data, valid_data, total_element_count, offset, copy_rows);
-}
+| Text/JSON/BM25 stats | Known logical field bytes plus estimates for unknown fields x statsMemoryFactor |
+Task field estimates first use `meta.SegmentFieldLogicalSizes` to validate the
+statistics version, row count, and committed manifest binding. A present field
+entry supplies its payload bytes plus its validity bitmap, including a known
+zero. Zero payloads retain the index's CPU request and FM-index per-row model.
+TEXT payload includes inline and external bodies exactly once. Known
+totals are not capped by encoded group or segment sizes. Stats combines the
+selected known fields before rounding validity bits, prices unknown TEXT as
+described below, and estimates other fields through the existing group logic.
+A mixed known/unknown group can still
+include some encoded bytes of a known field in the unknown-field estimate.
+Unsigned logical counters and expanded task budgets saturate at `MaxInt64`.
 
-void
-FieldDataSparseVectorImpl::FillFieldData(const void* field_data,
-                                         const uint8_t* valid_data,
-                                         ssize_t element_count,
-                                         ssize_t offset) {
-    auto copy_rows = [this](
-                         const SparseRow* src, size_t count, SparseRow* dest) {
-        CopyRowsAndUpdateDim(src, count, dest);
-    };
-    FillNullableFieldData(
-        field_data, valid_data, element_count, offset, copy_rows);
-}
+When a TEXT field has no valid logical total, its input estimate is
+`max(recorded field/group bytes, rows * 64 KiB)`. The fixed 64 KiB width is an
+assumed average, not a schema bound: TEXT writes do not enforce
+`max_length`. This covers missing historical statistics and compaction outputs
 
-template <typename Type, bool is_type_entire_row>
-template <typename CopyRows>
-void
-FieldDataVectorImpl<Type, is_type_entire_row>::FillNullableFieldData(
-    const void* field_data,
-    const uint8_t* valid_data,
-    ssize_t total_element_count,
-    ssize_t offset,
-    CopyRows copy_rows) {
-   
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```go
 // Induced defect failure mode:
-        if constexpr (std::is_trivially_copyable_v<Type>) {
-            milvus::fastmem::FastMemcpy(
-                target_data, source_data, count * sizeof(Type));
-        } else {
-            std::copy_n(source_data, count, target_data);
-        }
+| Text/JSON/BM25 stats | Distinct input column groups/fields x statsMemoryFactor |
+For task memory estimates, VarChar uses the smaller of the recorded field/group
+size and its schema bound: rows x (max_length + 4) plus the nullable bitmap.
+shared column groups as logical input; parallel field readers and index-building
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `6a49fe96` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `aba20893` are properly handled with clean fallback behavior.
 
 
 ## 3. Independent Verification Protocol
