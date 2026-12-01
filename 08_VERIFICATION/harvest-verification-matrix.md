@@ -15116,3 +15116,6 @@
 | `CYCLE-2026-12-01-PROJ-EVOLVE` | `2026-12-01T20:54:53.834Z` | `helixdb-helix-db` | HARVESTED_REPOSITORY_DIFF_VERIFIED | `VERIFIED` | `DOM-K-AFB7E808` [Domain K] | Yes (`1660e7ad...`) |
 | `CYCLE-20261201-ROB1` | `2026-12-01T21:05:26.989Z` | `MiniMaxAI/MiniMax-H3` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-minimaxai-minimax-h3-learnings.md` | Yes (`ed7110e7...`) |
 | `CYCLE-20261201-3SER` | `2026-12-01T21:14:52.179Z` | `Qwen/Qwen3.8-Flash-Next` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-qwen-qwen3.8-flash-next-learnings.md` | Yes (`611736c9...`) |
+| `CYCLE-20261201-G0SB` | `2026-12-01T21:24:22.907Z` | `deepseek-ai/DeepSeek-V4-Pro` | Commit diff / Patch analysis | `PROJECT_ONLY` | `07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md` | Yes (`8e04ed7f...`) |
+| `CYCLE-20261201-G67L` | `2026-12-01T21:24:29.937Z` | `software-mansion/react-native-gesture-handler` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11640` | Yes (`97ef66c6...`) |
+| `CYCLE-20261201-GCAE` | `2026-12-01T21:24:37.814Z` | `typedb/typedb` | Commit diff / Patch analysis | `VERIFIED` | `Rule 11641` | Yes (`14f8c331...`) |

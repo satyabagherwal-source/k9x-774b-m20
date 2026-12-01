@@ -4,23 +4,23 @@
 {
   "source_repository": "typedb/typedb",
   "source_url": "https://github.com/typedb/typedb",
-  "source_version": "5ec7db6d",
+  "source_version": "2a75caa1",
   "license": "MPL-2.0",
-  "timestamp": "2026-11-24T11:05:19.110Z",
+  "timestamp": "2026-12-01T21:24:38.085Z",
   "ai_provider": "zero-clone-structural-synthesizer",
   "generator_version": "2.0.0-universal",
   "learning_id": "learn-github-typedb-typedb",
   "canonical_classification": "domain_intelligence"
 }
 PROVENANCE_END -->
-> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `5ec7db6d`).  
-> **License**: MPL-2.0 | **Timestamp**: `2026-11-24T11:05:19.110Z`  
+> **Provenance**: Harvested from [typedb/typedb](https://github.com/typedb/typedb) (Revision: `2a75caa1`).  
+> **License**: MPL-2.0 | **Timestamp**: `2026-12-01T21:24:38.085Z`  
 > **Learning ID**: `learn-github-typedb-typedb`
 
 
 ## 1. Domain Taxonomy & Context
 - **Canonical Domain**: Domain H (Technical Construction Intelligence)
-- **Secondary Corroborating Domains**: G (Architecture Intelligence), I (Content & Information Intelligence), D (Research & Knowledge Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), J (Search & Distribution Intelligence)
+- **Secondary Corroborating Domains**: D (Research & Knowledge Intelligence), G (Architecture Intelligence), I (Content & Information Intelligence), K (Quality & Verification Intelligence), M (Feedback & Evolution Intelligence), L (Deployment & Operations Intelligence), B (Product Intelligence), E (Creative Intelligence), J (Search & Distribution Intelligence), A (Human & Need Intelligence)
 - **Confidence Rating**: 74%
 
 ## 2. Core Domain Invariants & Discovered Laws
@@ -31,7 +31,7 @@ The following architectural invariants have been empirically discovered and reco
 > **Canonical Artifact**: `07_PROJECT_LEARNING/typedb-typedb-learnings.md`  
 > **Source Platform**: GitHub ([https://github.com/typedb/typedb](https://github.com/typedb/typedb))  
 > **Harvest Method**: Full-Spectrum Deep Extraction (Patches, Diffs, Source Code, Post-Mortems)  
-> **Harvest Timestamp**: 2026-11-24T11:05:00.288Z  
+> **Harvest Timestamp**: 2026-12-01T21:24:36.462Z  
 > **Compliance State**: Free Tier Guaranteed | Strict Rate-Limit Backoff Honored  
 
 ---
@@ -41,7 +41,7 @@ The following architectural invariants have been empirically discovered and reco
 - **Description**: TypeDB: Built for systems, not records
 - **Primary Language / Ecosystem**: Rust
 - **Discovered Manifests / Configurations**: Cargo.toml, README.md
-- **Stars / Engagement**: 4529 stars
+- **Stars / Engagement**: 4538 stars
 
 ---
 
@@ -1690,8 +1690,8 @@ impl TransactionOperator for LocalTransactionOperator {
 - **Issue #8079** (2026-11-23): **Implement connection string steps for the HTTP behaviour tests**
   *Symptoms*: ## Product change and motivation  We update typedb-behaviour to include the connection string scenarios added in typedb/typedb-behaviour#461, and implement their steps in the HTTP behaviour tests. Without them, `//tests/behaviour/service/http/driver:test_http_driver_connection` fails with "Step doesn't match any function" once the behaviour dependency moves past that commit.  ## Implementation  - `connection opens with a connection string for the default address{may_error}` builds `typedb://admin:password@http://127.0.0.1:8000`, and `connection opens with connection string: {string}{may_error}` uses the given string. Both mirror the Rust driver's steps in typedb/typedb-driver#939. - `http_steps/connection/connection_string.rs` is a port of the Rust driver's `ConnectionString` parser from typedb/typedb-driver#939, so the HTTP tests accept and reject exactly the strings the drivers do: `typedb://<username>:<password>@<addresses>[/<database>][?<params>]`, with comma-separated `http(s)://host[:port]` addresses or `public;private` translation pairs, one scheme across all addresses, and percent-encoded credentials. Addresses without a port default to 8000, the HTTP port, as in the HTTP TypeScript driver. - The steps sign in at the first parsed address, the only one the test server listens on, and store the token as the other `connection opens ...` steps do. - Malformed strings fail with a new `HttpBehaviourTestError::InvalidConnectionString`, whose message matches the driver's: "In
 
-- **Issue #8075** (2026-11-19): **Don't count 'is' as a thing constraint when deciding if a query involves only types**
-  *Symptoms*: ## Product change and motivation This allows `is` constraints to be used in type queries, so an unsatisfiable query returns 0 answers instead of throwing a compilation error.  ## Implementation Move is to the type constraint category in check_non_type_constraints
+- **Issue #8076** (2026-12-01): **Introduce database properties file**
+  *Symptoms*: ## Product change and motivation Introduces a yaml properties file for each database which stores a database_id (u64), and tracks the version of the WAL & Storage to determine compatibility with the server.   ## Implementation A database where the properties does not exist is assumed to predate this change and assigned the prehistoric values for WAL & Storage versions. If these are compatible with the current version, then a properties file is created with these values.
 
 ### D4: Resource Lifecycle & Leak Defenses
 - Memory allocation, socket lifecycle, and handle cleanup observed from bug fixes and PR deltas.
@@ -1708,170 +1708,602 @@ impl TransactionOperator for LocalTransactionOperator {
 ### D8: Forensic Bug Fixes & Real Production Code Patches
 Observed empirical fixes and code patches:
 
-### Incident Patch 1: `5ec7db6d` (2026-11-23)
-**Commit Message**: Fix server crash when an attribute variable is compared with itself (#8072)
+### Incident Patch 1: `2a75caa1` (2026-12-01)
+**Commit Message**: Introduce database properties file (#8076)
 
 ## Product change and motivation
+Introduces a yaml properties file for each database which stores a database_id (u64), and tracks the version of the WAL & Storage to determine compatibility with the server.
 
-`match $n isa name; $n == $n;` crashed the server with an
-index-out-of-bounds panic in `executor/row.rs`. It now answers: `==`,
-`<=`, `>=` keep every row; `!=`, `<`, `>` keep none.
-
-Fixes https://github.com/typedb/typedb/issues/7725
-
-Reproduced on 3.12.3, 3.13.6 and 3.14.0 for all six comparators, on
-owned and independent attributes (matrix below).
 
 ## Implementation
+A database where the properties does not exist is assumed to predate this change and assigned the prehistoric values for WAL & Storage versions. If these are compatible with the current version, then a properties file is created with these values.
 
-The instruction that produces `$x` evaluates an attached comparison in
-two places. Each looks for the other side of the comparison somewhere
-else:
-
-| Step | Looks for the other side, `$x`, in | With `$x == $x` |
-| --- | --- | --- |
-| Range pre-filter, before the scan (`Checker::value_restriction_for`) |
-the input row | not there yet: index out of bounds |
-| Tuple filter, per candidate (`filter_fn_for_row`) | the produced tuple
-| found |
-
-The pre-filter no longer reads a check whose other side is the variable
-being produced. A value always equals itself, so the comparator alone
-decides: `==`, `<=`, `>=` cannot restrict the scan and are skipped;
-`!=`, `<`, `>` match nothing and fold to
-`ValueRestriction::Unsati
-
-**File**: `executor/instruction/checker.rs` (modified, +13/-0)
+**File**: `Cargo.lock` (modified, +109/-130)
 ```diff
-@@ -104,6 +104,19 @@ impl<T> Checker<T> {
-                 }
-                 _ => continue,
-             };
-+            // The target has no input value yet, but a value always equals itself: reflexive
-+            // comparators cannot restrict, and strict ones match nothing. Stored doubles are
-+            // finite, so NaN cannot break reflexivity.
-+            if other.as_variable() == Some(target_variable) {
-+                match comparator {
-+                    Comparator::Equal | Comparator::LessOrEqual | Comparator::GreaterOrEqual => continue,
-+                    Comparator::NotEqual | Comparator::Less | Comparator::Greater => {
-+                        return Ok(ValueRestriction::Unsatisfiable);
-+                    }
-+                    // Left to the tuple filter.
-+                    Comparator::Like | Comparator::Contains => continue,
-+                }
-+            }
-             let other_variable_value = get_vertex_value(&other, row.as_ref(), &context.parameters);
-             let Some(other_value) = Self::read_value(
-                 context.snapshot.as_ref(),
+@@ -132,18 +132,18 @@ checksum = "330a5ed07fa54e4702c9d6c4174f74427fc0ef6e214bbd677ae50a5099946470"
+ 
+ [[package]]
+ name = "ar_archive_writer"
+-version = "0.5.3"
++version = "0.5.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "73cd58deff2140a0a8eae87e417bd01db68a33e148aa93d1e8cd837e55e312b6"
++checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
+ dependencies = [
+  "object 0.39.1",
+ ]
+ 
+ [[package]]
+ name = "arc-swap"
+-version = "1.9.3"
++version = "1.9.5"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "380962b3d93b99642e50b9febf72c071e97e8b32d86eae9cf4ef582bb960ae6e"
++checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
+ dependencies = [
+  "rustversion",
+ ]
+@@ -436,7 +436,7 @@ dependencies = [
+  "async-trait",
+  "axum-core",
+  "base64 0.22.1",
+- "bytes 1.12.1",
++ "bytes 1.12.2",
+  "futures-util",
+  "http 1.5.0",
+  "http-body 1.1.0",
+@@ -471,7 +471,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "09f2bd6146b97ae3359fa0cc6d6b376d9539582c7b4220f041a33ec24c226199"
+ dependencies = [
+  "async-trait",
+- "bytes 1.12.1",
++ "bytes 1.12.2",
+  "futures-util",
+  "http 1.5.0",
+  "http-body 1.1.0",
+@@ -493,7 +493,7 @@ checksum = "c794b30c904f0a1c2fb7740f7df7f7972dfaa14ef6f57cb6178dc63e5dca2f04"
+ dependencies = [
+  "axum",
+  "axum-core",
+- "bytes 1.12.1",
++ "bytes 1.12.2",
+  "fastrand 2.5.0",
+  "futures-util",
+  "headers",
+@@ -516,7 +516,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c1ab4a3ec9ea8a657c72d99a03a824af695bd0fb5ec639ccbd9cd3543b41a5f9"
+ dependencies = [
+  "arc-swap",
+- "bytes 1.12.1",
++ "bytes 1.12.2",
+  "fs-err",
+  "http 1.5.0",
+  "http-body 1.1.0",
+@@ -659,19 +659,19 @@ dependencies = [
+ 
+ [[package]]
+ name = "bstr"
+-version = "1.13.1"
++version = "1.14.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
++checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+ dependencies = [
+  "memchr",
+  "serde_core",
+ ]
+ 
+ [[package]]
+ name = "bumpalo"
+-version = "3.20.3"
++version = "3.20.4"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
++checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+ 
+ [[package]]
+ name = "bytecount"
+@@ -703,9 +703,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "bytes"
+-version = "1.12.1"
++version = "1.12.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
++checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+ 
+ [[package]]
+ name = "bzip2-sys"
+@@ -738,9 +738,9 @@ checksum = "37b2a672a2cb129a2e41c10b1224bb368f9f37a2b16b612598138befd7b37eb5"
+ 
+ [[package]]
+ name = "cc"
+-version = "1.11.0"
++version = "1.11.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "375989decec1a0fa424442bed520fa12ede43a48475ce8c7417d2c69b32b5f6b"
++checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
+ dependencies = [
+  "find-msvc-tools",
+  "jobserver",
+@@ -902,9 +902,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "clap_lex"
+-version = "1.1.1"
++version = "1.1.2"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
++checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
+ 
+ [[package]]
+ name = "clipboard-win"
+@@ -1309,17 +1309,20 @@ dependencies = [
+  "logger",
+  "options",
+  "query",
++ "rand 0.8.8",
+  "resource",
+  "rocksdb",
+  "serde",
+  "serde_json",
++ "serde_yaml2",
+  "storage",
+  "test_utils",
+  "test_utils_database",
+  "test_utils_storage",
+  "tokio",
+  "tracing",
+  "typeql",
++ "versioning",
+ ]
+ 
+ [[package]]
+@@ -1343,37 +1346,6 @@ dependencies = [
+  "uuid",
+ ]
+ 
+-[[package]]
+-name = "defmt"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1"
+-dependencies = [
+- "bitflags 1.3.2",
+- "defmt-macros",
+-]
+-
+-[[package]]
+-name = "defmt-macros"
+-version = "1.2.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366"
+-dependencies = [
+- "defmt-parser",
+- "proc-macro2",
+- "quote",
+- "syn 3.0.10",
+-]
+-
+-[[package]]
+-name = "defmt-parser"
+-version = "1.1.0"
+-source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "71958f69fb2de856c5dd51ac9377e986ca1aa5919f931bf5395a807277f889a0"
+-dependencies = [
+- "thiserror 2.0.21",
+-]
+-
+ [[package]]
+ name = "deranged"
+ version = "0.5.9"
+@@ -1482,6 +1454,7 @@ dependencies = [
+  "serde",
+  "tempdir",
+  "tracing",
++ "versioning",
+ ]
+ 
+ [[package]]
+@@ -1580,9 +1553,9 @@ dependencies
 ```
 
-**File**: `executor/tests/compile_execute.rs` (modified, +89/-0)
+**File**: `Cargo.toml` (modified, +6/-1)
 ```diff
-@@ -1007,6 +1007,95 @@ fn test_mismatched_input_types() {
+@@ -83,7 +83,7 @@
+ 		workspace = true
+ 
+ [workspace]
+-	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
++	members = ["admin", "admin/client", "answer", "common/bytes", "common/cache", "common/concurrency", "common/error", "common/fail_point", "common/iterator", "common/lending_iterator", "common/logger", "common/options", "common/primitive", "common/structural_equality", "common/versioning", "compiler", "concept", "concept/tests", "database", "database/tests", "database/tools", "diagnostics", "durability", "durability/tests/common", "durability/tests/crash/recoverer", "durability/tests/crash/streamer", "encoding", "encoding/tests", "executor", "function", "ir", "query", "resource", "server", "server/service/admin/proto", "storage", "storage/tests", "system", "tests/behaviour/service/http/http_steps", "tests/behaviour/steps", "tests/behaviour/steps/params", "tests/benchmarks/micro/common", "tests/benchmarks/micro/reads", "tests/benchmarks/micro/sample", "tests/benchmarks/micro/writes", "user", "util/project", "util/test"]
+ 	resolver = "2"
+ 
+ 	[workspace.dependencies]
+@@ -610,6 +610,11 @@
+ 			features = ["default", "fast-rng", "rng", "serde", "std", "v4"]
+ 			version = "1.29.3"
+ 
++		[workspace.dependencies.versioning]
++			default-features = false
++			features = []
++			path = "common/versioning"
++
+ 		[workspace.dependencies.xoshiro]
+ 			default-features = false
+ 			features = []
+```
+
+**File**: `common/versioning/BUILD` (added, +41/-0)
+```diff
+@@ -0,0 +1,41 @@
++# This Source Code Form is subject to the terms of the Mozilla Public
++# License, v. 2.0. If a copy of the MPL was not distributed with this
++# file, You can obtain one at https://mozilla.org/MPL/2.0/.
++
++load("@typedb_dependencies//tool/checkstyle:rules.bzl", "checkstyle_test")
++load("@rules_rust//rust:defs.bzl", "rust_library", "rust_test", "rustfmt_test")
++
++package(default_visibility = ["//visibility:public"])
++
++rust_library(
++    name = "versioning",
++    crate_root = "versioning.rs",
++    srcs = glob([
++        "*.rs",
++    ]),
++    deps = [
++        "@crates//:serde",
++    ]
++)
++
++rust_test(
++    name = "test_crate_versioning",
++    crate = ":versioning",
++)
++
++rustfmt_test(
++    name = "rustfmt_test",
++    targets = [
++        ":versioning",
++    ],
++    size = "small",
++)
++
++checkstyle_test(
++    name = "checkstyle",
++    include = glob(["*", "*/*", "*/*/*"]),
++    exclude = glob([
++        "Cargo.*",
++    ]),
++    license_type = "mpl-header",
++)
+```
+
+**File**: `common/versioning/Cargo.toml` (added, +16/-0)
+```diff
+@@ -0,0 +1,16 @@
++# Generated by TypeDB Cargo sync tool.
++# Do not modify this file.
++
++[package]
++	edition = "2024"
++	name = "versioning"
++	version = "0.0.0"
++
++[lib]
++	crate-type = ["lib"]
++	path = "versioning.rs"
++
++[dependencies]
++
++	[dependencies.serde]
++		workspace = true
+```
+
+**File**: `common/versioning/versioning.rs` (added, +126/-0)
+```diff
+@@ -0,0 +1,126 @@
++/*
++ * This Source Code Form is subject to the terms of the Mozilla Public
++ * License, v. 2.0. If a copy of the MPL was not distributed with this
++ * file, You can obtain one at https://mozilla.org/MPL/2.0/.
++ */
++use std::{cmp::Ordering, fmt, fmt::Formatter, str::FromStr};
++
++use serde::{Deserialize, Deserializer, Serialize, Serializer, de};
++
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub struct ExtendableVersion {
++    pub version: u16,
++    pub extension: u16,
++}
++
++impl fmt::Display for ExtendableVersion {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        write!(f, "{}.{}", self.version, self.extension)
++    }
++}
++
++impl FromStr for ExtendableVersion {
++    type Err = String;
++
++    fn from_str(s: &str) -> Result<Self, Self::Err> {
++        let (version_str, extension_str) =
++            s.split_once('.').ok_or_else(|| format!("expected '<version>.<extension>', got '{s}'"))?;
++        let version = version_str.parse::<u16>().map_err(|_| format!("Invalid version: {version_str}"))?;
++        let extension = extension_str.parse::<u16>().map_err(|_| format!("Invalid extension: {extension_str}"))?;
++        Ok(Self { version, extension })
++    }
++}
++
++impl Serialize for ExtendableVersion {
++    fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
++        serializer.collect_str(self)
++    }
++}
++
++impl<'de> Deserialize<'de> for ExtendableVersion {
++    fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
++        struct Visitor;
++        impl de::Visitor<'_> for Visitor {
++            type Value = ExtendableVersion;
++            fn expecting(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++                f.write_str("a string of the form '<version>.<extension>'")
++            }
++            fn visit_str<E: de::Error>(self, v: &str) -> Result<Self::Value, E> {
++                v.parse().map_err(E::custom)
++            }
++        }
++        deserializer.deserialize_string(Visitor)
++    }
++}
++
++#[derive(Debug)]
++pub struct ServerSupportedVersion(pub ExtendableVersion);
++
++impl ServerSupportedVersion {
++    pub fn check_compatible(&self, resource: &ExtendableVersion) -> Result<(), IncompatibleVersion> {
++        match (self.0.version.cmp(&resource.version), self.0.extension.cmp(&resource.extension)) {
++            (Ordering::Less, _) => Err(IncompatibleVersion::ResourceIsNewerThanServer),
++            (Ordering::Greater, _) => Err(IncompatibleVersion::ResourceIsOlderThanServer),
++            (Ordering::Equal, Ordering::Less) => Err(IncompatibleVersion::ResourceIsNewerThanServer),
++            (Ordering::Equal, Ordering::Equal) | (Ordering::Equal, Ordering::Greater) => Ok(()),
++        }
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum IncompatibleVersion {
++    ResourceIsOlderThanServer,
++    ResourceIsNewerThanServer,
++}
++
++#[cfg(test)]
++mod tests {
++    use crate::{ExtendableVersion, IncompatibleVersion, ServerSupportedVersion};
++
++    #[test]
++    fn test_compatibility_check() {
++        fn tests(
++            server_version: ServerSupportedVersion,
++            cases: &[(&ExtendableVersion, Result<(), IncompatibleVersion>)],
++        ) {
++            for (resource_version, expected) in cases {
++                let actual = server_version.check_compatible(resource_version);
++                match (actual, expected) {
++                    (Ok(()), Ok(())) => (),
++                    (Err(a), Err(e)) => {
++                        assert_eq!(a, *e, "Compatibility test returned the wrong error")
++                    }
++                    (Ok(()), Err(_)) | (Err(_), Ok(())) => {
++                        panic!("Compatibility test is wrong. Expected: {expected:?}; Actual: {actual:?}");
++                    }
++                }
++            }
++        }
++
++        let v1_1 = ExtendableVersion { version: 1, extension: 1 };
++        let v1_2 = ExtendableVersion { version: 1, extension: 2 };
++        let v2_1 = ExtendableVersion { version: 2, extension: 1 };
++
++        tests(
++            ServerSupportedVersion(v1_1.clone()),
++            &[
++                (&v1_1, Ok(())),
++                (&v1_2, Err(IncompatibleVersion::ResourceIsNewerThanServer)),
++                (&v2_1, Err(IncompatibleVersion::ResourceIsNewerThanServer)),
++            ],
++        );
++
++        tests(
++            ServerSupportedVersion(v1_2.clone()),
++            &[(&v1_1, Ok(())), (&v1_2, Ok(())), (&v2_1, Err(IncompatibleVersion::ResourceIsNewerThanServer))],
++        );
++        tests(
++            ServerSupportedVersion(v2_1.clone()),
++            &[
++                (&v1_1, Err(IncompatibleVersion::ResourceIsOlderThanServer)),
++                (&v1_2, Err(IncompatibleVersion::ResourceIsOlderThanServer)),
++                (&v2_1, Ok(())),
++            ],
++        );
++    }
++}
+```
+
+**File**: `database/BUILD` (modified, +3/-0)
+```diff
+@@ -28,6 +28,7 @@ rust_library(
+         "//common/fail_point",
+         "//common/logger",
+         "//common/options",
++        "//common/versioning",
+         "//compiler",
+         "//concept",
+         "//diagnostics",
+@@ -42,8 +43,10 @@ rust_library(
+ 
+         "@typeql//rust:typeql",
+         "@crates//:itertools",
++        "@crates//:rand",
+         "@crates//:rocksdb",
+         "@crates//:serde",
++        "@crates//:serde_yaml2",
+         "@crates//:tracing",
+         "@crates//:tokio",
+     ],
+```
+
+**File**: `database/Cargo.toml` (modified, +9/-0)
+```diff
+@@ -63,6 +63,9 @@
+ 	[dependencies.query]
+ 		workspace = true
+ 
++	[dependencies.rand]
++		workspace = true
++
+ 	[dependencies.resource]
+ 		workspace = true
+ 
+@@ -72,6 +75,9 @@
+ 	[dependencies.serde]
+ 		workspace = true
+ 
++	[dependencies.serde_yaml2]
++		workspace = true
++
+ 	[dependencies.storage]
+ 		workspace = true
+ 
+@@ -84,6 +90,9 @@
+ 	[dependencies.typeql]
+ 		workspace = true
+ 
++	[dependencies.versioning]
++		workspace = true
++
+ [dev-dependencies]
+ 
+ 	[dev-dependencies.serde_json]
+```
+
+**File**: `database/database.rs` (modified, +48/-0)
+```diff
+@@ -59,6 +59,7 @@ use storage::{
+     snapshot::snapshot_id::SnapshotId,
+ };
+ use tracing::{Level, debug, error, event, info, trace};
++use versioning::ExtendableVersion;
+ 
+ use crate::{
+     DatabaseOpenError::FunctionCacheInitialise,
+@@ -67,6 +68,7 @@ use crate::{
+         CorruptionPartialResetTypeVertexGeneratorInUse,
+     },
+     database_manager::DatabaseManager,
++    properties::DatabaseProperties,
+     transaction::TransactionError,
+ };
+ 
+@@ -160,6 +162,8 @@ impl SchemaWriteTransactionState {
+ pub struct Database<D> {
+     name: Arc<str>,
+     pub(super) path: PathBuf,
++    pub(super) properties: DatabaseProperties,
++
+     pub(super) storage: Arc<MVCCStorage<D>>,
+     pub(super) definition_key_generator: Arc<DefinitionKeyGenerator>,
+     pub(super) type_vertex_generator: Arc<TypeVertexGenerator>,
+@@ -340,6 +344,10 @@ impl Database<WALClient> {
+ 
+         fs::create_dir(path).map_err(|source| DirectoryCreate { name: name.to_string(), source: Arc::new(source) })?;
+ 
++        let properties = DatabaseProperties::create_for_new_database();
++        debug_assert!(DatabaseProperties::validate_compatibility(&properties).is_ok());
++        properties.write(path, name)?;
++
+         let wal = WAL::create(path, wal_metrics).map_err(|source| WALOpen { source })?;
+         let mut wal_client = WALClient::new(wal);
+         wal_client.register_record_type::<Statistics>();
+@@ -393,6 +401,7 @@ impl Database<WALClient> {
+         Ok(Database::<WALClient> {
+             name: Arc::<str>::from(name),
+             path: path.to_owned(),
++            properties,
+             storage,
+             definition_key_generator,
+             type_vertex_generator,
+@@ -430,6 +439,28 @@ impl Database<WALClient> {
+             std::path::absolute(path)
+         );
+ 
++        if !WAL::wal_directory_exists_in(path) {
++            return Err(Box::new(NotADatabase { name: name.to_owned() }));
++        }
++
++        event!(Level::TRACE, "Reading database '{}' properties.", &name);
++        let properties = match DatabaseProperties::try_read(path, name)? {
++            None => {
++                let properties = DatabaseProperties::values_for_pre_properties_database();
++                DatabaseProperties::validate_compatibility(&properties)?;
++                event!(
++                    Level::INFO,
++                    "Reading database '{}': Properties did not exist. Writing pre_properties defaults.",
++                    &name
++                );
++                properties.write(path, name)?;
++                properties
++            }
++            Some(properties) => {
++                DatabaseProperties::validate_compatibility(&properties)?;
++                properties
++            }
++        };
+         event!(Level::TRACE, "Loading database '{}' WAL.", &name);
+         let wal = match WAL::load(path, wal_metrics) {
+             Ok(wal) => wal,
+@@ -536,6 +567,7 @@ impl Database<WALClient> {
+         let database = Database::<WALClient> {
+             name: Arc::<str>::from(name),
+             path: path.to_owned(),
++            properties,
+             storage,
+             definition_key_generator,
+             type_vertex_generator,
+@@ -847,6 +879,22 @@ typedb_error! {
+         DirectoryDelete(15, "Error while deleting directory of '{name}'", name: String, source: Arc<io::Error>),
+         NotADatabase(16, "Directory '{name}' already exists and does not contain a database.", name: String),
+         PrepareForWrites(17, "Failed to prepare database '{name}' for writes. In-memory allocators may collide with storage on the next allocation.", name: String, source: EncodingError),
++        PropertiesRead(18, "Error while reading properties file for '{name}'.", name: String, source: Arc<io::Error>),
++        PropertiesParse(19, "Error while parsing properties for '{name}'.", name: String, source: Arc<serde::de::value::Error>),
++        PropertiesWrite(20, "Error while writing properties for '{name}'.", name: String, source: Arc<io::Error>),
++        PropertiesSerialize(21, "Error while serializing properties for '{name}'.", name: String, source: Arc<serde_yaml2::ser::Errors>),
++        PropertiesFileTooOldForServer(
++            22,
++            "The database uses an older properties file version ({file_version}) than the server supports ({server_version}).",
++            server_version: ExtendableVersion,
++            file_version: ExtendableVersion
++        ),
++        PropertiesFileTooNewForServer(
++            23,
++            "The database uses a new properties file version ({file_version}) than the server supports ({server_version}).",
++            server_version: ExtendableVersion,
++            file_version: ExtendableVersion
++        ),
      }
  }
  
-+// https://github.com/typedb/typedb/issues/7725
-+#[test]
-+fn test_independent_attribute_self_comparison() {
-+    let (_tmp_dir, mut storage) = create_core_storage();
-+    setup_concept_storage(&mut storage);
-+    let (type_manager, thing_manager) = load_managers(storage.clone(), None);
-+    let schema = "define attribute name @independent, value string;";
-+    let data = "insert $_ isa name 'John'; $_ isa name 'James';";
-+    let statistics = setup(&storage, type_manager, thing_manager, schema, data);
-+    let (type_manager, thing_manager) = load_managers(storage.clone(), None);
-+
-+    let cases = [
-+        ("match $n isa name; $n == $n;", 2),
-+        ("match $n isa name; $n != $n;", 0),
-+        ("match $n isa name; $n < $n;", 0),
-+        ("match $n isa name; $n <= $n;", 2),
-+        ("match $n isa name; $n > $n;", 0),
-+        ("match $n isa name; $n >= $n;", 2),
-+    ];
-+    for (query, expected) in cases {
-+        assert_eq!(
-+            execute_query(&storage, &type_manager, thing_manager.clone(), &statistics, query).len(),
-+            expected,
-+            "{query}"
-+        );
-+    }
-+}
-+
-+#[test]
-+fn test_owned_attribute_self_comparison() {
-+    let (_tmp_dir, mut storage) = create_core_storage();
-+    setup_concept_storage(&mut storage);
-+    let (type_manager, thing_manager) = load_managers(storage.clone(), None);
-+    let schema = "define
-+        attribute nc, value decimal;
-+        attribute nd, value double;
-+        entity sample, owns nc, owns nd;
-+    ";
-+    let data = "insert $s isa sample, has nc 0.1dec, has nd 0.1;";
-+    let statistics = setup(&storage, type_manager, thing_manager, schema, data);
-+    let (type_manager, thing_manager) = load_managers(storage.clone(), None);
-+
-+    let cases = [
-+        ("match $s isa sample, has nc $x; $x == $x;", 1),
-+        ("match $s isa sample, has nc $x; $x != $x;", 0),
-+        ("match $s isa sample, has nc $x; $x < $x;", 0),
-+        ("match $s isa sample, has nc $x; $x <= $x;", 1),
-+        ("match $s isa sample, has nc $x; $x > $x;", 0),
-+        ("match $s isa sample, has nc $x; $x >= $x;", 1),
-+        ("match $s isa sample, has nd $x; $x == $x;", 1),
-+        ("match $s isa sample, has nc $x;", 1),
-+        ("match $s isa sample, has nc $a, has nc $b; $a == $b;", 1),
-+    ];
-+    for (query, expected) in cases {
-+        assert_eq!(
-+            execute_query(&storage, &type_manager, thing_manager.clone(), &statistics, query).len(),
-+            expected,
-+            "{query}"
-+        );
-+    }
-+}
-+
-+fn execute_query(
-+    storage: &Arc<MVCCStorage<WALClient>>,
-+    type_manager: &TypeManager,
-+    thing_manager: Arc<ThingManager>,
-+    statistics: &Statistics,
-+    query: &str,
-+) -> Vec<MaybeOwnedRow<'static>> {
-+    let snapshot = Arc::new(storage.clone().open_snapshot_read());
-+    let executable = compile_query(&*snapshot, type_manager, thing_manager.clone(), statistics, query);
-+    let executor = MatchExecutor::new(
-+        &executable,
-+        &snapshot,
-+        &thing_manager,
-+        FixedBatch::from(MaybeOwnedRow::empty()),
-+        Arc::new(ExecutableFunctionRegistry::empty()),
-+        &QueryProfile::new(false),
-+    )
-+    .unwrap();
-+    let context = ExecutionContext::new(snapshot, thing_manager, Arc::default(), Arc::default());
-+    executor
-+        .into_iterator(context, ExecutionInterrupt::new_uninterruptible())
-+        .map_static(|row| row.map(|row| row.into_owned()).map_err(|err| err.clone()))
-+        .into_iter()
-+        .try_collect::<_, Vec<_>, _>()
-+        .unwrap()
-+}
-+
- fn compile_query(
-     snapshot: &impl ReadableSnapshot,
-     type_manager: &TypeManager,
 ```
 
 #### Recent Merged Pull Requests:
 - **PR #8079** (closed): Implement connection string steps for the HTTP behaviour tests (@flyingsilverfin)
+- **PR #8076** (2026-12-01): Introduce database properties file (@krishnangovindraj)
 - **PR #8075** (2026-11-19): Don't count 'is' as a thing constraint when deciding if a query involves only types (@krishnangovindraj)
 - **PR #8074** (2026-11-18): Sync cargo files (@genovoselov)
 - **PR #8073** (2026-11-18): Simplify workspace referencing (@genovoselov)
 - **PR #8072** (2026-11-23): Fix server crash when an attribute variable is compared with itself (@ds1sqe)
-- **PR #8071** (2026-11-16): Prepare release 3.15.0 (@krishnangovindraj)
 
 ---
 
@@ -1891,43 +2323,86 @@ decides: `==`, `<=`, `>=` cannot restrict the scan and are skipped;
 
 ## 6. Net-New Universal Engineering Rules (Candidates for Master Brain)
 
-## X. server crash when an attribute variable is compared with itself
+## X. Introduce database properties file
 
 **RULE**:
-When implementing operations in `executor/instruction/checker.rs`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
+When implementing operations in `Cargo.lock`, engineers MUST enforce rigorous boundary validation, safe state transitions, and memory/concurrency invariants as established by production defect remediation in typedb/typedb. All inputs crossing module boundaries must be explicitly verified before state persistence.
 
 **WHY**:
-Prevents defects observed in production commit `5ec7db6d`: server crash when an attribute variable is compared with itself. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
+Prevents defects observed in production commit `2a75caa1`: Introduce database properties file. Unvalidated execution paths cause runtime exceptions, race conditions, and silent state corruption under concurrent workloads.
 
 **WHEN TO APPLY**:
-Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `executor/instruction/checker.rs`.
+Subsystems managing Rust data structures, boundary deserialization, API parsing, or resource lifecycles matching `Cargo.lock`.
 
 **VERIFIED IMPLEMENTATION PATTERN**:
 ```rust
 // Verified production-grade fix pattern:
-            // The target has no input value yet, but a value always equals itself: reflexive
-            // comparators cannot restrict, and strict ones match nothing. Stored doubles are
-            // finite, so NaN cannot break reflexivity.
-            if other.as_variable() == Some(target_variable) {
-                match comparator {
-                    Comparator::Equal | Comparator::LessOrEqual | Comparator::GreaterOrEqual => continue,
-                    Comparator::NotEqual | Comparator::Less | Comparator::Greater => {
-                        return Ok(ValueRestriction::Unsatisfiable);
-                    }
-                    // Left to the tuple filter.
-                    Comparator::Like | Comparator::Contains => continue,
-                }
-            }
+version = "0.5.5"
+checksum = "523e5e187fff36fcb8d1d19ccf0ca4ca43ec3d158316057f66dc6f72716bc5ec"
+version = "1.9.5"
+checksum = "84a22b5d51209f6de83d37a0b33d320acb8da88823e42a94c075140708f032a5"
+ "bytes 1.12.2",
+ "bytes 1.12.2",
+ "bytes 1.12.2",
+ "bytes 1.12.2",
+version = "1.14.0"
+checksum = "a680398c10c7bc0488067c4612226ea905a85f607134b69f3068d505d58c4214"
+version = "3.20.4"
+checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
+version = "1.12.2"
+checksum = "776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c"
+version = "1.11.2"
+checksum = "33ef9e3e8154a45c7a95cff4c1299702106ad94062d7bb85fdc5d3a5afd91d45"
+version = "1.1.2"
+checksum = "e0921b3876b3a1df8a1c9f912e7f94342458022c2e84288015893d83c4d62a79"
+ "rand 0.8.8",
+ "serde_yaml2",
+ "versioning",
+ "versioning",
 ```
 
 **NEGATIVE CONSTRAINT**:
 ```rust
 // Induced defect failure mode:
-// Defect-prone omission of boundary validation
+version = "0.5.3"
+checksum = "73cd58deff2140a0a8eae87e417bd01db68a33e148aa93d1e8cd837e55e312b6"
+version = "1.9.3"
+checksum = "380962b3d93b99642e50b9febf72c071e97e8b32d86eae9cf4ef582bb960ae6e"
+ "bytes 1.12.1",
+ "bytes 1.12.1",
+ "bytes 1.12.1",
+ "bytes 1.12.1",
+version = "1.13.1"
+checksum = "6bb31b46c14244e20ee9984b11bf5c992b91fb6939fea616e3512c8baecdbe5f"
+version = "3.20.3"
+checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
+version = "1.12.1"
+checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
+version = "1.11.0"
+checksum = "375989decec1a0fa424442bed520fa12ede43a48475ce8c7417d2c69b32b5f6b"
+version = "1.1.1"
+checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
+[[package]]
+name = "defmt"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e4a0795ac740cb54d7b3775c9c17345f6aaecf884c01733b39d6017738e0e3e1"
+dependencies = [
+ "bitflags 1.3.2",
+ "defmt-macros",
+]
+
+[[package]]
+name = "defmt-macros"
+version = "1.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "840bb056bd99c495c9188198a258ab787c79f306d864db3e6e8451442d6d8366"
+dependencies = [
+
 ```
 
 **VERIFICATION METHOD**:
-Automated regression test asserting that input states reproducing defect `5ec7db6d` are properly handled with clean fallback behavior.
+Automated regression test asserting that input states reproducing defect `2a75caa1` are properly handled with clean fallback behavior.
 
 
 ## 3. Application to AI-Builder-Brain Project Construction

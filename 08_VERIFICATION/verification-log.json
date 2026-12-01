@@ -1,50 +1,5 @@
 [
   {
-    "cycleId": "CYCLE-20261130-BS0Q",
-    "timestamp": "2026-11-30T09:53:34.106Z",
-    "repository": "BuilderIO/builder",
-    "learningId": "learn-github-builderio-builder",
-    "contentHash": "bd695f93f849c48e921ba791c7a37d932864a5611f3e148a8c99834b7dee4939",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-BVYB",
-    "timestamp": "2026-11-30T09:53:39.203Z",
-    "repository": "projectdiscovery/nuclei",
-    "learningId": "learn-github-projectdiscovery-nuclei",
-    "contentHash": "1eda12a06d9371cee9835471c8e9be1e3238c9eb8db25b6aef75db4c1058fe93",
-    "status": "VERIFIED",
-    "promotedRulesCount": 1,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
-    "cycleId": "CYCLE-20261130-PX1L",
-    "timestamp": "2026-11-30T10:04:33.801Z",
-    "repository": "google-t5/t5-small",
-    "learningId": "learn-huggingface-google-t5-t5-small",
-    "contentHash": "a10e4cd9b7ba731f2b803aa87a7a21531d2264e446246dd5405bd803f788dc8c",
-    "status": "PROJECT_ONLY",
-    "promotedRulesCount": 0,
-    "barriers": {
-      "storage_written": true,
-      "read_back_verified": true,
-      "content_hash_verified": true,
-      "index_read_back_verified": true
-    }
-  },
-  {
     "cycleId": "CYCLE-20261130-Q545",
     "timestamp": "2026-11-30T10:04:44.261Z",
     "repository": "liftbridge-io/liftbridge",
@@ -7492,6 +7447,51 @@
     "contentHash": "611736c9244e638e1db67b98f7b16d97d52a455373558a7006a49995349e6bae",
     "status": "PROJECT_ONLY",
     "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-G0SB",
+    "timestamp": "2026-12-01T21:24:22.907Z",
+    "repository": "deepseek-ai/DeepSeek-V4-Pro",
+    "learningId": "learn-huggingface-deepseek-ai-deepseek-v4-pro",
+    "contentHash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
+    "status": "PROJECT_ONLY",
+    "promotedRulesCount": 0,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-G67L",
+    "timestamp": "2026-12-01T21:24:29.937Z",
+    "repository": "software-mansion/react-native-gesture-handler",
+    "learningId": "learn-github-software-mansion-react-native-gesture-handler",
+    "contentHash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
+    "barriers": {
+      "storage_written": true,
+      "read_back_verified": true,
+      "content_hash_verified": true,
+      "index_read_back_verified": true
+    }
+  },
+  {
+    "cycleId": "CYCLE-20261201-GCAE",
+    "timestamp": "2026-12-01T21:24:37.814Z",
+    "repository": "typedb/typedb",
+    "learningId": "learn-github-typedb-typedb",
+    "contentHash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
+    "status": "VERIFIED",
+    "promotedRulesCount": 1,
     "barriers": {
       "storage_written": true,
       "read_back_verified": true,

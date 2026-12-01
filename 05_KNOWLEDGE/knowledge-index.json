@@ -1,11 +1,11 @@
 {
   "version": "1.0.0",
   "schema_version": "2.0.0",
-  "last_updated": "2026-12-01T21:15:06.457Z",
+  "last_updated": "2026-12-01T21:24:43.946Z",
   "total_verified_learnings": 9179,
   "total_canonical_rules": 1689,
   "total_dossiers": 1528,
-  "total_items": 28669,
+  "total_items": 28673,
   "total_promoted_rules": 8379,
   "items": {
     "learn-github-0xjacky-nginx-ui": {
@@ -223148,13 +223148,13 @@
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-software-mansion-react-native-",
       "artifact_type": "verification_contract",
       "target_folder": "08_VERIFICATION",
-      "relative_path": "08_VERIFICATION/software-mansion-react-native-reanimated-learnings-verification-protocol-empiric.md",
-      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-reanimated-learnings",
-      "repository": "software-mansion-react-native-reanimated-learnings",
+      "relative_path": "08_VERIFICATION/software-mansion-react-native-gesture-handler-learnings-verification-protocol-em.md",
+      "title": "Verification Protocol: Empirical Defect Shield for software-mansion-react-native-gesture-handler-learnings",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "49939c9818a6e3109a84402cc89e463392954a4fbfad5cf8c44031dd18b873e5",
+      "content_hash": "8bb22a31a08418cc89393b35698d4ddaf934ee2836eee905a671e7b07d9677b1",
       "domain_letter": "K",
-      "persisted_at": "2026-12-01T17:00:59.358Z"
+      "persisted_at": "2026-12-01T21:24:42.802Z"
     },
     "learn-github-zeromicro-go-zero": {
       "learning_id": "learn-github-zeromicro-go-zero",
@@ -223340,7 +223340,7 @@
       "platform": "huggingface",
       "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "3b4619f63ce417f2338354684be32ab89cf101c40d0038469989e6fd2b4c0997",
+      "content_hash": "8e04ed7f3230bbb4812e3429cb95995036628f8b9fc171c2ff4a049bfc3fc4d9",
       "dossier_path": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/hf-deepseek-ai-deepseek-v4-pro-learnings.md",
       "promoted_rules": [],
@@ -223349,7 +223349,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-30T12:22:23.349Z",
+      "verified_at": "2026-12-01T21:24:22.603Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -223366,9 +223366,9 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
       "source_version": "hf-deepseek-ai-deepseek-v4-pro",
-      "content_hash": "f7a1949dab6be77be34156a191c99511dfd127cb6a5bc121f9d06850c956637a",
+      "content_hash": "3184647603d13bf20ed6a1ad868d759400b8af2181ccb386db854553a2b6ad98",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:22:24.192Z"
+      "persisted_at": "2026-12-01T21:24:23.170Z"
     },
     "learn-github-graphprotocol-graph-node": {
       "learning_id": "learn-github-graphprotocol-graph-node",
@@ -223793,9 +223793,9 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
       "source_version": "HEAD",
-      "content_hash": "d67fa8f30d2db23b413a61d30e435964a3451075976079b1d363455aa37d314e",
+      "content_hash": "69c99b285e2d31ef36473b565e44d25d2f55197d8b2407eeae5d5d6a61ec7872",
       "domain_letter": "D",
-      "persisted_at": "2026-11-30T12:22:38.085Z"
+      "persisted_at": "2026-12-01T21:24:41.751Z"
     },
     "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry": {
       "item_id": "candidate_directive-replication-ignore-401-when-listing-labels-of-a-harbor-registry",
@@ -230747,8 +230747,8 @@
       "slug": "typedb-typedb",
       "platform": "github",
       "source_url": "https://github.com/typedb/typedb",
-      "source_version": "5ec7db6d",
-      "content_hash": "e16f12d36cc8d90f6f1400cbb4679054d019cbf67469834ad765c4f07904ac4f",
+      "source_version": "2a75caa1",
+      "content_hash": "14f8c3310e30cbbf6bba8fd3fce7852b63ce2704d3d30cb20f7e4d16cc394024",
       "dossier_path": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/typedb-typedb-learnings.md",
       "promoted_rules": [
@@ -230776,6 +230776,11 @@
           "number": 10245,
           "title": "server crash when an attribute variable is compared with itself",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11641,
+          "title": "Introduce database properties file",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -230783,7 +230788,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-24T11:05:18.704Z",
+      "verified_at": "2026-12-01T21:24:37.536Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -230825,10 +230830,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "repository": "typedb/typedb",
-      "source_version": "5ec7db6d",
-      "content_hash": "70ab354188d5e056811835be2520477769c8228d1c1da91c667886af070265a7",
+      "source_version": "2a75caa1",
+      "content_hash": "8c0ebf9cd693689d88b1fb62fc083d3d94654ff2e21a481fa6481170db01d6d3",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T11:05:19.260Z"
+      "persisted_at": "2026-12-01T21:24:38.317Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb",
@@ -230837,10 +230842,10 @@
       "relative_path": "08_VERIFICATION/typedb-typedb-verification-protocol-empirical-defect-shield-for-typedb-typedb.md",
       "title": "Verification Protocol: Empirical Defect Shield for typedb/typedb",
       "repository": "typedb/typedb",
-      "source_version": "5ec7db6d",
-      "content_hash": "71b04da23d07ac8bc2e40f4e6a9c9a498b1b2845f92aec8b271d1183b9309f09",
+      "source_version": "2a75caa1",
+      "content_hash": "51cfc8a27058f9572fcb0c681fd455bbdd9536193583ed5897f0c6a9b535a8d2",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T11:05:19.428Z"
+      "persisted_at": "2026-12-01T21:24:38.542Z"
     },
     "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn": {
       "item_id": "domain_intelligence-research-knowledge-intelligence-hf-sentence-transformers-all-mpnet-base-v2-learn",
@@ -230874,9 +230879,9 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "cf8bb6a50604d138528f980a6fd8ab16be32b34f5e05f019d3d2c0f670e9e4b7",
+      "content_hash": "a055dee32f68bb165f9dcec2cdbc65affbbf00937be5273b445a77738cb57273",
       "domain_letter": "H",
-      "persisted_at": "2026-11-24T11:05:51.951Z"
+      "persisted_at": "2026-12-01T21:24:43.712Z"
     },
     "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings": {
       "item_id": "verification_contract-verification-protocol-empirical-defect-shield-for-typedb-typedb-learnings",
@@ -230886,9 +230891,9 @@
       "title": "Verification Protocol: Empirical Defect Shield for typedb-typedb-learnings",
       "repository": "typedb-typedb-learnings",
       "source_version": "HEAD",
-      "content_hash": "6cd6b48741751034ed49c718c3a7f601697ab64d805cc3ea6e602c1f69e44ca4",
+      "content_hash": "6d7d7e567b6541bf3b5ba29f92ba044c15bfd6f7ec5ff6b8b30c372f42d6c6ea",
       "domain_letter": "K",
-      "persisted_at": "2026-11-24T11:05:52.106Z"
+      "persisted_at": "2026-12-01T21:24:43.946Z"
     },
     "learn-github-wix-react-native-ui-lib": {
       "learning_id": "learn-github-wix-react-native-ui-lib",
@@ -231658,8 +231663,8 @@
       "slug": "software-mansion-react-native-gesture-handler",
       "platform": "github",
       "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
-      "source_version": "9e8effbb",
-      "content_hash": "4f79accb31c89d15aa005729e5c8ac17b1b5bded6c488435bbb4e3854e42ee81",
+      "source_version": "8771eb9e",
+      "content_hash": "97ef66c60ae4801a6731dffd494620c2ae5301e29cd8bc9cbfa1b5dbd3fba98d",
       "dossier_path": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "dossier_file": "07_PROJECT_LEARNING/software-mansion-react-native-gesture-handler-learnings.md",
       "promoted_rules": [
@@ -231677,6 +231682,11 @@
           "number": 10804,
           "title": "[Docs] Add a guide on using gestures with `ScrollView`",
           "status": "PROMOTED_AND_VERIFIED"
+        },
+        {
+          "number": 11640,
+          "title": "Warn when a `Native` gesture wraps RNGH component",
+          "status": "PROMOTED_AND_VERIFIED"
         }
       ],
       "status": "VERIFIED_LEARNING",
@@ -231684,7 +231694,7 @@
       "brain_readback": true,
       "historical_duplicate_count": 1,
       "historical_learning_ids": [],
-      "verified_at": "2026-11-27T00:58:55.783Z",
+      "verified_at": "2026-12-01T21:24:29.656Z",
       "verification_barriers": {
         "storage_written": true,
         "read_back_verified": true,
@@ -231726,10 +231736,10 @@
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-gesture-handler-architecture-intelligence-software.md",
       "title": "Architecture Intelligence: software-mansion/react-native-gesture-handler Core Invariants",
       "repository": "software-mansion/react-native-gesture-handler",
-      "source_version": "9e8effbb",
-      "content_hash": "c46d5ac7b1391f53c5cf3c0973c1b86b3b0bb07e9ab07678f4f50bd876a5fee9",
+      "source_version": "8771eb9e",
+      "content_hash": "792922029aed5c4d505674d0b9dafa4925a922e8573aa8b1d87c7fea771bd348",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T00:58:56.691Z"
+      "persisted_at": "2026-12-01T21:24:30.441Z"
     },
     "learn-github-kumahq-kuma": {
       "learning_id": "learn-github-kumahq-kuma",
@@ -231862,9 +231872,9 @@
       "title": "Architecture Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
       "repository": "software-mansion-react-native-gesture-handler-learnings",
       "source_version": "HEAD",
-      "content_hash": "a852e9249f568e9ee368ff5b66c4956c38b463cad2212680d223cb12f99e2514",
+      "content_hash": "ae9747ec848ec53e3d2e376369f6d76872e43768cd6957fbe31d5920b6478433",
       "domain_letter": "G",
-      "persisted_at": "2026-11-27T00:59:09.863Z"
+      "persisted_at": "2026-12-01T21:24:42.569Z"
     },
     "learn-huggingface-deepseek-ai-deepseek-v3-2": {
       "learning_id": "learn-huggingface-deepseek-ai-deepseek-v3-2",
@@ -395674,6 +395684,58 @@
       "content_hash": "e3ad0ae014fe78a517f6df4ae240e585613924c1d84f20f20a9347ed0e0d6f8d",
       "domain_letter": "K",
       "persisted_at": "2026-12-01T20:54:54.269Z"
+    },
+    "rule-11640": {
+      "learning_id": "rule-11640",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11640,
+      "title": "Warn when a `Native` gesture wraps RNGH component",
+      "source_url": "https://github.com/software-mansion/react-native-gesture-handler",
+      "source_version": "8771eb9e",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T21:24:29.656Z"
+    },
+    "candidate_directive-warn-when-a-native-gesture-wraps-rngh-component": {
+      "item_id": "candidate_directive-warn-when-a-native-gesture-wraps-rngh-component",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GFS3-warn-when-a-native-gesture-wraps-rngh-component.md",
+      "title": "Warn when a `Native` gesture wraps RNGH component",
+      "repository": "software-mansion-react-native-gesture-handler-learnings",
+      "source_version": "HEAD",
+      "content_hash": "857abd471508ec35e4edd451f8c095ebd7d6afc1ba2bc69f9766a042f11029b3",
+      "domain_letter": "G",
+      "persisted_at": "2026-12-01T21:24:42.342Z"
+    },
+    "rule-11641": {
+      "learning_id": "rule-11641",
+      "category": "ENGINEERING_PATTERN",
+      "rule_number": 11641,
+      "title": "Introduce database properties file",
+      "source_url": "https://github.com/typedb/typedb",
+      "source_version": "2a75caa1",
+      "file_path": "05_KNOWLEDGE/engineering-patterns.md",
+      "status": "VERIFIED_CANONICAL_RULE",
+      "verification_status": "VERIFIED_CANONICAL_RULE",
+      "verified": true,
+      "brain_readback": true,
+      "verified_at": "2026-12-01T21:24:37.536Z"
+    },
+    "candidate_directive-introduce-database-properties-file": {
+      "item_id": "candidate_directive-introduce-database-properties-file",
+      "artifact_type": "candidate_directive",
+      "target_folder": "11_INBOX",
+      "relative_path": "11_INBOX/candidate-directives/CD-GGNW-introduce-database-properties-file.md",
+      "title": "Introduce database properties file",
+      "repository": "typedb-typedb-learnings",
+      "source_version": "HEAD",
+      "content_hash": "687f11b326b008b8ed07c675b42568fb3a252844f2068fef2ae85a8eb933376b",
+      "domain_letter": "H",
+      "persisted_at": "2026-12-01T21:24:43.488Z"
     }
   },
   "ai-builder-brain": {

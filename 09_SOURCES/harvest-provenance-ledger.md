@@ -15149,3 +15149,6 @@ Every entry in this ledger must capture:
 | `learn-dom-k-afb7e808` | `project://helixdb-helix-db` | `fd063b15` | `/home/runner/work/k9x-774b-m20/k9x-774b-m20/07_PROJECT_LEARNING/helixdb-helix-db-learnings.md` | 2026-12-01T20:54:53.834Z |
 | `learn-huggingface-minimaxai-minimax-h3` | `https://huggingface.co/MiniMaxAI/MiniMax-H3` | `hf-minimax` | Multi-dimensional audit evidence | 2026-12-01T21:05:26.995Z |
 | `learn-huggingface-qwen-qwen3-8-flash-next` | `https://huggingface.co/Qwen/Qwen3.8-Flash-Next` | `hf-qwen-qw` | Multi-dimensional audit evidence | 2026-12-01T21:14:52.184Z |
+| `learn-huggingface-deepseek-ai-deepseek-v4-pro` | `https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro` | `hf-deepsee` | Multi-dimensional audit evidence | 2026-12-01T21:24:22.913Z |
+| `learn-github-software-mansion-react-native-gesture-handler` | `https://github.com/software-mansion/react-native-gesture-handler` | `8771eb9e` | Multi-dimensional audit evidence | 2026-12-01T21:24:29.941Z |
+| `learn-github-typedb-typedb` | `https://github.com/typedb/typedb` | `2a75caa1` | Multi-dimensional audit evidence | 2026-12-01T21:24:37.819Z |

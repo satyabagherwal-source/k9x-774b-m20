@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "last_updated": "2026-12-01T21:15:05.998Z",
+  "last_updated": "2026-12-01T21:24:43.488Z",
   "directives": [
     {
       "id": "CD-001",
@@ -91075,6 +91075,46 @@
       "source_repo": "zseven-w-openpencil",
       "domain_letter": "G",
       "staged_file": "11_INBOX/candidate-directives/CD-REV-79CFB1-renderer-refuse-last-error-reads-off-the.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-GFS3",
+      "directive_title": "Warn when a `Native` gesture wraps RNGH component",
+      "source_repo": "software-mansion-react-native-gesture-handler-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GFS3-warn-when-a-native-gesture-wraps-rngh-component.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "G"
+    },
+    {
+      "id": "CD-GGNW",
+      "directive_title": "Introduce database properties file",
+      "source_repo": "typedb-typedb-learnings",
+      "source_commit": "HEAD",
+      "staged_file": "11_INBOX/candidate-directives/CD-GGNW-introduce-database-properties-file.md",
+      "status": "QUARANTINED_REJECT",
+      "reason": "Rejected fail-closed: MISSING_SOURCE_URI: Knowledge has no source URL or locator; NO_EVIDENCE_RECORDS: Knowledge item has zero associated evidence records",
+      "date_staged": "2026-12-01",
+      "domain_letter": "H"
+    },
+    {
+      "id": "CD-REV-E69128",
+      "directive_title": "Warn when a `Native` gesture wraps RNGH component",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "software-mansion-react-native-gesture-handler",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-E69128-warn-when-a-native-gesture-wraps-rngh-co.md",
+      "staged_date": "2026-12-01"
+    },
+    {
+      "id": "CD-REV-643874",
+      "directive_title": "Introduce database properties file",
+      "status": "STAGED_FOR_HUMAN_REVIEW",
+      "source_repo": "typedb-typedb",
+      "domain_letter": "G",
+      "staged_file": "11_INBOX/candidate-directives/CD-REV-643874-introduce-database-properties-file.md",
       "staged_date": "2026-12-01"
     }
   ]

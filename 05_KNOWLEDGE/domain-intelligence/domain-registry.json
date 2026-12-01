@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
   "description": "AI-Builder-Brain 13-Domain Universal Intelligence Registry",
-  "last_updated": "2026-12-01T21:15:06.220Z",
+  "last_updated": "2026-12-01T21:24:43.712Z",
   "total_records": 3108,
   "domains": {
     "A": {
@@ -13339,8 +13339,8 @@
       "title": "Research & Knowledge Intelligence: deepseek-ai/DeepSeek-V4-Pro Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-research-knowledge-intelligence-deepseek-ai-deeps.md",
       "repository": "deepseek-ai/DeepSeek-V4-Pro",
-      "content_hash": "f7a1949dab6be77be34156a191c99511dfd127cb6a5bc121f9d06850c956637a",
-      "created_at": "2026-11-30T12:22:24.192Z"
+      "content_hash": "3184647603d13bf20ed6a1ad868d759400b8af2181ccb386db854553a2b6ad98",
+      "created_at": "2026-12-01T21:24:23.170Z"
     },
     "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants": {
       "record_id": "domain_intelligence-deployment-operations-intelligence-graphprotocol-graph-node-core-invariants",
@@ -13426,8 +13426,8 @@
       "title": "Research & Knowledge Intelligence: hf-deepseek-ai-deepseek-v4-pro-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-D-hf-deepseek-ai-deepseek-v4-pro-learnings-research-knowledge-intelligence-hf-deep.md",
       "repository": "hf-deepseek-ai-deepseek-v4-pro-learnings",
-      "content_hash": "d67fa8f30d2db23b413a61d30e435964a3451075976079b1d363455aa37d314e",
-      "created_at": "2026-11-30T12:22:38.085Z"
+      "content_hash": "69c99b285e2d31ef36473b565e44d25d2f55197d8b2407eeae5d5d6a61ec7872",
+      "created_at": "2026-12-01T21:24:41.751Z"
     },
     "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants": {
       "record_id": "domain_intelligence-architecture-intelligence-goharbor-harbor-learnings-core-invariants",
@@ -15570,8 +15570,8 @@
       "title": "Technical Construction Intelligence: typedb/typedb Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-technical-construction-intelligence-typedb-typedb-core-invariants.md",
       "repository": "typedb/typedb",
-      "content_hash": "70ab354188d5e056811835be2520477769c8228d1c1da91c667886af070265a7",
-      "created_at": "2026-11-24T11:05:19.260Z"
+      "content_hash": "8c0ebf9cd693689d88b1fb62fc083d3d94654ff2e21a481fa6481170db01d6d3",
+      "created_at": "2026-12-01T21:24:38.317Z"
     },
     "DOM-D-6D95F34C": {
       "record_id": "DOM-D-6D95F34C",
@@ -15630,8 +15630,8 @@
       "title": "Technical Construction Intelligence: typedb-typedb-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-H-typedb-typedb-learnings-technical-construction-intelligence-typedb-typedb-learni.md",
       "repository": "typedb-typedb-learnings",
-      "content_hash": "cf8bb6a50604d138528f980a6fd8ab16be32b34f5e05f019d3d2c0f670e9e4b7",
-      "created_at": "2026-11-24T11:05:51.951Z"
+      "content_hash": "a055dee32f68bb165f9dcec2cdbc65affbbf00937be5273b445a77738cb57273",
+      "created_at": "2026-12-01T21:24:43.712Z"
     },
     "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants": {
       "record_id": "domain_intelligence-technical-construction-intelligence-wix-react-native-ui-lib-core-invariants",
@@ -15926,8 +15926,8 @@
       "title": "Architecture Intelligence: software-mansion/react-native-gesture-handler Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-gesture-handler-architecture-intelligence-software.md",
       "repository": "software-mansion/react-native-gesture-handler",
-      "content_hash": "c46d5ac7b1391f53c5cf3c0973c1b86b3b0bb07e9ab07678f4f50bd876a5fee9",
-      "created_at": "2026-11-27T00:58:56.691Z"
+      "content_hash": "792922029aed5c4d505674d0b9dafa4925a922e8573aa8b1d87c7fea771bd348",
+      "created_at": "2026-12-01T21:24:30.441Z"
     },
     "domain_intelligence-human-need-intelligence-kumahq-kuma-core-invariants": {
       "record_id": "domain_intelligence-human-need-intelligence-kumahq-kuma-core-invariants",
@@ -16004,8 +16004,8 @@
       "title": "Architecture Intelligence: software-mansion-react-native-gesture-handler-learnings Core Invariants",
       "relative_path": "05_KNOWLEDGE/domain-intelligence/DOM-G-software-mansion-react-native-gesture-handler-learnings-architecture-intelligenc.md",
       "repository": "software-mansion-react-native-gesture-handler-learnings",
-      "content_hash": "a852e9249f568e9ee368ff5b66c4956c38b463cad2212680d223cb12f99e2514",
-      "created_at": "2026-11-27T00:59:09.863Z"
+      "content_hash": "ae9747ec848ec53e3d2e376369f6d76872e43768cd6957fbe31d5920b6478433",
+      "created_at": "2026-12-01T21:24:42.569Z"
     },
     "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-2-core-invariants": {
       "record_id": "domain_intelligence-research-knowledge-intelligence-deepseek-ai-deepseek-v3-2-core-invariants",
